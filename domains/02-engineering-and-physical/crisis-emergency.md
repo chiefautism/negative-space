@@ -1,9 +1,9 @@
-# Emergency Response & Crowd Physics (`112` distilled walls · `25` Diamond S3)
+# Emergency Response & Crowd Physics (`113` distilled walls · `26` Diamond S3)
 
 > Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
 
 ### `CRISIS-086` — responder_injury_liability_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on third-party premises-liability tort recovery to compensate firefighters injured by property hazards encountered while fighting an active fire.
@@ -94,6 +94,12 @@
 - **WHEN:** Standing in or advancing through a newly opened doorway into a dark, smoke-charged, oxygen-starved room when nothing immediately ignites.
 - **WHY:** Cold incoming air travels across the floor as a dense gravity current beneath hot smoke, mixing at the boundary; in real-furniture tests, that air river can take most of a minute to reach an ignition source hot enough to detonate a delayed backdraft.
 - **PROOF:** The Fire Code ('How Flashover and Backdraft Actually Work') cites Berkeley's 28 backdraft chamber tests (4x8 ft) and full-furniture lab burns where delayed ignition took from a few seconds up to most of a minute after door opening. ([source](https://www.youtube.com/watch?v=z2SsPucJ4D4))
+
+### `CRISIS-157` — bess_post_suppression_entry (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT open sealed BESS container doors after a clean-agent discharge or thermal alarm without exterior gas monitoring and thermal imaging
+- **WHEN:** Emergency responders or technicians approach an enclosed BESS container following smoke, thermal alarm, or clean-agent activation
+- **WHY:** Without visible external flame, an airtight sealed enclosure can hold a stagnant, fuel-rich cloud of pyrolysis gases (H2, CO, CH4); opening the door introduces ambient oxygen that sweeps the cloud through the flammable envelope and ignites immediately.
+- **PROOF:** NFPA and APS post-incident findings from the April 19, 2019 McMicken BESS disaster showed emergency responders opening the sealed container door hours after Novec 1230 discharge admitted fresh oxygen into accumulated flammable gases, causing an instantaneous deflagration injuring four firefighters (nfpa.org). ([source](https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess))
 
 ### `CRISIS-018` — hurricane_evacuation_and_surge (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER downgrade storm-surge danger merely because a hurricane's Saffir-Simpson wind category drops before landfall

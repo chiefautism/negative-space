@@ -1,9 +1,9 @@
-# Railways, Signaling & Freight (`74` distilled walls · `13` Diamond S3)
+# Railways, Signaling & Freight (`87` distilled walls · `17` Diamond S3)
 
 > Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
 
 ### `RAIL-043` — fra_fela_training_preclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on Federal Railroad Administration (FRA) regulations to preempt or preclude an employee's FELA failure-to-train claim.
@@ -65,11 +65,35 @@
 - **WHY:** Retarding the front while heavy rear cars push down the grade creates extreme compressive buff forces across the light cars; without enough axle weight to keep the wheel flanges seated, the squeezed cars buckle sideways off the rails.
 - **PROOF:** Rivetfall analysis of the Pennsylvania curve derailment ('In Pennsylvania, it was the squeeze'), where empty car 35 was squeezed off the track by 90% rear tonnage pushing downhill. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
 
+### `RAIL-130` — track_circuit_shunting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume autumn leaf-fall risk on signaled lines is solely a wet-weather low-adhesion braking hazard while treating dry railhead leaf residue as benign
+- **WHEN:** Designing track-circuit train detection reliability and seasonal mitigation rules on leaf-fall corridors
+- **WHY:** When crushed leaf debris dries on the steel railhead, it cures into an insulating dielectric film rather than a lubricant; wheelsets fail to shunt the track circuit current across the rails, causing a wrong-side failure where an occupied block appears unoccupied to the interlocking
+- **PROOF:** RAIB railhead-contamination findings and Network Rail standard NR/L2/OPS/095 classify dried crushed-leaf residue as an insulating layer that interrupts wheel-to-rail electrical contact and causes wrong-side track circuit failures (occupied track reporting clear). ([source](https://assets.publishing.service.gov.uk/media/68d299a0ca266424b221b19c/R122023_231024_Salisbury.pdf))
+
+### `RAIL-131` — track_circuit_shunting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on dry-weather track-circuit shunting integrity or wet-weather braking friction as a proxy for the opposite phase of railhead contamination
+- **WHEN:** Validating interlocking train-detection integrity and signal spacing across seasonal weather transitions (drizzle followed by drying)
+- **WHY:** Moisture inverts the failure mode of the exact same crushed organic deposit: wet film kills mechanical adhesion (causing SPADs and slides), whereas drying turns that film into electrical insulation (making trains invisible to track circuits), so passing one regime masks exposure to the other
+- **PROOF:** Network Rail NR/L2/OPS/095 and RAIB analyses (Salisbury Report 12/2023 context) explicitly group seasonal leaf-fall zones as dual-hazard sites where wet crushed leaves create slippery low-adhesion films and dried leaf films insulate railheads to cause wrong-side track circuit detection failures. ([source](https://www.orr.gov.uk/sites/default/files/2024-10/2024-10-23-salisbury-tunnel-junction-response-to-raib.pdf))
+
 ### `RAIL-122` — handbrake_abuse_empty_cars_descent (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave handbrakes applied on empty freight cars to control speed or help hold a train back during a downhill descent.
 - **WHEN:** Moving a train down a mountain grade after stopping, especially when empty cars are positioned near the head end.
 - **WHY:** Applied handbrakes on low-weight empty cars lock the wheels so they slide rather than turn; sliding friction overheats the wheel treads until metal builds up on the surface, defeating the inner steel flange lip and causing derailment on curves.
 - **PROOF:** Rivetfall breakdown of the Pennsylvania derailment at 4:54 AM: 31 of the 33 derailed cars had handbrakes on, car 35 (empty) came off in a curve, and investigators banned using handbrakes on empty cars for speed control. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-134` — train_securement_braking (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER perform a handbrake holding-effectiveness test on a parked train while the locomotive independent air brakes or car air brakes remain applied
+- **WHEN:** Securing an unattended freight or hazmat consist on a descending grade before crew departure
+- **WHY:** Applied air brakes carry the primary holding load during the push/pull test and mask an insufficient number of set handbrakes; once pneumatic pressure leaks down, the mechanical handbrakes alone cannot hold the consist tonnage on the grade
+- **PROOF:** TSB Railway Investigation Report R13D0054 (Lac-Mégantic) established that at Nantes, Quebec, the engineer tested handbrake effectiveness with the locomotive's independent air brakes still applied, giving the false impression that handbrakes alone could hold the train on the descending grade. ([source](https://www.tsb.gc.ca/eng/rapports-reports/rail/2013/r13d0054/r13d0054.html))
+
+### `RAIL-135` — rail_ndt_ultrasonic (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat a clean standard ultrasonic rail-inspection pass as proof of subsurface integrity across curves exhibiting closely spaced gauge-corner cracking or spalling
+- **WHEN:** Interpreting ultrasonic non-destructive testing (NDT) data on high rails of curves with rolling contact fatigue (RCF)
+- **WHY:** Dense arrays of shallow surface head checks and spalling scatter and attenuate ultrasonic waves before they can interrogate deeper fractures, creating an acoustic shadow that hides downward-propagating fatigue cracks until catastrophic rail failure
+- **PROOF:** Following the October 17, 2000 Hatfield derailment (4 fatalities, >100 injuries), investigations found heavy surface spalling and closely spaced shallow gauge-corner head checks masked ultrasonic signals, blinding standard ultrasonic test vehicles to internal crack depth. ([source](https://www.railengineer.co.uk/rail-management-improvements-and-the-reduction-in-broken-rails-since-2000/))
 
 ### `RAIL-038` — worn_rail_derailment_threshold (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER defer rail replacement on Class 1 industry tracks once rail wear reaches condemnable limits, even when train movements are restricted to 3 mph or less.
@@ -233,6 +257,36 @@
 - **WHY:** Once the 1-hour battery timer expires and the brakes let go, nobody is in the cab to restore braking or arrest acceleration, turning tens of thousands of tons into a high-speed unmanned runaway that must be deliberately derailed to stop.
 - **PROOF:** Rivetfall account of the November 2018 Australian runaway: while the solo driver was out setting front handbrakes, the ~47,000-ton train rolled 57 miles in 46 minutes at up to 100 mph until intentionally derailed. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
 
+### `RAIL-127` — wayside_bearing_telemetry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER gate wayside hot-bearing detector stop alarms solely on static single-site temperature thresholds without tracking consecutive inter-detector ΔT trends
+- **WHEN:** Designing or configuring wayside hot-bearing detector (HBD) alert logic and train-stop rules on freight or hazmat corridors
+- **WHY:** Roller bearing degradation transitions abruptly from gradual heating into exponential thermal runaway; a bearing reading safely below a mandatory immediate-stop threshold at one detector can exceed seizure and burn-off temperature before reaching the next wayside site 15–20 miles downstream
+- **PROOF:** NTSB investigation of the February 3, 2023 Norfolk Southern East Palestine derailment (23rd car, L1 bearing) documented HBD readings climbing from 38°F above ambient (MP 79.9) to 103°F above ambient (MP 69.01, below the mandatory stop threshold) to 253°F above ambient (MP 49.81), failing moments after the critical alarm. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/SPC2406.pdf))
+
+### `RAIL-128` — wayside_detector_spacing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT space critical-alarm hot-bearing detectors farther apart than a failing bearing's thermal-runaway-plus-freight-stopping distance margin
+- **WHEN:** Evaluating wayside HBD corridor spacing and critical-alarm stopping margins for heavy freight consists
+- **WHY:** Once a bearing crosses into acute runaway, the interval between passing a critical wayside alarm and bringing a heavy freight consist to a full stop exceeds the remaining mechanical life of the overheated journal, leaving zero margin before axle burn-off under braking loads
+- **PROOF:** In the February 3, 2023 East Palestine derailment, ~19.2 miles separated the MP 69.01 HBD (103°F above ambient) and the MP 49.81 HBD (253°F above ambient); the catastrophic bearing failure and derailment occurred moments after the crew received the MP 49.81 critical stop alarm and initiated braking. ([source](https://railfan.com/ntsb-hot-bearing-caused-east-palestine-wreck/))
+
+### `RAIL-133` — atp_transition_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER terminate continuous ATP speed supervision upstream of a steep civil speed reduction while leaving the deceleration zone under intermittent spot-warning cab signaling
+- **WHEN:** Designing signaling boundary transitions between continuous ATP (ERTMS/PTC) and legacy intermittent cab systems (ASFA)
+- **WHY:** Intermittent systems only check discrete balise/signal states at fixed locations and depend on driver acknowledgment rather than enforcing a continuous braking curve; dropping continuous ATP before a major speed drop removes automated intervention at the exact point a missed braking cue becomes unrecoverable
+- **PROOF:** In the July 24, 2013 Santiago de Compostela derailment (80 killed, 144 injured), ERTMS Level 1 transitioned to intermittent ASFA Digital just before the 80 km/h A Grandeira curve; without continuous curve enforcement, the Alvia Class 730 entered at ~191 km/h (179 km/h at derailment). ([source](https://ep00.epimg.net/descargables/2016/07/07/ee44185e5915a7e767d688ca645a4313.pdf))
+
+### `RAIL-136` — rolling_contact_fatigue (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT defer grinding or rail replacement on severe gauge-corner cracking under the assumption that track circuits will detect a single clean break before derailment
+- **WHEN:** Setting intervention thresholds for rolling contact fatigue (RCF) head checks on track-circuited high-speed curves
+- **WHY:** Track circuits only alert following trains after a clean full-section fracture breaks continuity; when interconnected subsurface RCF cracks coalesce beneath the railhead, the rail disintegrates dynamically into fragments beneath the triggering train itself
+- **PROOF:** At the October 17, 2000 Hatfield derailment, closely spaced gauge-corner cracks grew downward and interconnected beneath the railhead, causing the rail to shatter into hundreds of pieces directly under the train rather than breaking cleanly in one transverse plane. ([source](https://pure.hud.ac.uk/files/28079220/SC_Failure_Analysis_latest.pdf))
+
+### `RAIL-138` — cwr_neutral_temperature (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT raise CWR rail neutral temperature aggressively to eliminate summer sun-kink risk without checking extreme-cold winter tensile pull-apart limits
+- **WHEN:** Specifying target stress-free temperatures during CWR destressing, welding, or seasonal stress adjustment
+- **WHY:** Thermal stress in constrained CWR is symmetric around the neutral temperature: shifting the stress-free point upward reduces summer compressive buckling at the direct cost of amplifying winter tensile stress, converting sun-kink hazards into broken-rail pull-aparts
+- **PROOF:** Railway CWR thermal-equilibrium engineering standards set rail neutral temperature near the local climate median (e.g., ~27°C / 80°F) because excursions far above it cause compressive rail buckling while excursions far below it produce extreme tension and thermal pull-aparts. ([source](https://railwayengineering.no/chapters/04-track-damage-and-defects/))
+
 ### `RAIL-047` — siding_uncoupled_car_escape (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave freight cars stored on a mainline-connected siding unverified after switching impacts where pushed cars strike standing cars without coupling.
 - **WHEN:** Storing loaded freight cars on sidings connected to main tracks carrying behind-schedule passenger trains at high speed.
@@ -298,6 +352,24 @@
 - **WHEN:** Applying throttle or brake changes on long manifests or cushioned car-carrier trains with substantial longitudinal free slack.
 - **WHY:** Coupler play turns the train into a giant steel spring where one end can compress while the other end stretches simultaneously; the engineer at the front cannot see the rear dynamics, causing violent car-to-car run-ins and run-outs.
 - **PROOF:** Rivetfall breakdown of slack action citing a 178-car Pennsylvania train (~15 ft of slack at 1 inch per connection) and a car-carrier train hiding ~178 ft of cushion movement. ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-129` — wayside_bearing_telemetry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER allow a train with a sharp positive delta between successive HBD readings to bypass a setout or inspection solely because the latest value sits below the stop ceiling
+- **WHEN:** Triaging intermediate warm-bearing HBD readings recorded after a cooler baseline reading on the same axle
+- **WHY:** A ~65°F rise over ~11 miles proves active internal heat generation rather than ambient bias; evaluating the second reading in isolation discards the derivative signal that separates an incipient burn-off from benign warm hardware
+- **PROOF:** In the 2023 East Palestine derailment, the 23rd car L1 bearing jumped from 38°F above ambient at MP 79.9 to ~95–103°F above ambient at MP 69.01 (~10.9 miles), yet continued because it remained under the immediate mandatory stop threshold before spiking to 253°F above ambient at MP 49.81. ([source](https://railroads.dot.gov/sites/fra.dot.gov/files/2024-07/Accident_Investigation_Summary_Report_HQ-2023-1813_7.19.24.pdf))
+
+### `RAIL-132` — railhead_contamination_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on fixed-calendar Rail Head Treatment Train passes without wind-and-drizzle deposition triggers ahead of converging junctions
+- **WHEN:** Scheduling seasonal rail-cleaning treatments and protecting red-signal approaches in wooded corridors
+- **WHY:** High winds paired with drizzle rapidly redeposit leaves onto recently cleaned rails, which passing wheels crush into a slippery black film before the next scheduled treatment pass, causing emergency braking to slide past danger signals into converging junctions
+- **PROOF:** RAIB Report 12/2023 on the October 31, 2021 Salisbury Tunnel Junction collision found the railhead heavily contaminated with compressed wet leaf debris driven by high winds and local drizzle ahead of signal SY31 due to ineffective proactive RHTT management. ([source](https://www.gov.uk/government/news/collision-between-passenger-trains-at-salisbury-tunnel-junction))
+
+### `RAIL-137` — cwr_thermal_buckling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER perform track tamping or ballast-disturbing surfacing on continuously welded rail (CWR) in warm weather without enforcing heat slow orders and reconsolidation
+- **WHEN:** Scheduling mechanized tamping or track-geometry disturbance when rail temperature approaches or exceeds CWR neutral temperature
+- **WHY:** CWR relies on lateral ballast-and-sleeper friction to resist massive thermal compression; tamping loosens crib and shoulder ballast, dropping lateral restraint so abruptly that moderate heat plus dynamic train loads cause explosive lateral sun-kink buckling
+- **PROOF:** DOT/FRA and railway CWR stability analyses establish that when rail temperatures rise above neutral temperature (~27°C / 80°F typical baseline) and maintenance such as tamping disturbs ballast lateral resistance, longitudinal compressive forces trigger sudden lateral rail buckling (sun kinks). ([source](https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3036/TR_Track_Buckling_Prevention_Theory_Safety_Concepts_Applications_20130321_final.pdf))
 
 ### `RAIL-001` — air_brake_failsafe_logic (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER design or configure a railway air brake system so that positive air-line pressure is required to apply the brakes rather than to release them.
@@ -365,7 +437,7 @@
 - **WHY:** An accidentally closed inter-wagon pipe valve isolates all downstream wagons from air-brake actuation, drastically reducing total braking power so the train cannot stop safely and becomes a runaway.
 - **PROOF:** 1953 Pennsylvania Railroad train wreck and 1988 Gare de Lyon train accident ([source](https://en.wikipedia.org/wiki/Runaway_train))
 
-## Tier A — Empirical Failure Modes & Postmortems (14)
+## Tier A — Empirical Failure Modes & Postmortems (15)
 
 ### `RAIL-069` — double_track_breakage_current_sensing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attempt to isolate broken rails on double-track sections without measuring all eight rail currents across both emitting and receiving ends.
@@ -414,6 +486,12 @@
 - **WHEN:** Evaluating, dispatching, or approving long freight train builds over grades and curves.
 - **WHY:** A uniform-weight long train distributes longitudinal forces evenly, whereas mixing light empty blocks ahead of heavy blocks creates sharp local buff/draft shear boundaries that trigger flange climb and curve derailments.
 - **PROOF:** Rivetfall conclusion on the Pennsylvania wreck: 'it was not the length by itself. It was the order. A long train where every car weighs the same is fairly simple.' ([source](https://www.youtube.com/watch?v=IJeA3JyNkfs))
+
+### `RAIL-139` — rail_ndt_ultrasonic (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit surface and near-surface eddy-current inspection on high-speed or curved corridors monitored solely by conventional ultrasonic rail-testing vehicles
+- **WHEN:** Designing non-destructive rail-inspection programs to detect early gauge-corner cracking before subsurface branching
+- **WHY:** Conventional ultrasonic probes have near-surface dead zones and lose penetration beneath tight clusters of head checks; without complementary eddy-current profiling and preventive grinding, surface RCF remains unquantified until subsurface cracks coalesce
+- **PROOF:** Post-Hatfield UK parliamentary and rail-engineering reviews mandated combining standard ultrasonic testing with eddy-current testing (for surface and near-surface RCF) and automated visual inspection alongside preventive grinding to catch gauge-corner cracks before downward transverse propagation. ([source](https://publications.parliament.uk/pa/cm200001/cmselect/cmenvtra/18/18ap53.htm))
 
 ### `RAIL-106` — dynamic_air_brake_blending (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely blindly on head-end dynamic braking alone without coordinating air brakes and terrain slack waves on long trains.

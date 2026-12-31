@@ -1,9 +1,9 @@
-# Electrical Engineering & Thermal (`78` distilled walls · `12` Diamond S3)
+# Electrical Engineering & Thermal (`93` distilled walls · `17` Diamond S3)
 
 > Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
 
 ### `EE-006` — emi_shielding_usb (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
@@ -52,6 +52,30 @@
 - **WHEN:** When coordinating high-breaking-capacity fuses (such as 500 V, 20,000 A rated fuses) on BMS-protected battery banks with small conductors.
 - **WHY:** Small supply conductors rapidly heat up under fault current, raising their electrical resistance and throttling the current below the fuse's multi-second trip threshold—allowing a dangerous sustained arc without ever blowing the fuse.
 - **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") dead-shorted a 30 kWh BMS-protected bank across test fuses and produced a sustained hot arc without tripping the fuses because heating wires increased resistance and limited current. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-142` — ccvt_subsidence_zone1_overreach (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER set instantaneous Zone-1 distance reach aggressively close to the remote bus (>80-85%) on lines fed by Coupling-Capacitor Voltage Transformers (CCVTs) without transient overreach blocking.
+- **WHEN:** When applying high-speed Zone-1 mho or quadrilateral distance protection on EHV/HV lines using CCVTs rather than wound inductive VTs.
+- **WHY:** When a severe external fault collapses primary voltage near zero, energy trapped in the CCVT's capacitive divider, tuning reactor, and ferroresonance suppression circuit discharges as a low-frequency subsidence transient for 1-2 cycles; this depresses measured fundamental voltage below actual bus voltage, artificially shrinking Z = V/I so an out-of-section fault appears inside Zone 1.
+- **PROOF:** SEL and IEEE distance protection analyses demonstrate that CCVT 1-2 cycle subsidence transients under-estimate fundamental V during close-in external faults, inducing Zone-1 transient overreach unless mitigated by dynamic Zone-1 reach reduction or CCVT transient detection logic. ([source](https://selinc.com/api/download/122616/?lang=en-us))
+
+### `EE-144` — transformer_core_gic_reluctance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate 3-leg core-form transformer GIC tolerance to single-phase banks, 5-leg core-form, or shell-type grounded-wye transformers when modeling reactive losses and hot-spot heating.
+- **WHEN:** When performing NERC TPL-007 GMD thermal and reactive-power vulnerability assessments or siting neutral DC blocking devices.
+- **WHY:** In a 3-leg core-form unit, zero-sequence DC flux must return through high-reluctance air/tank paths, limiting saturation; conversely, single-phase banks, 5-leg core-form, and shell-type transformers provide low-reluctance iron return yokes for DC flux, driving deep half-cycle saturation, extreme VAR consumption, and stray-flux winding overheating at tiny GIC levels.
+- **PROOF:** DOE/NERC GMD technical assessments and Doble/EnerNex studies establish that single-phase, 5-leg core-form, and shell-type transformers saturate under much smaller DC GIC bias than 3-leg core-form units due to low zero-sequence reluctance paths. ([source](https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1002&context=ece_present))
+
+### `EE-147` — ct_subsidence_50bf_false_trip (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on slow-resetting fundamental-only overcurrent detectors in 50BF schemes without fast subsidence-current dropout detection or 52a/zero-crossing supervision.
+- **WHEN:** When setting Breaker Failure (50BF) fault-detector dropout margins and coordination timers on high X/R substations subject to severe CT DC offset.
+- **WHY:** Even when the circuit breaker successfully extinguishes primary fault current at current zero, trapped magnetic energy in a saturated CT core discharges through the secondary L/R burden as a decaying exponential DC subsidence current; if this tail keeps the 50BF current detector asserted past the tight breaker-failure timer, 50BF falsely back-trips the entire substation bus.
+- **PROOF:** IEEE C37.119 and SEL breaker-failure protection design notes identify CT secondary subsidence current as a primary cause of delayed 50BF reset and false bus back-trips unless dedicated subsidence-current detection and fast-reset algorithms are used. ([source](https://tizagrp.com/en/guides/dead-zone-and-stub-protection/))
+
+### `EE-151` — plated_lithium_runaway_onset (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate aged or cold-cycled cell thermal safety using fresh-cell thermal runaway onset temperatures
+- **WHEN:** Setting BMS thermal trip limits and safety margins for battery packs exposed to repeated cold fast-charging
+- **WHY:** Plated metallic lithium is far more reactive than intercalated LiC6; it slashes the activation energy threshold for exothermic reaction with organic carbonate electrolyte right as SEI breakdown starts around 80-120 C, well before separator melt.
+- **PROOF:** Calorimetry and thermal-runaway studies (ResearchGate / Nature portfolio literature) show plated metallic lithium reacts violently with organic liquid electrolyte upon SEI decomposition (80-120 C), dramatically lowering thermal runaway activation energy compared to unplated cells (researchgate.net). ([source](https://www.researchgate.net/publication/337371091_Thermal_Runaway_Triggered_by_Plated_Lithium_on_the_Anode_after_Fast_Charging))
 
 ### `EE-026` — materials_corrosion_mechanics (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on bright, uncorroded surface appearance to rule out structural failure in tensile-stressed metal alloys exposed to chemically specific environments, especially at elevated temperatures.
@@ -299,6 +323,30 @@
 - **WHY:** Paralleled BMS units on an 88 kWh bank can detect the dead short simultaneously and shut down faster than a smaller 30 kWh bank—producing an even smaller arc and failing to deliver the multi-second current required to trip a 500 V / 20,000 A fuse.
 - **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") found the 88 kWh dead short produced a smaller arc than the 30 kWh bank and still left high-AIC breakers untripped because all parallel BMS units detected the fault and shut off simultaneously. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
 
+### `EE-146` — breaker_failure_dead_zone (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place protection CTs on only one side of a power circuit breaker without dedicated dead-zone/end-fault protection and direct transfer trip to the remote/adjacent source.
+- **WHEN:** When designing substation buswork, live-tank or single-CT dead-tank breaker bays, and IEEE C37.119 breaker-failure (50BF) schemes.
+- **WHY:** A fault physically located between the open breaker contacts and a single-side CT lies outside the open breaker's interrupted current path; the local breaker opens as commanded so 50BF drops out or sees zero current on that side, yet the remote line or bus continues feeding the un-cleared dead-zone fault into a catastrophic prolonged arc flash.
+- **PROOF:** IEEE Std C37.119 and IEEE PSRC breaker-failure guides document the CT-to-breaker dead zone (and live-tank support-column flashovers), requiring overlapping CT zones, end-fault logic, or column ground-fault protection to prevent uncleared arc flashes. ([source](https://www.pes-psrc.org/kb/report/092.pdf))
+
+### `EE-148` — ct_saturation_50bf_dropout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit zero-crossing holdover / saturation-restraint extensions or 52a backup supervision on 50BF overcurrent detectors fed by CTs that can saturate on high-DC-offset faults.
+- **WHEN:** When configuring 50BF current supervision on high-fault-current feeders or breaker-and-a-half bays where extended clearing escalates arc-flash incident energy.
+- **WHY:** During severe DC-offset saturation, secondary CT current collapses to near zero for large fractions of each cycle; if the 50BF overcurrent element drops out during these zeroed portions of the waveform, it resets the 50BF timer repeatedly, completely blinding breaker-failure backup while a stuck breaker sustains an escalating arc flash.
+- **PROOF:** IEEE C37.119 and PSRC 50BF protection practices mandate zero-crossing dropout extensions, saturation-tolerant filtering, and hybrid 52a/re-trip logic to prevent CT saturation from resetting the 50BF timer during stuck-breaker faults. ([source](https://www.pes-psrc.org/kb/report/092.pdf))
+
+### `EE-150` — subzero_lithium_plating (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit high C-rate charging below 0 C based solely on pack voltage limits without active pre-heating or impedance-derived anode potential bounds
+- **WHEN:** Designing BMS fast-charge derating curves and pre-conditioning logic for cold-climate EV and stationary Li-ion packs
+- **WHY:** Below 0 C, sluggish Li+ intercalation kinetics and elevated electrolyte viscosity drive the local graphite surface potential negative versus Li/Li+ even while cell terminal voltage appears within spec, depositing metallic lithium onto the anode.
+- **PROOF:** Electrochemical extreme-fast-charging studies (NIH/PMC) confirm sub-zero high-rate charging increases electrolyte viscosity and charge-transfer overpotential, pushing local graphite anode potential below Li/Li+ equilibrium and plating metallic lithium (nih.gov). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9675798/))
+
+### `EE-152` — dendrite_separator_isc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a sub-zero fast-charge event that completes without immediate fault as benign when lithium plating diagnostics are absent
+- **WHEN:** Validating BMS state-of-health (SoH) and latent internal-short detection across multi-cycle fleet operation
+- **WHY:** Plated lithium grows in needle-like or mossy dendritic morphologies that propagate across later normal cycles until physically puncturing the porous polymer separator, creating a microscopic internal short whose intense Joule heating triggers full-cell melt at 130-150 C.
+- **PROOF:** MDPI and NIH/PMC dendrite failure studies establish that mossy and needle-like plated lithium dendrites elongate over subsequent charge-discharge cycles until piercing the polymer separator, causing localized Joule heating, SEI failure, and separator melt at 130-150 C (mdpi.com). ([source](https://www.mdpi.com/2304-6740/14/5/138))
+
 ### `EE-019` — grounding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT float a benchtop oscilloscope (defeating its earth ground) to probe mains/wall-powered equipment.
 - **WHEN:** Measuring waveforms on wall-powered units under test with a benchtop oscilloscope that has exposed BNC ground shells, probe ground clips, or auxiliary cables (such as RS-232 to a PC).
@@ -395,13 +443,19 @@
 - **WHY:** Electrochemical plating reactions or moisture contacting molten weld metal generate atomic hydrogen directly at the metal surface, where it dissolves quickly at room temperature and combines with residual stress to trigger hydrogen-induced cracking.
 - **PROOF:** "Hydrogen can also be introduced during manufacturing by the presence of moisture during welding or while the metal is molten. The most common causes of failure in practice are poorly controlled electroplating or damp welding rods." ([source](https://en.wikipedia.org/wiki/Hydrogen_embrittlement))
 
-## Tier A — Empirical Failure Modes & Postmortems (13)
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `EE-101` — mixed_signal_pcb_grounding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT split the ground plane between analog and digital sections on a mixed-signal PCB; use a single continuous solid ground plane instead.
 - **WHEN:** Designing or troubleshooting mixed-signal PCBs containing both analog and digital circuits, especially when trying to prevent or fix EMI failures.
 - **WHY:** Splitting the ground plane between analog and digital domains causes EMI problems on real boards; Rick Hartley eliminated EMI failures across roughly two dozen boards simply by removing their ground splits, and Robert Feranec confirmed encountering the exact same EMI failure mode.
 - **PROOF:** Rick Hartley and Robert Feranec (Fedevel Academy, 'Ground in PCB Layout - Separate or Not Separate?'): Hartley states he has never split analog and digital grounds since starting PCB design in 1977 and resolved roughly two dozen EMI cases by removing ground splits, which Feranec corroborates from his own experience. ([source](https://www.youtube.com/watch?v=vALt6Sd9vlY))
+
+### `EE-149` — sympathetic_inrush_ferroresonance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER energize unloaded transformers through series-graded open breakers, single-pole switching, or parallel to already-energized banks without checking 87T 2nd-harmonic blocking and EMT ferroresonance damping.
+- **WHEN:** When planning substation energization sequences during black-start restoration or parallel transformer switching in low-short-circuit networks.
+- **WHY:** Switching a parallel bank induces transient DC-offset sympathetic inrush in the already-energized transformer—potentially tripping healthy 87T differential relays—while energizing an unloaded saturable iron core through breaker grading capacitance or open-phase coupling excites chaotic ferroresonance overvoltages that rupture surge arresters and transformer insulation.
+- **PROOF:** RTDS/CIGRE and IntechOpen/IEEE PSRC transformer transient analyses document sympathetic inrush misoperations on 87T relays and destructive multi-per-unit ferroresonance overvoltages during unbalanced or series-capacitive switching. ([source](https://www.rtds.com/technology/case_studies/generator-and-transformer-protection---bc-hydro))
 
 ### `EE-059` — pcb_esd_dfm (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT hardwire a peripheral's USB shield directly in solid copper without a 0 Ω resistor footprint (or configurable link) assuming the host obeys single-end shield grounding.
@@ -462,6 +516,42 @@
 - **WHEN:** When verifying overcurrent protection against high-breaking-capacity (20,000 A) DC fuses rated to require multi-second fault current.
 - **WHY:** While an 88 kWh bank with 200 A-rated batteries can surge violently for the first millisecond, 500 A battery busbar limits and 2 AWG interconnecting cables throttle sustained fault current below the thousands of amps for several seconds needed to open high-AIC fuses.
 - **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") showed an 88 kWh bank with 500 A busbar limits and 2 AWG ("2 W") cables could not sustain thousands of amps for several seconds to trip a 500 V, 20,000 A breaking-capacity fuse. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
+
+### `EE-143` — sso_phasor_filter_blind_spot (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on standard fundamental-frequency (50/60 Hz) cosine/Fourier-filtered overcurrent or distance relays to detect and clear subsynchronous oscillations (SSO).
+- **WHEN:** When specifying protection and disturbance monitoring for IBR plants or synchronous generators near series-compensated corridors or weak grids.
+- **WHY:** Digital distance and overcurrent relays use full-cycle Fourier/cosine bandpass filters centered at 50/60 Hz specifically to reject off-nominal frequencies; as a result, growing 10-40 Hz SSO currents pass invisibly through the protection blind spot until overvoltage or mechanical/converter destruction occurs.
+- **PROOF:** CIGRE USNC and ERCOT SSO protection analyses confirm standard digital relay phasor filters attenuate sub-synchronous components, necessitating dedicated sub-harmonic/SSO relays and high-rate point-on-wave monitors. ([source](http://cigre-usnc.org/wp-content/uploads/2015/10/Gong.pdf))
+
+### `EE-145` — gic_relay_87t_24_misoperation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume transformer differential (87T) second-harmonic restraint or unrestrained overexcitation (24 V/Hz) elements behave identically during sustained GIC saturation as during transient energization inrush.
+- **WHEN:** When configuring transformer protection (87T, 24 V/Hz, 50/51) for EHV autotransformers and step-up units exposed to geomagnetic storms.
+- **WHY:** Unlike decaying energization inrush, GIC half-cycle saturation is quasi-continuous and produces anomalous even/odd harmonic ratios that can confuse legacy 87T restraint or trip unrestrained overcurrent elements, while extreme distorted flux triggers V/Hz (24) overexcitation trips on transformers critically needed to support collapsing grid voltage.
+- **PROOF:** DOE/EnerNex/Doble NERC TPL-007 protection analyses document false 24 V/Hz trips, 87T harmonic-restraint anomalies, and 59N/50FP capacitor harmonic trips during GIC saturation events. ([source](https://www.enernex.com/blog/geomagnetic-disturbance-gmd-grid-impact-assessment-studies/))
+
+### `EE-153` — precharge_sequencing_fault (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT transition from precharge to main-positive contactor closure on a fixed timer alone without verifying DC-link ΔV convergence
+- **WHEN:** Implementing BMS precharge sequencing across varying DC-link capacitances, temperatures, or downstream loads
+- **WHY:** If downstream leakage, low temperature, or a DC-bus short slows capacitor charging, a blind timeout closes the main positive contactor across a large remaining voltage delta instead of >=90-95% pack voltage (ΔV < 20 V), arc-welding the main contacts.
+- **PROOF:** TE Connectivity precharge design guidance specifies closing main negative, charging through the precharge resistor until DC-link voltage reaches 90-95% of pack voltage (ΔV < 20 V), and only then closing main positive before opening precharge (te.com). ([source](https://www.te.com/content/dam/te-com/documents/channel/marketing-materials/auto-white-paper-evc-250-main-contactor-english.pdf))
+
+### `EE-154` — dc_arc_extinction_failure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on standard AC-rated switching or unassisted air-gap contactors to interrupt high-voltage DC fault currents
+- **WHEN:** Specifying main disconnect contactors and arc-suppression chambers for 400 V to 1500 V EV and BESS DC buses
+- **WHY:** Unlike AC currents that cross zero naturally to quench plasma, unidirectional HVDC sustains a high-energy arc across separating contacts, eroding or welding the contact bridge shut if interrupted under load or fault without magnetic/hermetic arc extinction.
+- **PROOF:** Durakool HVDC contactor physics documentation details that DC arcs lack current zero-crossings and sustain plasma across opening gaps, requiring dedicated arc-extinction design and precharge coordination to prevent contact melting and welding (durakool.com). ([source](https://www.durakool.com/media/wqej3oyj/hvdc-contactors-failure-modes.pdf))
+
+### `EE-155` — pyrofuse_welded_contactor_backup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER depend solely on passive thermal melting fuses as backup isolation for welded HVDC contactors during crashes or mid-range faults
+- **WHEN:** Designing redundant galvanic disconnect architectures for high-voltage EV battery packs and BESS racks
+- **WHY:** Once a contactor welds closed, the BMS cannot open it; passive thermal fuses require large sustained fault currents (taking seconds or minutes at mid-level faults) and ignore crash or welded-contactor triggers, leaving live HV exposed without <1 ms pyrotechnic severance.
+- **PROOF:** Sensata pyrofuse technical specifications show passive thermal fuses take seconds or minutes to melt under overcurrent, whereas an actively triggered pyrofuse fires a micro-gas piston to sever the busbar mechanically in under 1 ms (sensata.com). ([source](https://www.sensata.com/sites/default/files/a/sensata-el-ev-pyrofuse-whitepaper.pdf?cb=ff3aedae))
+
+### `EE-156` — bms_welded_contactor_diagnostics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely exclusively on contactor coil command state or a single auxiliary switch without post-open terminal voltage verification
+- **WHEN:** Implementing BMS key-off and fault-isolation safety diagnostics on dual-pole (positive + negative) HVDC packs
+- **WHY:** If one pole welds shut while the opposite contactor opens, downstream load voltage collapses and masks the welded pole; the system silently loses double-fault galvanic safety until a ground fault or second-pole failure completes a lethal circuit.
+- **PROOF:** Hotson International HVDC BMS architecture guidance mandates continuous monitoring of terminal voltage across contactor poles alongside auxiliary feedback so stuck-closed or welded contactors trigger immediate fault isolation (hotsoninternational.com). ([source](https://www.hotsoninternational.com/anti-welding-of-high-voltage-dc-contactors-in-forklift-battery-packs/))
 
 ### `EE-058` — pcb-design (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a single adjacent pin-to-pin measurement when identifying an unknown fine-pitch SMD IC package.

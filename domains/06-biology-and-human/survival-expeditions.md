@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`125` distilled walls · `22` Diamond S3)
+# Survival & Extreme Environments (`136` distilled walls · `25` Diamond S3)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
 
 ### `SURV-064` — new_jersey_wrongful_death_waivers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT count on a participant's signed scuba exculpatory release to bar statutory wrongful death claims by heirs under New Jersey law.
@@ -58,6 +58,24 @@
 - **WHEN:** Driving ice screws into vertical or horizontal glacier/waterfall ice where climbers are tempted to tilt screws back like tent stakes in case surface threads melt.
 - **WHY:** Tilting the screw backward against the pull concentrates lateral bearing stress on the thin front ice lip; once that small lip fractures, the screw rotates and levers straight out of the hole while its threads contribute zero holding strength.
 - **PROOF:** HowNOT2 ("How did this happen?!?"): A full-depth ice screw placed 20 degrees in the "wrong direction" for extra leverage broke at just 4.65 kN in clean glacier ice because the shaft crushed the front lip and levered straight out. ([source](https://www.youtube.com/watch?v=Hy_W10xMrCM))
+
+### `SURV-206` — cold_water_circum_rescue_collapse (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER vertically hoist or allow a cold-water immersion victim to stand or climb a ladder during extrication
+- **WHEN:** When rescuing or extricating any victim after prolonged cold-water immersion or suspected hypothermia
+- **WHY:** Water exerts an external hydrostatic squeeze greatest around the legs that artificially sustains central venous return; vertical hoisting immediately strips this pressure, causing sudden dependent venous pooling, profound orthostatic hypotension, and fatal ventricular fibrillation in an irritable cold heart.
+- **PROOF:** National Center for Cold Water Safety (coldwatersafety.org/circumrescue-collapse) and WMS Accidental Hypothermia CPG 2019 (Dow et al., p. S55, Evidence 1B) mandate horizontal extraction via basket/sling and strictly prohibit vertical strops or patient climbing. ([source](https://www.coldwatersafety.org/circumrescue-collapse))
+
+### `SURV-207` — hypothermia_convective_afterdrop (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT place a mildly hypothermic victim in a warm shower/bath or allow immediate walking to generate heat
+- **WHEN:** During initial field or out-of-hospital rewarming of a cold-water or terrestrial hypothermia victim
+- **WHY:** Peripheral tissues are colder than the heart; warm-water immersion or immediate limb exertion triggers peripheral vasodilation and skeletal muscle pumping, causing a convective core temperature afterdrop of 5–6 °C as cold, acidotic blood flushes into the myocardium and triggers ventricular fibrillation.
+- **PROOF:** WMS Accidental Hypothermia CPG 2019 Update (Dow et al., pp. S54–S58, Evidence 1C) documents up to 5–6 °C core afterdrop and mandates delaying exercise ~30 min of insulated shivering while applying heat solely to axillae, chest, and upper back. ([source](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf))
+
+### `SURV-215` — ccr_physiological_co2_retention (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on an inspired-CO2 loop sensor, normal ppO2, or consistent symptoms to rule out hypercapnia during CCR dives
+- **WHEN:** When diving a closed-circuit rebreather with a functioning scrubber and inline loop CO2 monitoring under workload or depth
+- **WHY:** Loop CO2 sensors only measure gas exiting the scrubber and are completely blind to arterial CO2 retention caused by dense-gas respiratory loading or hydrostatic counterlung imbalance; simultaneously, hypercapnia impairs cognition and varies wildly in symptoms from dive to dive.
+- **PROOF:** Lagona Divers Technical Hypercapnia Review (lagona-divers-technical.com, citing 2026 RCT on diver hypercapnia recognition) shows loop CO2 sensors (e.g., XCCR) miss arterial CO2 retention and only ~50% of divers show correlated symptoms across repeated hypercapnic exposures. ([source](https://lagona-divers-technical.com/hypercapnia-in-ccr-diving/))
 
 ### `SURV-006` — cold_injury_medicine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rewarm or thaw frostbitten tissue until a consistent warm temperature can be maintained without risk of refreezing.
@@ -419,6 +437,42 @@
 - **WHY:** A single misconfigured repricing loop can generate thousands of penalized PNR transactions overnight. Because BSP/ARC remits ADMs automatically after a brief 15-day pre-submission dispute window, retroactive airline administrative penalties can wipe out months of thin air-ticketing commissions before the agency finishes investigating.
 - **PROOF:** Per IATA Resolution 850m procedures (followed by Delta, Lufthansa, etc.), airlines audit GDS PNRs for 'churning,' duplicate/passive segments, and YQ/YR tax errors; agents receive only 15 days in BSPlink to dispute an ADM before submission (vs 60 days for airline review), and upheld ADMs auto-settle via regular BSP/ARC remittance. ([source](https://www.reservationhub.net/glossary/adm))
 
+### `SURV-208` — hypothermia_refractory_acl_pharmacology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT repeat defibrillation shocks or administer vasoactive drugs or Lactated Ringer's below 30 °C core temperature
+- **WHEN:** During advanced cardiac life support and fluid resuscitation of a moderately or severely hypothermic patient (<30 °C)
+- **WHY:** A myocardium below 30 °C is electrically refractory to repeated shocks, depressed drug metabolism and heightened protein binding cause administered epinephrine or antiarrhythmics to pool and reach toxic levels upon rewarming, and the cold liver cannot metabolize lactate in Lactated Ringer's.
+- **PROOF:** WMS Accidental Hypothermia CPG 2019 Update (Dow et al., pp. S61–S63, Evidence 1C) limits defibrillation below 30 °C to one maximum-power shock, prohibits vasoactive drugs until ≥30 °C (with doubled dosing intervals at 30–35 °C), and specifies warmed 40–42 °C normal saline over Lactated Ringer's. ([source](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf))
+
+### `SURV-209` — hypothermia_cpr_and_thermometry_lag (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER start CPR on organized QRS complexes without ETCO2/echo confirmation or trust rectal/bladder thermometry during rewarming
+- **WHEN:** When assessing pulseless-appearing hypothermic patients or monitoring core temperature response during active rewarming
+- **WHY:** Cold vasoconstriction makes carotid pulses impalpable despite perfusing bradycardia, so chest compressions on an organized QRS rhythm can mechanically induce VF; meanwhile, rectal/bladder temperatures lag heart temperature by up to 1 hour (falsely signaling continued cooling during rewarming), and shallow (<24 cm) esophageal probes read falsely high from heated O2.
+- **PROOF:** WMS Accidental Hypothermia CPG 2019 Update (Dow et al., pp. S53–S60, Evidence 1A/1C) warns CPR on organized rhythms risks inducing VF, documents up to 1-hour rectal/bladder lag behind core temperature, and requires esophageal probes ≥24 cm below the larynx. ([source](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf))
+
+### `SURV-210` — hypothermia_airway_thermal_expansion (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT overinflate endotracheal or supraglottic airway cuffs with cold ambient air in severely hypothermic patients
+- **WHEN:** When securing an advanced airway in the cold field prior to active core rewarming in an ambulance or hospital
+- **WHY:** By the ideal gas law, cold air trapped in a cuff expands significantly as the patient is rewarmed from <28 °C to 37 °C, risking cuff rupture or inward kinking of the endotracheal tube, while normothermic ventilation rates cause hypocapnia and cerebral vasoconstriction.
+- **PROOF:** WMS Accidental Hypothermia CPG 2019 Update (Dow et al., p. S61) warns against overinflating airway cuffs with cold air due to thermal gas expansion during rewarming and mandates a 50% reduced ventilation rate when an advanced airway is placed without ETCO2 monitoring. ([source](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf))
+
+### `SURV-211` — frostbite_freeze_thaw_refreeze_necrosis (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER thaw frostbitten tissue in the field if any possibility of refreezing exists before reaching definitive care
+- **WHEN:** When managing frozen extremities in austere cold-weather environments prior to complete evacuation
+- **WHY:** A freeze-thaw-refreeze cycle compounds initial ice-crystal injury with endothelial destruction, progressive microvascular thrombosis, and free-radical reperfusion necrosis, causing exponentially greater tissue loss than remaining frozen and disqualifying the limb from salvage thrombolysis.
+- **PROOF:** WMS Clinical Practice Guidelines for Prevention and Treatment of Frostbite (2024 Update, PMID 38577729) mandate delaying rewarming until refreezing is definitively prevented and specify rapid 40–42 °C circulating water-bath thawing rather than dry heat. ([source](https://pubmed.ncbi.nlm.nih.gov/38577729/))
+
+### `SURV-212` — frostbite_thrombolysis_salvage_window (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT administer systemic tPA beyond 24 hours post-thaw or for Cauchy Grade 1–2 frostbite injuries
+- **WHEN:** When triaging extremity frostbite for systemic vascular salvage after rapid water-bath rewarming
+- **WHY:** Microvascular thrombosis matures into irreversible necrosis beyond 24 hours post-thaw while tPA hemorrhage complications outweigh salvage benefit in Grade 2 injuries; iloprost provides a wider 72-hour salvage window for Grades 2–4 without lytic bleeding risk.
+- **PROOF:** Canadian Frostbite Clinical Practice Guidelines (frostbitecare.ca) restrict thrombolysis (tPA) to Cauchy Grade 3–4 within 24 h of rewarming (or Grade 4 adjunctively), while allowing prostacyclin (iloprost) across Grades 2–4 up to 72 h post-thaw. ([source](https://frostbitecare.ca/health-professionals/frostbite-clinical-practice-guidelines-and-care-protocols))
+
+### `SURV-214` — ccr_hypercapnia_cns_o2_synergy (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT assume a loop ppO2 within NOAA single-exposure CNS% tables (1.3–1.6 ATA) prevents O2 seizures during exertion or CO2 buildup
+- **WHEN:** When planning or executing CCR dives under high physical workload, dense diluent gas, cold stress, or scrubber degradation
+- **WHY:** Carbon dioxide is a potent cerebral vasodilator that surges brain blood flow and multiplies effective brain-tissue oxygen delivery even at constant loop ppO2 (1.3–1.6 ATA), abruptly triggering a tonic-clonic CNS seizure, mouthpiece loss, and drowning well inside nominal CNS% clocks.
+- **PROOF:** Divesoft PO2 Limits Guide (divesoft.com) and Lagona Divers Hypercapnia Review (lagona-divers-technical.com) highlight that hypercapnic cerebral vasodilation accelerates CNS O2 toxicity, restricting 1.6 ATA (45 min NOAA limit) strictly to resting shallow decompression. ([source](https://www.divesoft.com/en/blog/po-limits-1-4-1-6-when-to-use-which-and-why))
+
 ### `SURV-003` — avalanche_terrain_assessment (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume tightly packed, firm snow on a slope is stable against avalanches or treat avalanche risk as confined to winter and spring.
 - **WHEN:** Traversing slopes with an enduring snowpack in any season, especially when dense snow overlies a weak snowpack layer under precipitation or external triggers (human, animal, or seismic).
@@ -485,7 +539,7 @@
 - **WHY:** Abrupt cutaneous cold contact triggers an involuntary gasp reflex and uncontrollable tachypnea that collapses breath-hold duration from 60–90 seconds to just a few seconds, forcing water inhalation and fatal drowning within moments—long before hypothermia develops.
 - **PROOF:** Neurogenic cold shock response physiology documented in thin-ice and cold-water immersion drownings, identified as the most common cause of death in sudden cold-water immersions. ([source](https://en.wikipedia.org/wiki/Cold_shock_response))
 
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `SURV-201` — chargeback_bonding_overlap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume ATOL, ABTA, or statutory travel-bonding schemes shield your merchant acquirer from cardholder chargeback exposure on credit-card bookings
@@ -738,6 +792,18 @@
 - **WHEN:** Moving hands-free equalization practice from warm indoor pools (like Nemo 33 in shorts) to cold open-water dive sites.
 - **WHY:** Cold water increases bodily tension and physiological resistance compared to warm wetsuit-free diving, directly making hands-free Eustachian-tube equalization noticeably harder at depth.
 - **PROOF:** Gert Leroy (Breathe With Gert): contrasts his 33m wetsuit-free, weightless Nemo 33 dive in warm water with cold water, noting equalization is consistently more challenging in cold conditions. ([source](https://www.youtube.com/watch?v=BvJU2aincxA))
+
+### `SURV-213` — ccr_current_limited_o2_cell (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER trust a CCR oxygen controller or silence cell-discrepancy alarms when galvanic O2 cells fail to track a diluent flush
+- **WHEN:** When operating an electronic closed-circuit rebreather (CCR) at elevated setpoints (1.2–1.6 bar) or during depth changes
+- **WHY:** An aged or current-limited galvanic oxygen sensor hits a millivolt output ceiling and reports a falsely low ppO2 even as actual loop ppO2 climbs past 1.6 ATA; the controller attempts to raise the phantom low reading by firing the O2 solenoid, inducing an unheralded hyperoxic CNS seizure.
+- **PROOF:** Silent Diving AP Vision CCR Oxygen Toxicity Guide (silentdiving.com) documents current-limited galvanic O2 cells reading falsely low while real loop ppO2 exceeds toxic ceilings, driving automated solenoid over-injection until diluent flush verification or open-circuit bailout. ([source](https://silentdiving.com/blog/ccr-oxygen-toxicity/))
+
+### `SURV-216` — ccr_descent_compression_hyperoxia (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT descend rapidly on a CCR without flushing the loop to a low setpoint (~0.7 bar) prior to crossing the working threshold
+- **WHEN:** During initial descent on a closed-circuit rebreather from surface pressure to working depth
+- **WHY:** Because loop partial pressure scales directly with ambient pressure (PO2 = FO2 × Pabs), rapid descent on an un-flushed or high-setpoint loop compresses oxygen faster than metabolic consumption or solenoid control can offset, creating transient >1.6 bar spikes in shallow water.
+- **PROOF:** Silent Diving CCR Oxygen Toxicity Guide (silentdiving.com) mandates a 0.7 bar low setpoint during surface and descent phases with automatic transition only below ~10 m to prevent compression-induced hyperoxic spikes above 1.6 bar. ([source](https://silentdiving.com/blog/ccr-oxygen-toxicity/))
 
 ### `SURV-047` — mountaineering_route_rigging (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT commit a high-altitude summit push reliant solely on fixed rope lines anchored through an overhead serac or ice-avalanche choke point for the return descent.

@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`92` distilled walls · `12` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`100` distilled walls · `15` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -46,6 +46,18 @@
 - **WHEN:** Managing portfolio pricing, WAC resets, or Medicaid Drug Rebate Program participation for mature branded or specialty SKUs.
 - **WHY:** With the 100% Average Manufacturer Price (AMP) rebate cap eliminated on Jan 1, 2024, accumulated CPI-U inflationary penalties can push mandatory Medicaid rebates above 100% of AMP—forcing the manufacturer to lose money on every unit dispensed to Medicaid.
 - **PROOF:** Section 9816 of ARPA (2021) eliminated the 100% AMP Medicaid rebate cap effective Jan 1, 2024, creating negative net-revenue exposure on legacy drugs and forcing WAC cuts (e.g., insulins) or branded discontinuations (e.g., Flovent) in favor of authorized generics. ([source](https://www.kff.org/medicaid/what-are-the-implications-of-the-recent-elimination-of-the-medicaid-prescription-drug-rebate-cap/))
+
+### `LAB-154` — cardiac_electrophysiology_safety (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat absence of QT/JT prolongation or early afterdepolarizations as sufficient proof of cardiac safety when a lipophilic hERG blocker also accumulates in myocardium and inhibits cardiac INa currents.
+- **WHEN:** When running preclinical or thorough-QT electrophysiology risk screens for lipophilic small molecules at supratherapeutic myocardial exposures.
+- **WHY:** Use-dependent sodium-channel (INa) blockade slows conduction, widens the QRS, and shortens cardiac wavelength to precipitate lethal non-TdP ventricular fibrillation in the absence of QT prolongation, creating a dangerous blind spot in QT/TdP-only safety screens.
+- **PROOF:** In rabbit heart and left-ventricular wedge electrophysiology studies (Br J Pharmacol 2012, PMC3417462), terfenadine accumulated in heart tissue and at 10 uM caused marked QRS widening, cardiac wavelength shortening, inexcitability, and 100% incidence of non-TdP ventricular tachycardia/fibrillation without QT/JT prolongation or TdP via use-dependent INa blockade. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3417462/))
+
+### `LAB-148` — preclinical_immunotoxicology (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER clear an immunomodulatory antibody against human cytokine-release risk using only aqueous/soluble-phase PBMC assays without immobilized solid-phase or Fc-cross-linked presentation.
+- **WHEN:** When executing preclinical in vitro human whole-blood or PBMC cytokine-release assays for therapeutic IgG antibodies targeting immune receptors.
+- **WHY:** Monomeric IgG antibodies in liquid suspension fail to replicate the multivalent receptor cross-linking created in vivo by endothelial surfaces or Fc-gamma receptors, producing complete false negatives in standard soluble PBMC wells for lethal superagonists.
+- **PROOF:** Post-incident testing at NIBSC (nibsc.org) proved the exact clinical TGN1412 batch caused no reaction when added in solution to human blood cells, but when dried/coated onto plastic culture wells (solid-phase immobilization), it triggered cytokine release more potently than the strongest laboratory mitogen positive control. ([source](https://nibsc.org/about_us/latest_news/nibsc_and_tgn1412.aspx))
 
 ### `LAB-015` — parenteral_presystemic_loss (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume switching from oral to intravenous (IV) or intramuscular (IM) administration eliminates first-pass metabolism for every drug
@@ -287,6 +299,30 @@
 - **WHY:** Section 503A forbids compounding 'essentially a copy' regularly or in inordinate amounts; standardized telehealth workflows lacking individualized prescriber documentation of a genuine clinical difference (like an excipient allergy) violate federal law.
 - **PROOF:** Under 21 U.S.C. § 353a and FDA guidance, 503A pharmacies cannot compound 'essentially a copy' regularly or in inordinate amounts unless an individual prescriber documents a clinically relevant patient-specific 'significant difference' such as an excipient allergy. ([source](https://www.drugtopics.com/view/glp-1-no-longer-on-fda-s-drug-shortage-list))
 
+### `LAB-149` — species_translation_failure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume non-human primate tolerability predicts human immune safety without verifying 100% target epitope homology, effector-memory receptor expression, and inhibitory Siglec checkpoint conservation.
+- **WHEN:** When relying on cynomolgus or rhesus monkey toxicology studies as the primary safety gate for human immune-activating biologics.
+- **WHY:** Minor target-epitope divergence (~4%), lack of target expression on primate CD4+ effector-memory T cells, or absence of inhibitory Siglec braking mechanisms in humans can render non-human primates completely blind to fatal human cytokine release.
+- **PROOF:** NIBSC (nibsc.org) demonstrated monkey blood cells remained non-responsive even in the modified solid-phase assay that activated human cells; MedCrave (2016) documents up to 4% amino-acid sequence divergence in the CD28 C''D loop in rhesus/cynomolgus monkeys plus evolutionary loss of inhibitory T-cell Siglecs in humans. ([source](https://nibsc.org/about_us/latest_news/nibsc_and_tgn1412.aspx))
+
+### `LAB-150` — pharmacokinetics_accumulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER escalate MAD doses by large multiples or omit daily vitals, ECGs, and neurological exams during Days 3-9 when SAD pharmacokinetics show supraproportional AUC growth and prolonged half-life.
+- **WHEN:** When designing MAD dose increments and inpatient clinical monitoring schedules for CNS-penetrant small molecules after SAD completion.
+- **WHY:** Supraproportional AUC scaling and lengthening elimination half-life indicate saturable clearance; jumping 2.5x without intensive mid-week neuro-monitoring lets silent brain accumulation cross into irreversible cytotoxic/vasogenic hemorrhagic necrosis by Day 5.
+- **PROOF:** In BIA 10-2474 (NEJM 2016, PMID 27806235; PMC5020770; Toxicology.org), 84 volunteers tolerated 0.25-100 mg SAD and 2.5-20 mg MAD despite supraproportional AUC and longer t1/2 at 40-100 mg and blurred vision at 10 mg MAD; jumping to 50 mg/day with no vitals/ECG/neuro exams on Days 3-9 produced Day 5 bilateral pons/hippocampal hemorrhage (1 brain dead, 2 permanent deficits among 4 consenting active subjects). ([source](https://pubmed.ncbi.nlm.nih.gov/27806235/))
+
+### `LAB-152` — preclinical_toxicology_gaps (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exempt low-abundance (<3% plasma) metabolites from CNS safety profiling or disregard high-dose primate brainstem axonal dystrophy when the parent drug has a large brain distribution volume.
+- **WHEN:** When applying plasma metabolite safety thresholds (MIST) and interpreting nonclinical neuropathology for lipophilic CNS drugs.
+- **WHY:** Low peripheral plasma percentages can severely underestimate local brain generation or multi-week tissue persistence of reactive/active metabolites, while dismissing primate brainstem lesions removes the only preclinical signal of human CNS vulnerability.
+- **PROOF:** Per PMID 28387940 and PMC5020770, BIA 10-2474 formed 9 metabolites (5 tracked in plasma at ~1%, <3% parent, 3 FAAH-active and persistent at 14 days, with BIA 10-2631 higher in primates) and caused 100 mg/kg/24h cynomolgus medulla oblongata axonal dystrophy that went uninvestigated before human pons/hippocampal necrosis. ([source](https://pubmed.ncbi.nlm.nih.gov/28387940/))
+
+### `LAB-153` — cyp_drug_interactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on rapid hepatic first-pass CYP3A4 clearance to maintain cardiac safety if the unmetabolized parent molecule potently blocks hERG or cardiac ion channels.
+- **WHEN:** When developing or prescribing oral small-molecule drugs with high first-pass CYP3A4 extraction whose parent compound carries hERG or pro-arrhythmic liability.
+- **WHY:** Co-administered CYP3A4 inhibitors (azole antifungals, macrolides) or metabolic impairment abolish first-pass detoxification, causing unmetabolized parent drug to surge orders of magnitude above therapeutic Cmax and trigger fatal Torsades de Pointes or ventricular fibrillation.
+- **PROOF:** FDA postmarketing analysis of cisapride from 1993-1999 (Am J Gastroenterol 2001, PMID 11419817) documented 341 patients with arrhythmia events (117 QT prolongation, 107 Torsades de Pointes, 18 VF, 25 cardiac arrest, 15 sudden death) and 80 deaths (23%), mostly in the presence of interacting drugs or cardiac risk factors, leading to US discontinuation. ([source](https://pubmed.ncbi.nlm.nih.gov/11419817/))
+
 ### `LAB-130` — elisa_standard_reconstitution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pipette up and down when first adding reconstitution buffer to a lyophilized ELISA protein standard vial.
 - **WHEN:** When initially adding buffer to reconstitute a lyophilized protein standard vial in an Invitrogen sandwich ELISA kit.
@@ -389,7 +425,7 @@
 - **WHY:** Mycoplasma and all Mollicutes completely lack a peptidoglycan cell wall around their cell membrane, leaving beta-lactam antibiotics—which inhibit peptidoglycan cell-wall synthesis—without a molecular target and rendering the organisms naturally resistant.
 - **PROOF:** Universal intrinsic beta-lactam resistance across the genus Mycoplasma and class Mollicutes (including clinically significant species reassigned to other Mollicutes genera in 2018). ([source](https://en.wikipedia.org/wiki/Mycoplasma))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `LAB-054` — vaccine_epitope_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rank annual influenza vaccine candidate strains using phylogenetic or whole-sequence distance of hemagglutinin and neuraminidase under a monotonic effectiveness assumption.
@@ -414,6 +450,12 @@
 - **WHEN:** Evaluating protein half-life, misfolding, or ocular biologics targeting human eye lens crystallin pools.
 - **WHY:** Lens crystallin proteins are non-regenerated over an entire human lifespan, meaning damaged molecules are never replaced and instead irreversibly accumulate proteolysis and cross-linking events that cause lens clouding and cataracts.
 - **PROOF:** Lynnerup (2008) PLoS One 3:e1529 ("Radiocarbon Dating of the Human Eye Lens Crystallines Reveal Proteins without Carbon Turnover throughout Life") and Toyama & Hetzer (2013) Nat Rev Mol Cell Biol 14:55-61. ([source](https://biology.stackexchange.com/questions/79381/what-is-the-longest-lasting-protein-in-a-human-body))
+
+### `LAB-147` — first_in_human_dosing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER calculate the first-in-human starting dose for an agonistic or signal-amplifying biologic using animal NOAEL safety-factor division instead of MABEL and human receptor-occupancy modeling.
+- **WHEN:** When determining the Phase 1 starting dose for immune agonists, bispecific T-cell engagers, or agents with nonlinear amplification kinetics.
+- **WHY:** A large toxicological NOAEL multiple (such as 500x) still saturates target receptors near full occupancy in humans if the preclinical species is pharmacodynamically hypo-responsive or the drug acts via threshold receptor clustering rather than linear dose-toxicity.
+- **PROOF:** For TGN1412 (MedCrave 2016), dividing the cynomolgus monkey NOAEL of 50 mg/kg by 500 yielded a 0.1 mg/kg starting dose that triggered multi-organ cytokine storm, whereas MABEL estimates yielded 0.005-0.03 mg/kg and ESG Kd-based receptor-occupancy calculations recommended 0.001 mg/kg (100-fold lower). ([source](https://medcraveonline.com/PPIJ/a-decade-after-the-tgn1412-disaster-what-have-we-learnt-about-safety-predicting-methods-for-new-biological-agents.html))
 
 ### `LAB-039` — flow_cytometry_mrd_gating_provenance (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assemble longitudinal patient MRD flow-cytometry panels without sample-locked raw FCS provenance checks that prevent cross-timepoint or cross-cohort plot duplication.
@@ -474,6 +516,12 @@
 - **WHEN:** Synthesizing or hybridizing synthetic DNA oligonucleotides in parallel strand orientation (5'->3' aligned with 5'->3').
 - **WHY:** In parallel orientation, cytosine and guanine cannot form the three hydrogen bonds of canonical Watson-Crick pairing; the duplex instead distorts into non-canonical Hoogsteen (G:C+, A:T), Donohue (G:C, A:T), or C:C+ base-pairing geometries.
 - **PROOF:** "NMR structure of a parallel-stranded DNA duplex at atomic resolution" demonstrates distorted parallel duplex structures stabilized by Hoogsteen, Donohue, and C:C+ pairs rather than 3-H-bond Watson-Crick G:C pairs. ([source](https://biology.stackexchange.com/questions/27839/why-is-dna-antiparallel-can-it-be-parallel))
+
+### `LAB-151` — off_target_pharmacology (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER escalate a covalent or mechanism-based enzyme inhibitor to doses 10-50x above complete human target saturation without broad enzyme-family selectivity profiling and reactive leaving-group evaluation.
+- **WHEN:** When selecting maximum MAD/SAD dose ceilings for covalent small molecules targeting conserved superfamilies such as the ~200 human serine hydrolases.
+- **WHY:** Beyond 100% target occupancy, higher doses deliver zero additional target pharmacology while driving irreversible covalent adduction of lower-affinity cerebral hydrolases and liberating reactive protein-binding intermediates long after parent plasma clears.
+- **PROOF:** In BIA 10-2474 (PMC5020770), complete FAAH inhibition occurred by 5 mg (initial inhibition at 1.25 mg) and persisted >24 h via covalent Ser241 binding after plasma fell below LLOQ, yet dosing reached 50-100 mg where 50-100x in vitro selectivity margins collapsed against other brain serine hydrolases and an imidazole leaving group could form reactive isocyanates. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5020770/))
 
 ### `LAB-036` — epigenetic_cell_line_authentication (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER run hypoxia-modulated epigenetic drug-response assays (e.g., decitabine-induced HLA-DR) on acute myeloid leukaemia cell lines without authenticating cell-line identity before treatment.

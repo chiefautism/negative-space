@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`138` distilled walls · `31` Diamond S3)
+# Compilers, UB & Formal Verification (`154` distilled walls · `38` Diamond S3)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (68)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
 
 ### `COMP-009` — compiler_fuzzing_impact (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use compilation-time bug-trigger frequency or binary propagation counts of fuzzer-found miscompilation bugs as a proxy for real-world runtime divergence or test-suite failure rates in mature C/C++ compilers.
@@ -59,6 +59,30 @@
 - **WHY:** Even if the fallback branch never executes at runtime, compiler dataflow analysis sees that the local variable must equal the constant after the `if`, allowing the optimizer to eliminate the dependency and hoist the atomic store ahead of the relaxed load in existing implementations.
 - **PROOF:** Hans Boehm (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') shows an example adding an unexecuted `if (r2 != 42) r2 = 42;` branch after a relaxed load, which convinces existing C++ compilers that r2 is always 42 and triggers real out-of-thin-air execution. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
 
+### `COMP-260` — constant_time_compilation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on C/C++ bitwise selection masks without compiler-enforced constant-time intrinsics under -O2/-O3
+- **WHEN:** Implementing branchless selection idioms such as (mask & a) | (~mask & b) in C/C++ cryptography
+- **WHY:** Mid-end optimization passes recognize the algebraic equivalence to conditional choice, synthesize an IR select, and allow later passes to lower it into secret-dependent control-flow branches.
+- **PROOF:** Geimer & Maurice (arXiv:2507.06112, DIMVA 2026) proved LLVM/GCC InstCombine, jump_threading, loop_unswitching, and path_splitting rewrite branchless masks into IR select and conditional branches. ([source](https://arxiv.org/html/2507.06112v1))
+
+### `COMP-267` — protocol_prover_soundness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT restrict construction-rule instantiations for custom associative-commutative operators in symbolic provers without proving deduction-chain completeness.
+- **WHEN:** Extending Tamarin or ProVerif equational theories with custom AC operators such as multiset union or XOR.
+- **WHY:** Over-aggressive heuristic pruning on AC construction rules drops valid normal-form derivations, causing the prover to terminate with a false security proof.
+- **PROOF:** Dreier, Klein, and Kremer (IEEE CSF, "Tamarin Unchained: Handling User-Defined AC Operators") documented how naive construction-rule restrictions for AC symbols like XOR produce unsound proofs. ([source](https://hal.science/hal-05196126))
+
+### `COMP-268` — compiler_constant_time_breakage (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify constant-time security on C, Rust, or LLVM IR source alone without verifying compiled machine code or using Post-RA constant-time intrinsics.
+- **WHEN:** Compiling formally verified branchless primitives from Fiat-Crypto or HACL* with GCC or LLVM optimization passes (-O2/-O3/-Os).
+- **WHY:** Passes like InstCombine, SimplifyCFG, and jump-threading optimize arithmetic bitmasks back into secret-dependent conditional jumps or variable-time instructions.
+- **PROOF:** Schneider, Dutly, and Capkun ("Breaking Bad: How Compilers Break Constant-Time Implementations") tested 44,604 targets including Fiat-Crypto and HACL* and found widespread compiler-injected secret-dependent branches across x86-64, ARM, and RISC-V. ([source](https://arxiv.org/pdf/2410.13489))
+
+### `COMP-270` — speculative_constant_time (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat sequential non-interference proofs as sufficient against Spectre transient execution without speculative load hardening or value-dependent flow typing.
+- **WHEN:** Verifying cryptographic assembly in Jasmin, Vale, or CompCert targeted at out-of-order CPUs.
+- **WHY:** Branch misprediction transiently executes bounds-checked paths and loads secret-indexed cache lines before architectural rollback, bypassing sequential constant-time guarantees.
+- **PROOF:** Jasmin and modified-CompCert speculative constant-time frameworks demonstrated sequential CT code leaks secrets under Spectre v1/v1.1/RSB semantics unless hardened with SLH or fence insertion. ([source](https://softwarefoundations.cis.upenn.edu/secf-current/Postscript.html))
+
 ### `COMP-106` — cpp_placement_new_constructor_leak (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER throw exceptions from a constructor invoked with custom-allocator placement new without explicit deallocation handling.
 - **WHEN:** When instantiating objects into custom memory pools or arenas using placement syntax such as new (pool.alloc()) Fred().
@@ -70,6 +94,12 @@
 - **WHEN:** When growing or shrinking C/C++ heap allocations that store sensitive material.
 - **WHY:** When realloc() relocates the buffer to a new address, it copies the payload and frees the old chunk without zeroizing it, leaving plaintext secrets on the free list.
 - **PROOF:** CWE-244 / CVE-2019-3733 (cryptography library failing to clear heap memory before release/realloc) ([source](https://cwe.mitre.org/data/definitions/244.html))
+
+### `COMP-263` — pqc_arithmetic_timing (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER use C/C++ division (/) or modulo (%) operators on secret-dependent integers even when dividing by a compile-time constant
+- **WHEN:** Implementing Barrett/Montgomery reduction or compression in lattice cryptography in C/C++
+- **WHY:** Compilers may lower constant division or remainder into hardware divide instructions or software helper routines whose cycle count varies with operand magnitude rather than multiply-shift sequences.
+- **PROOF:** KyberSlash1/2 (Bernstein, Kannwischer et al., IACR TCHES 2025) broke Kyber/ML-KEM key secrecy in minutes to hours when compilers emitted variable-time division instructions on Arm Cortex-M4/A7. ([source](https://kyberslash.cr.yp.to/papers.html))
 
 ### `COMP-025` — memory_ordering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER assume x86-64's strong memory ordering guarantees store-before-load visibility across threads without a barrier.
@@ -305,6 +335,18 @@
 - **WHY:** If the compiler or CPU speculates an invalid out-of-bounds value for the relaxed load, the resulting out-of-bounds access triggers C++ undefined behavior, which formally allows corrupting the partner atomic variable with the speculated value and confirming r1 == r2 == 42 out of thin air.
 - **PROOF:** Paul E. McKenney and Hans Boehm (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') demonstrate that an unchecked relaxed load r1 used in a[r1] = 42 can speculatively trigger an out-of-bounds UB write that populates y = 42 even when no valid store of 42 exists in the program. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
 
+### `COMP-272` — proof_assistant_kernel_tcb (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a proof assistant kernel is immune to higher-order fixpoint non-termination without pinning patched kernel versions and auditing axioms.
+- **WHEN:** Certifying cryptographic libraries such as Fiat-Crypto or CompCert inside Rocq/Coq proof pipelines.
+- **WHY:** Guard-checker omissions on fixpoints passing themselves as higher-order arguments allow non-terminating terms that inhabit `False`, letting sabotaged code pass verification.
+- **PROOF:** CVE-2026-72705 (fixed in Rocq 9.2.0) allowed constructing a type definitionally equal to its own negation via higher-order fixpoint self-application, proving `False` and impacting Fiat-Crypto pipelines. ([source](https://nvd.nist.gov/vuln/detail/CVE-2026-72705))
+
+### `COMP-273` — reflection_metaprogramming_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expose unverified reflection or tactic metaprogramming round-trips inside the trusted proof-checking boundary of cryptographic verifiers.
+- **WHEN:** Using F* tactics or reflection APIs to synthesize or validate HACL* or EverCrypt correctness proofs.
+- **WHY:** Serialization mismatches between internal ASTs and reflected inductive signatures let metaprograms assert false invariants and derive `False` without custom axioms.
+- **PROOF:** FStarLang/FStar Issue #4480 ("`inspect_pack_sigelt` is false for *every* Sg_Inductive: the reflection API proves `False`") demonstrated proof forgery via reflection round-trip inconsistency. ([source](https://github.com/FStarLang/FStar/issues/4480))
+
 ### `COMP-042` — rust_unsafe_ub (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER execute code compiled with CPU target features that the executing thread does not support.
 - **WHEN:** Invoking `unsafe` functions or intrinsics compiled with architecture-specific target features without verifying support on the current thread of execution.
@@ -352,6 +394,12 @@
 - **WHEN:** When complex control flow in C/C++ shares one local pointer across distinct allocation and cleanup paths.
 - **WHY:** Overlapping lifetimes obscure whether the referenced memory was already released, causing expired pointer dereferences.
 - **PROOF:** CWE-825 / CVE-2023-26463: reusing one variable for multiple purposes in a function led to expired pointer dereference. ([source](https://cwe.mitre.org/data/definitions/825.html))
+
+### `COMP-264` — pqc_arithmetic_timing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT treat x86-64 constant-time test results as valid for embedded Arm or cross-compiled PQC targets
+- **WHEN:** Validating constant-time cryptographic libraries deployed across heterogeneous CPU architectures
+- **WHY:** Instruction selection for arithmetic, division, and shifts differs by ABI and target microarchitecture, introducing variable-time instructions only on specific targets.
+- **PROOF:** KyberSlash (IACR TCHES 2025) bypassed x86-oriented reviews and leaked keys on Arm Cortex-M4/Cortex-A7, prompting Valgrind secret-taint checks across compiled SUPERCOP primitives. ([source](https://kannwischer.eu/papers/2024_kyberslash_preprint20240628.pdf))
 
 ### `COMP-002` — binary_representation (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER hardcode two's complement bit-level assumptions as universal across all computing hardware.
@@ -413,7 +461,7 @@
 - **WHY:** Cancellation relative error is invariant to input scale and depends solely on the magnitude of the difference relative to the absolute input errors.
 - **PROOF:** Subtracting 2.00052 km from 2.00054 km (approximating 2.0005249 km and 2.0005351 km) produces the exact same relative error explosion as 54 cm - 52 cm. ([source](https://en.wikipedia.org/wiki/Catastrophic_cancellation))
 
-## Tier A — Empirical Failure Modes & Postmortems (70)
+## Tier A — Empirical Failure Modes & Postmortems (78)
 
 ### `COMP-093` — cpp_placement_new_mmio_hardware (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use placement new with constructing classes to bind C++ objects onto memory-mapped hardware device registers
@@ -498,6 +546,18 @@
 - **WHEN:** When auditing or formally reasoning about lock-free protocols under strict C++20 memory-model semantics without acquire/release ordering.
 - **WHY:** WG21 concurrency authors acknowledge the anti-OOTA prose is too imprecise to constrain real compilers or hardware; relying on it instead of strict formal C++20 rules (such as acquire/release synchronization) leaves subtle cyclic-dependency bugs unaddressed.
 - **PROOF:** Hans Boehm and Paul E. McKenney (CppCon 2020, 'A Relaxed Guide to memory_order_relaxed') state that WG21 left the post-C++11 wording ('should ensure that no out of thin air values are computed that circularly depend on their own computation') in the standard out of necessity despite knowing it is 'embarrassingly hand wavy' and insufficient. ([source](https://www.youtube.com/watch?v=cWkUqK71DZ0))
+
+### `COMP-261` — constant_time_compilation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume LLVM IR select instructions guarantee branchless machine code without post-RA lowering protection
+- **WHEN:** Authoring or auditing LLVM-compiled constant-time libraries targeting x86-64 or AArch64
+- **WHY:** Standard IR select remains transparent to target-agnostic and backend optimization passes that can split paths or emit variable-latency conditional moves on tainted operands.
+- **PROOF:** Trail of Bits LLVM Constant-Time Coding Support RFC documents IR select leaking via backend if-conversion/branching, motivating __builtin_ct_select expanded only post-register-allocation to CMOV/CSEL. ([source](https://blog.trailofbits.com/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/))
+
+### `COMP-269` — compiler_ir_lowering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expand constant-time conditional-selection intrinsics into target IR prior to register allocation in LLVM backends.
+- **WHEN:** Lowering branchless cryptographic selection primitives across target-independent LLVM optimization and instruction-selection pipelines.
+- **WHY:** Mid-end and pre-RA machine passes treat generic `select` nodes as optimizable value choices, converting them into branches when heuristic cost models favor jumping.
+- **PROOF:** Trail of Bits and LLVM developers ("Constant-Time Coding Support in LLVM") deferred `llvm.ct.select` expansion to Post-RA Expansion so `cmov`/`csel` survives optimizer lowering. ([source](https://llvm.org/devmtg/2025-10/slides/quick_talks/alexandre.pdf))
 
 ### `COMP-068` — rust_type_casts (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER cast a raw slice pointer (`*const [T] as *const [U]`) expecting Rust to rescale the slice length metadata to match the byte size of the new element type.
@@ -727,6 +787,36 @@
 - **WHY:** Most valid callers of mutating methods like vector::insert() do not need the returned iterator; forcing [[nodiscard]] floods builds with false-positive warnings, training developers to spam (void) casts or disable [[nodiscard]] diagnostics altogether.
 - **PROOF:** Jason Turner ("Back to Basics: C++ API Design", CppCon 2022) contrasts cos() (which must be [[nodiscard]]) with std::vector::insert() (which returns an iterator to the inserted element or range start) and rejects making insert() [[nodiscard]] because ignoring that iterator is normal valid usage. ([source](https://www.youtube.com/watch?v=zL-vn_pGGgY))
 
+### `COMP-259` — fhe_compiler_inputset_overflow (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size FHE compiler integer bit-widths solely from sample input-sets without worst-case range proofs
+- **WHEN:** Compiling high-level arithmetic programs to FHE circuits (such as Concrete or HEIR) using calibration datasets
+- **WHY:** FHE runtimes do not trap on integer overflow; any production input exceeding the profiled intermediate range (such as int8*int8 products) silently wraps modulo the allocated plaintext bit-width.
+- **PROOF:** Zama Concrete documentation and compiler bug reports show that incomplete profiling input-sets or signed/unsigned MLIR lowering flaws cause silent integer overflow and ciphertext corruption in production. ([source](https://docs.zama.org/concrete-ml/developers/debug_support_submit_issues))
+
+### `COMP-262` — constant_time_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify source-level constant-time C/Rust code without analyzing lowered IR and compiled target binaries
+- **WHEN:** Auditing cryptographic codebases across compiler upgrades or target architecture changes
+- **WHY:** Source audits miss compiler-synthesized control flow because constant-time invariants are non-compositional across optimization passes and ISA backends.
+- **PROOF:** CT-LLVM (University of Waterloo) demonstrated large-scale automated detection of tainted IR select instructions and insecure machine code introduced after source-level constant-time authoring. ([source](https://uwspace.uwaterloo.ca/bitstreams/795c5a90-ec0e-4ad6-b905-e837e9189c09/download))
+
+### `COMP-265` — speculative_constant_time (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy unhardened conditional memory loads in cryptographic boundaries without speculative load hardening or formal SCT typing
+- **WHEN:** Compiling high-assurance cryptographic primitives for speculative out-of-order CPU pipelines
+- **WHY:** Standard sequential constant-time type systems ignore transient control-flow paths; only data-flow poisoning (SLH) or speculative information-flow verification bounds transient leaks.
+- **PROOF:** Speculative constant-time frameworks using Jasmin/Coq value-dependent information-flow types and LightSLH (USENIX Security) eliminate speculative cache leakage with verified masking. ([source](https://repository.ubn.ru.nl/bitstream/handle/2066/318170/318170.pdf?sequence=1))
+
+### `COMP-271` — verified_extraction_tcb (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat C, Go, or Rust code extracted from Fiat-Crypto outside verified backends like Bedrock2 as end-to-end semantics-preserving.
+- **WHEN:** Deploying Coq-synthesized finite-field arithmetic emitted through unverified pretty-printers and C integer-cast rules.
+- **WHY:** Unverified emitters assume C/Rust integer-promotion and wrap-around semantics match Coq's mathematical integers, risking silent UB or carry-truncation mismatches.
+- **PROOF:** Fiat-Crypto backend architecture notes document that code emitters outside Bedrock2 lack end-to-end Coq proofs for integer-size casts and target-language semantics. ([source](https://github.com/mit-plv/fiat-crypto))
+
+### `COMP-274` — smt_oracle_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a single uncertified SMT solver's `unsat` verdict as ground truth for cryptographic equivalence without proof reconstruction.
+- **WHEN:** Running auto-active verifiers (`Vale`, `ct-verif`, `Picus`, `QED2`) over bit-vectors, arrays, and nonlinear arithmetic.
+- **WHY:** Theory-solver or preprocessor bugs in Z3/cvc5 can return false `unsat` on satisfiable attack formulas, silently certifying broken assembly or under-constrained circuits.
+- **PROOF:** Studies on SMT oracle reliability in program verifiers show bit-vector and nonlinear theory bugs in Z3/cvc5 compromise end-to-end soundness unless proof-producing checkers (e.g., eDRAT) verify verdicts. ([source](https://arxiv.org/html/2611.05668))
+
 ### `COMP-071` — undefined_behavior (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not use hyperbolic "nasal demons" metaphors—claiming library Undefined Behavior will magically delete hard-drive files or emit arbitrary syscalls—when debating UB with developers.
 - **WHEN:** When educating C++ users or discussing the impact of Undefined Behavior in production libraries.
@@ -810,6 +900,12 @@
 - **WHEN:** Unpacking clang+llvm-18.1.2-x86_64-pc-windows-msvc.tar.xz and building a downstream CMake/Ninja C++ tool (such as include-what-you-use) under Visual Studio 2022 Community.
 - **WHY:** The 18.1.2 Windows binary distribution retains a hardcoded build-host dependency on C:/Program Files (x86)/Microsoft Visual Studio/2019/Professional/DIA SDK/lib/amd64/diaguids.lib, so Ninja aborts with a missing target rule error on machines without Visual Studio 2019 Professional installed.
 - **PROOF:** llvm/llvm-project#86250: building include-what-you-use.exe against clang+llvm-18.1.2-x86_64-pc-windows-msvc.tar.xz in VS 2022 Community fails because Ninja cannot find 'C:/Program Files (x86)/Microsoft Visual Studio/2019/Professional/DIA SDK/lib/amd64/diaguids.lib'. ([source](https://github.com/llvm/llvm-project/issues/86250))
+
+### `COMP-266` — constant_time_compilation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER disable compiler constant-time protections or rely on volatile hacks without verifying the emitted assembly across optimization levels
+- **WHEN:** Configuring build flags (-O2/-O3/LTO) for C/C++ cryptographic modules without dedicated compiler intrinsics
+- **WHY:** Higher optimization and link-time optimization passes apply cross-procedural constant propagation and path splitting that undo local inline obfuscations or volatile barriers.
+- **PROOF:** Geimer & Maurice (arXiv:2507.06112) and LLVM constant-time RFC findings show compiler flag variations and mid-end passes silently reintroduce secret-dependent branches across optimization tiers. ([source](https://discourse.llvm.org/t/rfc-constant-time-coding-support/87781))
 
 ### `COMP-059` — algorithms_and_invariants (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT default to binary search over linear search on small arrays, or over hash tables for pure exact-match lookups.

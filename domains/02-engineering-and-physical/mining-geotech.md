@@ -1,15 +1,33 @@
-# Mining, Tailings Dams & Geotech (`56` distilled walls · `2` Diamond S3)
+# Mining, Tailings Dams & Geotech (`62` distilled walls · `5` Diamond S3)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
 
 ### `GEO-078` — sovereign_concession_constitutionality (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER sink multi-billion-dollar mine CapEx or underwrite a mineral stream on an executive concession renewal without verifying domestic constitutional procurement and legislative ratification validity.
 - **WHEN:** When committing project finance, stream deposits, or construction CapEx to greenfield or renewed mining concessions in politically contested jurisdictions.
 - **WHY:** A host-country Supreme Court can retroactively invalidate a duly passed concession law on constitutional or procedural bidding grounds, instantaneously zeroing out revenue while keeping massive sunk CapEx trapped under care-and-maintenance and years-long ISDS arbitration.
 - **PROOF:** In November 2023, Panama's Supreme Court unanimously ruled Law 406 unconstitutional following protests over lack of competitive bidding, shutting down First Quantum Minerals' ~$10B Cobre Panamá mine (~5% of Panama GDP), triggering ~$20B ISDS claims and forcing streamer Franco-Nevada to write down >$1B (~$1.17B) to near zero in SEC disclosures. ([source](https://www.mining.com/franco-nevadas-panama-arbitration-set-for-2026-hearing/))
+
+### `GEO-086` — embankment_piping (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compact fine-grained silt cores inside steep narrow rock key trenches without arching stress checks
+- **WHEN:** Designing earthfill dam cutoff key trenches and low-permeability embankment cores in steep canyon abutments
+- **WHY:** Differential settlement between compressible core fill and rigid steep trench walls transfers overburden weight onto the rock walls via soil arching; total normal stress in the core can fall below reservoir hydrostatic pressure, splitting the soil via hydraulic fracturing.
+- **PROOF:** USBR & Independent Panel Report (Casagrande, Seed et al.) on the June 5, 1976 Teton Dam failure: differential settlement in the steep, narrow right-abutment key trench caused soil arching that lowered normal stresses in Zone 1 silt below reservoir pressure, triggering hydraulic fracturing on first filling. ([source](https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/1976failure.pdf))
+
+### `GEO-088` — tailings_static_liquefaction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify upstream saturated tailings dams using drained limit-equilibrium Factor of Safety alone
+- **WHEN:** Evaluating stability of loose, saturated, contractive tailings storage facilities raised via upstream construction
+- **WHY:** Drained limit-equilibrium analysis evaluates peak frictional resistance and ignores rapid pore-pressure generation during undrained shear; loose contractive tailings lose nearly all shear strength once perturbed, causing catastrophic strain-softening despite high nominal FoS.
+- **PROOF:** Brumadinho Dam I Expert Panel (Robertson et al., 2019) & Fundão Review Panel (Morgenstern et al.): both facilities were deemed safe by traditional static Factor of Safety methods, which missed state-parameter (ψ) undrained brittleness and strain-softening requiring NorSand/CASM modeling. ([source](https://eu-opensci.org/index.php/ejeng/article/view/63170/13104))
+
+### `GEO-089` — tailings_static_liquefaction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat surface radar, inclinometers, or survey monuments as reliable early warnings for static liquefaction
+- **WHEN:** Designing monitoring and emergency evacuation triggers for brittle contractive tailings dams
+- **WHY:** Brittle static liquefaction initiates deep within saturated contractive zones and transitions almost instantaneously into a domino-effect flowslide without ductile pre-failure creep, rendering deformation-based evacuation alarms fatally late.
+- **PROOF:** Brumadinho Expert Panel (Robertson, de Melo, Williams, Wilson): main slope collapse occurred in under 10 seconds releasing ~9.7 million m³ of mud with virtually zero advance warning, as deep-seated brittle static liquefaction bypassed plastic yielding phases logged by surface instruments. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
 
 ### `GEO-041` — msha_warrantless_inspection_authority (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER refuse warrantless entry to an MSHA inspector or demand a search warrant before allowing a Mine Act inspection.
@@ -137,6 +155,18 @@
 - **WHY:** Domestic revenue authorities attack offshore streaming structures by attributing stream profits to onshore executive management and equity/debt capital raising, triggering multi-year retroactive reassessments, compounding interest, and punitive transfer-pricing penalties.
 - **PROOF:** The Canada Revenue Agency pursued Wheaton Precious Metals (formerly Silver Wheaton) over 2005+ Cayman Islands subsidiary streaming income for hundreds of millions in back taxes and penalties, settling in December 2018 only after raising the Canadian parent's service-fee markup from 20% to 30% (including capital-raising costs) to keep foreign stream income untaxed in Canada. ([source](https://www.wheatonpm.com/news/news-details/2018/Wheaton-Precious-Metals-Reaches-Settlement-on-Canadian-Tax-Dispute-Regarding-Foreign-Income/default.aspx))
 
+### `GEO-087` — embankment_piping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT place dispersive low-plasticity core soils directly against unsealed abutment joints without filters
+- **WHEN:** Preparing fractured rock dam abutments and specifying defensive downstream filter zones for embankment cores
+- **WHY:** Water bypassing through unsealed open rock fissures directly contacts non-plastic, dispersive silt; without a downstream graded filter to arrest migrating particles, backward erosion piping accelerates unchecked until the embankment breaches.
+- **PROOF:** 1976 Teton Dam Investigation (USBR / Independent Panel): unsealed open joints in the right-abutment rock/talus lacked slush-grouting and downstream graded filters, letting pressurized water pipe and dissolve the low-plasticity Zone 1 windblown silt into a catastrophic breach. ([source](https://damfailures.org/sites/default/files/wp-pdf/IR_Interior_Teton.pdf))
+
+### `GEO-090` — tailings_static_liquefaction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deposit upstream sand-tailings raises over soft compressible clay-like slimes or uncompacted foundations
+- **WHEN:** Managing tailings deposition zoning and upstream dam raising sequences with co-disposed sand tailings and fine slimes
+- **WHY:** Overburden from upstream sand raises squeezes soft, saturated, low-permeability slimes laterally outward beneath the outer sand shell, imposing extensional strain that triggers undrained static liquefaction in the overlying loose sand dyke.
+- **PROOF:** Independent Tailings Review Panel on Samarco's Fundão Dam (Mariana, 2015; Morgenstern et al.): stacked upstream raises induced high shear stresses causing lateral extrusion and squeezing of low-permeability slimes beneath coarser sand dykes, triggering a liquefaction flowslide. ([source](https://blogdopedlowski.com/wp-content/uploads/2016/08/fundao-finalreport.pdf))
+
 ### `GEO-002` — acid_rock_drainage (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER disturb sulfide-rich rock formations or coastal/estuarine acid sulfate soils via large-scale excavation without isolating oxidation runoff from watercourses.
 - **WHEN:** Executing large-scale mining, highway cuts, or construction earthworks in rocks abundant in sulfide minerals or coastal/estuarine acid sulfate soils.
@@ -251,7 +281,7 @@
 - **WHY:** Penetrating an unvented, pressurized pocket rapidly discharges flammable coalbed methane into active workings, creating an explosive atmosphere upon contact with an ignition source.
 - **PROOF:** Coal-mine explosions caused by breaching trapped coalbed methane ("firedamp") pockets—historically termed "bags of foulness" when highly pressurized—in bituminous coal seams and adjacent strata. ([source](https://en.wikipedia.org/wiki/Firedamp))
 
-## Tier A — Empirical Failure Modes & Postmortems (13)
+## Tier A — Empirical Failure Modes & Postmortems (14)
 
 ### `GEO-068` — seismic_soil_liquefaction_mechanisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
@@ -330,6 +360,12 @@
 - **WHEN:** When designing underground stopes, grade-control sampling grids, and mill-feed reconciliation protocols for coarse-gold or nugget-effect epithermal deposits.
 - **WHY:** Extreme nugget effects skew small-core assays while stope overbreak adds zero-grade wall rock; even modest unmodeled dilution sharply depresses mill head grade and recoverable ounces per tonne, compressing operating margins beneath fixed-cost debt service.
 - **PROOF:** At Pretium Resources' high-grade epithermal Brucejack Mine (Valley of the Kings, British Columbia), extreme nugget-effect gold distribution made ore-grade reconciliation, unexpected mining dilution, and strict stoping discipline critical operational variables required to prevent mill-head grades from diverging below reserve block models. ([source](https://cmic-footprints.laurentian.ca/sites/default/files/mcleish_2016smc_mcgill_university_phd_british_columbia_canada_other_mineral_deposit_types_epithermal_au.pdf))
+
+### `GEO-091` — tbm_tunneling_hydrogeology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT raise TBM chamber face pressure blindly without monitoring piezometric hydraulic-fracture limits
+- **WHEN:** Adjusting slurry or EPB chamber support pressures to counter groundwater inflows in weak strata
+- **WHY:** Excessive face pressure can hydraulically fracture surrounding low-confinement ground, opening artificial recharge conduits around the shield that precipitate sudden pressure loss, water inrush, and shield jamming in squeezing ground.
+- **PROOF:** TBM hydrogeological forensic protocols: analyzing piezometric drawdown and water chemistry identifies whether inrush recharge pathways were natural faults or induced hydraulic fractures triggered by over-pressurization of the excavation face. ([source](https://www.researchgate.net/publication/322128724_Effects_of_Water_Inrush_from_Tunnel_Excavation_Face_on_the_Deformation_and_Mechanical_Performance_of_Shield_Tunnel_Segment_Joints))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

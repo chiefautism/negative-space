@@ -1,9 +1,9 @@
-# Database Internals & Storage (`233` distilled walls · `67` Diamond S3)
+# Database Internals & Storage (`249` distilled walls · `71` Diamond S3)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (139)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (151)
 
 ### `DB-031` — distributed_locking_redlock (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use Redlock (locking 3 of 5 independent Redis nodes) to protect money or enforce strict safety invariants; restrict Redis locks strictly to efficiency (avoiding duplicate work).
@@ -262,6 +262,30 @@
 - **WHEN:** When verifying whether an SSI dangerous-structure detector properly aborts non-serializable transaction schedules.
 - **WHY:** SSI works by detecting dangerous structures of two adjacent rw anti-dependency edges across concurrent transactions, and buggy conflict tracking can miss indirect multi-transaction cycles containing a wr edge plus two rw edges that violate serializability identically to direct G2-item.
 - **PROOF:** Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' highlights both direct two-edge rw G2-item cycles and indirect cycles containing one wr edge and two rw edges escaping PostgreSQL 12.3 SERIALIZABLE despite matching the exact dangerous-structure shape SSI is meant to abort. ([source](https://www.youtube.com/watch?v=_TD31etxb_w))
+
+### `DB-325` — searchable_symmetric_encryption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume encrypted range-query indexes resist reconstruction simply because the server lacks an auxiliary dataset.
+- **WHEN:** Evaluating outsourced encrypted databases supporting arbitrary range queries under honest-but-curious server threat models.
+- **WHY:** Overlapping range-query access patterns constrain element orderings mathematically, allowing full numerical domain reconstruction without prior distributions.
+- **PROOF:** Kellaris, Kollios, Nissim, and O'Neill established generic reconstruction attacks against range-query outsourced databases from access-pattern observations. ([source](https://simonoya.com/files/oya-2021-08-usenix.pdf))
+
+### `DB-327` — linux_errseq_t_fd_semantics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER open file descriptors lazily in a separate checkpointer process solely to call fsync() on files written earlier by other processes.
+- **WHEN:** When designing multi-process storage engines (e.g., PostgreSQL checkpointer/bgwriter) on Linux 4.13+ kernels using errseq_t error tracking.
+- **WHY:** Linux errseq_t initializes each newly opened file descriptor's f_wb_err cursor to the inode's current error sequence at open() time, so asynchronous writeback EIOs that occurred before open() are invisible to the new fd's fsync().
+- **PROOF:** LWN "PostgreSQL's fsync() surprise" (Jeff Layton, Linux 4.13+ errseq_t): documented that newly opened struct files treat pre-open writeback errors as already seen, causing PostgreSQL's checkpointer fsync() to return 0 after background EIO. ([source](https://lwn.net/Articles/752063/))
+
+### `DB-332` — posix_advisory_locking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT open and close duplicate descriptors to a locked database file—or carry open fds across fork()—when using POSIX fcntl locks.
+- **WHEN:** When embedding file-locked databases like SQLite inside multi-threaded services, backup hooks, or pre-fork worker pools.
+- **WHY:** POSIX specifies that closing ANY file descriptor pointing to an inode immediately drops ALL fcntl advisory locks held by ANY thread in that process on that inode; an unrelated close() silently unlocks an active writer, enabling concurrent corruption.
+- **PROOF:** SQLite "How To Corrupt An SQLite Database File" §2.2.2 & fork() documentation (sqlite.org): cites POSIX close()-induced lock release across threads and shared post-fork file descriptions as primary causes of database corruption. ([source](https://www.sqlite.org/howtocorrupt.html))
+
+### `DB-333` — direct_io_cow_dma_corruption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT call fork() in a process with active O_DIRECT DMA I/O buffers without first quiescing or detaching pinned user-space pages.
+- **WHEN:** When storage engines using O_DIRECT asynchronous I/O spawn child processes concurrently with live disk DMA transfers.
+- **WHY:** O_DIRECT pins user pages via get_user_pages() for hardware DMA; a concurrent fork() marks those PTEs read-only for Copy-on-Write, causing subsequent writes to allocate a new physical page while DMA continues reading or writing the old frame.
+- **PROOF:** LWN.net analysis of O_DIRECT, get_user_pages(), and fork() Copy-on-Write hazards: documented Linux kernel races where fork() COW/THP page splitting desynchronizes user memory from device DMA frames. ([source](https://lwn.net/Articles/876148/))
 
 ### `DB-005` — concurrency_snapshot_isolation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER assume an isolation level passing all ANSI SQL-92 anomaly checks—or labeled "serializable" by Oracle—provides true serializability.
@@ -725,6 +749,54 @@
 - **WHY:** Message propagation through ZooKeeper or etcd takes finite time, and floating-IP shifts still fail in-flight or early requests until network routing tables converge; treating either switch as atomic leaves clients unprepared for transient connection failures during failover.
 - **PROOF:** HN practitioner majidazimi in the GoCardless PostgreSQL HA post-mortem thread on Hacker News, explaining that ZooKeeper/etcd propagation takes time and floating-IP routing table convergence still drops a couple of requests. ([source](https://news.ycombinator.com/item?id=15861952))
 
+### `DB-322` — order_revealing_encryption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate ORE leakage per column in isolation when multiple ordered columns coexist in the same table.
+- **WHEN:** Encrypting correlated multi-attribute records (such as ZIP codes, ages, and salaries) with separate ORE keys per column.
+- **WHY:** Cross-column correlations and non-uniform distributions collapse per-column ambiguity, leaking vastly more than single-column bounds predict.
+- **PROOF:** Durak, DuBuisson, and Cash (ACM CCS 2016, "What Else is Revealed by Order-Revealing Encryption?") proved multi-column joint attacks break independent ORE columns. ([source](https://www.microsoft.com/en-us/research/publication/what-else-is-revealed-by-order-revealing-encryption/))
+
+### `DB-323` — searchable_symmetric_encryption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit deterministic static search tokens across repeated client queries in encrypted cloud search indexes.
+- **WHEN:** Implementing sublinear SSE schemes where repeated searches for identical keywords produce identical server-visible tokens.
+- **WHY:** Search-pattern equality links repeated queries into frequency-ranked clusters, enabling passive servers to correlate query bursts with auxiliary priors.
+- **PROOF:** Cash et al. (CCS 2015) and USENIX SSE leakage analyses show static search-pattern equality amplifies access and volume leakage-abuse attacks. ([source](https://www.usenix.org/system/files/usenixsecurity24-le.pdf))
+
+### `DB-324` — e2ee_cloud_storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave file sizes, timestamps, or directory tree identifiers unauthenticated in E2EE cloud storage schemas.
+- **WHEN:** Designing incremental cloud sync protocols that encrypt file contents locally while storing directory metadata on the server.
+- **WHY:** Unauthenticated metadata enables malicious servers to map directory hierarchies, infer user activity, or swap encrypted nodes across folders.
+- **PROOF:** ETH Zurich cloud storage ecosystem audits (brokencloudstorage.info) and ePrint 2024/546 showed unauthenticated metadata breaks tree integrity and confidentiality. ([source](https://brokencloudstorage.info/))
+
+### `DB-326` — page_cache_error_reporting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER retry fsync() after an EIO failure or assume a second fsync() returning 0 means the previously dirty pages reached disk.
+- **WHEN:** When implementing checkpointing, WAL truncation, or writeback retry loops over buffered I/O on Linux filesystems (ext4, XFS).
+- **WHY:** Pre-4.13 Linux kernels cleared the AS_EIO error flag once reported and evicted or marked failed dirty pages clean; a retried fsync() sees neither dirty pages nor an error flag and returns 0, causing databases to truncate WAL logs over lost writes.
+- **PROOF:** PostgreSQL "fsyncgate" (Craig Ringer, pgsql-hackers March 2018; LWN "PostgreSQL's fsync() surprise", April 2018): patched PostgreSQL 9.4-11 to immediately PANIC on any fsync() error rather than retrying checkpoints. ([source](https://lwn.net/Articles/752093/))
+
+### `DB-331` — torn_page_writes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT disable full-page WAL logging (e.g., PostgreSQL full_page_writes) or assume O_DIRECT prevents torn database pages on standard storage.
+- **WHEN:** When tuning WAL write amplification on databases using 8 KB or 16 KB pages over 4 KB filesystems or 512 B/4 KB block devices.
+- **WHY:** O_DIRECT bypasses the page cache but does not make multi-sector writes atomic; a crash mid-write leaves a half-old, half-new torn page on disk, causing logical WAL redo deltas to fail or silently corrupt the block.
+- **PROOF:** PostgreSQL WAL & Torn Page documentation (postgresql.org): mandates full_page_writes=on to log complete 8 KB page images on first post-checkpoint modification because 4 KB OS pages and 512 B disk sectors fracture mid-write. ([source](https://wiki.postgresql.org/wiki/Full_page_writes))
+
+### `DB-334` — raid56_parity_write_hole (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run in-place parity RAID-5/6 (including Btrfs RAID5/6) in production without an atomic write-intent journal, NVRAM, or full-stripe CoW allocation.
+- **WHEN:** When architecting multi-disk parity storage arrays expected to remain crash-consistent across unexpected power cuts.
+- **WHY:** Power failure mid-stripe leaves new data paired with stale parity (or vice versa); the silent mismatch destroys unrelated clean files sharing that stripe during later parity reconstruction, and even end-to-end filesystem checksums cannot determine which copy is valid.
+- **PROOF:** Btrfs official documentation (btrfsman(5)): explicitly warns against production use of Btrfs RAID 5/6 because in-place parity updates lack a write journal, preventing checksums from resolving torn-stripe corruption after power loss. ([source](https://btrfs.readthedocs.io/en/latest/btrfs-man5.html))
+
+### `DB-335` — distributed_lease_fencing_tokens (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use TTL-based distributed locks (including Redlock) for correctness unless the storage target enforces monotonic fencing tokens on every write.
+- **WHEN:** When guarding exclusive writes to shared databases, object stores, or leader state via lease-based lock managers.
+- **WHY:** A client suffering a GC pause or VM stall after acquiring a lock wakes up unaware its TTL expired and another client acquired the lock; unless storage rejects its stale epoch/token, the zombie client overwrites the newer holder's mutations.
+- **PROOF:** Martin Kleppmann, "How to do distributed locking" (martin.kleppmann.com, 2016): showed Redlock violates mutual exclusion under unbounded GC pauses and clock jumps because it relies on timing assumptions and cannot pass storage-checked fencing tokens. ([source](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html))
+
+### `DB-337` — clock_skew_leader_leases (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER serve linearizable reads from a Raft/Paxos leader lease without hardware-bounded clock drift or automatic self-termination below the lease margin.
+- **WHEN:** When optimizing Raft/Paxos linearizable reads to bypass quorum heartbeats via monotonic or hybrid-logical clock leader leases.
+- **WHY:** If a node's physical or monotonic clock runs slower or jumps relative to peers beyond the assumed lease uncertainty margin, a deposed leader believes its lease is still valid and serves stale reads after a new leader has already committed writes.
+- **PROOF:** Jepsen analysis of YugaByte DB 1.3.1 (jepsen.io): skewing clocks beyond YugaByteDB's 50 ms CLOCK_MONOTONIC_RAW leader-lease bound broke single-key linearizability on YSQL counters, returning stale values. ([source](https://jepsen.io/analyses/yugabyte-db-1.3.1.pdf))
+
 ### `DB-014` — database_backup_and_recovery (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely exclusively on Firebird's standard whole-database backup utility (gbak) when you need to recover individual corrupted tables.
 - **WHEN:** Backing up Firebird databases that may suffer localized table corruption requiring selective table-level restoration.
@@ -839,7 +911,7 @@
 - **WHY:** Earth's rotation varies unpredictably with climatic and geological events—limiting IERS advance notice to roughly six months—and standards themselves shift, such as the CGPM vote increasing maximum DUT1 from 0.9 s to 3600 s effective May 2027.
 - **PROOF:** IERS irregular leap-second cadence (announced ~6 months ahead due to climatic/geological rotation changes) and CGPM's 15 October 2026 vote raising DUT1 to 3600 s effective 20 May 2027. ([source](https://en.wikipedia.org/wiki/Leap_second))
 
-## Tier A — Empirical Failure Modes & Postmortems (94)
+## Tier A — Empirical Failure Modes & Postmortems (98)
 
 ### `DB-088` — postgresql_query_observability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not leave `pg_stat_statements` tracking enabled for all queries by default in production PostgreSQL clusters when you are not actively investigating an issue.
@@ -1308,6 +1380,30 @@
 - **WHEN:** When tuning PostgreSQL workloads whose schemas contain multiple individual tables requiring garbage collection tuning.
 - **WHY:** PostgreSQL exposes autovacuum knobs for each individual table to control how aggressively the garbage collector runs, causing the true number of tunable configuration parameters to scale with table count well beyond the ~400 global knobs.
 - **PROOF:** Andy Pavlo (J On The Beach 2023, 'Why Machine Learning for Automatically Optimizing Databases Doesn't Work') highlighting how per-table PostgreSQL autovacuum knobs expand the parameter count beyond global knobs. ([source](https://www.youtube.com/watch?v=-p0fX1rsoxY))
+
+### `DB-328` — fsync_failure_recovery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT continue serving reads or executing in-memory fallback recovery from cached or mmap'd pages after an fsync() or msync() error.
+- **WHEN:** When handling EIO or ENOSPC returns from fsync()/msync() in WAL, LSM-tree, mmap B-tree, or AOF storage engines.
+- **WHY:** Linux clears page-cache dirty bits upon writeback failure, leaving unpersisted data readable in RAM/mmap while absent on disk; continuing execution desynchronizes logs, SSTables, and meta-pages, causing silent corruption or rollback on restart.
+- **PROOF:** Rebello et al., "Can Applications Recover from fsync Failures?" (USENIX ATC 2020): tested PostgreSQL, LMDB, LevelDB, SQLite, and Redis and found none of the five architectures safely recovered from fsync failures without silent corruption or data loss. ([source](https://www.usenix.org/conference/atc20/presentation/rebello))
+
+### `DB-329` — delayed_allocation_truncation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT omit fsync() between writing a temporary file and calling rename() over an existing target on delayed-allocation filesystems.
+- **WHEN:** When implementing write-temp-and-rename file replacement patterns on ext4 or XFS mounted with default delayed allocation (delalloc).
+- **WHY:** Delayed allocation defers physical block allocation and data writeback while the filesystem journal commits the rename immediately; crashing in the window between metadata commit and block allocation leaves a truncated 0-byte or NUL-filled target file.
+- **PROOF:** Ext4 delayed allocation crash-consistency analysis (Ted Ts'o, thunk.org): documented that write+close+rename without fsync produces zero-length (0-byte) files after power failure on ext4/XFS when metadata journaling outruns delalloc. ([source](https://thunk.org/tytso/blog/2009/03/12/delayed-allocation-and-the-zero-length-file-problem/))
+
+### `DB-330` — ssd_power_loss_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume commodity SSDs honoring fsync() or NVMe Flush without hardware Power Loss Protection (PLP) preserve atomicity or FTL state on power loss.
+- **WHEN:** When selecting NVMe/SATA SSDs for transactional WALs, Raft logs, or distributed database metadata partitions.
+- **WHY:** Drives lacking capacitor-backed PLP acknowledge flush commands while caching data or Flash Translation Layer (FTL) mapping updates in volatile DRAM; abrupt power loss causes shorn writes, out-of-order persistence, FTL corruption, or permanently dead devices.
+- **PROOF:** Zheng et al., "Understanding the Robustness of SSDs under Power Fault" (USENIX FAST 2013): across >3,000 hardware power-fault cycles on 15 commodity SSDs from 5 vendors, 13 of 15 exhibited shorn writes, metadata corruption, bit flips, unserializable writes, or bricking. ([source](https://www.usenix.org/conference/fast13/technical-sessions/presentation/zheng))
+
+### `DB-336` — lease_expiry_race_in_locks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT grant a queued distributed lock upon predecessor release without atomically re-verifying that the waiter's own lease is still alive.
+- **WHEN:** When implementing lock queues or watches layered on top of consensus-backed TTL leases (such as etcd concurrency locks).
+- **WHY:** If a blocked waiter's lease expires while waiting for an earlier key deletion, returning lock ownership upon notification without validating the waiter's lease grants concurrent mutual exclusion in a completely healthy cluster without external faults.
+- **PROOF:** Jepsen analysis of etcd 3.4.3 (jepsen.io): while KV operations remained strict-serializable under partitions and clock skew, etcd's Lock() violated mutual exclusion even in healthy clusters due to failing to re-check expired waiter leases. ([source](https://jepsen.io/analyses/etcd-3.4.3))
 
 ### `DB-135` — alembic_concurrent_index_autocommit (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT call Alembic op.drop_index or op.create_index inside a default migration transaction without autocommit_block and postgresql_concurrently=True.

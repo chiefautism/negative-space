@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`102` distilled walls · `18` Diamond S3)
+# Semiconductors, VLSI & ASIC Tape-Out (`118` distilled walls · `22` Diamond S3)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (83)
 
 ### `VLSI-017` — on_chip_sca_fault_countermeasures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT implement fault-injection detection and power side-channel masking as separate, single-vector hardware countermeasures when securing FPGA/ASIC cryptographic circuits.
@@ -82,6 +82,24 @@
 - **WHEN:** When root clocks C1 and C2 drive other logic or run in parallel elsewhere in the chip before converging onto a local 2:1 multiplexer
 - **WHY:** Applying exclusivity directly to root clocks C1 and C2 suppresses timing and/or cross-talk verification across the entire design wherever C1 and C2 interact outside the mux, instead of scoping exclusivity locally to generated clocks GC1 and GC2 at the mux output.
 - **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") warning practitioners to "use generated clocks for local exclusivity to avoid impacting other parts of the design." ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-140` — dynamic_ir_drop (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume dynamic voltage droop only causes setup failures that can be mitigated post-silicon by lowering the global clock frequency.
+- **WHEN:** Fixing setup/hold timing slack across clock trees routed over non-uniform power grids or heavy switching hotspots.
+- **WHY:** Asymmetric supply droop between launch and capture clock branches creates transient clock skew that directly consumes hold margin; hold violations occur within a single edge transition and cannot be cured by slowing f_max.
+- **PROOF:** Dynamic IR-drop clock-network timing studies show localized supply sag injects transient clock skew across launch vs. capture paths causing frequency-independent hold violations, while naively upsizing clock buffers worsens local di/dt droop. ([source](https://www.ijritcc.org/index.php/ijritcc/article/download/4324/4324/4299))
+
+### `VLSI-150` — speculative_microarchitecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER release physical vector register slots via speculative RAT zero-bit metadata without atomic slot isolation across branch misprediction rollbacks.
+- **WHEN:** Designing superscalar register-renaming engines with shared physical vector register pools and speculative zero-tracking optimizations.
+- **WHY:** Speculatively setting a RAT z-bit on `VZEROUPPER` frees the backing physical slot for immediate reallocation; when misprediction rollback clears the z-bit, architectural state remains bound to stale physical data from another thread or VM.
+- **PROOF:** Tavis Ormandy's Zenbleed disclosure (CVE-2023-20593) proved AMD Zen 2 speculative VZEROUPPER RAT z-bit rollback corruption leaks live physical YMM register data across processes and VMs like a hardware use-after-free until microcode patched. ([source](https://lock.cmpxchg8b.com/zenbleed.html))
+
+### `VLSI-151` — speculative_microarchitecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT transiently forward data from shared multi-context vector routing buffers to dependent operations before security-domain ownership is cleared.
+- **WHEN:** Implementing out-of-order SIMD scatter/gather (`vgather*`) execution paths over shared physical vector register buffers on SMT cores.
+- **WHY:** Multiplexing scattered loads through shared temporary vector structures allows transient execution to forward stale register contents left by a sibling hyperthread, kernel call, or SGX enclave into attacker-observable side channels.
+- **PROOF:** Daniel Moghimi's Downfall / Gather Data Sampling disclosure (CVE-2022-40982) extracted AES-128/256 keys and kernel secrets 8 bytes at a time across process, VM, and SGX boundaries on Skylake–Ice Lake/Rocket Lake CPUs via vgather transient forwarding. ([source](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/advisory-guidance/gather-data-sampling.html))
 
 ### `VLSI-004` — device_reliability_aging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER clock-gate pMOS-heavy low-power logic to a complete static stop for extended intervals without NBTI wake-up guardbands (switch to a low-frequency clock instead).
@@ -365,6 +383,42 @@
 - **WHY:** Foundries charge per wafer regardless of whether functional yield is 10% or 90%. Because yield decays exponentially with die area and defect density (D0), an early-node process excursion or oversized reticle die sends Cost per Known Good Die (KGD) vertical while the foundry still collects 100% of the wafer bill unless contractually carved out as a fab-assignable catastrophic excursion.
 - **PROOF:** Foundries bill $10,000–$20,000+ per processed 300mm wafer (5nm/3nm wafers exceed $18,500–$20,000) while fabless COGS = Wafer Price / (GDPW × Yield) under Poisson (Y = e^(-A·D0)) or Murphy models; standard contracts place random defect-density yield loss 100% on the fabless buyer unless a Zero-Yield / Fab-Excursion Lot Replacement clause triggers on fab-assignable defects. ([source](https://mlq.ai/glossary/wafer-yield/))
 
+### `VLSI-139` — dynamic_ir_drop (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign off high-speed ASIC timing using only static IR-drop or flat VDD corners while ignoring package-die LC first-droop resonance.
+- **WHEN:** Closing timing and co-designing the PDN for high-current SoCs exposed to abrupt thread wakes, vector bursts, or clock-gated enables.
+- **WHY:** Package inductance L and on-die decap C form an underdamped LC tank; sudden current steps excite a sharp first-droop supply valley (~100–300 MHz) that stretches gate delays past setup margins long before off-chip regulators respond.
+- **PROOF:** Max Planck Institute power-delivery and on-die droop sensor studies document underdamped package-die LC tank first-droop resonances in the 100–300 MHz range caused by L*di/dt current steps that violate timing before VRMs react. ([source](https://pure.mpg.de/rest/items/item_3339785/component/file_3339786/content))
+
+### `VLSI-142` — nbti_aging_wearout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hold gated clock-tree branches in a single fixed idle polarity across sleep states without asymmetric NBTI aging analysis.
+- **WHEN:** Designing Integrated Clock Gating (ICG) topologies for low-power SoCs with asymmetric block idle times and half-cycle or DDR paths.
+- **WHY:** Active clock toggling balances NBTI stress and recovery, whereas gated branches park PMOS buffers under static negative bias; unequal idle duty cycles shift V_th asymmetrically, degrading clock skew and distorting pulse duty cycle late in life.
+- **PROOF:** IEEE IRPS, UT Austin, and UCLA studies (e.g., BTI-Gater and ILP ICG optimization) prove uneven clock-gating sleep polarities cause divergent PMOS V_th shifts across clock branches, inducing clock skew and duty-cycle distortion over time. ([source](https://www.cerc.utexas.edu/utda/publications/J38.pdf))
+
+### `VLSI-143` — electromigration_beol (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT apply uniform isolated-wire Black's equation electromigration rules without modeling Blech critical length (j*L) and multi-branch stress coupling.
+- **WHEN:** Signing off BEOL copper/cobalt power-grid rails and unidirectional signal/via trees in nanometer CMOS technologies.
+- **WHY:** Segments shorter than the Blech limit build back-stress that counteracts electron-wind diffusion, whereas coupled multi-branch trees and unidirectional via segments accumulate vacancies and fail abruptly via voiding at vias.
+- **PROOF:** IEEE IRPS physics-based electromigration modeling research shows empirical Black's equation misses mechanical hydrostatic back-stress gradients (j*L Blech threshold) and vacancy coupling across multi-branch grids, mispredicting short-line immunity and via voiding. ([source](https://www.researchgate.net/publication/368164463_Electromigration_failure_of_circuit_interconnects))
+
+### `VLSI-145` — esd_cdm_pad_ring (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on HBM-sized primary pad-ring ESD clamps alone to protect internal thin-oxide receivers against Charged Device Model (CDM) strikes.
+- **WHEN:** Designing pad rings and cross-power-domain I/O-to-core interfaces in FinFET or sub-28nm CMOS SoCs.
+- **WHY:** CDM discharges charge stored in the die body through a 1–10 ohm path in sub-nanosecond pulses (100–400 ps rise time, 2–15+ A peak); high-frequency transients and bus IR drops bypass primary pad clamps and rupture internal thin gate oxides.
+- **PROOF:** ANSI/ESDA/JEDEC JS-002 and EOS/ESD Symposium analyses document CDM 100–400 ps rise times and 2 to >15 A peak currents causing internal thin gate-oxide breakdown even at 250 V charge levels when secondary cross-domain clamps are missing. ([source](https://www.esda.org/assets/News/Next-Generation-Charged-Device-Model-ESD-Testing.pdf))
+
+### `VLSI-146` — cmos_latchup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT ship a pad ring or mixed-voltage layout with parasitic PNPN holding voltage V_h below maximum V_DD, even if static DC JESD78 passes.
+- **WHEN:** Qualifying multi-supply I/O pad rings, power clamps, and adjacent analog/digital islands exposed to hot-plug or EOS transients.
+- **WHY:** Static DC injection testing misses fast Transient-Induced Latch-Up (TLU) displacement currents that forward-bias parasitic BJT junctions; once ignited, any parasitic SCR with holding voltage V_h < V_DD sustains a destructive V_DD-to-V_SS short.
+- **PROOF:** JEDEC JESD78, ANSI/ESD SP5.4.1, and Analog Devices latch-up analyses show fast displacement transients (TLU) trigger parasitic SCRs that remain destructively latched whenever V_h < V_DD, forcing mask respins for double guard rings and stacked clamps. ([source](https://www.analog.com/en/resources/technical-articles/complying-with-latchup-qualification-requirements-in-highvoltage-power-analog-ics.html))
+
+### `VLSI-147` — cpu_silicon_errata (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy unmitigated single-point-of-failure SoC boot clock output drivers lacking margin against multi-year silicon wearout.
+- **WHEN:** Architecting long-lifecycle embedded networking, firewall, or storage hardware dependent on SoC-sourced LPC/SPI boot flash clocks.
+- **WHY:** Gradual high-side driver degradation over 18–36 months of field operation drags the boot clock out of logic thresholds, severing SPI/LPC firmware reads and rendering appliances permanently unbootable without physical board rework.
+- **PROOF:** Intel Erratum AVR54 on Atom C2000 (C2550/C2750/C2558/C2758) caused widespread field bricking across appliances due to LPC_CLKOUT0/1 driver degradation, requiring silicon stepping revisions or external 750-ohm to 1-kohm pull-up resistor hardware reworks. ([source](https://community.intel.com/t/atom-c2000-avr54-issue-compensation-for-customers-out-of-warranty/19396))
+
 ### `VLSI-080` — pcb_clock_emc_grounding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT connect microcontroller ground pins and crystal load-capacitor grounds directly into the main ground plane instead of a local single-point-tied net.
 - **WHEN:** When routing a high-frequency crystal oscillator (e.g., 12 MHz) and its load capacitors for a microcontroller over a main PCB ground plane.
@@ -376,6 +430,18 @@
 - **WHEN:** Positioning ground stitching vias to support a signal via transitioning between layers with separate ground reference planes.
 - **WHY:** The AC return current flows under the signal trace up to the transition and then detours laterally across the plane to reach the distant ground via before switching planes, enlarging the current loop and dispersing return current away from the trace.
 - **PROOF:** Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS simulation moving the single ground stitching via from right beside the signal via to the middle of the board. ([source](https://www.youtube.com/watch?v=nPx2iqmVAHY))
+
+### `VLSI-148` — cpu_silicon_errata (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT link AArch64 kernels, bootloaders, or user-space binaries targeting ARM Cortex-A53 without linker erratum pass `--fix-cortex-a53-843419`.
+- **WHEN:** Building or linking 64-bit ARMv8-A binaries that may execute on Cortex-A53 silicon revisions without hardware erratum fixes.
+- **WHY:** When an `ADRP` instruction lands at the last two word slots of a 4KB page (`0xFF8` or `0xFFC`) followed closely by a dependent load/store, the pipeline miscomputes the target page base and silently reads or corrupts wrong memory.
+- **PROOF:** ARM Cortex-A53 Erratum 843419 (GNU ld / binutils and LLVM lld) triggers wrong memory address calculation when ADRP sits at offset 0xFF8 or 0xFFC before dependent loads/stores, requiring `--fix-cortex-a53-843419` ADR replacement or veneer patching. ([source](https://sourceware.org/bugzilla/show_bug.cgi?id=24373))
+
+### `VLSI-149` — cpu_silicon_errata (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run SMT-enabled Intel Skylake/Kaby Lake servers on unpatched microcode with compiler-generated short loops mixing `AH`/`BH`/`CH`/`DH` and wide registers.
+- **WHEN:** Operating multi-threaded Linux compute fleets (especially GCC `-O2` or OCaml runtimes) on Skylake/Kaby Lake processors with Hyper-Threading on.
+- **WHY:** Concurrent sibling-thread execution triggers a pipeline hazard in <64-instruction loops that combine legacy 8-bit high-byte registers with parent 32/64-bit registers, producing silent corruption, segfaults, or system lockups.
+- **PROOF:** Intel Specification Updates SKZ7/SKW144/SKL150/KBL095 and INRIA/OCaml investigations confirm unpredictable crashes and data corruption in <64-instruction loops mixing AH/BH/CH/DH and wider registers only when both SMT logical processors are active. ([source](https://gallium.inria.fr/blog/intel-skylake-bug/))
 
 ### `VLSI-003` — device_reliability_aging (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER operate MOS transistors in channel electric-field regimes that accelerate electrons or holes past the gate-dielectric interface potential barrier without hot-carrier aging margining.
@@ -437,13 +503,19 @@
 - **WHY:** Oxygen in ambient air oxidizes exposed copper wiring on wafers, while surrounding cleanroom air is dirtier than the sealed FOUP mini-environment; nitrogen-purged FOUPs prevent copper oxidation and protect working-die wafer yield.
 - **PROOF:** Copper interconnect oxidation and wafer yield loss outside nitrogen-purged Front Opening Unified Pods (FOUPs). ([source](https://en.wikipedia.org/wiki/Semiconductor_device_fabrication))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `VLSI-123` — sta_crosstalk_signal_integrity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT omit -allow_paths on set_clock_groups -asynchronous when cross-talk analysis is still required between physically adjacent asynchronous clocks
 - **WHEN:** When two clock domains are asynchronous (infinite timing window) yet physical routing proximity requires STA to still evaluate cross-talk coupling on active paths
 - **WHY:** By default, set_clock_groups -asynchronous disables both timing path checks and cross-talk analysis between the groups; omitting -allow_paths suppresses cross-talk aggressor-victim checks even when parallel routing causes real signal integrity coupling.
 - **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") explaining that `-allow_paths` is added with `-asynchronous` to keep timing paths active while still performing cross-talk analysis. ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-138` — clock_domain_crossing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER transfer a Gray-coded multi-bit bus across asynchronous clock domains via independent 2-FF synchronizers without bounding inter-bit skew.
+- **WHEN:** Constraining asynchronous FIFO Gray-coded pointers or multi-bit counters across unrelated clock domains during place-and-route.
+- **WHY:** Gray coding only guarantees single-bit transitions at launch; if P&R routing skew exceeds one destination clock cycle or source update interval, bits from non-adjacent counts latch on different destination edges and recombine into an invalid state.
+- **PROOF:** Clifford Cummings' SNUG asynchronous FIFO and CDC papers establish that Gray-code single-bit safety breaks when datapath skew spans destination clock edges, mandating bounded `set_max_delay -datapath_only` constraints and clustered `ASYNC_REG` flops. ([source](http://www.r-5.org/files/books/computers/hw-layers/hardware/verilog/John_Williams-Digital_VLSI_Design_with_Verilog-EN.pdf))
 
 ### `VLSI-037` — device_reliability_aging (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER treat bias-temperature threshold instability as exclusively a pMOS degradation mode in accumulation-biased nMOS or high-κ metal-gate stacks.
@@ -564,6 +636,30 @@
 - **WHEN:** Forecasting revenue ramp, working capital runway, and OEM design-win schedules for automotive or industrial ICs
 - **WHY:** Destructive multi-lot stress loops (HTOL, HAST, temperature cycling) consume thousands of chips and run 9–18 months after tape-out—plus IATF 16949 / PPAP approvals—meaning a mid-test failure at hour 800 forces silicon/package redesign and restarts the multi-quarter clock from zero while burn continues.
 - **PROOF:** AEC-Q100 qualification costs $200,000–$800,000+ per device family and takes 9–18 months (winwinchip.com), requiring destructive testing of 77 parts across 3 lots, 500–1,500 temperature cycles, and 1,000-hour HTOL/HAST runs (spilma.com) plus Early Life Failure Rate (ELFR) sampling (silabs.com). ([source](https://www.winwinchip.com/blog/detail/automotive-memory-ics-aec-q100-temperature-grades/190.html))
+
+### `VLSI-136` — reset_domain_crossing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume clean Clock Domain Crossing (CDC) signoff and green RTL simulation guarantee safety across uncorrelated asynchronous reset domains.
+- **WHEN:** Designing multi-reset SoCs with independent soft resets, power-managed islands, or unreset flops driven by asynchronously reset registers.
+- **WHY:** RTL simulators resolve X-states instantaneously and STA cuts asynchronous reset paths, hiding metastability when an async reset deasserts near a clock edge or when reset assertion toggles data captured by an uncorrelated destination flop.
+- **PROOF:** Real Intent and DVCon RDC signoff analyses document silicon escapes in CDC-clean designs caused by async reset deassertion recovery/removal metastability, reset-tree reconvergence, and soft-reset crossings into unreset or distinct reset domains. ([source](https://www.realintent.com/reset-domain-crossing-meridian-rdc/))
+
+### `VLSI-137` — reset_domain_crossing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT drive an asynchronous reset pin through combinational muxes, gating logic, or multi-bit equations without glitch-free synchronization.
+- **WHEN:** Combining hardware POR, software resets, watchdog resets, or DFT overrides onto flip-flop asynchronous clear or preset pins.
+- **WHY:** Asynchronous reset pins bypass clock-edge sampling; uneven input arrival skew on combinational reset logic generates sub-cycle glitches that immediately fire register reset in physical silicon while zero-delay RTL simulation masks the pulse.
+- **PROOF:** Siemens Questa RDC documentation and DVCon proceedings identify combinational reset paths and reset reconvergence as primary silicon-escape triggers where transient glitches re-initialize registers invisibly to zero-delay RTL simulation. ([source](https://resources.sw.siemens.com/en-US/white-paper-faster-reset-verification-closure-with-intelligent-reset-domain-crossings/))
+
+### `VLSI-141` — at_speed_scan_test (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run unconstrained launch-off-capture at-speed ATPG scan vectors without limiting simultaneous switching activity to the functional PDN envelope.
+- **WHEN:** Generating and qualifying compressed at-speed transition-fault DFT patterns on high-density multi-clock ASICs.
+- **WHY:** Unconstrained scan capture toggles far more registers simultaneously than functional code, provoking severe localized di/dt droop that triggers false silicon yield loss or forces excessive voltage guardbands.
+- **PROOF:** Georgia Tech / IEEE ITC at-speed scan test studies demonstrate unconstrained transition-fault capture patterns induce artificial di/dt droop and false timing fails on good silicon unless patterns are power-aware and dynamic-SDF verified. ([source](https://gtcad.gatech.edu/www/papers/06231065.pdf))
+
+### `VLSI-144` — coupled_aging_wearout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget transistor wearout (NBTI/HCI) and BEOL electromigration resistance growth as independent linear timing derates.
+- **WHEN:** Projecting multi-year automotive, datacenter, or telecom ASIC lifetime timing margins under DVFS and elevated temperatures.
+- **WHY:** Electromigration voiding elevates power-grid resistance and dynamic IR drop, reducing effective gate overdrive (V_DD - V_th) on transistors already slowed by NBTI/HCI V_th shift and accelerating timing collapse nonlinearly.
+- **PROOF:** IEEE IRPS / UPC DTCO reliability studies show FEOL V_th drift and BEOL EM interconnect resistance growth couple through dynamic IR drop into a positive degradation feedback loop that precipitates systemic timing failure. ([source](https://www.cs.upc.edu/~jordicf/gavina/BIB/files/PhD_Jain.pdf))
 
 ### `VLSI-078` — pcb_mechanical_reliability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use hot-melt glue or fast-setting hard white ceramic-finish adhesive as permanent vibration retention for PCB-mounted components.

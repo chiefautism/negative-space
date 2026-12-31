@@ -1,9 +1,9 @@
-# Macroeconomics & Public Policy (`93` distilled walls · `18` Diamond S3)
+# Macroeconomics & Public Policy (`104` distilled walls · `21` Diamond S3)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `ECON-018` — monetary_policy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT charge positive interest on central-bank base-money loans while keeping the monetary base fixed and withholding central-bank net interest profits from fiscal or public circulation.
@@ -28,6 +28,24 @@
 - **WHEN:** When a bank holding company owns multiple FDIC-insured institutions and shifts commercial banking assets and liabilities out of one subsidiary, leaving it operating only trust services while retaining FDIC insurance.
 - **WHY:** Under the Federal Deposit Insurance Act's cross-guarantee provision (12 U.S.C. § 1815(e)), the FDIC can validly assess the surviving commonly owned institution for the full amount of losses caused by its sister bank's failure—even after commercial banking operations ceased—and that assessment is not an unconstitutional Fifth Amendment taking.
 - **PROOF:** Meriden Trust and Safe Deposit Co. v. FDIC, 62 F.3d 449 (2d Cir. 1995) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ECON-119` — central_bank_nbfi_backstops (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy central-bank repo loans directly to leveraged funds trapped in a deleveraging spiral instead of lending to unleveraged parent sponsors or buying assets outright
+- **WHEN:** Designing central-bank financial stability liquidity facilities for leveraged non-bank financial intermediaries (NBFIs)
+- **WHY:** When forced selling is driven by contractual leverage limits and collapsing net worth rather than simple illiquidity, extending collateralized repo loans to the leveraged fund leaves its leverage ratio unchanged and fails to halt asset liquidation. Only equity injections (financed via conditional lending to parent investors) or temporary outright asset purchases break the deleveraging feedback loop.
+- **PROOF:** Bandera & Stevens (Bank of England Staff Working Paper 1,070 / Bank Underground, Dec 2024) replicate the 2022 UK LDI crisis in a DSGE model and prove central-bank repo loans to LDI funds fail because they merely swap one form of debt leverage for another, whereas lending 0.23% of GDP to pension schemes conditioned on injecting equity into LDI funds matches the stabilizing effect of 0.9% of GDP in outright gilt purchases. ([source](https://bankunderground.co.uk/2024/12/05/stable-gilts-and-stable-prices-assessing-the-bank-of-englands-response-to-the-ldi-crisis/))
+
+### `ECON-123` — ccp_default_waterfall_design (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER shift a CCP's fixed pool of prefunded waterfall resources toward Initial Margin at the expense of its mutualized Guarantee Fund assuming equal tail-shock protection
+- **WHEN:** Calibrating the allocation between Initial Margin (IM), Guarantee Fund (GF), and CCP capital in a clearinghouse waterfall
+- **WHY:** Initial Margin is strictly defaulter-pays and legally ring-fenced per member, meaning surviving members' excess IM cannot absorb another member's overrun, whereas Guarantee Fund contributions are mutualized across any default. Overweighting IM within a fixed total resource budget starves the CCP of cross-subsidizing buffers and causes earlier waterfall failure under concentrated member defaults.
+- **PROOF:** Paddrik & Zhang (US Treasury OFR Working Paper 20-04, June 2020), analyzing PFMI filings across 60 global CCPs and US DTCC CDS positions under the 2015 CCAR Severely Adverse Scenario, prove that CCPs with higher IM-to-mutualized-funds ratios (North America averaging 85.2% IM / 13.5% GF / 1.3% CCP capital vs Europe 74.0% / 25.3% / 0.7% and Asia 69.2% / 18.7% / 12.2%) breach their default frontier at smaller shocks. ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf))
+
+### `ECON-125` — ccp_recovery_mechanisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Variation Margin Gains Haircutting (VMGH) protects surviving clearing members better than direct cash assessments or Initial Margin Haircutting (IMH) simply because VMGH avoids upfront member cash calls
+- **WHEN:** Designing CCP end-of-waterfall loss-allocation rules and modeling equilibrium spillovers across clearing members and bilateral markets
+- **WHY:** Although VMGH extends CCP survival under extreme shortfalls beyond finite assessment caps, haircutting outgoing VM gains starves liquidity-constrained winning firms of cash needed to honor external bilateral and client obligations. Those secondary defaults cascade back across the payment network onto clearing members—inflicting greater equilibrium losses on members than if they had funded direct assessments or IMH.
+- **PROOF:** Paddrik & Zhang (OFR WP 20-04, June 2020, Appendix D, Fig. D.2 & Table D.1) compute network equilibria at α = 1.35× CCAR shock (Assessments cap at α=1.36, IMH at α=1.87): VMGH generates $4.9B total systemic loss vs $4.2B under Assessments/IMH, and clearing members themselves suffer higher absolute losses ($3.2B under VMGH vs $3.1B under Assessments and $3.0B under IMH). ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf))
 
 ### `ECON-014` — international_monetary_policy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely exclusively on merchandise trade deficits to supply global FX reserve liquidity instead of using non-trade mechanisms like central bank swap lines or direct transfers when trade drains threaten domestic external balances.
@@ -167,6 +185,48 @@
 - **WHY:** As held in Maritrans Inc. v. United States, neither non-real-property status nor heavy pre-existing federal regulation strips commercial chattels of Fifth Amendment property rights; courts reject categorical exclusions and evaluate takings claims on an ad hoc, fact-specific basis.
 - **PROOF:** Maritrans Inc. v. United States (Ct. Fed. Cl., Hodges, J., ruling plaintiffs possess Fifth Amendment property rights in federally regulated tankers) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `ECON-120` — mmlr_backstop_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER anchor Market-Maker of Last Resort (MMLR) auction reserve cutoffs solely to a relative spread over market mid-yields in dislocated or illiquid securities
+- **WHEN:** Calibrating central-bank emergency asset-purchase auctions to backstop dysfunctional bond markets without distorting price discovery
+- **WHY:** In deeply illiquid or concentrated market segments such as long-dated inflation-linked bonds, bid-ask spreads widen and traded quotes disperse so sharply that observed 'market mid-yields' lose informational reliability. Pricing crisis auctions strictly at a relative spread over noisy mid-quotes risks either failing to clear distressed forced sellers or overpaying and subsidizing non-distressed dealers.
+- **PROOF:** Alexander et al. (Bank of England Quarterly Bulletin, 2023) document that while a private reserve spread relative to market mid-yields worked for conventional gilts (£12.1B bought), expanding operations to index-linked gilts on Oct 11, 2022 (£7.2B bought) required imposing an additional absolute minimum 'reference yield' floor because wide price dispersion rendered market mid-yields poorly defined. ([source](https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study))
+
+### `ECON-121` — settlement_cycle_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compress securities settlement cycles to T+1 without verifying that cross-border FX funding swaps clear inside multilateral PvP instruction cutoff times
+- **WHEN:** Shortening equity or bond clearinghouse settlement cycles to T+1 in markets reliant on cross-border FX funding
+- **WHY:** Major multilateral PvP engines such as CLSSettlement are built around T+1/T+2 cycles with strict overnight submission cutoffs and exclude same-day (T+0) FX trades. Shortening securities settlement compresses post-trade confirmation windows across time zones and forces cross-border investors into T+0 FX swaps—inadvertently pushing FX funding out of riskless PvP protection into gross bilateral Herstatt exposure.
+- **PROOF:** Drehmann et al. (BIS Quarterly Review, June 2026, 2025 Triennial Survey) find 37% of the $1.4 trillion/day in gross bilateral FX settlement stemmed from trade-type ineligibility—principally same-day (T+0) trades excluded by PvP submission cutoffs (such as 12:00 am CET)—and warn that T+1 securities settlement cycles increase T+0 FX funding swaps, shifting flows back into unprotected Herstatt risk and raising settlement fails ($1.4B/month with non-reporting financial institutions). ([source](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey))
+
+### `ECON-122` — payment_gridlock_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on unilateral pay-after-receipt settlement timing controls across correspondent accounts as a systemic substitute for atomic PvP
+- **WHEN:** Designing bank FX settlement risk controls for non-PvP currencies or non-member NBFI and corporate counterparties
+- **WHY:** Holding outgoing currency legs until incoming counterparty payments reach finality transfers asymmetric principal risk onto the counterparty and creates an uncoordinated waiting game. Under market stress, participants symmetrically delay outgoing transfers to conserve intraday liquidity, converting local credit controls into system-wide payment gridlock.
+- **PROOF:** Drehmann et al. (BIS Quarterly Review, June 2026) report that 3% of global daily FX settlement (and 10% of settlement with non-financial customers) relies on dealer bank accounts with timing controls, creating asymmetric exposure for clients and amplifying delayed settlements, liquidity hoarding, and reduced FX trading during stress. ([source](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey))
+
+### `ECON-124` — ccp_default_waterfall_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER thin a CCP's mutualized Guarantee Fund to attract higher central clearing volume under the assumption that greater clearing participation monotonically lowers systemic loss
+- **WHEN:** Evaluating clearing mandates or competitive CCP collateral concessions between clearing rate and guarantee fund sizing
+- **WHY:** While higher central clearing shrinks bilateral counterparty networks during moderate shocks, it concentrates payment obligations onto a single clearing hub. If competition for clearing flow erodes the mutualized guarantee fund, extreme tail shocks exhaust the thinned waterfall and propagate amplified systemic losses through the centralized clearing network.
+- **PROOF:** Paddrik & Zhang (OFR WP 20-04, June 2020, Fig. 6 & Fig. 9) show US CDS clearing rose from 31% (Oct 2014) to ~60% while mutualized guarantee fund shares declined; network equilibrium tests show +20% clearing lowers loss only for shocks α < 1.25× CCAR Severely Adverse, whereas for α ≥ 1.25×, 20% lower clearing with a strong guarantee fund yields strictly lower systemic loss than +20% clearing with a weak guarantee fund. ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf))
+
+### `ECON-127` — ccp_governance_incentives (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a CCP's nominal Skin-in-the-Game (SITG) or bank-user ownership prevents margin under-sizing and tail-risk moral hazard
+- **WHEN:** Evaluating CCP capital incentives, exchange-owned vs. bank-owned governance, and new-product risk approvals
+- **WHY:** CCP equity slices are tiny relative to mutualized default funds and are typically sized as flat regulatory-capital percentages rather than risk-sensitive buffers, leaving clearing members exposed to 97%+ of tail losses. Meanwhile, user/bank-owned CCPs face collective governance pressure from member-owners to suppress daily margin costs, weakening pre-crisis solvency insulation.
+- **PROOF:** Domanski, Gambacorta & Picillo (BIS Quarterly Review, Dec 2015, Box 1, Table A & fn 11) report that capital across the 5 largest swap CCPs equals just 2.6% of total margin plus default funds and is uncorrelated with product risk, while a probit model of EU15/US banks in 2007–09 finds higher crisis solvency deterioration in systems where CCPs were bank-owned. ([source](https://www.bis.org/publications/central-clearing-trends-and-current-issues))
+
+### `ECON-128` — ccp_interconnectedness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER calibrate CCP concentration IM add-ons solely on single-CCP positions or neglect the reverse-repo market footprint of CCP cash collateral reinvestment
+- **WHEN:** Assessing macroprudential CCP systemic risk across overlapping dealer memberships and wholesale money markets
+- **WHY:** Large dealers fragment correlated exposures across multiple CCPs, leaving each CCP blind to the aggregate liquidation size of a defaulting common member and under-sizing concentration margins while exposing multiple CCPs to simultaneous default. Concurrently, CCPs reinvesting tens of billions in cash collateral via reverse repos can transmit sudden collateral shifts directly into repo funding rates and market liquidity.
+- **PROOF:** Domanski, Gambacorta & Picillo (BIS Quarterly Review, Dec 2015) highlight cross-CCP IM underestimation when global dealers split positions across competing CCPs—causing simultaneous multi-CCP strain on common-member default—and document huge CCP cash-collateral reverse-repo footprints (end-2014 ICE held $40B cash of $68B collateral; LCH.Clearnet Ltd held $30B cash of $76B). ([source](https://www.bis.org/publications/central-clearing-trends-and-current-issues))
+
+### `ECON-129` — procyclical_initial_margin (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy short-window VaR Initial Margin models at CCPs without Anti-Procyclicality (APC) floors and transparent forward margin simulation tools
+- **WHEN:** Designing CCP initial margin models and cross-market liquidity stress scenarios for abrupt volatility spikes
+- **WHY:** Backward-looking VaR IM models drift down during calm markets and then spike violently on volatility jumps, whereas slower-moving bilateral IM regimes remain flat—creating an abrupt, unpredictable cash drain toward CCPs at the exact moment participants face peak Variation Margin outflows and forcing procyclical asset sales.
+- **PROOF:** BCBS-CPMI-IOSCO (Review of Margining Practices, Oct 2021) documents that during March 2020's 'dash for cash', variation margin calls surged sharply above Feb 2020 levels and centrally cleared Initial Margin spiked substantially with wide dispersion across/within asset classes, whereas non-centrally cleared IM stayed relatively stable. ([source](https://www.bis.org/publications/202110-consultation-review-margining-practices))
+
 ### `ECON-013` — international_monetary_policy (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT attempt to simultaneously maintain global reserve currency status for a national currency and eliminate structural trade deficits through national trade policy.
 - **WHEN:** Managing trade and monetary policy for a sovereign state whose currency serves as the world's primary foreign exchange (FX) reserve asset.
@@ -185,7 +245,7 @@
 - **WHY:** Because the intrinsic value of the "good" money exceeds its legally fixed face value while the debased "bad" money is overvalued at par, holders hoard, melt, or export the good money and spend only the bad money, driving good money out of circulation.
 - **PROOF:** Gresham-Copernicus Law (named by Henry Dunning Macleod in 1857 after Sir Thomas Gresham's Tudor coinage warnings to Queen Elizabeth; defined by Nicolaus Copernicus and observed since Classical Antiquity). ([source](https://en.wikipedia.org/wiki/Gresham%27s_law))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (58)
 
 ### `ECON-033` — inflation-targeting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT target 0% inflation in labor markets exhibiting downward nominal wage rigidity.
@@ -492,6 +552,12 @@
 - **WHEN:** When domestic interest rates are nominally higher than Western rates but local currency depreciation produces negative FX-adjusted real returns.
 - **WHY:** Holders still lose purchasing power relative to hard currencies and keep selling the local currency, while pushing domestic loan rates even higher widens the cost gap against foreign loans and incentivizes businesses to take on even more FX-denominated debt.
 - **PROOF:** Economics Explained ("How Has Turkey Been Going?"), explaining why Turkey's central bank could not hike fast enough when lira devaluation wiped out nominal yield spreads and higher local rates drove borrowers into more foreign debt. ([source](https://www.youtube.com/watch?v=aEirB081k1A))
+
+### `ECON-126` — ccp_recovery_netting_sets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER embed discretionary forced allocation, compulsory invoicing back, or non-voluntary partial tear-up into a CCP's routine member-default recovery waterfall
+- **WHEN:** Structuring CCP end-of-waterfall recovery rulebooks for prudentially regulated bank clearing members
+- **WHY:** Regulatory capital netting requires both a legal close-out netting opinion upon CCP insolvency AND factual certainty that today's outstanding trade set will be the exact population entering close-out netting. Unilateral CCP powers to extinguish or reassign subsets of trades during member defaults invalidate that factual premise—forcing regulated banks to gross up CCP exposures and breach single-counterparty credit limits.
+- **PROOF:** ISDA (CCP Loss Allocation at the End of the Waterfall, Aug 2013, Sec. III.B, pp. 12–14) establishes that forced allocation, invoicing back, and non-voluntary partial tear-up prevent bank clearing members from certifying that current cleared trades match the insolvency close-out set, breaking Basel netting-set eligibility and requiring gross-exposure RWA treatment unless restricted to full product-line tear-up at 100% VMGH exhaustion. ([source](https://www.isda.org/a/jTDDE/ccp-loss-allocation-waterfall-0807.pdf))
 
 ### `ECON-070` — hyperinflation_singularity_estimation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT collapse primitive model parameters into composite groups when estimating hyperinflation finite-time singularities from noisy price indices.

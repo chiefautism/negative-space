@@ -1,9 +1,9 @@
-# Wildfire, Forestry & Hydrology (`75` distilled walls · `16` Diamond S3)
+# Wildfire, Forestry & Hydrology (`77` distilled walls · `16` Diamond S3)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
 
 ### `HYDRO-048` — dam_covenants_and_indentures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat a historical dam-maintenance indenture as a personal obligation or extinguished by a prior owner's breach when acquiring dammed land.
@@ -184,6 +184,18 @@
 - **WHEN:** When making the back cut on a tree with strong lateral weight or pushing a cut section over while the saw is still in the kerf.
 - **WHY:** Severing the hinge—or forcing a side-weighted tree sideways onto stressed hinge wood with wedges—causes the hinge to snap prematurely, immediately surrendering control to gravity so the tree falls sideways or kicks back into the sawyer.
 - **PROOF:** Guilty of Treeson ('Professional Arborist Reacts to TREE CUTTING FAILS!') reviewing both a heavy fir wedging failure and a pushed top where the cutter severed his holding wood and got brushed in the face. ([source](https://www.youtube.com/watch?v=pL61g-cCiuc))
+
+### `HYDRO-111` — wildland_canopy_reburn_illusion (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat a surface-burned line under unconsumed shrub or tree canopies as a safe cold-black anchor
+- **WHEN:** When constructing or holding firelines adjacent to previously underburned Gambel oak or dense chaparral
+- **WHY:** Low-intensity surface backing fires consume leaf litter while preheating and desiccating the unburned green canopy overhead; once wind and slope align, the reburn ignites the volatile aerial fuel bed into a continuous 100–300 ft crown wall propagating up to 18 mph.
+- **PROOF:** South Canyon Fire Accident Investigation Report (Aug 1994, pp. 4, 24, 33) found the fire initially underburned Gambel oak leaf litter at 70 ft/hr before reburning through desiccated aerial canopies at 4:00 p.m. on July 6, contributing to 14 fatalities. ([source](https://npshistory.com/publications/fire/south-canyon-fire-investigation.pdf))
+
+### `HYDRO-112` — fire_shelter_deployment_failures (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT carry packs with fusees into a fire shelter, retain tools during escape, or orient a shelter perpendicular to the flame front
+- **WHEN:** When retreating from an accelerating wildland blowup or executing an emergency fire shelter deployment
+- **WHY:** Carrying tools and packs cuts uphill running speed against 10–18 mph flame runs; perpendicular shelter placement exposes the broad side to convective lift, and fusees carried inside a heated shelter auto-ignite and incinerate the occupant from within.
+- **PROOF:** South Canyon Fire Accident Investigation Report (Aug 1994, pp. 4, 29, 34) found retained packs and tools slowed uphill escape, two shelters placed perpendicular to the fire front were compromised by wind/heat, and a shelter deployed over packs with fusees ignited internally. ([source](https://npshistory.com/publications/fire/south-canyon-fire-investigation.pdf))
 
 ### `HYDRO-003` — aquifer_hydrogeology (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT design extraction wells or surface-infiltration recharge programs for a confined aquifer as if it were an unconfined aquifer.

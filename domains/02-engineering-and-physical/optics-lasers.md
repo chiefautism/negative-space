@@ -1,9 +1,9 @@
-# Optics, Lasers & Photonics (`93` distilled walls · `22` Diamond S3)
+# Optics, Lasers & Photonics (`96` distilled walls · `24` Diamond S3)
 
 > Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
 
 ### `OPT-062` — decimated_autocorrelation_snr (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT decimate a noisy time series by factor D before computing its autocorrelation, even if you only need lags spaced by D.
@@ -34,6 +34,18 @@
 - **WHEN:** Prosecuting or defending an improper laser hair-removal suit against a clinic or physician where the claimant has not rebutted the health care liability claim presumption.
 - **WHY:** An unrebutted medical-liability presumption combined with failure to serve the mandatory expert report is fatal as a matter of law, forcing appellate reversal of lower-court denials and mandatory dismissal of the claim.
 - **PROOF:** Rio Grande Valley Vein Clinic, P.A. v. Yvette Guerrero, No. 12-0843 (Tex. 2014): although the trial court denied dismissal and the Thirteenth Court of Appeals affirmed, the Texas Supreme Court reversed and remanded for dismissal because no expert report was served. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `OPT-135` — dpss_harmonic_leakage (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT select laser safety eyewear solely for the 532 nm green output of a frequency-doubled DPSS laser without verifying high Optical Density at 808 nm and 1064 nm
+- **WHEN:** specifying PPE or viewing windows for 532 nm Nd:YAG or Nd:YVO4 DPSS harmonic-doubled laser systems
+- **WHY:** Single-band 532 nm eyewear transmits 808 nm pump and 1064 nm fundamental IR leakage unimpeded, causing operators who perceive a dim or low-power green spot to suffer silent, unmitigated macular thermal burns from invisible collinear infrared radiation.
+- **PROOF:** FDA CDRH multi-wavelength regulatory evaluations of 532 nm DPSS lasers demonstrating that omitted or degraded internal IR-cut filters allow simultaneous emission of unattenuated 808 nm pump diode and 1064 nm fundamental beams alongside the visible green beam. ([source](https://www.fda.gov/medical-devices/regulatory-science-tools-catalog/multifunctional-method-quantitative-evaluation-time-dependent-eye-hazard-multiwavelength-laser))
+
+### `OPT-136` — ultrafast_eyewear_nonlinearities (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on CW spectrophotometer Optical Density ratings of organic-dye polymer eyewear for ultrafast picosecond or femtosecond high-peak-irradiance 1064 nm beams
+- **WHEN:** selecting laser safety goggles or viewing barriers for mode-locked picosecond or femtosecond laser systems
+- **WHY:** Extreme peak irradiance saturates upper-state populations in organic absorber dyes (photobleaching) so effective OD collapses instantaneously during the pulse, while ultrashort pulse bandwidth extends past narrow dye absorption peaks and transmits lethal energy.
+- **PROOF:** NIST and NIH PMC ultrafast eyewear studies proving that terawatt-to-petawatt/cm2 fs and ps pulses induce saturable absorption (ground-state bleaching) and broadband spectral-wing leakage in organic-dye polymers, whereas colored-glass filters resist saturation and substrate breakdown. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5772908/))
 
 ### `OPT-063` — sinusoidal_aliasing_observability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT test an ADC or optical/RF sampling chain for aliasing using a single fixed-frequency sinusoid.
@@ -172,6 +184,12 @@
 - **WHEN:** Evaluating candidates with moderate-to-high myopia, hyperopia, or unknown corneal astigmatism severity for non-laser corneal reshaping versus LASIK.
 - **WHY:** Current EMR prototypes loosen corneal collagen electrically and mold it with a custom contact disc only up to roughly +/-3 diopters with unproven astigmatism correction capacity, leaving higher-prescription patients outside its optical correction envelope.
 - **PROOF:** Dr. EyeGuy ('New Eye Surgery With No Lasers!') reports that EMR currently shows correction potential only up to about 3 diopters (-3 to +3), whereas LASIK can correct substantially higher prescriptions depending on corneal thickness. ([source](https://www.youtube.com/watch?v=2znfr8gEPMY))
+
+### `OPT-137` — q_switched_photodisruption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply continuous-wave thermal MPE assumptions to nanosecond Q-switched 1064 nm pulses when sizing optical containment or assessing sub-millijoule reflection hazards
+- **WHEN:** calculating Maximum Permissible Exposure and Nominal Hazard Zones for pulsed Q-switched or mode-locked NIR lasers
+- **WHY:** Ultra-short pulses deposit energy faster than tissue thermal relaxation time, driving explosive micro-cavitation and acoustic pressure waves that mechanically rupture retinal layers and Bruch's membrane rather than causing slow thermal coagulation.
+- **PROOF:** OSTI Q-switched Nd:YAG retinal injury threshold experiments and NIH PMC macular-hole case reports demonstrating that nanosecond/picosecond 1064 nm pulses generate acoustic/plasma shockwaves causing vitreous hemorrhage and full-thickness macular holes at energies far below CW thermal thresholds. ([source](https://www.osti.gov/biblio/5113932))
 
 ### `OPT-094` — laser_diagnostic_pressure_hazard (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER adjust a pressure valve manually on an optical light-pipe diagnostic coupled to a pressurized CO2 gas cell while the assembly remains pressurized in a laser target bay.

@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`71` distilled walls · `20` Diamond S3)
+# Oil & Gas, Offshore & Pipelines (`88` distilled walls · `25` Diamond S3)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
 
 ### `OIL-001` — blowout_preventer_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -100,6 +100,30 @@
 - **WHEN:** When modeling U.S. after-tax royalty distributions, IRC § 263(c) IDC-heavy drilling budgets, or distressed E&P tax shields.
 - **WHY:** Because IRC § 613A(d)(1) caps percentage depletion at 65% of taxable income, aggressive upfront Intangible Drilling Cost expensing or commodity downturn losses shrink taxable income toward zero and strand expected percentage-depletion benefits.
 - **PROOF:** Under IRC § 613A(d)(1), an independent producer or royalty owner's aggregate oil and gas percentage depletion deduction is strictly capped at 65% of taxable income (computed before depletion and certain loss carrybacks), causing deductions to be disallowed or deferred into carryover when taxable income collapses. ([source](https://www.law.cornell.edu/uscode/text/26/613A))
+
+### `OIL-091` — deepwater_bop_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a subsea Blind Shear Ram (BSR) will center and cleanly sever drill pipe solely because axial mechanical load is in tension or below Euler buckling limits.
+- **WHEN:** When sizing, qualifying, or modeling subsea BOP shear rams under trapped high internal drill-pipe pressure differentials during a well kick or shut-in.
+- **WHY:** High internal-to-external pressure differential creates bending moments ("effective compression") that helically buckle even axially tensioned drill pipe hard against the BOP bore wall. Angled V-shaped shearing blades cannot center a restrained off-center pipe and instead crush or puncture the pipe wall, leaving an open blowout path.
+- **PROOF:** CSB Deepwater Horizon BOP Failure Analysis Report (CSB-FINAL REPORT-BOP, June 2, 2014, pp. 6, 24, 32): axial fluid/drag forces alone would not buckle the pipe, but >6,800 psi differential pressure at the BOP (>5,850 psig surface drill-pipe pressure) yielded 104,500 lbs effective compression (Case 3D), buckling the pipe off-center so the Cameron SBR V-blade punctured rather than sealed it. ([source](https://www.csb.gov/assets/1/20/appendix_2_a__deepwater_horizon_blowout_preventer_failure_analysis1.pdf?15262))
+
+### `OIL-092` — bop_control_electronics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate a dual-coil redundant AMF/deadman hydraulic solenoid using single-coil bench tests or pod-level pass/fail triggers without verifying coil polarity.
+- **WHEN:** When designing, wiring, or function-testing dual-coil redundant BOP pilot solenoids energized simultaneously by independent Subsea Electronic Modules (SEM A and SEM B).
+- **WHY:** Reversing pin polarity on one coil causes opposing magnetic fields to cancel to zero net plunger force whenever both redundant SEMs fire together as intended. Paradoxically, a dead battery on one SEM masks the latent defect by leaving a single coil unopposed so the valve actuates during single-fault conditions.
+- **PROOF:** CSB Macondo Investigation Report Vol. 2 (June 5, 2014, pp. 37-38): Yellow Pod high-pressure BSR solenoid Y103 had pins 1/4 wired white and 2/3 black instead of 1/3 white and 2/4 black, canceling magnetic flux when both coils fired; it only actuated on April 20, 2010 because SEM B's 9V battery died mid-sequence, and Phase I tests missed it due to mischaracterized switch logic. ([source](https://www.csb.gov/assets/1/7/vol_2_final_version.pdf))
+
+### `OIL-103` — refinery_piping_corrosion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate uniform carbon-steel sulfidation corrosion rates across high-temperature hydrocarbon piping without 100% Positive Material Identification (PMI) for silicon content.
+- **WHEN:** When managing mechanical integrity and thickness inspection intervals on carbon-steel crude-unit or hydrotreater piping in high-temperature sulfur service.
+- **WHY:** Low-silicon carbon steels corrode an order of magnitude faster in high-temperature sulfidation service than adjacent silicon-killed piping (e.g., ASTM A106 Gr B) in the same circuit. Spot thickness measurements on neighboring high-silicon elbows completely miss rapid wall thinning in a single low-silicon spool until rupture.
+- **PROOF:** CSB/Cal-OSHA Technical Report on Chevron Richmond (Aug 6, 2012, 8-in 4-sidecut line): Anamet metallurgical testing confirmed the 1976 carbon-steel pipe spool had very low corrosion-inhibiting silicon, suffering severe localized sulfidation thinning that ruptured and engulfed 19 workers. ([source](https://www.csb.gov/in-cooperation-with-cal-osha-csb-releases-technical-report-on-chevron-2012-pipe-rupture-and-fire-extensive-sulfidation-corrosion-noted/))
+
+### `OIL-094` — well_control_testing (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER declare a negative-pressure well-integrity test passed on zero kill-line pressure and zero flow while trapped drill-pipe pressure remains non-zero.
+- **WHEN:** When displacing heavy drilling mud and viscous lost-circulation-material (LCM) spacers across a closed subsea annular preventer during negative-pressure testing.
+- **WHY:** Under-displacing viscous spacer fluid pushes gelling material up into the narrow kill line, plugging it so formation pressure cannot reach the surface kill gauge. Operators mistake 0 psi and zero flow on the plugged kill line for a sealed barrier while 1,500 psig on the open drill pipe signals active reservoir communication.
+- **PROOF:** CSB Deepwater Horizon BOP Failure Analysis (June 2, 2014, pp. 4-5, 14): 65 bbls of dense spacer under-displaced ~1,500 ft below the BOP and ~600 ft into the kill line gelled and blocked ~800 psi surface kill-line indication while drill-pipe pressure read 1,500 psig instead of 0 psig; ignoring BOP transducers masked the live kick. ([source](https://www.csb.gov/assets/1/20/appendix_2_a__deepwater_horizon_blowout_preventer_failure_analysis1.pdf?15262))
 
 ### `OIL-013` — sour_service_metallurgy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume ambient or sub-ambient operating temperatures protect wet H2S steel equipment from sulfide stress cracking.
@@ -305,11 +329,65 @@
 - **WHY:** RBL banks cut internal price decks during commodity downturns, slashing the borrowing base below already-drawn balances and triggering mandatory deficiency paydowns or cash-collateral traps precisely when operating cash flows shrink and equity markets close.
 - **PROOF:** Upstream RBL facilities undergo semi-annual spring/fall (plus ad hoc) borrowing base redeterminations off Proved Developed Producing (PDP) reserve reports discounted by lender price decks; falling oil/gas prices create immediate borrowing base deficiencies with short cure periods (e.g., 6 months) or debt acceleration into Chapter 11. ([source](https://www.energypolicy.columbia.edu/publications/reserve-base-lending-and-the-outlook-for-shale-oil-and-gas-finance/))
 
+### `OIL-093` — bop_control_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT wire Automatic Mode Function (AMF/deadman) rig-power-loss sensing circuits such that an open or disconnected sensor lead continuously mimics umbilical severance.
+- **WHEN:** When designing subsea BOP arming logic and autonomous emergency battery monitoring circuits across redundant subsea control pods.
+- **WHY:** Once the AMF/deadman system is armed from the surface, an open wire satisfies two of the three deadman preconditions continuously. The subsea pod silently stays awake on its internal backup battery polling for hydraulic pressure loss until the battery is completely exhausted before a real emergency occurs.
+- **PROOF:** CSB Macondo Investigation Report Vol. 2 (June 5, 2014, pp. 35, 37): missing or disconnected wires in the Deepwater Horizon Blue Pod erroneously indicated loss of rig power and comms once AMF was armed, keeping the pod active on its internal 27-volt battery until the battery drained dead prior to the blowout. ([source](https://www.csb.gov/assets/1/7/vol_2_final_version.pdf))
+
+### `OIL-102` — pipeline_hydraulics_scada (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure a pipeline's automated inlet block-valve trip pressure equal to or lower than the upstream surge relief valve's set pressure.
+- **WHEN:** When setting overpressure protection trip thresholds for surge-relief valves and emergency shutoff block valves at liquid pipeline terminals or booster stations.
+- **WHY:** Setting the block-valve trip at the same pressure as the relief valve masks a failed or miscalibrated relief valve across repeated shutdowns. Slamming the block valve shut against an incoming liquid column then converts kinetic energy into a water-hammer pressure wave far exceeding MAOP.
+- **PROOF:** NTSB PAR-02/02 (Olympic Pipe Line, Bellingham, WA, June 10, 1999, pp. 1, 67-68): relief valve RV-1919 had a compressed spring / misconfigured pilot and shared a 700 psig setpoint with the Bayview inlet block valve, masking RV-1919's failure across ~35 closures until valve slam spiked pressure from 215 to 1,494 psig and ruptured the 16-in line. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/PAR0202.pdf))
+
+### `OIL-105` — pipeline_vessel_integrity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume austenitic or duplex stainless-steel piping under thermal insulation is immune to CUI failure merely because it resists general wall thinning.
+- **WHEN:** When selecting stainless-steel alloys or inspection techniques for insulated offshore/coastal process piping exposed to wet-dry chloride cycling.
+- **WHY:** Replacing carbon steel with austenitic (300-series) or duplex stainless steel under wet insulation swaps general rusting for External Chloride Stress Corrosion Cracking (ECSCC). Leached chlorides concentrate at the metal surface and propagate sudden through-wall brittle cracks with zero measurable wall-thickness loss.
+- **PROOF:** API Recommended Practice 583 ("Corrosion Under Insulation and Fireproofing", 1st Ed., May 2014, p. 1): explicitly warns that austenitic and duplex stainless steels under wet insulation or fireproofing suffer External Chloride Stress Corrosion Cracking (ECSCC), a brittle cracking mechanism distinct from carbon-steel wall loss. ([source](https://www.api.org/~/media/files/publications/whats%20new/583%20e1%20pa.pdf))
+
+### `OIL-107` — pipeline_hydraulics_scada (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exempt pre-regulation gas transmission pipelines from hydrostatic spike testing or rely on assumed SMYS records when short field-welded "pup" joints may be present.
+- **WHEN:** When establishing Maximum Allowable Operating Pressure (MAOP) and integrity verification plans for legacy natural-gas transmission pipelines in populated areas.
+- **WHY:** Grandfathered pipelines without destructive hydrotesting can harbor visible incomplete-penetration longitudinal seam defects in short fabricated "pup" sections masked by erroneous seamless-pipe records. Even a modest transient pressure excursion still below nominal MAOP drives such subcritical seam flaws to unstable rupture.
+- **PROOF:** NTSB PAR-11/01 (PG&E Line 132, San Bruno, CA, Sept 9, 2010, pp. x, 91): Line 132 ruptured at 386-386.4 psig (below its 400 psig MAOP) after Milpitas Terminal regulator loss raised pressure +11 psi above MOP, fracturing a 1956 partially welded longitudinal seam in one of six short "pup" pieces misrecorded as higher-grade seamless pipe. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/par1101.pdf))
+
 ### `OIL-005` — live_leak_intervention_hazards (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT strip insulation from, poke with pike poles or hooks, erect scaffolding underneath, or attempt a temporary clamp on a leaking, corroded high-temperature hydrocarbon pipe while the process unit remains online without an isolation valve.
 - **WHEN:** Responding to a hydrocarbon leak on an insulated, high-temperature (e.g., 640°F) refinery line that has no upstream shut-off valve and suspected wall thinning.
 - **WHY:** A corroded pipe wall near failure has minimal mechanical margin; poking or pulling insulation moves the pipe and can puncture the weakened wall directly above workers and scaffolding, causing an immediate uncontrolled release and ignition of hot combustible vapor.
 - **PROOF:** US CSB investigation of the August 6, 2012 Chevron Richmond Refinery crude unit fire: operators found a leak on an 8-inch insulated 640°F light gas oil line (Number 4 sidecut) with no shut-off valve to the distillation tower; while keeping the unit running to install a clamp, firefighters used a pike pole and hooks to pull insulation while workers erected scaffolding below, puncturing the thinned pipe and triggering a massive vapor cloud fire. ([source](https://www.youtube.com/watch?v=QiILbGbk8Qk))
+
+### `OIL-099` — sour_gas_toxicology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume FPSO or FSU cargo and slop tanks are H2S-free from sweet upstream process readings, nor vent tank ullage gas at low pressure in calm wind.
+- **WHEN:** When breaking containment, sampling ullage, or venting inert gas from high-water-cut crude oil cargo and slop tanks on offshore FPSOs or storage vessels.
+- **WHY:** Sulfate-reducing bacteria (SRB) colonize stagnant tank water bottoms and generate >1,000 ppm H2S locally while upstream process trains read zero. Low-pressure tank vents (<800 mm WG) do not disperse in low-wind conditions, pooling lethal gas on deck that causes single-breath collapse and instant olfactory paralysis.
+- **PROOF:** UK HSE Offshore Safety Bulletin ("Hydrogen sulphide"): specialist tests revealed >1,000 ppm SRB-generated H2S in FPSO/FSU cargo and slop tank ullage even when process trains showed none; >1,000 ppm causes single-breath collapse, and <800 mm WG venting fails to disperse in low wind. ([source](https://www.hse.gov.uk/safetybulletins/hydrogen-sulphide.htm))
+
+### `OIL-100` — deepwater_bop_mechanics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER unlock a subsea BOP primary wellhead connector for BOP-hopping until riser tensioner weight applied to the stack is independently verified within structural bending limits.
+- **WHEN:** When adjusting marine drilling riser tension prior to ROV-actuated hydraulic unlatching of a subsea BOP stack for well-to-well hopping.
+- **WHY:** Excessive reduction in riser tension transfers massive compressive riser weight onto the BOP stack; once the ROV unlocks the primary connector from the wellhead mandrel, the unrestrained weight pitches the BOP violently (45 deg), snapping the riser adapter in bending and dropping the stack to the seabed.
+- **PROOF:** BSEE Safety Alert No. 364 (Aug 13, 2019; Jan 14, 2019 incident): drilling contractor released more riser tension than agreed prior to ROV unlatching of the primary connector; the BOP tilted 45 degrees, overloading the riser adapter in bending until it parted and dropped the BOP to the seafloor. ([source](https://www.bsee.gov/sites/bsee.gov/files/safety-alerts//bsee-safety-alert-364.pdf))
+
+### `OIL-101` — pipeline_hydraulics_scada (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER suspend time-bounded leak-shutdown limits or pump into a depressurized liquid pipeline under an unverified assumption of "column separation."
+- **WHEN:** When SCADA displays low-pressure or material-balance (MBS) alarms immediately following a pump shutdown or restart on a hazardous liquid transmission pipeline.
+- **WHY:** A full-bore pipeline rupture drains liquid into low terrain and induces vapor cavities whose pressure-drop and MBS mismatch signatures look identical to benign column separation. Allowing operators to pump into the line to collapse suspected voids forces hundreds of thousands of gallons out of the split.
+- **PROOF:** NTSB PAR-12/01 (Enbridge Line 6B, Marshall, MI, July 2010, pp. xii, 51-53): operators mistook rupture-induced column-separation signatures for trapped vapor, used a draft procedure suspending the 10-minute shutdown limit to "restore the column," and pumped >840,000 gallons across two restarts over 17 hours. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/PAR1201.pdf))
+
+### `OIL-104` — pipeline_vessel_integrity (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on intact external cladding appearance or intermittent bare-spot UT checks to clear insulated carbon-steel piping operating between -12°C and 175°C.
+- **WHEN:** When scheduling non-destructive examination (NDE) and insulation stripping for above-ground insulated hydrocarbon piping and pressure vessels.
+- **WHY:** Water from rain, deluge testing, or condensation penetrates minor cladding seams and remains trapped against warm steel in the -12°C to 175°C window, driving severe hidden pitting corrosion and pinhole leaks while the outer weather jacketing looks undamaged.
+- **PROOF:** UK HSE Prosecution of ExxonMobil Chemical Ltd (Mossmorran Fife Ethylene Plant, Aug 2026) & EMPIT/API RP 583 CUI Guide: carbon steel CUI peaks between -12°C and 175°C; inadequate inspection of insulated pipework at Fife caused five extremely flammable hydrocarbon leaks, including one leaking undetected for four months. ([source](https://press.hse.gov.uk/2026/08/26/six-figure-fine-for-exxonmobil-after-five-leaks-of-extremely-flammable-hydrocarbons-at-fife-chemical-plant/))
+
+### `OIL-106` — offshore_process_safety (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER split a Pressure Safety Valve (PSV) removal and its associated pump isolation across unlinked Permit-to-Work (PTW) records, nor leave offshore diesel firewater pumps in manual mode.
+- **WHEN:** When managing concurrent maintenance permits on redundant offshore hydrocarbon pumps and configuring firewater deluge pump automation during diving operations.
+- **WHY:** Decoupled permits hide an open-ended blind-flanged PSV port from control-room operators restarting a backup pump, causing instant hydrocarbon blowdown; simultaneously, placing firewater pumps in manual mode for divers disables automatic deluge when blast damage blocks physical access to the pump room.
+- **PROOF:** IChemE Loss Prevention Bulletin 261 (June 2018, Piper Alpha, pp. 25-26): Pump A overhaul and PSV removal used separate unlinked permits; operators restarted Pump A into a hand-tight blind flange when Pump B tripped, and diesel firewater pumps switched to manual for divers could not be reached after the explosion, leaving deluge inoperable amid corroded/blocked nozzles. ([source](https://www.icheme.org/media/1988/lpb261_pg25.pdf))
 
 ### `OIL-007` — pipeline_hydraulic_transients (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT close pipeline discharge-end valves rapidly under significant fluid flow without surge-damping protection (accumulators, expansion tanks, surge tanks, or blowoff valves).
@@ -359,7 +437,13 @@
 - **WHY:** Thermal energy from the superheated viscous fuel boils the trapped underlying water layer beneath the high-viscosity liquid cap, producing violent steam-driven frothing and overflow (frothover) even without fire.
 - **PROOF:** Frothover phenomenon in heated viscous-fuel vessels and tanks. ([source](https://en.wikipedia.org/wiki/Boilover))
 
-## Tier A — Empirical Failure Modes & Postmortems (7)
+## Tier A — Empirical Failure Modes & Postmortems (11)
+
+### `OIL-096` — flow_assurance_hydrates (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT apply external heat to the midsection of an unvented hydrate plug whose upstream and downstream faces remain bonded and impermeable.
+- **WHEN:** When attempting thermal remediation (hot-oiling, trace heating, or direct electrical heating) of a trapped hydrate plug in piping or subsea jumpers.
+- **WHY:** Dissociating hydrate liberates massive volumes of gas per unit solid; if heating occurs internally or mid-plug while impermeable hydrate end caps remain frozen to the pipe wall, the trapped pocket of liberated gas builds extreme localized pressure and bursts the pipe wall from within.
+- **PROOF:** GATE Energy Flow Assurance Technical Analysis ("Hydrates: Prediction, Mitigation & Remediation Techniques"): external heating liberates large volumes of gas inside the center of a non-porous hydrate plug while both ends remain sealed, overpressurizing and bursting the pipeline locally. ([source](https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques))
 
 ### `OIL-024` — tank_pool_fire_hazards (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume a water-immiscible liquid fuel is immune to boilover solely because it lacks a wide multi-species boiling-point mixture.
@@ -378,6 +462,24 @@
 - **WHEN:** When booking proved undeveloped (PUD) drilling locations and spacing infill wells adjacent to producing unconventional shale parent wells.
 - **WHY:** Depleted parent drainage zones act as pressure sinks that draw child-well hydraulic fractures asymmetrically, watering out or sanding off the parent well while leaving the child well with permanently lower EUR and forcing SEC reserve write-downs.
 - **PROOF:** In unconventional shale plays such as the Permian Basin, fracturing infill child wells near depleted parent wells induces "frac hits" (fracture-driven interactions) that disrupt reservoir pressure and permanently degrade Estimated Ultimate Recovery (EUR) across parent and/or child wells, triggering SEC proved-reserve downward revisions and asset impairments. ([source](https://petro.ai/blog/calculating-eur-change-for-a-frac-hit-parent-well-positive-negative-neutral/))
+
+### `OIL-097` — flow_assurance_hydrates (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on anti-agglomerate Low Dosage Hydrate Inhibitors (LDHIs) as a standalone flow-assurance barrier once produced water cut exceeds 50-75%.
+- **WHEN:** When selecting chemical hydrate mitigation strategies for maturing deepwater subsea oil tiebacks experiencing rising water breakthrough.
+- **WHY:** Unlike thermodynamic inhibitors (MeOH/MEG), anti-agglomerate LDHIs do not shift the hydrate phase boundary—they allow hydrate crystals to form as a slurry dispersed in oil. Above 50-75% water cut, the solid crystal volume fraction makes the slurry too viscous to flow, plugging the line anyway.
+- **PROOF:** GATE Energy Flow Assurance Technical Analysis ("Hydrates: Prediction, Mitigation & Remediation Techniques"): anti-agglomerate LDHIs prevent hydrate crystal bonding rather than crystal formation, creating a dispersed slurry whose rising viscosity limits application to 50-75% maximum water cut. ([source](https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques))
+
+### `OIL-098` — sour_service_metallurgy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER qualify carbon or low-alloy steel sour-service welds solely by bulk base-metal Rockwell C (<=22 HRC) checks or permit >1% Ni or free-machining sulfur steels.
+- **WHEN:** When specifying, welding, or heat-treating pressure-retaining piping and valves exposed to wet gas with H2S partial pressure >=0.3 kPa (0.05 psia).
+- **WHY:** Sulfur poisons atomic hydrogen recombination on steel surfaces, driving nascent hydrogen into the metal lattice where localized hard zones (>250 HV) in un-stress-relieved weld heat-affected zones (or martensite from >1% Ni / sulfur-doped 416 SST) suffer sudden brittle Sulfide Stress Cracking below yield stress with zero wall thinning.
+- **PROOF:** Emerson Technical Bulletin D351798X012_09 & XTD NACE MR0175/ISO 15156 Guide: aqueous H2S >=0.3 kPa (0.05 psia) drives hydrogen-lattice SSC without wall loss; NACE MR0175/ISO 15156 caps weld traverses at <=250 HV / 70.6 HR15N (22 HRC bulk misses HAZ hard zones), limits Ni <=1%, mandates >=621°C (1150°F) PWHT for low-alloy steels, and bans 416 SST. ([source](https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351798x012_09.pdf))
+
+### `OIL-095` — flow_assurance_hydrates (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER depressurize a gas-hydrate-plugged pipeline or subsea flowline from only one side of the plug while high pressure remains trapped behind it.
+- **WHEN:** When remediating a suspected natural-gas hydrate blockage in high-pressure subsea flowlines, export risers, or gathering pipelines.
+- **WHY:** Depressurizing one side causes the plug to dissociate radially from the warm pipe wall first while remaining solid across the bore. The instant wall shear friction fails, upstream trapped pressure accelerates the solid ice mass like a piston past 1,000 ft/s (300 m/s), rupturing downstream bends, tees, or valves on impact.
+- **PROOF:** GATE Energy Flow Assurance Technical Analysis ("Hydrates: Prediction, Mitigation & Remediation Techniques"): radial melting at the pipe wall unseats the solid hydrate plug under differential pressure, hurling it down the line at >1,000 ft/sec and shattering elbows or manifolds; two-sided depressurization via coiled tubing or ROV stab-in is required. ([source](https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques))
 
 ### `OIL-020` — pipeline_cathodic_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely solely on passive galvanic sacrificial-anode cathodic protection for long steel pipelines; power the protection system with an external DC electrical source.

@@ -1,9 +1,9 @@
-# Cryptographic Protocols, ZK & MPC (`89` distilled walls · `23` Diamond S3)
+# Cryptographic Protocols, ZK & MPC (`354` distilled walls · `103` Diamond S3)
 
 > Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (285)
 
 ### `CRYPTO-036` — rsa_fault_injection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT run unprotected RSA signing implementations (such as standard WolfSSL RSA signing) on multi-tenant FPGA-CPU hosts assuming practical Rowhammer key-faulting is too slow or rare.
@@ -29,11 +29,491 @@
 - **WHY:** Ensuring one conditional subtraction suffices requires d / 2^L + 2^X / p < 1, which increases the intermediate multiplication beyond 32 bits for a 31-bit prime; staying within 32 bits leaves insufficient bits in the intermediate result to even see that two subtractions are needed.
 - **PROOF:** zama-ai/tfhe-rs#2037: inequality d / 2^L + 2^X / p < 1 demonstrates that 31-bit primes push single-subtraction multiplication past 32 bits and leave too few intermediate bits to detect two subtractions. ([source](https://github.com/zama-ai/tfhe-rs/issues/2037))
 
+### `CRYPTO-149` — ckks_approximate_decryption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER publish or share CKKS decrypted outputs under standard IND-CPA security assumptions without CPAD defenses
+- **WHEN:** Deploying CKKS in ML inference, statistics, or multi-party pipelines where any untrusted party sees decrypted values
+- **WHY:** CKKS treats RLWE error as numerical approximation noise, so raw decrypted plaintexts expose linear equations in the secret key s via the least significant noise bits, allowing full key recovery.
+- **PROOF:** Li & Micciancio (EUROCRYPT 2021, IACR ePrint 2020/1533) proved CKKS is IND-CPA secure yet suffers practical passive key recovery when decryption results of evaluated ciphertexts are shared or observed. ([source](https://eprint.iacr.org/2020/1533))
+
+### `CRYPTO-151` — exact_fhe_cpad (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume exact discrete FHE schemes like BFV, BGV, or TFHE are immune to CPAD key-recovery attacks
+- **WHEN:** Exposing homomorphic evaluation plus decryption results in BFV, BGV, or TFHE deployments without CPAD mitigations
+- **WHY:** Adversarially engineered ciphertexts can be pushed to decryption-error boundaries across repeated queries, converting exact decryption outcomes into a side channel that reconstructs the secret key.
+- **PROOF:** Checri, Sirdey, Boudguiga, and Bultel (CRYPTO 2024) recovered full secret keys on SEAL (BFV/BGV), OpenFHE (BFV/BGV), Lattigo (BFV), and TFHElib in minutes to ~1 hour using thousands of ciphertexts and up to ~1M queries. ([source](https://cea.hal.science/cea-04706832/document))
+
+### `CRYPTO-155` — ntru_subfield_lattice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER instantiate NTRU-based FHE schemes with an overstretched modulus q relative to ring dimension n
+- **WHEN:** Selecting large ciphertext moduli q to accommodate multiplicative depth in NTRU-style FHE or multilinear schemes
+- **WHY:** An overstretched modulus induces an unusually dense sublattice inside a cyclotomic subfield, letting an attacker solve a much lower-dimensional lattice problem and lift the short vector back to break the scheme.
+- **PROOF:** Albrecht, Bai, and Ducas (CRYPTO 2016) broke overstretched NTRU FHE assumptions (LTV and YASHE) via a subfield lattice attack reducing security to sub-exponential or polynomial time. ([source](https://ir.cwi.nl/pub/24689))
+
+### `CRYPTO-164` — halo2_multipoint_query_collision (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow duplicate (polynomial, evaluation_point) queries to pass unmerged or unchecked in a PLONK/Halo2 multipoint opening argument
+- **WHEN:** Implementing or extending KZG/IPA multipoint polynomial opening protocols across Halo2 gates, lookups, or custom verifier forks
+- **WHY:** When the same polynomial is queried twice at the same evaluation point, un-reconciled duplicate queries let a prover supply conflicting claimed evaluations where one opening silently overrides or escapes consistency verification, collapsing overall protocol soundness with a single extra query.
+- **PROOF:** Halo2 multipoint opening "query collision" soundness vulnerability disclosed mid-2025 affecting Zcash, PSE, and Axiom Halo2 proving system implementations. ([source](https://blog.zksecurity.xyz/posts/halo2-query-collision/))
+
+### `CRYPTO-167` — zkvm_chip_ordering_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust a prover-supplied chip-to-preprocessed-column ordering map in a multi-table STARK zkVM without verifying exact canonical index bijection
+- **WHEN:** Implementing modular multi-chip AIR/STARK verifiers that bind dynamic execution chips to fixed preprocessed commitment columns
+- **WHY:** If the verifier indexes preprocessed commitments through an unvalidated prover-supplied HashMap, an attacker can permute or alias chip identities to open unrelated preprocessed columns against execution traces and forge valid proofs for false VM executions.
+- **PROOF:** Succinct SP1 security advisory ("Missing Validation of Chip Ordering", patched prior to SP1 v4.0.0 / SP1 Turbo) where prover-supplied chip_ordering HashMap bypassed preprocessed column checks. ([source](https://blog.succinct.xyz/sp1-security-update-1-27-25/))
+
+### `CRYPTO-171` — circom_o2_unused_public_input (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave public inputs participating only in linear or no constraints under Circom default --O2 compilation without a non-linear binding constraint
+- **WHEN:** Passing metadata public inputs (e.g., recipient address, fee, relayer, refund) into Circom Groth16/PLONK circuits compiled with --O2
+- **WHY:** Circom's --O2 simplifier eliminates unused signals and substitutes out purely linear constraints, silently stripping public inputs from the R1CS matrix or shifting input indices so attackers can swap recipient or fee parameters arbitrarily on an existing valid proof.
+- **PROOF:** Circom --O2 full-simplification constraint pruning documented in 0xPARC zk-bug-tracker (Tornado Cash non-linear squaring workaround) and Circom compiler reports. ([source](https://stackoverflow.com/questions/77688466/circom-compiler-removes-crucial-constraint-after-simplication))
+
+### `CRYPTO-177` — fiat_shamir_transcripts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT implement Fiat-Shamir transcripts directly from academic Bulletproofs pseudocode without adding missing public commitments and parameters.
+- **WHEN:** When translating interactive Bulletproofs range proofs into non-interactive Fiat-Shamir implementations.
+- **WHY:** Omitted public commitments let a malicious prover select values after deriving challenges, breaking soundness and forging arbitrary range proofs.
+- **PROOF:** Trail of Bits Frozen Heart Bulletproofs disclosure (April 2022) showed the paper's omitted Fiat-Shamir bindings enabled proof forgery in codebases such as Incognito Chain. ([source](https://zokyo-auditing-tutorials.gitbook.io/zokyo-tutorials/tutorial-16-zero-knowledge-zk/bugs-in-the-wild/bulletproofs-paper-frozen-heart))
+
+### `CRYPTO-180` — kzg_batching (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compute the final KZG batching challenge u without binding late-round evaluation claims and opening commitments into the transcript.
+- **WHEN:** When batching multi-point KZG polynomial openings (e.g., at z and wz) in PlonK verifiers using a single challenge u.
+- **WHY:** Decoupling opening commitments like [W_z]_1 and [W_{zw}]_1 or evaluation scalars from u gives provers degrees of freedom to pass forged state transitions.
+- **PROOF:** OpenZeppelin's Linea PLONK verifier audit uncovered the Last Challenge Attack where omitted late-round elements broke final KZG batching soundness. ([source](https://www.openzeppelin.com/news/the-last-challenge-attack))
+
+### `CRYPTO-182` — groth16_trusted_setup (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER retain unverified or unused polynomial evaluation elements in a SNARK CRS/proving key outside the span required by honest provers.
+- **WHEN:** When designing or auditing trusted setup ceremonies and key generation for pairing-based zk-SNARKs.
+- **WHY:** Unused bypass elements in the ceremony output let any party holding the public setup transcript forge valid proofs without knowing toxic waste.
+- **PROOF:** CVE-2019-7167 (Ariel Gabizon, Zcash BCTV14 Sprout) showed public MPC setup artifacts contained unused bypass elements enabling infinite counterfeiting prior to Sapling. ([source](https://github.com/MyHush/hush/issues/162))
+
+### `CRYPTO-184` — groth16_malleability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use the hash or raw bytes of a Groth16 proof (pi_A, pi_B, pi_C) as a replay-protection nonce, receipt ID, or nullifier.
+- **WHEN:** When building smart-contract claim systems, mixers, or state transitions verified by standard Groth16.
+- **WHY:** Anyone can algebraically re-randomize a valid Groth16 proof into a distinct valid proof for identical public inputs without the witness, enabling double-claims.
+- **PROOF:** Zcash Sapling protocol spec and snarkjs/Zellic audit guidance note Groth16 proof re-randomizability requires circuit-bound nullifiers and SIGHASH binding signatures. ([source](https://zips.z.cash/protocol/sapling.pdf))
+
+### `CRYPTO-185` — groth16_circuit_aliasing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER index on-chain nullifiers or public commitments by raw uint256 before checking strict inequality x < r against the SNARK scalar field order.
+- **WHEN:** When EVM smart contracts pass 256-bit uint256 public inputs into BN254 Groth16 or PLONK verifiers.
+- **WHY:** Because 2^256 - 1 exceeds the BN254 scalar field order r, x and x + r alias identically inside the circuit while looking distinct to on-chain storage.
+- **PROOF:** 0xPARC ZK Bug Tracker and Veridise/Zellic audits document double-spend exploits where unchecked uint256 nullifiers bypassed uniqueness via x + p aliasing. ([source](https://github.com/0xPARC/zk-bug-tracker))
+
+### `CRYPTO-187` — fri_soundness_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine or roll lower-degree reduced-opening polynomials into a FRI folding accumulator without distinct random scaling powers (beta^2).
+- **WHEN:** When implementing batched FRI opening and polynomial folding inside STARK verifiers such as Plonky3.
+- **WHY:** Missing random scaling powers allow a malicious prover to grind or craft high-degree components that cancel during folding, breaking low-degree soundness.
+- **PROOF:** zkSecurity and Scroll/OpenVM Plonky3 FRI audits disclosed missing beta^2 scaling during polynomial roll-in, patched in Plonky3 and OpenVM v1.2.0. ([source](https://bugs.zksecurity.xyz/bugs/openvm-org%2Fopenvm%2FGHSA-4w7p-8f9q-f4g2))
+
+### `CRYPTO-193` — threshold_ecdsa_abort (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a Lindell17 2PC-ECDSA signing service to continue or silently retry subsequent sessions after a signing abort or proof failure
+- **WHEN:** Handling failed signature verification or protocol aborts in two-party ECDSA client-server wallets
+- **WHY:** Continuing operation after an injected malformed message turns each subsequent abort or success outcome into a single-bit oracle on the counterparty's private share, reconstructing the entire key bit by bit.
+- **PROOF:** Fireblocks BitForge CVE-2023-33242 (August 2023) exploited abort-ignoring Lindell17 wallet implementations to extract full ECDSA private keys in roughly 200 to 256 failed signing attempts. ([source](https://www.fireblocks.com/blog/lindell17-abort-vulnerability-technical-report))
+
+### `CRYPTO-195` — threshold_ecdsa_zkp (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify composite-order discrete-log-relation proofs (dlnproof) in TSS setups without proving the auxiliary modulus lacks small prime factors
+- **WHEN:** Validating Ring-Pedersen or auxiliary composite-modulus zero-knowledge proofs in GG18, GG20, or CGGMP21
+- **WHY:** Small prime factors inside the composite group order allow a malicious prover to split the challenge space across small subgroups and forge valid dlnproof transcripts for non-existent discrete logarithms.
+- **PROOF:** Verichains TSSHOCK (Black Hat USA 2023) used the c-split attack against composite-order dlnproof checks to forge proofs and extract full MPC keys in 1 to 2 signatures without triggering aborts. ([source](https://hexens.io/blog/mpc-attacks-p1))
+
+### `CRYPTO-196` — cggmp_paillier_blum_zkp (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement CGGMP21 Figure 16 Paillier-Blum modulus zero-knowledge proof verification verbatim from the 2021 publication without the CGGMP24 validation fix
+- **WHEN:** Verifying Paillier-Blum RSA moduli during distributed key generation or refresh in CGGMP21/CGGMP24 protocols
+- **WHY:** A specification-to-proof gap in the 2021 Figure 16 verifier omits a required validation check on the Paillier-Blum proof data, enabling a single corrupt participant to bypass parameter soundness and recover the entire threshold key.
+- **PROOF:** DFNS disclosure and CVE-2025-66016 (Nov 2025, CVSS ~9.3) in cggmp21 < v0.6.3 and cggmp24 < v0.7.0-alpha.2 showed a missing check in Figure 16 allowed a single malicious signer to reconstruct the full private key. ([source](https://rustsec.org/advisories/RUSTSEC-2025-0130.html))
+
+### `CRYPTO-197` — threshold_ecdsa_presignatures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply mutable BIP32 additive key derivation paths onto already-computed threshold ECDSA presignatures without re-randomizing the presignature
+- **WHEN:** Serving non-hardened BIP32 HD wallet signatures from pre-computed offline ECDSA presignatures
+- **WHY:** Choosing or mutating an additive public key tweak after presignature commitments are already fixed exposes an algebraic cube-root collision surface that degrades unforgeability well below the 128-bit security target.
+- **PROOF:** Groth and Shoup (Eurocrypt 2022) proved naive additive derivation with presignatures vulnerable to a cube-root attack; CVE-2025-66017 (Nov 2025) showed Presignature::set_derivation_path dropped security to roughly 85 bits. ([source](https://github.com/advisories/GHSA-8frv-q972-9rq5))
+
+### `CRYPTO-198` — threshold_ecdsa_presignatures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER issue threshold ECDSA partial signatures from presignatures on raw pre-hashed digests without observing and validating the original unhashed message
+- **WHEN:** Exposing a presignature online-signing interface in threshold ECDSA custody engines
+- **WHY:** Signing arbitrary externally supplied 32-byte digests breaks the enhanced unforgeability proof assumptions of presignatures, letting a caller craft algebraic challenge digests against fixed R commitments to forge signatures.
+- **PROOF:** CVE-2025-66017 (Nov 2025, CVSS ~8.2) in cggmp21 <= v0.6.3 and cggmp24 v0.7.0-alpha.1 revealed Presignature::issue_partial_signature on raw digests enabled signature forgery attacks until patched in cggmp24 v0.7.0-alpha.2. ([source](https://www.cve.org/CVERecord?id=CVE-2025-66017))
+
+### `CRYPTO-199` — threshold_schnorr_concurrency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy naive two-round Schnorr multi-signature protocols in concurrent signing environments without cross-commitment nonce binding
+- **WHEN:** Allowing multiple 2-round Schnorr or MuSig signing sessions to interleave concurrently across network participants
+- **WHY:** An adversary interleaving parallel sessions maps honest nonce commitments and hash challenges to the ROS problem, applying Wagner's k-sum algorithm in sub-exponential time to forge signatures for an attacker-controlled key.
+- **PROOF:** Drijvers et al., 'On the Security of Two-Round Multi-Signatures' (IACR ePrint 2018/417, IEEE S&P 2019), broke BCJ, MWLD, CoSi, and original 2-round MuSig via Wagner's k-sum generalized birthday attack. ([source](https://bford.info/pub/sec/two-round-multisig.pdf))
+
+### `CRYPTO-201` — frost_nonce_generation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER derive threshold Ed25519 or FROST signing nonces deterministically from the secret share and message as specified in single-party RFC 8032
+- **WHEN:** Implementing FROST-Ed25519 or multi-party EdDSA signing compatible with RFC 8032 verification
+- **WHY:** A malicious co-signer can initiate two sessions on the exact same message with different peer commitment lists; the honest signer deterministically reuses R_i while group challenge c shifts, immediately solving for s_i.
+- **PROOF:** IETF RFC 9591 explicitly forbids RFC 8032 deterministic nonces in FROST-Ed25519 and mandates fresh randomized Round-1 nonces (D_i, E_i) to prevent co-signer share extraction. ([source](https://www.ietf.org/archive/id/draft-irtf-cfrg-frost-13.html))
+
+### `CRYPTO-208` — ec_parameter_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept X.509 or TLS ECC public keys with custom or explicit curve parameters without verifying exact equality to trusted named curve parameters including generator G
+- **WHEN:** Parsing ECC public keys or certificates that permit explicit curve domain parameters
+- **WHY:** Allowing caller-supplied curve parameters or generator points lets an adversary substitute a known discrete-logarithm base for an existing public key, bypassing signature verification while appearing to match the trusted curve OID.
+- **PROOF:** CVE-2020-0601 (CurveBall) in Windows CryptoAPI (crypt32.dll) failed to validate ECC curve parameters on NIST P-256 certificates, enabling TLS and code-signing certificate spoofing. ([source](https://is.muni.cz/th/maq0p/sbapr_final_digital.pdf))
+
+### `CRYPTO-211` — ed25519_consensus_divergence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mix cofactorless and cofactored Ed25519 verification equations across nodes in a distributed consensus protocol
+- **WHEN:** Selecting or upgrading Ed25519 verification libraries for blockchain or BFT state machines
+- **WHY:** Libraries differ on whether they multiply the verification equation by cofactor 8 or reject torsion components, so edge-case signatures accepted by one implementation and rejected by another trigger permanent consensus forks.
+- **PROOF:** Henry de Valence ("It's 255:19AM", 2020) and Zcash ZIP-215 analyzed chain-split risks from inconsistent Ed25519 validation rules across libraries. ([source](https://hdevalence.ca/blog/2020-10-04-its-25519am/))
+
+### `CRYPTO-220` — montgomery_twist_security (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy an x-coordinate-only Montgomery ladder on an elliptic curve whose quadratic twist is not twist-secure without explicit curve-membership checks
+- **WHEN:** Designing or porting x-coordinate-only Montgomery ladder ECDH to custom or legacy curves
+- **WHY:** Because x-only ladders never inspect the y-coordinate, any x-value failing to yield a square y^2 on E actually computes arithmetic on the quadratic twist E', allowing private-key recovery if E' has small subgroups.
+- **PROOF:** Daniel J. Bernstein (yp.to Curve25519 specification) and ECC twist analyses establish that unvalidated x-only ladders map non-curve x values onto the quadratic twist E'. ([source](https://safecurves.cr.yp.to/twist.html))
+
+### `CRYPTO-222` — ecc_constant_time_arithmetic (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume constant-time source-level masks in Curve25519 or ECC libraries survive compiler optimization passes intact
+- **WHEN:** Compiling Rust or C constant-time ECC scalar multiplication routines under optimizing toolchains
+- **WHY:** Optimizing compilers like LLVM can transform conditional-select masks or boolean arithmetic back into secret-dependent branches, reintroducing timing side-channels in Curve25519 implementations.
+- **PROOF:** OpenCVE advisories for curve25519-dalek documented timing side-channels introduced when compiler optimizations (LLVM) stripped constant-time assurances. ([source](https://app.opencve.io/cve/?product=curve25519-dalek&vendor=dalek))
+
+### `CRYPTO-223` — ml_kem_timing_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use native integer division or modulo operators on secret-dependent numerators during ML-KEM or Kyber decryption and coefficient decompression.
+- **WHEN:** When implementing polynomial coefficient compression, decompression, or modular reduction over modulus q in lattice KEMs on CPUs or microcontrollers.
+- **WHY:** Hardware integer division instructions such as Arm UDIV execute in variable time based on operand magnitude, creating timing leakage on secret polynomial values that accumulates across decapsulation queries to expose the secret key.
+- **PROOF:** KyberSlash1 and KyberSlash2 (Bernstein et al., kyberslash.cr.yp.to, IACR TCHES 2025) compromised Kyber reference code, liboqs, and PQClean derivatives, recovering keys in minutes (KyberSlash2) to hours (KyberSlash1) on Arm Cortex-M4 and Cortex-A7. ([source](https://kyberslash.cr.yp.to/papers.html))
+
+### `CRYPTO-227` — falcon_fp_determinism (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on platform-native IEEE-754 floating-point rounding or non-deterministic math libraries in Falcon SamplerZ without strict cross-CPU arithmetic equivalence.
+- **WHEN:** When porting FN-DSA / Falcon signers across heterogeneous CPU instruction sets, FMA units, or hardware accelerators while preserving Renyi divergence bounds.
+- **WHY:** Sub-ULP rounding discrepancies or subtle precision errors across hardware platforms perturb the discrete Gaussian distribution away from its theoretical trapdoor parameters, causing observable output biases that leak the secret key under repeated signing.
+- **PROOF:** "Do Not Disturb a Sleeping Falcon" (Eurocrypt 2025) showed small floating-point discrepancies in sensitive samplers leak secret keys under specific query conditions, motivating floating-point-free fixed-point samplers like FixSampZ (ePrint 2026/2731). ([source](https://artifacts.iacr.org/eurocrypt/2025/a4/))
+
+### `CRYPTO-232` — isogeny_torsion_break (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design or deploy supersingular isogeny protocols that expose the image of smooth-order torsion-point bases under a secret isogeny.
+- **WHEN:** When evaluating or constructing post-quantum key exchange from supersingular elliptic curve isogenies (such as SIDH or SIKE).
+- **WHY:** Torsion-point evaluations provide auxiliary algebraic degree information that embeds the secret 1-dimensional isogeny into a 2-dimensional abelian surface split by Richelot isogenies, breaking the scheme in classical polynomial time.
+- **PROOF:** Castryck and Decru's torsion-point algebraic attack broke SIKE/SIDH in classical polynomial time, resulting in SIKE's complete withdrawal from the NIST PQC standardization process. ([source](https://pure.ecnu.edu.cn/en/publications/rejected-signatures-challenges-pose-new-challenges-key-recovery-o/))
+
+### `CRYPTO-235` — hybrid_kem_combiner_binding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine classical and post-quantum KEM shared secrets (e.g., X25519 + ML-KEM) using a raw XOR or KDF over secrets alone without binding ciphertexts and public keys.
+- **WHEN:** When designing or implementing hybrid post-quantum KEM combiners for TLS 1.3, HPKE, or custom key-establishment protocols.
+- **WHY:** Omitting component ciphertexts and public keys from the split-key PRF breaks LEAK-BIND-K-PK and LEAK-BIND-K-CT guarantees, allowing active attackers to re-encapsulate, substitute public keys, or tamper with one component ciphertext while preserving the final key.
+- **PROOF:** IETF/IRTF CFRG hybrid KEM specifications (draft-irtf-cfrg-hybrid-kems) mandate multi-PRF combiners hashing both shared secrets alongside component ciphertexts and public keys to preserve IND-CCA security and binding. ([source](https://datatracker.ietf.org/doc/draft-irtf-cfrg-hybrid-kems/))
+
+### `CRYPTO-238` — gcm_short_tag_forgery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy AES-GCM with short authentication tags (<96 bits) on multi-block messages assuming 2^-t security
+- **WHEN:** Truncating AES-GCM tags to 32 or 64 bits for IoT, 5G radio links, or low-latency media streams
+- **WHY:** Because squaring and constant multiplication in GF(2^128) are GF(2)-linear and GCM XORs keystream K0 onto GHASH rather than encrypting GHASH with the block cipher (unlike CWC), an attacker can solve linear equations over ciphertext blocks at power-of-two offsets to force leading tag bits to zero, halving effective tag strength on megabyte payloads.
+- **PROOF:** Niels Ferguson (2005-05-20), Sec. 3-4 & 10: On a 2^17-block (~2 MB) message with a 32-bit tag, flipping 17 power-of-two blocks D1..D17 zeroes 16 leading tag bits over GF(2), reducing forgery probability from 2^-32 to 2^-16 (n - k effective bits for 2^k blocks). ([source](https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/cwc-gcm/ferguson2.pdf))
+
+### `CRYPTO-239` — gcm_short_tag_forgery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an occasional forged short-tag GCM packet is benign even in ephemeral media streams
+- **WHEN:** Evaluating tag truncation in real-time voice, video, or telemetry protocols using AES-GCM
+- **WHY:** Unlike ideal MACs where forged packets stay independent, a single accepted GCM forgery reveals n - (k-1) linear constraints on the static GHASH key H, shrinking the unknown bit-vector subspace so the attacker can force more tag bits to zero on the next query and completely extract H for 100% arbitrary forgery.
+- **PROOF:** Niels Ferguson (2005-05-20), Sec. 5-5.1: Each successful forgery leaks linear equations on H in GF(2), accelerating subsequent attempts; on an 8-bit tag 48-byte voice stream at 5 forgeries/sec, <1,000 attempts (~3 minutes) recover all 128 bits of H. ([source](https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/cwc-gcm/ferguson2.pdf))
+
+### `CRYPTO-245` — key_committing_aead (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume AES-GCM, ChaCha20-Poly1305, or AES-GCM-SIV ciphertexts uniquely commit to a single key or plaintext
+- **WHEN:** Using AEAD in multi-recipient encryption, abuse-reporting/message franking, envelope encryption (e.g., AWS SDK), or sender-chosen key protocols
+- **WHY:** Standard AEADs use algebraic polynomial MACs (GHASH, Poly1305, POLYVAL) and XOR stream encryption rather than collision-resistant commitments; an adversary holding two or more keys can solve a linear system for sacrificial ciphertext blocks so the same tag verifies under every key while decrypting to completely different valid files.
+- **PROOF:** Paul Grubbs (Black Hat USA 2020, 'Hunting Invisible Salamanders', summarizing Dodis/Grubbs/Ristenpart/Woodage CRYPTO '18 ePrint 2019/016): Using Vandermonde linear interpolation over GF(2^128) in O(k^2) time for m >= k blocks, an attacker crafts one AES-GCM ciphertext that decrypts as valid JPEG under K1 and innocuous BMP under K2, bypassing Facebook Messenger message franking. ([source](https://i.blackhat.com/USA-20/Thursday/us-20-Grubbs-Hunting-Invisible-Salamanders-Cryptographic-Insecurity-With-Attacker-Controlled-Keys.pdf))
+
+### `CRYPTO-246` — key_committing_aead (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decrypt untrusted ciphertexts with password-derived or low-entropy keys using non-committing AEADs like AES-GCM or ChaCha20-Poly1305
+- **WHEN:** Building password-authenticated key exchange (PAKE/OPAQUE), encrypted backups, or proxy authentication (Shadowsocks) where an adversary can probe decryption success/failure
+- **WHY:** Because polynomial-MAC AEADs allow multi-key collisions, an attacker sends one ciphertext crafted to authenticate under thousands of candidate keys simultaneously, turning a binary accept/reject decryption oracle into a set-membership binary search that compresses online brute-force from linear to logarithmic queries.
+- **PROOF:** Sanketh Menda (RWC 2023 slides) & Paul Grubbs (BH USA 2020), citing Len, Grubbs, Ristenpart ('Partitioning Oracle Attacks', ePrint 2020/1491): A single AES-GCM ciphertext collides across up to k=4,096 keys, yielding ~6x faster password recovery on Shadowsocks UDP and breaking early non-compliant OPAQUE implementations (worst-case 2^20 passwords in 20 queries). ([source](https://snkth.com/talks/rwc2023/slides.pdf))
+
+### `CRYPTO-247` — context_committing_aead (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on zero-padding plaintext redundancy (0^2λ || M) or appending H(K) alone to stop multi-context AEAD equivocation
+- **WHEN:** Retrofitting existing AEADs for commitment in protocols where nonce N or associated data A can vary across recipients or verifiers
+- **WHY:** Key-only commitment fails to bind the nonce N and associated data A to the ciphertext; an adversary reusing the same key K with distinct (N1, A1) and (N2, A2) can still induce divergent plaintexts or context-discovery attacks unless full context commitment over (K, N, A, M) such as CTX H(K, N, A, T) || C or OCH is enforced.
+- **PROOF:** Sanketh Menda (RWC 2023 slides 12, 15-19), citing Bellare & Hoang (ePrint 2022/268) and Menda/Len/Grubbs/Ristenpart (2023): Even when K1 = K2 and key commitment holds, varying (N1, A1) != (N2, A2) breaks AES-GCM, ChaCha20-Poly1305, AES-GCM-SIV, AES-OCB3, AES-SIV, zero-padding, and H(K)||C. ([source](https://snkth.com/talks/rwc2023/slides.pdf))
+
+### `CRYPTO-248` — tweakable_block_cipher_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy OCB2 (ISO/IEC 19772) in any legacy or compatibility cryptographic profile despite its published security proof
+- **WHEN:** Selecting or auditing ISO/IEC 19772 blockcipher AEAD modes or custom XEX* tweakable blockcipher compositions
+- **WHY:** OCB2 invokes its internal XEX* tweakable blockcipher outside the input-domain preconditions assumed by its provable-security reduction during final-block checksum processing, creating algebraic collisions between encryption and authentication tweaks that break both authenticity and confidentiality against active attackers.
+- **PROOF:** Inoue, Iwata, Minematsu, & Poettering, 'Cryptanalysis of OCB2: Attacks on Authenticity and Confidentiality' (IACR ePrint 2019/311, CRYPTO 2019; building on 2018/1040): OCB2's checksum/tag step violates XEX* tweakable blockcipher domain restrictions, yielding single-query forgeries, universal forgeries, and full active plaintext recovery, forcing ISO removal (OCB1/OCB3 unaffected). ([source](https://eprint.iacr.org/2019/311))
+
+### `CRYPTO-251` — ecdsa_hnp_lattice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sub-bit probabilistic nonce side-channel leaks are too noisy to break ECDSA keys
+- **WHEN:** Evaluating side-channel leakage thresholds for ECDSA Montgomery ladder implementations
+- **WHY:** While standard lattice HNP reductions stall below one deterministic leaked bit per signature, Fourier-based HNP solvers accumulate tiny statistical biases in the nonce MSB across large signature sets to recover the private scalar.
+- **PROOF:** LadderLeak (IACR ePrint 2020/615) broke ECDSA implementations on curves including NIST P-192 and sect163r1 using Bleichenbacher Fourier analysis when Montgomery ladder timing leaked under 1 bit of MSB nonce information. ([source](https://www.lattices.io/guides/hidden-number-problem))
+
+### `CRYPTO-252` — ecdsa_hnp_lattice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on hardware or Common Criteria TPM certification as proof of constant-time ECDSA/ECSchnorr signing
+- **WHEN:** Deploying hardware TPMs or firmware secure enclaves for network-exposed ECDSA/ECSchnorr signing
+- **WHY:** Certified firmware and silicon TPMs frequently implement variable-time scalar arithmetic based on nonce bit-length, allowing local or remote timing observers to extract 256-bit keys through lattice reduction.
+- **PROOF:** TPM-Fail demonstrated private key recovery via HNP lattice attacks against Common Criteria-certified Intel fTPM and STMicroelectronics hardware TPMs, including remote StrongSwan IPsec VPN keys. ([source](https://arxiv.org/abs/1911.05673))
+
+### `CRYPTO-254` — rfc6979_fault_attacks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy pure unhedged deterministic RFC 6979 ECDSA on physical or fault-exposed signing devices
+- **WHEN:** Designing ECDSA signing routines for smartcards, HSMs, hardware wallets, or glitchable CPUs
+- **WHY:** Pure deterministic derivation guarantees identical nonce inputs on repeated signing of the same message, allowing a single induced fault in the hash or DRBG state to yield paired signatures that expose the private key; fresh local entropy hedging is required.
+- **PROOF:** Poddebniak et al. (IACR ePrint 2017/1014, IEEE EuroS&P) demonstrated full key extraction via single-fault differential/lattice analysis against deterministic RFC 6979 signatures, motivating IETF CFRG hedged ECDSA. ([source](https://datatracker.ietf.org/doc/draft-irtf-cfrg-det-sigs-with-noise/04/))
+
+### `CRYPTO-258` — rsa_small_exponent_forgery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify RSA PKCS#1 v1.5 signatures by prefix-matching the ASN.1 digest without checking right-alignment to modulus end
+- **WHEN:** Parsing decrypted signature blocks in RSA PKCS#1 v1.5 verifiers, particularly with e=3
+- **WHY:** When trailing garbage bytes are permitted in the low-order bits, an attacker can construct a valid-looking prefix followed by arbitrary suffix bits whose exact integer cube root is smaller than N^(1/3), bypassing the private key completely.
+- **PROOF:** Bleichenbacher's 2006 e=3 RSA forgery demonstrated that verifiers ignoring trailing garbage bytes after the hash accept integer cube roots of crafted padded blocks that never wrap modulo N. ([source](https://csrc.nist.rip/news-highlights/RSA-statement_10-17-06_.pdf))
+
+### `CRYPTO-264` — merkle_trees (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT balance odd-sized Merkle tree layers by duplicating the trailing node hash without rejecting duplicate adjacent leaves.
+- **WHEN:** Constructing or verifying Merkle roots over variable-count lists (such as blockchain transactions) that handle odd layer counts.
+- **WHY:** Odd-node duplication makes [A, B, C] and [A, B, C, C] yield the exact same Merkle root; an attacker mutates a valid batch into an invalid one with the same root hash, poisoning validity caches keyed by root or block hash.
+- **PROOF:** CVE-2012-2459 in bitcoind (<0.6.1/0.6.2), found by Forrest Voight, allowed appending duplicate trailing transactions to preserve the hash(x || x) Merkle root while invalidating the block, poisoning peers' invalidity caches into consensus DoS. ([source](https://bitcoinops.org/en/topics/cve/))
+
+### `CRYPTO-266` — hash_constructions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume concatenating two independent n-bit Merkle-Damgard hashes H1(m) || H2(m) yields n-bit collision resistance.
+- **WHEN:** Combining two n-bit iterated hash functions by concatenation to hedge against single-primitive collision breaks or raise collision strength.
+- **WHY:** Joux multicollisions generate 2^{n/2} distinct inputs colliding in H1 in only (n/2) * 2^{n/2} work; a birthday search over those 2^{n/2} colliding inputs then finds a simultaneous collision in H2 in O(n * 2^{n/2}) total work instead of 2^n.
+- **PROOF:** Antoine Joux (2004, NIST hash literature) proved finding a 2^t-multicollision in an n-bit iterated Merkle-Damgard hash takes t * 2^{n/2} evaluations, dropping concatenated H1 || H2 collision security from 2^n down to O(n * 2^{n/2}). ([source](https://csrc.nist.gov/pubs/journal/2015/06/new-secondpreimage-attacks-on-hash-functions/final))
+
+### `CRYPTO-267` — hash_constructions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an n-bit Merkle-Damgard hash retains 2^n second-preimage resistance over long messages of 2^k blocks.
+- **WHEN:** Relying on second-preimage resistance of SHA-256/SHA-512 over massive multi-gigabyte blobs or long unframed Merkle-Damgard inputs.
+- **WHY:** Expandable messages let an attacker match any chosen prefix length while landing on a fixed chaining state, then bridge into one of the target message's 2^k intermediate states to satisfy the final length-strengthened block at sub-2^n cost.
+- **PROOF:** Kelsey and Schneier (2005) proved that building a Joux-based expandable message (cost t * 2^{n/2}) plus a bridge block into a 2^k-block target cuts Merkle-Damgard second-preimage complexity to 2^{n-k} + t * 2^{n/2}. ([source](https://www.aumasson.jp/blake/book/blake-book-chap2.pdf))
+
+### `CRYPTO-274` — algebraic_hashes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT replace conservative MDS linear matrices in Poseidon/HADES hashes with sparse or non-MDS matrices solely to reduce ZK constraints without proving absence of iterative subspace trails.
+- **WHEN:** Optimizing linear diffusion matrices in arithmetization-oriented hashes for R1CS, PlonK, or STARK constraint count reduction.
+- **WHY:** Weak or sparse non-MDS diffusion matrices allow state vectors in specific subspaces to avoid activating S-boxes across consecutive partial rounds, collapsing full-round diffusion and lowering polynomial system solving complexity.
+- **PROOF:** Algebraic cryptanalysis of Poseidon/Poseidon2 linear layers (UPC/ePrint HADES studies) shows weakening MDS matrices to save arithmetic gates introduces invariant or iterative subspace trails that enable round-skipping attacks. ([source](https://upcommons.upc.edu/bitstreams/6ee7a609-2d0d-4d36-9576-e27f23f3b723/download))
+
+### `CRYPTO-277` — ssh_binary_packet_protocol (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER preserve pre-key-exchange packet sequence numbers across NEWKEYS while allowing unauthenticated handshake extensions.
+- **WHEN:** Designing or implementing SSH Binary Packet Protocol key exchange with ChaCha20-Poly1305 or CBC-EtM modes.
+- **WHY:** Unauthenticated handshake packets such as EXT_INFO can be injected or dropped to shift sequence counters, silently truncating initial encrypted channel messages without triggering MAC failure.
+- **PROOF:** Terrapin (CVE-2023-48795; Bäumer, Brinkmann, Schwenk, USENIX Security 2024) affected >70% of scanned SSH servers preferring ChaCha20-Poly1305 or -etm@openssh.com modes; mitigated by kex-strict resetting counters on NEWKEYS. ([source](https://www.usenix.org/conference/usenixsecurity24/presentation/b%C3%A4umer))
+
+### `CRYPTO-279` — tls_cross_protocol_auth (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse TLS wildcard or multi-service certificates across distinct application protocols without strict ALPN and SNI enforcement.
+- **WHEN:** Deploying HTTPS alongside non-HTTP TLS services (SMTP, IMAP, FTP) on the same domain or certificate.
+- **WHY:** Without application-protocol binding in the TLS handshake, a MitM redirects HTTPS traffic to another service sharing the certificate, bypassing Same-Origin Policy to inject commands or steal cookies.
+- **PROOF:** ALPACA (Brinkmann et al., USENIX Security / IACR ePrint 2019/347) demonstrated cross-protocol TLS redirection across HTTPS, SMTP, IMAP, and FTP servers sharing certificates. ([source](https://eprint.iacr.org/2019/347))
+
+### `CRYPTO-290` — dvfs_power_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume constant-cycle instruction execution prevents remote timing key recovery on x86 CPUs with DVFS
+- **WHEN:** Exposing constant-time cryptographic endpoints over a network on modern Intel or AMD processors
+- **WHY:** Dynamic voltage and frequency scaling lowers CPU clock speed in proportion to data-dependent power draw, converting Hamming-weight power leakage into wall-clock latency differences.
+- **PROOF:** Wang et al. (USENIX Security 2022, hertzbleed.com) extracted full SIKE keys remotely via millisecond-scale DVFS frequency throttling driven by data-dependent power differences. ([source](https://www.hertzbleed.com))
+
+### `CRYPTO-292` — microarchitectural_prefetchers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat constant-time memory access patterns as safe on Apple Silicon CPUs equipped with Data Memory-Dependent Prefetchers
+- **WHEN:** Running constant-time classical or post-quantum cryptography on Apple Silicon M-series or A-series processors
+- **WHY:** The DMP inspects loaded data contents and speculatively dereferences values resembling virtual pointers into cache, creating value-dependent cache timing leaks without secret-dependent addresses.
+- **PROOF:** GoFetch (USENIX Security 2024, gofetch.fail) broke constant-time OpenSSL DH, Go RSA, CRYSTALS-Kyber, and CRYSTALS-Dilithium on M1/M2/M3 and A14 chips via DMP pointer-value dereferencing. ([source](https://gofetch.fail/))
+
+### `CRYPTO-295` — cache_bank_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume cache-line-uniform scatter-gather memory layouts defeat L1 data cache timing attacks on multi-banked caches
+- **WHEN:** Protecting secret lookup tables in modular exponentiation using scatter-gather layouts across cache lines
+- **WHY:** L1 data caches partitioned into parallel banks stall when concurrent accesses hit the same bank, leaking sub-cache-line offset bits despite uniform cache-line occupancy.
+- **PROOF:** CacheBleed (Yarom, Genkin, Heninger, CHES 2016, ePrint 2016/224) recovered 4096-bit RSA keys from constant-time OpenSSL 1.0.2f in ~16,000 decryptions via L1D cache-bank conflicts. ([source](https://eprint.iacr.org/2016/224))
+
+### `CRYPTO-298` — fault_injection_rsa_crt (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER output an RSA-CRT signature without verifying the recombined result or applying fault-infective CRT recombination.
+- **WHEN:** When deploying RSA signing accelerated via the Chinese Remainder Theorem (CRT) on hardware exposed to voltage, clock, EM, or laser glitches.
+- **WHY:** Corrupting one CRT branch (mod p) while leaving mod q intact produces a faulty signature whose e-th power still matches m mod q but not mod p, factoring n via gcd(S_hat^e - m, n) = q from one glitch.
+- **PROOF:** Boneh, DeMillo, and Lipton (EUROCRYPT '97 / Journal of Cryptology) demonstrated full RSA modulus factorization from a single transient fault in RSA-CRT; mitigated via output verification or Vigilant/Coron CRT protections. ([source](https://eprint.iacr.org/2012/553))
+
+### `CRYPTO-299` — rsa_crt_modulus_faults (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume randomized padding or unknown message inputs alone prevent RSA-CRT fault key recovery without internal CRT protections.
+- **WHEN:** When signing randomized or blind messages with RSA-CRT in hardware tokens or smart cards lacking infective recombination.
+- **WHY:** Extended Bellcore fault models recover prime factors without full plaintext knowledge or via faults on public-modulus/CRT parameters, and multi-prime RSA breaks similarly when any single prime branch is faulted.
+- **PROOF:** Joye, Lenstra, Quisquater, Blomer, Seifert, and Naccache et al. extended Bellcore RSA-CRT fault models to unknown messages, public-modulus faults, and multi-prime RSA. ([source](https://perso.telecom-paristech.fr/pacalet/HWSec/lectures/faults/l-nb.pdf))
+
+### `CRYPTO-300` — hsm_pkcs11_api_policy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a PKCS#11 wrapping key to simultaneously hold CKA_WRAP and CKA_DECRYPT on an HSM protecting unextractable keys.
+- **WHEN:** When configuring PKCS#11 key templates, token policies, or HSM role permissions for keys marked CKA_EXTRACTABLE=FALSE.
+- **WHY:** A key marked unextractable can still be exported encrypted via C_WrapKey under a wrapping key with CKA_DECRYPT, after which C_Decrypt returns the raw key plaintext outside the hardware boundary.
+- **PROOF:** Bortolozzo, Centenaro, Focardi, and Steel ("Attacking and Fixing PKCS#11 Security Tokens", ACM CCS 2010) uncovered C_WrapKey/C_Decrypt attribute-conflict key exfiltration on real HSMs using Tookan. ([source](https://secgroup.dais.unive.it/projects/tookan/))
+
+### `CRYPTO-307` — csprng_vm_snapshots (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume kernel vmgenid reseeding protects userspace CSPRNG buffers after VM snapshot restoration or cloning.
+- **WHEN:** Deploying TLS, AEAD, or signing services with userspace RNG state inside snapshotted or cloned VMs.
+- **WHY:** Hypervisor snapshot restores update ACPI vmgenid so the guest kernel reseeds crng, but userspace RNG pools retain pre-snapshot memory state and emit identical nonces across clones.
+- **PROOF:** Ristenpart & Yilek (NDSS 2010) and Everspaugh et al. (IEEE S&P 2014) demonstrated VM rollback replays RNG streams; vmgenid analyses confirm it only forces a kernel crng reseed, leaving userspace PRNG caches stale. ([source](https://dev.to/max_quimby/why-snapshot-restore-beats-booting-and-what-it-costs-10ih))
+
+### `CRYPTO-314` — aead_key_commitment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume valid AES-GCM or ChaCha20-Poly1305 tag verification binds a ciphertext to a single unique encryption key.
+- **WHEN:** Building multi-recipient encryption, message franking, key-rotation decryption trials, or partitioning-sensitive protocols.
+- **WHY:** Standard AEADs lack key commitment; an adversary knowing two keys K1 and K2 can craft one ciphertext that authenticates validly under both keys for different plaintexts.
+- **PROOF:** Dodis, Grubbs, Ristenpart & Woodage ("Invisible Salamanders") constructed multi-key colliding AEAD ciphertexts enabling message-franking bypasses and partitioning oracles. ([source](https://keymaterial.net/2020/09/07/invisible-salamanders-in-aes-gcm-siv/))
+
+### `CRYPTO-315` — differential_privacy_arithmetic (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sample continuous Laplace or Gaussian DP noise via naive IEEE 754 inverse-CDF floating-point arithmetic.
+- **WHEN:** When implementing additive differential privacy noise mechanisms on standard finite-precision CPUs.
+- **WHY:** Finite-precision rounding creates a porous output support where specific floats have zero probability, leaking true records via least significant bits.
+- **PROOF:** Mironov (ACM CCS 2012), "On Significance of the Least Significant Bits For Differential Privacy"; mitigated by the Snapping Mechanism or discrete noise. ([source](https://www.microsoft.com/en-us/research/wp-content/uploads/2012/10/lsbs.pdf))
+
+### `CRYPTO-317` — differential_privacy_composition (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply standard Basic or Advanced DP composition theorems when analysts choose per-query epsilon/delta or stopping times adaptively.
+- **WHEN:** When building interactive DP query engines or iterative ML pipelines that adjust privacy spend mid-analysis.
+- **WHY:** Classical composition assumes fixed pre-committed privacy parameters; conditioning future budgets on prior noisy outputs invalidates privacy-loss bounds.
+- **PROOF:** Rogers, Roth, Ullman, Vadhan (2016), "Privacy Odometers and Filters: Pay-as-you-Go Composition"; requires formal privacy filters or odometers. ([source](https://arxiv.org/abs/1605.08294))
+
+### `CRYPTO-319` — tee_ciphertext_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume constant-time cryptography remains secure inside AMD SEV guests when hypervisors observe VMSA ciphertext changes.
+- **WHEN:** When running OpenSSL RSA or ECDSA inside confidential VMs whose register save areas lack per-write randomization.
+- **WHY:** Observing whether encrypted VMSA blocks change across context switches reveals register-state stability without decryption, leaking private keys.
+- **PROOF:** CIPHERLEAKS (USENIX Security); broke constant-time OpenSSL RSA and ECDSA private keys on AMD SEV by monitoring VMSA ciphertext modifications. ([source](https://www.usenix.org/conference/usenixsecurity21/presentation/li-mengyuan))
+
+### `CRYPTO-324` — iavl_merkle_proof_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify IAVL or ICS-23 Merkle proofs without enforcing strict prefix/suffix byte-length bounds and child-slot structural invariants on every InnerOp.
+- **WHEN:** When verifying cross-chain state inclusion or range proofs over Cosmos IAVL trees inside EVM contracts or IBC light clients.
+- **WHY:** Unconstrained InnerOp prefix/suffix slicing lets an adversary append arbitrary forged leaves beneath a valid historical root while matching the commitment hash.
+- **PROOF:** BNB Bridge October 2022 ($566M-$600M / 2M BNB minted) and Cosmos ICS-23 Dragonberry advisory (Cosmos SDK v0.45.9 patch). ([source](https://immunefi.com/blog/bug-fix-reviews/hack-analysis-binance-bridge-october-2022/))
+
+### `CRYPTO-326` — bls_identity_cancellation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume rejecting individual zero or infinity public keys prevents aggregate key cancellation in FastAggregateVerify or PopVerify workflows.
+- **WHEN:** When validating BLS committee key registrations and running FastAggregateVerify on pairing-friendly elliptic curves such as BLS12-381.
+- **WHY:** Two non-zero secret keys summing to zero modulo group order produce non-zero public keys summing to the point at infinity, breaking aggregate verification checks.
+- **PROOF:** Nguyen Thoi Minh Quan ("0: The Funniest Number in Cryptography", IACR/arXiv) exposing splitting-zero bugs across blst, py_ecc, herumi/bls, and milagro_bls. ([source](https://eprint.iacr.org/2021/323))
+
+### `CRYPTO-334` — x509_path_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build X.509 certificatePolicies trees or issuer chains without strict node caps and cycle detection
+- **WHEN:** Validating untrusted certificate chains in mutual-TLS servers, browsers, or PKI verifiers per RFC 5280
+- **WHY:** Cartesian-product policy mappings across a chain of depth l create 2^l - 1 nodes, and mutually signed issuer cycles loop path construction indefinitely, exhausting CPU and memory from a single handshake.
+- **PROOF:** Shi et al. (USENIX Security 2025, X.509DoS) discovered 18 new flaws and 12 CVEs across 7 libraries (including CVE-2024-34703, CVE-2024-29857, and CVE-2024-54538) via exponential 2^l - 1 policy trees and 3-cert issuer cycles. ([source](https://www.usenix.org/system/files/conference/usenixsecurity25/sec25cycle1-prepub-599-shi-bing.pdf))
+
+### `CRYPTO-339` — dnssec_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let DNSSEC validators test all DNSKEY and RRSIG combinations without strict per-answer cryptographic work limits
+- **WHEN:** Implementing or operating DNSSEC-validating recursive resolvers under RFC 4033/4034/4035/6840
+- **WHY:** A single attacker-controlled zone response packed with many DNSKEY and RRSIG records triggers combinatorial signature verification loops, freezing single-threaded or unbudgeted resolvers globally.
+- **PROOF:** ATHENE and ISC BIND 9 advisory (CVE-2023-50387, KeyTrap) showed a single crafted DNS response saturates resolver CPU for minutes to hours across BIND, Unbound, PowerDNS, and Knot before work-limit and thread-offload mitigations. ([source](https://www.isc.org/blogs/2024-bind-security-release/))
+
+### `CRYPTO-341` — tuf_supply_chain (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept unbounded monotonic jumps in TUF snapshot version numbers without upper-bound or recovery policies
+- **WHEN:** Designing anti-rollback version tracking in software update frameworks and package managers
+- **WHY:** An attacker who compromises an online snapshot role can fast-forward metadata to max-integer so clients reject all subsequent legitimate updates as rollbacks, permanently bricking security patching.
+- **PROOF:** The Update Framework (TUF) security specification documents Fast-Forward attacks where setting snapshot version numbers to the maximum representable value permanently locks clients out of all future updates. ([source](https://theupdateframework.io/docs/security/))
+
+### `CRYPTO-344` — symbolic_aead_modeling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model AEAD as a key-committing Dolev-Yao black box in Tamarin or ProVerif without multi-key collision equational rules.
+- **WHEN:** Verifying message franking, abuse reporting, or key-rotation protocols using AES-GCM or ChaCha20-Poly1305.
+- **WHY:** Idealized Dolev-Yao AEAD terms enforce unique key binding, hiding valid ciphertexts that decrypt cleanly to distinct plaintexts under two keys.
+- **PROOF:** Cremers et al. (USENIX Security, "Automated Analysis of Protocols that use Authenticated Encryption") added leaky AEAD equational theories in Tamarin to automatically rediscover Facebook Messenger's Invisible Salamanders attack. ([source](https://inria.hal.science/hal-04126116/document))
+
+### `CRYPTO-345` — dolev_yao_algebraic_abstraction (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace XOR masking or sequence-number counters with opaque symmetric encryption or fresh nonces in symbolic protocol proofs.
+- **WHEN:** Modeling stateful challenge-response authentication protocols like 5G-AKA in Tamarin or ProVerif.
+- **WHY:** Abstracting XOR as black-box encryption erases algebraic cancellation and resynchronization failure branches, hiding linkability and tracking attacks.
+- **PROOF:** Basin et al. (ACM CCS 2018, "A Formal Analysis of 5G Authentication") showed prior models abstracting XOR and SQN states missed critical subscriber tracking attacks exposed by faithful stateful Tamarin rules. ([source](https://inria.hal.science/hal-03155483/document))
+
+### `CRYPTO-348` — microarchitectural_timing_leak (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit integer division instructions on secret-derived numerators even when the divisor is a public compile-time modulus.
+- **WHEN:** Implementing lattice KEM decapsulation or polynomial message decoding in ML-KEM / Kyber reference or embedded code.
+- **WHY:** Hardware dividers terminate early based on operand bit-width, leaking secret coefficient magnitudes via cycle counts or EM traces despite branchless source code.
+- **PROOF:** KyberSlash1 and KyberSlash2 (Bernstein, Bhargavan et al., IACR TCHES 2025) recovered full Kyber secret keys in minutes to hours on ARM Cortex-M4 and Raspberry Pi from secret-dependent division by `KYBER_Q`. ([source](https://artifacts.iacr.org/tches/2025/a9/))
+
+### `CRYPTO-357` — searchable_symmetric_encryption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on Oblivious RAM (ORAM) alone to secure range queries if response counts or byte volumes remain visible.
+- **WHEN:** Deploying access-pattern-hiding encrypted databases or ORAM range indexes without constant-size response padding.
+- **WHY:** Exact result cardinalities across overlapping range queries encode multiset intersections that mathematically reconstruct database contents even with hidden access patterns.
+- **PROOF:** Grubbs, Minaud, and Paterson ("Pump up the volume", CCS 2018 / IEEE S&P 2019) proved pure volume leakage across range queries enables full database reconstruction. ([source](https://www.usenix.org/system/files/usenixsecurity24-hoover.pdf))
+
+### `CRYPTO-358` — e2ee_key_wrapping (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT patch malleable key storage solely with RSA key sanity checks that expose distinct validation error states.
+- **WHEN:** Validating unwrapped RSA-CRT key components (p, q, u = q^-1 mod p) on client login prior to key usage.
+- **WHY:** Distinct sanity-check failure conditions create an error oracle that combines with partial ciphertext overwrites to leak private key bits.
+- **PROOF:** ETH Zurich ("Caveat Implementor! Key Recovery Attacks on MEGA") bypassed MEGA's 2022 sanity-check patches using u = q^-1 mod p error oracles. ([source](https://www.research-collection.ethz.ch/bitstreams/822c16bd-4fd5-41ea-8d44-e6ac7c7e9d5e/download))
+
+### `CRYPTO-364` — saml_xml_dsig (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extract SAML NameID or attribute text using DOM APIs that halt at comment nodes without prior canonicalization.
+- **WHEN:** Parsing XML element text inside signed SAML assertions where XMLDSig uses C14N without comments.
+- **WHY:** Canonical XML strips comment nodes before signature verification, so inserting an XML comment inside a NameID preserves the IdP signature while DOM text-node readers truncate everything after the comment, authenticating an attacker as the prefix user.
+- **PROOF:** Duo Labs (2018) disclosed CVE-2017-11427 in OneLogin python-saml (<= 2.3.0) and CVE-2018-7340 in Duo Network Gateway (< 1.2.10), enabling authentication bypass via XML comment truncation. ([source](https://duo.com/learn/psa/duo-psa-2017-003))
+
+### `CRYPTO-365` — oauth2_formal_security (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit server-side issuer binding and RFC 9207 iss verification on OAuth2 clients supporting multiple Identity Providers.
+- **WHEN:** Integrating multiple OAuth2 or OIDC authorization servers where at least one IdP may be compromised or untrusted.
+- **WHY:** An attacker manipulates initial session state to trick the client into sending an authorization code minted by an honest IdP to a malicious IdP's token endpoint, silently leaking the honest authorization code or tokens without breaking individual message checks.
+- **PROOF:** Fett, Kuesters, and Schmitz (2016 formal OAuth 2.0 analysis) discovered the IdP Mix-Up Attack across OAuth 2.0/OIDC; IETF RFC 9207 standardized the mandatory authorization response iss parameter to mitigate it. ([source](https://arxiv.org/abs/1601.01229))
+
+### `CRYPTO-366` — oauth2_formal_security (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enable PKCE conditionally only when code_challenge is present in the OAuth2 authorization request.
+- **WHEN:** Designing or configuring OAuth2 Authorization Server endpoints supporting both legacy clients and PKCE-enabled clients.
+- **WHY:** An active network or browser attacker strips code_challenge and code_challenge_method from the front-channel authorization request; if the server treats PKCE as opt-in, it issues an unbound authorization code redeemable without code_verifier, completely neutralizing PKCE.
+- **PROOF:** IETF RFC 9700 (OAuth 2.0 Security Best Current Practice) documents the PKCE Downgrade Attack, requiring Authorization Servers to reject token requests supplying code_verifier if no code_challenge was bound during authorization. ([source](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics-25))
+
+### `CRYPTO-370` — jose_jwt_jwe (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run ECDSA signature verification without rejecting zero-valued (r = 0 or s = 0) signature components prior to modular arithmetic.
+- **WHEN:** Implementing or auditing ECDSA verification for ES256/ES384/ES512 JWTs and SAML/WebAuthn signatures.
+- **WHY:** In ECDSA verification, omitting the range check 1 <= r, s < n lets r = 0, s = 0 collapse the verification equation s^-1 * z * G + s^-1 * r * Q mod n to the identity, causing signature verification to return true for any forged JWT payload.
+- **PROOF:** CVE-2022-21449 ("Psychic Signatures") in Oracle/OpenJDK Java ECDSA (ES256, ES384, ES512) accepted all-zero (r=0, s=0) JWT signatures as valid for any payload and public key. ([source](https://payloadplayground.com/blog/jwt-algorithm-confusion-attacks))
+
+### `CRYPTO-375` — bignum_modular_arithmetic (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke Tonelli-Shanks modular square root routines on untrusted moduli without primality verification.
+- **WHEN:** When parsing explicit elliptic curve parameters or compressed points from untrusted certificates or keys.
+- **WHY:** Tonelli-Shanks assumes a prime field modulus; composite moduli violate termination invariants before signature checks run, trapping threads in infinite loops.
+- **PROOF:** OpenSSL CVE-2022-0778 in BN_mod_sqrt() caused unauthenticated 100% CPU DoS across OpenSSL 1.0.2, 1.1.1 (<1.1.1n), and 3.0.0-3.0.1 (fixed in 1.0.2zd, 1.1.1n, 3.0.2). ([source](https://www.suse.com/security/cve/CVE-2022-0778.html))
+
+### `CRYPTO-377` — signature_malleability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept upper-half s scalars (s > (n - 1) / 2) in ECDSA protocols where signature bytes derive identifiers.
+- **WHEN:** When binding transaction IDs, anti-replay nullifiers, or cache keys to ECDSA signature values.
+- **WHY:** Elliptic curve point negation makes (r, n - s) mathematically valid for the same key and message without knowing the private scalar.
+- **PROOF:** Bitcoin BIP-62/BIP-146 documented how high-s ECDSA symmetry enabled third-party transaction ID malleability until strict low-s enforcement. ([source](https://bips.dev/146/))
+
+### `CRYPTO-378` — zk_circuit_constraints (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit explicit scalar field range constraints (0 <= s < order) inside zero-knowledge signature verification circuits.
+- **WHEN:** When implementing EdDSA or ECDSA signature verification inside SNARK/STARK arithmetic circuits.
+- **WHY:** Arithmetic circuits operate over a native field distinct from the curve scalar order; unbounded scalars permit wraparound malleability and non-unique witnesses.
+- **PROOF:** Go gnark CVE-2025-57801 exposed signature malleability because the verification circuit failed to constrain s < curve order. ([source](https://safeguard.sh/resources/blog/cve-2025-57801-gnark-ecdsa-eddsa-malleability))
+
+### `CRYPTO-380` — tls_cbc_timing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on naive padding-error suppression to make MAC-then-Encrypt CBC suites side-channel safe.
+- **WHEN:** When verifying HMAC tags inside TLS 1.0-1.2 CBC decryption pipelines.
+- **WHY:** Compression-function block counts in Merkle-Damgard HMAC vary with inferred plaintext length, leaking padding structure through timing even when MAC checks always run.
+- **PROOF:** TLS CVE-2013-0169 (Lucky 13) defeated unified error handling in OpenSSL, GnuTLS, and NSS via HMAC compression-block timing differences. ([source](https://quantumsequrity.com/blog/padding-oracle-attacks))
+
+### `CRYPTO-382` — rsa_padding_oracles (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER branch on PKCS #1 v1.5 padding validity before selecting between decrypted secrets and pseudo-random fallback keys.
+- **WHEN:** When implementing implicit rejection (RFC 5246) countermeasures in TLS RSA key exchange.
+- **WHY:** If fallback generation, memory access, or error paths depend on padding-check outcomes, cache and timing channels differentiate valid from invalid ciphertexts.
+- **PROOF:** GnuTLS CVE-2018-16868 and CVE-2024-0553 revealed persistent Bleichenbacher/Marvin timing leakage in RSA PKCS #1 v1.5 decryption paths. ([source](https://www.cve.org/CVERecord?id=CVE-2018-16868))
+
+### `CRYPTO-384` — go_crypto_side_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on RSA blinding alone to mask variable-time big-integer arithmetic in general-purpose math libraries.
+- **WHEN:** When using general-purpose big-integer packages (such as Go math/big before 1.20) for private-key operations.
+- **WHY:** Blinding masks the modular exponentiation base, but post-exponentiation unpadding and variable-time limb normalization still leak padding validity via timing.
+- **PROOF:** Go CVE-2023-45287 showed math/big RSA blinding failed to prevent Marvin timing leaks in crypto/tls, forcing migration to constant-time RSA. ([source](https://nvd.nist.gov/vuln/detail/cve-2023-45287))
+
+### `CRYPTO-391` — ai_watermarking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate statistical indistinguishability of latent diffusion watermarks with resistance to adversarial watermark removal.
+- **WHEN:** Designing undetectable initial-noise latent watermarks (e.g., Gaussian Shading or PRC-based schemes) for diffusion models.
+- **WHY:** Even when watermarked latents are computationally indistinguishable from standard Gaussian noise, the sign/magnitude structure of the recovered latent leaks which coordinates lie closest to codeword bit-flip boundaries; perturbing only the smallest-magnitude dimensions flips the codeword with minimal image distortion.
+- **PROOF:** Lee et al. (arXiv:2509.11745, 2025) demonstrated that pseudorandom error-correcting code (PRC) watermarks leak decision-boundary geometry from latent coordinates, enabling targeted perturbations that strip watermarks with up to 15x less distortion than white-noise attacks. ([source](https://arxiv.org/abs/2509.11745))
+
+### `CRYPTO-401` — fiat_shamir_nizkp (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply weak Fiat-Shamir hashing only prover commitments without the proven statement in adaptive ballot validity NIZKPs
+- **WHEN:** Implementing non-interactive zero-knowledge proofs of ballot well-formedness where adversaries choose ciphertexts adaptively
+- **WHY:** Unlike static identification settings, voting protocols allow malicious provers to select statements adaptively; omitting the statement from the Fiat-Shamir hash destroys simulation-sound extractability and enables unauthorized votes or tally denial of service.
+- **PROOF:** Bernhard, Pereira, and Warinschi ("How Not to Prove Yourself", ASIACRYPT 2012 / IACR ePrint 2016/771) proved weak Fiat-Shamir in Helios broke adaptive soundness, enabling approval-voting ballot stuffing and non-terminating tallies until fixed via strong Fiat-Shamir. ([source](https://www.semanticscholar.org/paper/How-Not-to-Prove-Yourself%3A-Pitfalls-of-the-and-to-Bernhard-Pereira/fbeba1ddf4b9dada47b9486326319c216598bc77))
+
+### `CRYPTO-403` — elgamal_parameter_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encode raw plaintexts into a finite-field ElGamal group without enforcing membership in the prime-order quadratic-residue subgroup
+- **WHEN:** Mapping candidate choices onto multiplicative ElGamal groups mod p where the group order has a factor of two
+- **WHY:** When plaintexts sit outside the prime-order subgroup, the Legendre symbol of the encrypted payload remains invariant under ciphertext blinding, leaking a deterministic plaintext bit on the public bulletin board without solving discrete logarithms.
+- **PROOF:** Gaudry and Golovnev (arXiv:1908.05127) demonstrated that even after Moscow 2019 increased its prime modulus, failing to restrict encoded votes to quadratic residues leaked a bit that broke semantic security and enabled real-time tally tracking. ([source](https://arxiv.org/pdf/1908.05127))
+
+### `CRYPTO-404` — ballot_malleability_privacy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept replayed or homomorphically derived ElGamal ciphertexts on a public bulletin board without enforcing ballot independence and duplicate weeding
+- **WHEN:** Validating incoming encrypted ballots in homomorphic-tallying or mixnet-based elections using ElGamal encryption
+- **WHY:** Because ElGamal is malleable and homomorphic, an adversary re-submitting a copied or transformed ciphertext under a corrupted voter identity forces the tally or mixnet output to correlate with a target voter's secret choice.
+- **PROOF:** Cortier and Smyth (CSF 2011 / ePrint 2010/625, "Attacking and Fixing Helios") demonstrated ballot-replay and malleability privacy attacks against Helios 2.0 and 3.0, leaking abstentions and blank votes when duplicate or related ballots were accepted. ([source](https://publications.bensmyth.com/2012-further-ballot-secrecy-attacks-in-Helios/Smyth12a-attacking-Helios.pdf))
+
+### `CRYPTO-405` — ballot_malleability_privacy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on mixnet anonymization alone to protect vote privacy when voters' encrypted ballots remain malleable or lack non-malleable NIZK binding
+- **WHEN:** Designing decryption-mixnet e-voting protocols where encrypted ballots are posted publicly before mixing
+- **WHY:** Even when a verifiable mixnet hides permutation order, an adversary injecting malleated ciphertexts algebraically tied to a victim's ciphertext can correlate shifted decrypted outputs post-mix to infer the victim's vote.
+- **PROOF:** Müller ("Breaking and Fixing Vote Privacy of the Estonian E-Voting Protocol IVXV") showed that ElGamal malleability in Estonia's Verificatum-backed IVXV protocol enabled shifting and encoding attacks violating vote privacy. ([source](https://orbilu.uni.lu/bitstream/10993/49442/1/main.pdf))
+
 ### `CRYPTO-031` — openssl_quic_handshake_performance (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not invoke `OSSL_DECODER_CTX_new_for_pkey` on hot QUIC or TLS handshake paths in OpenSSL 3.0 expecting OpenSSL 1.1 single-threaded throughput.
 - **WHEN:** When decoding keys via `OSSL_DECODER_CTX_new_for_pkey` in OpenSSL 3.0 during high-frequency QUIC handshakes, even inside a single-threaded process.
 - **WHY:** Unlike OpenSSL 1.1, OpenSSL 3.0's `OSSL_DECODER_CTX_new_for_pkey` unconditionally acquires and releases `pthread_rwlock` locks and performs case-insensitive string hashtable lookups against `OSSL_LIB_CTX`, turning ~26% of CPU time into lock and lookup overhead and doubling handshake test latency.
 - **PROOF:** GitHub issue openssl/openssl#20286 ("3.0 performance degraded due to locking") shows `quic_lib_tests --gtest_filter=*ZeroRttDisabled*` time doubling in OpenSSL 3.0 vs 1.1 even in a single-threaded binary: `perf report` shows `__pthread_rwlock_rdlock` (8.38%) + `__pthread_rwlock_unlock` (7.65%) consuming ~16% CPU and case-insensitive hashtable lookup (`getrn` 4.98%, `ossl_tolower` 3.37%, `ossl_lh_strcasehash` 3.30%, `OPENSSL_strcasecmp` 2.72%, `ossl_lib_ctx_get_data` 2.29%) consuming ~10% CPU inside `OSSL_DECODER_CTX_new_for_pkey`. ([source](https://github.com/openssl/openssl/issues/20286))
+
+### `CRYPTO-310` — prng_seeding_catastrophe (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER patch out uninitialized-buffer reads in cryptographic PRNG entropy accumulators to silence Valgrind or sanitizer warnings.
+- **WHEN:** Auditing or packaging C cryptographic libraries against memory-safety linters and dynamic analysis tools.
+- **WHY:** Removing uninitialized-buffer mixing in OpenSSL left only the 15-bit Unix PID as seed material, shrinking the total keyspace to 32,768 trivially precomputable keys.
+- **PROOF:** Debian OpenSSL PRNG flaw CVE-2008-0166 collapsed generated SSH and SSL keyspaces to roughly 32,768 precomputable keys per type after stripping /dev/urandom and buffer-mixing lines. ([source](https://www.cve.org/CVERecord?id=CVE-2008-0166))
 
 ### `CRYPTO-007` — cross_protocol_rsa_reuse (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER share RSA public key credentials or certificates between modern SSLv3/TLS servers and any host still supporting SSLv2.
@@ -130,6 +610,1002 @@
 - **WHEN:** Designing client-server login protocols where clients pre-hash passwords before transmission.
 - **WHY:** If the transmitted hash matches the stored verifier directly, the hash itself becomes a plaintext-equivalent bearer credential; leaking the hash table via SQLi allows immediate replay without cracking.
 - **PROOF:** CWE-836; CVE-2009-1283 / CVE-2009-1282 (client-submitted hashes replayed after SQLi dump), CVE-2005-3435 (hash replay in pwd parameter) ([source](https://cwe.mitre.org/data/definitions/836.html))
+
+### `CRYPTO-150` — ckks_noise_flooding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER calibrate CKKS noise-flooding countermeasures using average-case or empirical noise variance bounds
+- **WHEN:** Configuring noise flooding or smudging variance before returning CKKS decryption outputs to preserve precision
+- **WHY:** Non-worst-case heuristics assume typical execution paths rather than adversarially crafted ciphertexts, leaving insufficient flooding variance to mask deterministic structural leakage in the decryption output.
+- **PROOF:** Guo, Nabokov, Suvanto, and Johansson (USENIX Security 2024) demonstrated practical key recovery against OpenFHE using even a single shared decryption output when non-worst-case variance (rho^2_circ) is used. ([source](https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian))
+
+### `CRYPTO-152` — threshold_fhe_smudging (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER release threshold BFV, BGV, or CKKS partial decryption shares without lambda-dependent smudging noise
+- **WHEN:** Designing multiparty or threshold FHE decryption protocols where untrusted participants observe partial decryption shares
+- **WHY:** Without high-variance smudging matched to the security parameter lambda, a single rogue decrypting party can strip the plaintext contribution and solve for the global secret key from raw noise shares.
+- **PROOF:** Checri et al. (CRYPTO 2024) broke threshold Lattigo BFV when smudging was omitted, and threshold FHE security proofs require lambda-dependent smudging noise to block CPAD leakage across shares. ([source](https://cea.hal.science/cea-04706832v1/document))
+
+### `CRYPTO-153` — ckks_dp_noise_calibration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on default semi-honest CKKS builds without tuning query-bounded DP noise or CKKS_M_FACTOR
+- **WHEN:** Shipping OpenFHE CKKS services that permit multiple decryption queries over shared keys without rekeying
+- **WHY:** Default semi-honest library builds omit IND-CPAD query-budget protections, allowing cumulative decryption queries to leak noise statistics unless noise scaling and bit-precision margins are explicitly raised.
+- **PROOF:** Li, Micciancio, Schultz, and Sorrell (CRYPTO 2022) formalized DP-based IND-CPAD noise scaling across t queries, and OpenFHE requires raising CKKS_M_FACTOR (trading 0.5*(log2(M+1)-1) bits) beyond semi-honest defaults. ([source](https://openfhe-development.readthedocs.io/en/latest/sphinx_rsts/intro/security.html))
+
+### `CRYPTO-154` — tfhe_decryption_error_oracle (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose decryption failure booleans, verification errors, or error-dependent timing from TFHE or FHEW clients
+- **WHEN:** Operating outsourced TFHE/FHEW computation where an untrusted server submits ciphertexts and observes client error reactions
+- **WHY:** Observing whether a perturbed ciphertext crosses the decryption noise threshold leaks exact algebraic boundary relations on the noise and LWE secret, enabling full key extraction via Gaussian elimination.
+- **PROOF:** Chaturvedi, Chakraborty, Chatterjee, and Mukhopadhyay (IACR ePrint 2022/1563) demonstrated a Ciphertext Verification Oracle (CVO) full key-recovery attack on TFHE and FHEW by perturbing ciphertexts to induce errors. ([source](https://eprint.iacr.org/2022/1563))
+
+### `CRYPTO-156` — lwe_sparse_ternary_dual (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER choose sparse ternary LWE secrets for FHE bootstrapping without pricing hybrid Dual and Meet-LWE attacks
+- **WHEN:** Lowering secret Hamming weight (such as ternary secrets with few non-zero coefficients) to speed up FHE bootstrapping
+- **WHY:** Sparse ternary secrets shrink the effective key entropy, allowing combinatorial Meet-in-the-Middle guessing to pair with BKZ dual lattice reduction and drop concrete bit security far below standard LWE estimates.
+- **PROOF:** Bi et al. (IACR ePrint 2022/1330, Hybrid Dual and Meet-LWE Attack) and Albrecht's sparse dual attacks outperform prior estimators across sparse ternary FHE parameter sets (e.g., low Hamming weight keys). ([source](https://eprint.iacr.org/2022/1330))
+
+### `CRYPTO-157` — tfhe_pbs_padding_overflow (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER evaluate non-negacyclic LUTs or chain TFHE additions past MSB padding-bit capacity without PBS refresh
+- **WHEN:** Designing TFHE programmable bootstrapping lookup tables or chaining homomorphic integer additions before refreshing
+- **WHY:** Carries consume the reserved MSB padding guard bits; once exhausted, wrapping past the negacyclic polynomial boundary inverts signs and silently corrupts plaintexts with zero error signal.
+- **PROOF:** TFHE operates in Z[X]/(X^N + 1) where X^N = -1; TFHE-rs and Concrete documentation confirm exhausting MSB padding bits via carries causes silent negacyclic wrap-around corruption without runtime exceptions. ([source](https://docs.zama.org/tfhe-rs/tfhe-rs/0.5-3/getting-started/security_and_cryptography))
+
+### `CRYPTO-158` — tfhe_bootstrapping_failure_prob (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER relax TFHE per-gate bootstrapping failure probability p_error toward 2^-40 for multi-gate circuits
+- **WHEN:** Tuning TFHE LWE/RLWE noise parameters to shrink ciphertext size or accelerate PBS throughput in deep circuits
+- **WHY:** Each PBS gate samples continuous noise that can cross half the message-slot spacing; in circuits with thousands of gates, a non-negligible p_error causes silent bit flips that cascade undetected.
+- **PROOF:** Zama TFHE-rs parameter specifications distinguish loose 2^-40 failure profiles from production p_error <= 2^-128 bounds because probabilistic PBS rounding noise silently flips message bits. ([source](https://docs.zama.org/tfhe-rs/get-started/security-and-cryptography))
+
+### `CRYPTO-159` — ckks_eval_sine_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run single-pass high-degree CKKS eval_sine bootstrapping outside calibrated modulus and input-range bounds
+- **WHEN:** Evaluating homomorphic modular reduction via e^(i*2*pi*t/q) Taylor/Chebyshev polynomials and repeated squaring in CKKS bootstrapping
+- **WHY:** If intermediate values exceed the polynomial approximation interval or real-imaginary extraction leaks residual real error into the imaginary component, repeated squaring amplifies errors like a divergent dynamical system.
+- **PROOF:** Meta-BTS (IACR ePrint 2022/1167) and EvalRound+ literature show high-degree eval_sine / repeated-squaring modular reduction suffers exponential error blow-up and precision collapse when scaled inputs exceed bounds. ([source](https://github.com/openfheorg/openfhe-development/blob/main/src/pke/examples/iterative-ckks-bootstrapping-composite-scaling.cpp))
+
+### `CRYPTO-162` — key_switching_gadget_noise (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER shrink key-switching gadget decomposition digit counts or auxiliary modulus P without bounding switching noise
+- **WHEN:** Tuning relinearization or rotation evaluation keys in RNS-BFV/BGV/CKKS to reduce key size or latency
+- **WHY:** Coarser gadget bases scale up the evaluation key's fresh encryption-of-zero noise linearly with digit magnitude, prematurely exhausting the noise budget on rotations and relinearizations.
+- **PROOF:** Key-switching error analyses show suboptimal gadget decomposition parameters (d_num, digit base, auxiliary modulus P) multiply switching-key error into noise blowup and BFV q/t overflow. ([source](https://www.sigarch.org/a-brief-guide-to-fully-homomorphic-encryption-for-computer-architects-part-ii/))
+
+### `CRYPTO-163` — halo2_advice_without_copy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER populate Halo2 elliptic-curve or nullifier gadget base points with assign_advice() instead of copy_advice()
+- **WHEN:** Writing Halo2 circuits that reference external base points, public keys, or cross-gadget signals inside ECC or commitment subcircuits
+- **WHY:** assign_advice() only writes an unconstrained witness cell without emitting a permutation equality constraint, leaving the internal base point unanchored from the external point and breaking address-to-nullifier binding so a prover can forge valid spend proofs and counterfeit shielded coins.
+- **PROOF:** Zcash Orchard shielded pool counterfeiting vulnerability (active May 2022, discovered May 2026 by Taylor Hornby, patched via NU6.2 on June 3, 2026) in Halo2 variable-base scalar multiplication gadget. ([source](https://blocksec.com/blog/web3-security-zcash-orchard-soundness-bug-analysis))
+
+### `CRYPTO-165` — snark_setup_bypass_elements (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER retain unused key-generation trapdoor or evaluation elements in zk-SNARK MPC ceremony transcripts without stripping them from the SRS specification
+- **WHEN:** Designing trusted-setup zk-SNARK key generation algorithms and publishing multi-party computation ceremony transcripts
+- **WHY:** Even when unused Step-3 polynomial evaluations ("bypass elements") are omitted from the distributed proving key, any attacker inspecting the published MPC transcript can combine them to circumvent linear-consistency pairing checks and transform valid proofs into undetectable counterfeit proofs.
+- **PROOF:** CVE-2019-7167 (discovered March 2018 by Ariel Gabizon in BCTV14 used by Zcash Sprout; Step 3 keygen bypass elements retained in MPC transcripts, mitigated in Sapling Oct 28, 2018). ([source](https://github.com/MyHush/hush/issues/162))
+
+### `CRYPTO-166` — zkvm_recursion_limb_rebinding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rebind or reassemble IOP/STARK receipt limbs inside a Groth16 recursion wrapper without enforcing canonical field and bit-width range checks on every limb
+- **WHEN:** Wrapping a STARK zkVM proof inside a SNARK/Groth16 recursion verifier over a different scalar field (e.g., BabyBear/Goldilocks into BN254)
+- **WHY:** Non-canonical limb representations and missing output-limb range constraints allow a malicious prover to split or wrap field elements across limb boundaries so distinct ReceiptClaim fields (image ID, journal, exit code) hash to the same control root and pass verification.
+- **PROOF:** GHSA-g6qg-9j8p-7j87 in RISC Zero Groth16 verifier and recursion circuits (stark_verify.circom and BIT_AND_ELEM under-constrained output limbs allowing forged ReceiptClaim). ([source](https://github.com/risc0/risc0/security/advisories/GHSA-g6qg-9j8p-7j87))
+
+### `CRYPTO-168` — plonky3_fri_degree_check (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit the final low-degree polynomial bound check in a FRI verifier when folding down to a small remainder polynomial
+- **WHEN:** Configuring or auditing FRI-based polynomial commitment verifiers in STARK provers and zkVMs
+- **WHY:** If the verifier fails to enforce that the final folded FRI polynomial actually has degree strictly below the configured remainder bound (or mishandles edge-case folding rounds), a prover can commit to high-degree garbage polynomials that still pass query openings, breaking STARK proximity soundness.
+- **PROOF:** Plonky3 FRI verifier soundness advisories (discovered by independent researchers including Lev Soukhanov and Onur Kilic, patched across SP1/Plonky3 backends). ([source](https://bugs.zksecurity.xyz/descriptions))
+
+### `CRYPTO-169` — zkevm_free_input_determinism (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER derive performance-optimizing "free inputs" from an unconstrained command evaluator in a zkEVM without proving every input is uniquely constrained by PIL equations
+- **WHEN:** Using non-deterministic witness hints or auxiliary command evaluators to feed prover traces in zkEVM state machines
+- **WHY:** Because the honest executor computes free inputs deterministically via external Rust/JS logic, missing algebraic constraints on those witness columns are invisible in honest tests yet permit a malicious prover to launch a dual execution path attack and finalize forged L2 state transitions.
+- **PROOF:** FreeVer (USENIX Security) formal verification of Polygon zkEVM free inputs, demonstrating dual execution path attacks from unconstrained command-evaluator outputs. ([source](https://www.usenix.org/system/files/usenixsecurity25-peng-xinghao.pdf))
+
+### `CRYPTO-170` — fiat_shamir_transcript_omission (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER squeeze a Fiat-Shamir challenge before absorbing every public input, circuit/VK identifier, and prior prover commitment in strict domain-separated order
+- **WHEN:** Converting interactive Sigma, Bulletproofs, PlonK, or custom IOP protocols into non-interactive proofs via Fiat-Shamir transcripts
+- **WHY:** Any public input, generator, or commitment omitted from the hash transcript before squeezing a challenge gives a dishonest prover degrees of freedom to choose commitments or public statements after fixing or back-solving the challenge, forging valid proofs for false statements.
+- **PROOF:** Trail of Bits "Frozen Heart" disclosure (April 2022) across PlonK, Bulletproofs, and Girault implementations omitting public values or commitments from the transcript hash. ([source](https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/))
+
+### `CRYPTO-172` — bn254_bit_decomposition_alias (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use unconstrained Num2Bits(254) on BN254 field elements without AliasCheck (Num2Bits_strict) when downstream logic requires unique integer encoding
+- **WHEN:** Decomposing arbitrary BN254 field elements (hashes, Merkle keys, signatures) into 254 bits or reconstructing values via Bits2Num
+- **WHY:** Because the BN254 prime r is strictly less than 2^254, any value x < 2^254 - r has two valid 254-bit decompositions (x and x + r) that evaluate identically mod r, allowing a prover to present a distinct bit vector (e.g., flipping nullifier bits or bypassing comparisons) for the same field element.
+- **PROOF:** 0xPARC zk-bug-tracker and circomlib AliasCheck (Num2Bits_strict / Bits2Num_strict) analysis for BN254 scalar prime r = 21888242871839275222246405745257275088548364400416034343698204186575808495617. ([source](https://rareskills.io/post/circom-aliascheck))
+
+### `CRYPTO-173` — circom_comparator_input_range (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pass un-range-checked signals into circomlib LessThan(n) or GreaterThan(n) expecting the comparator to enforce n-bit input bounds
+- **WHEN:** Using circomlib LessThan(n), GreaterThan(n), or LessEqThan(n) to enforce balance, coordinate, or threshold inequalities in Circom
+- **WHY:** LessThan(n) computes Num2Bits(n + 1) on (in[0] + 2^n - in[1]) and assumes in[0], in[1] < 2^n; without prior Num2Bits(n) range checks on both operands (and n <= 252 on BN254), an attacker supplies field-wrapped values >= 2^n that invert or spoof the comparison bit.
+- **PROOF:** 0xPARC zk-bug-tracker Dark Forest missing bit-length check entry on circomlib LessThan(n) failing to bound inputs below 2^n (requiring n <= 252 on BN254). ([source](https://github.com/0xPARC/zk-bug-tracker))
+
+### `CRYPTO-176` — zkvm_u32_limb_underconstrained (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit explicit byte/limb range constraints inside zkVM word-expansion AIR circuits such as Zirgen ExpandU32 or instruction decoders
+- **WHEN:** Implementing multi-limb u32 arithmetic, bitwise accelerators, or instruction decoding in STARK/AIR zkVM DSLs
+- **WHY:** Because AIR polynomial identities operate over a large prime field rather than native 8-bit or 32-bit machine words, omitting explicit byte-range checks lets oversized or non-canonical field elements satisfy limb recombination equations and forge arithmetic outputs.
+- **PROOF:** Veridise Picus formal verification findings on RISC Zero Zirgen AIR circuits (including ExpandU32 and instruction decode range constraints). ([source](https://veridise.com/blog/audit-insights/risc-zeros-zk-vm-security-how-veridise-enabled-risc-zero-to-achieve-provable-continuous-zk-security/))
+
+### `CRYPTO-178` — fiat_shamir_transcripts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit public keys, moduli, or commitment elements from the Fiat-Shamir hash in Girault discrete-logarithm proofs over composite moduli.
+- **WHEN:** When deploying non-interactive Girault proofs of knowledge or composite-modulus Schnorr variants.
+- **WHY:** Unbound public parameters let an attacker work backward from a chosen challenge to fabricate valid transcripts without the secret exponent.
+- **PROOF:** Trail of Bits Frozen Heart Girault disclosure (April 2022) demonstrated sound-proof forgery across non-interactive composite-modulus Girault implementations. ([source](https://blog.trailofbits.com/2022/04/14/the-frozen-heart-vulnerability-in-giraults-proof-of-knowledge/))
+
+### `CRYPTO-179` — plonk_fiat_shamir (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER derive PlonK challenges without hashing every prior round's polynomial commitments, public inputs, and circuit verification key.
+- **WHEN:** When implementing or optimizing PlonK-family SNARK provers and verifiers across polynomial IOP rounds.
+- **WHY:** Omitting any prior commitment or public input leaves unconstrained prover degrees of freedom, allowing arbitrary constraint satisfaction forgery.
+- **PROOF:** Trail of Bits Frozen Heart PlonK disclosure (April 2022) required transcript patches across Dusk Network plonk, iden3 snarkjs, and ConsenSys gnark. ([source](https://blog.trailofbits.com/2022/04/18/the-frozen-heart-vulnerability-in-plonk/))
+
+### `CRYPTO-181` — nova_folding_ivc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER port a single-group folding proof to a 2-cycle of elliptic curves by adding ad-hoc R1CS instance-witness pairs without re-proving soundness.
+- **WHEN:** When engineering recursive IVC verifiers over a 2-cycle of elliptic curves for folding schemes like Nova.
+- **WHY:** An unconstrained R1CS instance-witness pair inside the 2-cycle recursive proof decouples witness checks, enabling forgery of false IVC computations.
+- **PROOF:** Nguyen, Boneh, and Setty (ePrint 2023/969, AFT 2023) forged a Nova proof for 2^75 rounds of Minroot VDF in 116 ms against microsoft/Nova before patching. ([source](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2023.18))
+
+### `CRYPTO-183` — groth16_pairing_subgroups (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pass deserialized G1 or G2 proof points into a Groth16 pairing verifier without enforcing prime-order subgroup and non-infinity checks.
+- **WHEN:** When verifying Groth16 proofs on pairing curves with non-trivial cofactors or custom deserializers.
+- **WHY:** Small-order torsion points or the point at infinity can collapse pairing terms to identity, allowing invalid proofs to pass verification.
+- **PROOF:** Zellic audits and arkworks/gnark verifier specifications mandate explicit G1/G2 subgroup and point-at-infinity checks during deserialization and prepare_verifying_key. ([source](https://reports.zellic.io/publications/zcash-sapling/sections/verifying-keys-have-insufficient-validation-trusted-setup/))
+
+### `CRYPTO-189` — nova_folding_ivc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a Nova-folded relaxed R1CS accumulator or proof is non-malleable across public outputs at the same recursion depth.
+- **WHEN:** When protocols treat a folded Nova IVC proof or accumulator hash as bound to a unique non-malleable execution.
+- **WHY:** Nova's folding structure lets an attacker transform a valid proof for z into a valid proof for a related statement z' at the same depth without a witness.
+- **PROOF:** Nguyen, Boneh, and Setty (ePrint 2023/969, AFT 2023) proved core Nova folding malleability enabling witness-free statement transformation at fixed depth. ([source](https://d-nb.info/1367162467/34))
+
+### `CRYPTO-191` — fri_soundness_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sample FRI query indices from the Fiat-Shamir transcript before checking and mixing the prover's Proof-of-Work grinding nonce.
+- **WHEN:** When configuring DEEP-ALI and FRI parameters that rely on grinding bits to reduce Merkle query counts.
+- **WHY:** Deriving query challenges before or without mixing the verified PoW nonce removes the computational barrier against grinding favorable query openings.
+- **PROOF:** ethSTARK and RISC Zero DEEP-ALI/FRI analyses confirm PoW grinding only amplifies concrete soundness when query selection depends on a verified grinding nonce. ([source](https://sites.math.rutgers.edu/~sk1233/GS-FRI.pdf))
+
+### `CRYPTO-192` — threshold_ecdsa_paillier (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an unverified Paillier modulus N in GG18 or GG20 threshold ECDSA without zero-knowledge proofs of biprimality and absence of small prime factors
+- **WHEN:** During key generation or auxiliary parameter setup in Paillier-based Multiplicative-to-Additive (MtA) threshold ECDSA protocols
+- **WHY:** A malicious co-signer injecting small prime factors into their Paillier modulus N exploits arithmetic modulo those small factors during MtA decryption responses to leak bits of honest parties' secret key shares across signing rounds.
+- **PROOF:** Fireblocks BitForge CVE-2023-33241 (August 2023) demonstrated full ECDSA master key extraction across GG18/GG20 implementations (including Coinbase WaaS, Binance, and ZenGo) in 16 signatures to 1 billion attempts depending on factor size. ([source](https://www.fireblocks.com/blog/gg18-and-gg20-paillier-key-vulnerability-technical-report))
+
+### `CRYPTO-194` — threshold_ecdsa_mta (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit zero-knowledge range proofs on Paillier-encrypted shares during GG18 or GG20 Multiplicative-to-Additive (MtA) conversion for throughput optimization
+- **WHEN:** Executing MtA share conversion steps between co-signers in threshold ECDSA signing sessions
+- **WHY:** Without range proofs constraining plaintext Paillier operands, an attacker supplies oversized values that overflow or bias the residue classes modulo the curve order, directly exposing honest signers' secret shares.
+- **PROOF:** Tymokhanov and Shlomovits, 'Alpha-Rays: Key Extraction Attacks on Threshold ECDSA Implementations' (IACR ePrint 2021/1621), demonstrated complete key extraction against production GG18/GG20 libraries within a few signatures. ([source](https://scholar.google.com/citations?user=RuLH8tgAAAAJ&hl=en))
+
+### `CRYPTO-200` — frost_binding_factor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit any signer's nonce commitment pair, the message, or the group public key when computing FROST binding factors rho_i
+- **WHEN:** Deriving per-participant linear combination weights rho_i in Round 2 of FROST threshold Schnorr signing
+- **WHY:** Excluding any peer's commitment or the message from rho_i lets a malicious coordinator adaptively reshape the group nonce R after observing honest Round-1 commitments, reopening concurrent ROS forgery.
+- **PROOF:** Komlo & Goldberg (IACR ePrint 2020/852) and IETF RFC 9591 mandate rho_i = H_non(i, PK, m, S_com) over the complete commitment list, message, and group public key to defeat Wagner/ROS concurrency attacks. ([source](https://www.rfc-editor.org/info/rfc9591/))
+
+### `CRYPTO-203` — dkg_vss_distribution_bias (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on raw Pedersen DKG (revealing Feldman commitments in Round 1) when an adversary can observe Round-1 commitments before Round-2 complaints
+- **WHEN:** Executing discrete-log Distributed Key Generation with threshold t dishonest or colluding participants
+- **WHY:** Inspecting honest Round-1 public key shares lets an adversary selectively trigger Round-2 complaints or aborts to disqualify specific contributions, skewing the final joint public key away from uniform randomness.
+- **PROOF:** Gennaro, Jarecki, Krawczyk, and Rabin (GJKR, J. Cryptology 2007) proved Pedersen's 1991 DKG permits active adversaries to bias the generated key distribution and fixed it by deferring Feldman commitments until after qualification. ([source](https://www.semanticscholar.org/paper/Secure-Distributed-Key-Generation-for-Discrete-Log-Gennaro-Jarecki/bf9e630c13f570e2df05b6dcce3ea987015af7c3))
+
+### `CRYPTO-204` — bls_multisignature_rogue_key (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER aggregate BLS public keys by unweighted point addition without verifying Proofs of Possession (PoP) or applying hash-weighted key aggregation
+- **WHEN:** Aggregating BLS multi-signatures over a common message from multiple signers in the plain public-key model
+- **WHY:** An attacker chooses a rogue public key equal to g^alpha minus the sum of honest public keys, algebraically cancelling every honest signer upon aggregation so the attacker can forge group signatures alone.
+- **PROOF:** Boneh, Drijvers, and Neven (2018), 'BLS Multi-Signatures With Public-Key Aggregation,' established that unweighted public-key aggregation fails without PoP/KOSK unless keys are weighted by hash coefficients. ([source](https://crypto.stanford.edu/~dabo/pubs/papers/BLSmultisig.html))
+
+### `CRYPTO-205` — bls_subgroup_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a BLS public key or Proof-of-Possession signature on pairing curves with cofactors without performing a prime-order subgroup check
+- **WHEN:** Ingesting untrusted BLS public keys or serialized PoP signatures on curves like BLS12-381
+- **WHY:** Points lying in small torsion subgroups satisfy the curve equation yet leak secret scalar residues or bypass pairing verification invariants when combined with honest keys.
+- **PROOF:** Pairing-based BLS deployments require explicit prime-order subgroup validation beyond curve-equation checks to prevent small-subgroup confinement and bit-leakage attacks. ([source](https://crypto.stanford.edu/~dabo/pubs/papers/BLSmultisig.html))
+
+### `CRYPTO-207` — frost_dkg_rogue_key (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute a FROST Round-1 distributed key generation without requiring each participant to attach a zero-knowledge PoK of their constant polynomial term a_{i0}
+- **WHEN:** Collecting Round-1 Feldman polynomial commitments during FROST Distributed Key Generation
+- **WHY:** Without a PoK proving knowledge of a_{i0}, an adaptive adversary observing honest commitments sets A_{i0} = PK_target - sum(A_{j0}), cancelling honest participants' key shares and seizing control of the joint key.
+- **PROOF:** FROST (IACR ePrint 2020/852) and RFC 9591 PedPop DKG require a Schnorr proof of knowledge of each party's constant term a_{i0} in Round 1 specifically to prevent rogue-key cancellation. ([source](https://www.spark.money/research/frost-threshold-signatures-explained))
+
+### `CRYPTO-209` — ec_parameter_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enable explicit elliptic curve parameter decoding paths in cryptographic APIs that are intended to enforce fixed named curves
+- **WHEN:** Configuring or binding OpenSSL and similar ECC libraries for PKI or key exchange
+- **WHY:** Explicit curve parameter parsers bypass optimized, verified named-curve arithmetic and expose parameter-substitution or cofactor-mismatch paths that invalidate curve security assumptions.
+- **PROOF:** CVE-2019-1547 tracked improper explicit curve parameter handling in OpenSSL ECC routines, highlighting fragility in non-named curve parsing. ([source](https://access.redhat.com/security/cve/cve-2019-1547))
+
+### `CRYPTO-210` — ed25519_cofactor_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept Ed25519 or Curve25519 protocol points into uniqueness-critical nullifiers or key images without clearing or rejecting cofactor-8 torsion components
+- **WHEN:** Designing privacy protocols, key images, or deterministic nullifiers on cofactor-8 curves
+- **WHY:** Because Curve25519 has full group order 8*l, adding a small-order torsion point produces distinct byte encodings that still vanish under cofactor multiplication, letting one secret key generate multiple distinct nullifiers.
+- **PROOF:** Monero 2017 CryptoNote disclosure documented how cofactor h=8 allowed creating up to 7 alternative valid key images per spent output, enabling undetected double-spending. ([source](https://www.getmonero.org/ru/2017/05/17/disclosure-of-a-major-bug-in-cryptonote-based-currencies.html))
+
+### `CRYPTO-212` — ed25519_consensus_divergence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT combine unscaled single-signature Ed25519 verification with cofactor-cleared batch verification in the same consensus ruleset
+- **WHEN:** Using batch Ed25519 signature verification alongside single-signature verification paths
+- **WHY:** Batch verification inherently checks 8[S]B = 8R + 8[k]A to remain equivalent to randomized sums, which accepts torsion-perturbed signatures that unscaled single verification rejects, causing state divergence.
+- **PROOF:** Henry de Valence ("It's 255:19AM", 2020) documented that batch verification equations (scaling by cofactor 8) diverge from strict cofactorless single-verification checks. ([source](https://hdevalence.ca/blog/2020-10-04-its-25519am/))
+
+### `CRYPTO-213` — ed25519_signature_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit the strict scalar canonical range check S < l when verifying Ed25519 signatures under RFC 8032
+- **WHEN:** Implementing or auditing Ed25519 signature verification logic for Strong Existential Unforgeability
+- **WHY:** Permitting scalars S >= l lets anyone transform a valid signature (R, S) into an equivalent byte representation without the private key, breaking signature uniqueness and Strong Existential Unforgeability (SUF-CMA).
+- **PROOF:** RFC 8032 Section 5.1.7 and Brendel, Cremers, Jackson, and Zhao ("The Provable Security of Ed25519: Theory and Practice") prove SUF-CMA breaks without S < l. ([source](https://github.com/mkj/dropbear/issues/406))
+
+### `CRYPTO-214` — ed25519_signature_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept non-canonical Ed25519 coordinate encodings where decoded y >= p in public keys or R commitments
+- **WHEN:** Deserializing Ed25519 public keys and commitment points in authentication or ledger protocols
+- **WHY:** Values y >= 2^255 - 19 reduce to identical field elements as canonical coordinates, creating multiple distinct 32-byte key encodings for one mathematical point and breaking key-uniqueness invariants.
+- **PROOF:** RFC 8032 Section 5.1.3 requires strict canonical reduction mod p = 2^255 - 19; non-canonical aliases break public-key uniqueness. ([source](https://github.com/mkj/dropbear/issues/408))
+
+### `CRYPTO-215` — ed25519_provable_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume Ed25519 inherits multi-user EUF-CMA or SUF-CMA proofs without verifying library compliance with strict canonical and cofactor rules
+- **WHEN:** Composing Ed25519 signatures into multi-user protocols, threshold schemes, or signed message deduplication systems
+- **WHY:** Formal reductions for Ed25519 depend explicitly on canonical checks and cofactor handling; deviations between theoretical spec and library behavior invalidate multi-user unforgeability guarantees.
+- **PROOF:** Brendel, Cremers, Jackson, and Zhao (CISPA) established that Ed25519 formal security reductions collapse under minor verification deviations. ([source](https://publications.cispa.de/articles/conference_contribution/The_Provable_Security_of_Ed25519_Theory_and_Practice/24613524))
+
+### `CRYPTO-216` — pairing_subgroup_checks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit prime-order subgroup membership checks on untrusted G1, G2, or GT elements before computing pairings on BLS12-381 or BN254
+- **WHEN:** Verifying BLS signatures, aggregate keys, or zk-SNARK proofs over pairing-friendly curves
+- **WHY:** The extension-field twist E'(F_p2) and F_p12 carry massive cofactors, so points satisfying only the curve equation can inhabit small subgroups that cancel honest keys or forge pairing identities without knowing a discrete log.
+- **PROOF:** Pairing security analyses (mpcsec.org; Michael Scott, IACR ePrint 2021/1130) document key cancellation and trivial pairing forgery when subgroup checks are omitted. ([source](https://mpcsec.org/bugs/))
+
+### `CRYPTO-217` — pairing_subgroup_checks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT skip G2 or GT subgroup verification for performance in EVM smart contracts or pairing verifiers when fast endomorphism checks apply
+- **WHEN:** Optimizing gas or latency in BN254/BLS12-381 pairing verifiers where full scalar multiplication by r is costly
+- **WHY:** Developers frequently drop subgroup checks to avoid 254-bit or 381-bit scalar multiplications, exposing the verifier to small-order element injection despite cheap endomorphism-based exact membership tests existing.
+- **PROOF:** Michael Scott (IACR ePrint 2021/1130) and ethresear.ch analyses provide endomorphism-accelerated subgroup membership tests to replace omitted full [r]P checks. ([source](https://eprint.iacr.org/2021/1130))
+
+### `CRYPTO-218` — pairing_subgroup_checks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume G2 curve-equation validation guarantees prime-order r membership in BLS12-381 without verifying endomorphism or Tate-pairing invariants
+- **WHEN:** Validating deserialized G2 points in BLS12-381 libraries or multi-pairing batch verifiers
+- **WHY:** Curve-equation checks only confirm membership in the full twisted curve group E'(F_p2), leaving points outside the prime-order subgroup indistinguishable from valid keys unless endomorphism or Tate-pairing checks are executed.
+- **PROOF:** Sean Bowe (BLS12-381 subgroup checks), Dmitrii Koshelev (Tate pairing), and Koshelev, El Housni, and Fotiadis (batch subgroup testing) formalized exact membership tests beyond curve equations. ([source](https://inria.hal.science/hal-03608264v3/document))
+
+### `CRYPTO-221` — ecc_constant_time_arithmetic (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy custom prime-field modular arithmetic without verifying carry-propagation edge cases across full limb bit-widths
+- **WHEN:** Writing or optimizing multi-limb modular reduction and addition for ECC curves like P-256
+- **WHY:** Rare carry-propagation overflows produce wrong intermediate field elements on specific inputs, silently corrupting curve signatures or enabling invalid-result fault/lattice key recovery.
+- **PROOF:** CVE-2015-8803 in Nettle's NIST P-256 implementation arose from a carry-propagation error in modular arithmetic routines. ([source](https://www.rapid7.com/db/vulnerabilities/cve-2015-8803/))
+
+### `CRYPTO-225` — falcon_side_channel_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute Falcon or FN-DSA FFT, LDL tree decomposition, or discrete Gaussian signing using unmasked native floating-point multiplication on embedded targets.
+- **WHEN:** When deploying Falcon (FIPS 206 / FN-DSA) signing on physically accessible microcontrollers such as Arm Cortex-M4 without fixed-point or triple-word emulation.
+- **WHY:** Floating-point arithmetic exhibits strongly data-dependent power and electromagnetic profiles across exponent and mantissa transitions, allowing physical side-channel capture during FFT and trapdoor evaluation to recover the secret basis.
+- **PROOF:** FALCON Down (Karabulut & Aysu, DAC 2021) demonstrated electromagnetic side-channel key extraction targeting floating-point multiplications on Arm Cortex-M4, motivating fixed-point and triple-word replacements like TW-Falcon. ([source](https://csrc.nist.gov/csrc/media/Events/2022/fourth-pqc-standardization-conference/documents/papers/falcon-down-pqc2022.pdf))
+
+### `CRYPTO-226` — falcon_sampler_spa (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT implement Falcon SamplerZ floor, truncation, or conditional floating-point conversion routines with data-dependent conditional logic or unmasked bit extractions.
+- **WHEN:** When engineering FN-DSA discrete Gaussian sampling and floating-point-to-integer conversion routines exposed to power or EM side-channel observation.
+- **WHY:** Even when main FFT loops are protected, conditional handling of signs, rounding modes, and truncation in SamplerZ creates distinguishable power signatures that directly leak sampled secret lattice coordinates.
+- **PROOF:** "Secret Key Recovery of FALCON using Simple Power Analysis in Conditional Calculator" (IACR TCHES 2026) demonstrated secret key recovery from conditional logic and conversion routines tied to Falcon floating-point management. ([source](https://artifacts.iacr.org/tches/2026/a31/))
+
+### `CRYPTO-228` — fujisaki_okamoto_sca (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat the Fujisaki-Okamoto re-encryption phase inside ML-KEM decapsulation as side-channel safe or leave its NTT and hashing steps unmasked.
+- **WHEN:** When implementing FO-transformed IND-CCA2 lattice KEM decapsulation (Kyber / ML-KEM) on hardware or embedded devices vulnerable to power or EM monitoring.
+- **WHY:** FO re-encryption processes the decrypted candidate message and derived randomness through polynomial multiplications, NTTs, and hashes; SPA/DPA leakage on those intermediates recovers the plaintext message or long-term secret key despite CCA2 theory.
+- **PROOF:** IACR ePrint and hardware SCA studies on FO-transformed Kyber/ML-KEM decapsulation confirm that power/EM traces captured during the re-encryption loop bypass idealized FO security bounds unless masking covers re-encryption. ([source](https://arxiv.org/html/2606.31681v1))
+
+### `CRYPTO-229` — dilithium_abort_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave aborted signing attempts unmasked or side-channel exposed in Dilithium or ML-DSA rejection-sampling loops.
+- **WHEN:** When implementing Fiat-Shamir-with-aborts signing (CRYSTALS-Dilithium / ML-DSA) where intermediate NTT and response computations are observable via power or EM traces.
+- **WHY:** Even though rejected signatures are discarded and never output, single-trace leakage of their challenge Hamming weights and response parameters yields linear inequality constraints that an ILP solver can invert to recover the secret key.
+- **PROOF:** Side-channel analyses extending Karabulut et al. (HOST 2021) demonstrated full Dilithium private key recovery within minutes by converting single-trace NTT/response leakage from rejected signatures into Integer Linear Programming bounds. ([source](https://pure.ecnu.edu.cn/en/publications/rejected-signatures-challenges-pose-new-challenges-key-recovery-o/))
+
+### `CRYPTO-230` — mldsa_fault_nonce_reuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave ML-DSA hedged-mode SHAKE XOF seed-absorption and nonce-derivation steps unprotected against instruction-skip or glitch fault injection.
+- **WHEN:** When deploying deterministic or hedged ML-DSA / Dilithium signing on embedded chips or smartcards exposed to voltage or electromagnetic fault injection.
+- **WHY:** A single glitch skipping message or randomness absorption inside SHAKE forces identical masking polynomials across distinct messages, allowing trivial algebraic elimination of the nonce to solve for the secret signing key.
+- **PROOF:** Fault-injection studies on NIST PQC standards (KU Leuven; DiVA) showed that glitching SHAKE seed expansion in ML-DSA hedged mode forces nonce reuse across signatures and yields full key recovery. ([source](https://lirias.kuleuven.be/retrieve/83c09a76-e2bf-4e5d-9cca-4a2d0e681a8b))
+
+### `CRYPTO-231` — mldsa_rejection_fault_bypass (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a single unverified conditional branch to enforce coefficient infinity-norm bounds in Dilithium or ML-DSA rejection sampling.
+- **WHEN:** When outputting candidate Fiat-Shamir-with-aborts signatures on hardware susceptible to clock, voltage, or laser fault injection.
+- **WHY:** If a fault forces an out-of-bounds signature past the rejection check, the emitted signature violates the masking distribution and leaks exact linear relationships involving the secret key vectors and challenge polynomial.
+- **PROOF:** Fault-attack research on Dilithium/ML-DSA (DiVA; ECNU) confirms that bypassing conditional norm checks emits malformed signatures whose algebraic structure enables direct secret key recovery. ([source](https://www.diva-portal.org/smash/get/diva2:1890088/FULLTEXT02.pdf))
+
+### `CRYPTO-233` — stateful_hbs_state_reuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store XMSS, LMS, or HSS private keys and one-time signature index states in exportable software files, virtual machine snapshots, or replicated backups.
+- **WHEN:** When provisioning or operating NIST SP 800-208 stateful hash-based signature keys across servers, containers, or virtualized environments.
+- **WHY:** Any VM clone, backup restoration, or crash rollback silently resets the monotone leaf index counter, causing two distinct messages to be signed with the same OTS key and enabling total cryptographic forgery.
+- **PROOF:** NIST SP 800-208 mandates non-exportable execution inside FIPS 140-2/3 Level 3 HSMs because reusing a single XMSS or LMS OTS index across two messages completely collapses scheme security. ([source](https://quantumsecuritydefence.com/insights/lms-xmss-quantum-safe-firmware-signing/))
+
+### `CRYPTO-234` — stateful_hbs_commit_order (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER return an XMSS or LMS signature to the caller before the incremented monotone OTS index state is durably persisted to non-volatile hardware storage.
+- **WHEN:** When implementing signing pipelines or HSM firmware for NIST SP 800-208 stateful hash-based signatures (XMSS, XMSS^MT, LMS, HSS).
+- **WHY:** If power fails, a process crashes, or concurrent requests race between signature generation and asynchronous counter persistence, the next boot will reuse the same OTS leaf index and expose the secret Winternitz chains.
+- **PROOF:** NIST SP 800-208 operational controls strictly require atomic, durable monotone counter updates prior to signature release inside dedicated hardware modules to prevent crash-induced OTS key reuse. ([source](https://brandefense.io/pqc/standards/lms-xmss/))
+
+### `CRYPTO-236` — gcm_iv_derivation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use GHASH without IV-length padding or allow unpadded variable-length IVs in GCM
+- **WHEN:** Implementing or configuring GCM with IV lengths other than 96 bits or custom GHASH IV-compression variants
+- **WHY:** Without encoding bit-lengths into the IV hash, distinct IVs right-padded with zeros map to the identical internal counter J0, triggering Joux's Forbidden Attack without external IV reuse; an all-zero IV forces J0 = 0^128 so Enc_K(J0) directly equals H = Enc_K(0^128), letting a low-degree polynomial solve for H in one query.
+- **PROOF:** Antoine Joux (2006), Sec. 4: In NIST's draft GCM using GHASHcore_H({}, IV_padded), any non-block-aligned IV and IV||0 collide on J0, and an all-zero IV 0^(w-32) sets J0 = 0^128 so the tag mask Enc_K(J0) literally equals the secret GHASH key H. ([source](https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/800-38-series-drafts/gcm/joux_comments.pdf))
+
+### `CRYPTO-237` — gcm_iv_derivation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on non-96-bit IVs in AES-GCM for high-volume keys above the 2^64-block birthday bound
+- **WHEN:** Choosing IV lengths other than 96 bits for AES-GCM under a shared long-lived key
+- **WHY:** Non-96-bit IVs are compressed through GHASH into a 128-bit initial counter J0 instead of deterministic IV||0^31||1; if any CTR keystream block Enc_K(i) from a known-plaintext message collides with the tag-mask block Enc_K(J0) of another message, the attacker unmasks GHASH and solves a polynomial equation for H, losing all authentication.
+- **PROOF:** Niels Ferguson, 'Authentication weaknesses in GCM' (2005-05-20), Sec. 2.4: Non-96-bit IVs derive J0 via GHASH, introducing a ~2^64-block birthday collision risk between CTR keystream Enc_K(i) and tag mask Enc_K(J0), where a single collision exposes H. ([source](https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/cwc-gcm/ferguson2.pdf))
+
+### `CRYPTO-240` — gcm_short_tag_forgery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit multiple or caller-selectable GCM authentication tag lengths under the same encryption key
+- **WHEN:** Designing an AEAD decryption API or protocol header that passes tag length or accepts truncated tags dynamically
+- **WHY:** Because GHASH uses the same key-derived subkey H regardless of tag truncation length, allowing an attacker to submit ciphertexts verified against a shorter tag length t lets them exploit linear bit-forcing to leak equations on H and then forge full 128-bit tags under that same key.
+- **PROOF:** Niels Ferguson (2005-05-20), Sec. 2.5 and NIST SP 800-38D Sec. 5.2.1.2: 'A single, fixed value for t from among the supported choices shall be associated with each key.' ([source](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-38d.pdf))
+
+### `CRYPTO-241` — gcm_short_tag_forgery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on NIST SP 800-38D Appendix C 'silent drop' assumptions to justify short AES-GCM tags in live protocols
+- **WHEN:** Using 32-bit or 64-bit authentication tags in constrained radio, IoT, or media protocols
+- **WHY:** Appendix C assumes receivers never expose ACK/NACK, timing, or error-counter feedback on failed packets and caps 32-bit-tag 1 KiB packets at just 2,048 decrypts per key; real link/transport layers leak drop status, requiring per-nonce subkeys (H, Q), POLYVAL, and non-zero injective padding as in GCM-SST.
+- **PROOF:** Campagna, Maximov, Mattsson, IETF draft-mattsson-cfrg-aes-gcm-sst-08 (2024), Sec. 1 & NIST SP 800-38D Appendix C Table 1 (32-bit tags capped at 2^11 decrypts for 2^10-byte packets): Mattsson et al. showed attackers almost always observe forgery feedback via retransmissions/ARQ/logs, prompting NIST plans to remove tags <96 bits. ([source](https://datatracker.ietf.org/doc/html/draft-mattsson-cfrg-aes-gcm-sst-08))
+
+### `CRYPTO-242` — gcm_block_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encrypt more than 2^32 - 2 blocks (2^39 - 256 bits) in a single AES-GCM invocation
+- **WHEN:** Streaming large files, VM disk images, or database backups through a single AES-GCM ciphertext stream
+- **WHY:** Because inc_32 wraps only the low 32 bits of the counter block modulo 2^32, exceeding 2^32 - 2 plaintext blocks wraps the counter back onto J0 (which masks the GHASH authentication tag!) and earlier keystream blocks, immediately leaking plaintext XOR and unmasking GHASH to allow H recovery.
+- **PROOF:** NIST SP 800-38D Sec. 5.2.1.1 & Böck et al. (USENIX WOOT '16) Sec. 2.1: len(P) <= 2^39 - 256 bits (64 GiB - 32 bytes) because inc_32 increments the counter modulo 2^32 starting from J0 = IV||0^31||1. ([source](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-38d.pdf))
+
+### `CRYPTO-243` — gcm_block_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER track the 2^32 random 96-bit AES-GCM IV invocation limit per-process instead of globally across all writers sharing a key
+- **WHEN:** Distributing a shared AES-GCM data-encryption key across horizontally scaled stateless microservices or IoT fleets using random IVs
+- **WHY:** The 2^-32 birthday collision threshold applies to the combined ciphertext volume under a key across every node, replica, and restart; scaling to thousands of stateless producers without deterministic 32-bit fixed-field partitioning or key rotation triggers catastrophic Joux nonce reuse far below 2^32 messages per node.
+- **PROOF:** NIST SP 800-38D Sec. 8 & 8.2.2: Total invocations across ALL instances sharing a key must not exceed 2^32 for RBG-based 96-bit IVs (collision prob <= 2^-32); e.g., 2^10 devices sharing a key must each stay under ~2^21-2^22 invocations. ([source](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-38d.pdf))
+
+### `CRYPTO-244` — aead_nonce_reuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER generate TLS 1.2 AES-GCM 64-bit explicit nonces randomly on long-lived or high-throughput connections
+- **WHEN:** Implementing TLS 1.2 or custom framing that splits a 96-bit GCM IV into a 32-bit static salt and a 64-bit explicit nonce
+- **WHY:** With only 64 varying bits per session, random nonce generation hits the birthday bound around 2^32 records (~4 billion messages, reachable over Keep-Alive or VPN tunnels), causing a nonce collision that leaks H via Joux's attack; explicit nonces must be monotonic counters or maximal-period LFSRs.
+- **PROOF:** Böck et al., 'Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS' (USENIX WOOT '16), Sec. 3.4, Table 1, Sec. 5.2: 64-bit random nonces hit 39.35% collision probability at 2^32 records and 86.47% at 2^33 records; >70,000 scanned HTTPS servers (incl. ~19,120 Sangfor, ~7,700 Lotus Domino, ~9,633 IIS/offloaders, A10 AX1030) were affected. ([source](https://files.usenix.org/s3fs-public/cdn/woot16-paper-bock.pdf))
+
+### `CRYPTO-249` — misuse_resistant_aead (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a nonce-misuse-resistant mode by merely swapping GHASH for POLYVAL without encrypting the hash and deriving per-nonce keys
+- **WHEN:** Designing or modifying SIV/misuse-resistant AEAD constructions around hardware GHASH/POLYVAL instructions
+- **WHY:** If the polynomial hash output is merely XOR-masked with a nonce-derived keystream block instead of passed through the block cipher (PRF) and isolated via per-nonce key derivation, repeated nonces still cancel the mask algebraically, collapsing to Joux-style authentication key recovery and keystream reuse.
+- **PROOF:** Shay Gueron, Yehuda Lindell, & Adam Langley, IETF 97 CFRG 'AES-GCM-SIV' slides: AES-GCM masks GHASH by XORing Enc(K, N), which cancels on reuse; AES-GCM-SIV resists reuse by cascading record-auth-key = AES(K, N) and record-enc-key = AES(K, record-auth-key) and encrypting POLYVAL's output to seed CTR. ([source](https://datatracker.ietf.org/meeting/97/materials/slides-97-cfrg-aes-gcm-siv-status-update-00))
+
+### `CRYPTO-250` — ecdsa_hnp_lattice (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept explicit curve parameters in ECDSA signing APIs without constant-time ladder enforcement
+- **WHEN:** Handling ASN.1 or caller-supplied elliptic curve parameters in cryptographic libraries
+- **WHY:** Libraries often route named curves through hardened constant-time scalar multipliers while falling back to unhardened generic routines when explicit domain parameters omit cofactor or curve-ID metadata.
+- **PROOF:** CVE-2019-1547 in OpenSSL showed that signing with explicit curve parameters lacking cofactor/named-curve metadata bypassed constant-time countermeasures, exposing ECDSA nonces to bit-length timing analysis. ([source](https://www.cve.org/CVERecord?id=CVE-2019-1547))
+
+### `CRYPTO-253` — ecdsa_nonce_prng (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT trust PRNG-backed ECDSA nonces solely because consecutive r-values never repeat and have no bit bias
+- **WHEN:** Auditing ECDSA signatures produced by custom, linear-congruential, or legacy PRNGs
+- **WHY:** Any algebraic recurrence across sequential nonces lets an attacker eliminate PRNG state variables across a handful of signatures and isolate the long-term private key directly as a polynomial root.
+- **PROOF:** Polynonce (IACR ePrint 2023/305) recovered historical Bitcoin and Ethereum ECDSA private keys from weak PRNGs whose nonces obeyed linear or polynomial recurrence relations without reuse or MSB bias. ([source](https://kudelskisecurity.com/research/polynonce-a-tale-of-a-novel-ecdsa-attack-and-bitcoin-tears))
+
+### `CRYPTO-255` — rfc6979_fault_attacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT omit fresh local entropy hedging in deterministic EdDSA signing on fault-susceptible hardware
+- **WHEN:** Implementing Ed25519 or Ed448 signing on embedded tokens or hardware security modules
+- **WHY:** Deterministic nonce computation from only the secret prefix and message allows repeated signing under transient clock or voltage glitches to leak differential nonce relations unless randomized hedging is mixed in.
+- **PROOF:** IETF CFRG Hedged ECDSA and EdDSA specifications address deterministic signature schemes (including Ed25519) because single-fault attacks documented in ePrint 2017/1014 compromise unhedged deterministic nonce derivation. ([source](https://www.ietf.org/archive/id/draft-irtf-cfrg-det-sigs-with-noise-05.html))
+
+### `CRYPTO-256` — rsa_bleichenbacher_oracles (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume suppressing explicit TLS error alerts mitigates Bleichenbacher oracles on RSA PKCS#1 v1.5 decryption
+- **WHEN:** Operating or hardening RSA PKCS#1 v1.5 key-encapsulation or decryption endpoints
+- **WHY:** Even when malformed ciphertexts trigger identical TLS alert codes and fallback session keys, non-constant-time BigNum arithmetic, unpadded-length branches, or wrapper allocation paths leak padding validity over statistical network timing.
+- **PROOF:** The Marvin Attack (CVE-2022-4304) exploited nanosecond-scale timing variations in OpenSSL, GnuTLS, NSS, pyca/cryptography, and M2Crypto to resurrect Bleichenbacher decryption despite suppressed padding error alerts. ([source](https://www.redhat.com/en/blog/marvin-attack))
+
+### `CRYPTO-257` — rsa_bleichenbacher_oracles (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose distinct connection teardown behaviors across RSA PKCS#1 v1.5 decryption failure branches
+- **WHEN:** Implementing TLS record-layer state machines or load-balancer SSL termination stacks
+- **WHY:** Any observable transport divergence—such as immediate connection termination, delayed handshake timeout, or distinct alert framing—acts as a valid-padding bit oracle enabling Bleichenbacher ciphertext decryption and signature forgery.
+- **PROOF:** ROBOT (USENIX Security 2018) compromised major TLS appliances from vendors including Cisco, F5, and Citrix via subtle TCP RST, timeout, and error-path differences acting as Bleichenbacher oracles. ([source](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-bock.pdf))
+
+### `CRYPTO-259` — ecdsa_signature_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT hash raw ECDSA signatures into unique transaction IDs or deduplication keys without canonical low-S enforcement
+- **WHEN:** Designing consensus protocols, replay caches, or signed-payload identifiers using ECDSA
+- **WHY:** Because both (r, s) and (r, n - s mod n) satisfy the ECDSA verification equation for the exact same key and digest, any intermediary can flip s to n - s without the private key, mutating signature bytes and invalidating hash-based references.
+- **PROOF:** Bitcoin BIP 62 documented how ECDSA (r, s) vs (r, n-s) symmetry enabled third parties to alter unconfirmed transaction IDs in flight, breaking dependent transactions until low-S and SegWit fixes. ([source](https://bitcoin.org/bip/62/))
+
+### `CRYPTO-260` — eddsa_clamping_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept non-canonical scalars (s >= L) or inconsistent cofactor handling across Ed25519 verifiers
+- **WHEN:** Building multi-implementation consensus, threshold protocols, or replay-protected Ed25519 verifiers
+- **WHY:** Omission of strict 0 <= s < L checks permits signature malleability via multiples of L, while mismatched cofactored vs cofactorless verification equations create consensus splits where one library accepts a signature another rejects.
+- **PROOF:** Taming the Many EdDSAs (IACR ePrint 2020/1244) showed major libraries diverge on canonical scalar checks, cofactorless vs cofactored equations, and signature malleability when validating Ed25519 signatures. ([source](https://csrc.nist.gov/csrc/media/Presentations/2023/crclub-2023-03-08/images-media/20230308-crypto-club-slides--taming-the-many-EdDSAs.pdf))
+
+### `CRYPTO-261` — eddsa_clamping_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT skip rejecting small-order torsion points as Ed25519 public keys or commitment points
+- **WHEN:** Validating Ed25519 public keys A or commitment points R in signature verification or certificate chains
+- **WHY:** Because Ed25519 operates on a curve of cofactor 8, low-order torsion points annihilate under cofactor multiplication or cycle in tiny subgroups, allowing attackers to satisfy verification equations for arbitrary messages without possessing a discrete-log secret.
+- **PROOF:** Taming the Many EdDSAs and subsequent identity-chain analyses showed small-order or unclamped Ed25519 points let attackers forge valid signatures across arbitrary messages and bypass authentication chains. ([source](https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever))
+
+### `CRYPTO-262` — eddsa_clamping_malleability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER port secp256k1 BIP32 scalar addition or re-clamp derived keys in Ed25519 hierarchical wallets
+- **WHEN:** Designing HD key derivation schemes (BIP32-Ed25519) for Curve25519/Ed25519 wallets
+- **WHY:** Ed25519 scalar clamping clears the lowest 3 bits and fixes the top two bits, destroying standard BIP32 homomorphic scalar addition unless extended k_L||k_R split-key derivation rules are strictly enforced without re-clamping child keys.
+- **PROOF:** BIP32-Ed25519 implementation analyses (Khovratovich-Law standard used by Cardano/Tezos) show naive re-clamping or unadapted BIP32 soft derivation breaks algebraic homomorphisms and risks full key recovery. ([source](https://docs.oasis.io/adrs/0008-standard-account-key-generation))
+
+### `CRYPTO-263` — merkle_trees (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hash Merkle tree leaf payloads and internal child-pair nodes with an identical unprefixed hash function.
+- **WHEN:** Designing or auditing any Merkle tree whose leaves can match the byte length of two concatenated child digests (e.g., 64 bytes for 256-bit hashes).
+- **WHY:** An internal node preimage (Left || Right) equals two digest widths; if a leaf can share that byte size without domain separation, an internal node's preimage can be presented as a valid leaf to forge inclusion proofs.
+- **PROOF:** Bitcoin's unprefixed SHA256d Merkle tree allows 64-byte transactions to collide structurally with two concatenated 32-byte child hashes, causing CVE-2017-12842 SPV leaf-node forgery and motivating RFC 6962 0x00/0x01 prefixing and BIP 54 64-byte tx bans. ([source](https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/))
+
+### `CRYPTO-268` — domain_separation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT instantiate NIST SP 800-185 cSHAKE with empty N and S strings when domain separation from FIPS 202 SHAKE is required.
+- **WHEN:** Calling cSHAKE128 or cSHAKE256 in libraries where function-name N or customization S defaults to an empty string.
+- **WHY:** When both N and S are empty, cSHAKE omits its bytepad domain-separation block and executes exact FIPS 202 SHAKE padding, creating silent cross-protocol collisions between customized and uncustomized SHAKE invocations.
+- **PROOF:** NIST SP 800-185 explicitly defines cSHAKE(X, L, "", "") as identical to SHAKE(X, L), skipping bytepad framing whenever both N and S are empty. ([source](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-185.pdf))
+
+### `CRYPTO-269` — sponge_xof_constructions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a sponge XOF's requested output length L as providing L/2-bit collision security or domain separation between differing lengths L1 and L2.
+- **WHEN:** Using SHAKE128/SHAKE256 or custom sponges with variable output lengths L1 != L2 or expecting >c/2 collision resistance by extending L.
+- **WHY:** An inner-part collision in the c-bit capacity creates identical outputs of any squeezed length at 2^{c/2} cost, and squeezing L1 < L2 bytes returns a strict prefix of the L2 output, breaking independence across output lengths unless L is encoded into the input.
+- **PROOF:** Keccak/SHAKE sponge security is bounded by half the inner capacity (c/2, e.g., 128-bit collision resistance for SHAKE128 at c=256 regardless of L), and SHAKE(m, L1) is an exact prefix of SHAKE(m, L2). ([source](https://keccak.team/2016/sp_800_185.html))
+
+### `CRYPTO-270` — hash_to_curve (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke hash-to-curve without a unique, non-empty DST (>=16 bytes recommended) or truncate a >255-octet DST instead of hashing it with H2C-OVERSIZE-DST-.
+- **WHEN:** Configuring or implementing RFC 9380 hash-to-curve / hash-to-field suites (BLS signatures, OPAQUE, VOPRFs, or custom protocols).
+- **WHY:** Reusing or omitting DSTs enables cross-protocol point replay between distinct curve schemes, while truncating a >255-byte DST instead of applying H2C-OVERSIZE-DST- breaks its 1-byte length prefix and creates DST collisions.
+- **PROOF:** RFC 9380 Sections 3.1 and 5.3.3 require unique non-zero DSTs (recommending >=16 bytes with app/version/suite ID) and mandate hashing DSTs exceeding 255 octets with the "H2C-OVERSIZE-DST-" prefix to avoid truncation collisions. ([source](https://www.rfc-editor.org/rfc/rfc9380.html))
+
+### `CRYPTO-271` — hash_to_curve (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER map a hash digest into a prime field F_p via raw H(msg) mod p without >=128 bits of extra uniform expansion slack.
+- **WHEN:** Deriving finite field elements, curve scalars, or nonces from hash outputs over a prime p near a power of two.
+- **WHY:** Reducing a 256-bit digest modulo a ~255-bit prime p makes residues below 2^256 mod p occur twice as often as larger residues, breaking random-oracle uniformity and leaking bias into signatures or algebraic proofs.
+- **PROOF:** RFC 9380 hash_to_field enforces expand_message to generate ceil((ceil(log2(p)) + k) / 8) bytes with security parameter k >= 128 specifically to bound modular reduction bias below 2^{-k}. ([source](https://datatracker.ietf.org/doc/rfc9380/))
+
+### `CRYPTO-272` — key_derivation_functions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER skip HKDF-Extract and feed a raw Diffie-Hellman or ECDH shared secret directly into HKDF-Expand or use it as a raw HMAC/PRF key.
+- **WHEN:** Designing key schedules after DH, ECDH, or KEM shared-secret exchange using HKDF.
+- **WHY:** A DH value g^{xy} or ECDH x-coordinate lies in a proper subgroup or quadratic-residue subset (~50% of [0, p)), violating the uniform-PRK security assumption of HKDF-Expand and leaking statistical bias into subkeys.
+- **PROOF:** RFC 5869 Section 2.2 mandates running HKDF-Extract on Diffie-Hellman shared secrets before HKDF-Expand because DH/ECDH outputs are algebraically structured and non-uniformly distributed over bitstrings. ([source](https://www.rfc-editor.org/info/rfc5869/))
+
+### `CRYPTO-273` — algebraic_hashes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size Poseidon or Poseidon2 partial round counts R_P from naive CICO degree estimates without accounting for subspace-trail linearization and zero-dimensional Grobner basis bounds.
+- **WHEN:** Parameterizing custom Poseidon/Poseidon2/HADES instances for ZK circuits, Merkle trees, or Verifiable Computation over prime fields.
+- **WHY:** Partial rounds apply S-boxes to only one state word; inputs constrained to invariant linear subspaces propagate across multiple partial rounds without degree growth, shrinking the Grobner basis degree of regularity d_I below naive CICO bounds.
+- **PROOF:** Grassi et al. (Poseidon and Neptune: Grobner Basis Cryptanalysis Exploiting Subspace Trails) and Steiner (ePrint 2024/310) show subspace trails bypass partial rounds and refine ideal degree bounds, letting sponge preimage attacks outperform naive CICO margins. ([source](https://eprint.iacr.org/2023/537))
+
+### `CRYPTO-275` — algebraic_hashes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER parameterize MiMC below full algebraic degree saturation rounds ceil(log_d(p)) + margin or pick a power exponent d where gcd(d, p - 1) != 1.
+- **WHEN:** Selecting field prime p, S-box exponent d, and round counts for MiMC ciphers or Miyaguchi-Preneel/sponge hashes in ZK systems.
+- **WHY:** Without an MDS layer, low-degree round functions with too few rounds collapse to a recoverable univariate polynomial via interpolation or GCD root-finding, and gcd(d, p - 1) != 1 makes x^d non-bijective with immediate collisions.
+- **PROOF:** Albrecht et al. (ASIACRYPT 2016) and Eichlseder et al. (ASIACRYPT 2020, Application to Full MiMC) demonstrated univariate Lagrange interpolation and polynomial GCD(X^q - X, P(X)) root-finding breaks against low-degree MiMC round structures. ([source](https://www.mdpi.com/2073-8994/15/8/1563))
+
+### `CRYPTO-278` — ssh_state_machine (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unauthenticated state-transition messages or out-of-order extension packets before strict key-exchange completion.
+- **WHEN:** Implementing SSH transport and user-authentication state machines handling optional pre-NEWKEYS or post-NEWKEYS control messages.
+- **WHY:** Permissive state machines combined with sequence-number prefix truncation allow attackers to drop or reorder early channel messages, enabling authentication redirection or session hijacking.
+- **PROOF:** Bäumer et al. (USENIX Security 2024, CVE-2023-48795) showed prefix truncation combined with state-machine flaws (e.g., AsyncSSH) enables login redirection and session hijacking; kex-strict enforces strict packet ordering. ([source](https://terrapin-attack.com/))
+
+### `CRYPTO-280` — tls_channel_binding_resumption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER derive a TLS master secret or channel binding without binding the full handshake transcript including peer identities.
+- **WHEN:** Supporting TLS 1.2 or earlier session resumption, renegotiation, or tls-unique channel bindings with client certificates.
+- **WHY:** Chaining three handshakes lets a MitM synchronize identical master secrets across separate client-attacker and attacker-server connections, breaking tls-unique bindings and enabling impersonation.
+- **PROOF:** Triple Handshake (CVE-2014-1295; Bhargavan et al., IEEE S&P) broke TLS 1.2 resumption and tls-unique channel bindings across distinct connections until mitigated by Extended Master Secret and TLS 1.3. ([source](https://www.ieee-security.org/TC/SP2014/papers/TripleHandshakesandCookieCutters_c_BreakingandFixingAuthenticationoverTLS.pdf))
+
+### `CRYPTO-281` — matrix_olm_megolm_binding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept group sender-key sessions outside a cryptographically authenticated and domain-separated pairwise channel.
+- **WHEN:** Designing federated E2EE group messaging where a semi-trusted server relays key-sharing messages between devices.
+- **WHY:** Missing domain separation and weak channel binding let a malicious homeserver mount protocol-confusion attacks, tricking clients into accepting forged sessions without user-visible warnings.
+- **PROOF:** Albrecht, Celi, Dowling, and Jones (IEEE S&P 2023 / IACR ePrint 2023/485) demonstrated practical Olm/Megolm protocol confusion breaking confidentiality and integrity despite device verification. ([source](https://nebuchadnezzar-megolm.github.io/))
+
+### `CRYPTO-282` — matrix_key_backup_aead (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave backup key-recovery setup unpinned or use AES-CTR without authenticating initialization vectors in encrypted key storage.
+- **WHEN:** Implementing server-side zero-knowledge encrypted room-key backups and cross-device history restoration.
+- **WHY:** Server-side device-list manipulation can redirect clients to an attacker-controlled backup key for full history escrow, while unauthenticated AES-CTR IVs break IND-CCA security.
+- **PROOF:** Albrecht et al. (IEEE S&P 2023 / ePrint 2023/485) chained impersonation into Matrix backup recovery escrow and identified unauthenticated IVs in AES-CTR storage flows. ([source](https://pure.royalholloway.ac.uk/files/69654010/dan-jones-phd-thesis.pdf))
+
+### `CRYPTO-283` — signal_pqxdh_kem_binding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse or re-encapsulate KEM prekey contexts across sessions without binding peer identities and ciphertexts into the key derivation.
+- **WHEN:** Composing post-quantum KEM prekeys into multi-user asynchronous authenticated key exchange.
+- **WHY:** Unbound KEM re-encapsulation under multi-user concurrency violates session independence and enables cross-session key-confusion attacks.
+- **PROOF:** Formal CryptoVerif and ProVerif verification of PQXDH (Bhargavan, Jacomme, Kiefer, Schmidt) exposed multi-user KEM re-encapsulation vulnerabilities requiring Signal specification revisions. ([source](https://pereq.eu/blog/pqxdh/))
+
+### `CRYPTO-284` — signal_double_ratchet_dos (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER step a symmetric Double Ratchet chain to derive skipped message keys without enforcing a strict MAX_SKIP bound before state mutation.
+- **WHEN:** Processing out-of-order message sequence numbers in Signal, WhatsApp, or OMEMO Double Ratchet receivers.
+- **WHY:** A forged header carrying a huge message index (such as 2^32) forces iterative KDF execution and unbounded key-cache allocation, causing immediate CPU and memory exhaustion.
+- **PROOF:** Double Ratchet and OMEMO specifications mandate an upper bound MAX_SKIP (commonly ~1000) to prevent CPU/storage DoS from crafted message-number jumps up to 2^32. ([source](https://xmpp.org/extensions/xep-0384.html))
+
+### `CRYPTO-285` — signal_double_ratchet_pcs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume symmetric-key KDF ratcheting alone restores Post-Compromise Security after an ephemeral state compromise.
+- **WHEN:** Evaluating compromise recovery bounds in unidirectional or low-interaction Double Ratchet message streams.
+- **WHY:** Symmetric KDF steps only guarantee Forward Secrecy for past ciphertexts; an adversary holding the current chain key computes all future keys until a Diffie-Hellman ratchet step occurs.
+- **PROOF:** Foundational Double Ratchet proofs (Cohn-Gordon et al.; Alwen, Coretti, and Dodis, IACR) establish that Post-Compromise Security healing strictly requires fresh Diffie-Hellman ratchet steps. ([source](https://eprint.iacr.org/2022/355))
+
+### `CRYPTO-286` — mls_treekem_concurrency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unsequenced concurrent TreeKEM commits or unmerged-leaf state transitions without strict epoch-consistency checks.
+- **WHEN:** Operating Continuous Group Key Agreement (CGKA) in MLS (RFC 9420) under a potentially malicious delivery service and compromised insiders.
+- **WHY:** Conflicting commits or withheld path updates from a malicious insider fork the ratchet tree view and leave nodes desynchronized, breaking group state consistency and authentication.
+- **PROOF:** Alwen, Jost, and Mularczyk (On the Insider Security of MLS, CRYPTO 2022 / ePrint 2020/1327) proved malicious insiders with network control can exploit concurrent TreeKEM updates to induce state forks and desynchronization. ([source](https://eprint.iacr.org/2020/1327.pdf))
+
+### `CRYPTO-287` — mls_insider_pcs_recovery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an honest member's leaf update heals group confidentiality while an active insider can manipulate commit ordering or tree splits.
+- **WHEN:** Reasoning about Post-Compromise Security recovery guarantees in large asynchronous MLS groups.
+- **WHY:** An active insider controlling delivery can steer tree splits or inject adversarial key material so healing updates fail to propagate across the whole ratchet tree.
+- **PROOF:** On the Insider Security of MLS (Alwen, Jost, Mularczyk, CRYPTO 2022 / ePrint 2020/1327) showed active insiders can subvert or delay TreeKEM Post-Compromise Security recovery across split group states. ([source](https://datatracker.ietf.org/meeting/110/materials/slides-110-mls-cryptographic-analysis-of-mls-00))
+
+### `CRYPTO-288` — noise_handshake_kci (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER select a Noise handshake pattern relying solely on static-static (ss) Diffie-Hellman when KCI resistance is required.
+- **WHEN:** Choosing Noise handshake patterns (such as KK or custom static-authenticated flows) for mutually authenticated channels.
+- **WHY:** With Grade 1 ss-only authentication, compromising a recipient's long-term static private key lets an attacker compute the shared static secret and impersonate any sender to that victim.
+- **PROOF:** Noise Explorer formal verification (Kobeissi, Nicolas, Bhargavan, IEEE EuroS&P) classifies ss-only patterns as Grade 1 (KCI-vulnerable), requiring ephemeral-static DH contributions for Grade 2 KCI resistance. ([source](https://inria.hal.science/hal-01948964/file/noise_eprint.pdf))
+
+### `CRYPTO-289` — pake_srp_parameter_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER check only raw equality to zero on SRP public ephemerals instead of validating A mod N != 0 and B mod N != 0.
+- **WHEN:** Validating client or server public values A and B during Secure Remote Password (SRP) key exchange.
+- **WHY:** Any non-zero multiple of the modulus N passes a naive == 0 check yet collapses modular exponentiation to zero, forcing a zero shared secret and bypassing password authentication.
+- **PROOF:** RFC 5054 explicitly mandates checking A % N == 0 and B % N == 0 and immediately aborting the TLS-SRP handshake with a fatal illegal_parameter alert because multiples of N collapse the premaster secret to zero. ([source](https://www.rfc-editor.org/info/rfc5054/))
+
+### `CRYPTO-291` — dvfs_power_side_channels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave secret-dependent bit patterns unmasked in long-running public-key or PQC operations susceptible to power amplification
+- **WHEN:** Deploying constant-time signature or KEM operations in multi-tenant or remotely queryable services
+- **WHY:** Chosen inputs can amplify subtle single-bit power differentials across thousands of loop iterations until package-wide frequency throttling leaks secret state across isolation boundaries.
+- **PROOF:** Hertzbleed follow-up research (IEEE S&P / NSF) extended DVFS frequency-throttling key leakage to constant-time ECDSA, Classic McEliece, and cross-domain integrated GPUs/browsers. ([source](https://par.nsf.gov/servlets/purl/10466380))
+
+### `CRYPTO-293` — microarchitectural_prefetchers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on macOS userland configuration or OS updates to neutralize Apple Silicon DMP hardware side channels
+- **WHEN:** Shipping cryptographic libraries for unprivileged macOS userland execution on M1/M2/M3 hardware
+- **WHY:** Because DMP behavior is baked into silicon and lacks userland disable controls, software must mask or encode secret intermediates so no loaded word resembles a valid memory address.
+- **PROOF:** GoFetch (gofetch.fail / USENIX Security 2024) documented that disabling DMP via SYS_APL_HID11_EL1 requires kernel privileges unavailable to standard macOS applications, forcing cryptographic blinding. ([source](https://www.usenix.org/conference/usenixsecurity24/presentation/chen-boru))
+
+### `CRYPTO-294` — microarchitectural_prefetchers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit input blinding or intermediate state encoding against chosen-ciphertext DMP triggers in IND-CCA2 lattice KEMs
+- **WHEN:** Implementing decapsulation in lattice KEMs such as ML-KEM/Kyber on DMP-enabled CPUs
+- **WHY:** Even when decapsulation uses constant-time rejection, secret-dependent intermediate coefficients can be steered into pointer-like ranges by adversarial inputs, leaking key shares via prefetch cache state.
+- **PROOF:** GoFetch (USENIX Security 2024) demonstrated end-to-end CRYSTALS-Kyber key extraction using chosen ciphertexts to induce controlled decryption-failure intermediates observed via DMP cache activations. ([source](https://pradyumnashome.com/documents/papers/2024_usenix_security_gofetch.pdf))
+
+### `CRYPTO-296` — tls_cbc_padding_timing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy MAC-then-encrypt CBC modes in network protocols or attempt to patch them with ad-hoc dummy-loop timing fixes
+- **WHEN:** Designing or maintaining authenticated symmetric record encryption in TLS/DTLS-style protocols
+- **WHY:** Because padding length determines how many 64-byte compression blocks HMAC processes before verification, residual microarchitectural and path differences survive superficial constant-time patches.
+- **PROOF:** Lucky 13 (AlFardan & Paterson, 2013) and Lucky 13 Strikes Back proved CBC padding/HMAC-block timing leaks persist through pseudo-constant-time patches, forcing migration to AEAD. ([source](https://quantumsequrity.com/blog/lucky-13-timing))
+
+### `CRYPTO-297` — speculative_constant_time (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume architectural constant-time guarantees survive transient speculative execution across conditional bounds or branches
+- **WHEN:** Executing cryptographic routines with input validation branches or shared arrays on out-of-order CPUs
+- **WHY:** Transient instructions executed on mispredicted paths dereference secret-dependent addresses and alter shared cache state before architectural retirement discards the speculative frame.
+- **PROOF:** Spectre-v1 research (USENIX Security / ASPLOS) showed out-of-order speculative loads past mispredicted branches leave secret-dependent cache footprints despite architectural rollback. ([source](https://www.usenix.org/system/files/usenixsecurity25-zhu-yiming.pdf))
+
+### `CRYPTO-301` — hsm_pkcs11_unwrap_policy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit C_UnwrapKey to assign permissive usage or extractability attributes that weaken the original key's wrap-time security policy.
+- **WHEN:** When designing or auditing PKCS#11 key lifecycle policies across backup, migration, or multi-application HSM partitions.
+- **WHY:** Without atomic sticky-attribute enforcement across wrap/unwrap boundaries, a wrapped key can be re-imported via C_UnwrapKey with CKA_EXTRACTABLE or CKA_DECRYPT enabled, defeating non-extractability.
+- **PROOF:** Tookan formal PKCS#11 API analysis (Bortolozzo et al., ACM CCS 2010 / SSTIC) identified multi-step C_WrapKey and C_UnwrapKey attribute-escalation chains bypassing CKA_EXTRACTABLE=FALSE. ([source](https://www.sstic.org/media/SSTIC2011/SSTIC-actes/Tookan/SSTIC2011-Slides-Tookan-steel.pdf))
+
+### `CRYPTO-302` — dpa_power_side_channel (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat constant-time software control flow as sufficient defense against differential power or EM side-channel key extraction.
+- **WHEN:** When deploying AES or ECC on smart cards, microcontrollers, FPGAs, or SoCs accessible to physical power or EM probes.
+- **WHY:** Even without timing variation, CMOS switching current correlates with the Hamming weight and distance of intermediate register values, letting statistical averaging isolate secret key bits above noise.
+- **PROOF:** Kocher, Jaffe, and Jun (1999) introduced Differential Power Analysis (DPA), breaking constant-flow smart card implementations via statistical power-trace partitioning. ([source](https://paulkocher.com/doc/DifferentialPowerAnalysis.pdf))
+
+### `CRYPTO-303` — cpa_aes_sbox_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement unmasked AES SubBytes lookups on physically observable hardware without cryptographic secret sharing or dual-rail hiding.
+- **WHEN:** When executing AES encryption or decryption on embedded MCUs, IoT devices, or hardware accelerators lacking masking countermeasures.
+- **WHY:** The non-linear AES S-box amplifies single-bit key-guess differences into uncorrelated Hamming weights, enabling Pearson correlation across traces to recover each subkey byte independently.
+- **PROOF:** Brier et al. (CHES 2004, documented in SCA surveys) formalized Correlation Power Analysis (CPA), recovering 128-bit AES keys via Pearson correlation against Hamming-weight S-box models. ([source](https://petrsocha.cz/publications/submission-ecyps4.pdf))
+
+### `CRYPTO-304` — spa_ecc_scalar_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute conditional point operations or distinguishable dummy steps in ECC scalar multiplication without unified formulas and scalar blinding.
+- **WHEN:** When implementing ECDSA, ECDH, or EdDSA scalar multiplication on embedded targets inspectable via single-trace power or EM measurement.
+- **WHY:** Asymmetric branches or unbalanced memory accesses between point doubling and addition create distinct per-bit amplitude patterns, revealing the entire private scalar from a single trace.
+- **PROOF:** Kocher et al. SPA methodology and CHES/IACR embedded ECC studies establish single-trace scalar recovery whenever point-doubling and addition exhibit asymmetric power profiles. ([source](https://web.mit.edu/6.857/OldStuff/Fall03/ref/kocher-DPATechInfo.pdf))
+
+### `CRYPTO-305` — dfa_aes_round_faults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER release AES ciphertexts from a fault-exposed engine without redundant round checks or error-detecting parity across late rounds.
+- **WHEN:** When running AES on smart cards, secure elements, or embedded CPUs exposed to laser, EMFI, or voltage fault injection.
+- **WHY:** A single-byte fault injected before the final MixColumns propagates through ShiftRows and SubBytes into four structured ciphertext bytes, letting differential comparison solve the final round subkey.
+- **PROOF:** Differential Fault Analysis (DFA) literature (cryptologie.net / CHES fault-analysis studies) recovers AES round keys from minimal faulty ciphertext pairs targeting late diffusion rounds. ([source](https://cryptologie.net/posts/differential-fault-analysis/))
+
+### `CRYPTO-308` — csprng_fork_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a cryptographic library's userspace DRBG enables fork-safe state reseeding by default across process splits.
+- **WHEN:** Integrating or embedding OpenSSL-class userspace DRBGs in pre-fork worker architectures or multi-process daemons.
+- **WHY:** If at-fork handlers are opt-in or omitted during library initialization, child processes inherit identical DRBG state and generate duplicate nonces and session keys.
+- **PROOF:** CVE-2019-1549 affected OpenSSL 1.1.1 through 1.1.1c because RAND_DRBG fork protection remained disabled unless OPENSSL_INIT_ATFORK was explicitly passed until OpenSSL 1.1.1d patched it. ([source](https://www.cve.org/CVERecord?id=CVE-2019-1549))
+
+### `CRYPTO-309` — early_boot_entropy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER generate long-term RSA or DSA host keys from non-blocking /dev/urandom during early boot on headless or embedded devices.
+- **WHEN:** Provisioning SSH, TLS, or device identity keys immediately on first boot in routers, IoT hardware, or headless VMs.
+- **WHY:** Early-boot /dev/urandom emits predictable bytes before hardware interrupt noise accumulates, causing distinct devices to choose overlapping primes p or q so pairwise GCD factors N.
+- **PROOF:** Heninger et al. ("Mining Your Ps and Qs", USENIX Security 2012) factored thousands of public IPv4 TLS/SSH RSA moduli using fast binary GCD trees due to early-boot /dev/urandom entropy starvation. ([source](https://jacobsschool.ucsd.edu/news/release/1248))
+
+### `CRYPTO-311` — ecdsa_nonce_reuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER call unseeded JCA SecureRandom (SHA1PRNG) for ECDSA nonces without explicit OS /dev/urandom seeding or deterministic RFC 6979.
+- **WHEN:** Signing ECDSA transactions or tokens on mobile or embedded runtimes with custom or legacy PRNG providers.
+- **WHY:** PRNG state defects repeat ephemeral nonce k across two signatures sharing r, allowing direct algebraic recovery of k and extraction of the private signing key d_A mod n.
+- **PROOF:** CVE-2013-7372 (Apache Harmony SHA1PRNG engineNextBytes offset bug on pre-4.4 Android) caused repeated ECDSA nonces and real-world theft from Android Bitcoin wallets. ([source](https://www.cve.org/CVERecord?id=CVE-2013-7372))
+
+### `CRYPTO-312` — hedged_cryptography (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT derive ECDSA nonces or ephemeral randomness solely from CSPRNG state without hedging against message and secret key.
+- **WHEN:** Designing signing or encryption protocols executed in snapshotted VMs, containers, or unreliable entropy environments.
+- **WHY:** Unhedged schemes suffer full private-key or authentication-key compromise on a single RNG rollback, whereas mixing a secret-keyed PRF of the message degrades gracefully on repetition.
+- **PROOF:** Ristenpart & Yilek ("When Good Randomness Goes Bad", NDSS 2010) proved cryptographic hedging prevents catastrophic key recovery under total VM-reset CSPRNG repetition. ([source](https://rist.tech.cornell.edu/papers/sslhedge.html))
+
+### `CRYPTO-313` — aead_nonce_misuse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT select standard AES-GCM or ChaCha20-Poly1305 where monotonic nonce state can roll back across distributed nodes or snapshots.
+- **WHEN:** Encrypting stateless tokens, cloud storage, or replicated services without atomic cross-restart nonce persistence.
+- **WHY:** Standard AEADs fail completely on one duplicate nonce, whereas misuse-resistant AES-GCM-SIV (RFC 8452) derives per-message keys from nonce and plaintext so repeats only leak equality.
+- **PROOF:** IETF CFRG RFC 8452 standardizes AES-GCM-SIV with POLYVAL SIV key derivation to bound nonce-reuse damage in stateless or distributed systems. ([source](https://www.rfc-editor.org/rfc/rfc8452.html))
+
+### `CRYPTO-316` — differential_privacy_arithmetic (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale uniform pseudo-random floats directly by the DP sensitivity parameter without snapping onto a bounded discrete grid.
+- **WHEN:** When retrofitting continuous DP mechanisms into production analytics pipelines or libraries like OpenDP.
+- **WHY:** Direct floating-point scaling breaks bounded probability ratios between neighboring outputs, letting repeated queries infer exact database inputs.
+- **PROOF:** Mironov (ACM CCS 2012) & OpenDP finite-precision guidance; requires snapping onto power-of-two grids or discrete geometric mechanisms. ([source](https://github.com/opendifferentialprivacy/whitenoise-core/issues/242))
+
+### `CRYPTO-318` — differential_privacy_composition (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT substitute an interactive privacy odometer for a pre-committed privacy filter without accounting for its asymptotic overhead.
+- **WHEN:** When enforcing cumulative DP budgets dynamically across exploratory sessions or Rényi DP training runs.
+- **WHY:** Valid pay-as-you-go odometers tracking realized loss dynamically incur a strict asymptotic penalty relative to fixed-cap filters, risking budget overrun.
+- **PROOF:** Rogers et al. (2016) proved a formal separation between privacy filters and odometers; extended to Rényi DP filters in adaptive ML accounting. ([source](https://proceedings.mlr.press/v202/whitehouse23a/whitehouse23a.pdf))
+
+### `CRYPTO-320` — tee_ciphertext_side_channels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT restrict ciphertext side-channel mitigations solely to CPU register save pages on statelessly encrypted TEE memory.
+- **WHEN:** When designing guest kernels, stacks, and heaps for confidential VMs on AMD SEV-SNP.
+- **WHY:** Stateless block-level memory encryption causes deterministic ciphertext reuse and change patterns across stack and heap structures, leaking secrets.
+- **PROOF:** "A Systematic Look at Ciphertext Side Channels on AMD SEV-SNP" proved leakage generalizes beyond VMSA to generic guest memory pages. ([source](https://yinqian.org/papers/sp22b.pdf))
+
+### `CRYPTO-321` — pir_psi_credential_checking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace full PIR with partial hash-prefix bucketing in credential-checking services under an untrusted or curious server.
+- **WHEN:** When optimizing breach-alert or password checkup protocols by sending short hash prefixes to narrow server lookups.
+- **WHY:** Revealing short prefixes (such as 3-byte hash prefixes) leaks bucket membership and frequency, letting servers correlate and narrow down user credentials.
+- **PROOF:** USENIX Security studies of Practical Compromised Credential Checking (C3) highlight correlation attacks against short hash-prefix lookups. ([source](https://www.usenix.org/system/files/sec22-gunther.pdf))
+
+### `CRYPTO-322` — pir_psi_volume_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy encrypted multi-maps, PSI, or PIR schemes whose response payload sizes vary with query match cardinality.
+- **WHEN:** When designing private database lookups or labeled PSI protocols against active or honest-but-curious servers.
+- **WHY:** Non-uniform response sizes leak query volume and bucket distribution, allowing adversaries to reconstruct underlying database entries via volume inference.
+- **PROOF:** Kellaris et al. and Grubbs et al. (ACM CCS) established volume-leakage reconstruction attacks; mitigated via volume-hiding multi-maps and oblivious KV stores. ([source](https://www.scilit.com/scholars/019f25ffa67d7281b5b8049f3c4781f3))
+
+### `CRYPTO-325` — bls_rogue_key_aggregation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sum BLS public keys linearly for multi-signature verification without enforcing Proof of Possession, message augmentation, or randomized key weights.
+- **WHEN:** When verifying aggregated BLS signatures over a shared message or overlapping message sets in consensus or bridge committees.
+- **WHY:** An adversary can register a rogue public key equal to target minus honest keys, cancelling honest terms in the aggregate pairing check without knowing their secrets.
+- **PROOF:** IETF CFRG BLS Signature specification (draft-irtf-cfrg-bls-signature) rogue-key threat model requiring PoP, message augmentation, or BDN weights. ([source](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/))
+
+### `CRYPTO-327` — bls_aggregate_uniqueness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke basic BLS AggregateVerify without strict message distinctness or FastAggregateVerify without deduplicated signer bitfields and PoP-checked keys.
+- **WHEN:** When verifying multi-signer BLS consensus attestations or cross-chain sync-committee quorum certificates.
+- **WHY:** Repeated messages in AggregateVerify or duplicate key indices in FastAggregateVerify let a minority signer amplify voting weight or forge aggregate equations.
+- **PROOF:** IETF draft-irtf-cfrg-bls-signature (ErrDuplicateMessage in AggregateVerify; mandatory PopVerify and unique signer sets in FastAggregateVerify). ([source](https://www.ietf.org/archive/id/draft-irtf-cfrg-bls-signature-06.html))
+
+### `CRYPTO-328` — bls_subgroup_torsion_check (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deserialize or aggregate BLS12-381 G1/G2 points without full prime-order subgroup membership validation and cofactor clearing.
+- **WHEN:** When parsing untrusted public keys, signatures, or VRF curve points across heterogeneous consensus or light-client verifier implementations.
+- **WHY:** Curves with cofactor h > 1 admit small-order torsion components that cancel in pairings or diverge across verifier libraries, causing consensus splits or key leakage.
+- **PROOF:** IACR/CFRG BLS12-381 and RFC 9381 cofactor subgroup-check requirements across eth2, blst, py_ecc, and herumi/bls. ([source](https://eprint.iacr.org/2021/323))
+
+### `CRYPTO-329` — ecvrf_uniqueness_and_cofactor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept non-canonical point encodings, un-cleared cofactor components, or out-of-range challenge scalars when verifying ECVRF proofs.
+- **WHEN:** When verifying RFC 9381 ECVRF sortition proofs for PoS block leadership, committee selection, or randomness beacons.
+- **WHY:** Lax decoding or missing cofactor multiplication in ECVRF_decode_proof allows distinct valid proofs or malleable outputs for one key-input pair, breaking uniqueness.
+- **PROOF:** RFC 9381 ECVRF uniqueness specification requiring strict canonical point decoding, cofactor clearing, and exact challenge scalar bounds. ([source](https://common-ground-atlas.com/))
+
+### `CRYPTO-330` — hash_to_curve_timing_leak (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT implement hash-to-curve for BLS or ECVRF using variable-iteration try-and-increment loops over secret or session-sensitive inputs.
+- **WHEN:** When mapping secret tokens, VRF pre-images, or private identity inputs onto elliptic curve points inside cryptographic libraries.
+- **WHY:** Iteration count depends directly on whether candidate x-coordinates satisfy the curve equation, creating an input-dependent timing side channel.
+- **PROOF:** IETF RFC 9380 (Hashing to Elliptic Curves) explicitly discourages try-and-increment in favor of constant-time SSWU/ELL2 mappings to stop timing leaks. ([source](https://www.rfc-editor.org/rfc/rfc9380.html))
+
+### `CRYPTO-331` — vrf_epoch_seed_grinding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT bind PoS VRF leader-sortition inputs to mutable intra-epoch headers, transaction roots, or non-committed current-epoch randomness.
+- **WHEN:** When constructing VRF-based slot leader election or epoch-nonce evolution rules in Proof-of-Stake consensus protocols.
+- **WHY:** If an adversary can perturb header fields or selectively abort blocks while evaluating VRF outputs, they can grind local parameters to win extra slots.
+- **PROOF:** Ouroboros Praos and Algorand VRF sortition architectures isolating pre-committed epoch seeds from mutable block payloads to prevent stake grinding. ([source](https://arxiv.org/html/2109.02012))
+
+### `CRYPTO-332` — bls_ciphersuite_domain_separation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT mix keys or domain separation tags across BLS Basic, Message-Augmentation, and Proof-of-Possession ciphersuites in the same verifier.
+- **WHEN:** When sharing validator BLS keys across consensus signing, light-client sync committees, and cross-chain bridge attestation protocols.
+- **WHY:** Cross-protocol signature or PoP reuse without distinct domain separation tags lets an attacker replay a PoP or basic signature as a valid multi-sig contribution.
+- **PROOF:** IETF draft-irtf-cfrg-bls-signature mandates distinct ciphersuite Domain Separation Tags (DSTs) across Basic, Augmentation, and PoP schemes. ([source](https://www.nethermind.io/blog/bls-signatures-withdrawals))
+
+### `CRYPTO-333` — x509_path_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat an X.509 v1 certificate or a v3 certificate lacking BasicConstraints as a valid intermediate CA
+- **WHEN:** Implementing or configuring X.509 certificate chain building and validation in TLS clients or PKI verifiers
+- **WHY:** Permissive legacy defaults allow any leaf holding a v1 certificate or omitted BasicConstraints extension to act as an unauthorized CA and mint trusted certificates for arbitrary domains.
+- **PROOF:** Brubaker et al. (IEEE S&P 2014, Frankencerts) uncovered 208 cross-library discrepancies, including GnuTLS (CVE-2014-1959) and MatrixSSL accepting X.509 v1 end-entity certificates as intermediate CAs to sign arbitrary domain certs. ([source](https://www.ieee-security.org/TC/SP2014/papers/UsingFrankencertsforAutomatedAdversarialTestingofCertificateValidationinSSL_s_TLSImplementations.pdf))
+
+### `CRYPTO-335` — x509_ecc_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute explicit-parameter EC math or ASN.1 length parsing before checking primality, degree bounds, and Value bounds
+- **WHEN:** Parsing untrusted SubjectPublicKeyInfo curve parameters or DER-encoded X.509 fields in cryptographic libraries
+- **WHY:** Unbounded F_2^m degrees, misordered reduction polynomials, non-prime moduli in compressed-point square-root checks, or unverified DER Length fields cause algorithmic stalls, hangs, or crashes during parsing.
+- **PROOF:** Shi et al. (USENIX Security 2025, X.509DoS) triggered 100% CPU/memory DoS in Botan, Bouncy Castle, Crypto++, and Apple trustd via oversized F_2^m degrees, inverted reduction indices (m < t), composite p square roots, and mismatched DER lengths. ([source](https://www.usenix.org/system/files/conference/usenixsecurity25/sec25cycle1-prepub-599-shi-bing.pdf))
+
+### `CRYPTO-336` — x509_parser_differentials (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume two RFC 5280 parsers reject the same invalid X.509 versions, ECDSA parameters, or NameConstraints subtrees
+- **WHEN:** Building multi-stage PKI architectures where one library pre-validates certificates before another enforces policy
+- **WHY:** Cross-library parsing differentials let malformed version numbers, non-standard RSA/EC parameters, or NameConstraints structures slip past outer filters or trigger memory errors in downstream validators.
+- **PROOF:** Tatschner et al. (ParsEval, ARES 2024) found wolfSSL and Go stdlib rejected 264 RSA-exponent and 17 ECDSA-parameter certs accepted by OpenSSL/GnuTLS, while wolfSSL regressed from 17 to 3 rejections across versions; OpenSSL CVE-2022-4203 caused NameConstraints OOB reads. ([source](https://arxiv.org/html/2405.18993v1))
+
+### `CRYPTO-338` — certificate_transparency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify transparency log inclusion without witness-countersigned checkpoints or out-of-band STH gossiping
+- **WHEN:** Deploying or consuming RFC 9162 Certificate Transparency or Sigstore-style append-only Merkle logs
+- **WHY:** Without gossip or witness co-signing, a malicious log executes a split-view attack by serving clean Merkle tree heads to monitors while presenting a forked tree with a rogue certificate to targeted victims.
+- **PROOF:** Dahlberg et al. (arXiv:1806.08817v4) and Boneff and Ng (Tessera, 2025) detail split-view log equivocation without STH gossip; Tessera uses C2SP witness countersignatures and notes FailOpen: true weakens equivocation protection. ([source](https://arxiv.org/html/1806.08817v4))
+
+### `CRYPTO-340` — dnssec_nsec3_denial (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT configure or accept high NSEC3 hash iteration counts in authoritative DNSSEC zones or validating resolvers
+- **WHEN:** Signing DNSSEC zones with NSEC3 to hinder zone walking or validating NXDOMAIN responses in recursive resolvers
+- **WHY:** High RFC 5155 iteration counts force resolvers to run thousands of SHA-1 hashes per closest-encloser proof on every random nonexistent subdomain query, turning anti-enumeration into an asymmetric CPU DoS.
+- **PROOF:** CVE-2023-50868 (ATHENE / Shreshta, Feb 2024) demonstrated RFC 5155 NSEC3 closest-encloser proofs allow random subdomain floods to exhaust resolver CPU when RFC 9276 low/zero-iteration guidance is ignored. ([source](https://shreshtait.com/blog/2024/02/dns-keytrap-vulnerability/))
+
+### `CRYPTO-342` — tuf_supply_chain (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use flat or unprioritized trust delegations where an online registry key can override an offline developer key
+- **WHEN:** Architecting multi-tenant package registries requiring real-time project registration alongside compromise resilience
+- **WHY:** Because registries must keep an online key to certify new registrations, omitting prioritized and terminating delegations allows a breached server to overwrite signatures for existing high-traffic packages.
+- **PROOF:** Kuppusamy et al. (Diplomat, USENIX NSDI 2016) proved unprioritized online keys expose all packages upon server compromise, whereas prioritized and terminating delegations keep <1% of PyPI users at risk during a 1-month undetected breach. ([source](https://files.usenix.org/s3fs-public/cdn/nsdi16-paper-kuppusamy.pdf))
+
+### `CRYPTO-343` — tuf_supply_chain (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on standard TUF alone to authenticate historical repository states or prevent history rewriting
+- **WHEN:** Securing archival artifact stores, legal repositories, or as-of-date verifiable build histories against server compromise
+- **WHY:** TUF guarantees rollback, freeze, and mix-and-match protection only for the current repository snapshot, allowing an attacker with host control to silently alter or purge older versions.
+- **PROOF:** Vaderna et al. (TAF, NDSS 2026) demonstrated that TUF protects only the latest state and cannot detect deletion, reordering, or rewriting of past states without binding TUF metadata to ordered Git commits and signed dates. ([source](https://www.ndss-symposium.org/wp-content/uploads/2026-f1002-paper.pdf))
+
+### `CRYPTO-346` — symbolic_channel_assumptions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume inter-component signaling links are authenticated inside symbolic protocol models unless enforced by an explicit cryptographic channel.
+- **WHEN:** Composing multi-party roaming or federated authentication protocols across core network nodes in Tamarin or ProVerif.
+- **WHY:** Unverified Diameter or backhaul trust axioms allow cross-session confusion and identity spoofing whenever compromised peers forward unauthenticated messages.
+- **PROOF:** Cremers and Dehnel-Wild (NDSS, "Component-Based Formal Analysis of 5G-AKA: Channel Assumptions and Session Confusion") proved 5G-AKA guarantees fail when implicit Diameter channel assumptions fail. ([source](https://mmlab.snu.ac.kr/wp-content/uploads/2025/06/Formal_Analysis_of_5G_EAP-TLS_Authentication_Protocol_Using_Proverif-20250609-073125.pdf))
+
+### `CRYPTO-347` — symbolic_computational_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model decryption failure as a single opaque bottom term in Dolev-Yao proofs when implementations distinguish padding errors from MAC errors.
+- **WHEN:** Analyzing RSA PKCS#1 v1.5 or CBC-mode protocol handshakes symbolically while deploying bit-level decryption parsers.
+- **WHY:** Standard symbolic models erase partial-decryption error branches and micro-timing discrepancies, allowing padding-oracle key recovery to bypass the verified state machine.
+- **PROOF:** TLS 1.3 and computational-soundness studies (INRIA / Cortier & Kremer) show standard Dolev-Yao black-box decryption misses Bleichenbacher and padding-oracle attacks unless leaky oracle channels are explicitly modeled. ([source](https://bblanche.gitlabpages.inria.fr/publications/BhargavanBlanchetKobeissiSP2017.pdf))
+
+### `CRYPTO-349` — ffi_wrapper_spec_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER wrap a formally verified cryptographic core in unverified FFI or API glue without proving pre-transformation invariants across the boundary.
+- **WHEN:** Exposing HACL* or Fiat-Crypto primitives through Rust, Python, or C host bindings with key-preprocessing helpers.
+- **WHY:** Wrappers can redundantly apply non-idempotent operations like scalar clamping or violate disjointness preconditions, silently degrading entropy or breaking kernel axioms.
+- **PROOF:** RUSTSEC-2026-0026 / CVE-2026-76234 in `libcrux-ed25519` (binding HACL*) applied Ed25519 scalar clamping twice in wrapper/translation glue outside the verified core proof. ([source](https://symbolic.software/blog/2026-02-12-ce-labs-response/))
+
+### `CRYPTO-350` — asn1_parser_trust_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER feed untrusted X.509 or ASN.1 DER/BER inputs through hand-written C parsers into verified cryptographic primitives without proved output-bound invariants.
+- **WHEN:** Integrating verified curve or signature kernels inside TLS stacks such as NSS or Apple Security.framework.
+- **WHY:** ASN.1 decoders miscalculate decoded output lengths before memory copy, causing heap corruption before execution ever reaches the verified math kernel.
+- **PROOF:** Google Project Zero analysis of Apple iOS/macOS ASN.1 vulnerability CVE-2021-30737 (forked from Mozilla NSS) showed unverified output-buffer size assumptions triggered out-of-bounds memory corruption. ([source](https://projectzero.google/2022/04/cve-2021-30737-xerubs-2021-ios-asn1.html))
+
+### `CRYPTO-351` — flawed_formal_security_definitions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a machine-checked EasyCrypt or interactive proof without auditing the formalized soundness and zero-knowledge game definitions against adversarial attacks.
+- **WHEN:** Formally verifying zero-knowledge or multi-round interactive protocols in probabilistic relational Hoare logic.
+- **WHY:** Proof assistants check entailment from user-written games, so subtle flaws in the formalized model pass verification while leaking witnesses or accepting false statements.
+- **PROOF:** Oechsner, Pereira, and Scholl ("Who Verifies the Verifiers? Lessons Learned From Formally Verified Line-Point Zero-Knowledge") exposed a broken soundness proof and deficient ZK model in CCS 2023 LPZK permitting witness recovery. ([source](https://research.vu.nl/en/publications/who-verifies-the-verifiers-lessons-learned-from-formally-verified/))
+
+### `CRYPTO-352` — fiat_shamir_transcript_binding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compute a Fiat-Shamir challenge without hashing all public statements, circuit commitments, and domain parameters into the transcript prior to sampling.
+- **WHEN:** Implementing non-interactive Bulletproofs, PlonK, or zkVM verifiers from interactive zero-knowledge specifications.
+- **WHY:** Omitting public inputs or intermediate parameters lets a malicious prover forge valid-looking proofs for arbitrary statements by tuning commitments after observing inputs.
+- **PROOF:** Trail of Bits (2022 "Frozen Heart" disclosures) uncovered critical Fiat-Shamir transcript omissions across Bulletproofs and PlonK implementations allowing arbitrary proof forgery. ([source](https://www.spark.money/glossary/plonk))
+
+### `CRYPTO-353` — zk_underconstrained_circuits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume witness-generation assignments constrain a zero-knowledge arithmetic circuit without proving output determinism over the polynomial constraint system.
+- **WHEN:** Writing Circom, Halo2, or zkVM circuits that separate imperative witness computation from algebraic polynomial constraints.
+- **WHY:** Imperative witness signals computed outside explicit polynomial equations permit multiple valid witnesses for one public input, letting provers forge state transitions.
+- **PROOF:** 0xPARC's zk-bug-tracker and Veridise's Picus evaluations (including RISC Zero zkVM circuits) show most critical ZK exploits stem from under-constrained intermediate signals passing unit tests. ([source](https://veridise.com/blog/audit-insights/risc-zeros-zk-vm-security-how-veridise-enabled-risc-zero-to-achieve-provable-continuous-zk-security/))
+
+### `CRYPTO-354` — order_preserving_encryption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on Order-Preserving Encryption (OPE) to protect dense numerical columns such as age or clinical measurements.
+- **WHEN:** Supporting server-side SQL range predicates or ORDER BY sorting directly over encrypted numerical columns.
+- **WHY:** Dense domains expose exact rank order; sorting and cumulative attacks align ciphertext ranks directly to empirical CDFs to recover plaintexts.
+- **PROOF:** Naveed, Kamara, and Wright (IACR ePrint 2015/668) showed sorting and cumulative attacks reconstruct dense OPE-encrypted columns. ([source](http://eprint.iacr.org/2015/668))
+
+### `CRYPTO-355` — order_revealing_encryption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy Order-Revealing Encryption (ORE) on names, birthdates, or identifiers assuming partial-order leakage is safe.
+- **WHEN:** Replacing legacy OPE with newer ORE constructions for indexed string or date range queries in outsourced databases.
+- **WHY:** Order and differing-bit leakage reduce plaintext recovery to minimum-cost non-crossing bipartite matching against auxiliary frequency distributions.
+- **PROOF:** Grubbs, Sekniqi, Bindschaedler, Naveed, and Ristenpart (IEEE S&P 2017) recovered 99% of first names, 97% of last names, and 90% of birthdates via bipartite matching. ([source](https://eprint.iacr.org/2016/895))
+
+### `CRYPTO-356` — searchable_symmetric_encryption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Searchable Symmetric Encryption (SSE) hides queried keywords merely because search trapdoors are pseudorandom.
+- **WHEN:** Allowing an untrusted server to observe per-query document identifiers (access pattern) and query repetition.
+- **WHY:** Co-occurrence structures and result-set sizes from access patterns align with known corpus frequencies to reveal underlying query terms.
+- **PROOF:** Cash, Grubbs, Perry, and Ristenpart (ACM CCS 2015) demonstrated leakage-abuse attacks recovering queried keywords from index-based SSE using auxiliary distributions. ([source](https://simonoya.com/files/oya-2021-08-usenix.pdf))
+
+### `CRYPTO-359` — e2ee_cloud_storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compress plaintext files or sync payloads prior to AEAD encryption when any content can be attacker-influenced.
+- **WHEN:** Applying DEFLATE or LZ compression to reduce bandwidth before encrypting shared files or synced storage blocks.
+- **WHY:** Shared-prefix compression alters ciphertext byte lengths based on secret-to-injected-byte matches, creating CRIME/BREACH plaintext-recovery oracles.
+- **PROOF:** ETH Zurich's "End-to-End Encrypted Cloud Storage in the Wild: A Broken Ecosystem" identified CRIME/BREACH-style compression oracles in E2EE storage. ([source](https://brokencloudstorage.info/))
+
+### `CRYPTO-360` — password_manager_zero_knowledge (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT permit server-pushed account settings to silently downgrade client KDF parameters or legacy vault crypto modes.
+- **WHEN:** Supporting backward-compatible vault formats or server-configurable KDF iterations during client login and sync.
+- **WHY:** Malicious servers can force clients onto weak legacy KDF settings or unauthenticated paths, enabling accelerated offline brute-force attacks.
+- **PROOF:** Scarlata et al. (IACR ePrint 2026/058, USENIX Security 2026) uncovered dozens of practical attacks across Bitwarden, Dashlane, and LastPass via legacy conduits. ([source](https://ethz.ch/en/news-and-events/eth-news/news/2026/02/password-managers-less-secure-than-promised.html))
+
+### `CRYPTO-361` — e2ee_cloud_storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept server-initiated key rotations or shared-folder re-keying updates without an owner-signed key-history proof.
+- **WHEN:** Handling collaborative folder revocation, key rotation, or multi-device recovery in E2EE storage clients.
+- **WHY:** Without cryptographic owner signatures binding key transitions, a malicious server can swap public keys to intercept future encrypted uploads.
+- **PROOF:** ETH Zurich cloud storage audits (brokencloudstorage.info) and Nextcloud E2EE breaks (EuroS&P 2024) showed unsigned updates allow key-replacement attacks. ([source](https://search.usi.ch/en/publications/68348))
+
+### `CRYPTO-362` — e2ee_cloud_storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encrypt E2EE files, chunks, or vault entries without binding object ID and path into AEAD Associated Authenticated Data.
+- **WHEN:** Storing independently encrypted objects, chunks, or credential records inside untrusted cloud storage backends.
+- **WHY:** Without context-bound AAD, a malicious server can transplant valid ciphertexts across paths, offsets, or accounts to cause silent misuse or leaks.
+- **PROOF:** Albrecht et al. (EuroS&P 2024) and Scarlata et al. (USENIX Security 2026) identified ciphertext-transplantation flaws from missing AAD context binding. ([source](https://mirohaller.com/files/2024_10_formalizing-e2ee-cloud-storage-Amazon.pdf))
+
+### `CRYPTO-363` — saml_xml_dsig (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extract SAML assertions or identity attributes by tag name or unanchored XPath outside the exact DOM subtree bound by XMLDSig.
+- **WHEN:** Building or auditing SAML Service Providers that verify XMLDSig Reference URIs before reading claims.
+- **WHY:** XMLDSig signs an ID-referenced subtree regardless of its XML tree depth, while SPs often query the first matching Assertion or NameID in document order, allowing a valid signed assertion to be moved inside Extensions/Object alongside an unsigned forged assertion.
+- **PROOF:** Somorovsky et al. (USENIX Security 2012, "On Breaking SAML: Be Whoever You Want to Be") broke 11 of 14 major enterprise SAML frameworks (including Shibboleth and Salesforce) via automated XSW mutations. ([source](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final91.pdf?utm_source=chatgpt.com))
+
+### `CRYPTO-367` — oidc_token_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an OIDC ID Token solely because aud includes your client_id without rejecting multi-audience tokens lacking matching azp.
+- **WHEN:** Validating OIDC ID Tokens in Relying Parties sharing an Identity Provider with sibling applications or multi-client SSO.
+- **WHY:** OIDC allows aud to be an array of client IDs; if an RP only checks membership in aud and ignores azp, an ID Token minted for a different or compromised authorized party sharing the IdP can be replayed across client trust boundaries.
+- **PROOF:** OpenID Connect Core 1.0 Section 3.1.3.7 mandates checking aud for client_id and strictly validating azp (Authorized Party) whenever multiple audiences or a distinct authorized party exist. ([source](https://openid.net/specs/openid-connect-core-1_0-17_orig.html))
+
+### `CRYPTO-368` — oidc_token_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept an OIDC ID Token paired with a front-channel Access Token without validating the cryptographic at_hash claim.
+- **WHEN:** Consuming OIDC Hybrid or Implicit responses where both id_token and access_token arrive via the browser.
+- **WHY:** Without verifying at_hash against the received access_token, the ID Token signature only attests to identity while leaving the accompanying access_token unbound, enabling an attacker to swap in a mismatched or attacker-owned access token.
+- **PROOF:** OpenID Connect Core 1.0 mandates at_hash (left-most half of the hash of the ASCII Access Token octets) to bind Access Tokens to signed ID Tokens in Implicit and Hybrid flows. ([source](https://safeguard.sh/resources/blog/oidc-id-token-validation-steps-checklist))
+
+### `CRYPTO-369` — jose_jwt_jwe (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept JWT access tokens signed by a shared IdP key without enforcing distinct typ headers (e.g., at+jwt) and audience separation.
+- **WHEN:** Deploying Resource Server APIs that verify JWTs issued by an OIDC/OAuth2 provider also minting ID tokens or logout tokens.
+- **WHY:** ID tokens, introspection JWTs, and access tokens often share the same IdP signing key and kid; APIs checking only signature and exp suffer cross-JWT confusion, accepting an identity-only ID token or non-access JWT as API authorization.
+- **PROOF:** IETF RFC 9068 (JWT Profile for OAuth 2.0 Access Tokens) mandates typ: at+jwt and resource aud validation, reinforced by RFC 9700 to block cross-JWT context substitution. ([source](https://www.rfc-editor.org/info/rfc9701/))
+
+### `CRYPTO-371` — jose_jwt_jwe (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compute JWE ECDH-ES key agreement using an ephemeral peer public key without validating that the point lies on the specified curve.
+- **WHEN:** Decrypting JWE tokens using ECDH-ES with a static receiver private key and attacker-supplied epk header coordinates.
+- **WHY:** If the receiver omits on-curve validation for the ephemeral public key (epk), an attacker supplies points from weak low-order curves and observes key-derivation/GCM tag failures to recover the receiver's static private key modulo small primes via the Chinese Remainder Theorem.
+- **PROOF:** Nguyen and Sanso (2017) demonstrated private-key recovery across JOSE libraries via invalid-curve attacks, tracked in go-jose as CVE-2016-9121 and patched across node-jose, Nimbus JOSE+JWT, jose2go, and jose4j. ([source](https://vulnerability.circl.lu/vuln/cve-2016-9121))
+
+### `CRYPTO-372` — jose_jwt_jwe (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expose distinct padding errors or variable decryption timing on JWE RSA1_5 (PKCS#1 v1.5) key unwrapping; deprecate RSA1_5 or use constant-time implicit rejection.
+- **WHEN:** Operating JWE decryption endpoints supporting RSA1_5 Content Encryption Key unwrapping.
+- **WHY:** Distinct exceptions or microsecond timing leaks during PKCS#1 v1.5 unpadding create a Bleichenbacher adaptive chosen-ciphertext oracle, letting an unauthenticated attacker decrypt the wrapped CEK and recover confidential JWE payloads without the private key.
+- **PROOF:** Bleichenbacher (1998), ROBOT, and Marvin attacks break RSA-PKCS1v1.5 key wrapping whenever padding-failure exceptions or timing side channels leak validity; JOSE advisories enforce RSA-OAEP or constant-time implicit rejection. ([source](https://nvd.nist.gov/vuln/detail/CVE-2026-65626))
+
+### `CRYPTO-373` — webauthn_fido2 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT globally disable WebAuthn signCount monotonicity checks for synced-passkey compatibility, nor require signCount > 0 on Backup-Eligible credentials.
+- **WHEN:** Supporting both device-bound hardware security keys and cloud-synced passkeys in a WebAuthn Relying Party.
+- **WHY:** Enforcing signCount > 0 rejects legitimate multi-device synced passkeys that fix signCount at 0, whereas dropping counter checks entirely blinds clone detection for device-bound tokens (BE=0) whose non-increasing counters signal hardware extraction.
+- **PROOF:** Formal FIDO2/WebAuthn analyses (Barbosa/Basin/Gu and passkey ecosystem studies) establish that synced passkeys emit signCount = 0 because distributed replicas cannot maintain a monotonic hardware counter, shifting clone resistance onto the sync provider. ([source](https://www.semanticscholar.org/paper/Device-Bound-vs.-Synced-Credentials%3A-A-Comparative-B%C3%BCttner-Gruschka/e1342f63f427ace817846b27717af5c789e1c200))
+
+### `CRYPTO-374` — ecdsa_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit strict lower-bound validation (1 <= r, s < n) when rewriting ECDSA signature verification logic.
+- **WHEN:** When implementing or porting elliptic curve signature verification in managed-memory runtimes.
+- **WHY:** Without nonzero scalar bounds, degenerate signature components collapse both sides of the curve verification identity to zero, bypassing authentication.
+- **PROOF:** Oracle Java 15-18 CVE-2022-21449 (bug ID 8277233), discovered by Neil Madden after C++-to-Java rewrite, bypassed ECDSA across TLS, JWT, SAML, and WebAuthn. ([source](https://neilmadden.blog/2022/04/19/psychic-signatures-in-java/))
+
+### `CRYPTO-376` — asn1_der_parsing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use permissive BER decoders or tolerate non-minimal ASN.1 integer encodings for ECDSA signature verification.
+- **WHEN:** When decoding DER-wrapped (r, s) signature sequences or hashing raw signature encodings as unique identifiers.
+- **WHY:** Permitting redundant length octets, extra leading zeros, or trailing bytes creates multiple valid byte encodings for one signature, breaking fingerprint uniqueness.
+- **PROOF:** JS elliptic library CVE-2024-42460 and CVE-2024-42461 stemmed from permissive BER parsing and missing sign-bit/zero-padding length checks. ([source](https://app.opencve.io/cve/?vendor=elliptic_project&product=elliptic))
+
+### `CRYPTO-379` — constant_time_cbc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER introduce early-exit or length-dependent checks in hardware-accelerated CBC padding verification paths.
+- **WHEN:** When optimizing symmetric decryption and MAC verification loops with SIMD or AES-NI assembly.
+- **WHY:** Even identical error alerts leak padding validity through microsecond timing differences in assembly verification paths, recreating a remote padding oracle.
+- **PROOF:** OpenSSL CVE-2016-2107 introduced a timing side-channel in AES-NI CBC padding validation, enabling MitM plaintext recovery. ([source](https://quantumsequrity.com/blog/padding-oracle-attacks))
+
+### `CRYPTO-381` — rsa_padding_oracles (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose variable-time padding inspection or conditional fallback logic during RSA PKCS #1 v1.5 decryption.
+- **WHEN:** When implementing RSA key exchange or decryption in TLS stacks and cryptographic libraries.
+- **WHY:** Sub-microsecond branches during padding verification or synthetic premaster secret fallback expose a Bleichenbacher timing oracle over statistical network measurements.
+- **PROOF:** Hubert Kario's 2023 Marvin Attack uncovered timing oracles in OpenSSL (CVE-2022-4304) and multiple TLS stacks, reviving Bleichenbacher decryption. ([source](https://www.redhat.com/en/blog/marvin-attack))
+
+### `CRYPTO-383` — rust_crypto_side_channels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER perform RSA private-key decryption or unpadding using variable-length or non-constant-time big-integer abstractions.
+- **WHEN:** When building pure-Rust asymmetric cryptography crates for TLS, SSH, or token decryption.
+- **WHY:** Arbitrary-precision integer wrappers that normalize limb counts or short-circuit zero limbs leak operand magnitude and padding structure via execution timing.
+- **PROOF:** RustCrypto RSA crate advisory GHSA-c38w-74pg-36hr confirmed vulnerability to Marvin timing attacks due to non-constant-time operations. ([source](https://github.com/RustCrypto/RSA/security/advisories/GHSA-c38w-74pg-36hr))
+
+### `CRYPTO-385` — constant_time_scalar_mult (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute elliptic curve scalar multiplication in iterations proportional to the nonce's actual leading-zero bit length.
+- **WHEN:** When implementing ECDSA signing with double-and-add or variable-bound scalar multiplication loops.
+- **WHY:** Skipping leading zero bits leaks the number of leading zeros in each ephemeral nonce, enabling lattice Hidden Number Problem recovery of the long-term private key.
+- **PROOF:** Minerva (2020) by Masaryk University recovered ECDSA private keys from hundreds to a few thousand signatures across smart cards and libraries. ([source](https://minerva.crocs.fi.muni.cz/))
+
+### `CRYPTO-387` — tls_rsa_key_exchange (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER keep legacy RSA PKCS #1 v1.5 key-transport cipher suites enabled alongside modern forward-secret handshakes.
+- **WHEN:** When configuring TLS server cipher suites or maintaining long-lived TLS library defaults.
+- **WHY:** Sharing the same RSA key across TLS 1.2 RSA key exchange exposes a cross-protocol timing oracle that weakens deployments even if TLS 1.3 is preferred.
+- **PROOF:** Marvin disclosures tracked GnuTLS CVE-2023-0361 alongside OpenSSL CVE-2022-4304, demonstrating remote timing extraction on RSA key-transport suites. ([source](https://www.bleepingcomputer.com/news/security/new-marvin-attack-revives-25-year-old-decryption-flaw-in-rsa/))
+
+### `CRYPTO-388` — c2pa_provenance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on uncertified perceptual hashes like PhotoDNA, PDQ, or NeuralHash as tamper-resistant C2PA soft bindings.
+- **WHEN:** Recovering stripped C2PA container manifests (e.g., after JUMBF removal or re-encoding) via perceptual-hash cloud lookup.
+- **WHY:** Container-level C2PA metadata (JUMBF/UUID boxes) can be trivially stripped without touching pixels; falling back to uncertified perceptual hashes exposes a continuous optimization surface where imperceptible pixel perturbations either evade lookup or collide with an authentic asset's manifest to hijack provenance.
+- **PROOF:** Yang et al. (USENIX Security 2025, CertPHash) showed standard PHash systems (PhotoDNA, PDQ, NeuralHash) lack provable lower/upper distance bounds against adversarial evasion and collision attacks, unlike C2PA's hard cryptographic hashes (C2PA Spec 2.0). ([source](https://www.usenix.org/system/files/usenixsecurity25-yang-yuchen.pdf))
+
+### `CRYPTO-389` — ai_watermarking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on pixel-level invisible image watermarks to survive generative denoising or diffusion regeneration pipelines.
+- **WHEN:** Deploying post-hoc or pixel-space invisible watermarks for AI-generated image attribution or copyright enforcement.
+- **WHY:** Pixel-level watermarks encode high-frequency perturbations outside the core semantic manifold. Adding random noise disrupts the embedded signal, and projecting back onto the natural image manifold with a pre-trained diffusion model or denoiser reconstructs the scene without the watermark.
+- **PROOF:** Zhao et al. (NeurIPS 2024, 'Invisible Image Watermarks Are Provably Removable Using Generative AI') proved and empirically demonstrated across four pixel-level schemes that noise addition plus generative reconstruction strips watermarks while preserving perceptual fidelity. ([source](https://proceedings.neurips.cc/paper_files/paper/2024/file/10272bfd0371ef960ec557ed6c866058-Paper-Conference.pdf))
+
+### `CRYPTO-390` — ai_watermarking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume secret green/red-list LLM watermark keys stay hidden when exposed to public generation APIs.
+- **WHEN:** Exposing watermarked LLM text-generation endpoints where adversaries can query token distributions repeatedly.
+- **WHY:** Watermark rules bias next-token log-probabilities conditioned on short n-gram context prefixes. By querying ordinary prompts and measuring empirical token-frequency shifts relative to a base model, an adversary estimates the secret green-list partition cheaply enough to both scrub watermarks and forge toxic spoofed text.
+- **PROOF:** Jovanovic, Staab, and Vechev (ICML 2024, PMLR 235:22570-22593) showed 'Watermark Stealing' queries public LLM APIs for under $50 to approximate watermarking rules, achieving over 80% average success rate on both spoofing and scrubbing attacks. ([source](https://proceedings.mlr.press/v235/jovanovic24a.html))
+
+### `CRYPTO-392` — ai_watermarking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose a static secret boundary-hiding transformation in a diffusion watermark detector to batched adaptive queries.
+- **WHEN:** Deploying latent diffusion watermark detectors behind APIs that return binary detection verdicts on attacker-supplied images.
+- **WHY:** A static secret orthonormal transformation hides the codeword hyperplanes only if the detector acts as a sealed oracle. By calibrating perturbation variance so the expected sign-flip rate equals detector threshold tau and filtering batched evasion queries, an adversary isolates the hyperplane normals of matrix A.
+- **PROOF:** Lee and Chang (arXiv:2610.39189v1, NDSS 2027 preprint) showed under the REM2 chosen-noise batched-detector model that calibrating Gaussian probes to sigma = tan(pi * tau) recovers the secret orthonormal matrix A and collapses boundary-hiding defenses. ([source](https://arxiv.org/html/2610.39189v1))
+
+### `CRYPTO-393` — ai_watermarking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume key-embedded semantic diffusion watermarks like Tree-Ring are unforgeable or immune to public-VAE surrogate attacks.
+- **WHEN:** Relying on Fourier-domain initial-latent watermarks (e.g., Tree-Ring) or third-party diffusion checkpoints/VAEs for high-stakes provenance.
+- **WHY:** Diffusion models share public VAEs that let attackers optimize surrogate latents directly to strip Fourier patterns; worse, black-box inversion/re-prompting extracts a watermark-bearing latent pattern from one genuine image and transfers it to arbitrary forged images without ever knowing the secret key. Additionally, Liu et al. (USENIX Security 2026) showed VAE encoder backdoors evade semantic watermarks on demand.
+- **PROOF:** Lin and Juarez (arXiv:2506.10502, 2025) collapsed Tree-Ring ROC/PR AUC using only the model's public VAE, while Tamim et al. (arXiv:2609.12909, 2026) reproduced black-box Reprompt forgery on SDXL with dual T4 GPUs (14.6 GB VRAM each), forging accepted images in 5/6 trials without the key. ([source](https://arxiv.org/abs/2609.12909))
+
+### `CRYPTO-394` — drm_tee_key_ladder (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER persist phase-1 session key derivations in a DRM Content Decryption Module before phase-2 license HMAC verification passes.
+- **WHEN:** Implementing stateful DRM license loading and renewal state machines (e.g., Widevine / W3C EME CDMs).
+- **WHY:** If the CDM computes and stores derived session/MAC keys in internal state during phase 1 before verifying the license's HMAC in phase 2—and fails to roll back state on rejection—an attacker can submit a license with a valid RSA-encrypted session key and invalid HMAC to poison CDM memory, then forge subsequent renewal responses.
+- **PROOF:** Delaune et al. (USENIX Security 2024, pp. 6401–6418) formally modeled Widevine EME (Android CDMs 3.1.0–16.1.0 and Desktop 4.10.2557.0) in TAMARIN and discovered a key-derivation attack breaking Goal 5, enabling forged renewal responses and unlimited media playback. ([source](https://www.usenix.org/system/files/usenixsecurity24-delaune.pdf))
+
+### `CRYPTO-395` — drm_tee_key_ladder (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose custom-IV AES-GCM modes or unauthenticated legacy key-blob downgrades inside a hardware-backed Keystore TEE.
+- **WHEN:** Designing TrustZone Keymaster / Keystore key-wrapping formats and maintaining backward compatibility across OS generations.
+- **WHY:** Allowing Normal-World callers to supply a custom AES-GCM IV leaks the GHASH authentication key and plaintexts upon IV collision; retaining unauthenticated legacy key-blob parsing lets an attacker force newer devices (S10–S21) to downgrade modern blobs to legacy format, re-exposing the IV-reuse oracle.
+- **PROOF:** Shakevsky, Ronen, and Wool (USENIX Security 2022, pp. 251–268) disclosed AES-GCM IV reuse (CVE-2021-25444) and key-blob downgrade (CVE-2021-25490) across ~100 million Samsung Galaxy S8–S21 devices, extracting hardware-protected keys and bypassing FIDO2 WebAuthn and Google Secure Key Import. ([source](https://www.usenix.org/conference/usenixsecurity22/presentation/shakevsky))
+
+### `CRYPTO-396` — drm_tee_key_ladder (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a device-authentication key-ladder using linear subsets of a shared global secret matrix like HDCP 1.x.
+- **WHEN:** Designing broadcast/display link-protection schemes (e.g., HDMI/DVI DRM) where device keys are derived by summing rows of a master matrix.
+- **WHY:** In HDCP 1.x, each device's 40 private keys are linear combinations (mod 2^56) of rows selected by its 40-bit Key Selection Vector (KSV). Once 40 linearly independent device key sets are compromised, Gaussian elimination yields the entire global master matrix—allowing anyone to forge arbitrary valid KSVs outside any Key Revocation List.
+- **PROOF:** Johnson, Song, Wagner, and Crosby (10th USENIX Security Symposium, 2001) proved that recovering just 40 spanning device key pairs from HDCP's 40x40 matrix of 56-bit secrets allows reconstructing the global master key in seconds and minting unrevocable keys. ([source](https://www.usenix.org/conference/10th-usenix-security-symposium/cryptanalysis-high-bandwidth-digital-content-protection))
+
+### `CRYPTO-397` — white_box_cryptography (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on per-table random input/output bijections (Chow-style LUT networks) to protect white-box symmetric cipher keys.
+- **WHEN:** Implementing software-only DRM or HCE payment cryptography via obfuscated AES/DES look-up table networks.
+- **WHY:** While a single bijectively encoded table g o T o f^-1 hides its contents in isolation, composing adjacent tables cancels intermediate encodings (R' o T' = h o (R o T) o f^-1). Algebraic cryptanalysis (BGE) exploits linear/affine invariance across AES MixColumns and SubBytes to peel away encodings and extract the embedded round keys in seconds.
+- **PROOF:** Matthieu Rivain (CARDIS 2017) summarized the structural collapse of Chow et al. (SAC 2002) white-box AES and its perturbed/dual variants: BGE (SAC 2004) and Lepoint-Rivain collision/BGE attacks (SAC 2013) recover the full AES-128 key in ~2^22 operations. ([source](https://www.matthieurivain.com/files/slides-cardis17.pdf))
+
+### `CRYPTO-398` — white_box_cryptography (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship unmasked white-box crypto or assume Chow external non-linear encodings stop automated side-channel/fault extraction.
+- **WHEN:** Defending white-box cryptographic binaries running on untrusted hosts against Dynamic Binary Instrumentation or fault injection.
+- **WHY:** Differential Computation Analysis (DCA) treats memory/register bit traces from Intel PIN/Valgrind like hardware power traces, correlating S-box outputs to recover keys without understanding the obfuscation. Moreover, even when external encodings block DCA, injecting software faults in round 9 induces differential relations solvable via BGE into the underlying round key.
+- **PROOF:** Teuwen and Hubain (Quarkslab, 2016; CHES 2016 DCA) extracted keys automatically via DBI memory traces without reverse engineering, and Amadori (WhibOx 2019) proved round-9 DFA combined with BGE affine reconstruction recovers AES keys even under Chow external non-linear byte encodings. ([source](https://blog.quarkslab.com/differential-fault-analysis-on-white-box-aes-implementations.html))
+
+### `CRYPTO-399` — verifiable_shuffle_commitments (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER instantiate Pedersen commitment generators for Bayer-Groth shuffle proofs using authority-chosen or non-transparently derived bases
+- **WHEN:** Designing or instantiating Pedersen commitment bases for Bayer-Groth or matrix-based verifiable shuffle proofs
+- **WHY:** If any party knows the discrete-logarithm relation between commitment bases (h = g^x), computational binding fails via the trapdoor, allowing a malicious mixer to re-open commitments to non-permutation payloads and pass universal verification while substituting votes.
+- **PROOF:** Lewis, Pereira, and Teague (2019, "Ceci n'est pas une preuve") and Haines et al. (IEEE S&P 2020, DOI 10.1109/SP40000.2020.00048) showed Swiss Post/Scytl sVote commitment parameter generation admitted a discrete-log trapdoor allowing undetectable vote replacement in Bayer-Groth shuffles. ([source](https://openprivacy.ca/research/UniversalVerifiabilitySwissPost/))
+
+### `CRYPTO-400` — fiat_shamir_nizkp (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit statement, public key, or ciphertext bindings from the Fiat-Shamir challenge hash in mixnet decryption proofs
+- **WHEN:** Converting interactive Chaum-Pedersen or Schnorr decryption proofs into non-interactive proofs for verifiable tallying
+- **WHY:** When decryption NIZKPs hash only commitments without binding all public statement inputs and election context, a corrupt decryption authority can adaptively forge accepting proofs for altered plaintexts, breaking universal verifiability.
+- **PROOF:** Haines, Lewis, Pereira, and Teague ("How Not to Prove Your Election Outcome", IEEE S&P 2020, DOI 10.1109/SP40000.2020.00048) demonstrated a Fiat-Shamir flaw in Swiss Post/Scytl sVote decryption proofs enabling valid-looking proofs for manipulated tallies. ([source](https://orbilu.uni.lu/handle/10993/54382?&locale=fr))
+
+### `CRYPTO-402` — elgamal_parameter_selection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size finite-field multiplicative ElGamal moduli to 256-bit EVM word widths or split them into concatenated 256-bit subkeys
+- **WHEN:** Selecting finite-field ElGamal group parameters for blockchain-anchored or smart-contract e-voting systems
+- **WHY:** Finite-field discrete logarithms succumb to sub-exponential Number Field Sieve index calculus rather than elliptic-curve square-root bounds, and combining multiple 256-bit keys does not yield multiplicative security against independent subkey recovery.
+- **PROOF:** Gaudry and Golovnev (arXiv:1908.05127, "Breaking the Encryption Scheme of the Moscow Internet Voting System") solved 256-bit finite-field ElGamal discrete logs in ~20 minutes using CADO-NFS on commodity hardware, exposing cast votes. ([source](https://arxiv.org/abs/1908.05127))
+
+### `CRYPTO-406` — verifiability_clash_attacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow voter verification receipts or bulletin-board tracking codes to omit unique voter-specific commitments or serial randomness
+- **WHEN:** Designing cast-as-intended and recorded-as-cast verification receipts for polling-place or remote E2E voting protocols
+- **WHY:** Colluding voting terminals and bulletin-board servers can issue identical ciphertext hashes or tracking codes to distinct voters with matching choices, causing both to verify one shared board slot while silently stuffing the freed slot.
+- **PROOF:** Küsters, Truderung, and Vogt (IEEE S&P 2012 / IACR ePrint 2012/116, "Clash Attacks on the Verifiability of E-Voting Systems") broke claimed verifiability across prominent E2E systems via identical-receipt ballot clashing. ([source](https://eprint.iacr.org/2012/116))
+
+### `CRYPTO-407` — verifiable_shuffle_commitments (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a multi-round verifiable shuffle proof proves the exact claimed permutation relation without machine-checking soundness and extractability
+- **WHEN:** Formalizing or auditing multi-round zero-knowledge shuffle arguments such as Terelius-Wikstrom or Bayer-Groth for high-assurance mixnets
+- **WHY:** Informal security proofs of multi-round shuffle arguments can silently prove only an argument of knowledge for a relaxed algebraic relation rather than a zero-knowledge proof of exact permutation, creating formal trust gaps under edge-case setups.
+- **PROOF:** Haines, Goré, and Tiwari (USENIX Security 2023 / IACR ePrint 2025/461, "Machine-checking Multi-Round Proofs of Shuffle: Terelius-Wikstrom and Bayer-Groth") proved in Coq that TW is an argument of knowledge for a refined relation rather than the originally claimed proof. ([source](https://eprint.iacr.org/2025/461))
+
+### `CRYPTO-408` — threshold_decryption_dkg (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER aggregate threshold public-key shares from trustees in DKG without verifying zero-knowledge proofs of knowledge for every share
+- **WHEN:** Executing distributed key generation among election trustees to establish a shared threshold decryption key
+- **WHY:** A corrupt trustee observing honest public key shares first can craft a rogue contribution that algebraically cancels honest shares in the aggregate election key, gaining unilateral decryption power over all cast ballots.
+- **PROOF:** Threshold DKG analyses and distributed signature specifications (e.g., FROST / Swiss Post trust architectures) establish that omitting discrete-log proofs of possession enables rogue-key cancellation attacks collapsing distributed secrecy. ([source](https://datatracker.ietf.org/doc/draft-morrison-org-alter-threshold-signing/02/))
+
+### `CRYPTO-409` — elgamal_parameter_selection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER process incoming ciphertexts or public keys in discrete-log mixnets without explicit prime-order subgroup membership validation
+- **WHEN:** Implementing mixnet verifiers, re-encryption mixers, and partial decryption nodes over Z_p* or composite-cofactor curves
+- **WHY:** If elements are not confined to the prime-order subgroup, an adversary injecting small-order elements during mixing or decryption can extract bits of trustees' secret-key shares or bypass re-encryption soundness invariants.
+- **PROOF:** Cryptographic parameter evaluations of verifiable mixnets show that omitting order-q subgroup checks during shuffle and partial-decryption verification exposes secret-key shares to small-subgroup confinement leakage. ([source](https://www.computer.org/csdl/journal/tq/2026/03/11320803/2cTQPwNvM9W))
+
+### `CRYPTO-411` — benaloh_challenge_coercion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow spoiled-ballot audit transcripts or randomness disclosures from Benaloh challenges to serve as portable voter-chosen receipts
+- **WHEN:** Exposing randomness openings or spoiled-ballot confirmations during Benaloh cast-or-spoil verification flows
+- **WHY:** A coercer can mandate deterministic challenge-and-spoil sequences until specific cryptographic outputs appear or demand exportable audit chains, turning a cast-as-intended safeguard into a vote-buying and coercion oracle.
+- **PROOF:** Coercion-resistance and game-theoretic analyses of Benaloh challenge protocols show coercer-mandated audit patterns and exportable spoiled-ballot proofs undermine receipt-freeness unless transcripts remain non-transferable. ([source](https://dl.gi.de/bitstreams/9990c050-ad3c-42ec-abe0-2a8a19fef6fa/download))
+
+### `CRYPTO-413` — client_code_integrity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit a voting client or server holding session credentials to submit a final ballot without an unforgeable out-of-band voter authorization check
+- **WHEN:** Building remote internet voting protocols where an untrusted client device handles both voter authentication and ballot encryption
+- **WHY:** A compromised voting terminal that captures session credentials can submit a silent replacement ballot after the voter inspects an initial confirmation, bypassing cast-as-intended guarantees while remaining universally verifiable.
+- **PROOF:** Formal analyses motivating Apollo and Helios-C demonstrated that compromised terminals acquiring voter credentials in Helios could cast unauthorized replacement ballots undetectably without accountability proofs. ([source](https://eprint.iacr.org/2016/1037))
 
 ### `CRYPTO-003` — block_cipher_modes (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use a predictable non-repeating IV in block cipher modes that require a random IV.
@@ -239,7 +1715,7 @@
 - **WHY:** Weak padding validation replicates the POODLE padding oracle directly over TLS without needing an SSL 3.0 downgrade.
 - **PROOF:** POODLE variant against TLS (CVE-2014-8730, December 8, 2014) ([source](https://en.wikipedia.org/wiki/POODLE))
 
-## Tier A — Empirical Failure Modes & Postmortems (50)
+## Tier A — Empirical Failure Modes & Postmortems (69)
 
 ### `CRYPTO-051` — iot_offline_local_connectivity_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT omit default offline local-network control in consumer IoT protocols solely to eliminate local attack surfaces, as doing so violates ENISA and NIST safety and reliability mandates.
@@ -481,6 +1957,114 @@
 - **WHY:** Unlike HPS variants tested up to 46-bit plaintext moduli, BEHZ multiplies t by gamma = 2^26 inside 64-bit decryption arithmetic, creating a silent overflow wall at t > 2^37 even though the shared parameter API accepts much larger t.
 - **PROOF:** openfheorg/openfhe-development#1413: OpenFHE tests 46-bit plaintext moduli for other BFV techniques and accepts BEHZ up to 2^42-2^45, yet BEHZ Decrypt breaks immediately above t = 2^37. ([source](https://github.com/openfheorg/openfhe-development/issues/1413))
 
+### `CRYPTO-160` — rns_base_extension_overflow (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER perform unguarded 64-bit RNS lazy reductions or CRT base-extension rounding across BFV/BGV/CKKS limbs
+- **WHEN:** Implementing or modifying RNS limb arithmetic, NTT conversions, or large-scale (>60-bit) rescaling in FHE backends
+- **WHY:** Failing to bound intermediate sums before CRT base conversion or dropping correction terms during RNS division silently wraps coefficients modulo Q without raising any exception.
+- **PROOF:** OpenFHE, SEAL, and Lattigo issue trackers document precision loss and scaling bugs during RNS base-extension, NTT domain conversions, lazy reductions, and >60-bit composite scaling in CKKS/BFV. ([source](https://github.com/t81dev/digital-archaeology/blob/main/excavations/residue-number-system.md))
+
+### `CRYPTO-161` — bfv_bgv_noise_underestimation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use optimistic per-level noise growth formulas or under-sized ring dimensions in multiparty BFV/BGV
+- **WHEN:** Selecting ciphertext modulus chains and ring dimensions for deep or multiparty BFV/BGV circuits
+- **WHY:** Optimistic average-case noise tracking misses worst-case additive and key-switching tails across levels, silently crossing the q/t invariant noise ceiling and corrupting decrypted integers.
+- **PROOF:** OpenFHE bug fixes updated BFV/BGV internal noise estimates (adding ~1 extra bit per multiplicative level) and corrected multiparty ring dimension underestimation that broke decryption budgets. ([source](https://github.com/openfheorg/openfhe-development/releases))
+
+### `CRYPTO-174` — halo2_rotation_region_bleed (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use Halo2 Rotation::next() or Rotation::prev() in a custom gate without isolating boundary rows against adjacent SimpleFloorPlanner regions
+- **WHEN:** Designing multi-row custom gates in Halo2 chips that share advice columns across dynamically laid-out regions
+- **WHY:** Dynamic floorplanners pack regions tightly across rows, so a selector enabled on the first or last row of a region causes Rotation::prev() or Rotation::next() to read advice cells belonging to a completely different gadget, creating silent cross-circuit witness bleed or unsatisfiable constraints.
+- **PROOF:** zkSecurity Halo2 common vulnerabilities analysis on layouter region allocation (SimpleFloorPlanner) and cross-gadget rotation boundary overflows. ([source](https://zksecurity.io/learn/auditing-halo2-and-plonkish-circuits/))
+
+### `CRYPTO-175` — halo2_ungated_lookup_zero_row (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER write a Halo2 lookup argument whose disabled selector rows or input expressions default to zero unless the all-zero tuple is explicitly valid or table-gated
+- **WHEN:** Constructing custom Halo2 Plookup / LogUp tuple lookups for zkEVM opcodes, bit tables, or range tables
+- **WHY:** When a lookup expression is multiplied by an inactive selector (producing zero) and empty table rows also hold zero, or when a table column is not gated by a dedicated table selector, dummy rows let provers smuggle unvalidated zeroed tuples or fabricate opcode transitions.
+- **PROOF:** zkSecurity Halo2 lookup soundness guide documenting vacuous zero-row lookup passes when table or input expressions lack dedicated selector gating. ([source](https://zksecurity.io/learn/auditing-halo2-and-plonkish-circuits/))
+
+### `CRYPTO-186` — groth16_circuit_aliasing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave public input wires absent from R1CS constraints or linearly dependent with constant wires when compiling Groth16 verification keys.
+- **WHEN:** When authoring Circom or custom R1CS circuits with pass-through or unused public signals.
+- **WHY:** Unconstrained or linearly dependent public wires can collapse verification-key IC points to infinity or let attackers substitute public inputs arbitrarily.
+- **PROOF:** 0xPARC and zkSecurity circuit audits document Groth16 R1CS linear-dependency vulnerabilities requiring dummy constraints such as 1 * 0 = 0 or signal squaring. ([source](https://zksecurity.io/learn/auditing-circom-circuits/))
+
+### `CRYPTO-188` — fri_soundness_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a FRI proof without explicitly asserting that the committed final polynomial length matches the configured maximum degree bound.
+- **WHEN:** When verifying the terminal step of a FRI low-degree test in native or recursive STARK verifiers.
+- **WHY:** Omitting the length assertion lets a malicious prover submit an oversized higher-degree final polynomial that passes terminal evaluation checks.
+- **PROOF:** zkSecurity Plonky3 FRI vulnerability disclosure documented omitted proof.final_poly.len() == config.final_poly_len() checks prior to OpenVM v1.2.0 patches. ([source](https://forum.scroll.io/t/security-council-report-scroll-mainnet-emergency-upgrade-on-2025-05-26/810))
+
+### `CRYPTO-190` — hypernova_protostar_folding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unconstrained intermediate wires or unverified cross-term commitments during step-to-step accumulation in CCS or PLONK-ish folding.
+- **WHEN:** When implementing relaxed PLONK, CCS multilinear sum-check folding (HyperNova), or high-degree gate accumulation (ProtoStar).
+- **WHY:** Unbound cross-term commitments or missing accumulation error checks let a prover inject slack into relaxed accumulators that bypasses the final decider.
+- **PROOF:** Analyses of HyperNova, ProtoStar, and ProtoGalaxy highlight special-soundness error bounds and strict cross-term commitment checks across accumulation steps. ([source](https://drops.dagstuhl.de/storage/00lipics/lipics-vol325-itcs2025/LIPIcs.ITCS.2025.23/LIPIcs.ITCS.2025.23.pdf))
+
+### `CRYPTO-202` — frost_identifiable_abort (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER skip verifying each individual Round-2 signature share z_i before aggregating the final FROST signature z = sum(z_i)
+- **WHEN:** Aggregating participant signature shares z_i inside a FROST signing coordinator or verifier
+- **WHY:** Checking only the combined signature equation detects invalid output without identifying which participant submitted a corrupted share, breaking identifiable abort and allowing any single signer to cause unattributable DoS.
+- **PROOF:** IETF RFC 9591 and FROST (ePrint 2020/852) require individual verification of each z_i against R_i + c * lambda_i * Y_i to guarantee identifiable abort and isolate faulty signers. ([source](https://www.spark.money/glossary/signature-share))
+
+### `CRYPTO-206` — tss_fiat_shamir_replay (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER generate non-interactive Fiat-Shamir zero-knowledge challenges in MPC protocols without binding the unique session ID (SSID) and prover index
+- **WHEN:** Implementing auxiliary ZK proofs (such as Schnorr PoK or Paillier proofs) across multi-session threshold signing
+- **WHY:** Omitting session and prover identity from the hash transcript allows a malicious peer to copy and replay an honest party's valid proof across sessions or identities without knowing the underlying secret witness.
+- **PROOF:** Kudelski Security audits of MPC/TSS implementations (including Binance tss-lib) documented replayable ZK proofs caused by omitting session IDs and party identifiers from Fiat-Shamir challenge hashes. ([source](https://808bits.com/articles/the-ecdsa-tax/))
+
+### `CRYPTO-219` — weierstrass_addition_completeness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on input point validation to prevent point-at-infinity failures inside incomplete scalar multiplication or blinding routines
+- **WHEN:** Implementing constant-time scalar multiplication or coordinate/scalar blinding on Weierstrass curves
+- **WHY:** Even when external inputs are valid non-identity points, intermediate scalar-blinding or NAF states can reach P = -Q or identity O, triggering exception or branch leaks in incomplete arithmetic paths.
+- **PROOF:** Cryptographic implementation analyses confirm intermediate states in scalar blinding or multi-scalar addition can hit P = -Q or the identity element even for valid inputs. ([source](https://crypto.stackexchange.com/questions/43869/point-at-infinity-and-error-handling))
+
+### `CRYPTO-265` — merkle_trees (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify Sparse Merkle Tree non-membership proofs without binding default empty-subtree constants to exact tree heights and domain-separating leaves from internal nodes.
+- **WHEN:** Implementing Sparse Merkle Tree (SMT) compressed empty subtrees and non-membership proof verifiers.
+- **WHY:** Unbound default subtree hashes or missing leaf-vs-node domain tags allow a malicious prover to pass an internal node hash or mismatched-depth subtree as a default empty leaf, forging non-membership for an occupied key.
+- **PROOF:** Sparse Merkle Tree audits over 2^256 keyspaces document inclusion and non-inclusion proof spoofing whenever verifiers omit height-specific default constants or allow internal nodes to alias default leaf hashes. ([source](https://shattered.io/merkle-tree-types-binary-sparse-patricia-mountain-range-2026/))
+
+### `CRYPTO-276` — algebraic_hashes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit an algebraic Poseidon sponge wrapper to absorb unpadded variable-length field arrays or bypass permutation on edge-case zero-length squeeze calls.
+- **WHEN:** Wrapping Poseidon permutations in stateful sponge APIs for variable-length field-element hashing or Fiat-Shamir transcripts.
+- **WHY:** Unpadded variable-length absorption allows appending zero field elements without altering the rate state (trivial collisions), while unguarded zero-squeeze or state-alignment edge cases skip permutations or desynchronize native vs. circuit digests.
+- **PROOF:** FuzzingLabs' security audit of Arkworks cryptographic sponge libraries uncovered edge-case bugs in Poseidon sponge squeezing (including zero-element squeezes) alongside field encoding and ZK circuit mismatch vulnerabilities. ([source](https://fuzzinglabs.com/poseidon-sponge-bugs-arkworks-cryptography-zkp/))
+
+### `CRYPTO-306` — hsm_policy_formal_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify an HSM PKCS#11 deployment by testing individual API functions without formally model-checking multi-step attribute interactions.
+- **WHEN:** When provisioning commercial HSMs or PKCS#11 tokens with mixed wrapping, decryption, and derivation roles across key hierarchies.
+- **WHY:** Vendor PKCS#11 implementations combine hundreds of mechanism flags and default attributes whose individually valid API calls compose into unforeseen multi-step key-extraction sequences.
+- **PROOF:** Bortolozzo et al. (ACM CCS 2010 / Safeguard) built Tookan to reverse-engineer live HSM configurations and formally model-check multi-step key-exfiltration paths missed by manual review. ([source](https://safeguard.sh/resources/blog/pkcs-11-explained-the-cryptoki-api-for-hsms-and-tokens-slots-sessions-mechanisms-and-key-attribute-pitfalls))
+
+### `CRYPTO-323` — pir_malicious_server (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy semi-honest PIR preprocessing or multi-server PIR without cryptographic verifiability when servers may behave maliciously.
+- **WHEN:** When clients rely on retrieved PIR records for integrity-sensitive decisions such as certificate revocation or credential checks.
+- **WHY:** Semi-honest PIR hides the query index but allows a malicious server to fabricate or tamper with returned records without client detection.
+- **PROOF:** USENIX Security work on client-independent preprocessing PIR and verifiable volume-hiding lookups pairs response privacy with tampering detection. ([source](https://www.usenix.org/system/files/usenixsecurity23-bienstock.pdf))
+
+### `CRYPTO-337` — certificate_transparency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design new transparency systems around Signed Certificate Timestamps (SCTs) instead of committed inclusion proofs
+- **WHEN:** Architecting certificate, binary, or key transparency protocols and client-side verification semantics
+- **WHY:** An SCT is only a signed promise to integrate a leaf within the Maximum Merge Delay; a compromised log can hand an SCT to a victim client while never publishing the entry for domain monitors to detect.
+- **PROOF:** Google TrustFabric CT leads Boneff and Ng (Transparency.dev Summit 2025, Tessera) explicitly conclude that SCTs ("promises of inclusion") are an anti-pattern and advise returning only committed log indices or awaited checkpoints. ([source](https://transparency.dev/pdfs/summit2025/tessera.pdf))
+
+### `CRYPTO-386` — constant_time_scalar_mult (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave ECDSA scalar multiplication loop bounds dependent on nonce magnitude instead of fixed curve-order bit-width.
+- **WHEN:** When auditing or hardening elliptic curve signing backends against timing side-channels.
+- **WHY:** Even tiny per-bit execution time variations correlate with nonce MSB positions, feeding lattice reduction attacks without requiring cache-line precision.
+- **PROOF:** Minerva analysis showed software libraries skipping leading zero bits in k*G leaked sufficient timing bias for full lattice key recovery. ([source](https://www.feistyduck.com/newsletter/issue_58_elliptic_curve_implementations_vulnerable_to_minerva_timing_attack))
+
+### `CRYPTO-410` — benaloh_challenge_coercion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on voluntary multi-step Benaloh cast-or-challenge workflows as the sole defense against compromised voting clients
+- **WHEN:** Designing cast-as-intended verifiability mechanisms for voter-facing polling terminals or remote web clients
+- **WHY:** Voters frequently skip burdensome challenge steps, while a compromised voting device can infer session intent or UI timing to cheat selectively on unchallenged ballots while behaving honestly whenever challenged.
+- **PROOF:** Usability studies (Marky, Kulyk, Renaud, Volkamer) and game-theoretic analyses (Culnane-Teague; Jamroga arXiv:2307.03258) show high voter audit-skipping rates and selective terminal cheating when Benaloh challenges impose cognitive friction. ([source](https://arxiv.org/abs/2307.03258))
+
+### `CRYPTO-412` — verifiability_clash_attacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER stop formal verification at primitive shuffle and encryption proofs while omitting revoting state machines and boundary serialization
+- **WHEN:** Auditing deployed E2E verifiable voting systems after core mixnet, DKG, and ZKP primitives have passed cryptographic review
+- **WHY:** Eligibility checks, revoting precedence rules, and inter-component state handshakes sit outside core NIZKPs; subtle mismatches across these boundaries can break privacy or verifiability despite mathematically sound primitives.
+- **PROOF:** Haines and Rose (IACR ePrint 2025/2033, "Vestigial Vulnerabilities in Deployed Verifiable E-Voting Systems") cataloged 10 concrete residual vulnerabilities in Swiss Post and Belenios where surrounding system logic bypassed core crypto guarantees. ([source](https://eprint.iacr.org/2025/2033))
+
 ### `CRYPTO-101` — pkcs12_bag_attributes_cli (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT expect the openssl pkcs12 CLI tool to populate arbitrary PKCS#12 bag attributes beyond friendlyName.
 - **WHEN:** When packaging keys and certificates into PKCS#12 bundles that require custom bag attributes via CLI automation.
@@ -540,3 +2124,9 @@
 - **WHEN:** Encrypting or operating on CompactFheBool across worker threads with rayon::par_iter using CompactPublicKey in tfhe-rs
 - **WHY:** CompactFheBool triggers overlapping mutable borrows on the thread-local RefCell encapsulating ShortintEngine during rayon work-stealing execution, causing runtime BorrowMutError panics in both debug and release profiles unlike FheBool or CompressedFheBool.
 - **PROOF:** zama-ai/tfhe-rs#993 (tfhe 0.5.3): Executing CompactFheBool::encrypt inside v.par_iter().for_each(...) panics at shortint/engine/mod.rs:216:63 with already borrowed: BorrowMutError in both debug and release builds. ([source](https://github.com/zama-ai/tfhe-rs/issues/993))
+
+### `CRYPTO-224` — constant_time_verification (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on C source-code inspection to certify constant-time execution of post-quantum arithmetic primitives without binary-level dynamic taint analysis.
+- **WHEN:** When shipping compiled ML-KEM or lattice cryptographic libraries across diverse compiler toolchains and embedded architectures such as Arm Cortex-M4 or Cortex-A7.
+- **WHY:** Optimizing compilers can lower seemingly constant-time source expressions into variable-time hardware division instructions or conditional branches, silently reintroducing secret-dependent timing leakage into production binaries.
+- **PROOF:** KyberSlash researchers uncovered variable-time pathways across reference and downstream libraries (liboqs, PQClean) using a patched Valgrind detector across over 1,000 primitives in SUPERCOP (kyberslash.cr.yp.to, IACR TCHES 2025). ([source](https://kyberslash.cr.yp.to/))

@@ -1,9 +1,9 @@
-# DeFi, Smart Contracts & MEV (`194` distilled walls · `60` Diamond S3)
+# DeFi, Smart Contracts & MEV (`203` distilled walls · `63` Diamond S3)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (136)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (145)
 
 ### `DEFI-004` — amm_fee_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER average or weight swap fees over the pool's asset ratio instead of the actual token amount sold.
@@ -298,6 +298,24 @@
 - **WHEN:** Implementing Cosmos SDK module invariants that verify module token custody.
 - **WHY:** Any user can send dust directly to a module account via x/bank, bypassing custom deposit hooks so SpendableCoins exceeds internal accounting and triggers a chain-halting invariant failure.
 - **PROOF:** Trail of Bits Cosmos x/hodl BalanceInvariant direct x/bank dust transfer DoS ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cosmos/broken_bookkeeping/README.md))
+
+### `DEFI-335` — groth16_proof_rerandomization_malleability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use raw Groth16 proof bytes or proof hashes as on-chain replay/nullifier keys in smart contract verifiers
+- **WHEN:** Deploying Groth16 verifiers on-chain (e.g., snarkjs Solidity verifiers) for mixers, airdrops, bridges, or anonymous voting
+- **WHY:** Groth16 proofs (pi_A, pi_B, pi_C) are algebraically re-randomizable by scaling curve points with arbitrary field scalars without knowing the witness; any observer in the mempool can mutate an already-mined proof into a brand-new valid proof for the exact same statement and double-spend.
+- **PROOF:** Groth16 algebraic malleability and snarkJS verifier audits documenting re-randomization of (pi_A, pi_B, pi_C) without witness knowledge, requiring circuit-bound nullifiers. ([source](https://github.com/iden3/snarkjs/issues/383))
+
+### `DEFI-341` — lmd_ghost_balancing_attack (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on unmodified LMD-GHOST fork choice without equivocation discounting and timely-attestation weights under partially synchronous networks.
+- **WHEN:** When pairing latest-message-driven fork choice with supermajority finality gadgets (such as Gasper / Casper FFG) in PoS consensus.
+- **WHY:** Because LMD-GHOST counts only each validator's latest vote, an adversary can release timed split attestations to equalize competing forks and stall 2/3 finality.
+- **PROOF:** "Three Attacks on Proof-of-Stake Ethereum" (Schwarz-Schilling et al., FC 2022 / arXiv:2110.10086) demonstrating low-stake balancing and bouncing finality stalls. ([source](https://arxiv.org/abs/2110.10086))
+
+### `DEFI-342` — ex_ante_reorg_proposer_boost (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit temporary fork-choice Proposer Boost or miscalibrate boost weight below adversarial withheld-attestation capacity in slot-based PoS.
+- **WHEN:** When tuning LMD-GHOST fork-choice weights for scheduled slot proposers against delayed or withheld adversarial blocks.
+- **WHY:** An adversary with minimal stake can withhold a block and self-attestations ex-ante, releasing them later to reorg out subsequent honest blocks.
+- **PROOF:** "Three Attacks on Proof-of-Stake Ethereum" (arXiv:2110.10086) proving short-range ex-ante reorgs with vanishingly small stake, motivating Ethereum Proposer Boost. ([source](https://ethereum.org/developers/docs/consensus-mechanisms/pos/attack-and-defense/))
 
 ### `DEFI-307` — cairo_field_arithmetic (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use Cairo felt252 for balance subtraction or >= 0 threshold checks.
@@ -772,6 +790,42 @@
 - **WHEN:** Replacing a single-owner isOwner modifier with a shared group validOwner modifier where addOwner and transfers both require validOwner.
 - **WHY:** If an owner removes the creator or sole remaining owner, the owner set drops to zero and every validOwner-gated function—including addOwner and fund transfers—becomes permanently uncallable, locking all ETH forever.
 - **PROOF:** Will it Scale (Tutorial 26): accidentally left owner removal callable against the sole constructor-initialized owner after removing isOwner, creating a total ETH lockup bug in the multi-sig wallet. ([source](https://www.youtube.com/watch?v=LGCMZ7S_ITE))
+
+### `DEFI-336` — bridge_root_initialization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER map an uninitialized zero-hash (0x00) sentinel to a valid or acceptable root in Merkle message verification.
+- **WHEN:** When upgrading, initializing, or indexing cross-chain message-root mappings in optimistic or light-client bridges.
+- **WHY:** Storage lookups for unproven messages return 0x00 by default; marking 0x00 as acceptable collapses proof verification and allows unbacked minting.
+- **PROOF:** Nomad Bridge August 2022 ($190M+ drain): Replica.sol upgrade marked 0x00 as acceptableRoot(), letting unproven messages match confirmAt[0x00]. ([source](https://sm4rty.medium.com/nomad-bridges-200-million-exploit-postmortem-9d1cd83db1f7))
+
+### `DEFI-337` — solana_sysvar_introspection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT read cross-instruction signature precompile results via load_instruction_at or unvalidated sysvar account parameters.
+- **WHEN:** When verifying Secp256k1 or Ed25519 guardian or validator signatures in Solana bridge or settlement programs.
+- **WHY:** Deprecated introspection helpers parse caller-supplied account bytes without checking the Sysvar111... address, allowing spoofed precompile verification records.
+- **PROOF:** Wormhole Bridge February 2022 ($325M / 120,000 wETH): verify_signatures called load_instruction_at instead of load_instruction_at_checked, accepting a fake sysvar. ([source](https://secure-contracts.com/not-so-smart-contracts/solana/sysvar_account_check/index.html))
+
+### `DEFI-338` — bridge_authority_key_substitution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow cross-chain message execution relays to invoke arbitrary target contracts and selectors with the bridge manager's own authority.
+- **WHEN:** When designing cross-chain execution dispatchers that verify keeper quorums and forward payloads on the destination chain.
+- **WHY:** If the manager contract holds administrative privilege over its key-storage contract, a cross-chain call can route directly into keeper key-rotation routines.
+- **PROOF:** Poly Network August 2021 ($610M): cross-chain payload targeted EthCrossChainData key-update routine using EthCrossChainManager privileges. ([source](https://www.elliptic.co/insights/over-1-billion-stolen-from-bridges-so-far-in-2022-as-harmony-s-horizon-bridge-becomes-latest-victim-in-100-million-hack/))
+
+### `DEFI-339` — randao_last_revealer_withholding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sequential commit-reveal randomness accumulators resist bias when an actor can observe and withhold trailing epoch reveals.
+- **WHEN:** When designing PoS proposer-selection beacons using per-slot signature mixing (such as RANDAO) without VDFs or threshold randomness.
+- **WHY:** A proposer controlling trailing epoch slots computes resulting seeds in advance and selectively skips blocks to bias next-epoch leadership odds.
+- **PROOF:** arXiv Markov Decision Process analyses of Ethereum RANDAO showing proposer-share amplification via strategic tail-slot block withholding. ([source](https://arxiv.org/pdf/2409.19883))
+
+### `DEFI-340` — pos_weak_subjectivity_long_range (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sync a PoS full node or on-chain light client from genesis without enforcing a fresh out-of-band Weak Subjectivity Checkpoint.
+- **WHEN:** When bootstrapping cold-start nodes, recovering long-offline clients, or verifying historical PoS validator transitions in bridges.
+- **WHY:** Unbonded validators who already withdrew stake can rewrite an alternative history from past epochs at zero computational cost and zero slashable risk.
+- **PROOF:** Ethereum Weak Subjectivity specification (phase0/weak-subjectivity.md) and arXiv PoS posterior-corruption proofs bounding validator churn windows. ([source](https://ethereum.github.io/consensus-specs/specs/phase0/weak-subjectivity/))
+
+### `DEFI-343` — light_client_sync_committee_trust (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat unbonded or small-committee light-client header signatures as equivalent to full economic finality across cross-chain bridges.
+- **WHEN:** When building light-client bridges that verify rotating validator subsets or headers without validating state transitions or weak-subjectivity bounds.
+- **WHY:** Small or expired committees lack full slashable stake guarantees; compromised or stale committee keys can sign arbitrary state roots to a trusting light client.
+- **PROOF:** arXiv "Unconditionally Safe Light Client" and Ethereum weak-subjectivity analyses detailing sync-committee and stale-checkpoint corruption risks. ([source](https://arxiv.org/html/2405.01459v1))
 
 ### `DEFI-081` — solidity_operator_precedence (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not assume Solidity operator precedence matches JavaScript, C, or other mainstream programming languages.

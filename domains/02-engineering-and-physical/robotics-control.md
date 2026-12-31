@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`84` distilled walls · `14` Diamond S3)
+# Robotics, Control & Autonomous Vehicles (`89` distilled walls · `14` Diamond S3)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `ROBO-008` — control_barrier_functions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER formulate a torque-level quadrotor Control Barrier Function (CBF) without resolving the fourth-order mixed-relative-degree coupling between position safety constraints and body torques.
@@ -227,6 +227,12 @@
 - **WHY:** Power grid outages, construction detours, and cellular congestion trigger simultaneous fleet-wide edge cases that saturate remote-assistance queues, stranding vehicles in dark intersections and inviting regulatory freezes while standalone R&D/ops cash burn crosses multi-billion-dollar thresholds.
 - **PROOF:** GM 10-K filings disclosed >$10B in cumulative operating losses at Cruise since 2016 ($2.2B operating cash outflow in 2024 alone) before GM halted standalone robotaxi funding in Dec 2024 to save ~$1B/yr following Cruise's grounding and gridlock/remote-assistance scrutiny. ([source](https://www.publicnow.com/view/D85DA847E5755329F6C4E048ACE0BF9ED267A63E))
 
+### `ROBO-129` — surgical_teleoperation_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow master-console state transitions or force-feedback handlers to command slave instrument tip motion without hardware-gated operator-presence engagement checks.
+- **WHEN:** Designing bilateral master-slave teleoperation loops and state-machine transitions for surgical or remote-manipulation robots.
+- **WHY:** Software state anomalies during mode transitions or console hand-control synchronization can inject unexpected torques into master controllers that directly couple into slave instrument tip trajectories inside constrained patient anatomy before a surgeon can clutch out.
+- **PROOF:** FDA Class II Recall Z-0315-2017 (Event ID 75473, 677 da Vinci Xi IS4000 systems with P5 software): Software design anomaly in da Vinci Xi P5 software caused unexpected master hand-control movement and potential uncommanded instrument tip movement under specific clinical circumstances. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=150460))
+
 ### `ROBO-007` — collaborative_manipulation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER maintain static robot holding poses or apply unmonitored peel forces during collaborative composite layup on curved molds.
 - **WHEN:** Mobile manipulators co-holding fiber-reinforced tacky adhesive sheets with human operators as manual pressing advances the attachment boundary across curved mandrel geometries.
@@ -347,7 +353,7 @@
 - **WHY:** Because the VSI lags real vertical speed, the aircraft already slows below target descent rate while the pilot holds up-elevator waiting for the gauge; seeing the delayed gauge pass target prompts down-elevator overcorrection, adding pilot-response lag that reduces phase margin and couples into sustained porpoising oscillations.
 - **PROOF:** MIL-HDBK-1797A Pilot-induced oscillation (PIO) vertical speed indicator (VSI) lag scenario and phase-margin erosion. ([source](https://en.wikipedia.org/wiki/Pilot-induced_oscillation))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `ROBO-051` — damage_aware_simulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
@@ -444,6 +450,30 @@
 - **WHEN:** Sequencing airframe engineering iterations, avionics upgrades, and FAA certification milestones for commercial delivery drones.
 - **WHY:** Aircraft Type Certification freezes airframe, propulsion, and sense-and-avoid architectures for years; any mid-stream hardware fix for payload, acoustics, or range risks invalidating certification work and stalls commercial network rollout.
 - **PROOF:** Operators like Amazon Prime Air (MK30) and Zipline (Platform 2) faced dual requirements for Part 135 operator certification and aircraft type certification to share the NAS, and Amazon ultimately contracted third-party capacity from Zipline to stand up quick-commerce 30-minute nodes. ([source](https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement))
+
+### `ROBO-126` — safety_plc_ossd_io (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER wire active dual-channel OSSD safety sensors to a standard PLC input or a safety input with generic contact-bounce filtering enabled without matching OSSD pulse tolerances.
+- **WHEN:** Integrating electro-sensitive protective equipment (light curtains, safety laser scanners, RFID switches) into Safety PLCs.
+- **WHY:** Active OSSD sensors self-monitor for stuck-high +24V shorts and cross-faults by pulsing each output to 0V for hundreds of microseconds out of phase; a standard PLC or misconfigured filter either smooths over those drops (masking downstream faults) or trips false safety stops on every dark-test pulse.
+- **PROOF:** Beckhoff Automation TwinSAFE Technical Note: Safety input cards (e.g., EL1904/EL1918) filter out OSSD microsecond dark-test drops rather than evaluating them; connecting OSSDs to standard PLCs or misconfigured filter profiles compromises PL e / Cat 4 integrity or causes nuisance trips. ([source](https://www.blog.beckhoffus.com/post/test-pulses-vs-ossd))
+
+### `ROBO-127` — safety_plc_test_pulses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave Safety-PLC clocked test outputs enabled on channels wired to active solid-state OSSDs, nor leave them disabled on passive dry-contact E-stops.
+- **WHEN:** Parameterizing dual-channel safety I/O terminals across mixed passive dry-contact and active OSSD field devices.
+- **WHY:** Active OSSDs generate their own internal out-of-phase dark pulses—feeding PLC clocked pulses into them causes pulse-pattern collisions and fault lockouts—whereas disabling PLC test pulses on passive dry contacts renders external +24V shorts and cross-channel wiring crushes undetectable.
+- **PROOF:** Beckhoff TwinSAFE ("Test Pulses vs OSSD") & Allied Technology DWG-GL-655: Passive contacts require clocked PLC +24V test pulses (e.g., EL1904/EL1918) to detect wire shorts/cross-faults, while active OSSD inputs must disable card test pulses and rely on the ESPE's internal staggered dark-test processor. ([source](https://allied-technology.com/glossary/ossd-dark-test-pulse-cross-fault-safety-io/))
+
+### `ROBO-128` — cobot_power_force_limiting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify a Power-and-Force-Limited (PFL) cobot application solely from free-space transient collision force or joint-torque limits without evaluating quasi-static clamping and contact pressure.
+- **WHEN:** Performing ISO/TS 15066 biomechanical risk assessments for collaborative robot cells carrying end-of-arm tooling or workpieces.
+- **WHY:** Unconstrained transient impacts depend on inelastic kinetic energy transfer via effective mass (robot + payload + body part), whereas quasi-static pinching against a fixed fixture sustains static clamping force and sharp tool edges concentrate modest forces into extreme local pressures exceeding biomechanical injury limits.
+- **PROOF:** SICK Collaborative Robot Safety Analysis (ISO/TS 15066 Annex A Table A.2): Specifies distinct biomechanical force and pressure limits across 29 body areas for transient (inertia/relative-speed) vs quasi-static (crushing/clamping) contact, requiring evaluation of effective mass, edges/tooling, and head exclusion. ([source](https://www.sick.com/fr/en/sick-sensor-blog/safety-for-collaborative-robot-applications/w/blog-safety-collaborative-robot-applications))
+
+### `ROBO-130` — safety_output_hardware (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT substitute standard PNP 24V DC semiconductor outputs for self-monitoring OSSD pairs on safety-rated protective equipment.
+- **WHEN:** Selecting electronic output stages and safety-relay interfaces for machine guarding and robot workcells.
+- **WHY:** A conventional 24V DC output lacks timed off-pulse readback circuitry; if an external 24V line shorts onto the signal wire or an output transistor fails shorted-high, neither the sensor nor a downstream safety relay can distinguish the fault from an active safe-to-run signal.
+- **PROOF:** Safety-Products OSSD Engineering Note: Explains that conventional 24V DC outputs cannot detect external 24V short circuits; dual-channel OSSDs switch off out-of-phase while an internal readback input checks that voltage drops to 0V, faulting both outputs via dual processors if 24V persists. ([source](https://www.safety-products.de/ossd-outputs/))
 
 ### `ROBO-094` — plc_failsafe_nc_logic (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat normally closed Stop, E-Stop, or thermal overload inputs as FALSE-when-healthy inside PLC ladder logic.

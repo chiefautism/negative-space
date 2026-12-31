@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`92` distilled walls · `16` Diamond S3)
+# Naval Architecture & Shipping (`101` distilled walls · `19` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
 
 ### `SHIP-043` — maritime_wrongful_death_preemption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume general federal maritime wrongful-death law (Moragne) displaces state wrongful-death and survival statutes for non-seafarers in territorial waters.
@@ -71,11 +71,29 @@
 - **WHY:** While saltwater slightly slows fungal decay, rainwater and bilge condensation supply the freshwater that fuels fungal rot inside wood cores whenever bilge drainage backs up or a penetration leaks, destroying stringer/transom strength while the outer fiberglass shell still looks intact.
 - **PROOF:** Open Tides inspection of a wet-slipped Tampa Bay Sea Hunt Ultra 254 (wood-core stringers/transom) showed 14%–17% moisture and soft stringers, corroborated by Open Tides' breakdown of wood-core rot mechanisms noting rainwater and condensation drive fungal rot even in saltwater slips. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
 
+### `SHIP-145` — submarine_battery_isolation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume electrically isolating a seawater-flooded submarine battery bank and running on a split circuit eliminates delayed hydrogen explosion risk
+- **WHEN:** Continuing submerged transit after disconnecting a saltwater-contaminated high-capacity storage battery section via main bus breakers
+- **WHY:** Individual flooded cells remain electrochemically active internally across conductive brine paths, continuously outgassing hydrogen into the isolated, unventilated well until a local arc ignites it.
+- **PROOF:** Official reporting on the 2017 loss of ARA San Juan notes snorkel seawater ingress into Battery Tank No. 3 caused a short-circuit and smoke; after isolating that bank to operate on a split circuit, continuing electrochemical hydrogen buildup is linked to the fatal internal explosion. ([source](https://www.arabnews.com/world/argentina-water-caused-battery-to-short-circuit-1200396))
+
+### `SHIP-147` — bulkhead_cable_penetrations (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume a bolted multi-cable transit or stuffing gland prevents progressive flooding when stranded cable conductors are unpotted on the wet side
+- **WHEN:** Routing multi-core electrical cables through watertight bulkheads or pressure-hull boundaries subject to sustained flooding head
+- **WHY:** External elastomeric seals only grip the outer jacket; once a jacket is breached in a flooded space, hydrostatic pressure forces water through interstitial conductor strands directly into distant dry switchboards.
+- **PROOF:** The DMAIB investigation into the Emma Mærsk stern flooding and US Navy damage reports established that unsealed transits fail under hydrostatic backpressure while water wicks longitudinally inside stranded cable cores past intact bulkhead glands into dry compartments. ([source](https://cdn1.gopublic.dk/dmaib/media/8645/emma-maersk-flooding-of-engine-room-on-1-february-2013.pdf))
+
 ### `SHIP-139` — demurrage_time_bar_timezone (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER log completion-of-discharge timestamps or count 30-day/90-day charterparty demurrage claim deadlines using your trading desk's home time zone or UTC.
 - **WHEN:** Submitting or defending tanker demurrage claims under Shellvoy 5/6 or similar strict-documentation voyage charterparty time-bar clauses.
 - **WHY:** Standard Shellvoy Clause 15 clauses completely extinguish demurrage liability if full supporting documents (NOR, time sheets, pumping logs) arrive even one day late. English High Court precedent holds that the completion-of-discharge trigger date is governed by the discharge port's local time zone, silently shifting the calendar cutoff earlier than UTC or office time.
 - **PROOF:** Euronav NV v Repsol Trading SA (The "Maria") [2021] EWHC 2565 (Comm): English High Court ruled completion of discharge is determined by the discharge port's local time zone (California), shifting the 30-day/90-day Shellvoy time-bar calculation. ([source](https://www.ukdefence.com/knowledge/news/october-2021-the-maria-calculating-demurrage-time-bars-and-the-applicable-time-zone/))
+
+### `SHIP-149` — angle_of_loll_counterflooding (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER counterflood opposite intact compartments to level a heel before verifying that the vessel does not have negative GM at an angle of loll
+- **WHEN:** Deciding whether to shift ballast or flood opposite wing tanks in response to an unexplained static heel after damage or slack-tank transfer
+- **WHY:** At an angle of loll (KG > KM), transverse righting arm at upright is negative; shifting weight across the centerline forces the hull to snap past vertical onto its opposite loll angle or past downflooding immersion.
+- **PROOF:** Naval stability analyses and damage-control engineering studies show that adding slack water to counterflood a negative-GM ship increases free-surface moment and lowers freeboard, driving violent flopping to the opposite side or immediate capsizing instead of uprighting. ([source](https://www.researchgate.net/publication/344064507_Chapter_7_Effect_of_free_surface_of_liquids_on_stability))
 
 ### `SHIP-012` — intact_and_damage_stability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER operate a vessel with partially filled ("slack") liquid tanks instead of keeping tanks "pressed up" (full) or empty when stability margin is constrained.
@@ -233,6 +251,30 @@
 - **WHY:** Cruises sell cabins up to two years before departure at fixed brochure prices, while EU ETS allowance obligations nearly double year-over-year and are surrendered in arrears. Failing to bake forward carbon-allowance curves into dynamic fare pricing or non-commissionable surcharges directly compresses voyage contribution margin.
 - **PROOF:** Carnival Corporation's FY2025 10-K reports EU ETS compliance costs jumped to $91M in 2025 and are projected at ~$170M in 2026 as the surrender obligation ramps toward 100% of annual emissions, alongside FuelEU Maritime (effective Jan 2025) and UK national ETS expansion to domestic legs in July 2026. ([source](https://www.carnivalcorp.com/wp-content/uploads/2025/03/2025-Form-10-K_MA_final.pdf))
 
+### `SHIP-141` — submersible_handling_fatigue (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exclude surface towing, outdoor freezing thermal cycles, and LARS slamming from the fatigue budget of a composite submersible pressure hull
+- **WHEN:** Transporting, storing, or recovering fiber-reinforced composite pressure vessels in sub-freezing marine air or open-ocean swell states
+- **WHY:** Differential thermal contraction between resin matrix, fibers, and metal end-rings plus dynamic impact slamming opens micro-cracks and propagates existing delaminations even at 1 atm surface pressure.
+- **PROOF:** The USCG Marine Board of Investigation on OceanGate Titan determined that prior hull delaminations were aggravated between dives by outdoor Newfoundland cold thermal cycling, North Atlantic surface-towing loads, and slamming against the Launch and Recovery System platform. ([source](https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/INV/MBOIs/TITAN_7724663_MBIR_Redacted.pdf))
+
+### `SHIP-142` — saturation_thermal_survival (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT size saturation diver emergency bailout endurance on breathing-gas duration alone without accounting for simultaneous hot-water heating loss in heliox
+- **WHEN:** Specifying bailout bottles, umbilical redundancy, or bell-return rescue timelines for deep heliox saturation dives
+- **WHY:** Dense helium-oxygen gas conducts body heat away far faster than air, inducing rapid hypothermic incapacitation and unconsciousness well before emergency gas cylinders run empty.
+- **PROOF:** A 2012 North Sea dynamic-positioning drift-off umbilical severance at 90 msw documented in peer-reviewed hyperbaric literature showed that while bailout gas lasted 33 minutes, concurrent hot-water loss in high-conductivity heliox drives core hypothermia toward 27-28 C within ~30 minutes. ([source](https://pubmed.ncbi.nlm.nih.gov/35326931/))
+
+### `SHIP-144` — submarine_battery_chemistry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat seawater intrusion into a lead-acid submarine battery compartment solely as an electrical short-circuit hazard without mitigating chlorine and hydrogen evolution
+- **WHEN:** Designing submarine battery-well ventilation, bilge drainage, or damage-control entry doctrine for conventional diesel-electric lead-acid banks
+- **WHY:** Sodium-chloride seawater reacts electrochemically with sulfuric acid and live DC buses to liberate dense chlorine gas that incapacitates unprotected crew while hydrogen accumulates to lower explosive limits.
+- **PROOF:** Official investigations of USS Cochino (1949) and USS Bonefish (1988) documented seawater contacting live lead-acid battery wells simultaneously generating lethal toxic chlorine gas (Cl2) from chloride electrolysis and explosive hydrogen (H2) deflagrations inside confined compartments. ([source](https://archive.navalsubleague.org/1990/the-bonefish-fire-and-the-people-who-saved-the-ship))
+
+### `SHIP-146` — submarine_piping_integrity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use un-X-rayed silver-brazed socket joints on deep-submergence secondary seawater piping routed near propulsion switchboards
+- **WHEN:** Specifying non-primary hull-pressure seawater lines inside submerged machinery compartments where spray can reach vital electrical buses
+- **WHY:** Brazed socket joints hide partial-bond voids undetectable without radiography; a submergence-pressure pinhole sprays directly across unshielded panels, tripping propulsion power needed to drive the hull upward.
+- **PROOF:** The USS Thresher (SSN-593) Court of Inquiry traced the loss sequence to a likely engine-room silver-braze piping failure spraying pressurized seawater onto electrical panels, triggering an automatic reactor scram and establishing the NAVSEA SUBSAFE full-penetration weld standard. ([source](https://archive.navalsubleague.org/2012/the-fatal-thresher-deep-dive-different-ocean-different-outcome))
+
 ### `SHIP-050` — overtaking_and_lookout_watchkeeping (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT follow in the wake of a steamer ahead at night at overtaking speed without verifying whether its masthead lights indicate a tow astern.
 - **WHEN:** When closing on or trailing a slower vessel in a coastal channel at night (e.g., overtaking at 9 mph behind a 5 mph vessel showing stern and side lights).
@@ -292,6 +334,12 @@
 - **WHEN:** When inspecting a used fiberglass yacht hull bottom prior to money changing hands in a saltwater market.
 - **WHY:** Recognized dry composite hulls measure below 8% moisture even after years in saltwater slips; readings above 12% signal trapped moisture and readings above 15% confirm active saturation that drives core rot, blistering, and structural delamination.
 - **PROOF:** Open Tides cites marine surveyor moisture-meter benchmarks showing dry Grady-White hulls consistently read below 8% in saltwater slips, while hull-bottom readings above 12% indicate elevated moisture and readings above 15% indicate active water intrusion. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-148` — free_surface_firefighting (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT pump high-volume firefighting water into upper unbaffled decks faster than overboard scupper drainage can clear it
+- **WHEN:** Deploying boundary-cooling hoses, fixed deluge sprinklers, or shoreside fireboat streams onto wide hangar, vehicle, or superstructure decks
+- **WHY:** Free-surface moment scales with the cube of compartment width; pooling water high in the hull simultaneously raises the center of gravity and induces a massive virtual GM loss that flips the vessel.
+- **PROOF:** Accident investigations and IMO/SHK free-surface modeling (including MV Estonia wide-deck sloshing and SS Normandie upper-deck firefighting water accumulation) prove thin uncompartmentalized water sheets erase transverse metacentric height (GM) and cause rapid capsizing. ([source](https://shk.se/download/18.4687375319b230b9ea9a7/1765884979411/S-200_20%20ESTONIA%20-%20MV%20ESTONIA%20Final%20Report%20-%20ONLINE2.pdf))
 
 ### `SHIP-001` — ballast_water_biosecurity (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT discharge untreated coastal ballast water taken from one region into a different port of call during cargo loading.
@@ -395,7 +443,7 @@
 - **WHY:** Squat effect scales approximately with the square of ship speed (halving speed cuts squat by a factor of four), so excess speed sharply erodes under-keel clearance while directional control degrades into sheering and grounding.
 - **PROOF:** Quadratic speed scaling (squat proportional to speed²) and shallow-water grounding indicators of the squat effect. ([source](https://en.wikipedia.org/wiki/Squat_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `SHIP-122` — offshore_flotation_and_safety_assumptions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume boats longer than 20 feet have full below-deck closed-cell flotation foam, because USCG flotation regulations do not require it above 20 feet and most builders omit it.
@@ -540,6 +588,12 @@
 - **WHEN:** When evaluating used outboard-powered boats—especially 3-to-4-year-old low-hour vessels lacking verifiable dealer maintenance logs.
 - **WHY:** Low-hour outboards that sat idle in saltwater slips suffer internal cooling passage corrosion, dry-rotted or set water-pump impellers, and cylinder wear from neglected oil/flush intervals; unverified seller claims leave buyers facing blown powerheads or overheat damage immediately after closing.
 - **PROOF:** Open Tides pre-purchase protocol explicitly warns that a 3-to-4-year-old Yamaha or Mercury outboard with no documented service history is a liability rather than a bargain, requiring compression testing on every engine and mandatory impeller budgeting. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-143` — scrubber_chemical_hazards (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT pack soda-lime CO2 absorbent canisters loosely or operate closed-circuit scrubbers without moisture-trap protection against water ingress
+- **WHEN:** Preparing closed-circuit or semi-closed hyperbaric/rebreather CO2 scrubbers where loop condensation or water intrusion can reach the canister
+- **WHY:** Gas takes the lowest-resistance bypass channel rather than diffusing uniformly, while liquid water turns alkaline hydroxides into corrosive slurry aspirated directly into the diver's lungs.
+- **PROOF:** Diving and Hyperbaric Medicine medical reports document that water flooding soda-lime scrubbers generates a pH 12-14 alkaline caustic cocktail causing severe airway chemical burns, while loose packing lets gas channel past active bed media and induce silent hypercapnia. ([source](https://www.dhmjournal.com/images/IndividArticles/52June/Buzzcott_AlkalinePoison_2022-10(885).pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`150` distilled walls · `33` Diamond S3)
+# Supply Chain & Logistics Operations (`151` distilled walls · `34` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -100,6 +100,12 @@
 - **WHEN:** After engine failure during climb-out in a single-engine aircraft, where true airspeed (which rises with altitude for a fixed indicated speed) dictates turn diameter.
 - **WHY:** Turn radius grows quadratically with true airspeed (spanning ~0.42 nm at 60 kt, ~1.4 nm at 110 kt, and ~3 nm at 160 kt); if the aircraft's climb rate did not exceed its banked glide descent rate (+41% sink at 45° bank) long enough to accumulate altitude above the multi-mile turn path, the glide intersects terrain before reaching the runway.
 - **PROOF:** Turnback kinematics: 'At 110 knots (true speed, not indicated) the turn will take about 1.4 nm, at 160 knots it will already be about 3 nm. At 60 knots it will only be 0.42 nm... the plane needs to have sufficient power to climb faster than it will descend in the glide and you have to be high enough.' ([source](https://aviation.stackexchange.com/a/857))
+
+### `OPS-184` — hazmat_emergency_response (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER permit emergency responders or local personnel to shut down the sole running locomotive on a parked train without verifying air-independent mechanical securement
+- **WHEN:** Executing fire or mechanical emergency shutdowns on unattended hazmat freight trains parked on or above grades
+- **WHY:** Killing the sole running prime mover to extinguish an engine fire simultaneously terminates the consist's compressed-air source; without verified handbrake-only securement or derails/chocks, responders inadvertently initiate a delayed runaway of hazmat tank cars
+- **PROOF:** TSB Report R13D0054 documented that when an engine fire broke out on the sole running lead locomotive at Nantes, emergency responders and local personnel shut down the engine to extinguish it, cutting air supply and triggering the air-brake bleed-off runaway into Lac-Mégantic. ([source](https://www.tsb.gc.ca/eng/medias-media/fiches-facts/r13d0054/r13d0054-20140819a.html))
 
 ### `OPS-003` — aviation_accidents (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT abandon deep-ocean blackbox recovery searches solely on the assumption that multi-year saltwater immersion has rusted away the recorder data.

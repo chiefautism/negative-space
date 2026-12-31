@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`273` distilled walls · `57` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`305` distilled walls · `64` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (206)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (228)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -305,6 +305,36 @@
 - **WHY:** Exfiltrated encrypted vaults paired with unencrypted metadata enable attackers to run offline brute-force cracking indefinitely on weaker master passwords. Plaintiffs can survive motions to dismiss and force asset-specific restitution pools—such as dedicated cryptocurrency reimbursement funds—far exceeding standard consumer PII monitoring settlements.
 - **PROOF:** In re LastPass Security Incident Litigation (D. Mass., motion to dismiss partly denied July 2024) produced a $24.45M class-action settlement over the 2022 vault backup breach, including an $8.2M cash fund plus a first-of-its-kind $16.25M cryptocurrency theft reimbursement pool. ([source](https://www.lastpasssettlement.com/Home/FAQ))
 
+### `SEC-430` — rsa_bleichenbacher_oracles (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT share an RSA private key or wildcard certificate between TLS endpoints and legacy SSLv2 services
+- **WHEN:** Provisioning TLS certificates and RSA key pairs across multi-service or legacy enterprise fleets
+- **WHY:** Bleichenbacher padding oracles are key-bound rather than protocol-bound, allowing an attacker to capture modern TLS traffic and query an isolated legacy SSLv2 port on another host using the same RSA modulus to recover session keys.
+- **PROOF:** DROWN (CVE-2016-0800) decrypted modern TLS handshakes in ~40,000 queries (or under 1 minute with OpenSSL CVE-2016-0703) across 33% of HTTPS servers by querying co-hosted SSLv2 mail/legacy services sharing RSA keys. ([source](https://drownattack.com/drown-attack-paper.pdf))
+
+### `SEC-436` — kleptography_drbg (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on swapping hardcoded Dual_EC constants to neutralize kleptography without removing the algebraic trapdoor mechanism entirely.
+- **WHEN:** Auditing legacy VPN appliances or firmware builds containing parameterized elliptic-curve RNG constants.
+- **WHY:** A build-pipeline compromise can overwrite the hardcoded point Q with an attacker-chosen constant, transferring passive decryption capability with zero observable runtime anomalies.
+- **PROOF:** CVE-2015-7756 in Juniper ScreenOS silently substituted the Dual_EC Q constant in unauthorized code; Checkoway et al. showed it enabled passive decryption of IKE/VPN traffic. ([source](https://hovav.net/ucsd/dist/juniper.pdf))
+
+### `SEC-439` — hardware_tee_fault_injection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on SGX memory encryption and authentication without locking out untrusted OS access to CPU voltage and frequency interfaces.
+- **WHEN:** When running cryptographic primitives or memory-safe logic inside enclaves under a privileged untrusted host OS.
+- **WHY:** Privileged DVFS interfaces permit software undervolting that induces silent hardware computation errors, breaking enclave integrity and leaking keys.
+- **PROOF:** Plundervolt (IEEE S&P 2020) demonstrated fault-induced AES-NI key recovery and memory corruption inside SGX despite memory encryption. ([source](https://plundervolt.com/doc/plundervolt.pdf))
+
+### `SEC-442` — tee_memory_aliasing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust hardware memory-encryption integrity or remote attestation if the memory controller relies on unauthenticated DIMM SPD sizing.
+- **WHEN:** When deploying AMD SEV-SNP confidential VMs in cloud or edge environments exposed to physical hardware tampering.
+- **WHY:** Altering SPD geometry tricks the memory controller into physical address aliasing, bypassing CPU access controls to enable ciphertext replay and attestation bypass.
+- **PROOF:** BadRAM (IEEE S&P); used $10-$159 SPD manipulation hardware to break DDR4/DDR5 address isolation and bypass AMD SEV-SNP attestation. ([source](https://luca-wilke.com/publication/ieeesp25-badram/))
+
+### `SEC-458` — hardware_attestation_relay (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a valid TPM Endorsement Certificate and signed PCR Quote as proof that the TPM physically resides on the attested host.
+- **WHEN:** Designing remote or local hardware attestation workflows using TPM 2.0 quotes, Endorsement Keys, or device attestation certificates.
+- **WHY:** An Endorsement Certificate proves only that a key belongs to a genuine manufacturer TPM—not which physical motherboard or enclosure houses it. Compromised host software or an interposer can wormhole attestation challenges to a remote clean TPM and return a valid signed quote for an untrusted platform.
+- **PROOF:** Bryan Parno (USENIX HotSec 2008, 'Bootstrapping Trust in a Trusted Platform') formalized the 'cuckoo attack', proving local malware can relay TPM_Quote challenges over a network link to an attacker-controlled genuine TPM unless timing/proximity bounds are verified. ([source](https://www.usenix.org/legacyurl/bootstrapping-trust-trusted-platform))
+
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
 - **WHEN:** When writing or porting privilege-check or root-ownership logic in C/OpenSSL targeting HPE NonStop NSX and NSE platforms.
@@ -316,6 +346,12 @@
 - **WHEN:** When executing arbitrary 15-byte byte sequences on an x86 processor to observe each instruction's decoded byte length.
 - **WHY:** The Trap Flag only delivers the post-instruction pointer after an instruction executes without faulting; any instruction that triggers a fault jumps to the fault handler without advancing IP/EIP/RIP, causing Trap-Flag-only measurement to fail on every faulting encoding.
 - **PROOF:** Christopher Domas (Black Hat, "Breaking the x86 Instruction Set") highlights the Trap Flag catch in Sandsifter: subtracting new vs. old instruction pointer fails whenever an executed instruction faults. ([source](https://www.youtube.com/watch?v=KrksBdWcZgQ))
+
+### `SEC-437` — key_zeroization_compiler (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT assume C23 memset_explicit() or explicit_bzero() wipes all copies of a secret when register pressure spills values to the stack.
+- **WHEN:** Compiling cryptographic primitives holding key material across high-register-pressure loops or inlined functions.
+- **WHY:** Compilers promote secrets into CPU registers and spill them to hidden temporary stack slots outside the declared buffer; wiping only the source buffer leaves shadow stack copies and register state intact.
+- **PROOF:** C23 memset_explicit design records and compiler hardening analyses show explicit buffer wipes miss spilled stack slots and caller-saved registers without -fzero-call-used-regs or stack scrubbing. ([source](https://abstractmachine.dev/writing/zeroization-blogpost/))
 
 ### `SEC-057` — mac_constructions (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT replace a vulnerable prefix MAC with a secret-suffix construction Hash(message || secret) using Merkle–Damgård hashes.
@@ -1163,6 +1199,102 @@
 - **WHY:** Callers trigger least-privilege violations inside doPrivileged blocks to inherit elevated permissions and escape sandbox isolation.
 - **PROOF:** Black Hat USA 2013 ('Java Every-Days: Exploiting Software Running on 3 Billion Devices'): ZDI classified least-privilege violations in doPrivileged blocks as ~25% of Java sandbox bypasses. ([source](https://www.youtube.com/watch?v=HO0CkhndCQQ))
 
+### `SEC-428` — fhe_single_trace_side_channel (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run unmasked FHE Gaussian sampling or NTT routines on devices observable by power or EM probes
+- **WHEN:** Deploying FHE client keygen, encryption, or decryption (e.g., SEAL, OpenFHE) on edge hardware or shared CPUs without masking
+- **WHY:** Secret sparse ternary coefficients and Gaussian sampler branches create distinct instruction-by-instruction power/EM signatures that ML profilers classify from a single trace despite timing jitter.
+- **PROOF:** Aydin et al. (RevEAL, DATE 2022 / IACR ePrint 2022/204) recovered secret and plaintext coefficients from Microsoft SEAL BFV on ARM Cortex-M4F using a single power/EM trace, defeating random delays. ([source](https://dblp.org/rec/journals/iacr/AydinKPAA22))
+
+### `SEC-435` — hardware_rng_faults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER feed CPU RDRAND output directly into key generation or UUID seeding without kernel-level mixing and fault validation.
+- **WHEN:** Bootstrapping early-boot CSPRNG state or cryptographic identifiers on commodity x86 hardware across varied BIOS/microcode.
+- **WHY:** Faulty AMD microcode/BIOS caused RDRAND to emit constant all-ones (-1) or hang; trusting raw RDRAND output silently replaces cryptographic entropy with a known constant.
+- **PROOF:** Linux kernel and systemd AMD RDRAND incident reports documented firmware bugs returning constant 0xffffffffffffffff (-1), motivating kernel-side validation and nordrand boot overrides. ([source](https://github.com/systemd/systemd/issues/18184))
+
+### `SEC-438` — hardware_tee_speculative_execution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume hardware DRAM encryption in Intel SGX isolates enclave secrets from speculative L1 data cache reads.
+- **WHEN:** When deploying SGX enclaves on multi-tenant or untrusted-OS hosts for key storage or remote attestation.
+- **WHY:** Out-of-order terminal faults allow speculative loads to read plaintext enclave lines resident in L1D cache before hardware access checks abort.
+- **PROOF:** Foreshadow / L1 Terminal Fault (CVE-2018-3615), USENIX Security 2018; bypassed SGX encryption to read attestation secrets from L1D cache. ([source](https://www.usenix.org/conference/usenixsecurity18/presentation/bulck))
+
+### `SEC-440` — hardware_tee_architectural_bugs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat speculative microarchitectural flush mitigations as sufficient protection against architectural MMIO stale-data leaks.
+- **WHEN:** When operating Intel SGX enclaves on affected CPU architectures sharing APIC MMIO and internal microarchitectural buffers.
+- **WHY:** Reading undefined APIC MMIO ranges returns uninitialized internal buffer contents via standard loads, exposing enclave pages without timing channels.
+- **PROOF:** ÆPIC Leak (CVE-2022-2111), USENIX Security 2022; leaked registers, in-flight cache, and SGX enclave pages on Ice Lake and Alder Lake CPUs. ([source](https://www.usenix.org/system/files/sec22-borrello.pdf))
+
+### `SEC-441` — hardware_tee_speculative_execution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust SGX isolation boundaries when vector gather instructions execute speculatively across shared internal data buffers.
+- **WHEN:** When running confidential workloads alongside untrusted processes on CPUs lacking Gather Data Sampling microcode mitigations.
+- **WHY:** Speculative execution of hardware gather optimizations exposes stale values from shared internal sampling buffers across user, VM, and enclave boundaries.
+- **PROOF:** Downfall / Gather Data Sampling (CVE-2022-40982), USENIX Security 2023; extracted secrets including SGX sealing keys across boundaries. ([source](https://www.usenix.org/conference/usenixsecurity23/presentation/moghimi))
+
+### `SEC-444` — anonymity_network_traffic_analysis (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Tor transport encryption prevents a local network observer from identifying visited web pages or onion services.
+- **WHEN:** When clients access sensitive applications or PIR/anonymous-credential endpoints over Tor without traffic padding.
+- **WHY:** Packet lengths, inter-packet timings, and directional burst volumes remain observable to local adversaries, enabling accurate ML website fingerprinting.
+- **PROOF:** USENIX Security Tor traffic analysis research shows passive and active observers classify pages and hidden services from burst metadata. ([source](https://files.usenix.org/s3fs-public/cdn/sec15-paper-kwon.pdf))
+
+### `SEC-446` — oidc_cicd_federation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place user-controllable CI claims at the start of custom OIDC sub templates or trust them for authorization
+- **WHEN:** Configuring GitHub Actions custom OIDC sub claims or cloud IAM and Sigstore Fulcio trust policies
+- **WHY:** Although signed by the CI IdP, claims like workflow filename, ref, or environment are chosen by repository contributors; placing them first lets an attacker craft delimited names that collide with privileged sub patterns.
+- **PROOF:** Palo Alto Unit 42 (OH-MY-DC, Apr 2025) demonstrated custom sub ordering attacks (`workflow:my_workflow:repo:org/repo`) where an attacker creates a matching workflow filename to forge another repo's identity claim. ([source](https://unit42.paloaltonetworks.com/oidc-misconfigurations-in-ci-cd/))
+
+### `SEC-448` — sigstore_fulcio_identity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify GitHub-originating Sigstore Fulcio certificates without pinning the exact job_workflow_ref SAN URI and ref
+- **WHEN:** Enforcing keyless Cosign/Sigstore verification policies for artifacts signed in GitHub Actions workflows
+- **WHY:** Validating only the OIDC issuer or repository name lets any non-release workflow or unprivileged branch in that repository obtain a valid Fulcio signing certificate accepted by downstream verifiers.
+- **PROOF:** Sigstore Fulcio OIDC documentation (`oidc-in-fulcio.md`) maps `job_workflow_ref` (`org/repo/.github/workflows/file.yml@ref`) into the primary certificate SAN URI while placing `repository`, `workflow`, `sha`, and `ref` into custom OIDs. ([source](https://github.com/sigstore/docs/blob/main/content/en/certificate_authority/oidc-in-fulcio.md))
+
+### `SEC-449` — saml_xml_dsig (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate XMLDSig canonicalization or element lookup via relative XPath selectors decoupled from the verified assertion root.
+- **WHEN:** Implementing or maintaining SAML signature verification libraries using XPath over libxml2/Nokogiri DOMs.
+- **WHY:** Incorrect XPath expressions resolve digest or signature targets against unintended nodes in the document rather than the exact assertion element consumed by the application, letting any holder of one valid IdP-signed document forge arbitrary user claims.
+- **PROOF:** CVE-2024-45409 (CVSS 10.0, GHSA-jw9c-mfg7-9rx2) affected ruby-saml (<= 1.12.2 and 1.13.0–1.16.0, patched in 1.12.3 and 1.17.0 via commit 1ec5392bc506), allowing full SAML authentication bypass from any valid signed SAML document. ([source](https://github.com/rubysec/ruby-advisory-db/blob/master/gems/ruby-saml/CVE-2024-45409.yml))
+
+### `SEC-450` — saml_xml_dsig (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept XMLDSig SignedInfo blocks containing multiple Reference elements or unvalidated comment-injected DigestValue nodes.
+- **WHEN:** Using Node.js SAML toolkits built atop xml-crypto to validate federated SSO responses.
+- **WHY:** Processing multiple SignedInfo Reference entries without enforcing single-target binding lets verification pass on a benign decoy subtree while downstream code trusts a tampered sibling node, and comment manipulation inside digest elements desynchronizes canonicalized verification from parsed values.
+- **PROOF:** SAMLStorm CVE-2025-29774 and CVE-2025-29775 in Node.js xml-crypto (fixed in 6.0.1, 3.2.1, and 2.1.6) allowed remote unauthenticated SAML assertion forgery via multiple SignedInfo references and digest canonicalization flaws. ([source](https://nvd.nist.gov/vuln/detail/CVE-2025-29775))
+
+### `SEC-451` — oauth2_formal_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate OAuth2 redirect_uri values with regexes or RFC 3986 parsers that disagree with WHATWG browser URL normalization.
+- **WHEN:** Validating redirect_uri hosts or paths across reverse proxies, API gateways, and client browsers.
+- **WHY:** Backslashes, encoded userinfo delimiters, or double-encoded sequences are treated as benign path characters by legacy backend validators while WHATWG-compliant browsers normalize them into authority separators, routing authorization codes or fragments to attacker domains.
+- **PROOF:** URL parser differential research (Orange Tsai; CISA/PortSwigger OAuth advisories) demonstrates host-confusion bypasses via backslash authority splitting and double URL-decoding against mismatched backend vs. browser parsers. ([source](https://www.cisa.gov/news-events/bulletins/sb26-215))
+
+### `SEC-453` — x509_certificate_parsing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decode untrusted explicit curve parameters or perform point decompression before validating trust-chain membership.
+- **WHEN:** When designing X.509 certificate, CSR, or TLS handshake parsers that accept arbitrary elliptic curve structures.
+- **WHY:** Executing expensive group arithmetic on unauthenticated curve parameters exposes pre-auth parsing paths to algorithmic complexity and non-termination traps.
+- **PROOF:** OpenSSL CVE-2022-0778 triggered BN_mod_sqrt() during X.509 certificate or CSR parsing prior to signature verification. ([source](https://security.paloaltonetworks.com/CVE-2022-0778))
+
+### `SEC-455` — c2pa_provenance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER evaluate C2PA cryptographic manifest signatures independently of pixel-level AI watermark detection results.
+- **WHEN:** Designing media verification pipelines that combine C2PA content credentials with invisible generative AI watermarks.
+- **WHY:** C2PA permits a subsequent 'c2pa.edited' manifest to omit the 'digitalSourceType' assertion ('trainedAlgorithmicMedia') without invalidating the signature chain. Because C2PA and watermark detectors verify independently without cross-layer conditioning, an asset can carry a valid 'human-edited' credential over AI-generated pixels.
+- **PROOF:** Nemecek et al. (arXiv:2603.02378v2, 2026) demonstrated this 'Integrity Clash' via metadata washing across 3,500 test images, showing a single permitted field omission produces cryptographically valid human-authored manifests on AI-watermarked pixels. ([source](https://arxiv.org/html/2603.02378v2))
+
+### `SEC-456` — c2pa_provenance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place security-relevant metadata like GPS coordinates or camera parameters inside C2PA exclusion ranges.
+- **WHEN:** Implementing C2PA claim generators or validators that hash media containers with byte-range exclusions.
+- **WHY:** C2PA hard-binding hashes explicitly skip byte offsets listed in exclusion ranges to tolerate container rewrites. Any metadata stored inside an excluded range—such as EXIF/GPS blocks—can be arbitrarily forged post-signing while the C2PA signature continues to validate cleanly.
+- **PROOF:** Golaszewski, Krawetz, Sherman et al. (arXiv:2604.24890v1, 2026) proved this against Google's conforming Pixel 10 Pro C2PA captures: modifying GPS data inside the exclusion range went completely undetected by the conforming Proofmode Verify validator. ([source](https://arxiv.org/html/2604.24890v1))
+
+### `SEC-457` — drm_tee_key_ladder (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy TrustZone trustlets at fixed physical/virtual base addresses or rely on OS-uncoupled trustlet revocation counters.
+- **WHEN:** Architecting Trusted Execution Environments (ARM TrustZone TEEs) that protect DRM keys, biometrics, or Keymaster secrets.
+- **WHY:** Loading trustlets at predictable low addresses (e.g., 0x1000) without ASLR turns minor pointer bugs into deterministic ROP chains via shared shim libraries ('mcLib'), while missing hardware-backed anti-rollback binding allows Normal-World attackers to downgrade and exploit previously patched trustlet binaries indefinitely.
+- **PROOF:** Gal Beniamini (Google Project Zero, 2017) documented that Trustonic Kinibi (<400) loaded all trustlets at fixed address 0x1000 without ASLR alongside gadget-rich 'mcLib', and both QSEE and Kinibi failed to enforce anti-rollback revocation for old vulnerable trustlets. ([source](https://projectzero.google/2017/07/trust-issues-exploiting-trustzone-tees.html))
+
+### `SEC-459` — hardware_attestation_relay (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume FIDO2/WebAuthn origin binding prevents cross-device relay attacks across NFC, BLE, or compromised local platform handlers.
+- **WHEN:** Deploying FIDO2/WebAuthn passkeys, cross-device authentication (caBLE/hybrid), or NFC hardware tokens as sole anti-phishing controls.
+- **WHY:** Origin-bound signatures verify the relying party string seen by the client, not physical co-location or uncompromised local IPC. Without strict cryptographic channel binding and physical distance-bounding/proximity verification, an adversary can relay QR/BLE/NFC assertions or abuse local CTAP handlers/extensions to authorize a remote attacker session.
+- **PROOF:** Drimer and Murdoch (USENIX Security 2007) demonstrated smartcard relay/wormhole bypasses without breaking cryptography (requiring RF distance-bounding), and Mitra et al. (arXiv:2609.03789v1, 2026) and IETF Cross-Device Security (draft-ietf-oauth-cross-device-security-11) show hybrid QR/BLE/NFC flows and CTAP/extension boundaries remain vulnerable to channel-relay and consent-phishing exploits. ([source](https://arxiv.org/html/2609.03789v1))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1241,7 +1373,7 @@
 - **WHY:** Data-dependent timing differences correlate directly with secret bit values, allowing an attacker to reconstruct secret inputs via statistical timing measurements.
 - **PROOF:** Timing attacks recover cryptographic inputs from execution-time variations unless mitigated by constant-time functions or blinding. ([source](https://en.wikipedia.org/wiki/Timing_attack))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+## Tier A — Empirical Failure Modes & Postmortems (71)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -1266,6 +1398,12 @@
 - **WHEN:** Evaluating guaranteed-approval vs. score-only SaaS risk APIs for high-LTV consumer onboarding or e-commerce checkout.
 - **WHY:** Indemnification creates asymmetric payout incentives: every false negative costs the vendor 100% of principal while each false positive only forfeits a tiny basis-point fee, driving silent conversion destruction that pushes enterprise merchants to churn or in-house.
 - **PROOF:** Riskified and Accertify analyses document the structural false-positive trade-off of the Chargeback Guarantee model: because the vendor reimburses missed fraud out of its Cost of Revenue while earning a small percentage of GMV, over-declining borderline legitimate orders protects vendor gross margin at the expense of merchant LTV. ([source](https://www.riskified.com/chargeback-guarantee/))
+
+### `SEC-431` — csprng_vm_snapshots (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on madvise(MADV_WIPEONFORK) alone to prevent CSPRNG state cloning in virtualized environments.
+- **WHEN:** Protecting long-lived userspace CSPRNG state in applications running inside cloud VMs subject to live snapshots.
+- **WHY:** MADV_WIPEONFORK zeroes tagged copy-on-write pages only during fork() or clone() syscalls; VM snapshot rollback resumes guest memory without invoking fork, silently duplicating RNG state.
+- **PROOF:** Linux 4.14 MADV_WIPEONFORK behavior and Everspaugh et al. (IEEE S&P 2014, "Not-So-Random Numbers in Virtualized Linux") establish that VM snapshot restores bypass process-fork memory hooks. ([source](https://wisdom.cs.wisc.edu/workshops/spring-14/talks/Adam.pdf))
 
 ### `SEC-126` — application_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1531,6 +1669,36 @@
 - **WHY:** Chasing high coverage of exploited CVEs without tracking efficiency causes teams to waste scarce patch windows remediating unexploited vulnerabilities, exhausting engineering capacity while still risking gaps in true threat coverage.
 - **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), using Jay's robot-lawnmower analogy where mowing your neighbor's yard represents wasted remediation effort alongside missing parts of your own lawn. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
 
+### `SEC-429` — aead_implementation_side_channels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allocate large precomputed GHASH H-multiplication tables in generic multi-key cryptographic libraries
+- **WHEN:** Implementing software GHASH/AES-GCM in multi-tenant servers or libraries managing thousands of concurrent session keys
+- **WHY:** Precomputing kilobytes of H-multiples per key balloons secret state that cannot safely reside in swap files and triggers cache-eviction or memory-thrashing latency cliffs (or adaptive-table timing side-channels) when concurrent key counts spike under load.
+- **PROOF:** Niels Ferguson (2005-05-20), Sec. 2.3: Large precomputed tables of multiples of H duplicate secret key material into swappable host memory (violating key-isolation rules) and cause memory exhaustion / throughput collapse under high concurrent key counts compared to 256-byte tables or hardware carryless multipliers. ([source](https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/cwc-gcm/ferguson2.pdf))
+
+### `SEC-443` — tee_platform_hardening (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT attest or provision secrets to AMD SEV-SNP guests without verifying firmware microcode enforcing DRAM alias checks.
+- **WHEN:** When establishing remote attestation policies for confidential compute clusters running SEV-SNP.
+- **WHY:** Unpatched firmware omits boot-time aliasing detection and VMSA randomization, leaving attested guests exposed to memory replay and register leaks.
+- **PROOF:** AMD and Linux SEV-SNP countermeasures introducing boot-time ALIAS_CHECK and VMSA randomization documented alongside BadRAM findings. ([source](https://arxiv.org/html/2608.04039v1))
+
+### `SEC-445` — tuf_supply_chain (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER distribute flat full-repository snapshot metadata on every check in high-churn community package registries
+- **WHEN:** Deploying TUF rollback and mix-and-match defenses across large registries like PyPI, RubyGems, or Docker Hub
+- **WHY:** Continuous package uploads across tens of thousands of projects inflate snapshot downloads beyond payload sizes, causing bandwidth collapse or forcing clients to disable freshness verification.
+- **PROOF:** Kuppusamy, Diaz, and Cappos (Mercury, USENIX ATC 2017) measured naive TUF rollback protection at 2-3x the size of an average package per user per month in metadata overhead, necessitating delta-compressed version tracking. ([source](https://www.usenix.org/conference/atc17/technical-sessions/presentation/kuppusamy))
+
+### `SEC-452` — webauthn_fido2 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust WebAuthn userVerification: "preferred" or check only UP without asserting backend UV == 1 and BE == 0 where policy demands hardware MFA.
+- **WHEN:** Enforcing phishing-resistant hardware MFA or biometric/PIN step-up verification in WebAuthn ceremonies.
+- **WHY:** Under userVerification: "preferred", an authenticator without a configured PIN/biometric silently completes authentication with UP=1 and UV=0 (physical touch only), and omitting Backup Eligible (BE=0) checks allows cloud-exportable passkeys in hardware-restricted roles.
+- **PROOF:** WebAuthn authenticatorData flag analyses document that userVerification: "preferred" permits UV=0 touch-only assertions and unverified BE (Backup Eligible) flags allow synced passkeys to satisfy hardware-only policies. ([source](https://startwithidentity.com/standards/webauthn-fido2/))
+
+### `SEC-454` — cryptographic_identifiers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER key certificate blocklists, replay tables, or nullifiers on raw unnormalized signature byte strings.
+- **WHEN:** When indexing signed artifacts, TLS certificates, or authenticated tokens by cryptographic digest.
+- **WHY:** Any parser laxity in ASN.1 framing or scalar normalization lets a third party mutate signature bytes and alter the digest while verification still passes.
+- **PROOF:** Security advisories on certificate fingerprint pinning and signature malleability show non-canonical encodings bypass raw-byte blocklists. ([source](https://github.com/advisories/ghsa-69x3-g4r3-p962))
+
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.
 - **WHEN:** When operating an elevator in a special service mode during a physical assessment or controlled cab movement.
@@ -1608,6 +1776,30 @@
 - **WHEN:** Orchestrating multi-vendor KYC API pipelines that chain separate OCR, PII database, and selfie-matching microservices.
 - **WHY:** Synthetic fraud kits pair real stolen SSNs/IDs with GenAI-modified ID portraits and live face-swapped video streams; decoupled microservices each return PASS on their isolated slice while missing cross-layer environmental anomalies.
 - **PROOF:** FinCEN FIN-2024-Alert004 flags third-party webcam plugins and inconsistent GenAI document lighting as core SAR indicators (`FIN-2024-DEEPFAKEFRAUD`), while iProov documented hundreds-of-percent growth in real-time DeepFaceLive/SwapFace attacks sold via crime-as-a-service kits. ([source](https://www.iproov.com/reports/threat-intelligence-report-2025-remote-identity-attack))
+
+### `SEC-432` — csprng_fork_safety (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT replace MADV_WIPEONFORK page zeroing with userspace getpid() checks or enable fork-unsafe RNG buffering in forking workers.
+- **WHEN:** Optimizing userspace CSPRNG throughput in C/C++ services that may spawn child processes or run in containers.
+- **WHY:** Libc implementations can cache getpid() or encounter recycled PIDs, while RAND_enable_fork_unsafe_buffering silently shares buffered entropy across parent and child processes.
+- **PROOF:** BoringSSL rand documentation flags RAND_enable_fork_unsafe_buffering as hazardous across forks and relies on MADV_WIPEONFORK on Linux 4.14+ kernels to avoid getpid() overhead and caching traps. ([source](https://boringssl.googlesource.com/boringssl/+/HEAD/include/openssl/rand.h))
+
+### `SEC-433` — early_boot_entropy (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT fall back to non-blocking /dev/urandom when getrandom(2) blocks during early boot in entropy-starved containers.
+- **WHEN:** Handling startup stalls of cryptographic daemons inside minimal cloud VMs or headless containers without hardware RNGs.
+- **WHY:** getrandom(2) blocks specifically because the kernel CRNG lacks entropy; bypassing it reads predictable pre-seed state and reintroduces factorable keys and guessable session tokens.
+- **PROOF:** Linux getrandom(2) man7 specification and Debian/LWN early-boot hang reports establish that blocking occurs strictly until the kernel CRNG finishes initialization. ([source](https://man7.org/linux/man-pages/man2/getrandom.2.html))
+
+### `SEC-434` — csprng_vm_snapshots (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER seal a VM golden image or container template while /var/lib/systemd/random-seed remains populated on disk.
+- **WHEN:** Preparing base OS images in cloud or hypervisor pipelines (sysprep or cloud-init) for multi-instance cloning.
+- **WHY:** systemd-random-seed restores the saved seed into the kernel entropy pool at early boot, forcing every cloned instance to share identical initial CRNG state until external entropy diverges.
+- **PROOF:** Arch Linux and systemd-random-seed operational documentation confirm saved seed files feed the kernel entropy pool on early boot, colliding cloned VM RNG states unless cleared during templating. ([source](https://bbs.archlinux.org/viewtopic.php?id=272440))
+
+### `SEC-447` — transparency_log_ops (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run concurrent transparency log writers on S3-compatible stores lacking atomic operations or without claimant filters
+- **WHEN:** Operating multi-instance CT or Rekor-style tile-based transparency logs over cloud object storage
+- **WHY:** Object stores without strict atomic compare-and-swap let simultaneous writers corrupt or fork Merkle tree state, while unfiltered public append endpoints allow unbounded log-bloat spam.
+- **PROOF:** Boneff and Ng (Google TrustFabric, Tessera, Transparency.dev Summit 2025) warned "not all S3 compliant storage systems are equal" for tree atomicity and noted Tessera performs no payload filtering—servers must enforce root and age limits. ([source](https://transparency.dev/pdfs/summit2025/tessera.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (6)
 

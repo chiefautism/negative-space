@@ -1,4 +1,4 @@
-# Cloud Infrastructure & SRE Outages (`123` distilled walls · `26` Diamond S3)
+# Cloud Infrastructure & SRE Outages (`125` distilled walls · `26` Diamond S3)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -293,7 +293,7 @@
 - **WHY:** Empirical network research shows single zombie machines flood in excess of 20 HTTP GET requests per second while legitimate user rates are much lower, so permissive limits fail to separate floods from normal traffic; moreover, omitting a complementary throttling pattern increases throttling errors.
 - **PROOF:** Network interface controller HTTP GET rate-limiting research (>20 req/s zombie machine flood rate) ([source](https://en.wikipedia.org/wiki/Rate_limiting))
 
-## Tier A — Empirical Failure Modes & Postmortems (74)
+## Tier A — Empirical Failure Modes & Postmortems (76)
 
 ### `SRE-024` — managed_database_disaster_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a deleted managed database's backups are permanently erased merely because they disappear from the cloud provider's web console after instance removal.
@@ -678,6 +678,18 @@
 - **WHEN:** When communicating the business impact of recurring incidents or justifying postmortem remediation budgets to C-suite executives.
 - **WHY:** Unquantified small incidents appear harmless and keep recurring like repeated parking tickets, whereas calculating total engineering/responder burn (such as $10,000 per minute) exposes severe financial waste that executives otherwise miss.
 - **PROOF:** Usher (co-founder and CEO of Blameless) at USENIX SREcon19 Asia/Pacific ("Getting More out of Postmortems and Making Them Less Painful to Do"), comparing repeat incidents to paying parking tickets and citing $10,000/minute resource costs. ([source](https://www.youtube.com/watch?v=MZEmdZHj2_I))
+
+### `SRE-173` — stonith_fencing_races (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT configure symmetric two-node STONITH fencing without staggered delays (pcmk_delay_base/max), isolated out-of-band management, or a 3rd tie-breaker.
+- **WHEN:** When building two-node Pacemaker/Corosync/DRBD active-passive HA clusters using IPMI/iLO/iDRAC power fencing.
+- **WHY:** Upon heartbeat loss, both isolated nodes retain two_node:1 quorum and fire IPMI power-off simultaneously, causing mutual cluster suicide; if IPMI shares the partitioned switch, fencing hangs or times out, risking dual-primary storage corruption.
+- **PROOF:** LINBIT / SUSE / Red Hat HA fencing postmortems: documented symmetric two_node:1 clusters triggering simultaneous mutual IPMI power-off races without pcmk_delay, or deadlocking into DRBD split-brain when shared switches block IPMI. ([source](https://kb.linbit.com/pacemaker-stack/two-node-pacemaker-cluster-behavior/))
+
+### `SRE-174` — metastable_congestive_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expect a distributed system to recover autonomously by fixing the initial trigger when retries or cold caches sustain overload.
+- **WHEN:** When designing retry policies, look-aside caches, or failover load balancers for latency-sensitive cloud services.
+- **WHY:** A brief trigger pushes the system into a self-sustaining positive-feedback trough—amplified by client retries, cold cache misses hitting the DB, or link-imbalance overload—that keeps goodput near zero permanently after the trigger vanishes unless traffic is forcibly shed.
+- **PROOF:** Bronson et al. "Metastable Failures in Distributed Systems" (HotOS '21) & Huang et al. "Metastable Failures in the Wild" (OSDI '22): studied 22 metastable outages across 11 organizations, finding >=4 of 15 major AWS outages over a decade were metastable. ([source](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf))
 
 ### `SRE-021` — cloud_api_control_plane (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.

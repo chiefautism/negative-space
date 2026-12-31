@@ -1,9 +1,9 @@
-# Mathematics, Statistics & Optimization (`142` distilled walls · `51` Diamond S3)
+# Mathematics, Statistics & Optimization (`143` distilled walls · `52` Diamond S3)
 
 > Counterexamples, paradoxes, false-proof obstructions & numerical traps  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (123)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
 
 ### `MATH-003` — Algebraic Geometry / Scheme Morphisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume a formally unramified, flat, finite-type morphism of schemes is étale or open without finite presentation.
@@ -280,6 +280,12 @@
 - **WHEN:** When comparing conditional outcome rates across subgroups inside a selective institution, department, or pipeline where applicants self-select based on private knowledge of their own qualifications.
 - **WHY:** When disadvantaged individuals expect discrimination and only enter if they possess unusually high unmeasured ability U, the stratum's disadvantaged cohort is positively selected on U; their elevated ability compensates for the discrimination penalty and hides it in conditional averages.
 - **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): demonstrates that in Dept 2 (which imposes a 20% penalty on gender 1), high-ability gender-1 applicants still apply thinking they can overcome the barrier, making their average unobserved ability U higher than gender-2 applicants and raising their observed admission rate enough to mask the penalty. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
+
+### `MATH-220` — fri_proximity_gaps (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size FRI, DEEP-FRI, STIR, or WHIR query and grinding parameters assuming the strong proximity gaps conjecture up to capacity 1 - rho.
+- **WHEN:** When selecting code rate rho, field size, and query counts for Reed-Solomon proximity-based STARKs.
+- **WHY:** Near list-decoding capacity, list sizes can blow up exponentially instead of polynomially, invalidating aggressive conjectured soundness margins.
+- **PROOF:** Diamond & Gruen (ePrint 2025/2010) and Crites & Stewart (ePrint 2025/2046) formally disproved strong Reed-Solomon proximity gaps conjectures up to capacity. ([source](https://ethresear.ch/t/when-lists-go-super-saiyan-a-numerical-example-above-the-elias-bound/23533))
 
 ### `MATH-015` — decision-theory-and-statistical-estimation (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER estimate three or more parameters separately when your objective is to minimize combined expected mean squared error across the parameter vector, even if the parameters are independent.

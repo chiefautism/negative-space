@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`94` distilled walls · `24` Diamond S3)
+# Orbital Mechanics & Spacecraft (`107` distilled walls · `26` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -88,6 +88,18 @@
 - **WHEN:** Selecting orbital altitude, propulsion hardware, and RF licensing jurisdiction for commercial LEO smallsat constellations.
 - **WHY:** Because the FCC binds foreign-licensed operators seeking U.S. RF market access to the 5-year limit, skipping propulsion forces deployment below ~550 km where severe atmospheric drag shortens satellite life and inflates constellation replenishment CapEx.
 - **PROOF:** Under the FCC 5-Year Deorbit Rule (replacing the 25-year voluntary guideline), all LEO satellites under 2,000 km—including foreign-licensed operators seeking U.S. market access—must deorbit within 5 years of mission completion, confining unpropelled passive-drag sats to roughly <400-550 km. ([source](https://www.fcc.gov/document/fcc-adopts-new-5-year-rule-deorbiting-satellites-0))
+
+### `SPACE-145` — pyrotechnic_ordnance_initiation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER command simultaneous dual-initiator firing (< 10 microseconds skew) into a shared Y-shaped Primer Chamber Assembly (Y-PCA) pyrovalve expecting higher ignition reliability.
+- **WHEN:** Designing redundant dual-initiator pyrotechnic valve firing circuits and primer chamber assemblies for spacecraft propulsion.
+- **WHY:** Counter-intuitively, firing two redundant initiators within 10 µs creates colliding shock/combustion gas fronts inside a common Y-shaped manifold that choke or misdirect thermal energy transfer to the booster charge, turning a redundancy feature into a common-cause no-fire failure unless skew exceeds single-fire flow duration (> 2 ms).
+- **PROOF:** NASA NESC LLIS Entry 2045 (May 10, 2009): Investigation of four spacecraft propulsion pyrovalve no-fire test failures showed simultaneous dual firing (< 10 µs skew) in CONAX aluminum Y-PCAs disrupted combustion gas flow and failed to ignite the booster charge; NESC found simultaneous dual firing is less robust than single fire and mandated single fire or dual skew > 2 ms. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=2045))
+
+### `SPACE-151` — cryogenic_ignition_dynamics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume residual inert helium in pyrophoric TEA-TEB rocket igniter lines softens engine restarts without testing diluent-concentration overpressure dynamics.
+- **WHEN:** Formulating gas-generator restart sequences for LOX/RP-1 or LOX/LH2 rocket engines using helium-pressurized TEA-TEB ignition.
+- **WHY:** Residual helium left in igniter lines after initial start alters two-phase mixing and ignition delay in the gas generator, counter-intuitively driving higher peak reaction pressures rather than gentler ignition and causing structural hard-start failures.
+- **PROOF:** NASA NESC 2021 Technical Update (NASA/TM-20210018852, WSTF Parr-vessel testing): Experiments injecting TEA-TEB into O2 with varying helium diluent proved that increasing helium (and excess O2) diluent *decreased* combustion efficiency while *increasing* TEA-TEB/O2 reaction pressure, explaining launch-vehicle gas-generator hard-start restart anomalies. ([source](https://www.nasa.gov/wp-content/uploads/2015/04/techup2021_web_120621_2page.pdf))
 
 ### `SPACE-006` — atmospheric_entry_edl (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT model hypersonic reentry heating as primarily skin-friction drag while neglecting frontal gas compression.
@@ -311,11 +323,71 @@
 - **WHY:** A partial mechanical failure (such as an unfurled reflector) can destroy >90% of commercial revenue capacity while keeping the bus alive; without tight CTL throughput thresholds and full insured limits, the operator absorbs massive unhedged CapEx impairment.
 - **PROOF:** Viasat's ViaSat-3 F1 (SEC Form 8-K EX-99.1 / Inmarsat FY23 Consolidated FS) suffered a mechanical reflector deployment failure wiping out over 90% of planned throughput capacity on a partially insured asset, while Inmarsat-6 F2's orbit-raising battery failure required a ~$348M full-policy claim. ([source](https://www.sec.gov/Archives/edgar/data/797721/000119312523254650/d546192dex991.htm))
 
+### `SPACE-142` — edl_gnc_sensor_fusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow saturated IMU angular-rate samples to be integrated unchecked into an EDL navigation filter alongside radar altimetry without saturation gating and altitude-rate plausibility bounds.
+- **WHEN:** Designing entry, descent, and landing (EDL) guidance, navigation, and control (GNC) state estimators that fuse high-rate IMUs with terrain-relative altimeters.
+- **WHY:** Even a 1-second IMU saturation clips angular-rate integration during high-dynamic events like parachute inflation, causing the Kalman filter's attitude/velocity covariance propagation to diverge so severely that valid radar altimetry is overwhelmed or misinterpreted as negative altitude, triggering terminal landing-mode transitions kilometers above the surface.
+- **PROOF:** ESA ExoMars Schiaparelli inquiry (Nov 23, 2016): ~1 s IMU saturation during parachute-deployment oscillations at Mars corrupted GNC state fusion into computing a negative (below-ground) altitude while actually at ~3.7 km, immediately triggering parachute/backshell jettison, brief braking thruster firing, and ground-system activation, resulting in free-fall impact. ([source](https://exploration.esa.int/web/mars/-/58590-schiaparelli-landing-investigation-makes-progress))
+
+### `SPACE-143` — terrain_relative_altimetry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT reject raw terrain-relative altimeter step jumps via trajectory-deviation outlier filters, nor retarget landing sites post-CDR without re-simulating full approach relief.
+- **WHEN:** Implementing sensor fault-detection/isolation filters for planetary or lunar powered-descent altimeters over rough topography.
+- **WHY:** Outlier filters tuned against smooth pre-flight nominal altitude profiles cannot distinguish a genuine multi-kilometer crater-rim cliff from a failed sensor; once the filter locks out real altimeter updates, dead-reckoning drifts to zero-altitude estimation kilometers above the ground, exhausting propellant in a premature hover.
+- **PROOF:** ispace HAKUTO-R Mission 1 investigation (May 26, 2023): Crossing a ~3 km crater-rim cliff caused a sharp altimeter jump; software misclassified the deviation from pre-computed expectations (for a landing site modified after the Feb 2021 CDR) as a sensor fault and intercepted sensor updates, estimating 0 m altitude at ~5 km and hovering at <1 m/s until propellant exhaustion. ([source](https://www.ispace-inc.com/2023/05/26/ispace-announces-results-of-the-hakuto-r-mission-1-lunar-landing/))
+
+### `SPACE-144` — spacecraft_clock_sync (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ingest Mission Elapsed Time (MET) or countdown timing coefficients across a launch-vehicle/spacecraft interface without independent epoch validation and orbital-burn time-window guards.
+- **WHEN:** Architecting launch-vehicle-to-spacecraft timing handoff and autonomous post-separation orbital insertion sequencing.
+- **WHY:** An unvalidated cross-vehicle clock or coefficient read silently corrupts every downstream time-indexed burn table; because separation occurs on a suborbital trajectory, a multi-hour MET offset prevents timely orbital insertion before propellant reserves are exhausted by recovery attitude/orbit maneuvers.
+- **PROOF:** NASA/Boeing Starliner OFT-1 anomaly (launched Dec 20, 2019 on Atlas V): Starliner pulled the wrong timing coefficient from Atlas V systems, offsetting its onboard MET clock by 11 hours; the autonomous orbital insertion burn missed its window, forcing excessive propellant consumption by compensating systems and aborting ISS docking after 2 days. ([source](https://spacepolicyonline.com/news/nasa-boeing-team-to-look-for-root-cause-of-starliners-mission-elapsed-timer-issue/))
+
+### `SPACE-148` — propellant_slosh_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER approve reduced launch-vehicle flight control stability margins using linear slosh models or absence of instability in prior flight telemetry without nonlinear time-domain stressing cases.
+- **WHEN:** Certifying launch vehicle flight control system (FCS) gain and phase margins for crewed or unbaffled liquid stages.
+- **WHY:** Linear frequency-domain slosh approximations miss amplitude-dependent damping drop-offs and unfavorable tank phasing; unexcited nominal flights provide false confidence until a wind gust or staging transient excites a lightly damped limit-cycle oscillation that overwhelms control authority.
+- **PROOF:** NASA NESC 2022 Technical Update (NESC/TB-22-05, NESC/TB-22-06, NASA/TM-20220009857): Liquid-fueled launch vehicles with unbaffled tanks exhibit wave-amplitude-dependent slosh damping and elusive ascent instability boundaries that flight telemetry without targeted excitation cannot validate, requiring coupled nonlinear time-domain stressing simulations across parameter variations. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
+
+### `SPACE-150` — hypergolic_pressurant_evolution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on 1960s low-pressure gas-solubility tables for helium-pressurized hypergolic MMH/NTO propulsion systems without modeling transient bubble evolution across feed-system pressure drops.
+- **WHEN:** Designing or operating helium-pressurized MMH/NTO (MON-3) bipropellant spacecraft thrusters across wide pressure and thermal ranges.
+- **WHY:** At higher tank pressures and lower temperatures, more helium dissolves into hypergolic propellants; when propellant crosses orifices or valve pressure drops, supersaturated helium nucleates into two-phase bubble flow that does not rapidly redissolve, destabilizing chamber pressure and damaging thrusters.
+- **PROOF:** NASA NESC 2022 Technical Update (NESC/TB-22-07, NASA/TM-20210023030, NASA/TM-20220013195): Testing across 100–1000 psia and -18 to 80 °C showed legacy 1960s tables missed high-pressure flight solubility regimes where dissolved helium evolves out of solution across feed-system pressure drops as persistent bubbles, triggering damaging combustion-feed-coupled chugging. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
+
+### `SPACE-152` — star_tracker_attitude_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model star-tracker attitude noise in precision optical-navigation or terminal-intercept simulations purely as white noise, nor lock noise models before analyzing in-flight calibration data.
+- **WHEN:** Validating autonomous optical guidance or precision pointing architectures coupled to star-tracker attitude filters.
+- **WHY:** Kalman attitude filters effectively smooth zero-mean white noise, creating illusory Monte Carlo performance margins; however, low-frequency time-correlated star-tracker drifts pass straight through the filter bandwidth and directly bias terminal target-line-of-sight pointing.
+- **PROOF:** NASA NESC 2022 Technical Update (DART SmartNav terminal 4-hour intercept review): Analysis of in-flight data from a similar star tracker showed DART impact accuracy was insensitive to white noise yet highly vulnerable to time-correlated random-walk noise that the onboard attitude filter could not attenuate, prompting an immediate freeze on model edits until in-flight calibration. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
+
+### `SPACE-154` — powered_descent_guidance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design multi-phase powered-descent controllers with narrow phase-handoff parameter envelopes that fail to absorb upstream over-deceleration or thrust dispersions.
+- **WHEN:** Architecting staged planetary or lunar powered-descent guidance laws with discrete braking-to-terminal phase transitions.
+- **WHY:** Engineers instinctively guard against under-thrusting, yet excessive deceleration in an earlier phase shifts altitude-velocity state vectors outside the downstream fine-braking controller's capture basin, saturating attitude authority and causing crash impact even when total delta-v capacity is sufficient.
+- **PROOF:** ISRO Chandrayaan-2 Vikram lander parliamentary/post-flight disclosure (Sept 6, 2019 descent): After nominal rough braking from 30 km (1,683 m/s) to 7.4 km (146 m/s), velocity reduction in the second phase exceeded the designed value, pushing initial conditions at fine-braking handoff outside designed parameters and causing a hard landing within 500 m of target. ([source](https://www.space.com/india-admits-moon-lander-crash.html))
+
 ### `SPACE-121` — cryogenic_turbopump_fod_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.
 - **WHEN:** When preparing internal feed lines upstream of tight-clearance expander-cycle turbopumps like the RL10.
 - **WHY:** Tiny plastic fragments shed from scouring pads lodge in the tight gap between turbine blades and the pipe wall, creating frictional drag that slows or completely arrests slow-starting waste-heat-driven hydrogen turbopumps.
 - **PROOF:** Scott Manley ('The Unluckiest Satellites - Earthquakes, Rockets and Clogged Pipes') detailing Centaur RL10 factory teardowns that found scouring-pad plastic fragments in engine plumbing. ([source](https://www.youtube.com/watch?v=IxyT__Vcw0k))
+
+### `SPACE-146` — vacuum_tribology_mechanisms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT qualify molybdenum disulfide (MoS2) dry-lubricated, preloaded titanium mechanisms via ambient-air testing or un-vibrated vacuum deployments.
+- **WHEN:** Selecting solid-film lubricants, contact materials, and ground-test profiles for one-shot deep-space deployment mechanisms.
+- **WHY:** MoS2 degrades rapidly under humid air actuation while surface oxides and moisture artificially lower titanium friction during ground tests; once in hard vacuum after launch vibration and long-duration preload, bare metal asperities undergo atomic adhesion, galling, or cold welding that stalls deployment drive torque.
+- **PROOF:** NASA JPL LLIS Entry 492 (Galileo High Gain Antenna failure, April 1991, JPL D-9932): Preload, vibration testing, four cross-country trips, and upper-stage ignition stripped MoS2 dry lube from V-groove Inconel/titanium pins; ambient ground oxides/contaminants masked the friction, and un-vibrated vacuum tests missed pin walkout, causing vacuum galling/cold welding that jammed the HGA. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=492))
+
+### `SPACE-147` — pyroshock_qualification (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER substitute random-vibration qualification for powered-on pyroshock testing, nor trust Shock Response Spectra (SRS) from near-field (< 15 cm) accelerometers without saturation screening.
+- **WHEN:** Qualifying avionics, relays, crystal oscillators, and optics mounted near separation clamps, explosive bolts, or line charges.
+- **WHY:** Random vibration lacks the 10 kHz–1 MHz energy that excites micro-component internal resonances, while unpowered shock tests completely miss momentary relay chatter/logic upsets; simultaneously, nonlinear accelerometer clipping corrupts SRS input profiles across all frequency bands.
+- **PROOF:** NASA JPL LLIS Entry 780 (TM 4322A PT-TE-1408A): Pyroshock spans 300 g–300,000 g and 100 Hz–1 MHz over 10 µs–20 ms, shattering crystals/ceramics/solder joints and causing transient relay chatter that self-recovers unless powered-on; near-field (< 6 in / 15 cm) or mid-field (< 2 ft / 60 cm) accelerometers hard-bottom or resonance-saturate, invalidating the entire SRS. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=780))
+
+### `SPACE-153` — inertial_sensor_lifecycle (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT monitor ring-laser-gyro (RLG) IMU Laser Intensity Monitor (LIM) telemetry without temperature detrending, nor run MIMUs continuously during benign cruise when all-stellar attitude estimation suffices.
+- **WHEN:** Operating ring-laser-gyro (RLG) IMUs on multi-year Earth, lunar, or deep-space missions and forecasting end-of-life (EOL).
+- **WHY:** Thermal variations mask early neon-depletion laser power decay in raw LIM telemetry until sudden lasing cessation, while continuous powered operation during quiescent cruise wastes finite RLG operating hours needed for critical orbital maneuvers.
+- **PROOF:** NASA NESC 2022 Technical Update (NASA/TM-20220012239, 12-mission MIMU study): Neon-depletion EOL in Honeywell MIMU RLGs is temperature- and run-time-dependent, halts completely when powered off for months, and is heralded by the derivative of smoothed temperature-detrended LIM rather than raw LIM thresholds; missions preserved life via stellar-only/gyroless modes. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
 
 ### `SPACE-005` — atmospheric_entry_edl (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER apply Earth's 120 km entry interface altitude to EDL guidance or aerothermal initiation at Venus or Mars.
@@ -389,7 +461,7 @@
 - **WHY:** An explosion in one oxygen tank breaches its paired tank and vents all Service Module oxygen to vacuum, simultaneously killing electrical power, propulsion, and Command Module life support and forcing a mission abort.
 - **PROOF:** Apollo 13 (April 11–17, 1970), where a single oxygen tank explosion vented both Service Module oxygen tanks to space, disabling SM propulsion, electrical power, and life support and forcing Command Module shutdown. ([source](https://en.wikipedia.org/wiki/Apollo_13))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `SPACE-055` — ground_transport_tribology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transport lubricated deployable spacecraft mechanisms across long distances by road without re-verifying or re-applying dry lubricants prior to launch.
@@ -540,6 +612,12 @@
 - **WHEN:** After undocking from a forward station port and arcing over the top and back underneath the station.
 - **WHY:** Aggressive burns executed prior to reaching a nested lower co-elliptic orbit (with perigee and apogee fixed below the station's) risk intersecting the station's path; the lower co-elliptic orbit naturally moves the capsule ahead until safe clearance is achieved.
 - **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') describing Dragon 2 converting into a lower co-elliptic orbit beneath the ISS before firing engines aggressively. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-149` — propellant_slosh_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT extrapolate spherical-tank slosh suppression hardware or hydrostatic level gauging into cylindrical launch/spacecraft tanks operating across depleted-ullage or microgravity phases.
+- **WHEN:** Designing propellant management devices (PMDs), slosh baffles, and propellant mass gauging for cylindrical tanks.
+- **WHY:** Cylindrical tank geometry alters slosh natural frequencies and fluid-wall adhesion compared to spherical tanks, while zero-g/low-g capillary forces pull liquid away from point-level sensors, causing both unmodeled attitude disturbances and severe propellant-remaining estimation errors.
+- **PROOF:** NASA Ames / Flight Opportunities Propellant Management Report: Liquid propellant comprises ~90% of initial launch-vehicle mass, creating growing ullage space where engine vibration drives violent waves in cylindrical tanks (where spherical suppression methods fail) and unsettled microgravity liquid clings to walls, necessitating modal/active gauging (demonstrating 1% resolution). ([source](https://www.nasa.gov/centers-and-facilities/ames/keeping-spacecraft-on-course-with-propellant-management-technologies/))
 
 ### `SPACE-063` — propulsion_telemetry_diagnostics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat an RS-25 Major Component Failure (MCF) status flag in the Engine Status Word as either an immediate Engine Limit Exceeded abort or a self-contained root-cause diagnosis.

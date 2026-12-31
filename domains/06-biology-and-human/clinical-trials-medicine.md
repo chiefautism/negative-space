@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`116` distilled walls · `20` Diamond S3)
+# Clinical Trials & Medicine (`126` distilled walls · `24` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -106,6 +106,30 @@
 - **WHEN:** Selling zinc/titanium mineral sunscreens, pigmented cosmetics, or botanical/plant-protein supplements nationwide without state-level toxicology screens
 - **WHY:** Natural soil-derived botanicals and mineral pigments routinely exceed 0.5 µg/day of lead; because Prop 65 reverses the litigation economics onto defendants, 60-day notices routinely force five-to-six-figure settlements and reformulations.
 - **PROOF:** California Proposition 65 sets a 0.5 micrograms/day lead MADL and empowers private "bounty hunter" plaintiffs via 60-day notices carrying up to $2,500/day per-violation civil penalties plus plaintiff attorney fees, shifting safe-exposure proof onto the brand. ([source](https://www.khlaw.com/insights/november-2025-bounty-hunter-plaintiff-claims))
+
+### `BIO-183` — surrogate_endpoint_validity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER infer survival or clinical-event benefit for an anti-arrhythmic or disease-modifying therapy solely from suppression of a pathophysiologic biomarker such as ventricular ectopy.
+- **WHEN:** When designing pivotal Phase 3 clinical trials or clinical practice guidelines that rely on electrophysiological or biochemical surrogate endpoints in high-risk cardiovascular populations.
+- **WHY:** Pharmacologic suppression of an electrical marker (premature ventricular contractions) via sodium-channel blockade can simultaneously destabilize ischemic myocardium, slow conduction, and induce lethal pro-arrhythmic reentry or cardiogenic shock during recurrent ischemia, inverting a presumed protective biomarker response into excess mortality.
+- **PROOF:** In the Cardiac Arrhythmia Suppression Trial (CAST, NEJM 1991, PMID 1900101), among 1,498 post-MI patients whose ventricular ectopy was suppressed by encainide or flecainide, active drug caused 43 arrhythmic deaths vs 16 on placebo (P=0.0004) and 17 nonarrhythmic cardiac deaths (11 vs 3 from acute MI with shock) vs 5 on placebo (P=0.01) over 10 months mean follow-up. ([source](https://pubmed.ncbi.nlm.nih.gov/1900101/))
+
+### `BIO-185` — surrogate_endpoint_validity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume large concordant improvements in validated epidemiologic lipid biomarkers (raising HDL-C and lowering LDL-C) guarantee net mortality reduction when off-target hemodynamic or electrolyte shifts appear.
+- **WHEN:** When evaluating cardiometabolic candidates in Phase 2/3 that achieve strong lipid-profile shifts while exhibiting modest blood pressure increases or subtle serum electrolyte drift.
+- **WHY:** Even seemingly modest mean blood pressure elevation (+5.4 mm Hg) coupled with aldosterone-mediated hypokalemia can completely overwhelm massive improvements in HDL-C and LDL-C, turning an ostensibly protective lipoprotein shift into a 58% increase in all-cause mortality.
+- **PROOF:** In ILLUMINATE (NEJM 2007, PMID 17984165, N=15,067), torcetrapib + atorvastatin raised HDL-C by 72.1% and lowered LDL-C by 24.9% at 12 months (P<0.001), yet increased major cardiovascular events (HR 1.25, 95% CI 1.09-1.44, P=0.001) and all-cause death (HR 1.58, 95% CI 1.14-2.19, P=0.006), alongside +5.4 mm Hg systolic BP, lower potassium, and elevated sodium, bicarbonate, and aldosterone. ([source](https://pubmed.ncbi.nlm.nih.gov/17984165/))
+
+### `BIO-187` — first_in_human_dosing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER dose an entire healthy-volunteer Phase 1 cohort concurrently (within minutes) with a first-in-human receptor-activating biologic without an observation-gated sentinel staggering interval.
+- **WHEN:** When designing first-in-human Phase 1 dosing schedules for novel immunomodulatory monoclonal antibodies, superagonists, or high-risk biologics.
+- **WHY:** Because acute cytokine release syndrome erupts over 60-90 minutes and escalates to multi-organ failure within hours, spacing infusions by minutes delivers the full active dose to every subject before the index subject manifests clinical distress, converting a single preventable SAE into a simultaneous ICU catastrophe.
+- **PROOF:** In the March 2006 Northwick Park TGN1412 trial (NEJM 2006, PMID 16908486; MedCrave 2016), six volunteers received 0.1 mg/kg IV spaced only 10 minutes apart; all six suffered cytokine storm within 90 minutes and pulmonary infiltrates, renal failure, and DIC by 12-16 hours, with two requiring 8 and 16 days of intensive organ support. ([source](https://pubmed.ncbi.nlm.nih.gov/16908486/))
+
+### `BIO-190` — delayed_cumulative_toxicity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate multi-month clinical safety from 2-to-4-week Phase 1/2 trials for nucleoside analogues capable of mitochondrial DNA incorporation without long-horizon mtDNA-depletion testing.
+- **WHEN:** When advancing nucleoside or nucleotide analogues from short-duration Phase 1/2 safety cohorts into 12-to-24-week chronic dosing studies.
+- **WHY:** Mitochondrial DNA incorporation acts as a delayed cumulative threshold bomb: hepatic and muscle oxidative phosphorylation collapses abruptly after months of silent mtDNA depletion and continues progressing fatally even after immediate drug cessation.
+- **PROOF:** In the fialuridine (FIAU) chronic hepatitis B trial (NEJM 1995, PMID 7565947, N=15 at 0.10 or 0.25 mg/kg/day), short-term Phase 1/2 trials appeared safe, but sudden lactic acidosis and hepatic failure erupted at Week 13; despite emergency drug withdrawal, 7 developed severe hepatotoxicity, 5 died, and 2 required liver transplants, with EM confirming widespread mitochondrial injury. ([source](https://pubmed.ncbi.nlm.nih.gov/7565947/))
 
 ### `BIO-004` — clinical_pharmacology_drug_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not conduct or continue multiple-dose pharmacokinetic drug-drug interaction (DDI) regimens pairing sitaxsentan with sildenafil or tadalafil for Pulmonary Arterial Hypertension without accounting for sitaxsentan-associated hepatic injury risk.
@@ -443,6 +467,30 @@
 - **WHY:** Any formulation-to-packaging drift that drops determined SPF below the principal display panel rating turns the batch into an adulterated/misbranded OTC drug, triggering FDA enforcement and retailer-wide recalls.
 - **PROOF:** Sunscreens are regulated as OTC drugs under CARES Act Monograph M020 (replacing stayed 21 CFR Part 352), requiring in vivo SPF (21 CFR 201.327(i)) and Broad Spectrum (201.327(j)) validation where stability-induced SPF drift below label claim forces misbranding recalls. ([source](https://www.fda.gov/media/122882/download))
 
+### `BIO-181` — wrong_route_drug_delivery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER supply enteral feeding, neuraxial/intrathecal catheters, or vinca-alkaloid chemotherapy syringes with universal Luer-lock connectors capable of mating to IV or spinal ports.
+- **WHEN:** When specifying connector hardware or compounding protocols for enteral nutrition, neuraxial anesthesia, or intravenous vincristine.
+- **WHY:** Physical compatibility of universal Luer tapers turns human slips into lethal cross-route infusions: intrathecal vincristine causes ascending irreversible paralysis and agonizing death, while intravenous enteral feeding causes fatal sepsis and embolism.
+- **PROOF:** FDA Safety Communications & ISO 80369 standards: transitioning to mechanically incompatible ENFit (ISO 80369-3) enteral and 20%-smaller NRFit (ISO 80369-6) neuraxial connectors plus minibag dilution of vincristine eliminates physical Luer wrong-route misconnections. ([source](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/safety-considerations-mitigate-risks-misconnections-small-bore-connectors-intended-enteral))
+
+### `BIO-184` — trial_randomization_bias (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT condition randomization on biomarker response and short-term tolerability in an open-label active-drug run-in when evaluating net clinical safety or generalizing trial risk.
+- **WHEN:** When structuring a pivotal randomized controlled trial with a pre-randomization open-label titration or enrichment phase to filter for surrogate-marker responders.
+- **WHY:** Excluding non-responders and early intolerant dropouts prior to randomization blinds the randomized comparison to acute drug toxicity and biases the cohort toward an artificially favorable subset, yet still fails to prevent delayed fatal pro-arrhythmia in the enriched survivors.
+- **PROOF:** Per NCT00000526 and NEJM 1991 (PMID 1900101), CAST required an open-label titration run-in so only the 1,727 responders whose ectopy was suppressed were randomized (1,455 to encainide/flecainide/placebo; 272 to moricizine/placebo); even in this pre-selected responder cohort, encainide/flecainide caused excess sudden death (halted April 1989) and moricizine was later halted (August 1991) for excess deaths. ([source](https://clinicaltrials.gov/study/NCT00000526))
+
+### `BIO-186` — subgroup_post_hoc_bias (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on post-hoc stratification by post-randomization biomarker changes to cleanly separate on-target class toxicity from molecule-specific off-target effects without orthogonal mechanistic testing.
+- **WHEN:** When interpreting unexpected trial mortality via post-hoc subgroup splits defined by post-baseline laboratory shifts such as serum potassium or bicarbonate changes.
+- **WHY:** Stratifying on post-randomization laboratory trajectories introduces collider and confounding bias from baseline renal reserve, diuretic exposure, and frailty, leaving on-target vs off-target attribution unresolved unless tested head-to-head against a structurally distinct class comparator.
+- **PROOF:** In ILLUMINATE (PMID 17984165), post-hoc analyses linked excess deaths to greater-than-median potassium drops or bicarbonate increases, yet CETP-mediated harm could not be excluded until PMC2440088 demonstrated torcetrapib—unlike comparator anacetrapib—acutely releases adrenal aldosterone/corticosterone and elevates BP via an adrenal-dependent, CETP-independent pathway. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2440088/))
+
+### `BIO-188` — preclinical_signal_triage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT dismiss mild-to-moderate transient cytokine elevations or acute T-cell lymphopenia in animal toxicology studies as benign pharmacodynamics when subjective symptoms cannot be measured in animals.
+- **WHEN:** When reviewing preclinical primate and rodent immunology packages prior to approving first-in-human dosing for T-cell-directed biologics.
+- **WHY:** Rodents and primates cannot report early subjective cytokine prodromes (headache, myalgia, nausea), and acute peripheral lymphopenia via splenic/nodal T-cell sequestration can be the sole visible preclinical signature of massive T-cell activation that erupts into lethal shock in humans.
+- **PROOF:** In TGN1412 (PMC2269728; PMC5020770), low-level cytokine/interferon elevations recorded in preclinical cynomolgus studies were overlooked in the investigator brochure, and rat anti-CD28 JJ316 studies (JCI 2008, PMC2269728) showed severe T-cell lymphopenia from lymphoid trapping without reproducing the human cytokine storm. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2269728/))
+
 ### `BIO-016` — interventional_endoscopy_oncology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN:** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
@@ -497,6 +545,12 @@
 - **WHY:** Blind reliance on a single testing vendor or unscreened propellant lot exposes the brand to criminal-tainted invalidation of every compliance dossier on file or carcinogen-driven MDL class actions and recalls.
 - **PROOF:** AMA Laboratories owner Gabriel Letizia Jr. received 60 months in prison in May 2022 for a 30-year $46M fraud fabricating SPF/safety panel data for hundreds of beauty clients, while Valisure benzene detections triggered P&G's $8M aerosol MDL settlement and Unilever/Kenvue recalls. ([source](https://www.justice.gov/usao-sdny/pr/owner-consumer-products-testing-company-sentenced-60-months-prison-fraud-scheme))
 
+### `BIO-182` — iv_dead_space_pharmacokinetics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER flush or rapidly increase a primary carrier line downstream of a manifold or catheter hub containing residual high-potency vasoactive or neonatal micro-volume medication.
+- **WHEN:** When switching infusions, clearing lines, or altering primary carrier flow rates in patients receiving low-flow vasoactive drips or neonatal micro-doses.
+- **WHY:** Fluid trapped in syringe hubs, needleless connectors, and tubing dead space acts as a concentrated reservoir; pushing a standard flush or raising carrier flow propels that entire dead-space bolus into the bloodstream at the flush's velocity, causing acute hemodynamic crisis or neonatal overdose.
+- **PROOF:** ISMP & NIH neonatal/vasoactive dead-space medication safety alerts: residual dead-space volume in catheter hubs and manifolds produces delayed onset followed by catastrophic bolus overdoses when carrier rates jump or flushes clear trapped high-alert drugs (e.g., digoxin, inotropes). ([source](https://www.ismp.org/sites/default/files/attachments/2017-11/ISMP97-Guidelines-071415-3.%20FINAL.pdf))
+
 ### `BIO-003` — biostatistics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER compute statistical improbability or responder efficacy solely over subjects who passed a selection screen while omitting rejected subjects from the effective sample size.
 - **WHEN:** Evaluating high-scoring individuals, responders, or subcohorts filtered out of a larger initial screening pool.
@@ -521,7 +575,7 @@
 - **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -666,6 +720,12 @@
 - **WHEN:** Underwriting community pharmacy gross margin expansion following Medicare Part D point-of-sale DIR pricing reform.
 - **WHY:** Without post-fill clawbacks to true up adherence and generic metrics, PBMs pre-price worst-case performance into upfront point-of-sale rates—locking in immediate underwater fills below Wholesale Acquisition Cost (WAC) at the counter.
 - **PROOF:** After the Jan 1, 2024 CMS Part D POS rule took effect, PBMs lowered upfront point-of-sale reimbursements to the lowest possible contractual baseline to hedge performance risk, leaving pharmacies filling prescriptions below Wholesale Acquisition Cost (WAC). ([source](https://rxinsider.com/market-buzz/12500-cms-eliminates-retroactive-dir-fees/))
+
+### `BIO-189` — first_in_human_dosing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit sentinel staggering and inter-subject observation windows in Multiple Ascending Dose (MAD) cohorts merely because Single Ascending Dose (SAD) sentinels were well tolerated.
+- **WHEN:** When transitioning a Phase 1 first-in-human protocol from single ascending doses to repeated multi-day dosing at escalated dose levels.
+- **WHY:** Drug and metabolite accumulation over consecutive days can push MAD tissue exposure past the highest tolerated single dose, triggering synchronous delayed organ necrosis across an entire unstaggered cohort once a cumulative toxicity threshold is crossed.
+- **PROOF:** In the BIA 10-2474 Phase 1 study (Toxicology.org Roche background deck; PharmExec/ANSM), SAD cohorts up to 100 mg used 1:1 24-hour sentinels, whereas the 50 mg/day MAD cohort dosed 6 active and 2 placebo subjects simultaneously without sentinels; acute cerebral toxicity struck on Day 5-6 because MAD accumulation likely exceeded 100 mg SAD exposure. ([source](https://www.toxicology.org/groups/ss/rsess/doc/BIA_10-2474_background_Lutz%20Mueller.pdf))
 
 ### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.

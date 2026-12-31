@@ -1,9 +1,9 @@
-# Chemistry & Industrial Process Safety (`81` distilled walls · `11` Diamond S3)
+# Chemistry & Industrial Process Safety (`96` distilled walls · `15` Diamond S3)
 
 > US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
 
 ### `CHEM-087` — static_electricity_solvent_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on standard equipment bonding and grounding without inerting, anti-static additives, or reduced flow rates when transferring nonconductive flammable liquids.
@@ -34,6 +34,30 @@
 - **WHEN:** When heating, drying, or holding thermally unstable solids or chlorinating agents under vacuum or steam-jacketed conditions.
 - **WHY:** An SDS can report a high rapid-decomposition figure (e.g., 240–250°C) while self-accelerating decomposition begins over 150°C lower under prolonged bulk heating, silently initiating an unstoppable exothermic runaway inside an uncooled vessel.
 - **PROOF:** USCSB ("Outsourcing Responsibility: Explosion at Optima Belle"): Clearon's SDS listed CDB56 decomposition at 240–250°C, but post-incident testing proved CDB56 begins runaway decomposition at just 81°C, causing a steam-heated dryer to explode and kill 1 worker. ([source](https://www.youtube.com/watch?v=_ZkOLxHTo1c))
+
+### `CHEM-138` — calorimetry_scale_up (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate lab-scale stability or raw Accelerating Rate Calorimetry (ARC) self-heating rates directly to plant reactors without phi-factor and A/V Semenov correction.
+- **WHEN:** Transferring exothermic synthesis recipes from 1 L laboratory glassware or high-thermal-inertia bomb calorimeters to multi-thousand-liter plant vessels.
+- **WHY:** Heat generation scales with reactor volume (R^3) while jacket cooling scales with surface area (R^2), and high calorimeter thermal inertia (phi = 1 + m_b*Cp_b / m_s*Cp_s) artificially dampens dT/dt and stretches apparent Time to Maximum Rate (T_MRad), hiding detonable adiabatic runaways on plant scale.
+- **PROOF:** Semenov heat-balance and DIERS/ARC calorimetry physics (TUV SUD / Fauske DIERS guidance): a 1-5 g sample in a ~10 cm3 ARC bomb with phi > 2 absorbs >50% of reaction heat into the bomb walls, masking plant adiabaticity (phi ~ 1.0) and distorting T_MRad, while scaling from 1 L to 10,000 L shrinks jacket A/V proportional to 1/R. ([source](https://www.tuvsud.com/en-gb/country/switzerland/laboratory-testing/thermal-safety))
+
+### `CHEM-141` — relief_valve_two_phase_flow (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size pressure relief valves on boiling, foaming, or reactive runaway vessels using all-vapor orifice equations instead of two-phase DIERS Omega-method sizing.
+- **WHEN:** Sizing emergency pressure relief valves or rupture discs for exothermic runaway reactors, overfilled columns, or flashing liquid-vapor vessels.
+- **WHY:** Level swell entrains liquid into the relief nozzle so flashing two-phase froth chokes at far lower mass flux and carries far less latent heat per unit mass than dry vapor, grossly undersizing an all-vapor orifice and allowing catastrophic vessel overpressure.
+- **PROOF:** API 520 Annex C / AIChE DIERS two-phase methodology (ChemProCal / Allied Valve technical standards): flashing and frothy two-phase mixtures choke at critical mass fluxes predicted by the Omega (omega) expansion parameter that require substantially larger relief areas than single-phase vapor calculations. ([source](https://chemprocal.com/blog/two-phase-relief-omega-method-api-520/))
+
+### `CHEM-147` — cryogenic_air_condensation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run uninsulated liquid nitrogen (LN2) lines or open LN2 dewars over oil, grease, or organics without air-condensation containment.
+- **WHEN:** Routing non-vacuum-jacketed LN2 transfer piping or operating open cryogenic traps in ambient air near organic substrates.
+- **WHY:** Because nitrogen's normal boiling point lies 13°C below oxygen's, exposed LN2 surfaces selectively liquefy atmospheric oxygen and then distill off nitrogen first, silently generating near-pure LOX drips and organic gels that ignite or detonate unexpectedly.
+- **PROOF:** NASA / EIGA / University of Regina cryogenic oxygen-enrichment guidance: LN2 (-196°C) is colder than O2's boiling point (-183°C), condensing ambient air at ~50% O2 onto bare pipes; preferential N2 boil-off enriches dripping pools and unvented dewar condensates to 80%-90% liquid oxygen. ([source](https://www.uregina.ca/health-safety/assets/documents/forms-procedures/chemical/guidelines-safe-use-liquid-nitrogen-cryogenic-liquids.pdf))
+
+### `CHEM-148` — cryogenic_oxygen_materials (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT specify aluminum alloys for dynamic oxygen valves, regulators, or high-velocity particle-impingement zones despite aluminum's static LOX tank compatibility.
+- **WHEN:** Selecting structural and trim metals for high-pressure gaseous oxygen or liquid oxygen valves, seats, filters, and impingement elbows.
+- **WHY:** Aluminum's static passivity vanishes the instant rubbing, galling, or entrained-particle impact breaches the brittle Al2O3 film; bare aluminum exhibits a massive heat of combustion and low promoted-combustion threshold, consuming entire components in oxygen fires.
+- **PROOF:** NASA-STD-6001 / NSS 1740.15 oxygen compatibility standards (Everyspec / NASA O2 manual): while static Al tanks resist ignition via a 2342°C Al2O3 film, friction or particle impact strips that oxide skin and triggers violent promoted combustion, mandating Monel, nickel, or bronze in dynamic/filter zones. ([source](https://everyspec.com/NASA/NASA-NSS-PUBS/download.php?spec=NSS_1740x15.033322.pdf))
 
 ### `CHEM-011` — corrosive_toxic_reagents (`DIAMOND-S3` · `CRAFT` · `ENCYC`)
 - **DON'T:** DO NOT wait for pain before initiating emergency decontamination and medical care after hydrofluoric acid (HF) skin contact.
@@ -275,6 +299,54 @@
 - **WHY:** Ignoring thermal expansion of trapped cold-side liquid under active hot-side heating leaves exchangers without dedicated relief devices capable of preventing rapid hydraulic shell rupture.
 - **PROOF:** USCSB investigator Grim in "Blocked In (part 2)" on Williams Geismar: CSB highlighted that engineers evaluating heat exchanger overpressure protection must explicitly analyze operating the hot side while the cold side is blocked in, which a dedicated relief valve would have mitigated. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
 
+### `CHEM-137` — exothermic_runaway_relief (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size a runaway reactor's relief valve or cooling loop solely for normal synthesis gas evolution without testing secondary solvent decomposition thresholds.
+- **WHEN:** Scaling or designing emergency relief and jacket cooling for exothermic batch reactors operating with organic solvents or reactive intermediates.
+- **WHY:** Once single-point cooling fails, temperature crosses a secondary decomposition onset (e.g., solvent autocatalysis) whose exponential Arrhenius heat and gas generation rates exceed normal-synthesis venting by orders of magnitude, rupturing the vessel.
+- **PROOF:** US CSB Report No. 2008-3-I-FL (T2 Laboratories, Dec 19, 2007): loss of cooling water pushed a 2,500-gal MCMT batch reactor past 390°F (199°C), triggering an uncharacterized exothermic diglyme solvent decomposition; PRV sized only for normal H2 evolution ruptured the vessel at ~1,400 lb TNT equivalent, killing 4. ([source](https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/))
+
+### `CHEM-139` — reactive_polymerization_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT front-load additional monomer into an initial batch charge when scaling up a semi-batch polymerization recipe, even for modest ~10% batch-size increases.
+- **WHEN:** Modifying feed schedules or scaling batch sizes in exothermic addition, polymerization, or semi-batch chemical reactors cooled by overhead condensers.
+- **WHY:** Semi-batch safety relies on feed-rate limitation to keep unreacted inventory low; front-loading converts the reactor into an accumulated energy reservoir whose instantaneous heat-release spike exceeds condenser heat-transfer capacity and triggers uncontrollable boiling runaway.
+- **PROOF:** US CSB Investigation Report on Synthron, LLC (Morganton, NC, Jan 31, 2006): scaling an acrylic polymer batch by ~12% while front-loading the extra monomer into the initial charge (quasi-batch mode) more than doubled peak heat release in the 1,500-gal reactor, overwhelming a fouled overhead condenser and causing a fatal vapor-cloud explosion. ([source](https://www.csb.gov/file.aspx?DocumentId=5619))
+
+### `CHEM-140` — reactive_batch_conversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT convert an incrementally fed semi-batch exothermic process to batch heating without an emergency quench/dump system and quantitative steam-shot limits.
+- **WHEN:** Executing Management of Change (MOC) from feed-controlled semi-batch operation to all-in batch heating on exothermic chemical kettles.
+- **WHY:** Eliminating feed-rate control leaves operators with zero real-time throttle over reaction rate once temperature crosses onset; unmeasured steam additions push the batch into self-heating product decomposition with no quench mechanism to arrest runaway.
+- **PROOF:** US CSB Report No. 1998-06-I-NJ (Morton International, Paterson, NJ, Apr 8, 1998): converting Automate Yellow 96 Dye (o-NCB + 2-EHA) from incremental semi-batch addition to batch heating with unquantified 'small shots' of steam and no quench system caused product decomposition inside a 2,000-gal kettle, blowing off the manway and injuring 9. ([source](https://www.csb.gov/assets/1/20/morton_report.pdf?13798))
+
+### `CHEM-142` — relief_valve_backpressure_chatter (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route a conventional spring-loaded pressure relief valve into a tailpipe or flare header where built-up backpressure exceeds 10% of set pressure or superimposed backpressure varies.
+- **WHEN:** Connecting spring-loaded pressure relief devices to long discharge lines or shared closed flare headers instead of balanced-bellows or pilot-operated valves.
+- **WHY:** Opening flow generates built-up tailpipe backpressure that slams the disc shut, which immediately drops header pressure and pops the disc open again at high frequency (chatter), slashing effective discharge capacity and mechanically shearing the valve stem or seat.
+- **PROOF:** API Standard 520 relief valve stability criteria (iFluids engineering reference): built-up backpressure exceeding 10%-20% of set pressure or variable superimposed flare-header backpressure upsets disc-force equilibrium on conventional PRVs, causing violent chatter, seat damage, reduced flow, and stem fatigue fracture. ([source](https://ifluids.com/standard/api-520-vs-api-521-vs-api-526-relief-system-standards/))
+
+### `CHEM-143` — rupture_disc_interspace (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER install a rupture disc upstream of a pressure relief valve without an unblocked interspace telltale gauge/vent and a strictly non-fragmenting disc design.
+- **WHEN:** Using a rupture disc in series beneath a PRV to isolate corrosive, polymerizing, or fouling process fluids.
+- **WHY:** A rupture disc actuates on differential pressure across its faces; any pinhole leak into a sealed interspace raises downstream backpressure until the vessel must exceed MAWP to burst the disc, or disc fragments wedge under the PRV seat and block relief.
+- **PROOF:** ASME Section VIII Div 1 UG-127 & API 520 Part 1 (Fike / PED-Online compliance standards): pinhole leakage into an unmonitored interspace adds trapped backpressure directly to the differential burst pressure (e.g., 20 psig trapped raises a 100 psig disc to 120 psig), while fragmenting discs are prohibited because debris jams the downstream PRV seat. ([source](https://my.fike.com/_fike_docs/Pressure_Protection/_GLOBAL_Pressure_Protection/Technical_Bulletins/TB8105_Best_Practices_for_RD_PRV.pdf))
+
+### `CHEM-145` — dust_confinement_deflagration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT retrofit closed steel housings around open combustible-dust conveyors without explosion venting, dust extraction, and isolation dampers.
+- **WHEN:** Enclosing bulk powder or granular transfer conveyors for sanitation, moisture control, or contamination prevention.
+- **WHY:** Confining a dusty transfer point concentrates airborne fines above Minimum Explosible Concentration (MEC) inside a rigid vessel; ignition then builds destructive overpressure instead of harmlessly flashing, launching a high-velocity blast wave that initiates building-wide secondary explosions.
+- **PROOF:** US CSB Imperial Sugar Investigation (Port Wentworth, GA, Feb 7, 2008): enclosing a sugar conveyor belt in steel housing under silos without dust extraction or venting trapped suspended dust above its explosible limit; its primary ignition blew apart the enclosure and lofted refinery dust, killing 14 and injuring 36. ([source](https://www.csb.gov/assets/recommendation/status_change_summary_osha_(imperial_sugar_r11)_c-rs_superseded_v2.pdf))
+
+### `CHEM-146` — cryogenic_oxygen_enrichment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER locate uninsulated liquid oxygen (LOX) piping, vents, or transfer manifolds over asphalt pavement or hydrocarbon-stained surfaces.
+- **WHEN:** Siting cryogenic LOX storage pads, tanker unloading stations, or uninsulated oxygen vents over outdoor paving.
+- **WHY:** LOX impregnates porous asphalt hydrocarbons to create an intimate oxidizer-fuel matrix (equivalent to a liquid-oxygen explosive) that requires no spark and detonates violently upon minor mechanical impact, friction, or foot/tire shock.
+- **PROOF:** NASA Safety Standard NSS 1740.15 (Safety Standard for Oxygen and Oxygen Systems, Jan 1996): liquid oxygen saturating petroleum-based asphalt or organic contaminants forms an impact-sensitive explosive mixture that detonates under mechanical shock such as dropped tools or vehicle traffic. ([source](https://everyspec.com/NASA/NASA-NSS-PUBS/NSS_1740x15_33322/))
+
+### `CHEM-151` — self_reactive_distillation_sadt (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER distill thermally unstable solutions (e.g., hydroxylamine) or store SADT-limited peroxides without bounding concentration-driven decomposition and flood-resilient backup cooling.
+- **WHEN:** Concentrating self-reactive chemicals by evaporation/distillation or storing low-SADT organic peroxides in flood- or grid-outage-prone plants.
+- **WHY:** Distillation continuously raises reactive solute concentration and bottoms temperature across a steep stability cliff where onset drops below boiler temperature, while common-mode loss of refrigeration lets self-heating peroxides cross their Self-Accelerating Decomposition Temperature (SADT).
+- **PROOF:** US CSB Concept Sciences Case Study (Feb 19, 1999; 5 dead when vacuum distillation concentrated hydroxylamine + potassium sulfate to explosive decomposition) & Arkema Crosby Final Report (Aug 31, 2017; Hurricane Harvey flood knocked out primary and backup power, driving organic peroxides past SADT). ([source](https://www.csb.gov/csb-releases-case-study-of-concept-sciences-explosion/))
+
 ### `CHEM-044` — process_isolation_line_clearing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not flush blocked reactor piping with hot water without positively isolating valves to water-reactive or hydrate-forming chemical feedlines.
 - **WHEN:** Clearing common post-shutdown reaction-piping slurry blockages connected to a methyl mercaptan feedline and storage tank during cold ambient weather.
@@ -328,6 +400,24 @@
 - **WHEN:** When returning an out-of-service heat exchanger or process vessel to service after prolonged standby isolation from a hydrocarbon unit
 - **WHY:** During months offline, leaking block valves or a mistakenly opened valve silently accumulate liquid hydrocarbon inside the closed shell, creating an explosive thermal-expansion bomb once heated.
 - **PROOF:** USCSB case study "Blocked In (part 2)" on Williams Geismar: during 16 months out of service behind closed block valves, liquid propane entered the standby reboiler shell through a leaking or mistakenly opened valve, fueling the fatal explosion when hot water was turned on. ([source](https://www.youtube.com/watch?v=Z1KaykPaF8M))
+
+### `CHEM-144` — combustible_dust_housekeeping (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER tolerate fugitive combustible dust layers >= 1/32 inch (0.8 mm) on horizontal ledges, beams, or above suspended ceilings across >= 5% of a room's footprint.
+- **WHEN:** Assessing explosion risk in facilities handling sugar, grain, polymer, or pharmaceutical powders with elevated structural steel or drop ceilings.
+- **WHY:** A minor primary puff or equipment failure creates a pressure wave that dislodges millimeter-thin settled dust layers into a dense airborne cloud at optimal stoichiometric concentration, driving cascading secondary deflagrations that collapse multi-story brick and steel structures.
+- **PROOF:** US CSB West Pharmaceutical Services (Kinston, NC) & Didion Milling (Cambria, WI, 5 killed, 14 injured) investigations citing NFPA 654: a 1/32-inch layer (paperclip thickness) of fine dust over >=5% of floor/overhead area (including hidden ceiling plenums) provides sufficient mass to loft and fuel catastrophic structural secondary deflagrations. ([source](https://www.csb.gov/assets/1/6/csb_cdl_fact_sheet_-_combustible_dust.pdf))
+
+### `CHEM-149` — cryogenic_nitrogen_asphyxiation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT lean into purged manways or enter cryogenic vapor fogs without continuous O2 monitoring and SCBA, relying on physical air-hunger cues.
+- **WHEN:** Working around nitrogen-purged process vessels, open top manways, or liquid-nitrogen immersion freezers and overflow plumes.
+- **WHY:** Because lungs still exhale CO2 normally while inhaling pure nitrogen, no hypercapnic suffocation alarm fires; blood oxygen drops abruptly across the alveolar membrane and triggers sudden collapse in one to two breaths, often claiming would-be rescuers.
+- **PROOF:** US CSB Valero Delaware City (Nov 5, 2005; 2 dead leaning into N2-purged 24-in hydrocracker manway) & Foundation Food Group (Jan 28, 2021; 6 dead from bent LN2 freezer bubbler tube): pure N2 causes incapacitation within 1-2 breaths because human respiratory drive senses CO2 buildup, not O2 absence. ([source](https://www.csb.gov/csb-to-conduct-full-investigation-of-nitrogen-incident-at-valero-delaware-city-refinery/))
+
+### `CHEM-150` — reactive_chemical_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER water-wash headers connected to water-reactive toxics (e.g., MIC) using valve closure alone without slip blinds, nor route such vents through carbon steel.
+- **WHEN:** Clearing plugged vent headers on storage tanks holding water-reactive chemicals or selecting metallurgy for reactive vent piping.
+- **WHY:** Single or leaking isolation valves pass wash water into storage tanks where exothermic hydrolysis heats the inventory; resulting acidic corrosion strips iron from carbon steel, and dissolved iron acts as a potent homogeneous catalyst that accelerates polymerization runaway.
+- **PROOF:** IChemE / CCPS Bhopal Disaster analyses (Dec 3, 1984): bypassing slip-blind isolation during vent-header water washing let water backflow via leaking valves/jumper line into 42 tonnes of chilled-off MIC in Tank E-610; acid corrosion of carbon-steel piping leached iron ions that catalyzed runaway MIC trimerization. ([source](https://www.icheme.org/media/12469/sieso-2019.pdf))
 
 ### `CHEM-008` — confined_space_atmospheres (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER enter an atmosphere purged with physiologically inert gases without O2 monitoring and supplied air, and DO NOT rely on suffocation/air-hunger sensations as a warning.

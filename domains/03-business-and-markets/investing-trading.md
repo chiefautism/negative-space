@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`157` distilled walls · `37` Diamond S3)
+# Investing, Trading & Financial Risk (`161` distilled walls · `39` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (93)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -166,6 +166,18 @@
 - **WHEN:** Selling continuous series of Regulation A+ fractional asset securities directly through a platform's own web checkout.
 - **WHY:** Repeatedly marketing series offerings for transaction-based fees or facilitating secondary ATS resales without Exchange Act § 15(a) broker-dealer registration exposes the issuer to SEC enforcement and Section 29(b) investor rescission demands for full principal plus interest.
 - **PROOF:** Masterworks 2025 Form 1-A (CIK 0001956601) warns in Risk Factors that Masterworks is not a registered broker-dealer under the Securities Exchange Act of 1934 or state laws and could face claims that direct primary sales and ATS facilitation require broker-dealer registration. ([source](https://www.sec.gov/Archives/edgar/data/1956601/000149315225011207/partiiandiii.htm))
+
+### `FIN-205` — wrong_way_collateral_loops (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER back leveraged interest-rate derivative or repo positions with long-duration sovereign bonds under contractual leverage ceilings
+- **WHEN:** Designing liability-driven investment (LDI) collateral buffers or leveraged fixed-income hedging structures
+- **WHY:** Although sovereign bonds carry zero credit default risk and rising yields lower pension liability present value, a sudden yield spike triggers variation margin calls while simultaneously collapsing the mark-to-market value of the sovereign bonds posted as collateral (wrong-way liquidity risk). Multi-day operational lags in raising cash from pension sponsors force leveraged funds into one-way fire sales in concentrated markets, driving yields higher in a self-reinforcing doom loop.
+- **PROOF:** In Sept 2022 (Wilkins, Princeton GCEPS WP 336, Aug 2024), 30-year UK nominal gilt yields jumped 130 bps in three trading days (-24% price) and 30-year index-linked gilts jumped ~170 bps (-38% price), exceeding ~100 bps LDI buffers; LDI funds faced £66B–£70B+ in collateral/VM calls while <£5B of sales cleared, forcing £19.3B in Bank of England gilt purchases. ([source](https://gceps.princeton.edu/wp-content/uploads/2024/08/wp336_Carolyn-Wilkins_UK-LDI-Crisis.pdf))
+
+### `FIN-208` — pegged_fx_gap_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size broker capital or client leverage on central-bank-pegged currencies from realized volatility or assume stop-loss orders cap client negative equity
+- **WHEN:** Setting leverage caps, prime-brokerage credit limits, and stress-capital buffers on managed-floor or pegged FX pairs
+- **WHY:** A credible central-bank peg suppresses historical volatility near zero, encouraging extreme 50×–200× leverage while masking unsustainable balance-sheet intervention pressure. When the peg snaps without warning, price jumps discontinuously across an empty order book where stop-loss orders fail to execute until far below zero equity, converting client leverage directly into unrecoverable broker insolvency.
+- **PROOF:** CRS Report IN10230 documents that on Jan 15, 2015, after accumulating ~$556B in EUR assets (~85% of Swiss GDP) defending the 1.20 EUR/CHF floor since Sept 2011, the SNB abruptly removed the cap; CHF surged ~30% vs EUR, bankrupting Alpari Ltd (insolvency Jan 19, 2015) and leaving FXCM (50×+ leverage rules) with >$225M in uncollectible client shortfalls (>200× margin on some accounts), requiring a $300M Leucadia rescue loan. ([source](https://www.everycrsreport.com/reports/IN10230.html))
 
 ### `FIN-172` — after_hours_pin_risk (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave near-the-money short options positions unflattened into the 4:00 p.m. ET expiration close assuming OTM settlement or protective spread legs eliminate overnight assignment risk.
@@ -515,6 +527,12 @@
 - **WHY:** Freeport storage shields works from immediate customs duties, not AML enforcement; paper title transfers inside freeports trigger FATF/5AMLD KYC mandates and banking de-risking that freeze sale proceeds if beneficial ownership cannot be verified.
 - **PROOF:** White & Case's art-market AML analysis highlights that bonded freeports—historically flagged by FATF for anonymous paper title transfers—alongside EU art dealers and auction houses face statutory AML/KYC customer due diligence and suspicious-activity reporting duties under 5AMLD. ([source](https://www.whitecase.com/insight-alert/money-laundering-issues-art-market))
 
+### `FIN-206` — fx_pvp_settlement_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER classify simultaneous on-us or inter-affiliate FX settlement across a single institution as risk-free PvP unless contractual atomic loss protection binds both legs
+- **WHEN:** Auditing FX settlement risk hierarchies, correspondent bank book transfers, or internal banking-group settlement flows
+- **WHY:** Scheduling two currency legs at the same timestamp on a single clearer's ledger or across banking affiliates does not enforce conditional atomicity: without explicit loss-protection or single-entity legal finality, one leg can debit unconditionally while the counter-leg fails due to credit-line exhaustion or host-country ring-fencing moratoriums, silently leaving full principal exposed.
+- **PROOF:** Glowka & Nilsson (BIS Quarterly Review, Dec 2022, fn 4 & Table 1) warn that simultaneous on-us settlement differs from PvP because timed legs settle unconditionally and one leg may settle even if the other fails; $2.2 trillion/day (31% of deliverable FX turnover in April 2022) remained at risk via non-PvP and unprotected on-us channels, following losses such as KfW's €300M loss to Lehman (2008) and Barclays' $130M loss (March 2020). ([source](https://www.bis.org/publications/qr-202212/fx-settlement-risk-unsettled-issue))
+
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.
 - **WHEN:** Ingesting free daily OHLCV price feeds for systematic strategy simulation before computing indicators.
@@ -545,7 +563,7 @@
 - **WHY:** Bet sizes ratchet upward during winning streaks while remaining elevated during drawdowns; given an unbounded sequence of trials, an inevitable losing streak strikes at an inflated stake size and exhausts the entire finite bankroll.
 - **PROOF:** Gambler's ruin formulation (Wikipedia): a persistent bettor who raises stakes to a fixed fraction after a win but fails to reduce them after a loss goes broke with certainty, even on positive-EV bets. ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
 
-## Tier A — Empirical Failure Modes & Postmortems (63)
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `FIN-065` — manager_selection_and_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
@@ -888,6 +906,12 @@
 - **WHEN:** Sizing credit enhancement, subordination, and originator counterparty risk in subprime auto ABS tranches
 - **WHY:** R&W buybacks exhibit acute wrong-way risk: the exact discovery of pervasive powerbooking or invalid collateral that triggers mandatory sponsor repurchases also triggers regulatory fines and warehouse freezes that render the sponsor insolvent.
 - **PROOF:** KBRA auto ABS rating methodology: systemic origination fraud or powerbooking triggers R&W loan-buyback obligations and CFPB/regulatory enforcement simultaneously, bankrupting thinly capitalized originators before they can fund ABS trust repurchases. ([source](https://www.kbra.com/publications/VLpSzykg))
+
+### `FIN-207` — ccp_recovery_mechanisms (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply Variation Margin Gains Haircutting (VMGH) to CCP Non-Default Losses (NDL) or treat VMGH as neutral for cross-venue hedged portfolios
+- **WHEN:** Drafting CCP rulebook recovery provisions for cyber/custody/operational Non-Default Losses or risk-managing hedged derivatives books
+- **WHY:** A market-neutral trader hedged across a CCP and an uncleared bilateral leg must still pay 100% variation margin on the losing outside leg while its winning CCP leg is haircutted, turning a hedged book into cash-flow insolvency. Moreover, in an NDL event the CCP itself can be insolvent while all members are solvent, so VMGH neither restores CCP solvency nor matches loss allocation to operational risk controllers.
+- **PROOF:** ISDA (CCP Loss Allocation at the End of the Waterfall, Aug 2013, Sec. II.B & Sec. VIII) proves VMGH creates acute hedge-break liquidity mismatch when a participant must pay 100% on an external hedge leg while receiving haircutted CCP gains, and rejects VMGH for NDL because NDL losses must fall on CCP equity and debt holders rather than solvent clearing participants. ([source](https://www.isda.org/a/jTDDE/ccp-loss-allocation-waterfall-0807.pdf))
 
 ### `FIN-066` — margin_debt (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT leave even a tiny brokerage margin debit unpaid or assume a small dollar amount shields your credit score.

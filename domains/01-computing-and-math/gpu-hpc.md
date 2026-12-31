@@ -1,4 +1,4 @@
-# GPU Kernels, HPC & ML Infra (`109` distilled walls · `21` Diamond S3)
+# GPU Kernels, HPC & ML Infra (`111` distilled walls · `22` Diamond S3)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -185,7 +185,7 @@
 - **WHY:** The memory management unit raises a page-fault exception that traps to the operating system kernel to install the virtual mapping and potentially load the page contents from disk backup.
 - **PROOF:** MMU page-fault exception kernel trap and disk-backing load latency ([source](https://en.wikipedia.org/wiki/Page_fault))
 
-## Tier A — Empirical Failure Modes & Postmortems (78)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -252,6 +252,12 @@
 - **WHEN:** When implementing non-commutative associative scans in Triton (e.g., cumulative EMA (x_a, gamma_a) (+) (x_b, gamma_b) packed in int64) on sequences of length >= 128.
 - **WHY:** tl.associative_scan applies reversed operand order combine_fn(b, a) during intra-chunk accumulation but combine_fn(a, b) during inter-chunk merging; flipping operands fixes sequence_length <= 64, whereas at length >= 128 the first 64 values pass while the second 64 are always wrong.
 - **PROOF:** triton-lang/triton#2359 ("associative_scan gives incorrect result for non-commutative operator") ([source](https://github.com/triton-lang/triton/issues/2359))
+
+### `HPC-131` — silent_data_corruption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume hardware ECC, parity, and Machine Check Architecture catch silicon datapath defects or enforce fail-stop CPU execution.
+- **WHEN:** Architecting distributed storage, consensus, or large-scale compute systems across fleets of commodity server CPUs.
+- **WHY:** Memory arrays and caches have ECC/parity, but ALU, SIMD, and control datapaths lack comprehensive error detection; localized silicon or aging defects silently corrupt register results without triggering machine check exceptions or crashes.
+- **PROOF:** Meta's 'Silent Data Corruptions at Scale' (Dixit et al., arXiv:2102.11245) tested hundreds of thousands of machines over >18 months and isolated hundreds of CPUs with real SDCs at rates orders of magnitude above soft-error 50,000 FIT models. ([source](https://arxiv.org/abs/2102.11245))
 
 ### `HPC-101` — triton_dot_transpose_layout_encoding (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT replace tl.dot(q, k, trans_b=True) with tl.dot(q, tl.trans(k)) in Triton kernels that feed the result into floating-point comparisons.
@@ -636,6 +642,12 @@
 - **WHEN:** Running TensorFlow 1.13 GPU (tf-nightly-gpu 1.13.0-dev20181219) with CUDA 10 and cuDNN 7.4.1 on an 8 GB RTX 2070 GPU
 - **WHY:** TensorFlow's default GPU session allocation consumes device VRAM upfront despite 20+ GB free host RAM and 64 GB swap, causing cudnnCreate to fail with CUDNN_STATUS_INTERNAL_ERROR at tensorflow/stream_executor/cuda/cuda_dnn.cc:334; enabling gpu_options.allow_growth = True resolves the failure for custom graphs (and CUDA_VISIBLE_DEVICES='-1' falls back to CPU), though tensorflow/models/official/mnist/ still triggers the same error even with allow_growth = True.
 - **PROOF:** tensorflow/tensorflow#24496 (tf-nightly-gpu 1.13.0-dev20181219, CUDA 10, cuDNN 7.4.1, RTX 2070 8GB, 32GB RAM / 64GB swap: cuda_dnn.cc:334 CUDNN_STATUS_INTERNAL_ERROR resolved in custom model by gpu_options.allow_growth = True or CUDA_VISIBLE_DEVICES = '-1', while tensorflow/models/official/mnist/ still failed) ([source](https://github.com/tensorflow/tensorflow/issues/24496))
+
+### `HPC-132` — silent_data_corruption (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on foundry ATE, burn-in, or generic CPU stress tests to screen out silently corrupting cores in production fleets.
+- **WHEN:** Qualifying server CPU steppings or rolling out new compiler, kernel, or binary builds across production fleets.
+- **WHY:** Mercurial cores pass factory ATE and standard diagnostics, manifesting corruptions only when narrow instruction sequences, operand patterns, microarchitectural state, or voltage/temperature corners align in real workloads.
+- **PROOF:** Google's HotOS '21 paper 'Cores That Don't Count' (Hochschild et al.) observed on the order of a few mercurial cores per several thousand machines whose Corrupt Execution Errors evade manufacturing screening and surface only on specific code or workload updates. ([source](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s01-hochschild.pdf))
 
 ### `HPC-027` — cache_coherency (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT place independently read-only or thread-private data inside the same cache block as data actively mutated by another processor.

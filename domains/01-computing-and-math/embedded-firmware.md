@@ -1,9 +1,9 @@
-# Embedded Systems, RTOS & IoT (`54` distilled walls · `7` Diamond S3)
+# Embedded Systems, RTOS & IoT (`82` distilled walls · `13` Diamond S3)
 
 > Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `FW-012` — heterogeneous_dram_rowhammer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT bound DRAM Rowhammer threat models on heterogeneous FPGA-CPU servers using CPU-achievable hammering rates or bit-flip counts.
@@ -46,6 +46,36 @@
 - **WHEN:** When synthesizing Verilog/VHDL SoC pipelines, co-processor interfaces, debug LSU paths, or program-counter state machines.
 - **WHY:** Synthesis tools can interpret HDL constructs differently from simulators, producing netlists with flawed address math, truncated debug reads, or undefined PC updates.
 - **PROOF:** CWE-1461; CVE-2025-51678 (address/co-processor fetch mismatch), CVE-2025-51677 (incomplete debug-load LSU data), CVE-2025-51679 (undefined PC update) ([source](https://cwe.mitre.org/data/definitions/1461.html))
+
+### `FW-079` — fault_countermeasure_bypass (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a single unrandomized post-signature equality check as the sole Bellcore countermeasure against dual-glitch attackers.
+- **WHEN:** When hardening embedded RSA-CRT implementations against laser or double-pulse voltage/EM fault injection adversaries.
+- **WHY:** A second fault targeting the final verification branch can bypass the check and release the corrupted signature, whereas infective CRT schemes propagate internal errors into both factors so gcd reveals nothing.
+- **PROOF:** Vigilant's countermeasure and Blomer/Seifert analyses (arXiv / EUROCRYPT literature) replace single-point branch checks with algebraic error infection across both prime moduli. ([source](https://arxiv.org/html/1401.8172v2))
+
+### `FW-082` — rowhammer_key_corruption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable cross-tenant memory deduplication alongside cryptographic keys or trusted public keys in shared physical DRAM.
+- **WHEN:** When operating multi-tenant hypervisors or co-located workloads sharing physical DDR3/DDR4 DRAM modules.
+- **WHY:** Deduplication lets an attacker align controlled pages adjacent to victim key structures in DRAM, using Rowhammer charge leakage to flip targeted key bits that weaken moduli or forge trust.
+- **PROOF:** Flip Feng Shui (USENIX Security 2016) combined Kernel Samepage Merging deduplication with Rowhammer bit flips to corrupt victim RSA/OpenSSH keys and break authentication. ([source](https://files.usenix.org/s3fs-public/cdn/sec16_paper_razavi.pdf))
+
+### `FW-087` — radiation_hardness_assurance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate flight Total Ionizing Dose (TID) survival from high-dose-rate lab tests alone, nor treat a Radiation Design Margin (RDM) of 2 as a 100% deterministic safety factor or SEE protection.
+- **WHEN:** Qualifying bipolar linear ICs, CMOS devices, and precision quartz oscillators for orbital or deep-space radiation environments.
+- **WHY:** Enhanced Low Dose Rate Sensitivity (ELDRS) causes trapped oxide charge to invert field oxides and collapse transistor gain at a fraction of high-rate TID limits, while model uncertainties of 2x across solar-flare/trapped-belt predictions leave zero real margin and zero protection against single-event latchup (SEL) or upset (SEU).
+- **PROOF:** NASA JPL LLIS Entry 792 (TM 4322A PD-ED-1260): Linear IC OP42, rated >100 krads at high dose rates, failed at ~15 krads or lower under flight-like low dose rates (ELDRS); solar-flare/AP8 model uncertainties span RDM 3.5–11.5 (making RDM=2 a mass-driven risk balance, raised to 3 with local/spot shielding), and RDM excludes SEU/SEL single-event effects. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=792))
+
+### `FW-090` — byzantine_fault_tolerance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Triple Modular Redundancy (3 processing channels) tolerates a single arbitrary hardware fault without hardware-enforced Byzantine filtering at receiver boundaries.
+- **WHEN:** Designing fault-containment zones, clock distribution, and deterministic backplane buses for safety-critical avionics.
+- **WHY:** A marginally failing line driver or brownout can emit an intermediate voltage hovering near receiver logic thresholds, sampled as '1' by Channel A and '0' by Channel B; because 3 nodes cannot resolve a Byzantine split (requiring 3f+1=4), consensus fractures across the redundant channels.
+- **PROOF:** Driscoll, Hall, Sivencrona & Zumsteg (Honeywell Labs / SAFEbus / NASA Langley): physical intermediate voltages, power dips, and marginal line drivers generate non-malicious Byzantine splits across avionics buses, mathematically requiring 3f+1=4 containment zones or hardware Byzantine guardians. ([source](https://klabs.org/DEI/References/interfaces/bus_safetycritical_rushby_2002.pdf))
+
+### `FW-102` — debug_port_fault_injection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a single-cycle boot-time fuse-to-register copy (such as unhardened APPROTECT) to enforce production SWD/JTAG debug lockout.
+- **WHEN:** Locking down SWD/JTAG debug ports in production microcontroller silicon where non-volatile protection bits load into debug control registers at reset.
+- **WHY:** A single precisely timed voltage or EM pulse during the reset-to-main transfer window corrupts the fuse-state load or protection branch, leaving SWD unlocked for the entire power cycle without triggering tamper alarms.
+- **PROOF:** CVE-2020-27211 (Nordic Semiconductor nRF52840) allowed attackers to re-enable locked SWD debug interfaces and dump internal flash via a single voltage or EM glitch during boot-time APPROTECT evaluation. ([source](https://nvd.nist.gov/vuln/detail/CVE-2020-27211))
 
 ### `FW-003` — cross_architecture_leakage_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT rely exclusively on hardware-in-the-loop dynamic testing to validate cache side-channel security across diverse or emerging CPU architectures.
@@ -191,6 +221,114 @@
 - **WHY:** Upon ISR exit, the RTOS scheduler re-evaluates ready tasks and may context-switch to a different task instead of resuming the preempted one, breaking any logic that assumes uninterrupted linear execution across an interrupt boundary.
 - **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") explicitly states that when an ISR finishes, execution returns to a task that "may or may not be the previously running task." ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
 
+### `FW-080` — tpm_bus_sniffing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a discrete TPM over an unencrypted SPI or LPC bus as the sole protector of disk keys without pre-boot authentication or bus encryption.
+- **WHEN:** When deploying BitLocker, Clevis/LUKS, or measured-boot auto-unlock architectures on hardware with a discrete TPM chip.
+- **WHY:** During unattended boot, the discrete TPM transmits the unsealed Volume Master Key in plaintext across exposed motherboard SPI/LPC traces to the CPU, enabling passive logic-analyzer capture.
+- **PROOF:** Dolos Group (2021), Pulse Security, and BSI evaluations demonstrated physical SPI/LPC sniffing recovering plaintext Volume Master Keys from default TPM-only BitLocker and Clevis/LUKS boots. ([source](https://pulsesecurity.co.nz/articles/TPM-sniffing))
+
+### `FW-081` — tpm_reset_interposition (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT trust discrete TPM PCR measurements against physical attackers if the TPM reset line or SPI bus can be selectively gated independently of the host CPU.
+- **WHEN:** When relying on discrete TPM PCR sealing or attestation in threat models where adversaries have brief physical motherboard access.
+- **WHY:** An active interposer or reset pulse resets the TPM without resetting the CPU, allowing attacker-driven SPI commands to replay expected PCR extensions and unseal protected keys.
+- **PROOF:** BSI (bund.de) and hardware security assessments document active SPI interposers and RST-line manipulation desynchronizing discrete TPM state from CPU boot state. ([source](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/Studies/Attacks_TPM2/Study_Attacks_TPM2.pdf?__blob=publicationFile&v=9))
+
+### `FW-083` — rowhammer_pte_escalation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely purely on MMU page-table isolation or software sandboxes to guard in-DRAM secrets without hardware Rowhammer defenses.
+- **WHEN:** When isolating untrusted native or sandboxed code in shared DRAM across client, mobile, or multi-tenant server hardware.
+- **WHY:** Repeatedly activating adjacent DRAM rows induces charge leakage in Page Table Entries, flipping address bits so an unprivileged mapping targets page tables or kernel memory for arbitrary read/write.
+- **PROOF:** Google Project Zero (2015) and Drammer (ACM CCS 2016) demonstrated deterministic Rowhammer bit flips in Page Table Entries achieving kernel privilege escalation. ([source](https://projectzero.google/2015/03/exploiting-dram-rowhammer-bug-to-gain.html))
+
+### `FW-084` — clock_voltage_glitching (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume an undervoltage or clock transient will safely reset an MCU rather than corrupting single instruction fetches or flag latches.
+- **WHEN:** When relying on software privilege gates, secure-boot signature checks, or debug locks on MCUs lacking active glitch detectors.
+- **WHY:** Brief supply droops or clock pulses violate register setup/hold margins for one cycle, skipping branch instructions or flipping check results while the remaining pipeline executes cleanly.
+- **PROOF:** Hardware fault-injection research (CHES / Greg Deon / JICS) demonstrates single-instruction skips and comparison bypasses via sub-microsecond VCC crowbarring and clock glitching. ([source](https://gregdeon.com/files/oflynn-2018-SAE-secure_can_attacks.pdf))
+
+### `FW-086` — pyro_arming_logic (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on FPGA truth tables or synchronous reset logic to inhibit pyrotechnic firing drivers during power-on before crystal clocks stabilize and internal charge pumps finish charging.
+- **WHEN:** Designing spacecraft pyrotechnic arm/fire electronics using FPGAs, synchronous resets, or crystal-clocked state machines.
+- **WHY:** Digital logic has an undefined analog startup window where clocks are not oscillating and charge-pumped pass gates are unpowered; ground support equipment often misses sub-millisecond power-on glitches unless asynchronous hardware SAFE/ENABLE inhibits and turn-on transient characterization are enforced.
+- **PROOF:** NASA WIRE Mishap Investigation (LLIS Entry 634, Aug 11, 1999): On initial power-up of the WIRE pyro electronics box, crystal oscillator startup delay rendered synchronous reset non-deterministic while FPGAs ignored their truth tables until an internal charge pump started; turn-on transients latched firing logic, ejecting the telescope cover and venting all solid hydrogen cryogen. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=634))
+
+### `FW-088` — thermal_runaway_calorimetry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size spacecraft Li-ion thermal-runaway propagation barriers solely from total-energy bomb/ARC calorimetry or extrapolate large-cell runaway thresholds using small-cell trigger heaters.
+- **WHEN:** Designing crewed or robotic spacecraft Li-ion battery packs and qualifying cell-to-cell thermal-runaway containment.
+- **WHY:** Cell-to-cell propagation depends on the split between conductive casing heat and directed gas/ejecta plumes rather than total calorimetric yield alone; ignoring vent-path partitioning or biasing trigger energy yields invalid barrier margins and catastrophic pack propagation.
+- **PROOF:** NASA NESC 2018 Technical Update (Passive Thermal TDT S-FTRC, >10 18650 2.3–3.5 Ah configurations): Standard bomb/ARC/copper-slug calorimeters fail to partition energy vented as hot ejecta/gases (which varies sharply by bottom-vent vs standard-vent design) from cell-casing conduction, while small-cell heater triggers inject excess energy that biases large-format cell runaway results. ([source](https://www.nasa.gov/wp-content/uploads/2015/04/nesc_technical_update_2018_-_mobile_0.pdf))
+
+### `FW-089` — redundancy_management (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave a masked hardware sensor failure resident in active redundancy-management state without permanent isolation or crew-visible latch clearing before subsequent faults occur.
+- **WHEN:** Architecting Fault Detection and Isolation (FDI) state machines and reversion logic inside multiply-redundant inertial or air-data units.
+- **WHY:** Redundancy managers verified only against single-fault scenarios can corrupt their exclusion state when a second sensor fails years later, accidentally un-masking and routing data from the long-dead first sensor across all three axes into primary flight computers.
+- **PROOF:** ATSB Occurrence Investigation 200503722 (Malaysia Airlines Flight 124, B777-200ER 9M-MRG, Aug 1, 2005) and FAA AD 2005-18-51: a second ADIRU accelerometer fault caused redundancy software to reinstate data from an accelerometer that had failed and been masked in June 2001, triggering an uncommanded climb from FL380 to FL410. ([source](https://www.atsb.gov.au/investigations/200503722))
+
+### `FW-092` — common_mode_software_faults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy identical fixed-width monotonic uptime counters across redundant safety-critical controllers without overflow-safe wraparound or staggered power-cycle diversity.
+- **WHEN:** Implementing uptime watchdogs, frame counters, or periodic schedulers in replicated avionics Line Replaceable Units (GCUs, IMA modules).
+- **WHY:** Identical redundant units powered on together increment identical uptime counters in lockstep and hit integer overflow (e.g., 2^31 centiseconds ≈ 248 days) at the exact same instant, triggering a simultaneous common-mode fail-safe trip across all channels.
+- **PROOF:** FAA Airworthiness Directive 2015-09-07 (Boeing 787): continuous power-on for 248 days overflowed an internal GCU software counter, forcing all Generator Control Units into fail-safe shutdown simultaneously and causing potential total AC power loss in flight. ([source](https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes))
+
+### `FW-093` — redundant_computer_synchronization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple a priority-interrupt-driven asynchronous primary flight computer set to a time-sliced synchronous backup computer without deterministic cycle-boundary synchronization gates.
+- **WHEN:** Integrating dissimilar primary and backup flight-control executives that must continuously track telemetry for bumpless takeover.
+- **WHY:** An initialization or interrupt-priority skew (40 ms on STS-1) shifts the asynchronous primary set's minor-cycle phase ahead of the synchronous backup's polling window, locking out backup synchronization even while every individual computer passes self-test.
+- **PROOF:** NASA STS-1 Space Shuttle historical report (April 10, 1981 scrub at T-20 min): IBM's priority-interrupt-driven PASS began processing 40 milliseconds early relative to Rockwell's time-sliced Backup Flight System (BFS), permanently preventing BFS synchronization. ([source](https://www.nasa.gov/history/sts1/pages/computer.html))
+
+### `FW-094` — nvic_interrupt_masking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER call FreeRTOS FromISR APIs from an ARM Cortex-M ISR whose NVIC priority is numerically lower than configMAX_SYSCALL_INTERRUPT_PRIORITY.
+- **WHEN:** Configuring NVIC interrupt priorities, configPRIO_BITS shifts, and BASEPRI-guarded RTOS critical sections on ARM Cortex-M cores.
+- **WHY:** ARM NVIC inverts numeric urgency so 0 is highest priority while BASEPRI masks only priorities numerically >= its threshold; interrupts with priority 0..threshold-1 preempt inside taskENTER_CRITICAL() and race directly against kernel queue structures.
+- **PROOF:** FreeRTOS ARM Cortex-M documentation demonstrates that uninitialized NVIC reset-default priority 0 or mis-shifted configPRIO_BITS bypass BASEPRI masking in critical sections, tripping vPortValidateInterruptPriority() or corrupting kernel lists. ([source](https://forums.freertos.org/t/understanding-priority-levels-of-isr-and-freertos-apis/10453))
+
+### `FW-098` — silicon_readout_protection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on STM32F0/F1-generation Readout Protection (RDP Level 1/2) or boot-time SRAM CRC verification to resist physical firmware extraction.
+- **WHEN:** Storing cryptographic keys or proprietary firmware inside internal flash of legacy STM32F0/F1-class MCUs in physically accessible hardware.
+- **WHY:** Targeted UV-C exposure discharges option-byte floating gates to downgrade RDP Level 2 to Level 1, a debug-interface bus race permits one flash read before protection latches, and cold-boot cycling leaks intermediate SRAM CRC state.
+- **PROOF:** Obermaier & Tatschner (USENIX WOOT '17, Fraunhofer AISEC) "Shedding too much Light on a Microcontroller's Firmware Protection" bypassed STM32F0 RDP Level 2 via UV-C option-byte discharge, SWD first-access race, and cold-boot SRAM stepping. ([source](https://www.usenix.org/sites/default/files/conference/protected-files/woot17_slides_tatschner.pdf))
+
+### `FW-099` — bootloader_fault_injection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER feed attacker-modifiable external encrypted flash contents into a ROM CRC check that can be faulted into CPU control flow.
+- **WHEN:** Designing ROM bootloaders and flash integrity verification pipelines on SoCs with external SPI flash against physical fault injection.
+- **WHY:** Even with AES flash encryption enabled, bit-flips in external ciphertext alter the ROM's CRC32 output predictably; a single electromagnetic glitch injects that CRC output into the Program Counter to hijack execution before signature checks.
+- **PROOF:** CVE-2023-35818 (USENIX / Espressif ESP32 V3) demonstrated a single EMFI pulse loading a flash-ciphertext-controlled 32-bit CRC result into the Program Counter, bypassing both Secure Boot and Flash Encryption to enter ROM UART download mode. ([source](https://www.usenix.org/conference/woot24/presentation/delvaux))
+
+### `FW-100` — bootloader_tlv_segregation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER parse protected and unprotected firmware image TLV metadata sections through a shared lookup without enforcing per-tag signature coverage.
+- **WHEN:** Implementing signed firmware container trailers (e.g., MCUboot TLVs) that mix signed image digests with unsigned metadata attributes.
+- **WHY:** When verification signs only the protected TLV block while downstream attestation or dependency checks read any matching tag from the combined trailer, attackers inject unsigned metadata entries that pass signature validation.
+- **PROOF:** CVE-2024-32883 (MCUboot) disclosed that missing strict tag segregation between protected and unprotected TLV trailer areas permitted injection of forged boot-record and dependency TLVs without invalidating the image signature. ([source](https://www.cve.org/CVERecord?id=CVE-2024-32883))
+
+### `FW-101` — verified_boot_parsing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER resolve FIT/FDT configuration nodes or select fallback boot sub-images before cryptographic signature validation completes on all active nodes.
+- **WHEN:** Implementing verified boot over structured multi-image device-tree containers such as Das U-Boot Flattened Image Trees (FIT).
+- **WHY:** Evaluating untrusted configuration selection logic or unhashed sub-nodes before signature verification allows crafted FIT layouts to divert boot execution into unverified sub-images while bypassing the configured trust anchor.
+- **PROOF:** CVE-2020-10648 (Das U-Boot) permitted verified-boot bypass via crafted alternative FIT image configurations due to improper structural input validation prior to enforcing verified-boot constraints. ([source](https://www.cve.org/CVERecord?id=CVE-2020-10648))
+
+### `FW-103` — flash_filesystem_exhaustion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mount an unbounded directory-indexing flash filesystem on flight or mission-critical RTOS boot without strict file-count caps and heap bounds.
+- **WHEN:** Configuring non-volatile flash filesystems (e.g., VxWorks dosFsLib) and boot-time directory mounting in autonomous embedded systems.
+- **WHY:** Accumulated telemetry or housekeeping files drive unbounded heap allocation during boot-time directory mounting; once heap is exhausted, critical tasks fault and trigger a watchdog reboot that immediately re-enters the same mount crash loop.
+- **PROOF:** NASA JPL Spirit Mars rover anomaly investigation (JPL D-22919, Jan 2004) traced hourly reboot loops to VxWorks dosFsLib exhausting system RAM heap while indexing thousands of accumulated cruise-phase flash files at boot. ([source](https://llis.nasa.gov/lesson/1483))
+
+### `FW-104` — integer_overflow_uptime (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER drive continuous-uptime safety-critical controllers with signed 32-bit sub-second tick counters without rollover-safe wraparound arithmetic.
+- **WHEN:** Implementing monotonic uptime counters, watchdog timers, or synchronized redundant controller heartbeats in always-on avionics or industrial ECUs.
+- **WHY:** When redundant control units power up simultaneously during production or maintenance, a signed 32-bit tick counter wraps from +2^31-1 to negative at 248.55 days on every channel concurrently, causing simultaneous multi-channel failsafe shutdown.
+- **PROOF:** FAA Airworthiness Directive AD 2015-09-07 / AD 2018-20-15 mandated 120-day Boeing 787 power-cycling after a signed 32-bit 10 ms counter overflow at 248.55 days (2,147,483,647 ticks) could trip all four Generator Control Units into failsafe simultaneously. ([source](https://eepower.com/news/power-system-software-bug-could-bring-down-boeing-787s/))
+
+### `FW-105` — clock_drift_accumulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accumulate binary-truncated fixed-point 0.1 s clock increments over continuous multi-day operation in real-time tracking or guidance loops.
+- **WHEN:** Converting integer hardware timer ticks (e.g., 100 ms intervals) into fixed-width floating-point timestamps for target tracking or control prediction.
+- **WHY:** 1/10 has a non-terminating binary expansion; repeated addition or scaling in 24-bit float truncates sub-LSB bits linearly over hours, shifting time-correlated radar or Kalman range gates off fast-moving targets while internal self-tests pass.
+- **PROOF:** Dhahran Patriot missile failure (Feb 25, 1991, 28 fatalities) resulted from converting integer 0.1 s ticks to 24-bit floating-point, accumulating ~0.34 s range-gate drift after >100 hours continuous operation and missing an incoming Scud. ([source](https://sites.math.rutgers.edu/~sg1108/Math373/Matherrors.html))
+
+### `FW-106` — medical_firmware_fault_handling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple synchronous non-volatile Event History Log flash-sector writes directly to the primary therapy-halting watchdog or accept un-debounced keypad digits.
+- **WHEN:** Implementing non-volatile audit logging and human-entry rate confirmation in life-sustaining infusion pump or ventilator firmware.
+- **WHY:** Flash-erase/write stalls on full audit-log sectors starve the main loop and trip a therapy-killing watchdog timeout, while mechanical contact bounce without state-aware debounce turns a single decimal entry into a 10x drug overinfusion.
+- **PROOF:** FDA Class I recalls for Baxter SIGMA Spectrum v8.00.02 ("Sharp Watchdog Timeout" halting infusion during Event History Log sector limits) and Cardinal Health Alaris SE (2006 seizure for key bounce doubling 3.6 to 36.6 mL/hr). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=152976))
+
 ### `FW-072` — esp32_hardware_timer_configuration (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT configure an ESP32 hardware timer prescaler divider that exceeds a 16-bit integer (65,535) or an alarm max count that exceeds a 64-bit integer.
 - **WHEN:** Calculating prescaler dividers and timer match counts from the 80 MHz base clock on ESP32 hardware timers.
@@ -221,7 +359,13 @@
 - **WHY:** The ratio of interconnect flight time to bit period differs substantially between on-chip paths and chip-to-chip connections, requiring different signal-integrity mitigation approaches to avoid bit errors and failure.
 - **PROOF:** Interconnect flight-time versus bit-period scaling difference between internal IC connections and chip-to-chip interconnects (no specific hardware incident is named in the source text). ([source](https://en.wikipedia.org/wiki/Signal_integrity))
 
-## Tier A — Empirical Failure Modes & Postmortems (16)
+## Tier A — Empirical Failure Modes & Postmortems (21)
+
+### `FW-095` — dma_cache_coherency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER call SCB_InvalidateDCache_by_Addr on a Cortex-M7 DMA receive buffer whose start address or byte size is not 32-byte aligned.
+- **WHEN:** Using Write-Back L1 D-Cache alongside AXI/AHB DMA peripherals on ARM Cortex-M7 microcontrollers such as STM32F7/H7.
+- **WHY:** Cortex-M7 cache invalidation rounds addresses down to 32-byte cache-line boundaries, silently discarding dirty CPU writes to adjacent variables, stack frames, or control blocks sharing the same 32-byte line without flushing them to RAM.
+- **PROOF:** STMicroelectronics STM32H7/Cortex-M7 L1 cache coherency application notes document 32-byte cache-line truncation discarding dirty neighboring CPU variables during unaligned SCB_InvalidateDCache_by_Addr calls. ([source](https://community.st.com/stm32-mcus-products-25/sd-card-memory-corruption-due-to-overly-aggressive-cache-maintenance-83305))
 
 ### `FW-025` — networking_protocol_commoditization (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not build proprietary high-speed local area networking hardware differentiated on QoS guarantees to compete against an open, rapidly commoditizing standard like Ethernet.
@@ -288,6 +432,30 @@
 - **WHEN:** Developing firmware for a circuit board containing multiple sensors and integrated circuits sharing communication buses alongside external links (Wi-Fi, BLE, cellular).
 - **WHY:** Hyper-fixating on one peripheral's polling rate or bus transactions starves other chips sharing the same PCB buses and CPU time, causing missed sensor reads, resource starvation, and failures when integrating into the broader system.
 - **PROOF:** hoff._world ("COMPLETE EMBEDDED SYSTEMS Roadmap - What Arduino Won't Teach You [part 1]") warns that on a PCB where multiple sensors and chips share communication buses, if you hyper-fixate on one component "you might starve the others of resources or polling." ([source](https://www.youtube.com/watch?v=Dzn0woX-WW0))
+
+### `FW-085` — emfi_laser_localized_faults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on global VCC brown-out and clock monitors to detect physical fault injection on high-assurance security silicon.
+- **WHEN:** When designing or certifying HSMs, secure elements, or safety-critical crypto ASICs against laboratory fault-injection adversaries.
+- **WHY:** EMFI coils and pulsed lasers induce localized eddy currents or photocurrents directly in targeted flip-flops or SRAM cells while global supply rails and clock trees remain within nominal thresholds.
+- **PROOF:** Hardware security literature (JICS / CHES) shows localized EMFI and optical/laser fault injection alter internal SRAM and logic cells without triggering external pin-level monitors. ([source](https://jics.org.br/ojs/index.php/JICS/article/download/501/339/2338))
+
+### `FW-091` — common_mode_software_faults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model N-version diverse software channels as statistically independent failure probabilities (p^N) when allocating catastrophic hazard budgets across redundant flight computers.
+- **WHEN:** Performing fault-tree or Markov safety allocations for multi-channel fly-by-wire software built from a common specification.
+- **WHY:** Independent programming teams systematically misinterpret the exact same specification ambiguities, boundary conditions, and geometric edge cases, producing correlated common-mode bugs that trigger simultaneously across all N versions at rates orders of magnitude above p^N.
+- **PROOF:** Knight & Leveson (1986, IEEE TSE) experimental evaluation of 27 independently written program versions across 1,000,000 test cases: coincident multi-version failures vastly exceeded statistical independence due to shared specification ambiguities and conceptual pitfalls. ([source](https://www.csc.kth.se/utbildning/kth/kurser/DA2210/vettig13/Seminarier/KnightLeveson.pdf))
+
+### `FW-096` — ota_cache_handoff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify an OTA payload only in RAM pre-flash or chain-load a newly written image on Cortex-M7 without cleaning and invalidating D-Cache and I-Cache.
+- **WHEN:** Implementing A/B OTA image flashing and bootloader-to-application handoffs on cached ARM Cortex-M7 or similar MCUs.
+- **WHY:** Write-back D-Cache lines or speculative prefetches let the bootloader hash stale RAM or jump into stale I-Cache opcodes from the prior slot, silently accepting corrupted flash bytes or executing mixed old/new instructions.
+- **PROOF:** MCUboot Zephyr ARM Cortex-M7 chain-loading patches explicitly disable and invalidate I-Cache/D-Cache before jumping to newly programmed flash slots to eliminate stale cache execution and coherency mismatches. ([source](https://docs.mcuboot.com/release-notes.html))
+
+### `FW-097` — spi_nor_brownout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store active A/B OTA slot metadata in a single non-redundant flash sector or erase flash without hardware Brown-Out Reset above flash Vmin.
+- **WHEN:** Updating bootloader swap trailers or embedded filesystems on SPI NOR/internal flash during peak radio current or battery droop.
+- **WHY:** Flash sector erasure relies on high-voltage charge pumps; power droop mid-erase leaves floating-gate cells at indeterminate intermediate thresholds (half-erased garbage), corrupting single-sector boot flags and bricking recovery.
+- **PROOF:** NXP LittleFS SPI NOR integration and power-loss resilience documentation requires dual-block copy-on-write metadata pairs and BOR guards because mid-erase power cuts leave SPI NOR sectors half-erased and unmountable. ([source](https://mcuxpresso.nxp.com/mcuxsdk/latest/middleware/littlefs/DESIGN.html))
 
 ### `FW-061` — sdbusplus_long_inline_lambdas (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER write inline lambdas of 10 or more lines inside Boost.Asio or sdbusplus::asio::connection::async_method_call callbacks instead of named functions with std::bind_front.

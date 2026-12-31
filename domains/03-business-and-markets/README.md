@@ -2,7 +2,7 @@
 
 > SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes
 
-**2,355 distilled non-formal walls** (`476` Diamond S3) across **16 domains** · [← Back to Root](../../README.md)
+**2,359 distilled non-formal walls** (`478` Diamond S3) across **16 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
@@ -18,7 +18,7 @@
 | **Hiring, Management & Org Design** | [`hiring-management.md`](hiring-management.md) | **125** | 15 | Broken incentives, interview traps, retention killers & org pathologies |
 | **Law, Contracts & Corporate Governance** | [`law-contracts.md`](law-contracts.md) | **275** | 88 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
 | **Antitrust, Patents & Trademarks** | [`antitrust-ip-patents.md`](antitrust-ip-patents.md) | **135** | 43 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **157** | 37 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
+| **Investing, Trading & Financial Risk** | [`investing-trading.md`](investing-trading.md) | **161** | 39 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
 | **Insurance & Actuarial Risk** | [`insurance-actuarial.md`](insurance-actuarial.md) | **162** | 44 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
 | **Personal Finance, Scams & Freelancing** | [`personal-finance-freelance.md`](personal-finance-freelance.md) | **95** | 5 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
 | **Immigration, Visas & Global Taxes** | [`immigration-global-tax.md`](immigration-global-tax.md) | **90** | 26 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |

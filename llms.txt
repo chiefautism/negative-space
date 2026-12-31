@@ -1,6 +1,6 @@
 # negative-space
 
-> 10,040 distilled, non-formal, high-surprisal negative constraints (8,648 primary-blood / 86.1% non-Wikipedia; 1,782 counter-intuitive Diamond S3; 4,870 obvious filler walls purged) + 476 deterministic CLI oracle routes across 31 verifiers, spanning 85 domains in 6 pillars.
+> 10,676 distilled, non-formal, high-surprisal negative constraints (9,284 primary-blood / 87.0% non-Wikipedia; 1,973 counter-intuitive Diamond S3; 4,997 obvious filler walls purged) + 477 deterministic CLI oracle routes across 31 verifiers, spanning 85 domains in 6 pillars.
 
 ## Machine-Readable Entry Points
 - [data/constraints.jsonl](data/constraints.jsonl): Canonical distilled non-formal dataset (`surprisal >= 2`, `verifiability in {non_formal, partial_sim}`)
@@ -14,49 +14,49 @@
 
 ## Pillars & Domains
 
-### Computing, Math & Security (2,143 walls · 483 Diamond S3)
-- [Mathematics, Statistics & Optimization (142)](domains/01-computing-and-math/math.md): Counterexamples, paradoxes, false-proof obstructions & numerical traps
+### Computing, Math & Security (2,530 walls · 596 Diamond S3)
+- [Mathematics, Statistics & Optimization (143)](domains/01-computing-and-math/math.md): Counterexamples, paradoxes, false-proof obstructions & numerical traps
 - [Programming & Distributed Systems (216)](domains/01-computing-and-math/programming.md): Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency
-- [Database Internals & Storage (233)](domains/01-computing-and-math/databases-storage.md): Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM
-- [Cloud Infrastructure & SRE Outages (123)](domains/01-computing-and-math/cloud-sre.md): CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
-- [Compilers, UB & Formal Verification (138)](domains/01-computing-and-math/compilers-ub.md): Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes
-- [GPU Kernels, HPC & ML Infra (109)](domains/01-computing-and-math/gpu-hpc.md): Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption
-- [Cybersecurity, AppSec & OpSec (273)](domains/01-computing-and-math/security-opsec.md): OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain
-- [Cryptographic Protocols, ZK & MPC (89)](domains/01-computing-and-math/crypto-protocols.md): Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs
+- [Database Internals & Storage (249)](domains/01-computing-and-math/databases-storage.md): Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM
+- [Cloud Infrastructure & SRE Outages (125)](domains/01-computing-and-math/cloud-sre.md): CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
+- [Compilers, UB & Formal Verification (154)](domains/01-computing-and-math/compilers-ub.md): Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes
+- [GPU Kernels, HPC & ML Infra (111)](domains/01-computing-and-math/gpu-hpc.md): Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption
+- [Cybersecurity, AppSec & OpSec (305)](domains/01-computing-and-math/security-opsec.md): OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain
+- [Cryptographic Protocols, ZK & MPC (354)](domains/01-computing-and-math/crypto-protocols.md): Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs
 - [Social Engineering & Corporate Fraud (87)](domains/01-computing-and-math/fraud-social-eng.md): BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
-- [DeFi, Smart Contracts & MEV (194)](domains/01-computing-and-math/defi-smart-contracts.md): Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges
+- [DeFi, Smart Contracts & MEV (203)](domains/01-computing-and-math/defi-smart-contracts.md): Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges
 - [AI, Machine Learning & Data Science (213)](domains/01-computing-and-math/ai-ml-data.md): Data leakage, reward hacking, benchmark Goodharting, model collapse & drift
 - [Networking, BGP, DNS, TCP & RF (101)](domains/01-computing-and-math/networking-bgp-rf.md): BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading
-- [Semiconductors, VLSI & ASIC Tape-Out (102)](domains/01-computing-and-math/semiconductors-vlsi.md): CDC metastability, hold-time violations, antenna effect, electromigration & yield
-- [Embedded Systems, RTOS & IoT (54)](domains/01-computing-and-math/embedded-firmware.md): Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
+- [Semiconductors, VLSI & ASIC Tape-Out (118)](domains/01-computing-and-math/semiconductors-vlsi.md): CDC metastability, hold-time violations, antenna effect, electromigration & yield
+- [Embedded Systems, RTOS & IoT (82)](domains/01-computing-and-math/embedded-firmware.md): Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
 - [Open Source & Platform Governance (69)](domains/01-computing-and-math/open-source-governance.md): Maintainer burnout, XZ-style social engineering, license wars & bus factor
 
-### Engineering, Hardware & Physical World (2,504 walls · 412 Diamond S3)
-- [Physics & Hard Engineering (22)](domains/02-engineering-and-physical/physics-engineering.md): Aerospace, civil, structural, nuclear, thermal & control-system disasters
-- [Orbital Mechanics & Spacecraft (94)](domains/02-engineering-and-physical/space-orbital.md): Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics
-- [Piloting, IFR/IMC & ATC (223)](domains/02-engineering-and-physical/aviation-piloting.md): Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
-- [Robotics, Control & Autonomous Vehicles (84)](domains/02-engineering-and-physical/robotics-control.md): Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real
-- [Optics, Lasers & Photonics (93)](domains/02-engineering-and-physical/optics-lasers.md): Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing
-- [Electrical Engineering & Thermal (78)](domains/02-engineering-and-physical/electrical-hardware.md): Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
-- [Power Grids, Blackouts & Dams (120)](domains/02-engineering-and-physical/power-grids-dams.md): Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures
-- [Oil & Gas, Offshore & Pipelines (71)](domains/02-engineering-and-physical/oil-gas-pipelines.md): Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates
-- [Chemistry & Industrial Process Safety (81)](domains/02-engineering-and-physical/chemistry-process-safety.md): US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
+### Engineering, Hardware & Physical World (2,696 walls · 472 Diamond S3)
+- [Physics & Hard Engineering (57)](domains/02-engineering-and-physical/physics-engineering.md): Aerospace, civil, structural, nuclear, thermal & control-system disasters
+- [Orbital Mechanics & Spacecraft (107)](domains/02-engineering-and-physical/space-orbital.md): Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics
+- [Piloting, IFR/IMC & ATC (248)](domains/02-engineering-and-physical/aviation-piloting.md): Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
+- [Robotics, Control & Autonomous Vehicles (89)](domains/02-engineering-and-physical/robotics-control.md): Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real
+- [Optics, Lasers & Photonics (96)](domains/02-engineering-and-physical/optics-lasers.md): Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing
+- [Electrical Engineering & Thermal (93)](domains/02-engineering-and-physical/electrical-hardware.md): Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
+- [Power Grids, Blackouts & Dams (138)](domains/02-engineering-and-physical/power-grids-dams.md): Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures
+- [Oil & Gas, Offshore & Pipelines (88)](domains/02-engineering-and-physical/oil-gas-pipelines.md): Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates
+- [Chemistry & Industrial Process Safety (96)](domains/02-engineering-and-physical/chemistry-process-safety.md): US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
 - [Metallurgy, Welding & CNC Machining (136)](domains/02-engineering-and-physical/metallurgy-cnc.md): Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter
-- [Mining, Tailings Dams & Geotech (56)](domains/02-engineering-and-physical/mining-geotech.md): Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence
+- [Mining, Tailings Dams & Geotech (62)](domains/02-engineering-and-physical/mining-geotech.md): Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence
 - [Manufacturing & Medical Devices (207)](domains/02-engineering-and-physical/manufacturing-devices.md): FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
-- [Automotive Mechanics & NHTSA Recalls (128)](domains/02-engineering-and-physical/automotive-nhtsa.md): Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
-- [Railways, Signaling & Freight (74)](domains/02-engineering-and-physical/rail-transit.md): Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD
-- [Naval Architecture & Shipping (92)](domains/02-engineering-and-physical/maritime-naval.md): Free surface effect, parametric rolling, bow-door capsizing & Vasa stability
-- [Supply Chain & Logistics Operations (150)](domains/02-engineering-and-physical/supply-chain-ops.md): Cascading failures, JIT fragility, human factors, CRM & single points of failure
+- [Automotive Mechanics & NHTSA Recalls (142)](domains/02-engineering-and-physical/automotive-nhtsa.md): Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
+- [Railways, Signaling & Freight (87)](domains/02-engineering-and-physical/rail-transit.md): Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD
+- [Naval Architecture & Shipping (101)](domains/02-engineering-and-physical/maritime-naval.md): Free surface effect, parametric rolling, bow-door capsizing & Vasa stability
+- [Supply Chain & Logistics Operations (151)](domains/02-engineering-and-physical/supply-chain-ops.md): Cascading failures, JIT fragility, human factors, CRM & single points of failure
 - [Procurement & Vendor Management (79)](domains/02-engineering-and-physical/procurement-vendors.md): Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits
 - [Real Estate & Construction (208)](domains/02-engineering-and-physical/real-estate-construction.md): Structural collapses, defective materials, liens, zoning & leveraged busts
 - [Building Physics, Acoustics & HVAC (123)](domains/02-engineering-and-physical/architecture-hvac.md): Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 - [Urban Planning & Civic Transit (108)](domains/02-engineering-and-physical/urban-planning.md): Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects
-- [Wildfire, Forestry & Hydrology (75)](domains/02-engineering-and-physical/wildfire-hydrology.md): Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence
-- [Emergency Response & Crowd Physics (112)](domains/02-engineering-and-physical/crisis-emergency.md): Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires
+- [Wildfire, Forestry & Hydrology (77)](domains/02-engineering-and-physical/wildfire-hydrology.md): Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence
+- [Emergency Response & Crowd Physics (113)](domains/02-engineering-and-physical/crisis-emergency.md): Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires
 - [Live Events, Festivals & Venues (90)](domains/02-engineering-and-physical/live-events-venues.md): Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability
 
-### Business, Finance, Sales & Law (2,355 walls · 476 Diamond S3)
+### Business, Finance, Sales & Law (2,359 walls · 478 Diamond S3)
 - [Business & Chapter 11 Bankruptcies (217)](domains/03-business-and-markets/bankruptcy-unit-econ.md): SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 - [Corporate Accounting & Tax Audits (165)](domains/03-business-and-markets/accounting-forensics.md): WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 - [Venture Capital, Boards & M&A (135)](domains/03-business-and-markets/vc-fundraising-ma.md): SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks
@@ -69,13 +69,13 @@
 - [Hiring, Management & Org Design (125)](domains/03-business-and-markets/hiring-management.md): Broken incentives, interview traps, retention killers & org pathologies
 - [Law, Contracts & Corporate Governance (275)](domains/03-business-and-markets/law-contracts.md): 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses
 - [Antitrust, Patents & Trademarks (135)](domains/03-business-and-markets/antitrust-ip-patents.md): Pre-filing disclosure destroying patents, genericide, naked licensing & GPL
-- [Investing, Trading & Financial Risk (157)](domains/03-business-and-markets/investing-trading.md): Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales
+- [Investing, Trading & Financial Risk (161)](domains/03-business-and-markets/investing-trading.md): Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales
 - [Insurance & Actuarial Risk (162)](domains/03-business-and-markets/insurance-actuarial.md): Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability
 - [Personal Finance, Scams & Freelancing (95)](domains/03-business-and-markets/personal-finance-freelance.md): Predatory debt, scams, scope creep, non-payment & sequence-of-returns
 - [Immigration, Visas & Global Taxes (90)](domains/03-business-and-markets/immigration-global-tax.md): Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE
 
-### Strategy, Game Theory & Institutions (653 walls · 137 Diamond S3)
-- [Macroeconomics & Public Policy (93)](domains/04-strategy-and-institutions/macroeconomics-policy.md): Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique
+### Strategy, Game Theory & Institutions (664 walls · 140 Diamond S3)
+- [Macroeconomics & Public Policy (104)](domains/04-strategy-and-institutions/macroeconomics-policy.md): Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique
 - [Governance, Diplomacy & Institutions (81)](domains/04-strategy-and-institutions/diplomacy-governance.md): Emergency-power capture, kleptocracy, sovereign defaults & voting traps
 - [Intelligence, OSINT & Counterintel (82)](domains/04-strategy-and-institutions/intelligence-osint.md): Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse
 - [Game Theory & Mechanism Design (133)](domains/04-strategy-and-institutions/game-theory-strategy.md): Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship
@@ -96,15 +96,15 @@
 - [Localization, Unicode & Culture (83)](domains/05-media-and-craft/localization-culture.md): Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms
 - [Philanthropy, NGOs & Foreign Aid (61)](domains/05-media-and-craft/philanthropy-aid.md): PlayPump, Scared Straight backfire, free-goods market crush & overhead myths
 
-### Biology, Medicine & Human Dynamics (1,445 walls · 148 Diamond S3)
-- [Clinical Trials & Medicine (116)](domains/06-biology-and-human/clinical-trials-medicine.md): Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
-- [Surgery, Anesthesia & Diagnostics (171)](domains/06-biology-and-human/surgery-diagnostics.md): Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
+### Biology, Medicine & Human Dynamics (1,487 walls · 161 Diamond S3)
+- [Clinical Trials & Medicine (126)](domains/06-biology-and-human/clinical-trials-medicine.md): Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
+- [Surgery, Anesthesia & Diagnostics (184)](domains/06-biology-and-human/surgery-diagnostics.md): Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 - [Dentistry, Ophthalmology & Derm (112)](domains/06-biology-and-human/dental-ophth-derm.md): Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal
-- [Pharma Manufacturing & Wet-Lab (92)](domains/06-biology-and-human/pharma-wetlab.md): Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain
+- [Pharma Manufacturing & Wet-Lab (100)](domains/06-biology-and-human/pharma-wetlab.md): Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain
 - [Veterinary, Pets & Livestock (120)](domains/06-biology-and-human/veterinary-livestock.md): Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity
 - [Nutrition & Drug Interactions (84)](domains/06-biology-and-human/nutrition-metabolism.md): Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals
 - [Food Safety, Agriculture & Ecology (147)](domains/06-biology-and-human/food-agriculture-ecology.md): Monoculture collapse, FDA food recalls, botulism & invasive species
-- [Survival & Extreme Environments (125)](domains/06-biology-and-human/survival-expeditions.md): Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents
+- [Survival & Extreme Environments (136)](domains/06-biology-and-human/survival-expeditions.md): Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents
 - [Sports Science & Biomechanics (96)](domains/06-biology-and-human/sports-biomechanics.md): ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 - [Burnout, Addiction & Habits (120)](domains/06-biology-and-human/burnout-habits.md): Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 - [Learning, Academia & Cognition (67)](domains/06-biology-and-human/learning-cognition.md): Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy

@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`171` distilled walls · `16` Diamond S3)
+# Surgery, Anesthesia & Diagnostics (`184` distilled walls · `19` Diamond S3)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (136)
 
 ### `SURG-051` — defense_expert_consent_cross_exam (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT call a defense expert witness in an oral-surgery trial assuming they are insulated from proving the plaintiff's qualitative informed-consent disclosure standard.
@@ -65,6 +65,18 @@
 - **WHY:** 0.9% Normal Saline has an acidic pH and induces hyperchloremic non-anion-gap metabolic acidosis; excess extracellular H+ ions shift into cells in exchange for intracellular K+, driving serum potassium higher than balanced Lactated Ringer's.
 - **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) showing that Normal Saline's lower pH causes hyperchloremic acidosis and extracellular H+ exchange for intracellular K+, raising serum potassium more than Lactated Ringer's. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
 
+### `SURG-257` — radiotherapy_treatment_planning (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow treatment planning geometry engines to silently accept self-intersecting or overlapping shielding-block polygon contours instead of rejecting non-simple polygons.
+- **WHEN:** When implementing or validating 2D/3D radiation therapy treatment planning software (TPS) digitizing custom shielding blocks for dose and monitor-unit calculation.
+- **WHY:** Physicists bypassing a hard limit on total block count entered multiple shielding blocks as a single crossed "double-loop" contour; the TPS polygon algorithm misinterpreted the intersecting boundaries, corrupted effective field area and scatter integration, and output drastically inflated monitor units (beam-on times).
+- **PROOF:** IAEA Investigation of an Accidental Exposure of Radiotherapy Patients in Panama (2000-2001): Multidata Systems International RTP/2 v2.1.1 accepted overlapping "double-loop" shielding-block contours on Theratron 780-C Co-60 treatments, delivering 20% to 100% overprescribed doses to 28 cancer patients with multiple fatalities. ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf))
+
+### `SURG-264` — medical_gas_delivery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on mechanical hypoxic-guard proportioning links (e.g., Link-25) without an independent continuous inspired FiO2 analyzer downstream in the breathing circuit.
+- **WHEN:** Following hospital medical-gas pipeline maintenance, construction, or anesthesia workstation commissioning.
+- **WHY:** Mechanical proportioning guards enforce flow-ratio limits assuming the O2 wall supply actually contains 100% oxygen; if a pipeline cross-connection swaps nitrous oxide into the oxygen outlet, the guard happily delivers a 100% hypoxic gas mixture at normal flow ratios, causing silent fatal hypoxia unless caught by an FiO2 sensor.
+- **PROOF:** APSF & NIH anesthesia workstation safety literature: mechanical hypoxic guard systems (Link-25) enforce flow-ratio limits (~25% O2) but cannot detect upstream O2/N2O pipeline cross-connections, making continuous FiO2 monitoring with low-limit alarms mandatory to prevent fatal hypoxic brain injury. ([source](https://www.ncbi.nlm.nih.gov/books/NBK615871/))
+
 ### `SURG-088` — circular_anastomosis_donut_false_reassurance (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER accept complete tissue donuts and a visible Mylar-ring cut as proof of staple integrity after a high-force or silent circular stapler firing.
 - **WHEN:** During laparoscopic sigmoidectomy after firing a circular stapler that required excessive handle force, failed to close the firing handle completely, or lacked audible feedback.
@@ -88,6 +100,12 @@
 - **WHEN:** When managing hypotensive ICU patients needing blood pressure elevation or evaluating early hemodynamics after starting a weight-based dobutamine infusion.
 - **WHY:** Dobutamine combines strong beta-1 cardiac stimulation with modest beta-2 smooth-muscle relaxation and negligible alpha-1 constriction; the resulting peripheral vasodilation lowers vascular resistance and can cause blood pressure to dip slightly even while cardiac output rises markedly.
 - **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") explains that dobutamine strongly stimulates beta-1 receptors while adding modest beta-2 vasodilation and minimal alpha-1 constriction, warning that systemic blood pressure may actually go down slightly even as cardiac output increases tremendously. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-260` — laparoscopic_electrosurgery (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER pair a conductive metal laparoscopic cannula with a non-conductive plastic anchoring sleeve or fascial plug when activating monopolar electrosurgery.
+- **WHEN:** When assembling trocar/cannula access ports for laparoscopic monopolar electrosurgical dissection.
+- **WHY:** High-frequency AC from the active electrode couples capacitively across intact insulation into the surrounding metal cannula; when a plastic anchor insulates that metal sleeve from the abdominal wall, RF charge accumulates on the cannula and discharges at a single off-screen contact point on bowel, causing delayed perforation.
+- **PROOF:** FDA / SAGES laparoscopic stray-energy findings: hybrid plastic-anchored metal trocars isolate capacitively coupled RF energy from the dispersive abdominal wall, producing off-screen thermal bowel necrosis that presents 4 to 10 days postoperatively as peritonitis and sepsis. ([source](https://www.laparoscopyhospital.com/v32.htm))
 
 ### `SURG-008` — hematology_and_vascular_medicine (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT merely stop heparin without initiating a non-platelet-depleting alternative anticoagulant (danaparoid, fondaparinux, argatroban, or bivalirudin) in suspected or confirmed HIT.
@@ -346,6 +364,54 @@
 - **WHEN:** When titrating pure AVPR1A agonists (vasopressin 0.01–0.04 units/min) or nearly pure alpha-1 agonists (phenylephrine 20–200 mcg/min) to raise blood pressure in shock.
 - **WHY:** Blood pressure is recorded upstream of the arteriolar regulatory mechanisms; intense global arteriolar constriction raises upstream back-pressure on the monitor while restricting distal blood flow and oxygen delivery to the brain, liver, and kidneys, inducing anaerobic metabolism and lactic acidosis.
 - **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") demonstrates on its circulatory diagram that blood pressure is measured upstream of arteriolar beds and warns that pure vasoconstriction from vasopressin (AVPR1A) or pure alpha-1 agonists can elevate BP while starving end organs of oxygen, causing anaerobic metabolism and lactic acidosis. ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
+
+### `SURG-256` — radiotherapy_control_software (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER represent safety-interlock readiness flags as incrementing finite-width integer counters where zero means "no check needed" alongside asynchronous operator-edit tasks.
+- **WHEN:** When designing real-time medical linear accelerator control software with concurrent operator-UI and beam-interlock tasks.
+- **WHY:** Every 256th increment overflows an 8-bit counter back to 0, causing the interlock check to silently evaluate as satisfied; combined with an 8-second parameter-setting race window when operators rapidly edit prescriptions and clear cryptic faults like Malfunction 54, the unattenuated high-energy electron beam fires without the target flattener/scatterer in place.
+- **PROOF:** Leveson & Turner, IEEE Computer Vol. 26 No. 7 (1993) and MIT Therac-25 forensic analysis: six patients received massive overdoses (1985-1987) when the Class3 8-bit counter overflowed mod 256 to 0 during an 8-second concurrent parameter-setting edit race, clearing Malfunction 54 without mechanical interlocks. ([source](https://web.mit.edu/saltzer/www/publications/recguides/Therac.html))
+
+### `SURG-258` — radiotherapy_treatment_planning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit a radiotherapy record-and-verify pipeline to execute an IMRT plan when Multi-Leaf Collimator (MLC) leaf trajectories are missing or defaulted to wide-open after an incomplete edit or crash.
+- **WHEN:** When modifying or saving IMRT treatment plans across treatment planning computers and linear accelerator delivery consoles.
+- **WHY:** If a TPS freezes or crashes during a last-minute plan modification and drops MLC aperture files while preserving high IMRT monitor-unit (MU) counts, the linear accelerator executes the modulated MU total with completely open jaws, turning modulated beamlets into an unattenuated open-field overdose.
+- **PROOF:** IAEA radiotherapy safety reports on the 2005 St. Vincent's Hospital (New York) Scott Jerome-Parks incident: after a planning computer crash during a tongue-cancer plan modification omitted MLC collimator settings, ~7x the prescribed dose was delivered over three fractions, leading to fatal complications in 2007. ([source](https://gnssn.iaea.org/main/annur/Activity%20Documents%20%20Public/Regional%20Workshop%20on%20Strengthening%20%20Radiation%20Safety%20Culture%20in%20Medicine/Meeting%20Material/14%20Nov%20pm%20Case%20Study.pdf))
+
+### `SURG-259` — radiotherapy_treatment_planning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy treatment-planning software upgrades or dynamic-wedge beam modifiers without an independent secondary monitor-unit calculation and pre-treatment physics verification.
+- **WHEN:** When transitioning dynamic wedge conventions or updating TPS versions across clinical radiotherapy workflows.
+- **WHY:** Misinterpreting electronic/dynamic wedge attenuation conventions or silently overwriting wedge parameters during software transitions systematically skews beam-on monitor units across entire patient cohorts without triggering machine hardware interlocks.
+- **PROOF:** Epinal Radiotherapy Accident (Jean Monnet Hospital, France, 2004-2005): improper handling of dynamic wedge parameters during software updates without independent secondary MU checks caused >=20% overdoses in at least 23 prostate cancer patients, causing severe permanent injuries and fatalities. ([source](https://indico.ictp.it/event/a13209/session/5/contribution/5/material/slides/0.pdf))
+
+### `SURG-261` — laparoscopic_electrosurgery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on naked-eye inspection of laparoscopic monopolar shafts or activate high-voltage coagulation waveforms in Zones 2-4 without Active Electrode Monitoring (AEM) shielding.
+- **WHEN:** When performing monopolar laparoscopic surgery where instrument shafts traverse Zones 2-4 outside the 1-to-2-inch camera field of view.
+- **WHY:** Microscopic polymer or ceramic insulation cracks invisible to the naked eye leak full current density into adjacent viscera off-screen while the distal tip still appears to work normally; high-voltage "Coag" waveforms exponentially accelerate dielectric breakdown and arcing.
+- **PROOF:** FDA Public Health Notification & SAGES laparoscopic electrosurgery studies: visual inspection cannot reliably detect micro-defects along Zone 2-4 shafts outside the 1-to-2-inch camera view, causing unrecognized visceral burns presenting 4-10 days post-op. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3015308/))
+
+### `SURG-262` — surgical_stapling_devices (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit a surgical stapler's cutting blade to advance independently of mechanically verified staple-line formation and washer transection across tissue-thickness limits.
+- **WHEN:** When designing or deploying circular or linear endomechanical surgical staplers for gastrointestinal or vascular anastomoses.
+- **WHY:** Jaw misalignment, firing-stroke tolerances, or uncut washers allow the internal blade to transect bowel or vascular tissue while failing to deploy or properly form B-shaped staples, causing immediate massive hemorrhage or delayed anastomotic leak and peritonitis.
+- **PROOF:** FDA Class I surgical stapler enforcement records: across 19 historical Class I recalls in surgical-stapler product codes, 18 involved Ethicon devices due to firing-stroke defects, jaw/component misalignments, uncut washers, and staple malformations. ([source](https://meddeviceguide.com/blog/fda-surgical-stapler-recall-maude-misfire-fragmentation-analysis-2026))
+
+### `SURG-263` — anesthesia_breathing_circuits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple an anesthesia breathing circuit's waste-gas scavenging port to hospital vacuum without verified positive- and negative-pressure relief air-break valves.
+- **WHEN:** When designing, commissioning, or inspecting Active Anesthetic Gas Scavenging Systems (AGSS) connected to anesthesia ventilator exhaust.
+- **WHY:** If an inflow air-break safety valve blocks or raw wall vacuum reaches the breathing circuit, excessive negative pressure evacuates alveolar gas directly from the lungs, causing instantaneous circuit collapse and severe negative airway pressure; conversely, scavenging occlusion induces dangerous positive PEEP/barotrauma.
+- **PROOF:** APSF anesthesia workstation engineering analyses (AGSS failure modes): blocked scavenging inflow valves or direct high-vacuum attachment transmit raw hospital suction to the patient circuit, collapsing bellows/lungs and causing severe negative airway pressure or barotrauma when occluded. ([source](https://www.apsf.org/article/anesthesia-machine-key-component-of-safety/))
+
+### `SURG-266` — infusion_pump_hardware_firmware (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER process raw mechanical keypad scan matrices in medical infusion pumps without hardware/firmware debouncing, fluid-ingress stuck-key detection, and final string confirmation.
+- **WHEN:** When designing infusion pump user-input firmware or deploying pumps exposed to clinical fluid spills.
+- **WHY:** Mechanical contact bounce ("keybounce") or conductive fluid ingress turns a single intended keystroke (e.g., '2' or '0') into duplicate digits (e.g., '22' or '100'), silently multiplying programmed infusion rates by 10x or 11x before start.
+- **PROOF:** FDA Class I recalls of Alaris SE / Signature Edition ("keybounce" registering single presses as multiple digits causing over-infusion) and BD Alaris PC Unit 8015 keypad assemblies (fluid ingress causing stuck/unresponsive keys). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=47889))
+
+### `SURG-268` — infusion_pump_fluid_mechanics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design or disengage an infusion pump door/cassette latch without an automatic, fail-closed mechanical tubing occluder that engages before releasing peristaltic control.
+- **WHEN:** When engineering infusion pump cassette latches or opening pump doors during bedside tubing changes on vasoactive or high-alert drips.
+- **WHY:** If peristaltic fingers disengage before an upstream roller clamp or fail-closed safety clamp occludes the lumen, hydrostatic head pressure between the elevated IV bag and the lowered patient bed drives uncontrolled gravity free-flow or siphonage, dumping an entire medication bag within minutes.
+- **PROOF:** FDA infusion-pump safety engineering analyses & BD Alaris free-flow protection specifications: uncontrolled gravity free-flow and hydrostatic siphonage occur whenever pump doors open without integrated fail-closed safety clamps occluding the administration set. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=214860))
 
 ### `SURG-042` — cemented_humeral_hemiarthroplasty_extrusion (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER ream a humeral canal and insert surgical cement during shoulder hemiarthroplasty without assessing for an intraoperative humeral fracture.
@@ -713,6 +779,12 @@
 - **WHY:** Epinephrine operates at a lower typical starting infusion range (1 to >5 mcg/min vs. norepinephrine's 5–30 mcg/min) and exerts substantially stronger beta-1 cardiac stimulation and beta-2 vasodilation alongside heavy alpha-1 constriction, altering both heart rate and vascular tone.
 - **PROOF:** MedCram - Medical Lectures Explained CLEARLY ("Vasopressors Explained Clearly...") explicitly warns "epinephrine not norepinephrine," contrasting norepinephrine (Levophed, 5–30 mcg/min) against epinephrine (Adrenaline, 1 to >5 mcg/min, with 5/5 alpha-1, 4/5 beta-1, and 3/5 beta-2 activity and zero dopaminergic effect). ([source](https://www.youtube.com/watch?v=zf28Rjbu3VM))
 
+### `SURG-265` — anesthesia_vaporizers (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER mount or activate a variable-bypass anesthetic vaporizer after tilting beyond limits or without a functional physical dual-vaporizer interlock and agent-specific keyed filler.
+- **WHEN:** When installing, refilling, or operating volatile anesthetic vaporizers on an anesthesia machine backbar.
+- **WHY:** Tilting spills liquid volatile anesthetic from the sump into the bypass gas chamber, delivering near-saturated vapor concentrations orders of magnitude above MAC and causing cardiovascular collapse; absent interlocks allow dual-agent administration, and unkeyed fills mix incompatible vapor-pressure agents.
+- **PROOF:** APSF anesthesia workstation hazard reviews: vaporizer tilting spills liquid volatile anesthetic into the bypass chamber causing lethal overdose, while absent backbar interlocks or unkeyed fillers permit simultaneous multi-agent delivery or wrong-agent filling (e.g., desflurane vs sevoflurane). ([source](https://www.apsf.org/article/modern-anesthesia-machines-offer-new-safety-features/))
+
 ### `SURG-005` — emergency_and_vascular_medicine (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT treat pulmonary embolism with low-molecular-weight heparin in patients with renal failure or a high risk of bleeding.
 - **WHEN:** Selecting anticoagulation for confirmed or suspected pulmonary embolism in patients with concurrent renal failure or high bleeding risk.
@@ -749,7 +821,7 @@
 - **WHY:** Elevated intracompartmental pressure compromises capillary blood flow and tissue perfusion; exceeding six hours without surgical decompression causes irreversible muscle death, permanent nerve damage, Volkmann's contracture, and potential limb loss.
 - **PROOF:** Volkmann's contracture, irreversible muscle/nerve necrosis, and limb loss from delayed decompression of acute compartment syndrome (>6 hours). ([source](https://en.wikipedia.org/wiki/Compartment_syndrome))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `SURG-022` — orthopedic_and_trauma_surgery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT discontinue surveillance for acute compartment syndrome once blood flow is restored to a previously ischemic limb.
@@ -918,6 +990,12 @@
 - **WHEN:** When hydrating elderly, frail, or ambulatory hospitalized patients or testing fluid responsiveness in mild hypotension.
 - **WHY:** Continuous IV pole tethering restricts ambulation, accelerates inpatient physical deconditioning, acts as a direct trigger for hospital-acquired delirium, and loses the immediate fluid-responsiveness diagnostic feedback provided by a 500 mL bolus.
 - **PROOF:** Conan Liu, M.D. (Guide To IV Fluids) advising boluses (500 cc in elderly/frail) over 10-hour 100 cc/hr drips because IV tethering restricts mobility, causes deconditioning, and drives hospital-acquired delirium. ([source](https://www.youtube.com/watch?v=nAg3bdadiHk))
+
+### `SURG-267` — iv_fluid_mechanics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run a secondary piggyback infusion without hanging the secondary bag higher than the primary bag and keeping rates below backfeed thresholds unless a verified backcheck valve is inline.
+- **WHEN:** When administering intermittent secondary (piggyback) medications via an upper Y-site on a primary continuous IV infusion set.
+- **WHY:** Because secondary selection relies on hydrostatic head-pressure differential rather than a separate pumping channel, hanging the secondary bag at or below the primary bag—or setting rates >=500 mL/h—causes fluid to pull from or backfeed into the primary bag, delaying drug delivery and contaminating the primary container.
+- **PROOF:** BD Alaris infusion system technical mechanics & clinical engineering guidance: secondary delivery requires greater hydrostatic head height via an extension hook; high secondary rates (>=500 mL/h) or improper bag height induce unintended primary pull or backflow without check-valves. ([source](https://www.bd.com/content/dam/bd-assets/na/medication-management-solutions/documents/brochure/IF_Alaris-Pump-Module_FQ_EN.pdf))
 
 ### `SURG-019` — anesthesiology (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT administer complete neuromuscular blockade (muscle paralysis) when avoidable in high-risk general anesthesia cases without ensuring adequate anesthetic agent delivery.

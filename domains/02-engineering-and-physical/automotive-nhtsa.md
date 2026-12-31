@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`128` distilled walls · `13` Diamond S3)
+# Automotive Mechanics & NHTSA Recalls (`142` distilled walls · `18` Diamond S3)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (105)
 
 ### `AUTO-081` — seatbelt_nonuse_evidentiary_bar (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a state mandatory seatbelt-use gag statute to exclude evidence of occupant seatbelt use or nonuse in a crashworthiness products liability suit alleging a defective restraint system.
@@ -40,6 +40,36 @@
 - **WHEN:** When scaling a commercial rental or peer-to-peer fleet across the 35-vehicle statutory threshold or concentrating fleet mix in few OEM models.
 - **WHY:** Crossing 35 vehicles triggers a strict federal grounding mandate under 49 U.S.C. § 30120 for every open safety recall. If an OEM lacks remedy parts for months, affected vehicles generate zero rental revenue and cannot even be liquidated at auction while ABS interest, storage, and depreciation keep running.
 - **PROOF:** Raechel and Jacqueline Houck Safe Rental Car Act (FAST Act, effective June 1, 2016; 49 U.S.C. § 30120): federal statute barring rental firms with fleets of >=35 vehicles from renting, loaning, or selling open-recall vehicles until repaired, enacted after the 2004 fatal PT Cruiser crash. ([source](https://www.schumer.senate.gov/newsroom/press-releases/schumer-boxer-mccaskill-re-introduce-safe-rental-car-act-to-keep-rental-cars-under-recall-off-the-roads-and-ban-rental-car-companies-from-renting-or-selling-recalled-vehicles))
+
+### `AUTO-203` — can_bus_off_faults (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume CAN error confinement isolates only faulty hardware or that bus-off recovery protects critical ECUs on shared unauthenticated CAN/CAN-FD buses.
+- **WHEN:** Architecting safety-critical CAN 2.0 or CAN-FD automotive networks and bus intrusion detection systems across shared transceivers.
+- **WHY:** Dominant 0 bits physically overwrite recessive 1 bits, enabling any compromised node to inject synchronized bit collisions during a victim's frame transmission and drive its TEC past 255 into persistent bus-off silence without spoofing keys.
+- **PROOF:** Cho & Shin (ACM CCS 2016) and WeepingCAN (NDSS AutoSec) proved that selective dominant overwrites of victim recessive bits drive Transmit Error Counters past 127 (error-passive) and 255 (bus-off) while evading rate-based IDS. ([source](https://www.ndss-symposium.org/wp-content/uploads/autosec2021_23002_paper.pdf))
+
+### `AUTO-206` — av_perception_tracking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER discard an object's accumulated spatial tracking history when its semantic perception class changes across frames.
+- **WHEN:** Implementing multi-class object tracking and trajectory prediction in an autonomous vehicle perception pipeline.
+- **WHY:** Semantic classification of boundary objects (such as a person pushing a bicycle) oscillates frame-to-frame; wiping track history on every label transition resets estimated velocity to zero, forcing the predictor to classify a fast-crossing hazard as static until it enters the minimum braking envelope.
+- **PROOF:** NTSB/HAR-19/03 (Sec. 1.5.5-1.5.6): Uber ATG ADS detected Elaine Herzberg 5.6s before impact at 44.3 mph, but LiDAR classification flickered between vehicle, other, and bicycle (-5.2s to -1.2s), discarding tracking history at each change and resetting path prediction to static. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf))
+
+### `AUTO-210` — av_post_crash_mrc (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute an autonomous post-collision "minimal risk condition" pullover maneuver before human remote assistance or under-chassis verification clears entrapment.
+- **WHEN:** Designing post-impact state machines, fault classification, and remote-assistance escalation for uncrewed autonomous vehicles.
+- **WHY:** Impact-localization heuristics can misclassify a frontal pedestrian run-over as a minor side swipe; coupled with perception trained only on upright pedestrians, an unconfirmed pullover drives over or drags an entrapped victim until secondary wheel-slip faults halt the vehicle.
+- **PROOF:** Quinn Emanuel Report (Jan 2024, p. 1-10) & Koopman (arXiv:2406.05281): 0.05s after stopping (1.78s post-impact), the Cruise AV misclassified a frontal run-over as a side impact, initiated an MRC pullover up to 7.7 mph without awaiting CRAC confirmation, and dragged the pedestrian 20 ft until excessive wheel slip stopped it—despite legs visible in a side camera. ([source](https://assets.ctfassets.net/95kuvdv8zn1v/1mb55pLYkkXVn0nXxEXz7w/9fb0e4938a89dc5cc09bf39e86ce5b9c/2024.01.24_Quinn_Emanuel_Report_re_Cruise.pdf))
+
+### `AUTO-213` — sensor_fusion_security (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on Camera-LiDAR semantic or feature-level sensor fusion—or free-space ray defenses—to reject spoofed LiDAR clusters aligned inside a real camera frustum.
+- **WHEN:** Designing multi-modal Camera-LiDAR 3D object detection fusion and cross-sensor spoofing defenses (CARLO, SVF, ShadowCatcher).
+- **WHY:** Fusion pipelines enforce geometric consistency within the 2D camera bounding-box frustum rather than physical depth exclusivity; placing spoofed LiDAR returns inside an existing vehicle's frustum preserves camera-LiDAR semantic agreement and leaves insufficient pass-through rays for CARLO or front-view SVF rejection.
+- **PROOF:** Hallyburton et al. (USENIX Security '22): Across >75M KITTI attack traces, frustum attacks compromised all 8 tested LiDAR-only and Camera-LiDAR fusion stacks (FPN, FCN, AVOD, EPNet, Baidu Apollo) at near-100% FP attackability in 15-60 m range, remaining 57.8%-90.5% stealthy to CARLO/SVF and triggering false emergency braking in Apollo+LGSVL. ([source](https://files.usenix.org/s3fs-public/cdn/sec22fall_hallyburton.pdf))
+
+### `AUTO-214` — av_tracking_integrity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat a Kalman filter's per-frame chi-squared innovation gate as sufficient protection against multi-frame false-track injection or velocity-drift hijacking.
+- **WHEN:** Designing multi-frame object trackers and Adaptive Cruise Control (ACC) longitudinal target-selection monitors.
+- **WHY:** High perception frame rates let an adversary step spoofed point clusters incrementally across 5-10 consecutive frames within the chi-squared innovation ellipsoid, either spawning a high-certainty phantom collision track or dragging an established lead-vehicle track forward so ACC accelerates into the real car.
+- **PROOF:** Hallyburton et al. (USENIX Security '22, Sec. 6.1): Injecting 10 sequential 65-point spoofs over 2 s passed 8/10 updates through the chi-squared gate to create an adversarial crash track (TTI ~1 s); 5 sequential 60-point spoofs over 1 s shifted a high-confidence highway lead-car track away, inducing dangerous ACC acceleration. ([source](https://files.usenix.org/s3fs-public/cdn/sec22fall_hallyburton.pdf))
 
 ### `AUTO-106` — pcm_misfire_strategy_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER trust a live misfire counter that stops incrementing after a few seconds of rough running, or assume the sudden steady miss is permanent mechanical failure without an ignition reset.
@@ -298,6 +328,60 @@
 - **WHEN:** When procuring EVs for rental, car-sharing, or robotaxi fleets funded with debt or ABS structures.
 - **WHY:** Unlike ICE vehicles with stable used-market curves, non-program EVs ("risk cars") suffer instant balance-sheet impairment whenever OEMs slash new-car MSRP; combined with elevated EV collision-repair costs, depreciation spikes force distressed fire-sales.
 - **PROOF:** Following OEM price cuts (notably Tesla) and high repair costs, Hertz recorded a $245M incremental net depreciation write-down in Q4 2023 to offload ~20,000 U.S. EVs, followed by another $195M EV held-for-sale depreciation hit in early 2024 in SEC disclosures. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785324000010/htz-20240111.htm))
+
+### `AUTO-202` — non_ecc_ram_corruption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store safety-critical control state or fail-safe flags as unmirrored single-copy globals in non-ECC microcontroller SRAM.
+- **WHEN:** Selecting microcontrollers and laying out safety-critical state variables in automotive ECMs or unshielded embedded controllers.
+- **WHY:** Cosmic-ray or EMI single-event upsets flip bits in non-ECC SRAM without raising any hardware exception; without dual-inverted storage and majority voting, a single-bit flip silently alters throttle targets or disables fail-safe checks.
+- **PROOF:** Bookout v. Toyota (2013) forensic inspection of Toyota ETCS-i NEC V850 firmware documented non-ECC internal SRAM alongside over 10,000 global variables lacking mirrored inverted redundancy or EDAC protection. ([source](https://www.usna.edu/AcResearch/_files/documents/NASEC/2016/CYBER%20-%20Toyota%20Unintended%20Acceleration.pdf))
+
+### `AUTO-204` — flash_ecc_lockup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place flash ECC BusFault/NMI trap handlers in the same unguarded flash bank or omit clearing ECC fault status before trap return on ASIL-D MCUs.
+- **WHEN:** Handling uncorrectable double-bit ECC flash faults from interrupted erases or cell wear on ASIL-D microcontrollers such as Infineon Aurix.
+- **WHY:** Reading a double-bit corrupted flash word raises an immediate hardware BusFault or NMI trap; if the trap vector fetches from the faulted bank or fails to clear sticky ECC error status flags, re-triggering causes an infinite trap lockup.
+- **PROOF:** Infineon Aurix TC2xx/TC3xx ASIL-D safety architecture manuals document that uncorrectable double-bit flash ECC faults raise Operand Read Error / NMI traps that cause unrecoverable CPU lockup unless handlers are isolated and flags cleared. ([source](https://documentation.infineon.com/aurixtc3xx/docs/qbu1702561828906))
+
+### `AUTO-205` — ev_erg_deenergization_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume HV cut-loops or manual service disconnects eliminate EV post-crash fire risk in Emergency Response Guides
+- **WHEN:** Authoring ISO 17840 or SAE J2990 Emergency Response Guides and responder SOPs for high-voltage vehicles
+- **WHY:** Cut-loops and service disconnects only break external pack buses for shock safety; they leave chemical and electrical energy trapped inside damaged sub-modules, providing zero protection against post-crash thermal runaway propagation.
+- **PROOF:** NTSB review of Emergency Response Guides across 36 vehicle manufacturers in Report SR-20/01 found most addressed HV shock isolation (cut-loops/disconnects), yet NONE adequately addressed how to manage, mitigate, or de-energize stranded energy to prevent delayed reignition (ntsb.gov). ([source](https://www.ntsb.gov/safety/safety-studies/Pages/HWY19SP002.aspx))
+
+### `AUTO-207` — av_hazard_avoidance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT institute a silent braking-suppression delay or treat unclassified ("other") objects outside crosswalks as static non-hazards.
+- **WHEN:** Designing false-positive filtering, goal-assignment priors, and emergency braking triggers for automated driving motion planners.
+- **WHY:** Gating emergency deceleration behind a multi-frame verification delay without alerting the safety operator consumes decisive stopping distance at road speed, while assuming unclassified or mid-block objects are stationary hides lateral-crossing hazards from collision checking.
+- **PROOF:** NTSB/HAR-19/03 (Sec. 1.5.5.2-1.5.5.3, 1.5.6): Uber ATG ADS assigned no motion goal to "other" objects or jaywalking pedestrians and imposed a 1-second silent "action suppression" braking delay upon hazard detection; by -1.2s at 43.2 mph the maneuver exceeded the 0.71 g / ±5 m/s^3 envelope. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf))
+
+### `AUTO-208` — av_collision_mitigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER disable the base vehicle's factory Automatic Emergency Braking (AEB) in autonomous mode while precluding ADS braking for impact mitigation.
+- **WHEN:** Integrating a developmental Automated Driving System (ADS) onto a production vehicle platform equipped with factory ADAS.
+- **WHY:** If the ADS refuses to command emergency braking once full collision avoidance becomes kinematically impossible and relies solely on a human operator—while factory AEB is suppressed to avoid actuation conflicts—the vehicle loses its last-resort kinetic-energy reduction layer.
+- **PROOF:** NTSB/HAR-19/03 (Sec. 1.5.6, 1.6.3): Volvo XC90 factory ADAS/AEB was automatically deactivated during ATG ADS mode, and ATG software precluded emergency braking for crash mitigation alone once collision could no longer be avoided (-1.2s), resulting in impact without emergency deceleration. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf))
+
+### `AUTO-209` — av_multi_agent_prediction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume tracked road users maintain independent kinematics when two nearby agents' predicted trajectories intersect in an adjacent lane.
+- **WHEN:** Building multi-agent trajectory prediction and dynamic occupancy modules for urban autonomous driving.
+- **WHY:** A kinematic predictor that ignores agent-to-agent collision physics fails to anticipate sudden ballistic trajectory transfers (such as an adjacent car knocking a pedestrian into the ego lane), causing the tracker to drop the target during impact and delay braking until late occupied-space detection.
+- **PROOF:** Koopman (IEEE Reliability Magazine / arXiv:2406.05281): On Oct 2, 2023, Cruise AV tracked both a Nissan and pedestrian in an adjacent lane, but its predictor did not model inter-agent collisions; it lost track during the 1.73s Nissan strike (21.7 mph), delayed hard braking ~0.5s after lane entry (-0.78s), and hit her at 18.6 mph. ([source](https://arxiv.org/pdf/2406.05281))
+
+### `AUTO-211` — av_remote_assistance_telemetry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT terminate automated post-crash video and telemetry offloads to remote assistance at initial impact standstill.
+- **WHEN:** Architecting event-triggered telemetry offload pipelines between autonomous fleets and Remote Assistance Centers.
+- **WHY:** Cutting off the incident buffer at first stop hides post-impact secondary movements, MRC pullovers, and entrapment states from remote operators and first responders, delaying immobilization commands and causing incomplete regulatory reporting.
+- **PROOF:** Quinn Emanuel Report (p. 10) & NHTSA Consent Order: Cruise AV transmitted a 3s low-res "Offload 1" and 14s medium-res "Offload 2" covering initial collision but omitting the 20 ft pullover dragging; NHTSA levied a $1.5M civil penalty and DOJ a $500k DPA criminal fine over omitted dragging disclosures. ([source](https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting))
+
+### `AUTO-212` — lidar_specular_physics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume missing obstacles or dense point clusters in LiDAR occupancy grids represent true line-of-sight geometry without checking for specular multipath.
+- **WHEN:** Validating LiDAR point-cloud segmentation, occupancy-grid mapping, and simulator physics for autonomous driving.
+- **WHY:** Smooth specular surfaces obey v_ref = v_in - 2(v_in·n)n and d_measured = d_LM + d_MS: a tilted mirror either bounces beams onto the ground so ground segmentation erases a real obstacle as drivable road, or reflects distant surfaces back to hallucinate a phantom vehicle at virtual depth.
+- **PROOF:** Yahia et al. (USENIX VehicleSec '26): Against Autoware with commercial LiDAR, a 60x40 cm mirror at 0-45 deg tilt erased a 50 cm cone at 4 m across ~100 frames via valid ground-plane returns, while six 30x30 cm mirror tiles (0.54 m^2, ~$60) triggered 74% confidence phantom "CAR" classifications and emergency braking. ([source](https://www.usenix.org/system/files/vehiclesec26-yahia.pdf))
+
+### `AUTO-215` — msf_localization_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER benchmark or threshold IMU+LiDAR+GPS Error-State Kalman Filter (ESKF) spoofing resilience solely under stationary or low-speed steady-state driving.
+- **WHEN:** Tuning covariance matrices, innovation thresholds, and spoofing monitors in Multi-Sensor Fusion (MSF) vehicle localization.
+- **WHY:** Vehicle acceleration and high-speed cruising degrade system-matrix condition number and alter state observability, driving up the ESKF Kalman gain on GPS position measurements so brief GPS spoofing during transients pulls fused localization off-road despite intact LiDAR and IMU.
+- **PROOF:** Zhang et al. ("The Ghost Navigator", USENIX Security '25): Dynamics-aware MSAF GPS spoofing against Apollo_MSF and Shenlan_MSF achieved 98%-100% off-road (0.895 m) and 92.7%-100% wrong-way (2.405 m) attack success during acceleration, and ~4.6-5.2 m lateral deviation during 0.5-4.5 m/s cruising. ([source](https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-junqi))
 
 ### `AUTO-006` — body_glazing_water_ingress (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT leave an improperly bonded windshield perimeter seal in service or attempt spot sealing instead of removing and reinstalling the windshield with a new seal.

@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`120` distilled walls · `26` Diamond S3)
+# Power Grids, Blackouts & Dams (`138` distilled walls · `30` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (107)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -124,6 +124,30 @@
 - **WHEN:** Evaluating recovery risk on cancelled or indefinitely delayed regulated generation and transmission projects in US jurisdictions.
 - **WHY:** Under Duquesne Light v. Barasch, regulators are not constitutionally required to use a prudent-investment formula; they may apply strict "used and useful" statutes to deny both return on and amortization of cancelled assets that never render public service.
 - **PROOF:** In Duquesne Light Co. v. Barasch, 488 U.S. 299 (1989), the U.S. Supreme Court upheld Pennsylvania's statutory "used and useful" exclusion barring recovery of abandoned nuclear plant CapEx so long as the utility's overall rate structure remains just and reasonable. ([source](https://www.eba-net.org/wp-content/uploads/2023/02/25_8EnergyLJ3031987.pdf))
+
+### `GRID-161` — ibr_pll_frequency_protection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trip utility-scale inverters on raw sub-cycle PLL frequency derivatives without multi-cycle filtering and wide-area frequency validation.
+- **WHEN:** When configuring under-frequency (81U) and over-frequency (81O) protective trip logic inside grid-following PV or battery inverters connected to transmission networks.
+- **WHY:** Transmission faults cause near-instantaneous voltage phase-angle jumps as network impedance shifts; a fast PLL differentiates this step phase jump as an extreme transient frequency spike (<57 Hz) even while actual bulk-grid frequency barely moves (59.867 Hz), causing massive simultaneous inverter trips on normally cleared faults.
+- **PROOF:** NERC/WECC "1200 MW Fault Induced Solar Photovoltaic Resource Interruption Disturbance Report" (Blue Cut Fire, Aug 16 2016): ~700 MW of solar PV tripped when inverter PLLs falsely calculated frequency <57 Hz during 500 kV/220 kV fault phase jumps while actual Western Interconnection FNET frequency only dipped to 59.867 Hz. ([source](https://www.edf.org/sites/default/files/content/second_partial_production.pdf))
+
+### `GRID-163` — ibr_phase_jump_dc_link_protection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable rigid 10-degree phase-jump islanding lockouts or allow uncoordinated LVRT reactive current prioritization to starve active power evacuation without DC-link overvoltage headroom.
+- **WHEN:** When tuning inverter OEM inner current limits, phase-jump anti-islanding thresholds, and DC-bus overvoltage protection for transmission-connected solar and wind plants.
+- **WHY:** During a 3-cycle transmission fault and clearing, voltage phase angles jump >10 degrees at plants up to 200 miles away while DC-side PV arrays keep feeding power during AC sags; if AC current limits saturate on reactive injection or phase-jump logic triggers, DC-bus voltage spikes and sub-cycle AC overcurrent trips knock GW offline.
+- **PROOF:** NERC/Texas RE Odessa Disturbance Reports (May 9, 2021: 1,112 MW solar / 1,340 MW total; June 4, 2022: 1,712 MW solar / 2,552 MW total on a normally cleared 3-cycle fault) and San Fernando Disturbance (July 7, 2020: ~1,000 MW loss) traced trips to 10-degree phase-jump thresholds, instantaneous AC overcurrent, and DC-bus overvoltage/unbalance. ([source](https://www.ercot.com/files/docs/2022/11/10/Odessa_Disturbance_JanuaryMeeting.pdf))
+
+### `GRID-168` — ssci_series_compensation_resonance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow Type-3 DFIG wind farms to become radially connected into fixed series-compensated lines without sub-synchronous damping controls, automatic series-capacitor bypass, and EMT impedance-scan verification.
+- **WHEN:** When planning or operating N-1 transmission topologies where line trips can isolate converter-interfaced wind or solar plants radially through series capacitors.
+- **WHY:** Unlike slow mechanical shaft SSR, fast converter current-control loops exhibit negative resistance at sub-synchronous LC resonant frequencies (20-30 Hz on 60 Hz grids); once a fault clearing leaves the plant radial to a series capacitor, electrical oscillations grow exponentially within cycles to ~2 pu voltage, blowing converter crowbar circuits and destroying hardware.
+- **PROOF:** 2009 & 2017 AEP/ERCOT South Texas (Zorillo) SSCI events: fault clearing left ~485 MW (~300 DFIG turbines) radial through an 80-mile, 50% series-compensated 345 kV line, exciting undamped 20-30 Hz oscillations that hit ~195% (2 pu) voltage, tripped crowbars, and physically damaged turbine converters. ([source](https://cigre-usnc.org/wp-content/uploads/2018/10/5C_2_C4_OKeefe-1.pdf))
+
+### `GRID-169` — gic_transformer_saturation_harmonics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER set Static Var Compensator (SVC), capacitor bank, or V/Hz harmonic protections with fast uncoordinated thresholds that trip reactive support during GIC-induced transformer half-cycle saturation.
+- **WHEN:** When designing protection coordination and NERC TPL-007 GMD mitigation for EHV grids over high-resistivity bedrock with grounded-wye transformers and shunt reactive banks.
+- **WHY:** Quasi-DC geomagnetically induced currents (<0.1 Hz) bias transformer cores into asymmetric half-cycle saturation, simultaneously turning transformers into massive reactive power sinks while flooding the grid with even and odd harmonics (2nd, 3rd, 4th, 5th); if SVCs and capacitor banks trip on harmonic distortion, reactive support vanishes right as VAR demand explodes.
+- **PROOF:** 1989 Hydro-Quebec Geomagnetic Storm Blackout: GIC-saturated transformers flooded 735 kV lines with harmonics and VAR deficits, tripping 7 SVCs in 92 seconds and collapsing ~9,500 MW from James Bay into a system-wide blackout. ([source](https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html))
 
 ### `GRID-020` — hydro_dam_engineering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume soils emerging from multi-year drought can absorb extreme storm runoff at baseline rates when managing reservoir inflows and damaged spillways.
@@ -449,11 +473,95 @@
 - **WHY:** Index-linked debt accretes inflation directly onto principal every period, whereas RCV inflation adjustments trickle into cash flows slowly over multi-year price determinations. Inflation spikes balloon nominal leverage and break interest-cover buffers just as mandatory CapEx spikes.
 - **PROOF:** Thames Water's heavy RPI/CPIH index-linked bond stack drove statutory net debt above £15B while Ofwat's PR24 framework demanded massive sewage/network CapEx and ~70% target gearing with dividend restrictions, forcing emergency debt-for-equity restructuring talks. ([source](https://www.ofwat.gov.uk/wp-content/uploads/2024/12/PR24-final-determinations-Aligning-risk-and-return-appendix.pdf))
 
+### `GRID-159` — eccs_multiphase_piping_hydraulics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave high-point piping segments unvented or unmonitored in standby ECCS, decay heat removal, and containment spray suction/discharge headers.
+- **WHEN:** Maintaining and surveilling standby safety injection, residual heat removal, and containment spray piping under NRC GL 2008-01.
+- **WHY:** Dissolved gas evolution, valve back-leakage, or nitrogen cover-gas intrusion slowly accumulates pockets in elevated piping loops. Upon pump start, swept suction voids cause immediate gas binding and loss of pump head, while compressed discharge voids trigger destructive water-hammer pressure surges or air-lock flow blockage.
+- **PROOF:** NRC Generic Letter 2008-01 ("Managing Gas Accumulation in Emergency Core Cooling, Decay Heat Removal, and Containment Spray Systems") and LaSalle compliance evaluations detailing pump cavitation, flow blockage, and water hammer from entrapped piping voids. ([source](https://www.nrc.gov/docs/ml0729/ml072910759.pdf))
+
+### `GRID-160` — bwr_suppression_pool_strainer_clogging (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size BWR suppression-pool ECCS suction strainers on pure-fiber or coarse-debris assumptions when fine corrosion sludge co-exists in the wetwell.
+- **WHEN:** Qualifying passive BWR ECCS suction strainers for post-blowdown suppression-pool recirculation.
+- **WHY:** LOCA blowdown turbulence suspends wetwell corrosion sludge alongside torn fibrous insulation. A small mass of fibers forms a filtering matrix that captures dense particulate sludge, driving head loss orders of magnitude higher than either debris constituent alone and cavitating ECCS pumps within minutes.
+- **PROOF:** NRC Bulletins 93-02 and 96-03 evaluations (referenced in IAPSAM/NRC strainer reviews) documenting rapid BWR ECCS suction strainer blockage and NPSH loss from mixed fibrous insulation and suppression-pool sludge debris. ([source](https://www.iapsam.org/psam14/proceedings/paper/paper_79_1.pdf))
+
+### `GRID-162` — ibr_momentary_cessation_lvrt (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure bulk-connected IBRs to block gate firing commands into momentary cessation inside continuous or ride-through voltage envelopes (<0.9 pu).
+- **WHEN:** When specifying Low-Voltage Ride-Through (LVRT) and High-Voltage Ride-Through (HVRT) control behavior for utility-scale solar PV, Type-4 wind, or BESS inverters.
+- **WHY:** Blocking IGBT firing during transient voltage dips drops active and reactive current injection to zero simultaneously across an entire region, turning a minor fault into a GW-scale generation deficit; uncoordinated ramp-rate delays after voltage recovers further starve the grid during the post-fault swing.
+- **PROOF:** NERC Blue Cut Fire Disturbance Report (Aug 2016, ~1,200 MW solar PV loss) and Palmdale Roost / Angeles Forest (Apr/May 2018, 900-1,100 MW loss) documented inverters blocking firing below ~0.9 pu and exhibiting prolonged post-fault active-power recovery delays, driving NERC PRC-024/PRC-028 and IEEE 2800 bans on momentary cessation in no-trip zones. ([source](https://transmission.bpa.gov/business/operations/GridModeling/Modeling_Notification_-_Modeling_Momentary_Cessation_-_2018-02-27.pdfXj%26.pdf))
+
+### `GRID-164` — ibr_emt_vs_rms_modeling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify grid-following IBR interconnections in weak grids (SCR < 3) using positive-sequence RMS phasor models (PSS/E, PSLF) alone without vendor-specific full-EMT (PSCAD/RTDS) validation.
+- **WHEN:** When conducting interconnection stability studies, multi-plant screening, or fault-ride-through compliance verification in low Short-Circuit Ratio networks.
+- **WHY:** In weak grids (high source impedance), an inverter's own active/reactive current perturbs local terminal voltage angle, causing the PLL to chase its own tail into underdamped oscillation or loss of synchronism; positive-sequence RMS models smooth out fast inner current loops, switching saturation, and negative-sequence coupling, falsely passing unstable plants.
+- **PROOF:** NERC Odessa Disturbance analyses and ESIG/CIGRE studies showed plants that passed positive-sequence RMS studies failed catastrophically in real grid faults; FERC Order 901 and IEEE 2800 now mandate vendor EMT studies for weak-grid (SCR < 3) and Weighted/Composite SCR IBR interconnections. ([source](https://www.esig.energy/attachment/serve/weak-grid-connection-of-inverter-based-resources-why-are-we-still-talking-about-this-sebastian-achilles-2/))
+
+### `GRID-165` — ibr_multiple_fault_ride_through (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit undisclosed OEM cumulative ride-through event counters to trip IBR plants offline after multiple closely spaced network voltage dips without grid-operator visibility and coordination.
+- **WHEN:** When specifying converter fatigue protection and auto-reclosure coordination for wind or solar farms in storm-prone transmission corridors.
+- **WHY:** Automated line reclosures and storm-induced faults deliver a rapid burst of successive voltage dips within 1-2 minutes; if converters silently enforce a rolling N-dip LVRT counter, multiple farms hit their counter limit simultaneously after surviving individual faults, causing an abrupt step-loss of generation that overloads interconnectors.
+- **PROOF:** AEMO investigation of the September 28, 2016 South Australia Black System event: successive transmission faults/reclosures in ~89 seconds breached undocumented wind-turbine ride-through counters, abruptly tripping 456 MW of wind generation, overloading the Heywood Interconnector, and causing a statewide blackout. ([source](https://www.aemo.com.au/-/media/files/electricity/nem/market_notices_and_events/power_system_incident_reports/2017/integrated-final-report-sa-black-system-28-september-2016.pdf))
+
+### `GRID-166` — distance_relay_load_encroachment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy large-reach Zone-3 mho distance relays for remote backup without load-encroachment blinders shaped to exclude emergency depressed-voltage load impedances.
+- **WHEN:** When setting Zone-3 (and long-reach Zone-2) distance protection on bulk transmission lines per NERC PRC-023 loadability criteria.
+- **WHY:** As parallel line outages drive current up and bus voltage sags, apparent impedance Z = V/I shrinks quadratically relative to power transfer (P proportional to V^2/Z), pulling healthy heavy-load impedance inside the large circular Zone-3 mho boundary; the relay trips healthy lines with no fault in seconds, leaving operators zero time to shed load.
+- **PROOF:** U.S.-Canada Power System Outage Task Force Final Report (Aug 14, 2003 Blackout): after FirstEnergy's overloaded Sammis-Star 345 kV line tripped at 16:06 EDT, unblinded Zone-3 mho relays across Ohio and Michigan tripped healthy transmission lines on load encroachment, triggering the cascade. ([source](https://www.ferc.gov/sites/default/files/2020-05/ch5.pdf))
+
+### `GRID-167` — power_swing_blocking_out_of_step (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave Zone-2 or Zone-3 distance elements unblocked by Power Swing Blocking (ANSI 68) or uncoordinated with Out-of-Step Tripping (ANSI 78) on major transmission corridors.
+- **WHEN:** When designing distance protection for tie-lines and bulk corridors prone to electromechanical generator swings after fault clearing.
+- **WHY:** During a recoverable electromechanical swing, voltage and current oscillate smoothly so apparent impedance Z(t) sweeps slowly across the R-X plane right through the Zone-3/Zone-2 mho circles; without dZ/dt concentric-blinder discrimination, distance relays mistake a survivable swing for a solid fault and sever healthy interconnectors.
+- **PROOF:** IEEE PSRC reports on Power Swing and Out-of-Step Considerations show unblocked distance zones trip on recoverable swings because apparent impedance enters the mho circle at finite slip rates, unlike instantaneous short-circuit jumps. ([source](https://www.pes-psrc.org/kb/report/026.pdf))
+
+### `GRID-170` — black_start_self_excitation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER energize long, lightly loaded HV/EHV transmission lines or cables directly from an isolated black-start generator without pre-connected shunt reactors, manual ramp-up, or verified reactive absorption headroom.
+- **WHEN:** When developing and simulating NERC EOP-005 black-start cranking paths from isolated restoration units.
+- **WHY:** Open-ended HV lines inject large leading capacitive charging MVARs (Ferranti effect); that leading armature current directly magnetizes the synchronous rotor field in positive feedback, driving terminal voltage uncontrollably upward even when the AVR drives field current to zero or negative limits, triggering instantaneous 59 overvoltage or 24 V/Hz trips and aborting black start.
+- **PROOF:** CIGRE SC C4/B5 and NERC EOP-005 restoration analyses show uncompensated line-charging MVARs cause synchronous generator self-excitation where AVR buck capability is overwhelmed, requiring shunt reactors and staged energizing. ([source](https://electra.cigre.org/312-october-2020/technical-brochures/protection-and-automation-issues-of-islanded-systems-during-system-restoration-black-start.html))
+
+### `GRID-171` — black_start_cold_load_pickup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER restore feeder blocks based on pre-outage steady-state diversity load ratings during black start without applying 2-3x (up to 6-10x transient inrush) CLPU multipliers and staged block limits.
+- **WHEN:** When sizing restoration load-pickup steps and setting feeder overcurrent/UFLS relays in NERC EOP-005 system restoration plans.
+- **WHY:** After prolonged de-energization, thermal/compressor diversity collapses to 100% duty cycle simultaneously; energizing a nominal feeder triggers 2-3x sustained demand (with 6-10x motor-starting inrush at poor lagging power factor), collapsing frequency and voltage on the low-inertia island or tripping inverse-time overcurrent relays right back to black.
+- **PROOF:** PNNL and OSTI black-start cold-load pickup studies document 2-3x sustained load loss-of-diversity (compounded by 6-10x motor inrush) tripping weak islanded generation and distribution feeders unless restored in small segmented blocks. ([source](https://pnnldoc.pnnl.gov/main/publications/external/technical_reports/PNNL-32773.pdf))
+
+### `GRID-172` — bess_clean_agent_deflagration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on sealed-enclosure clean-agent gas suppression (such as Novec 1230) as a standalone mitigation for Li-ion BESS thermal runaway
+- **WHEN:** Designing fire protection and HVAC damper interlocks for containerized or enclosed stationary BESS installations
+- **WHY:** Clean agents extinguish open flames and seal enclosures by closing HVAC dampers, but they lack cooling capacity to halt thermal runaway; damaged cells continue venting unignited H2, CO, and CH4 for hours into an airtight container until air ingress forms an explosive mixture.
+- **PROOF:** DNV GL forensic investigation of the April 19, 2019 APS McMicken (Surprise, AZ) BESS explosion established that Novec 1230 extinguished flames and closed dampers to seal the container, trapping unignited off-gas for hours before oxygen ingress triggered a violent deflagration injuring four firefighters (dnv.com). ([source](https://www.dnv.com/article/safety-first-energy-storage-industry-continues-to-learn-from-battery-fires-201703/))
+
+### `GRID-173` — bess_deflagration_venting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit UL 9540A-sized mechanical off-gas purge ventilation and NFPA 68/69 deflagration relief panels on enclosed BESS structures
+- **WHEN:** Engineering walk-in containers or indoor enclosures housing lithium-ion battery racks under NFPA 855
+- **WHY:** Airtight containers and unvented indoor rooms act as confined pressure vessels during cell venting; without gas-detector-triggered purge ventilation and directional blast relief panels, accumulated off-gas produces catastrophic structural rupture upon ignition.
+- **PROOF:** DNV GL forensic findings on McMicken (2019) and postmortem analysis of the 2021 Beijing Dahongmen indoor BESS detonation (which killed firefighters) established that lacking combustible gas detection, purge ventilation, and deflagration relief panels enabled fatal overpressure (vigilexenergy.com / epa.gov). ([source](https://vigilexenergy.com/wp-content/uploads/2024/05/Mitigating-Risks-of-Explosion-and-fire-for-BESS-v2.pdf))
+
+### `GRID-174` — bess_water_suppression_shorting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy unsegregated overhead water sprinkler systems over exposed high-voltage DC racks without fault-tolerant activation and drainage isolation
+- **WHEN:** Specifying fire suppression and false-trip protection for indoor multi-megawatt BESS rack halls
+- **WHY:** Inadvertent sprinkler discharge or valve failure bridges high-voltage DC busbars, module interconnects, and BMS harnesses with conductive water, directly inducing ground faults, electrical arcs, melted wiring, and secondary thermal damage without a prior cell fire.
+- **PROOF:** Sandia National Laboratories BESS failure tracking documented the September 2021 Vistra Moss Landing incident, where a sprinkler system malfunction and resulting water shorting caused severe smoke, localized heat damage, and melted wiring (sandia.gov). ([source](https://www.sandia.gov/app/uploads/sites/163/2023/06/2023ESSRF_Session6.2_Srinivasan_Lakshmi.pdf))
+
+### `GRID-175` — ul9540a_gas_yield_scaling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate BESS enclosure ventilation or explosion-venting capacity from single-cell datasheets instead of full-module UL 9540A propagation testing
+- **WHEN:** Sizing deflagration panels, gas detectors, and exhaust fans for commercial or utility BESS installations under NFPA 855
+- **WHY:** Single-cell tests omit multi-cell radiative/conductive cascades, secondary pyrolysis of module plastics, and peak transient gas release rates; sizing ventilation or blast panels from cell-only values causes overpressure failure during real propagation.
+- **PROOF:** Post-McMicken code analyses (Exxfire / DNV) document that UL 9540A large-scale module and unit testing is required to measure actual gas generation rates, flammability, and thermal propagation behavior to size NFPA 855/68/69 controls (exxfire.com). ([source](https://exxfire.com/blog/what-is-deflagration-risk-in-battery-energy-storage-and-how-is-it-managed/))
+
 ### `GRID-137` — synchroscope_breaker_closing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.
 - **WHEN:** Manually synchronizing a power plant or island grid to the main grid using a synchroscope or phase-difference lamp.
 - **WHY:** A moving needle proves the two systems are still spinning at different frequencies; closing before the needle both stops moving and points straight up (or the phase lamp stays dark) causes destructive power surges across the breaker.
 - **PROOF:** Practical Engineering (Grady) synchroscope and phase-light walkthrough: explains operators had to match both frequency and phase so the synchroscope needle both stopped moving and pointed directly up (or a phase light stayed off) before closing the breaker. ([source](https://www.youtube.com/watch?v=uOSnQM1Zu4w))
+
+### `GRID-158` — nde_inspection_degradation_masking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER defer bare-metal inspection and cleaning of reactor-vessel head penetration annuli when crusty white flange deposits obscure nozzle-to-head welds.
+- **WHEN:** Conducting PWR outage walkdowns and Boric Acid Corrosion Control (BACC) inspections on insulated RPV heads.
+- **WHY:** Dry surface crust from benign flange leaks visually conceals active wet sub-crust boric-acid corrosion tunneling sideways along CRDM J-groove welds beneath mirror insulation. Leaving deposits uncleaned allows deep structural cavities to grow undetected across multiple fuel cycles.
+- **PROOF:** NRC NUREG-1823 and NRC Bulletins 2001-01 and 2002-01/02 findings on Davis-Besse, documenting how accumulated boric-acid crust and insulation interference masked multi-year active carbon-steel wastage beneath surface deposits. ([source](https://www.nrc.gov/docs/ML0430/ML043000274.pdf))
 
 ### `GRID-007` — grid_communications_resilience (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT depend on short-wave (HF) radio as an unbacked emergency communication link for daylight-side grid or remote energy operations during active solar cycles.
