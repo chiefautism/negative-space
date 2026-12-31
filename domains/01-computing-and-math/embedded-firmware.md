@@ -1,9 +1,9 @@
-# Embedded Systems, RTOS & IoT (`81` distilled walls · `15` Diamond S3)
+# Embedded Systems, RTOS & IoT (`94` distilled walls · `15` Diamond S3)
 
 > Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
 
 ### `FW-012` — heterogeneous_dram_rowhammer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT bound DRAM Rowhammer threat models on heterogeneous FPGA-CPU servers using CPU-achievable hammering rates or bit-flip counts.
@@ -341,13 +341,43 @@
 - **WHY:** Flash-erase/write stalls on full audit-log sectors starve the main loop and trip a therapy-killing watchdog timeout, while mechanical contact bounce without state-aware debounce turns a single decimal entry into a 10x drug overinfusion.
 - **PROOF:** FDA Class I recalls for Baxter SIGMA Spectrum v8.00.02 ("Sharp Watchdog Timeout" halting infusion during Event History Log sector limits) and Cardinal Health Alaris SE (2006 seizure for key bounce doubling 3.6 to 36.6 mL/hr). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=152976))
 
+### `FW-110` — store_load_reordering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT omit smp_mb() between a store and a subsequent load to a distinct address in mutual-exclusion or Dekker handoffs
+- **WHEN:** Implementing store-then-load coordination across two shared variables on ARM64 or x86
+- **WHY:** Without a full bidirectional barrier such as dmb ish, hardware store buffers delay store visibility past the subsequent load, allowing both threads to observe stale zero values simultaneously.
+- **PROOF:** Linux kernel memory-barriers documentation: Store-Load litmus test requires smp_mb() (dmb ish on ARM64) to prevent both loads reading 0 ([source](https://lwn.net/Articles/576486/))
+
 ### `FW-072` — esp32_hardware_timer_configuration (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT configure an ESP32 hardware timer prescaler divider that exceeds a 16-bit integer (65,535) or an alarm max count that exceeds a 64-bit integer.
 - **WHEN:** Calculating prescaler dividers and timer match counts from the 80 MHz base clock on ESP32 hardware timers.
 - **WHY:** ESP32 timer hardware enforces a 16-bit prescaler and 64-bit counter; passing a divider or target count exceeding those register widths silently truncates or overflows the configuration, causing wildly wrong interrupt frequencies.
 - **PROOF:** DigiKey ("Introduction to RTOS Part 9 - Hardware Interrupts") notes each of the ESP32's four timers has a 16-bit prescaler and 64-bit counter on an 80 MHz base clock, warning to verify the divider fits 16 bits and the max count fits 64 bits. ([source](https://www.youtube.com/watch?v=qsflCf6ahXU))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+### `FW-112` — usb_capture_streaming (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on a USB CDC virtual serial port for target control traffic concurrently with high-rate ADC trace streaming.
+- **WHEN:** When running simultaneous UART target communications and continuous ADC sample capture over a shared USB capture device.
+- **WHY:** USB CDC endpoints suffer bandwidth contention, buffering stalls, and dropped packets when competing with sustained bulk ADC transfers, causing intermittent timeouts and corrupted serial streams that dedicated vendor USB endpoints avoid.
+- **PROOF:** tests/test_serial/README.md (test_cdc_stream, test_high_stress): notes "test_cdc_stream ... Tests the CDC interface while streaming ADC data. This one may fail" and references issue #565 for serial comms breaking during ongoing capture. ([source](https://github.com/newaetech/chipwhisperer/blob/develop/tests/test_serial/README.md))
+
+### `FW-116` — inline_assembly_abi (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER compile micro-ecc for ARM Thumb-1, high-optimization Thumb-2, or AVR without -fomit-frame-pointer and compiler optimizations enabled.
+- **WHEN:** When building micro-ecc (uECC.c) with GCC inline assembly for AVR, ARM Thumb-1, or Thumb-2 at uECC_OPTIMIZATION_LEVEL >= 3.
+- **WHY:** The hand-tuned multiprecision inline assembly exhausts the small general-purpose register file on Thumb and AVR unless the frame pointer is freed via -fomit-frame-pointer and register allocation runs with optimizations (-O1+); -O0 or frame-pointer retention triggers compile/ABI failure.
+- **PROOF:** firmware/mcu/crypto/micro-ecc/README.md (Compilation Notes): requires -fomit-frame-pointer for Thumb-1 and ARM/Thumb-2 with uECC_OPTIMIZATION_LEVEL >= 3, and requires optimizations enabled for AVR. ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/crypto/micro-ecc/README.md))
+
+### `FW-117` — fpga_side_channel_reproducibility (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume an FPGA cryptographic bitstream rebuilt with a different Vivado version or implementation strategy preserves pre-characterized power/EM leakage locations.
+- **WHEN:** When re-synthesizing FPGA side-channel targets (such as Cryptech ECC P-256) instead of flashing provided reference bitfiles.
+- **WHY:** Even with identical RTL, differing synthesis passes, LUT packing, and place-and-route routing strategies redistribute dynamic switching capacitances and timing offsets, shifting where side-channel leakage manifests and breaking fixed-sample attack templates.
+- **PROOF:** firmware/fpgas/ecc/README.md (Supported Platforms): "rebuilding (with a different Vivado version and/or implementation strategy) may cause the leakage to shift around a bit in a way that makes the sca204 notebooks not work out of the box". ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/ecc/README.md))
+
+### `FW-118` — fpga_crypto_mmio_registers (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER poll STATUS.ready for completion or write CONTROL.next=1 twice without clearing bit 1 on the Cryptech ecdsa256 FPGA core.
+- **WHEN:** When driving the Cryptech ecdsa256 scalar base-point multiplier over its FMC register interface.
+- **WHY:** STATUS[0] (ready) is hardwired to always read 1 for bus consistency regardless of whether Q = K * G is still running, so drivers must poll STATUS[1] (valid); additionally, multiplication triggers strictly on a 0-to-1 rising edge of CONTROL[1] (next), so a second run never starts unless CONTROL[1] is explicitly cleared first.
+- **PROOF:** firmware/fpgas/cryptosrc/cryptech/ecdsa256/README.md (CONTROL, STATUS): "starts multiplication when the 'next' control bit changes from 0 to 1... must be cleared at first and then set to 1 again" and "the 'ready' control bit is simply hardwired to always read as 1." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/cryptosrc/cryptech/ecdsa256/README.md))
+
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `FW-095` — dma_cache_coherency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER call SCB_InvalidateDCache_by_Addr on a Cortex-M7 DMA receive buffer whose start address or byte size is not 32-byte aligned.
@@ -481,7 +511,49 @@
 - **WHY:** Embedded failures arise at low level across multiple integrated circuits and physical electronic signals where debuggers offer far less visibility than full operating systems; without tracing execution and data flow across chips, root causes remain hidden.
 - **PROOF:** hoff._world ("COMPLETE EMBEDDED SYSTEMS Roadmap - What Arduino Won't Teach You [part 1]") warns that embedded debug tools lack full-OS sophistication while failures span multiple chips and electronic signaling, requiring engineers to trace code paths and data flow across hardware. ([source](https://www.youtube.com/watch?v=Dzn0woX-WW0))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+### `FW-111` — serial_uart_testing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER test XON/XOFF software flow control over a single-channel loopback without an out-of-band TX override.
+- **WHEN:** When validating UART XOFF flow control on an FPGA or MCU target configured in pin-level loopback mode.
+- **WHY:** Transmitting XOFF instructs the UART interface to halt TX; in a loopback topology where the host relies on the same TX path to transmit XON, disabling TX permanently prevents XON from ever being sent to un-stall the link.
+- **PROOF:** tests/test_serial/README.md (test_sw_flow_control): "Limited test, as sending XOFF disables TX, so we can no longer send XON to turn this off." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/tests/test_serial/README.md))
+
+### `FW-113` — embedded_serial_protocols (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER transmit 250 to 255 bytes in a single SimpleSerial v2.1 COBS-encoded binary packet.
+- **WHEN:** When packing binary command payloads into SimpleSerial v2.1 frames using the 8-bit dlen field.
+- **WHY:** Although payload bytes are unrestricted binary values via COBS zero-elimination, dlen is explicitly restricted below 250 (max 249 bytes) so reserved framing/overhead markers do not collide with length encoding; sending 250+ bytes violates the frame parser.
+- **PROOF:** firmware/mcu/simpleserial/README.rst (SimpleSerial v2.1): "All bytes in the packet may take any 8-bit binary value, except dlen, which is limited to less than 250. Therefore, only 249 bytes can be sent per packet." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/simpleserial/README.rst))
+
+### `FW-114` — 8bit_mcu_memory_constraints (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER build cryptographic targets with SimpleSerial v1.1 (SS_VER_1_1) on memory-starved 8051 MCUs like the Nuvoton N76E003.
+- **WHEN:** When compiling SDCC firmware for 8051 targets with tiny internal RAM/XRAM budgets running cryptographic routines.
+- **WHY:** Counter-intuitively, the ostensibly simpler ASCII-encoded SimpleSerial v1.1 firmware exceeds the N76E003's memory model for crypto targets, whereas the binary COBS-based SS_VER_2_1 fits within the constrained RAM/ROM footprint.
+- **PROOF:** firmware/mcu/numicro8051/README.md (Caveats): "Only SS_VER_2_1 is supported when using a crypto target. This is due to the N76E003 having a very small amount of memory, and the SS_VER_1_1 firmware won't fit the memory model for most targets." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/numicro8051/README.md))
+
+### `FW-119` — vivado_fpga_build_configuration (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER select a Vivado design run in the pipelined AES project without manually updating the HALF_PIPE project setting.
+- **WHEN:** When synthesizing different pipeline variants (HALF_PIPE 0, 1, 2, or 3) in Vivado for CW305 or CW312_A35 AES targets.
+- **WHY:** In Vivado's project structure, HALF_PIPE is not bound to the design run properties; switching runs without manually changing HALF_PIPE under Project Manager settings silently builds the wrong pipeline architecture under the selected run's name.
+- **PROOF:** firmware/fpgas/aes_pipelined/README.md (Implementation Notes): "the HALF_PIPE setting is not a property of the design run: when choosing a design run, you must also manually set the HALF_PIPE value (in 'settings', under the Project Manager tab)." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/aes_pipelined/README.md))
+
+### `FW-120` — fpga_board_variant_macros (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER define the A35 synthesis macro when building pipelined AES for the CW312T_A35 even though it uses an Artix-7 35T FPGA.
+- **WHEN:** When configuring preprocessor defines across CW305_35t and CW312T_A35 targets in cw305_aes_pipelined.
+- **WHY:** The A35 macro halves FIFO depths to accommodate CW305_35t BRAM constraints coupled with the CW305 parallel interface; defining it for the CW312T_A35 misconfigures its CW305/SS2 wrapper FIFO sizing despite sharing the XC7A35T silicon.
+- **PROOF:** firmware/fpgas/aes_pipelined/README.md (Implementation Notes): "Additionally, A35 must be defined for the cw305_35t target (but not the CW312T_A35). This is used to halve the FIFO depths, to account for the reduced BRAM resources." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/aes_pipelined/README.md))
+
+### `FW-121` — fpga_clocking_and_programming (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER clock SimpleSerial FPGA AES targets away from 7.37 MHz or program Lattice iCE40 targets with use_fast_usb=True.
+- **WHEN:** When bringing up Lattice iCE40 or Artix/Spartan SimpleSerial AES bitstreams over the CW308/CW312 HS2 clock pin.
+- **WHY:** The FPGA UART divider hardcodes 38400 bps relative to a 7.37 MHz HS2 reference clock, so changing the clock frequency breaks UART baud timing; additionally, iCE40 SPI flash/FPGA programming via LatticeICE40 fails if fast USB transfer mode is enabled.
+- **PROOF:** firmware/fpgas/aes/icestorm/README.md ("must be clocked at 7.37 MHz via the HS2 pin", "fpga.program(..., use_fast_usb=False)") and firmware/fpgas/aes/README.md ("fixed baud rate that is 38400 bps when the target is clocked at 7.37 MHz"). ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/aes/icestorm/README.md))
+
+### `FW-122` — side_channel_build_determinism (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER swap target arm-none-eabi-gcc compiler versions arbitrarily when reproducing side-channel or voltage/clock glitch attacks.
+- **WHEN:** When compiling C crypto or password-check firmware for ARM targets across different host environments.
+- **WHY:** Changing GCC versions alters instruction selection, register spilling, and loop alignment, which shifts cycle-accurate glitch offsets and changes Hamming-distance power leakage profiles, invalidating calibrated capture windows and glitch parameters.
+- **PROOF:** docs/source/linux-install.rst (Required Packages): "The installer script downloads a specific version of the arm gcc compiler to minimize the effects of changing compilers on labs. You may want to get version 13.2 of arm-none-eabi-gcc". ([source](https://github.com/newaetech/chipwhisperer/blob/develop/docs/source/linux-install.rst))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `FW-064` — embedded_career_hardware_access (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT accept an embedded software engineering job assuming you will work on physical hardware or lab benches without confirming the role is not strictly simulator-only.
@@ -494,3 +566,9 @@
 - **WHEN:** Job searching for embedded software engineering roles in the United States, especially early in a career.
 - **WHY:** Embedded openings are much scarcer than general software jobs, many US positions tie to government work requiring citizenship or permanent residency, and physical hardware dependencies force the vast majority of roles to be on-site.
 - **PROOF:** Greidi Ajalik ("Pros and Cons of Embedded Software Engineering [part 1]") explains he could not get an embedded role right after college before gaining residency due to US government-related job restrictions, and notes that most embedded positions are on-site. ([source](https://www.youtube.com/watch?v=dh46nqa9GWw))
+
+### `FW-115` — dfu_bootloader_flashing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT flash raw compiled .bin firmware images directly to a QM DFU bootloader via dfu-util-qda.
+- **WHEN:** When deploying updated application firmware over UART DFU to an Intel Quark Microcontroller bootloader.
+- **WHY:** The bootloader's QFU/QFM parser requires target partition identifiers and optional Vendor/Product ID metadata headers; raw linker outputs lack this DFU envelope and are rejected or flashed to invalid offsets unless wrapped via qm_make_dfu.py.
+- **PROOF:** firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst (qm_make_dfu): "the compiled binary needs to be converted to a QM (Quark Microcontroller) compatible DFU file before downloading to the device... using dfu-util-qda". ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst))

@@ -1,4 +1,4 @@
-# Open Source & Platform Governance (`59` distilled walls · `8` Diamond S3)
+# Open Source & Platform Governance (`60` distilled walls · `8` Diamond S3)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -337,7 +337,7 @@
 - **WHY:** Competing platforms programmatically detect rival creation-tool signatures on cross-posted uploads and algorithmically de-emphasize them in recommendation feeds, cutting off organic discovery.
 - **PROOF:** Creator report in 'The Enshittification of TikTok: Or how, platforms die' noting social networks suppress obviously cross-posted rival-platform media, prompting adoption of platform-neutral tools. ([source](https://news.ycombinator.com/item?id=35863876))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 
 ### `OSS-042` — maintainer_sustainability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss concrete institutional exploitation or abusive user conduct toward maintainers as generic 'FOSS burnout.'
@@ -362,3 +362,9 @@
 - **WHEN:** Managing a niche-leading platform after high-value low-hanging features are complete and the product has become the status quo.
 - **WHY:** Overcompensating against perceived stagnation pushes bloated or vision-breaking changes that alienate loyal users who valued stability, accelerating defection to simpler clones.
 - **PROOF:** Platform lifecycle model in 'The Enshittification of TikTok: Or how, platforms die', tracing user alienation to post-maturity feature overcompensation. ([source](https://news.ycombinator.com/item?id=35863876))
+
+### `OSS-090` — archival_links (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER link unpinned Wayback Machine year prefixes or uninspected latest snapshots when archiving vanished vendor URLs.
+- **WHEN:** When replacing dead, acquired, or rebranded vendor documentation URLs with Internet Archive links.
+- **WHY:** Bare year prefixes force runtime nearest-snapshot selection, and the latest Wayback snapshot frequently captures a newer redirected or rewritten version of the page that no longer contains the cited material.
+- **PROOF:** .github/contributing.zh.md (URL section): mandates wrapping disappeared vendor URLs with exact 14-digit timestamps (https://web.archive.org/web/<YYYYMMDDhhmmss>/) and opening the snapshot first to verify the referenced content still exists. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md))

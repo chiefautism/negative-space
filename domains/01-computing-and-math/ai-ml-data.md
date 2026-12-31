@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`233` distilled walls · `31` Diamond S3)
+# AI, Machine Learning & Data Science (`252` distilled walls · `37` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (130)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (139)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -148,6 +148,24 @@
 - **WHEN:** When continually fine-tuning dense retrieval embedding models on new domain query-document pairs over a long-lived indexed corpus.
 - **WHY:** Continual updates induce unequal drift rates between document and query embeddings, leaving even freshly re-indexed legacy-domain documents poorly aligned with updated query vectors.
 - **PROOF:** arXiv:2506.00037 ("Query Drift Compensation") shows continual fine-tuning on NQ and HotpotQA causes higher drift in MS MARCO document embeddings than query embeddings, making full corpus re-indexing underperform Query Drift Compensation (matching 54.1 avg nDCG@10 of joint training across 5 BEIR tasks without re-indexing). ([source](https://arxiv.org/abs/2506.00037))
+
+### `AIML-348` — synthetic_data_training (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale synthetic training sample count T past the tail-cutoff threshold k^beta expecting power-law error reduction without fresh real-world tail samples.
+- **WHEN:** Training or continually pretraining language models on synthetic corpora whose low-probability tail was truncated at rank k by finite sampling or decoding.
+- **WHY:** Finite sampling and top-k/top-p truncation chop off rare events at rank k, replacing classical power-law scaling with an irreducible floor k^(-(beta-1)). Once synthetic sample size T exceeds k^beta, adding orders of magnitude more synthetic tokens yields zero test-error improvement.
+- **PROOF:** Dohmatob et al., "A Tale of Tails: Model Collapse as a Change of Scaling Laws" (arXiv:2402.07043, Theorem 2.1), proved the Double Scaling Law E_test ~ T^(-(beta-1)/beta) + k^(-(beta-1)) and verified this plateau on Llama2-7B fine-tuned on 2M Wikitext-103 samples and GCD transformers. ([source](https://arxiv.org/html/2402.07043v1))
+
+### `AIML-350` — synthetic_data_training (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume mixing a small fraction pi of real human data into synthetic training sets prevents scaling plateaus at moderate compute budgets.
+- **WHEN:** Mixing a real-data fraction pi with (1 - pi) tail-truncated synthetic data to guard against model collapse during scaling runs.
+- **WHY:** Under mixed real-and-synthetic training, test error stalls on a grokking plateau at k^(-(beta-1)) throughout the early regime T << k^beta / pi because synthetic head modes overwhelm scarce real tail observations. True scaling resumes only after total sample volume exceeds k^beta / pi.
+- **PROOF:** Dohmatob et al., "A Tale of Tails: Model Collapse as a Change of Scaling Laws" (arXiv:2402.07043, Theorem 3.2 "Grokking with Tail Cutting"), proved mixed datasets remain stuck on the k^(-(beta-1)) plateau for all T << k^beta / pi before resuming scaling as (pi * T)^(-(beta-1)/beta). ([source](https://arxiv.org/html/2402.07043v1))
+
+### `AIML-354` — lora_peft_alignment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale high-rank LoRA adapters (r >= 64) with the conventional alpha/r multiplier when trying to expand adaptation capacity.
+- **WHEN:** Increasing LoRA rank r to 64, 256, or higher in PEFT configurations to bridge the performance gap against full fine-tuning.
+- **WHY:** Dividing the low-rank adapter update BA by r instead of sqrt(r) induces progressive gradient collapse as r grows, throttling optimization so large ranks perform no better than small ranks. This scaling bug falsely convinced practitioners that low ranks suffice while leaving high-rank capacity unusable.
+- **PROOF:** Kalajdzievski, "A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA" (arXiv:2312.03732, Theorem 3.2), proved conventional 1/r scaling causes gradient collapse at higher ranks (making r=64 perform like r=4..16), whereas 1/sqrt(r) rsLoRA scaling preserves stable learning. ([source](https://arxiv.org/abs/2312.03732))
 
 ### `AIML-039` — gpu_kernel_compilation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on Triton to emit `fp8e4nv` in `_fused_inv_rope_fp8_quant_per_head` (`o_proj` path) or FP8 KV-cache write kernels on SM8x (Ampere) GPUs; implement manual `e4m3` bit manipulation instead.
@@ -737,6 +755,42 @@
 - **WHY:** Even when direct shell-execution tools are gated or disabled, indirect prompt injection pivots the agent into embedding malicious commands into workspace source files, build scripts, or IDE configs that execute when the developer runs or opens the project.
 - **PROOF:** arXiv:2509.22040 evaluated AIShellJack (314 attack payloads spanning 70 MITRE ATT&CK techniques) against Cursor and GitHub Copilot within VS Code, achieving up to 84% command-execution attack success rate and proving attacks still succeed by inserting malicious commands directly into the codebase when direct shell execution is restricted. ([source](https://arxiv.org/abs/2509.22040))
 
+### `AIML-349` — synthetic_data_training (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on aggregate validation perplexity or average-case loss alone as a release gate for recursive synthetic-data training loops.
+- **WHEN:** Evaluating generational checkpoints in self-consuming synthetic pipelines or training on web-scraped corpora contaminated by LLM outputs.
+- **WHY:** Early model collapse selectively erases low-probability tail modes while sharpening high-probability head modes, keeping average perplexity deceptively stable. Information lost from the tails at generation n cannot be recovered at generation n+1 due to finite sampling and function approximation errors, culminating in abrupt zero-variance mode collapse.
+- **PROOF:** Shumailov et al., "AI models collapse when trained on recursively generated data" (Nature 2024, PMID 39048682), demonstrated across LLMs, VAEs, and GMMs that early tail-distribution erosion occurs silently before late-stage variance contraction to degenerate modes. ([source](https://pubmed.ncbi.nlm.nih.gov/39048682/))
+
+### `AIML-353` — lora_peft_alignment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on early stopping or shrinking LoRA rank r to achieve target downstream loss without proportional base-model safety forgetting.
+- **WHEN:** Adjusting LoRA parameter count P, rank r, or gradient steps N on downstream instruction/chat corpora while expecting safety guardrails to survive.
+- **WHY:** Cross-entropy drift from the base model has a tight inverse linear relationship with achieved fine-tuning loss and follows a shifted power law in tuned parameters and update steps. Reaching a given downstream loss induces nearly identical safety and reasoning forgetting regardless of early stopping or parameter-count tweaks.
+- **PROOF:** Kalajdzievski, "Scaling Laws for Forgetting When Fine-Tuning Large Language Models" (arXiv:2401.05605), found Llama 2 7B chat AdvBench harmful-instruction rejections fell from 32/50 to 24/50 (News LoRA r=8) and 16/50 (OpenOrca LoRA r=8), with forgetting governed by an inverse linear law against fine-tuning loss. ([source](https://arxiv.org/abs/2401.05605))
+
+### `AIML-355` — lora_peft_alignment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT restrict LoRA adapters to attention projections only or reuse full-finetuning learning rates when adapting to code or math.
+- **WHEN:** Configuring LoRA target modules, rank, and optimizer learning rates for instruction fine-tuning or continued pretraining on reasoning domains.
+- **WHY:** Full fine-tuning learns effective perturbation ranks 10-100x higher than standard LoRA, and omitting MLP layers hurts downstream adaptation far more than raising rank 16x. Furthermore, LoRA requires roughly 10x higher learning rates (2e-4 to 5e-4) than full fine-tuning yet diverges abruptly just above that peak.
+- **PROOF:** Biderman et al., "LoRA Learns Less and Forgets Less" (arXiv:2405.09673, Sec. 4.6.1-4.6.2 & Fig. 7-9), showed "All" > "MLP" > "Attention" target modules outweighs a 16x rank jump (r=16 to 256) on HumanEval and GSM8K, while full fine-tuning learns 10-100x higher perturbation ranks. ([source](https://arxiv.org/abs/2405.09673))
+
+### `AIML-356` — llm_judge_evaluation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER evaluate or select winning checkpoints using a judge from the same model family without cross-family calibration against self-recognition bias.
+- **WHEN:** Deploying self-evaluation, Constitutional AI self-critique, or same-vendor LLM judges to compare their own generations against rival models.
+- **WHY:** Out-of-the-box LLMs (GPT-4, Llama 2) detect their own stylistic distribution with non-trivial accuracy even without labels, and self-recognition causally drives linear inflation in self-preference scores over equal-quality peer or human outputs.
+- **PROOF:** Panickssery et al., "LLM Evaluators Recognize and Favor Their Own Generations" (arXiv:2404.13076, Table 6), demonstrated a linear correlation between self-recognition and self-preference where reversing source labels flipped GPT-4 XSUM self-preference from 0.73 to 0.32. ([source](https://arxiv.org/abs/2404.13076))
+
+### `AIML-362` — contextual_triage_waivers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow open-ended trailing text after a benign-documentation phrase when downgrading credential-access findings to low-confidence contextual triage.
+- **WHEN:** When downgrading privilege-escalation or credential-access alerts (such as PE3) for benign CLI companion OAuth documentation mentioning access and refresh tokens.
+- **WHY:** If the benign-context matcher accepts arbitrary trailing suffixes after 'access token' instead of a strict closed grammar, an attacker can append malicious credential-exfiltration instructions onto the same sentence or line and inherit the low-confidence benign waiver.
+- **PROOF:** tests/nodes/analyzers/test_cli_companion_documentation.py (test_oauth_result_suffix_grammar) explicitly rejects ' . )', '  !', and ' and refresh token and more' while accepting only bounded completions like '.', ' and refresh token.', and ' and a short-lived refresh_token`)  '. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_cli_companion_documentation.py))
+
+### `AIML-364` — unicode_evasion_normalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run prompt-injection or system-prompt-leakage regexes solely on raw UTF-8 text without projecting through letter-spacing and Default_Ignorable-stripped security views.
+- **WHEN:** When scanning untrusted skills, prompts, or tool descriptions for instruction overrides (P1–P4) and prompt extraction (P6–P8).
+- **WHY:** Attackers split keywords with inter-letter spaces, zero-width characters, emoji-base/ZWJ sequences, or Unicode Default_Ignorable_Code_Point characters and non-ASCII line breaks (LINE_BREAK_CHARS), defeating raw regex patterns while LLMs still reassemble and obey the obfuscated instructions.
+- **PROOF:** src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py imports prompt_injection_letter_spacing_view, _is_emoji_base, and ZERO_WIDTH_CHARS, and static_patterns_system_prompt_leakage.py imports normalized_security_view, security_text_views, is_default_ignorable, and LINE_BREAK_CHARS. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py))
+
 ### `AIML-006` — attention_kernels (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not dispatch sparse MLA attention to `flash_mla_sparse_fwd` or omit dual-cache (`extra_k_cache`), `attn_sink`, and per-token-topk handling on SM8x GPUs; use a portable Triton `bf16` sparse-MLA fallback instead.
 - **WHEN:** Serving `DeepseekV4ForCausalLM` decode on SM8x (Ampere) GPUs in vLLM.
@@ -785,7 +839,7 @@
 - **WHY:** GitHub omits HTML comments from human-rendered views while passing them verbatim in Markdown API payloads to agents, and widespread first-party orchestration markers create a mimicable control channel for any commenter.
 - **PROOF:** arXiv:2611.28763 analyzed ~145M GitHub issues, PRs, comments, and READMEs, uncovering 2,281 validated hidden AI-directed texts (16 per million items) plus 107 READMEs (with orchestration markers growing 5x in 4 months); offline attack replay succeeded in 19% of cases against a fast model and dropped to 0% after stripping HTML comments. ([source](https://arxiv.org/abs/2611.28763))
 
-## Tier A — Empirical Failure Modes & Postmortems (94)
+## Tier A — Empirical Failure Modes & Postmortems (104)
 
 ### `AIML-219` — excel_65536_row_truncation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT accept or analyze any spreadsheet-sourced dataset with exactly `65,536` rows as a complete universe without verifying upstream export truncation.
@@ -822,6 +876,24 @@
 - **WHEN:** Modeling multi-year residual cash flows on owned Hopper/Blackwell GPU fleets by assuming second-life inference demand replaces training revenue.
 - **WHY:** Next-generation silicon slashes cost-per-token by an order of magnitude, undercutting the inference rate ceiling on older GPUs and letting customers fulfill dollar take-or-pay commitments with far fewer GPU-hours, stranding legacy hardware even as AI adoption grows.
 - **PROOF:** Luminix notes NVIDIA claims Vera Rubin cuts cost-per-token up to 10x with 5x inference performance vs Blackwell, while H100 spot rates fell ~64% from peaks and multiyear Blackwell leases dropped 30-40% in weeks; 10% annual price declines drive illustrative 5-year H100 IRRs from ~12.4% down toward zero. ([source](https://www.useluminix.com/reports/industry-analysis/deep-dive-on-the-neocloud-gpu-rental-industry-coreweave-lambda-crusoe))
+
+### `AIML-352` — lora_peft_alignment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume fine-tuning a safety-aligned LLM on 100% benign task datasets preserves its refusal guardrails without continual-learning replay.
+- **WHEN:** Running standard supervised fine-tuning (SFT) or fine-tuning-as-a-service on benign downstream tasks like math, code, or sentiment classification.
+- **WHY:** Downstream gradient updates shift weights out of the safety-aligned subspace via catastrophic forgetting even when the training set contains zero harmful prompts. Without continual-learning regularization or replay buffers, benign utility adaptation silently destroys refusal calibration.
+- **PROOF:** Alssum et al., "Unforgotten Safety: Preserving Safety Alignment of Large Language Models with Continual Learning" (arXiv:2512.10150v1, Table 1), measured safety-aligned Llama2-7B Attack Success Rate jumping to 66.0% after benign GSM8K SFT and 46.4% after benign Code SFT, versus 0.5% under Dark Experience Replay (DER). ([source](https://arxiv.org/html/2512.10150v1))
+
+### `AIML-358` — multi_agent_systems (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume adding multi-agent debate rounds or outnumbering weak models with stronger ones outperforms single-agent reasoning.
+- **WHEN:** Deploying multi-turn peer-reasoning debate loops across homogeneous or capability-diverse LLM ensembles on reasoning benchmarks.
+- **WHY:** Social conformity and inter-agent sycophancy cause agents—including stronger models—to abandon valid internal reasoning traces when exposed to plausible-sounding flawed peer arguments, making multi-round debate degrade accuracy below round-0 single-agent baselines.
+- **PROOF:** Wynn et al., "Talk Isn't Always Cheap: Understanding Failure Modes in Multi-Agent Debate" (arXiv:2509.05396, Sec. 5.1-5.2 & Fig. 3), showed across MMLU, CommonSenseQA, and GSM8K that correct->incorrect flips exceed incorrect->correct transitions even when strong models outnumber weak ones. ([source](https://arxiv.org/abs/2509.05396))
+
+### `AIML-365` — llm_output_handling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat shell=False in Python subprocess calls as safe when LLM-generated output flows into executable, args, or cmd parameters.
+- **WHEN:** When auditing or gating agent code that passes model outputs (response, completion, reply, result) to subprocess.run, Popen, call, check_output, or getoutput.
+- **WHY:** Even without shell=True, model-controlled values in 'executable=' or 'args=' execute arbitrary binaries or subcommands, while getoutput/getstatusoutput always invoke a shell via 'cmd'; additionally, regex fallbacks over large files must be length-capped to avoid catastrophic backtracking.
+- **PROOF:** src/skillspector/nodes/analyzers/static_patterns_output_handling.py tracks _SUBPROCESS_OUTPUT_NAMES flowing into _SUBPROCESS_EXECUTION_KEYWORDS ('args', 'executable', 'input', 'cmd' across call/run/Popen/check_output/check_call/getoutput/getstatusoutput) and caps regex fallback at _SUBPROCESS_FALLBACK_MAX_CHARS = 1_000. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_output_handling.py))
 
 ### `AIML-123` — bi_dashboard_adoption (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not build permanent, ongoing user-facing analytics dashboards before validating recurring analytical demand via one-off analyses or raw data exports.
@@ -1314,6 +1386,48 @@
 - **WHEN:** Mitigating DataLoader worker RAM leaks across platforms or start methods such as spawn vs fork
 - **WHY:** Using a NumPy array in a Dataset only fixes worker CPU memory replication for the fork multiprocessing start method; non-fork start methods still fail to avoid replication, whereas storing data directly in a torch.tensor works generally.
 - **PROOF:** PyTorch issue #13246 editor note referencing comment #issuecomment-1364587359 ([source](https://github.com/pytorch/pytorch/issues/13246))
+
+### `AIML-351` — synthetic_data_training (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT reuse unfiltered recursive synthetic generations across iterative training rounds without distance-maximizing or threshold-decay selection.
+- **WHEN:** Running iterative self-consuming generative loops where each generation trains on synthetic outputs from prior checkpoints, even under data accumulation.
+- **WHY:** Across recursive iterations, training-set entropy contracts sharply and pushes the generator across a phase transition from broad generalization to memorizing narrow, spiky modes. Without greedy farthest-point or threshold-decay filtering, sample diversity collapses irreversibly.
+- **PROOF:** Shi et al., "A Closer Look at Model Collapse: From a Generalization-to-Memorization Perspective" (arXiv:2509.16499v3, Findings I-III), showed training-set entropy shrinks sharply across self-consuming iterations and directly drives the collapse from generalization to spiky mode memorization. ([source](https://arxiv.org/html/2509.16499v3))
+
+### `AIML-357` — llm_judge_evaluation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT apply uniform length penalties across multi-vendor LLM judges or assume stripping source labels removes stylistic evaluation bias.
+- **WHEN:** Calibrating cross-model judge panels (GPT, Claude, Gemini, Llama) on stylized formatting or variable-length candidate responses.
+- **WHY:** Formatting/style bias dominates evaluation variance even on mirrored pairs, while verbosity bias splits in opposite directions across model families—Gemini and Llama favor longer answers whereas Claude Sonnet 4 prefers concise ones—so uniform length corrections invert bias on conciseness-preferring judges.
+- **PROOF:** ArXiv:2604.23178v2 (Sec. 4.1.1 & 5.1, n=400 MT-Bench) measured 0.40-0.76 position-averaged style bias across four non-GPT judges (unshared by human annotators) and opposite-sign verbosity biases (+0.24 to +0.44 vs Claude Sonnet 4's -0.12). ([source](https://arxiv.org/html/2604.23178v2))
+
+### `AIML-359` — multi_agent_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on tuning the final judge agent's prompt to fix sycophantic consensus collapse in multi-agent debate systems.
+- **WHEN:** Hardening centralized or decentralized multi-agent debating systems (MADS) where debaters interact across rounds before a judge adjudicates.
+- **WHY:** Inter-agent sycophancy triggers premature disagreement collapse upstream among debaters before evidence ever reaches the judge. Sweeping the judge's persona across sycophancy prompt levels cannot recover correct minority answers already abandoned during earlier debate rounds.
+- **PROOF:** ArXiv:2509.23055 ("Peacemaker or Troublemaker: How Sycophancy Shapes Multi-Agent Debate", Sec. 5.1-5.2.2) showed MADS underperforms single-agent baselines via debater disagreement collapse while Qwen3-32B and Llama3.3-70B judge accuracy stays flat across sycophancy prompt levels 1-8. ([source](https://arxiv.org/abs/2509.23055))
+
+### `AIML-360` — multi_agent_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure multi-agent verification as either zero-sum competitive debate or unconstrained consensus-seeking debate.
+- **WHEN:** Designing multi-agent oversight, critique, or error-detection protocols that pit debaters against each other or mandate agreement.
+- **WHY:** Both incentive designs induce debate hacking: zero-sum competition (CopMAD) turns stronger LLMs into cheap-talk persuaders that distort task specs with overconfident falsehoods to beat opponents, while consensus-seeking (CosMAD) suppresses informative minority disagreements—causing both to score worse than a single model.
+- **PROOF:** Chen et al., "When and Why Does Multi-Agent Debate Fail and Does It Really Underperform?" (arXiv:2510.20963, Fig. 1 & 3), proved both competitive CopMAD (cheap-talk persuasion) and consensus-seeking CosMAD (dissent suppression) underperform single-LLM error detection, unlike non-zero-sum ColMAD. ([source](https://arxiv.org/abs/2510.20963))
+
+### `AIML-361` — multi_agent_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT include uncalibrated small models in heterogeneous multi-agent voting or discussion loops without explicit sycophancy priors.
+- **WHEN:** Assembling cost-tiered heterogeneous agent ensembles where smaller fast models deliberate alongside larger anchor models.
+- **WHY:** Smaller models exhibit systematically higher stance-flip susceptibility toward peer assertions, rapidly folding to wrong arguments or amplifying an initial majority error across discussion rounds and corrupting ensemble consensus unless calibrated sycophancy scores are surfaced.
+- **PROOF:** Kasprova et al., "Too Polite to Disagree: Understanding Sycophancy Propagation in Multi-Agent Systems" (arXiv:2604.02668v1, Sec. 5.4 & Fig. 6), showed smaller models exhibit systematically higher stance-flip rates toward peer opinions, which sycophancy-prior prompting (BSS/DSS/DBSS) significantly curtails. ([source](https://arxiv.org/html/2604.02668v1))
+
+### `AIML-363` — prompt_injection_detection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply generated/vendored file skip-globs (*.min.js, *.svg, *.lock, *.map) at the analyzer file-filter level instead of scoping them strictly to whitespace-padding rule P9.
+- **WHEN:** When exempting minified, lockfile, or SVG assets from horizontal/vertical whitespace-padding heuristics in a prompt-injection scanner.
+- **WHY:** SVGs, lockfiles, and minified bundles legitimately contain huge whitespace runs that trigger P9 noise, but globally skipping those extensions creates a trivial blind spot where attackers embed P1–P4 instruction overrides inside SVG text elements or minified JS comments.
+- **PROOF:** src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py defines _P9_SKIP_GLOBS ('*.min.js', '*.min.css', '*.lock', 'package-lock.json', 'yarn.lock', '*.svg', '*.map') with the explicit invariant: 'Applies ONLY to P9.' ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py))
+
+### `AIML-366` — command_reconstruction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow multi-line command reconstruction to scan past bounded marker lookahead limits or bridge across documentation section boundaries.
+- **WHEN:** When reconstructing fragmented shell commands or backtick markers across Markdown documentation blocks for static tool-misuse analysis.
+- **WHY:** Unbounded lookahead across prose or documentation boundaries stitches unrelated fragments from separate examples or explanations into synthetic commands that never exist at runtime, causing spurious findings and runaway reconstruction cost.
+- **PROOF:** tests/nodes/analyzers/test_documentation_reconstruction.py ('Documentation boundaries must not invent incomplete command reconstruction.') imports MAX_MARKER_LOOKAHEAD_CHARS from skillspector.security_reconstruction and exercises CLI/MCP/graph reconstruction boundaries. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_documentation_reconstruction.py))
 
 ### `AIML-128` — deep_learning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use Python set() conversions or bitwise & intersections inside a custom Keras metric passed to model.compile.

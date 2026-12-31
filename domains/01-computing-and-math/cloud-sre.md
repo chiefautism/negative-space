@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`123` distilled walls · `27` Diamond S3)
+# Cloud Infrastructure & SRE Outages (`137` distilled walls · `30` Diamond S3)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
 
 ### `SRE-015` — multi_tenant_cloud_covert_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume isolating or monitoring the memory subsystem prevents cross-core, cross-VM covert channels in public cloud multi-tenant environments.
@@ -46,6 +46,18 @@
 - **WHEN:** When deploying network configuration changes across heterogeneous data centers where a small fraction of sites carries disproportionate global traffic.
 - **WHY:** Omitting the core topology until the final rollout step prevents early canaries from catching spine-specific regressions; when the change finally hits all spines together, 4% of locations can knock out 50% of global HTTP requests.
 - **PROOF:** Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) noting the stagger policy omitted Multi-Colo PoP (MCP) data centers until the final step, impacting 19 sites carrying 50% of global HTTP requests. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `SRE-180` — dns_caching_and_resolution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy an authoritative DNS zone with a multi-hour SOA MINIMUM field when services resolve newly provisioned or blue-green hostnames.
+- **WHEN:** When clients or intermediate caches (like CoreDNS) query a hostname moments before its DNS record finishes provisioning.
+- **WHY:** RFC 2308 specifies negative cache duration as the lower of the SOA record's own TTL and its MINIMUM field; a single premature NXDOMAIN or NODATA response is pinned in recursive caches for hours, causing persistent lookup failures long after the record is created.
+- **PROOF:** RFC 2308 repurposed the SOA MINIMUM field as the negative caching ceiling (minimum of SOA TTL and SOA MINIMUM), pinning NXDOMAIN/NODATA responses for hours even a minute after the authoritative record is created. ([source](https://safeguard.sh/resources/blog/dns-negative-caching-nxdomain-delay-explained))
+
+### `SRE-183` — dns_caching_and_resolution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT route parallel glibc A and AAAA UDP DNS lookups through iptables/IPVS ClusterIP DNAT without NodeLocal DNSCache or TCP fallback.
+- **WHEN:** When glibc-based pods send simultaneous A and AAAA UDP queries over a shared source port to a Kubernetes ClusterIP DNS service.
+- **WHY:** Two identical 5-tuple UDP packets hit the kernel Netfilter conntrack DNAT table simultaneously, triggering an insert race condition that silently drops one packet; glibc receives no error and blocks for its hardcoded 5.00-second retransmission timeout before retrying.
+- **PROOF:** Linux Netfilter conntrack DNAT race analyses demonstrate parallel glibc A/AAAA UDP queries sharing a source port colliding on table insertion, silently dropping one packet and triggering glibc's 5.00-second timeout (mitigated by NodeLocal DNSCache over TCP). ([source](https://www.codewithkarani.com/blog/kubernetes-dns-timeouts-ndots-conntrack-race))
 
 ### `SRE-061` — windows_device_name_dos (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT route HTTP or JSP path parameters to Windows file APIs without rejecting reserved MS-DOS device names.
@@ -227,6 +239,36 @@
 - **WHY:** Once a negative interval poisons smoothed state, the corrupted negative value persists across subsequent requests until the clock finishes rewinding or processes are restarted, continuously triggering selection errors.
 - **PROOF:** John Graham-Cumming (Cloudflare Jan 1, 2017 leap second postmortem) explaining the patch where RRDNS checks for negative deltas and forgets current upstream performance until the clock stops rewinding. ([source](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/))
 
+### `SRE-177` — kubernetes_cpu_scheduling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER set tight Kubernetes CPU limits on latency-sensitive multi-threaded services assuming <20% average CPU utilization prevents throttling.
+- **WHEN:** When a multi-threaded runtime (Go, JVM, Node.js workers) runs inside a container with a Kubernetes CPU limit enforced by Linux CFS.
+- **WHY:** Kubernetes configures cpu.cfs_period_us to 100ms and grants an aggregate quota across all cores; 8 parallel threads handling a burst exhaust the full 200ms budget in 10-15ms and the kernel parks every thread for the remaining 85-90ms of the window, spiking tail latency while average CPU looks idle.
+- **PROOF:** Linux CFS quota analysis shows 8 parallel threads burning a 2-core 200ms quota in 10-15ms inside the default 100,000us cpu.cfs_period_us window, causing severe p99/p99.9 tail latency spikes even at 15-30% 1-minute average CPU. ([source](https://autonomops.ai/blog/kubernetes-cpu-throttling/))
+
+### `SRE-178` — kubernetes_cpu_scheduling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enforce Kubernetes CPU limits on unpatched Linux kernels suffering CFS bursty-task-migration accounting bugs for latency-critical pods.
+- **WHEN:** When deploying Kubernetes workloads with CPU limits on nodes running older Linux kernels with CFS quota accounting defects.
+- **WHY:** Upstream CFS bandwidth accounting errors on bursty task migration prematurely deplete container quota and throttle runnable threads even below their configured allocation, causing random multi-hundred-millisecond freezes, liveness probe failures, and dropped TCP connections.
+- **PROOF:** Omio's GKE production postmortem documented random application stalls, dropped health checks, and broken TCP connections traced to Linux kernel CFS bursty task migration tracking errors, prompting removal of CPU limits. ([source](https://engineering.omio.com/cpu-limits-and-aggressive-throttling-in-kubernetes-c5b20bd8a718))
+
+### `SRE-184` — retry_fanout_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT layer proxy/load-balancer retries on top of services that perform concurrent downstream fan-out per request without global concurrency budgets
+- **WHEN:** Operating Envoy/load-balancer automatic retries in front of services that fan out parallel cache or DB queries per request
+- **WHY:** Each proxy retry multiplies total downstream fan-out and cache-fill traffic onto already CPU-starved workers and shared Redis pools, turning marginal latency degradation into catastrophic cache OOM and connection exhaustion.
+- **PROOF:** PostHog Feature Flags Outages (2025-10-21): under CPU pressure, Envoy LB retries spawned new concurrent requests, each issuing multiple concurrent Redis reads and Postgres->Redis cache transfers, exhausting Redis memory and connections (38% error rate). ([source](https://github.com/PostHog/post-mortems/blob/main/2025-10-21-feature-flags-recurring-outages.md))
+
+### `SRE-187` — redis_startup_readiness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat TCP port connectivity on Redis startup as proof that the server is ready to execute commands.
+- **WHEN:** Configuring microservice startup ordering, Kubernetes TCP readiness probes, or client pools against persisted Redis instances.
+- **WHY:** Redis opens its listening TCP socket before finishing loading persisted datasets into memory. Clients and health checks that treat an open TCP port as service readiness immediately fail with 'LOADING Redis is loading the dataset in memory' exceptions until initialization completes.
+- **PROOF:** Redis issue #4624 (https://github.com/redis/redis/issues/4624, referencing Spring Jira DATAREDIS-757): reports client crashes with 'LOADING Redis is loading the dataset in memory' because Redis opens its TCP port before dataset loading finishes. ([source](https://github.com/redis/redis/issues/4624))
+
+### `SRE-189` — distributed_clocks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume bounded-uncertainty global clock services like Spanner's TrueTime can be replicated with commodity NTP or unmanaged GPS hardware.
+- **WHEN:** When architecting globally distributed transactions or linearizable storage relying on tightly bounded physical clock drift.
+- **WHY:** Even Google's TrueTime required sixteen dedicated senior SREs and extraordinary operational escalations—including contacting the US Air Force about malfunctioning satellites—to maintain clock uncertainty bounds.
+- **PROOF:** readme.zh.md (日期和时间 section): cites 'TrueTime 并不容易复制' noting Google's Spanner clock service required 16 senior SREs whose measures even included calling the US Air Force to tell them their satellites were malfunctioning. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
 ### `SRE-004` — container_cluster_networking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT deploy Redis Cluster across multiple hosts inside Docker containers using default node self-advertisement without `announce-ip` and `announce-port` (or externally routable address overrides).
 - **WHEN:** Running a multi-host Redis Cluster where nodes execute inside Docker containers behind internal container network interfaces.
@@ -287,7 +329,7 @@
 - **WHY:** Unexpected operator precedence miscomputes required buffer lengths, producing undersized allocations that trigger memory corruption and service crashes.
 - **PROOF:** CWE-783; CVE-2026-7270 and CVE-2008-0599 (unparenthesized precedence errors miscalculate buffer sizes). ([source](https://cwe.mitre.org/data/definitions/783.html))
 
-## Tier A — Empirical Failure Modes & Postmortems (74)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `SRE-024` — managed_database_disaster_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a deleted managed database's backups are permanently erased merely because they disappear from the cloud provider's web console after instance removal.
@@ -366,6 +408,12 @@
 - **WHEN:** When designing overload mitigation and backpressure policies for distributed services handling complex interdependent request graphs.
 - **WHY:** Changing policy only under overload introduces modal behavior whose state transitions are hard to reason about, creating abrupt regime shifts rather than predictable, smooth degradation.
 - **PROOF:** Marc Brooker ("Metastability and Distributed Systems") warning against changing policy during overload because "modes are bad" and introduce modal behavior that is hard to reason about. ([source](https://brooker.co.za/blog/2021/05/24/metastable.html))
+
+### `SRE-185` — timeout_tuning_cascades (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tighten database connection acquisition timeouts during high-load periods without auditing downstream retry amplification and pool behavior
+- **WHEN:** Adjusting database pool acquisition or RPC timeouts in production services with automated retry or restart loops
+- **WHY:** Shortening acquisition timeouts reduces tolerance for transient queue spikes; once latency crosses the tighter threshold, mass failures trigger retry storms and restarts that further degrade the database beyond recovery.
+- **PROOF:** PostHog Feature Flags Outage (2025-09-29): PR #38686 lowered DB connection timeout from 1s to 300ms just as writer DB load spiked from person ingestion, triggering immediate pool timeouts, crash loops, and a 108-minute outage. ([source](https://github.com/PostHog/post-mortems/blob/main/2025-09-29-flags-is-down.md))
 
 ### `SRE-025` — patroni_high_availability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not include Patroni's heartbeat query in `pg_stat_statements` tracking when running a Patroni version that supports excluding it.
@@ -685,6 +733,24 @@
 - **WHY:** A brief trigger pushes the system into a self-sustaining positive-feedback trough—amplified by client retries, cold cache misses hitting the DB, or link-imbalance overload—that keeps goodput near zero permanently after the trigger vanishes unless traffic is forcibly shed.
 - **PROOF:** Bronson et al. "Metastable Failures in Distributed Systems" (HotOS '21) & Huang et al. "Metastable Failures in the Wild" (OSDI '22): studied 22 metastable outages across 11 organizations, finding >=4 of 15 major AWS outages over a decade were metastable. ([source](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf))
 
+### `SRE-179` — kubernetes_cpu_scheduling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT blindly reduce cpu.cfs_period_us to 10ms across dense multi-tenant Kubernetes nodes without benchmarking kernel scheduler overhead.
+- **WHEN:** When attempting to mitigate 100ms CFS tail-latency throttling on nodes hosting many CPU-limited containers.
+- **WHY:** Reducing cpu.cfs_period_us from 100,000us to 10,000us forces the kernel CFS bandwidth timer to replenish and enforce cgroup quotas 10x more frequently across every throttled cgroup, increasing kernel scheduler CPU overhead and degrading aggregate node throughput on dense clusters.
+- **PROOF:** Linux CFS tuning benchmarks and kernel 5.14+ cpu.cfs_burst_us design notes document that 10,000us periods smooth burst stalls at the cost of measurable scheduler CPU overhead on dense nodes, motivating burst-credit accumulation instead. ([source](https://zop.dev/resources/blogs/cpu-throttling-is-lying-to-you-why-your-container-limits-bleed-latency))
+
+### `SRE-181` — dns_caching_and_resolution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT run JVM services against dynamic cloud endpoints (ELBs, failovers, blue/green IPs) with default java.security networkaddress.cache settings.
+- **WHEN:** When a Java application connects to downstream services whose IP addresses rotate or fail over while DNS records use short TTLs.
+- **WHY:** Java's InetAddress maintains an internal cache independent of DNS TTLs, pinning traffic to dead IPs after failover while networkaddress.cache.negative.ttl short-circuits subsequent connection retries for 10 seconds without even hitting the network.
+- **PROOF:** JVM java.net.InetAddress policy caches positive resolutions forever under a SecurityManager (or 30s depending on JDK) via networkaddress.cache.ttl and caches UnknownHostException failures for 10 seconds via networkaddress.cache.negative.ttl. ([source](https://medium.com/@jaethon96/how-is-dns-managed-in-jvm-0b1cadd08ba2))
+
+### `SRE-182` — dns_caching_and_resolution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER issue un-dotted external FQDN lookups without a trailing dot inside Kubernetes pods configured with the default ndots:5.
+- **WHEN:** When containerized services resolve external hostnames with fewer than five dots (e.g., api.stripe.com) under Kubernetes default /etc/resolv.conf.
+- **WHY:** Because 2 dots < ndots:5, glibc treats the hostname as relative and sequentially appends every cluster search domain (default.svc.cluster.local, svc.cluster.local, etc.) before querying the root FQDN—multiplying DNS QPS to CoreDNS with guaranteed NXDOMAIN responses.
+- **PROOF:** Kubernetes /etc/resolv.conf ndots:5 behavior forces 2-dot external domains like api.stripe.com through sequential local cluster search-path NXDOMAIN queries before attempting absolute resolution, amplifying CoreDNS load. ([source](https://medium.com/@a.warkhade98/the-issue-159436266391))
+
 ### `SRE-021` — cloud_api_control_plane (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.
 - **WHEN:** When executing a destructive cloud CLI or IaC decommission command against a managed database instance.
@@ -733,7 +799,19 @@
 - **WHY:** The Dockerfile builder does not interpolate ARG or ENV variables inside the --chown flag and instead performs UID/GID lookup on the literal "$owner" string, immediately failing docker build with a missing-user error.
 - **PROOF:** moby/moby#35018 on Docker 17.09.0-ce (API 1.32): ADD --chown=$owner . /tmp/build/platform3 fails with "unable to convert uid/gid chown string to host mapping: can't find uid for user $owner: no such user: $owner". ([source](https://github.com/moby/moby/issues/35018))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+### `SRE-186` — container_abi_and_extensions (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume generic linux_arm64 extension binaries are drop-in compatible when an engine requests a toolchain-qualified ABI path like linux_arm64_gcc4.
+- **WHEN:** Deploying Python database wheels inside slim Linux ARM64 Docker containers that dynamically download native C++ extensions at runtime.
+- **WHY:** The wheel's build toolchain determines the extension platform tag (such as `linux_arm64_gcc4`), which may lack prebuilt artifacts on the extension mirror and reject ABI-incompatible `linux_arm64` binaries even if cached manually.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/8035 — Inside `python:3.11-slim` on arm64/aarch64, DuckDB 0.8.1 fails to download `.../v0.8.1/linux_arm64_gcc4/httpfs.duckdb_extension.gz`, and manually placing `linux_arm64` binaries into `~/.duckdb/extensions/v0.8.1/linux_arm64_gcc4/` fails to load. ([source](https://github.com/duckdb/duckdb/issues/8035))
+
+### `SRE-188` — redis_cluster_tls (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT deploy Redis Cluster with TLS SNI hostname validation in Kubernetes using IP-only node topology announcements.
+- **WHEN:** Operating TLS-encrypted Redis Cluster topologies in Kubernetes or service meshes enforcing SNI hostname verification.
+- **WHY:** Standard Redis Cluster node discovery and MOVED/ASK redirections announce raw IP addresses rather than DNS hostnames. When TLS clients or Kubernetes policies enforce SNI hostname validation, IP-based redirections fail certificate verification unless explicit cluster hostname support is configured.
+- **PROOF:** Redis issue #8948 (https://github.com/redis/redis/issues/8948): identifies missing hostname support for TLS SNI validation as a cluster management blocker in Kubernetes environments. ([source](https://github.com/redis/redis/issues/8948))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `SRE-140` — capacity_headroom_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER optimize a system solely for the common/happy case or strip excess capacity down to the minimum required for steady-state traffic.
@@ -746,3 +824,9 @@
 - **WHEN:** Publishing large binary distributions (such as PyTorch CUDA wheels) to custom PEP 503 package indices
 - **WHY:** Without PEP 503 URL hashes and PEP 658 metadata sidecars, dependency resolvers like Poetry cannot inspect Requires-Dist or verify artifact hashes remotely and must repeatedly download entire multi-hundred-MB wheels.
 - **PROOF:** PyTorch issue #76557 (Pip packaging and publishing improvements in pytorch wheels for better integration with poetry, items 1 and 2) ([source](https://github.com/pytorch/pytorch/issues/76557))
+
+### `SRE-190` — ci_link_checking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER let automated link checkers replace live URLs returning HTTP 403 to bots with archive links when browsers still load the page.
+- **WHEN:** When configuring automated CI link checkers (such as lychee) against domains with anti-bot protections.
+- **WHY:** Domains like medium.com return HTTP 403 to automated crawlers while serving full content to browsers; replacing them with archive links solely to pass CI deprives readers of the live page, whereas only true 404s need replacement.
+- **PROOF:** .github/contributing.zh.md (URL section): explicitly distinguishes crawler-blocking 403 responses (such as medium.com, excluded via [tool.lychee] exclude in pyproject.toml) from reader-broken 404s. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md))

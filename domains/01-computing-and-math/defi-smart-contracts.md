@@ -1,9 +1,9 @@
-# DeFi, Smart Contracts & MEV (`206` distilled walls · `63` Diamond S3)
+# DeFi, Smart Contracts & MEV (`226` distilled walls · `66` Diamond S3)
 
 > Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (160)
 
 ### `DEFI-004` — amm_fee_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER average or weight swap fees over the pool's asset ratio instead of the actual token amount sold.
@@ -316,6 +316,24 @@
 - **WHEN:** When tuning LMD-GHOST fork-choice weights for scheduled slot proposers against delayed or withheld adversarial blocks.
 - **WHY:** An adversary with minimal stake can withhold a block and self-attestations ex-ante, releasing them later to reorg out subsequent honest blocks.
 - **PROOF:** "Three Attacks on Proof-of-Stake Ethereum" (arXiv:2110.10086) proving short-range ex-ante reorgs with vanishingly small stake, motivating Ethereum Proposer Boost. ([source](https://ethereum.org/developers/docs/consensus-mechanisms/pos/attack-and-defense/))
+
+### `DEFI-353` — solana_anchor_account_lifecycle (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER close a Solana account solely by draining its lamports to zero without zeroing data and overwriting the Anchor discriminator.
+- **WHEN:** Implementing manual account closure or rent reclamation in Solana programs outside Anchor's #[account(close = ...)] macro.
+- **WHY:** The Solana runtime only garbage-collects zero-lamport accounts after the transaction finishes, so an attacker can refund lamports in a subsequent instruction within the same atomic transaction to revive stale account state and bypass initialization guards.
+- **PROOF:** Anchor mitigates this via #[account(close = destination)] which zeroes data and writes CLOSED_ACCOUNT_DISCRIMINATOR; manual closures missing these steps fail revival checks (fuzzinglabs.com, vaultcheck.ai). ([source](https://vaultcheck.ai/downloads/solana-technical-guide.pdf))
+
+### `DEFI-367` — memory_gas_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER make external calls—even with a tiny gas stipend and discarded return data—to untrusted targets in critical user flows without bounding RETURNDATACOPY
+- **WHEN:** Calling untrusted external addresses via `(bool success, ) = target.call{gas: stipend}(...)` in withdrawals, unstaking, or callback hooks
+- **WHY:** Solidity (up to at least 0.8.26) automatically issues `RETURNDATACOPY` for the entire return or revert buffer in the caller's frame even when return bytes are omitted, allowing a capped callee to force quadratic memory-expansion OOG in the caller.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unbounded-return-data.md (Victim.callAttacker with gas: 2500 and omitted return bytes vs Attacker.returnExcessData under Solidity 0.8.26) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unbounded-return-data.md))
+
+### `DEFI-370` — meta_tx_gas_griefing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark a meta-transaction payload as executed in a relayer before enforcing a minimum gasleft() requirement inside the sub-call
+- **WHEN:** Building relayers or multisig forwarders that record replay protection (`executed[hash] = true`) and swallow failed sub-calls or continue execution
+- **WHY:** A malicious forwarder can supply just enough gas for the outer relayer to set `executed[_data] = true` while starving the inner `call` of gas, permanently burning the signed payload and censoring the user's transaction.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/insufficient-gas-griefing.md (Relayer.relay setting executed[_data] = true before innerContract.call without Executor gasleft() check) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/insufficient-gas-griefing.md))
 
 ### `DEFI-307` — cairo_field_arithmetic (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use Cairo felt252 for balance subtraction or >= 0 threshold checks.
@@ -863,6 +881,66 @@
 - **WHY:** Two individually non-overflowing calls to a state-mutating function like add(x) can sum past the unsigned integer maximum on the second transaction, wrapping sellerBalance below the first deposit even though every single-transaction trace appears safe.
 - **PROOF:** Manticore Exercise 2 (Arithmetic overflow through multiple transactions in Overflow.add) requires two sequential symbolic add calls before sellerBalance() drops below the first input. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/manticore/exercises/exercise2.md))
 
+### `DEFI-354` — solana_pda_canonical_bump (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pass a caller-supplied bump seed to Pubkey::create_program_address without verifying it matches Pubkey::find_program_address.
+- **WHEN:** Deriving Program Derived Addresses (PDAs) in Solana Rust or Anchor instructions to enforce unique per-seed state accounts.
+- **WHY:** Multiple valid off-curve bump values (<255) exist for the same logical seed set, allowing an attacker to supply a non-canonical bump to spawn shadow PDAs that bypass uniqueness checks or double-claim per-user allocations.
+- **PROOF:** Pubkey::find_program_address iterates downward from bump 255 to enforce the unique canonical bump; accepting unvalidated bumps in create_program_address enables duplicate PDA state (zealynx.io, neodyme.io). ([source](https://www.zealynx.io/glossary/bump-seed-canonicalization))
+
+### `DEFI-355` — solana_arbitrary_cpi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute invoke_signed with PDA signer seeds against an UncheckedAccount or unvalidated caller-supplied program ID.
+- **WHEN:** Performing Cross-Program Invocations (CPIs) to token, swap, or external callback programs using program-owned PDA authority.
+- **WHY:** Solana CPI forwards the caller's PDA signer privileges directly to the invoked program account; substituting a malicious program ID inherits the PDA signature inside that CPI frame to drain vaults or reassign account ownership.
+- **PROOF:** Anchor enforces target program identity via Program<'info, T>; unvalidated UncheckedAccount targets in invoke_signed expose PDA signer authority to arbitrary CPIs (sentinelone.com, solana.com). ([source](https://www.sentinelone.com/vulnerability-database/cve-2026-45137/))
+
+### `DEFI-356` — solana_collateral_root_of_trust (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust an SPL token account or mint field as valid collateral without checking the root bank, mint authority, and pool provenance.
+- **WHEN:** Accepting external LP tokens or wrapped pool shares as collateral in Solana lending, stablecoin, or vault programs.
+- **WHY:** SPL token accounts only prove balance under an arbitrary mint; if the program fails to verify the mint matches a trusted, program-derived pool or bank account, an attacker can mint worthless custom LP tokens to back unlimited protocol debt.
+- **PROOF:** Cashio Protocol exploit (March 2022, ~$52M loss): missing validation on Saber LP collateral accounts allowed minting billions of unbacked CASH stablecoins (certik.com, medium.com). ([source](https://medium.com/@rohitrohitgjpr/history-of-solana-security-incidents-a-deep-dive-into-outages-exploits-and-evolution-a2b9c4d5e4c3))
+
+### `DEFI-357` — solana_owner_pda_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deserialize fee-accumulator, tick, or oracle accounts without verifying both AccountInfo::owner and canonical PDA seed derivation.
+- **WHEN:** Reading auxiliary state accounts (e.g., CLMM tick arrays or reward accumulators) passed by the caller during fee claims or swaps.
+- **WHY:** In Solana's stateless-program architecture, any caller can create an arbitrary account with identical byte layout and inflated fee-growth fields; without checking program ownership and PDA derivation, the instruction pays out phantom fees from real pools.
+- **PROOF:** Crema Finance exploit (July 2022, ~$8.8M loss): missing owner and PDA validation on CLMM tick accounts allowed injecting forged tick fee accumulators with flash loans (zerodaydev.dev, medium.com). ([source](https://zerodaydev.dev/exploit-data.html))
+
+### `DEFI-358` — move_generics_type_confusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an unconstrained generic type parameter T or unauthenticated phantom type in Move pool, vault, or capability accounting.
+- **WHEN:** Writing generic Move modules on Aptos or Sui that index balances, collateral, or permissions by type parameter <T>.
+- **WHY:** While Move's linear type system prevents duplicating Coin<T> instances, any external module can define a worthless struct and pass it as T unless gated by a registered pool witness or type registry, spoofing collateral or reward accounting.
+- **PROOF:** OtterSec and Zellic Move audits (including Cetus and Scallop ecosystem patterns) flag unconstrained generics and missing witness validation as primary type-confusion vectors (safeedges.in, github.com). ([source](https://github.com/Monethic/awesome-move-security))
+
+### `DEFI-361` — cosmos_ibc_timeout_escrow_lock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume IBC packet timeouts will cleanly refund escrowed tokens without verifying channel-close and light-client expiry edge cases.
+- **WHEN:** Writing custom ibc-go modules or ICS-20 transfer middleware that escrow coins in module accounts across chains.
+- **WHY:** If a counterparty channel closes abruptly or its IBC light client expires before a MsgTimeout is relayed, missing fallback or recovery paths leave original user tokens permanently stranded inside the source module escrow account.
+- **PROOF:** IBC audit checklists and Immunefi/ibc-go security advisories highlight channel-closure and expired-client timeout edges in OnTimeoutPacket as permanent escrow fund-lock vectors (immunefi.com, mintlify.app). ([source](https://immunefi.com/bug-bounty/cosmos/scope/))
+
+### `DEFI-362` — cosmos_ibc_double_refund (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow both OnTimeoutPacket and OnAcknowledgementPacket error handlers to refund escrow without atomic packet commitment deletion.
+- **WHEN:** Implementing custom IBC packet callbacks or middleware wrapping ICS-20 token transfer escrow and mint logic.
+- **WHY:** If a packet commitment is not strictly consumed and verified once per sequence number across both timeout and acknowledgement paths, a relayer or edge-case race can trigger duplicate refunds from the module escrow, inflating supply or draining reserves.
+- **PROOF:** Cosmos IBC auditing standards require strict single-use packet commitment consumption across MsgTimeout and MsgAcknowledgement handlers to prevent double-refund exploits (hackerbane.com, github.com). ([source](https://github.com/cosmos/interchain-security/issues/283))
+
+### `DEFI-364` — l2_evm_equivalence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy contracts using runtime-supplied bytecode in assembly create/create2 on zkSync Era without compile-time bytecode visibility
+- **WHEN:** Writing factory contracts that deploy arbitrary runtime `bytes memory bytecode` via Yul `create` or `create2` for zkSync Era or multi-chain EVM deployments
+- **WHY:** zkSync Era deploys via bytecode hashes in EIP-712 `factoryDeps` and rewrites Yul `datasize`/`dataoffset` at compile time; dynamic runtime bytecode cannot be pre-hashed by the compiler and silently fails despite working on Ethereum Mainnet.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsupported-opcodes.md (myFactory dynamic bytecode create example vs zkSync ContractDeployer and factoryDeps) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsupported-opcodes.md))
+
+### `DEFI-366` — evm_call_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit an extcodesize check or contract-existence verification before treating a low-level call's boolean success as proof of execution
+- **WHEN:** Performing low-level `address.call`, `delegatecall`, or `staticcall` on an arbitrary or unverified target address
+- **WHY:** Unlike high-level contract calls where Solidity inserts `extcodesize` or ABI-decoding checks, the EVM returns `success == true` for low-level calls to EOAs or non-existent/destructed contracts, letting state transitions proceed as if the callee ran.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsafe-low-level-call.md (Successful call to non-existent contract section citing Solidity v0.8.15 control-structures docs) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsafe-low-level-call.md))
+
+### `DEFI-368` — ecdsa_signature_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER track signature replay protection by mapping raw signature bytes instead of the hashed message payload or explicit nonce
+- **WHEN:** Implementing replay protection for ECDSA-signed meta-transactions, claims, or permits on secp256k1
+- **WHY:** Due to elliptic curve x-axis symmetry on secp256k1, anyone can compute `(r, -s mod n)` from a valid `(r, s)` without the private key, producing a distinct valid signature byte string that bypasses `signatureUsed[signature]` checks.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/signature-malleability.md (signatureUsed[signature] mapping exploited via secp256k1 (r, -s mod n) complementary signature) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/signature-malleability.md))
+
 ### `DEFI-081` — solidity_operator_precedence (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not assume Solidity operator precedence matches JavaScript, C, or other mainstream programming languages.
 - **WHEN:** Writing or auditing compound expressions and conditionals in Solidity without explicit parenthesization.
@@ -887,7 +965,7 @@
 - **WHY:** Setting OnComplete to ClearState routes execution to the clear-state program instead of the approval program, bypassing method-level validation checks.
 - **PROOF:** Trail of Bits not-so-smart-contracts/algorand/clear_state_transaction_check: flash-loan take_flash_loan checks app ID and selector on pay_flash_loan without checking OnComplete. ([source](https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/clear_state_transaction_check/README.md))
 
-## Tier A — Empirical Failure Modes & Postmortems (59)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `DEFI-094` — security_benchmarking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT benchmark Ethereum smart-contract analysis tools on mainnet contract datasets without accounting for zero-interaction 'failed honeypots'.
@@ -1231,6 +1309,42 @@
 - **WHY:** Once an exited validator crosses `withdrawable_epoch`, it becomes unslashable even though its `slashed` flag remains false; including the stale slashing causes honest block proposals to fail consensus validation.
 - **PROOF:** sigp/lighthouse GHSA-22w9-383x-536m ([source](https://github.com/sigp/lighthouse/security/advisories/GHSA-22w9-383x-536m))
 
+### `DEFI-359` — sui_shared_object_concurrency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on multi-transaction sequential ordering or exclusive custody assumptions for Sui objects exposed via public_share_object.
+- **WHEN:** Porting account-based Aptos or EVM protocol logic to Sui's object-centric consensus model using shared objects.
+- **WHY:** Shared objects on Sui are globally accessible to concurrent transactions across validators; assuming linear single-caller state progression enables cross-transaction state interleavings, front-running, and invariant violations.
+- **PROOF:** Move/Sui security analyses highlight improper public_share_object transitions and shared-object race conditions as structural concurrency hazards distinct from Aptos Block-STM (safeedges.in, hackenproof.com). ([source](https://safeedges.in/services/lang/move-audit))
+
+### `DEFI-360` — move_vm_gas_metering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unbounded loops over dynamic fields or uncalibrated native cryptographic calls without explicit Move gas-schedule bounds.
+- **WHEN:** Implementing custom Aptos/Sui Move VM natives, gas schedules, or protocol structures backed by dynamic object fields.
+- **WHY:** Mismatch between Move interpreter or adapter gas accounting and actual CPU or storage cost allows attackers to trigger validator DoS via cheap loops or bloat state indefinitely until legitimate transactions exceed block gas limits.
+- **PROOF:** Hackenproof Move VM and Sui/Aptos architecture reviews document gas-metering discrepancies in VM adapters, loops, cryptographic checks, and dynamic-field growth as validator DoS vectors (hackenproof.com, arxiv.org). ([source](https://hackenproof.com/blog/sui-move-smart-contract-security))
+
+### `DEFI-363` — l2_upgrade_timelock_escape_hatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant an un-timelocked L1 multisig authority to upgrade rollup bridge or verifier contracts faster than the forced-inclusion window.
+- **WHEN:** Configuring Security Council emergency powers and upgradeable proxy governance on Optimistic or ZK L2 rollups.
+- **WHY:** Even with a formally verified forced-inclusion hatch and fraud or validity proof system, an un-timelocked multisig can push an instant L1 contract upgrade that invalidates queued exits or drains escrowed L1 collateral before users can escape.
+- **PROOF:** L2BEAT Stage framework and Ethereum rollup security assessments require upgrade timelocks exceeding exit windows and bounded Security Council powers to preserve trustless L1 exit guarantees (blockclarityhub.com, ethereum.org). ([source](https://ethereum.org/developers/tools/l2beat/))
+
+### `DEFI-365` — l2_evm_equivalence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Solidity >=0.8.20 bytecode executes on every EVM-compatible chain without verifying PUSH0 opcode support
+- **WHEN:** Compiling contracts with Solidity >=0.8.20 (Shanghai default) for deployment across multiple L2s or alt-EVM chains
+- **WHY:** Solidity >=0.8.20 emits the Shanghai `PUSH0` (`0x5f`) opcode by default, causing deployment or execution to revert as an invalid opcode on EVM-compatible chains that have not yet activated Shanghai.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsupported-opcodes.md (PUSH0 0x5f Shapella compatibility matrix and cast call --create 0x5f test) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsupported-opcodes.md))
+
+### `DEFI-369` — solidity_type_system (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on Solidity >=0.8.0 checked arithmetic to prevent overflow/underflow when explicitly downcasting integer types
+- **WHEN:** Converting larger `uint`/`int` values to narrower types (`uint8`, `uint16`, `uint128`) for packed structs, timestamps, or token amounts in Solidity >=0.8.0
+- **WHY:** Solidity >=0.8.0 only checks arithmetic operators, not explicit typecasts; downcasting truncates high-order bits silently without reverting, turning `258` into `2` and corrupting packed balances or deadlines.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/overflow-underflow.md (Typecasting section: uint256 a = 258; uint8 b = uint8(a) silently storing 2) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/overflow-underflow.md))
+
+### `DEFI-371` — erc20_erc721_standards (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume every ERC-20 token returns a boolean on transfer/transferFrom and permits zero-value or zero-address transfers
+- **WHEN:** Integrating arbitrary external ERC-20 tokens into vaults, DEXs, or bridges using standard `IERC20` interface calls without SafeERC20 wrappers
+- **WHY:** Non-compliant tokens (like original BNB) omit return data—causing ABI-decoding reverts in Solidity—or revert on `0`-amount and `0x0` transfers, breaking withdrawal/sweep flows and permanently locking funds in the contract.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/inadherence-to-standards.md (Original BNB ERC20 token lacking bool return and reverting on 0x0 and 0-value transfers) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/inadherence-to-standards.md))
+
 ### `DEFI-350` — smart_contract_fuzzing_harnesses (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER fuzz a multi-contract DeFi protocol in Echidna using only the default single-contract target without enabling allContracts or explicit forwarding wrappers.
 - **WHEN:** Setting up stateful property fuzzing across interacting contracts such as a flash-loan pool, a reward distributor, or a separate receiver contract.
@@ -1242,3 +1356,11 @@
 - **WHEN:** Testing smart contract functions that process arbitrary-length arrays, batch payouts, or dynamic queue inputs with property-based fuzzers.
 - **WHY:** Echidna caps dynamic array inputs at 32 elements to bound deserialization cost and memory usage, so bugs that only manifest above 32 elements (such as block-gas exhaustion, pagination off-by-ones, or quadratic storage blowup) remain unreachable unless modeled via storage push()/pop() helpers.
 - **PROOF:** fuzzing_tips.md documents Echidna's 32-element size limit on uint256[] calldata inputs and recommends storage push()/pop() handlers to build larger arrays. ([source](https://github.com/crytic/building-secure-contracts/blob/master/program-analysis/echidna/fuzzing_tips.md))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `DEFI-372` — inheritance_storage_layout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER order Solidity multiple-inheritance lists from most-specific to most-general without accounting for right-to-left C3 linearization
+- **WHEN:** Inheriting multiple base contracts that override shared hooks, modifiers, or access-control methods via `super`
+- **WHY:** Solidity applies reverse C3 linearization from right to left (`is Base, Override` gives `Override` priority); reversing the order silently changes which base implementation wins and can bypass intended overrides.
+- **PROOF:** kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/incorrect-inheritance-order.md (Solidity reverse C3 linearization / Diamond Problem right-to-left precedence) ([source](https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/incorrect-inheritance-order.md))

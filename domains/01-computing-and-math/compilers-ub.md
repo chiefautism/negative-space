@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`248` distilled walls · `64` Diamond S3)
+# Compilers, UB & Formal Verification (`297` distilled walls · `87` Diamond S3)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (140)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (179)
 
 ### `COMP-009` — compiler_fuzzing_impact (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use compilation-time bug-trigger frequency or binary propagation counts of fuzzer-found miscompilation bugs as a proxy for real-world runtime divergence or test-suite failure rates in mature C/C++ compilers.
@@ -221,6 +221,120 @@
 - **WHY:** The intermediate f32 conversion rounds values >= 2^24 onto an exact bf16 ties-to-even midpoint and destroys lower-bit sticky information, causing the second rounding to go the wrong way by one ULP.
 - **PROOF:** LLVM Issue #235731: X86 lowers `sitofp`/`uitofp` `i32 -> bfloat` via `vcvtsi2ss`/`vcvtusi2ss` followed by `__truncsfbf2`, misrounding `16842753` (`2^24 + 2^16 + 1`) to `0x4B80` (`16777216.0`) instead of `0x4B81` (`16908288.0`). ([source](https://github.com/llvm/llvm-project/issues/235731))
 
+### `COMP-387` — ieee754_subnormals_ftz (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enable Flush-To-Zero (FTZ) or disable IEEE-754 subnormals in code that branches on (x != y) to guard against division by (x - y).
+- **WHEN:** When running iterative solvers, geometric predicates, or SIMD kernels with FTZ/DAZ hardware flags active near the underflow threshold.
+- **WHY:** Without gradual underflow (subnormals), subtracting two distinct tiny normalized floats whose difference falls below the minimum normal exponent flushes x - y to exact 0, breaking the invariant x = y <=> x - y = 0 and triggering spurious division-by-zero or NaN propagation.
+- **PROOF:** Goldberg (1991, "Denormalized Numbers", Eq. 10): with e_min = -98 in decimal, 6.87×10^-97 - 6.81×10^-97 = 6.0×10^-99 flushes to 0 without subnormals, breaking x = y <=> x - y = 0 and crashing `if (x != y) z = 1/(x - y)` with division by zero. ([source](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html))
+
+### `COMP-390` — v8_turbofan_range_analysis (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER delete CheckBounds nodes completely during TurboFan Simplified Lowering solely on Typer integer range proofs
+- **WHEN:** compiling array indexing in V8 TurboFan where Typer range inference claims index < length
+- **WHY:** Any single off-by-one discrepancy in arithmetic, bitwise, or Phi range propagation lets an out-of-range runtime index proceed without bounds checks or deoptimization, turning a logical range bug into direct OOB backing-store R/W.
+- **PROOF:** Google Project Zero (Sergei Glazunov & Mark Brand) documented TurboFan off-by-one range bugs (e.g., 67108862 vs 67108863) prompting V8 to lower CheckBounds to aborting SIGTRAP guards rather than deleting them. ([source](https://projectzero.google/2021/01/in-wild-series-chrome-infinity-bug.html))
+
+### `COMP-391` — v8_turbofan_typer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT trust Typer static ranges without post-lowering verification when machine truncation narrows or wraps integer representations
+- **WHEN:** TurboFan Simplified Lowering converts high-level JS numeric IR nodes into 32-bit machine operations
+- **WHY:** If the Typer phase computes abstract min/max bounds over JS number semantics that diverge from truncated or Phi-merged machine values, downstream passes treat an unchecked boundary value as statically safe.
+- **PROOF:** Project Zero analysis of V8 TurboFan range analysis flaws shows arithmetic/bitwise truncation mismatches between Typer intervals and Simplified Lowering eliminate essential CheckBounds guards. ([source](https://projectzero.google/2021/01/in-wild-series-chrome-infinity-bug.html))
+
+### `COMP-395` — v8_side_effect_modeling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model object allocation nodes like JSCreate as side-effect-free when new_target or prototype lookup can dispatch to a Proxy trap
+- **WHEN:** lowering JS allocation or constructor paths in optimizing JIT compilers
+- **WHY:** Reading prototype properties from a Proxy-wrapped new_target triggers arbitrary JS execution during allocation, allowing attackers to mutate receiver Maps and element kinds before subsequent unguarded accesses.
+- **PROOF:** Google Project Zero ('Trashing the Flow of Data' / in-the-wild analysis) showed JSCreate triggering Proxy traps on new_target, mutating object structures mid-flight past JIT guards. ([source](https://projectzero.google/2021/01/in-wild-series-chrome-exploits.html))
+
+### `COMP-400` — ebpf_verifier_bounds (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER update 32-bit sub-register ALU32 bitwise bounds without synchronizing tnum masks and 64-bit upper bounds
+- **WHEN:** Implementing 32-bit bitwise AND, OR, or XOR abstract transfer functions in an eBPF verifier
+- **WHY:** Failure to propagate ALU32 sub-register updates to tnum value/mask pairs and 64-bit range bounds lets the verifier over-constrain a register's static range relative to runtime values, causing out-of-bounds memory access.
+- **PROOF:** CVE-2021-3490, fixed in Linux commit 049c4e13714e ("bpf: Fix alu32 const subreg bound tracking on bitwise operations") ([source](https://www.cve.org/CVERecord?id=CVE-2021-3490))
+
+### `COMP-401` — ebpf_state_pruning (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER prune equivalent eBPF verifier paths unless backward precision tainting covers every bit and bound dependency
+- **WHEN:** Implementing state-pruning equivalence checks across branched paths in an abstract-interpretation verifier
+- **WHY:** If a scalar register affecting a safety check is not marked precise across prior bitwise or bound operations, the pruning pass treats an unsafe state as subsumed by a safe state and skips verification.
+- **PROOF:** CVE-2023-2163 (Linux >= 5.4), caused by missing register precision taints during verifier state pruning ([source](https://www.cve.org/CVERecord?id=CVE-2023-2163))
+
+### `COMP-405` — recursive_types (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT equate two types A and B solely because both satisfy the same equirecursive equation A = F[A] and B = F[B] when F can be an arbitrary higher-kinded type constructor.
+- **WHEN:** When combining equirecursive types with higher-kinded polymorphism, abstract type constructors, or GADT equality witnesses.
+- **WHY:** Unlike standard inductive definitions with a unique solution, an arbitrary type-level function such as F[X] = X has every type as a fixpoint (Int = F[Int] and String = F[String]), so equating A and B by identical infinite expansions manufactures an unsound equality witness.
+- **PROOF:** Stephen Dolan's OCaml counterexample defining Fix(F) with type 'a fix = ('a, 'a F.f) eq and uniq : a fix -> b fix -> (a, b) eq, instantiating F as the identity constructor to cast unrelated types (src/underdetermined-recursion.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/underdetermined-recursion.md))
+
+### `COMP-407` — totality_termination (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume syntactic structural subterm checks (treating match branches or lambdas returning subterms of an argument as structurally smaller) remain sound alongside propositional extensionality.
+- **WHEN:** When building or extending a total proof assistant's termination checker (such as Coq Fixpoint) while permitting axioms like ClassicalFacts propositional extensionality.
+- **WHY:** Propositional extensionality equates logically equivalent propositions such as (False -> False) = True; transporting along this equality inside a match turns a zero-constructor True into a function whose lambda body satisfies the subterm check, enabling infinite recursion that proves False.
+- **PROOF:** Maxime Dénès's Coq counterexample using Hypothesis Heq : (False -> False) = True inside Fixpoint contradiction (u : True) : False to derive False from provable_prop_extensionality (src/suspicious-subterms.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/suspicious-subterms.md))
+
+### `COMP-408` — totality_termination (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit inductive or recursive datatypes whose recursive reference sits to the left of an even, non-zero number of function arrows (positive but not strictly positive).
+- **WHEN:** When specifying positivity checks for inductive datatypes in total dependent type theories or proof assistants.
+- **WHY:** Even though double-negation-like recursion (A -> Prop) -> Prop is formally positive rather than negative, an inductive constructor gives an injection from the double powerset Phi(A) back into A, violating Cantor's theorem and making the logic inconsistent.
+- **PROOF:** Coquand and Paulin's COLOG-88 counterexample (translated to Coq by Vilhelm Sjöberg) showing Definition Phi (a : Type) := (a -> Prop) -> Prop with an inductive constructor introA : Phi A -> A creates an impossible injection from Phi A to A (src/strict-positivity.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/strict-positivity.md))
+
+### `COMP-411` — subtyping_variance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT exempt private fields or methods from declaration-site variance checking unless visibility is strictly object-private rather than class-private.
+- **WHEN:** When designing or auditing declaration-site variance (+T / -T) in object-oriented languages where private members are accessible across distinct instances of the same class.
+- **WHY:** Under class-private visibility, a method or static function receiving a covariantly upcast Box<mixed> can mutate the private field of an instance originally typed as Box<int>, corrupting the value read from the original reference without any public setter.
+- **PROOF:** Emir et al.'s C# Bad<+X> counterexample (writing new Button() into bo.item after upcasting Bad<string> to Bad<object>) and Andrew Kennedy's Hack Box<+T> static method morphIntToString overwriting an int with a string (src/privacy-violation.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/privacy-violation.md))
+
+### `COMP-412` — refinement_and_unions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER refine a polymorphic untagged union `x: T | Array<T>` to `Array<T>` solely because a runtime test establishes `x instanceof Array`.
+- **WHEN:** When implementing flow-sensitive type narrowing on untagged union types inside generic or polymorphic functions.
+- **WHY:** When `T` is unconstrained, `T` itself can be instantiated as `Array<U>`, making both branches of `T | Array<T>` match `instanceof Array`. Narrowing to `Array<T>` treats an `Array<U>` from the `T` branch as `Array<Array<U>>`, causing unsound element extraction.
+- **PROOF:** The Flow and TypeScript `orSingleton<T>(x: T | Array<T>): Array<T>` and `id<T>(x: T): T` counterexample where `const digits: number[] = id([3, 1, 4])` typechecks despite `x instanceof Array` matching `T = Array<number>` (src/polymorphic-union-refinement.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/polymorphic-union-refinement.md))
+
+### `COMP-415` — recursive_types (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT validate lower-bound-to-upper-bound consistency (`L <: U`) on mutually recursive abstract type members by assuming those same declarations as valid axioms during the check.
+- **WHEN:** When checking subtyping bounds on mutually recursive abstract type members or bounded type parameters.
+- **WHY:** Splitting an unsatisfiable bound like `Any <: Nothing` across two mutually recursive type members allows each member's consistency check to rely circularly on the other's assumed bounds, manufacturing an impossible subtype chain from `Any` to `Nothing`.
+- **PROOF:** Nada Amin's Scala counterexample (`trait O { type A >: Any <: B; type B >: A <: Nothing }`, scala/bug/issues/9715) allowing `def id(a: Any): Nothing = (a: o.B)` and `id("Boom")` to typecheck (src/overdetermined-recursion.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/overdetermined-recursion.md))
+
+### `COMP-416` — equality_and_coercions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow zero-cost coercion or deriving mechanisms to substitute a wrapper type for its underlying type inside arbitrary type constructors when another feature distinguishes them.
+- **WHEN:** When designing zero-cost newtype coercions or deriving mechanisms alongside non-parametric type-level features such as open type or data families.
+- **WHY:** A type system can have at most one reflexive substitutive equality relation: coercing `c Int -> c Moo` for an arbitrary `c` lets a caller substitute `Moo` for `Int` inside a type family `Z` that assigns incompatible memory layouts to `Z Int` and `Z Moo`, causing segfaults.
+- **PROOF:** Stefan O'Rear's GHC ticket #1496 Haskell counterexample using GeneralizedNewtypeDeriving(IsInt) over `data family Z` (`Z Int = ZI Double`, `Z Moo = ZM (Int, Int)`) to segfault on `isInt (ZI 4.0)` (src/only-one-leibniz.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/only-one-leibniz.md))
+
+### `COMP-418` — pattern_matching (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER coalesce or reuse earlier pattern-match constructor checks across a pattern guard when the scrutinized data structure contains mutable fields.
+- **WHEN:** When compiling pattern-matching decision trees in languages with mutable fields, arbitrary guard expressions, and existential types or GADTs.
+- **WHY:** Decision-tree optimization assumes a field's matched tag stays unchanged if a guard returns false; mutating the field inside the guard swaps in a new existential payload while the next branch skips re-testing the constructor, invoking a function with an incompatible type.
+- **PROOF:** Stephen Dolan's OCaml GADT counterexample (`when (r.b <- app2; false)` mutating `mutable b : app` before falling through to `App (Some f, x)`) and Iulian Dragos's Scala `Bomb` counterexample (src/mutable-matching.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/mutable-matching.md))
+
+### `COMP-420` — dependent_types_and_universes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume arbitrary type constructors taking higher-order Set -> Set parameters are injective in a dependent type theory that permits classical axioms like excluded middle.
+- **WHEN:** When defining type equality, unification, or universe rules for type constructors in dependent proof assistants (such as Agda).
+- **WHY:** Injectivity of a type constructor `F : (Set -> Set) -> Set` embeds the function space `Set -> Set` into `Set`; combined with classical excluded middle, Cantor's theorem proves no injection can exist from a powerset-sized space into `Set`, deriving `Empty`.
+- **PROOF:** Chung Kil Hur's Agda `cantor` module counterexample combining postulated excluded middle `exmid` with type-constructor injectivity for a `Set -> Set` parameter to derive a contradiction (src/lawvere.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/lawvere.md))
+
+### `COMP-421` — intersection_types_mutation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow expressions that allocate mutable references to be typed at an intersection of distinct reference types (`A ref /\ B ref`) without applying a value restriction.
+- **WHEN:** When combining intersection types (`A /\ B`) and subtyping with ML-style mutable reference cells or mutable containers.
+- **WHY:** Even without universal `forall` polymorphism, giving `ref 1` the type `nat ref /\ pos ref` lets one use treat the single cell as `nat ref` (writing `0`) and another use treat the same cell as `pos ref` (reading `0` as positive), breaking soundness.
+- **PROOF:** Rowan Davies and Frank Pfenning's counterexample (`let x : nat ref /\ pos ref = ref 1 in let () = (x := 0) in ( !x : pos )`) producing zero at type `pos` in src/intersecting-references.md. ([source](https://github.com/stedolan/counterexamples/blob/main/src/intersecting-references.md))
+
+### `COMP-432` — isa_dispatch_and_toolchains (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compile C++ translation units containing static/global constructors with AVX flags for binaries shipped to general x86_64 CPUs.
+- **WHEN:** Building portable C++ database binaries or extensions that intend to use runtime CPUID dispatch for SIMD instructions.
+- **WHY:** Even when runtime kernels check CPUID, compiler-emitted AVX instructions inside global static initializers (`_GLOBAL__sub_I_*`) execute before `main()` and immediately terminate the process with `SIGILL` on non-AVX hardware.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/27691 — DuckDB v2.0.0 crashes on startup with `SIGILL` in `_GLOBAL__sub_I_shell.cpp` executing `vmovups -0x1103c2(%rip),%xmm0` on an Intel Pentium Silver N6000 (SSE4.2 only, no AVX) due to compiler flag change `84c0e6cebe`. ([source](https://github.com/duckdb/duckdb/issues/27691))
+
+### `COMP-433` — undefined_behavior (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Undefined Behavior remains locally contained or merely produces an unspecified value at the offending expression.
+- **WHEN:** When writing, optimizing, or auditing C, C++, or unsafe systems code containing potential UB execution paths.
+- **WHY:** Optimizing compilers exploit the assumed impossibility of UB globally, allowing any UB path to trigger dead-code removal, branch inversion, or arbitrary miscompilation across surrounding control flow.
+- **PROOF:** readme.md (Software Engineering section): cites 'Falsehoods about Undefined Behavior' warning that invoking UB can cause 'anything' to happen for a far broader definition of 'anything' than programmers think. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
+### `COMP-434` — pointer_provenance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat null pointers as simple zero-valued integers or assume they are exempt from compiler pointer-provenance rules.
+- **WHEN:** When casting between integers and pointers, performing pointer arithmetic near null, or writing low-level memory code.
+- **WHY:** Pointer provenance already complicates pointer semantics, and null pointers carry even subtler language and optimizer invariants that invalidate naive zero-integer-address assumptions.
+- **PROOF:** readme.md (Software Engineering section): cites 'Falsehoods about null pointers' explaining null pointers are even more cursed than regular pointers and provenance already makes pointers complicated. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
 ### `COMP-106` — cpp_placement_new_constructor_leak (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER throw exceptions from a constructor invoked with custom-allocator placement new without explicit deallocation handling.
 - **WHEN:** When instantiating objects into custom memory pools or arenas using placement syntax such as new (pool.alloc()) Fred().
@@ -238,6 +352,18 @@
 - **WHEN:** Implementing Barrett/Montgomery reduction or compression in lattice cryptography in C/C++
 - **WHY:** Compilers may lower constant division or remainder into hardware divide instructions or software helper routines whose cycle count varies with operand magnitude rather than multiply-shift sequences.
 - **PROOF:** KyberSlash1/2 (Bernstein, Kannwischer et al., IACR TCHES 2025) broke Kyber/ML-KEM key secrecy in minutes to hours when compilers emitted variable-time division instructions on Arm Cortex-M4/A7. ([source](https://kyberslash.cr.yp.to/papers.html))
+
+### `COMP-425` — cpp_overload_resolution_and_conversions (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER overload a function on both `bool` and `std::string_view` (or `std::string`) in the same overload set.
+- **WHEN:** Designing serialization, formatting, or logging overloads that accept both `bool` and string types (`std::string_view`/`std::string`).
+- **WHY:** String literals have type `const char[N]`, which undergoes built-in array-to-pointer decay and pointer-to-`bool` conversion; C++ overload resolution ranks standard built-in conversions ahead of user-defined constructors, silently turning strings into `true`.
+- **PROOF:** In Nekrolm/ubbook syntax/implicit_bool.md, `stringify("string")` calls `stringify(bool)` and outputs `"true"` instead of selecting `stringify(std::string_view)` because `const char[7]` -> `const char*` -> `bool` uses built-in conversions that outrank the user-defined `std::string_view` constructor. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/implicit_bool.md))
+
+### `COMP-428` — cpp_initialization_and_triviality (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER move `ClassName() = default;` out-of-line into a `.cpp` file on classes with uninitialized trivial members.
+- **WHEN:** Following legacy coding standards that separate all constructor definitions, including `= default;`, into `.cpp` implementation files.
+- **WHY:** A special member function defaulted outside its first declaration in the class body is classified as user-provided (non-trivial), which causes value-initialization (`T a{};`) to skip zero-initialization and invoke the default constructor directly, leaving POD fields uninitialized (UB).
+- **PROOF:** In Nekrolm/ubbook syntax/default_default_constructor.md, `Point2D() = default;` inline inside the class keeps the default constructor trivial so `Point2D a{};` zero-initializes `x` and `y`, whereas defining `Point2D::Point2D() = default;` out-of-line in `Point.cpp` makes it user-provided and leaves `x` and `y` uninitialized. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/default_default_constructor.md))
 
 ### `COMP-006` — compiler_backend_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT rely on generic end-to-end fuzzing or unconstrained IR mutations to test compiler backend code generation and instruction selection.
@@ -779,6 +905,84 @@
 - **WHY:** In MS-ABI, XMM6-XMM15 are callee-saved, and YMM6 aliases XMM6; failing to record YMM6 clobbers as XMM6 clobbers without -mavx2 skips prologue/epilogue spills and silently corrupts caller XMM state.
 - **PROOF:** LLVM Issue #50566: Compiling `VPXOR YMM6, YMM6, YMM6` inside `__asm` in an MS-ABI function with `clang-cl /O2` (or `-fasm-blocks` without `-mavx2`) omits the `XMM6` spill/reload and clobbers the caller's `XMM6`. ([source](https://github.com/llvm/llvm-project/issues/50566))
 
+### `COMP-386` — floating_point_compiler_passes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compile compensated summation loops (e.g., Kahan summation) under associative-math compiler flags that treat floating-point addition as algebraic.
+- **WHEN:** When building numerical kernels, Monte Carlo accumulators, or dot products that rely on error-free compensation variables C = (T - S) - Y.
+- **WHY:** An algebraic optimizer assuming associativity simplifies C = [(S + Y) - S] - Y to identically 0 and eliminates the compensation term, silently reverting error scaling from 2ε per term back to O(nε) catastrophic drift.
+- **PROOF:** Goldberg (1991, ACM Computing Surveys, Theorem 8 "Kahan Summation Formula"): Kahan summation perturbs each summand by at most 2ε versus nε for naive summation, but an optimizer assuming real-number algebra reduces C = [(S + Y) - S] - Y = 0, destroying the compensation completely. ([source](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html))
+
+### `COMP-388` — ieee754_performance_scaling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER feed unscaled dimensional quantities near the floating-point underflow threshold into IEEE-754 hot loops with subnormals enabled.
+- **WHEN:** When executing physics, Monte Carlo, or iterative optimization loops in raw physical units whose magnitudes decay into the subnormal range.
+- **WHY:** Subnormal representations drop the implicit leading significand bit and trigger microcode or software-assist traps on many FPU pipelines, degrading throughput by up to two orders of magnitude until inputs are nondimensionalized near O(1).
+- **PROOF:** Lafage (2020, arXiv:2012.02492v1, Section 2 & Section 4.2): reports that handling subnormal (denormal) IEEE-754 numbers can slow down computation by as much as 100x, advocating nondimensionalization to keep values O(1) where representable float density is highest. ([source](https://arxiv.org/html/2012.02492v1))
+
+### `COMP-389` — ieee754_intermediate_precision (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate intermediate floating-point expressions in the narrowest precision of their inputs and outputs ("barely more precise than the data").
+- **WHEN:** When implementing transcendental, geometric, or financial formulas (e.g., (x-1)/(exp(x-1)-1) or Heron's triangle area) in strict all-float arithmetic like Java.
+- **WHY:** Even well-conditioned expressions lose up to half their significand bits via intermediate cancellation or ill-ordered subtractions when temporaries are rounded to 24-bit float, whereas evaluating intermediates in double preserves full float accuracy.
+- **PROOF:** Kahan & Darcy (1998/2004, JAVAhurt.pdf, pp. 26-28 & 31-43): evaluating Å(X) = (X-1)/(exp(X-1)-1) in 24-bit binary float near X=1 produces worst-case errors of +-2900 ≈ +-2^11.5 ULPs (losing nearly half of all 24 bits), falsifying the rule of thumb against wider intermediate evaluation. ([source](https://people.eecs.berkeley.edu/~wkahan/JAVAhurt.pdf))
+
+### `COMP-392` — webkit_jsc_dfg_b3 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow Common Subexpression Elimination or B3 bounds-check elimination to merge or drop guards across paths with distinct overflow semantics
+- **WHEN:** optimizing integer arithmetic and array bounds checks across WebKit JSC DFG and B3 compiler tiers
+- **WHY:** If CSE or bounds-check elimination reuses an unguarded or overflowed value from a sibling expression, speculative execution bypasses structure and bounds checks, defeating Gigacage and StructureID randomization.
+- **PROOF:** Google Project Zero's JITSploitation series (Samuel Groß, CVE-2020-9802) demonstrated DFG/B3 bounds-check elimination flaws yielding full R/W primitives past Gigacage and StructureID randomization. ([source](https://projectzero.google/2020/09/jitsploitation-two.html))
+
+### `COMP-394` — v8_map_inference (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER preserve inferred receiver Map assumptions across IR nodes lacking explicit write-effect barriers without forcing kUnreliableMaps re-validation
+- **WHEN:** inferring hidden-class Maps in V8 TurboFan across operations that may invoke user callbacks or Proxies
+- **WHY:** If map inference misses a write flag check or fails to mark receiver maps as kUnreliableMaps, user JS executes mid-flight and transitions the Map, causing JIT code to read/write stale offsets.
+- **PROOF:** V8 security bug reports and Project Zero analyses document InferReceiverMapsUnsafe missing write-flag checks and kUnreliableMaps bypasses leading to double-vs-compressed-pointer type confusion. ([source](https://projectzero.google/2019/05/trashing-flow-of-data.html))
+
+### `COMP-396` — v8_hidden_class_transitions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit CodeDependencies for Map deprecation unless every field representation along the entire Map transition tree is strictly immutable
+- **WHEN:** registering deoptimization dependencies for stable hidden classes in V8 TurboFan
+- **WHY:** If a Map's field representation shifts without firing a deprecation cascade via CodeDependencies, optimized machine code continues reading stale property offsets and misinterpreting tagged vs. unboxed fields.
+- **PROOF:** Chromium V8 Map deprecation analyses show CanBeDeprecated assumptions failing to fire forced deoptimization cascades across transition trees, leaving optimized code with stale field offsets. ([source](https://project-zero.issues.chromium.org/42451215))
+
+### `COMP-397` — spidermonkey_ionmonkey (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark JS built-in methods such as Array.prototype.pop or sort as pure or side-effect-free when prototypes, getters, or Proxy elements can intercept them
+- **WHEN:** modeling alias sets and side effects of built-in array methods in an optimizing JIT
+- **WHY:** If the JIT trusts an array's pre-call element kind or shape after a built-in call that secretly invokes a prototype getter or comparator, subsequent accesses suffer type confusion.
+- **PROOF:** Project Zero analyses of SpiderMonkey IonMonkey CVE-2019-11707 (Array.pop type confusion) and CVE-2019-9810 proved misclassified built-in side effects led directly to in-the-wild RCE. ([source](https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2019/CVE-2019-11707.html))
+
+### `COMP-404` — dependent_and_path_types (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow non-pure or mutable expressions (such as method calls, conditionals, or mutable fields) as path prefixes for abstract type members or first-class module unpackings.
+- **WHEN:** When designing or implementing path-dependent types, first-class modules, or abstract type members in a language with side effects or mutation.
+- **WHY:** Evaluating the same non-stable type path twice can yield two different concrete types (T != T), allowing a value created under one evaluation to be stored into or read at an incompatible type under the second evaluation.
+- **PROOF:** Russo's SML functor counterexample (A.y B.x across if X.b) and Vladimir Reshetnikov's Scala counterexample where B.f(B) runs x.y.v = x.y.v on a stateful def y : A switching between Int and String, causing ClassCastException (src/unstable-types.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/unstable-types.md))
+
+### `COMP-409` — subtyping_inheritance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume that if class C implements an interface P with Self types and subclass D inherits C's implementation, then D validly implements P or is a subtype of C.
+- **WHEN:** When designing OOP interfaces, traits, or protocols that support Self parameter or Self return types alongside class inheritance and subtyping.
+- **WHY:** Argument Self types (like equals(x: Self)) make subclass D's method accept a narrower type than C's, breaking D <: C subtyping, while inherited return Self methods defined on C still return C instead of D, breaking P's contract on D.
+- **PROOF:** The OCaml coercion rejection for class c / class d binary method equals(x : 'self) and the Swift and Rust soundness issues cited for inherited methods returning Self (src/selfishness.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/selfishness.md))
+
+### `COMP-413` — polymorphism_mutation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER try to fix polymorphic mutable reference unsoundness merely by banning generalization on types that visibly mention ref or mutable types; closures hide mutable state behind pure function types.
+- **WHEN:** When implementing let-polymorphism or generic generalization in any language with mutable reference cells, mutable arrays, or first-class continuations (`call/cc`).
+- **WHY:** A function expression like `let r = ref None in fun x -> ...` has a plain function type `'a -> 'a` with no mutable type visible in its signature, yet different polymorphic instantiations share the captured heap cell `r` (or continuation) and corrupt types across calls.
+- **PROOF:** The ML closure-hidden `ref None` counterexample (`let _ = f 42 in print_string (f "hello")`) and the Standard ML of New Jersey `call/cc` polymorphic state-sharing bug cited in src/polymorphic-references.md. ([source](https://github.com/stedolan/counterexamples/blob/main/src/polymorphic-references.md))
+
+### `COMP-414` — overloading_and_generics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER emit erased-signature bridge methods containing downcasts without checking whether the bridge signature overrides an existing same-erasure method in a superclass.
+- **WHEN:** When compiling generic interfaces with type erasure into bridge methods on a VM with virtual dispatch and method overloading.
+- **WHY:** To implement Comparable<B>, the compiler generates a bridge `compareTo(Object)` that casts to B and delegates to `compareTo(B)`. If superclass A already defines `compareTo(Object)`, the bridge silently overrides A's method and intercepts direct `Object` calls with a failing cast.
+- **PROOF:** Hiromasa Kido's Java counterexample (`class B extends A implements Comparable<B>`) and Kota Mizushima's Scala translation causing a cast-free ClassCastException on `new B().compareTo(new Object())` (src/overloading-polymorphism.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/overloading-polymorphism.md))
+
+### `COMP-419` — modules_and_representation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT switch a composite type's runtime representation based on whether an abstract field's concrete type is revealed if doing so breaks compilation of valid abstraction clients.
+- **WHEN:** When designing type-directed memory layout optimizations (such as unboxed float-only records) across module abstraction boundaries.
+- **WHY:** Revealing `type t = float` triggers a specialized unboxed record representation inside `M` whose layout conflicts with `M`'s abstract signature that hides `t`, violating monotonicity so exposing more type information causes previously valid code to fail compilation.
+- **PROOF:** The OCaml module `F` (`type t = float`) and `M` (`type t; type r = { foo : t }`) counterexample in src/little-knowledge.md, where deleting `= float` from F's signature makes the program compile. ([source](https://github.com/stedolan/counterexamples/blob/main/src/little-knowledge.md))
+
+### `COMP-422` — subtyping_variance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT exempt constructor parameters from declaration-site variance checking in covariant classes if constructors are exposed via inner classes or covariant class-reference metatypes.
+- **WHEN:** When checking declaration-site covariance (`+A`) in languages with path-dependent inner classes (Scala) or first-class covariant constructor metatypes (Hack `classname`).
+- **WHY:** Upcasting `C[String]` to `C[Any]` or `classname<A<Derived>>` to `classname<A<Base>>` exposes the constructor through the supertype interface, allowing callers to pass `Int` or `Base` into code and fields expecting `String` or `Derived`.
+- **PROOF:** Martin Odersky's Scala `C[+A]` `Inner(x: A)` counterexample throwing `ClassCastException: Integer cannot be cast to String`, and Derek Lam's Hack `<<__ConsistentConstruct>>` `classname<A<Base>>` crash on `new $v(new Base())` (src/incomplete-variance.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/incomplete-variance.md))
+
 ### `COMP-042` — rust_unsafe_ub (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER execute code compiled with CPU target features that the executing thread does not support.
 - **WHEN:** Invoking `unsafe` functions or intrinsics compiled with architecture-specific target features without verifying support on the current thread of execution.
@@ -845,7 +1049,37 @@
 - **WHY:** The sat.smt arithmetic integration effectively ignores negative dividend ranges for Euclidean div (treating (div x 5) != 0 as x >= 5, missing x = -1 where div(-1, 5) = -1), yielding both false unsat and invalid sat models.
 - **PROOF:** Z3Prover/z3#11746: z3 sat.smt=true returns false unsat for (<= x 4) and (distinct 0 (div x 5)) (sat at x = -1) and invalid sat on QF_NIA div. ([source](https://github.com/Z3Prover/z3/issues/11746))
 
-## Tier A — Empirical Failure Modes & Postmortems (101)
+### `COMP-424` — cpp_move_semantics_and_ownership (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER accept an rvalue reference (`T&&`, e.g. `std::unique_ptr<T>&&`) as a sink parameter to avoid a move-constructor call when callers expect ownership transfer.
+- **WHEN:** Designing C++ sink APIs that take ownership of `std::unique_ptr` or movable handles via `std::move(arg)` at call sites.
+- **WHY:** `std::move` performs zero runtime work—it only casts an lvalue to an rvalue reference—so unless the callee explicitly constructs or assigns from `p`, no move occurs and the caller retains live ownership while believing the object was consumed.
+- **PROOF:** In Nekrolm/ubbook syntax/move.md, `consume_v2(std::unique_ptr<int>&& p)` receives `std::move(x)` from `test_v2()`, does not move from `p`, and triggers `assert(!x); // fire!` because `x` remains non-null, unlike pass-by-value `consume_v1(std::unique_ptr<int> p)`. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/move.md))
+
+### `COMP-426` — cpp_exceptions_and_object_lifetime (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a constructor function-try-block `catch` handler to swallow member-initializer exceptions and return a constructed object.
+- **WHEN:** Writing C++ constructor function-try-blocks (`Ctor() try : member(...) {} catch (...) {}`) to handle base or field construction failures.
+- **WHY:** Because a member or base subobject failed to initialize, the enclosing object does not exist in a valid state; therefore the C++ standard mandates an implicit rethrow at the end of a constructor function-try-block `catch` unless the handler itself throws or terminates.
+- **PROOF:** In Nekrolm/ubbook syntax/function-try-catch.md, `TryStruct1() try {} catch (const std::exception& e) { ... }` catches the exception thrown by member `ThrowInCtor c`, yet the exception still propagates out of `TryStruct1`'s constructor via implicit rethrow. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/function-try-catch.md))
+
+### `COMP-427` — cpp_overload_resolution_and_conversions (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER take `std::string&&` as a C++ parameter expecting to forbid implicit conversions from non-string literals like `0`.
+- **WHEN:** Authoring C++ APIs that accept moved `std::string` ownership (`std::string&&`) while intending to block unintended caller arguments.
+- **WHY:** Because `std::string` has a non-`explicit` `const char*` constructor and integer literal `0` is a null pointer constant, `0` silently converts to a temporary `std::string(nullptr)` that throws `std::logic_error` or segfaults at runtime instead of failing compilation.
+- **PROOF:** In Nekrolm/ubbook syntax/explicit_but_implicit.md, `m.set("Metric", val, 0)` against `void set(std::string_view, MetricSample, std::string&&)` compiles cleanly, passes `0` as a null `const char*` to `std::string`, and crashes at runtime with `std::logic_error: basic_string: construction from null is not valid` / `SIGSEGV`; constraining with `std::same_as<std::string> auto&&` rejects `0`. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/explicit_but_implicit.md))
+
+### `COMP-429` — cpp_pointer_provenance_and_lifetime (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER declare `const` data members on value structs stored in reusable raw-storage containers like `std::vector` unless container internals `std::launder` every placement.
+- **WHEN:** Embedding `const` fields in structs stored in `std::vector`, `std::optional`, or custom placement-new pools.
+- **WHY:** The compiler is permitted to assume a `const` subobject never changes at a given pointer provenance/address, so reconstructing a new object in the same slot after `pop_back()` lets aggressive optimizers propagate the previous object's `const` value unless barriers like `std::launder` inhibit it.
+- **PROOF:** In Nekrolm/ubbook syntax/const_launder.md, `struct Unit { const int id; int health; };` breaks assignment/`std::swap`, and `units.emplace_back(Unit{1, 2}); ... units.pop_back(); units.emplace_back(Unit{2, 3});` can print `1 1` instead of `1 2` when the optimizer caches the `const` field across object lifetimes. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/const_launder.md))
+
+### `COMP-431` — cpp_ranges_iterator_evaluation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER place a computationally expensive or side-effecting function inside `std::views::transform` before `std::views::filter` in a C++20 ranges pipeline.
+- **WHEN:** Composing `std::ranges::views::transform` followed by `std::ranges::views::filter` in C++20+ pipelines.
+- **WHY:** `filter_view::iterator::operator++` advances via `ranges::find_if`, which dereferences the underlying `transform_view` iterator to test the predicate, and the caller's `*it` dereferences it a second time—re-evaluating the transform callable on every passing element by standard design.
+- **PROOF:** In Nekrolm/ubbook standard_lib/transform_filter_ranges.md, `v | views::transform(square) | views::filter(small)` benchmarks ~2x slower than a manual loop across libstdc++/libc++ and GCC/Clang; per `[range.filter.iterator]` and `[range.transform.iterator]`, `find_if` dereferences `transform`'s iterator during `++it` and the loop body dereferences `*it` again, invoking `transform`'s function twice. ([source](https://github.com/Nekrolm/ubbook/blob/master/standard_lib/transform_filter_ranges.md))
+
+## Tier A — Empirical Failure Modes & Postmortems (111)
 
 ### `COMP-093` — cpp_placement_new_mmio_hardware (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER use placement new with constructing classes to bind C++ objects onto memory-mapped hardware device registers
@@ -966,6 +1200,18 @@
 - **WHEN:** Optimizing loops bounded by linker-synthesized __start_<section> and __stop_<section> symbols that may refer to an empty section.
 - **WHY:** Because the optimizer assumes two distinct external symbols cannot share the same address, it can eliminate the initial loop guard (converting for into do-while) and dereference an empty linker section.
 - **PROOF:** LLVM Issue #61173: Under `-O1` with lld linker scripts, iterating over an empty `soc_observer` section delimited by linker-generated `__start`/`__stop` symbols converts the `for` loop into a `do-while` loop and crashes at runtime. ([source](https://github.com/llvm/llvm-project/issues/61173))
+
+### `COMP-402` — tnum_abstract_domain (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on intuitive bitmask identities for tnum multiplication or bitwise operators without formal domain proofs
+- **WHEN:** Designing or optimizing tristate number (value/mask) arithmetic or bitwise transfer functions
+- **WHY:** Tristate mask-value pairs interact non-monotonically under carry propagation and bit shifts, so unverified simplifications produce unsound bit assertions that fail to enclose concrete outputs.
+- **PROOF:** "Semantics Verification and Efficient Implementations for Tristate Numbers" (CGO / arXiv) proving soundness gaps in tnum operators ([source](https://arxiv.org/html/2611.23584v1))
+
+### `COMP-417` — polymorphism_and_bounds (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT interpret `forall a. T[a]` as implicitly quantified only over `a` that make `T[a]` well-formed unless those implied constraints are tracked across every instantiation and subtyping step.
+- **WHEN:** When designing polymorphic quantification over constrained type constructors or lifetime-bounded references (such as `&'a &'b T`).
+- **WHY:** Unlike GADTs (which are well-formed for all parameters and simply uninhabited when invalid), constrained types are ill-formed unless side conditions hold; implicit well-formedness bounds are easily dropped during higher-ranked instantiation or subtyping, breaking soundness.
+- **PROOF:** The comparison of constrained type constructors vs GADTs and the Rust implied-bounds soundness bug for lifetime-constrained `&'a T` references documented in src/nearly-universal.md. ([source](https://github.com/stedolan/counterexamples/blob/main/src/nearly-universal.md))
 
 ### `COMP-068` — rust_type_casts (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER cast a raw slice pointer (`*const [T] as *const [U]`) expecting Rust to rescale the slice length metadata to match the byte size of the new element type.
@@ -1315,6 +1561,42 @@
 - **WHY:** A tail jump transfers control without running the caller's epilogue to restore preserved registers, allowing a callee with a broader volatile register set to clobber registers the caller promised to preserve.
 - **PROOF:** LLVM Issue #52734: Functions marked `no_caller_saved_registers` must imply no TCO because tail-calling across mismatched volatile/nonvolatile register conventions breaks register preservation. ([source](https://github.com/llvm/llvm-project/issues/52734))
 
+### `COMP-393` — jit_ir_passes (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT run Global Value Numbering or Sparse Conditional Constant Propagation without preserving side-effect and speculation dependencies on every eliminated guard
+- **WHEN:** implementing GVN, SCCP, or type lowering passes in an optimizing JS JIT compiler
+- **WHY:** Eliminating a seemingly redundant check based on constant propagation or value equivalence removes the runtime bailout guard that catches unexpected type transitions on re-entrant paths.
+- **PROOF:** Phrack architectural analysis of JS JIT logic bugs maps how GVN, SCCP, and type lowering break speculative invariants when eliminated guards mask runtime type divergence. ([source](https://phrack.org/issues/70/exploiting-logic-bugs-in-javascript-jit-engines))
+
+### `COMP-398` — js_elements_kind_aliasing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT reuse pre-callback PACKED_SMI_ELEMENTS or unboxed backing-store assumptions after any user callback, valueOf, or toString coercion
+- **WHEN:** compiling array built-ins (sort, fill, pop) or implicit coercions on packed arrays
+- **WHY:** User callbacks or coercion hooks can transition the array from PACKED_SMI_ELEMENTS to PACKED_ELEMENTS or shrink its backing store mid-operation, causing type confusion on subsequent writes.
+- **PROOF:** V8 array-builtin security audits demonstrate callback-induced transitions between PACKED_SMI_ELEMENTS and PACKED_ELEMENTS bypassing post-callback element-kind re-checks. ([source](https://xia0.sh/blog/visit-the-map/visit-the-map))
+
+### `COMP-399` — js_wasm_boundary (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust JS-side speculative type feedback across the JavaScript-to-WebAssembly import/export boundary without explicit runtime marshaling guards
+- **WHEN:** inlining or fast-calling WebAssembly functions directly from JIT-compiled JavaScript
+- **WHY:** Semantic discrepancies between dynamic JS value representations and strict Wasm linear-memory/value-type contracts cause interpreter-vs-JIT divergence and memory corruption at the ABI boundary.
+- **PROOF:** arXiv research on Weaver (cross-boundary JS-WebAssembly fuzzing in SpiderMonkey and JSC) uncovered subtle semantic bugs spanning JS JIT speculation and Wasm runtime contracts. ([source](https://arxiv.org/html/2603.18789v1))
+
+### `COMP-403` — ebpf_domain_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER verify eBPF interval-bounds and tnum-bitmask transfer functions in isolation without checking cross-domain reduction
+- **WHEN:** Auditing verifier passes that combine signed/unsigned min-max intervals with tristate tnum bitmasks
+- **WHY:** Reconciling refined intervals with tnum masks can invert or narrow bounds inconsistently when one domain encodes constraints the coupled reduction step assumes are impossible.
+- **PROOF:** "Fixing Latent Unsound Abstract Operators in the eBPF Verifier of the Linux Kernel" (SAS) modular verification analysis ([source](https://par.nsf.gov/servlets/purl/10651959))
+
+### `COMP-406` — initialization_soundness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat final or non-nullable fields as guaranteed-initialized inside methods reachable from a constructor, or allow this to escape via calls or exceptions before all fields are assigned.
+- **WHEN:** When designing non-null or final-field initialization rules for imperative constructors, or auditing code that passes this to helpers or throws during construction.
+- **WHY:** Imperative objects are allocated blank and populated sequentially, so any method invocation or caught exception holding this during construction can observe uninitialized zero/null values in supposedly immutable final or non-nullable fields.
+- **PROOF:** Joshua Rosen's Kotlin counterexample where init calls this.crash() before assigning val nonNull: String (crashing on a non-nullable field), and the Java Ex.leak(this) counterexample leaving final int thing uninitialized after catching RuntimeException (src/under-construction.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/under-construction.md))
+
+### `COMP-410` — type_inference_scoping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow unification or type-family constraint solving inside a higher-rank polymorphic scope to unify an outer inference variable with a type mentioning the locally bound rigid variable.
+- **WHEN:** When implementing type inference alongside higher-rank polymorphism, existential patterns, GADTs, or type families.
+- **WHY:** If an outer variable's inferred type captures a locally quantified skolem variable directly or inside a type family application, the resulting ill-scoped type crashes later compiler passes or creates soundness holes such as polymorphic references.
+- **PROOF:** Simon Peyton Jones's GHC Haskell counterexample using MultiParamTypeClasses and TypeFamilies (let g :: C (F a) => a -> Int) inside higher-rank h, triggering an internal compiler error in Core Lint (src/scope-escape.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/scope-escape.md))
+
 ### `COMP-071` — undefined_behavior (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not use hyperbolic "nasal demons" metaphors—claiming library Undefined Behavior will magically delete hard-drive files or emit arbitrary syscalls—when debating UB with developers.
 - **WHEN:** When educating C++ users or discussing the impact of Undefined Behavior in production libraries.
@@ -1452,6 +1734,18 @@
 - **WHEN:** Running high-volume SMT solving loops in managed language bindings (such as .NET C# Z3.Context) across hundreds of thousands of queries.
 - **WHY:** Disposing Context objects in a tight loop leaks gigabytes of native working set despite GC.Collect(), while reusing a single Context carries over internal solver state that can induce non-termination on later queries.
 - **PROOF:** Z3Prover/z3#5043: 100,000 Context create/Dispose cycles leak ~12 GB in .NET despite GC.Collect(), whereas Context reuse triggers cross-query non-termination. ([source](https://github.com/Z3Prover/z3/issues/5043))
+
+### `COMP-423` — cpp_standard_version_skew_and_odr (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER guard a multi-argument `operator[]` in a header behind `#ifdef __cpp_multidimensional_subscript` if a 1-argument `operator[]` returns an assignable proxy.
+- **WHEN:** Adding C++23 multidimensional subscripting to a library header consumed across mixed C++ standard flags.
+- **WHY:** In pre-C++23 translation units, `m[i, j]` is still syntactically valid via the built-in comma operator, evaluating and discarding `i` and calling the legacy 1-arg `operator[](j)`, silently turning single-cell writes into full-row overwrites or ODR mismatches.
+- **PROOF:** In Nekrolm/ubbook syntax/multidimensional_subscript.md, `Matrix` defines both `Row operator[](size_t)` (where `Row::operator=(int)` fills the whole row) and `#ifdef __cpp_multidimensional_subscript int& operator[](size_t, size_t)`; calling `m[i, j] = i * j` in `compute()` under pre-C++23 silently invokes the comma operator and `operator[](j)`. ([source](https://github.com/Nekrolm/ubbook/blob/master/syntax/multidimensional_subscript.md))
+
+### `COMP-430` — cpp_stdlib_portability_and_constraints (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER instantiate `std::uniform_int_distribution<uint8_t>` or `std::uniform_int_distribution<std::byte>` in portable C++ code.
+- **WHEN:** Generating uniform random bytes with `<random>` in C++ codebases that target or may port to MSVC/Windows.
+- **WHY:** Per C++ standard `[rand.req.genl]/1.5`, `uniform_int_distribution` is only defined for `short`, `int`, `long`, `long long` and their unsigned equivalents; GCC/Clang permit `uint8_t` as a non-standard extension, causing silent portability debt that breaks cross-platform MSVC builds.
+- **PROOF:** In Nekrolm/ubbook standard_lib/uniform_int_distribution.md, `std::uniform_int_distribution<uint8_t> distrib{};` compiles and runs on GCC and Clang, but fails on MSVC with `error C2338: static_assert failed` citing `N4950 [rand.req.genl]/1.5` (requiring `short` or wider integer types). ([source](https://github.com/Nekrolm/ubbook/blob/master/standard_lib/uniform_int_distribution.md))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 

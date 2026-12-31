@@ -1,9 +1,9 @@
-# Electrical Engineering & Thermal (`80` distilled walls · `14` Diamond S3)
+# Electrical Engineering & Thermal (`103` distilled walls · `21` Diamond S3)
 
 > Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
 
 ### `EE-006` — emi_shielding_usb (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
@@ -76,6 +76,42 @@
 - **WHEN:** Setting BMS thermal trip limits and safety margins for battery packs exposed to repeated cold fast-charging
 - **WHY:** Plated metallic lithium is far more reactive than intercalated LiC6; it slashes the activation energy threshold for exothermic reaction with organic carbonate electrolyte right as SEI breakdown starts around 80-120 C, well before separator melt.
 - **PROOF:** Calorimetry and thermal-runaway studies (ResearchGate / Nature portfolio literature) show plated metallic lithium reacts violently with organic liquid electrolyte upon SEI decomposition (80-120 C), dramatically lowering thermal runaway activation energy compared to unplated cells (researchgate.net). ([source](https://www.researchgate.net/publication/337371091_Thermal_Runaway_Triggered_by_Plated_Lithium_on_the_Anode_after_Fast_Charging))
+
+### `EE-157` — mlcc_dc_bias (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume upgrading a Class II MLCC from X5R to X7R or raising its rated voltage guarantees lower DC-bias capacitance loss at the same applied DC voltage.
+- **WHEN:** When selecting replacement or higher-margin Class II barium-titanate (BaTiO3) MLCCs for DC-DC converter output filters or decoupling rails.
+- **WHY:** X5R (-55 to +85 C) and X7R (-55 to +125 C) define only temperature tolerance bands, while rated voltage is an insulation rating rather than a dielectric field-saturation guarantee; three vendors' 10 uF 6.3 V 0805 X7R capacitors lost 35% to 65% at rated voltage (leaving 3.5-6.5 uF), and Novak et al. (2011) measured 1 uF 16 V 0603 X7R parts performing equal to or worse than comparable X5R parts under DC bias.
+- **PROOF:** EPCI Passive Components Blog ("MLCC DC BIAS and AGEING Capacitance Loss Explained"), citing Istvan Novak et al. (2011) 1 uF 16 V 0603 X5R/X7R measurements at 100 Hz / 500 mV RMS and Figure 3 three-vendor 10 uF 6.3 V 0805 X7R comparison (-35% to -65% at 6.3 V; -12% to -32% at 3.3 V). ([source](https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/))
+
+### `EE-159` — mlcc_nonlinear_capacitance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER plug a vendor's small-signal AC DC-bias curve directly into large-signal hold-up or load-step energy calculations without integrating dq/dV over the actual voltage excursion and dwell history.
+- **WHEN:** When sizing Class II MLCC bulk/hold-up banks or calculating switching-regulator transient droop from datasheet or SimSurfing DC-bias curves.
+- **WHY:** Ferroelectric polarisation is nonlinear and hysteretic: C_diff(V) = dq/dV measured with a small AC signal after a 60 s bias dwell does not equal total charge delivered over a large voltage swing, drops further under small (<100 mV) AC operating ripple, and relaxes past short sweep dwells—in a worked 5 V rail example, a nominal 10 uF 6.3 V X5R 0805 capacitor delivers ~2.9 uF after operating derating and ~2.33 uF after -20% tolerance.
+- **PROOF:** EPCI Passive Components Blog Sections 2.4, 2.7 & 3.1 (citing Murata Sept 2022 SimSurfing 60 s bias-dwell protocol, Novak et al. 2011 500 mV RMS vs. 10 mV AC divergence, and worked 5 V rail 10 uF 6.3 V X5R 0805 -> 2.33 uF worst-case calculation). ([source](https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/))
+
+### `EE-167` — sic_power_electronics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on static DC-HTGS qualification to bound lifetime VGS(th) drift in SiC MOSFETs
+- **WHEN:** When designing high-frequency bipolar-driven (>16 kHz, 10^8+ cycles) SiC converters with negative VGS(off)
+- **WHY:** Static DC High-Temperature Gate Bias misses Gate Switching Instability (GSI), where repeated bipolar swings between positive VGS(on) and negative VGS(off) dynamically pump SiC/SiO2 interface traps. Past 10^8 cycles, AC GSI drift overtakes DC drift, shifting VGS(th) upward, shrinking overdrive (VGS(on) - VGS(th)), and escalating channel resistance Rch losses.
+- **PROOF:** Infineon Gate Switching Stress (GSS) tests at VGS = +20 V / -10 V, Tj = 150 C, fsw = 500 kHz revealed a steeper AC-fit ΔVGS(th) slope overtaking DC drift past 10^8 cycles, requiring end-of-application-profile cycle modeling (e.g., 1.52e13 cycles over 20 years at 48 kHz, 50% duty). ([source](https://www.infineon.com/assets/row/public/documents/24/54/infineon-sic-mosfet-enhances-stability-under-real-application-conditions-article-en.pdf))
+
+### `EE-172` — sic_power_electronics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate SiC MOSFET body-diode bipolar degradation lifetimes using thermal or electrical stress acceleration
+- **WHEN:** When qualifying SiC MOSFETs for 3rd-quadrant freewheeling or synchronous rectification via the body diode
+- **WHY:** Electron-hole recombination during body-diode conduction expands Basal Plane Dislocations (BPDs) into resistive Shockley stacking faults, raising RDS(on) and leakage. However, bipolar instability has no known acceleration factor or predictive wear-out model; it behaves as <100 h infant mortality governed strictly by factory BPD screening.
+- **PROOF:** Wolfspeed Reliability Director D. Gajewski (PowerAmerica 2021) reports zero failures in 1000 h BDOL across 61x 3.3 kV (40 A) and 65x 10 kV (15 A) MOSFETs after BPD screening, noting bipolar failures occur in <100 h with no known acceleration factor or wear-out model. ([source](https://poweramericainstitute.org/wp-content/uploads/2021/11/5.-SiC-Reliability-DGajewski-20211116.pdf))
+
+### `EE-173` — sic_power_electronics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT qualify high-voltage SiC converters for cosmic-ray neutron SEB exclusively at maximum junction temperature
+- **WHEN:** When sizing DC-link VDS/Vaval derating for high-altitude, traction, or cold-ambient SiC power stages
+- **WHY:** Terrestrial neutron Single-Event Burnout (SEB) in the SiC drift region has a negative temperature coefficient—colder junction temperatures raise carrier impact ionization and abrupt FIT failure rates without prior parametric drift—and scales directly with die area and VDS/Vaval independently of gate voltage VGS.
+- **PROOF:** Wolfspeed neutron beam data (Lichtenwalner et al., IRPS 2018 / ECSRCM 2021 in PowerAmerica 2021, slides 38-44) fits lambda proportional to exp((T0 - T)/C6), proving colder TJ increases FIT/cm^2, drift-region breakdown dominates (0/6 fails <=850 V for 1200 V SiC), and VGS has zero effect. ([source](https://poweramericainstitute.org/wp-content/uploads/2021/11/5.-SiC-Reliability-DGajewski-20211116.pdf))
+
+### `EE-158` — mlcc_ageing_and_reflow (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT qualify Class II MLCC capacitance margins on freshly reflowed boards without subtracting multi-decade logarithmic ferroelectric ageing from the vendor referee time.
+- **WHEN:** When measuring power-rail loop stability, RC timing constants, or filter cutoffs on boards within hours of SMT solder reflow.
+- **WHY:** Heating BaTiO3 above its ~125 C Curie temperature during solder reflow resets ferroelectric domains and temporarily restores capacitance, after which domain relaxation decays capacitance logarithmically via C(t) = C(t_ref)[1 - (A/100)*log10(t/t_ref)]—typically ~5.0%/decade (48 h referee time) for BME X5R and ~2.0%/decade (1,000 h referee time) for BME X7R—causing factory-passing boards to drift out of spec in the field.
+- **PROOF:** EPCI Passive Components Blog Table 3 (KEMET BME X5R 5.0%/decade at 48 h referee time vs. BME X7R 2.0%/decade at 1,000 h referee time; Eq. 2 logarithmic decay law) and Murata FAQ char/0005 (~125 C BaTiO3 Curie crystal transition). ([source](https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/))
 
 ### `EE-007` — esd_ground_loops (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT hard-ground a shielded cable (USB, Ethernet) to earth/circuit ground at both ends when one end is floating (e.g., battery laptop) and the other is mains-earth-referenced.
@@ -329,6 +365,72 @@
 - **WHY:** Plated lithium grows in needle-like or mossy dendritic morphologies that propagate across later normal cycles until physically puncturing the porous polymer separator, creating a microscopic internal short whose intense Joule heating triggers full-cell melt at 130-150 C.
 - **PROOF:** MDPI and NIH/PMC dendrite failure studies establish that mossy and needle-like plated lithium dendrites elongate over subsequent charge-discharge cycles until piercing the polymer separator, causing localized Joule heating, SEI failure, and separator melt at 130-150 C (mdpi.com). ([source](https://www.mdpi.com/2304-6740/14/5/138))
 
+### `EE-161` — mixed_signal_grounding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT copy a single-converter evaluation-board split-AGND/DGND star-ground topology onto a PCB containing multiple ADCs/DACs or multiple interconnected boards.
+- **WHEN:** When designing multi-converter boards (e.g., multiple ADCs/DACs) or multi-card backplane mixed-signal systems.
+- **WHY:** Tying AGND and DGND together under each converter creates multiple low-impedance loops between planes across the PCB, making a single-point star ground physically impossible and circulating noisy digital return currents through sensitive analog sections; TI SLYT512 requires a single solid partitioned plane or tying AGND/DGND solidly under all converters with only DGND connected back to the supply.
+- **PROOF:** Texas Instruments SLYT512 (2Q 2013, "Grounding when multiple data converters are used on a single board" & "Multicard mixed-signal systems", Figure 7, 8-layer PCB with 3 DACs and 2 ADCs). ([source](https://www.ti.com/lit/pdf/slyt512))
+
+### `EE-163` — un383_battery_certification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship a multi-cell lithium battery pack by air relying solely on component cells' UN 38.3 certifications without completing battery-level UN 38.3 qualification.
+- **WHEN:** When assembling custom lithium-ion or lithium-metal battery packs from individually UN 38.3 certified cells for air freight.
+- **WHY:** UN Manual 38.3.2.1 explicitly mandates that every assembled battery type—even when built exclusively from previously tested component cells—must pass battery-level T.1–T.5 (plus T.7 if rechargeable), and IATA carriers and PHMSA hold cargo immediately when the 10-element Test Summary does not match the exact assembled pack model, Wh, and mass.
+- **PROOF:** UN Manual of Tests and Criteria Sub-section 38.3.2.1 ("All non-rechargeable battery types, including those composed of previously tested cells, shall be subjected to tests T.1 to T.5. All rechargeable battery types... T.1 to T.5 and T.7") and PHMSA 49 CFR § 173.185 Test Summary rules. ([source](https://www.prba.org/wp-content/uploads/Sub-section-38.3-UN-Manual-6th-Revised-Edition-with-corrections.pdf))
+
+### `EE-164` — un383_retest_triggers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT modify BMS protection firmware, cutoff thresholds, protective hardware, or cell-connection topology on a UN 38.3 certified pack without retesting it as a new type.
+- **WHEN:** When pushing OTA/factory BMS firmware updates, swapping protection MOSFETs/ICs, or reconfiguring 2S2P to 4S1P packs after initial UN 38.3 certification.
+- **WHY:** Under UN 38.3.2.2 Note (b)–(f), any change to protective hardware or software, safety vents, cell count/connection mode, or mass (for T.4 shock <150 g_n) classifies the pack as an uncertified "new type" even if nominal Wh and voltage change by <20%, voiding the Test Summary and triggering PHMSA 49 CFR § 173.185 civil penalties and air-cargo seizures.
+- **PROOF:** UN Manual of Tests and Criteria Sub-section 38.3.2.2(b) & Note (a)–(f) (explicitly listing "A change of protective devices, including hardware and software" and "connecting mode of component cells") and PHMSA 2024 Test Summary guidance. ([source](https://unece.org/fileadmin/DAM/trans/danger/publi/manual/Manual%20Rev5%20Section%2038-3.pdf))
+
+### `EE-165` — un383_pass_fail_criteria (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume a single-cell protected lithium battery is exempt from UN 38.3 T.7 Overcharge or passes T.1/T.2 solely because no fire, rupture, or visible leak occurred.
+- **WHEN:** When qualifying 1S lithium packs equipped with a PCM/BMS or reviewing UN 38.3 T.1 Altitude (11.6 kPa) and T.2 Thermal (+72 C / -40 C) test reports.
+- **WHY:** Under 38.3.2.1 and 38.3.3(d), single-cell batteries equipped with overcharge protection must undergo T.7 (only unprotected component units relying on external equipment protection are exempt), and T.1/T.2 fail even without fire or visible leakage if post-test OCV drops below 90% of initial OCV or mass loss exceeds Table 38.3.1 limits (0.5% M<1 g, 0.2% 1–75 g, 0.1% M>75 g).
+- **PROOF:** UN Manual of Tests and Criteria Sub-section 38.3.2.1, 38.3.3(d), Table 38.3.1 (0.5% for M<1 g, 0.2% for 1–75 g, 0.1% for M>75 g mass-loss limits), and 38.3.4.1.3 / 38.3.4.2.3 (≥90% pre-test OCV requirement). ([source](https://www.prba.org/wp-content/uploads/Sub-section-38.3-UN-Manual-6th-Revised-Edition-with-corrections.pdf))
+
+### `EE-166` — sic_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT qualify half-bridge SiC MOSFET Miller turn-on immunity exclusively at rated load current
+- **WHEN:** When sizing turn-off gate resistance (RGoff) and off-state bias for high-dv/dt SiC half-bridges
+- **WHY:** At 0 A load current, the complementary switch body diode never conducts prior to commutation, eliminating reverse-recovery dv/dt softening and common-source inductive negative feedback that pulls VGS down. At 40 A those effects relieve Miller coupling, whereas 0 A at 175 C maximizes capacitive dvDS/dt pull-up through CGD and causes unmasked shoot-through.
+- **PROOF:** Infineon characterization of 1200 V / 45 mOhm CoolSiC MOSFETs at 800 V DC bus and 50 V/ns proved 0 A at 175 C is the worst-case boundary for Q*rr +10% Miller shoot-through in both TO-247 3-pin and 4-pin packages, holding across 40 A load tests. ([source](https://www.infineon.com/assets/row/public/documents/24/54/infineon-bodos-parasitic-turn-on-article-en.pdf))
+
+### `EE-168` — sic_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT parallel SiC MOSFETs or switch full load with VGS(on) below 18 V unless PTC RDS(on) is verified
+- **WHEN:** When paralleling SiC MOSFET dies for high-current stages or selecting gate-driver UVLO thresholds
+- **WHY:** Because SiC MOSFETs have low transconductance (gm), channel resistance RCH—which has a negative temperature coefficient (NTC)—dominates over RJ + RDRIFT below ~18 V. Hotter parallel dies experience dropping RDS(on) and hog current into thermal runaway, while generic 5-12 V silicon UVLO drivers permit switching inside this destructive NTC regime.
+- **PROOF:** onsemi TND6237/D Fig. 1-2 and Eqs. (3)-(4) show SiC RDS(on) is parabolic/NTC at VGS = 14 V, jumps 2.3x from 188 mOhm (VGS = 20 V) to 438 mOhm (VGS = 12 V) at 20 A, and only enters clean PTC current-sharing above VGS > 18 V, demanding dedicated ~16-18 V UVLO. ([source](https://my.avnet.com/wcm/connect/b3b05c5d-6006-4dea-8938-d922ba0dbb32/Whitepaper+-+SiC+MOSFETs+Gate+Drive+Optimization.pdf?MOD=AJPERES&ContentCache=NONE&CACHE=NONE&CVID=oQxzKpy))
+
+### `EE-169` — sic_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse multi-microsecond IGBT DESAT blanking or assume flat current saturation in SiC MOSFETs
+- **WHEN:** When designing short-circuit fault detection and DESAT R-C filtering for 600-1700 V SiC bridges
+- **WHY:** Lacking a sharp saturation knee, a SiC MOSFET behaves as a variable resistor rather than a constant-current source during short circuits: drain current surges to 10-20x rated pulse current while VDS rises sluggishly. With 2-3 us short-circuit withstand times, multi-microsecond blanking or >10 kOhm DESAT series resistors (~100 us RC lag with diode Cj) guarantee die destruction.
+- **PROOF:** Infineon CoolSiC SCWT is 2-3 us (TLI4971 AC sensor trips in ~950 ns at 300 A peak vs 25 A nominal, 600 V DC); onsemi TND6237/D warns ID hits 10-20x rated pulse current before DESAT trips and requires 5-10 kOhm R1 with 500 ns blanking (R1 >> 10 kOhm adds ~100 us RC lag). ([source](https://www.infineon.com/assets/row/public/documents/24/54/infineon-fast-short-circuit-protection-of-sic-mosfets-through-ac-current-sensors-article-en.pdf))
+
+### `EE-171` — sic_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER raise SiC VGS(on) from +15 V to +19 V for marginal RDS(on) gains without derating short-circuit time
+- **WHEN:** When tuning turn-on gate voltage on Gen 3 or Gen 4 SiC MOSFETs for efficiency vs fault ruggedness
+- **WHY:** Above +15 V, the SiC inversion channel saturates so RDS(on) and switching-energy gains flatten sharply—especially at 175 C—while turn-on di/dt and peak fault current continue climbing, rapidly shrinking short-circuit withstand time (tSC) and critical failure energy (ESC).
+- **PROOF:** Wolfspeed PRD-08937 (Gen 3 & Gen 4 1200 V) measures Gen 4 RDS(on) at 175 C dropping only 0.5 mOhm (16.1 to 15.6 mOhm, ~3%) from +15 V to +19 V and Gen 3 Esw savings halving from ~200 J/V (11-13 V) to ~75 J/V (17-19 V), while dropping VGS(on) from 17 V to 11 V gains >=2 us tSC. ([source](https://assets.wolfspeed.com/uploads/2025/01/Wolfspeed_PRD-08937_Impact_of_Vgs_on_SiC_MOSFET_Characteristics.pdf))
+
+### `EE-174` — hvdc_commutation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER restrict LCC-HVDC commutation-failure prevention logic solely to receiving-end AC bus voltage sags
+- **WHEN:** When configuring rectifier minimum-trigger (min-alpha) limits and recovery ramps in LCC-HVDC links
+- **WHY:** During a sending-end (rectifier) AC fault, the rectifier clamps to min-alpha (5 deg). Upon fault clearance, low alpha_R drives a rapid DC current surge IdI into the inverter, either depressing inverter commutation voltage UI via reactive draw (Control Mode 1) or collapsing CCC advance angle beta_CC (Control Mode 2), cutting extinction angle gamma below the 7.2 deg thyristor deionization limit.
+- **PROOF:** Liang et al. (CSEE JPES, +-800 kV / 8000 MW Hypersim HIL & CIGRE benchmark) show 100 ms rectifier AC faults cause inverter CF at UI = 0.9859 p.u. / IdI = 1.13 p.u. (Mode 1) and via beta_CC dropping from 55.4 to 40 deg (Mode 2); dynamic alpha_lim (21.88-29 deg) + 0.03 s inertia prevents CF. ([source](https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2022.04900.pdf))
+
+### `EE-177` — subsea_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER submerge unmodified sealed press-pack or gel-potted planar power modules in pressure-compensated oil
+- **WHEN:** When adapting power semiconductor converters for deep-sea pressure-balanced vessels up to 300 bar (3000 m)
+- **WHY:** Standard press-pack IGBTs trap sealed SF6 gas cavities and standard planar modules contain an air pocket between the silicone gel and plastic cover. Under hydrostatic pressurization or rapid pressure slews, those gas voids implode and crush bond wires or housings; only opened structures vacuum-filled with degassed incompressible dielectric ester survive.
+- **PROOF:** Pittini & Hernes (SINTEF Energy Research, SPE 154399, Feb 2012) tested components up to 100 bar N2 (12 s slew) and 300 bar Midel 7131 synthetic ester, proving unmodified sealed housings deform permanently while opened, vacuum-filled chip assemblies operated continuously for 3 months at 300 bar and 600 V. ([source](https://www.spe.org/media/filer_public/88/94/8894838e-b7ee-4588-b27f-1a3c39d7b12c/02_12_17_154399.pdf))
+
+### `EE-178` — subsea_power_electronics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume hyperbaric oil testing bounds 1-bar dielectric breakdown or that silicone gel blocks seawater ingress
+- **WHEN:** When qualifying pressure-neutral gel-encapsulated or oil-filled subsea high-voltage electronics for deployment
+- **WHY:** Dielectric liquid breakdown strength increases with hydrostatic pressure, making 1-bar surface operation—not 300-bar depth—the worst-case electrical breakdown regime, while stripping gel exposes bare dies to particulate flashover. Simultaneously, RTV-2 silicone gel is permeable to water and gases; diffused seawater deposits ionic salts along the PCB surface, collapsing partial-discharge inception voltage by nearly an order of magnitude.
+- **PROOF:** Pittini & Hernes (SPE 154399) establish 1 bar—not 300 bar—as the critical liquid voltage-breakdown regime (while warning gel-stripped dies flash over from oil contaminants); Univ. of Rostock (MDPI Energies 16(14):5353, 2023) measured 5 mm FR-4 PD inception plunging from ~31 kV to 3.884 kV after 26 d in 90 C water and 16.70 pC bipolar PD at 8.260 kV in seawater. ([source](https://www.mdpi.com/1996-1073/16/14/5353))
+
 ### `EE-019` — grounding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT float a benchtop oscilloscope (defeating its earth ground) to probe mains/wall-powered equipment.
 - **WHEN:** Measuring waveforms on wall-powered units under test with a benchtop oscilloscope that has exposed BNC ground shells, probe ground clips, or auxiliary cables (such as RS-232 to a PC).
@@ -365,7 +467,13 @@
 - **WHY:** Electronic BMS overcurrent protection interrupts the fault faster than thermal breakers, dropping bus voltage below 1 V, then automatically resets and re-energizes the bank after a few seconds—creating an unexpected live-bus re-arc and electrocution hazard.
 - **PROOF:** DIY Solar Power with Will Prowse ("DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!") dead-shorted an 88 kWh bank, measured below 1 V after BMS shutdown, and observed the batteries beep, auto-reset, and restore bus voltage a few seconds later. ([source](https://www.youtube.com/watch?v=mEeIDxOkN9w))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+### `EE-170` — sic_power_electronics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT route a gate-driver Miller clamp over long traces or ignore isolation capacitance at high dv/dt
+- **WHEN:** When clamping 50-100 V/ns half-bridge switch nodes or powering floating high-side SiC gate drivers
+- **WHY:** A Miller clamp only suppresses false turn-on if its shunting impedance beats the driver pull-down path; trace Rp and Lp between an IC-internal clamp and the MOSFET gate choke off displacement current. Simultaneously, every 1 pF of stray isolation capacitance across floating gate-driver DC-DC supplies injects 100 mA peak common-mode current at 100 V/ns.
+- **PROOF:** TI SBAA697 (Nov 2025) shows internal Miller clamps fail when package/PCB Rp and Lp exceed gate return impedance at high dv/dt, requiring local external clamps or -5 V VEE; onsemi TND6237/D calculates I = C*dV/dt = 100 mA per 1 pF at 100 V/ns across floating DC-DC transformers. ([source](https://www.ti.com/lit/pdf/sbaa697))
+
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `EE-101` — mixed_signal_pcb_grounding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT split the ground plane between analog and digital sections on a mixed-signal PCB; use a single continuous solid ground plane instead.
@@ -378,6 +486,12 @@
 - **WHEN:** When planning substation energization sequences during black-start restoration or parallel transformer switching in low-short-circuit networks.
 - **WHY:** Switching a parallel bank induces transient DC-offset sympathetic inrush in the already-energized transformer—potentially tripping healthy 87T differential relays—while energizing an unloaded saturable iron core through breaker grading capacitance or open-phase coupling excites chaotic ferroresonance overvoltages that rupture surge arresters and transformer insulation.
 - **PROOF:** RTDS/CIGRE and IntechOpen/IEEE PSRC transformer transient analyses document sympathetic inrush misoperations on 87T relays and destructive multi-per-unit ferroresonance overvoltages during unbalanced or series-capacitive switching. ([source](https://www.rtds.com/technology/case_studies/generator-and-transformer-protection---bc-hydro))
+
+### `EE-176` — hvdc_commutation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume CFPREV firing advance prevents first-cycle commutation failure mid-commutation or in weak SCR <= 3 grids
+- **WHEN:** When specifying LCC-HVDC fault ride-through margins for low Short-Circuit Ratio (SCR <= 3) receiving grids
+- **WHY:** If an AC voltage dip strikes after valve commutation has already started, advancing subsequent firing pulses cannot restore the active valve's lost voltage-time area. Worse, in weak networks (SCR = 3), advancing the inverter firing angle spikes reactive power consumption, depressing the AC bus voltage further into multi-valve collapse.
+- **PROOF:** Oketch (Chalmers Univ. / ABB Ludvika, 2016) point-of-wave scans (100-118 ms, 2 ms steps) show both existing and improved CFPREV fail at 104, 106, 108, and 114 ms on 1-phase faults (SCR = 5) and fail on all 3-phase faults (83-92% voltage), while SCR = 3 fails at 85% 1-phase voltage where SCR = 5 rides through. ([source](https://publications.lib.chalmers.se/records/fulltext/242743/242743.pdf))
 
 ### `EE-059` — pcb_esd_dfm (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT hardwire a peripheral's USB shield directly in solid copper without a 0 Ω resistor footprint (or configurable link) assuming the host obeys single-end shield grounding.
@@ -475,6 +589,24 @@
 - **WHY:** If one pole welds shut while the opposite contactor opens, downstream load voltage collapses and masks the welded pole; the system silently loses double-fault galvanic safety until a ground fault or second-pole failure completes a lethal circuit.
 - **PROOF:** Hotson International HVDC BMS architecture guidance mandates continuous monitoring of terminal voltage across contactor poles alongside auxiliary feedback so stuck-closed or welded contactors trigger immediate fault isolation (hotsoninternational.com). ([source](https://www.hotsoninternational.com/anti-welding-of-high-voltage-dc-contactors-in-forklift-battery-packs/))
 
+### `EE-160` — pdn_anti_resonance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave parallel PDN decoupling anti-resonance peaks unverified under operating DC bias on the assumption that nominal capacitance ratios fix the impedance profile.
+- **WHEN:** When paralleling multiple Class II MLCC values or footprints on high-di/dt power distribution networks to suppress switching noise.
+- **WHY:** DC-bias capacitance loss reduces effective C while mounting inductance and ESL remain essentially constant, shifting LC resonant and parallel anti-resonant frequencies upward and altering impedance peak height—which can land an undamped anti-resonance spike squarely on a clock or switching harmonic and trigger FCC radiated emissions failure.
+- **PROOF:** EPCI Passive Components Blog Section 3.2 Figure 12 (citing Istvan Novak et al. parasitic-interconnect parallel-capacitor model showing upward resonant/anti-resonant shift as capacitance drops under constant ESL). ([source](https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/))
+
+### `EE-162` — differential_pair_emi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT route high-speed differential pairs (USB, LVDS, PCIe) over a reference-plane void or split on the assumption that return current cancels exclusively within the pair.
+- **WHEN:** When routing differential pairs across power-plane islands, dense via anti-pad voids, or split AGND/DGND pours.
+- **WHY:** Trace-length skew, manufacturing asymmetry, and common-mode noise prevent 100% differential cancellation inside real PCB pairs, so a fraction of return current and common-mode energy still couples to the reference plane; crossing a slot induces differential-to-common-mode conversion and leaks RF energy directly through the slot aperture.
+- **PROOF:** Analog Devices Technical Article ("Successful PCB Grounding with Mixed-Signal Chips — Follow the Path of Least Impedance") and mixed-signal differential-pair return-path guidance. ([source](https://www.analog.com/en/resources/technical-articles/successful-pcb-grounding-with-mixedsignal-chips--follow-the-path-of-least-impedance.html))
+
+### `EE-175` — hvdc_commutation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate post-fault LCC-HVDC commutation margin using fundamental-frequency voltage magnitude alone
+- **WHEN:** When designing CFPREV and post-fault recovery controllers to stop consecutive LCC-HVDC commutation failures
+- **WHY:** Surging DC current after the first commutation failure saturates converter transformers, injecting 2nd-15th order harmonics into the inverter bus. Even after fundamental voltage and current appear recovered, harmonic distortion shrinks the available commutation voltage-time area and shifts line-voltage zero crossings by Δφ, triggering secondary commutation failures.
+- **PROOF:** MDPI Processes 10(10):2073 (CIGRE PSCAD, 200 ms 3-phase fault) measured 42.4% 2nd-15th harmonic distortion during fault and a 26.1% post-fault saturation peak at 2.24 s; harmonic area + zero-crossing offset modeling prevented CF up to 23.8% 3-phase and 67.28% 1-phase fault severity vs 17.9% for standard CFPREV. ([source](https://www.mdpi.com/2227-9717/10/10/2073))
+
 ### `EE-058` — pcb-design (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a single adjacent pin-to-pin measurement when identifying an unknown fine-pitch SMD IC package.
 - **WHEN:** Reverse-engineering or replacing an unidentified SMT component on a PCB where standard IPC-7351 pitches differ by fractions of a millimeter (e.g., 1.0 mm vs. 1.25 mm) using manual calipers or a ruler.
@@ -486,3 +618,9 @@
 - **WHEN:** Troubleshooting an SOK, Ampere Time, Chins, Battle Born, or similar BMS-protected LiFePO4 battery discharged to cutoff where an auto-detecting charger (e.g., AIMS 75A 12V/24V converter) stays off.
 - **WHY:** When a LiFePO4 BMS trips low-voltage disconnect, terminal voltage reads ~0V; auto-voltage-selecting chargers/inverter-chargers refuse to engage because they cannot detect whether the bank is 12V or 24V, mimicking a bricked battery even though applying a brief 14V/10A supply or jumper battery wakes the BMS and triggers normal charging.
 - **PROOF:** Current Connected ('How to Wake a Sleeping LiFePO4 Battery'): demonstrates on an Amazon customer-returned 0V SOK battery and an AIMS 75A 12V/24V charger that applying 14V at 10A from a bench supply instantly restores 13.5V and triggers the AIMS charger. ([source](https://www.youtube.com/watch?v=TJ_Klwp-JyM))
+
+### `EE-179` — subsea_power_electronics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on widening planar PCB creepage gaps across unslotted FR-4 under silicone gel for subsea HV isolation
+- **WHEN:** When routing >3 kV conductors on pressure-neutral silicone-gel-encapsulated subsea PCBs
+- **WHY:** Water permeating silicone gel accumulates preferentially along the continuous gel-to-FR-4 boundary, forming an interfacial conductive moisture film that bridges even wide 5-10 mm planar clearances. Physically milling a narrow slit through the FR-4 laminate interrupts this continuous moisture-collection plane and redistributes tangential electric stress, outperforming double the unslotted creepage distance.
+- **PROOF:** Univ. of Rostock (MDPI Energies 16(14):5353, 2023, Fig. 9-10) demonstrated that milling a 4 mm x 1 mm intermediate slit in a 5 mm FR-4 gap raised 90 C water-aged PD inception from 3.884 kV to 12.91 kV (3.3x) and raised near-failure withstand from 26.08 kV to 36.35 kV—outperforming an unslotted 10 mm gap (31.32 kV). ([source](https://www.mdpi.com/1996-1073/16/14/5353))

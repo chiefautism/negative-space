@@ -2,12 +2,12 @@
 
 > Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social
 
-**1,289 distilled non-formal walls** (`141` Diamond S3) across **13 domains** · [← Back to Root](../../README.md)
+**1,304 distilled non-formal walls** (`142` Diamond S3) across **13 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
-| **Clinical Trials & Medicine** | [`clinical-trials-medicine.md`](clinical-trials-medicine.md) | **121** | 24 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
-| **Surgery, Anesthesia & Diagnostics** | [`surgery-diagnostics.md`](surgery-diagnostics.md) | **160** | 17 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
+| **Clinical Trials & Medicine** | [`clinical-trials-medicine.md`](clinical-trials-medicine.md) | **122** | 24 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
+| **Surgery, Anesthesia & Diagnostics** | [`surgery-diagnostics.md`](surgery-diagnostics.md) | **174** | 18 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
 | **Dentistry, Ophthalmology & Derm** | [`dental-ophth-derm.md`](dental-ophth-derm.md) | **85** | 8 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
 | **Pharma Manufacturing & Wet-Lab** | [`pharma-wetlab.md`](pharma-wetlab.md) | **83** | 14 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
 | **Veterinary, Pets & Livestock** | [`veterinary-livestock.md`](veterinary-livestock.md) | **91** | 4 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |

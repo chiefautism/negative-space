@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`90` distilled walls · `23` Diamond S3)
+# Orbital Mechanics & Spacecraft (`95` distilled walls · `25` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -100,6 +100,18 @@
 - **WHEN:** Formulating gas-generator restart sequences for LOX/RP-1 or LOX/LH2 rocket engines using helium-pressurized TEA-TEB ignition.
 - **WHY:** Residual helium left in igniter lines after initial start alters two-phase mixing and ignition delay in the gas generator, counter-intuitively driving higher peak reaction pressures rather than gentler ignition and causing structural hard-start failures.
 - **PROOF:** NASA NESC 2021 Technical Update (NASA/TM-20210018852, WSTF Parr-vessel testing): Experiments injecting TEA-TEB into O2 with varying helium diluent proved that increasing helium (and excess O2) diluent *decreased* combustion efficiency while *increasing* TEA-TEB/O2 reaction pressure, explaining launch-vehicle gas-generator hard-start restart anomalies. ([source](https://www.nasa.gov/wp-content/uploads/2015/04/techup2021_web_120621_2page.pdf))
+
+### `SPACE-155` — spacecraft_reaction_wheels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave all-steel reaction-wheel rotors ungrounded assuming 1-2 V rotor potentials are electrically benign
+- **WHEN:** When designing orbital reaction wheels or momentum wheels operating above EHL lift-off (>500 rpm) in space plasma
+- **WHY:** Above ~500 rpm, the elastohydrodynamic (EHD) oil film acts as a 5-60 MOhm insulator isolating the rotor. During CME shock fronts (4.7 m spacecraft enveloped in ~7 us), chassis charging and 1-6 V differentials exceed the ~45-60 kV/mm oil breakdown threshold across a 0.02-0.11 um gap, causing EDM craters with Rockwell C65 martensite rims, ball speed variation, retainer windup, and cage fracture.
+- **PROOF:** Bialke & Hansell (ESMATS 2017, UTC/ITHACO 4-year RRCA on FUSE & Kepler): FUSE RW-X/RW-Y failed during top-20 geomagnetic storms (Ap = 104, random p = 0.00015%, 1 in 688,000), Kepler RW2 friction jumped with the July 12, 2012 CME arrival, and +-6 V in lab Trial 9B caused a 20 mN-m friction spike in 28 min (72 hybrid ceramic-ball RWAs had zero events). ([source](https://www.esmats.eu/esmatspapers/pastpapers/pdfs/2017/bialke.pdf))
+
+### `SPACE-158` — spacecraft_reaction_wheels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT specify tight 52% raceway curvature in reaction-wheel bearings purely to increase static load capacity
+- **WHEN:** When selecting ball-to-race conformity and operating speed regimes for boundary-lubricated R4 space bearings
+- **WHY:** Tighter 52% curvature improves theoretical Hertzian load capacity over 54% curvature but amplifies ball-speed variation and torque irregularities that shear and deplete scant lubricant faster. Likewise, higher speeds (1000 rpm) can fail in fewer total revolutions than 500 rpm despite thicker EHD films, precipitating dry cage instability and retainer fracture.
+- **PROOF:** NASA NESC 40-motor vacuum test (Dube et al., 45th Aerospace Mechanisms Symp. 2020, R4 bearings, 2.9 kg preload = 855 MPa): 5 of 6 failures had 52% curvature (440C steel failed at 436M revs vs 5.30-5.37B revs for Si3N4 hybrid at 3000 rpm / 60 C), and 3 of 4 steel failures occurred at 1000 rpm at lower revs than 14 surviving 500 rpm motors. ([source](https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf))
 
 ### `SPACE-009` — autonomous_rendezvous_and_proximity_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT grow sampling-based spacecraft trajectory trees (such as FMT*) across arbitrary collision-free CWH states without restricting expansion to actively-safe samples.
@@ -347,6 +359,12 @@
 - **WHY:** Engineers instinctively guard against under-thrusting, yet excessive deceleration in an earlier phase shifts altitude-velocity state vectors outside the downstream fine-braking controller's capture basin, saturating attitude authority and causing crash impact even when total delta-v capacity is sufficient.
 - **PROOF:** ISRO Chandrayaan-2 Vikram lander parliamentary/post-flight disclosure (Sept 6, 2019 descent): After nominal rough braking from 30 km (1,683 m/s) to 7.4 km (146 m/s), velocity reduction in the second phase exceeded the designed value, pushing initial conditions at fine-braking handoff outside designed parameters and causing a hard landing within 500 m of target. ([source](https://www.space.com/india-admits-moon-lander-crash.html))
 
+### `SPACE-156` — spacecraft_reaction_wheels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on initial run-in bearing impedance or 300-500 mV terrestrial shaft limits for multi-year space bearings
+- **WHEN:** When qualifying lubricated steel bearings for multi-year GEO or deep-space missions under >1 MeV electron flux
+- **WHY:** On-orbit running expels conductive grease thickener from the ball track, raising bearing resistance nearly 100x and elevating breakdown voltage so larger charge packets accumulate. Even 0.38 V GEO deep charging or 27-316 nJ micro-discharges in 100 nm EHL films (~10^7 V/m at 1 V) decompose hydrocarbons, liberate hydrogen (embrittling steel), and cumulatively pit races until seizure years later.
+- **PROOF:** Bialke (ESMATS 2017) measured R4 bearing resistance climbing from 5 MOhm to 60 MOhm over 100 h run-in (nearly 100x higher resistivity without grease thickener) and 3000 rpm breakdown reaching 23 V; MDPI Aerospace 12(2):98 (2025) computes 0.38 V GEO charging (>300 mV NEMA MG-1) and cumulative EDM damage down to 27 nJ per shock. ([source](https://www.mdpi.com/2226-4310/12/2/98))
+
 ### `SPACE-121` — cryogenic_turbopump_fod_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.
 - **WHEN:** When preparing internal feed lines upstream of tight-clearance expander-cycle turbopumps like the RL10.
@@ -371,7 +389,13 @@
 - **WHY:** Thermal variations mask early neon-depletion laser power decay in raw LIM telemetry until sudden lasing cessation, while continuous powered operation during quiescent cruise wastes finite RLG operating hours needed for critical orbital maneuvers.
 - **PROOF:** NASA NESC 2022 Technical Update (NASA/TM-20220012239, 12-mission MIMU study): Neon-depletion EOL in Honeywell MIMU RLGs is temperature- and run-time-dependent, halts completely when powered off for months, and is heralded by the derivative of smoothed temperature-detrended LIM rather than raw LIM thresholds; missions preserved life via stellar-only/gyroless modes. ([source](https://www.nasa.gov/wp-content/uploads/2023/06/techup-2022-web-031523-2page-1.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+### `SPACE-159` — spacecraft_reaction_wheels (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat temporary torque recovery after rest or heat-soak as bearing health once viscous drag vanishes
+- **WHEN:** When triaging anomalous Coulombic friction spikes or 1.4-2.4 kHz acoustic signatures in flight reaction wheels
+- **WHY:** During lubricant starvation, speed-proportional viscous torque drops while speed-independent Coulombic torque climbs, marking the transition to dry-cage instability. Unpowered resting or thermal soaking only redistributes trace residual oil briefly; resuming biased rotation triggers violent cage instability and irreversible cage fracture within hours.
+- **PROOF:** Dube et al. (NASA LaRC / NESC 2020) observed viscous torque collapsing to zero on Motor 40 prior to dry-cage instability (12-20 dB acoustic spikes at 1400-2400 Hz); 37-day rests plus 30-day 60 C heat soaks on failed motors 33, 36, and 29 yielded only 45 h, 7 h, and 260,000 revs before probable cage fracture/re-failure. ([source](https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `SPACE-055` — ground_transport_tribology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transport lubricated deployable spacecraft mechanisms across long distances by road without re-verifying or re-applying dry lubricants prior to launch.
@@ -528,6 +552,12 @@
 - **WHEN:** Designing propellant management devices (PMDs), slosh baffles, and propellant mass gauging for cylindrical tanks.
 - **WHY:** Cylindrical tank geometry alters slosh natural frequencies and fluid-wall adhesion compared to spherical tanks, while zero-g/low-g capillary forces pull liquid away from point-level sensors, causing both unmodeled attitude disturbances and severe propellant-remaining estimation errors.
 - **PROOF:** NASA Ames / Flight Opportunities Propellant Management Report: Liquid propellant comprises ~90% of initial launch-vehicle mass, creating growing ullage space where engine vibration drives violent waves in cylindrical tanks (where spherical suppression methods fail) and unsettled microgravity liquid clings to walls, necessitating modal/active gauging (demonstrating 1% resolution). ([source](https://www.nasa.gov/centers-and-facilities/ames/keeping-spacecraft-on-course-with-propellant-management-technologies/))
+
+### `SPACE-157` — spacecraft_reaction_wheels (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume spacecraft radiation shielding against deep charging prevents electrical-discharge bearing wearout
+- **WHEN:** When designing spacecraft chassis grounding and electrostatic protection around high-speed rotating actuators
+- **WHY:** Even if >2.5 mm aluminum shielding blocks <1 MeV deep-charging electrons from reaching the rotor, differential surface charging during Earth-shadow transitions or geomagnetic substorms injects ESD return currents into the structural ground. This transiently floats the stator reference ground relative to the isolated rotor, driving EDM breakdown across the bearing film.
+- **PROOF:** MDPI Aerospace 12(2):98 (2025, Section 2.2.2) models how surface ESD currents injected into the satellite structural ground float the flywheel stator reference ground (U2), creating stator-to-rotor shaft voltage across the EHL oil film independently of 2.5 mm Al deep-charging shielding. ([source](https://www.mdpi.com/2226-4310/12/2/98))
 
 ### `SPACE-063` — propulsion_telemetry_diagnostics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat an RS-25 Major Component Failure (MCF) status flag in the Engine Status Word as either an immediate Engine Limit Exceeded abort or a self-contained root-cause diagnosis.

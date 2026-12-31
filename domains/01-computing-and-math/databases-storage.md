@@ -1,9 +1,9 @@
-# Database Internals & Storage (`258` distilled walls · `76` Diamond S3)
+# Database Internals & Storage (`300` distilled walls · `85` Diamond S3)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (154)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (180)
 
 ### `DB-031` — distributed_locking_redlock (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use Redlock (locking 3 of 5 independent Redis nodes) to protect money or enforce strict safety invariants; restrict Redis locks strictly to efficiency (avoiding duplicate work).
@@ -328,6 +328,54 @@
 - **WHEN:** Implementing TTL leases and ephemeral distributed locks atop Raft where leaders propose lease-expiry revocations through the replicated log.
 - **WHY:** In-flight revoke entries from an old leader's term can commit after leadership changes and lease promotion, deleting active leases milliseconds after successful client keepalive responses and silently breaking mutual exclusion without clock skew.
 - **PROOF:** etcd-io/etcd#22714: Partitioning a leader during an expiry pass caused 168-184 of 200 leases to be deleted seconds later by the new leader even though clients had renewed them 0.05-0.47s earlier, breaking concurrency.Mutex and Election mutual exclusion. ([source](https://github.com/etcd-io/etcd/issues/22714))
+
+### `DB-361` — stream_processing_transactions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume KIP-98 transactional producers without server-side epoch verification (KIP-890) prevent partitioned zombie writes across broker failovers.
+- **WHEN:** When operating Kafka clusters prior to KIP-890 under network partitions and partition-leader failovers with transactional producers.
+- **WHY:** Under specific broker failover and partition sequences in original KIP-98, an isolated zombie producer could still sneak stale-epoch writes into a partition log before noticing it had been fenced, corrupting transactional atomicity.
+- **PROOF:** KIP-890 (Server-Side Defense) documented and patched edge-case ghost writes from partitioned zombie producers during rare broker failover sequences by enforcing server-side epoch bumping and validation. ([source](https://www.conduktor.io/glossary/exactly-once-semantics-in-kafka))
+
+### `DB-374` — audit_history_and_projections (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT reconstruct historical pending/available balance timelines solely from get_account_balances when accounts use timed pending transfers.
+- **WHEN:** When building point-in-time balance audits or time-series projections from AccountBalance records on accounts with flags.history enabled.
+- **WHY:** get_account_balances only records balance snapshots at Transfer execution timestamps. When a pending transfer automatically expires via its timeout, TigerBeetle removes the reserved funds from debits_pending/credits_pending without creating a transfer record and without writing a historical AccountBalance entry—leaving stale pending totals in the balance history until the next unrelated transfer executes.
+- **PROOF:** docs/reference/requests/get_account_balances.md ("Pending balances automatically removed due to timeout expiration don't change historical balances.") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/get_account_balances.md))
+
+### `DB-376` — consensus_and_view_change (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER truncate conflicting or uncommitted tail entries from a replica's VSR log during view change without explicit negative acknowledgements (nacks).
+- **WHEN:** When implementing or debugging VSR/VRR view-change log reconciliation (JoinView/View/ExitView) after leader failover or storage corruption.
+- **WHY:** Because different views can assign conflicting messages to the same monotonic op number, blindly discarding or keeping uncommitted tail entries during view change can drop committed operations or diverge replicas. Following Protocol Aware Recovery, view change requires explicit nacks to prove which entries could not have been committed before truncating them from the log.
+- **PROOF:** docs/internals/vsr.md (section "Glossary" -> "nack", "op", "view", and VRR mapping) ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vsr.md))
+
+### `DB-378` — postgres_toast_internals (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store high-churn large JSONB columns in an unpartitioned PostgreSQL table without monitoring TOAST OID exhaustion
+- **WHEN:** Designing high-write PostgreSQL tables with large or frequently updated JSONB/TEXT/BYTEA payloads
+- **WHY:** Each PostgreSQL TOAST table shares a single 32-bit OID counter; once free OIDs saturate and collide, every INSERT/UPDATE stalls scanning for an unused TOAST OID, defeating CPU, memory, and vertical RDS scaling.
+- **PROOF:** PostHog Persons DB Migration (2025-11-15): Postgres JSONB person properties exhausted TOAST table OIDs, stalling writes for seconds per update with no scaling option other than migrating to a partitioned table. ([source](https://github.com/PostHog/post-mortems/blob/main/2025-11-15-persons-db-migration.md))
+
+### `DB-380` — wal_and_index_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER open two independent database engine instances on the same file in one process when a pending WAL and secondary indexes exist.
+- **WHEN:** Embedding an analytical database that locks files per-PID while multiple in-process handles open a database with secondary indexes and uncheckpointed WALs.
+- **WHY:** Because file locks are per-PID rather than per-engine handle, a second in-process engine can open the database and checkpoint the writer's pending WAL, serializing secondary ART indexes corruptly to disk so later index equality scans silently return 0 rows even in single-process read-only opens.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/23788 — A second in-process DuckDB engine (>= 1.4.0) checkpointing a pending WAL corrupts secondary CREATE INDEX (ART) on disk; SELECT count(*) WHERE a=1 returns 0 via Index Scan while SELECT count(*) returns 2 and PRAGMA disable_optimizer returns 1. ([source](https://github.com/duckdb/duckdb/issues/23788))
+
+### `DB-381` — sql_name_resolution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reference a SELECT-list alias inside another SELECT expression when any joined table or upstream file can contain that column name.
+- **WHEN:** Writing SQL queries that reuse newly defined SELECT aliases in sibling expressions across JOINs or schema-evolving external Parquet files.
+- **WHY:** When a SELECT alias shares its identifier with a column in a joined relation, the binder resolves lateral references to the joined table column instead of the alias without raising an ambiguity error, so future upstream column additions silently corrupt query results.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/13991 — In DuckDB 1.1.0, `"importantDate".YEAR() AS "myInt", "myInt"+1 AS "myIntPlusOne"` joined with CTE_years(myInt=100,200,300) outputs myInt=2022 and myIntPlusOne=101,201,301 instead of 2023..2025. ([source](https://github.com/duckdb/duckdb/issues/13991))
+
+### `DB-391` — redis_cluster_pubsub (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use standard Redis Cluster Pub/Sub for high-throughput or large-cluster fanout assuming cluster sharding scales capacity.
+- **WHEN:** Designing multi-node Redis Cluster architectures that rely on PUBLISH/SUBSCRIBE for inter-service messaging or high-volume fanout.
+- **WHY:** Redis Cluster broadcasts every PUBLISH message to every node in the cluster regardless of subscriber location, bounding total throughput by bisection_bandwidth / (N_nodes * msg_size). Scaling up nodes degrades throughput linearly in the negative direction—50 nodes with 5 KB messages over 1 Gbps collapses to ~500 RPS, far below a single Redis instance (>100K RPS).
+- **PROOF:** Redis issue #2672 (https://github.com/redis/redis/issues/2672): shows broadcasting every publish across all cluster nodes caps 10-node 1 KB throughput at 12.5K RPS and 50-node 5 KB throughput at 500 RPS on 1 Gbit/s. ([source](https://github.com/redis/redis/issues/2672))
+
+### `DB-369` — two_phase_and_balancing_transfers (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT pass zero in user_data_128, user_data_64, or user_data_32 on a post_pending_transfer or void_pending_transfer expecting the resolution transfer to have empty metadata.
+- **WHEN:** When constructing post_pending_transfer or void_pending_transfer payloads in client code that normally treats zero as a null or omitted optional field.
+- **WHY:** In two-phase resolution transfers, zero acts as an inherit-from-pending sentinel rather than a literal empty value: setting debit_account_id, credit_account_id, or any user_data_* field to 0 automatically copies the pending transfer's value onto the new resolution transfer (whereas non-zero account IDs must match the pending transfer and non-zero user_data_* sets new metadata on the resolution transfer while leaving the pending transfer immutable). Downstream queries filtering by user_data_* will unexpectedly match the resolution transfer too.
+- **PROOF:** docs/reference/transfer.md (sections "Fields by Mode", "debit_account_id", "user_data_128", and "user_data_64") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md))
 
 ### `DB-002` — agentic_filesystem_crash_testing (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not apply traditional file-system crash-consistency checkers blindly to LLM agent workloads without mapping system calls to agent runtime tool-call semantics.
@@ -857,6 +905,96 @@
 - **WHY:** Without an fsync after truncation and zeroing, a second crash before metadata journal commit restores old extent blocks and loses page-cache zeros; new writes then partially overwrite resurrected torn-write garbage and permanently corrupt the WAL with CRC errors.
 - **PROOF:** etcd-io/etcd#22709: WAL.ReadAll calls fileutil.ZeroToEnd (Truncate + Preallocate) without fsync before Save appends; a second power loss before journal commit resurrects old torn-write residue behind the zero record, causing unrepairable CRC mismatches on reopen. ([source](https://github.com/etcd-io/etcd/issues/22709))
 
+### `DB-357` — distributed_locking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume acquiring a monotonic fencing token makes critical sections safe against non-fenced third-party APIs or storage that ignores token versions.
+- **WHEN:** When a locked worker triggers external side effects such as payment APIs, emails, or legacy stores that cannot reject stale tokens.
+- **WHY:** A GC pause or packet stall occurring after token acquisition and before or during the external RPC still allows a stale worker to emit a duplicate side effect after a second worker acquires a higher token, because the target endpoint performs no monotonic check.
+- **PROOF:** Salvatore Sanfilippo (antirez) in 'Is Redlock safe?' proved that fencing tokens collapse to lease-only safety if the underlying resource cannot enforce token monotonicity, leaving post-acquisition GC pauses vulnerable on non-fenced targets. ([source](https://antirez.com/news/101))
+
+### `DB-358` — distributed_locking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use Redis Redlock for correctness-critical mutual exclusion where linearizable ordering or protection against NTP clock jumps is required.
+- **WHEN:** When deploying distributed locks across independent Redis nodes rather than a consensus service like ZooKeeper or etcd.
+- **WHY:** Redlock depends on bounded clock drift across independent Redis nodes to keep TTLs valid and provides no monotonically increasing counter to serve as a fencing token; an NTP forward step can expire a valid lock early across a quorum.
+- **PROOF:** Kleppmann's Redlock analysis shows Redlock violates safety under asynchronous network delays and clock jumps because it relies on synchronous timing assumptions and emits random values rather than monotonic fencing tokens (unlike ZooKeeper zxid). ([source](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html))
+
+### `DB-363` — distributed_transactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement a Saga compensating transaction without a durable idempotency key and deduplication check on the target state.
+- **WHEN:** When executing backward compensations (C_k ... C_1) after a downstream step failure in a Garcia-Molina Saga across unreliable networks.
+- **WHY:** Because each forward local transaction already committed and released locks without isolation, failed or timed-out compensation RPCs must be retried at-least-once by the orchestrator; a non-idempotent compensation executes twice and corrupts financial or inventory invariants.
+- **PROOF:** Garcia-Molina & Salem (1987) Saga model commits local transactions T1..Tn immediately; under at-least-once orchestrator retries or network partitions, non-idempotent backward compensations like refundMoney() double-apply unless guarded by deduplication tables. ([source](https://systemdesignsim.com/system-design/distributed-transactions))
+
+### `DB-364` — filesystem_crash_consistency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume identical block-reordering persistence semantics across ext4, XFS, and btrfs or across mount configurations
+- **WHEN:** Designing crash-consistent storage engines, WALs, or atomic update protocols atop Linux filesystems
+- **WHY:** Each filesystem and mount option reorders unbarriered block writes differently before crash, causing recovery protocols tested on one filesystem (e.g. ext4) to lose or corrupt data on XFS or btrfs.
+- **PROOF:** Pillai et al. (USENIX OSDI '14, ALICE/BOB) proved ext2/ext3/ext4/reiserfs/btrfs/xfs expose divergent crash ordering properties ([source](https://files.usenix.org/s3fs-public/cdn/osdi14-paper-pillai.pdf))
+
+### `DB-365` — fsync_ordering_streams (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume standard Linux filesystems enforce cross-operation or directory ordering without explicit fsync barriers
+- **WHEN:** Persisting multi-file updates, renames, or append-then-metadata commits in databases and VCS tools
+- **WHY:** Without explicit fsync barriers across related file and directory streams, delayed metadata and block allocation reordering lets renames or metadata commits persist ahead of file data on power loss.
+- **PROOF:** Pillai et al. (USENIX FAST '17, CCFS; OSDI '14, ALICE) exposing crash vulnerabilities in LevelDB and Git ([source](https://www.usenix.org/conference/fast17/technical-sessions/presentation/pillai))
+
+### `DB-367` — idempotency_and_retries (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse the same Transfer.id to retry a transfer that failed with a transient error (such as exceeds_credits or debit_account_not_found) after fixing the underlying state.
+- **WHEN:** When implementing retry loops or compensating workflows on a deterministic ledger where transient state-dependent rejections must remain replay-invariant.
+- **WHY:** TigerBeetle permanently latches transient errors (debit_account_not_found, credit_account_not_found, pending_transfer_not_found, exceeds_credits, exceeds_debits, debit_account_already_closed, credit_account_already_closed) to the submitted Transfer.id so replays cannot flip from failure to success when balances or accounts change later. Retrying with the original ID always returns id_already_failed even after the issue is resolved; reuse an ID only for unacknowledged crash/network retries (expecting created or exists), and mint a new Transfer.id after fixing state.
+- **PROOF:** docs/reference/requests/create_transfers.md (sections "id_already_failed" and "exists") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/create_transfers.md))
+
+### `DB-372` — historical_data_import_and_time (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER submit flags.imported historical backfills to a live cluster with active traffic or expiring pending timeouts without halting clock-advancing writes and linking the batch.
+- **WHEN:** When importing historical accounts or transfers with user-defined timestamps into a TigerBeetle cluster.
+- **WHY:** Imported timestamps must be past dates relative to the cluster clock, globally unique across all object types (even an Account and a Transfer cannot share a timestamp), and strictly greater by >= 1 ns than the last committed or automatically expired transfer timestamp. Normal traffic or automatic pending-transfer timeout expirations advance the cluster's high-water timestamp to wall-clock time, permanently locking out older historical timestamps; furthermore, a partial failure in an unlinked import batch advances the high-water timestamp for its committed prefix unless the whole batch is chained with flags.linked.
+- **PROOF:** docs/reference/transfer.md (section "flags.imported") and docs/reference/account.md (section "flags.imported") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md))
+
+### `DB-377` — clickhouse_object_storage_replication (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable ClickHouse Zero Copy Replication in production on object-storage-backed replicated tables
+- **WHEN:** Deploying replicated ClickHouse clusters using S3 disks for high-volume log or analytics storage
+- **WHY:** Engineers assume database replication isolates single-node metadata corruption or bugs; with zero-copy replication, replicas share underlying S3 object references, so a refcounting bug on one replica permanently purges data for every replica.
+- **PROOF:** PostHog Logs Data Loss (2026-02-20): an index materialization mutation triggered a ClickHouse zero-copy replication refcount bug on one replica, which deleted shared S3 data parts across all replicas for data older than 3 days. ([source](https://github.com/PostHog/post-mortems/blob/main/2026-02-20-posthog-us-logs-data-loss.md))
+
+### `DB-382` — query_optimizer_and_object_storage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT run QUALIFY ROW_NUMBER() = 1 directly over wide remote S3 Parquet datasets without verifying the plan avoids a double scan.
+- **WHEN:** Deduplicating wide hive-partitioned Parquet tables on S3 or object storage using top-N window QUALIFY predicates.
+- **WHY:** Optimizers can rewrite `ROW_NUMBER() = 1` into `arg_max` + `HASH_GROUP_BY` + `SEMI JOIN`, scanning remote files twice; the second full-column scan loses range-request coalescing and fires separate HTTP GET requests per column chunk per row group, exploding request counts by ~50x.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/21348 — In DuckDB v1.5.0, `QUALIFY ROW_NUMBER() OVER (...) = 1` over ~90-column S3 Parquet files jumped from 81 GETs (11.6s) in v1.4.4 to 4,214 GETs (31.5s) via an arg_max + SEMI JOIN rewrite; a MATERIALIZED CTE + `s3_allow_recursive_globbing=false` restored 82 GETs / 11.5s. ([source](https://github.com/duckdb/duckdb/issues/21348))
+
+### `DB-383` — ddl_and_catalog_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume DROP TABLE IF EXISTS <name> is a safe no-op when a VIEW or other non-table object may occupy that name.
+- **WHEN:** Writing idempotent DDL teardown or schema-migration scripts where tables and views share a single catalog namespace.
+- **WHY:** `IF EXISTS` only suppresses missing-object errors; if a catalog entry of a different object type (such as a `VIEW`) exists under that identifier, `DROP TABLE IF EXISTS` throws a type-mismatch `Catalog Error` and aborts the script.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/13620 — Running `CREATE TABLE t1 (i integer); CREATE VIEW v1 AS SELECT * FROM t1; DROP TABLE IF EXISTS v1;` in DuckDB v1.0.1-dev2361 raises `Catalog Error: Existing object ... is of type View, trying to replace with type Table`. ([source](https://github.com/duckdb/duckdb/issues/13620))
+
+### `DB-384` — constraints_and_compaction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on COPY FROM DATABASE old TO new to compact or clone databases that enforce FOREIGN KEY constraints without verifying copy order.
+- **WHEN:** Reclaiming space or migrating an embedded database containing foreign-key-constrained tables via bulk database-copy commands.
+- **WHY:** Bulk `COPY FROM DATABASE` can populate referencing child tables before their referenced parent tables are copied, causing foreign-key validation on the destination database to reject valid existing rows mid-transfer.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/16785 — Following the database compaction guide (`ATTACH ... AS old; ATTACH ... AS new; COPY FROM DATABASE old TO new;`) on linked tables (`nodes`, `datasources`, `datasources_nodes`, `data`) fails with `Constraint Error: Violates foreign key constraint because key "id: 1" does not exist in the referenced table`. ([source](https://github.com/duckdb/duckdb/issues/16785))
+
+### `DB-385` — connection_and_cancellation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER call interrupt() on a separate Connection to the same database expecting it to cancel an active query on another connection.
+- **WHEN:** Implementing query timeouts across worker threads where each thread holds its own Connection object to the same in-memory or file database.
+- **WHY:** Query interruption is scoped to the specific connection handle executing the query rather than broadcast across the shared database instance, so calling `interrupt()` on a second connection silently does nothing to the running worker query.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/15925 — In DuckDB 1.1.3 Python, calling `conn1.interrupt()` on `:memory:db1` fails to stop `conn2.execute('select sum(i) from (select unnest(range(100000000)) as i)')` running on another connection to `:memory:db1`, causing the thread timeout to re-trigger. ([source](https://github.com/duckdb/duckdb/issues/15925))
+
+### `DB-387` — time_series_and_sorting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use ORDER BY <group_col> [ASC|DESC], <series_col> WITH FILL without PARTITION BY expecting sort-order-invariant gap filling.
+- **WHEN:** Densifying multiple interleaved time series in ClickHouse using ORDER BY ... WITH FILL without an explicit PARTITION BY clause.
+- **WHY:** Without `PARTITION BY`, `WITH FILL` evaluates monotonic fill transitions across the entire sorted stream and populates non-fill columns with default values like empty strings, so reversing the leading group column's sort direction silently alters which rows are synthesized and total row count.
+- **PROOF:** https://github.com/ClickHouse/ClickHouse/issues/33203 — On `(dt, product, sales)` test rows, `ORDER BY product ASC, dt ASC WITH FILL` yields 9 rows (filling gaps in A and B with `product=''`), whereas `ORDER BY product DESC, dt ASC WITH FILL` yields 8 rows (filling B only and leaving A unfilled). ([source](https://github.com/ClickHouse/ClickHouse/issues/33203))
+
+### `DB-392` — redis_data_structures (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use Redis Sets (or auto-deleted collection keys) as negative-cache entries to distinguish an empty collection from a cache miss.
+- **WHEN:** Implementing cache-aside or read-through caching over Redis Sets where legitimately empty results exist in the backing database.
+- **WHY:** Redis automatically deletes a Set key as soon as its final member is removed via SREM, making an empty set indistinguishable from a missing key on SMEMBERS. Read-through clients cannot tell empty from uncached and repeatedly fall back to the backing database unless they inject dummy sentinel members (requiring client-side filtering) or maintain a second marker key (doubling read round-trips).
+- **PROOF:** Redis issue #6048 (https://github.com/redis/redis/issues/6048): documents that SREM removing the last member deletes the Set key, forcing dummy-member hacks or secondary :empty boolean keys. ([source](https://github.com/redis/redis/issues/6048))
+
+### `DB-393` — redis_io_threading (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume enabling Redis io-threads scales throughput linearly with CPU cores or removes I/O work from the main thread.
+- **WHEN:** Sizing single-instance Redis deployments on multicore servers using --io-threads to scale past ~400K RPS.
+- **WHY:** Redis 6/7 io-threads synchronize via a fan-out/fan-in barrier with the main thread, leaving I/O threads idle while the main thread executes commands (~57% of time on Redis 7.0 with 6 extra I/O threads) while the main thread still spends ~43% of its time on I/O-related memory management, response formatting, and unbatched dictionary lookups.
+- **PROOF:** Redis issue #12489 (https://github.com/redis/redis/issues/12489): EC2 Graviton 3 r7g.2xl benchmarks on Redis 7.0 (--io-threads 7 with read offloading) reach 390K rps, with the main thread spending 57% of time in processPendingCommandAndInputBuffer and 43% in I/O-related work while io-threads sit idle 57% of the time. ([source](https://github.com/redis/redis/issues/12489))
+
 ### `DB-014` — database_backup_and_recovery (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely exclusively on Firebird's standard whole-database backup utility (gbak) when you need to recover individual corrupted tables.
 - **WHEN:** Backing up Firebird databases that may suffer localized table corruption requiring selective table-level restoration.
@@ -929,7 +1067,25 @@
 - **WHY:** Rolling back the revision counter violates API monotonicity, allowing active watches and cached resource versions to miss intermediate mutations or accept stale writes instead of receiving explicit compacted/watch-broken notifications.
 - **PROOF:** etcd-io/etcd#16028: Restoring an etcd snapshot directly decreases the MVCC revision counter, breaking etcd's monotonic revision invariant and silently desynchronizing Kubernetes watches unless --bump-revision and --mark-compacted are applied. ([source](https://github.com/etcd-io/etcd/issues/16028))
 
-## Tier A — Empirical Failure Modes & Postmortems (104)
+### `DB-370` — query_semantics_and_filtering (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT treat an empty result from query_transfers, query_accounts, get_account_transfers, or get_account_balances as proof that no matching records exist.
+- **WHEN:** When building reconciliation, pagination, or audit checks on top of fixed-schema query endpoints that return record arrays without status codes.
+- **WHY:** If any filter constraint is violated—such as limit == 0, non-zero reserved bytes, timestamp_min or timestamp_max >= 2^63, neither flags.debits nor flags.credits set on AccountFilter, or calling get_account_balances on an account without flags.history—the server silently returns nothing (an empty array) rather than an error. A single malformed filter parameter silently masquerades as zero ledger activity.
+- **PROOF:** docs/reference/requests/query_transfers.md (section "Result"), docs/reference/requests/get_account_balances.md (section "Result"), and docs/reference/account-filter.md ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/query_transfers.md))
+
+### `DB-379` — kafka_tiered_storage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT replay multi-day Kafka backlogs into tiered-storage topics without adjusting the time-based local disk retention window
+- **WHEN:** Replaying large ingestion backlogs through Kafka/MSK topics configured with S3 tiered storage
+- **WHY:** Tiered storage retains a wall-clock local window (e.g., 4 hours) rather than a byte cap; high-throughput replay compresses days of messages into that short window, exhausting broker local disks despite S3 offloading.
+- **PROOF:** PostHog Persons DB Migration (2025-11-15): AWS MSK tiered storage retained the most recent 4 hours of data on local disk before S3 offload, hitting 85% disk usage during dense backlog catchup until ingestion was paused and local retention lowered. ([source](https://github.com/PostHog/post-mortems/blob/main/2025-11-15-persons-db-migration.md))
+
+### `DB-386` — csv_ingestion_and_encodings (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT pass legacy or mismatched character encoding aliases like windows-1251-2000 to CSV readers without verifying delimiter and ASCII preservation.
+- **WHEN:** Ingesting single-byte Windows codepage CSV files through extension-based encoding converters in SQL CSV readers.
+- **WHY:** Mismatched encoding tables can transcode ASCII digits and punctuation into Unicode fullwidth characters (`；` instead of `;`), causing literal ASCII delimiter matching to miss every separator and silently ingest the entire row as one column.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/19267 — In DuckDB 1.4.0 JDBC with the `encodings` extension, `read_csv('test.csv', delim=';', decimal_separator=',', encoding='windows-1251-2000', header=true)` decodes `1,4;1,4;Інсуліни` into fullwidth `１，４；１，４；Інсуліни` and collapses all fields into one column. ([source](https://github.com/duckdb/duckdb/issues/19267))
+
+## Tier A — Empirical Failure Modes & Postmortems (119)
 
 ### `DB-088` — postgresql_query_observability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not leave `pg_stat_statements` tracking enabled for all queries by default in production PostgreSQL clusters when you are not actively investigating an issue.
@@ -1056,6 +1212,12 @@
 - **WHEN:** When designing relational schemas or migrating MySQL applications with parent-child foreign key constraints to TiDB.
 - **WHY:** Although TiDB accepts foreign key syntax in table definitions without failing, the database does not enforce foreign key constraints on writes or deletes, silently allowing orphaned or inconsistent child rows.
 - **PROOF:** Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1.1 ("Consistency": "although TiDB supports foreign key constraints, the database does not actually enforce them"). ([source](https://jepsen.io/analyses/tidb-2.1.7))
+
+### `DB-368` — two_phase_and_balancing_transfers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume retrying a flags.balancing_debit or post_pending_transfer with a different amount will always reject the duplicate with exists_with_different_amount.
+- **WHEN:** When deduplicating or auditing capped balancing transfers or two-phase postings by relying on idempotency error codes to detect payload drift.
+- **WHY:** A balancing transfer stores the actual capped amount transferred rather than the requested maximum. On retry, create_transfers returns exists_with_different_amount only if the retry's maximum amount is strictly insufficient to cover the amount actually transferred; any retry with a larger or equal cap returns exists even though the amount differs from the original submission (similarly, retrying a full post_pending_transfer returns exists for any amount >= the pending amount).
+- **PROOF:** docs/reference/transfer.md (section "flags.balancing_debit") and docs/reference/requests/create_transfers.md (section "exists") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md))
 
 ### `DB-149` — sql_server_deadlock_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER query %%lockres%% to resolve a SQL Server KEY deadlock hash without forcing the exact index tied to the deadlock's HOBT_ID
@@ -1441,6 +1603,90 @@
 - **WHY:** Historical or superseded member records left in the store can be loaded alongside active members under distinct IDs, creating duplicate peer-URL entries that confuse cluster topology and peer routing.
 - **PROOF:** etcd-io/etcd#20967: Upgrading a node from 3.5.25 to 3.6.6 recovered duplicate members from the store with distinct member IDs (e.g., fc2bc6ba22cf8949 and 2c242739ba404a36) pointing to the exact same peer URL (https://node1:2380). ([source](https://github.com/etcd-io/etcd/issues/20967))
 
+### `DB-359` — stream_processing_transactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow dynamically scaled or multiple active Kafka producer instances to share the same static transactional.id.
+- **WHEN:** When running horizontally scaled stateless workers or rolling-restarted pods using Kafka transactional producers.
+- **WHY:** The Kafka Transaction Coordinator uses transactional.id solely to fence zombie producers by bumping the producer epoch; two live instances sharing an ID continuously bump epochs against each other, triggering fatal ProducerFencedException crashes and halting throughput.
+- **PROOF:** KIP-98 transaction specification (Strimzi/Kafka docs) mandates a static, partition-mapped unique transactional.id per producer instance because epoch bumping treats any prior active instance with the same ID as a zombie. ([source](https://strimzi.io/blog/2023/05/03/kafka-transactions/))
+
+### `DB-360` — stream_processing_transactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mix long-lived or hung Kafka transactions with latency-sensitive consumers configured with isolation.level=read_committed.
+- **WHEN:** When producers open multi-minute transactions or hang mid-transaction on a partition read by real-time read_committed consumers.
+- **WHY:** Because Kafka preserves offset ordering for read_committed visibility, a single open uncommitted transaction blocks read_committed consumers at that offset—preventing delivery of all subsequent committed transactions on the same partition until a COMMIT or ABORT control marker lands.
+- **PROOF:** KIP-98 transactional log design stalls read_committed consumers behind the first open uncommitted transaction offset, inflating consumer lag across unrelated committed batches until a COMMIT or ABORT marker arrives. ([source](https://george24601.github.io/2017/04/22/KIP-98.html))
+
+### `DB-362` — stream_processing_transactions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER wrap tiny single-record Kafka writes across many partitions in high-frequency transactions without accounting for marker write amplification.
+- **WHEN:** When a Kafka transactional producer fans out small batches across dozens of partitions at high throughput.
+- **WHY:** Each transaction incurs coordination writes to the __transaction_state topic and forces brokers to append COMMIT or ABORT control markers into every touched partition log, multiplying write amplification and end-to-end latency compared to non-transactional writes.
+- **PROOF:** Conduktor KIP-98 architectural analysis shows every Kafka transaction writes COMMIT/ABORT control markers to every involved partition plus state transitions to __transaction_state, creating write amplification and latency overhead on small multi-partition batches. ([source](https://www.conduktor.io/glossary/kafka-transactions-deep-dive))
+
+### `DB-366` — journaling_vs_cow_barriers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT conflate metadata-journaling (ext4/XFS) and CoW B-tree (btrfs) crash recovery semantics for multi-structure writes
+- **WHEN:** Reasoning about partial write persistence across inodes, data blocks, and allocation bitmaps on ext4, XFS, or btrfs
+- **WHY:** Metadata journaling logs structural updates separately from data blocks unless ordered, whereas CoW B-trees atomically swap roots; assuming one model's barrier behavior on the other leaves corrupted on-disk state.
+- **PROOF:** Pillai et al. (OSDI '14) and B3/CrashMonkey (OSDI '18) analyses of metadata journaling vs CoW crash states across inodes and bitmaps ([source](https://arxiv.org/html/1810.02904v1))
+
+### `DB-371` — query_semantics_and_filtering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use 0 as a meaningful tenant, category, ledger, code, or secondary identifier if you need to filter for that value via QueryFilter or AccountFilter.
+- **WHEN:** When mapping domain enums, external IDs, or ledger codes onto TigerBeetle's fixed-width unsigned filterable fields.
+- **WHY:** QueryFilter and AccountFilter overload zero as "disable this filter predicate" rather than "match records whose field equals zero". Consequently, any account or transfer carrying 0 in user_data_128, user_data_64, user_data_32, ledger, or code can never be selectively queried by that field; only non-zero values are filterable.
+- **PROOF:** docs/reference/query-filter.md (sections "user_data_128", "ledger", "code") and docs/reference/transfer.md (section "user_data_128") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/query-filter.md))
+
+### `DB-373` — two_phase_and_balancing_transfers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT set a nonzero timeout on an imported pending transfer (flags.imported | flags.pending) or rely on automatic expiration to release historical holds.
+- **WHEN:** When migrating unresolved two-phase holds or escrow authorizations into TigerBeetle using historical import batches.
+- **WHY:** Because imported transfers carry user-defined timestamps rather than cluster-clock timestamps, TigerBeetle rejects any nonzero timeout on imported pending transfers and never auto-expires them. Migrated pending holds remain locked in debits_pending and credits_pending indefinitely until the application explicitly issues manual post_pending_transfer or void_pending_transfer calls.
+- **PROOF:** docs/reference/requests/create_transfers.md (pt 5) and docs/reference/transfer.md (pt 2 and pt 5) ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/create_transfers.md))
+
+### `DB-388` — memory_management_and_python_bridge (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER stream wide DataFrames (30,000+ columns) via repeated INSERT INTO ... SELECT * FROM df loops assuming memory_limit caps process RAM.
+- **WHEN:** Ingesting ultra-wide matrices (such as single-cell gene expression DataFrames) in chunks from Python into an embedded columnar table.
+- **WHY:** Per-column metadata, vector buffers, or allocator retention across ultra-wide DataFrame scans triggers steep RSS spikes after the first chunk that bypass the engine's configured `memory_limit` and OOM the Python process even when opening a fresh connection per chunk.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/16496 — Chunked inserts of 1k rows x 30k FLOAT columns (~240 MB pandas DataFrame) opening and closing `duckdb.connect('test.db')` each iteration spike memory from chunk 2 onward, ignoring `memory_limit` and exceeding the 80% memory threshold. ([source](https://github.com/duckdb/duckdb/issues/16496))
+
+### `DB-389` — memory_management_and_spilling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume setting temp_directory and a memory_limit below 50% of host RAM guarantees out-of-core execution for parallel window+QUALIFY+ORDER BY queries.
+- **WHEN:** Running multi-threaded partitioned window ranking combined with QUALIFY and global ORDER BY on high-core-count servers.
+- **WHY:** Parallel window, filter, and sort operators can experience non-deterministic block allocation spikes that fail with OOM despite hundreds of gigabytes of free RAM, swap, and a configured spill directory, often requiring lower thread counts to complete.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/9880 — DuckDB 0.9.2 on a 64-CPU / 500 GB RAM GCP `n2-highmem-64` host with `threads=16`, `memory_limit='200GB'`, and `temp_directory='tmp'` fails randomly with `Out of Memory Error: Failed to allocate block of 13230080 bytes` on `row_number() OVER (...) QUALIFY ... <= 5 ORDER BY ...`. ([source](https://github.com/duckdb/duckdb/issues/9880))
+
+### `DB-390` — remote_storage_and_attach (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume httpfs support for s3:// Parquet or CSV scans extends to attaching native .duckdb database files directly from object storage.
+- **WHEN:** Designing serverless or read-only analytics architectures that attach remote `.duckdb` database files directly over `s3://` URIs.
+- **WHY:** `ATTACH` database file resolution and `httpfs` object-store capabilities are not uniformly wired across clients and versions, causing read-only `ATTACH` on `s3://` URIs to report the database as non-existent even when `httpfs` and S3 credentials are configured.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/10409 — In DuckDB v0.9.3-dev3121 with `httpfs` loaded and S3 credentials set, `attach 's3://bucket/path/to/test.duckdb' as test (READ_ONLY)` fails with `Catalog Error: Cannot open database "s3://bucket/path/to/test.duckdb" in read-only mode: database does not exist`. ([source](https://github.com/duckdb/duckdb/issues/10409))
+
+### `DB-394` — redis_streams (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT use count-based XADD MAXLEN trimming when retaining a Redis Stream to replay events since a periodic database backup.
+- **WHEN:** Using a Redis Stream as an ordered replay log (via XREAD from a persisted last-read messageID) to hydrate staging or replica environments from backup snapshots.
+- **WHY:** Traffic bursts vary message volume dramatically across days, so entry-count MAXLEN evicts entries by count rather than wall-clock age. During high-volume bursts, messages emitted after the latest backup snapshot are evicted before downstream environments can XREAD from the backup's last committed ID.
+- **PROOF:** Redis issue #4450 (https://github.com/redis/redis/issues/4450): describes backup-plus-XREAD replay breaking under MAXLEN because high-volume days evict entries newer than the backup image. ([source](https://github.com/redis/redis/issues/4450))
+
+### `DB-395` — redis_cluster_sharding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume {hashtag} co-location enables O(group-size) enumeration or atomic deletion of a logical key group in Redis Cluster.
+- **WHEN:** Grouping related keys via Redis Cluster hash tags and planning to scan or delete an entity group efficiently.
+- **WHY:** While {hashtag} pins keys to a single slot and node, Redis Cluster lacks per-hashtag secondary indexes or atomic group-deletion primitives. Discovering all keys sharing a hashtag still requires SCAN over the node's entire keyspace, degrading group enumeration and cleanup to O(N_total_keys).
+- **PROOF:** Redis issue #8948 (https://github.com/redis/redis/issues/8948): notes that finding elements in a hashtag requires scanning the entire keyspace unless a secondary index or group-delete mechanism is added. ([source](https://github.com/redis/redis/issues/8948))
+
+### `DB-396` — redis_cluster_pubsub (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on arbitrary wildcard PSUBSCRIBE patterns when routing Redis Cluster Pub/Sub through slot-local sharded channels.
+- **WHEN:** Mitigating Redis Cluster Pub/Sub broadcast amplification by directing channel publishes to hash-slot owning nodes.
+- **WHY:** PSUBSCRIBE is semantically a cross-slot operation because pattern wildcards can match channels hashing to any node in the cluster. Scoping Pub/Sub routing to slot owners breaks arbitrary PSUBSCRIBE unless patterns are restricted to a single {hash-tag} mapped to one node.
+- **PROOF:** Redis issue #2672 (https://github.com/redis/redis/issues/2672): notes that redirecting clients to channel hash-slot owners breaks arbitrary PSUBSCRIBE unless patterns are constrained to a {hash-tag}. ([source](https://github.com/redis/redis/issues/2672))
+
+### `DB-397` — redis_memory_internals (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT extrapolate small sorted-set compact-encoding memory usage to large multi-million-member Redis Sorted Sets.
+- **WHEN:** Capacity-planning Redis RAM for global scoring or large sorted sets exceeding compact-encoding thresholds.
+- **WHY:** Large sorted sets spill out of compact encodings into a dual structure pairing a hash table with per-element skiplist node allocations, incurring heavy per-entry pointer and metadata overhead. For 1M members, standard sorted sets consume 85.7 MB (integer-like) to 111.3 MB (8-40B strings), ~40-60% above macro-node packed layouts.
+- **PROOF:** Redis issue #15353 (https://github.com/redis/redis/issues/15353): benchmarks 1M-member sorted sets at 85.7 MB (integer-like) and 111.3 MB (8..40 byte strings) versus 34.4 MB and 64.7 MB with macro-node packing and checksummed hash buckets. ([source](https://github.com/redis/redis/issues/15353))
+
+### `DB-398` — redis_wire_protocol (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rename protocol-exposed replication tokens (such as INFO and ROLE response strings) in-place without preserving backward-compatible wire outputs.
+- **WHEN:** Refactoring terminology or internal identifiers across an established wire-protocol server with drop-in upgrade guarantees.
+- **WHY:** Commands like INFO and ROLE emit exact role strings parsed by client drivers, failover orchestration, and monitoring tools. Renaming ~1,500 source occurrences and protocol tokens in-place breaks drop-in backward compatibility for existing clients while invalidating open PRs and private downstream forks.
+- **PROOF:** Redis issue #5335 (https://github.com/redis/redis/issues/5335): notes that INFO and ROLE protocol replies depend on existing role strings and that 1500 source occurrences break PRs, private trees, and drop-in backward compatibility. ([source](https://github.com/redis/redis/issues/5335))
+
 ### `DB-135` — alembic_concurrent_index_autocommit (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT call Alembic op.drop_index or op.create_index inside a default migration transaction without autocommit_block and postgresql_concurrently=True.
 - **WHEN:** When writing Python schema upgrade or downgrade migrations in Alembic/SQLAlchemy targeting live PostgreSQL tables.
@@ -1554,3 +1800,11 @@
 - **WHEN:** Recovering a multi-node consensus cluster after irreparable loss of quorum where more than one minority member survives offline.
 - **WHY:** Surviving minority nodes can hold different Raft/MVCC revisions; forcing a new single-member cluster or offline membership rewrite from a lagging survivor permanently discards committed writes present only on a fresher survivor.
 - **PROOF:** etcd-io/etcd#17638: After permanent majority loss (e.g., 3 of 5 members destroyed), online etcdctl fails without quorum; choosing which of the 2 remaining members to continue from requires checking snapshot/store revisions first to avoid discarding newer committed data. ([source](https://github.com/etcd-io/etcd/issues/17638))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `DB-375` — balance_invariants_and_accounting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model net-zero clearing accounts as unbounded-lifetime single u128 counters without checking cumulative volume against 2^128 - 1.
+- **WHEN:** When scaling high-throughput settlement or FX clearing accounts using fine-grained integer units (e.g., 18-decimal token base units).
+- **WHY:** Accounts store monotonic cumulative unsigned 128-bit totals (debits_pending, debits_posted, credits_pending, credits_posted) rather than a single signed net balance. Even when net balance stays near zero, any transfer whose (debits_pending + debits_posted + amount) or (credits_pending + credits_posted + amount) exceeds 2^128 - 1 fails with overflows_debits or overflows_credits.
+- **PROOF:** docs/reference/requests/create_transfers.md (pt 5, sections "overflows_debits_pending" through "overflows_credits") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/create_transfers.md))

@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`200` distilled walls · `26` Diamond S3)
+# Manufacturing & Medical Devices (`203` distilled walls · `27` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (122)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (123)
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -575,6 +575,12 @@
 - **WHY:** Two-sided manufacturing marketplaces monetize the spread between AI-driven buyer quotes and algorithmically compressed supplier payouts—extracting 30% to 35%+ gross margin on parts—leaving participating job shops absorbing setup, CAM, and first-article scrap risk at depressed effective hourly rates.
 - **PROOF:** Xometry Form 10-K & investor disclosures (AI dynamic buyer quoting minus algorithmically minimized supplier payouts yielding 30%–35%+ marketplace gross margins, alongside ~88% Supplier Services ad margins). ([source](https://investors.xometry.com/static-files/cc7ede7a-66cd-45fe-b154-17f1b376d5a3))
 
+### `MFG-286` — bga_solder_reliability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate IPC-9701 thermal-cycling reliability gains of high-reliability Bi/Sb/In Pb-free solder alloys from small BGAs onto large low-CTE packages without destructive failure analysis.
+- **WHEN:** When qualifying Bi-, Sb-, or In-alloyed high-reliability Pb-free solder pastes across mixed BGA package sizes under 0/100 C to -55/125 C cycling.
+- **WHY:** In iNEMI IPC-9701 consortium tests, alloys such as Violet and Indalloy 272 beat SAC305 on the smaller, lower-strain 84CTBGA (bulk solder fatigue) yet matched or performed substantially worse than SAC305 on the larger, high-die-ratio 192CABGA—shifting failure to non-thermal-fatigue interfacial cracking with anomalously low Weibull slopes (β = 1.9 and 2.8) that Weibull summary tables alone fail to expose.
+- **PROOF:** iNEMI SMTA International 2019 paper (Coyle et al., "Thermal Cycling Reliability and Failure Mode of Two Ball Grid Array Packages with High Reliability Pb-Free Solder Alloys": 84CTBGA bulk fatigue vs. 192CABGA interfacial cracking with Weibull β = 1.9 for Violet and β = 2.8 for Indalloy 272). ([source](https://thor.inemi.org/webdownload/2019/SMTAI-19_therm_cycl-paper.pdf))
+
 ### `MFG-014` — ivd_liquid_handling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run automated liquid-handler mixing and aspiration steps on PCR Master Mix without bubble/foam mitigation or foam-aware aspiration verification.
 - **WHEN:** During automated IVD enrichment processing on liquid handlers (e.g., Hamilton Microlab STAR) performing sequential mixing and small-volume aspiration of PCR Master Mix.
@@ -737,7 +743,7 @@
 - **WHY:** Electronically transmitting controlled technical data abroad purely to obtain a price quote or supplier bid constitutes an unauthorized export under ITAR § 128.11 and EAR, triggering simultaneous DDTC, BIS, and DOJ False Claims Act enforcement when parts link to DoD or NASA programs.
 - **PROOF:** 3D Systems Corp. (~$27M Feb/Mar 2023 coordinated settlement: DDTC $20M 36-month Consent Agreement with $10M suspended + SCO, BIS $2.77775M for 19 EAR violations, and DOJ FCA $2.27M-$4.54M) after Quickparts emailed aerospace/spacecraft CAD and metal alloy powder data to China and Germany for quotes. ([source](https://www.justice.gov/usao-ndtx/pr/3d-printing-company-pay-454-million-settle-false-claims-act-allegations-export))
 
-## Tier A — Empirical Failure Modes & Postmortems (78)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `MFG-155` — small_batch_enclosure_manufacturing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts ("semi-custom") is inexpensive in small production quantities.
@@ -762,6 +768,12 @@
 - **WHEN:** Conducting a regulatory pathway analysis for a legacy or niche product category that lacks a specific FDA device classification regulation.
 - **WHY:** Unclassified devices lack product-specific regulations primarily because they existed before specific rules took effect, not because they are deregulated; FDA general controls (registration, listing, basic QMS) still apply to every unclassified product, and the bulk of them still require a 510(k).
 - **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') warning that general controls apply to unclassified products and the bulk of unclassified devices still require 510(k)s. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-287` — bga_pad_geometry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT specify Solder-Mask-Defined (SMD) PCB pads on large-DNP BGA footprints subject to thermal cycling unless mechanical pad-lift retention requires mask overlap.
+- **WHEN:** When designing PCB land patterns for BGAs with large Distance to Neutral Point (DNP) under cyclic thermal loads.
+- **WHY:** CTE mismatch between silicon/package (3–7 ppm/C) and FR-4 (14–18 ppm/C) concentrates cyclic shear strain on outer corner balls; SMD pads overlap copper with solder mask, forming a sharp notch right at the mask boundary that accelerates fatigue crack propagation, whereas Non-Solder-Mask-Defined (NSMD) pads allow sidewall wetting for larger interfacial area and lower stress concentration.
+- **PROOF:** Jiahon IPC-9701 solder-joint reliability evaluation and JinnHoo BGA cracking analysis (3–7 ppm/C package vs. 14–18 ppm/C FR-4 CTE mismatch, peak shear at outer DNP balls, NSMD sidewall wetting vs. SMD mask stress riser). ([source](https://jiahon.com.tw/en/cte-mismatch-ipc-9701a-thermal-cycling-reliability/))
 
 ### `MFG-248` — ceramics_glaze_defect_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT misdiagnose sharp-edged popped glaze craters paired with downward glaze flow as underfiring defects.
@@ -942,6 +954,12 @@
 - **WHEN:** Building a minimal quality management system for low-risk Class I devices that qualify for partial exemptions from 21 CFR 820 QSR.
 - **WHY:** Even in the only exemption category that excuses a manufacturer from most of 21 CFR 820, FDA still strictly requires a documented complaint procedure and quality record procedure regardless of exemption status, alongside general labeling and Medical Device Reporting (MDR) obligations.
 - **PROOF:** leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') explaining that QSR-exempt products must still maintain a complaint procedure and a quality record procedure regardless. ([source](https://www.youtube.com/watch?v=l9iqgrdLlfc))
+
+### `MFG-288` — injection_molding_warpage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT switch to glass-fiber-filled resin solely to eliminate thick-section sink marks on molded enclosures that combine thick bosses with thin-walled spans.
+- **WHEN:** When substituting glass-filled Nylon/PC/ABS late in DFM to fix cosmetic sink without coring or thinning heavy boss walls.
+- **WHY:** Although glass fibers reduce volumetric shrinkage and sink in thick sections, anisotropic fiber orientation along melt-flow paths causes unequal shrinkage between flow and cross-flow directions, triggering severe warpage and curl across adjacent thin walls rather than fixing the underlying thermal-mass imbalance.
+- **PROOF:** Protolabs Design Tips ("Improving Part Design with Uniform Wall Thickness": glass-fiber filler reduces sink in thick sections yet induces flow-dependent warp in thin areas; recommends coring thick cross-sections instead). ([source](https://www.protolabs.com/resources/design-tips/improving-part-design-with-uniform-wall-thickness/))
 
 ### `MFG-119` — monolithic_slab_drying (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave the center pith intact or wedge another rigid piece of wood inside a hollowed green tree round while drying thick monolithic cross-sections.

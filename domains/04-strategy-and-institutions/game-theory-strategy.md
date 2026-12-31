@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`110` distilled walls · `35` Diamond S3)
+# Game Theory & Mechanism Design (`118` distilled walls · `38` Diamond S3)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (68)
 
 ### `GAME-002` — algorithmic_game_theory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -112,6 +112,24 @@
 - **WHEN:** When an auctioneer awards high-value spectrum or regulatory licenses on deferred credit terms to special-purpose subsidiary bidders.
 - **WHY:** In Chapter 11 reorganization, the subsidiary debtors can challenge the subsidiary-signed promissory notes as constructive fraudulent transfers under 11 U.S.C. § 548, avoiding nearly the entire auction debt ($894 million of a $954 million obligation) while retaining the auctioned licenses.
 - **PROOF:** In re GWI PCS 1 Inc., 230 F.3d 788 (5th Cir. 2000), affirming a reorganization plan that avoided ~$894M of GWI PCS subsidiaries' $954M FCC spectrum-auction notes under 11 U.S.C. § 548 while debtors retained the 14 licenses. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GAME-172` — empty_voting_decoupling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume record-date voting power implies positive economic exposure or aligned incentives toward maximizing target share value.
+- **WHEN:** Modeling shareholder vote probabilities in contested M&A transactions or activist proxy fights.
+- **WHY:** Investors can borrow shares solely across the record date or hedge with short sales and swaps, creating "empty voters" with zero or even negative net economic ownership who can sway corporate elections without bearing losses from a value-destructive vote.
+- **PROOF:** Henry T. C. Hu & Bernard S. Black, "The New Vote Buying: Empty Voting and Hidden (Morphable) Ownership," 79 S. Cal. L. Rev. 811 (2006) & 61 Bus. Law. 1011 (2006). ([source](https://www.ecgi.global/publications/working-papers/empty-voting-and-hidden-morphable-ownership-taxonomy-implications-and))
+
+### `GAME-174` — sovereign_debt_restructuring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a sovereign bond's pari passu clause as mere legal ranking protection that permits paying restructured creditors while stiffing NY-law holdouts.
+- **WHEN:** Designing a coercive sovereign debt exchange on New York-law bonds containing "at least equally" pari passu language.
+- **WHY:** Courts can enforce "at least equally" pari passu clauses via equitable injunctions prohibiting payments to consenting exchange bondholders unless holdout vulture funds are simultaneously paid 100% of principal and interest.
+- **PROOF:** NML Capital, Ltd. v. Republic of Argentina (SDNY / 2d Cir.): courts read "at least equally" pari passu language in Argentina's 1994 FAA to bar paying 93% exchange holders unless ~7% holdouts were paid 100% concurrently. ([source](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf))
+
+### `GAME-176` — sovereign_debt_restructuring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER include an uncapped Rights Upon Future Offers (RUFO) parity clause in a sovereign debt exchange when holdout litigation remains unresolved.
+- **WHEN:** Structuring creditor sweeteners to achieve >90% participation in a distressed sovereign bond swap.
+- **WHY:** An active RUFO clause turns into a self-imposed settlement trap: offering holdouts better terms triggers mandatory multi-billion-dollar repricing across the entire restructured pool, paralyzing negotiated resolution until the clause expires.
+- **PROOF:** Argentina 2005 & 2010 Exchange Prospectuses (RUFO expiring Dec 31, 2014): obligated Argentina to match any better holdout terms for the 93% who took ~30 cents on the dollar, deadlocking NML Capital settlement until RUFO expired for the 2016 deal. ([source](https://restructuring.weil.com/case-overviews/second-circuit-construes-pari-passu-clause-in-argentine-bond-issuance-but-the-saga-continues/))
 
 ### `GAME-005` — all_pay_auctions (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not apply standard zero-failure all-pay auction equilibrium strategies when participating agents have a non-zero probability of failing to participate.
@@ -371,7 +389,31 @@
 - **WHY:** Once the employer sees your tax details and catches the interview lie, they gain cause to fire you immediately whenever you displease your boss, forfeiting all the statutory employment protections you would otherwise hold outside at-will regimes.
 - **PROOF:** HN veteran rmc in Salary negotiations for techies (2011): warns that lying about prior pay is exposed by tax details in non-US, non-at-will countries, stripping away statutory job protections and allowing immediate dismissal if you ever displease your boss. ([source](https://news.ycombinator.com/item?id=8908301))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+### `GAME-173` — empty_voting_decoupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on standard beneficial-ownership disclosures to detect an activist's or counterparty's true stake before a contested vote.
+- **WHEN:** Surveilling activist accumulation or hidden voting blocks prior to a merger vote or proxy contest.
+- **WHY:** Derivatives and equity swaps allow investors to build substantial hidden economic stakes without triggering traditional beneficial-ownership disclosure thresholds, then morph that exposure into voting power when needed.
+- **PROOF:** Hu & Black, "The New Vote Buying: Empty Voting and Hidden (Morphable) Ownership," 79 S. Cal. L. Rev. 811 (2006), detailing how equity swaps enable hidden and morphable ownership below disclosure thresholds. ([source](https://www.sec.gov/comments/s7-32-10/s73210-20149133-316329.pdf))
+
+### `GAME-175` — sovereign_debt_restructuring (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route restructured sovereign coupon payments through U.S. financial intermediaries when an unsatisfied NY-law holdout pari passu injunction exists.
+- **WHEN:** Managing cross-border trustee and clearing-bank payment rails during ongoing sovereign holdout litigation.
+- **WHY:** Even when the sovereign has funds and willingness to pay restructured creditors, U.S. courts have jurisdiction over U.S. paying agents like Bank of New York Mellon to freeze coupon transfers, forcing a technical default on the restructured debt.
+- **PROOF:** NML Capital, Ltd. v. Republic of Argentina (2d Cir. / 2014 technical default): injunctions barred Bank of New York Mellon from passing payments to restructured bondholders, forcing Argentina into mid-2014 technical default despite willingness and cash to pay. ([source](https://chasecambria.com/site/journal/article.php?id=721))
+
+### `GAME-178` — sovereign_debt_enforcement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sovereign immunity shields a defaulting state's global assets from sweeping U.S. post-judgment discovery orders.
+- **WHEN:** Advising a sovereign borrower on cross-border asset exposure after U.S. litigation default on waived-immunity debt.
+- **WHY:** Holdout creditors with U.S. judgments can obtain broad discovery into a sovereign's worldwide assets held outside U.S. borders, stripping away opacity over external financial holdings.
+- **PROOF:** Republic of Argentina v. NML Capital, Ltd. (U.S. Supreme Court 2014): Supreme Court ruled against Argentina on global asset discovery rights while leaving the Second Circuit's pari passu injunction intact. ([source](https://www.ejiltalk.org/republic-of-argentina-v-nml-capital-ltd-the-global-reach-of-creditor-execution-on-sovereign-assets-and-the-case-for-an-international-treaty-on-sovereign-restructuring/))
+
+### `GAME-179` — bilateral_holdup_incomplete_contracts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sink relationship-specific capital under an arm's-length contract without vertical integration or hold-up safeguards over appropriable quasi-rents.
+- **WHEN:** Structuring bespoke manufacturing or supply partnerships requiring dedicated, non-redeployable tooling or plants.
+- **WHY:** Relationship-specific investments generate appropriable quasi-rents once sunk; due to inherent contractual incompleteness, the counterparty can threaten walkaway or demand price cuts post-investment, making vertical integration necessary to prevent opportunism.
+- **PROOF:** Klein, Crawford & Alchian, "Vertical Integration, Appropriable Rents, and the Competitive Contracting Process" (1978): Fisher Body's GM-specific stamping plants generated appropriable quasi-rents and bilateral hold-up pressure. ([source](https://www.nber.org/system/files/working_papers/w13540/w13540.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `GAME-089` — disclosure_cream_skimming (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT mandate public provider performance report cards in heterogeneous-risk services without shielding high-severity cases from selection.
@@ -510,6 +552,12 @@
 - **WHEN:** When a commercial, for-profit employer claims during compensation talks that they genuinely lack the money to pay market rates.
 - **WHY:** Unlike mission-driven nonprofits, a for-profit company that cannot afford market-rate compensation lacks viable unit economics and will likely fail before long, exposing you to sudden insolvency or wasted career equity.
 - **PROOF:** HN veteran droithomme in Salary Negotiations: What is Possible When There's no More Money: argues that a commercial business unable to afford market-rate pay cannot afford to stay in business for long, making the excuse a financial health red flag. ([source](https://news.ycombinator.com/item?id=5337641))
+
+### `GAME-177` — sovereign_debt_restructuring (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume 90%+ aggregate creditor participation binds holdouts in sovereign bond workouts lacking Enhanced Collective Action Clauses.
+- **WHEN:** Evaluating holdout blocking risk in legacy sovereign bond issuances prior to drafting a restructuring offer.
+- **WHY:** Without ICMA-style Enhanced Collective Action Clauses enabling supermajority cramdowns across bond series, a small minority of distressed-debt holdouts can refuse the exchange and pursue full-principal recovery plus interest.
+- **PROOF:** Post-NML Capital ICMA Enhanced CAC reforms: enacted worldwide after ~7% holdouts in Argentina's $80B default bypassed 93% aggregate participation in the 2005/2010 swaps to demand full repayment. ([source](https://scholarship.law.unc.edu/cgi/viewcontent.cgi?article=1317&context=faculty_publications))
 
 ### `GAME-146` — sales_discovery_questioning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER ask a prospect or counterpart the open-ended question "How can I help you?" during a sales or discovery conversation.

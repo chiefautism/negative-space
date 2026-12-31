@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`160` distilled walls · `17` Diamond S3)
+# Surgery, Anesthesia & Diagnostics (`174` distilled walls · `18` Diamond S3)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (129)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (142)
 
 ### `SURG-051` — defense_expert_consent_cross_exam (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT call a defense expert witness in an oral-surgery trial assuming they are insulated from proving the plaintiff's qualitative informed-consent disclosure standard.
@@ -106,6 +106,12 @@
 - **WHEN:** When assembling trocar/cannula access ports for laparoscopic monopolar electrosurgical dissection.
 - **WHY:** High-frequency AC from the active electrode couples capacitively across intact insulation into the surrounding metal cannula; when a plastic anchor insulates that metal sleeve from the abdominal wall, RF charge accumulates on the cannula and discharges at a single off-screen contact point on bowel, causing delayed perforation.
 - **PROOF:** FDA / SAGES laparoscopic stray-energy findings: hybrid plastic-anchored metal trocars isolate capacitively coupled RF energy from the dispersive abdominal wall, producing off-screen thermal bowel necrosis that presents 4 to 10 days postoperatively as peritonitis and sepsis. ([source](https://www.laparoscopyhospital.com/v32.htm))
+
+### `SURG-269` — cardiac_implantable_electronic_devices (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave high-voltage therapy pathways programmed as AX>B or perform prophylactic generator explant on post-2017 Medtronic glassed-feedthrough ICDs/CRT-Ds.
+- **WHEN:** Managing or interrogating Medtronic ICDs and CRT-Ds manufactured after October 2017 with glassed feedthroughs
+- **WHY:** Devices configured with AX>B high-voltage delivery pathways inappropriately trigger internal Short Circuit Protection (SCP) during defibrillation, delivering reduced-energy or zero-energy shocks during fatal arrhythmias; a persistent ~50% drop in RA/RV/LV pacing impedance precedes failure, while prophylactic explant adds unnecessary surgical mortality risk.
+- **PROOF:** FDA Class I Recall (May 10, 2023 initiation): 348,616 U.S. devices (Cobalt, Crome, Claria/Amplia/Compia MRI, Viva, Brava, Visia AF, Evera, Primo, Mirro); 28 incidents and 22 injuries reported; FDA/Medtronic mandate B>AX reprogramming and monitoring for ~50% pacing impedance drops. ([source](https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/medtronic-recalls-implantable-cardioverter-defibrillators-icds-and-cardiac-resynchronization-therapy))
 
 ### `SURG-003` — clinical_protocol_implementation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume strong clinical trial evidence alone will cause hospitals to adopt a surgical checklist into routine operating-room care.
@@ -406,6 +412,24 @@
 - **WHEN:** When engineering infusion pump cassette latches or opening pump doors during bedside tubing changes on vasoactive or high-alert drips.
 - **WHY:** If peristaltic fingers disengage before an upstream roller clamp or fail-closed safety clamp occludes the lumen, hydrostatic head pressure between the elevated IV bag and the lowered patient bed drives uncontrolled gravity free-flow or siphonage, dumping an entire medication bag within minutes.
 - **PROOF:** FDA infusion-pump safety engineering analyses & BD Alaris free-flow protection specifications: uncontrolled gravity free-flow and hydrostatic siphonage occur whenever pump doors open without integrated fail-closed safety clamps occluding the administration set. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=214860))
+
+### `SURG-278` — high_alert_medication_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow Automated Dispensing Cabinet searches—especially on override—to match on fewer than 5 typed characters or default to generic-only drug name lookup.
+- **WHEN:** Configuring Automated Dispensing Cabinet (ADC) search algorithms, override lists, and brand/generic formulary mappings
+- **WHY:** Typing 2-letter prefixes like `VE` (for discontinued brand Versed) or `RO` (for Rocephin) in generic-only ADC search pulls vecuronium or rocuronium to the top of the override picklist; once the clinician assumes they pulled a benign drug, all downstream paralytic double-checks are bypassed.
+- **PROOF:** ISMP Special Issue (April 7, 2022) and May 6, 2022 analysis of the fatal Dec 2017 Vanderbilt vecuronium/Versed error (Charlene Murphey; ~20 prior overrides on same patient) plus subsequent `RO` (Rocephin vs rocuronium) error reports, prompting 2020 ADC 5-letter override search standards. ([source](https://www.ismp.org/sites/default/files/attachments/2022-04/20220407_0.pdf))
+
+### `SURG-279` — medication_barcode_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure BCMA workflows to scan a pharmacy-applied secondary barcode label instead of the manufacturer barcode on look-alike bags or ophthalmic ampuls.
+- **WHEN:** Implementing Barcode Medication Administration (BCMA) for premixed high-alert infusions or unit-dose containers lacking manufacturer barcodes
+- **WHY:** When pharmacy staff affix a patient-specific barcode label onto the wrong look-alike bag or ampul, bedside BCMA reads the printed pharmacy label and returns a false-green match—masking lethal anticoagulation/antiplatelet swaps until the next bag change.
+- **PROOF:** ISMP NurseAdviseERR (Vol. 14 Issue 8, Aug 2016) documented 3 Aggrastat (tirofiban 12.5 mg/250 mL) vs argatroban (250 mg/250 mL) premixed 250 mL bag mix-ups where BCMA passed on mislabeled pharmacy barcodes, plus Restasis vs Refresh Celluvisc ampul mislabeling under the FDA form-fill-seal barcode exemption. ([source](https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201608.pdf))
+
+### `SURG-281` — high_alert_medication_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a two-nurse independent double-check to catch wrong-patient NMBA orders unless EHR and smart-pump hard stops enforce patient ventilation status and unit location.
+- **WHEN:** Prescribing, pharmacy-verifying, or administering neuromuscular blocking agents outside intubated OR/ICU workflows
+- **WHY:** Human double-checks validate order-to-bag arithmetic rather than airway physiology; without unit-restricted smart-pump profiles and mandatory ADC/EHR ventilation hard stops, mischarted NMBA infusions pass both pharmacy verification and two-nurse checks onto unventilated medical floors.
+- **PROOF:** ISMP NurseAdviseERR (Vol. 14 Issue 8, Aug 2016) documented a medical resident ordering vecuronium on a non-ventilated medical-unit patient (intended for an ICU patient with a similar name); pharmacy dispensed it and two nurses completed an independent double-check without recognizing ventilation was required. Also cites 2009 PA PSA analysis of 154 NMBA events (>80% reached patient, ~25% harm vs <1% for other wrong-drug errors). ([source](https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201608.pdf))
 
 ### `SURG-042` — cemented_humeral_hemiarthroplasty_extrusion (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER ream a humeral canal and insert surgical cement during shoulder hemiarthroplasty without assessing for an intraoperative humeral fracture.
@@ -779,7 +803,61 @@
 - **WHY:** Tilting spills liquid volatile anesthetic from the sump into the bypass gas chamber, delivering near-saturated vapor concentrations orders of magnitude above MAC and causing cardiovascular collapse; absent interlocks allow dual-agent administration, and unkeyed fills mix incompatible vapor-pressure agents.
 - **PROOF:** APSF anesthesia workstation hazard reviews: vaporizer tilting spills liquid volatile anesthetic into the bypass chamber causing lethal overdose, while absent backbar interlocks or unkeyed fillers permit simultaneous multi-agent delivery or wrong-agent filling (e.g., desflurane vs sevoflurane). ([source](https://www.apsf.org/article/modern-anesthesia-machines-offer-new-safety-features/))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+### `SURG-270` — cardiac_implantable_electronic_devices (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on multi-year projected pacemaker battery longevity curves or skip pre-implant telemetry checks on Medtronic Azure, Astra, Percepta, Serena, or Solara devices.
+- **WHEN:** Implanting or scheduling follow-up intervals for Medtronic Azure, Astra, Percepta, Serena, or Solara pacemakers/CRT-Ps
+- **WHY:** A ceramic capacitor leakage pathway creates an internal parasitic drain that bypasses gradual voltage decay, causing sudden total battery collapse within months of implant—or even while still sealed in sterile packaging—leaving pacing-dependent patients without output between routine visits.
+- **PROOF:** FDA Safety Communication / RAPS report covering 24 pacemaker/CRT-P models (12 Azure/Astra, 12 Percepta/Serena/Solara): 3 adverse event complaints including 1 death, with failures occurring pre-implant in sterile packaging and at 5 and 9 months post-implant. ([source](https://www.raps.org/resource/fda-warns-of-battery-depletion-in-medtronic-pacema.html))
+
+### `SURG-271` — cardiac_implantable_electronic_devices (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on periodic in-clinic Elective Replacement Indicator (ERI) checks for 2010-2015 St. Jude/Abbott ICDs and CRT-Ds without continuous Battery Performance Alert monitoring.
+- **WHEN:** Following patients implanted with Fortify, Quadra, or Unify ICD/CRT-D generators manufactured between January 2010 and May 2015
+- **WHY:** Lithium cluster formation inside the battery induces rapid internal short circuits that collapse the normal multi-month ERI-to-end-of-service buffer, exhausting therapy capacity between scheduled clinic visits unless continuous algorithmic battery monitoring and vibratory alerts are enabled.
+- **PROOF:** Abbott / St. Jude Medical October 2016 Global Battery Advisory and August 2017 / April 2018 firmware updates (Fortify, Fortify Assura, Quadra Assura, Unify, Unify Assura, Unify Quadra manufactured Jan 2010-May 2015) adding automated Battery Performance Alert detection and vibratory patient notification via Merlin@home. ([source](https://www.cardiovascular.abbott/us/en/patients/cardiovascular-device-patient-services/battery-advisory.html))
+
+### `SURG-272` — cardiac_implantable_electronic_devices (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT treat apparently normal or inconclusive telemetry alone as proof of battery integrity in pacemaker-dependent patients with 2015-2019 Abbott Assurity or Endurity pacemakers.
+- **WHEN:** Evaluating pacing-dependent patients carrying Abbott Assurity or Endurity pacemakers distributed from April 2015 through February 2019
+- **WHY:** Moisture ingress into the pacemaker header causes electrical shorts that simultaneously accelerate battery depletion—shrinking the ERI-to-EOS window—and corrupt telemetry reporting, so clinicians may receive false or missing diagnostic alerts while pacing output fails.
+- **PROOF:** FDA Class I Recall (initiated March 15, 2021): 61,973 U.S. Scalable Bradycardia Platform (Assurity and Endurity) devices distributed April 29, 2015 to February 20, 2019, with 135 complaints and 135 reported injuries linked to header moisture ingress. ([source](https://www.americanpatient.org/abbott-recalls-assurity-and-endurity-pacemakers/))
+
+### `SURG-274` — smart_infusion_pumps (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER press START on an EHR auto-populated BD Alaris infusion without manually verifying live rate, dose, and volume against the current MAR after any system latency.
+- **WHEN:** Using bidirectional EHR-to-pump automated programming workflows on BD Alaris Systems Manager with CCE Infusion Adapter
+- **WHY:** System response delays cause Automated Programming Requests (APRs) to backlog in the CCE queue; when connectivity recovers, stale earlier APRs flush to the bedside PCU and overwrite or pre-populate obsolete titration rates and volumes, causing over- or under-infusion if blindly accepted.
+- **PROOF:** FDA Class I Recall (initiated Feb 18, 2025): BD Alaris Systems Manager (v12.5.1, v12.5.2, and prior v4.33-v12.3) paired with Care Coordination Engine (CCE) Infusion Adapter v1.7.2, remediated by upgrading CCE Adapter to v1.7.3 and removing duplicate Systems Manager installs. ([source](https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/infusion-pump-software-correction-becton-dickinson-and-company-bd-issues-correction-bd-alaris))
+
+### `SURG-275` — smart_infusion_pumps (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT use Delay Options on BD Alaris PCU 8000/8015 when Keep-Vein-Open patency is required, or run critical infusions on battery without AC power and active observation.
+- **WHEN:** Programming continuous, delayed, or custom-concentration high-alert infusions on BD Alaris PCU Model 8000/8015 with Guardrails Suite MX
+- **WHY:** Delay Options omit KVO flow causing silent line thrombosis or therapy interruption, System Error 255-XX-XXX locks clinicians out of editing active settings mid-infusion, and Low Battery Alarm firmware faults allow the pump to power off and halt therapy without sounding a low-battery warning.
+- **PROOF:** FDA Class I Recall (RES #178655, initiated Feb 4, 2020; remediated July 29, 2021 via v12.1.2) for CareFusion/BD Alaris PCU 8000 (<=v9.5) and 8015 (<=v12.1.0), citing Error 255-XX-XXX edit lockouts, missing KVO on Delay Options, Low Battery Alarm failure, and medium-priority KVO alarms. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=178655))
+
+### `SURG-276` — smart_infusion_pumps (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER clear a tubing occlusion on a BD Alaris Model 8100 with patient flow open, or infuse <1 mL/h critical drugs through restrictive LVP infusion sets.
+- **WHEN:** Delivering <1 mL/h infusions, <=5 mL boluses, or clearing occlusions on BD Alaris Model 8100 LVP sets with check valves, filters, or microbore tubing
+- **WHY:** Restrictive set components combined with hydrostatic head height (>21 in above or below pump) or >50 mmHg pressure settings cause undetected under-infusion and delayed occlusion alarms; releasing an occlusion without clamping patient flow and venting via a stopcock injects a pressurized Post-Occlusion Bolus Volume surge.
+- **PROOF:** FDA Class I Recall (August 19, 2026 BD/CareFusion letter, field action MMS-25-5311) for BD Alaris Pump Module Model 8100 infusion sets up to Guardrails v12.6: cites severe inaccuracy <1 mL/h and <=5 mL bolus, >21 in head-height limit, >50 mmHg selectable pressure restriction <10 mL/h, and Post Occlusion Bolus Volume surges. ([source](https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/infusion-set-recall-bd-and-carefusion-303-inc-remove-bd-alaris-pump-infusion-sets))
+
+### `SURG-277` — smart_infusion_pumps (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT program a 10 mL or larger syringe below the Minimum Recommended Flow Rate on Baxter Novum IQ Syringe Pumps, or assume a blank Run screen means stopped delivery.
+- **WHEN:** Operating Baxter Novum IQ Large Volume or Syringe Pumps for low-rate critical or high-risk medication infusions
+- **WHY:** Programming >=10 mL syringes below the minimum flow threshold triggers false motor movement system errors that halt infusion, while a UI software defect blanks the Run screen during active delivery—requiring specific tubing/syringe reseating steps before power-cycling to avoid unmonitored dosing interruptions.
+- **PROOF:** FDA Class I Recall (RES #215482, August 4, 2025 Urgent Medical Device Correction) for Baxter Novum IQ LVP and Syringe Pump (Product Code 40700BAX, all serial numbers), specifying load-point 3/4 reseating, syringe reload, and minimum flow-rate restrictions for >=10 mL syringes. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=215482))
+
+### `SURG-280` — post_anesthesia_airway_safety (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER unclamp, flush, or reuse an IV line that previously infused a neuromuscular blocker after extubation without first flushing or replacing the line prior to extubation.
+- **WHEN:** Transitioning neuromuscular-blocker-treated surgical or ICU patients through extubation into PACU or step-down care
+- **WHY:** Clamped IV extension tubing and manifold dead-space retain an active bolus of paralytic after the pump is stopped; subsequent flushing for routine analgesia or line-patency checks in PACU injects an unmonitored paralyzing dose into a newly extubated patient.
+- **PROOF:** ISMP NurseAdviseERR (Vol. 14 Issue 8, Aug 2016) reported a PACU patient who developed acute paralysis, apnea, and SpO2 40% ~2 minutes after a nurse unclamped and flushed a right-arm IV line containing residual rocuronium, plus an ICU post-extubation vecuronium bag mistaken for KCl causing re-intubation for 6 hours. ([source](https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201608.pdf))
+
+### `SURG-282` — high_alert_medication_safety (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT apply opaque uniform shrink-wrap sleeves over NMBA vials or store uncapped or loose NMBA vials inside general ward, trauma, or nursery refrigerators.
+- **WHEN:** Storing, refrigerating, or visually differentiating neuromuscular blocking agent vials across hospital pharmacies and clinical units
+- **WHY:** Removing colored caps reduces vials to identical clear glass and white powder, while uniform shrink-wrap warning sleeves homogenize different drugs into identical silhouettes and obscure critical concentration text; loose OR vials returned to general refrigerators repeatedly cause fatal vaccine swaps.
+- **PROOF:** ISMP NurseAdviseERR (Vol. 14 Issue 8, Aug 2016) documented fatal infant atracurium mix-ups with hepatitis B vaccine in a nursery refrigerator, ED pancuronium given instead of influenza vaccine, and near-identical uncapped NOVAPLUS flumazenil/vecuronium and Mylan vecuronium/vancomycin vials. ([source](https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201608.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `SURG-023` — surgical_safety_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
@@ -948,6 +1026,12 @@
 - **WHEN:** When administering intermittent secondary (piggyback) medications via an upper Y-site on a primary continuous IV infusion set.
 - **WHY:** Because secondary selection relies on hydrostatic head-pressure differential rather than a separate pumping channel, hanging the secondary bag at or below the primary bag—or setting rates >=500 mL/h—causes fluid to pull from or backfeed into the primary bag, delaying drug delivery and contaminating the primary container.
 - **PROOF:** BD Alaris infusion system technical mechanics & clinical engineering guidance: secondary delivery requires greater hydrostatic head height via an extension hook; high secondary rates (>=500 mL/h) or improper bag height induce unintended primary pull or backflow without check-valves. ([source](https://www.bd.com/content/dam/bd-assets/na/medication-management-solutions/documents/brochure/IF_Alaris-Pump-Module_FQ_EN.pdf))
+
+### `SURG-273` — medical_device_firmware_security (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER deploy RF pacemaker cybersecurity firmware updates remotely, without printing programmed parameters, or outside a facility equipped for immediate temporary pacing in pacing-dependent patients.
+- **WHEN:** Patching cybersecurity vulnerabilities on RF-enabled implantable cardiac pacemakers or CRT-Ps
+- **WHY:** During the ~3-minute flash update the pacemaker drops to a fixed 67 bpm backup mode, and non-zero flash-write failure probabilities can wipe programmed patient settings or permanently brick the implanted generator, turning a security patch into acute asystole without bedside backup pacing.
+- **PROOF:** FDA Safety Communication / Recall (August 2017) covering 465,000 U.S. RF-enabled St. Jude pacemakers/CRT-Ps: ~3-minute update runs at 67 bpm backup pacing and carries historical malfunction rates of 0.161% incomplete reload, 0.023% loss of programmed settings, and 0.003% complete loss of device functionality. ([source](https://www.biospace.com/fda-recalls-465-000-st-jude-medical-pacemakers-over-hacking-fears))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

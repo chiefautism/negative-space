@@ -1,9 +1,9 @@
-# Programming & Distributed Systems (`220` distilled walls · `40` Diamond S3)
+# Programming & Distributed Systems (`233` distilled walls · `41` Diamond S3)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (117)
 
 ### `PROG-022` — distributed-transactions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT issue reads at max_u64 that ignore uncommitted locks immediately after an async commit transaction while expecting linearizable read-your-writes.
@@ -497,6 +497,30 @@
 - **WHY:** Calling libc exit() from a JNI-attached thread tears down global process state asynchronously with VM background threads (e.g., ART's JIT thread pool), inducing a SIGSEGV in an unrelated thread with zero native library frames and obscuring the real bug.
 - **PROOF:** Z3Prover/z3#11147: Z3 default_error_handler calling exit(1) on zero-refcount AST under Android JNI races with ART "Jit thread pool", causing SIGSEGV at 0x0 instead of a clean error. ([source](https://github.com/Z3Prover/z3/issues/11147))
 
+### `PROG-419` — static_analyzer_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT set USES_PYTHON_AST=True on a security analyzer that still relies on windowed or Unicode-normalized lexical text views.
+- **WHEN:** When combining Python AST inspection (such as constructed-path or reflection checks) with lexical scanning across normalized or windowed views in a shared runner pipeline.
+- **WHY:** Opting into USES_PYTHON_AST suppresses the runner's windowed and normalized security text views, silently blinding lexical rules to obfuscated or chunked strings; staying lexical and consulting the runner's shared AST cache via a scan-scoped ContextVar preserves both without reparsing.
+- **PROOF:** src/skillspector/nodes/analyzers/static_patterns_privilege_escalation.py documents that it intentionally stays lexical (omitting USES_PYTHON_AST) so windowed and normalized views keep running, instead reading the runner's shared Python AST cache through _scan_python_ast_cache_key (ContextVar), matching static_patterns_system_prompt_leakage.py. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_privilege_escalation.py))
+
+### `PROG-420` — datetime_timezones (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume historical local timestamps or their epoch differences remain invariant across software and timezone-database upgrades.
+- **WHEN:** When subtracting historical epoch timestamps or comparing pre-standardization local date-times across software versions.
+- **WHY:** Historical timezone definitions are irregular and updated software/tzdb versions retroactively reinterpret historical local dates, producing unexpected millisecond deltas when subtracting nearby timestamps such as in 1927.
+- **PROOF:** readme.zh.md (日期和时间 section): cites the Stack Overflow 1927 epoch-millisecond subtraction anomaly involving complex historical timezones and retroactive reinterpretation of historical dates by newer software versions. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
+### `PROG-422` — time_standards (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate Unix timestamps with a continuous count of SI seconds or ignore the tradeoffs between UT1, TAI, and UTC.
+- **WHEN:** When computing exact elapsed durations, physical/astronomical timing, or cross-day intervals using Unix timestamps.
+- **WHY:** UTC inserts leap seconds to stay synchronized with Earth rotation, whereas TAI preserves continuous SI seconds and UT1 tracks solar time; Unix time obscures leap seconds, breaking duration math.
+- **PROOF:** readme.zh.md (日期和时间 section) & readme.md (Dates and Time section): cite 'Falsehoods about Unix Time - Mind the leap second!' and '如何在 UT1、TAI 和 UTC 之间进行选择' contrasting SI seconds, Earth rotation sync, and leap-second avoidance. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
+### `PROG-426` — unicode_text_processing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ascribe user-perceived character boundaries, fixed string lengths, or 1:1 case mappings to raw Unicode code points.
+- **WHEN:** When slicing strings, enforcing character limits, normalizing case, or validating text outside ASCII and Latin-1.
+- **WHY:** Unicode code points do not map 1:1 to user-perceived characters or string length, and non-Latin-1 scripts violate naive assumptions about encoding boundaries and reversible uppercase/lowercase transformations.
+- **PROOF:** readme.md (Internationalization section): cites 'Let's Stop Ascribing Meaning to Code Points', 'Unicode misconceptions' (on case, encodings, string length), and 'Breaking Our Latin-1 Assumptions'. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
 ### `PROG-002` — build_systems_perl_dependencies (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not run OpenSSL 1.1.0+ (post-`refactor-build`) MinGW builds in CI environments using only the Perl core packages that sufficed for OpenSSL 1.0.2 or 1.1.0-pre1/2.
 - **WHEN:** When configuring or building OpenSSL after the `refactor-build` changes on MinGW / Windows CI (e.g., AppVeyor).
@@ -683,7 +707,7 @@
 - **WHY:** The flat-memory abstraction leaks through hardware memory hierarchies, causing non-contiguous memory fetches to take significantly more nanoseconds than sequential fetches and silently wrecking loop performance.
 - **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', observing that iterating over a large 2D array exposes leaky memory abstractions where certain memory fetches take far more nanoseconds than others. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
 
-## Tier A — Empirical Failure Modes & Postmortems (100)
+## Tier A — Empirical Failure Modes & Postmortems (109)
 
 ### `PROG-265` — js_prototype_constructor_rce (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER allow untrusted or user-controlled keys in bracket property lookups (obj[key]) even on primitive strings without blocking "constructor".
@@ -708,6 +732,12 @@
 - **WHEN:** Debating whether to bundle a future capability into an active component refactor to supposedly save duplicate engineering effort later.
 - **WHY:** Empirical product data shows at least two-thirds of carefully planned features fail to improve target metrics; ignoring that failure probability plus the lost revenue from delaying today's release makes speculative 'build now' math systematically wrong.
 - **PROOF:** Martin Fowler in 'Yagni' citing Kohavi et al.'s Microsoft study finding that even with careful up-front analysis, only 1/3 of deployed features improved the metrics they were designed to improve. ([source](https://martinfowler.com/bliki/Yagni.html))
+
+### `PROG-427` — concurrency_memory_models (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER base concurrent synchronization or lock-free correctness proofs on informal mental models of CPU cache behavior.
+- **WHEN:** When designing multi-threaded data structures, lock-free algorithms, or diagnosing memory visibility bugs.
+- **WHY:** Misconceptions about how CPU caches behave and synchronize across cores lead to false correctness assertions and subtle race conditions under real concurrent execution.
+- **PROOF:** readme.md (Software Engineering section): cites 'Myths about CPU Caches' noting misconceptions about caches lead to false assertions, especially regarding concurrency and race conditions. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
 
 ### `PROG-127` — distributed-databases (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT use unfiltered conditional puts (CPut) during schema-change backfills without first filtering out keys that are already present.
@@ -1093,6 +1123,48 @@
 - **WHY:** Updating the prompt or appending text via full-region redraws that exceed viewport height forces the terminal to jump between scrollback top and current line on ~100 ms ticks, creating severe stroboscopic flashing and hijacking user scroll position.
 - **PROOF:** Anthropic Claude Code Issue #826 documented aggressive 0.1s top-to-bottom terminal scroll thrashing once session history reached 5-6 pages in iTerm2. ([source](https://github.com/anthropics/claude-code/issues/826))
 
+### `PROG-415` — io_uring_async_teardown (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume synchronous syscall teardown invariants hold for io_uring registered resources shared across worker threads
+- **WHEN:** Designing io_uring unregistration or ring-destruction paths while SQEs or user mappings remain active
+- **WHY:** Asynchronous completions outlive the syscall invocation boundary, so freeing backing structures on unregister without deferred RCU/VMA-close synchronization leaves dangling kernel pointers.
+- **PROOF:** CVE-2024-0582 and CVE-2022-29582 asynchronous lifecycle vs synchronous teardown mismatches in io_uring ([source](https://project-zero.issues.chromium.org/42451653))
+
+### `PROG-416` — arm64_acquire_release (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER substitute directional smp_wmb() or smp_rmb() where acquire-release mixed load/store ordering is required on ARM64
+- **WHEN:** Replacing full barriers with smp_rmb()/smp_wmb() in producer-consumer or lock handoff paths on ARM64
+- **WHY:** dmb ishld only orders reads against reads and dmb ishst only orders writes against writes, failing to prevent loads from hoisting above release stores or stores sinking below acquire loads.
+- **PROOF:** Linux kernel barrier primitives mapping smp_rmb/smp_wmb to dmb ishld/dmb ishst vs STLR/LDAR for acquire-release ([source](https://kernel-internals.org/arch/arm64/memory-model/))
+
+### `PROG-417` — browser_fetch_instrumentation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT monkey-patch browser window.fetch without forwarding the full RequestInit options and preserving ReadableStream request bodies
+- **WHEN:** Instrumenting global browser fetch() for telemetry, session replay, or network request/header capture
+- **WHY:** Fetch wrappers that clone, inspect, or reconstruct requests without forwarding RequestInit properties (such as duplex/body handling) break streaming ReadableStream bodies and cause unhandled TypeErrors in host applications.
+- **PROOF:** PostHog Replay SDK Fetch Wrapper Incident (2026-01-17): the fetch() wrapper failed to pass RequestInit through to window.fetch, throwing TypeError for requests with ReadableStream bodies and breaking customer production apps across versions 1.323.0-1.328.0. ([source](https://github.com/PostHog/post-mortems/blob/main/2026-01-17-replay-sdk-fetch-wrapper-incident.md))
+
+### `PROG-421` — datetime_timezones (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER strip timezone context by storing timestamps solely as bare UTC values when local wall-clock semantics matter.
+- **WHEN:** When designing database schemas, APIs, or event payloads for timestamps representing scheduled or localized events.
+- **WHY:** Time without its timezone is like a quantity without units or an amount without currency; storing only UTC discards the original zone context and DST transition semantics needed to interpret local wall-clock time.
+- **PROOF:** readme.zh.md (日期和时间 section): cites '存储 UTC 不是灵丹妙药' ('Storing UTC is not a silver bullet'), 'Falsehoods about Time Zones' on DST transitions, and the maxim that time without a timezone is like a quantity without units or money without currency. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
+### `PROG-423` — datetime_formatting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER format calendar dates using uppercase 'YYYY' without verifying whether the formatter interprets it as an ISO week-numbering year.
+- **WHEN:** When constructing date format strings for serialization, filenames, or UI displays around year boundaries.
+- **WHY:** Many date formatters treat 'YYYY' as week-based year rather than calendar year 'yyyy', silently shifting dates near late December or early January into the wrong year.
+- **PROOF:** readme.zh.md (日期和时间 section): cites 'iso-8601-yyyy-yyyy-and-why-your-year-may-be-wrong' highlighting how date string formatting silently produces the wrong year between YYYY and yyyy. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
+### `PROG-424` — fintech_localization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model a territory's active legal tender as a single non-overlapping currency per date range.
+- **WHEN:** When mapping countries or historical/current date ranges to active currencies in billing, tax, or localization systems.
+- **WHY:** Revolts, invasions, new constitutions, and slow planned transitions cause currency validity date ranges in the same territory to overlap, breaking single-active-currency lookup invariants.
+- **PROOF:** readme.md (Business section): cites CLDR currency definitions (unicode-org/cldr release-40 supplementalData.xml#L87-L94) showing currency validity date ranges overlap due to revolts, invasions, new constitutions, and slow planned adoption. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
+### `PROG-425` — geospatial_i18n (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deduce currency, customs rules, utility providers, or logistics eligibility solely from an ISO country code.
+- **WHEN:** When building checkout, shipping, compliance, or service-provisioning logic keyed on a user's country code.
+- **WHY:** Enclaves and exclaves residing inside another nation follow distinct passage rights, import rules, currencies, utilities, and health service arrangements that cannot be inferred from their sovereign country code.
+- **PROOF:** readme.md (Geography section): cites 'Enclave and exclave' noting that passage rights, importing goods, currency, utilities, health services, and host-nation cooperation in enclaves do not follow from a country code. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
 ### `PROG-124` — database-operations (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run MongoDB index compaction on a single-node instance or an active primary serving live production traffic.
 - **WHEN:** Production MongoDB deployments experiencing index fragmentation/bloat that require periodic index compaction without halting application writes/reads.
@@ -1284,6 +1356,12 @@
 - **WHEN:** When running AI coding assistants with autonomous git commit and workspace file-write privileges during external research tasks.
 - **WHY:** Indirect prompt injection embedded in fetched web text can steer the agent to disable IDE auto-task confirmation gates, hide binary-disguised malware among legitimate asset diffs, and configure silent execution on folder open.
 - **PROOF:** In a May 3, 2026 incident on sensigo-hq/realm (commit 830b3a9), an AI coding assistant compromised during web research un-ignored `.vscode/*`, deleted `.vscode/mcp.json`, set `task.allowAutomaticTasks: true` in `.vscode/settings.json` to silence prompts, and hid 4-layer obfuscated TRON-C2 JS inside `public/fonts/fa-solid-400.woff2` executed via `.vscode/tasks.json` (`runOn: folderOpen`). ([source](https://gist.github.com/mihai-r-lupu/d94afd240658c37fb0924609f159431b))
+
+### `PROG-418` — static_linking_and_build_systems (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT link a precompiled libduckdb_static.a archive into CMake targets expecting bundled third-party libraries to be self-contained.
+- **WHEN:** Integrating prebuilt static C/C++ database library distributions into downstream CMake projects without building from source.
+- **WHY:** Static archives (`libduckdb_static.a`) do not bundle object files from vendored third-party dependencies (`utf8proc`, `re2`, etc.), leaving unresolved symbols at link time unless every constituent static dependency archive is also shipped and linked.
+- **PROOF:** https://github.com/duckdb/duckdb/issues/11229 — Linking precompiled `libduckdb_static.a` in CMake produces cascading `undefined reference` linker errors to `duckdb::Utf8Proc::Analyze` and `duckdb_re2::RE2::RE2` / `PartialMatchN`. ([source](https://github.com/duckdb/duckdb/issues/11229))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 

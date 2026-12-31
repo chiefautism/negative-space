@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`267` distilled walls · `88` Diamond S3)
+# Law, Contracts & Corporate Governance (`295` distilled walls · `96` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (220)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (244)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -478,6 +478,42 @@
 - **WHEN:** Operating middleware APIs that pool end-user fintech KYC identities behind a sponsor bank's omnibus FBO account.
 - **WHY:** When the middleware platform fails or suffers data corruption, fragmented sub-ledgers leave the sponsor bank unable to match verified CIP identities to actual FBO dollar ownership, freezing customer funds and triggering Federal Reserve cease-and-desist orders.
 - **PROOF:** The Federal Reserve Board and Arkansas State Bank Department's June 14, 2024 cease-and-desist consent order against Evolve Bank & Trust cited severe Open Banking BaaS deficiencies in third-party oversight, consumer compliance, and BSA/AML controls amid middleware FBO ledger reconciliation breakdowns. ([source](https://www.federalreserve.gov/newsevents/pressreleases/enforcement20240614a.htm))
+
+### `LAW-312` — ma_earnout_drafting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept an outward-facing commercially reasonable efforts definition granting the buyer "due regard to the nature of efforts and cost required" unless the milestone earnout payments themselves are expressly excluded from "cost."
+- **WHEN:** When negotiating seller-side commercially reasonable efforts (CRE) definitions for milestone-based M&A earnouts.
+- **WHY:** Delaware Chancery reads "due regard" for "efforts and cost" to encompass the buyer's contingent milestone payout and opportunity costs—legally permitting the buyer to abandon a viable product specifically because triggering the earnout makes continuation uneconomic for the buyer.
+- **PROOF:** Himawan v. Cephalon (Del. Ch. 2024): despite internal buyer emails noting "EoE is now a viable indication to pursue" and warning that the "$200M EoE milestone payment may be the 'killer,'" Chancery entered judgment for buyer because "all the costs and risks involved" included the milestone payment itself. ([source](https://www.velaw.com/insights/series-of-delaware-court-of-chancery-decisions-highlights-importance-of-earnout-drafting/))
+
+### `LAW-329` — source_code_escrow_bankruptcy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle hosting, support, and IP license fees into a single undifferentiated fee when relying on § 365(n) source-code retention rights
+- **WHEN:** Drafting pricing schedules and escrow-triggered retention provisions in enterprise software or SaaS contracts
+- **WHY:** If a vendor rejects the contract in bankruptcy and the customer elects § 365(n) retention, courts treat 100% of bundled installment/license fees as "royalties" that the customer must keep paying in full—while waiving all setoff rights and § 503(b) administrative claims—even after the vendor ceases all hosting, support, and defect fixes.
+- **PROOF:** In Encino Business Mgmt. v. Prize Frize, Inc., 32 F.3d 426 (9th Cir. 1994), cited in Pillsbury/Finnegan (2010) pp. 10–11, 15–16, the Ninth Circuit held a retaining licensee owed the full $1,250,000 fee ($300,000 upfront plus $50,000/month for 19 months) as § 365(n)(2)(B) "royalties" despite design defects and terminated licensor obligations. ([source](https://www.pillsburylaw.com/a/web/317/317.pdf))
+
+### `LAW-330` — ip_licensing_insolvency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a § 365(n) election or source-code escrow survives a § 363(f) bankruptcy asset sale or a foreign insolvency proceeding automatically
+- **WHEN:** Conducting enterprise vendor insolvency risk mitigation for cross-border licensors or distressed US software vendors
+- **WHY:** A § 363(f) sale order "free and clear" of all interests can extinguish an IP license unless the licensee actively monitors the docket and objects or demands § 363(e) adequate protection; severing the license from sold IP forces ongoing royalties to a bankrupt shell; and foreign main proceedings (e.g., German InsO § 103 via Chapter 15) can strip § 365(n) altogether.
+- **PROOF:** Pillsbury/Finnegan (2010) pp. 11–13, 16–17 details Precision Industries v. Qualitech Steel, 327 F.3d 537 (7th Cir. 2003), FutureSource v. Reuters, 312 F.3d 281 (7th Cir. 2002), Schlumberger v. CellNet, 327 F.3d 242 (3d Cir. 2003), and In re Qimonda AG, No. 09-14766-RGM (Bankr. E.D. Va. 2009) excluding § 365 in favor of German insolvency law. ([source](https://www.pillsburylaw.com/a/web/317/317.pdf))
+
+### `LAW-332` — auto_renewal_evergreen (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a New York-governed B2B evergreen clause unless you serve personal or certified-mail renewal notice 15 to 30 days before the opt-out deadline
+- **WHEN:** Enforcing automatic-renewal terms (>1 month) or early-termination fees in B2B SaaS, data-processing, or maintenance contracts governed by New York law
+- **WHY:** Unlike consumer-only auto-renewal laws, NY General Obligations Law § 5-903 explicitly covers corporations and has been broadly applied to SaaS/practice-management platforms that ingest and process customer data/IP ("personal property"); omitting the 15-to-30-day certified-mail reminder voids the evergreen clause and forfeits early-termination fees.
+- **PROOF:** In Ovitz v. Bloomberg L.P., 18 N.Y.3d 753 (2012), Bloomberg had to concede unenforceability under NY GOL § 5-903 and waive early-termination fees, and in Healthcare I.Q., LLC v. Tsai Chung Chao, 986 N.Y.S.2d 42 (N.Y. App. Div. 2014), the court applied § 5-903 to void renewal of a B2B software/practice-management contract. ([source](https://qwcooper.com/does-new-yorks-automatic-renewal-law-apply-to-saas-subscriptions/))
+
+### `LAW-334` — non_solicitation_restrictive_covenants (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extend a non-solicitation or non-compete covenant to cover an acquirer's or partner's unrelated affiliates, portfolio lines, or prospective customers beyond the specific unit at issue
+- **WHEN:** Drafting B2B non-solicitation, vertical territory lock-in, or sale-of-business restrictive covenants governed by Delaware law
+- **WHY:** Delaware Chancery limits legitimate protectable business interests strictly to the goodwill and customer footprint of the specific entity/product line involved; overreaching to cover multi-line affiliates or prospective customers causes the court to invalidate the entire covenant rather than blue-pencil it, even when substantial consideration was paid.
+- **PROOF:** In Kodiak Building Partners, LLC v. Philip D. Adams, C.A. No. 2022-0311-MTZ (Del. Ch. Oct. 6, 2022), Vice Chancellor Zurn denied injunctive relief and refused to blue-pencil a 30-month non-compete/non-solicit even though the seller received ~$900,000 (~7x his $84k+$45k comp) and joined a competitor 24 miles away, because the RCA covered all 19 subsidiaries across 4 business lines. ([source](https://courts.delaware.gov/Opinions/Download.aspx?id=338810))
+
+### `LAW-336` — ip_licensing_insolvency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enter a custom software development or IP-backed POC agreement without express consent to bankruptcy assumption and without accounting for § 365 rejection erasing liquidated damages
+- **WHEN:** Drafting custom enterprise POC/implementation agreements and M&A/restructuring assignability clauses under U.S. copyright/patent law
+- **WHY:** Under § 365(c)(1) in the 3rd, 4th, 9th, and 11th Circuits, non-exclusive IP licenses are unassumable even by a reorganizing debtor-in-possession without express contractual consent; conversely, if a troubled vendor rejects a failed custom-build contract, its liquidated-damages clause is erased and a retaining customer waives setoff and cure claims.
+- **PROOF:** Pillsbury/Finnegan (2010) pp. 13–15, 25–26 cites In re Catapult Entertainment, Inc., 165 F.3d 747 (9th Cir. 1999) and Cincom Systems, Inc. v. Novelis Corp., 581 F.3d 431 (6th Cir. 2009) on non-assumability/non-assignability, and In re EI International, 123 B.R. 64 (Bankr. Idaho 1991), where § 365 rejection invalidated liquidated damages on a $3.6M failed custom software claim. ([source](https://www.pillsburylaw.com/a/web/317/317.pdf))
 
 ### `LAW-089` — ny_appellate_procedure (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER assume a New York trial court's sua sponte dismissal of a contract complaint is appealable as of right without seeking leave to appeal.
@@ -1229,6 +1265,114 @@
 - **WHY:** Regulatory consent orders immediately impose prior-non-objection gates that halt partner onboarding and account creation overnight for 18-24+ months, zeroing out new-customer API revenue regardless of the compliance vendor's own SLA uptime.
 - **PROOF:** The OCC's January 2024 Consent Order against Blue Ridge Bank barred onboarding any new fintech partners, new contracts, or new end-user accounts without prior written OCC non-objection, requiring a 22-month remediation before termination in November 2025. ([source](https://occ.gov/static/enforcement-actions/eaAA-ENF-2023-68.pdf))
 
+### `LAW-309` — delaware_fiduciary_duties (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT permit a Delaware board that has initiated a cash sale or change-of-control transaction to favor non-stockholder constituencies or senior contractual claimants over maximizing value for common stockholders.
+- **WHEN:** When a Delaware corporation enters a change-of-control or breakup sale process governed by Revlon duties.
+- **WHY:** Once a sale of control becomes inevitable, directors' fiduciary mandate shifts from preserving the corporate enterprise to maximizing immediate value for common stockholders; regard for other constituencies is unlawful unless rationally tied to stockholder benefit.
+- **PROOF:** Revlon, Inc. v. MacAndrews & Forbes Holdings, Inc., 506 A.2d 173, 182 (Del. 1986) ("A board may have regard for various constituencies in discharging its responsibilities, provided there are rationally related benefits accruing to the stockholders."). ([source](https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/))
+
+### `LAW-310` — stockholder_agreements_dgcl (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT place internal governance vetoes over board actions, board size, or committee composition solely in a stockholders' agreement without verifying statutory authority under DGCL § 122(18) or embedding them in the certificate of incorporation.
+- **WHEN:** When drafting founder or investor governance vetoes, board-designation rights, and committee controls for a Delaware corporation.
+- **WHY:** Under DGCL § 141(a), contractual restrictions that substantially curtail the board's managerial authority are facially impermissible unless authorized in the corporate charter or structured squarely inside DGCL § 122(18), and statutory amendments carving out pending suits leave legacy disputes exposed.
+- **PROOF:** West Palm Beach Firefighters' Pension Fund v. Moelis & Co., C.A. No. 2023-0309-JTL (Del. Ch. Feb. 2024): Chancery invalidated founder pre-approval rights, board-size controls, nominee designations, and committee-composition mandates under DGCL § 141(a), prompting enactment of DGCL § 122(18) effective Aug. 1, 2024 (which carved out pending litigation). ([source](https://www.rlf.com/emwest-palm-beach-firefighters-pension-fund-v-moelis-co-em-chancery-court-invalidates-common-provisions-contained-in-a-stockholders-agreement/))
+
+### `LAW-311` — stockholder_agreements_dgcl (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT delay bringing a facial DGCL § 141(a) challenge to a public stockholder governance agreement for years on the theory that an improper governance contract is void ab initio and immune to laches.
+- **WHEN:** When evaluating litigation timing or laches defenses on legacy pre-DGCL § 122(18) stockholder agreements in Delaware.
+- **WHY:** Because the Delaware Supreme Court (en banc, Jan. 20, 2026) classified § 141(a)-conflicting stockholder agreements as voidable rather than void and rejected a "continuing wrong" theory, stale facial challenges are dismissed as time-barred by laches.
+- **PROOF:** West Palm Beach Firefighters' Pension Fund v. Moelis & Co. (Del. Jan. 20, 2026, en banc): Delaware Supreme Court unanimously reversed Chancery, holding the challenged stockholder-agreement provisions were voidable rather than void because they could have been enacted via charter amendment, barring the 10-year-old facial suit under laches. ([source](https://www.dlapiper.com/en/insights/publications/2026/02/delaware-supreme-court-reverses-moelis-decisions))
+
+### `LAW-313` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tether a regulatory earnout milestone exclusively to one named agency pathway (such as FDA 510(k) clearance) without an express fallback clause covering alternative approval routes if regulatory eligibility shifts.
+- **WHEN:** When drafting regulatory-approval earnout triggers in life-sciences or medtech M&A agreements, particularly when agency pathway eligibility is uncertain pre-signing.
+- **WHY:** Once parties anchor a milestone to a specific regulatory pathway that later becomes unavailable, Delaware courts refuse to invoke the implied covenant of good faith and fair dealing to require pursuing an alternative pathway, holding the express condition cannot be satisfied as written and wiping out the milestone award.
+- **PROOF:** Johnson & Johnson v. Fortis Advisors, 2026 WL 89452 (Del. Jan. 12, 2026, en banc): Delaware Supreme Court reversed Chancery's post-trial implied-covenant award because the merger agreement explicitly tied regulatory milestones to FDA 510(k) clearance despite known FDA "modernization" warnings, leaving no gap for the implied covenant. ([source](https://www.potteranderson.com/media/publication/1085_DBCI0408202672052POTTER.pdf))
+
+### `LAW-314` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT pause or terminate development of an earnout-linked product for acquirer M&A synergies under an outward-facing CRE clause on the assumption that years remaining on the earnout clock allow the buyer to "catch up" later.
+- **WHEN:** When a buyer operates under an outward-facing CRE covenant benchmarked to industry peers over a multi-year earnout period.
+- **WHY:** Chancery enforces CRE as a continuous, persistent obligation of conduct rather than an end-of-term result—making early lapses immediately actionable—and where no close peer precedent exists, evaluates buyer decisions against a "hypothetical company" focused on product merits rather than acquirer M&A synergies.
+- **PROOF:** Shareholder Representative Services LLC v. Alexion Pharms., Inc. (Del. Ch. Sept. 2021 & 2024): Chancery rejected Alexion's argument that 5 remaining years on a 7-year CRE window ($800M earnout) precluded ripeness, and later found breach when Alexion terminated Syntimmune's antibody to capture AstraZeneca merger synergies rather than acting like a hypothetical peer. ([source](https://www.deallawyers.com/blog/2021/09/earnouts-del-chancery-says-commercially-reasonable-efforts-must-be-persistent.html))
+
+### `LAW-315` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept as a seller an earnout covenant barring only actions taken "for the primary purpose of frustrating" milestone payments alongside "sole and absolute discretion," expecting it to police weak sales incentives or delayed marketing.
+- **WHEN:** When negotiating post-closing operational covenants for a revenue-based M&A earnout in Delaware.
+- **WHY:** A "primary purpose" limitation imposes an unusually heavy pleading burden requiring concrete facts of dominant bad-faith motive and distinguishes passive failure to support the product from affirmative sabotage, allowing dismissal of seller suits at the Rule 12(b)(6) stage.
+- **PROOF:** Fortis Advisors v. Medtronic Minimed (Del. Ch. 2024): Chancery dismissed sellers' $100M earnout claim over smart insulin pens because alleging postponed marketing and weak sales incentives did not plead affirmative acts whose "primary purpose" was frustrating the earnout. ([source](https://www.velaw.com/insights/series-of-delaware-court-of-chancery-decisions-highlights-importance-of-earnout-drafting/))
+
+### `LAW-316` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on the absence of an express efforts clause (or broad operational discretion) to void customer invoices, defer receipts past an ARR cutoff, or deliberately slash peak-season ad spend when approaching an earnout trigger.
+- **WHEN:** When managing customer invoicing, collection timing, or peak-season marketing budgets near an earnout measurement cutoff.
+- **WHY:** Although Delaware courts distinguish passive inaction from breach when no efforts clause exists, they invoke the implied covenant of good faith and fair dealing to penalize affirmative, economically detrimental conduct engineered in bad faith to push revenues out of the earnout period.
+- **PROOF:** Monica v. Delta Data Software, 2026 WL 370756 (Del. Super. Feb. 10, 2026) (voiding pre-cutoff invoice to push payment outside ARR window stated implied-covenant claim citing Winshall v. Viacom, 55 A.3d 629) and Jiggy Puzzles v. Steelhead Acquisition EE, 2026 WL 465112 (Del. Super. Feb. 18, 2026) ("game time decisions" + cutting holiday marketing denied summary judgment). ([source](https://www.potteranderson.com/media/publication/1085_DBCI0408202672052POTTER.pdf))
+
+### `LAW-317` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER refer "all earnout disputes" generically to an independent accounting firm without expressly separating accounting-calculation expert determinations from legal, breach, or efforts-clause claims reserved for courts or formal arbitration.
+- **WHEN:** When drafting dispute-resolution and accounting-referee provisions in M&A earnout agreements.
+- **WHY:** Conflating an accounting "expert" with an "arbitrator" causes courts to deny motions to compel arbitration over non-numerical counterclaims, fracturing a single earnout controversy into costly parallel litigation and expert proceedings.
+- **PROOF:** Bus Air, LLC v. Woods, 2022 WL 2666001 (D. Del. July 11, 2022) & Airborne Health, Inc. v. Squid Soap, LP, 984 A.2d 126, 132 (Del. Ch. 2009): federal court in Delaware denied buyer's motion to compel arbitration of earnout counterclaims because the purchase agreement did not clearly express intent to arbitrate all earnout disputes. ([source](https://www.cooley.com/news/insight/2024/2024-06-21-4-tips-for-drafting-earnouts-to-avoid-disputes))
+
+### `LAW-318` — board_oversight_caremark (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on management-level safety manuals, FDA/state regulatory inspections, or generic "operational matters" board minutes as a Caremark defense for a company's mission-critical safety or compliance risk.
+- **WHEN:** When designing board committee charters, management escalation protocols, and meeting minutes for enterprises with mission-critical operational hazards.
+- **WHY:** Under Marchand and Boeing, operational regulatory compliance does not substitute for a board-level monitoring system; lacking a dedicated board committee, scheduled risk reporting, and detailed minutes documenting board review of red flags exposes directors personally to non-exculpated Caremark duty-of-loyalty claims.
+- **PROOF:** Marchand v. Barnhill, 2019 WL 2509617 (Del. June 18, 2019) (reversing dismissal despite FDA/state inspections after listeria outbreak killed 3 people because Blue Bell had no board-level food-safety committee, regular reporting schedule, or minute records) and In re The Boeing Co. Deriv. Litig. (Del. Ch. 2021) (no board safety committee + ignored Lion Air red flags). ([source](https://www.rlf.com/wp-content/uploads/2020/05/17651_IISG_0719_Zeberkiewicz-Greco.pdf))
+
+### `LAW-319` — board_oversight_caremark (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assess demand futility or director independence by board headcount alone when a charter grants weighted director votes under DGCL § 141(d), nor assume a past governance vote against the CEO proves independence to sue the CEO.
+- **WHEN:** When drafting DGCL § 141(d) super-voting director provisions in a charter or evaluating Rales demand futility in derivative litigation.
+- **WHY:** Delaware measures demand futility by voting power rather than director headcount—allowing one conflicted super-voting seat to swing majority board control—and scrutinizes non-economic mentorship or philanthropic ties because deciding whether to sue a CEO is materially heavier than parting ways on a governance vote.
+- **PROOF:** Marchand v. Barnhill, 2019 WL 2509617 (Del. June 18, 2019): PE investor's single director held 5 of 15 board votes (one-third power) on an 11-member board; retired CFO who previously voted to split CEO/Chairman roles was held non-independent for demand futility due to CEO-family mentorship and a college facility named in his honor. ([source](https://www.rlf.com/wp-content/uploads/2020/05/17651_IISG_0719_Zeberkiewicz-Greco.pdf))
+
+### `LAW-320` — mfn_pricing_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant an enterprise MFN clause without volume-normalized comparators and a zero-lookback prospective-only trigger
+- **WHEN:** Negotiating most-favored-nation (MFN) price protection in an enterprise SaaS or B2B supply agreement
+- **WHY:** An uncapped MFN with a retroactive lookback or without ACV, commitment-term, and SKU-bundle normalization forces a single strategic pilot discount or volume tier to cascade backward across every MFN-protected customer, converting an isolated marginal sale into across-the-board revenue destruction and creating a self-imposed discounting penalty.
+- **PROOF:** DOJ/FTC OECD submission DAF/COMP/WD(2015)72 documents United States v. General Electric Co., 1977-2 Trade Cases para. 61,659 (E.D. Pa.), where 6-month retroactive price-protection MFNs penalized any isolated discount across all prior buyers, and United States v. Delta Dental Plan of Rhode Island, 1997-2 Trade Cases para. 71,860, where MFN resets choked off lower-cost entry. ([source](https://www.justice.gov/atr/file/823781/dl))
+
+### `LAW-321` — mfn_pricing_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a wide MFN, MFN-plus differential, or agency price-parity clause restricting pricing on third-party channels
+- **WHEN:** Structuring enterprise marketplace, channel-partner, or reseller agreements alongside direct SaaS or platform sales
+- **WHY:** Even when styled as an agency relationship rather than resale, parity clauses tying prices across competing platforms or guaranteeing a percentage spread below rivals expose the vendor to per se Sherman Act Section 1 hub-and-spoke liability or regulatory enforcement and massive competition fines.
+- **PROOF:** United States v. Apple, Inc., 791 F.3d 290 (2d Cir. 2015) held agency-model retail MFN clauses constituted a per se unlawful hub-and-spoke conspiracy; DOJ sued Blue Cross Blue Shield of Michigan (Case 2:10-cv-15155) over MFN-plus differentials up to 40%; UK CMA fined ComparetheMarket 17.9 million pounds in Nov 2020 for wide MFNs across 32 insurers. ([source](https://www.hausfeld.com/en-us/what-we-think/competition-bulletin/confusion-continues-in-the-antitrust-evaluation-of-most-favored-nation-provisions))
+
+### `LAW-324` — limitation_of_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER draft a fraud carve-out using "deliberate fraud" when intending to preserve claims for reckless misrepresentations, nor attempt to cap intentional fraud
+- **WHEN:** Negotiating sole-remedy caps, R&W limits, or fraud carve-outs in Delaware-governed commercial or M&A technology agreements
+- **WHY:** Delaware strictly enforces contractual caps up to the line of conscious lying: limiting the carve-out to "deliberate" fraud bars recovery above the cap even when a jury finds reckless fraud, whereas attempting to cap intentional fraud ("conscious participation in the communication of lies") is void against public policy.
+- **PROOF:** In Express Scripts, Inc. v. Bracket Holding Corp. (Del. Sup. Ct. en banc 2021), the Delaware Supreme Court reversed an $82 million jury fraud verdict (above a $13M R&W policy payout) because the SPA carved out only "deliberate" fraud while the jury was instructed on recklessness, distinguishing Abry Partners V, L.P. v. F & W Acquisition LLC, 891 A.2d 1032, 1064 (Del. Ch. 2006). ([source](https://www.mccarter.com/insights/delaware-supreme-court-rules-on-contractual-limitation-on-liability-provision/))
+
+### `LAW-325` — cyber_subrogation_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER agree to undefined "commercially reasonable security" duties or shift breach forensics onto customers via toolkits without a subrogation waiver and aggregate cyber cap
+- **WHEN:** Negotiating enterprise SaaS DPAs, security exhibits, and data-breach liability caps for multi-tenant hosted platforms
+- **WHY:** In multi-tenant SaaS breaches, cyber insurers subrogating across dozens of customers can bring aggregated breach-of-contract suits without pleading individualized proximate cause at the motion-to-dismiss stage, while vendor self-service "toolkits" pushing investigation and notification onto customers strengthen causation claims and force immediate discovery.
+- **PROOF:** In Travelers Casualty and Surety Company of America v. Blackbaud, Inc. (Del. Sup. Ct. 2026), the Delaware Supreme Court reversed two dismissals and allowed insurers as subrogees to proceed on aggregated claims for 97 customers, holding proximate cause is a fact question not barring pleading-stage survival and criticizing Blackbaud's customer "toolkit" burden-shifting. ([source](https://www.shumaker.com/insight/delaware-supreme-court-expands-cyber-liability-exposure-for-saas-managed-service-providers/))
+
+### `LAW-328` — source_code_escrow_bankruptcy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on 11 U.S.C. § 365(n) in a pure SaaS subscription unless the contract grants a present IP/source-code license and designates escrow as a supplementary agreement
+- **WHEN:** Structuring business-continuity and source-code escrow protections for mission-critical enterprise SaaS vendors
+- **WHY:** Section 365(n) only lets a licensee retain IP rights "as such rights existed immediately before the case commenced" and relieves the bankrupt vendor of all affirmative obligations—meaning zero right to cloud hosting, server operations, support, or post-petition updates, and zero code access if the SaaS contract granted only hosted service access.
+- **PROOF:** Covington (Nov. 2024) p. 1 and Pillsbury/Finnegan (2010) pp. 10–11, 20–24 cite 11 U.S.C. §§ 101(35A), 365(n)(1)(B), 365(n)(3) and In re Szombathy, 1996 WL 417121 (Bankr. N.D. Ill. 1996), confirming post-petition code and affirmative hosting/maintenance duties are excluded from § 365(n) retention. ([source](https://www.cov.com/-/media/files/corporate/publications/2024/11/how-insolvency-laws-impact-ip-licences.pdf))
+
+### `LAW-331` — source_code_escrow_bankruptcy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce a bankruptcy-triggered ipso facto termination or seize escrowed code without stay relief, nor accept escrow without reverse-engineering, § 117, and hiring waivers
+- **WHEN:** Drafting source-code escrow release triggers and post-release usage rights in enterprise technology agreements
+- **WHY:** Ipso facto clauses terminating upon bankruptcy are void under § 365(e)(1) and unilaterally terminating or seizing estate property violates the § 362(a) automatic stay; meanwhile, standard bans on decompilation and hiring vendor engineers—plus lack of Copyright Act § 117 owner-modification rights—render released source code legally and practically unmaintainable.
+- **PROOF:** Pillsbury/Finnegan (2010) pp. 5–6, 18, 22–24 cites 11 U.S.C. §§ 362(a), 365(e)(1) and Computer Communications, Inc. v. Codex Corp., 824 F.2d 725 (9th Cir. 1985), affirming a $4,750,000 damages award for terminating a contract in violation of the automatic stay, plus In re Centura Software, 281 B.R. 660 (Bankr. N.D. Cal. 2002) excluding trademarks from § 365(n). ([source](https://www.pillsburylaw.com/a/web/317/317.pdf))
+
+### `LAW-333` — enterprise_poc_preliminary_agreements (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER attach a "non-binding" term sheet or pricing framework to a POC/bridge agreement containing a duty to "negotiate in good faith" without explicit walk-away criteria
+- **WHEN:** Executing enterprise POCs, pilot MOAs, or bridge collaborations prior to a definitive license or enterprise MSA
+- **WHY:** Under Delaware law, pairing a "non-binding" term sheet with an express covenant to negotiate in good faith creates a binding Type II preliminary obligation: if the startup's valuation or product milestones surge during the POC and it walks away or demands materially different terms, courts can award full expectation damages rather than reliance costs.
+- **PROOF:** In PharmAthene, Inc. v. SIGA Technologies, Inc., C.A. No. 2627-VCP (Del. Ch.) / Del. Sup. Ct. (2015), after ST-246 won a $16.5M NIH grant and SIGA abandoned the non-binding LATS term sheet referenced in a good-faith negotiation clause, Delaware Chancery awarded an equitable lien of 50% of net profits above $40M for 10 years. ([source](https://www.potteranderson.com/insights/cases/PharmAthene-Inc-v-SIGA-Technologies-Inc-C-A-No-2627-VCP))
+
+### `LAW-335` — non_solicitation_restrictive_covenants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on contractual "stipulated reasonableness," "irrevocable waiver of defenses," or "stipulated irreparable harm" clauses to rescue an overbroad non-solicit or secure an injunction
+- **WHEN:** Drafting enforcement, remedies, and judicial-modification boilerplate in Delaware-governed non-solicitation or exclusivity agreements
+- **WHY:** Delaware courts treat contractual waivers of reasonableness review as void against public policy because they attempt to bypass mandatory judicial scrutiny of restraints on trade, and refuse to treat boilerplate "irreparable harm" stipulations as establishing injunctive relief on collateral breaches where damages are quantifiable.
+- **PROOF:** In Kodiak Building Partners, LLC v. Philip D. Adams, C.A. No. 2022-0311-MTZ (Del. Ch. Oct. 6, 2022) pp. 10–17, 31–32, the Court struck down RCA Sections 6 and 8 (stipulating reasonableness and waiving defenses) as against public policy and denied an injunction on Section 9's admitted 30-day notice breach despite irreparable-harm stipulations. ([source](https://courts.delaware.gov/Opinions/Download.aspx?id=338810))
+
 ### `LAW-034` — liability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a bare "I am not a lawyer" disclaimer alone without directing the recipient to seek qualified professional advice when offering specific guidance.
 - **WHEN:** Giving informal or online legal, medical, or engineering advice in US or Australian common-law contexts where a special relationship of reliance could arise.
@@ -1325,7 +1469,7 @@
 - **WHY:** Joining records on name alone or omitting middle names and updated disposition tracking mixes unrelated consumers' files and reports expunged/dismissed cases, directly violating FCRA's maximum-possible-accuracy standard and triggering multi-million-dollar CFPB/FTC redress orders.
 - **PROOF:** In October 2023, the CFPB and FTC hit TransUnion and TransUnion Rental Screening Solutions with a $23 million total enforcement package ($15M tenant-screening order + $8M security-freeze penalty) under FCRA 15 U.S.C. § 1681e(b) for inaccurate eviction matching and sealed/dismissed record reporting; CFPB similarly ordered $10.5M redress and a $2.5M fine against General Information Services. ([source](https://www.consumerfinance.gov/enforcement/actions/transunion-rental-screening-solutions-inc-and-trans-union-llc/))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (48)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER reply to an ex-employer's speculative trade-secret accusation to "prove your innocence," explain your clean-room build, or argue that overlapping features are public domain.
@@ -1374,6 +1518,18 @@
 - **WHEN:** Designing payment-processing controls and legal risk models for syndicated loans, escrow disbursements, or B2B settlements
 - **WHY:** Under New York's discharge-for-value doctrine, an interface error that pays an exact bona fide debt can legally transfer title to the creditor unless clear red flags establish constructive notice, turning a UX flaw into multi-year $500M balance-sheet exposure.
 - **PROOF:** In re Citibank August 11, 2020 Wire Transfers (SDNY 2021) & Second Circuit reversal (Sept 2022, Loeb & Loeb Oct 2022): SDNY initially held under New York's 'discharge-for-value' rule that 10 Revlon lenders could keep ~$500M of Citibank's mistaken wire because Revlon owed that exact principal to the penny; Citibank only recovered the ~$500M on appeal after two years of litigation because the Second Circuit found external 'red flags' put lenders on inquiry notice. ([source](https://www.loeb.com/en/insights/publications/2022/10/second-circuit-reverses-ruling-500-million-wire-transfer-paying-off-revlon-loan-returned))
+
+### `LAW-323` — limitation_of_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a generic waiver of "consequential and incidental damages" without listing lost profits, lost revenue, lost data, and cover costs as standalone exclusions
+- **WHEN:** Drafting limitation of liability clauses under UCC Article 2 or New York/Delaware common law for enterprise software or supply contracts
+- **WHY:** Courts distinguish consequential lost profits (third-party deals) from direct benefit-of-the-bargain lost profits and UCC § 2-715 incidental cover expenses; phrasing like "consequential damages include, but are not limited to, lost profits" has been construed to exclude only consequential lost profits while leaving direct lost profits recoverable.
+- **PROOF:** Perkins Coie ACC CLE Materials (Sept. 19, 2017) p. 18 cites the "fried foods—including meat and potatoes" grammatical construction ruling allowing recovery of direct lost profits where lost profits were listed inside "consequential damages include" rather than as an independent excluded category, alongside UCC §§ 2-714 and 2-715. ([source](https://www.acc.com/sites/default/files/2019-04/CLE%20Materials%2009.19.17.pdf))
+
+### `LAW-326` — limitation_of_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT pair an exclusive "repair or replace" warranty remedy with a liability cap without including a backup fee-credit or refund remedy
+- **WHEN:** Drafting warranty remedies and sole-and-exclusive remedy clauses in enterprise hardware, appliance, or UCC-governed software agreements
+- **WHY:** Under UCC § 2-719(2), if the vendor fails to repair or cure defects within a reasonable time and there is no fallback refund or fee credit, a court can find the exclusive remedy "failed of its essential purpose," stripping away the contractual remedy limitation and reopening default UCC §§ 2-714 and 2-715 consequential damages.
+- **PROOF:** Perkins Coie ACC CLE Materials (Sept. 19, 2017) pp. 7, 13 documents UCC §§ 2-714, 2-715, and 2-719, showing that exclusive "repair or replace" clauses fail of their essential purpose when defects go uncured unless a backup refund or credit preserves substantial bargain value. ([source](https://www.acc.com/sites/default/files/2019-04/CLE%20Materials%2009.19.17.pdf))
 
 ### `LAW-047` — contract_formation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attempt to bind retail buyers to arbitration or litigation waivers via post-purchase text messages or unilateral after-the-fact notices.
@@ -1530,6 +1686,18 @@
 - **WHEN:** When negotiating multi-book author contracts, series agreements, or royalty accounting schedules
 - **WHY:** Cross-collateralization chains separate books into one debt pool so royalties generated by a profitable Book A are automatically seized to pay down the unearned advance of an underperforming Book B, leaving the author with zero royalty payouts despite having a hit.
 - **PROOF:** Authors Alliance publishing-contract analysis detailing how 'aggregate' and 'any other agreement' cross-collateralization clauses legally pool unearned advance debt across separate titles and stall all royalty checks until every chained book earns out. ([source](https://www.authorsalliance.org/wp-content/uploads/2018/10/20181003_AuthorsAllianceGuidePublicationContracts.pdf))
+
+### `LAW-322` — indemnification_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER carve indemnification or data-breach liability out of the dollar cap without explicitly harmonizing the consequential damages waiver
+- **WHEN:** Drafting limitation of liability (LOL) and third-party IP or data-breach indemnification provisions in B2B SaaS MSAs
+- **WHY:** If indemnification escapes the aggregate dollar cap but remains subject to a broad consequential-damages waiver—or conversely, if the contract redefines direct damages to include delay, disruption, and lost revenue—one party silently loses recovery on third-party losses or loses its entire consequential shield.
+- **PROOF:** Perkins Coie ACC CLE Materials (Sept. 19, 2017) Scenario #8 demonstrates how defining direct damages as "including but not limited to all costs associated with any delay and disruption in production" guts an adjacent consequential-damages exclusion, and details how cap and consequential waivers operate as independent barriers. ([source](https://www.acc.com/sites/default/files/2019-04/CLE%20Materials%2009.19.17.pdf))
+
+### `LAW-327` — limitation_of_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a "gross negligence" carve-out from the liability cap without auditing how the chosen governing-law state defines gross negligence
+- **WHEN:** Trading choice-of-law clauses (California vs. New York vs. Delaware) alongside a gross-negligence carve-out in enterprise SaaS agreements
+- **WHY:** Accepting a gross-negligence carve-out under California law exposes the vendor to uncapped liability for an "extreme departure from ordinary conduct" or failure of "slight care," whereas New York requires conduct "smacking of intentional wrongdoing" and Delaware permits capping gross negligence altogether absent conscious fraud.
+- **PROOF:** Perkins Coie ACC CLE Materials (Sept. 19, 2017) pp. 15–16 contrasts California's "failure to exercise even slight care" gross-negligence threshold against New York's "smack of intentional wrongdoing" standard and Delaware's Abry Partners, 891 A.2d at 1036 rule permitting limits on reckless or grossly negligent claims. ([source](https://www.acc.com/sites/default/files/2019-04/CLE%20Materials%2009.19.17.pdf))
 
 ### `LAW-045` — contract_drafting (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.

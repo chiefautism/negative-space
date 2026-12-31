@@ -2,22 +2,22 @@
 
 > Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics
 
-**2,337 distilled non-formal walls** (`425` Diamond S3) across **23 domains** · [← Back to Root](../../README.md)
+**2,368 distilled non-formal walls** (`435` Diamond S3) across **23 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | --- |
 | **Physics & Hard Engineering** | [`physics-engineering.md`](physics-engineering.md) | **66** | 20 | Aerospace, civil, structural, nuclear, thermal & control-system disasters |
-| **Orbital Mechanics & Spacecraft** | [`space-orbital.md`](space-orbital.md) | **90** | 23 | Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics |
+| **Orbital Mechanics & Spacecraft** | [`space-orbital.md`](space-orbital.md) | **95** | 25 | Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics |
 | **Piloting, IFR/IMC & ATC** | [`aviation-piloting.md`](aviation-piloting.md) | **220** | 34 | Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion |
 | **Robotics, Control & Autonomous Vehicles** | [`robotics-control.md`](robotics-control.md) | **87** | 14 | Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real |
 | **Optics, Lasers & Photonics** | [`optics-lasers.md`](optics-lasers.md) | **72** | 19 | Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing |
-| **Electrical Engineering & Thermal** | [`electrical-hardware.md`](electrical-hardware.md) | **80** | 14 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
+| **Electrical Engineering & Thermal** | [`electrical-hardware.md`](electrical-hardware.md) | **103** | 21 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
 | **Power Grids, Blackouts & Dams** | [`power-grids-dams.md`](power-grids-dams.md) | **114** | 27 | Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures |
 | **Oil & Gas, Offshore & Pipelines** | [`oil-gas-pipelines.md`](oil-gas-pipelines.md) | **69** | 21 | Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates |
 | **Chemistry & Industrial Process Safety** | [`chemistry-process-safety.md`](chemistry-process-safety.md) | **83** | 12 | US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities |
 | **Metallurgy, Welding & CNC Machining** | [`metallurgy-cnc.md`](metallurgy-cnc.md) | **106** | 17 | Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter |
 | **Mining, Tailings Dams & Geotech** | [`mining-geotech.md`](mining-geotech.md) | **56** | 10 | Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence |
-| **Manufacturing & Medical Devices** | [`manufacturing-devices.md`](manufacturing-devices.md) | **200** | 26 | FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps |
+| **Manufacturing & Medical Devices** | [`manufacturing-devices.md`](manufacturing-devices.md) | **203** | 27 | FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps |
 | **Automotive Mechanics & NHTSA Recalls** | [`automotive-nhtsa.md`](automotive-nhtsa.md) | **129** | 14 | Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs |
 | **Railways, Signaling & Freight** | [`rail-transit.md`](rail-transit.md) | **71** | 17 | Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD |
 | **Naval Architecture & Shipping** | [`maritime-naval.md`](maritime-naval.md) | **81** | 16 | Free surface effect, parametric rolling, bow-door capsizing & Vasa stability |

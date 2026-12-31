@@ -1,4 +1,4 @@
-# GPU Kernels, HPC & ML Infra (`115` distilled walls · `22` Diamond S3)
+# GPU Kernels, HPC & ML Infra (`117` distilled walls · `22` Diamond S3)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
@@ -185,7 +185,7 @@
 - **WHY:** Stateful attention backends leak step-specific metadata across overlapped batches or graph replays, while non-uniform collective sync points across DP ranks with asymmetric workloads trigger cross-rank stalls or NCCL hangs.
 - **PROOF:** SGLang 2026 Q1 Roadmap (sgl-project/sglang#12780) prioritizes refactoring DP attention and attention backends to make attention backends fully stateless and unify the synchronization positions of DP attention. ([source](https://github.com/sgl-project/sglang/issues/12780))
 
-## Tier A — Empirical Failure Modes & Postmortems (85)
+## Tier A — Empirical Failure Modes & Postmortems (87)
 
 ### `HPC-038` — nccl_grouped_collective_ordering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
@@ -600,6 +600,18 @@
 - **WHEN:** Designing distributed training pipelines that combine FSDP with sharded checkpointing or torch.compile communication optimization
 - **WHY:** FlatParameter's training representation differs from the logical parameter state dict, forcing communication during checkpointing, and blocks partial-graph compilers like torch.compile from changing all-gather/reduce-scatter communication groups.
 - **PROOF:** PyTorch issue #114299 ([RFC] Per-Parameter-Sharding FSDP motivation points 3 and 4) ([source](https://github.com/pytorch/pytorch/issues/114299))
+
+### `HPC-145` — kv_prefix_caching (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume prompt caching activates uniformly across model tiers without checking per-model minimum cacheable prefix token floors.
+- **WHEN:** Downgrading or routing cached agent prefixes (e.g., 1,500-3,500 tokens) to cheaper/faster tiers such as Claude Haiku 4.5.
+- **WHY:** Cheaper tiers can carry paradoxically higher cache-activation thresholds (4,096 tokens on Haiku 4.5 vs 512 on Opus 5), and APIs silently process sub-threshold cache_control blocks uncached without raising an error. Routing a 2,500-token prefix to Haiku silently loses 100% of expected cache discounts.
+- **PROOF:** TensorMesh's 2026 Anthropic pricing reference documented per-model minimum prefix lengths ranging from 512 tokens (Opus 5) and 1,024 tokens (Sonnet 4.5/4.6/5) up to 2,048 (Opus 4.7) and 4,096 tokens (Haiku 4.5, Opus 4.5/4.6), silently billing shorter prefixes uncached. ([source](https://tensormesh.ai/learn/anthropic-prompt-caching-pricing/))
+
+### `HPC-146` — kv_prefix_caching (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT insert variable-length dynamic tokens inside or upstream of shared KV blocks under vLLM Automatic Prefix Caching without block alignment.
+- **WHEN:** Self-hosting multi-turn agents or batched RAG pipelines on vLLM --enable-prefix-caching with fixed 16-token PagedAttention blocks.
+- **WHY:** Unlike SGLang RadixAttention's token-granular radix tree, vLLM APC hashes fixed 16-token blocks via cumulative prefix hashes. A single inserted or modified token inside a block shifts all subsequent 16-token block boundaries, causing total hash-miss cascade across the entire shared suffix.
+- **PROOF:** LLM-Academy (Dec 2026, based on vLLM APC docs, SGLang RadixAttention, and KVFlow arXiv:2507.07400) contrasted vLLM's exact block_size=16 hash matching against SGLang's token-level radix splitting and showed workflow-aware caching yields up to 1.83x speedup. ([source](https://llm-academy.dev/optimization/prefix-caching/))
 
 ### `HPC-059` — blackwell_cuda_build_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER install precompiled vLLM wheels or skip python use_existing_torch.py when building vLLM for NVIDIA RTX 5080 or RTX 5090 Blackwell GPUs.

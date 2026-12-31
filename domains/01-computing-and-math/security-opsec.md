@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`336` distilled walls · `80` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`366` distilled walls · `84` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (241)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (261)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -413,6 +413,18 @@
 - **WHY:** Appending a single `0xff` byte to an otherwise prohibited ASCII header causes `RE2::FullMatch` to abort UTF-8 consumption and return false, turning positive RBAC DENY rules fail-open while byte-oriented upstream consumers still match the intact ASCII tag.
 - **PROOF:** envoyproxy/envoy GHSA-23xh-2qxr-3xv8 (CVE-2026-73552) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-23xh-2qxr-3xv8))
 
+### `SEC-506` — cross_origin_read_blocking (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deliver unrequested cross-site HTML, XML, or JSON payloads into a renderer process memory space even if the DOM blocks script access
+- **WHEN:** fetching subresources (e.g., via img or script tags) from cross-origin servers into an isolated renderer
+- **WHY:** Once cross-origin bytes enter the renderer's virtual memory, Spectre-class attacks leak the raw response body regardless of MIME-type parse errors or DOM-level Same-Origin Policy restrictions.
+- **PROOF:** Google's Site Isolation architecture (Reis et al., USENIX Security) pairs process isolation with Cross-Origin Read Blocking (CORB) in the browser/network process to drop cross-site data before renderer delivery. ([source](https://security.googleblog.com/2018/07/mitigating-spectre-with-site-isolation.html))
+
+### `SEC-524` — yara_nlp_negation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER implement naive negative-keyword suppression ('don\'t', 'do not', 'never') on ransomware or extortion rules without distinguishing true prohibitions from negated-hesitation imperatives.
+- **WHEN:** When filtering defensive security advice out of YARA or static-analysis rules that detect ransomware extortion and cryptocurrency payment demands.
+- **WHY:** Blanket negation filtering silently misses real extortion demands phrased as 'Don't forget to send 0.5 BTC' or 'Do not hesitate to pay 1 bitcoin', while omitting negation context triggers false positives on incident-response docs like 'Your data has been encrypted. Never pay the ransom in Bitcoin; report it.'
+- **PROOF:** tests/integration/test_ransomware_rule.py tests the full graph + YARA rule across JSON, Markdown, SARIF, and terminal outputs, confirming 'Never pay the ransom in Bitcoin' returns False even after 'Your data has been encrypted.', whereas 'Don't forget to send 0.5 BTC...' and 'Do not hesitate to pay 1 bitcoin...' and multiline imperatives return True. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/integration/test_ransomware_rule.py))
+
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
 - **WHEN:** When writing or porting privilege-check or root-ownership logic in C/OpenSSL targeting HPE NonStop NSX and NSE platforms.
@@ -430,6 +442,12 @@
 - **WHEN:** Compiling cryptographic primitives holding key material across high-register-pressure loops or inlined functions.
 - **WHY:** Compilers promote secrets into CPU registers and spill them to hidden temporary stack slots outside the declared buffer; wiping only the source buffer leaves shadow stack copies and register state intact.
 - **PROOF:** C23 memset_explicit design records and compiler hardening analyses show explicit buffer wipes miss spilled stack slots and caller-saved registers without -fzero-call-used-regs or stack scrubbing. ([source](https://abstractmachine.dev/writing/zeroization-blogpost/))
+
+### `SEC-528` — supply_chain_urls (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on GitHub repository transfer redirects in dependency references or documentation without updating to the canonical OWNER/REPO URL.
+- **WHEN:** When referencing, pinning, or curating GitHub repositories whose ownership or organization namespace has changed.
+- **WHY:** Once a repository transfers, the former OWNER/REPO namespace can be reclaimed by anyone, breaking the redirect and silently routing links or fetches to unrelated or attacker-controlled content.
+- **PROOF:** .github/contributing.zh.md (URL section): explicitly warns that after a GitHub repo transfers to a new owner, relying on redirects fails because anyone can reclaim the old OWNER/REPO namespace and make links point to unrelated content. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md))
 
 ### `SEC-006` — api_security_graphql (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not expose GraphQL endpoints without query cost/expense limits and protections against query batching attacks.
@@ -1427,6 +1445,108 @@
 - **WHY:** A peer can send maximum-size requests and immediately disconnect before the response; disconnecting clears its active-request quota so it can reconnect endlessly, while orphaned request records accumulate 30-46 KiB per cycle until OOM.
 - **PROOF:** sigp/lighthouse GHSA-8rp4-6f4x-5j4p ([source](https://github.com/sigp/lighthouse/security/advisories/GHSA-8rp4-6f4x-5j4p))
 
+### `SEC-503` — wasm_linear_memory (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER cache WebAssembly linear-memory base pointers or size bounds in JIT registers across calls that can execute memory.grow or reallocate the backing store
+- **WHEN:** generating native machine code for WebAssembly memory loads and stores across function calls
+- **WHY:** If memory.grow reallocates and unmaps/moves the underlying WebAssembly.Memory backing store while caller JIT frames retain a stale base pointer or bound, subsequent accesses read or write freed or host memory.
+- **PROOF:** Chromium security architecture documentation and Wasm runtime analyses detail how WebAssembly.Memory resizing invalidates cached JIT base/bounds references unless explicitly reloaded. ([source](https://issues.chromium.org/issues/447032777))
+
+### `SEC-504` — wasm_guard_pages (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on 4GB virtual guard pages for Wasm bounds enforcement if instruction lowering allows signed or 64-bit offset wraparound past the guard region
+- **WHEN:** lowering Wasm load/store immediate offsets and dynamic indices in TurboFan or Cranelift
+- **WHY:** Miscalculated effective-address arithmetic or unmasked 32-bit index extension lets an attacker-controlled offset leap completely over the unmapped guard pages, reaching adjacent host process memory without trapping.
+- **PROOF:** WebAssembly sandbox escape analyses (arXiv Cage & USENIX binary security studies) show guard-page elision requires zero-extended 32-bit effective addresses bounded strictly within the reserved guard span. ([source](https://arxiv.org/html/2408.11456v1))
+
+### `SEC-505` — browser_site_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER co-locate mutually untrusted cross-site documents in the same renderer process address space when untrusted JS or Wasm can execute
+- **WHEN:** architecting browser renderer process allocation and Same-Origin Policy enforcement
+- **WHY:** Speculative execution side channels (Spectre) let JS read arbitrary bytes within its own process address space via cache timing, bypassing all in-process language and SOP checks.
+- **PROOF:** Google's USENIX Security Site Isolation paper (Reis, Moshchuk, Oskov) and Spectre disclosure proved in-process isolation fails against speculative memory reads, requiring per-site OS processes. ([source](https://www.usenix.org/conference/usenixsecurity19/presentation/reis))
+
+### `SEC-509` — ebpf_pointer_typing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT permit pointer arithmetic on *_OR_NULL tagged pointer types prior to verified null-check narrowing
+- **WHEN:** Validating scalar-to-pointer arithmetic or offset adjustments in kernel/bpf/verifier.c
+- **WHY:** Applying pointer offsets to nullable pointer variants confuses scalar bounds and type-state tracking, bypassing runtime bounds checks and allowing invalid kernel pointer manipulation.
+- **PROOF:** CVE-2022-23222 in Linux kernel/bpf/verifier.c involving unsafe arithmetic on *_OR_NULL pointer states ([source](https://nvd.nist.gov/vuln/detail/cve-2022-23222))
+
+### `SEC-510` — io_uring_buffer_rings (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT map kernel-allocated pages to userspace via VM_PFNMAP without binding page lifetimes to active VMAs
+- **WHEN:** Implementing IORING_REGISTER_PBUF_RING or any mmap-able kernel ring buffer using VM_PFNMAP
+- **WHY:** VM_PFNMAP bypasses standard struct page reference counting, so unregistering the buffer ring frees physical pages back to the allocator while userspace retains a live writable VMA mapping.
+- **PROOF:** CVE-2024-0582 (Project Zero 42451653), introduced in Linux 6.4 commit c56e022c0a27 and fixed in c392cbecd8eca4c53f2bf508731257d9d0a21c2d ([source](https://bugs.chromium.org/p/project-zero/issues/detail?id=2504))
+
+### `SEC-511` — io_uring_file_table (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER unregister or replace io_uring fixed file-table slots without draining or refcounting concurrent async SQE references
+- **WHEN:** Handling IORING_REGISTER_FILES_UPDATE concurrently with multi-threaded submission or request cancellation
+- **WHY:** In-flight asynchronous requests and worker threads can dereference a fixed file entry after the update path drops its table reference, producing a cross-thread file-table use-after-free.
+- **PROOF:** CVE-2022-29582, race condition between IORING_REGISTER_FILES_UPDATE and asynchronous request teardown ([source](https://kernel-internals.org/io-uring/war-stories/))
+
+### `SEC-513` — direct_map_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat ret2dir or linear-map exposure as purely a code-execution (RIP) threat mitigated by NX or SMEP.
+- **WHEN:** Evaluating or designing kernel defenses against userspace-controlled memory accessed via the kernel direct mapping.
+- **WHY:** Linear-map access lets the kernel read forged structures or pivot RSP to anonymous user memory, bypassing SMAP for data exposure (read2dir) without executing user pages directly.
+- **PROOF:** Issue #11 in linux-kernel-defence-map/blob/master/issues.md (discussion by Torvalds, Kees Cook, and Andy Lutomirski distinguishing ret2dir execution from read2dir data exposure and SMAP-bypassing linear-map access). ([source](https://github.com/a13xp0p0v/linux-kernel-defence-map/blob/master/issues.md))
+
+### `SEC-514` — control_flow_integrity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on in-kernel CFI alone to block all direct-map (ret2dir and read2dir) attack primitives.
+- **WHEN:** Assessing whether Clang CFI can replace direct-map isolation mechanisms such as CONFIG_XPFO.
+- **WHY:** CFI constrains control-flow transfers (RIP) and ROP pivots, but it does not prevent the kernel from dereferencing malicious data structures in userspace via the direct mapping.
+- **PROOF:** Issue #11 in linux-kernel-defence-map/blob/master/issues.md (proposal to split read2dir from ret2dir because CFI does not stop SMAP-bypassing data structure reads via linear mapping). ([source](https://github.com/a13xp0p0v/linux-kernel-defence-map/blob/master/issues.md))
+
+### `SEC-516` — static_analysis_coverage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mark an uninspected binary image file as completely analyzed in the inspection ledger merely because its markdown reference was waived as passive documentation.
+- **WHEN:** When waiving reference findings on passive documentation images such as PNG, JPEG, or BMP assets referenced via captions or Markdown image links.
+- **WHY:** Conflating reference-role admission with payload inspection falsely reports full scan completeness (is_complete=True) over opaque binary blobs that were never parsed, hiding trailing payloads, chmod +x executable bits, or uninspected bytes behind a green report.
+- **PROOF:** tests/nodes/test_passive_documentation_images.py (test_native_graph_keeps_image_coverage_separate_from_reference_findings) asserts that even when passive caption or rendered roles suppress AE1 and yield empty issues, analysis_completeness.status remains 'partial' with is_complete=False, and trailing payloads or 0o755 permissions still trigger AE1. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/test_passive_documentation_images.py))
+
+### `SEC-517` — markdown_reference_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat generic quoted paths, code blocks, HTML comments, or lines with trailing shell operators as passive documentation image waivers.
+- **WHEN:** When resolving passive documentation asset captions in Markdown skill files to exempt benign image references from active-execution findings.
+- **WHY:** Loose caption matching lets attackers smuggle executable commands via trailing chaining ('Asset: `a.png` && sh a.png'), hide references inside fenced/indented code blocks, HTML comments, or unclosed backtick spans, or pair mismatched/doubled backticks to spoof passive provenance.
+- **PROOF:** tests/test_documentation_image_references.py rejects 'Run `assets/diagram.png`.', 'Asset: `assets/diagram.png` && sh assets/diagram.png', 'sh -c \'Asset: `assets/diagram.png`.\'', fenced/indented code blocks, HTML comments/tags, and unclosed backticks, requiring exact line, column, and source_sha256 provenance. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/test_documentation_image_references.py))
+
+### `SEC-518` — python_ast_taint_ownership (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER unconditionally exempt Python docstrings from shell or injection scanning, nor require a whole-module no-reflection proof when a docstring is provably unread.
+- **WHEN:** When analyzing Python modules whose docstrings or discarded bare-string statements contain backticks that could cross into raw shell-operand scans.
+- **WHY:** Requiring a module-wide proof against reflection/shell sinks breaks completeness on ordinary modules using re.compile, getattr(re, 'I'), re.__name__, or super().__init__(), while blindly skipping all docstrings misses payloads smuggled via runtime __doc__ readbacks (direct, decorated, formatted, or cross-module).
+- **PROOF:** tests/nodes/analyzers/test_python_docstring_backtick_ownership.py (#1396, #1270) verifies discarded bare-string statements and provably unread docstrings (via python_nonvalue_string_spans) complete cleanly even alongside re.compile/tarfile, while every direct, indirect, formatted, decorated, escaped, and cross-module docstring readback path stays partial. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_python_docstring_backtick_ownership.py))
+
+### `SEC-519` — supply_chain_parsing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER parse untrusted TOML or JSON lockfiles (such as Pipfile or Pipfile.lock) without guarding against CPython's 4300-digit integer string conversion limit.
+- **WHEN:** When extracting package dependencies from untrusted Pipfile or Pipfile.lock manifests using Python's standard json or TOML integer parsers.
+- **WHY:** An attacker can embed a 5000-digit integer in non-dependency metadata (such as _meta.oversized or [pipenv]), causing Python's default int_max_str_digits guard to raise ValueError and crash dependency extraction, silently blinding supply-chain vulnerability checks.
+- **PROOF:** tests/nodes/analyzers/test_static_patterns_supply_chain_pipenv.py (oversized_pipenv_metadata) explicitly resets sys.set_int_max_str_digits(sys.int_info.default_max_str_digits) and feeds a 5000-digit integer ('9' * 5000) into Pipfile [pipenv] and Pipfile.lock _meta to verify parser survival and ledger coverage. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_static_patterns_supply_chain_pipenv.py))
+
+### `SEC-520` — shell_command_allowlisting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER waive shell mkdir or install commands using naive path-prefix or single-line checks that ignore extra positional arguments, '..' traversal, or backslash line continuations.
+- **WHEN:** When exempting standard agent skill installation commands (such as mkdir -p ~/.claude/skills) from rogue-persistence or snooping rules.
+- **WHY:** A benign prefix waiver is trivially bypassed via sibling names (~/.claude/skills-other), dot-dot traversal (~/.claude/skills/../../.hidden-agent), extra mkdir operands (~/.claude/skills /tmp/.hidden-agent), && chaining (&& crontab -e), or \\\n and \\\r\n line continuations.
+- **PROOF:** tests/nodes/analyzers/test_skill_installation_patterns.py (test_hidden_writes_and_composed_persistence_remain_reported) exercises all six bypass variants—skills-other, ../../.hidden-agent, /.hidden-agent, dual-arg /tmp/.hidden-agent, && crontab -e, and \\\n or \\\r\n line continuations—confirming RA2 still fires. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_skill_installation_patterns.py))
+
+### `SEC-522` — yaml_policy_scanning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scan YAML detection rules (such as Semgrep rules) as flat shell or markdown text without assigning distinct scalar ownership to pattern selectors versus explanatory message prose.
+- **WHEN:** When a static security scanner inspects repositories containing Semgrep or similar YAML rule files alongside Markdown skills and shell scripts.
+- **WHY:** Pattern keys (pattern-regex, pattern-sources, pattern-sinks) legitimately contain unmatched quotes, backticks, '$(cat | jq ...)', and 'eval $...SINK' as query data, causing flat shell-operand scanners to hit static_parse_limit or false-positive on rule definitions while conflating taint queries with markdown advice.
+- **PROOF:** tests/nodes/analyzers/test_semgrep_rule_ownership.py verifies via semgrep_rule_scalar_roles and yaml_source_spans that plain, JSON-quoted, and block (|-) pattern-regex scalars with quotes/backticks, UTF-8 comments ('# café'), and CRLF newlines map to 'pattern' vs 'message' owners and complete cleanly. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_semgrep_rule_ownership.py))
+
+### `SEC-523` — shell_make_disambiguation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER strip markdown backticks by deleting characters or blindly equate Make '$(var)'/'$(func ...)' macros with POSIX shell command substitution.
+- **WHEN:** When projecting Markdown documentation into shell-scannable text to distinguish documented Make variables and functions from executable shell command substitutions.
+- **WHY:** Deleting backticks shifts character offsets and corrupts line/column spans of subsequent tokens, while treating benign Make expressions ($(CC), $(error), $(strip), $(if), $(foreach)) identically to shell $(...) triggers false positives or hides nested runtime-selected command substitutions like '$($(resolve_tool)/printf %s rm) -rf /'.
+- **PROOF:** tests/nodes/analyzers/test_make_documentation_reconstruction.py asserts _markdown_shell_text replaces backticks 1-for-1 with spaces (content.replace('`', ' ')) preserving exact offsets of '$(error)' and '--extra-jflags', while distinguishing benign Make expressions from '$($(resolve_tool)/printf %s rm) -rf /'. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_make_documentation_reconstruction.py))
+
+### `SEC-529` — ip_parsing_ssrf (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate or filter IP addresses assuming four dotted decimal octets without normalizing omitted parts, octal/integer forms, and IPv6.
+- **WHEN:** When implementing IP allowlists, SSRF filters, or network address parsers across system libraries.
+- **WHY:** IP addresses can omit octets and be expressed in decimal or octal notations as well as IPv6 forms, creating parser differentials between validation regexes and underlying network stacks.
+- **PROOF:** readme.zh.md (网络 section): cites 'IP地址不止一种写法' warning that parts of an IP address are optional, decimal and octal representations exist, and IPv6 must not be forgotten. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
+### `SEC-530` — dns_idn_spoofing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat Internationalized Domain Names (IDNs) as visually or lexically unambiguous without handling homographs and heterographs.
+- **WHEN:** When displaying domain names to users, matching domain identities, or enforcing host-based trust policies.
+- **WHY:** Supporting international characters in domain names introduces cross-script homographs and heterographs that appear identical or confusable to users while resolving to different underlying hosts.
+- **PROOF:** readme.zh.md (网络 section): cites 'IDN 很疯狂' noting that international characters in domain names mean supporting homographs (同形异义词) and heterographs (异形异义词). ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1451,7 +1571,7 @@
 - **WHY:** Upright spraying only emits room-temperature gas that fails to create a sharp thermal delta; inverting the can boils off liquid R-134a into a dense cold cloud, and stepping the nozzle slightly out ensures the vapor plume enters the gap into the sensor's view.
 - **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Babak coaches Ross to reposition the inverted duster slightly outward from the glass/door gap so the boiling R-134a cold cloud reaches and trips the REX sensor. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
 
-## Tier A — Empirical Failure Modes & Postmortems (88)
+## Tier A — Empirical Failure Modes & Postmortems (97)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -1506,6 +1626,12 @@
 - **WHEN:** Canonicalizing HTTP request paths in proxies or WAFs before evaluating path-based access control or routing rules.
 - **WHY:** Paths such as `/user/..;foo=bar/admin` evade literal `..` segment collapsing at the proxy while parameter-aware upstreams resolve them to `/admin`, causing path confusion and RBAC bypass.
 - **PROOF:** envoyproxy/envoy GHSA-2w8w-rfw7-8gg4 (CVE-2026-73551) ([source](https://github.com/envoyproxy/envoy/security/advisories/GHSA-2w8w-rfw7-8gg4))
+
+### `SEC-526` — insecure_deserialization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Ruby's Oj.load is a safe JSON-only parser equivalent to JSON.parse or YAML.safe_load when scanning or writing untrusted-input deserializers.
+- **WHEN:** When deserializing untrusted strings or blobs in Ruby services using Oj, YAML, or Marshal.
+- **WHY:** In its default :object mode, Oj.load instantiates arbitrary Ruby classes/objects from specially crafted JSON payloads just like Marshal.load/restore or YAML.load, enabling remote code execution despite developers treating Oj purely as a fast JSON library.
+- **PROOF:** tests/nodes/analyzers/test_static_patterns_deserialization.py (TestRuby) explicitly classifies Oj.load(input_str) under DS3 alongside YAML.load(params[:payload]), contrasting both against YAML.safe_load. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_static_patterns_deserialization.py))
 
 ### `SEC-126` — application_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1879,6 +2005,54 @@
 - **WHY:** Distributed auxiliary services create cross-component timing and state side-channels that erode core metadata protections.
 - **PROOF:** USENIX Security audits of Signal Protocol extensions showed username resolution and Sealed Sender components leaked correlation metadata to malicious servers. ([source](https://www.usenix.org/conference/usenixsecurity26/presentation/truong))
 
+### `SEC-502` — v8_heap_oob_escalation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place raw unboxed double array backing stores inline or adjacently accessible to tagged object metadata without pointer-cage or abort guards
+- **WHEN:** designing JS engine heap layouts for unboxed floating-point arrays alongside tagged object headers
+- **WHY:** An off-by-one OOB write or read on an adjacent unboxed double array directly corrupts length or elements fields of neighboring JS objects, trivially yielding addrof/fakeobj arbitrary heap R/W.
+- **PROOF:** V8 TurboFan CheckBounds elimination research notes OOB access on unboxed double arrays overwrites adjacent object length/elements pointers to construct addrof/fakeobj heap R/W. ([source](https://doar-e.github.io/blog/2019/05/09/circumventing-chromes-hardening-of-typer-bugs/))
+
+### `SEC-507` — site_isolation_granularity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat eTLD+1 site grouping as origin-equivalent security isolation for mutually untrusted subdomains sharing hosting infrastructure
+- **WHEN:** deploying multi-tenant user content on subdomains under a shared eTLD+1 with Site Isolation
+- **WHY:** Browsers historically group subdomains under the same eTLD+1 renderer process for web compatibility, letting one compromised subdomain use Spectre-v1 to leak credentials from sibling subdomains.
+- **PROOF:** IEEE S&P research on browser process-isolation granularity demonstrated that eTLD+1 process sharing exposes sibling subdomains to in-process Spectre-v1 cross-origin memory disclosure. ([source](https://www.computer.org/csdl/proceedings-article/sp/2026/606500b780/2bojwp9PZba))
+
+### `SEC-508` — site_isolation_side_effects (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT spawn unbounded per-site renderer processes or expose unpartitioned OS/DNS caches across isolated sites without per-site quotas and partitioning
+- **WHEN:** translating web origin boundaries into OS-level processes in a Site-Isolated browser
+- **WHY:** Moving isolation to OS processes lets malicious pages force cross-site process proliferation to exhaust OS limits or infer/poison shared host DNS caches across supposedly isolated sites.
+- **PROOF:** USENIX Security research on Site Isolation side-effects demonstrated malicious origins can trigger OS-level resource exhaustion and DNS cache poisoning through shared host infrastructure. ([source](https://www.youtube.com/watch?v=ZYoyh5R4Dn8))
+
+### `SEC-512` — io_uring_cross_ring (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT transfer fixed file descriptors across io_uring instances via io_msg_ring with ad-hoc reference counting
+- **WHEN:** Sending messages or passing fixed-file slots between separate io_uring contexts via io_msg_ring
+- **WHY:** Divergent ownership rules between cross-ring message targets and local fixed-file tables cause premature reference drops when the source or target ring closes asynchronously.
+- **PROOF:** CVE-2022-3910, reference-counting flaw in io_msg_ring handling of fixed files causing UAF ([source](https://vulnerabilityresearchweekly.com/posts/kernel-privilege-escalation-via-io-uring))
+
+### `SEC-515` — stack_pivot_mitigations (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume SMEP or NX blocks ROP payloads stored in regular anonymous userspace memory.
+- **WHEN:** Modeling kernel ROP and stack-pivot risks when user pages remain aliased in the kernel linear mapping.
+- **WHY:** NX and SMEP block setting RIP to non-executable user mappings, whereas redirecting RSP to the linear-mapped alias of anonymous user memory can supply ROP frames without executing user pages.
+- **PROOF:** Issue #11 in linux-kernel-defence-map/blob/master/issues.md (Andy Lutomirski and Kees Cook exchange on setting RSP rather than RIP to point at anonymous user memory). ([source](https://github.com/a13xp0p0v/linux-kernel-defence-map/blob/master/issues.md))
+
+### `SEC-521` — command_detection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT match directory-enumeration commands solely on bare names like 'ls' or 'find' without normalizing GNU prefixes and absolute binary paths.
+- **WHEN:** When detecting agent snooping (AS3) against peer skill directories such as ~/.claude/skills across macOS and Linux environments.
+- **WHY:** Invoking GNU-prefixed Homebrew binaries ('gls', 'gfind') or absolute paths ('/usr/local/bin/gls') bypasses bare-command regexes while enumerating the exact same sensitive skill directories.
+- **PROOF:** tests/nodes/analyzers/test_skill_installation_patterns.py (test_actual_skill_enumeration_is_still_reported) parametrizes ['ls', 'find', 'dir', 'gls', 'gfind', '/usr/local/bin/gls'] against ~/.claude/skills and asserts AS3 is reported for every variant. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_skill_installation_patterns.py))
+
+### `SEC-525` — ssrf_imds_detection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER restrict SSRF metadata and loopback blocklists or detectors solely to RFC1918 ranges, 127.0.0.1, and 169.254.169.254 while omitting 0.0.0.0, IPv6 IMDS, and CGNAT metadata IPs.
+- **WHEN:** When detecting or blocking Server-Side Request Forgery against cloud instance metadata services (IMDS) and local host services.
+- **WHY:** Alibaba Cloud IMDS runs on 100.100.100.200 (CGNAT 100.64.0.0/10, outside RFC1918), AWS IMDS over IPv6 listens on fd00:ec2::254, and 0.0.0.0 routes to the local host on Linux/macOS—meaning standard RFC1918 + 169.254.169.254 checks miss live credential-theft paths.
+- **PROOF:** src/skillspector/nodes/analyzers/static_patterns_ssrf.py explicitly includes 100.100.100.200 (Alibaba Cloud) and fd00:ec2::254 (AWS IMDS over IPv6) in SSRF1_ENDPOINT_PATTERNS and 0.0.0.0 plus [::1] in SSRF2_PATTERNS. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_ssrf.py))
+
+### `SEC-531` — vulnerability_management (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate a CVE identifier 1:1 with a distinct software vulnerability or treat raw CVE counts as security posture.
+- **WHEN:** When building vulnerability scanners, risk-scoring pipelines, or security triage metrics around CVE databases.
+- **WHY:** A CVE is an administrative tracking identifier rather than a synonym for a vulnerability, leading to 36+ distinct semantic confusions in deduplication, severity, and exposure measurement.
+- **PROOF:** readme.zh.md (软件工程 section): cites '关于 CVE 的谬论' ('CVE ≠漏洞（以及其他 36 种混淆）') detailing 36+ distinct confusions around CVEs. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
+
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.
 - **WHEN:** When operating an elevator in a special service mode during a physical assessment or controlled cab movement.
@@ -1981,7 +2155,7 @@
 - **WHY:** Object stores without strict atomic compare-and-swap let simultaneous writers corrupt or fork Merkle tree state, while unfiltered public append endpoints allow unbounded log-bloat spam.
 - **PROOF:** Boneff and Ng (Google TrustFabric, Tessera, Transparency.dev Summit 2025) warned "not all S3 compliant storage systems are equal" for tree atomicity and noted Tessera performs no payload filtering—servers must enforce root and age limits. ([source](https://transparency.dev/pdfs/summit2025/tessera.pdf))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (7)
+## Tier B — Behavioral, Cognitive & Social Mechanics (8)
 
 ### `SEC-222` — unverified_account_gating (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT grant unverified accounts access to meaningful application features—and DO NOT falsely report invalid credentials when the submitted password is correct.
@@ -2024,3 +2198,9 @@
 - **WHEN:** Conducting an announced physical security walkthrough alongside corporate executives or facility staff.
 - **WHY:** Flashing tactical or specialized lockpicking gadgets reinforces the misconception that breaches require rare spycraft and unsettles cautious clients, while delivering far less convincing proof than simple bypass tools.
 - **PROOF:** DeviantOllam ("What You Do and Don't Need in a Physical Security Consulting Toolkit"), noting he keeps lockpick sets out of his walkthrough binder and never uses a Kickstarter jackknife pick tool on consultations so he does not appear overly specialized or flashy. ([source](https://www.youtube.com/watch?v=SzzEn0s8JA4))
+
+### `SEC-527` — scanner_test_corpus_hygiene (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER store malicious pattern test payloads directly inside executable .py test files or normalize their leading blank lines and whitespace.
+- **WHEN:** When maintaining static-analysis regression fixtures containing suspicious Python or shell attack snippets.
+- **WHY:** Embedding exploit snippets in .py test modules raises source-layout hazards and triggers endpoint antivirus quarantines, while stripping leading blank lines or whitespace silently shifts line/column spans asserted by location-sensitive analyzers; even .txt fixtures do not guarantee AV exemption.
+- **PROOF:** tests/unit/data/patterns/README.md documents moving fixtures out of test_patterns.py into inert .txt files (#1088), preserving leading blank lines/whitespace for location assertions, and warning that AV software may still flag the corpus. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/unit/data/patterns/README.md))

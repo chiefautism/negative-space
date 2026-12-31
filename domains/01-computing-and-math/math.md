@@ -1,9 +1,9 @@
-# Mathematics, Statistics & Optimization (`121` distilled walls · `51` Diamond S3)
+# Mathematics, Statistics & Optimization (`135` distilled walls · `55` Diamond S3)
 
 > Counterexamples, paradoxes, false-proof obstructions & numerical traps  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (101)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
 
 ### `MATH-003` — Algebraic Geometry / Scheme Morphisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume a formally unramified, flat, finite-type morphism of schemes is étale or open without finite presentation.
@@ -298,6 +298,30 @@
 - **WHEN:** Applying Stouffer-Fisher P-value combination to published Table 1 summary statistics to flag suspected RCT fraud.
 - **WHY:** Anthropometric and clinical baseline variables are correlated rather than independent, and stratified or minimized randomization intentionally reduces between-arm variance, producing extreme combined P-values in honest trials.
 - **PROOF:** Mascha, Vetter, & Pittet (2017, Anesth Analg 125(4):1381-1385, PMID 28786843) documented 10 structural limitations in Carlisle's single-trial method, showing correlated baseline variables, stratified/block randomization treated as simple randomization, and small P-value counts distort combined distributions and create false positives. ([source](https://pubmed.ncbi.nlm.nih.gov/28786843/))
+
+### `MATH-231` — numerical_summation_precision (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accumulate millions of same-scale terms sequentially in a low-precision (FP16 or FP32) accumulator assuming random-walk rounding yields O(1/sqrt(N)) accuracy.
+- **WHEN:** When summing 10^6+ Monte Carlo samples, reduction tiles, or gradient micro-batches without pairwise summation, FMA compensation, or wider accumulators.
+- **WHY:** Truncation error scales relative to the growing accumulator rather than individual summands, producing relative error O(ε·sqrt(N)) instead of O(ε·sqrt(log2 N)); in FP16, 4×10^6 additions reach 100% relative uncertainty.
+- **PROOF:** Lafage (2020, arXiv:2012.02492v1, Section 3.4): demonstrates naive summation of 4×10^6 comparable terms suffers O(ε·sqrt(N)) relative error—yielding 100% relative uncertainty in an IEEE binary16 (FP16) accumulator and leaving at most 4 significant digits in single precision. ([source](https://arxiv.org/html/2012.02492v1))
+
+### `MATH-232` — numerical_optimization_precision (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expect numerical minimization of a smooth objective evaluated in precision ε to resolve the argmin x* to machine precision ε.
+- **WHEN:** When running gradient-free search, line search, or scientific objective minimization in FP64, FP32, or FP16 and inspecting parameter coordinates.
+- **WHY:** By Taylor's theorem around a non-degenerate minimum x0, f(x0 + h) differs from f(x0) by O(h^2); perturbations smaller than O(sqrt(ε)) fall below 1 ULP of f(x0) and become indistinguishable, halving the effective coordinate precision.
+- **PROOF:** Lafage (2020, arXiv:2012.02492v1, Section 3.11): proves the unobservable coordinate floor δx0 ~ O(sqrt(ε)) restricts minimum localization to single precision when f is evaluated in double precision, half precision when evaluated in single precision, and fewer than 2 significant figures in FP16. ([source](https://arxiv.org/html/2012.02492v1))
+
+### `MATH-234` — nonconvex_saddle_escape (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on unperturbed deterministic gradient descent with random initialization to escape strict saddle points in polynomial time.
+- **WHEN:** When optimizing high-dimensional non-convex objectives with chained saddle points using vanilla GD without isotropic perturbation or negative-curvature steps.
+- **WHY:** Although GD almost surely avoids strict saddles asymptotically, trajectories passing near the stable manifold of sequential saddles can hug near-zero gradient directions for exponentially many iterations in dimension d before negative curvature amplifies enough to escape.
+- **PROOF:** Jin, Ge, Netrapalli, Kakade & Jordan (2019, arXiv:1902.04811v2, Section 3, p. 11, citing Du et al. 2017): shows that even on non-pathological smooth functions with natural random initialization, unperturbed GD takes exponential time to escape saddle points, whereas Perturbed GD (PGD) achieves O~(ℓ(f(x0)-f*)/ε^2) polylogarithmic-in-d complexity (Theorem 13). ([source](https://arxiv.org/pdf/1902.04811))
+
+### `MATH-235` — accelerated_optimization_divergence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Polyak's Heavy-Ball momentum achieves acceleration or guaranteed convergence on general smooth strongly convex or PL functions using quadratic-tuned parameters.
+- **WHEN:** When deploying constant-hyperparameter Heavy-Ball momentum with step sizes and momentum factors derived solely from quadratic condition-number formulas.
+- **WHY:** Unlike convex quadratics where Heavy-Ball matches optimal eigenvalue damping, nonlinear curvature variations violate the integral quadratic constraints governing momentum stability, causing iterates to overshoot, lose acceleration, or outright diverge.
+- **PROOF:** Gupta & Wojtowytsch (2025, arXiv:2410.08395v3, Section 1 Introduction, citing Lessard et al. 2016 and Goujaud et al. 2023): documents that Polyak's heavy-ball method does not generally achieve accelerated convergence for smooth strongly convex functions and may even diverge, and notes (citing Yue et al. 2023) that convexity cannot be weakened to the PL condition ||∇f||^2 >= 2μ(f - inf f) for acceleration. ([source](https://arxiv.org/html/2410.08395v3))
 
 ### `MATH-002` — algebra_exponents (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT evaluate a^(p/q) as (root_q(a))^p or root_q(a^p) directly from an unreduced even-denominator fraction when a < 0 (e.g., writing a^(6/10) = (root_10(a))^6 or root_10(a^6)).
@@ -611,7 +635,25 @@
 - **WHY:** Symmetric uncertainty on the unconstrained linear/log-odds scale becomes skewed and bounded when mapped through a non-linear link function toward outcome limits like 0 or 1, causing symmetric outcome intervals to misrepresent tail risk and coverage.
 - **PROOF:** Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): warns that pushing posterior parameter uncertainty through a GLM link function produces highly asymmetric predictive distributions that require explicit attention. ([source](https://www.youtube.com/watch?v=YrwL6t0kW2I))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+### `MATH-224` — probability_independence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER infer mutual independence or joint normality of random variables solely from pairwise independence and standard normal marginals.
+- **WHEN:** When analyzing sums, joint tail events, or control-chart/Monte-Carlo statistics over marginally Gaussian variables whose pairwise distributions are independent.
+- **WHY:** Pairwise independence constrains only 2-dimensional marginals and leaves 3-way sign/parity couplings unconstrained; non-jointly-normal triples with N(0,1) marginals can assign zero probability to orthants that mutual independence predicts have probability 1/8.
+- **PROOF:** Romano & Siegel (1986, Section 2.12), reproduced as Counterexample 3.3 in Pennings (TU Eindhoven, 2022): for i.i.d. N(0,1) variables X, Y, Z0, defining Z = |Z0|·sgn(XY) yields Z ~ N(0,1) and pairwise independence for (X,Y), (X,Z), (Y,Z), yet P(X < 0, Y < 0, Z < 0) = 0 != 1/8 = P(X < 0)P(Y < 0)P(Z < 0). ([source](https://pure.tue.nl/ws/files/308027710/Thesis_BTW_bep-gijs-pennings.pdf))
+
+### `MATH-226` — convex_optimization_kkt (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a global minimizer of a convex differentiable problem satisfies KKT stationarity unless a constraint qualification such as Slater's condition holds.
+- **WHEN:** When formulating convex programs with tangent or singleton feasible sets (e.g., inequality constraints that can only hold with equality) and solving via primal-dual KKT systems.
+- **WHY:** Without a strictly feasible point (Slater's condition), active constraint gradients can vanish at the boundary optimum, making it impossible to express -∇f0(x*) as a conic combination of active constraint gradients and causing the dual optimum to be unattained at finite multipliers.
+- **PROOF:** Northeastern CS6140 Optimization Notes (based on Boyd & Vandenberghe Ch. 5, Section 7.4, p. 14): for convex min f(w) = w s.t. g(w) = w^2 <= 0, the sole feasible global minimum is w* = 0 (p* = 0), yet stationarity f'(0) + α·g'(0) = 1 + 0 = 0 fails for every α >= 0 and the dual θ(α) = -1/(4α) approaches p* = 0 only as α -> infinity. ([source](https://www.ccs.neu.edu/home/vip/teach/MLcourse/6_SVM_kernels/lecture_notes/optimization/OPTIMIZATION_claude_1006.pdf))
+
+### `MATH-227` — nonlinear_optimization_cq (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on KKT stationarity searches to find or certify local minima at cusps where active constraint gradients are linearly dependent (LICQ fails).
+- **WHEN:** When optimizing nonlinear inequality-constrained systems where two curved boundaries meet tangentially to pinch off the feasible region.
+- **WHY:** At a boundary cusp where active constraint gradients become collinear or anti-parallel, their span collapses to a lower-dimensional subspace; if -∇f has a component orthogonal to that subspace, no finite Lagrange multipliers exist and KKT solvers reject the true global optimum.
+- **PROOF:** APMonitor Engineering Optimization Ch. 11 (Example 11.6, Listing 11.5, pp. 170-171): minimizing f = -x subject to g1 = y - (1-x)^3 <= 0 and g2 = -y <= 0 has global minimum at (1, 0) with f = -1.00, where ∇f = (-1, 0), ∇g1 = (0, 1), and ∇g2 = (0, -1); the first component of ∇f + λ1·∇g1 + λ2·∇g2 is -1 for all λ1, λ2. ([source](https://apmonitor.com/apps/books/course/engineering-optimization/pdf/solutions/ch11-kkt.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `MATH-180` — treatment_effect_estimation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume additive OLS adjustment yields an unbiased marginal ATE solely because backdoor sufficiency, positivity, and SUTVA hold.
@@ -720,6 +762,48 @@
 - **WHEN:** Triage-screening medical journal archives or author publication portfolios for systemic clinical trial fabrication.
 - **WHY:** An isolated outlier trial may arise from clerical error or stratified allocation, whereas repeated p < 0.01 baseline uniformity anomalies across multiple independent trials by the same author strongly distinguish systemic fabrication from noise.
 - **PROOF:** Carlisle (2017, PMID 28580651) showed that requiring a baseline probability below 1 in 100 across two or more trials by the same author flagged three major retracted fraudsters (Boldt, Fujii, and Reuben) plus 21 first or corresponding authors of 65 unretracted trials. ([source](https://pubmed.ncbi.nlm.nih.gov/28580651/))
+
+### `MATH-225` — stochastic_processes_residuals (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a proof of serial independence (X_i independent of X_{i+1}) as sufficient for mutual independence of sequential residuals or self-starting statistics.
+- **WHEN:** When deriving run-length distributions, stopping-time false-alarm rates, or sequential hypothesis tests from recursively updated statistics.
+- **WHY:** Serial independence only guarantees adjacent pairs are independent while permitting multi-step dependencies across X_i and X_{i+2} or full history; false-alarm and run-length calculations calibrated to i.i.d. product measures fail when non-adjacent terms correlate.
+- **PROOF:** Pennings (TU Eindhoven, 2022, Abstract & Definition 3.4, pp. 9-10): demonstrates that prior proofs for self-starting control-chart statistics only established weaker serial independence (X_i ⊥ X_{i+1}) rather than mutual independence, requiring a separate proof via Theorem 3.5 for joint independence. ([source](https://pure.tue.nl/ws/files/308027710/Thesis_BTW_bep-gijs-pennings.pdf))
+
+### `MATH-228` — variational_analysis_cones (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER equate the first-order linearized cone L_X(x*) with the true tangent cone T_X(x*) for nonlinear constraints unless Guignard CQ is verified.
+- **WHEN:** When proving KKT necessity or applying Farkas' lemma to linearized active inequality constraints in general nonlinear programming.
+- **WHY:** Only the inclusion T_X(x) ⊆ L_X(x) holds universally; the reverse inclusion L_X(x*) ⊆ co T_X(x*) (Guignard CQ) can fail for nonlinear constraints, admitting spurious linearized feasible directions that break the polar-cone inclusion N_X(x*) ⊆ L_X(x*)° needed by Farkas' lemma.
+- **PROOF:** Kyoto University Operations Research Advanced Class 3 (Theorem 1 & Definitions 1-2, pp. 1-3): proves KKT necessity via Farkas' lemma strictly under Guignard CQ (L_X(x*) ⊆ co T_X(x*)), noting T_X(x) ⊆ L_X(x) always holds while L_X(x) ⊆ T_X(x) (Abadie CQ) holds automatically only for affine constraints (Proposition 1). ([source](https://www-optima.amp.i.kyoto-u.ac.jp/~ellen/or_advanced/class3.pdf))
+
+### `MATH-229` — sensitivity_active_sets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume an active inequality constraint (g_i(x*) = 0) forces a strictly positive Lagrange multiplier or controls first-order sensitivity.
+- **WHEN:** When using active-set status to prune design constraints, estimate shadow prices, or apply strict-complementarity second-order sufficiency tests.
+- **WHY:** When the unconstrained minimum coincides with the constraint boundary, the constraint is weakly active with λ_i = 0: relaxing it yields zero first-order objective improvement, and arbitrarily small data perturbations flip it between active (λ_i > 0) and inactive, invalidating second-order checks.
+- **PROOF:** APMonitor Engineering Optimization Ch. 11 (Section 11.7 Case 1 & Listing 11.5, pp. 170-171): minimizing (x-3)^2 + 2(y-2)^2 with x + y - b <= 0 at b = 5 puts the unconstrained optimum (3, 2) on the boundary with g1 = 0, ∇f = (0, 0), and λ1 = 0; perturbing b below or above 5 flips the active set and breaks strict complementarity. ([source](https://apmonitor.com/apps/books/course/engineering-optimization/pdf/solutions/ch11-kkt.pdf))
+
+### `MATH-230` — lagrange_duality_lp (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume strong duality holds unconditionally for every linear program without verifying that at least one of the primal or dual problem is feasible.
+- **WHEN:** When relying on primal-dual LP gap bounds or weak-Slater certificates in automated solvers and infeasibility detectors.
+- **WHY:** Refined Slater's condition for affine constraints reduces to mere feasibility, so strong duality holds whenever primal or dual is feasible; however, when both primal and dual LPs are simultaneously infeasible, p* = +infinity and d* = -infinity, creating an infinite duality gap.
+- **PROOF:** Boyd & Vandenberghe, Convex Optimization (2004, Section 5.2.3 eq. 5.27 & Section 5.2.4 "Lagrange dual of LP", p. 227): proves refined Slater guarantees d* = p* if either primal or dual LP is feasible, explicitly identifying simultaneous primal-and-dual infeasibility (Exercise 5.23) as the pathological LP case where strong duality fails. ([source](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf))
+
+### `MATH-233` — computational_geometry_cancellation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compute triangle area or relativistic kinematic factors via textbook Heron's formula sqrt(p(p-a)(p-b)(p-c)) on obtuse or needle-like triangles.
+- **WHEN:** When computing areas, normals, or determinant-like phase-space factors where side lengths span large ratios (e.g., needle-like triangles with c << a ≈ b).
+- **WHY:** Computing the semiperimeter p = (a+b+c)/2 rounds away small-edge bits against large edges before subtraction, causing catastrophic cancellation in (p-a) or (p-c) even where the true area Δ(a,b,c) is mathematically well-conditioned.
+- **PROOF:** Kahan & Darcy (JAVAhurt.pdf, pp. 64-65) and Lafage (2020, arXiv:2012.02492v1, Section 3.8, Eq. 9-10): Heron's formula fails across a thickened boundary layer of needle-like triangles (and relativistic boson-electron squared mass ratios of 10^10); sorting a > b > c into (1/4)sqrt([a+(b+c)][c-(a-b)][c+(a-b)][a+(b-c)]) eliminates the cancellation. ([source](https://people.eecs.berkeley.edu/~wkahan/JAVAhurt.pdf))
+
+### `MATH-236` — hessian_ill_conditioning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT tune first-order gradient descent step sizes without accounting for the top Hessian eigenvalue λ1, nor expect first-order methods to match O(ε^-1.5) saddle-escape scaling.
+- **WHEN:** When optimizing ill-conditioned non-convex matrix factorization or deep objectives whose Hessian exhibits large top-eigenvalue spectral gaps.
+- **WHY:** Vanilla gradient descent is forced to use step size ~ 1/λ1 to avoid oscillation along the sharpest eigendirection, inflating non-convex first-order complexity to O((λ1/ε^2)·F0) and leaving ε^-2 saddle-escape scaling inferior to cubic-regularized Newton's O(ε^-1.5).
+- **PROOF:** Doikov, Stich & Jaggi (2024, arXiv:2402.04843, Section 1 table) and Tripuraneni et al. (2018, arXiv:1711.02838v2, Section 1.1.1): basic GD suffers O((λ1/ε^2)·F0) non-convex complexity (vs. O((λ_{τ+1}/ε^2 + L^(1/2)/ε^(3/2))·F0) with rank-τ spectral preconditioning), while Nesterov-Polyak cubic regularization achieves O(ε^-1.5) Hessian oracle complexity vs. O~(ε^-2) for perturbed GD. ([source](https://arxiv.org/html/2402.04843))
+
+### `MATH-237` — root_finding_convergence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume that continuity of both f'(x) and the Newton map N(x) = x - f(x)/f'(x) guarantees a convergent neighborhood around a root z.
+- **WHEN:** When designing damped or undamped Newton root-finders and relying on continuity of the iteration map near degenerate or oscillatory roots.
+- **WHY:** Even when N(z) := z restores continuity at a zero where f(z) = f'(z) = 0, oscillatory terms in f' can prevent N(x) from approaching a limit or make Newton fail to converge arbitrarily close to z, whereas Secant iteration can converge on intervals where Newton fails.
+- **PROOF:** Kahan (2016, RealRoots.pdf, Overview p. 2 & §7 p. 27, Lemma 7.1): exhibits f(x) = ∫_0^x t·sin^2(1/t) dt where f'(0) = f(0) = 0 causes N(x) to oscillate wildly without a limit as x -> 0, and notes on p. 4 that the convergence theorem connecting Newton to Secant has no converse—Secant can converge everywhere on an interval where Newton does not. ([source](https://people.eecs.berkeley.edu/~wkahan/Math128/RealRoots.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

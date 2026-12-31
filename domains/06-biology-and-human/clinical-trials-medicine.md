@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`121` distilled walls · `24` Diamond S3)
+# Clinical Trials & Medicine (`122` distilled walls · `24` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -550,6 +550,12 @@
 - **WHEN:** When switching infusions, clearing lines, or altering primary carrier flow rates in patients receiving low-flow vasoactive drips or neonatal micro-doses.
 - **WHY:** Fluid trapped in syringe hubs, needleless connectors, and tubing dead space acts as a concentrated reservoir; pushing a standard flush or raising carrier flow propels that entire dead-space bolus into the bloodstream at the flush's velocity, causing acute hemodynamic crisis or neonatal overdose.
 - **PROOF:** ISMP & NIH neonatal/vasoactive dead-space medication safety alerts: residual dead-space volume in catheter hubs and manifolds produces delayed onset followed by catastrophic bolus overdoses when carrier rates jump or flushes clear trapped high-alert drugs (e.g., digoxin, inotropes). ([source](https://www.ismp.org/sites/default/files/attachments/2017-11/ISMP97-Guidelines-071415-3.%20FINAL.pdf))
+
+### `BIO-191` — respiratory_ventilator_materials (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER clean respiratory devices containing internal PE-PUR acoustic foam with ozone/UV sanitizers, and never abruptly halt life-sustaining recalled ventilators without a backup.
+- **WHEN:** Maintaining, cleaning, or triaging recalled Philips Respironics first-generation DreamStation, System One, BiPAP, or mechanical ventilators
+- **WHY:** Polyester-based polyurethane (PE-PUR) sound-abatement foam inside the air path degrades under heat, humidity, and especially ozone cleaning, releasing inhalable black particulates and invisible toxic/carcinogenic VOCs; however, abruptly stopping life-sustaining ventilators without a replacement causes immediate hypoxic fatality.
+- **PROOF:** FDA Class I Recall (June 2021) and April 9, 2024 federal district court Consent Decree impacting 15 million Philips Respironics CPAP, BiPAP, and ventilator devices globally; Philips reported a deceptive 0.03% complaint rate in 2020 prior to FDA section 518(a) testing orders. ([source](https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/foam-testing-summary-recalled-philips-ventilators-bipap-machines-and-cpap-machines))
 
 ## Tier A — Empirical Failure Modes & Postmortems (27)
 

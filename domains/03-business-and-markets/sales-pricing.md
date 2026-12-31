@@ -1,4 +1,4 @@
-# Sales, Pricing & Negotiations (`194` distilled walls · `23` Diamond S3)
+# Sales, Pricing & Negotiations (`195` distilled walls · `23` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -251,7 +251,7 @@
 - **WHY:** Skool Pro's fee jumps from 2.9% to 3.9% + $0.30 at $900+ while split-pay stacks fixed $0.30/installment, ~0.5% billing, and 1.5% international fees; omitting automated Ethoca/Verifi RDR interception turns preventable buyer's-remorse complaints into permanent VAMP strikes.
 - **PROOF:** Skool Pro jumps transaction fees from 2.9%+$0.30 to 3.9%+$0.30 at $900+ (Skool Hobby takes 10%+$0.30), Stripe adds ~0.5% billing and 1.5% international fees, and Verifi RDR/Ethoca Alerts auto-refund before TC15 dispute posting. ([source](https://www.pocketsflow.com/blog/skool-fees-explained))
 
-## Tier A — Empirical Failure Modes & Postmortems (109)
+## Tier A — Empirical Failure Modes & Postmortems (110)
 
 ### `SALES-015` — b2b_agency_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
@@ -906,6 +906,12 @@
 - **WHEN:** When outsourcing outbound B2B lead generation on performance-based retainers where vendors scale daily send volume to hit meeting quotas
 - **WHY:** Low-personalization volume blasts trigger spam-trap hits and recipient complaints within 3-6 weeks, blacklisting adjacent sending domains across Google/Microsoft postmaster filters and permanently poisoning the buyer's core brand reputation across its Tier-1 TAM
 - **PROOF:** B2B outbound postmortems document secondary lookalike domains hitting ISP blacklists within 3-6 weeks when exceeding safe caps (~30 emails/day/mailbox) or lacking aligned SPF/DKIM/DMARC records ([source](https://smirnovartem.com/blog/pay-per-lead))
+
+### `SALES-286` — auto_renewal_evergreen (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT assume state automatic-renewal statutes protect B2B buyers outside NY/WI or treat an informal email to an account rep as valid non-renewal notice
+- **WHEN:** Managing enterprise SaaS renewal calendars and termination notices under multi-state B2B agreements (e.g., Florida, California)
+- **WHY:** Consumer ARLs such as Fla. Stat. § 501.165 exclude business entities; missing a Day -90 opt-out window or emailing a sales rep when the notice clause mandates certified mail to a named officer triggers a binding rollover on Day 0—and potentially uncapped "then-current rate" renewal pricing without a fresh signature.
+- **PROOF:** MB Law Group analysis documents how Fla. Stat. § 501.165 expressly excludes business entities entering contracts for business activities, while NGE notes only narrow B2B statutes (such as NY GOL § 5-903 and Wis. Stat. § 134.49 for business equipment) override strict contractual evergreen notice clocks. ([source](https://www.mblaw.group/blog/the-midnight-renewal-anatomy-of-a-contract-that-rolled-over-without-anyone-noticing))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (44)
 

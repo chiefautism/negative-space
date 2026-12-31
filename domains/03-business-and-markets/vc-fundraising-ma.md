@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`119` distilled walls · `23` Diamond S3)
+# Venture Capital, Boards & M&A (`136` distilled walls · `29` Diamond S3)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
 
 ### `VC-017` — divestiture_foreign_currency_translation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT leave accumulated foreign currency translation adjustment (CTA) balances on the balance sheet after a foreign business or investment is sold or abandoned.
@@ -94,6 +94,30 @@
 - **WHEN:** When managing or soliciting capital commitments from U.S. state, county, or municipal pension plans.
 - **WHY:** Rule 206(4)-5 enforces strict liability without requiring quid pro quo intent: a single $151 out-of-district donation—even made before an employee joined—bans the adviser from collecting fees from that pension for two years.
 - **PROOF:** SEC Rule 206(4)-5 imposes strict-liability two-year fee bans on donations >$350 (if entitled to vote) or >$150 (if not), including a look-back to pre-employment donations of newly hired covered associates. ([source](https://cogentlaw.com/blog/pay-to-play-rule))
+
+### `VC-191` — qsbs_sec_1202_redemptions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT execute stock redemptions or secondary buybacks exceeding both $10,000 and 2% (summed across multiple purchases) within 2 years before/after an issuance to that holder or related persons, or exceeding 5% of total stock within 1 year before/after an issuance to anyone.
+- **WHEN:** When a C-corporation conducts founder liquidity buybacks, tender offers, or share repurchases within 1–2 years of issuing new equity or option exercises.
+- **WHY:** Crossing the de minimis and 2%/5% thresholds disqualifies the entire block of newly issued stock (not just a proportional slice) from IRC § 1202 QSBS tax exclusion, and small buybacks are aggregated across the window using value at each separate repurchase date.
+- **PROOF:** 26 CFR § 1.1202-2(a)-(b) & IRC § 1202(c)(3): 4-year window (-2/+2 years) for taxpayer/§ 267(b)/§ 707(b) related persons (>$10,000 and >2% sum of per-purchase value percentages) and 2-year window (-1/+1 year) for any shareholder (>$10,000, >2% outstanding, and >5% aggregate value at start of 2-year period). ([source](https://www.law.cornell.edu/cfr/text/26/1.1202-2))
+
+### `VC-192` — qsbs_sec_1202_redemptions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume repurchasing shares from an independent contractor or advisor is disregarded under the 26 CFR § 1.1202-2(d) termination-of-services safe harbor, nor layer retroactive vesting buybacks onto founder stock without a bona fide separation from service.
+- **WHEN:** When buying back equity from departing advisors/consultants or imposing investor-demanded vesting and repurchase rights on previously issued founder shares.
+- **WHY:** Because independent contractors are marked "[Reserved]" in Treas. Reg. § 1.1202-2(d)(1)(ii), contractor buybacks count directly toward the 2% and 5% QSBS disqualifying-redemption caps, and repurchasing post-grant-vested founder shares while the founder remains at the company risks failing the bona fide termination exception.
+- **PROOF:** 26 CFR § 1.1202-2(d)(1)(i)-(ii) (disregards purchases incident to retirement or bona fide termination for employees and directors only, explicitly stating "(ii) Independent contractors. [Reserved]") and Galek Tax QSBS analysis on post-grant founder vesting buybacks. ([source](https://www.law.cornell.edu/cfr/text/26/1.1202-2))
+
+### `VC-199` — proxy_fights_takeover_defenses (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume a majority of stockholders favoring an all-cash, all-shares tender offer forces a Delaware board to redeem its poison pill.
+- **WHEN:** Underwriting hostile tender-offer completion odds based on target shareholder appetite for an immediate cash premium.
+- **WHY:** Under Unocal enhanced scrutiny, a board acting in good faith after reasonable investigation can keep a 15% poison pill active to block an all-cash tender offer it deems inadequate, overriding immediate majority stockholder preference.
+- **PROOF:** Air Products and Chemicals, Inc. v. Airgas, Inc. (Del. Ch. 2011): Chancellor Chandler upheld Airgas's 15% poison pill under Unocal even though a stockholder majority wanted the immediate premium. ([source](https://www.arnoldporter.com/en/perspectives/advisories/2011/02/delaware-chancery-court-upholds-airgas-pill))
+
+### `VC-203` — ma_deal_remedies (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit an explicit "Con Ed" third-party-beneficiary or lost-premium damages provision from a sell-side M&A merger agreement.
+- **WHEN:** Drafting buyer-breach damages and enforcement remedies under New York-law or Delaware-influenced merger agreements.
+- **WHY:** If target stockholders lack explicit third-party-beneficiary status or defined lost-premium damages standing, a target company suing a wrongfully walking buyer cannot recover the lost merger premium on its shareholders' behalf.
+- **PROOF:** Consolidated Edison, Inc. v. Northeast Utilities (2d Cir. 2004): Second Circuit ruled the target could not recover lost shareholder premium damages from a breaching buyer absent explicit third-party-beneficiary rights. ([source](https://www.ecgi.global/sites/default/files/2026-11/law-874-2025_merger_remedies_unbound.pdf))
 
 ### `VC-001` — bankruptcy_asset_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -395,7 +419,67 @@
 - **WHY:** A termination call option creates a structural poison pill that traps shareholders with an underperforming manager, deters third-party acquirers from bidding full market value, and transfers exit surplus from asset owners to the adviser.
 - **PROOF:** Hipgnosis Songs Fund Recommended Cash Offer RNS (April 18, 2024): Hipgnosis Song Management's Investment Advisory Agreement included a portfolio Call Option on termination that chilled rival bids until Concord structured a $25M Contingent Consideration carve-out explicitly conditioned on an IAA Termination Agreement. ([source](https://www.londonstockexchange.com/en/news/article/recommended-cash-offer-for-hipgnosis/16428681))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+### `VC-187` — vc_preferred_common_conflicts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER approve a down-round or soft-landing M&A exit where preferred liquidation preferences consume 100% of proceeds using only VC-designated directors and a sale-contingent Management Incentive Plan (MIP) without an independent special committee and common-stock valuation record.
+- **WHEN:** When a venture-backed Delaware corporation considers a sale near or below its aggregate preferred liquidation preference stack.
+- **WHY:** Delaware directors owe fiduciary duties to common stockholders as residual claimants rather than to preferred holders' contractual preferences; VC fund designees seeking liquidity and executives carved out via an MIP are both conflicted, stripping Business Judgment Rule deference and shifting the burden to defendants under Entire Fairness.
+- **PROOF:** In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013): $57.9M preferred liquidation preference plus a $7.8M MIP left $0 for common stockholders in a $60M sale to SDL plc; 6 of 7 directors (3 VC designees, 2 MIP management directors, and 1 VC-tied outside director) were conflicted, triggering entire fairness review. ([source](https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/))
+
+### `VC-190` — ma_earnout_drafting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER draft an inward-facing "priority product" CRE covenant while running post-closing internal bake-offs that cannibalize the acquired team, nor sign a one-way anti-reliance clause that leaves buyer pre-signing statements exposed to fraud claims.
+- **WHEN:** When a strategic acquirer buys a competing product with large earnout milestones and plans post-closing R&D consolidation.
+- **WHY:** Subordinating an acquired product to fix a struggling internal program violates an inward-facing priority-device CRE standard, and a one-way anti-reliance provision exposes the buyer's pre-signing regulatory optimism to actionable fraud liability—triggering massive probability-weighted expectation damages.
+- **PROOF:** Fortis Advisors LLC v. Johnson & Johnson (Del. Ch. 2024): J&J's "Project Manhattan" bake-off pitted Auris's iPlatform against Verb and turned iPlatform into a "parts shop," breaching its priority-device CRE clause ($2.35B milestones); paired with a one-way anti-reliance clause favoring Auris, Chancery awarded over $1B in probability-weighted damages across 6 of 10 milestones. ([source](https://www.velaw.com/insights/series-of-delaware-court-of-chancery-decisions-highlights-importance-of-earnout-drafting/))
+
+### `VC-193` — qsbs_llc_conversion_basis (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT delay converting an appreciating LLC to a C-corporation expecting the 5-year holding period to tack or pre-conversion built-in gain to qualify for § 1202, nor ignore that contributed assets are revalued to FMV under the § 1202(d)(2)(B) Gross Assets Test.
+- **WHEN:** When converting an LLC taxed as a partnership into a C-corporation to qualify founders and investors for IRC § 1202 QSBS.
+- **WHY:** Under § 1202(i), the 5-year clock resets to zero on the conversion date and pre-conversion appreciation is permanently taxed, while § 1202(d)(2)(B) marks contributed assets to FMV—meaning rapid LLC appreciation can silently push gross assets above the statutory ceiling and disqualify 100% of the conversion stock.
+- **PROOF:** IRC § 1202(i)(1)(A)-(B) & § 1202(d)(2)(B) via FBT Gibbons guide: e.g., converting an LLC with $10M tax basis and $40M FMV locks out the first $30M built-in gain permanently (leaving only post-conversion appreciation up to the $400M 10x cap) and puts $40M FMV onto the § 1202(d)(2)(B) gross-assets balance sheet ($50M pre-July 2025 / $75M post-July 4, 2025 cap). ([source](https://fbtgibbons.com/guide-to-converting-partnerships-llcs-lps-into-c-corporation-issuers-of-qsbs-part-2/))
+
+### `VC-195` — ma_mac_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a short-term earnings slump or cyclical downturn between signing and closing as a valid Material Adverse Effect exit trigger.
+- **WHEN:** Evaluating whether an acquirer can invoke a general MAE/MAC walkaway clause under Delaware M&A law.
+- **WHY:** Delaware imposes a heavy burden requiring an adverse change to be durationally significant—impairing earning power over years rather than months from a long-term strategic acquirer's perspective—otherwise specific performance forces closing.
+- **PROOF:** In re IBP, Inc. Shareholders Litigation (Del. Ch. 2001): Vice Chancellor Strine held Tyson failed to prove an MAE despite cyclical earnings drops and accounting irregularities, ordering specific performance. ([source](https://www.legal500.com/intelligence/united-states/corporate-commercial-law/delaware-court-of-chancery-finds-a-material-adverse-event-and-excuses-buyer-from-obligation-to-close-in-akorn-v-fresenius-kabi-ag))
+
+### `VC-196` — ma_mac_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a standalone general financial MAE clause without pairing regulatory compliance representation bring-downs in the merger agreement.
+- **WHEN:** Drafting or litigating buyer termination rights against post-signing operational or compliance collapses.
+- **WHY:** General financial MAEs rarely survive Delaware scrutiny alone; the sole Delaware MAE termination victory succeeded by stacking a prolonged ~21% peer-divergent operating-income collapse with systemic FDA data-integrity representation breaches requiring multi-year remediation equal to ~20% of target value.
+- **PROOF:** Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. 2018): 246-page opinion upholding termination of the $4.75B merger on a ~21% company-specific operating income drop plus FDA data-integrity rep breaches costing ~20% of value to remediate. ([source](https://www.rlf.com/akorn-inc-v-fresenius-kabi-ag-delaware-court-of-chancery-finds-material-adverse-effect-allowing-buyer-to-terminate-merger-agreement/))
+
+### `VC-197` — ma_interim_covenants (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a target's post-signing compliance shortcuts are shielded from termination merely because earnings have not yet suffered an MAE.
+- **WHEN:** Advising a target on interim operating decisions or evaluating buyer exit leverage between signing and closing.
+- **WHY:** Targets are bound by a separate covenant to operate in the ordinary course of business in all material respects between signing and closing, giving a buyer an independent termination hook when compliance protocols lapse.
+- **PROOF:** Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. 2018): Vice Chancellor Laster independently upheld Fresenius's termination and denied specific performance because lapsed FDA compliance protocols breached the ordinary-course covenant. ([source](https://www.potteranderson.com/insights/cases/Akorn-v-Fresenius-October-1-2018))
+
+### `VC-198` — proxy_fights_takeover_defenses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume winning a single proxy contest gives a hostile bidder board control to redeem a poison pill when the target has a staggered board.
+- **WHEN:** Planning a hostile tender offer or activist campaign against a Delaware corporation with a classified board and rights plan.
+- **WHY:** With only one-third of directors up for election each year, winning one annual proxy contest leaves the incumbent majority intact for at least another year, keeping the 15% poison pill locked in place.
+- **PROOF:** Air Products and Chemicals, Inc. v. Airgas, Inc. (Del. Ch. 2011): Even after Air Products won board seats in a proxy contest, Airgas's one-third annual classified board prevented majority control for at least another year. ([source](https://www.willkie.com/-/media/files/publications/2011/02/delaware-chancery-court-upholds-use-of-poison-pi__/files/delawarechancerycourtupholdspdf/fileattachment/delaware-chancery-court-upholds.pdf))
+
+### `VC-200` — proxy_fights_poison_pills (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER adopt a 5% anti-activist poison pill with broad "acting in concert" wolfpack aggregation provisions and management carve-outs.
+- **WHEN:** Drafting a shareholder rights plan to deter activist investors from rapid stake accumulation.
+- **WHY:** Dropping well below the standard 15% trigger to 5% while aggregating uncoordinated stockholders under wolfpack provisions and exempting management falls outside Unocal's range of reasonableness and invites permanent injunction for fiduciary breach.
+- **PROOF:** The Williams Companies Stockholder Litigation (Del. Ch. 2021): Vice Chancellor McCormick permanently enjoined a 5%-trigger pill with expansive wolfpack provisions that aggregated holders without proof of agreement. ([source](https://www.blbglaw.com/cases-investigations/williams-companies-delaware/_pdfx/williams-companies-delaware.pdf))
+
+### `VC-201` — proxy_fights_poison_pills (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT justify an emergency poison pill under Unocal solely on generalized market-crash volatility or hypothetical activist interest.
+- **WHEN:** Building the board record for a defensive rights plan during a sharp stock-price drawdown.
+- **WHY:** Shareholder rights plans do not receive Business Judgment Rule deference; without a real, imminent corporate threat rather than generalized market volatility or standard activist interest, the pill fails Unocal's threshold prong.
+- **PROOF:** The Williams Companies Stockholder Litigation (Del. Ch. 2021): Court invalidated the March 2020 COVID/oil-crash pill because market volatility and abstract activist fears were not a cognizable corporate threat under Unocal. ([source](https://www.legal500.com/intelligence/united-states/corporate-commercial-law/a-wrong-poison-pill))
+
+### `VC-202` — ma_deal_protection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER combine controlling-stockholder voting lock-ups with a force-the-vote clause while omitting an effective board fiduciary out.
+- **WHEN:** Negotiating deal-protection devices to insulate a signed Delaware merger against competing higher bids.
+- **WHY:** Guaranteeing stockholder approval via voting agreements alongside a force-the-vote requirement and no fiduciary out leaves the target board unable to fulfill ongoing fiduciary duties to superior bids, rendering the lock-up unenforceable.
+- **PROOF:** Omnicare, Inc. v. NCS Healthcare, Inc. (Del. 2003): Delaware Supreme Court struck down NCS's locked-up merger because voting agreements + force-the-vote + no fiduciary out were draconian, coercive, and preclusive. ([source](https://www.whitecase.com/insight-alert/superior-until-it-was-not-regulatory-closing-risk-and-superior-proposal-determination))
+
+## Tier A — Empirical Failure Modes & Postmortems (47)
 
 ### `VC-089` — ma_acquisition_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
@@ -444,6 +528,18 @@
 - **WHEN:** Normalizing earnings and reviewing broker/seller add-back schedules for capital-intensive businesses like commercial printing or manufacturing.
 - **WHY:** Treating mandatory equipment depreciation as a non-cash add-back artificially inflates sustainable cash flow, masking recurring heavy capital expenditures that will consume real operating cash to keep the business running.
 - **PROOF:** Anish (Business with Anesh) cites a commercial t-shirt printing acquisition target that heavily added back equipment depreciation even though machines had to be replaced every 5 years, making depreciation a real ongoing cost. ([source](https://www.youtube.com/watch?v=Qs6noc8dp7I))
+
+### `VC-188` — vc_preferred_common_conflicts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT skip fair-dealing protections (independent committee, common-stock negotiation, or unconflicted financial advice) on the assumption that proving common equity is worth $0 ("fair price") immunizes the board from liability.
+- **WHEN:** When advising or serving on a conflicted VC-backed board executing a merger or dilutive recapitalization where common stock appears underwater.
+- **WHY:** Even if defendants prevail on the fair-price prong and avoid compensatory damages because the common stock was worth zero standalone, an adjudicated failure of fair dealing constitutes a breach of the duty of loyalty that exposes defendants to fee-shifting for plaintiffs' attorneys' fees.
+- **PROOF:** In re Trados, 73 A.3d at 66 (fair dealing "decidedly favored the plaintiff"; court ordered attorneys' fees briefing despite $0 common value) and In re Nine Sys. Corp. S'holders Litig., 2014 WL 4383127, at *47 (Del. Ch. Sept. 4, 2014) (finding breach of duty of loyalty for "grossly inadequate process" and shifting attorneys' fees despite fair price). ([source](https://www.rlf.com/in-re-trados-shareholders-litigation-court-of-chancery-finds-decision-to-approve-merger-entirely-fair/))
+
+### `VC-194` — qsbs_llc_conversion_basis (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT default blindly to an "assets-over" LLC-to-C-corp conversion (including via Form 8832 check-the-box) without modeling Rev. Rul. 85-164 split holding periods, Rev. Rul. 84-111 liability treatment, and immediate compensation income on restricted profits interests.
+- **WHEN:** When selecting between assets-over, assets-up, or interests-over (Rev. Rul. 84-111) structures to convert an operating LLC with profits interests into a C-corp.
+- **WHY:** An assets-over conversion under § 351 fragments each QSBS share into fractional holding periods under Rev. Rul. 85-164, different conversion forms alter whether partnership liabilities distort the § 1202(d)(2)(B) gross-assets test, and converting restricted profits interests into unrestricted C-corp stock triggers immediate ordinary compensation income.
+- **PROOF:** FBT Gibbons LLC-to-C-Corp Conversion Guide citing Rev. Rul. 85-164 (split-basis fractional shares under § 1223 for mixed holding-period/non-capital assets in § 351 assets-over transfers), Rev. Rul. 84-111 (interests-over equity valuation vs. gross-asset liabilities), and § 83(b) compensation-income risk when converting restricted profits interests into unrestricted common stock. ([source](https://fbtgibbons.com/guide-to-converting-partnerships-llcs-lps-into-c-corporation-issuers-of-qsbs-part-2/))
 
 ### `VC-035` — cap_table_and_equity (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT over-raise venture capital at an inflated valuation above what business fundamentals can clear on exit.
@@ -648,6 +744,12 @@
 - **WHEN:** When committing >100% of Fund-of-Funds or institutional portfolio NAV across blind-pool PE/VC vintages.
 - **WHY:** When exit markets freeze, distributions drop to zero while underlying GPs extend the J-curve and keep calling uncalled commitments, forcing distressed secondary stake sales at 40%–60% NAV discounts or LPA default forfeitures.
 - **PROOF:** In 2008–2009, overcommitted Harvard Management ($1B–$1.5B attempted sale; 31.6% PE loss) and SVG Capital (rescue rights issue) hit frozen exits while Cogent Partners secondary bids plunged from 84.7% of NAV (H1 2008) to 61% (H2 2008) and 40%–50% in early 2009. ([source](https://www.privateequityinternational.com/study-secondaries-pricing-falls-28/))
+
+### `VC-189` — vc_preferred_common_conflicts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT value common stock at $0 solely because current enterprise value sits below the preferred liquidation preference without testing whether continuing standalone operations preserves positive option value for common.
+- **WHEN:** When a VC-dominated board evaluates whether to exit an improving startup at a deal price that only satisfies preferred liquidation preferences.
+- **WHY:** Common equity functions as an out-of-the-money call option on future enterprise upside above the preferred preference stack; forcing an early sale solely to secure VC liquidity destroys common stockholders' continuation option value unless standalone viability is demonstrably zero.
+- **PROOF:** In re Trados, 73 A.3d 17 (Del. Ch. 2013) & Columbia Law Review analysis: Trados defendants survived entire fairness only by proving via expert valuation that Trados was non-viable as a standalone going concern with $0 common value, whereas improving standalone businesses preserve continuation option value for common. ([source](https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/))
 
 ### `VC-112` — founder_office_hours_scheduling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT scatter office hours or external appointments across the workday instead of clustering them strictly at the end of the day.
