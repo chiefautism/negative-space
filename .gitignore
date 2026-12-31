@@ -1,5 +1,6 @@
-# Local raw harvest cache & scratch artifacts
+# Local raw harvest cache, FTS5 cache & scratch artifacts
 raw/
+.negspace_cache/
 data/raw_mined_*.json
 *.egg-info/
 build/

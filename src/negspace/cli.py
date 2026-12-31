@@ -1,4 +1,4 @@
-"""Unified CLI for negative-space: search, cage, loop, add, domains, stats."""
+"""Unified CLI for negative-space: cage, loop, search, oracles, mcp, add, domains, stats, export."""
 from __future__ import annotations
 
 import argparse
@@ -9,10 +9,30 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from .corpus import append_constraint, bm25_rank, classify_source_kind, format_cage, format_wall, load_constraints
+from .corpus import (
+    append_constraint,
+    classify_source_kind,
+    format_cage,
+    format_oracles,
+    format_wall,
+    load_constraints,
+    load_oracle_routes,
+    query_cage,
+    route_oracles,
+)
+from .mcp_server import run_mcp_stdio
 
 
-def _filter(docs, pillar=None, domain=None, tier=None, primary_only=False):
+def _filter(
+    docs,
+    pillar=None,
+    domain=None,
+    tier=None,
+    primary_only=False,
+    min_surprisal=1,
+    scope=None,
+    verifiability=None,
+):
     if pillar:
         p = set(pillar)
         docs = [d for d in docs if d.get("pillar") in p]
@@ -23,43 +43,55 @@ def _filter(docs, pillar=None, domain=None, tier=None, primary_only=False):
         docs = [d for d in docs if d.get("signal_tier") == tier]
     if primary_only:
         docs = [d for d in docs if d.get("source_kind", classify_source_kind(d.get("source_url", ""))) == "primary_blood"]
+    if min_surprisal > 1:
+        docs = [d for d in docs if int(d.get("surprisal", 2)) >= min_surprisal]
+    if scope:
+        docs = [d for d in docs if d.get("scope") == scope]
+    if verifiability:
+        docs = [d for d in docs if d.get("verifiability") == verifiability]
     return docs
 
 
-def _synthesizer_prompt(goal: str, cage_text: str, prior_solution: str | None = None, prior_kills: str | None = None) -> str:
-    base = (
-        "You are solving the following problem inside a HARD CONSTRAINT CAGE mined from real historical "
-        "failures, exploits, court rulings, bankruptcies, formal counterexamples, and safety recalls.\n\n"
-        f"GOAL:\n{goal}\n\n"
-        f"HARD CONSTRAINT CAGE (EVERY APPLICABLE WALL MUST BE STRUCTURALLY SATISFIED — ZERO HANDWAVING):\n{cage_text}\n"
-    )
-    if prior_solution and prior_kills:
-        base += (
-            f"\nPREVIOUS CANDIDATE KILLED BY PROSECUTOR:\n{prior_solution}\n\n"
-            f"EXACT KILLS & CONTRADICTIONS TO FIX STRUCTURALLY:\n{prior_kills}\n\n"
-            "Re-architect so EVERY kill above is structurally neutralized without breaking any other wall."
-        )
-    else:
-        base += (
-            "\nAll cheap shortcuts and clichés are wall-blocked. Find a genuinely structural, non-obvious "
-            "design that achieves the GOAL while surviving every applicable wall. Cite each `[ID]` neutralized."
-        )
-    return base
-
-
-def _prosecutor_prompt(goal: str, cage_text: str, candidate: str) -> str:
+def _draft_prompt(goal: str, oracles_text: str = "") -> str:
+    extra = f"\n\n{oracles_text}\n" if oracles_text else "\n"
     return (
-        "You are a ruthless Adversarial Prosecutor. Try to KILL the candidate below by proving either:\n"
-        "(a) it violates or handwaves an applicable mined wall from the Constraint Cage, OR\n"
-        "(b) two of its own guards/numbers/legal terms contradict each other, OR\n"
-        "(c) it exposes a NEW unrecorded domain failure wall (emit it under `discovered_walls`).\n"
-        "Do NOT invent fake kills for walls whose WHEN regime does not apply.\n\n"
+        "You are a principal engineer/strategist. Produce a complete, coherent, practically deployable design "
+        "for the goal below using concrete mechanisms, invariants, tolerances, and contract/protocol specifics."
+        f"{extra}\nGOAL:\n{goal}"
+    )
+
+
+def _hybrid_prosecutor_prompt(goal: str, cage_text: str, candidate: str) -> str:
+    return (
+        "You are a ruthless Hybrid Adversarial Prosecutor.\n"
+        "1) Perform a COMPLETE, UNCONSTRAINED adversarial audit of the candidate below — find every general "
+        "architectural, legal, security, economic, statistical, coherence, and deployability flaw.\n"
+        "2) IN ADDITION, inspect the empirical real-world failure scars in the Constraint Cage below as an "
+        "ADDITIVE blind-spot detector:\n"
+        "   - ONLY emit a kill for a scar when its WHEN regime genuinely triggers on this candidate AND the fix "
+        "is practically buildable/deployable.\n"
+        "   - IGNORE inapplicable scars; NEVER sacrifice core architecture to chase irrelevant walls.\n"
+        "   - If deterministic CLI oracles are listed, require running them instead of hand-checking code.\n"
+        "   - Emit any newly uncovered non-obvious domain failure mode under `discovered_walls`.\n\n"
         f"GOAL:\n{goal}\n\n"
-        f"MINED CONSTRAINT CAGE:\n{cage_text}\n\n"
         f"CANDIDATE:\n{candidate}\n\n"
+        f"EMPIRICAL FAILURE SCARS & ORACLES TO CHECK:\n{cage_text}\n\n"
         "Respond strictly in valid JSON:\n"
-        '{"killed": true|false, "violations": [{"wall_id": "...", "how_it_dies": "...", "required_structural_fix": "..."}], '
+        '{"killed": true|false, "run_oracles_first": ["..."], '
+        '"violations": [{"wall_id": "OPEN_AUDIT or WALL-ID", "how_it_dies": "...", "required_structural_fix": "..."}], '
         '"discovered_walls": [{"dont": "...", "when": "...", "why_it_breaks": "..."}], "verdict_summary": "..."}'
+    )
+
+
+def _repair_prompt(goal: str, prior_solution: str, prior_kills: str, oracles_text: str = "") -> str:
+    extra = f"\n{oracles_text}\n" if oracles_text else ""
+    return (
+        "Rewrite the candidate design below so EVERY kill and contradiction from the Hybrid Prosecutor is "
+        "structurally neutralized while keeping the entire core architecture complete, coherent, and deployable "
+        "(zero handwaving, zero unbuildable fantasies)."
+        f"{extra}\nGOAL:\n{goal}\n\n"
+        f"PREVIOUS CANDIDATE:\n{prior_solution}\n\n"
+        f"PROSECUTOR KILLS TO FIX STRUCTURALLY:\n{prior_kills}"
     )
 
 
@@ -73,15 +105,33 @@ def _run_claude(prompt: str) -> str:
 def _parse_json(text: str) -> dict:
     s, e = text.find("{"), text.rfind("}")
     if s == -1 or e <= s:
-        return {"killed": True, "violations": [{"wall_id": "PARSE_ERR", "how_it_dies": text[:400], "required_structural_fix": "Return strict JSON"}], "verdict_summary": "Non-JSON output"}
+        return {
+            "killed": True,
+            "violations": [{"wall_id": "PARSE_ERR", "how_it_dies": text[:400], "required_structural_fix": "Return strict JSON"}],
+            "verdict_summary": "Non-JSON output",
+        }
     try:
         return json.loads(text[s : e + 1])
     except json.JSONDecodeError:
-        return {"killed": True, "violations": [{"wall_id": "PARSE_ERR", "how_it_dies": text[:400], "required_structural_fix": "Return strict JSON"}], "verdict_summary": "Invalid JSON output"}
+        return {
+            "killed": True,
+            "violations": [{"wall_id": "PARSE_ERR", "how_it_dies": text[:400], "required_structural_fix": "Return strict JSON"}],
+            "verdict_summary": "Invalid JSON output",
+        }
 
 
 def cmd_search(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only)
+    local_dir = Path(args.local_dir) if args.local_dir else Path.cwd()
+    docs = _filter(
+        load_constraints(local_dir=local_dir),
+        pillar=args.pillar,
+        domain=args.domain,
+        tier=args.tier,
+        primary_only=args.primary_only,
+        min_surprisal=args.min_surprisal,
+        scope=args.scope,
+        verifiability=args.verifiability,
+    )
     if args.query:
         q = args.query.lower()
         docs = [d for d in docs if q in json.dumps(d).lower()]
@@ -96,45 +146,79 @@ def cmd_search(args) -> None:
 
 
 def cmd_cage(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only)
-    hits = bm25_rank(docs, args.goal, top_k=args.top, primary_only=args.primary_only)
+    local_dir = Path(args.local_dir) if args.local_dir else Path.cwd()
+    res = query_cage(
+        goal=args.goal,
+        top_k=args.top,
+        pillars=args.pillar,
+        domains=args.domain,
+        tier=args.tier,
+        primary_only=not args.include_encyclopedia,
+        min_surprisal=args.min_surprisal,
+        scope=args.scope,
+        verifiability=args.verifiability,
+        local_dir=local_dir,
+        include_oracles=not args.no_oracles,
+    )
     if args.json:
-        print(json.dumps(hits, indent=2, ensure_ascii=False))
+        print(json.dumps(res, indent=2, ensure_ascii=False))
         return
-    mode_tag = " [primary-blood only]" if args.primary_only else ""
-    print(f"# CONSTRAINT CAGE FOR: {args.goal}{mode_tag}")
-    print(f"# Matched {len(hits)} verified negative-space walls.\n")
-    print(format_cage(hits))
+    tags = ["primary-blood" if not args.include_encyclopedia else "all-sources"]
+    if args.min_surprisal >= 3:
+        tags.append("diamond-S3")
+    if args.scope:
+        tags.append(f"scope={args.scope}")
+    print(f"# CONSTRAINT CAGE FOR: {args.goal} [{', '.join(tags)}]")
+    print(f"# Matched {len(res['walls'])} non-formal walls + {len(res['deterministic_oracles'])} CLI oracle tool route(s).\n")
+    print(format_cage(res["walls"], res["deterministic_oracles"]))
 
 
 def cmd_loop(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only)
-    walls = bm25_rank(docs, args.goal, top_k=args.top, primary_only=args.primary_only)
+    local_dir = Path(args.local_dir) if args.local_dir else Path.cwd()
+    res = query_cage(
+        goal=args.goal,
+        top_k=args.top,
+        pillars=args.pillar,
+        domains=args.domain,
+        tier=args.tier,
+        primary_only=not args.include_encyclopedia,
+        min_surprisal=args.min_surprisal,
+        scope=args.scope,
+        local_dir=local_dir,
+        include_oracles=True,
+    )
+    walls = res["walls"]
+    oracles = res["deterministic_oracles"]
     if not walls:
         sys.exit("No matching constraints found. Broaden --goal or filters.")
-    cage_text = format_cage(walls)
+    cage_text = format_cage(walls, oracles)
+    oracles_text = format_oracles(oracles)
 
     if args.mode == "prompt":
         print("=" * 78)
-        print("SYNTHESIZER PROMPT")
+        print("STEP 1 — UNCONSTRAINED CORE DRAFT PROMPT (Avoids Cage Tunnel Vision; see BENCHMARK.md)")
         print("=" * 78)
-        print(_synthesizer_prompt(args.goal, cage_text))
+        print(_draft_prompt(args.goal, oracles_text))
         print("\n" + "=" * 78)
-        print("ADVERSARIAL PROSECUTOR PROMPT")
+        print("STEP 2 — HYBRID NEGATIVE-SPACE PROSECUTOR PROMPT (Open Audit + Additive Empirical Scars)")
         print("=" * 78)
-        print(_prosecutor_prompt(args.goal, cage_text, "<PASTE CANDIDATE SOLUTION HERE>"))
+        print(_hybrid_prosecutor_prompt(args.goal, cage_text, "<PASTE STEP 1 DRAFT HERE>"))
+        print("\n" + "=" * 78)
+        print("STEP 3 — STRUCTURAL REPAIR PROMPT")
+        print("=" * 78)
+        print(_repair_prompt(args.goal, "<PASTE STEP 1 DRAFT HERE>", "<PASTE STEP 2 PROSECUTOR JSON HERE>", oracles_text))
         return
 
     if not shutil.which("claude"):
         sys.exit("`claude` CLI not found on PATH. Use --mode prompt or install Claude Code.")
 
-    history, candidate, kills = [], None, None
+    history, kills = [], None
     discovered: list[dict] = []
+    print("[STEP 1] Drafting unconstrained core architecture (avoiding upfront tunnel vision)...", file=sys.stderr)
+    candidate = _run_claude(_draft_prompt(args.goal, oracles_text))
     for r in range(1, args.max_rounds + 1):
-        print(f"[ROUND {r}/{args.max_rounds}] Synthesizing inside {len(walls)}-wall cage...", file=sys.stderr)
-        candidate = _run_claude(_synthesizer_prompt(args.goal, cage_text, candidate, kills))
-        print(f"[ROUND {r}/{args.max_rounds}] Prosecuting candidate...", file=sys.stderr)
-        verdict = _parse_json(_run_claude(_prosecutor_prompt(args.goal, cage_text, candidate)))
+        print(f"[ROUND {r}/{args.max_rounds}] Running Hybrid Prosecutor (open audit + {len(walls)} empirical scars)...", file=sys.stderr)
+        verdict = _parse_json(_run_claude(_hybrid_prosecutor_prompt(args.goal, cage_text, candidate)))
         v_count = len(verdict.get("violations") or [])
         killed = bool(verdict.get("killed", v_count > 0))
         if verdict.get("discovered_walls"):
@@ -144,18 +228,50 @@ def cmd_loop(args) -> None:
         if not killed and v_count == 0:
             break
         kills = json.dumps(verdict, indent=2)
+        if r < args.max_rounds:
+            print(f"[ROUND {r}/{args.max_rounds}] Structurally repairing candidate...", file=sys.stderr)
+            candidate = _run_claude(_repair_prompt(args.goal, candidate, kills, oracles_text))
 
     if args.out:
         Path(args.out).write_text(
-            json.dumps({"goal": args.goal, "walls": walls, "discovered_walls": discovered, "history": history}, indent=2, ensure_ascii=False),
+            json.dumps(
+                {"goal": args.goal, "deterministic_oracles": oracles, "walls": walls, "discovered_walls": discovered, "history": history},
+                indent=2,
+                ensure_ascii=False,
+            ),
             encoding="utf-8",
         )
     print(candidate)
 
 
+def cmd_oracles(args) -> None:
+    if args.query:
+        hits = route_oracles(args.query, domains=args.domain, pillars=args.pillar, max_tools=args.limit)
+        if args.json:
+            print(json.dumps(hits, indent=2, ensure_ascii=False))
+            return
+        if not hits:
+            print("No deterministic CLI oracle tools matched — this task lives in non-formal negative space.")
+            return
+        print(format_oracles(hits))
+        return
+
+    rows = load_oracle_routes()
+    tools = Counter(r["oracle_tool"] for r in rows)
+    if args.json:
+        print(json.dumps({"total_routed_rules": len(rows), "tools": dict(tools.most_common())}, indent=2))
+        return
+    print(f"Deterministic CLI Oracle Registry: {len(rows):,} machine-checkable rules routed across {len(tools)} tools:\n")
+    for tool, cnt in tools.most_common():
+        print(f"  {tool:20s} {cnt:4d} rules")
+
+
+def cmd_mcp(_args) -> None:
+    run_mcp_stdio()
+
+
 def cmd_add(args) -> None:
     docs = load_constraints()
-    # Infer pillar from existing domain if omitted
     pillar = args.pillar
     if not pillar:
         match = next((d["pillar"] for d in docs if d["domain"] == args.domain), None)
@@ -163,57 +279,81 @@ def cmd_add(args) -> None:
             sys.exit(f"Unknown domain `{args.domain}` — pass --pillar explicitly or pick a valid domain from `negspace domains`.")
         pillar = match
 
+    local_dir = Path(args.local_dir) if args.local_dir else (Path.cwd() if args.local else None)
     cid = args.id
     if not cid:
-        prefix = next((d["id"].split("-")[0] for d in docs if d["domain"] == args.domain), args.domain[:4].upper())
-        nums = [int(d["id"].split("-")[1]) for d in docs if d["id"].startswith(prefix + "-") and d["id"].split("-")[1].isdigit()]
-        cid = f"{prefix}-{max(nums, default=0) + 1:03d}"
+        if local_dir is not None:
+            lf = local_dir / ".negspace" / "local.jsonl"
+            cnt = len([l for l in lf.read_text(encoding="utf-8").splitlines() if l.strip()]) if lf.exists() else 0
+            cid = f"LOCAL-{cnt + 1:03d}"
+        else:
+            prefix = next((d["id"].split("-")[0] for d in docs if d["domain"] == args.domain), args.domain[:4].upper())
+            nums = [int(d["id"].split("-")[1]) for d in docs if d["id"].startswith(prefix + "-") and d["id"].split("-")[1].isdigit()]
+            cid = f"{prefix}-{max(nums, default=0) + 1:03d}"
 
-    rec = append_constraint({
-        "id": cid,
-        "pillar": pillar,
-        "domain": args.domain,
-        "subdomain": args.subdomain,
-        "signal_tier": args.tier,
-        "dont": args.dont,
-        "when": args.when,
-        "why_it_breaks": args.why,
-        "proof": args.proof,
-        "source_url": args.source_url,
-    })
-    print(f"Added {rec['id']} ({rec['domain']} | {rec['source_kind']}). Run `python3 scripts/build.py` to refresh catalogs.")
+    rec = append_constraint(
+        {
+            "id": cid,
+            "pillar": pillar,
+            "domain": args.domain,
+            "subdomain": args.subdomain,
+            "signal_tier": args.tier,
+            "verifiability": args.verifiability,
+            "surprisal": args.surprisal,
+            "scope": args.scope,
+            "dont": args.dont,
+            "when": args.when,
+            "why_it_breaks": args.why,
+            "proof": args.proof,
+            "source_url": args.source_url,
+        },
+        local_dir=local_dir,
+    )
+    if local_dir is not None:
+        print(f"Added project-local CEGIS scar {rec['id']} to {local_dir / '.negspace' / 'local.jsonl'}.")
+    else:
+        print(f"Added {rec['id']} ({rec['domain']} | {rec['source_kind']} | S{rec['surprisal']}). Run `python3 scripts/build.py` to refresh catalogs.")
 
 
 def cmd_stats(_args) -> None:
     docs = load_constraints()
+    oracles = load_oracle_routes()
     pillars = Counter(d.get("pillar", "unknown") for d in docs)
     tiers = Counter(d.get("signal_tier", "?") for d in docs)
     kinds = Counter(d.get("source_kind", classify_source_kind(d.get("source_url", ""))) for d in docs)
+    surp = Counter(int(d.get("surprisal", 2)) for d in docs)
+    scopes = Counter(d.get("scope", "spec") for d in docs)
+    vers = Counter(d.get("verifiability", "non_formal") for d in docs)
     domains = Counter(d.get("domain", "?") for d in docs)
     urls = len({d.get("source_url") for d in docs})
     pb = kinds["primary_blood"]
     enc = kinds["encyclopedia"]
     pct = (100.0 * pb / len(docs)) if docs else 0.0
-    print(f"Constraints   : {len(docs):,}")
-    print(f"Primary Blood : {pb:,} ({pct:.1f}%)  |  Encyclopedia: {enc:,} ({100 - pct:.1f}%)")
-    print(f"Domains       : {len(domains)}")
-    print(f"Unique URLs   : {urls:,}")
-    print(f"Tiers         : S={tiers['S']:,}  A={tiers['A']:,}  B={tiers['B']:,}\n")
+    print(f"Distilled Walls  : {len(docs):,}  (non-oracle, surprisal >= 2)")
+    print(f"Primary Blood    : {pb:,} ({pct:.1f}%)  |  Encyclopedia: {enc:,} ({100 - pct:.1f}%)")
+    print(f"Surprisal        : Diamond S3={surp[3]:,} ({100*surp[3]/max(len(docs),1):.1f}%)  |  Practitioner S2={surp[2]:,}")
+    print(f"Scope            : Spec/Structural={scopes['spec']:,} ({100*scopes['spec']/max(len(docs),1):.1f}%)  |  Craft={scopes['craft']:,}")
+    print(f"Verifiability    : non_formal={vers['non_formal']:,}  |  partial_sim={vers['partial_sim']:,}")
+    print(f"Oracle Routes    : {len(oracles):,} machine-checkable rules routed to {len({o['oracle_tool'] for o in oracles})} deterministic CLI tools")
+    print(f"Domains          : {len(domains)}")
+    print(f"Unique URLs      : {urls:,}")
+    print(f"Signal Tiers     : S={tiers['S']:,}  A={tiers['A']:,}  B={tiers['B']:,}\n")
     print("By Pillar:")
     for p, cnt in sorted(pillars.items()):
-        p_pb = sum(1 for d in docs if d.get("pillar") == p and d.get("source_kind", classify_source_kind(d.get("source_url", ""))) == "primary_blood")
-        print(f"  {p:30s} {cnt:5d}  (primary blood: {p_pb:5d}, {100*p_pb/max(cnt,1):4.1f}%)")
+        p_pb = sum(1 for d in docs if d.get("pillar") == p and d.get("source_kind") == "primary_blood")
+        p_s3 = sum(1 for d in docs if d.get("pillar") == p and int(d.get("surprisal", 2)) >= 3)
+        print(f"  {p:30s} {cnt:5d}  (primary: {p_pb:5d} [{100*p_pb/max(cnt,1):4.1f}%] | diamond S3: {p_s3:4d})")
 
 
 def cmd_domains(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, None, None, args.primary_only)
+    docs = _filter(load_constraints(), args.pillar, None, None, args.primary_only, args.min_surprisal, args.scope)
     counts = Counter((d.get("pillar", ""), d.get("domain", "")) for d in docs)
     for (p, dom), cnt in sorted(counts.items()):
         print(f"{p:30s} {dom:42s} {cnt:4d}")
 
 
 def cmd_export(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only)
+    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only, args.min_surprisal, args.scope)
     payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n"
     if args.out:
         Path(args.out).write_text(payload, encoding="utf-8")
@@ -223,7 +363,10 @@ def cmd_export(args) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="negspace", description="Query negative-space constraints or run an adversarial Constraint Cage.")
+    ap = argparse.ArgumentParser(
+        prog="negspace",
+        description="Query distilled non-formal negative constraints, route deterministic CLI oracles, or run an MCP server.",
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_s = sub.add_parser("search", help="Filter or search constraints")
@@ -231,39 +374,69 @@ def main(argv: list[str] | None = None) -> None:
     p_s.add_argument("--pillar", action="append", help="Filter by pillar slug")
     p_s.add_argument("--domain", action="append", help="Filter by domain slug")
     p_s.add_argument("--tier", choices=["S", "A", "B"])
-    p_s.add_argument("--primary-only", action="store_true", help="Exclude encyclopedia/Wikipedia entries")
+    p_s.add_argument("--primary-only", action="store_true", help="Exclude legacy Wikipedia entries")
+    p_s.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_s.add_argument("--scope", choices=["spec", "craft"])
+    p_s.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
+    p_s.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
     p_s.add_argument("--limit", type=int, default=15)
     p_s.add_argument("--json", action="store_true")
     p_s.set_defaults(fn=cmd_search)
 
-    p_c = sub.add_parser("cage", help="Compile a BM25-ranked Constraint Cage for any goal")
-    p_c.add_argument("goal", help="Problem, architecture, deal, or plan")
+    p_c = sub.add_parser("cage", help="Compile an FTS5-ranked Constraint Cage + deterministic oracle routing")
+    p_c.add_argument("goal", help="Problem, architecture, contract, deal, or plan")
     p_c.add_argument("--pillar", action="append")
     p_c.add_argument("--domain", action="append")
     p_c.add_argument("--tier", choices=["S", "A", "B"])
-    p_c.add_argument("--primary-only", action="store_true", help="Compile cage strictly from primary-blood sources")
-    p_c.add_argument("--top", type=int, default=15)
+    p_c.add_argument("--include-encyclopedia", action="store_true", help="Include legacy Wikipedia entries (default: primary blood only)")
+    p_c.add_argument("--primary-only", action="store_true", help="(Deprecated no-op: primary-only is now default)")
+    p_c.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_c.add_argument("--scope", choices=["spec", "craft"])
+    p_c.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
+    p_c.add_argument("--no-oracles", action="store_true", help="Suppress deterministic CLI oracle recommendations")
+    p_c.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
+    p_c.add_argument("--top", type=int, default=12)
     p_c.add_argument("--json", action="store_true")
     p_c.set_defaults(fn=cmd_cage)
 
     p_l = sub.add_parser("loop", help="Generate or run Synthesizer <-> Adversarial Prosecutor loop")
-    p_l.add_argument("goal", help="Problem, architecture, deal, or plan")
+    p_l.add_argument("goal", help="Problem, architecture, contract, deal, or plan")
     p_l.add_argument("--pillar", action="append")
     p_l.add_argument("--domain", action="append")
     p_l.add_argument("--tier", choices=["S", "A", "B"])
-    p_l.add_argument("--primary-only", action="store_true", help="Compile cage strictly from primary-blood sources")
-    p_l.add_argument("--top", type=int, default=15)
+    p_l.add_argument("--include-encyclopedia", action="store_true")
+    p_l.add_argument("--primary-only", action="store_true")
+    p_l.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_l.add_argument("--scope", choices=["spec", "craft"])
+    p_l.add_argument("--local-dir")
+    p_l.add_argument("--top", type=int, default=12)
     p_l.add_argument("--mode", choices=["prompt", "claude"], default="prompt")
     p_l.add_argument("--max-rounds", type=int, default=4)
     p_l.add_argument("--out", help="Save JSON trace + discovered CEGIS walls path (in --mode claude)")
     p_l.set_defaults(fn=cmd_loop)
 
-    p_a = sub.add_parser("add", help="Append a newly verified counterexample or failure wall (CEGIS writeback)")
+    p_o = sub.add_parser("oracles", help="List or route deterministic CLI oracle tools (don't use prose when a verifier exists)")
+    p_o.add_argument("query", nargs="?", help="Optional goal to route to deterministic CLI tools")
+    p_o.add_argument("--pillar", action="append")
+    p_o.add_argument("--domain", action="append")
+    p_o.add_argument("--limit", type=int, default=8)
+    p_o.add_argument("--json", action="store_true")
+    p_o.set_defaults(fn=cmd_oracles)
+
+    p_m = sub.add_parser("mcp", help="Run zero-dependency stdio MCP server for Claude Code / Codex / Antigravity")
+    p_m.set_defaults(fn=cmd_mcp)
+
+    p_a = sub.add_parser("add", help="Append a newly verified failure wall (global or project-local .negspace/local.jsonl)")
     p_a.add_argument("--domain", required=True)
     p_a.add_argument("--pillar")
     p_a.add_argument("--id")
     p_a.add_argument("--subdomain", required=True)
     p_a.add_argument("--tier", choices=["S", "A", "B"], default="A")
+    p_a.add_argument("--verifiability", choices=["non_formal", "partial_sim"], default="non_formal")
+    p_a.add_argument("--surprisal", type=int, choices=[2, 3], default=3)
+    p_a.add_argument("--scope", choices=["spec", "craft"], default="spec")
+    p_a.add_argument("--local", action="store_true", help="Write to ./.negspace/local.jsonl (project-specific CEGIS memory)")
+    p_a.add_argument("--local-dir", help="Explicit project root for .negspace/local.jsonl")
     p_a.add_argument("--dont", required=True)
     p_a.add_argument("--when", required=True)
     p_a.add_argument("--why", required=True)
@@ -271,19 +444,23 @@ def main(argv: list[str] | None = None) -> None:
     p_a.add_argument("--source-url", required=True)
     p_a.set_defaults(fn=cmd_add)
 
-    p_st = sub.add_parser("stats", help="Show corpus statistics")
+    p_st = sub.add_parser("stats", help="Show distilled corpus & oracle statistics")
     p_st.set_defaults(fn=cmd_stats)
 
     p_d = sub.add_parser("domains", help="List all 85 domains with counts")
     p_d.add_argument("--pillar", action="append")
     p_d.add_argument("--primary-only", action="store_true")
+    p_d.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_d.add_argument("--scope", choices=["spec", "craft"])
     p_d.set_defaults(fn=cmd_domains)
 
-    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --primary-only)")
+    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --primary-only --min-surprisal 3)")
     p_e.add_argument("--pillar", action="append")
     p_e.add_argument("--domain", action="append")
     p_e.add_argument("--tier", choices=["S", "A", "B"])
     p_e.add_argument("--primary-only", action="store_true")
+    p_e.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_e.add_argument("--scope", choices=["spec", "craft"])
     p_e.add_argument("--out", help="Output .jsonl path (stdout if omitted)")
     p_e.set_defaults(fn=cmd_export)
 

@@ -1,10 +1,11 @@
-"""Core loader, weighted BM25 ranker, CEGIS writeback, and Constraint Cage formatter (zero dependencies)."""
+"""Core FTS5-indexed retrieval engine, deterministic oracle router, CEGIS scar memory, and Cage formatter (stdlib only)."""
 from __future__ import annotations
 
 import json
-import math
+import os
 import re
-from collections import Counter
+import sqlite3
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -22,117 +23,535 @@ def classify_source_kind(source_url: str) -> str:
     return "encyclopedia" if "wikipedia.org" in (source_url or "").lower() else "primary_blood"
 
 
-def load_constraints(path: Path | None = None) -> list[dict[str, Any]]:
+def _normalize_record(rec: dict[str, Any], is_local: bool = False) -> dict[str, Any]:
+    if "source_kind" not in rec:
+        rec["source_kind"] = classify_source_kind(rec.get("source_url", ""))
+    rec.setdefault("verifiability", "non_formal")
+    rec.setdefault("surprisal", 2)
+    rec.setdefault("scope", "spec")
+    if is_local:
+        rec["_local"] = True
+    return rec
+
+
+def load_constraints(path: Path | None = None, local_dir: Path | None = None) -> list[dict[str, Any]]:
     data_path = path or (repo_root() / "data" / "constraints.jsonl")
     out: list[dict[str, Any]] = []
     for line in data_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        rec = json.loads(line)
-        if "source_kind" not in rec:
-            rec["source_kind"] = classify_source_kind(rec.get("source_url", ""))
-        out.append(rec)
+        out.append(_normalize_record(json.loads(line), is_local=False))
+    if local_dir is not None:
+        local_file = Path(local_dir) / ".negspace" / "local.jsonl"
+        if local_file.exists():
+            for line in local_file.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                out.append(_normalize_record(json.loads(line), is_local=True))
     return out
 
 
-def _stem(w: str) -> str:
-    for suf in ("ingly", "ation", "ments", "ness", "ings", "ment", "tion", "able", "ible", "ing", "ies", "ied", "ed", "es", "ly", "s"):
-        if len(w) > len(suf) + 3 and w.endswith(suf):
-            return w[: -len(suf)]
-    return w
+def load_oracle_routes(path: Path | None = None) -> list[dict[str, Any]]:
+    oracle_path = path or (repo_root() / "data" / "oracle_routes.jsonl")
+    if not oracle_path.exists():
+        return []
+    return [json.loads(line) for line in oracle_path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def tokenize(text: str) -> list[str]:
-    raw = [w for w in re.findall(r"[a-z0-9_]+", (text or "").lower()) if len(w) > 2]
-    # Keep both exact tokens and light stems so technical identifiers + inflections both hit
-    out: list[str] = []
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "your", "have",
+    "will", "what", "when", "where", "which", "while", "should", "could", "would",
+    "about", "using", "based", "over", "under", "after", "before", "between",
+    "design", "build", "make", "system", "plan", "create", "avoid", "never",
+    "not", "dont", "how", "are", "was", "were", "been", "being", "than", "then",
+    "also", "more", "most", "some", "such", "only", "very", "just", "like", "any",
+}
+
+
+def query_terms(query: str) -> list[str]:
+    raw = re.findall(r"[a-z0-9_]+", (query or "").lower())
+    seen: list[str] = []
     for w in raw:
-        out.append(w)
-        st = _stem(w)
-        if st != w:
-            out.append(st)
+        if len(w) < 2:
+            continue
+        if w in STOPWORDS and len(raw) > 2:
+            continue
+        if w not in seen:
+            seen.append(w)
+    if not seen:
+        seen = [w for w in raw if len(w) >= 2]
+    return seen
+
+
+def _fts_match_expr(terms: list[str]) -> str:
+    # Quote each token safely for FTS5 OR matching; prefix-match tokens >= 5 chars
+    parts = []
+    for t in terms[:24]:
+        clean = re.sub(r"[^a-z0-9_]", "", t)
+        if not clean:
+            continue
+        if len(clean) >= 5:
+            parts.append(f'"{clean}"*')
+        else:
+            parts.append(f'"{clean}"')
+    return " OR ".join(parts)
+
+
+def _corpus_fingerprint(root: Path) -> str:
+    parts = []
+    for rel in ("data/constraints.jsonl", "data/oracle_routes.jsonl"):
+        p = root / rel
+        if p.exists():
+            st = p.stat()
+            parts.append(f"{rel}:{st.st_size}:{int(st.st_mtime_ns)}")
+    return "|".join(parts)
+
+
+def _cache_db_path(root: Path) -> Path:
+    cache_dir = root / ".negspace_cache"
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        test_path = cache_dir / "index.sqlite"
+        if os.access(cache_dir, os.W_OK):
+            return test_path
+    except OSError:
+        pass
+    fallback = Path.home() / ".cache" / "negspace"
+    fallback.mkdir(parents=True, exist_ok=True)
+    return fallback / "index.sqlite"
+
+
+def ensure_fts_index(root: Path | None = None) -> sqlite3.Connection:
+    """Return a read-ready SQLite FTS5 connection, rebuilding automatically if JSONL files changed."""
+    r = root or repo_root()
+    db_path = _cache_db_path(r)
+    fp = _corpus_fingerprint(r)
+
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        cur = conn.execute("SELECT val FROM meta WHERE key = 'fingerprint'")
+        row = cur.fetchone()
+        if row and row["val"] == fp:
+            return conn
+    except sqlite3.OperationalError:
+        pass
+
+    # Rebuild atomically inside transaction
+    walls = load_constraints(r / "data" / "constraints.jsonl")
+    oracles = load_oracle_routes(r / "data" / "oracle_routes.jsonl")
+
+    with conn:
+        conn.executescript(
+            """
+            DROP TABLE IF EXISTS meta;
+            DROP TABLE IF EXISTS walls;
+            DROP TABLE IF EXISTS walls_fts;
+            DROP TABLE IF EXISTS oracles;
+            DROP TABLE IF EXISTS oracles_fts;
+
+            CREATE TABLE meta (key TEXT PRIMARY KEY, val TEXT);
+
+            CREATE TABLE walls (
+                rowid INTEGER PRIMARY KEY,
+                id TEXT UNIQUE,
+                pillar TEXT,
+                domain TEXT,
+                subdomain TEXT,
+                signal_tier TEXT,
+                source_kind TEXT,
+                verifiability TEXT,
+                surprisal INTEGER,
+                scope TEXT,
+                payload TEXT
+            );
+
+            CREATE VIRTUAL TABLE walls_fts USING fts5(
+                id UNINDEXED,
+                pillar,
+                domain,
+                subdomain,
+                dont,
+                when_txt,
+                why_txt,
+                proof,
+                tokenize='porter unicode61'
+            );
+
+            CREATE TABLE oracles (
+                rowid INTEGER PRIMARY KEY,
+                id TEXT UNIQUE,
+                pillar TEXT,
+                domain TEXT,
+                subdomain TEXT,
+                oracle_tool TEXT,
+                surprisal INTEGER,
+                scope TEXT,
+                payload TEXT
+            );
+
+            CREATE VIRTUAL TABLE oracles_fts USING fts5(
+                id UNINDEXED,
+                domain,
+                subdomain,
+                oracle_tool,
+                dont,
+                when_txt,
+                why_txt,
+                tokenize='porter unicode61'
+            );
+            """
+        )
+
+        conn.executemany(
+            "INSERT INTO walls (rowid, id, pillar, domain, subdomain, signal_tier, source_kind, verifiability, surprisal, scope, payload) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [
+                (
+                    i,
+                    w["id"],
+                    w["pillar"],
+                    w["domain"],
+                    w["subdomain"],
+                    w["signal_tier"],
+                    w["source_kind"],
+                    w["verifiability"],
+                    int(w["surprisal"]),
+                    w["scope"],
+                    json.dumps(w, ensure_ascii=False),
+                )
+                for i, w in enumerate(walls, 1)
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO walls_fts (rowid, id, pillar, domain, subdomain, dont, when_txt, why_txt, proof) VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                (
+                    i,
+                    w["id"],
+                    w["pillar"],
+                    w["domain"].replace("_", " "),
+                    w["subdomain"].replace("_", " "),
+                    w["dont"],
+                    w["when"],
+                    w["why_it_breaks"],
+                    w["proof"],
+                )
+                for i, w in enumerate(walls, 1)
+            ],
+        )
+
+        conn.executemany(
+            "INSERT INTO oracles (rowid, id, pillar, domain, subdomain, oracle_tool, surprisal, scope, payload) VALUES (?,?,?,?,?,?,?,?,?)",
+            [
+                (
+                    i,
+                    o["id"],
+                    o["pillar"],
+                    o["domain"],
+                    o["subdomain"],
+                    o["oracle_tool"],
+                    int(o.get("surprisal", 2)),
+                    o.get("scope", "spec"),
+                    json.dumps(o, ensure_ascii=False),
+                )
+                for i, o in enumerate(oracles, 1)
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO oracles_fts (rowid, id, domain, subdomain, oracle_tool, dont, when_txt, why_txt) VALUES (?,?,?,?,?,?,?,?)",
+            [
+                (
+                    i,
+                    o["id"],
+                    o["domain"].replace("_", " "),
+                    o["subdomain"].replace("_", " "),
+                    o["oracle_tool"],
+                    o["dont"],
+                    o["when"],
+                    o["why_it_breaks"],
+                )
+                for i, o in enumerate(oracles, 1)
+            ],
+        )
+        conn.execute("INSERT INTO meta (key, val) VALUES ('fingerprint', ?)", (fp,))
+
+    return conn
+
+
+def _term_coverage(doc: dict[str, Any], terms: list[str]) -> float:
+    if not terms:
+        return 1.0
+    hay = " ".join(
+        [
+            doc.get("domain", "").replace("_", " "),
+            doc.get("subdomain", "").replace("_", " "),
+            doc.get("dont", ""),
+            doc.get("when", ""),
+            doc.get("why_it_breaks", ""),
+            doc.get("proof", ""),
+        ]
+    ).lower()
+    matched = sum(1 for t in terms if (t[:5] if len(t) >= 5 else t) in hay)
+    return matched / len(terms)
+
+
+def _score_local_scars(local_dir: Path | None, terms: list[str], filters: dict[str, Any]) -> list[tuple[float, dict[str, Any]]]:
+    if not local_dir:
+        return []
+    local_file = Path(local_dir) / ".negspace" / "local.jsonl"
+    if not local_file.exists():
+        return []
+    out: list[tuple[float, dict[str, Any]]] = []
+    for line in local_file.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = _normalize_record(json.loads(line), is_local=True)
+        if filters.get("pillars") and rec["pillar"] not in filters["pillars"]:
+            continue
+        if filters.get("domains") and rec["domain"] not in filters["domains"]:
+            continue
+        cov = _term_coverage(rec, terms)
+        if cov > 0:
+            # High priority boost so project-specific CEGIS scars surface strongly
+            out.append((25.0 * cov * (1.25 if rec.get("surprisal", 2) >= 3 else 1.0), rec))
     return out
+
+
+def route_oracles(
+    query: str,
+    domains: list[str] | None = None,
+    pillars: list[str] | None = None,
+    max_tools: int = 5,
+    root: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Identify deterministic CLI tools/verifiers that should be run instead of relying on prose walls."""
+    terms = query_terms(query)
+    expr = _fts_match_expr(terms)
+    if not expr:
+        return []
+
+    conn = ensure_fts_index(root)
+    where = ["oracles_fts MATCH ?"]
+    params: list[Any] = [expr]
+    if pillars:
+        ph = ",".join("?" for _ in pillars)
+        where.append(f"o.pillar IN ({ph})")
+        params.extend(pillars)
+    if domains:
+        ph = ",".join("?" for _ in domains)
+        where.append(f"o.domain IN ({ph})")
+        params.extend(domains)
+
+    # Column weights: id(0), domain(2.0), subdomain(3.0), oracle_tool(3.5), dont(2.5), when(2.8), why(1.2)
+    sql = f"""
+        SELECT o.payload, (-bm25(oracles_fts, 0.0, 2.0, 3.0, 3.5, 2.5, 2.8, 1.2)) AS rank
+        FROM oracles_fts
+        JOIN oracles o ON o.rowid = oracles_fts.rowid
+        WHERE {' AND '.join(where)}
+        ORDER BY rank DESC
+        LIMIT 40
+    """
+    try:
+        rows = conn.execute(sql, params).fetchall()
+    except sqlite3.OperationalError:
+        return []
+
+    by_tool: dict[str, list[tuple[float, dict[str, Any]]]] = defaultdict(list)
+    for row in rows:
+        rec = json.loads(row["payload"])
+        cov = _term_coverage(rec, terms)
+        matched = round(cov * len(terms)) if terms else 0
+        # Trigger when >=2 distinct query concepts hit (supports multi-topic queries) or >=50% on short queries
+        if len(terms) <= 2:
+            if cov < 0.50:
+                continue
+        else:
+            if matched < 2 and cov < 0.34:
+                continue
+        score = float(row["rank"]) * (0.30 + 0.70 * max(cov, min(matched / 3.0, 1.0)))
+        if score < 11.5:
+            continue
+        by_tool[rec["oracle_tool"]].append((score, rec))
+
+    ranked_tools: list[dict[str, Any]] = []
+    for tool, hits in by_tool.items():
+        hits.sort(key=lambda x: x[0], reverse=True)
+        top_score = hits[0][0] + 0.25 * sum(s for s, _ in hits[1:4])
+        ranked_tools.append(
+            {
+                "tool": tool,
+                "score": round(top_score, 2),
+                "matched_rules": len(hits),
+                "examples": [
+                    {"id": h["id"], "domain": h["domain"], "dont": h["dont"], "when": h["when"]}
+                    for _, h in hits[:2]
+                ],
+            }
+        )
+    ranked_tools.sort(key=lambda x: x["score"], reverse=True)
+    return ranked_tools[:max_tools]
+
+
+def query_cage(
+    goal: str,
+    top_k: int = 12,
+    pillars: list[str] | None = None,
+    domains: list[str] | None = None,
+    tier: str | None = None,
+    primary_only: bool = True,
+    min_surprisal: int = 2,
+    scope: str | None = None,
+    verifiability: str | None = None,
+    local_dir: Path | None = None,
+    include_oracles: bool = True,
+    root: Path | None = None,
+) -> dict[str, Any]:
+    """Compile a high-surprisal Constraint Cage + deterministic oracle tool routing using SQLite FTS5."""
+    terms = query_terms(goal)
+    expr = _fts_match_expr(terms)
+    conn = ensure_fts_index(root)
+
+    where: list[str] = []
+    params: list[Any] = []
+    if expr:
+        where.append("walls_fts MATCH ?")
+        params.append(expr)
+    if pillars:
+        ph = ",".join("?" for _ in pillars)
+        where.append(f"w.pillar IN ({ph})")
+        params.extend(pillars)
+    if domains:
+        ph = ",".join("?" for _ in domains)
+        where.append(f"w.domain IN ({ph})")
+        params.extend(domains)
+    if tier:
+        where.append("w.signal_tier = ?")
+        params.append(tier)
+    if primary_only:
+        where.append("w.source_kind = 'primary_blood'")
+    if min_surprisal > 1:
+        where.append("w.surprisal >= ?")
+        params.append(min_surprisal)
+    if scope:
+        where.append("w.scope = ?")
+        params.append(scope)
+    if verifiability:
+        where.append("w.verifiability = ?")
+        params.append(verifiability)
+
+    where_sql = ("WHERE " + " AND ".join(where)) if where else ""
+    if expr:
+        # Weights: id(0), pillar(0.8), domain(2.0), subdomain(3.0), dont(2.6), when(3.0), why(1.4), proof(0.9)
+        sql = f"""
+            SELECT w.payload, (-bm25(walls_fts, 0.0, 0.8, 2.0, 3.0, 2.6, 3.0, 1.4, 0.9)) AS rank
+            FROM walls_fts
+            JOIN walls w ON w.rowid = walls_fts.rowid
+            {where_sql}
+            ORDER BY rank DESC
+            LIMIT 250
+        """
+    else:
+        sql = f"""
+            SELECT w.payload, (w.surprisal * 2.0) AS rank
+            FROM walls w
+            {where_sql}
+            ORDER BY w.surprisal DESC, w.signal_tier ASC
+            LIMIT {int(top_k)}
+        """
+
+    rows = conn.execute(sql, params).fetchall()
+    scored: list[tuple[float, dict[str, Any]]] = []
+    for row in rows:
+        rec = json.loads(row["payload"])
+        base = max(float(row["rank"]), 0.01)
+        cov = _term_coverage(rec, terms) if expr else 1.0
+        # Multi-term coordination factor defeats single-word homonym traps
+        score = base * (0.15 + 0.85 * cov)
+        # Surprisal & structural leverage multipliers
+        if rec.get("surprisal", 2) >= 3:
+            score *= 1.38
+        if rec.get("scope") == "spec":
+            score *= 1.18
+        if rec.get("signal_tier") == "S":
+            score *= 1.12
+        score *= 1.25 if rec.get("source_kind") == "primary_blood" else 0.70
+        scored.append((score, rec))
+
+    # Merge any project-local CEGIS scars
+    scored.extend(
+        _score_local_scars(
+            local_dir,
+            terms,
+            {"pillars": set(pillars) if pillars else None, "domains": set(domains) if domains else None},
+        )
+    )
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+
+    # Diversity guard: avoid >4 walls from identical subdomain flooding one cage
+    chosen: list[dict[str, Any]] = []
+    sub_counts: Counter[str] = Counter()
+    for _, rec in scored:
+        key = f"{rec['domain']}:{rec['subdomain']}"
+        if sub_counts[key] >= 3 and len(scored) > top_k * 2:
+            continue
+        sub_counts[key] += 1
+        chosen.append(rec)
+        if len(chosen) >= top_k:
+            break
+
+    oracles = route_oracles(goal, domains=domains, pillars=pillars, root=root) if include_oracles else []
+    return {
+        "goal": goal,
+        "deterministic_oracles": oracles,
+        "walls": chosen,
+    }
 
 
 def bm25_rank(
     docs: list[dict[str, Any]],
     query: str,
     top_k: int = 15,
-    primary_only: bool = False,
+    primary_only: bool = True,
 ) -> list[dict[str, Any]]:
-    if primary_only:
-        docs = [d for d in docs if d.get("source_kind", classify_source_kind(d.get("source_url", ""))) == "primary_blood"]
-    q_toks = list(dict.fromkeys(tokenize(query)))
-    if not q_toks:
-        return docs[:top_k]
-
-    doc_toks = [
-        tokenize(
-            " ".join(
-                [
-                    d.get("pillar", ""),
-                    d.get("domain", ""),
-                    d.get("subdomain", ""),
-                    d.get("subdomain", ""),
-                    d.get("dont", ""),
-                    d.get("dont", ""),
-                    d.get("when", ""),
-                    d.get("when", ""),
-                    d.get("why_it_breaks", ""),
-                    d.get("proof", ""),
-                ]
-            )
-        )
-        for d in docs
-    ]
-    n_docs = len(docs)
-    avgdl = sum(len(t) for t in doc_toks) / max(n_docs, 1)
-    df: Counter[str] = Counter()
-    for toks in doc_toks:
-        for w in set(toks):
-            df[w] += 1
-
-    k1, b = 1.5, 0.75
-    n_q = max(len(q_toks), 1)
-    scored: list[tuple[float, dict[str, Any]]] = []
-    for d, toks in zip(docs, doc_toks):
-        tf = Counter(toks)
-        dl = len(toks) or 1
-        score = 0.0
-        matched = 0
-        for w in q_toks:
-            if w not in tf:
-                continue
-            matched += 1
-            idf = math.log((n_docs - df[w] + 0.5) / (df[w] + 0.5) + 1.0)
-            score += idf * (tf[w] * (k1 + 1)) / (tf[w] + k1 * (1 - b + b * dl / avgdl))
-        if score > 0:
-            # Coordination boost: reward matching multiple distinct query concepts over single-term homonyms
-            score *= 0.4 + 0.6 * (matched / n_q)
-            if d.get("signal_tier") == "S":
-                score *= 1.15
-            kind = d.get("source_kind", classify_source_kind(d.get("source_url", "")))
-            score *= 1.25 if kind == "primary_blood" else 0.72
-            scored.append((score, d))
-
-    scored.sort(key=lambda x: x[0], reverse=True)
-    return [d for _, d in scored[:top_k]]
+    """Backward-compatible helper delegating to the FTS5 cage engine."""
+    domains = list({d["domain"] for d in docs}) if docs and len({d["domain"] for d in docs}) < 85 else None
+    res = query_cage(goal=query, top_k=top_k, domains=domains, primary_only=primary_only, include_oracles=False)
+    return res["walls"]
 
 
-def append_constraint(record: dict[str, Any], path: Path | None = None) -> dict[str, Any]:
-    """Validate and append a newly discovered CEGIS/failure wall to data/constraints.jsonl."""
-    data_path = path or (repo_root() / "data" / "constraints.jsonl")
+def append_constraint(record: dict[str, Any], path: Path | None = None, local_dir: Path | None = None) -> dict[str, Any]:
+    """Validate and append a newly discovered CEGIS/failure wall to local .negspace/local.jsonl or global corpus."""
+    if local_dir is not None:
+        data_path = Path(local_dir) / ".negspace" / "local.jsonl"
+        data_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        data_path = path or (repo_root() / "data" / "constraints.jsonl")
+
     required = ("id", "pillar", "domain", "subdomain", "signal_tier", "dont", "when", "why_it_breaks", "proof", "source_url")
     missing = [k for k in required if not str(record.get(k, "")).strip()]
     if missing:
         raise ValueError(f"Missing required constraint fields: {missing}")
     if record["signal_tier"] not in ("S", "A", "B"):
         raise ValueError("signal_tier must be one of S, A, B")
-    if not str(record["source_url"]).startswith(("http://", "https://")):
-        raise ValueError("source_url must start with http:// or https://")
-    existing = load_constraints(data_path)
-    if any(r["id"] == record["id"] for r in existing):
-        raise ValueError(f"Duplicate constraint id: {record['id']}")
+    if not str(record["source_url"]).startswith(("http://", "https://", "local://")):
+        raise ValueError("source_url must start with http://, https://, or local://")
+
+    ver = str(record.get("verifiability", "non_formal")).strip()
+    if ver not in ("non_formal", "partial_sim"):
+        raise ValueError("verifiability must be non_formal or partial_sim (machine-checkable bugs belong in oracle_routes.jsonl)")
+    surp = int(record.get("surprisal", 3))
+    if surp not in (2, 3):
+        raise ValueError("surprisal must be 2 or 3 (obvious surprisal=1 noise is rejected)")
+    sc = str(record.get("scope", "spec")).strip()
+    if sc not in ("spec", "craft"):
+        raise ValueError("scope must be spec or craft")
+
+    if data_path.exists():
+        existing = [json.loads(l) for l in data_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if any(r["id"] == record["id"] for r in existing):
+            raise ValueError(f"Duplicate constraint id: {record['id']}")
+
     clean = {
         "id": record["id"].strip(),
         "pillar": record["pillar"].strip(),
@@ -140,6 +559,9 @@ def append_constraint(record: dict[str, Any], path: Path | None = None) -> dict[
         "subdomain": record["subdomain"].strip(),
         "signal_tier": record["signal_tier"].strip(),
         "source_kind": record.get("source_kind") or classify_source_kind(record["source_url"]),
+        "verifiability": ver,
+        "surprisal": surp,
+        "scope": sc,
         "dont": record["dont"].strip(),
         "when": record["when"].strip(),
         "why_it_breaks": record["why_it_breaks"].strip(),
@@ -151,11 +573,26 @@ def append_constraint(record: dict[str, Any], path: Path | None = None) -> dict[
     return clean
 
 
+def format_oracles(oracles: list[dict[str, Any]]) -> str:
+    if not oracles:
+        return ""
+    lines = [
+        "DETERMINISTIC ORACLES TO RUN FIRST (do NOT rely on prose for machine-checkable invariants — run these tools):"
+    ]
+    for o in oracles:
+        ex = o["examples"][0] if o.get("examples") else {}
+        hint = f" — e.g. [{ex.get('id', '')}] {ex.get('dont', '')[:110]}" if ex else ""
+        lines.append(f"  - `{o['tool']}` ({o['matched_rules']} routed rules){hint}")
+    return "\n".join(lines)
+
+
 def format_wall(w: dict[str, Any]) -> str:
-    kind = w.get("source_kind", classify_source_kind(w.get("source_url", "")))
-    tag = "PRIMARY" if kind == "primary_blood" else "ENCYC"
+    kind = "LOCAL-SCAR" if w.get("_local") else ("PRIMARY" if w.get("source_kind", "primary_blood") == "primary_blood" else "ENCYC")
+    surp = w.get("surprisal", 2)
+    surp_tag = "DIAMOND-S3" if surp >= 3 else "SCAR-S2"
+    sc_tag = str(w.get("scope", "spec")).upper()
     return (
-        f"[{w['id']}] ({w['domain']} / {w['subdomain']} | Tier {w['signal_tier']} | {tag})\n"
+        f"[{w['id']}] ({w['domain']} / {w['subdomain']} | Tier {w['signal_tier']} | {surp_tag} | {sc_tag} | {kind})\n"
         f"  DON'T: {w['dont']}\n"
         f"  WHEN:  {w['when']}\n"
         f"  WHY:   {w['why_it_breaks']}\n"
@@ -163,5 +600,10 @@ def format_wall(w: dict[str, Any]) -> str:
     )
 
 
-def format_cage(walls: list[dict[str, Any]]) -> str:
-    return "\n\n".join(format_wall(w) for w in walls)
+def format_cage(walls: list[dict[str, Any]], oracles: list[dict[str, Any]] | None = None) -> str:
+    parts: list[str] = []
+    if oracles:
+        parts.append(format_oracles(oracles))
+    if walls:
+        parts.append("\n\n".join(format_wall(w) for w in walls))
+    return "\n\n".join(parts)
