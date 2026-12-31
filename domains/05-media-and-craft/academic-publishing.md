@@ -1,9 +1,9 @@
-# Academic Research & Peer Review (`86` distilled walls · `12` Diamond S3)
+# Academic Research & Peer Review (`90` distilled walls · `13` Diamond S3)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (27)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
 
 ### `ACAD-070` — misconduct_investigation_disclosure (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume university officials who defeat federal § 1983 due process claims in a grant-plagiarism non-renewal are insulated from state-law fraud-by-omission liability.
@@ -28,6 +28,12 @@
 - **WHEN:** When searching for rare or novel signals in complex detector datasets where selection cuts can inadvertently sculpt background noise into peaks.
 - **WHY:** Even a 5-sigma bar (1 in 3.5 million false-positive chance) fails when unblinded analysts tune selection cuts toward expected results; expectation bias can manufacture a coherent illusion across multiple labs that vanishes completely under higher-power blinded replication.
 - **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing the 2002 Theta-plus pentaquark false discovery, which triggered 11 confirming experiments and papers every other day before higher-power runs found zero trace. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-129` — pod_returnable_chargeback_math (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER set a Print-on-Demand book to Returnable at a 55% wholesale discount without confirmed pre-orders or active bookstore sell-through backing
+- **WHEN:** When configuring wholesale discount and returnability flags on IngramSpark or POD trade distribution platforms
+- **WHY:** Book returns are billed as full wholesale-price chargebacks rather than zeroed-out reversals; because a sale nets only wholesale minus printing and access fees, a single returned copy destroys the profit of 2.7 to nearly 4 prior sales and pushes balances negative.
+- **PROOF:** IngramSpark unit economics on a $16.99 paperback at 55% discount ($7.65 wholesale, $3.15 print cost, ~$2.81 net compensation): a 'Yes-Destroy' return charges back $7.65 (wiping out ~2.7 sales), while 'Yes-Deliver' adds ~$3.00+ shipping ($10.65 total, wiping out ~3.8 sales). ([source](https://podvector.ai/articles/products-and-print-methods/paper-goods-journals-and-books/ingramspark-print-on-demand-pricing))
 
 ### `ACAD-012` — statistical_inference (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER estimate or test a subset of parameters selected based on already-observed dataset values without multiplicity compensation.
@@ -101,6 +107,18 @@
 - **WHY:** Stacking just three common analytical flexibility choices—controlling for gender, dropping one experimental condition, and collecting/stopping flexibly—inflates the cumulative probability of a false positive from 5% to over 60% at p < 0.05.
 - **PROOF:** Veritasium ("Is Most Published Research Wrong?") reporting simulation results on combining optional stopping, gender covariate adjustment, and condition dropping. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
 
+### `ACAD-131` — apc_guest_editor_papermill_delisting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale Open-Access APC journal revenue through unvetted external guest-edited special issues without centralized peer-review integrity controls
+- **WHEN:** When operating or acquiring APC-funded open-access academic journals dependent on special-issue volume growth
+- **WHY:** Paper mills exploit compromised guest editors to flood special issues with fabricated papers for fast APC fees; subsequent Clarivate Web of Science delisting destroys impact-factor demand while mass retractions halt publishing pipelines and trigger massive goodwill impairments.
+- **PROOF:** John Wiley & Sons' $298M Hindawi acquisition collapse (2022-2024): paper-mill infiltration forced >11,000 retractions, Clarivate Web of Science delisting of 19+ journals, $35M-$40M annual APC revenue losses ($18M in one quarter), $104M goodwill write-down plus $44M impairment, and brand retirement. ([source](https://retractionwatch.com/2023/04/05/wiley-and-hindawi-to-retract-1200-more-papers-for-compromised-peer-review/))
+
+### `ACAD-132` — zero_embargo_subscription_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite academic journal subscription renewals on a 12-month paywall embargo moat for federally funded research papers
+- **WHEN:** When pricing hybrid journal library subscriptions or valuing STM publisher backfiles reliant on public-grant research
+- **WHY:** The 2022 OSTP Nelson Memo eliminated the 12-month embargo grace period in favor of zero-embargo public availability upon publication, erasing the temporary paywall exclusivity that historically forced university libraries to renew hybrid subscriptions.
+- **PROOF:** White House Office of Science and Technology Policy (OSTP) August 2022 Nelson Memo superseding the 2013 Holdren Memo's 12-month embargo rule to require immediate zero-embargo public access across U.S. federal funding agencies. ([source](https://axial.acs.org/publishing/immediate-public-access-to-research-what-it-means-for-authors))
+
 ### `ACAD-105` — scientific_data_forensics_digit_analysis (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT vet suspect quantitative papers solely on theoretical biological plausibility while skipping terminal-digit distribution checks on decimal measurements.
 - **WHEN:** When auditing experimental datasets or high-volume publications under suspicion of manual data fabrication or sculpting.
@@ -167,7 +185,7 @@
 - **WHY:** Ignoring the prior base rate (extension neglect) violates Bayes's theorem: when true prevalence in the suspect or screened pool is very low, even a tiny false-positive rate yields mostly false positives, invalidating direct conditional-probability inversions.
 - **PROOF:** William C. Thompson and Edward Schumann (1987), prosecutor's fallacy and defense attorney's fallacy in forensic DNA legal proceedings ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (53)
+## Tier A — Empirical Failure Modes & Postmortems (54)
 
 ### `ACAD-101` — experimental_power_replication (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT trust headline effect sizes from underpowered studies with small samples or insensitive measures as representative of true physical or psychological effects.
@@ -378,6 +396,12 @@
 - **WHEN:** Running systematic reviews or cumulative meta-analyses over published biomedical or clinical studies.
 - **WHY:** Mertonian self-correction fails when wrong evidence is produced or inconvenient null data is hidden or spun; pooling biased publications locks in spurious associations instead of converging toward the true effect.
 - **PROOF:** John Ioannidis (EQUATORNetwork talk) contrasted Robert Merton's cumulative self-correction model against his nutritional and tumor-marker audits, showing suppressed null results distort the pooled published record. ([source](https://www.youtube.com/watch?v=KEAAHJDNCMQ))
+
+### `ACAD-130` — audiobook_return_royalty_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model audiobook unit economics on ACX/Audible without deducting unitemized return clawbacks from short-window listener exchanges
+- **WHEN:** When forecasting royalty margins or narrating/publishing audiobooks under subscription-credit return policies
+- **WHY:** Credit-based audiobook platforms historically shifted full return/exchange costs onto authors via opaque net statements—wiping out 15%-50%+ of income on fully listened books—and still claw back creator royalties on returns made within 7 days of purchase.
+- **PROOF:** The 2020 'Audiblegate' crisis documented by The Guardian and Authors Guild (>12,000 signatories), where Audible's 365-day exchange policy caused 15%-50%+ hidden royalty losses before Audible shifted in Nov 2020 to absorb returns only after 7 days (leaving <=7-day return clawbacks intact). ([source](https://www.theguardian.com/books/2020/nov/26/audible-adjusts-terms-after-row-over-easy-exchanges-that-cut-royalties-amazon))
 
 ### `ACAD-016` — academic_authorship (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT claim or grant academic authorship solely for writing an entire scholarly manuscript without participating in at least one other research phase.

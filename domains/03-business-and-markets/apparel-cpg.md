@@ -1,9 +1,9 @@
-# Apparel, Textiles & Consumer Goods (`133` distilled walls · `18` Diamond S3)
+# Apparel, Textiles & Consumer Goods (`139` distilled walls · `20` Diamond S3)
 
 > Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `CPG-052` — fabric_dresser_tv_stand_sturdy_act_tip_over (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER classify lightweight (31.5 lb) metal-frame, fabric-drawer units marketed as TV stands as exempt from STURDY Act Clothing Storage Unit stability requirements.
@@ -88,6 +88,18 @@
 - **WHEN:** When inventory stockouts, pre-orders, or fast-fashion supply-chain delays prevent shipping within advertised timeframes
 - **WHY:** When a DTC seller misses promised shipping windows (or 30 days if unstated), federal mail/internet order rules require notifying customers and offering cancellation for an original-payment refund; substituting store gift cards without affirmative customer consent triggers multi-million-dollar FTC penalties and redress.
 - **PROOF:** Fashion Nova paid a $9.3M FTC settlement in 2020 for failing to ship merchandise on time, failing to notify shoppers properly, and unlawfully issuing gift cards instead of cash/original-payment refunds. ([source](https://dot.la/fashion-nova-blocked-negative-reviews-2656476926.html))
+
+### `CPG-196` — mocra_small_business_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sub-$1,000,000 beauty revenue shields your brand from MoCRA registration if even one SKU contacts the eye or lasts over 24 hours
+- **WHEN:** Expanding an indie skincare or body-care catalog under $1M annual revenue to add mascara, eyeliner, lash glue, or gel nail/brow tints
+- **WHY:** The small-business exemption is all-or-nothing at the entity level under 21 U.S.C. § 364h(b); launching one mascara or semi-permanent tint immediately forfeits facility, listing, and GMP exemptions across every other SKU in the catalog.
+- **PROOF:** Under MoCRA (21 U.S.C. § 364h), brands averaging under $1,000,000 in 3-year U.S. cosmetic sales lose their entire small-business exemption from registration, listing, and GMPs if they make a single eye-mucous, injected, internal, or >24-hour appearance-altering product. ([source](https://eva.guru/answers/mocra-small-business-exemption-cosmetics/))
+
+### `CPG-197` — visa_vamp_match_list (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let continuity-billing customer confusion accumulate above 0.9% combined fraud reports and disputes under Visa VAMP
+- **WHEN:** Scaling recurring skincare or nutraceutical subscriptions where cardholders dispute unexpected rebills as "fraud"
+- **WHY:** When buyers call their bank for "fraud" instead of a refund, VAMP aggregates both TC40 and TC15 incidents against a sub-1% ceiling, triggering processor account termination and MATCH-list blacklisting that locks principals out of mainstream acquiring for up to 5 years.
+- **PROOF:** Visa's VAMP consolidates TC40 fraud reports and TC15 disputes into one ratio ((TC40+TC15)/TC05) with a 0.9% excessive threshold, $10+ per-dispute acquirer fines, 180-day rolling reserve freezes, and 5-year MATCH (TMF) blacklisting. ([source](https://www.chargemate.tech/articles/visa-vamp-exit-requirements))
 
 ### `CPG-032` — plush_accessory_phthalates (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT attach clear plastic suction cups to children's plush toys without verifying compliance with the federal phthalates ban.
@@ -401,6 +413,12 @@
 - **WHY:** An inward-folded dryer drum felt seal compromises the airflow barrier and creates a pocket that traps lint near the gas heating components, causing progressive lint buildup and igniting a dryer fire.
 - **PROOF:** CPSC Recall #23244 (2023-07-13): Electrolux Group Frigidaire Gas Laundry Centers (Models FFLG4033QW and FFLG4033QT, serial ranges 4E44114739-4E81603034 and 4E44308482-4E81603380). ([source](https://www.cpsc.gov/Recalls/2023/Electrolux-Group-Recalls-Frigidaire-Gas-Laundry-Centers-Due-to-Fire-Hazard))
 
+### `CPG-198` — review_hijacking_suppression (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT merge new beauty or supplement SKUs into older top-rated Amazon ASIN variation families to inherit star ratings and badges
+- **WHEN:** Launching new supplement formulations or cosmetics on Amazon or configuring third-party DTC review moderation widgets
+- **WHY:** Repurposing Amazon variation trees to transfer "Best Seller" badges and thousands of reviews to new SKUs—or auto-holding <4-star reviews—constitutes per-se deceptive endorsement manipulation under FTC enforcement.
+- **PROOF:** In 2023, the FTC fined supplement maker The Bountiful Company (Nature's Bounty) $600,000 in its first-ever "review hijacking" enforcement over false Amazon variation relationships, following Fashion Nova's $4.2M penalty for suppressing 1–3 star reviews. ([source](https://www.dglaw.com/ftc-orders-the-bountiful-company-to-pay-600000-in-fines-in-first-case-challenging-review-hijacking/))
+
 ### `CPG-002` — coatings_and_hazardous_pigments (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume the 1978 US household lead-paint ban eliminates lead from specialty coatings, artists' paints, or imported domestic goods.
 - **WHEN:** Sourcing imported painted consumer goods or specifying road-marking and artists' paints within the United States.
@@ -467,7 +485,7 @@
 - **WHY:** Even high-affinity dye-fibre combinations suffer degraded fastness if downstream processing techniques or chemical auxiliaries weaken the dye-fibre binding force.
 - **PROOF:** Textile dyeing mechanics establishing that colour fastness depends jointly on dye-fibre binding force, processing techniques, and chemical/auxiliary selection. ([source](https://en.wikipedia.org/wiki/Colour_fastness))
 
-## Tier A — Empirical Failure Modes & Postmortems (53)
+## Tier A — Empirical Failure Modes & Postmortems (56)
 
 ### `CPG-078` — ecommerce_product_returns (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model online fashion advertising solely as a demand stimulus without jointly modeling its causal increase in product returns.
@@ -649,6 +667,18 @@
 - **WHY:** The US lacks the industrial manufacturing capacity to supply domestic apparel brands at scale, making sustained high tariffs economically untenable; shifting to expensive domestic factories permanently damages unit margins over a temporary tariff cycle.
 - **PROOF:** Marshall Crews ("How to Find the Best Manufacturer for your Clothing Brand in 2027") explaining that high US tariffs on Chinese-made goods are structurally unsustainable because the US lacks domestic manufacturing capacity. ([source](https://www.youtube.com/watch?v=aNZ3iJltgqQ))
 
+### `CPG-195` — watch_gray_market_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce rigid sell-in quotas on independent authorized watch dealers during slowing retail demand without a contractual buyback or allocation clawback.
+- **WHEN:** When setting annual wholesale purchase commitments for independent luxury watch or jewelry authorized dealers (ADs).
+- **WHY:** Liquidity-starved ADs silently dump excess genuine stock to unauthorized gray-market brokers at wholesale cost, creating a parallel market selling brand-new watches 20%-40% below MSRP that destroys boutique full-price conversion and forces the brand into ruinous inventory buybacks.
+- **PROOF:** Following Asian luxury slowdowns and AD over-allocation, Richemont spent roughly €500 million ($540M+) buying back excess watches (Cartier, Piaget, Baume & Mercier) from retail partners and dismantling/melting them down to keep surplus off the 20%-40% discounted gray market. ([source](https://qz.com/1284838/why-richemont-is-destroying-unsold-cartier-and-piaget-watches))
+
+### `CPG-199` — sephora_ulta_margin_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model specialty beauty retail unit economics off DTC gross margins without deducting 50%–55% trade discounts, free testers, shrink, and RTVs
+- **WHEN:** Negotiating national door rollouts (300–600+ stores) with Sephora or Ulta while transitioning from an 80%-gross-margin Shopify DTC model
+- **WHY:** Opening POs force massive upfront inventory spend while Net-60/90 payouts get eaten by automated pallet/ASN chargebacks, free tester replenishment, and RTV write-downs if the brand stops spending paid social to support store sell-through.
+- **PROOF:** Prestige chains buy at 50%–55% off MSRP and layer mandatory free tester units per door, shrink pass-throughs, millimeter-level DC compliance chargebacks, customer-return deductions, and Return-to-Vendor (RTV) clauses—compressing realized margins to 30%–40% on Net-60 to Net-90 terms. ([source](https://commercecatalyst.ai/benchmarks/beauty/))
+
 ### `CPG-072` — patterned_fabric_inspection (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT extract anomaly-detection patches at arbitrary fixed scales without first performing automatic pattern period extraction on patterned textiles.
 - **WHEN:** Unsupervised CNN-based defect inspection of repeating or patterned textiles using only a defect-free reference sample.
@@ -768,6 +798,12 @@
 - **WHEN:** When operating seasonal DTC apparel or footwear lines with multi-week 3PL reverse-logistics processing backlogs
 - **WHY:** Seasonal apparel loses full-price sellability exponentially each week. When returned items sit 3+ weeks in manual 3PL intake queues before grading and SKU-level restocking, they miss peak demand windows and must be cleared through outlet or liquidation channels at heavy discounts, compounding reverse freight with inventory write-offs.
 - **PROOF:** Reverse-logistics analyses and Allbirds/Stitch Fix 10-K gross-margin disclosures document that a 3-week 3PL return queue pushes seasonal apparel past peak selling windows into discounted secondary liquidation and inventory write-downs, compressing blended gross margin. ([source](https://owensonlineventures.com/blog/apparel-reverse-logistics-dtc))
+
+### `CPG-200` — marketplace_tic_ul_gating (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT exceed NIH Tolerable Upper Intake Levels on TikTok Shop ingestibles or upload self-sourced COAs on Amazon Seller Central
+- **WHEN:** Scaling dietary supplements or beauty-from-within ingestibles across Amazon FBA and TikTok Shop channels
+- **WHY:** Channel-specific compliance gates freeze 100% of payouts in funds reserves for 2–8 weeks during re-testing, and TikTok's NIH UL bot invalidates mega-dosed hero formulas outright until a new batch is manufactured and certified.
+- **PROOF:** Amazon mandates Seller Central routing through approved TICs (NSF, Eurofins, Mérieux, Certified Labs) with ISO 17025 lab data and suppresses ASINs over minor Supplement Facts mismatches, while TikTok Shop auto-freezes supplements exceeding NIH adult ULs until reformulated and re-tested. ([source](https://northwestpn.com/assets/docs/NWPN-Amazon-TikTok-Shop-Un-Gating-Guide.pdf))
 
 ### `CPG-020` — apparel_sizing_and_grading (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use lower-priced brands' garment measurements to infer physical fit dimensions for higher-priced brands carrying the same nominal size tag.

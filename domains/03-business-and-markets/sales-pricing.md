@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`208` distilled walls · `24` Diamond S3)
+# Sales, Pricing & Negotiations (`213` distilled walls · `25` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -34,6 +34,12 @@
 - **WHEN:** When selling tires or tire-equipped automobiles in jurisdictions following New Jersey's Collins v. Uniroyal precedent and a tire failure causes total vehicle loss.
 - **WHY:** Under Collins v. Uniroyal, Inc., 64 N.J. 260 (1974), New Jersey trial and appellate courts ruled a tire manufacturer's refund-or-replacement limitation of liability ineffective when a right rear tire failure caused a 1974 Cadillac to leave the roadway and suffer total property loss.
 - **PROOF:** Gladden v. Cadillac Motor Car Division, 83 N.J. 320, 416 A.2d 394 (1980) (trial court and Appellate Division rulings applying Collins v. Uniroyal, Inc., 64 N.J. 260 (1974)) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SALES-283` — telemarketing_upsell_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on the Telemarketing Sales Rule inbound-call exemption when closers upsell a higher-tier mastermind or coaching package on the same phone call.
+- **WHEN:** Closing front-end course buyers into $5,000-$50,000 backend coaching or transferring calls to a closer
+- **WHY:** Under 16 CFR § 310.2(jj) and § 310.6(b)(4)-(5), an upsell during a customer-initiated call is a separate telemarketing transaction that strips the inbound exemption, triggering mandatory upfront oral disclosures and 5-year call/script recordkeeping under § 310.5.
+- **PROOF:** 16 CFR § 310.6(b)(4)-(5), § 310.2(jj), and § 310.5 (5-year recordkeeping); FTC judgments against Lurn/Anik Singal ($14.08M) and Online Trading Academy ($362M) combined TSR counts with FTC Act claims. ([source](https://www.rosenberger.law/blog/tsr-upselling-inbound-calls/))
 
 ### `SALES-005` — competitive_bidding_rfp (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER submit an unadjusted private valuation in a common-value competitive bid or RFP without shading downward to account for the winner's curse.
@@ -233,6 +239,24 @@
 - **WHY:** Credit cards expire every 3-5 years or get reissued for fraud, triggering involuntary churn on passive non-attending members, whereas checking routing/account numbers rarely change—making ACH direct debit essential to preserve passive retention and margin.
 - **PROOF:** Planet Fitness's Form 10-K SEC filing discloses that ~87% of membership fee payments across corporate and franchise locations are collected via ACH direct debit to reduce expiration churn, chargebacks, and processing fees. ([source](https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm))
 
+### `SALES-281` — platform_consolidation_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER subsidize competitor contract buyouts with free transition months or deferred billings without modeling an 18-month billings air pocket.
+- **WHEN:** When executing a multi-product platformization land-grab to displace incumbent single-feature point tools.
+- **WHY:** Point-tool vendors already lock enterprises into staggered multi-year contracts; bridging those remaining terms with free service periods and deferred billings depresses reported billings immediately while delaying cash collection and ARR inflection by 12–18 months, triggering violent repricing if investors read it as demand collapse.
+- **PROOF:** On Feb 20, 2024, Palo Alto Networks cut FY24 billings guidance by ~$600M (from $10.7B–$10.8B down to $10.1B–$10.2B) to fund free/deferred platformization transition periods over 12–18 months, causing PANW stock to plunge 26%–28% in one day. ([source](https://www.constellationr.com/insights/news/palo-alto-networks-launches-platform-deals-it-aims-cybersecurity-share))
+
+### `SALES-284` — live_event_cancellation_rights (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce 'All Sales Final / No Refunds' contracts on coaching or mastermind packages of $130 or more closed at hotel seminars or rented event venues.
+- **WHEN:** Selling high-ticket masterminds, workshops, or training courses in person at hotels, convention centers, or restaurants
+- **WHY:** 16 CFR Part 429 extends beyond door-to-door sales to rented hotel rooms and explicitly covers training courses >=$130 regardless of business-building intent; omitting dual cancellation forms and oral notice voids 'no-refund' clauses and prevents the 3-business-day cancellation clock from expiring.
+- **PROOF:** 16 CFR Part 429 (FTC Cooling-Off Rule) covers temporary-location sales >=$130 explicitly including 'courses of instruction or training', requiring 2 cancellation forms, oral notice, and full refunds within 10 days. ([source](https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help))
+
+### `SALES-285` — high_ticket_checkout_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route $900+ coaching checkouts or multi-pay plans through default platform processors without modeling high-ticket fee jumps and Ethoca/RDR pre-dispute refunds.
+- **WHEN:** Configuring 3-pay/6-pay coaching checkout plans or selling $900+ offers on creator platforms like Skool
+- **WHY:** Skool Pro's fee jumps from 2.9% to 3.9% + $0.30 at $900+ while split-pay stacks fixed $0.30/installment, ~0.5% billing, and 1.5% international fees; omitting automated Ethoca/Verifi RDR interception turns preventable buyer's-remorse complaints into permanent VAMP strikes.
+- **PROOF:** Skool Pro jumps transaction fees from 2.9%+$0.30 to 3.9%+$0.30 at $900+ (Skool Hobby takes 10%+$0.30), Stripe adds ~0.5% billing and 1.5% international fees, and Verifi RDR/Ethoca Alerts auto-refund before TC15 dispute posting. ([source](https://www.pocketsflow.com/blog/skool-fees-explained))
+
 ### `SALES-002` — bargaining-range-zopa (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT keep negotiating terms or conceding margin when reservation bounds do not overlap (NOPA), or before discovering interests early to verify a ZOPA.
 - **WHEN:** Sales negotiations where the buyer's maximum willingness to pay is below the seller's BATNA walk-away minimum, or before mutual interests are surfaced.
@@ -263,7 +287,7 @@
 - **WHY:** Extreme quota pressure decouples rep incentives from genuine customer demand, driving frontline staff to fabricate unauthorized accounts or add-ons; clients discover unexpected fees, cards, or credit lines, triggering regulatory enforcement, massive civil/criminal liability, and decade-long reputational collapse.
 - **PROOF:** Wells Fargo cross-selling scandal (2016–2018): millions of unauthorized checking/savings accounts and credit lines created under aggressive internal cross-sell goals resulted in US$185M in CFPB/regulatory fines in 2016 and an estimated $2.7B in civil and criminal suits by late 2018. ([source](https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (116)
+## Tier A — Empirical Failure Modes & Postmortems (117)
 
 ### `SALES-015` — b2b_agency_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
@@ -822,6 +846,12 @@
 - **WHEN:** When B2B lead-gen agencies or outbound vendors sell booked calendar meetings ($300-$600/SQL) with post-booking clawback clauses
 - **WHY:** Uncompensated for pipeline quality, the agency optimizes for frictionless calendar compliance ("warm body" or trick bookings); the client rejects ~50% as unqualified and triggers clawbacks, starving agency cash flow and forcing even lower-quality volume spam until contract collapse
 - **PROOF:** Empirical B2B outbound agency postmortems show $300-$600 pay-per-SQL contracts trigger 50% meeting rejection disputes, negative agency cash flow under 14-day clawbacks, and deceptive survey/networking calendar lures ([source](https://leadhaste.com/blog/pay-per-meeting))
+
+### `SALES-282` — platform_eol_expansion_evaporation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project linear renewal decay after a host announces an on-prem End-of-Life without modeling immediate seat-expansion evaporation
+- **WHEN:** Forecasting net revenue retention (NRR) or SaaS multiples during a host platform's multi-year on-prem sunset
+- **WHY:** Existing enterprises keep renewing legacy instances while planning migrations, masking the fact that net-new seat expansions freeze to zero immediately, starving NRR long before the final EOL date arrives.
+- **PROOF:** Empirical Marketplace transaction data from Redmoon Software (pulled Oct 16, 2026) following Atlassian's Sept 2025 Data Center EOL announcement and March 30, 2026 new-customer cutoff shows Data Center renewals fell 21% ($96,015 to $75,751 in Apr–Sep 2026 vs 2025), whereas Data Center seat-tier upgrades collapsed 98.9% ($19,169 to $206) almost immediately. ([source](https://paulclark10x.com/numbers/))
 
 ### `SALES-013` — B2B Positioning & Top-of-Funnel Messaging (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT lead B2B outbound posts or landing-page headlines with ambiguous industry jargon (e.g., "Robotic Process Automation") without immediately disambiguating software from physical hardware above the fold.

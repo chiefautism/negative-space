@@ -1,9 +1,9 @@
-# Live Events, Festivals & Venues (`87` distilled walls · `10` Diamond S3)
+# Live Events, Festivals & Venues (`90` distilled walls · `10` Diamond S3)
 
 > Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `EVENT-050` — cgl_custody_exclusion_deferred_delivery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume commercial liability insurance covers sold third-party property or livestock held on-site for deferred delivery simply because title passed or a stampede broke physical control
@@ -329,6 +329,18 @@
 - **WHY:** Under card-network future-delivery rules, acquirers bear secondary refund liability for up to 120 days after the event occurs; when ticket volume surges for a distant date, automated risk engines freeze payouts or impose 10-30% rolling reserves, starving the promoter of working capital right when venue and vendor deposits come due.
 - **PROOF:** Stripe and card-network future-delivery guidance confirm Visa/Mastercard grant cardholders up to 120 days from the event date (not purchase date) to dispute non-delivery, triggering 10%-30% rolling reserves for 90-180 days or full 120-day payout freezes on event-volume spikes. ([source](https://docs.stripe.com/disputes/how-disputes-work))
 
+### `EVENT-142` — tour_guarantee_deferred_revenue (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT book arena or festival tours on fixed artist guarantees assuming advance ticket cash funds production or that cancellation insurance covers attendance shortfalls
+- **WHEN:** When underwriting live concert tours or music festivals with 4-8 month advance booking cycles and fixed talent guarantees
+- **WHY:** Promoters bear 100% of downside operating leverage on fixed guarantees and rising production costs while GAAP deferred revenue restricts ticket cash recognition until performance, leaving zero margin buffer if ticket velocity stalls or shows cancel under deductible limits.
+- **PROOF:** Liberty Live Holdings / Live Nation Form 10-K (FY2025, filed 2026): tours are booked 4-8 months ahead with fixed guarantees and upfront production costs while ticket proceeds sit in deferred revenue until show night; Live Nation discloses cancellation policies carry deductibles and may be insufficient, while facing a May 2024 DOJ antitrust suit seeking Ticketmaster divestiture. ([source](https://www.libertyliveholdings.com/investors/sec-filings/all-sec-filings/content/0001104659-26-020657/tmb-20251231x10k.htm))
+
+### `EVENT-144` — municipal_permit_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept municipal permits combining flat daily per-device right-of-way fees with strict fleet caps and mandatory equity-zone deployment quotas without off-peak flexing.
+- **WHEN:** When bidding on city RFPs or negotiating municipal micro-mobility operating permits.
+- **WHY:** Daily per-vehicle fees convert municipal access into a fixed rent expense regardless of rides/day, while mandatory low-density equity-zone quotas force operators to park capped inventory in low-utilization neighborhoods where revenue per device falls below fixed daily fees plus rebalancing cost.
+- **PROOF:** Municipal frameworks like Santa Monica's $1/device/day public right-of-way fee alongside SFMTA/municipal permit fees, fleet caps, and mandatory equity-zone availability rules force operators to pay fixed per-unit daily levies and absorb deadhead rebalancing into low-yield zones. ([source](https://patch.com/california/santamonica/city-council-bans-electric-scooters-santa-monica-bike-paths))
+
 ### `EVENT-119` — vendor_vehicle_securing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on locking a single wagon wheel as a substitute for physical hitching or tethering when parking animal-drawn rigs near loud street events.
 - **WHEN:** When delivery personnel leave an animal-drawn wagon facing or adjacent to a noisy street procession and depend solely on a wheel lock.
@@ -377,7 +389,7 @@
 - **WHY:** Personally triggering pyrotechnics that ignite a fatal venue fire establishes direct criminal causation, resulting in felony involuntary manslaughter prosecution against the individual operator
 - **PROOF:** Criminal prosecution following The Station nightclub fire (2003): Great White tour manager Daniel Biechele pleaded guilty to 100 counts of involuntary manslaughter and was sentenced to 15 years in prison (4 years to serve) ([source](https://en.wikipedia.org/wiki/The_Station_nightclub_fire))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `EVENT-037` — crowd_density_agency_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on attendee self-restraint, verbal warnings, or anti-pushing etiquette to prevent crowd crushes in packed corridors or gathering spaces.
@@ -480,6 +492,12 @@
 - **WHEN:** Launching or scaling a physical B2B trade show inside tier-one unionized North American convention centers
 - **WHY:** Show organizers only collect booth-rental revenue, yet exhibitors evaluate ROI against all-in participation cost including mandatory union setup and monopolistic dock-to-booth drayage; hidden drayage/labor shocks drive mid-tier exhibitor non-renewal even when booth pricing is flat.
 - **PROOF:** Trade-show operational analyses (MAPD Events) document that major unionized convention centers in Las Vegas, Chicago, and Orlando bar exhibitors from self-assembling booths or plugging in electronics and levy dock-to-booth drayage fees that sharply inflate total exhibitor budgets beyond booth rental. ([source](https://mapdevents.com/event-force-majeure-clause/))
+
+### `EVENT-143` — venue_merch_hall_fee_erosion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model arena or amphitheater tour profitability on 100% gross merchandise receipts without deducting 25%-35% venue 'hall fees' at settlement
+- **WHEN:** When budgeting tour P&L waterfalls and night-of-show venue settlements for mid-to-large touring acts
+- **WHY:** With ticket margins compressed by production, freight, and crew inflation, merch is often the tour's primary net profit engine; losing 25%-35% off the gross top line (before 30%-40% garment COGS and seller fees) flips profitable routing dates into cash-negative losses.
+- **PROOF:** UpSound Music Business Glossary (Venue Merch Cut): mid-to-large venues, arenas, and major amphitheaters routinely take 25%-30% (and up to 35% on soft goods/apparel) of gross merchandise sales at settlement regardless of venue contribution to production COGS. ([source](https://upsound.org/en/glossary/merch-cut/))
 
 ### `EVENT-130` — concession_beverage_dispensing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT tie concession servers to manual drink pours that block parallel tasks when bottoms-up taps can shave 5 to 15 seconds per transaction.

@@ -1,9 +1,9 @@
-# Open Source & Platform Governance (`68` distilled walls · `9` Diamond S3)
+# Open Source & Platform Governance (`69` distilled walls · `9` Diamond S3)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
 
 ### `OSS-004` — specification_governance_bus_factor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely on the `proxy-wasm` GitHub organization (`proxy-wasm/spec`) as an actively maintained upstream specification for cross-proxy Wasm ABI compatibility.
@@ -130,6 +130,12 @@
 - **WHEN:** An open-source vendor relies on perpetual, irrevocable contributor CLAs as an embedded real option to lock down licensing once hyperscalers monetize the project
 - **WHY:** Springing the CLA trap alienates external contributors and proves to hyperscalers and enterprise OSPOs that upstream code is hostage to unilateral commercial pivots, instantly uniting rivals around API-compatible foundation forks governed by DCOs that cap the vendor's future TAM.
 - **PROOF:** After HashiCorp used its CLA-backed control to move Terraform from MPL 2.0 to BSL 1.1 (Aug 2023), Elastic moved Elasticsearch from Apache 2.0 to SSPL/Elastic License (Jan 2021), and Redis moved from BSD to RSALv2/SSPLv1 (Mar 2024), the ecosystem launched Linux Foundation drop-in forks—OpenTofu, OpenSearch, and Valkey—using Developer Certificates of Origin (DCOs) instead of CLAs, while enterprise OSPOs began restricting engineers from signing corporate CLAs. ([source](https://safeguard.sh/resources/blog/oss-contributor-license-agreements-review))
+
+### `OSS-089` — mv3_remotely_hosted_logic_ban (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER build browser extensions that execute remote JSON command trees, rule interpreters, or eval() payloads under Chrome Manifest V3
+- **WHEN:** Designing dynamic scraper selectors, remote rule engines, or A/B feature-flag logic for Chrome extensions
+- **WHY:** Any extension architecture that ships behavior changes via remote rule interpreters bypasses store review and triggers Blue Argon takedowns, breaking rapid-iteration SaaS workflows that rely on server-pushed logic.
+- **PROOF:** Chrome Web Store violation ID Blue Argon ("Additional requirements for Manifest V3") explicitly triggers rejection or removal not only for external <script> tags and eval(), but also for "building an interpreter to run complex commands fetched from a remote source, even if those commands are fetched as data." ([source](https://developer.chrome.com/docs/webstore/troubleshooting))
 
 ### `OSS-003` — licensing_and_legal (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT adopt source-available software under a noncompete license assuming source-code visibility grants open-source freedom.

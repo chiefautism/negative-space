@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`211` distilled walls · `24` Diamond S3)
+# AI, Machine Learning & Data Science (`213` distilled walls · `24` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (112)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (114)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -604,6 +604,18 @@
 - **WHEN:** Packaging upstream LLM APIs for B2B buyers in a market where per-token rates fall rapidly while newer flagship models launch at higher price tiers.
 - **WHY:** Pass-through pricing destroys margin leverage in both directions: upstream API price cuts automatically shrink your ARPU so you capture zero margin expansion, while stepping up to a 3x-costlier frontier model triggers margin compression because contracts lock the markup formula.
 - **PROOF:** Causo documents that when OpenAI cut GPT-4o realtime audio token prices by 60% and cached audio input by 87.5% in December 2024, 1:1 pass-through contracts dropped vendor revenue per user in lockstep while leaving vendors unable to raise prices for costlier next-gen models without renegotiation. ([source](https://hub.causo.ai/guides/how-to-price-ai-product-token-costs-margins-2026))
+
+### `AIML-319` — rtb_bidstream_harvesting_ban (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER capture and retain consumer location or device identifiers from real-time bidding (RTB) ad-exchange bidstreams to construct persistent data-broker profiles.
+- **WHEN:** Sourcing low-cost geolocation, device-graph, or foot-traffic telemetry via programmatic ad-exchange listener seats.
+- **WHY:** Ad-exchange bidstreams broadcast unconsented latitude/longitude and MAIDs at near-zero marginal cost; the FTC treats secondary capture outside auction participation as an inherent Section 5 unfair practice, severing the broker's primary upstream supply channel overnight.
+- **PROOF:** FTC Final Order against Mobilewalla, Inc. (Jan 2025): First FTC order banning a broker from collecting consumer data from online RTB ad exchanges for any purpose other than participating in those specific auctions, alongside a ban on sensitive-location sales. ([source](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-order-banning-mobilewalla-selling-sensitive-location-data))
+
+### `AIML-320` — contributory_network_provenance_decay (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale a give-to-get contributory contact network or broker-resale stack without tracking opt-out decay rates and contractual audit trails across third-party sub-vendors.
+- **WHEN:** Building B2B contact/intent databases powered by free browser-extension contributors and secondary data-broker feeds.
+- **WHY:** Contributory networks suffer non-linear quality decay when privacy-conscious users opt out or churn from the free tier, while opaque upstream broker feeds leave the aggregator unable to prove lawful collection under GDPR/CCPA audits.
+- **PROOF:** ZoomInfo Form S-1 (2020, Item 1A): Relies on ~50M daily contact record events from free Community Edition users and paying customers alongside third-party data brokers, explicitly warning it cannot verify with complete certainty third-party broker legal compliance and that rising opt-outs degrade database accuracy. ([source](https://www.sec.gov/Archives/edgar/data/1794515/000162828020008444/zoominfos-1a3.htm))
 
 ### `AIML-006` — attention_kernels (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not dispatch sparse MLA attention to `flash_mla_sparse_fwd` or omit dual-cache (`extra_k_cache`), `attn_sink`, and per-token-topk handling on SM8x GPUs; use a portable Triton `bf16` sparse-MLA fallback instead.

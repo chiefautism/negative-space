@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`86` distilled walls · `11` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`92` distilled walls · `12` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -40,6 +40,12 @@
 - **WHEN:** When performing analytical QC or supplier qualification on single-dose oral capsules or blister packs marketed as herbal sexual-enhancement dietary supplements.
 - **WHY:** Illicit upstream suppliers spike unapproved structural analogues of sildenafil alongside sildenafil and tadalafil to evade standard single-target retention-time screens; uncharacterized analogues retain vasodilatory potency that triggers life-threatening hypotension with nitrates and classifies the product as an unapproved drug.
 - **PROOF:** FDA Class I Drug Recall D-1336-2014 (Schindele Enterprises dba Midwest Wholesale): SEXY MONKEY 2000 mg 1-count blister dietary supplements were found to contain undeclared sildenafil, an analogue of sildenafil, and/or tadalafil. ([source](https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-1336-2014%22))
+
+### `LAB-144` — medicaid_amp_rebate_cap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER keep legacy drugs with cumulative CPI-U price hikes active in Medicaid after ARPA Section 9816 without modeling >100% AMP rebates.
+- **WHEN:** Managing portfolio pricing, WAC resets, or Medicaid Drug Rebate Program participation for mature branded or specialty SKUs.
+- **WHY:** With the 100% Average Manufacturer Price (AMP) rebate cap eliminated on Jan 1, 2024, accumulated CPI-U inflationary penalties can push mandatory Medicaid rebates above 100% of AMP—forcing the manufacturer to lose money on every unit dispensed to Medicaid.
+- **PROOF:** Section 9816 of ARPA (2021) eliminated the 100% AMP Medicaid rebate cap effective Jan 1, 2024, creating negative net-revenue exposure on legacy drugs and forcing WAC cuts (e.g., insulins) or branded discontinuations (e.g., Flovent) in favor of authorized generics. ([source](https://www.kff.org/medicaid/what-are-the-implications-of-the-recent-elimination-of-the-medicaid-prescription-drug-rebate-cap/))
 
 ### `LAB-015` — parenteral_presystemic_loss (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume switching from oral to intravenous (IV) or intramuscular (IM) administration eliminates first-pass metabolism for every drug
@@ -250,6 +256,36 @@
 - **WHEN:** During closure material change control and multi-tier labeling artwork synchronization for parenteral vials (e.g., 0.9% Sodium Chloride 20 mL single-dose vials in 25-unit trays).
 - **WHY:** If stopper procurement or batch substitution introduces natural rubber latex while primary vial labels, tray labels, and package inserts still print latex-free claims, clinicians rely on the label during routine IV flushes and expose sensitized patients to life-threatening Type I anaphylaxis.
 - **PROOF:** FDA Class I Recall D-0299-2019 (Fresenius Kabi USA, LLC, 0.9% Sodium Chloride Injection, USP, 20 mL single-dose vial, NDC 63323-186-20, product codes 918610/918620, 2018-12-12): insert, tray, and vial labels falsely stated stoppers did not contain latex while batches used natural rubber latex stoppers. ([source](https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0299-2019%22))
+
+### `LAB-141` — generic_gpo_supply_contracts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign hospital GPO or wholesaler generic supply contracts with uncapped failure-to-supply penalties lacking a cGMP/FDA remediation force-majeure carve-out.
+- **WHEN:** Negotiating GPO or Big-Three wholesaler supply agreements for commodity sterile injectables or ophthalmic generics.
+- **WHY:** An FDA Warning Letter or plant halt cuts output and freezes ANDA pipeline approvals simultaneously, while GPO failure-to-supply clauses force the manufacturer to reimburse buyers for the price spread of replacement spot purchases—accelerating remediation cash burn into liquidation.
+- **PROOF:** Akorn Pharmaceuticals received 2019 FDA Warning Letters (Decatur, IL; Somerset, NJ) after Fresenius exited a $4.3B buyout, triggering GPO/wholesaler failure-to-supply penalties, Chapter 11 bankruptcy in May 2020, and U.S. plant liquidation in early 2023. ([source](https://endpoints.news/while-akorn-works-to-revive-its-fortunes-the-fda-hits-it-with-another-warning-letter/))
+
+### `LAB-142` — outsourcing_503b_bulks_list (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER capitalize a Section 503B outsourcing facility assuming bulk API powder compounding can survive shortage resolution without Bulks List inclusion.
+- **WHEN:** Underwriting cleanroom capex for a 503B outsourcing facility compounding from bulk drug substances rather than FDA-approved finished vials.
+- **WHY:** Section 503B prohibits bulk-substance compounding unless the API is either on the active shortage list or approved on FDA's 503B Bulks List; FDA can exclude APIs altogether for lacking structural clinical need once branded pens or vials are commercially available.
+- **PROOF:** Under 21 U.S.C. § 353b, FDA moved to exclude GLP-1 bulk substances from the 503B bulks list for lacking structural 'clinical need' when approved commercial products exist, cutting off bulk-powder outsourcing capacity. ([source](https://www.fda.gov/news-events/press-announcements/fda-proposes-exclude-semaglutide-tirzepatide-and-liraglutide-503b-bulks-list))
+
+### `LAB-143` — sterile_compounding_cgmp (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite 503B sterile outsourcing acquisitions on state-pharmacy margins without pricing full FDA/DOJ consent-decree shutdown risk.
+- **WHEN:** Acquiring or operating a commercial Section 503B sterile injectable compounding facility supplying hospital systems.
+- **WHY:** 503B facilities face full FDA cGMP inspections and federal permanent-injunction consent decrees; prolonged plant suspensions over sterility observations destroy hospital supply contracts and trigger asset write-downs that dwarf thin injectable margins.
+- **PROOF:** AmerisourceBergen bought PharMEDium for ~$2.58B in 2015, suspended its Memphis plant in late 2017 after FDA Form 483 findings, signed a May 2019 DOJ/FDA consent decree, and permanently shut PharMEDium down in Jan 2020 with >$323M in pre-tax write-downs; Athenex exited 503B in Dec 2022 before its 2023 Chapter 11 filing. ([source](https://www.beckersasc.com/uncategorized/amerisourcebergen-halts-pharmedium-compounding-operations-5-details/))
+
+### `LAB-145` — section_340b_duplicate_discount (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER distribute outpatient drugs through 340B contract pharmacies without claims-level controls separating 340B units from Medicaid MCO rebates.
+- **WHEN:** Setting gross-to-net accruals for outpatient drugs dispensed via 340B covered entities' third-party contract pharmacies.
+- **WHY:** Static fee-for-service Medicaid Exclusion File (MEF) lists miss Medicaid Managed Care (MCO) and contract-pharmacy dispensing, causing manufacturers to pay both an upfront 340B ceiling discount and a retroactive Medicaid rebate on the exact same unit despite statutory prohibitions.
+- **PROOF:** Although 42 U.S.C. § 256b(a)(5)(A)(i) bars duplicate 340B and Medicaid discounts, fee-for-service Medicaid Exclusion File (MEF) tracking failed to prevent duplicate-discount leakage across contract pharmacies and Medicaid MCOs, prompting manufacturers to adopt 340B Rebate Models. ([source](https://www.edgewortheconomics.com/antitrustprescription-340B-duplicate-discounts))
+
+### `LAB-146` — compounding_503a_inordinate_copy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale a 503A pharmacy post-shortage using mass-marketed telehealth templates that add minor additives to mimic a commercial drug.
+- **WHEN:** Operating a telehealth-to-503A patient-specific compounding channel after FDA removes a blockbuster GLP-1 or peptide from shortage.
+- **WHY:** Section 503A forbids compounding 'essentially a copy' regularly or in inordinate amounts; standardized telehealth workflows lacking individualized prescriber documentation of a genuine clinical difference (like an excipient allergy) violate federal law.
+- **PROOF:** Under 21 U.S.C. § 353a and FDA guidance, 503A pharmacies cannot compound 'essentially a copy' regularly or in inordinate amounts unless an individual prescriber documents a clinically relevant patient-specific 'significant difference' such as an excipient allergy. ([source](https://www.drugtopics.com/view/glp-1-no-longer-on-fda-s-drug-shortage-list))
 
 ### `LAB-130` — elisa_standard_reconstitution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pipette up and down when first adding reconstitution buffer to a lyophilized ELISA protein standard vial.

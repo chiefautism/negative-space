@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`103` distilled walls · `16` Diamond S3)
+# Clinical Trials & Medicine (`116` distilled walls · `20` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -82,6 +82,30 @@
 - **WHEN:** When allocating discovery R&D or pricing licensing deals for small-molecule drugs in oncology, cardiovascular, or neurodegenerative diseases.
 - **WHY:** Under the Inflation Reduction Act, small molecules become eligible for Medicare price selection at year 7 with Maximum Fair Price taking effect at year 9—4 years earlier than biologics' 13-year window—truncating peak commercial years and destroying post-approval indication expansion NPV.
 - **PROOF:** Industry tracking post-IRA shows early-stage VC funding for small molecules fell up to 70% (with biologics outpacing small molecules 10x in tracked cohorts), years 10–13 account for roughly one-third of lifetime small-molecule revenue, and ~78% of surveyed biotech executives/VCs reported delaying or canceling early small-molecule projects. ([source](https://cahc.net/wp-content/uploads/2025/04/CAHC-Understanding-the-Inflation-Reduction-Acts-Pill-Penalty.pdf))
+
+### `BIO-168` — pharmacy_pbm_dir_cashflow (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER forecast pharmacy liquidity across a PBM fee-reform transition without modeling overlapping retroactive clawback settlements and lower upfront POS pay.
+- **WHEN:** Modeling working capital or debt covenants for independent or retail pharmacies dispensing Medicare Part D prescriptions across regulatory cutovers.
+- **WHY:** Eliminating future retroactive DIR fees on Jan 1, 2024 forced pharmacies into a cash-flow 'double dip'—paying off retroactive 2023 DIR clawbacks simultaneously while receiving sharply reduced upfront 2024 point-of-sale reimbursements, draining operating cash overnight.
+- **PROOF:** CMS reported retroactive Part D DIR fees surged >100,000% (2010–2020) before shifting concessions to point-of-sale on Jan 1, 2024; the resulting 2024 'DIR hangover / double dip' squeezed pharmacy cash reserves and contributed to Rite Aid's Chapter 11 store closures. ([source](https://www.benefitsblake.com/articles/dir-fees-employers-never-see))
+
+### `BIO-174` — drug_preclusion_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT formulate a supplement around a trendy active ingredient assuming a filed 75-day NDIN protects against drug preclusion
+- **WHEN:** Selecting novel longevity, cannabinoid, or amino-acid derivative ingredients for dietary supplement commercialization
+- **WHY:** An FDA NDIN acknowledgment letter is not a safety approval; if a pharmaceutical sponsor filed an IND before documented U.S. supplement sales, 21 U.S.C. § 321(ff)(3)(B) retroactively renders the entire inventory an illegal adulterated food or unapproved drug.
+- **PROOF:** Under 21 U.S.C. § 321(ff)(3)(B), the FDA excludes articles approved as new drugs (e.g., CBD via Epidiolex) or studied under public IND clinical trials prior to food/supplement marketing, even if an NDIN is submitted under 21 CFR 190.6. ([source](https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd))
+
+### `BIO-176` — ftc_contempt_disgorgement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume the Supreme Court's AMG Capital ruling protects supplement executives from multi-million-dollar FTC monetary judgments
+- **WHEN:** Continuing aggressive weight-loss, cognitive, or performance claims after an FTC consent decree or rule violation
+- **WHY:** Founders misread AMG Capital as ending FTC financial claws, yet contempt proceedings, ROSCA, and Section 19 rule enforcement bypass Section 13(b) entirely and impose tens of millions in personal and corporate sanctions.
+- **PROOF:** Even after AMG Capital curbed FTC Section 13(b) equitable disgorgement, the 11th Circuit and Supreme Court upheld a $40 million contempt sanction against Hi-Tech Pharmaceuticals and CEO Jared Wheat for violating an existing federal injunction. ([source](https://www.ftc.gov/news-events/news/press-releases/2017/10/us-district-court-rules-ftcs-favor-imposes-40-million-judgment-against-weight-loss-supplement))
+
+### `BIO-180` — prop65_heavy_metal_bounty (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship mineral cosmetics or herbal/protein supplements into California without lot-level heavy-metal assays against Prop 65's 0.5 mcg/day lead limit
+- **WHEN:** Selling zinc/titanium mineral sunscreens, pigmented cosmetics, or botanical/plant-protein supplements nationwide without state-level toxicology screens
+- **WHY:** Natural soil-derived botanicals and mineral pigments routinely exceed 0.5 µg/day of lead; because Prop 65 reverses the litigation economics onto defendants, 60-day notices routinely force five-to-six-figure settlements and reformulations.
+- **PROOF:** California Proposition 65 sets a 0.5 micrograms/day lead MADL and empowers private "bounty hunter" plaintiffs via 60-day notices carrying up to $2,500/day per-violation civil penalties plus plaintiff attorney fees, shifting safe-exposure proof onto the brand. ([source](https://www.khlaw.com/insights/november-2025-bounty-hunter-plaintiff-claims))
 
 ### `BIO-004` — clinical_pharmacology_drug_safety (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not conduct or continue multiple-dose pharmacokinetic drug-drug interaction (DDI) regimens pairing sitaxsentan with sildenafil or tadalafil for Pulmonary Arterial Hypertension without accounting for sitaxsentan-associated hepatic injury risk.
@@ -389,6 +413,36 @@
 - **WHY:** Unlike Big Pharma Phase 3 trials, early-stage biotech trials cancel or throttle enrollment immediately when capital markets tighten; cancellation spikes north of 6%–7% of beginning backlog leave pre-hired CRA headcount unabsorbed on the bench while ASC 606 unbilled receivables and DSO climb due to sponsor milestone disputes.
 - **PROOF:** Syneos Health's clinical backlog shrank from $7.5B (end of 2021) to $6.8B (end of 2022) amid biotech funding cancellations, contributing to a ~52% 12-month share drop and 2023 private-equity buyout; separately, ICON plc dropped 37%–40% in Feb 2026 during an internal investigation into 2023–2024 revenue overstatements. ([source](https://firstwordpharma.com/story/5710033))
 
+### `BIO-170` — pbm_mac_transparency_evasion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on state MAC transparency laws to guarantee positive generic dispensing margins under PBM network contracts.
+- **WHEN:** Evaluating state Maximum Allowable Cost (MAC) appeal statutes or projecting generic pharmacy gross-margin floors.
+- **WHY:** Even when state MAC laws regulate per-claim generic pricing lists, PBMs bypass per-claim floors through aggregate effective-rate reconciliations and blanket DIR adjustments across a pharmacy's entire network volume.
+- **PROOF:** FTC Section 6(b) PBM inquiry analysis documented how PBMs historically circumvented state MAC transparency laws via network-wide retroactive effective-rate adjustments and blanket DIR concessions after the point of sale. ([source](https://www.ftc.gov/system/files/ftc_gov/pdf/pharmacy-benefit-managers-staff-report.pdf))
+
+### `BIO-171` — pbm_vertical_steering_spread (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model an unaffiliated specialty pharmacy's economics against the specialty-generic margin pool captured by Big-3 PBM-owned pharmacies.
+- **WHEN:** Benchmarking specialty pharmacy take-rates or launching an independent dispensing model for high-cost oncology, HIV, or MS generics.
+- **WHY:** Vertically integrated PBMs steer high-margin specialty generics to their own affiliated pharmacies—capturing massive markups above NADAC—while excluding or squeezing unaffiliated independents through opaque reimbursement caps.
+- **PROOF:** FTC's second interim 6(b) PBM staff report found the Big 3 PBMs (Caremark, Express Scripts, OptumRx) and affiliated pharmacies generated >$7.3B above estimated acquisition cost (NADAC) in 2017–2022 via hundreds-to-thousands-of-percent markups on cancer, HIV, and MS specialty generics. ([source](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-releases-second-interim-staff-report-prescription-drug-middlemen))
+
+### `BIO-172` — cosmetic_drug_classification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market a cosmetic with cellular-repair, collagen-production, or skin-healing claims under cosmetic labeling rules
+- **WHEN:** Drafting packaging, web copy, or social ads for topical serums, anti-aging creams, or acne-adjacent skincare
+- **WHY:** Unlike dietary supplements under DSHEA, cosmetics have zero structure/function safe harbor; any physiological-modification claim legally converts the SKU into an unapproved new drug subject to 15-day FDA warning-letter remediation, import detention, and seizure.
+- **PROOF:** FD&C Act 21 U.S.C. § 321(g)(1) classifies products intended to affect body structure/function or treat conditions like eczema as unapproved new drugs under §§ 505(a) and 502, triggering FDA Warning Letters and parallel FTC Section 5 scrutiny. ([source](https://www.offitkurman.com/offit-kurman-blogs/fda-and-ftc-legal-boundaries-for-cosmetics))
+
+### `BIO-177` — cmo_moq_stability_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit to commercial CMO MOQ runs or sign acceptance clauses before real-time stability passes in final primary packaging
+- **WHEN:** Executing Master Service Agreements and opening commercial POs for active skincare (Vitamin C, retinol) or probiotics
+- **WHY:** Scaling to 50,000+ MOQ units before final-container stability finishes converts packaging-formula incompatibilities into stranded raw-material and batch-scrap write-offs—plus mandatory recalls and tort liability if fault allocation isn't carved out in the MSA.
+- **PROOF:** Under MoCRA and 21 CFR Part 111, stability failures (active degradation, preservative collapse, container leaching) trigger mandatory FDA recall authority and hand plaintiffs "negligence per se" liability when cGMP or safety substantiation records fail. ([source](https://www.gtlaw.com/en/insights/2022/12/potential-litigation-impacts-of-the-modernization-of-cosmetics-regulation-act-of-2022))
+
+### `BIO-178` — otc_sunscreen_spf_drift (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT formulate or market an SPF sunscreen under cosmetic-only stability assumptions without full OTC Monograph M020 and 21 CFR 201.327 testing
+- **WHEN:** Launching mineral or chemical SPF moisturizers, tinted balms, or spray sunscreens with third-party CMOs
+- **WHY:** Any formulation-to-packaging drift that drops determined SPF below the principal display panel rating turns the batch into an adulterated/misbranded OTC drug, triggering FDA enforcement and retailer-wide recalls.
+- **PROOF:** Sunscreens are regulated as OTC drugs under CARES Act Monograph M020 (replacing stayed 21 CFR Part 352), requiring in vivo SPF (21 CFR 201.327(i)) and Broad Spectrum (201.327(j)) validation where stability-induced SPF drift below label claim forces misbranding recalls. ([source](https://www.fda.gov/media/122882/download))
+
 ### `BIO-016` — interventional_endoscopy_oncology (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN:** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
@@ -425,6 +479,24 @@
 - **WHY:** Liquid dimethylmercury penetrates standard laboratory gloves and absorbs through intact skin—compounded by prolonged glove wear and sweat—allowing even 2 drops without bare-skin contact to produce lethal blood mercury levels exceeding 4,000 mcg/L (4,000x the upper limit of normal).
 - **PROOF:** Chubbyemu / NEJM 1998; 338:1672-1676 ('A Scientist Spilled 2 Drops Organic Mercury On Her Hand'): Dartmouth chemistry professor Dr. Karen Wetterhahn spilled 2 drops of dimethylmercury onto the back of her gloved hand while sweating inside gloves, cleaned up per protocol, and developed blood mercury over 4,000 mcg/L. ([source](https://www.youtube.com/watch?v=NJ7M01jV058))
 
+### `BIO-173` — implied_disease_claims (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on the mandatory DSHEA disclaimer to shield brand names, meta-tags, or customer testimonials implying disease treatment
+- **WHEN:** Naming supplement SKUs, configuring SEO meta-tags, or publishing buyer reviews alongside structure/function copy
+- **WHY:** Founders treat the DSHEA disclaimer as a legal forcefield, yet 21 CFR 101.93(g) treats contextual references to abnormal biomarkers, diseased organs, or user-reported symptom cures as illegal drug claims that bypass structure/function eligibility.
+- **PROOF:** Under 21 CFR § 101.93(g), the FDA evaluates overall context—including brand names, vignettes, symbols, and meta-tags—meaning implied disease claims convert a supplement into an unapproved new drug regardless of the disclaimer, and require ODSP notification within 30 days of first marketing. ([source](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93))
+
+### `BIO-175` — ftc_substantiation_penalties (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on ingredient-supplier white papers or animal studies to substantiate cosmetic or supplement efficacy claims after 2022
+- **WHEN:** Approving clinical-sounding efficacy copy ("reduces hair loss", "boosts cellular energy") for beauty or nutraceutical ads
+- **WHY:** Once placed on notice via FTC Penalty Offense letters, unsubstantiated claims lacking human RCTs trigger statutory civil penalties exceeding $50,000 per ad impression or violation without needing a prior cease-and-desist order.
+- **PROOF:** The FTC Health Products Compliance Guidance replaced the 1998 supplement guide, extending rigorous randomized controlled human trial (RCT) substantiation expectations to cosmetics and OTC claims, backed by >$50,000 per-violation Penalty Offense notices under Section 5(m)(1)(B). ([source](https://www.dglaw.com/can-you-back-that-claim-up-ftc-sends-nearly-700-notices-about-substantiating-product-claims/))
+
+### `BIO-179` — lab_fraud_benzene_contamination (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER accept a single contract lab's SPF report or unvetted hydrocarbon aerosol propellant batch without independent analytical verification
+- **WHEN:** Qualifying contract testing laboratories for SPF/safety dossiers or sourcing hydrocarbon-propelled aerosol dry shampoos and sunscreens
+- **WHY:** Blind reliance on a single testing vendor or unscreened propellant lot exposes the brand to criminal-tainted invalidation of every compliance dossier on file or carcinogen-driven MDL class actions and recalls.
+- **PROOF:** AMA Laboratories owner Gabriel Letizia Jr. received 60 months in prison in May 2022 for a 30-year $46M fraud fabricating SPF/safety panel data for hundreds of beauty clients, while Valisure benzene detections triggered P&G's $8M aerosol MDL settlement and Unilever/Kenvue recalls. ([source](https://www.justice.gov/usao-sdny/pr/owner-consumer-products-testing-company-sentenced-60-months-prison-fraud-scheme))
+
 ### `BIO-003` — biostatistics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER compute statistical improbability or responder efficacy solely over subjects who passed a selection screen while omitting rejected subjects from the effective sample size.
 - **WHEN:** Evaluating high-scoring individuals, responders, or subcohorts filtered out of a larger initial screening pool.
@@ -449,7 +521,7 @@
 - **WHY:** Base rate neglect (extension neglect) breaks Bayes' theorem by conflating P(evidence | innocent) with P(innocent | evidence), ignoring general prevalence in favor of case-specific match statistics and producing invalid imputations of guilt or liability.
 - **PROOF:** William C. Thompson and Edward Schumann (1987) analysis of the prosecutor's fallacy and defense attorney's fallacy in DNA statistical evidence in court proceedings. ([source](https://en.wikipedia.org/wiki/Base_rate_fallacy))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -588,6 +660,12 @@
 - **WHEN:** When a biotech enters an option-based collaboration where Big Pharma pays a modest upfront fee for the right to opt in after Phase 1 or Phase 2a data.
 - **WHY:** Big Pharma preserves capital flexibility while requesting protocol amendments, extra safety cohorts, or expanded preclinical packages that stretch timelines; meanwhile the biotech funds trial operations, CMC scale-up, and headcount out of its own treasury, burning down its cash runway until it either faces a liquidity cliff or must accept distressed renegotiation terms.
 - **PROOF:** SEC Form 10-K collaboration footnotes show option fees are deferred ratably while partner delays, additional cohort requests, and ROFR/consent restrictions block third-party sublicensing and accelerate the biotech's standalone cash burn ahead of option expiry. ([source](https://liberigroup.com/licensing-deal-terms/))
+
+### `BIO-169` — pbm_pos_reimbursement_floor (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume banning retroactive PBM DIR clawbacks raises net pharmacy dispensing margins or prevents underwater prescriptions.
+- **WHEN:** Underwriting community pharmacy gross margin expansion following Medicare Part D point-of-sale DIR pricing reform.
+- **WHY:** Without post-fill clawbacks to true up adherence and generic metrics, PBMs pre-price worst-case performance into upfront point-of-sale rates—locking in immediate underwater fills below Wholesale Acquisition Cost (WAC) at the counter.
+- **PROOF:** After the Jan 1, 2024 CMS Part D POS rule took effect, PBMs lowered upfront point-of-sale reimbursements to the lowest possible contractual baseline to hedge performance risk, leaving pharmacies filling prescriptions below Wholesale Acquisition Cost (WAC). ([source](https://rxinsider.com/market-buzz/12500-cms-eliminates-retroactive-dir-fees/))
 
 ### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.

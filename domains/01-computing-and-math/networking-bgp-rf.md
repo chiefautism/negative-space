@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`98` distilled walls · `27` Diamond S3)
+# Networking, BGP, DNS, TCP & RF (`101` distilled walls · `29` Diamond S3)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `NET-006` — bgp_hijack_bounty_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
@@ -82,6 +82,12 @@
 - **WHEN:** Applying as a small or mid-sized regional ISP for multi-year federal broadband subsidies requiring bank-backed buildout guarantees.
 - **WHY:** Auction awards disburse zero cash until long-form approval, which demands an irrevocable bank Letter of Credit tying up credit lines or cash collateral; when interest rates spike or lenders pull back, winners fail qualification and forfeit awards with default penalties.
 - **PROOF:** FCC RDOF Auction 904 and BEAD financing reviews show stringent accredited-bank Letter of Credit mandates locked out small undercapitalized ISPs as credit tightened, contributing to major award denials led by LTD Broadband's rejected $1.3B RDOF bid. ([source](https://savelocalbroadband.com/deck-docs.php))
+
+### `NET-136` — ipv4_transfer_lock_and_justification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model IPv4 address blocks as liquid flip inventory or debt collateral without verifying ARIN NRPM 8.3/8.5 holding periods and utilization tests.
+- **WHEN:** When buying, selling, leasing, or financing ARIN-region IPv4 prefixes for VPS expansion or address-broker arbitrage.
+- **WHY:** ARIN NRPM Section 8.3 locks recently acquired IPv4 space from outbound transfer for 12 months, while Section 8.5 forces buyers to justify functional need (>=50% utilization within 24 months)—creating forced illiquidity and clawback/revocation exposure for false justification.
+- **PROOF:** ARIN Number Resource Policy Manual (NRPM) Section 8.3 bars source entities from transferring IPv4 space for 12 months after receiving an allocation/transfer, while Section 8.5 requires recipients to show plans to utilize at least 50% of requested space within 24 months. ([source](https://www.arin.net/resources/registry/transfers/))
 
 ### `NET-073` — cisco_ios_outbound_community_verification (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER treat 'show ip bgp neighbor ... advertised-routes' or 'debug ip bgp update out' on classic Cisco IOS as evidence of outbound community tagging.
@@ -347,7 +353,7 @@
 - **WHY:** An SWR meter computes SWR from the reflection coefficient relative to its internal reference impedance; mismatching the meter's design impedance against the line's characteristic impedance invalidates the reflection calculation and yields erroneous SWR readings.
 - **PROOF:** Coaxial transmission-line SWR measurement mismatch between 50-ohm and 75-ohm SWR meters and cables. ([source](https://en.wikipedia.org/wiki/Standing_wave_ratio))
 
-## Tier A — Empirical Failure Modes & Postmortems (41)
+## Tier A — Empirical Failure Modes & Postmortems (43)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -390,6 +396,12 @@
 - **WHEN:** When attempting to use inline Lua scripts inside envoy.http_connection_manager to substitute fallback JSON bodies on non-200 responses.
 - **WHY:** Envoy's Lua HTTP filter lacks support for setting or overwriting response body contents via response_handle:body():set(...), leaving fallback error-body rewriting unimplemented in Lua and letting raw upstream error text pass through.
 - **PROOF:** GitHub issue envoyproxy/envoy#5998 requesting response_handle:body():set('[]') capability in envoy.lua because setting response body contents in Lua was unsupported. ([source](https://github.com/envoyproxy/envoy/issues/5998))
+
+### `NET-134` — burstable_transit_ddos_exposure (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER buy unmitigated 95th-percentile burstable IP transit without upstream scrubbing or automated BGP FlowSpec/RTBH cutoff within 30 minutes.
+- **WHEN:** When operating colocation cages or VPS racks billed on 5-minute 95th-percentile port polling across a 30-day billing cycle.
+- **WHY:** The discarded top 5% of 5-minute samples covers only ~36 cumulative hours per month; once rolling or multi-day volumetric DDoS attacks exhaust that 36-hour grace window, un-scrubbed flood traffic entering your port redefines your 95th-percentile billing rate to the attack peak.
+- **PROOF:** Colocation 95th-percentile transit polls ports every 5 minutes and discards the top 5% (~36 hours per 30-day month); multi-day DDoS floods exceeding 36 cumulative hours reset the billable rate near the flood peak, turning a 50 Mbps baseline under a 1 Gbps flood into thousands of dollars in overages. ([source](https://guardx.to/learning/95th-percentile-billing))
 
 ### `NET-070` — ixp_ipv6_junos_prefix_filtering (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER apply published Juniper IPv6 BGP filter snippets verbatim or reject 2001::/32 and 2002::/16 with 'orlonger' on an IXP eBGP policy.
@@ -582,6 +594,12 @@
 - **WHEN:** When building Envoy binaries or container images for ARM architectures (such as Raspberry Pi) where official ARM images are absent
 - **WHY:** Repeated attempts to build Envoy on ARM using the standard Bazel workflow fail without architecture-specific build fixes, requiring a custom CMake build configuration paired with an ARM cross-compiler toolchain instead.
 - **PROOF:** envoyproxy/envoy#1861 (referencing #1781 and PR #1795): Team failed repeatedly with Bazel on ARM; working ARM build required custom CMake and a Pi cross-compiler. ([source](https://github.com/envoyproxy/envoy/issues/1861))
+
+### `NET-135` — ip_reputation_subnet_contagion (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave outbound TCP port 25 unblocked by default or place unvetted shared-subnet VPS tenants on the same /24 as production mail customers.
+- **WHEN:** When provisioning multi-tenant VPS, reseller hosting, or shared IPv4 allocations without automated egress quarantine and KYC.
+- **WHY:** When compromised tenants or snowshoe spammers generate unresolved abuse complaints, Spamhaus escalates from single-IP listings to entire /24 subnets, instantly breaking outbound SMTP for every clean customer on the block and exposing the hoster to rack termination.
+- **PROOF:** Spamhaus Blocklist (SBL) escalates persistent or structurally negligent host abuse to entire CIDR blocks/subnets (such as a /24 block of 256 IPs), causing Google, Microsoft, and Yahoo to reject mail for every clean tenant and prompting upstream carriers to threaten BGP disconnection. ([source](https://www.spamhaus.org/resource-hub/bulletproof-hosting/bulletproof-hosting-cutting-off-the-facilitators/))
 
 ### `NET-040` — audio_signal_processing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT apply equal percentage distortion limits to Intermodulation Distortion (IMD) and Total Harmonic Distortion (THD) in human-facing audio paths.

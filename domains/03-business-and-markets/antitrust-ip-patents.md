@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`116` distilled walls · `29` Diamond S3)
+# Antitrust, Patents & Trademarks (`135` distilled walls · `43` Diamond S3)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (118)
 
 ### `IP-054` — anda_filing_willful_infringement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER predicate a claim or finding of willful patent infringement under 35 U.S.C. § 271(e)(2) solely on a generic drugmaker's filing of an Abbreviated New Drug Application (ANDA).
@@ -148,6 +148,90 @@
 - **WHEN:** Monetizing or enforcing exclusively licensed patents against third-party infringers without holding outright legal assignment
 - **WHY:** Courts ignore 'magic words' like 'all right, title and interest' and look at the retained bundle of rights; if the licensor retains enforcement vetoes or reversion controls, the exclusive licensee lacks statutory standing under 35 U.S.C. § 281 and cannot litigate unless the licensor joins as co-plaintiff.
 - **PROOF:** In Lone Star Silicon Innovations LLC v. Nanya Technology Corp. (Fed. Cir. 2019), despite contract terms purporting to transfer 'all right, title and interest' to AMD patents, AMD's retained veto rights over litigation and sublicensing meant Lone Star lacked 'all substantial rights' under Waterman v. Mackenzie and could not sue infringers in its own name. ([source](https://www.quinnemanuel.com/the-firm/publications/using-special-purpose-vehicles-to-monetize-patents/))
+
+### `IP-152` — isa_license_change_of_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire a silicon design startup expecting its Architecture License Agreement (ALA) to survive change-of-control or shield against deliverable withholding without pre-closing licensor alignment
+- **WHEN:** Acquiring custom CPU/GPU design houses or negotiating semiconductor ISA Architecture License Agreements (ALAs)
+- **WHY:** IP licensors weaponize change-of-control termination notices, royalty-rate renegotiation demands, and withholding of mandatory verification deliverables (such as Compliance Kits and patches) to stall tape-outs and scare off OEM design-win partners years before a jury resolves breach claims.
+- **PROOF:** In Arm Ltd. v. Qualcomm (Nuvia acquisition), Arm sued to terminate/block Oryon cores under Nuvia's ALA; though a late-2024 jury cleared Qualcomm and an Oct 2026 Delaware federal jury found Arm breached Qualcomm's ALA and interfered with Meta talks by withholding Compliance Kit (ACK) verification files/patches ($2 nominal damages, pending 5-year multi-billion royalty suspension remedy), multi-year litigation threatened flagship launches. ([source](https://www.techpowerup.com/353776/qualcomm-legally-proves-arm-breached-its-license-wins-usd-2))
+
+### `IP-154` — hatch_waxman_skinny_label (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch an ANDA Section viii 'skinny label' generic while referencing brand equivalence or broad therapeutic claims in press releases or marketing.
+- **WHEN:** Commercializing a generic drug via FDA Section viii carve-out while method-of-use patents remain active on other indications.
+- **WHY:** A compliant FDA skinny label no longer shields a generic manufacturer from induced-infringement jury liability; routine launch press releases and promotional communications can be cited as active inducement across the carved-out patented use.
+- **PROOF:** In GlaxoSmithKline LLC v. Teva Pharmaceuticals USA, Inc., the Federal Circuit held that Teva's broader marketing, press releases, and communications around a Section viii carved-out generic provided evidence of induced patent infringement. ([source](https://www.drugpatentwatch.com/blog/skinny-labels-are-now-a-liability-how-gsk-v-teva-rewrote-generic-drug-strategy/))
+
+### `IP-155` — sub_hsr_roll_up_antitrust (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume sub-HSR veterinary clinic acquisitions stay exempt from federal antitrust divestitures and prior-approval consent decrees
+- **WHEN:** Executing regional veterinary specialty, emergency, or GP roll-up acquisitions across overlapping metro areas
+- **WHY:** While individual clinic purchases fall below Hart-Scott-Rodino reporting thresholds, cumulative local concentration in specialty and emergency care triggers retroactive FTC challenges. Settlements impose forced divestitures at fire-sale terms plus long-term prior-approval clauses that kill the speed advantage of future tuck-in M&A.
+- **PROOF:** In 2022, FTC consent orders targeting JAB Consumer Partners' acquisitions of SAGE Veterinary Partners and Ethos Veterinary Health forced clinic divestitures across overlapping markets in California, Texas, Colorado, Virginia, and Washington, D.C., plus strict fencing-in prior-notice and prior-approval mandates on future regional deals. ([source](https://www.ftc.gov/news-events/news/press-releases/2022/10/ftc-approves-final-order-against-jab-consumer-partners-protect-pet-owners-private-equity-firms))
+
+### `IP-157` — lanham_act_strict_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on "99.9%+ authentication accuracy" at marketplace scale as a legal defense against direct Lanham Act counterfeiting liability.
+- **WHEN:** When underwriting counterfeit risk, escrow or authentication SLAs, and brand-litigation exposure on a sneaker or luxury resale exchange.
+- **WHY:** Direct trademark counterfeiting under the Lanham Act attaches per verified counterfeit sale regardless of intent or statistical rarity across millions of orders; a few dozen leaked superfakes establish strict civil liability at summary judgment even when willfulness fails as a matter of law.
+- **PROOF:** In Nike, Inc. v. StockX LLC (Case No. 1:22-cv-00983, SDNY), Judge Valerie Caproni granted Nike partial summary judgment for direct Lanham Act counterfeiting over 37 verified counterfeit pairs (4 bought by Nike investigators and 33 sold to customer Roy Kim), rejecting StockX's de minimis scale defense before the parties settled with prejudice. ([source](https://www.thefashionlaw.com/nike-v-stockx-a-timeline-behind-the-trademark-lawsuit/))
+
+### `IP-158` — digital_twin_trademark_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mint or sell tokenized "vault receipts" or NFTs pegged to branded physical sneakers or watches without explicit brand licensing.
+- **WHEN:** When structuring fractionalized custody, vaulted digital receipts, or Web3 authentication twins for trademarked physical goods.
+- **WHY:** Courts treat factual disputes over whether a digital token functions as an independent branded product versus a mere storage receipt as triable consumer-confusion and trademark-dilution questions under the Lanham Act, preventing early dismissal at summary judgment and forcing costly jury-trial exposure.
+- **PROOF:** In Nike, Inc. v. StockX LLC (Case No. 1:22-cv-00983, SDNY), Judge Caproni denied StockX's summary judgment motion in full and sent Nike's trademark infringement, dilution, and false-advertising claims over StockX's "Vault NFTs" to a jury trial, prompting a pre-trial dismissal with prejudice. ([source](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv00983/574411/250/))
+
+### `IP-159` — first_sale_material_difference (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sell customized or refurbished vintage watches fitted with non-OEM dials, bezels, bracelets, or aftermarket diamonds as "Genuine" under the First Sale Doctrine.
+- **WHEN:** When sourcing, restoring, or listing modified pre-owned luxury watches or jewelry containing non-factory components.
+- **WHY:** Under the "material difference" exception to the trademark First Sale Doctrine, physically altering a genuine product (such as drilling dials, adding aftermarket stones, or swapping non-OEM bezels) while retaining the brand's trademark destroys first-sale immunity and transforms the item into an infringing or counterfeit good.
+- **PROOF:** In Rolex Watch USA, Inc. v. BeckerTime, LLC (5th Cir. 2024), the Fifth Circuit affirmed trademark infringement and a permanent injunction against BeckerTime for selling pre-owned Rolex watches altered with non-OEM bezels, refinished dials, and aftermarket diamond markers as "Genuine Rolex" (though laches barred profit disgorgement). ([source](https://law.justia.com/cases/federal/appellate-courts/ca5/22-10866/22-10866-2024-01-26.html))
+
+### `IP-160` — dsp_bundle_mechanical_dilution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model DSP statutory mechanical royalties on standalone music subscription ARPU without pricing in the Phonorecords IV bundle-allocation haircut
+- **WHEN:** When underwriting U.S. interactive streaming mechanical cash flows for publishing catalogs or negotiating DSP direct licenses under 17 U.S.C. § 115
+- **WHY:** Under the Phonorecords IV regulatory formula, pairing music with any non-music feature carrying 'more than token value' lets the DSP reclassify the entire tier as a bundle and allocate revenue away from the music mechanical pool, cutting publisher royalties nearly in half overnight.
+- **PROOF:** The MLC v. Spotify USA Inc. (S.D.N.Y. No. 1:24-cv-03809; Jan 29, 2025 dismissal with prejudice & Sept 1, 2026 denial of interlocutory appeal): Judge Analisa Torres held Spotify's inclusion of 15 audiobook hours in Premium qualified as a 'Bundled Subscription Offering' under 37 C.F.R. Part 385, shrinking the mechanical revenue base (NMPA estimated >$500M lost mechanicals; Spotify's contingent liability note grew to €538M / ~$619M). ([source](https://shrumdisney.com/2026/10/28/mlc-v-spotify-the-bundling-fight-isnt-over-and-the-number-keeps-growing/))
+
+### `IP-161` — unmatched_black_box_redistribution (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER distribute or acquire publishing rights without locking complete ISWC/ISRC/split metadata before the MLC 3-year unclaimed holding clock expires
+- **WHEN:** When onboarding a publishing catalog, releasing co-written tracks, or administering U.S. interactive streaming mechanicals
+- **WHY:** Unmatched mechanicals caused by missing ISWCs, unverified writer splits, or ISRC-to-work mismatches sit in escrow for 3 years and are then legally swept pro rata by market share to major publishers, permanently forfeiting independent catalog revenue.
+- **PROOF:** The MLC / Music Modernization Act (17 U.S.C. § 115): 21 DSPs transferred over $424M in historical unmatched 'black box' streaming mechanicals to The MLC; unclaimed funds held past the 3-year statutory holding period are redistributed by market share rather than returned to unregistered creators. ([source](https://www.themlc.com/news/billboard-mlc-receives-over-424m-unmatched-black-box-streaming-royalties))
+
+### `IP-162` — rerecording_sync_bypass (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire master recordings without simultaneous publishing control or an active re-recording restriction window if sync licensing drives your underwriting thesis
+- **WHEN:** When buying sound-recording (master) catalogs separately from the underlying musical composition publishing rights
+- **WHY:** Synchronization licensing requires dual clearance of both master and composition; once the short contractual re-recording blackout expires, the artist creates legally non-infringing re-records and steers 100% of lucrative film/TV/ad sync fees to the new masters, stranding the legacy master buyer.
+- **PROOF:** Taylor Swift / Big Machine re-recording bypass analysis (IPWatchdog, Jan 2025): under 17 U.S.C. §§ 114 and 115, once a label's contractual re-recording blackout (typically 2-5 years post-term/release) lapses, the songwriter-artist can re-record new masters and unilaterally withhold publishing consent for sync licenses on the original masters. ([source](https://ipwatchdog.com/2025/01/07/no-infringement-intended-taylor-swift-re-record-albums-look-music-copyright-contractual-rights/))
+
+### `IP-163` — statutory_termination_wmh_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on boilerplate 'work made for hire' clauses in post-1977 recording contracts to extinguish an artist's 35-year statutory termination right
+- **WHEN:** When modeling perpetual terminal values on post-1977 U.S. sound recording or publishing catalog acquisitions
+- **WHY:** Federal copyright termination under 17 U.S.C. § 203 is non-waivable notwithstanding any agreement to the contrary; catalogs approaching year 35 from grant execution face abrupt U.S. title reversion back to the artist or statutory heirs, collapsing perpetual DCF terminal values.
+- **PROOF:** Waite v. UMG Recordings, Inc., 450 F. Supp. 3d 430 (S.D.N.Y. 2020): Judge Lewis A. Kaplan denied UMG's motion to dismiss artist Section 203 termination claims, holding that 17 U.S.C. § 203 grants an inalienable 35-year termination right and sound recordings are not an enumerated 'work made for hire' category under § 101. ([source](https://law.ucla.edu/sites/default/files/PDFs/ITLP_General/Waite%20v.%20UMG%20Recordings%2C%20Inc.pdf))
+
+### `IP-164` — termination_territorial_split (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a 17 U.S.C. § 203 or § 304 copyright termination notice cleanly recaptures worldwide catalog rights into a single unencumbered global chain of title
+- **WHEN:** When valuing terminated U.S. catalogs or underwriting global sync/administration deals spanning the 35-year termination window
+- **WHY:** Statutory termination splits U.S. rights back to the creator while leaving foreign sub-publishing and collection rights with the original grantee (or in circuit-split litigation after Vetter), paralyzing global sync clearances and forcing costly buy-back settlements.
+- **PROOF:** 17 U.S.C. § 203(b)(5) & Vetter v. Resnik analysis (Wolters Kluwer Copyright Blog): § 203(b)(5) states termination affects only rights arising under U.S. Title 17 and 'in no way affects rights arising under any other... foreign laws,' creating a U.S.-vs-foreign rights split further destabilized by the Fifth Circuit's conflicting Vetter v. Resnik worldwide-recapture ruling. ([source](https://legalblogs.wolterskluwer.com/copyright-blog/us-copyright-transfer-termination-provisions-as-internationally-mandatory-rules-reconciling-vetter-with-morricone/))
+
+### `IP-165` — pro_fractional_licensing_gap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat a single PRO blanket license (ASCAP or BMI) as 100% full-work performance clearance for venues, streamers, or broadcasters playing multi-writer songs
+- **WHEN:** When clearing public performance rights for live venues, digital platforms, or co-written syncs where writers belong to different PROs
+- **WHY:** Because PROs only license the fractional percentage controlled by their own affiliated writers, omitting even a minority co-writer's separate PRO or direct publisher license leaves the user exposed to strict-liability statutory copyright infringement.
+- **PROOF:** United States v. Broadcast Music, Inc. (2d Cir. Dec 19, 2017; Loeb & Loeb case update): the Second Circuit affirmed Judge Stanton's ruling against the DOJ, holding that BMI's antitrust consent decree permits fractional licensing rather than mandating 100% full-work licensing. ([source](https://www.loeb.com/en/insights/publications/2017/12/united-states-v-bmi))
+
+### `IP-166` — copyright_203_work_for_hire_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume 'life of copyright' publishing grants are immune to statutory 35-year clawback unless the work validly qualifies as a work made for hire under 17 U.S.C. § 203
+- **WHEN:** When acquiring long-dated backlist catalogs or commissioning ghostwritten, anthology, and packaged books under U.S. copyright law
+- **WHY:** 17 U.S.C. § 203 overrides contractual 'for the full term of copyright' assignments by giving authors or heirs an unwaivable termination window after 35 years—whereas misclassified or valid work-made-for-hire status extinguishes that termination right entirely.
+- **PROOF:** 17 U.S.C. § 203 (U.S. Copyright Office guidance) granting authors and statutory heirs an inalienable right to terminate post-1977 copyright grants after 35 years (up to 40 years from execution), while expressly carving out valid works made for hire. ([source](https://www.copyright.gov/docs/203.html))
+
+### `IP-168` — acpa_statutory_damages_exposure (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume domain-speculation downside is capped at losing the domain in a UDRP proceeding when acquiring typo or brand-adjacent names.
+- **WHEN:** When warehousing, parking, or offering for sale domain portfolios resembling existing distinctive or famous trademarks.
+- **WHY:** While ICANN UDRP panels cannot award money damages, trademark plaintiffs can file in federal court under the Anticybersquatting Consumer Protection Act (15 U.S.C. § 1125(d)) and elect $1,000–$100,000 per domain in statutory damages under § 1117(d), wiping out an entire portfolio's equity.
+- **PROOF:** Under 15 U.S.C. § 1125(d) and 15 U.S.C. § 1117(d), federal courts—unlike ICANN UDRP panels that only order transfer or cancellation—can award statutory damages from $1,000 to $100,000 per domain name plus attorneys' fees upon finding bad-faith intent to profit. ([source](https://fasthofflawfirm.com/blog/acpa-cybersquatting-federal-court))
 
 ### `IP-011` — ip_clean_room_design (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on clean-room design ('Chinese wall' reimplementation) as a defense against patent infringement claims.
@@ -460,6 +544,36 @@
 - **WHEN:** Granting trademark usage rights to relatives, friendly licensees, or grassroots affiliate chapters without written and enforced operational standards
 - **WHY:** Subjective confidence in a licensee's competence or shared mission is legally no substitute for retained and exercised control; if the licensee later stops paying royalties and you sue for infringement, the defendant can prove naked licensing and permanently destroy your trademark rights.
 - **PROOF:** In Eva's Bridal Ltd. v. Halanick Enterprises, Inc. (7th Cir. 2011), Judge Posner affirmed abandonment of the 'Eva's Bridal' mark because the family licensors relied on subjective trust and omitted quality-control authority; similarly, in FreecycleSunnyvale v. The Freecycle Network (9th Cir. 2010), failing to police local chapter standards voided the 'FREECYCLE' marks. ([source](https://natlawreview.com/article/bridal-shop-loses-trademark-rights-naked-licensing-eva-s-bridal-ltd))
+
+### `IP-153` — captive_ip_customer_insourcing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on patent-infringement leverage to stop a mega-customer representing ~50% of IP core royalties from executing a clean-room in-house replacement notice
+- **WHEN:** Scaling a pure-play semiconductor IP core licensing business around one anchor smartphone or hyperscaler customer
+- **WHY:** Anchor licensees quietly fund clean-room internal architecture teams behind NDAs and issue 15-to-24-month royalty wind-down notices. Because equity markets price in the terminal royalty cliff immediately, the IP vendor loses financing and strategic independence long before patent litigation could ever reach judgment.
+- **PROOF:** In April 2017, Apple—accounting for roughly half of Imagination Technologies' revenue and holding an equity stake—served formal notice terminating PowerVR GPU IP usage within 15–24 months to deploy an in-house GPU, collapsing Imagination's stock ~70% and forcing a distressed PE sale to Canyon Bridge Capital Partners. ([source](https://www.theguardian.com/business/2017/apr/03/apple-u-turn-sends-imagination-technologies-shares-into-freefall))
+
+### `IP-156` — corporate_ownership_transparency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER operate rolled-up veterinary clinics under legacy local names without explicit corporate ownership disclosure and transparent price lists
+- **WHEN:** Retaining acquired clinic branding in multi-practice veterinary consolidations or pricing corporate own-brand drugs
+- **WHY:** Masquerading as an independent neighborhood practice while raising prices and steering clients to high-margin corporate own-brand medications creates an Adverse Effect on Competition. Regulators respond with binding ownership signage mandates, mandatory written estimates, and strict prescription-choice rules that erode corporate pricing power.
+- **PROOF:** The UK Competition and Markets Authority (CMA) Veterinary Services Market Investigation Order 2026 bound large consolidators (15+ practices, including IVC Evidensia and CVS Group) to display corporate ownership on websites, marketing, and physical signage, issue written estimates above £500, and end captive own-brand drug steering. ([source](https://assets.publishing.service.gov.uk/media/6ab237c14c0f475de0a66b27/__Veterinary_Services_Market_Investigation_Order_2026__.pdf))
+
+### `IP-167` — ai_generated_copyright_denial (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build commercial book IP valuation, anti-piracy takedowns, or licensing warranties on unregistered or Midjourney/LLM-generated assets
+- **WHEN:** When registering U.S. copyrights or granting exclusive licensing rights for illustrated books or texts produced with generative AI
+- **WHY:** The U.S. Copyright Office rejects or revokes registration for AI-generated elements because text prompts are treated as non-deterministic suggestions lacking human authorship, leaving the raw AI visuals or prose legally uncopyrightable and cloneable by competitors.
+- **PROOF:** U.S. Copyright Office partial cancellation decision in Kristina Kashtanova's 'Zarya of the Dawn' (2023), affirming human-authored text and compilation while revoking copyright registration for all Midjourney-generated comic images due to lack of human authorship. ([source](https://www.copyright.gov/docs/zarya-of-the-dawn.pdf))
+
+### `IP-169` — registrar_monetization_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable default ad-monetized parking pages on newly registered, expired, or unconfigured customer domains without trademark filtering and rapid takedown.
+- **WHEN:** When operating a domain registrar or reseller storefront that monetizes unpointed or grace-period domains via pay-per-click ads.
+- **WHY:** Passive domain registration shields registrars from contributory cybersquatting liability under Petronas, but placing revenue-generating parking ads on typo-squatted customer domains strips blanket intermediary protection and exposes the registrar directly to ACPA bad-faith litigation.
+- **PROOF:** In Petronas v. GoDaddy.com (9th Cir. 2013), passive registrars avoided contributory ACPA liability, whereas in AMPAS v. GoDaddy (C.D. Cal. 2015), GoDaddy's automated "Parked Pages" ad program stripped passive immunity and subjected the registrar to direct ACPA scrutiny. ([source](https://www.finnegan.com/en/insights/blogs/incontestable/godaddys-parked-pages-do-not-violate-anti-cybersquatting-consumer-protection-act.html))
+
+### `IP-170` — ota_rate_parity_antitrust (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce wide or narrow hotel rate-parity clauses or algorithmic ranking penalties in EU jurisdictions without accounting for Digital Markets Act gatekeeper and national antitrust fines
+- **WHEN:** Drafting supplier distribution contracts, merchandising discounts, and search-ranking algorithms for European accommodations or marketplaces
+- **WHY:** Even 'narrow' parity clauses restricting a hotel's own direct website or penalizing non-compliant properties in search ranking now trigger existential administrative fines (hundreds of millions of euros) plus multi-year retroactive private damages class actions across national hotel associations.
+- **PROOF:** In July 2024, Spain's CNMC fined Booking.com €413M ($530M loss accrued in Booking Holdings' 2024 10-K) over rate-parity clauses and ranking criteria; following 2024 DMA gatekeeper designation and parity bans, over 10,000 hotels backed by 30 national associations filed a pan-European class action in August 2025. ([source](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001075531/e0e850e1-13b4-4573-9f95-32ab043c6488.pdf))
 
 ### `IP-001` — antitrust_inference (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER treat simultaneous, nearly identical price increases across undifferentiated commodities following a natural disaster or demand surge as automatic proof of price fixing.

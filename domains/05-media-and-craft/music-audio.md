@@ -1,9 +1,9 @@
-# Music Production & Audio Mastering (`101` distilled walls · `17` Diamond S3)
+# Music Production & Audio Mastering (`105` distilled walls · `19` Diamond S3)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
 
 ### `AUDIO-057` — compulsory_mechanical_licensing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay filing a Copyright Office 'notice of use' after granting an initial phonorecord license on a 1909-Act musical composition.
@@ -58,6 +58,12 @@
 - **WHEN:** Inserting all-pass filters on parallel buses or phase-rotation chains where the unprocessed dry signal remains summed at the output.
 - **WHY:** An all-pass filter only measures flat in isolation; because it rotates phase toward 180 degrees past cutoff, summing it with the dry path yields a low-pass filter, subtracting it yields a high-pass filter, scaling it yields shelves, and cascading two all-pass stages (360-degree shift) creates bells, bandpasses, or notches.
 - **PROOF:** Dan Worrall ("EQ Doesn't Cause Phase Shift...", part 1) building low-pass, high-pass, high/low shelf, and bell/notch filters in Reaktor and PluginDoctor purely by summing, subtracting, and scaling all-pass filter outputs with the dry input. ([source](https://www.youtube.com/watch?v=1ormfTMYfv0))
+
+### `AUDIO-145` — soundexchange_nonrecoupable_split (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER include SoundExchange's 45% featured-artist statutory royalty stream in label recoupment waterfalls or advance collateral calculations
+- **WHEN:** When structuring record label advances, 360 deal recoupment projections, or master-catalog acquisition cash flows
+- **WHY:** Unlike interactive streaming or physical sales routed through the label, the 45% featured-artist share under § 114 is paid directly by SoundExchange and is legally non-recoupable against unrecouped artist advances, overstating recoverable master collateral if modeled at 100%.
+- **PROOF:** 17 U.S.C. § 114 / SoundExchange Licensing 101: federal statute mandates non-interactive digital performance royalties (SiriusXM, Pandora, webcasters) split 50% to the Sound Recording Copyright Owner, 45% paid directly to Featured Artists, and 5% to AFM/SAG-AFTRA funds—bypassing label accounting entirely. ([source](https://www.soundexchange.com/service-provider/licensing-101/))
 
 ### `AUDIO-106` — mixing_pan_law_calibration (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER switch to a -6 dB center pan law expecting it to fix LCR mono compatibility or prevent hard-panned tracks from dropping in mono.
@@ -155,6 +161,12 @@
 - **WHY:** Summing minimum-phase phase shift against the dry signal narrows a bell's effective bandwidth compared to linear phase, shifts a high shelf slightly higher, shifts a low shelf slightly lower, and reduces overall dB change—requiring Q, corner frequency, and gain to be tuned by ear in the summed context.
 - **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", part 2) overlaying saved linear-phase vs. minimum-phase PluginDoctor plots for +6 dB 500 Hz bell, high-shelf, and low-shelf filters summed in parallel. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
 
+### `AUDIO-142` — pro_rata_pool_ai_dilution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER forecast per-stream payouts on a linear growth curve under pro-rata DSP pools without discounting for generative AI supply inflation and bot-farm share capture
+- **WHEN:** When modeling long-term streaming market share and per-stream ARPU for recorded music labels or catalog funds
+- **WHY:** Because DSPs divide a fixed monthly subscriber pool pro rata by total platform plays rather than per-user listening, zero-marginal-cost AI uploads and click-farm bots dilute every legitimate catalog's share of total streams even when its absolute listener count stays flat.
+- **PROOF:** U.S. Copyright Office Letter on Music Streaming Fraud (May 21, 2026): citing Deezer's report that nearly 44% of daily uploads were AI-generated in April 2026 and Forbes reporting 7 million AI tracks generated daily on platforms like Suno, the letter documents how AI volume and bot streaming siphon payouts from the fixed pro-rata subscription pool (69% of $29B global recorded revenue). ([source](https://www.copyright.gov/policy/music-streaming-fraud/usco-letter-on-music-streaming-fraud.pdf))
+
 ### `AUDIO-105` — mixing_lcr_mono_compatibility (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER hard-pan musically critical elements like a primary rhythm guitar in an LCR mix if mono playback balance matters.
 - **WHEN:** Building an LCR (Left-Center-Right) mix with drums/bass centered and lead harmonic or rhythmic elements panned 100% left or right.
@@ -251,7 +263,7 @@
 - **WHY:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
 - **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (57)
 
 ### `AUDIO-084` — subsonic_vinyl_and_headroom_limits (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER leave un-attenuated sub-30 Hz or uncentered/out-of-phase extreme bass energy in a final mix bound for vinyl lacquer cutting or tight digital peak ceilings.
@@ -264,6 +276,12 @@
 - **WHEN:** Deciding whether to insert an EQ directly on a channel or split dry and EQ-only paths in parallel during mixing.
 - **WHY:** Unlike parallel compression, parallel EQ does not fundamentally alter dynamic transfer behavior—it only scales down boost/cut magnitude while slightly narrowing bell Q or nudging shelf corners, adding -6 dB gain compensation and routing clutter for zero sonic benefit over inline EQ.
 - **PROOF:** Dan Worrall ("F**k Tha Phase Police: Use Parallel EQ", part 2) comparing parallel summed bell and shelf curves (-6 dB compensated) against inline channel EQ and advising against standalone parallel-only EQ buses. ([source](https://www.youtube.com/watch?v=RL4KDVFlkUg))
+
+### `AUDIO-143` — long_tail_stream_threshold (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite long-tail catalog acquisitions using historical micro-royalty tail tracks that fall below DSP minimum annual stream thresholds
+- **WHEN:** When valuing deep indie catalogs, production libraries, or aggregator portfolios with thousands of low-velocity tracks
+- **WHY:** Aggregate streaming models that sum sub-1,000-stream tracks assume continuous micro-monetization, but DSP demonetization cliffs zero out 100% of revenue on tracks below the annual play threshold while keeping distribution and metadata admin costs fixed.
+- **PROOF:** Spotify Royalty Modernization Policy (effective early 2024): tracks must achieve at least 1,000 streams in the previous 12 months to generate recorded music royalties on Spotify, reallocating tens of millions of dollars from sub-threshold long-tail tracks back into the general pro-rata pool. ([source](https://artists.spotify.com/en/blog/modernizing-our-royalty-system))
 
 ### `AUDIO-083` — clipping_waveform_forensics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER assume 'diagonal clipping' (sloped flat-tops) on a finished master waveform is a master-bus limiter bug or lossy platform encoding artifact.
@@ -552,6 +570,12 @@
 - **WHEN:** Dialing in preamp gains and wedge monitor mixes on a live mixing console with multiple musicians sharing stage wedges.
 - **WHY:** Cranking preamp gain high only to send a tiny sliver on the aux knob creates unnecessary amplification in the monitor chain and burns headroom before feedback, whereas matching preamp gain to the player's own 0 dB unity send minimizes wasted gain.
 - **PROOF:** Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — contrasts studio vs live monitor gain staging, advising setting aux masters and each player's own kick/guitar aux send to 0 dB unity first so preamp gain isn't wasted only to be turned down on the aux knob. ([source](https://www.youtube.com/watch?v=z2ceO8D_MUw))
+
+### `AUDIO-144` — artificial_streaming_penalty_clawback (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave third-party playlist-flagged tracks live on distributor accounts without auditing invoice mutations for per-track artificial streaming penalties
+- **WHEN:** When operating an independent label, distributor, or catalog where tracks may be added to third-party or botted playlists
+- **WHY:** Even involuntary placement on a botted playlist triggers recurring €10/track/month fines deducted off-statement from net distributor balances, turning positive-margin catalog tracks into net cash drains if ops teams only check raw royalty reports.
+- **PROOF:** FUGA / Spotify Artificial Streaming Enforcement Policy (effective April 1, 2024): Spotify imposes a flat €10 per track per month penalty on flagged artificial streaming, which distributors deduct directly as a self-billing invoice mutation rather than a raw royalty line item until the track is removed. ([source](https://support.fuga.com/hc/en-us/articles/36690008503700-Understanding-Spotify-s-Artificial-Streaming-Penalty-and-FUGA-s-Enforcement-Policy))
 
 ### `AUDIO-025` — audio_mastering (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT master analog physical media—such as 7-inch singles, vinyl records, or cassettes—beyond the maximum peak-level specifications of consumer playback electronics.

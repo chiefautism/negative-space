@@ -1,9 +1,9 @@
-# Learning, Academia & Cognition (`62` distilled walls · `6` Diamond S3)
+# Learning, Academia & Cognition (`67` distilled walls · `7` Diamond S3)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (11)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
 
 ### `PERF-063` — title_iv_fund_misapplication (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
@@ -28,6 +28,12 @@
 - **WHEN:** Offering deferred tuition via income-contingent contracts where maximum repayment caps exceed upfront cash tuition.
 - **WHY:** Federal and state regulators classify ISAs as consumer credit and private education loans. The spread between the repayment cap and cash tuition constitutes a hidden finance charge requiring TILA/Regulation Z APR disclosures, and payment-cap structures that penalize early high-earning payoffs violate federal prepayment-penalty bans.
 - **PROOF:** On September 7, 2021, the CFPB issued a consent order against Better Future Forward ruling its ISAs were private education loans under TILA/Reg Z and that its payment-cap mechanism operated as an unlawful prepayment penalty; in April 2024, the CFPB banned BloomTech and barred CEO Austen Allred from student lending for 10 years. ([source](https://natlawreview.com/article/cfpb-action-against-student-loan-originator-sends-message-to-income-share-agreement))
+
+### `PERF-126` — vocational_licensing_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enroll California residents into high-ticket career, agency, or tech cohort bootcamps assuming short online courses are exempt from state vocational licensing.
+- **WHEN:** Selling tuition-based career, coding, or business-skill cohort programs to students residing in California
+- **WHY:** Under Cal. Ed. Code § 94800 et seq., non-exempt online postsecondary training offered to California residents requires BPPE Approval to Operate; operating unlicensed exposes the school to Orders of Abatement, fines, and voided enrollment contracts carrying 100% refund liability.
+- **PROOF:** California Private Postsecondary Education Act of 2009 (Cal. Ed. Code § 94800 et seq.) empowers the BPPE to issue Orders of Abatement, heavy administrative fines, and void tuition contracts of unlicensed online programs for full refunds. ([source](https://www.slegalinc.com/blog/bppe-compliance-california-private-postsecondary-schools))
 
 ### `PERF-065` — nonprofit_conversion_tax_exemption (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat prior proprietary status or a lease with a founder-owned land company as automatically disqualifying a reorganized college from purely public charity property-tax exemption.
@@ -65,13 +71,31 @@
 - **WHY:** State regulators assert jurisdiction over paid vocational training regardless of online delivery or deferred-tuition labels. Operating unapproved triggers cease-and-desist orders, administrative penalties, and unenforceable tuition contracts—halting enrollments or forcing state-by-state exclusions.
 - **PROOF:** California's Bureau for Private Postsecondary Education (BPPE) fined Lambda School (later BloomTech) $75,000 in 2019 with an order to cease operations until registered, forcing compliance delays and structural ISA modifications in California. ([source](https://www.highereddive.com/news/running-without-state-approval-lambda-school-shows-challenge-of-regulating/570906/))
 
+### `PERF-122` — title_iv_90_10_revenue_cap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER count VA GI Bill, DoD Tuition Assistance, or other non-Title IV federal education grants toward the 10% non-federal revenue cushion at a for-profit college.
+- **WHEN:** When modeling unit economics, student mix, or revenue compliance for a proprietary (for-profit) college or vocational school.
+- **WHY:** Following the American Rescue Plan Act of 2021 effective for fiscal years beginning on or after January 1, 2023, the 90/10 numerator under 34 CFR § 668.28 expanded from Title IV aid alone to all federal educational assistance funds. Proprietary schools that relied on military and veteran tuition to fill the 10% non-federal bucket immediately breach the cap, and failing for two consecutive fiscal years strips Title IV eligibility for at least two subsequent fiscal years.
+- **PROOF:** American Rescue Plan Act of 2021 and 34 CFR § 668.28 rulemaking effective for fiscal years starting on or after Jan 1, 2023, closing the GI Bill/DoD TA loophole and mandating automatic 2-year Title IV loss after two consecutive years >90% federal revenue. ([source](https://ed.cooley.com/2025/07/18/ed-revises-its-interpretation-of-90-10-rule/))
+
+### `PERF-123` — gainful_employment_d_e_cutoffs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT price career-college or certificate programs above regional graduate earnings capacity assuming federal loan limits will absorb tuition inflation.
+- **WHEN:** When launching or repricing proprietary degree programs or nonprofit/public certificate programs governed by 34 CFR Part 668 Subparts Q and S.
+- **WHY:** Under the Gainful Employment rules effective July 1, 2024, a program fails if estimated annual loan payments exceed BOTH 8% of completers' median annual earnings AND 20% of discretionary earnings (annual earnings minus 150% of the federal poverty guideline), OR if graduates fail the Earnings Premium test against adults aged 25-34 with only a high school diploma. Failing either measure in two out of any three consecutive award years strips Title IV eligibility from that entire program.
+- **PROOF:** U.S. Department of Education October 2023 Financial Value Transparency and Gainful Employment rule (34 CFR Part 668 Subparts Q & S, effective July 1, 2024), establishing the 8%/20% D/E thresholds, HS-graduate earnings premium baseline, and 2-of-3-year Title IV loss. ([source](https://www.federalregister.gov/documents/2024/12/31/2024-31271/financial-value-transparency-and-gainful-employment-earnings-thresholds-for-calculation-year-2024))
+
+### `PERF-125` — cohort_default_rate_cliffs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expand high-attrition, open-enrollment Title IV borrowing without monitoring trailing 3-year Cohort Default Rates against the 30% and 40% statutory caps.
+- **WHEN:** When underwriting student-outcomes risk or enrollment growth in high-debt, low-completion certificate or associate programs.
+- **WHY:** Under 34 CFR Part 668 Subpart N, a single-year Cohort Default Rate exceeding 40% strips Direct Loan eligibility 30 days after notice, while a CDR >= 30% for three consecutive years terminates both Direct Loans and Pell Grants for the remainder of that fiscal year plus two subsequent fiscal years. Because default cohorts lag enrollment by years, aggressive recruiting in Year 1 silently detonates Title IV eligibility years later.
+- **PROOF:** 34 CFR Part 668 Subpart N statutory Cohort Default Rate sanctions: >40% for 1 year causes Direct Loan loss within 30 days of notice; >=30% for 3 consecutive years triggers loss of Direct Loans and Pell Grants for the notice year plus two subsequent fiscal years. ([source](https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-N))
+
 ### `PERF-001` — biomechanics_training (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
 - **WHEN:** When knees buckle as the body approaches 0° (parallel to the floor) during standard floor push-ups.
 - **WHY:** At 0° horizontal alignment, upper and lower extremity weights act perpendicular to alignment, maximizing the gravitational moment at the knee and placing peak demand on the single-joint quadriceps (vastus lateralis, vastus medialis, vastus intermedius). Dropping to the knees removes this lever arm and bypasses knee-extensor recruitment entirely, whereas adjustable incline push-ups preserve posture and recruitment while scaling load.
 - **PROOF:** Biomechanical torque analysis showing peak knee moment occurs at 0° parallel alignment and explaining why knee push-ups circumnavigate vasti weakness instead of progressively loading it. ([source](https://fitness.stackexchange.com/a/42518))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `PERF-053` — grant_compliance_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT report multi-year research grant fraud in which you were a funded participant before retaining an independent lawyer.
@@ -180,6 +204,12 @@
 - **WHEN:** Selecting study formats or designing instructional programs for adults and university students.
 - **WHY:** Confusing comfort-driven habits with fixed brain wiring causes learners to avoid non-preferred modalities that strengthen encoding, degrading comprehension whenever information arrives in another format.
 - **PROOF:** Justin Sung ("Learn To Learn in 109 minutes"): cites decades of reliable research showing individual "learning styles" do not exist, even though universities and teacher-training programs still teach them. ([source](https://www.youtube.com/watch?v=q6DnYfLQFCI))
+
+### `PERF-124` — tuition_discount_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER raise published sticker tuition while matching enrollment shortfalls with institutional merit scholarships exceeding 50% of gross tuition.
+- **WHEN:** When setting annual tuition pricing, financial-aid leveraging, and enrollment targets at tuition-dependent private nonprofit colleges.
+- **WHY:** Institutional merit aid is unfunded paper discounting rather than cash revenue. With NACUBO average first-time, full-time undergraduate discount rates climbing to 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), marginal students generate shrinking net tuition per FTE that fails to cover fixed faculty, residential, and campus facility overhead—widening operating deficits even when headcount looks stable.
+- **PROOF:** NACUBO Tuition Discounting Studies reporting average first-time, full-time undergraduate discount rates reaching 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), alongside declining net tuition revenue at tuition-dependent private colleges. ([source](https://www.highereddive.com/news/tuition-discount-rate-reaches-57-for-private-nonprofits-nacubo-says/821554/))
 
 ### `PERF-077` — cognitive_mode_switching (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT keep grinding in tight focused mode when you get stuck trying to understand a new concept or solve an unfamiliar problem.

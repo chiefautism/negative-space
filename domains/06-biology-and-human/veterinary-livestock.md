@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`118` distilled walls · `7` Diamond S3)
+# Veterinary, Pets & Livestock (`120` distilled walls · `7` Diamond S3)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
 
 ### `VET-061` — feed_ingredient_insurance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a Commercial General Liability (CGL) policy containing a total pollution exclusion to fund defense or indemnity for defective or contaminated livestock feed-fat deliveries.
@@ -178,6 +178,18 @@
 - **WHEN:** When an animal boarding or kennel business hires part-time or seasonal employees working 20 hours per week or less on the kennel property.
 - **WHY:** Part-time animal-care workers remain eligible for statutory workers' compensation benefits when injured on the job; relying on an agent's erroneous representation leaves the kennel owner personally uninsured for settlements and legal defense costs, requiring separate negligence litigation to recover losses.
 - **PROOF:** Todd v. Malafronte (Conn. App. Ct., Spallone, J.): Beacon Falls kennel owner hired a <=20 hr/week summer worker without workers' compensation coverage after agents advised it was unnecessary, forcing her to pay a $2,000 injury settlement and $3,000 in legal fees before winning a $5,318 verdict against the brokers. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VET-208` — pharmacy_margin_disintermediation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on 50%-100%+ in-house pharmacy and therapeutic diet markups to cross-subsidize low-margin veterinary services
+- **WHEN:** Forecasting veterinary clinic gross margins, service pricing, and ancillary pharmacy revenue streams
+- **WHY:** E-commerce pharmacies strip recurring flea, tick, heartworm, and maintenance prescriptions while regulators cap the written-prescription fees clinics try to charge in retaliation. Clinics that fail to reprice core veterinary labor, diagnostics, and procedures independently suffer structural gross-margin compression.
+- **PROOF:** Clinics historically funded low-margin diagnostics and surgery with 50%-100%+ medication markups, now eroded by Chewy and Allivet script migration, while the UK CMA Veterinary Services Market Investigation Order 2026 capped written-prescription fees at £21.40 for the first medicine and £12.70 per additional item. ([source](https://vetpricecheck.co.uk/guides/cma-remedies-explained))
+
+### `VET-209` — out_of_hours_contract_lockin (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER lock first-opinion veterinary clinics into outsourced out-of-hours (OOH) contracts exceeding 12 months' notice or carrying exit penalties
+- **WHEN:** Negotiating or auditing third-party emergency and out-of-hours veterinary referral agreements
+- **WHY:** Long-lock OOH contracts trap first-opinion clinics in high-cost, captive emergency routing with no competitive exit ramp, drawing direct antitrust intervention and rendering multi-year exit-fee clauses legally unenforceable.
+- **PROOF:** Under the UK CMA Veterinary Services Market Investigation Order 2026, third-party out-of-hours emergency care contracts for first-opinion practices are banned from enforcing notice periods longer than 12 months or imposing unreasonable termination fees, with large providers subject to formal compliance reporting. ([source](https://www.gov.uk/guidance/out-of-hours-veterinary-businesses-tell-the-cma-youre-complying-with-the-veterinary-services-market-investigation-order-2026))
 
 ### `VET-059` — forage_botulism_forensics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT feed suspect baled Sudan hay to confined dairy cattle without retaining unopened bales, and NEVER commingle tissue, forage, and water samples during post-mortem botulism investigation.

@@ -1,15 +1,45 @@
-# Hiring, Management & Org Design (`115` distilled walls · `10` Diamond S3)
+# Hiring, Management & Org Design (`125` distilled walls · `15` Diamond S3)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
 
 ### `ORG-185` — aca_variable_hour_aggregation_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
 - **WHEN:** Operating an Applicable Large Employer (50+ FTE) staffing agency placing variable-hour W-2 temps across rotating client assignments.
 - **WHY:** Under IRC § 4980H Look-Back Measurement rules (3-to-12-month measurement windows), hours worked by one W-2 worker across multiple unrelated client engagements must be aggregated under the agency's EIN; failing to aggregate hours or mishandling break-in-service rules drops coverage below the 95% MEC offer threshold and triggers retroactive IRS penalties across the workforce.
 - **PROOF:** ACA staffing compliance analyses under IRC § 4980H confirm Applicable Large Employer (ALE) staffing firms must aggregate the 30-hour/week (130-hour/month) variable-hour threshold across all separate client assignments for the same W-2 employee or face § 4980H(a)/(b) penalties. ([source](https://www.northgatebenefitgroup.com/aca-look-back-measurement-variable-hour.html))
+
+### `ORG-190` — seasonal_camp_wage_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER add off-season weekend retreats, after-school programs, or year-round facility rentals to a summer camp legal establishment without testing 29 U.S.C. § 213(a)(3) thresholds
+- **WHEN:** Structuring counselor pay, overtime classifications, and off-season monetization for day or overnight camps
+- **WHY:** Extending a physical camp establishment past 7 operating months in a calendar year or allowing off-season 6-month average receipts to exceed 33 1/3% of peak 6-month receipts retroactively destroys the FLSA § 213(a)(3) exemption, converting salaried/stipend camp staff into non-exempt workers owed overtime back pay and 100% liquidated damages.
+- **PROOF:** 29 U.S.C. § 213(a)(3) (FLSA Section 13(a)(3)) exempts organized camps from minimum wage and overtime only per physical establishment meeting either the <= 7-month operation cap or the <= 33 1/3% off-season six-month receipts test; failing either triggers retroactive overtime back pay plus FLSA liquidated damages and attorney fees. ([source](https://www.acacamps.org/article/campline/flsa-overtime-camps-finding-path-compliance))
+
+### `ORG-191` — suta_wage_base_churn_multiplier (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price janitorial or security labor burden using steady-state single-employee annual SUTA caps when frontline turnover exceeds 100%.
+- **WHEN:** When modeling direct-labor payroll tax burden (67%-75% of bill rate) for multi-year commercial cleaning or manned guarding bids.
+- **WHY:** SUTA taxes apply up to a per-employee annual taxable wage base, and frontline turnover in janitorial and security runs 100% to 300% annually. Every replacement worker hired to fill the same billed post resets the taxable wage base clock from zero while spiking your experience-rated SUTA tax rate via unemployment claims, multiplying tax and onboarding burn across 3-4 hires per billed FTE.
+- **PROOF:** IFPO unit-economics breakdown: direct labor is 67%-75% of client bill rate, annual turnover reaches 100%-300%, and FICA/FUTA/workers' comp add 7.65%-15% before SUTA taxable-wage-base resets across multiple replacement hires per billed post. ([source](https://ifpo.org/wp-content/uploads/2020/04/PBR_TFV_eBook.pdf))
+
+### `ORG-193` — displaced_worker_retention_mandates (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underbid a commercial building takeover assuming you can replace incumbent union or high-seniority cleaners and guards with cheaper new hires on day one.
+- **WHEN:** When pricing takeover bids for commercial buildings or public contracts in California, New York City, or similar municipal retention jurisdictions.
+- **WHY:** Displaced building-service worker statutes legally force the successor contractor to retain the predecessor's cleaning or security staff for a 60-to-90-day transition window (terminable only for cause) and execute any staffing reductions strictly by seniority. You inherit the incumbent's tenure and wage floor while locked into a lower takeover bid price.
+- **PROOF:** California Displaced Janitor Opportunity Act (Cal. Lab. Code § 1060 et seq., 60-day mandatory retention for 25+ employee contractors) and NYC Displaced Building Service Workers Protection Act (NYC Admin. Code § 22-505, 90-day mandatory retention covering guards, janitors, and porters). ([source](https://www.nyc.gov/assets/dca/downloads/pdf/about/Displaced-Building-Service-Workers-Act.pdf))
+
+### `ORG-194` — contract_loss_warn_act_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a client's 30-day termination-for-convenience clause shields you from 60-day WARN Act mass-layoff liability when losing a major facility account.
+- **WHEN:** When terminating or losing single-site janitorial or security contracts employing 50+ workers where immediate local redeployment is unavailable.
+- **WHY:** Commercial property managers routinely negotiate 30-day termination clauses, whereas federal (and stricter state) WARN Acts require 60 days advance written notice for qualifying site layoffs. If the outgoing contractor cannot redeploy displaced staff and the incoming vendor does not hire them, the outgoing firm owes up to 60 days of unbilled back pay and benefits.
+- **PROOF:** Federal WARN Act (Cornell LII / Klehr Harrison analysis): 60-day advance written notice requirement exposes outgoing service contractors losing major single-site accounts (50+ workers) to back-pay and healthcare-benefit liability when client notice windows are shorter than 60 days. ([source](https://www.law.cornell.edu/wex/worker_adjustment_and_retraining_notification_act_%28warn_act%29))
+
+### `ORG-196` — flsa_regular_rate_bonus_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pay flat attendance, night-shift, or post-completion bonuses to hourly cleaners or guards without retro-adjusting their FLSA overtime regular rate.
+- **WHEN:** When deploying attendance or shift-fill incentives to curb night-shift no-shows among non-exempt hourly guards and janitors working >40 hours.
+- **WHY:** Operators routinely treat flat attendance or shift-completion bonuses as fixed add-ons while paying overtime at 1.5x the base hourly rate. Under FLSA rules, non-discretionary bonuses must be folded into the regular rate of pay, silently underpaying overtime every >40-hour week and creating collective-action back-pay liability.
+- **PROOF:** U.S. DOL FLSA Wage and Hour Division regular-rate guidance for non-exempt security and janitorial employees: non-discretionary attendance, shift-completion, and performance bonuses must be included in regular-rate overtime calculations. ([source](https://www.dol.gov/agencies/whd/fact-sheets/4-flsa-security-guards))
 
 ### `ORG-056` — ma_franchise_ic_misclassification (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER classify service workers in Massachusetts as independent contractors under a franchise agreement when the company bills clients and remits net payouts.
@@ -95,7 +125,19 @@
 - **WHY:** In boutique fitness, customers bond with individual instructors rather than the brand; 1099 contractors who simultaneously teach at competing local studios siphon high-LTV riders across street corners and collapse studio contribution margins.
 - **PROOF:** SoulCycle's 2015 Form S-1 disclosed that it diverged from standard gym contractor staffing by making instructors full-time employees with benefits barred from teaching cycling elsewhere, supporting ~$4M average studio revenue and 53% studio contribution margins. ([source](https://www.sec.gov/Archives/edgar/data/1644874/000119312515270469/d844646ds1.htm))
 
-## Tier A — Empirical Failure Modes & Postmortems (84)
+### `ORG-195` — flsa_uniform_kickback_deduction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deduct uniform deposits, security gear, firearms, or specialized laundering fees from near-minimum-wage guards or janitors in their first workweeks.
+- **WHEN:** When onboarding high-turnover frontline guards or cleaners earning near statutory minimum wage and issuing mandatory uniforms or equipment.
+- **WHY:** Under the FLSA "free and clear" rule (29 CFR § 531.35), minimum-wage compliance is evaluated strictly workweek-by-workweek rather than amortized across tenure. Any deduction for employer-benefiting uniforms, belts, boots, or firearms that drops pay below statutory minimum wage in week one is an immediate FLSA kickback violation.
+- **PROOF:** U.S. DOL WHD 29 CFR § 531.35 ("free and clear" rule) enforcement tied to multi-million-dollar janitorial ($1.9M+) and security guard ($2.9M+) back-pay settlements over mandatory uniform and gear deductions. ([source](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-531/subpart-C/subject-group-ECFRd42c2e4b995d7cd/section-531.35))
+
+### `ORG-197` — aca_lookback_stability_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow variable-hour part-time cleaners or guards at an ALE to average >=30 hours/week (130 hours/month) over the ACA measurement period without pricing full-year health benefits.
+- **WHEN:** When scheduling part-time janitorial or security employees during seasonal surges or short-staffed coverage crunches under the ACA ALE mandate.
+- **WHY:** Under the ACA Look-Back Measurement Method, any variable-hour guard or cleaner averaging 30+ hours/week across the 3-to-12-month measurement period locks into "full-time" status for the entire matching Stability Period—even after hours drop back to part-time—forcing unbudgeted health coverage or IRS penalties on low-margin posts.
+- **PROOF:** IRS / ADP ACA Employer Shared Responsibility rules: Applicable Large Employers face penalties if variable-hour workers averaging 30+ hours/week (130 hours/month) in a 3-to-12-month measurement period are not offered health coverage for the entire locked-in stability period. ([source](https://www.irs.gov/affordable-care-act/employers/identifying-full-time-employees))
+
+## Tier A — Empirical Failure Modes & Postmortems (87)
 
 ### `ORG-065` — erisa_plan_request_penalty_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER ignore or refuse a written request for employee benefit plan documents solely because the requester was classified as an independent contractor.
@@ -534,6 +576,24 @@
 - **WHEN:** Running a contingency direct-hire desk (15%–25%+ first-year salary fees) with 30-to-180-day client replacement or refund guarantees.
 - **WHY:** Because recruiter commissions (20%–30% of fee) and fixed desk overhead are paid out immediately upon placement while the guarantee overhang remains open for 90–180 days, a cluster of early candidate departures triggers simultaneous lump-sum cash clawbacks or uncompensated replacement searches that wipe out the profit of dozens of successful placements.
 - **PROOF:** Contingency recruiting unit-economics breakdowns show 15%–25%+ placement fees paired with 20%–30% immediate commission payouts create severe cash crunches during clustered 30-to-90-day falloffs unless mitigated by replacement-first remedies, sliding-scale prorated refunds, and commission vesting holdbacks. ([source](https://www.candidately.com/glossary/clawback))
+
+### `ORG-188` — soc_alert_triage_cogs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price MSSP contracts per endpoint or log volume without automated pre-human false-positive suppression decoupling alerts from analyst hours.
+- **WHEN:** When scaling a multi-tenant SOC or MDR service beyond initial pilot customers.
+- **WHY:** False positives consume 40%–60% of SOC alert volume; billing on endpoints while staffing manually creates a linear COGS trap where ~$130K analysts burn 60% of shifts on noise, triggering 20%–40%+ annual turnover that pulls senior analysts off billable work to mentor replacements and causes cross-tenant SLA breaches.
+- **PROOF:** Industry MSSP telemetry shows 40%–60% of daily SOC alerts are false positives (wasting ~60% of a $130K analyst's capacity) and drives 20%–40%+ annual SOC analyst turnover, forcing a shift from customers-per-analyst bottlenecks to >90% automated triage. ([source](https://embedsecurity.com/blog/the-economics-of-the-soc/))
+
+### `ORG-189` — prosal_negative_accrual_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER include negative-accrual carryforwards in associate veterinarian ProSal compensation contracts without capping deficit clawbacks
+- **WHEN:** Designing veterinary associate compensation plans during clinic integration or recruiting in tight DVM labor markets
+- **WHY:** Negative accrual shifts seasonal volume drops and PTO onto the clinician as carried-forward debt against future production bonuses. Once an associate sees months of work wiped out by prior deficits, morale collapses and they quit for a competitor offering clean ProSal or straight salary, leaving the clinic short-staffed or forced onto costly locum DVMs.
+- **PROOF:** AVMA and veterinary practice management analyses document that ProSal contracts with negative accrual carry forward any monthly production shortfall—including during illness, vacation, or ramp-up—and deduct it from future production bonuses, trapping associates in a deficit debt cycle. ([source](https://jobs.avma.org/career-advice/understanding-veterinary-compensation/5273/))
+
+### `ORG-192` — non_billable_overtime_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER omit non-billable overtime leakage from shift-coverage pricing when single-guard posts cannot absorb call-offs at straight-time bill rates.
+- **WHEN:** When pricing 24/7 manned guarding or multi-site janitorial routes with fixed hourly bill rates and strict post-coverage SLAs.
+- **WHY:** When a night-shift guard calls off or crosses 40-hour weekly (or 8-hour daily) overtime thresholds across sites, the employer owes 1.5x statutory overtime while client contracts cap billing at straight-time rates. On 2%-8% net margins, unbilled 0.5x overtime premiums wipe out site-level net profit.
+- **PROOF:** Trackforce/TrackTik workforce analytics (referenced for major security contractors like Allied Universal): non-billable overtime from last-minute shift call-offs and scheduling gaps causes 6%-10% profit erosion against 2%-8% net profit margins. ([source](https://www.trackforce.com/resources/blog-articles/protecting-your-roi-3-ways-security-guard-firms-can-prevent-unbilled-overtime-costs/))
 
 ### `ORG-014` — firing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT sacrifice interview time or work crunch hours to finish a complex project after management gives you a fixed termination date prior to feasible completion.

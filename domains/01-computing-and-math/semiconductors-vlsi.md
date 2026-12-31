@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`99` distilled walls · `18` Diamond S3)
+# Semiconductors, VLSI & ASIC Tape-Out (`102` distilled walls · `18` Diamond S3)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
 
 ### `VLSI-017` — on_chip_sca_fault_countermeasures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT implement fault-injection detection and power side-channel masking as separate, single-vector hardware countermeasures when securing FPGA/ASIC cryptographic circuits.
@@ -359,6 +359,12 @@
 - **WHY:** A single-line chained arithmetic expression expands into 100+ lookup tables (LUTs) and routing wires; cumulative LUT plus interconnect propagation delay exceeds the clock period and produces negative slack until broken across intermediate pipeline registers.
 - **PROOF:** nandland (Russell Merrick) live iCEcube2 demo on a Lattice Go Board: computing `(r0_data / 3 + 1) * 5` in one cycle synthesized ~100+ LUTs and failed 100 MHz timing at 89 MHz, whereas pipelining into 3 registered stages reached 110 MHz with 981 ps positive slack. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
 
+### `VLSI-133` — wafer_pricing_yield_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model advanced-node fabless unit COGS on per-die pricing or assume standard statistical yield loss is shared by the foundry without a Zero-Yield Excursion clause
+- **WHEN:** Negotiating 300mm foundry wafer supply agreements or modeling unit economics for large-die advanced-node ASICs
+- **WHY:** Foundries charge per wafer regardless of whether functional yield is 10% or 90%. Because yield decays exponentially with die area and defect density (D0), an early-node process excursion or oversized reticle die sends Cost per Known Good Die (KGD) vertical while the foundry still collects 100% of the wafer bill unless contractually carved out as a fab-assignable catastrophic excursion.
+- **PROOF:** Foundries bill $10,000–$20,000+ per processed 300mm wafer (5nm/3nm wafers exceed $18,500–$20,000) while fabless COGS = Wafer Price / (GDPW × Yield) under Poisson (Y = e^(-A·D0)) or Murphy models; standard contracts place random defect-density yield loss 100% on the fabless buyer unless a Zero-Yield / Fab-Excursion Lot Replacement clause triggers on fab-assignable defects. ([source](https://mlq.ai/glossary/wafer-yield/))
+
 ### `VLSI-080` — pcb_clock_emc_grounding (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT connect microcontroller ground pins and crystal load-capacitor grounds directly into the main ground plane instead of a local single-point-tied net.
 - **WHEN:** When routing a high-frequency crystal oscillator (e.g., 12 MHz) and its load capacitors for a microcontroller over a main PCB ground plane.
@@ -431,7 +437,7 @@
 - **WHY:** Oxygen in ambient air oxidizes exposed copper wiring on wafers, while surrounding cleanroom air is dirtier than the sealed FOUP mini-environment; nitrogen-purged FOUPs prevent copper oxidation and protect working-die wafer yield.
 - **PROOF:** Copper interconnect oxidation and wafer yield loss outside nitrogen-purged Front Opening Unified Pods (FOUPs). ([source](https://en.wikipedia.org/wiki/Semiconductor_device_fabrication))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `VLSI-123` — sta_crosstalk_signal_integrity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT omit -allow_paths on set_clock_groups -asynchronous when cross-talk analysis is still required between physically adjacent asynchronous clocks
@@ -546,6 +552,18 @@
 - **WHEN:** When bringing external input signals (`i_data`) into a synchronous Verilog module clocked by `i_clk` prior to multi-stage datapath operations.
 - **WHY:** Without an input-stage flip-flop anchoring the signal to `i_clk`, synthesis and place-and-route tools lack clear clock-domain framing on the path and external I/O pin delay adds directly to the combinational propagation cloud.
 - **PROOF:** nandland (Russell Merrick) Verilog timing example: sampling `i_data` into `r0_data` on `i_clk` before computing arithmetic ensures the place-and-route tool recognizes `i_clk` domain ownership for the datapath. ([source](https://www.youtube.com/watch?v=uTzb4oNcIvQ))
+
+### `VLSI-134` — tapeout_mask_respin_nre (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size Series A/B fabless capitalization for a single 5nm or 3nm tape-out without reserving full mask-respin capital
+- **WHEN:** Financing or budgeting sub-7nm fabless ASIC development ahead of foundry shuttle or full-mask tape-out
+- **WHY:** Photolithography EUV multi-patterning and rising mask-layer counts force massive upfront NRE and mask spend prior to first silicon validation. A single post-tape-out timing, power, or logic bug triggers a full or metal-layer respin that doubles pre-revenue cash burn and forces distressed startups into fire-sales or liquidation.
+- **PROOF:** Full mask sets and initial tape-outs reach $40M–$50M+ at 5nm and surpass $100M at 3nm (allpcb.com), expensed upfront as R&D before commercial revenue; Cerebras Systems' Form S-1 warns that design flaws or process issues require costly mask adjustments or full engineering restarts that delay generations and add millions in burn. ([source](https://www.allpcb.com/allelectrohub/chip-design-and-tapeout-key-processes-explained))
+
+### `VLSI-135` — automotive_qualification_lag (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat initial silicon bring-up as commercial launch readiness in automotive sockets before clearing 9–18 month AEC-Q100 stress qualification
+- **WHEN:** Forecasting revenue ramp, working capital runway, and OEM design-win schedules for automotive or industrial ICs
+- **WHY:** Destructive multi-lot stress loops (HTOL, HAST, temperature cycling) consume thousands of chips and run 9–18 months after tape-out—plus IATF 16949 / PPAP approvals—meaning a mid-test failure at hour 800 forces silicon/package redesign and restarts the multi-quarter clock from zero while burn continues.
+- **PROOF:** AEC-Q100 qualification costs $200,000–$800,000+ per device family and takes 9–18 months (winwinchip.com), requiring destructive testing of 77 parts across 3 lots, 500–1,500 temperature cycles, and 1,000-hour HTOL/HAST runs (spilma.com) plus Early Life Failure Rate (ELFR) sampling (silabs.com). ([source](https://www.winwinchip.com/blog/detail/automotive-memory-ics-aec-q100-temperature-grades/190.html))
 
 ### `VLSI-078` — pcb_mechanical_reliability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use hot-melt glue or fast-setting hard white ceramic-finish adhesive as permanent vibration retention for PCB-mounted components.

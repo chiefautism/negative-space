@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`79` distilled walls · `12` Diamond S3)
+# Robotics, Control & Autonomous Vehicles (`84` distilled walls · `14` Diamond S3)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `ROBO-008` — control_barrier_functions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER formulate a torque-level quadrotor Control Barrier Function (CBF) without resolving the fourth-order mixed-relative-degree coupling between position safety constraints and body torques.
@@ -58,6 +58,18 @@
 - **WHEN:** When FAA or DOT officials govern parent-level UAS National Airspace System advisory committees (such as the DAC) and withhold committee records
 - **WHY:** Even though direct FACA, DJA, open-meetings, and subcommittee claims are dismissed, federal courts recognize a cognizable APA claim against agency defendants for the parent Drone Advisory Committee's failure to satisfy public-records obligations.
 - **PROOF:** Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court denied dismissal in part, holding EPIC stated a cognizable APA claim regarding the parent DAC's alleged failure to comply with public-records obligations ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `ROBO-121` — nhtsa_ads_reporting_recalls (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat autonomous driving software hotfixes for crash-related edge cases as routine silent OTA patches outside NHTSA recall and SGO reporting regimes.
+- **WHEN:** When shipping over-the-air perception/planner fixes or filing crash updates for Level 3-5 ADS fleets.
+- **WHY:** NHTSA classifies ADS software defects tied to edge-case hazards (such as flooded roads or construction zones) as formal vehicle recalls and enforces strict timelines under Standing General Order 2021-01; incomplete crash updates trigger federal consent orders, civil fines, and multi-year VMT/OTA audits.
+- **PROOF:** NHTSA hit Cruise with a $1.5M civil penalty and multi-year corrective action plan (mandating VMT and software-update reporting) for incomplete Standing General Order 2021-01 crash filings after its Oct 2, 2023 pedestrian-dragging incident. ([source](https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting))
+
+### `ROBO-122` — fmvss_exemption_fleet_caps (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a commercial robotaxi unit-economics model around steering-wheel-less custom vehicles exceeding 2,500 units/year before securing FMVSS rulemaking changes.
+- **WHEN:** When planning manufacturing scale-up and fleet capex for purpose-built autonomous vehicles lacking traditional driver controls.
+- **WHY:** Vehicles without steering wheels or pedals require temporary exemptions from Federal Motor Vehicle Safety Standards under 49 U.S.C. § 30114 and 49 CFR Part 555, which legally caps exempted deployment at 2,500 vehicles per year, capping fixed-cost amortization across the fleet.
+- **PROOF:** Under 49 U.S.C. § 30114 and 49 CFR Part 555 (and NHTSA's Automated Vehicle Exemption Program used by operators like Zoox), commercial deployment of FMVSS-exempt non-traditional autonomous vehicles is capped at up to 2,500 vehicles annually. ([source](https://environmentalhealthsafetybrief.sidley.com/2026/08/04/nhtsa-announces-a-host-of-actions-on-autonomous-vehicles/))
 
 ### `ROBO-105` — betaflight_cell_count_detection (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER set Betaflight's Maximum Cell Voltage to 4.2V or lower on standard LiPos, or leave it below 4.4V when plugging in 4.35V LiHV packs.
@@ -209,6 +221,12 @@
 - **WHY:** If valve Set coils retain their TRUE state across a momentary power failure or a run latch automatically re-engages when an E-Stop is twisted out, actuators and motors restart uncommanded while personnel may be reaching inside the machine, causing severe injury.
 - **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): warns against brief power dips or E-Stop releases restarting machinery while an operator's arm is inside, requiring Set coils to clear and demanding two deliberate actions (reset alarm, then press Start). ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
 
+### `ROBO-123` — remote_assistance_scaling_burn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT size autonomous fleet remote-assistance staffing on steady-state average intervention rates rather than correlated city-wide outage peaks.
+- **WHEN:** When engineering remote-operator staffing ratios, cellular fallback, and capital budgets for urban robotaxi fleets.
+- **WHY:** Power grid outages, construction detours, and cellular congestion trigger simultaneous fleet-wide edge cases that saturate remote-assistance queues, stranding vehicles in dark intersections and inviting regulatory freezes while standalone R&D/ops cash burn crosses multi-billion-dollar thresholds.
+- **PROOF:** GM 10-K filings disclosed >$10B in cumulative operating losses at Cruise since 2016 ($2.2B operating cash outflow in 2024 alone) before GM halted standalone robotaxi funding in Dec 2024 to save ~$1B/yr following Cruise's grounding and gridlock/remote-assistance scrutiny. ([source](https://www.publicnow.com/view/D85DA847E5755329F6C4E048ACE0BF9ED267A63E))
+
 ### `ROBO-007` — collaborative_manipulation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER maintain static robot holding poses or apply unmonitored peel forces during collaborative composite layup on curved molds.
 - **WHEN:** Mobile manipulators co-holding fiber-reinforced tacky adhesive sheets with human operators as manual pressing advances the attachment boundary across curved mandrel geometries.
@@ -329,7 +347,7 @@
 - **WHY:** Because the VSI lags real vertical speed, the aircraft already slows below target descent rate while the pilot holds up-elevator waiting for the gauge; seeing the delayed gauge pass target prompts down-elevator overcorrection, adding pilot-response lag that reduces phase margin and couples into sustained porpoising oscillations.
 - **PROOF:** MIL-HDBK-1797A Pilot-induced oscillation (PIO) vertical speed indicator (VSI) lag scenario and phase-margin erosion. ([source](https://en.wikipedia.org/wiki/Pilot-induced_oscillation))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (25)
 
 ### `ROBO-051` — damage_aware_simulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER train, collect demonstrations for, or benchmark household manipulation policies in damage-blind simulators that omit mechanical, thermal, and fluid damage physics.
@@ -414,6 +432,18 @@
 - **WHEN:** Implementing alarm Acknowledge and Reset rungs in PLC ladder logic for motor trips and process interlocks.
 - **WHY:** Allowing Reset to clear the latch unconditionally erases the fault banner and horn/lamp indication even though the overload or trip remains active, misleading operators into believing the machine is healthy and ready to restart.
 - **PROOF:** Basic Sparky ('PLC Alarms in Ladder Logic: Latch, Acknowledge, Reset and a Hard-Wired E-Stop'): demonstrates that pressing Reset while an overload is still tripped must do nothing, listing premature alarm clearing as one of three critical alarm mistakes. ([source](https://www.youtube.com/watch?v=oO4yXjQrvm0))
+
+### `ROBO-124` — faa_part_135_vs_part_108_bvlos (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat FAA Part 135 air carrier certification as a scalable national operating license for autonomous drone delivery expansion.
+- **WHEN:** Planning regulatory roadmaps and multi-city commercial launch timelines for U.S. autonomous drone delivery networks.
+- **WHY:** Shoe-horning autonomous drones into crewed regional-airline rules (Part 135) imposes heavy manual, maintenance, and oversight compliance without granting blanket BVLOS airspace access, bottlenecking every new market behind site-by-site waivers until Part 108 takes effect.
+- **PROOF:** While Wing, Zipline, and Amazon Prime Air obtained 14 CFR Part 135 certificates originally built for regional passenger/cargo airlines, scaling under Part 135 still required cumbersome location-specific exemptions and waivers due to protracted delays in finalizing FAA Part 108 routine BVLOS rules. ([source](https://ifactoryapp.com/industries/delivery-operations-management/drone-delivery-amazon-prime-wing-zipline-faa-part-135))
+
+### `ROBO-125` — drone_type_certification_hardware_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT couple rapid iterative drone hardware development with bespoke FAA Aircraft Type Certification without isolating a parallel certified fleet path.
+- **WHEN:** Sequencing airframe engineering iterations, avionics upgrades, and FAA certification milestones for commercial delivery drones.
+- **WHY:** Aircraft Type Certification freezes airframe, propulsion, and sense-and-avoid architectures for years; any mid-stream hardware fix for payload, acoustics, or range risks invalidating certification work and stalls commercial network rollout.
+- **PROOF:** Operators like Amazon Prime Air (MK30) and Zipline (Platform 2) faced dual requirements for Part 135 operator certification and aircraft type certification to share the NAS, and Amazon ultimately contracted third-party capacity from Zipline to stand up quick-commerce 30-minute nodes. ([source](https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement))
 
 ### `ROBO-094` — plc_failsafe_nc_logic (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat normally closed Stop, E-Stop, or thermal overload inputs as FALSE-when-healthy inside PLC ladder logic.

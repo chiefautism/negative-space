@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`143` distilled walls · `10` Diamond S3)
+# Food Safety, Agriculture & Ecology (`147` distilled walls · `13` Diamond S3)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `AGRI-021` — raw_dairy_pathogen_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
@@ -28,6 +28,24 @@
 - **WHEN:** Operating an on-farm sawmill in an agricultural zone and looking to add value by turning farm-harvested hardwood lumber into finished goods.
 - **WHY:** While cutting timber and milling boards fall under permitted agricultural/forestry use, assembling boards into finished furniture for sale is classified as commercial manufacturing, which agricultural zoning prohibits and penalizes.
 - **PROOF:** Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) noting they can legally cut and mill oak and black walnut from their 700-acre forest into boards but cannot legally build and sell chairs. ([source](https://www.youtube.com/watch?v=kruxrHuQcGE))
+
+### `AGRI-232` — distillery_unicap_tax_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model craft-whiskey cash taxes as if grain, oak barrels, rickhouse storage, utilities, and depreciation are deductible in the year paid.
+- **WHEN:** When forecasting working capital and federal income taxes for a distillery laying down 4-to-8-year aged spirits.
+- **WHY:** IRC § 263A UNICAP locks overhead and production cash outflows inside balance-sheet inventory for years, creating taxable phantom income on current unaged-spirits sales while deferring deductions until matured barrels sell.
+- **PROOF:** Under IRS IRC § 263A Uniform Capitalization (UNICAP) rules, producers must capitalize direct production costs plus allocable indirect overhead (storage, insurance, utilities, depreciation) into aging inventory basis until sale. ([source](https://www.irs.gov/pub/irs-lbi/producer-263A-computation.pdf))
+
+### `AGRI-233` — bonded_rickhouse_ad_valorem_tax (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER site multi-year aging rickhouses in jurisdictions taxing stored barrels ad valorem without modeling compounding annual property taxes on illiquid appreciation.
+- **WHEN:** When selecting rickhouse locations and projecting carrying costs for multi-year bourbon or whiskey maturation.
+- **WHY:** Unlike point-of-sale excise taxes, ad valorem barrel taxes hit the exact same maturing inventory every year as its appraised value increases, draining cash for 4 to 10 years before the liquid generates revenue.
+- **PROOF:** Kentucky historically levied an annual state property tax of $0.05 per $100 of fair market value plus local rates on maturing spirits in bonded rickhouses before enacting phase-out legislation as barrel counts surged. ([source](https://www.kentuckylawjournal.org/blog/aging-peacefully-kentuckys-bourbon-barrel-tax-phaseout))
+
+### `AGRI-234` — cbma_excise_tax_cliff_controlled_group (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER split brands across affiliated LLCs to multiply CBMA reduced excise tax tiers or price unit margins at $2.70 per proof gallon past 100,000 proof gallons.
+- **WHEN:** When structuring multi-entity beverage holdings or scaling distilled-spirits removals beyond 100,000 proof gallons per calendar year.
+- **WHY:** TTB controlled-group rules aggregate affiliated producers onto a single tier cap, and crossing 100,000 proof gallons abruptly increases federal excise tax by $10.64 per proof gallon, erasing gross margin on value-priced bottles.
+- **PROOF:** Under permanent Craft Beverage Modernization Act rates on TTB.gov, spirits federal excise tax jumps nearly 5x from $2.70/proof gallon on the first 100,000 proof gallons to $13.34 up to 22.13M ($13.50 standard), subject to controlled-group aggregation. ([source](https://www.ttb.gov/regulated-commodities/beverage-alcohol/cbma/craft-beverage-modernization-and-tax-reform-cbmtra))
 
 ### `AGRI-001` — appliance-thermodynamics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -148,6 +166,12 @@
 - **WHEN:** Formulating retail or D2C packaged foods with novel proteins or unestablished agricultural ingredients distributed at national scale.
 - **WHY:** Adverse-event clusters trigger mandatory/voluntary recalls, distributor recall handling fees ($3,000+ base plus disposal), and class-action product liability claims that wipe out brand equity far faster than supplier indemnification can be recovered.
 - **PROOF:** Daily Harvest recalled French Lentil + Leek Crumbles in June 2022 over tara flour linked to hundreds of liver/gallbladder illnesses, reaching a tentative $23M class-action settlement in May 2024; distributors add $3,000+ recall admin fees. ([source](https://www.aboutlawsuits.com/daily-harvest-settlement-23-million/))
+
+### `AGRI-235` — winery_cbma_tax_credit_eligibility (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER claim CBMA small-winery tax credits on purchased bulk wine unless your winery met statutory fermentation or valid transfer-in-bond assignment rules.
+- **WHEN:** When a custom-crush or negociant winery blends and bottles purchased bulk wine for commercial removal from bond.
+- **WHY:** Negociants frequently assume bottling bulk wine qualifies for the $1.00/gallon small-producer credit, but failing the TTB fermentation or transfer-in-bond rules triggers retroactive full-rate excise assessments plus interest and penalties.
+- **PROOF:** CBMA winery credits ($1.00/gal on first 30,000 wine gallons, $0.90 next 100,000, $0.535 next 620,000) require meeting the "produced by fermentation" standard and single-taxpayer aggregation rules, with miscalculations triggering TTB back taxes, interest, and penalties. ([source](https://gatewaynapa.com/cbma-tax-credits-wineries-alcohol-importers-ttb-compliance-guide/))
 
 ### `AGRI-003` — baking-chemistry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat applesauce (pectin) as a mechanism-equivalent drop-in substitute for oil in cakes or pie crusts expecting identical crumb and tenderness.

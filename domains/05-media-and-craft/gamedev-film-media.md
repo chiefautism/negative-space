@@ -1,4 +1,4 @@
-# Game Dev, Film & Virtual Economies (`107` distilled walls · `17` Diamond S3)
+# Game Dev, Film & Virtual Economies (`110` distilled walls · `17` Diamond S3)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
@@ -245,7 +245,7 @@
 - **WHY:** External cash-out markets convert randomized paid drops into de facto wagering instruments, crossing statutory definitions of gambling and triggering national gambling-law regulation and legal liability.
 - **PROOF:** Global regulatory crackdowns classifying loot boxes linked to youth exposure and gray-market skin gambling under national gambling laws. ([source](https://en.wikipedia.org/wiki/Loot_box))
 
-## Tier A — Empirical Failure Modes & Postmortems (52)
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `MEDIA-022` — anti_cheat_architecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT escalate technical anti-bot obfuscation and challenge difficulty when a commercial black market exists for bots.
@@ -516,6 +516,24 @@
 - **WHEN:** Operating a high-production D2C asynchronous video library where subscribers join for a single marquee instructor.
 - **WHY:** Learners binge the specific celebrity class they bought for and churn before year-two renewal. Heavy upfront talent guarantees and studio CapEx require multi-year subscriber retention to amortize, forcing continuous high-CAC replacement spending until cash burn forces layoffs and an enterprise pivot.
 - **PROOF:** MasterClass paid instructors $100,000+ upfront plus revenue share against ~$180 annual subscriptions, suffered single-class binge-and-churn alongside rising CAC, cut ~20% of staff in mid-2022 with further cuts in 2023, and pivoted toward MasterClass at Work. ([source](https://techcrunch.com/2022/06/22/masterclass-cuts-20-of-600-person-staff-to-get-to-self-sustainability-faster/))
+
+### `MEDIA-146` — svod_serial_churner_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite tentpole live-sports or blockbuster SVOD acquisition economics using blended core-subscriber LTV and retention curves.
+- **WHEN:** Bidding on exclusive live-sports windows or greenlighting marquee tentpoles to drive SVOD subscriber growth
+- **WHY:** Marquee event drops disproportionately attract serial churners who subscribe solely for the broadcast and cancel within the billing cycle, producing illusory gross-add velocity with negative CAC payback once rights fees and post-event churn spikes hit.
+- **PROOF:** Antenna Q3 2024 data shows 29.5M U.S. 'serial churners' (3+ SVOD cancels in 2 years; 23% of subs) drive 41% of gross adds and 42% of cancels; Peacock's exclusive NFL Wild Card game drove 2.8M sign-ups in days while sports-tier monthly churn averages 5%–7.2% and spikes past 8%–12% post-season. ([source](https://www.antenna.live/insights/antennas-2024-top-subscription-insights-serial-churn))
+
+### `MEDIA-147` — completion_bond_strike_price (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER greenlight an independently financed film with cash/collateral covering only direct production costs rather than the completion guarantor's full Strike Price.
+- **WHEN:** Closing production financing stacks with commercial banks and completion bond guarantors
+- **WHY:** Any gap between raised direct budget and the guarantor's Strike Price blocks bond issuance outright, which freezes senior bank disbursements against pre-sales and tax credits because those receivables are strictly delivery-dependent.
+- **PROOF:** Completion bond underwriting requires 100% funding of the guarantor's calculated Strike Price (direct costs + fringes + insurance + 2%–4% bond fee + mandatory ~10% contingency) before issuance; e.g., a $3M direct budget requires ~$3.39M in locked Strike Price funding before bank closing. ([source](https://filmdrafts.com/blog/film-completion-bond-cost-requirements-20261229-191000))
+
+### `MEDIA-148` — presale_haircut_essential_elements (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model senior bank borrowing capacity at 100% of foreign pre-sale Minimum Guarantee face value or allow pre-shoot changes to Essential Elements.
+- **WHEN:** Packaging independent film debt against foreign distribution pre-sales and cast attachments
+- **WHY:** Lender haircuts of 15%–30% immediately create an unfinanced budget gap, while any cast/director departure among Essential Elements legally entitles foreign buyers to walk away from their Minimum Guarantees mid-financing.
+- **PROOF:** Production lenders apply 15%–30% haircuts to foreign pre-sale MGs even in bankable territories (US/UK/DE/FR/JP) for FX, fees, and delivery risk, often require irrevocable bank Letters of Credit, and pre-sale MGs become voidable if Essential Elements (script, director, lead cast) drop out before shoot. ([source](https://jalapictures.com/film-finance-documents-checklist.html))
 
 ### `MEDIA-087` — delta_compression_quantization (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT serialize position deltas as 32-bit floats, broadcast stationary entities, or truncate kilometer-scale absolute coordinates directly to 8-bit bytes.

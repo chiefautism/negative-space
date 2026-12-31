@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`90` distilled walls · `15` Diamond S3)
+# Naval Architecture & Shipping (`92` distilled walls · `16` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `SHIP-043` — maritime_wrongful_death_preemption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume general federal maritime wrongful-death law (Moragne) displaces state wrongful-death and survival statutes for non-seafarers in territorial waters.
@@ -70,6 +70,12 @@
 - **WHEN:** When storing or operating production fiberglass boats built with marine plywood or wood-core stringers and transoms in coastal wet slips.
 - **WHY:** While saltwater slightly slows fungal decay, rainwater and bilge condensation supply the freshwater that fuels fungal rot inside wood cores whenever bilge drainage backs up or a penetration leaks, destroying stringer/transom strength while the outer fiberglass shell still looks intact.
 - **PROOF:** Open Tides inspection of a wet-slipped Tampa Bay Sea Hunt Ultra 254 (wood-core stringers/transom) showed 14%–17% moisture and soft stringers, corroborated by Open Tides' breakdown of wood-core rot mechanisms noting rainwater and condensation drive fungal rot even in saltwater slips. ([source](https://www.youtube.com/watch?v=2eUqMhSjve4))
+
+### `SHIP-139` — demurrage_time_bar_timezone (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER log completion-of-discharge timestamps or count 30-day/90-day charterparty demurrage claim deadlines using your trading desk's home time zone or UTC.
+- **WHEN:** Submitting or defending tanker demurrage claims under Shellvoy 5/6 or similar strict-documentation voyage charterparty time-bar clauses.
+- **WHY:** Standard Shellvoy Clause 15 clauses completely extinguish demurrage liability if full supporting documents (NOR, time sheets, pumping logs) arrive even one day late. English High Court precedent holds that the completion-of-discharge trigger date is governed by the discharge port's local time zone, silently shifting the calendar cutoff earlier than UTC or office time.
+- **PROOF:** Euronav NV v Repsol Trading SA (The "Maria") [2021] EWHC 2565 (Comm): English High Court ruled completion of discharge is determined by the discharge port's local time zone (California), shifting the 30-day/90-day Shellvoy time-bar calculation. ([source](https://www.ukdefence.com/knowledge/news/october-2021-the-maria-calculating-demurrage-time-bars-and-the-applicable-time-zone/))
 
 ### `SHIP-012` — intact_and_damage_stability (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER operate a vessel with partially filled ("slack") liquid tanks instead of keeping tanks "pressed up" (full) or empty when stability margin is constrained.
@@ -220,6 +226,12 @@
 - **WHEN:** When engineering or inspecting heavy fuel tank installations inside long-range offshore motor yachts.
 - **WHY:** High-mass fuel tanks that flex independently from the hull under continuous offshore pounding concentrate cyclic shear and bending loads at mounting interfaces, causing fatigue cracking and structural failure over long-term sea service.
 - **PROOF:** Open Tides details Maritimo's patented molded monocoque liner process where fuel tanks are glassed directly to the solid fiberglass hull to eliminate flex and fatigue cracking at the tank-to-hull interface under sustained offshore loads. ([source](https://www.youtube.com/watch?v=AOlMDvVR_1U))
+
+### `SHIP-140` — emissions_trading_forward_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price multi-year forward cruise voyages or charters in Europe without indexing ticket fares to escalating EU ETS, UK ETS, and FuelEU Maritime carbon allowance liabilities
+- **WHEN:** Pricing long-dated cruise itineraries, expedition charters, or European port deployments 12–24 months ahead of sailing
+- **WHY:** Cruises sell cabins up to two years before departure at fixed brochure prices, while EU ETS allowance obligations nearly double year-over-year and are surrendered in arrears. Failing to bake forward carbon-allowance curves into dynamic fare pricing or non-commissionable surcharges directly compresses voyage contribution margin.
+- **PROOF:** Carnival Corporation's FY2025 10-K reports EU ETS compliance costs jumped to $91M in 2025 and are projected at ~$170M in 2026 as the surrender obligation ramps toward 100% of annual emissions, alongside FuelEU Maritime (effective Jan 2025) and UK national ETS expansion to domestic legs in July 2026. ([source](https://www.carnivalcorp.com/wp-content/uploads/2025/03/2025-Form-10-K_MA_final.pdf))
 
 ### `SHIP-050` — overtaking_and_lookout_watchkeeping (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT follow in the wake of a steamer ahead at night at overtaking speed without verifying whether its masthead lights indicate a tow astern.

@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`120` distilled walls · `20` Diamond S3)
+# Survival & Extreme Environments (`125` distilled walls · `22` Diamond S3)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (76)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `SURV-064` — new_jersey_wrongful_death_waivers (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT count on a participant's signed scuba exculpatory release to bar statutory wrongful death claims by heirs under New Jersey law.
@@ -28,6 +28,12 @@
 - **WHEN:** During the final ascent back to the surface at the end of a deep breath-hold freedive.
 - **WHY:** Under Henry's Law working in reverse during ascent, compressed lung gas rapidly expands as hydrostatic pressure drops, drawing dissolved oxygen out of the blood back into the lungs; the brain loses its oxygen supply and shuts down right at surfacing (latent hypoxia).
 - **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") explaining Henry's Law reversal causing latent hypoxia blackouts just as freedivers surface in The Deepest Breath. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
+
+### `SURV-204` — ticket_agent_refund_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER act as merchant of record on US airfare bookings without an automated carrier-settlement escrow or clawback mechanism matching 14 CFR § 260.6 refund mandates
+- **WHEN:** Selling flights to, from, or within the United States as a merchant-of-record OTA, consolidator, or travel agency
+- **WHY:** If the ticket agent has already remitted airfare to an airline (especially a distressed or slow-settling carrier) and the flight is cancelled or significantly delayed, consumers demand immediate refunds or trigger card chargebacks against the merchant of record while the agent lacks possession of the cash and has zero leverage if the airline stalls or goes bust.
+- **PROOF:** Under 14 CFR § 260.6(d)–(e) (89 FR 65537, Aug. 12, 2024), when a ticket agent is merchant of record, it faces direct refund obligations under 14 CFR § 399.80(l) for cancelled or significantly changed flights and must wait for the carrier to confirm eligibility and promptly transfer funds back if the carrier holds them. ([source](https://www.law.cornell.edu/cfr/text/14/260.6))
 
 ### `SURV-001` — alpine_mountaineering (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rope climbers together without intermediate snow pickets or ice screws on steep, hard-packed solid ice
@@ -239,6 +245,18 @@
 - **WHY:** Without cold-water facial immersion triggering the Mammalian Diving Reflex, heart rate does not drop (down to 5 bpm in studies) to conserve O2, the spleen does not release O2-rich red blood cells, and peripheral blood does not shift into the lungs to push back against external pressure and prevent lung implosion past 38 m.
 - **PROOF:** Still Watching Netflix ("The Science of Freediving | The Deepest Breath") explaining why scientists pre-1960s predicted fatal lung implosion past 38 m (125 ft) until Raimondo Bucher's 39 m dive and the discovery of cold-water facial immersion triggering Mammalian Diving Reflex bradycardia, pulmonary blood shift, and splenic O2-rich RBC release. ([source](https://www.youtube.com/watch?v=re4HLHSIwW8))
 
+### `SURV-202` — fmc_pvo_bond_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a US Federal Maritime Commission PVO surety bond to cover multi-billion-dollar cruise deposits or air-land package components
+- **WHEN:** Structuring financial responsibility instruments (bonds, escrow, guaranties) for US-embarking passenger vessels selling bundled air-sea-land itineraries
+- **WHY:** Operators and lenders mistakenly equate FMC PVO certification with full deposit coverage. In reality, the $32M cap covers a tiny fraction of large-fleet deposits, bundled air/hotel/excursion upsells sit outside statutory UPR, and FMC Fact Finding 30 moved to classify boarding delays over 24 hours as compensable 'nonperformance.'
+- **PROOF:** Per FMC rulemaking under 46 U.S.C. § 44102 and 46 CFR Part 540 Subpart A (Federal Register Doc. 2020-21957), PVO nonperformance coverage is capped at $32M (CPI-adjusted) regardless of actual unearned passenger revenue, and 46 CFR § 540.2(i) explicitly excludes airfare, hotel accommodations, and tour excursions from UPR. ([source](https://public-inspection.federalregister.gov/2020-21957.pdf?1602593123))
+
+### `SURV-203` — ota_performance_marketing_timing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price flexible-cancellation OTA inventory on thin take-rates without reserving for upfront Google CPC spend that is non-recoverable upon pre-stay cancellation
+- **WHEN:** Bidding on Google Travel meta-search or search keywords for high-ADR hotels or cruises with free-cancellation windows
+- **WHY:** OTAs pay Google CPC upfront when the user clicks and books, often 30–180 days before check-in. When travelers book speculative flexible rates and cancel before departure, the OTA recognizes zero commission while absorbing 100% of the sunk CPC auction cost, turning seemingly profitable gross-booking ROAS negative on a net-stayed basis.
+- **PROOF:** Booking Holdings' 2024 Form 10-K reports $7.278B in marketing expenses on $23.739B revenue (30.7%) and explicitly warns that performance marketing is expensed at booking/click while revenue is recognized at stay, so rising cancellation rates on flexible policies directly erode marketing efficiency. ([source](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001075531/e0e850e1-13b4-4573-9f95-32ab043c6488.pdf))
+
 ### `SURV-002` — alpine_mountaineering (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT keep simul-climbing past the point where the leader runs out of ice screws or snow pickets
 - **WHEN:** Running-belay snow or ice ascents where the leader places anchors, intermediate climbers clip past them, and the last climber strips them
@@ -395,6 +413,12 @@
 - **WHY:** Swimming two divers upward against drag from 56m depletes oxygen far faster than a solo ascent, causing the safety diver to suffer lethal shallow water blackout around 10m below the surface where oxygen partial pressure drops steeply.
 - **PROOF:** Doomed channel account of safety diver Steven Keenan (July 2017, Dahab Blue Hole): after locating Alessia Zecchini off-line and swimming them both up from 56m, Keenan blacked out 10m from the surface and died. ([source](https://www.youtube.com/watch?v=7U8UvD6sVIk))
 
+### `SURV-205` — iata_bsp_adm_churning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER allow automated GDS re-shopping, fare-drop monitoring, or PNR hold scripts to repeatedly book and cancel segments without hard airline-specific churning limits
+- **WHEN:** Operating GDS-connected booking engines, travel-agent desktops, or automated fare-repricing bots on Sabre, Amadeus, or Travelport
+- **WHY:** A single misconfigured repricing loop can generate thousands of penalized PNR transactions overnight. Because BSP/ARC remits ADMs automatically after a brief 15-day pre-submission dispute window, retroactive airline administrative penalties can wipe out months of thin air-ticketing commissions before the agency finishes investigating.
+- **PROOF:** Per IATA Resolution 850m procedures (followed by Delta, Lufthansa, etc.), airlines audit GDS PNRs for 'churning,' duplicate/passive segments, and YQ/YR tax errors; agents receive only 15 days in BSPlink to dispute an ADM before submission (vs 60 days for airline review), and upheld ADMs auto-settle via regular BSP/ARC remittance. ([source](https://www.reservationhub.net/glossary/adm))
+
 ### `SURV-003` — avalanche_terrain_assessment (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume tightly packed, firm snow on a slope is stable against avalanches or treat avalanche risk as confined to winter and spring.
 - **WHEN:** Traversing slopes with an enduring snowpack in any season, especially when dense snow overlies a weak snowpack layer under precipitation or external triggers (human, animal, or seismic).
@@ -461,7 +485,13 @@
 - **WHY:** Abrupt cutaneous cold contact triggers an involuntary gasp reflex and uncontrollable tachypnea that collapses breath-hold duration from 60–90 seconds to just a few seconds, forcing water inhalation and fatal drowning within moments—long before hypothermia develops.
 - **PROOF:** Neurogenic cold shock response physiology documented in thin-ice and cold-water immersion drownings, identified as the most common cause of death in sudden cold-water immersions. ([source](https://en.wikipedia.org/wiki/Cold_shock_response))
 
-## Tier A — Empirical Failure Modes & Postmortems (42)
+## Tier A — Empirical Failure Modes & Postmortems (43)
+
+### `SURV-201` — chargeback_bonding_overlap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume ATOL, ABTA, or statutory travel-bonding schemes shield your merchant acquirer from cardholder chargeback exposure on credit-card bookings
+- **WHEN:** Modeling working capital, payment processing fees, and collateral requirements alongside statutory travel-insolvency bonds
+- **WHY:** Statutory travel protection administrators direct credit-card purchasers to claim through their card issuer first (e.g., UK Consumer Credit Act Section 75 and Visa/Mastercard chargeback rules). Consequently, buying a statutory bond does not eliminate acquirer collateral demands, forcing operators to double-collateralize the same unearned revenue through both bonding fees and frozen card-settlement reserves.
+- **PROOF:** Travel Trade Consultancy documents that despite ATOL and ABTA financial protection schemes, credit-card travel customers are routed back to card issuers under Section 75 / card-scheme chargebacks when a tour operator fails, causing acquirer risk committees to levy collateral holdbacks atop 0.5%–3% processing fees. ([source](https://traveltradeconsultancy.co.uk/news-insights/managing-your-merchant-acquirer/))
 
 ### `SURV-045` — land_navigation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT navigate on a direct straight-line compass bearing straight to a point target sitting on a linear catching feature.

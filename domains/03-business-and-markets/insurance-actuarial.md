@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`131` distilled walls · `37` Diamond S3)
+# Insurance & Actuarial Risk (`162` distilled walls · `44` Diamond S3)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `INS-070` — reinsurance_late_notice_prejudice (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law.
@@ -112,6 +112,48 @@
 - **WHEN:** Relying on "civil authority" or "denial of access" clauses in event cancellation policies to cover municipal shutdowns
 - **WHY:** Insurers evaluate the proximate root cause behind a government closure order rather than the order itself; if the municipal mandate stems from an excluded peril such as communicable disease, civil authority coverage is barred while force majeure still leaves the promoter exposed to refund litigation.
 - **PROOF:** When the City of Austin mandated SXSW 2020's cancellation, SXSW received zero payout under its cancellation policy due to the communicable disease exclusion and later settled the Bromley ticketholder class action for >$1M while litigating against Chubb in the 5th Circuit. ([source](https://www.musicbusinessworldwide.com/sxsw-disaster-event-admits-it-has-no-insurance-for-coronavirus-cancellation/))
+
+### `INS-162` — lmx_retrocession_spiral (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER write XL-on-XL retrocession inside the same closed subscription market where you cede your own low-retention XL treaties
+- **WHEN:** Structuring excess-of-loss (XL) reinsurance and retrocession books across interconnected syndicates or regional markets
+- **WHY:** Reciprocal XL-on-XL placements create a closed feedback loop where claims recirculate above low retentions until one participant's Probable Maximum Loss (PML) cover exhausts, concentrating losses catastrophically instead of dispersing them.
+- **PROOF:** Bain (University of Glasgow, citing Walker 1992 & Phillips 1994) documents that Lloyd's LMX syndicates grew from 13.1% to 26.4% of market gross premiums (1983-1990), amplifying Piper Alpha gross claims to ~10x insured losses and forcing Lloyd's to bear 55% of Piper Alpha and 36% of Hurricane Hugo vs. AIRAC's 15.1% baseline US storm share; a Gooda Walker $3m direct claim produced $20m in cumulative inter-syndicate gross payments. ([source](https://www.gla.ac.uk/media/Media_219037_smxx.pdf))
+
+### `INS-169` — silent_cyber_war_exclusions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on legacy "hostile or warlike action" exclusions in all-risk property wordings to block nation-state malware or silent-cyber claims
+- **WHEN:** Drafting property, marine, or multi-line treaty exclusions for state-sponsored cyber perils and silent-cyber accumulation
+- **WHY:** Courts strictly construe policy exclusions against drafters and limit "hostile or warlike action" to kinetic military conflict, leaving all-risk property insurers and their property-cat reinsurers fully on the hook for billion-dollar state-backed cyber events unless explicit cyber exclusions are inserted.
+- **PROOF:** In Merck & Co., Inc. v. ACE American Ins. Co., 475 N.J. Super. 420 (App. Div. 2023), the New Jersey Appellate Division affirmed summary judgment for Merck on ~$699m-$700m of disputed $1.4B NotPetya losses across 40,000 computers despite Russian GRU attribution, holding traditional war exclusions require armed military forces; insurers settled confidentially in Jan 2024 days before N.J. Supreme Court oral argument. ([source](https://www.appellatelaw-nj.com/a-hostile-warlike-exclusion-in-an-insurance-policy-does-not-bar-coverage-for-a-cyberattack))
+
+### `INS-172` — fronting_schedule_f_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER operate a 90-100% ceded fronting carrier with unauthorized collateralized reinsurers without reserving capital for immediate NAIC Schedule F non-admitted collateral shocks
+- **WHEN:** Structuring MGA fronting programs backed by unrated collateralized reinsurers or ILS transformers
+- **WHY:** Statutory accounting leaves the fronting carrier 100% legally liable to policyholders; if the reinsurer's security fails regulatory Credit for Reinsurance standards, Schedule F strips the ceded asset credit immediately, wiping out statutory surplus and triggering rating downgrades.
+- **PROOF:** KBRA's Aug 2024 analysis of Clear Blue Insurance after the 2023 Vesttoo LOC fraud shows Clear Blue had to place prior-year Vesttoo treaties in run-off, take a $21.1 million provision / Schedule F penalty and credit-loss allowance, open a bank credit line, and accept a $10 million emergency equity injection from owner Pine Brook. ([source](https://www.artemis.bm/news/clear-blue-responded-quickly-and-aggressively-to-limit-vesttoo-impact-kbra/))
+
+### `INS-173` — cross_border_sac_insolvency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume offshore Bermuda Segregated Accounts Company (SAC) transformer cells are insulated from US Chapter 11 automatic-stay freezes during collateralized-reinsurer insolvencies
+- **WHEN:** Structuring collateralized reinsurance through offshore transformer vehicles with US-nexus sponsors or counterparties
+- **WHY:** Cross-border insolvency conflicts between US Bankruptcy Code automatic stays and Bermuda Monetary Authority (BMA) / Supreme Court segregated-cell liquidations freeze cell assets, trap ceded premiums, and force multi-year litigation across jurisdictions.
+- **PROOF:** In Vesttoo's Aug 2023 US Chapter 11 proceedings, Vesttoo moved to enforce the US automatic stay against Aon's White Rock Insurance (SAC) Ltd. and Joint Provisional Liquidators pursuing Bermuda Supreme Court liquidations over tainted cells ($2.35B invalid LOCs, $136.7M sought premium reparations), delaying cross-border resolution while Clear Blue and Porch Group lawsuits against brokers dragged into 2025. ([source](https://www.artemis.bm/news/aon-and-clear-blue-settle-over-vesttoo-fraud-legal-case-dismissed-with-prejudice/))
+
+### `INS-175` — mfa_application_rescission (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER check "yes" on a cyber-insurance MFA attestation based on firewall or email MFA alone while legacy servers or consoles lack MFA.
+- **WHEN:** When completing cyber-insurance underwriting applications or advising MSSP clients on policy warranties.
+- **WHY:** Underwriting questionnaires act as legally binding warranties; even an unintentional mismatch between attesting MFA for privileged access and a single unprotected server lets the carrier sue to rescind the policy void ab initio, refunding only the premium and paying $0 on a ransomware claim.
+- **PROOF:** In Travelers Property Casualty Co. v. International Control Services (C.D. Ill. No. 2:22-cv-02145, Aug 2022), Travelers rescinded a $1M CyberRisk policy after a May 2022 Zeon ransomware attack hit an un-MFA'd server despite firewall MFA, leaving ICS with $0 coverage. ([source](https://www.insurancejournal.com/news/national/2022/07/12/675516.htm))
+
+### `INS-176` — systemic_cyber_war_exclusions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume cyber-insurance policies or Merck v. ACE property precedents still cover wiper malware or supply-chain attacks tied to sovereign states.
+- **WHEN:** When sizing enterprise cyber risk transfer, incident-response retainers, or vendor-breach indemnification caps.
+- **WHY:** After Merck v. ACE American rejected legacy physical-war exclusions on $1.4B NotPetya damages, Lloyd's Market Bulletin Y5381 mandated from March 31, 2023 that standalone cyber policies adopt explicit state-backed cyber-operation exclusions (LMA5564–LMA5567) with formal state-attribution clauses, shifting catastrophic systemic losses back onto victims and vendors.
+- **PROOF:** Following Merck & Co. v. ACE American Insurance Co. ($1.4B NotPetya claim, settled Jan 2024), Lloyd's Market Bulletin Y5381 mandated effective March 31, 2023 that standalone cyber policies (Risk Codes CY/CZ) include LMA5564A/LMA5565A-style state-backed attack exclusions. ([source](https://algopolis.eu/glossary/cyber-war-exclusion))
+
+### `INS-186` — tnc_statutory_coverage_windows (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure autonomous or ride-hail fleet telematics without automated state-machine handoffs into $1,000,000 primary commercial liability at dispatch acceptance.
+- **WHEN:** When architecting dispatch, insurance APIs, and coverage-period telemetry for TNCs or commercial robotaxi services.
+- **WHY:** Statutory TNC frameworks mandate immediate primary $1,000,000 coverage from the exact millisecond a ride request is accepted (Period 2 deadhead en route through Period 3 drop-off); any logging gap or personal-auto P2P exclusion leaves the operator exposed to uncovered statutory liability.
+- **PROOF:** California Public Utilities Code § 5433(b)(1) requires primary commercial TNC insurance of at least $1,000,000 for death, personal injury, and property damage from ride acceptance through trip completion, while insurers enforce strict P2P/sharing-economy exclusions on underlying policies. ([source](https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/transportation-network-companies/tnc-insurance-requirements))
 
 ### `INS-021` — subrogation_recovery (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume an indemnity payout or debt satisfaction extinguishes legal recovery rights against a third party, nor assume subrogation requires an express contractual clause.
@@ -305,6 +347,126 @@
 - **WHY:** Advancing against projected future sales rather than legally perfected, goods-delivered invoices converts low-risk working-capital factoring into unsecured corporate credit. Because trade-credit insurers write annual policies and can decline renewal upon detecting buyer concentration or distress, a single policy lapse strips credit enhancement overnight, freezes fund liquidity, and triggers immediate insolvency.
 - **PROOF:** Greensill Capital collapsed into insolvency in 2021 after advancing billions against prospective future receivables concentrated in GFG Alliance and losing its credit-insurance renewals, exposing Credit Suisse supply-chain finance funds to ~$10B in losses/impairments. ([source](https://riskhub.org/blogs/the-collapse-of-greensill-capital))
 
+### `INS-163` — catastrophe_layer_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price upper-layer catastrophe retrocession using exponentially decaying burn-cost rates-on-line inside a retrocession market
+- **WHEN:** Pricing high-attachment-point retrocession layers and arbitraging gross-to-net XL layer spreads
+- **WHY:** Once lower layers breach inside a spiral, claims pass upward dollar-for-dollar through intervening layers, breaking the monotonic relationship between attachment height and claim probability and making upper layers nearly as likely to attach as lower ones.
+- **PROOF:** Bain (University of Glasgow, citing Phillips 1995 & Cresswell 1996) records that upper LMX layers were "grossly underrated" as "virtually risk-free" to arbitrage lower-layer spreads, driving £3.5 billion in 1989-1992 LMX syndicate losses when moderate-to-large events punched straight to top layers. ([source](https://www.gla.ac.uk/media/Media_219037_smxx.pdf))
+
+### `INS-165` — lloyds_syndicate_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat capital providers' unlimited liability at Lloyd's as legal immunity for departing from a syndicate's planned net exposure via unhedged XL writing
+- **WHEN:** Operating or managing a Lloyd's syndicate or third-party capital underwriting cell with gross-to-net XL mismatches
+- **WHY:** Courts hold active underwriters and managing agents liable for breach of duty of care when they radically depart from disclosed net-exposure plans without sufficient reinsurance or explicit investor consent, triggering catastrophic E&O judgments and market levies.
+- **PROOF:** In Deeny v Gooda Walker Ltd [1994] (Queen's Bench Commercial Court, Mr Justice Phillips), 3,095 Names on Syndicates 164, 290, 298, and 299 won a landmark negligence verdict (~$780m / £630m claimed) over Piper Alpha, Exxon Valdez, Hurricane Hugo, Phillips Petroleum, and Windstorm Daria 90A exposures written without adequate net reinsurance limits. ([source](https://www.independent.co.uk/news/world/law-report-underwriters-were-negligent-deeny-and-others-v-gooda-walker-ltd-and-others-queen-s-bench-division-commercial-court-mr-justice-phillips-4-october-1994-1440975.html))
+
+### `INS-167` — casualty_reserving_triangles (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reserve long-tail US casualty treaties at historical chain-ladder "best estimate" without an explicit Liability Excess Inflation (LEI) uncertainty load
+- **WHEN:** Projecting ultimate loss development factors (LDFs) and setting IBNR reserves on US general liability, commercial auto, and umbrella treaties
+- **WHY:** Third-party litigation funding and trial-bar psychological tactics create non-stationary severity step-changes not present in historical development triangles, systematically invalidating chain-ladder LDFs and causing multi-year prior-year adverse development charges.
+- **PROOF:** AM Best's 2026 Swiss Re Credit Report reveals Swiss Re required US casualty reserve strengthening in 7 of the past 8 years—including $2.6 billion net prior-year IBNR strengthening in 2024—forcing a 2023 overhaul from best-estimate reserving to the upper end of best-estimate ranges with a new-business reserving uncertainty allowance; Swiss Re sigma 4/2024 measured US social inflation at 5.4%/yr (2017-2022) vs. 3.7% economic inflation, peaking at 7% in 2023. ([source](https://www.swissre.com/dam/jcr:8ac7142b-f607-4f07-bcb5-6cbe1b95c723/Swiss%20Re%20Credit%20Report%202026_AM%20Best.pdf))
+
+### `INS-170` — cyber_war_attribution_wording (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume sovereign-actor attribution of a cyberattack satisfies a war-or-sovereign-agent exclusion when malware spreads indiscriminately via commercial software
+- **WHEN:** Evaluating treaty coverage defenses and drafting sovereign-attribution clauses for supply-chain cyber events
+- **WHY:** Self-propagating malware lacks the targeted military-force nexus courts require under traditional war exclusions (uniforms, physical weapons, declarations of war), causing collateral-damage claims against private commercial insureds to survive attribution evidence.
+- **PROOF:** In Merck & Co. v. ACE American Ins. Co., No. UNN-L-2682-18 (N.J. Super. Ct. Jan. 13, 2022; aff'd 475 N.J. Super. 420), NotPetya entered via Ukrainian tax software M.E. Doc and spread to 64 countries—even hitting Russian companies Rosneft, Home Credit Bank, and Evraz—and the court held insurers' failure to add cyber language left civilian commercial targets covered. ([source](https://natlawreview.com/article/boots-ground-or-hands-keyboard-merck-and-insurers-battle-out-war-exclusion))
+
+### `INS-174` — aviation_war_risk_contingent_cover (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on All Risks hull policies or local lessee Operator Policies without verifying standalone War Risks Contingent Cover limits for sovereign detention
+- **WHEN:** Underwriting sovereign political-risk insurance and contingent hull/war coverage for cross-border leased aircraft and engines
+- **WHY:** State export bans and forced retention constitute political restraint/detention under War Risks rather than physical theft under All Risks; lessors whose Contingent War Risks aggregate limits sit far below fleet hull values absorb catastrophic unindemnified write-offs.
+- **PROOF:** AerCap Ireland Ltd v AIG Europe SA & Ors [2025] EWHC 1430 (Comm) (June 11, 2025): English High Court ruled Russia's March 10, 2022 Resolution No. 311 export ban triggered War Risks (not All Risks) Contingent Cover, awarding AerCap $1.035B for 116 aircraft and 23 engines while absolving All Risks insurers. ([source](https://7kbw.co.uk/case/aercap-ireland-ltd-v-aig-europe-sa-ors-russian-aircraft-lessor-policy-claims/))
+
+### `INS-177` — pet_insurance_rate_factor_compliance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER market pet insurance as adjusting solely for veterinary inflation while applying unapproved annual age-factor multipliers at renewal
+- **WHEN:** Designing pet insurance rating plans, renewal pricing promises, and consumer-facing policy disclosures
+- **WHY:** Even if filed-rate defenses complicate private suits in some states, decoupling actual renewal rating factors (age-curve escalators driving 200%-300%+ cumulative spikes) from policy marketing triggers state insurance commissioner enforcement, multi-million-dollar restitution orders, forced state exits, and persistent class-action exposure.
+- **PROOF:** On January 21, 2020, the Washington OIC fined Healthy Paws underwriters (ACE American Insurance Co. and Indemnity Insurance Co. of North America) $950,000 and ordered ~$4.7M repaid to ~18,000 policyholders after finding unauthorized annual pet-age factor increases despite inflation-only marketing, followed by Healthy Paws' Washington market exit and the Benanav class action. ([source](https://settlementinsight.com/healthy-paws-lawsuit))
+
+### `INS-178` — state_doi_rate_filing_lag (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model pet insurance unit economics on instant repricing without a multi-month state DOI rate-filing approval lag buffer
+- **WHEN:** Pricing pet insurance policies or projecting quarterly loss ratios in heavily regulated states like California and New York
+- **WHY:** Veterinary medical inflation compounds continuously, but state Departments of Insurance enforce protracted, iterative actuarial reviews before rate hikes can take effect. That timing mismatch forces carriers to pay inflated current-year vet invoices out of underpriced legacy premiums for quarters at a time.
+- **PROOF:** Trupanion runs a ~70%-71% target veterinary invoice ratio, yet multi-month review lags at the California CDI and New York DFS pushed loss ratios into the mid-to-high 70s before sequential 20%-29% rate approvals took effect; Lemonade similarly faced protracted scrutiny over ~30% CA rate filings while pet gross loss ratios hovered near 75%. ([source](https://investors.trupanion.com/news/Press-Releases/news-details/2023/Trupanion-Provides-Updates-on-Rate-Filing-Approval-Status-in-California-and-New-York/default.aspx))
+
+### `INS-179` — preexisting_symptom_chart_exclusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat undocumented or undiagnosed chart notes as non-pre-existing under NAIC Pet Insurance Model Act (#633) underwriting rules
+- **WHEN:** Building pet insurance claims adjudication workflows, pre-enrollment chart reviews, or clinic-integrated enrollment scripts
+- **WHY:** Pet owners and clinics often assume an exclusion requires a formal diagnosis, yet a single vet-record note mentioning mild limping, vomiting, or scratching before enrollment legally bars future chronic claims (such as cruciate tears, IBD, or allergies), driving massive first-claim denial disputes and immediate churn.
+- **PROOF:** Section 3F of the NAIC Pet Insurance Model Act (Model #633, adopted August 2022) defines a pre-existing condition to include not only medical advice or treatment, but any verifiable signs or symptoms directly related to the claimed condition prior to the policy effective date or during a waiting period. ([source](https://content.naic.org/sites/default/files/model-law-633.pdf))
+
+### `INS-180` — waiting_period_statutory_limits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER impose accident waiting periods, >30-day illness/orthopedic waiting periods, or renewal waiting periods in NAIC Model #633 states
+- **WHEN:** Drafting pet insurance policy forms, state-by-state underwriting rules, and renewal terms
+- **WHY:** Applying legacy 14-day accident delays, 6-to-12-month orthopedic waiting periods, or fresh waiting periods upon policy renewal violates state enactments of Model #633 and Section 3F's continuous-coverage rule, forcing costly policy form rejections and retroactive claim reversals.
+- **PROOF:** Section 5B of the NAIC Pet Insurance Model Act (#633) prohibits waiting periods for accidents, caps illness or orthopedic waiting periods at 30 days upon initial effectuation, bans waiting periods on renewals, and allows waiting-period waivers via veterinary exams. ([source](https://petclaim.org/guides/waiting-periods))
+
+### `INS-183` — tour_nonappearance_exclusions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on standard event non-appearance insurance to cover vocal strain, pre-existing mental/physical conditions, open-air weather, or reduced ticket attendance
+- **WHEN:** When underwriting arena/festival tour budgets or purchasing non-appearance contingency policies for headline performers
+- **WHY:** The exact perils that cancel modern arena tours—vocal cord wear/fatigue, burnout/psychological exhaustion, communicable disease outbreaks, and soft ticket demand—are carved out by default unless expensive buy-back endorsements and pre-tour independent medical clearances are executed upfront.
+- **PROOF:** Allianz Global Corporate & Specialty Event Cancellation IPID: standard policy wording explicitly excludes epidemics/communicable diseases, adverse weather, open-air/temporary structures, any reduction in attendance, pre-existing physical or psychological conditions, and 'insufficient voice quality unless directly due to illness contracted or accidental bodily injury occurring during the policy period.' ([source](https://commercial.allianz.com/content/dam/onemarketing/commercial/commercial/ipid/italy/entertainment/AGCS-IPID-Italy-Entert-Eventi-Non-Appearance.pdf))
+
+### `INS-184` — p2p_carshare_claims_leakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite peer-to-peer car-sharing take-rates using traditional marketplace SaaS gross-margin benchmarks without modeling unbundled trip-support insurance loss volatility.
+- **WHEN:** When pricing platform fees, underwriting host onboarding, or evaluating public/venture car-sharing unit economics.
+- **WHY:** Short-term P2P rentals concentrate high-risk urban drivers, unauthorized-driver leakage, and fraudulent damage claims onto the platform's contingent commercial auto layer; single-period spikes in claims reserves wipe out Trip Contribution Profit and trigger going-concern and exchange delisting spirals.
+- **PROOF:** Getaround's SEC 10-K disclosures reported auto insurance and claims ("trip support costs") surging by $9.9M-$11M+ in reporting periods (including HyreCar liabilities), driving recurring going-concern warnings, NYSE Rule 802.01B delisting (<$15M market cap), and a U.S. car-share wind-down. ([source](https://www.sec.gov/Archives/edgar/data/1839608/000095017024038301/getr-20231231.htm))
+
+### `INS-185` — commercial_auto_nuclear_verdicts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget static historical per-mile commercial auto premiums for branded or autonomous fleets expecting stable $25M+ excess umbrella towers.
+- **WHEN:** When structuring insurance towers and self-insured retentions (SIRs) for commercial ride-hail, car-share, or robotaxi fleets.
+- **WHY:** Multi-year commercial auto liability combined ratios exceeding 100%-110% driven by >$10M "nuclear verdicts" and "logo liability" have caused umbrella carriers to slash lead capacity from $25M down to $5M-$10M while sharply raising attachment points and per-mile rates.
+- **PROOF:** ATRI defines nuclear verdicts as jury awards >$10M; AmWINS and CRC Group market reports document commercial auto combined ratios pushing past 100%-110%, forcing excess insurers to shrink lead umbrella blocks from $25M to $5M-$10M and raise attachment points. ([source](https://www.amwins.com/resources-and-insights/market-insights/article/the-ripple-effect-of-social-inflation-and-nuclear-verdicts-on-the-insurance-industry))
+
+### `INS-187` — abuse_liability_sublimits (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a $1M+ CGL or professional liability policy limit covers negligent hiring or supervision lawsuits arising from employee sexual misconduct
+- **WHEN:** Binding CGL, healthcare professional liability, and Sexual Abuse and Molestation (SAM) endorsements for care facilities or camps
+- **WHY:** Standard liability policies exclude SAM or impose $100k-$250k sublimits; courts apply a strict 'but-for' causation rule holding that even ordinary negligence pleadings (negligent hiring, training, or supervision) are capped at the tiny abuse sublimit whenever the injury stems from sexual misconduct, leaving the business self-insured for excess verdicts.
+- **PROOF:** In Certain Underwriters at Lloyd's London v. Peerstar, LLC, 2023 WL 144285 (E.D. Pa. Jan. 9, 2023), the federal court enforced a $100,000 sexual misconduct sublimit—instead of the $1M aggregate limit—against negligent hiring and supervision claims because they would not exist 'but for' the employee's sexual assault. ([source](https://www.executivesummaryblog.com/sexual-misconduct-sublimit-applies-to-negligence-claims-against-employer-where-claims-would-not-exist-but-for-employees-sexual-misconduct))
+
+### `INS-188` — claims_made_tail_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT switch SAM insurers onto a policy with a current retroactive date or drop tail coverage in M&A or reorganizations of youth or elder care entities
+- **WHEN:** Renewing claims-made Sexual Abuse and Molestation coverage or acquiring legacy camps, childcare centers, and care operators
+- **WHY:** State statute-of-limitations revival ('lookback') laws expose organizations to claims filed decades after alleged incidents, while modern SAM policies are claims-made and reported; resetting a retroactive date upon carrier switch or dropping tail coverage obliterates prior-acts protection for historical exposures.
+- **PROOF:** Boy Scouts of America's 2020 Chapter 11 established a $2.46B settlement trust relying on $1.6B+ in insurer policy buybacks across decades-old abuse claims, whereas modern SAM policies use claims-made triggers with strict retroactive dates that deny pre-retroactive lookback-window suits. ([source](https://www.gilbertlegal.com/current-matter/boy-scouts-of-america-bankruptcy-and-restructuring/))
+
+### `INS-191` — sir_workers_comp_ibnr_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER evaluate facility contractor EBITDA without auditing per-occurrence self-insured retentions ($1M-$5M), IBNR loss-development reserves, and EMR debit-mod escalations.
+- **WHEN:** When underwriting commercial cleaning or security M&A, renewals, or large-deductible workers' compensation and general liability programs.
+- **WHY:** Frequent lifting injuries, slip-and-falls, and guard altercations push NCCI Experience Modification Rates (EMR) above 1.00 ("debit mod"), inflating premiums while large-deductible programs leave $1M-$5M per-occurrence retentions on the contractor's balance sheet. Adverse prior-year IBNR reserve re-estimates can swing annual earnings by tens of millions.
+- **PROOF:** ABM Industries Form 10-K (Critical Audit Matter): ABM retains $1.0M-$5.0M per occurrence on workers' comp/GL/auto with $558.6M in net self-insurance reserves and tens of millions in prior-year reserve adjustments; NCCI EMR baseline is 1.00. ([source](https://www.sec.gov/Archives/edgar/data/771497/000077149725000031/abm-20251031.htm))
+
+### `INS-192` — cgl_assault_exclusion_indemnity_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign broad-form premises-liability indemnification or sole-negligence hold-harmless clauses before verifying your CGL lacks an Assault & Battery exclusion.
+- **WHEN:** When negotiating security guarding or facilities management MSAs requiring Primary & Non-Contributory Additional Insured status (ISO CG 20 10).
+- **WHY:** Standard CGL policies often exclude Assault & Battery—the exact core risk of manned security—leaving the contractor contractually obligated to defend and indemnify the property owner out-of-pocket without insurance coverage. Meanwhile, modern CG 20 10 forms exclude the owner's sole negligence and state anti-indemnity statutes void sole-negligence transfers.
+- **PROOF:** IIAT / IRMI ISO CG 20 10 & state anti-indemnity analysis: post-2004 CG 20 10 editions (04/13, 12/19) limit Additional Insured coverage to harm "caused, in whole or in part" by the vendor, while Assault & Battery exclusions strip CGL defense for guard altercations. ([source](https://www.iiat.org/uploads/files/general/InfoCentral/Commercial-GL/CG-20-10-12-19-Additional-Insured-Owner-Lessees-or-Contractors-Scheduled-Person-or-Organization.pdf))
+
+### `INS-164` — retrocession_claims_aggregation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER commingle disputed or unaggregated original losses with covered losses inside Ultimate Net Loss (UNL) spiral presentations
+- **WHEN:** Aggregating multi-event or multi-section insured losses into UNL statements for excess-of-loss retrocession recovery
+- **WHY:** Under English follow-the-settlements precedent, mixing even small unrecoverable ("bad") claims into a composite UNL taints the entire spiral claim, allowing retrocessionaires to withhold payment on the valid ("good") portion indefinitely unless reconstructed contract-by-contract or via court-approved actuarial discounting.
+- **PROOF:** In Scott v Copenhagen Re [2003] (mixing Kuwait Airways fleet losses with the separate BA Gulf War aircraft destruction) and King v Brandywine [2005] (Exxon Valdez settlement sections), tainted UNL bundles locked down multi-billion-dollar LMX recoveries for years until Equitas v R&Q [2009] EWHC 2787 (Comm) allowed an expensive market-database model proving minimum 86.5% Kuwait and 75% Exxon recoverability. ([source](https://www.legal500.com/intelligence/united-kingdom/insurance/lmx-spiral-claims-the-end-of-the-beginning-or-the-beginning-of-the-end))
+
+### `INS-182` — ate_insurance_adverse_costs (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER scale loser-pays volume litigation backed by After-the-Event (ATE) insurance without automated merits-change reporting to keep ATE covenants enforceable.
+- **WHEN:** Operating high-volume no-win-no-fee litigation in adverse-cost jurisdictions such as England & Wales
+- **WHY:** ATE policies require continuous disclosure when case merits deteriorate or deadlines slip. Failure to notify insurers voids coverage retroactively upon defeat, shifting catastrophic defendant legal bills onto unsophisticated clients and detonating the firm's funder debt stack.
+- **PROOF:** After Pure Legal collapsed in Nov 2021, SSB Law took over thousands of cavity wall insulation claims backed by £120M+ in funding and ATE insurance; SSB collapsed into administration in Jan 2024 with ~£200M in debt after ATE insurers voided or refused payouts for covenant breaches, leaving clients with multi-thousand-pound adverse cost bills and prompting LSB action against the SRA. ([source](https://www.lawsociety.org.uk/topics/regulation/ssb-collapse-independent-review))
+
+### `INS-189` — xactimate_op_three_trade_stripping (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER submit lump-sum restoration estimates or accept carrier deletions of 10% overhead and 10% profit based on the 'three-trade rule' myth
+- **WHEN:** Preparing Xactimate restoration scopes for roofs involving gutters, fascia, siding, or HVAC/solar detach-and-reset coordination
+- **WHY:** Insurance desk adjusters routinely strip the standard 20% O&P markup whenever fewer than three trades appear, even though neither Verisk/Xactimate guidelines nor policy law enforce a three-trade threshold. Contractors who bundle detach-and-reset items into monolithic roof line items instead of separating trade groups and documenting supervision/permitting coordination automatically surrender 20% of top-line claim revenue.
+- **PROOF:** Courts in Ghoman v. New Hampshire Ins. Co. and Florida Supreme Court's Trinidad v. Florida Peninsula Ins. Co. rejected arbitrary trade-count cutoffs, holding General Contractor O&P (10% and 10%) is owed whenever GC coordination is 'reasonably likely to incur,' even on ACV payouts before repairs. ([source](https://insuranceclaimsinfo.com/resources/overhead-and-profit))
+
+### `INS-190` — statutory_employer_wc_audit_trap (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT pay roofing or HVAC subcontractors on lump-sum invoices or without verifying continuous non-lapsed workers' compensation COIs
+- **WHEN:** Subcontracting installation crews in high-hazard roofing or HVAC classification codes and preparing for annual insurance carrier payroll audits
+- **WHY:** Relying on a General Liability COI, an expired start-of-year certificate, or a 'no employees' waiver fails workers' comp audit standards. Auditors inspect general-ledger cash disbursements and reclassify uninsured subcontractor payments as direct payroll—and if invoices do not separate materials from labor, rating-bureau rules apply steep roofing/HVAC workers' comp rates to 100% of material and labor spend retroactively.
+- **PROOF:** During annual workers' compensation audits, missing or lapsed subcontractor COIs trigger 'statutory employer' reclassification of payouts as direct high-hazard payroll, and non-itemized lump-sum invoices (e.g., '$40,000 roof') let auditors charge premium on the entire invoice including materials. ([source](https://subdoc.io/resources/contractor-insurance-audit-penalties))
+
 ### `INS-001` — adverse_selection_and_pricing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER offer a single pooled price for heterogeneous-quality risks or goods when only the counterparty observes true quality.
 - **WHEN:** Markets or insurance pools operating under one-sided asymmetric information where quality or risk level is private to the seller or applicant and unobservable to the buyer or underwriter.
@@ -383,7 +545,7 @@
 - **WHY:** A loan policy protects solely the lender's collateral interest in the mortgage loan and provides zero coverage for the buyer/owner; without purchasing a separate owner policy, the buyer bears full monetary loss and legal defense costs from title defects.
 - **PROOF:** US/Canada title insurance dual-policy structure separating lender loan policies from independent buyer owner policies (often issued together at a simultaneous-issue discount). ([source](https://en.wikipedia.org/wiki/Title_insurance))
 
-## Tier A — Empirical Failure Modes & Postmortems (67)
+## Tier A — Empirical Failure Modes & Postmortems (71)
 
 ### `INS-047` — parisian_ruin_hjb_control (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -762,6 +924,30 @@
 - **WHEN:** Enrolling multiple trade subcontractors into an SDI program on a tight-margin or distressed fixed-price project
 - **WHY:** When systemic cash stress or owner payment delays cause multiple trades to fail simultaneously, each default hits a separate $350K-$1M+ retention out of the GC's pocket before insurance responds, while unpaid lower-tier subs bypass the non-existent payment bond to lien the property and sue the GC directly.
 - **PROOF:** SDI (Subguard) policies impose per-loss Self-Insured Retentions of $350K to $1M+ plus a 10%-20% co-pay layer on the next $1M-$5M of loss, while giving unpaid lower-tier subcontractors zero direct claim rights against the policy. ([source](https://contractorspftn.com/blog/subcontractor-default-insurance-surety-2026))
+
+### `INS-166` — ils_trapped_collateral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure collateralized retrocession funds with calendar-year release windows and broad multi-peril risk pillars without hard buffer-loss release caps
+- **WHEN:** Drafting collateral release clauses and side-pocket mechanics for collateralized reinsurance and retrocession ILS funds
+- **WHY:** Late-Q4 catastrophes allow cedants to freeze collateral indefinitely under buffer-loss formulas even when ultimate losses remain uncertain or below attachment, stranding investor capital in non-earning side pockets across multiple January 1 renewal cycles.
+- **PROOF:** Markel CATCo Reinsurance Opportunities Fund Ltd. disclosed in Jan 2020 that late-2019 Australian bushfires near year-end triggered cedant collateral trapping creating side pockets of 26% of Ordinary Share NAV and 39% of C Share NAV, while 2017 Hurricane Irma loss creep simultaneously reduced Dec 2019 Ordinary Share NAV by ~3.6%. ([source](https://www.artemis.bm/news/bushfires-trap-markel-catco-retro-fund-capital-as-irma-creeps-again/))
+
+### `INS-168` — property_cat_social_inflation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model property natural-catastrophe and specialty treaties solely on physical hazard curves without loading for litigation-driven post-event loss creep
+- **WHEN:** Underwriting property catastrophe, aviation, or marine excess-of-loss treaties in litigious jurisdictions like Florida, Texas, or California
+- **WHY:** Organized plaintiff litigation, fee-shifting statutes, and deliberate settlement-delay tactics turn ostensibly short-tail physical property disasters into multi-year legal loss creep that breaches catastrophe model severity tails.
+- **PROOF:** Swiss Re Institute (Sept 2024) warned that social inflation spreads beyond casualty into property nat-cat, marine, and aviation—citing Florida Assignment of Benefits (AOB) litigation and post-Hurricane Ian strategic claim-settlement delays that inflated physical storm claims upward long after landfall. ([source](https://www.artemis.bm/news/swiss-re-says-social-inflation-exceeds-economic-inflation-in-growing-us-liability-claims/))
+
+### `INS-171` — cyber_cat_bond_modeling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price or tranche cyber catastrophe bonds using stationary natural-catastrophe frequency assumptions and regional independence matrices
+- **WHEN:** Modeling aggregate attachment probabilities and tail correlations for systemic cyber ILS or cyber retrocession treaties
+- **WHY:** Software supply-chain monocultures enable a single exploit to correlate thousands of globally dispersed insureds simultaneously while attacker TTPs shift non-stationarily, invalidating historical frequency curves and geographic diversification credits.
+- **PROOF:** AlgoPolis documents that structuring cyber cat bonds fails on two structural gaps ("no stationary model, and no uncorrelatedness"), illustrated by the single-vector NotPetya M.E. Doc software compromise causing ~$10 billion in global economy-wide losses and $1.4 billion at Merck alone across 40,000 endpoints. ([source](https://algopolis.eu/glossary/vesttoo-collapse))
+
+### `INS-181` — bilateral_orthopedic_exclusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price orthopedic pet coverage without explicitly modeling and disclosing bilateral exclusion rules and curable-condition lookbacks
+- **WHEN:** Underwriting orthopedic risks or writing pet insurance policy exclusions and claim-appeal playbooks
+- **WHY:** Omitting clear bilateral-condition disclosures invites high-severity TPLO/orthopedic claim disputes and state DOI complaints when a second knee tears, while failing to define clean 6-to-12-month curable recovery rules causes unnecessary denials on resolved ear or GI episodes that spike early churn.
+- **PROOF:** Industry policy structures under NAIC Model #633 frameworks frequently enforce bilateral exclusion clauses—barring future right-side cruciate ligament (CCL/ACL), patellar luxation, or hip dysplasia claims if left-side symptoms predated coverage—while distinguishing permanent chronic exclusions from curable issues symptom-free for 6-12 months. ([source](https://www.poundfinance.com/costs/pet-insurance-waiting-periods-and-pre-existing-conditions/))
 
 ### `INS-025` — bond_financial_guaranty (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT underwrite bond insurance ("wraps") on sub-investment-grade securities whose underlying ("shadow") rating falls below triple-B.

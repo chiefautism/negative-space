@@ -1,9 +1,9 @@
-# Writing, Storytelling & Craft (`68` distilled walls · `9` Diamond S3)
+# Writing, Storytelling & Craft (`73` distilled walls · `10` Diamond S3)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
 
 ### `CRAFT-073` — copyright_first_sale_bundling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on copyright infringement claims or a "premium-only" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies.
@@ -40,6 +40,12 @@
 - **WHEN:** When a publishing house hires a series editor-in-chief under a written contract and issues marketing copy advertising the editor's complete autonomy over author selection.
 - **WHY:** Publicly announcing that the editor-in-chief has untrammeled authority to select authors backs up the editor's oral engagements of writers on the publisher's behalf; once manuscripts are delivered and partially typeset or plated, the publisher faces direct assumpsit lawsuits for author fees despite asserting no contractual privity.
 - **PROOF:** Buchholtz v. Barrie, Superior Court of Pennsylvania (1908) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-118` — consignment_creditor_priority (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER consign collector-owned artworks to a debt-financed gallery without filing a UCC-1 financing statement, assuming artist-trust laws cover you.
+- **WHEN:** Placing non-artist collector or estate secondary-market inventory on consignment with a leveraged art gallery.
+- **WHY:** Under UCC Article 9, commercial consignments not covered by state artist-consignment trust statutes are treated as unperfected security interests; if the gallery files bankruptcy, its blanket-lien bank can sweep up consigned paintings as gallery inventory ahead of the true owner.
+- **PROOF:** Washington Journal of Law, Technology & Arts analysis of the Salander-O'Reilly Galleries collapse details how NY Arts and Cultural Affairs Law § 12.01 protects artist-consignors via a statutory trust (strengthened after Salander commingled sale proceeds), whereas non-artist collectors and dealers remain exposed to gallery creditors under UCC Article 9 unless protected by a UCC-1 filing. ([source](https://digitalcommons.law.uw.edu/cgi/viewcontent.cgi?article=1219&context=wjlta))
 
 ### `CRAFT-072` — comic_character_rights (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER pitch self-developed comic characters and accept flat per-page fees or narrow print royalties without a written contract defining derivative and film rights.
@@ -82,6 +88,30 @@
 - **WHEN:** When an external series editor orally commissions an author to write full-length volumes and promises that the publishing house will pay for the work.
 - **WHY:** Even after the author delivers two completed book manuscripts and the publisher sets type and plates part of the first volume, the publisher can deny any contractual relationship with the author, forcing the author to litigate through appellate court just to recover a $600 writing fee.
 - **PROOF:** Buchholtz v. Barrie, Superior Court of Pennsylvania (1908) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `CRAFT-117` — provenance_warranty_statute_of_limitations (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume UCC § 2-725's four-year delivery clock shields a gallery from forgery rescission lawsuits filed a decade after sale.
+- **WHEN:** Underwriting secondary-market provenance or defending authenticity disputes on high-value artworks years after delivery.
+- **WHY:** UCC § 2-725 cuts off strict-liability contract warranty claims four years from tender of delivery regardless of forgery discovery, which pushes aggrieved buyers into fraud and treble-damage RICO counts where ignored provenance red flags establish scienter and pierce gallery holding structures.
+- **PROOF:** In De Sole v. Knoedler Gallery, LLC (S.D.N.Y. 1:12-cv-02313), buyers of a forged Rothko purchased in 2004 sued in 2012; although UCC § 2-725 barred express-warranty claims four years after delivery, Judge Paul Gardephe denied summary judgment on common-law fraud and federal RICO claims, precipitating Knoedler's closure. ([source](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2012cv02313/394017/262/))
+
+### `CRAFT-119` — co_ownership_double_pledge_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER buy fractional or co-owned dealer inventory without direct vault bailee confirmation and UCC lien searches across every co-owner.
+- **WHEN:** Syndicating co-ownership stakes or advancing capital against dealer-held contemporary artworks without centralized title registries.
+- **WHY:** Fine art lacks a public title registry; a dealer retaining physical or freeport control can sell overlapping shares totaling over 100% and simultaneously pledge the physical work to a lender, leaving co-owners in multi-party priority litigation over one painting.
+- **PROOF:** In United States v. Inigo Philbrick (S.D.N.Y. DOJ, May 2022), art dealer Inigo Philbrick was sentenced to 84 months in federal prison and ordered to forfeit $86.6M after selling >100% ownership shares of single artworks to multiple buyers and secretly pledging co-owned works as loan collateral. ([source](https://www.justice.gov/usao-sdny/pr/former-art-dealer-sentenced-7-years-86-million-fraud-scheme))
+
+### `CRAFT-120` — holocaust_restitution_title_cloud (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on state adverse-possession deadlines or laches defenses to clear 1933–1945 provenance gaps on European works.
+- **WHEN:** Acquiring, guaranteeing, or lending against pre-1945 European artworks with undocumented World War II provenance.
+- **WHY:** Federal HEAR Act preemption keeps restitution claims alive indefinitely until an heir discovers where the work sits, exposing even good-faith downstream buyers and lenders to uncompensated title forfeiture decades after purchase.
+- **PROOF:** The federal Holocaust Expropriated Art Recovery (HEAR) Act of 2016 (permanently reinforced under Public Law 119-81) preempts state limitation periods with a 6-year statute of limitations starting only upon actual discovery of identity, location, and possessory right, while curtailing equitable laches dismissals. ([source](https://www.thompsonhine.com/insights/what-to-know-about-the-holocaust-expropriated-art-recovery-hear-act/))
+
+### `CRAFT-121` — chandelier_bidding_ucc_rescission (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute seller-side or chandelier bids up to the reserve without explicit advance notice reserving that liberty in auction terms.
+- **WHEN:** Conducting live or online auctions on consigned lots with confidential minimum reserves under Uniform Commercial Code rules.
+- **WHY:** Taking phantom bids toward the reserve without prior notice gives a winning bidder a statutory free option to unwind the transaction or force a markdown to the last independent bid even after the hammer falls.
+- **PROOF:** NY UCC § 2-328(4) grants the winning auction buyer the unilateral option to avoid the sale or take the lot at the price of the last good-faith bid whenever an auctioneer knowingly receives an undisclosed bid on the seller's behalf. ([source](https://law.justia.com/codes/new-york/ucc/article-2/part-3/2-328/))
 
 ### `CRAFT-001` — audio_mastering_analog (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER master analog physical releases with peak audio levels exceeding the electronic and mechanical limits of consumer playback chains.

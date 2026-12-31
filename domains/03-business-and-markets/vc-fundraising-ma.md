@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`123` distilled walls · `21` Diamond S3)
+# Venture Capital, Boards & M&A (`135` distilled walls · `25` Diamond S3)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
 
 ### `VC-017` — divestiture_foreign_currency_translation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT leave accumulated foreign currency translation adjustment (CTA) balances on the balance sheet after a foreign business or investment is sold or abandoned.
@@ -70,6 +70,30 @@
 - **WHEN:** When acquiring a founder-dependent SMB with SBA 7(a) financing where post-close customer retention is uncertain and seller price expectations exceed bank debt limits.
 - **WHY:** SBA 7(a) program rules ban earn-outs and most mezzanine layers, forcing buyers to bridge valuation gaps upfront via fixed bank debt, non-contingent seller notes, or over-equitized cap tables—locking in full purchase price liability even if seller-tied revenue churns post-close.
 - **PROOF:** Yale School of Management SBA 7(a) Case (Feb 2025): documents that SBA 7(a) prohibits earn-outs and most supplemental mezzanine debt while capping loans at $5M, forcing a $2M EBITDA deal (6x-7x, $12M-$14M EV) to rely on $7M-$9M of equity or rigid fixed seller notes. ([source](https://som.yale.edu/sites/default/files/2025-04/Exploring%20and%20Understanding%20the%20U.S.%20Small%20Business%20Administration%207%28a%29%20Loan%20Program.pdf))
+
+### `VC-175` — carried_interest_holding_period (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an IRC Section 83(b) election starts the 3-year long-term capital gains clock for carried interest
+- **WHEN:** When granting vesting carried interest (Applicable Partnership Interests) or exiting PE/VC deals before year 3.
+- **WHY:** Under IRC § 1061, the >3-year clock tracks the fund's holding period in the underlying portfolio asset rather than the GP's § 83(b) vesting election date, converting sub-3-year exit carry into ordinary-rate short-term gain up to 37%.
+- **PROOF:** IRC § 1061 regulations explicitly do not start the >3-year API holding period upon a § 83(b) election, reclassifying carried interest on assets held ≤3 years from 20% LTCG to short-term rates up to 37%. ([source](https://bluecloudcpa.com/guides/small-business-tax-planning-private-equity-fund-managers-carried-interest-irc-1061))
+
+### `VC-178` — erisa_plan_asset_threshold (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT test ERISA's 25% Benefit Plan Investor ceiling only at closing or only on an aggregate fund-wide basis
+- **WHEN:** When a hedge fund or non-VCOC private fund admits corporate pensions, 401(k)s, IRAs, or BPI-tainted feeders.
+- **WHY:** Any redemption, transfer, or new share class shifts the denominator; crossing 25% in even a single share class converts all fund assets into ERISA "plan assets," exposing the GP to prohibited-transaction bans on affiliate and co-investment deals.
+- **PROOF:** DOL Plan Asset Regulation (29 C.F.R. § 2510.3-101) tests the <25% BPI limit independently for every equity class on each subscription, redemption, or LP transfer, and hedge funds cannot qualify for the VCOC exemption. ([source](https://www.kirkland.com/siteFiles/kirkexp/publications/2284/Document1/PEN_ERISA.pdf))
+
+### `VC-180` — vc_exemption_nonqualifying_basket (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allocate >20% of committed capital to secondaries, crypto tokens, or LP fund stakes in an Exempt VC fund
+- **WHEN:** When managing a venture capital fund or crypto-VC vehicle as an Exempt Reporting Adviser under Rule 203(l)-1.
+- **WHY:** Qualifying investments require direct primary equity issuances from private operating companies; buying secondary shares, DEX tokens, or underlying fund stakes consumes the hard 20% basket and forces full SEC RIA registration.
+- **PROOF:** SEC Rule 203(l)-1(a)(2) caps non-qualifying investments (secondaries, fund-of-funds LP stakes, secondary tokens) at 20% of aggregate capital contributions and uncalled commitments; exceeding it forfeits Exempt Reporting Adviser status. ([source](https://www.sec.gov/files/rules/final/2011/ia-3222.pdf))
+
+### `VC-181` — pay_to_play_fee_ban (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hire a covered associate or allow political donations above $350/$150 without pre-screening public pension ties
+- **WHEN:** When managing or soliciting capital commitments from U.S. state, county, or municipal pension plans.
+- **WHY:** Rule 206(4)-5 enforces strict liability without requiring quid pro quo intent: a single $151 out-of-district donation—even made before an employee joined—bans the adviser from collecting fees from that pension for two years.
+- **PROOF:** SEC Rule 206(4)-5 imposes strict-liability two-year fee bans on donations >$350 (if entitled to vote) or >$150 (if not), including a look-back to pre-employment donations of newly hired covered associates. ([source](https://cogentlaw.com/blog/pay-to-play-rule))
 
 ### `VC-003` — board_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume fiduciary compliance across common-law jurisdictions is satisfied solely by refraining from prohibited self-dealing.
@@ -341,6 +365,48 @@
 - **WHY:** Public SPAC holders retain a risk-free pre-close cash redemption put; when sentiment turns, 90%+ redemptions drain acquisition cash while leaving the merged publisher saddled with fixed M&A consideration, convertible debt, and goodwill impairments.
 - **PROOF:** In December 2021, 94% of BuzzFeed's SPAC investors redeemed their shares, delivering only $16M of an expected $287.5M trust while closing the ~$300M Complex Networks acquisition—which BuzzFeed later divested in 2024 for $108.6M cash to retire debt and cut 16% of staff (Morning Brew; Investing.com). ([source](https://www.morningbrew.com/stories/2021/12/05/buzzfeed-goes-public-via-spac-after-heavy-investor-withdrawals))
 
+### `VC-176` — gp_clawback_tax_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a deal-by-deal LPA carry clawback on a gross pre-tax basis without net-of-tax and tax-distribution terms
+- **WHEN:** When drafting American-style deal-by-deal waterfalls where early exits pay carry before later deals resolve.
+- **WHY:** If later deals write down and trigger a clawback, repayment under the Arrowsmith doctrine generates a capital loss capped at $3,000/yr against ordinary income (IRC § 1211) while IRC § 1341 claim-of-right relief is routinely challenged.
+- **PROOF:** Under IRC § 1341 and § 1211, GPs returning early carry risk losing tax recovery because the IRS contests "apparent unrestricted right" on contingent clawbacks and caps capital loss offsets against ordinary income at $3,000/yr. ([source](https://www.thetaxadviser.com/issues/2019/jul/sec-1341-claim-of-right-doctrine/))
+
+### `VC-177` — management_fee_waiver_recharacterization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure a management fee waiver with capped, predictable, or gross-income priority allocations
+- **WHEN:** When a PE or VC sponsor waives 1.5%–2% annual management fees in exchange for a priority profits interest.
+- **WHY:** Under IRC § 707(a)(2)(A) regulations, fee-matched, capped, or gross-income allocations fail the "significant entrepreneurial risk" test and are recharacterized as disguised payments for services taxed at ordinary income rates.
+- **PROOF:** IRS Proposed Regs under IRC § 707(a)(2)(A) (July 2015) presume no entrepreneurial risk—reclassifying waived 1.5%–2% fees as ordinary-income compensation—if allocations use gross income, caps, or lack enforceable clawbacks. ([source](https://www.friedfrank.com/uploads/siteFiles/Publications/FINALv3-7-24-2015-Proposed%20Regulations%20May%20Impact%20Partners%20Providing%20Services%20-%20Management%20Fee%20Waivers%20Targeted.pdf))
+
+### `VC-179` — investment_company_lookthrough (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER admit an entity LP taking 10% or more of a 3(c)(1) fund without looking through to its underlying owners
+- **WHEN:** When onboarding feeder vehicles, SPVs, or institutional entities into a private fund relying on Section 3(c)(1).
+- **WHY:** Crossing the 10% voting threshold forces look-through counting of every underlying LP in that vehicle; breaching the 100-investor limit strips the exemption and converts the fund into an unlawful unregistered investment company.
+- **PROOF:** Investment Company Act § 3(c)(1)(A) mandates looking through any corporate or fund entity holding ≥10% of voting securities to count its underlying beneficial owners toward the 100-owner cap (250 for qualifying VC funds). ([source](http://orgs.law.harvard.edu/lds/files/2013/09/PrivFunds_Champ_W2010-Short-Outline.pdf))
+
+### `VC-182` — broken_deal_expense_allocation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exempt co-investors or GP affiliates from broken-deal or bridge-loan fees while charging 100% to the main fund
+- **WHEN:** When running co-investment vehicles or GP co-invest sidecars alongside a flagship buyout or infrastructure fund.
+- **WHY:** If co-investors only pay expenses on closed deals while the main fund absorbs 100% of busted-deal diligence or credit-facility costs without explicit LPA/LPAC consent, the SEC treats it as an illegal cross-subsidy and fiduciary breach.
+- **PROOF:** SEC fined KKR nearly $30M ($10M penalty on $338M broken-deal costs) in 2015 and Energy Capital Partners $1M penalty + >$3.3M LP reimbursement in June 2022 for shifting dead-deal and Calpine bridge-loan costs away from co-investors. ([source](https://www.sec.gov/newsroom/press-releases/2022-107))
+
+### `VC-183` — fee_impairment_calculation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT aggregate portfolio-company tranches or use undisclosed impairment tests to preserve post-investment management fees
+- **WHEN:** When calculating post-investment-period management fees on invested capital net of permanent impairments.
+- **WHY:** Security-level LPA step-down clauses prohibit netting unrealized winners against written-down securities within the same company, and applying uncommunicated narrow write-down standards triggers SEC fee-overcharge enforcement.
+- **PROOF:** In June 2023, SEC fined Insight Venture Management $1.5M plus $864,958 disgorgement/interest for computing fee step-downs at the aggregated company level rather than security level using undisclosed narrow permanent-impairment criteria. ([source](https://www.sec.gov/newsroom/press-releases/2023-112))
+
+### `VC-185` — sports_franchise_debt_pe_caps (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model a leveraged buyout or institutional private equity majority stake on an NFL franchise using standard corporate LBO debt ratios.
+- **WHEN:** Structuring acquisition capital stacks or institutional LP syndications for major-league sports franchises
+- **WHY:** Fixed dollar debt ceilings ($1.4B against multi-billion-dollar valuations) and hard 10% passive PE ownership caps force buyers to supply overwhelming unlevered individual control-owner equity, blocking traditional PE LBO governance and leverage math.
+- **PROOF:** NFL ownership bylaws cap team-level acquisition debt at $1.4B per franchise (raised from $1.1B) and restrict approved private equity and institutional funds to passive minority stakes capped at 10% per team. ([source](https://www.forbes.com/sites/mikeozanian/2023/09/25/here-is-how-much-the-nfl-may-increase--debt-limits-for-its-owners/))
+
+### `VC-186` — adviser_call_option_entrenchment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant an external catalog investment adviser a below-market or asymmetric call option to buy the underlying song portfolio upon advisory termination
+- **WHEN:** When negotiating an external Investment Advisory Agreement or management contract for a music rights vehicle or fund
+- **WHY:** A termination call option creates a structural poison pill that traps shareholders with an underperforming manager, deters third-party acquirers from bidding full market value, and transfers exit surplus from asset owners to the adviser.
+- **PROOF:** Hipgnosis Songs Fund Recommended Cash Offer RNS (April 18, 2024): Hipgnosis Song Management's Investment Advisory Agreement included a portfolio Call Option on termination that chilled rival bids until Concord structured a $25M Contingent Consideration carve-out explicitly conditioned on an IAA Termination Agreement. ([source](https://www.londonstockexchange.com/en/news/article/recommended-cash-offer-for-hipgnosis/16428681))
+
 ### `VC-004` — Bridge Financing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT evaluate a bridge loan on its headline interest rate alone while ignoring upfront points, short-window cost amortization, fees, and lender equity sweeteners.
 - **WHEN:** Short-term interim debt spanning 2 weeks to 3 years pending larger permanent or next-stage financing.
@@ -407,7 +473,7 @@
 - **WHY:** Because specialized lenders offset elevated default risk from cash-negative, collateral-light borrowers by attaching equity purchase warrants to the debt, exercising those warrants dilutes existing founders and equity investors.
 - **PROOF:** Specialized banks and non-bank venture debt lenders frequently pair loans to cash-negative, low-collateral startups with warrants (rights to purchase equity) to compensate for higher default risk. ([source](https://en.wikipedia.org/wiki/Venture_debt))
 
-## Tier A — Empirical Failure Modes & Postmortems (46)
+## Tier A — Empirical Failure Modes & Postmortems (47)
 
 ### `VC-089` — ma_acquisition_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
@@ -654,6 +720,12 @@
 - **WHEN:** Operating Revenue-Based Financing (RBF) platforms advancing capital to D2C e-commerce merchants during ad-ROAS or GMV contractions
 - **WHY:** Because true revenue-share repayments scale down with merchant sales, a macro or ad-efficiency drop in merchant GMV automatically extends asset duration and slows cash collections back to the fintech. When financed via rigid institutional debt facilities expecting predictable amortization, duration extension creates a severe asset-liability squeeze that forces geographic wind-downs and distressed recapitalization.
 - **PROOF:** E-commerce RBF unicorn Clearco was forced to wind down international markets, restructure leadership, and execute a Series D recapitalization alongside asset-backed facilities (Pollen Street Capital and Macquarie) after e-commerce revenue volatility strained its funding stack. ([source](https://thelogic.co/news/clearco-raises-us60m-and-secures-new-financing-in-bid-to-recover-from-tumult/))
+
+### `VC-184` — overcommitment_jcurve_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size Fund-of-Funds overcommitment assuming mature IPO/M&A distributions will continuously self-fund capital calls
+- **WHEN:** When committing >100% of Fund-of-Funds or institutional portfolio NAV across blind-pool PE/VC vintages.
+- **WHY:** When exit markets freeze, distributions drop to zero while underlying GPs extend the J-curve and keep calling uncalled commitments, forcing distressed secondary stake sales at 40%–60% NAV discounts or LPA default forfeitures.
+- **PROOF:** In 2008–2009, overcommitted Harvard Management ($1B–$1.5B attempted sale; 31.6% PE loss) and SVG Capital (rescue rights issue) hit frozen exits while Cogent Partners secondary bids plunged from 84.7% of NAV (H1 2008) to 61% (H2 2008) and 40%–50% in early 2009. ([source](https://www.privateequityinternational.com/study-secondaries-pricing-falls-28/))
 
 ### `VC-112` — founder_office_hours_scheduling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT scatter office hours or external appointments across the workday instead of clustering them strictly at the end of the day.

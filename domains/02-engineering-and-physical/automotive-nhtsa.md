@@ -1,9 +1,9 @@
-# Automotive Mechanics & NHTSA Recalls (`115` distilled walls · `11` Diamond S3)
+# Automotive Mechanics & NHTSA Recalls (`128` distilled walls · `13` Diamond S3)
 
 > Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
 
 ### `AUTO-081` — seatbelt_nonuse_evidentiary_bar (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on a state mandatory seatbelt-use gag statute to exclude evidence of occupant seatbelt use or nonuse in a crashworthiness products liability suit alleging a defective restraint system.
@@ -28,6 +28,18 @@
 - **WHEN:** Evaluating third-party lab chest-deflection impact scores on mechanically triggered airbags with chest-mounted hardware.
 - **WHY:** A rigid canister or inflator centered under a strict 90-degree lab drop test acts as an accidental load-spreading plate; in a real crash slightly off-angle, only the soft bladder covers the chest and lacks that rigid protection.
 - **PROOF:** Bennetts BikeSocial critique of Motorrad magazine's Autoliv Lab test, where lab technicians noted the Helite's right-chest hard inflator and canister artificially aided the perpendicular chest impact result. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-190` — fleet_depreciation_accounting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT shorten planned fleet holding periods mid-downturn without modeling the mechanical spike in Depreciation Per Unit and impairment write-downs
+- **WHEN:** Adjusting vehicle rotation cycles or designating fleet disposal groups held for sale during used-vehicle price declines
+- **WHY:** Compressing the holding period shrinks the denominator of months over which cap cost minus residual is amortized, mechanically doubling monthly DPU while forcing immediate lower-of-cost-or-fair-value-less-costs-to-sell write-downs into an illiquid exit market.
+- **PROOF:** Hertz 2024 Form 10-K (Q3 2024 $1.0B non-cash impairment charge and $245M/$195M EV disposal write-downs): management explicitly attributed the 77% depreciation surge to shorter holding periods during accelerated rotation combined with lower disposal residuals. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785324000138/q32024earningsrelease.htm))
+
+### `AUTO-198` — rental_recall_grounding (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rent, loan, or sell a fleet vehicle subject to an open safety recall once your total fleet reaches 35 or more vehicles.
+- **WHEN:** When scaling a commercial rental or peer-to-peer fleet across the 35-vehicle statutory threshold or concentrating fleet mix in few OEM models.
+- **WHY:** Crossing 35 vehicles triggers a strict federal grounding mandate under 49 U.S.C. § 30120 for every open safety recall. If an OEM lacks remedy parts for months, affected vehicles generate zero rental revenue and cannot even be liquidated at auction while ABS interest, storage, and depreciation keep running.
+- **PROOF:** Raechel and Jacqueline Houck Safe Rental Car Act (FAST Act, effective June 1, 2016; 49 U.S.C. § 30120): federal statute barring rental firms with fleets of >=35 vehicles from renting, loaning, or selling open-recall vehicles until repaired, enacted after the 2004 fatal PT Cruiser crash. ([source](https://www.schumer.senate.gov/newsroom/press-releases/schumer-boxer-mccaskill-re-introduce-safe-rental-car-act-to-keep-rental-cars-under-recall-off-the-roads-and-ban-rental-car-companies-from-renting-or-selling-recalled-vehicles))
 
 ### `AUTO-106` — pcm_misfire_strategy_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER trust a live misfire counter that stops incrementing after a few seconds of rough running, or assume the sudden steady miss is permanent mechanical failure without an ignition reset.
@@ -239,6 +251,54 @@
 - **WHY:** Rider neck muscles tense instinctively during a crash but fail under severe forces; hyperflexion (most dangerous) and hyperextension snap the cervical spine unless an inflated airbag collar physically limits head travel.
 - **PROOF:** Bennetts BikeSocial consultation with spinal surgeon Mr. Ivan Vidakovich detailing how violent head hyperflexion and hyperextension cause severe spinal injuries beyond what tensed neck muscles can prevent. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
 
+### `AUTO-189` — fleet_residual_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER concentrate a rental or leasing fleet in unhedged "non-program" vehicles without OEM repurchase price guarantees
+- **WHEN:** Underwriting fleet acquisition mix (program vs. risk vehicles) for rental car, commercial fleet, or vehicle subscription lessors
+- **WHY:** Program vehicles cap downside via manufacturer buyback formulas, whereas non-program ("risk") units expose 100% of the lessor's equity to wholesale market repricing, turning minor resale declines into multi-billion-dollar GAAP depreciation spikes and cash disposal losses.
+- **PROOF:** Hertz Global Holdings 2024 Form 10-K: vehicle depreciation and lease charges surged 77% YoY to $3.611B (from ~$2.04B in 2023) alongside a $1.0B Q3 2024 impairment after its non-program EV fleet lost resale value, forcing a 30,000-EV liquidation and pivot back to OEM-backed program vehicles. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785325000015/htz-20241231.htm))
+
+### `AUTO-192` — ancillary_add_on_compliance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT finance ancillary GAP waivers without automated unearned-premium refund crediting upon early payoff, refinancing, or repossession
+- **WHEN:** Servicing auto loans and retail installment contracts that bundle financed GAP, service contracts, or add-on products
+- **WHY:** Retaining unearned GAP premiums after early loan termination or inflating deficiency balances with uncredited add-on refunds triggers CFPB UDAAP enforcement, forced restitution across entire historical vintages, and state AG penalties.
+- **PROOF:** CFPB enforcement action against Santander Consumer USA over deceptive S-GUARD GAP add-on sales, loan extensions, and failure to properly credit refunds and disclosures upon early termination. ([source](https://www.consumerfinance.gov/enforcement/actions/santander-consumer-usa-inc/))
+
+### `AUTO-193` — repo_remarketing_ucc_9_610 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT dump repossessed collateral into unadvertised, low-realization wholesale channels without documenting UCC § 9-610 commercial reasonableness
+- **WHEN:** Managing remarketing, reconditioning, and wholesale auction disposition for repossessed vehicles or returned equipment
+- **WHY:** Liquidating collateral carelessly at fire-sale wholesale prices without market-comparables proof shifts the statutory burden under § 9-626 onto the lender, collapsing post-sale recovery models and exposing portfolios to class-action counterclaims.
+- **PROOF:** UCC § 9-610 and § 9-626 case law: once a borrower challenges auction realization below wholesale benchmarks or lack of preparation/advertising, the creditor bears the burden of proving commercial reasonableness or loses the deficiency claim. ([source](https://texascollections.com/ucc-article-9-commercial-reasonableness/))
+
+### `AUTO-194` — railcar_regulatory_obsolescence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite multi-decade railcar leases without explicit regulatory-retrofit cost pass-throughs and early-termination protections
+- **WHEN:** Modeling 30-to-40-year useful lives, residual curves, and net-lease maintenance covenants for railcar and specialty rolling stock lessors
+- **WHY:** Physical asset longevity does not protect against statutory obsolescence; when PHMSA/FRA safety rules ban legacy tank cars without costly structural retrofits, lessors absorb massive capex or premature scrap-value write-offs.
+- **PROOF:** PHMSA/FRA FAST Act tank-car mandates: legacy DOT-111 and CPC-1232 flammable-liquid cars faced mandatory retirement or costly conversion to DOT-117R / DOT-117J specs, stranding unretrofitted lessor fleets mid-useful-life. ([source](https://www.federalregister.gov/documents/2015/05/08/2015-10670/hazardous-materials-enhanced-tank-car-standards-and-operational-controls-for-high-hazard-flammable))
+
+### `AUTO-195` — floorplan_inventory_financing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite used-car floorplan liquidity on acquisition cost alone without modeling 90-day 10% principal curtailments against floating SOFR spikes and wholesale Manheim index declines.
+- **WHEN:** When scaling leveraged retail used-vehicle inventory funded by revolving floorplan lines during tightening-rate or post-peak wholesale cycles.
+- **WHY:** Floorplan lines pair floating SOFR interest with aging curtailments (typically 10% principal paydown at 90 days and every 30 days after). When wholesale prices deflate rapidly while SOFR exceeds 5%, aging units go underwater on LTV, forcing out-of-pocket cash curtailments into depreciating metal just as retail margins compress.
+- **PROOF:** Manheim Used Vehicle Value Index (Cox Automotive) fell 7.0% YoY in 2023 (~21% below its late-2021 peak) while SOFR climbed from near 0% to >5%, triggering 10% principal curtailments at 90 days across dealer floorplan lines. ([source](https://www.coxautoinc.com/insights/december-2023-muvvi/))
+
+### `AUTO-196` — title_transfer_compliance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale interstate online used-car sales using out-of-state temporary tag chaining to mask DMV title-transfer and inspection backlogs.
+- **WHEN:** When scaling centralized digital auto retailing across multiple state DMV titling, inspection, and registration regimes.
+- **WHY:** Centralized fulfillment decouples vehicle delivery from prior-lien payoff and physical title perfection, blowing past mandatory state transfer deadlines (such as 20-day Illinois windows). Repeatedly issuing out-of-state temporary permits leaves buyers ticketed for unregistered cars and triggers bond forfeitures and immediate dealer-license suspensions.
+- **PROOF:** Carvana multi-state enforcement actions: North Carolina DMV imposed a 180-day Raleigh license suspension (Aug 2021) over late titles, missing inspections, and improper out-of-state temp tags; Illinois Secretary of State suspended Carvana's license twice (May & July 2022) before an early-2023 settlement forfeiting a $250,000 bond. ([source](https://www.carwhere.com/guides/is-carvana-legit))
+
+### `AUTO-197` — ev_fleet_depreciation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite unhedged rental EV fleets using ICE collision-repair turnaround and depreciation curves when OEMs can unilaterally slash new-EV prices.
+- **WHEN:** When procuring electric vehicles as unhedged "risk cars" without OEM repurchase guarantees for commercial rental fleets.
+- **WHY:** Manufacturer MSRP cuts on new EVs immediately reset used-EV wholesale floors, wiping out fleet residual assumptions overnight while EV-specific collision repair costs and parts delays spike out-of-service downtime. The combined shock drives massive fair-value impairment write-downs on held-for-sale fleets.
+- **PROOF:** Hertz Global Holdings Jan 2024 Form 8-K / FY 2023 reporting: Hertz recorded a $245M incremental non-cash net depreciation expense to mark ~20,000 EVs (roughly one-third of its global EV fleet) down to fair value amid falling used-EV residuals and elevated rental EV collision and repair costs. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785324000010/htz-20240111.htm))
+
+### `AUTO-201` — ev_fleet_residual_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance high-concentration EV fleets without manufacturer guaranteed buyback or program-car depreciation floors protecting against OEM MSRP cuts.
+- **WHEN:** When procuring EVs for rental, car-sharing, or robotaxi fleets funded with debt or ABS structures.
+- **WHY:** Unlike ICE vehicles with stable used-market curves, non-program EVs ("risk cars") suffer instant balance-sheet impairment whenever OEMs slash new-car MSRP; combined with elevated EV collision-repair costs, depreciation spikes force distressed fire-sales.
+- **PROOF:** Following OEM price cuts (notably Tesla) and high repair costs, Hertz recorded a $245M incremental net depreciation write-down in Q4 2023 to offload ~20,000 U.S. EVs, followed by another $195M EV held-for-sale depreciation hit in early 2024 in SEC disclosures. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785324000010/htz-20240111.htm))
+
 ### `AUTO-006` — body_glazing_water_ingress (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT leave an improperly bonded windshield perimeter seal in service or attempt spot sealing instead of removing and reinstalling the windshield with a new seal.
 - **WHEN:** Windshield glazing installation and wet-weather exposure on 2023 BMW X5 and X7 vehicles.
@@ -437,6 +497,12 @@
 - **WHY:** Leaning only the chassis past the tire's shoulder profile runs out of contact patch and triggers an immediate lowside; hanging your body inward shifts the combined center of mass inward for more leverage without exceeding the tire's lean limit.
 - **PROOF:** FortNine cornering dynamics breakdown explaining why MotoGP riders hang their bodies inward on U-shaped corners—to move center of gravity inward without running out of tire edge. ([source](https://www.youtube.com/watch?v=U1mSavQ_DXs))
 
+### `AUTO-200` — used_car_disclosure_law (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER display an inaccurate, missing, or English-only (for Spanish-negotiated deals) Buyers Guide window sticker on any used vehicle once selling 5+ used cars per year.
+- **WHEN:** When merchandising used vehicles on retail lots, consignment floors, or bilingual digital/in-person F&I desks.
+- **WHY:** Dealers assume boilerplate "As Is" clauses in the final bill of sale control warranty liability. Under 16 CFR Part 455, the window Buyers Guide is incorporated into the contract and legally overrides any conflicting contract terms; failing to match state warranty bans or provide Spanish guides triggers FTC penalties and strict repair liability.
+- **PROOF:** FTC Used Car Rule (16 CFR Part 455): applies to dealers selling >=5 used vehicles in 12 months (including consignment and public consumer auctions), mandates Spanish Buyers Guides for Spanish-conducted sales, and makes Buyers Guide terms override contrary sales-contract language. ([source](https://www.ftc.gov/legal-library/browse/rules/used-car-rule))
+
 ### `AUTO-028` — friction_braking_hardware (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT equip primary high-energy front axles with enclosed drum brakes where vented disc brakes are required to reject braking heat.
 - **WHEN:** Front-axle vehicle braking systems subjected to repeated high-speed deceleration or sustained steep-hill braking loads.
@@ -485,7 +551,7 @@
 - **WHY:** Lower-boiling-point winter fuel flashes from liquid to vapor inside fuel lines or the fuel pump, disrupting pump suction/feed pressure to the carburetor or fuel injection system and causing power loss, stalling, and hard hot-restarts.
 - **PROOF:** Empirical vapor-lock stalling failures in gasoline internal combustion engines operated in summer on winter-formulated low-boiling-threshold fuel. ([source](https://en.wikipedia.org/wiki/Vapor_lock))
 
-## Tier A — Empirical Failure Modes & Postmortems (35)
+## Tier A — Empirical Failure Modes & Postmortems (37)
 
 ### `AUTO-185` — motorcycle_body_position_counterlean (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER hang your body off to the inside of a turn during tight low-speed maneuvers or rapid side-to-side pivots.
@@ -540,6 +606,18 @@
 - **WHEN:** Assessing electronic motorcycle airbags sold under PPE rules when vendors claim EN1621-4 applies only to mechanical deployment.
 - **WHY:** While EN1621-4 formally covers mechanical triggering until EN1621-5 arrives, top manufacturers still test electronic bladders to EN1621-4 impact requirements; dismissing those numbers leaves buyers blind to actual bladder attenuation.
 - **PROOF:** Bennetts BikeSocial review noting Alpinestars Tech-Air 3 and Dainese electronic airbags use EN1621-4 impact attenuation protocols to meet PPE legislation and enable buyer comparison ahead of EN1621-5. ([source](https://www.youtube.com/watch?v=C0219r4QPLs))
+
+### `AUTO-191` — subprime_auto_powerbooking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite dealer-submitted subprime auto collateral values from unverified trim/option sheets susceptible to dealer powerbooking
+- **WHEN:** Ingesting dealer-originated indirect auto loan applications and setting advance-rate caps against book collateral values
+- **WHY:** Automated LOS engines price LTV against dealer-entered trim options rather than VIN-decoded factory build sheets; every phantom option inflates Day-1 advance rates above wholesale value and structurally compounds repo loss severity upon default.
+- **PROOF:** AFSA / CFPB powerbooking analyses: dealers falsely add leather seats, navigation, or premium packages to inflate valuation inputs, driving higher LTV advance rates and approvals on stripped vehicles whose true auction recovery collapses on repo. ([source](https://afsaonline.org/2023/10/26/afsa-corrects-cfpbs-misconceptions-on-powerbooking/))
+
+### `AUTO-199` — fi_chargeback_mechanics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER subsidize front-end vehicle pricing with F&I rate-markup reserves or aftermarket product commissions without reserving for 90-day refinance chargebacks.
+- **WHEN:** When modeling blended front-end and back-end gross profit per unit (GPPU) for retail auto sales.
+- **WHY:** Dealers often accept zero or negative front-end metal margin assuming F&I interest markups and GAP/warranty attach will recover profit. Because consumer auto loans lack prepayment penalties, rate-shocked buyers immediately refinance at credit unions within 90 days, triggering 100% reserve clawbacks that retroactively turn closed deals into cash losses.
+- **PROOF:** Dealership F&I lender participation structures (Dealership FI Bootcamp): when borrowers pay off or refinance a retail installment loan within the typical 90-day / 3-payment window, lenders claw back 100% of the dealer finance reserve and trigger pro-rata GAP/service-contract commission chargebacks. ([source](https://dealershipfibootcamp.com/fi-chargebacks/))
 
 ### `AUTO-070` — new_engine_break_in_oil_debris (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT skip early break-in oil changes or hold steady highway cruising speeds continuously under the belief that modern engines need zero break-in.

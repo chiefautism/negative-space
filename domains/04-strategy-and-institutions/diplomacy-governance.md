@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`79` distilled walls · `22` Diamond S3)
+# Governance, Diplomacy & Institutions (`81` distilled walls · `22` Diamond S3)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -250,6 +250,18 @@
 - **WHEN:** When a GovTech or defense vendor wins a competitive federal contract award or recompete subject to GAO bid-protest jurisdiction under CICA.
 - **WHY:** A losing incumbent filing a timely GAO protest triggers an automatic CICA stay (31 U.S.C. § 3553) that legally halts contract performance and billing for up to 100 days while the incumbent retains bridge work—or an agency override lets a rival perform through the protest, leaving challengers with pyrrhic wins.
 - **PROOF:** Under 31 U.S.C. § 3553, GAO protests freeze contract award or performance across the 100-day statutory decision window; in Life Science Logistics, LLC v. United States, the Federal Circuit set the arbitrary-and-capricious standard for COFC challenges to agency CICA stay overrides. ([source](https://www.legal500.com/intelligence/united-states/government-public-sector/clarified-standard-for-challenging-cica-stay-overrides))
+
+### `GOV-116` — sovereign_concession_arbitration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat contractual corporate-tax pass-through clauses or sovereign undertaking letters as immune from domestic public-utility caps.
+- **WHEN:** Structuring water or utility concessions in jurisdictions with constitutional or statutory public-utility ROI ceilings alongside international arbitration clauses.
+- **WHY:** Even when a state agency contractually permits corporate income tax (CIT) recovery and the national government backs it with Undertaking Letters, domestic supreme courts can void CIT pass-throughs on public-policy grounds and block local enforcement of billion-peso international arbitral awards.
+- **PROOF:** After MWSS disallowed corporate-income-tax pass-throughs, PCA tribunals awarded billions of pesos to Maynilad and ~₱7.39B to Manila Water under sovereign Undertaking Letters, yet the Philippine Supreme Court ruled water concessionaires are public utilities barred from passing CIT to consumers. ([source](https://arbitrationasia.rajahtannasia.com/philippine-supreme-court-refuses-confirmation-of-domestic-arbitral-award-on-public-policy-grounds/))
+
+### `GOV-117` — toll_road_exclusivity_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on corridor non-compete covenants barring free public lane expansion as a durable 30-year moat for private toll roads.
+- **WHEN:** Negotiating private express-lane or highway franchise agreements in high-growth metropolitan commuter corridors.
+- **WHY:** Contractual bans on expanding adjacent free lanes become politically untenable once regional congestion chokes commuters, sparking legislative intervention, litigation, and forced public buyouts rather than decades of protected toll monopoly.
+- **PROOF:** California's 1990s SR 91 Express Lanes private franchise included a strict non-compete clause blocking competing free capacity; severe corridor congestion triggered public controversy and legal gridlock until the Orange County Transportation Authority (OCTA) bought out the private franchise. ([source](https://legal-planet.org/2025/04/14/wildfire-liability-in-california-a-primer/))
 
 ### `GOV-005` — currency_union_macroeconomics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT run persistent structural deficits inside a currency union without independent monetary policy, nor rely on procyclical austerity and nominal creditor haircuts without funding bank recapitalization.

@@ -1,9 +1,9 @@
-# Procurement & Vendor Management (`75` distilled walls · `14` Diamond S3)
+# Procurement & Vendor Management (`79` distilled walls · `15` Diamond S3)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
 
 ### `PROC-005` — procurement_auction_design (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use a minimum bid-count cancellation requirement (canceling unless two or more bids are received) instead of a reserve price in procurement auctions when supplier entry costs are high or signals are informative.
@@ -227,13 +227,37 @@
 - **WHY:** Every federal contract embeds unilateral Termination for Convenience (FAR Part 49) and non-appropriation rights, allowing cancellation at will without breach damages—capping settlement at allowable incurred costs plus modest profit on completed work, subject to a DCAA termination audit.
 - **PROOF:** Palantir's SEC Form S-1/10-K filings explicitly disclose that government contracts contain unilateral termination-for-convenience clauses and option exercise restrictions, meaning stated contract values and ceilings may never convert to realized revenue. ([source](https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm))
 
+### `PROC-110` — ncnr_bullwhip_backlog_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat 12-month NCNR (Non-Cancellable, Non-Reschedulable) backlog accumulated during shortages as genuine end-market demand when loading wafer starts
+- **WHEN:** Allocating scarce semiconductor supply via NCNR backlog lock-ins or capacity-priority programs
+- **WHY:** NCNR allocation rules force OEMs and distributors to stack phantom double-orders across multiple suppliers to secure survival quotas. Once lead times normalize, enforcing NCNR triggers customer hostility and legal/commercial standoffs, forcing the supplier to abandon the program and absorb a violent collapse into short-term turns ordering.
+- **PROOF:** Microchip Technology's Preferred Supply Program (PSP) required 12 months of continuous NCNR backlog during the 2021 shortage, incentivizing customer double-ordering; when the inventory glut hit, Microchip terminated PSP for new orders on Feb 1, 2024, returning to turns orders while burning down 251–266 days of channel/internal inventory. ([source](https://ir.microchip.com/sec-filings/all-sec-filings/content/0000827054-24-000132/0000827054-24-000132.pdf))
+
+### `PROC-111` — control_panel_per_account_licensing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sell unlimited-domain or sub-$3/month shared hosting bundles on fixed annual pricing atop WebPros cPanel/WHM per-account licensing.
+- **WHEN:** When pricing shared hosting, agency reseller plans, or multi-site cPanel nodes where sub-accounts scale faster than physical servers.
+- **WHY:** After WebPros shifted from flat per-server pricing to per-account tiers in mid-2019, every staging site, parked domain, or WHM sub-account pushes nodes past 100 accounts into uncapped per-account fees that compound annually regardless of customer revenue, turning low-ARPU reseller slots negative-margin.
+- **PROOF:** WebPros cPanel Premier (100 accounts) rose from $45.00/mo ($0.20/extra account) in mid-2019 to $48.50 ($0.30) in Jan 2021, $59.99 ($0.39) by Dec 2022, $65.99 ($0.45) in Dec 2024, and $69.99 ($0.49) in Dec 2025—a 145% jump in per-account overage fees. ([source](https://adminbolt.com/cpanel-price-increase/))
+
+### `PROC-113` — registry_wholesale_price_escalator (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sell multi-year loss-leader domain bundles or lifetime renewal guarantees at fixed retail prices without pass-through registry escalator clauses.
+- **WHEN:** When underwriting multi-year hosting-plus-domain packages or thin-margin registrar acquisition pricing on .com inventory.
+- **WHY:** VeriSign is contractually permitted under its ICANN/U.S. registry agreement to hike .com wholesale registration and renewal prices up to 7% in four of every six years, steadily compressing fixed-price renewal bundles where price-sensitive SMBs churn if retail rates increase.
+- **PROOF:** VeriSign's SEC Form 10-K filings detail its .com Registry Agreement authority to raise wholesale registration and renewal prices by up to 7% annually in each of the final four years of every six-year cycle. ([source](https://investor.verisign.com/static-files/d6f4bc8b-d65c-4082-8a47-f16535cdb8ee))
+
 ### `PROC-100` — unbalanced_penny_bid_rejection (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER submit front-end loaded or nominal 'penny' unit prices in public unit-price construction tenders to accelerate early cash flow or game quantity overruns
 - **WHEN:** Preparing unit-price schedules for municipal, utility, or public infrastructure competitive sealed tenders
 - **WHY:** Public procurement rules treat nominal or artificially skewed unit pricing as a non-waivable material defect designed to extract unauthorized advance payments or windfalls on overestimated quantities, resulting in automatic bid rejection and bid-bond forfeiture risk.
 - **PROOF:** In Montana Construction Corp. v. J. Fletcher Creamer & Son (N.J. App. Div. 2015), a bidder's inclusion of 14 nominal unit-price items rendered its bid materially unbalanced and non-responsive, upholding disqualification despite its competitive total price. ([source](https://procurementoffice.com/court-upholds-rejection-of-unbalanced-bid/))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+## Tier A — Empirical Failure Modes & Postmortems (35)
+
+### `PROC-112` — per_core_licensing_floors (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy low-core-count high-clock dual-socket servers under per-core hypervisor licensing without modeling the 16-core-per-socket billing floor.
+- **WHEN:** When sizing bare-metal hosts for single-thread-optimized VPS workloads using 8-core or 12-core CPUs under per-core licensing.
+- **WHY:** Per-physical-core subscriptions enforce a minimum 16-core floor per CPU socket, so a dual-socket server with 8-core processors pays for 32 licensed cores while only monetizing 16 physical cores—instantly doubling hypervisor software cost per sellable vCPU.
+- **PROOF:** Broadcom's VMware Cloud Foundation (VCF) and vSphere Foundation (VVF) per-core subscription rules enforce a strict 16-core-per-CPU minimum floor regardless of actual socket core count, alongside reported 72-core minimum order controversies that priced smaller deployments out. ([source](https://getuniqcli.com/news/vmware-broadcom-pricing-audits-2026))
 
 ### `PROC-020` — trade_finance_lc (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on a documentary Letter of Credit (LC) to verify or guarantee the physical quality or completeness of delivered goods.

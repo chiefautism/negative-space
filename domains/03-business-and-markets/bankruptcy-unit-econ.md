@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`176` distilled walls · `32` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`217` distilled walls · `49` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (116)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (155)
 
 ### `BIZ-004` — bank_holding_company_ring_fencing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a parent bank holding company's Chapter 11 bankruptcy filing forces the closure or operational freeze of its subsidiary bank branches.
@@ -166,6 +166,108 @@
 - **WHEN:** Acquiring trademark portfolios in Section 363 bankruptcy sales or restructuring encumbered brand-licensing estates
 - **WHY:** Acquirers often underwrite clean, unencumbered mark ownership based on Section 365(n)'s omission of trademarks, only to discover that rejected pre-petition licensees retain full operational rights to sell under the brand for years, destroying exclusive territory resale value.
 - **PROOF:** In Mission Product Holdings, Inc. v. Tempnology, LLC, 139 S. Ct. 1652 (2019), the Supreme Court held 8–1 that despite 11 U.S.C. § 365(n) omitting trademarks, a bankrupt licensor's rejection of a trademark license acts only as a breach—not rescission—allowing the licensee to keep using the marks through the contract term. ([source](https://www.millercanfield.com/resources-Trademark-Bankruptcy-Mission-Product-Holdings-Tempnology.html))
+
+### `BIZ-242` — cannabis_bankruptcy_exclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite secured cannabis debt or leaseholds assuming federal Chapter 11 reorganization, automatic stay, or cramdown will be available upon distress.
+- **WHEN:** When structuring distressed debt workouts, landlord leases, or corporate restructurings for active or formerly plant-touching cannabis companies.
+- **WHY:** Federal bankruptcy trustees cannot administer CSA Schedule I assets or confirm plans funded by cannabis proceeds—and under In re Burton, even defunct operators holding potential cannabis litigation recoveries face mandatory dismissal, forcing workouts into fragmented state-court receiverships without interstate automatic stays.
+- **PROOF:** Burton v. Maney (In re Burton), 610 B.R. 633 (B.A.P. 9th Cir. 2020) & In re Arenas, 535 B.R. 845 (B.A.P. 10th Cir. 2015): 9th Cir. BAP affirmed dismissal of Chapter 13 even for defunct cannabis firm Agricann, LLC because pending contract litigation proceeds tainted the bankruptcy estate under the Controlled Substances Act. ([source](https://www.duanemorris.com/articles/panel_affirms_dismissal_bankruptcy_filed_owners_defunct_marijuana_company_1121.html))
+
+### `BIZ-243` — forward_delivery_chargeback_tail (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite forward-delivery travel, airline, or custom-furniture merchants using standard 30-to-120-day rolling reserve math
+- **WHEN:** Acquiring or acting as Merchant of Record for prepaid travel, ticketing, or custom goods delivered months after checkout
+- **WHY:** Under Visa Dispute Condition 13.1 and Mastercard Goods/Services Not Provided rules, the 120-day chargeback clock starts on the expected future delivery or flight date (capped at 540 calendar days from processing). When the merchant enters insolvency, 100% of undelivered-order refunds cascade upward onto the acquiring bank or PayFac long after merchant settlement cash is gone.
+- **PROOF:** Visa Dispute Condition 13.1 and Mastercard non-delivery rules extend chargebacks up to 540 days; Thomas Cook's 2019 collapse generated over £500M in acquirer chargebacks against ~£50M held on deposit across Worldpay, First Data/Fiserv, and Adyen, alongside Monarch Airlines (2017) and Made.com (2022). ([source](https://www.standard.co.uk/business/thomas-cook-collapse-triggers-higher-payment-costs-for-travel-sector-a4255566.html))
+
+### `BIZ-245` — hybrid_lease_502b6_recharacterization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite 15-year colocation leases or SPV notes assuming full-term recovery under Bankruptcy Code § 502(b)(6)
+- **WHEN:** When lending against long-term data center colocation leases or structuring data center ABS/CMBS collateral
+- **WHY:** In Chapter 11, real-property lease rejection damages are capped under 11 U.S.C. § 502(b)(6) at the greater of 1 year or 15% (max 3 years) of remaining rent, while hybrid power-and-equipment agreements risk recharacterization as personal-property leases (§ 365(d)(5) 60-day deferral) or bifurcated secured financings (§ 506(a)).
+- **PROOF:** PSZJ notes Cyxtera rejected leases with 11-14 years left (including an ABS-pledged Chicago STACK lease with 11.6 yrs remaining) where § 502(b)(6) caps landlord damages at 1-3 years; hybrid MW-priced agreements (Riot 191 MW, Applied Digital 15-yr CoreWeave leases backing $2.35B 9.25% SPV notes) also face § 506(a) disguised-financing cramdown risk. ([source](https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/))
+
+### `BIZ-246` — interconnection_collateral_anti_assignment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume project-finance UCC liens automatically perfect over utility interconnection queue positions and permits
+- **WHEN:** When taking collateral over greenfield or converted crypto-to-AI data center power rights in project financings
+- **WHY:** Large-load interconnection agreements, queue positions, and air/water permits are site- and applicant-specific regulatory rights that may trigger Bankruptcy Code § 365(c)(1) anti-assignment bars unless structured with subsidiary equity pledges and § 364(c)(2) proceeds liens.
+- **PROOF:** PSZJ highlights that while Core Scientific's $9B bid and Riot's $9.1B Rockdale lease hinged on approved interconnections, ISO/RTO tariffs and Texas S.B. 6 (2025) restrict transfer without utility consent; no reported decision confirms a DIP or prepetition lien attaches directly over a non-transferable load queue position under § 365(c)(1). ([source](https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/))
+
+### `BIZ-247` — utility_366_deposit_and_ppa_safe_harbor (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ignore § 366 utility adequate-assurance cash deposits or § 556 forward-contract termination rights on power PPAs
+- **WHEN:** When sizing day-one liquidity or drafting power purchase agreements for high-density AI data centers
+- **WHY:** A 24/7 multi-hundred-MW campus faces massive statutory adequate-assurance cash lockups by day 30 under § 366, and competitive electricity suppliers or behind-the-meter PPA counterparties may assert forward-contract safe harbors (§§ 546(e), 556) to terminate power immediately upon filing.
+- **PROOF:** PSZJ notes 11 U.S.C. § 366(b)-(c) lets utilities demand multi-million-dollar 2-week power deposits within 30 days for 100+ MW campuses, while split decisions (In re Agrifos vs. In re Erving Indus.; In re Clear Peak Energy 488 B.R. 647) leave bilateral/retail electricity PPAs exposed to § 556 forward-contract termination outside the stay. ([source](https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/))
+
+### `BIZ-250` — lease_rejection_502b6 (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund heavy upfront tenant improvements (TIs) or free rent on a commercial lease backed only by a cash security deposit instead of a third-party Letter of Credit, assuming unamortized TI clawbacks bypass 11 U.S.C. § 502(b)(6).
+- **WHEN:** Structuring high-TI, front-loaded free-rent leases for credit-risk office, coworking, or retail tenants.
+- **WHY:** Upon § 365 lease rejection in Chapter 11, bankruptcy courts sweep unamortized TIs and free-rent inducements inside the § 502(b)(6) statutory cap and apply cash deposits against that capped unsecured claim, wiping out recovery of the landlord's upfront capital buildout.
+- **PROOF:** Under 11 U.S.C. § 502(b)(6), highlighted in Proskauer's analysis of the Rite Aid and WeWork Chapter 11 lease rejections, landlord future rejection damages (including unamortized TIs/concessions swept in as termination damages) are capped at the greater of 1 year's rent or 15% of remaining term (max 3 years) and paid as general unsecured claims. ([source](https://www.proskauer.com/alert/navigating-a-tenants-bankruptcy-tips-and-observations))
+
+### `BIZ-251` — project_finance_priority (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT price senior commercial bank debt on a US P3 toll road assuming federal TIFIA loans stay subordinated through distress.
+- **WHEN:** Structuring senior project-finance debt or mezzanine tranches alongside a USDOT TIFIA direct loan on revenue-risk infrastructure.
+- **WHY:** Federal TIFIA loan agreements contain a statutory springing lien that remains junior during normal cash sweeps to attract senior bank debt, but automatically elevates to pari passu first-lien parity upon bankruptcy or insolvency. Senior commercial lenders suddenly share distressed collateral pro-rata with hundreds of millions in government debt.
+- **PROOF:** South Bay Expressway L.P. (SR 125 South) filed Chapter 11 in March 2010, triggering the TIFIA springing lien so its $140M federal loan sprang to pari passu priority alongside $340M of BBVA-led senior bank debt, giving USDOT resized debt, pro-rata equity, and a board seat. ([source](https://www.infrastructureinvestor.com/tifia-survives-south-bay-bankruptcy/))
+
+### `BIZ-256` — unfinished_business_clawback (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Heller Ehrman and Thelen shield departing contingency-fee portfolios or pre-dissolution WIP from bankruptcy estate and secured-lender claims.
+- **WHEN:** Acquiring lateral contingency partners or underwriting collateral recovery on a distressed law firm's portable docket
+- **WHY:** Heller Ehrman and Thelen carved out hourly fee work based on at-will client choice for future labor, leaving contingency matters and pre-dissolution quantum meruit exposed to Jewel v. Boxer estate claims and secured-funder liens that strip economics from the lateral-hiring firm.
+- **PROOF:** Heller Ehrman LLP v. Davis Wright Tremaine LLP (Cal.) and In re Thelen LLP (Geron v. Seyfarth Shaw LLP, N.Y.) excluded pending hourly matters from estate property, whereas unfinished contingency matters under Jewel v. Boxer (1984) and pre-dissolution quantum meruit remain subject to estate and creditor recovery claims. ([source](https://scholarship.law.stjohns.edu/cgi/viewcontent.cgi?article=1178&context=bankruptcy_research_library))
+
+### `BIZ-258` — supersedeas_bond_wipeout (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite leveraged roll-ups in jurisdictions with uncapped punitive-damage exposure without modeling statutory supersedeas appeal-bond liquidity requirements.
+- **WHEN:** Financing funeral-home consolidation or facing major local tort/antitrust verdicts during M&A disputes.
+- **WHY:** State appeal-bond statutes (such as Mississippi's 125% supersedeas bond rule) can require posting cash or surety exceeding the entire judgment within days to stay asset seizure. Debt-heavy roll-ups with illiquid real estate cannot post nine-figure bonds, effectively forfeiting appellate rights and triggering distressed settlements or Chapter 11 insolvency.
+- **PROOF:** The Loewen Group, Inc. v. United States (ICSID Case No. ARB(AF)/98/3) and Alderwoods Group SEC Form 424B3: a 1995 Mississippi jury awarded $500M ($400M punitive) over a ~$4M dispute; the MS Supreme Court demanded a $625M (125%) bond within 7 days, forcing a $175M settlement and Loewen's 1999 Chapter 11 bankruptcy. ([source](https://icsid.worldbank.org/sites/default/files/parties_publications/C9734/D%20-%20Statement%20of%20Claim%20-%2006.10.%202022/Legal%20Authorities/CL-0045-ENG%20-%20Loewen%20Group%20v%20USA.pdf))
+
+### `BIZ-265` — ucc_consignment_creditor_seizure (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deliver luxury watches, handbags, or designer inventory on consignment to a multi-brand retailer without filing an Article 9 UCC-1 financing statement and notifying existing secured lenders.
+- **WHEN:** When placing high-value consignment stock with a boutique, marketplace, or watch dealer that operates under its own trade name.
+- **WHY:** Under UCC § 2-326 ("sale or return"), consigned goods in the possession of a merchant dealing in goods of that kind under its own name are legally treated as the merchant's property subject to its secured lenders' liens and bankruptcy estate unless perfected under Article 9.
+- **PROOF:** UCC § 2-326 treats unperfected consigned inventory as "sale or return" reachable by the retailer's creditors in insolvency; only an Article 9 UCC-1 financing statement plus prior written notice to existing secured creditors under UCC § 2-326/Article 9 preserves consignor title. ([source](https://www.law.cornell.edu/ucc/2/2-326))
+
+### `BIZ-268` — section_365_cum_onere (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume 11 U.S.C. § 365 allows a Chapter 11 debtor RSN to unilaterally slash contractually fixed team rights fees while continuing to broadcast that team's games.
+- **WHEN:** Using Chapter 11 to restructure live sports broadcast rights or executory licensing contracts
+- **WHY:** Section 365 forces a binary choice under the 'cum onere' rule: either assume the executory rights contract in full—curing defaults and paying full contractual rights fees—or reject it outright and lose the live broadcast inventory immediately.
+- **PROOF:** Under the § 365 'cum onere' doctrine in Diamond Sports Group's S.D. Tex. Chapter 11, Judge Christopher Lopez ordered Diamond to pay full contractual rights fees to the Diamondbacks, Guardians, Twins, and Rangers, while Diamond's missed payment on the Padres terminated the deal and handed broadcasts to MLB. ([source](https://apnews.com/article/mlb-bally-sports-diamondbacks-guardians-twins-rangers-e8f13ad842edba82919c0c812f8ad3e0))
+
+### `BIZ-269` — studio_co_finance_section_365 (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat co-financing derivative rights or pre-paid studio distribution agreements as bankruptcy-remote property rather than 11 U.S.C. § 365 executory contracts.
+- **WHEN:** Structuring co-financing slate deals, sequel/derivative rights, or pre-paid studio output agreements
+- **WHY:** Unless rights are conveyed as perfected true-sale copyright assignments rather than executory co-financing/licensing obligations, a counterparty's Chapter 11 filing exposes sequel/derivative rights to § 365 rejection or § 363 free-and-clear auction transfer.
+- **PROOF:** In Village Roadshow Entertainment Group's March 2025 Delaware Chapter 11 (precipitated by liquidity strain and Warner Bros. arbitration), co-financing/derivative/pre-sale agreements became entangled in § 365 executory-contract disputes alongside a ~$440M Section 363 asset sale to Alcon Media Group. ([source](https://www.soliccapital.com/solic-capital-advisors-village-roadshow-alcon-media-sale/))
+
+### `BIZ-270` — abs_fleet_securitization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT finance unhedged non-program rental fleets with ABS facilities without sizing cash reserves for monthly mark-to-market collateral true-up triggers.
+- **WHEN:** When structuring bankruptcy-remote rental fleet securitizations backed by non-program "risk" vehicles.
+- **WHY:** Unlike corporate term loans, rental ABS SPVs enforce continuous monthly mark-to-market tests comparing net book value against wholesale guide prices. Any drop in used-car values automatically ratchets up required overcollateralization or credit enhancement, forcing immediate liquidity drains or rapid debt amortization.
+- **PROOF:** Fitch Ratings HVF III (Hertz Vehicle Financing III LLC) ABS criteria: monthly mark-to-market vehicle value tests against third-party NADA/J.D. Power guides and minimum monthly depreciation tests on non-program vehicles trigger dynamic overcollateralization/credit-enhancement increases when wholesale values fall. ([source](https://www.fitchratings.com/research/structured-finance/fitch-rates-hertz-vehicle-financing-iii-llc-2026-3-2026-4-affirms-outstanding-notes-27-08-2026))
+
+### `BIZ-271` — abs_master_lease_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a rental company in Chapter 11 can selectively reject excess vehicles under Bankruptcy Code § 365 while keeping core cars inside an ABS master lease.
+- **WHEN:** When modeling downside fleet-contraction flexibility in Chapter 11 for securitized car-rental operators.
+- **WHY:** ABS fleet structures lease the entire vehicle pool to operating entities through a single indivisible Master Lease Agreement. Attempting to split the master lease to shed idle cars threatens the bankruptcy-remoteness of the entire securitization market, provoking unified bondholder litigation that forces expensive forbearance and de-fleeting compromises.
+- **PROOF:** In re The Hertz Corporation (2020 Chapter 11): Hertz's June 11, 2020 motion under 11 U.S.C. § 365(a) and § 105 to selectively reject leases on ~144,000 vehicles (~30% of its fleet) drew Structured Finance Association amicus opposition and forced an indefinite adjournment under structured HVF II forbearance orders. ([source](https://structuredfinance.org/resources/sfa-files-amicus-brief-in-hertz-bankruptcy-case/))
+
+### `BIZ-278` — senior_living_payer_mix (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model assisted living private-pay census as static or assume Medicaid HCBS waivers reimburse full monthly rent and meals after resident spend-down
+- **WHEN:** Projecting 3-to-5-year stabilized NOI and resident-tenure cohorts in private-pay assisted living facilities
+- **WHY:** Long-stay private-pay seniors paying $5,000-$6,000+/month systematically exhaust liquid assets ('spend down') into Medicaid eligibility; unlike institutional nursing homes, Medicaid HCBS 1915(c) waivers legally exclude room and board, capping housing revenue at resident SSI/Social Security alongside below-cost care rates.
+- **PROOF:** Senior Housing News, NIC, and NCOA document private-pay spend-down compressing assisted living margins because Medicaid HCBS 1915(c) waivers only reimburse personal/nursing care services while prohibiting room-and-board coverage and capping state waiver slots. ([source](https://seniorhousingnews.com/2011/07/28/assisted-living-residents-face-challenges-when-transitioning-from-private-pay-to-medicaid/))
+
+### `BIZ-279` — hell_or_high_water_lease_bankruptcy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT finance CNC or industrial 3D-printing equipment under a commercial true lease expecting OEM breakdowns or Chapter 11 filing to pause or cram down monthly payments.
+- **WHEN:** When acquiring high-dollar 5-axis spindles or metal printers via third-party equipment finance leases instead of secured term loans.
+- **WHY:** Under UCC Article 2A-407 hell-or-high-water clauses, rent obligations become unconditional upon acceptance even if the machine fails or the OEM collapses; if the shop enters Chapter 11, Bankruptcy Code § 365(d)(5) requires paying full contract rent starting 60 days post-petition until formal assumption or rejection, blocking § 506 fair-market-value cram-down.
+- **PROOF:** UCC Article 2A-407 hell-or-high-water finance lease irrevocability and U.S. Bankruptcy Code § 365(d)(5) 60-day post-petition full-payment mandate (contrast with § 506 secured-loan cram-down). ([source](https://media.akb.uscourts.gov/7abr/7abr514.htm))
+
+### `BIZ-280` — mepp_withdrawal_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire or exit a unionized building-services contract or subsidiary without underwriting off-balance-sheet multiemployer pension plan (MEPP) withdrawal liability.
+- **WHEN:** When bidding unionized sites, acquiring regional janitorial/security firms, or restructuring subsidiaries participating in union MEPPs.
+- **WHY:** MEPP contributions are pooled rather than segregated per employer, so when peer employers stop contributing, unfunded obligations shift onto remaining employers. Losing enough union hours or exiting a plan triggers statutory ERISA/MPPAA withdrawal liability that pierces subsidiary walls via common-control joint-and-several liability.
+- **PROOF:** ABM Industries Form 10-K (Employee Benefit Plans disclosure) & Baker Donelson ERISA/MPPAA analysis: ABM warns complete or partial MEPP withdrawal can trigger material statutory liabilities, and entities under common control face joint and several liability. ([source](https://www.sec.gov/Archives/edgar/data/771497/000162828018015372/abm10312018-10k.htm))
 
 ### `BIZ-002` — ar_hardware_unit_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT ship optical see-through AR headsets for production use before solving real/virtual lightfield blending, framerate lock, thermal dissipation, and dark-on-light occlusion.
@@ -683,6 +785,138 @@
 - **WHY:** Factoring firms act as real-time credit gatekeepers; the moment one major factor designates a broker's invoices ineligible due to rising DSO or financial distress, owner-operators immediately refuse tenders unless paid upfront, triggering an overnight capacity freeze and insolvency spiral.
 - **PROOF:** In Surge Transportation's July 2023 Chapter 11 (Case No. 3:23-bk-01712, ~$12M owed to ~5,000 carriers), RTS Financial marked Surge receivables ineligible for factoring, immediately crippling load fulfillment until Triumph funded a court-approved segregated 3-day Quick Pay facility. ([source](https://www.americanlegal.com/request-document/ce724bfe02da8e2de4bf146edcfa7d8f))
 
+### `BIZ-240` — net_capital_withdrawal_lockup (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume trading profits or excess cash inside a U.S. broker-dealer subsidiary can be freely swept upstream to fund parent debt or sister prop desks.
+- **WHEN:** Structuring holding-company liquidity, partner distributions, or intercompany loans around a U.S. registered broker-dealer market maker.
+- **WHY:** SEC Rule 15c3-1(e) bars equity withdrawals that push net capital below 120% of minimum dollar requirements or raise aggregate indebtedness above 10-to-1 (1,000%), and FINRA Rule 4110(c) freezes distributions over 10% of excess net capital in any 35-day window without prior approval, trapping liquidity during market stress.
+- **PROOF:** SEC Rule 15c3-1(e) (120% minimum dollar threshold and 10-to-1 aggregate indebtedness cap) and FINRA Rule 4110(c) requiring prior written approval when rolling 35-day distributions exceed 10% of excess net capital, as disclosed in Virtu Financial's Form 10-K subsidiary dividend restrictions. ([source](https://www.finra.org/rules-guidance/rulebooks/finra-rules/4110))
+
+### `BIZ-244` — section_1110_return_conditions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER waive or leave ambiguous post-petition return-condition covenants during a 60-day 11 U.S.C. § 1110 or § 1168 election
+- **WHEN:** Negotiating 11 U.S.C. § 1110 (aircraft) or § 1168 (railcar) stipulations and redelivery protocols in carrier Chapter 11 restructurings
+- **WHY:** Engine overhauls and heavy checks routinely cost millions per asset; sloppy § 1110 stipulation drafting downgrades unpaid return-condition damages from 100-cent administrative priority into pennies-on-the-dollar general unsecured claims.
+- **PROOF:** In re TWA & 11 U.S.C. §§ 1110/1168 jurisprudence: breaching mandated aircraft or railcar return conditions after a debtor elects § 1110 performance elevates repair/maintenance shortfalls to first-priority administrative expense claims rather than unsecured rejection claims. ([source](https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf))
+
+### `BIZ-248` — wafer_supply_deposit_subordination (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER post multi-hundred-million-dollar unsecured refundable wafer capacity deposits with a capital-intensive foundry without perfected collateral or escrow protections
+- **WHEN:** Structuring long-term wafer supply agreements (LTAs) with cash prepayments or capacity-reservation deposits to foundries
+- **WHY:** An unsecured "refundable" customer deposit ranks behind secured lenders in a foundry Chapter 11 filing triggered by fab ramp overruns or market gluts. When the foundry restructures, the buyer loses both immediate liquidity and priority recovery, taking a forced equity/note haircut.
+- **PROOF:** Renesas Electronics provided a $2.0B (amended to $2.062B) unsecured refundable deposit to Wolfspeed under a 10-year SiC wafer supply agreement; in Wolfspeed's prepackaged Chapter 11 restructuring, Renesas had to convert the $2.062B deposit into $204M convertible notes, ~38.7% common stock, and 5% warrants, recording a ~$1.6B–$1.7B (¥235B–¥250B) loss. ([source](https://www.renesas.com/en/about/newsroom/renesas-announces-expected-loss-resulting-signing-restructuring-support-agreement-wolfspeed))
+
+### `BIZ-249` — cmbs_bankruptcy_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a defensive Chapter 11 filing stays foreclosure without personal fallout or that courts will void "springing recourse" voluntary-bankruptcy carve-outs as unenforceable ipso facto penalties against public policy.
+- **WHEN:** Executing a non-recourse mortgage or mezzanine bad-boy guaranty or considering a borrower Chapter 11 filing to halt a foreclosure sale.
+- **WHY:** Courts uniformly enforce voluntary-bankruptcy carve-outs because they do not legally prohibit filing—they merely shift economic liability to the guarantor—trapping sponsors between corporate fiduciary duties to insolvent entities and nine-figure personal judgments.
+- **PROOF:** Following Extended Stay Inc.'s 2009 Chapter 11 filing on its $8 billion LBO debt, New York courts in Bank of America, N.A. v. Lightstone Holdings, LLC enforced the springing-recourse bankruptcy carve-out guaranty, resulting in a $100 million judgment against David Lichtenstein and Lightstone Holdings. ([source](https://www.cliffordchance.com/content/dam/cliffordchance/PDF/Bad_Boy_Guaranties_-_Does_the_Punishment_Fit_the_Crime.pdf))
+
+### `BIZ-252` — toll_road_capital_structure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bridge early-year toll-road ramp-up deficits using accreting interest-rate swaps or capital appreciation debt.
+- **WHEN:** Underwriting 30-to-75-year revenue-risk highway concessions with steep projected traffic curves and multi-billion-dollar upfront payments.
+- **WHY:** Accreting swaps defer early cash interest into compounding principal while locking in fixed rates. When commercial truck or commuter traffic misses forecasts by 40% to 50%, toll EBITDA never overtakes the compounding debt curve, forcing Chapter 11 restructuring once grace periods expire.
+- **PROOF:** Indiana Toll Road Concession Co. ($3.8B lease) filed Chapter 11 in Sept 2014 carrying ~$6B in debt (~27x Debt/EBITDA) inflated by accreting structures; SH 130 Concession Co. filed Chapter 11 in March 2016 with >$1.3B debt after actual traffic hit half of projections, wiping out $1.4B in debt and >$220M equity. ([source](https://repository.upenn.edu/bitstreams/d12a1a2a-a042-4a82-9019-27cf36584bf1/download))
+
+### `BIZ-253` — ring_fenced_utility_holdco_default (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite HoldCo debt above a licensed utility assuming upstream OpCo dividends remain available during financial or operational stress.
+- **WHEN:** Lending to holding companies layered above ring-fenced water, power, or gas distribution licensees subject to regulatory lock-up covenants.
+- **WHY:** Utility licenses impose cash lock-up triggers tied to credit ratings, gearing, and operational metrics that legally sever upstream dividends to HoldCo. Without OpCo cash distributions, HoldCo debt faces immediate payment default even before OpCo enters administration.
+- **PROOF:** After Thames Water (>£15B debt) was placed into Ofwat's regulatory cash lock-up blocking upstream distributions, ultimate parent Kemble Water Finance defaulted on its debt when shareholders pulled a promised £500M equity injection. ([source](https://www.theguardian.com/business/2024/apr/05/thames-water-parent-tells-creditors-it-has-defaulted-on-debt))
+
+### `BIZ-254` — ppp_spv_counterparty_contagion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT let one conglomerate serve simultaneously as PFI equity sponsor, builder, and FM operator without ring-fenced retentions and rapid replacement liquidity.
+- **WHEN:** Structuring availability-payment PPP/PFI hospital, school, or road SPVs dependent on continuous hard-FM service delivery to avoid payment deductions.
+- **WHY:** Compulsory liquidation of an integrated FM contractor triggers cross-default cure periods on SPV debt even when the physical asset is healthy. Without escrowed retentions and pre-vetted standby operators, service outages compound deductions and invite authority termination.
+- **PROOF:** Carillion's overnight Jan 2018 compulsory liquidation triggered Event-of-Default and cure clocks across UK PFI SPVs where Carillion held equity, construction, and FM roles, stranding un-ringfenced supply-chain retentions and forcing emergency FM replacements by Serco and Kier. ([source](https://www.nao.org.uk/wp-content/uploads/2018/06/Investigation-into-the-governments-handling-of-the-collapse-of-Carillion.pdf))
+
+### `BIZ-255` — partner_capital_clawbacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on partner capital accounts or pre-insolvency profit distributions as unencumbered personal liquidity when a leveraged law partnership faces partner flight.
+- **WHEN:** Evaluating law-firm partnership debt guarantees, partner capital buy-ins, and late-stage distributions
+- **WHY:** Because partnerships lack limited-liability equity buffers and rely on retained partner capital, debt defaults erase capital accounts completely and turn pre-bankruptcy draws taken during insolvency into fraudulent-transfer clawbacks against individual partners.
+- **PROOF:** In major law-firm bankruptcies such as Dewey & LeBoeuf (2012) and Heller Ehrman (2008), partner capital accounts were wiped out while bankruptcy estates pursued clawback lawsuits against partners for capital withdrawals and profit distributions made while the firms were already insolvent. ([source](https://blog.lawbiz.com/2008/10/management/heller-ehrman-business-as-usual-or-a-disaster-waiting-to-happen/))
+
+### `BIZ-257` — bankruptcy_stay_duration_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model mass-tort settlement timelines without pricing in Chapter 11 § 362 automatic stays and § 105(a) non-debtor injunction freezes from Texas Two-Step filings.
+- **WHEN:** Underwriting duration, borrowing cost, or trial leverage in corporate mass-tort dockets
+- **WHY:** Even when appellate courts eventually dismiss solvent-parent subsidiary bankruptcies for lacking immediate financial distress, the § 362 stay and § 105(a) litigation freeze trials and settlement cashflows for years, compounding interest on law-firm credit lines and eroding funder IRR.
+- **PROOF:** Johnson & Johnson (LTL Management) and 3M (Aearo Technologies) placed tort liabilities into parent-funded subsidiaries and sought Chapter 11 § 362 automatic stays and § 105(a) non-debtor stays, halting active MDL litigation for years while appellate courts litigated good-faith and immediate-financial-distress dismissals. ([source](https://www.legal500.com/intelligence/united-states/insolvency-bankruptcy-re-structuring/opinion-alert-third-circuit-dismisses-ltl-mass-tort-bankruptcy-holding-good-faith-requires-immediate-financial-distress))
+
+### `BIZ-259` — third_party_preneed_insolvency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat third-party preneed insurers or state association master trusts as zero-recourse off-balance-sheet protection without auditing policy-loan and asset-duration controls.
+- **WHEN:** Funding preneed funeral contracts via state master trusts or third-party preneed insurance carriers.
+- **WHY:** When a third-party master trust or preneed insurer suffers fraud or investment collapse—as in NPS's multi-state policy-loan stripping—state guaranty caps and contractual obligations leave funeral homes and state associations exposed to fulfilling decades-old guaranteed contracts at massive out-of-pocket losses.
+- **PROOF:** U.S. DOJ Eastern District of Missouri prosecution of National Prearranged Services (NPS) executives (multi-state preneed fraud looting trusts and stripping life-insurance policy values via unauthorized policy loans) and IFDA Master Trust shortfall litigation. ([source](https://www.justice.gov/usao-edmo/pr/former-president-national-prearranged-services-inc-and-ceo-lincoln-memorial-life))
+
+### `BIZ-260` — subtitle_d_financial_assurance_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on the 40 CFR § 258.74 corporate financial test for landfill self-bonding without dedicated revolver LOC capacity to survive a credit downgrade.
+- **WHEN:** Structuring debt covenants and environmental financial assurance for landfill operators.
+- **WHY:** Failing the RCRA Subtitle D corporate financial test (triggered by dropping below BBB/Baa3 investment-grade ratings or net-worth thresholds) forces immediate replacement of self-assurance with third-party surety bonds or cash-backed LOCs, consuming bank revolver capacity and triggering surety collateral calls right as credit tightens.
+- **PROOF:** 40 CFR § 258.74 (eCFR Subpart G corporate financial test requiring investment-grade BBB/Baa bond ratings), Republic Services 2015 Form 10-K (citing BBB+/Baa3/BBB ratings for financial access), and WM 2025 Form 10-K (Note 10: letters of credit backed by $3.5B revolving credit facility). ([source](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-I/part-258/subpart-G/section-258.74))
+
+### `BIZ-261` — landfill_leachate_potw_rejection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite landfill operating margins on historical municipal POTW sewer leachate agreements without pricing on-site PFAS pretreatment or hauling contingencies.
+- **WHEN:** Forecasting landfill operating costs, leachate disposal contracts, and site capex budgets.
+- **WHY:** Municipal wastewater plants (POTWs) cannot destroy PFAS and increasingly reject landfill leachate or impose surcharges as water limits tighten, forcing landfills to fund costly on-site PFAS concentration/destruction systems or long-haul industrial disposal.
+- **PROOF:** Waste Management 2025 Form 10-K (Item 1A: warns state patchwork of PFAS water limits and EPA 'evaluating landfill discharges of PFAS in leachate' will drive compliance expense) and EPA CERCLA PFAS Enforcement Policy (identifying POTWs and biosolids as PFAS pass-through vectors). ([source](https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm))
+
+### `BIZ-262` — title_iv_cash_monitoring_liquidity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT operate a Title IV-dependent institution on a thin working-capital buffer assuming federal student aid drawdowns will continue on a 24-to-72-hour advance-payment cycle.
+- **WHEN:** When managing treasury, credit facilities, or regulatory contingencies for a tuition-dependent private or proprietary college.
+- **WHY:** The Department of Education can shift a school from Advance Payment to Heightened Cash Monitoring (HCM1 with waiting periods or HCM2 reimbursement-only), forcing the school to disburse institutional cash for student tuition and stipends weeks before receiving federal reimbursement. Even a 21-day drawdown freeze immediately turns negative-working-capital tuition billing into an unbridgeable payroll and vendor liquidity crisis.
+- **PROOF:** Corinthian Colleges (June 2014) was placed on Heightened Cash Monitoring (HCM1) with an unprecedented 21-day waiting period on Title IV drawdowns (normally 24-72 hours), triggering immediate insolvency, forced campus divestitures, and 2015 bankruptcy. ([source](https://www.sec.gov/Archives/edgar/data/1066134/000110465914046978/a14-15736_18k.htm))
+
+### `BIZ-263` — composite_score_surety_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a low Department of Education Financial Responsibility Composite Score (<1.5) merely results in a compliance warning rather than an immediate collateral call.
+- **WHEN:** When structuring capital reserves, credit lines, or debt covenants at any Title IV-participating college or university.
+- **WHY:** Under 34 CFR §§ 668.171 and 668.175, a composite score below 1.0 (or regulatory triggering events) forces the school into provisional certification and requires posting an irrevocable Letter of Credit (LOC) starting at 10% of annual Title IV volume and escalating to 40%+. Posting a 10%-40% LOC consumes bank credit capacity dollar-for-dollar, breaches senior lender covenants, and drains cash precisely when margins are weakest.
+- **PROOF:** ITT Educational Services (Aug 2016) saw ED hike its irrevocable Letter of Credit from $94.4M to $247.3M (40% of its 2015 Title IV aid volume) alongside a ban on new Title IV enrollments, causing ITT Tech to shut down within weeks. ([source](https://www.11alive.com/article/news/local/itt-tech-sanctions-could-put-it-out-of-business/85-309721760))
+
+### `BIZ-264` — borrower_defense_trigger_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model Borrower Defense to Repayment (BDR) liabilities as slow, multi-year litigation reserves that stay off your current-year liquidity statement.
+- **WHEN:** When assessing contingent legal liabilities, M&A diligence, or Title IV recertification risk at a proprietary or tuition-driven institution.
+- **WHY:** Under 34 CFR § 668.171, the moment the Department of Education initiates a Borrower Defense recoupment action to recover discharged student loans from an institution, that pending proceeding operates as a mandatory financial responsibility triggering event. Before any final adjudication, the school can be forced into provisional certification and ordered to post a Letter of Credit (>=10% of Title IV volume), creating an immediate cash squeeze.
+- **PROOF:** 34 CFR § 668.171 financial responsibility triggering events, under which an initiated ED Borrower Defense recoupment action independently mandates posting financial protection (>=10% Title IV Letter of Credit) and provisional certification. ([source](https://www.duanemorris.com/alerts/department_education_issues_guidance_recent_borrower_defense_repayment_actions_1123.html))
+
+### `BIZ-266` — uk_administration_rot_moratorium (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a contractual Retention of Title (ROT) clause allows immediate repossession of unpaid luxury inventory when a UK e-tailer enters administration.
+- **WHEN:** When supplying luxury brands or consignment-like seasonal stock on credit to UK multi-brand platforms and department stores.
+- **WHY:** Upon UK insolvency administration, a statutory moratorium immediately freezes all creditor self-help remedies, blocking suppliers from entering warehouses or reclaiming ROT-covered goods without the administrator's consent or a court order while inventory sits frozen and depreciates.
+- **PROOF:** When Matchesfashion entered UK administration under Teneo in early 2024 following Frasers Group's acquisition, designers with Retention of Title (ROT) clauses were barred by the statutory administration moratorium from immediately reclaiming trapped warehouse inventory. ([source](https://www.rwkgoodman.com/info-hub/what-is-retention-of-title-clause-and-what-does-it-mean-for-retailers/))
+
+### `BIZ-267` — rsn_carriage_concentration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite Regional Sports Network (RSN) leverage against fixed multi-year team rights guarantees when MVPD carriage lacks inflation-indexed floors or concentrates over half of affiliate revenue in top-three distributors.
+- **WHEN:** Modeling RSN debt capacity, team broadcast rights guarantees, or MVPD carriage renewal forecasts
+- **WHY:** MVPD affiliation agreements tie affiliate cash flow to expanded-basic minimum penetration thresholds while team rights fees escalate rigidly, so dropping below penetration floors or losing a top-three distributor triggers simultaneous tier demotion and EBITDA collapse against unyielding fixed obligations.
+- **PROOF:** Diamond Sports Group (Sinclair's $10.6B 2019 acquisition of Fox RSNs) relied on Comcast, Charter, and DirecTV for ~81% of affiliate revenue; cord-cutting eroded subscriber penetration while team rights stayed fixed, driving nearly $9B debt into March 2023 S.D. Tex. Chapter 11 and a $495M Sinclair settlement of a $1.5B lawsuit. ([source](https://www.paulweiss.com/insights/client-news/diamond-sports-group-obtains-court-approval-of-chapter-11-plan))
+
+### `BIZ-272` — oem_repurchase_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat OEM repurchase or guaranteed-depreciation "program car" agreements as risk-free residual hedges without pricing OEM bankruptcy contract-rejection risk.
+- **WHEN:** When relying on manufacturer buyback programs to cap residual depreciation and boost ABS advance rates in a rental fleet.
+- **WHY:** Program cars shift residual exposure onto the OEM only so long as the OEM remains solvent. In an automaker Chapter 11, rejection or impairment of executory repurchase commitments instantaneously converts protected program inventory into unhedged risk cars during a synchronized industry downturn.
+- **PROOF:** FDIC / rental ABS structural analysis of the 2008–2009 GM and Chrysler Chapter 11 bankruptcies: automaker insolvencies jeopardized OEM repurchase contracts, exposing rental fleets and ABS pools to sudden reclassification of "program cars" into unhedged "risk cars" at distressed auction values. ([source](https://www.fdic.gov/system/files/2024-06/11c228ad74.pdf))
+
+### `BIZ-274` — fleet_collateral_recovery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite senior secured credit facilities to micro-mobility operators assuming physical scooters retain meaningful liquidation value outside the live software network.
+- **WHEN:** When structuring venture debt, asset-backed lines, or Chapter 11 DIP/credit-bid facilities for connected micro-mobility fleets.
+- **WHY:** Custom fleet scooters with proprietary IoT telematics, geofencing firmware, and non-consumer chargers have near-zero secondary resale value as standalone hardware; lenders are forced to credit-bid the entire operating platform or suffer near-total collateral write-offs.
+- **PROOF:** After NYSE delisting and years of cash burn, Bird Global filed Chapter 11 in Dec 2023; senior lender MidCap Financial (Apollo affiliate) and a creditor group had to acquire substantially all operating assets out of bankruptcy for ~$145M (reorganized as Third Lane Mobility) rather than liquidating hardware. ([source](https://multiples.vc/private-comps/bird-us))
+
+### `BIZ-275` — merchant_acquirer_holdbacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund current operating burn or supplier payables out of unsegregated customer deposits without stress-testing merchant acquirer holdback triggers
+- **WHEN:** Structuring treasury and merchant-acquiring agreements for tour operators, OTAs, or airlines collecting advance bookings months before departure
+- **WHY:** Because credit card schemes (Visa/Mastercard) make the merchant acquirer contingently liable for undelivered travel chargebacks, acquirers unilaterally impose 50%–100% rolling reserves or cash collateral holds at the first sign of distress. Forward-deposit inflows freeze simultaneously as bookings slow, triggering an instant cash-crunch death spiral even while balance-sheet bookings look healthy.
+- **PROOF:** In Thomas Cook's 2019 compulsory liquidation, merchant acquirers demanded £50M in cash collateral holdbacks as distress mounted, choking off liquidity ahead of £585M in liquidator-reported customer claims; similarly, Virgin Atlantic's 2020 £1B+ rescue required acquirers to release £200M of held cash (Teneo Insights, Oct 2021). ([source](http://www.teneo.com/wp-content/uploads/2021/10/Aquiring-Banks-thought-piece_v6.pdf))
+
+### `BIZ-276` — customer_deposit_working_capital (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a cruise line liquidity plan that treats record customer deposits as permanent working capital without unencumbered liquidity to survive a credit-card reserve trigger
+- **WHEN:** Managing cruise-line balance sheets with multi-billion-dollar unearned passenger revenue and heavy euro-denominated newbuild CapEx commitments
+- **WHY:** In a booking slowdown, sailing pause, or credit downgrade, a negative working-capital flywheel reverses violently: new deposits dry up, passengers demand refunds on existing deposits, and card processors simultaneously withhold cash via reserve triggers—hitting precisely as fixed ship-delivery debt and $3.6B+ annual CapEx come due.
+- **PROOF:** Carnival Corporation's FY2025 Form 10-K discloses an $8.9B working capital deficit ($8.2B in FY2024) driven by $6.8B in current customer deposits, and explicitly notes that credit-card processor agreements allow processors to demand a 'capped reserve fund in cash' under adverse conditions (with cash provided in 2024 from releasing prior credit card reserves). ([source](https://www.carnivalcorp.com/wp-content/uploads/2025/03/2025-Form-10-K_MA_final.pdf))
+
+### `BIZ-277` — senior_housing_master_leases (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle heterogeneous senior living or skilled nursing properties into a single indivisible cross-defaulted NNN master lease without property-level release rights
+- **WHEN:** Structuring sale-leaseback financing or multi-facility REIT master leases for assisted living and skilled nursing portfolios
+- **WHY:** Under indivisible cross-defaulted triple-net master leases, operators cannot selectively shed underwater buildings in distress; unprofitable sites siphon cash from healthy properties or sister home-health divisions until the entire enterprise breaches coverage covenants and enters Chapter 11.
+- **PROOF:** HCR ManorCare's 289-facility NNN master lease ($39.5M/month minimum rent) amassed $445M-$446M in unpaid rent arrears and $7.1B total debt before its March 2018 Chapter 11 wiped out equity and forced landlord Quality Care Properties (QCP) to abandon REIT status to take ownership. ([source](https://www.privateequityinternational.com/hcr-manorcare-files-for-bankruptcy-with-7-1-billion-in-debt-reuters/))
+
 ### `BIZ-121` — adversary_proceeding_waiver (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
 - **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
@@ -701,7 +935,7 @@
 - **WHY:** Antitrust litigation delays closure for years and ends in a court injunction terminating the deal, stranding the standalone target without its original merger partner and pushing it into bankruptcy months later.
 - **PROOF:** After agreeing to merge with Frontier Airlines in 2022, Spirit accepted a competing JetBlue proposal; a federal judge blocked the JetBlue deal in January 2024 following a DOJ and state attorneys general antitrust suit, the airlines terminated the deal in March 2024, and Spirit filed Chapter 11 in November 2024. ([source](https://en.wikipedia.org/wiki/Spirit_Airlines))
 
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (45)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
@@ -954,6 +1188,18 @@
 - **WHEN:** Operating a digital banking brand owned by or exclusively tethered to a traditional regional bank parent.
 - **WHY:** Traditional bank acquirers value low-cost core deposits rather than high-burn consumer fintech UX teams; when the parent bank is acquired or restructures, the new megabank parent sunsets the independent sub-brand to migrate depositors onto its legacy core and eliminate duplicate compliance overhead.
 - **PROOF:** Neobank pioneer Simple was acquired by BBVA for $117M in 2014, then permanently shut down in 2021 when BBVA sold its U.S. operations to PNC, stranding Simple's loyal user base. ([source](https://www.fintechfutures.com/paytech/bbva-shutters-simple-after-paying-117m-for-it-in-2014))
+
+### `BIZ-241` — merchant_reserve_insolvency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat a 10-20% 180-day rolling reserve as bankruptcy-remote escrowed cash or accept uncapped reserves with thinly capitalized payment facilitators.
+- **WHEN:** When negotiating merchant processing agreements and working capital facilities for high-risk subscription or delayed-fulfillment businesses.
+- **WHY:** Rolling reserves are legally collateral held on the processor's balance sheet or pooled FBO account, often held 180 days and extendable up to 540 days; if the PSP fails or freezes funds on a volume drop, the merchant becomes an unsecured creditor while cardholders can still file chargebacks directly against the merchant.
+- **PROOF:** Ballerine Merchant Reserve Account & Cyogate Rolling Reserve analyses: Acquirers withhold 5-20% for 120-180 days (extendable up to 540 days for long-cycle subscriptions/delivery) as unsegregated collateral rather than merchant-owned escrow, converting merchant reserves into unsecured claims on PSP insolvency. ([source](https://ballerine.com/glossary/reserve-merchant-reserve-account))
+
+### `BIZ-273` — gig_rebalancing_unit_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on non-swappable batteries with gig-contractor retrieval bounties when average fare revenue per ride is under $5.
+- **WHEN:** When designing charging logistics and battery architecture for dockless micro-mobility fleets.
+- **WHY:** Whole-vehicle overnight pickup bounties scale steeply for stranded or dispersed units, turning charging and retrieval into the single largest variable cost per trip; a single $10-$20 retrieval bounty wipes out the gross contribution of multiple entire charge cycles.
+- **PROOF:** Leaked Bird financial data showed $3.65 average revenue per ride (at $1.00 unlock + $0.15/min) yielding ~$0.70 net ride profit (19% margin) before depreciation and overhead, as charging alone cost ~$1.72 per ride on top of $0.51 maintenance, while "Charger"/"Juicer" bounties ranged from $3-$6 standard up to $10-$20 for hard-to-find units. ([source](https://news.crunchbase.com/venture/the-revenue-costs-and-margins-behind-birds-scooters/))
 
 ### `BIZ-080` — unit_economics_and_pricing_moats (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER rely on an ultra-low-cost, unbundled base-fare airline model without a cost buffer against legacy 'basic economy' price matching and input-cost inflation.

@@ -1,9 +1,9 @@
-# Product Design, UX & Human Factors (`72` distilled walls · `6` Diamond S3)
+# Product Design, UX & Human Factors (`74` distilled walls · `6` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (2)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (3)
 
 ### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
@@ -17,7 +17,13 @@
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
-## Tier A — Empirical Failure Modes & Postmortems (48)
+### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
+- **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
+- **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
+- **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
+
+## Tier A — Empirical Failure Modes & Postmortems (49)
 
 ### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
@@ -180,6 +186,12 @@
 - **WHEN:** Recurring B2C subscriptions where a material share of subscribers enroll via one-tap digital wallets rather than direct card-on-file credentials
 - **WHY:** Raw cards can be silently retried and refreshed via Card Account Updater or network tokens without user involvement, whereas failed wallet renewals typically require active subscriber re-authentication and one-tap re-payment links—and platform migrations can silently invalidate stored PayPal billing agreements.
 - **PROOF:** YOCTO 2026 benchmark (Nov 2025–Sep 2026 across Loop, Recharge, Skio): typical stores recover 62% of failed raw card renewals vs. 37% for Shop Pay, 32% for PayPal, and 31% for Apple Pay (~2x worse), and migrating subscription apps severed PayPal billing permissions so most PayPal renewals failed. ([source](https://yocto.agency/involuntary-churn-benchmarks/))
+
+### `UX-104` — community_retention_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT apply B2B SaaS churn benchmarks or launch sprawling multi-channel forums in paid communities where retention depends on peer reply velocity.
+- **WHEN:** Operating a $40-$200/month paid community or alumni network on Circle, Discord, or Skool
+- **WHY:** Typical 7% monthly churn leaves ~43% annual retention and >12%/mo turns over the member base every 8-9 months; when top 5%-10% contributors leave or posts sit 24 hours unanswered in empty channels, reverse Metcalfe's Law collapses perceived value and accelerates mass exodus.
+- **PROOF:** Paid-community benchmarks report 7%-10% typical monthly churn (~43% annual retention at 7%/mo) and >12%/mo death-spiral turnover triggered when 24-hour unanswered posts signal an empty room. ([source](https://focus-digital.co/average-churn-rate-subscription-services/))
 
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.

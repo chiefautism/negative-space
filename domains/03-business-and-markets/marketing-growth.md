@@ -1,9 +1,9 @@
-# Marketing, Branding & Growth (`124` distilled walls · `11` Diamond S3)
+# Marketing, Branding & Growth (`129` distilled walls · `11` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
@@ -131,11 +131,35 @@
 - **WHY:** Google's November 2024 Site Reputation Abuse policy update explicitly eliminates first-party involvement or editorial oversight as a safe harbor; manual actions strip entire subdirectories of commercial search visibility overnight right before peak retail quarters
 - **PROOF:** In November 2024 Google updated its Site Reputation Abuse policy and hit Forbes Advisor (43% visibility drop per Sistrix), CNN Underscored, WSJ Buyside, and Fortune Recommends with manual actions ([source](https://www.websitebuilderexpert.com/news/google-site-reputation-abuse-policy-update/))
 
+### `MKT-181` — extension_affiliate_policy_wipeout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT inject affiliate tracking codes on checkout popups without delivering a verifiable discount, cashback, or donation plus explicit user action
+- **WHEN:** Designing affiliate-monetized browser extensions or coupon/price-comparison toolbars on the Chrome Web Store
+- **WHY:** Platform policy enforcement converts zero-COGS passive affiliate capture into negative-or-compressed-margin cashback payouts overnight, wiping out the primary monetization vector for no-coupon checkout interactions.
+- **PROOF:** Google's 2025 Chrome Web Store Affiliate Ads policy (Grey Titanium) bars extensions from inserting or replacing affiliate codes unless a genuine discount, cashback, or donation is provided with explicit user knowledge/action, forcing PayPal's Honey (v17.0.4) to remove passive "Got it" cookie injection and enable 0.1%–1% cashback across ~70% of cashback-active merchants to preserve commission eligibility. ([source](https://9to5google.com/2025/03/13/honey-affiliate-update/))
+
+### `MKT-183` — tcpa_webform_leadgen_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run outbound dialers on third-party home-improvement webform leads without audited one-to-one TCPA consent and Do-Not-Call scrubbing
+- **WHEN:** Scaling roofing, exterior remodeling, or HVAC call centers using purchased aggregator leads and automated dialing software
+- **WHY:** Lead aggregators routinely bundle ambiguous multi-partner disclaimers that fail strict TCPA 'prior express written consent' standards and ignore National Do Not Call scrubs. Each non-compliant automated call or text carries statutory damages per violation, turning high-volume call centers into multi-million-dollar class-action targets.
+- **PROOF:** DaBella Exteriors faced federal TCPA class-action litigation (Weingrad v. DaBella) targeting automated outbound telemarketing, webform lead-generation consent defects, and Do Not Call registry violations. ([source](https://www.legal500.com/intelligence/united-states/litigation-mediation-arbitration/wrong-name-dabella-exteriors-stuck-in-webform-tcpa-class-action-after-court-rejects-numerous-critical-arguments))
+
+### `MKT-184` — earnings_claim_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume first-time FTC enforcement stops at a warning or injunction when your niche received a Notice of Penalty Offenses or uses online checkout terms.
+- **WHEN:** Publishing income/lifestyle testimonials, 'quit your 9-to-5' ads, or auto-renewing info-product checkouts
+- **WHY:** Because the FTC served Notices of Penalty Offenses on 1,100+ money-making entities and expanded ROSCA to non-subscription material term disclosures, it skips prior-order steps to demand >$50,000-per-violation civil penalties and multi-million dollar redress immediately.
+- **PROOF:** FTC v. WealthPress (Jan 2023) collected $1.7M ($1.2M+ refunds + $500k civil penalty, the FTC's first under both Notice of Penalty Offenses and ROSCA); FTC v. Lurn/Anik Singal (Sept 2023) imposed a $14,077,121 judgment ($2.5M cash) post-Notice. ([source](https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-suit-requires-investment-advice-company-wealthpress-pay-17-million-deceiving-consumers))
+
 ### `MKT-178` — itp_client_cookie_truncation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT advertise 30-to-90-day B2B SaaS affiliate cookie windows using client-side JavaScript tracking scripts or third-party tracking subdomains
 - **WHEN:** When running a B2B affiliate or comparison program where buyer evaluation cycles exceed 7 days and 20-40% of traffic uses Safari or ad blockers
 - **WHY:** Safari ITP caps all document.cookie JavaScript storage at 7 days—and 24 hours if click-ID query parameters trigger tracker classification—wiping out affiliate attribution before enterprise buyers convert and silently turning paid partner referrals into Direct traffic
 - **PROOF:** Safari ITP forcibly deletes client-side JS affiliate cookies after 7 days (or 24 hours on tracked query params) across 20-40%+ browser share, requiring same-origin reverse-proxy HttpOnly Set-Cookie headers or S2S email-bound postbacks ([source](https://www.dataflysignal.com/blog/itp-7-day-cookies-and-how-to-fix-them))
+
+### `MKT-180` — tcpa_lead_gen_liability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER purchase outbound phone or SMS mass-tort leads from third-party consent farms without independently audited TCPA prior express written consent logs.
+- **WHEN:** Buying third-party telemarketing, SMS, or digital aggregator leads for high-volume tort intake
+- **WHY:** Lead buyers inherit the consent defects of the aggregator under federal agency and vicarious liability doctrines. High-volume autodialer or text blasts with invalid consent expose the retaining law firm—not just the vendor—to multi-million-dollar statutory class-action damages.
+- **PROOF:** Under the Telephone Consumer Protection Act (47 U.S.C. § 227) and FCC vicarious-liability rules, law firms buying leads generated via defective web-form consent or autodialers face direct class-action liability of $500 per negligent call/text and up to $1,500 per willful violation. ([source](https://www.broughtonpartners.com/what-lawyers-need-to-know-about-legal-marketing-fraud-in-2025/))
 
 ### `MKT-001` — growth-metrics-optimization (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT elevate an observational correlational marketing or growth KPI into a rigid control target or incentive benchmark.
@@ -149,7 +173,7 @@
 - **WHY:** Disproportionate spend on green marketing over real environmental action triggers regulatory fines and criminal liability in stricter jurisdictions and destroys consumer trust in environmental claims market-wide, even deterring legitimate firms from publishing true sustainability efforts ("greenhushing").
 - **PROOF:** A standard rule of thumb identifies greenwashing when an organization spends significantly more on advertising a green image than on environmentally sound practices; rules on misleading environmental claims vary by country from voluntary FTC Green Guides up to fines and criminal liability, while greenwashing erodes overall consumer confidence and pushes companies into "greenhushing." ([source](https://en.wikipedia.org/wiki/Greenwashing))
 
-## Tier A — Empirical Failure Modes & Postmortems (79)
+## Tier A — Empirical Failure Modes & Postmortems (80)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -510,6 +534,12 @@
 - **WHEN:** Selling recurring razor, supplement, coffee, or household consumable auto-replenishment subscriptions
 - **WHY:** Unlike SaaS licenses that remain invisible when unused, excess physical boxes accumulate visibly in drawers and pantries, turning every new shipment into a tangible guilt trigger that prompts hard subscription cancellation rather than cadence adjustment.
 - **PROOF:** Replenishment data across Dollar Shave Club (razors), coffee (~20% cycle churn), and supplements (45-60 day real consumption vs 30-day ship cycles) shows 'too much product / piling up' ranks ahead of price as the top cancellation driver, forcing Dollar Shave Club into Target/Walmart retail. ([source](https://newsletter.retentionx.com/p/your-subscription-is-too-fast))
+
+### `MKT-182` — meta_search_cpc_ltv_erosion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on Google-driven B2C performance marketing at >45% of revenue when regulatory data-sharing or parity bans let suppliers hijack repeat LTV
+- **WHEN:** Scaling a consumer OTA above regulatory thresholds or competing in commoditized hotel distribution reliant on paid search
+- **WHY:** If unit economics require multiple repeat bookings to amortize a 30%–52% initial Google CAC, any rule or supplier loyalty tactic that diverts the second stay to direct channels strands the OTA as an unprofitable top-of-funnel lead generator for hotels.
+- **PROOF:** Expedia's FY2022 10-K disclosed $6.100B selling and marketing (52.3% of $11.7B total revenue, including $5.428B direct traffic-gen costs); post-DMA analysis shows Booking.com's gatekeeper data-sharing and parity bans let hotels convert OTA-acquired guests into direct repeat bookings while Booking bears the Google CPC acquisition cost. ([source](https://whiteskyhospitality.com/the-backdoor-conquest-how-expedia-is-breaking-booking-coms-european-monopoly/))
 
 ### `MKT-145` — hook_research_and_modeling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT brainstorm ad headlines in a vacuum or copy only direct niche competitors instead of mining proven first-3-second hooks from organic feeds and unrelated industries.

@@ -1,9 +1,9 @@
-# Metallurgy, Welding & CNC Machining (`132` distilled walls · `19` Diamond S3)
+# Metallurgy, Welding & CNC Machining (`136` distilled walls · `19` Diamond S3)
 
 > Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `METAL-013` — sulfidation_corrosion_metallurgy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT rely on spot-checking only selected segments of high-temperature sulfur-bearing carbon steel piping, and do not leave low-silicon carbon steel in such service or defer replacement based on partial wall-thickness readings.
@@ -46,6 +46,12 @@
 - **WHEN:** Grinding the root edge on open-root groove plates paired with a 3/32-inch to 1/8-inch root opening.
 - **WHY:** Excessive land thickness squeezes the root opening shut thermally and mechanically, blocking the arc from breaking through the back edges of the plates and leaving incomplete joint penetration along the root.
 - **PROOF:** Weld.com ('WELDING DEFECTS!! Part 2', parts 1 & 2) demonstrates that a ~3/32-inch land (versus their standard ~1/16-inch land) starves arc punch during a vertical whip-and-pause root pass and leaves incomplete joint penetration. ([source](https://www.youtube.com/watch?v=aUgYTNe6S-c))
+
+### `METAL-159` — dfars_specialty_metals_cmtr (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT ship specialty-metal defense components without unbroken domestic/qualifying-country heat-lot CMTR melt traceability and verified mechanical toughness tests under DFARS 252.225-7009.
+- **WHEN:** When machining or casting DFARS 252.225-7009 specialty steels, titanium, or superalloys for naval, submarine, or aerospace assemblies.
+- **WHY:** Missing Certified Material Test Reports (CMTRs) tracing heat-lot melt origin or shortcutting Charpy V-notch impact toughness tests forces the customer to quarantine and inspect entire fielded lots across tens of thousands of engineering hours, triggering FCA settlements, Deferred Prosecution Agreements, and prison sentences for quality/metallurgy officers.
+- **PROOF:** Bradken Inc. (2020 DOJ Deferred Prosecution Agreement and $10.89M FCA settlement plus prison sentence for its Tacoma metallurgy director over falsified Charpy V-notch impact tests on U.S. Navy submarine hull steel castings) alongside DFARS 252.225-7009 specialty metals rules. ([source](https://www.justice.gov/usao-wdwa/pr/former-lab-director-sentenced-prison-falsifying-results-steel-testing-parts-navy-subs))
 
 ### `METAL-018` — weld_inspection_ndt (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not mistake solidification cracking for delayed cold hydrogen cracking or assume a weld that looks intact hours later could not have suffered hot shortness at the moment of freezing.
@@ -341,7 +347,7 @@
 - **WHY:** A defined range of lash is physically required for mechanical-tappet valves to close and operate properly; eliminating lash removes thermal/mechanical slack and prevents proper valve operation.
 - **PROOF:** Valve train malfunction from zero tappet lash. ([source](https://en.wikipedia.org/wiki/Backlash_%28engineering%29))
 
-## Tier A — Empirical Failure Modes & Postmortems (71)
+## Tier A — Empirical Failure Modes & Postmortems (74)
 
 ### `METAL-048` — welding_residual_stress_fatigue (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER calculate mode I fatigue crack propagation life of flawed welded joints carrying tensile residual stresses using low cyclic stress ratio (R = 0.1) base-metal curves.
@@ -607,6 +613,12 @@
 - **WHY:** While thicker plates (1 inch and above) allow different tolerances, 3/8-inch D1.1 structural work caps both root and surface reinforcement at 1/8 inch; reaching 5/32 to 3/16 inch creates excessive reinforcement that fails code inspection.
 - **PROOF:** Weld.com ('WELDING DEFECTS!! Part 2', part 2) measures 5/32 to 3/16 inch reinforcement on their 3/8-inch plate cap and states that for AWS D1.1 structural 3/8-inch plate, both root and cap reinforcement must stay under 1/8 inch. ([source](https://www.youtube.com/watch?v=aUgYTNe6S-c))
 
+### `METAL-160` — nre_setup_amortization_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT bury CAM programming, custom soft-jaw/fixture NRE, and setup labor inside a tiered amortized piece price without binding minimum order quantities.
+- **WHEN:** When quoting low-volume custom CNC runs or tiered-volume price matrices where buyers forecast larger follow-on production batches.
+- **WHY:** If the customer cuts the PO short after an initial 10-piece run or revises the CAD model before production release, the job shop eats 100% of the unrecovered CAM programming, custom fixture fabrication, and machine-setup hours.
+- **PROOF:** Job-shop tiered quoting mechanics contrasting explicit line-item NRE/setup billing against per-part price amortization across prototype-to-production tiers (e.g., Qty 10 vs. Qty 100). ([source](https://apexbatch.com/blog/cnc-machining-cost))
+
 ### `METAL-088` — tig_weld_tungsten_stickout (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT use standard short tungsten stickout when TIG plug-welding inside a recessed or chamfered bore where the cup blocks deep root access.
 - **WHEN:** TIG welding the root of a deep chamfered hole or tight internal repair pocket using a small torch cup.
@@ -690,6 +702,18 @@
 - **WHEN:** Preparing newly forged blades fresh off the anvil or power hammer for handle drilling and decorative file work.
 - **WHY:** Forging under a hammer or power hammer induces work-hardening, coarse sand-crystal-like grain, and heavy internal stress, making the steel unexpectedly hard to drill or file and leaving poor edge density until normalized.
 - **PROOF:** Furnace Brook Iron Works normalizes blades 3–4 times to cherry red with air cooling before drilling pin holes, filing jimping, or doing file work, explaining that as-forged steel off the anvil or power hammer is stressed, coarse-grained, and unexpectedly hard. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
+
+### `METAL-161` — as9102_fai_metrology_costing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT treat AS9102 First Article Inspection (FAI) as free shop overhead or quote a token flat fee without pricing drawing-balloon count and CMM hours.
+- **WHEN:** When quoting low-volume aerospace, defense, or medical CNC runs carrying an AS9102 Rev C First Article Inspection requirement.
+- **WHY:** A 100-to-200+ characteristic drawing requires 18 to 45+ skilled hours across ballooning, CMM programming, datum verification, and AS9102 Forms 1-3 cert collation ($1,300-$3,500+ market cost); burying that engineering burden inside a 5-to-10-piece batch price or flat $250 fee wipes out job profit on the first revision.
+- **PROOF:** AS9102 FAI quoting benchmarks (simple <50-characteristic parts take 6-12 hours / $400-$1,000; complex 100-200+ characteristic parts take 18-45+ hours / $1,300-$3,500+; Delta FAIs take 3-10 hours / $250-$800). ([source](https://quotebuddy.therness.com/en/blog/ppap-fai-documentation-cost))
+
+### `METAL-162` — five_axis_rate_and_exotic_scrap (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT apply a flat percentage markup over 3-axis shop rates when quoting $100-$200+/hr 5-axis equipment on complex exotic-alloy work.
+- **WHEN:** When a job shop quotes mixed 3-axis and 5-axis work or machines high-value Inconel and Titanium billets on high-burden trunnion centers.
+- **WHY:** Applying flat 3-axis markup logic to $100-$200+/hr 5-axis spindles overprices simple parts into losing bids while underpricing 5-sided components and exotic Inconel/Titanium runs where a single tool-deflection chatter event scraps a multi-thousand-dollar billet.
+- **PROOF:** CNC burden-rate benchmark ($100-$200+/hr 5-axis rate vs. $50-$90/hr 3-axis rate) and exotic-material (Inconel, Titanium) deflection scrap risk where minor chatter ruins multi-thousand-dollar blocks. ([source](https://6-cnc.com/cnc-machining-cost-guide/))
 
 ### `METAL-032` — corrosion_design (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER leave unsealed gaps, contact seams, under-gasket spaces, cracks, or sludge and deposit piles on wetted metallic assemblies.

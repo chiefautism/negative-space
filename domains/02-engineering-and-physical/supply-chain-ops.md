@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`139` distilled walls · `29` Diamond S3)
+# Supply Chain & Logistics Operations (`150` distilled walls · `33` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -70,6 +70,30 @@
 - **WHEN:** Underwriting or managing temperature-controlled 3PL warehouses backed by minimum space or fixed-commitment customer contracts.
 - **WHY:** Fixed space guarantees protect Rent/Storage revenue (economic occupancy) but not variable Warehouse Services revenue (handling, blast-freezing, case-picking); when physical occupancy and inventory turns fall, high-margin handling fees evaporate while fixed sub-zero refrigeration power bills keep running across empty cubic feet.
 - **PROOF:** Americold Realty Trust's Form 10-K filings show economic occupancy exceeding physical occupancy by ~10.5–11 percentage points—77.4% vs. 66.9% in FY2024 and 74.6% vs. 63.6% in FY2025—while annual power cost stayed rigid at $147.45M (FY2024) and $144.35M (FY2025). ([source](https://ir.americold.com/press-releases/news-details/2026/Americold-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx))
+
+### `OPS-176` — consignment_distributor_insolvency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER concentrate your entire print catalog on consignment with a single book distributor without auditing its secured lender priority and warehouse exit terms
+- **WHEN:** When relying on a third-party book distributor or wholesaler to warehouse physical stock and collect retail receivables
+- **WHY:** In distributor insolvency, secured credit facilities sweep cash proceeds first while publisher receivables become general unsecured claims recovering pennies on the dollar, and consignment stock gets stranded or shifted to third-party warehouses under costly retrieval or pulping deadlines.
+- **PROOF:** Baker & Taylor's 2025 NJ Chapter 11 left ~$120M in unsecured liabilities (~$68M owed to publishers including >$23.3M to PRH, ~$16.5M to Simon & Schuster, ~$15.5M to HarperCollins) after paying secured lender CIT Northbridge Credit LLC; Small Press Distribution's March 2024 collapse stranded ~300,000 books across 300-400 presses (~16% claim recovery). ([source](https://www.wordsandmoney.com/bankruptcy-filing-offers-more-details-into-baker-taylors-stunning-collapse/))
+
+### `OPS-177` — customs_mpf_fee_cliffs (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT model cross-border customs clearance at flat $2.62–$2.69 informal entry rates if shipments risk formal entry conversion
+- **WHEN:** Consolidating cross-border shipments above $2,500 or clearing low-AOV parcels routed out of de minimis into formal CBP entry
+- **WHY:** Once a shipment requires formal entry instead of informal clearance ($2.62–$2.69), the CBP Merchandise Processing Fee (MPF) hits a minimum floor of $32.71 (FY2025) to $33.58 (FY2026) per entry before customs brokerage charges—a >12x baseline fee jump that renders low-AOV parcel entries unit-negative.
+- **PROOF:** CBP Merchandise Processing Fee (MPF) schedule: FY2025 formal entry minimum floor of $32.71 (FY2026 $33.58) for commercial shipments over $2,500 versus $2.62–$2.69 informal entry flat fees. ([source](https://www.egetrans.com/en/news/merchandise-processing-fee-increases-effective-october-1,-2025-204))
+
+### `OPS-179` — eapa_retroactive_liquidation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume completed consumer deliveries or past customs releases close the books against retroactive AD/CVD assessments
+- **WHEN:** Sourcing goods transshipped through third countries such as Vietnam, Mexico, or the Dominican Republic to bypass China-origin duties
+- **WHY:** Under the Enforce and Protect Act (EAPA, 19 U.S.C. § 1517), competitors or domestic industries can file evasion allegations prompting CBP interim measures that suspend liquidation on past unliquidated entries. Because liquidation can remain open or extended, CBP reaches back years after retail sale to assess multi-million-dollar retroactive AD/CVD bills.
+- **PROOF:** Enforce and Protect Act (EAPA / 19 U.S.C. § 1517) interim measures suspending liquidation on unliquidated entries and third-country transshipment probes (Vietnam, Mexico, Dominican Republic). ([source](https://www.hugheshubbard.com/news-insights/insights/cbp-interim-regulations-for-adcvd-evasion-claims))
+
+### `OPS-180` — customs_bond_collateral_squeeze (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a standard continuous customs bond as a liability cap during an AD/CVD or country-of-origin dispute
+- **WHEN:** Scaling import volumes on SKUs adjacent to AD/CVD orders while backed only by a baseline continuous import bond
+- **WHY:** When CBP suspects AD/CVD evasion or imposes EAPA interim measures, it deems continuous bonds insufficient and can immediately demand Single Transaction Bonds (STBs) or cash deposits equal to full AD/CVD margins before any final ruling—instantly exhausting operating capital and causing insolvency.
+- **PROOF:** CBP EAPA interim measures authority imposing Single Transaction Bonds (STBs) and cash deposits matching punitive AD/CVD rates (50% to >1,000%) prior to final ruling. ([source](https://greatlakescustomslaw.com/antidumping-transshipment-eapa-evasion/))
 
 ### `OPS-007` — aviation_aerodynamics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT attempt a 180-degree engine-out turnback to the runway without sufficient altitude and climb-to-sink performance margin, especially at high true airspeeds.
@@ -281,6 +305,24 @@
 - **WHY:** A single mechanical or grid outage can spoil entire sub-zero inventories far beyond insurance caps, while tightening EPA/OSHA refrigerant phase-outs and automated high-bay competition force punitive retrofit capex on buildings too shallow to modernize profitably.
 - **PROOF:** Americold and Lineage SEC risk disclosures highlight that refrigeration breakdowns or power outages trigger massive product spoilage liabilities not fully covered by insurance, while legacy low-clear-height buildings face technical obsolescence and EPA/OSHA ammonia and HFC phase-out upgrade mandates. ([source](https://content.edgar-online.com/ExternalLink/EDGAR/0001628280-23-005236.html?hash=54dce989ce05850d64ffea79f60802386e126cb152bfb7ca8ba4b311720b033e&dest=exhibit41-descriptionofcap_htm))
 
+### `OPS-174` — wholesaler_generic_deflation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model pharmaceutical wholesaler gross-profit growth on prescription unit volume during periods of GPO-driven generic price deflation.
+- **WHEN:** Forecasting gross margin and distribution fee revenue for full-line pharmaceutical wholesalers.
+- **WHY:** Because wholesale distribution spreads and percentage fees scale with invoice value, GPO consolidation pushing generic prices downward erodes absolute gross-profit dollars per bottle even as physical fulfillment costs and unit volumes climb.
+- **PROOF:** Form 10-K Risk Factors and MD&A filings for McKesson, Cardinal Health, and Cencora disclose that generic drug price deflation compresses distribution revenue and gross profit margins even when physical unit volumes rise. ([source](https://investor.mckesson.com/news/financial-news/2021/Distributors-Announce-Proposed-Opioid-Settlement-Agreement/default.aspx))
+
+### `OPS-178` — ad_cvd_section_321_exclusion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enter goods subject to Antidumping or Countervailing Duty (AD/CVD) orders under Section 321 or standard Type 01 entries
+- **WHEN:** Dropshipping or importing sub-$800 hardware, metal components, textiles, or commodity goods without checking Commerce Department AD/CVD scope rulings
+- **WHY:** Merchandise covered by AD/CVD orders is explicitly excluded from Section 321 de minimis relief regardless of parcel value and must be entered as Type 03. Entering AD/CVD-covered SKUs duty-free or as Type 01 triggers punitive duty assessments of 50% to over 1,000% plus civil enforcement penalties.
+- **PROOF:** 19 U.S.C. § 1321 AD/CVD statutory exclusion; CBP Type 01 vs. Type 03 entry rules; AD/CVD duty margins ranging from 50% to over 1,000%. ([source](https://www.braumillerlaw.com/antidumping-countervailing-duties/))
+
+### `OPS-181` — importer_reasonable_care_veil_piercing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on foreign suppliers' HTS codes or origin invoices—or disposable LLCs—to shield against CBP customs penalties
+- **WHEN:** Acting as Importer of Record on dropshipped or wholesale cross-border SKUs classified using unverified factory paperwork
+- **WHY:** Under 19 U.S.C. § 1592, the Importer of Record owes a non-delegable duty of reasonable care; trusting supplier origin or HTS claims without independent verification constitutes at least negligence, exposing the importer to penalties up to domestic value or duty multiples plus successor/officer liability if the entity dissolves.
+- **PROOF:** 19 U.S.C. § 1592 non-delegable Importer of Record duty of reasonable care, negligence/gross-negligence/fraud penalties up to domestic merchandise value, and corporate veil-piercing / successor liability. ([source](https://www.torrestradelaw.com/posts/Import-Violations%3A-What-You-Need-to-Know-about-19-USC--1592/111))
+
 ### `OPS-004` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT allow repetitive ATC radio inquiries to pull crew attention away from flying and diagnosing an aircraft-control or fire emergency.
 - **WHEN:** In-flight loss-of-control or cockpit-fire emergencies while ATC repeatedly requests status updates over the radio.
@@ -322,6 +364,18 @@
 - **WHEN:** Pulling a freshly hooked trailer out of a distribution center dock toward the exit gate.
 - **WHY:** Assuming dry freight cannot approach legal weight thresholds bypasses mandatory scale verification; undetected overweight loads or poor weight distribution create DOT enforcement exposure and unsafe braking distances once on public highways.
 - **PROOF:** Wendover Productions ("How the Trucking Industry Got So Terrible", Walmart DC 6096 Johnstown driver walkthrough): notes that even when hauling pallets of dry food unlikely to approach legal limits, checking weight at the gate a few hundred feet from the dock is required. ([source](https://www.youtube.com/watch?v=yIZRffLA294))
+
+### `OPS-175` — customs_reimport_duty_trap (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER re-import unsold foreign-made luxury goods back into the U.S. after international consignment or exhibitions without documented prior export within 3 years and zero value advancement.
+- **WHEN:** When shipping European-made watches, handbags, or sneakers internationally for temporary consignment, trunk shows, or cross-border returns.
+- **WHY:** HTSUS 9801.00.10 permits duty-free re-entry of foreign-origin goods only within 3 years of exportation and only if unimproved abroad with strict CBP export documentation (such as CBP Form 4455); missing the 3-year clock or repairing and polishing items abroad triggers full ad valorem customs duties on re-entry.
+- **PROOF:** Under HTSUS subheading 9801.00.10, foreign-origin luxury goods returned to the U.S. qualify for duty-free treatment only if re-imported within 3 years of exportation without advancement in value or improvement in condition abroad, backed by prior export proof. ([source](https://www.legal500.com/intelligence/united-states/international-law/updated-requirements-to-hts-98010010-%E2%80%93-us-and-foreign-goods-returned))
+
+### `OPS-182` — cbp_prior_disclosure_timing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER delay filing a CBP Prior Disclosure once systemic misclassification or undervaluation is discovered in historical imports
+- **WHEN:** Auditing past cross-border shipments and discovering Type 01 entries that should have been Type 03 AD/CVD or higher-duty HTS entries
+- **WHY:** A Prior Disclosure under 19 U.S.C. § 1592 caps civil penalties, but that protection vanishes irreversibly the instant CBP opens an investigation or receives an EAPA allegation—leaving the business exposed to full statutory penalty multiples.
+- **PROOF:** 19 U.S.C. § 1592 Prior Disclosure rule capping civil penalties only if filed prior to the commencement of a CBP or EAPA investigation. ([source](https://www.strtrade.com/trade-news-resources/str-trade-report/march/cbp-updates-regulations-on-investigating-ad-cv-duty-evasion-claims))
 
 ### `OPS-002` — airport_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT allow diverted aircraft to park on and block an airfield's sole taxiway, forcing departing widebodies to taxi along the active runway in fog.
@@ -371,7 +425,7 @@
 - **WHY:** Sustained back-stick inputs drive pitch and angle of attack past the critical stall threshold; when crew miscommunication hides conflicting or sustained nose-up inputs, the aircraft remains stalled until ocean impact, resulting in total loss of life and corporate criminal liability.
 - **PROOF:** BEA findings on Air France Flight 447: 'inconsistent airspeed indications and resulting miscommunication between the pilots led to an unrecoverable stall... First Officer Pierre Bonin reacted incorrectly to this and repeatedly pulled back on the control stick, causing the aircraft to enter an aerodynamic stall which the pilots failed to correct... killing all 228 passengers and crew.' Both Airbus and Air France were later convicted of corporate manslaughter. ([source](https://en.wikipedia.org/wiki/Air_France_Flight_447))
 
-## Tier A — Empirical Failure Modes & Postmortems (74)
+## Tier A — Empirical Failure Modes & Postmortems (76)
 
 ### `OPS-072` — bullwhip_network_topology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
@@ -745,6 +799,12 @@
 - **WHY:** Manufacturer warehousing, primary freight, and DC queue dwell routinely burn 40%-60% of a product's code life before delivery; falling even days short of 66.7%-75% remaining life triggers instant dock rejection and 40%-60% closeout liquidation losses.
 - **PROOF:** Club stores (e.g., Costco) enforce 2/3 (66.7%) remaining shelf-life rules and strict grocers/exporters enforce 75%-80% gates at dock; rejected or aged loads liquidate at 40%-60% losses. ([source](https://www.mulgogitrade.com/shelf-life-management-75-percent-rule-food-import/))
 
+### `OPS-183` — carshare_utilization_parking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale free-floating or station-based urban car-sharing fleets on the "privately owned cars sit idle 95% of the time" utilization thesis without subsidized municipal curb rights.
+- **WHEN:** When sizing unit economics, garage leases, and fleet density for urban car-sharing networks.
+- **WHY:** Commercial fleet operators cannot store idle vehicles for free on residential driveways; one-way demand asymmetry clumps cars in low-demand zones overnight while commercial garage leases and municipal parking fines scale with fleet size, destroying utilization margins.
+- **PROOF:** Car2Go (Share Now) exited North America, BlueIndy shut down in Indianapolis, Revel scaled back urban mobility, and Zipcar 10-K filings highlight fixed leased parking-space overhead and fleet utilization sensitivity against depreciation and maintenance. ([source](https://www.sec.gov/Archives/edgar/data/1131457/000119312512107248/d263579d10k.htm))
+
 ### `OPS-034` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT withhold a 'minimum fuel' or abnormal-system advisory from ATC when weather, icing, or vector delays threaten fuel reserves.
 - **WHEN:** IFR operations in icing, heavy traffic, or prolonged vectoring when fuel margins approach legal reserves or abnormal gear/system issues arise.
@@ -780,6 +840,12 @@
 - **WHEN:** Paying immediate driver detention, layover, or warehouse lumper fees to release freight on behalf of enterprise shippers.
 - **WHY:** Brokers pay carriers immediately under operational pressure to keep freight moving, yet shippers strictly enforce 24-hour pre-notification, signed BOL in/out timestamps, and receipt rules; any missing proof converts a pass-through fee into a 100% net-margin write-off weeks later.
 - **PROOF:** Brokerage working-capital analyses (Navix, FreightWaves) document that unverified or late-submitted detention and lumper charges fail shipper audit windows, forcing brokers to absorb carrier-paid accessorials directly out of thin net margins while inflating DSO. ([source](https://www.navix.io/the-importance-of-dso-for-3pls-and-freight-brokers/))
+
+### `OPS-173` — pharma_wholesaler_chargebacks (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume wholesale supply access is secure for a pharmacy or clinic without auditing manufacturer chargeback validation against DEA SOM flags.
+- **WHEN:** Sourcing contracted pharmaceuticals through a wholesale distributor while dispensing controlled substances or high-volume specialty drugs.
+- **WHY:** Wholesalers buy at WAC and bill manufacturers via chargebacks to fund discounted customer pricing; if a buyer trips a suspicious-order threshold, manufacturers can refuse to honor chargebacks for that account—severing regular wholesale supply overnight.
+- **PROOF:** Post-settlement compliance regimes tie distributor chargeback validation to DEA Suspicious Order Monitoring (SOM) data; when a buyer triggers SOM thresholds, manufacturers can refuse chargebacks, abruptly cutting off wholesale purchases. ([source](https://www.frierlevitt.com/articles/pharmacy-alert-controlled-substance-chargeback-purchase-restrictions-by-wholesalers-manufacturers-and-other-trading-partners/))
 
 ### `OPS-035` — aviation_operations (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT restrict crew resource management training and safety communication solely to pilots and flight engineers while excluding cabin crew.

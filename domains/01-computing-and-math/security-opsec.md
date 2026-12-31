@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`268` distilled walls · `55` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`273` distilled walls · `57` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (205)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (206)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -298,6 +298,12 @@
 - **WHEN:** Maintaining remote administrative sessions across untrusted or adversarial network paths where availability matters.
 - **WHY:** Because SSH carries its encrypted stream over unauthenticated TCP rather than authenticating every datagram like Mosh, an attacker can terminate an entire SSH session by injecting a single forged TCP RST packet.
 - **PROOF:** HN veteran acct1771 quoting Mosh's protocol comparison in the Matrix.org security breach post-mortem thread explaining TCP RST attacks against SSH versus Mosh's per-datagram authentication. ([source](https://news.ycombinator.com/item?id=19857744))
+
+### `SEC-423` — credential_vault_breach_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store unencrypted vault metadata alongside encrypted customer secrets or treat password-manager breach damages as capped at credit-monitoring costs.
+- **WHEN:** When architecting zero-knowledge credential managers, secrets vaults, or KMS products whose customers hold bearer digital assets.
+- **WHY:** Exfiltrated encrypted vaults paired with unencrypted metadata enable attackers to run offline brute-force cracking indefinitely on weaker master passwords. Plaintiffs can survive motions to dismiss and force asset-specific restitution pools—such as dedicated cryptocurrency reimbursement funds—far exceeding standard consumer PII monitoring settlements.
+- **PROOF:** In re LastPass Security Incident Litigation (D. Mass., motion to dismiss partly denied July 2024) produced a $24.45M class-action settlement over the 2022 vault backup breach, including an $8.2M cash fund plus a first-of-its-kind $16.25M cryptocurrency theft reimbursement pool. ([source](https://www.lastpasssettlement.com/Home/FAQ))
 
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
@@ -1235,7 +1241,7 @@
 - **WHY:** Data-dependent timing differences correlate directly with secret bit values, allowing an attacker to reconstruct secret inputs via statistical timing measurements.
 - **PROOF:** Timing attacks recover cryptographic inputs from execution-time variations unless mitigated by constant-time functions or blinding. ([source](https://en.wikipedia.org/wiki/Timing_attack))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (61)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -1254,6 +1260,12 @@
 - **WHEN:** When conducting post-patch reviews to measure coverage and lead-time adequacy of a vulnerability prioritization model.
 - **WHY:** Exploitation events and patching lead-time outcomes surface asynchronously after release; premature short-term audits misjudge model coverage because you can only verify retroactively ~6 months out whether prioritized flaws became active threats.
 - **PROOF:** Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), explaining that whether patched vulnerabilities matched actual threats with enough lead time is only known retroactively ~6 months later. ([source](https://www.youtube.com/watch?v=dtexyHPSbkU))
+
+### `SEC-425` — guarantee_false_positive_bias (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume an indemnified fraud or identity-guarantee API optimizes for your legitimate-user approval rate unless SLA penalties explicitly price false-positive declines.
+- **WHEN:** Evaluating guaranteed-approval vs. score-only SaaS risk APIs for high-LTV consumer onboarding or e-commerce checkout.
+- **WHY:** Indemnification creates asymmetric payout incentives: every false negative costs the vendor 100% of principal while each false positive only forfeits a tiny basis-point fee, driving silent conversion destruction that pushes enterprise merchants to churn or in-house.
+- **PROOF:** Riskified and Accertify analyses document the structural false-positive trade-off of the Chargeback Guarantee model: because the vendor reimburses missed fraud out of its Cost of Revenue while earning a small percentage of GMV, over-declining borderline legitimate orders protects vendor gross margin at the expense of merchant LTV. ([source](https://www.riskified.com/chargeback-guarantee/))
 
 ### `SEC-126` — application_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT deploy security-by-design abstractions (such as parameter binding frameworks) to teams without developer comprehension and dedicated testing budgets.
@@ -1578,6 +1590,24 @@
 - **WHEN:** Executing a covert REX-sensor thermal bypass with vape vapor or compressed gas on an electronically controlled door.
 - **WHY:** Thermal clouds take a moment to drift into the REX sensor's field of view and trip the relay; pulling the door while the electromagnet is still energized creates noise and suspicion, whereas waiting for the audible solenoid release confirms entry.
 - **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Dave blowing a sub-ohm e-cig cloud through a door gap while waiting and listening for the audible solenoid click before opening the unlocked door. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
+
+### `SEC-424` — legacy_ipv4_bgp_hijacking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave acquired or legacy ARIN IPv4 blocks unmonitored without RPKI ROAs, locked WHOIS/OrgPOC contacts, and active BGP route monitoring.
+- **WHEN:** When holding unannounced or legacy fee-free IPv4 allocations awaiting customer deployment or resale.
+- **WHY:** Because legacy IPv4 blocks often lack active service contracts and monitoring, attackers register lookalike domains or forge registry POC records to authorize rogue BGP announcements, saturating the subnet with spam and destroying its reputation before the owner notices.
+- **PROOF:** ARIN-region dormant legacy IPv4 blocks lacking modern fee/service contracts have been hijacked via lookalike defunct domains and falsified registry contact updates to trick transit providers into routing malicious spam and proxy traffic. ([source](https://www.securityweek.com/spammers-increasingly-hijacking-ipv4-addresses/))
+
+### `SEC-426` — injection_attack_obsolescence (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT rely on passive or blink/smile liveness checks (Presentation Attack Detection) to secure remote KYC onboarding without cryptographic virtual-camera and stream-injection defense.
+- **WHEN:** Deploying web or mobile SDK biometric liveness verification against organized synthetic-identity fraud rings.
+- **WHY:** Virtual camera drivers and hooked mobile SDKs inject digitally pristine deepfake video straight into the verification stream, bypassing physical camera sensors entirely and rendering pixel-level presentation attack heuristics blind.
+- **PROOF:** FinCEN Alert FIN-2024-Alert004 (Nov 13, 2024) warns that GenAI deepfakes and third-party webcam/browser plugins bypass CIP/KYC, while iProov threat intelligence recorded a 1,151% year-over-year surge in digital injection attacks bypassing physical device cameras. ([source](https://www.fincen.gov/system/files/shared/FinCEN-Alert-DeepFakes-Alert508FINAL.pdf))
+
+### `SEC-427` — synthetic_identity_decoupling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT evaluate government-ID document OCR and selfie face-matching as decoupled pass/fail checks without correlating browser plugins, session integrity, and face-swap telemetry.
+- **WHEN:** Orchestrating multi-vendor KYC API pipelines that chain separate OCR, PII database, and selfie-matching microservices.
+- **WHY:** Synthetic fraud kits pair real stolen SSNs/IDs with GenAI-modified ID portraits and live face-swapped video streams; decoupled microservices each return PASS on their isolated slice while missing cross-layer environmental anomalies.
+- **PROOF:** FinCEN FIN-2024-Alert004 flags third-party webcam plugins and inconsistent GenAI document lighting as core SAR indicators (`FIN-2024-DEEPFAKEFRAUD`), while iProov documented hundreds-of-percent growth in real-time DeepFaceLive/SwapFace attacks sold via crime-as-a-service kits. ([source](https://www.iproov.com/reports/threat-intelligence-report-2025-remote-identity-attack))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (6)
 

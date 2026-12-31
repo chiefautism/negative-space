@@ -1,9 +1,9 @@
-# Restaurants, Retail & Franchising (`122` distilled walls · `11` Diamond S3)
+# Restaurants, Retail & Franchising (`130` distilled walls · `14` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `RETAIL-030` — bankruptcy_executory_noncompete_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
@@ -40,6 +40,24 @@
 - **WHEN:** A restaurant enters a NNN lease coupling base rent with 6-10% percentage rent above a negotiated gross-sales breakpoint.
 - **WHY:** Landlords set artificial breakpoints below the natural base-rent/rate threshold to claw back low base rent prematurely, while broad gross-sales clauses charge 6-10% rent on the 30% DoorDash/Uber Eats commission and employee comps the restaurant never pocketed, blowing past a 10% occupancy cap.
 - **PROOF:** Commercial restaurant lease audits show NNN escalations plus 6-10% percentage rent over artificial breakpoints push occupancy past the 8-10% safety ceiling and tax uncollected delivery-app commissions when prime costs sit at 65%. ([source](https://www.useforcs.com/blog/restaurant-percentage-rent-explained/))
+
+### `RETAIL-171` — alcohol_franchise_distribution_lockin (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a wholesaler-drafted distribution contract in a franchise-law state without objective volume quotas, cure timelines, and small-brewer exit carve-outs.
+- **WHEN:** When a craft brewery enters a U.S. state using a third-party beer distributor protected by state franchise statutes.
+- **WHY:** State alcohol franchise statutes override at-will contract termination and lock brands into underperforming distributors permanently unless statutory good cause is proven, forcing 1x to 6x+ gross-profit or DCF fair-market-value buyouts to exit.
+- **PROOF:** State beer franchise acts (e.g., NY § 55-C small-brewer exception under 300,000 bbl and Tri County Wholesale Distributors v. Labatt USA) trigger buyouts valued at 1x to 6x+ historical gross profit or full DCF lifecycle cash flows. ([source](https://royer-cpa.com/key-ruling-on-loss-of-beer-franchise-contracts/))
+
+### `RETAIL-172` — distributor_ma_assignment_lockin (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch in a strict franchise-law state assuming you can block an existing wholesaler from assigning your brand rights to an unchosen consolidator.
+- **WHEN:** When a local beer wholesaler sells its distribution assets to a regional or national consolidator in a strict franchise state.
+- **WHY:** Franchise laws routinely protect a distributor's right to transfer brand equity in an asset sale, leaving the brewer legally bound to an undesired mega-wholesaler unless it forfeits the entire state market.
+- **PROOF:** When Loveland Distributing Co. agreed to sell its Richmond assets to Reyes Holdings subsidiary Premium Distributors of Virginia in 2018-2019, the Virginia Beer Franchise Act blocked termination and forced Bell's Brewery to pull Two Hearted Ale out of Virginia. ([source](https://www.brewbound.com/news/bells-brewery-to-cease-beer-shipments-to-virginia/))
+
+### `RETAIL-175` — faa_consignment_sales_prohibition (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER offer bars, restaurants, or retailers pay-when-sold terms or open-ended rights to return unsold seasonal beer or wine.
+- **WHEN:** When pitching retail accounts or trying to place slow-moving or seasonal alcoholic SKUs on-premise or off-premise.
+- **WHY:** Federal alcohol law outlaws consignment sales except under narrow spoilage exceptions; handshake pay-when-sold arrangements expose producers and wholesalers to TTB permit suspension or revocation.
+- **PROOF:** Under the FAA Act and 27 CFR Part 11, selling alcohol with retailer return rights or pay-when-sold payment terms is an illegal consignment sale enforceable via TTB permit suspension or Offer in Compromise settlements. ([source](https://www.ttb.gov/public-information/industry-circulars/offers-in-compromise-archives))
 
 ### `RETAIL-004` — multi_entity_insolvency_contagion (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume filing a single distressed subsidiary into Chapter 11 permanently quarantines the parent company and sister subsidiaries from bankruptcy.
@@ -215,6 +233,18 @@
 - **WHY:** Because franchisors earn top-line royalties on gross system sales rather than individual store profit, corporate incentives favor dense store saturation (including non-traditional venues like military bases), leaving unprotected franchisees unable to block cannibalization in court.
 - **PROOF:** In Burger King Corp. v. Weaver (11th Cir. 1999), the Eleventh Circuit rejected a Montana franchisee's encroachment defense after Burger King licensed a competing store on a nearby military base, narrowing Scheck and holding that implied good faith cannot create territorial exclusivity omitted from the franchise agreement. ([source](https://www.casemine.com/commentary/us/implied-covenant-requires-breach-of-express-terms%3A-burger-king-corp.-v.-weaver/view))
 
+### `RETAIL-176` — tied_house_commercial_bribery_enforcement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT subsidize retailer draft-line installations, free equipment, or venue rebates conditioned on pouring or shelf exclusivity.
+- **WHEN:** When funding on-premise tap-line equipment, venue sponsorships, or promotional allowances to secure retail alcohol placement.
+- **WHY:** Federal tied-house and commercial bribery provisions (27 U.S.C. § 205) prohibit supplying anything of value to retailers to induce exclusion, resulting in multi-million-dollar TTB penalties and state permit suspensions.
+- **PROOF:** Anheuser-Busch paid a $5M TTB Offer in Compromise and accepted Colorado permit suspensions for violating 27 U.S.C. § 205 tied-house and commercial bribery rules via draft-system credit card rebates, free equipment, and third-party sponsorships. ([source](https://www.ttb.gov/public-information/press/press-release-fy-20-01))
+
+### `RETAIL-177` — robinson_patman_chain_pricing_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant uncost-justified volume discounts or exclusive rebates to national alcohol chains over competing independent retailers.
+- **WHEN:** When beverage distributors or suppliers design tiered case-volume discounts, scan-backs, and chain-specific pricing schedules.
+- **WHY:** Federal antitrust enforcers have revived the long-dormant Robinson-Patman Act specifically in alcohol distribution, exposing suppliers and wholesalers to federal injunctions and multi-year compliance monitorships.
+- **PROOF:** The FTC sued Southern Glazer's Wine and Spirits under the Robinson-Patman Act alleging illegal price discrimination via unearned volume discounts and rebates favoring national chains while freezing out independent retailers. ([source](https://www.ftc.gov/legal-library/browse/cases-proceedings/2110155-southern-glazers-wine-spirits-llc-ftc-v))
+
 ### `RETAIL-098` — manual_lever_espresso_thermals (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER mistake the Flair 58 preheat controller setting (Low ~85°C, Medium ~90°C, High ~95°C) for the actual brew water temperature inside the puck.
 - **WHEN:** When dialing in light-roast or temperature-sensitive espresso recipes on an electrically preheated manual lever brew chamber.
@@ -275,6 +305,12 @@
 - **WHY:** Oven air reaches setpoint long before heavy steel or cast iron saturates with heat, starving the loaf bottom of conductive energy for oven spring; delaying door closure lets critical initial steam escape so the crust sets early, while retaining steam past 20 minutes prevents crisp crust formation.
 - **PROOF:** little more salt ('Sourdough bread Troubleshooting beginner Mistakes') preheats an upside-down tray/stone and cast-iron pan 45-60 min, pours boiling water and shuts the door fast at 230°C for 20 min, then removes remaining steam and drops to 215°C for 20 min; Urban Treats Micro Bakery preheats cast iron at 240°C for 1 full hour. ([source](https://www.youtube.com/watch?v=GLSjBbIcUKo))
 
+### `RETAIL-173` — franchise_termination_notice_compliance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER issue a distributor termination letter with conflicting effective dates or bypass statutory 30-to-90-day good-faith cure windows.
+- **WHEN:** When terminating an underperforming beverage wholesaler for cause under a state alcohol franchise statute.
+- **WHY:** Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
+- **PROOF:** In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law. ([source](https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/))
+
 ### `RETAIL-001` — franchising_compliance (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT roll out a domestic franchise agreement template internationally without auditing host-country franchise and commercial statutes.
 - **WHEN:** Cross-border franchise expansion into any of the 36 countries with explicit franchise laws or countries with indirect statutory controls.
@@ -287,7 +323,7 @@
 - **WHY:** Raw stock counts and top-line sales conceal over-ordering relative to actual sell-through; only dividing cost of goods sold by average inventory exposes excessive inventory buildup relative to sales velocity.
 - **PROOF:** Standard inventory turnover accounting identity (COGS / average inventory). ([source](https://en.wikipedia.org/wiki/Inventory_turnover))
 
-## Tier A — Empirical Failure Modes & Postmortems (70)
+## Tier A — Empirical Failure Modes & Postmortems (72)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -498,6 +534,18 @@
 - **WHEN:** Rolling out a packaged food or beverage SKU into major grocery chains (Whole Foods, Sprouts, Kroger) governed by periodic planogram resets.
 - **WHY:** Retail shelf space is zero-sum: once the 6-12 month new-item grace period closes, buyers discontinue SKUs trailing velocity floors, stranding pre-built co-packer MOQ inventory and unamortized slotting fees.
 - **PROOF:** Retail category benchmarks indicate Whole Foods flags <2-3 UPSPW regionally (5-10+ nationally), Sprouts cuts under ~3-5 UPSPW, and Kroger expects 4-6+ UPSPW baselines at line reviews. ([source](https://www.grocerydive.com/news/grocery--will-a-new-buying-strategy-at-whole-foods-limit-the-number-of-products-it-s/535578/))
+
+### `RETAIL-174` — taproom_vs_wholesale_margin_inversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER fund regional wholesale canning expansion assuming volume scale will overcome the 40-percentage-point margin drop from taproom to grocery distribution.
+- **WHEN:** When a profitable taproom brewery expands packaged cans into regional grocery and multi-state third-party wholesale distribution.
+- **WHY:** Wholesale distribution strips away retail and wholesaler markups while adding aluminum, packaging, freight, and expired-SKU destruction costs, inverting high-margin DTC barrels into negative-operating-margin wholesale volume.
+- **PROOF:** Autopsies of Anchor Brewing (liquidated via California Assignment for the Benefit of Creditors after Sapporo's $85M purchase) show 70%-80%+ taproom gross margins inverting to 25%-40% wholesale canning margins eroded by distributor (25%-30%) and retailer (30%-50%) cuts plus stale-beer write-offs. ([source](https://www.brewbound.com/news/anchor-brewing-to-cease-operations-liquidate-business/))
+
+### `RETAIL-178` — wholesaler_state_exit_contagion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER concentrate a brand's statewide route-to-market in a single wholesaler without contractual exit rights triggered by anchor-supplier defections.
+- **WHEN:** When appointing a statewide wine or spirits distributor whose warehouse and fleet economics depend on a few national spirits anchors.
+- **WHY:** If anchor suppliers exit to a rival wholesaler, the distributor's route density collapses and it can abruptly shutter state operations, leaving smaller brands cut off from retail accounts mid-season.
+- **PROOF:** After major supplier terminations shifted lines to rivals like Reyes Beverage Group amid rising costs, #2 US wine/spirits distributor RNDC shut down its California operations, laying off 1,700+ workers and stranding thousands of brands. ([source](https://www.naw.org/mdm/news/alcohol-distributor-rndc-to-lay-off-over-1700-in-california-exit/))
 
 ### `RETAIL-071` — kitchen_portion_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).

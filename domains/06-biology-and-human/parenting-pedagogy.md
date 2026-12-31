@@ -1,9 +1,9 @@
-# Parenting & Child Development (`92` distilled walls · `4` Diamond S3)
+# Parenting & Child Development (`95` distilled walls · `6` Diamond S3)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
 
 ### `PED-073` — idea_litigation_mootness_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transfer a disabled child to a new school district and agree to a new IEP while an appeal over the prior district's IEP is pending if you require a live appellate ruling on that IEP.
@@ -16,6 +16,18 @@
 - **WHEN:** When two adults share a bed with a sleeping infant during the first 12 months of life.
 - **WHY:** Sleeping an infant between two adults increases the likelihood of the baby's head becoming covered, the infant slipping beneath adult bedding, and excess heat accumulation—driving both accidental suffocation and overheating-linked SIDS.
 - **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') detailing head-covering, bedding-slip, and overheating hazards when an infant sleeps between two adults and requiring explicit partner awareness when placing the baby in bed. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
+
+### `PED-156` — childcare_unit_economics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a 5th, 9th, or 13th infant enrollment into a 1:4 ratio room without pre-selling the remaining 2-3 seats in the next staffing block
+- **WHEN:** Setting tuition tiers, waitlist release rules, and classroom capacity models for infant and toddler childcare rooms
+- **WHY:** Labor consumes 60%-80% of childcare operating budgets and cannot be bought fractionally; crossing a 1:4 statutory ratio on the 5th infant triggers a 100% step-function jump in classroom teacher payroll (+1 full FTE) for only +25% marginal tuition, dropping the effective ratio to 1:2.5 and flipping room contribution negative until seats 7-8 fill.
+- **PROOF:** U.S. Treasury 2021 childcare supply report documents 1:4 infant statutory ratios, 60%-80% labor share, and sub-1% independent center margins, while Bright Horizons 2024 Form 10-K reports Full Service Center-Based operating margin of just 2.7% ($53.7M; 0.5% in 2023). ([source](https://home.treasury.gov/system/files/136/The-Economics-of-Childcare-Supply-09-14-final.pdf))
+
+### `PED-157` — childcare_mix_architecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT underwrite a standalone infant-toddler center or cede 3-to-5-year-old enrollment without re-pricing infant tuition to standalone break-even
+- **WHEN:** Designing age-band capacity allocation and pricing when public pre-K programs or competitors target preschool rooms
+- **WHY:** 1:4 infant classrooms systematically lose money under market-clearing tuition and stay solvent only by cross-subsidizing from 1:10 or 1:12 preschool rooms; losing high-ratio preschool capacity leaves the center stranded with structurally unprofitable infant and toddler labor overhead.
+- **PROOF:** NAEYC and U.S. Treasury analyses confirm 1:4 infant classrooms operate at a loss subsidized by 1:10-1:12 preschool rooms; KinderCare Learning Companies FY2025 Form 10-K posted a $(20.1)M operating loss (-0.7% operating margin) on $2.73B revenue with 72%-83% cost of services. ([source](https://analytics.stackrader.com/news/4155))
 
 ### `PED-007` — pediatric_forensics_aht (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER infer violent shaking or criminal child abuse solely from the classic SBS triad (retinal hemorrhage, encephalopathy, subdural hematoma).
@@ -100,6 +112,12 @@
 - **WHEN:** When laying an infant down on a bed or sleep surface that sits flush against a bedroom wall or solid headboard.
 - **WHY:** An infant who shifts or rolls their face up against a wall or headboard traps their own exhaled breath in the pocket between face and barrier, causing dangerous carbon dioxide re-breathing.
 - **PROOF:** The Doctors Bjorkman specifically warn against placing a baby near a wall or headboard where they could roll their face against it and experience heavy re-breathing of exhaled air. ([source](https://www.youtube.com/watch?v=oa5y5ApoG2Q))
+
+### `PED-158` — childcare_subsidy_billing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT budget state CCDF subsidized seats at 100% authorized slot revenue when the state reimburses on daily attendance instead of enrollment
+- **WHEN:** Accepting state Child Care and Development Fund (CCDF) vouchers or modeling subsidy revenue post-stabilization-grant expiration
+- **WHY:** Following the September 30, 2023 ARPA $24B stabilization cliff and the May 2026 CCDF Final Rule rescinding the federal enrollment-based payment mandate, states using attendance-based billing dock providers for every child sick day or absence while fixed teacher-ratio payroll and rent remain 100% due.
+- **PROOF:** ACF/HHS May 2026 CCDF Final Rule rescinded the March 2024 enrollment-based payment mandate, returning flexibility to states; ARPA's $24B Child Care Stabilization Grants (225,000+ providers) expired September 30, 2023, pushing attendance-paid providers into acute budget deficits. ([source](https://acf.gov/occ/law-regulation/2026-ccdf-final-rule))
 
 ### `PED-120` — infant_night_feeding_schedule (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT drop night feeds abruptly before 6 to 9 months or skip tapering volume first and frequency second.

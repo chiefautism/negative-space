@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`100` distilled walls · `16` Diamond S3)
+# E-Commerce & Marketplaces (`114` distilled walls · `20` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -82,6 +82,24 @@
 - **WHEN:** When content creators, SEO review publishers, or advertisers pay commissions via last-click affiliate networks (Impact, CJ, Awin, Rakuten)
 - **WHY:** Coupon browser extensions trigger at the payment gateway and overwrite existing affiliate tracking cookies milliseconds before purchase completion, siphoning 100% of upper-funnel publisher commissions for zero incremental demand while inflating merchant CAC
 - **PROOF:** In re PayPal Honey Browser Extension Litigation alleges PayPal Honey operated as a "Trojan horse" at checkout, swapping creator affiliate links with its own partner ID to capture last-click commissions ([source](https://www.courthousenews.com/paypal-unlikely-to-dodge-class-action-from-influencers-over-lost-commissions/))
+
+### `MKTPL-130` — authentication_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER take physical possession of consigned luxury goods and market "100% authenticated" guarantees expecting eBay-style marketplace immunity.
+- **WHEN:** When designing a managed consignment or secondary luxury platform's custody, pricing, and authentication marketing claims.
+- **WHY:** Taking physical possession, controlling pricing and marketing, and asserting direct authentication authority strips away passive-marketplace immunity under Tiffany v. eBay, exposing the platform to direct Lanham Act trademark counterfeiting (15 U.S.C. § 1114) and false advertising (15 U.S.C. § 1125(a)(1)(B)) liability whenever even a tiny fraction of superfakes slip through.
+- **PROOF:** In Chanel, Inc. v. The RealReal, Inc. (Case No. 1:18-cv-10626, SDNY), Judge Vernon S. Broderick denied TRR's motion to dismiss trademark counterfeiting and false advertising claims in March 2020, holding Tiffany v. eBay inapplicable because TRR physically holds goods, controls pricing, and advertises expert authentication. ([source](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2018cv10626/504750/39/))
+
+### `MKTPL-137` — ftc_mail_order_rule_delays (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat customer silence after an indefinite or extended overseas shipping delay as implied consent to keep the order open
+- **WHEN:** Dropshipping without verified supplier inventory when factory backorders or customs bottlenecks push shipping past the advertised or 30-day default window
+- **WHY:** Under FTC 16 CFR Part 435, relying blindly on overseas supplier promises without stock verification violates the "reasonable basis" requirement for the 30-day default shipping rule. For indefinite or further extended delays, buyer silence legally counts as cancellation—requiring express affirmative consent or a mandatory refund within 7 working days (cash/ACH) or one billing cycle (credit card).
+- **PROOF:** FTC 16 CFR Part 435 (Mail, Internet, or Telephone Order Merchandise Rule): 30-day default ship window, reasonable-basis stock check, express affirmative consent for indefinite/extended delays, and 7-working-day / one-billing-cycle refund rule. ([source](https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule))
+
+### `MKTPL-142` — payment_processing_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT track payment processor risk solely via formal chargebacks when Visa VAMP adds both fraud reports (TC40) and disputes (TC15) in the same numerator.
+- **WHEN:** Scaling $997-$10,000+ digital courses or coaching offers on standard merchant aggregators like Stripe
+- **WHY:** Even if you refund a transaction after a TC40 fraud notice, it stays in the VAMP numerator alongside TC15 disputes; breaching 0.9%-1.5% or spiking dollar dispute ratios triggers 10%-30% rolling reserves for 180 days and 5-year MATCH blacklisting across processors.
+- **PROOF:** Visa Acquirer Monitoring Program (VAMP) formula (TC40 + TC15) / Settled CNP hits Excessive at 1.5% ($8/event fee), while acquirers enforce 0.9%-1.0% internal triggers, 10%-30% 90-to-180-day Stripe reserves, and 5-year MATCH blacklisting. ([source](https://www.chargeflow.io/blog/vamp-visa-acquirer-monitoring-program))
 
 ### `MKTPL-054` — ipo_regulatory_disclosure (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT bring a Section 10(b) or Rule 10b-5 IPO omission claim solely over an undisclosed foreign agency meeting when substantive risks are disclosed.
@@ -203,13 +221,55 @@
 - **WHY:** Unlike casual fan sellers, industrial brokers multi-home across exchanges, demand fee rebates, and instantly pull supply if primary box offices restrict ticket transfers or if a rival cuts seller commissions—compressing take rates and breaking P2P network-effect assumptions.
 - **PROOF:** Vivid Seats' Form 10-K ($2.7B-$3.9B GOV) and StubHub's S-1 ($8.7B GMS, ~20.4% blended take rate) explicitly warn that a concentrated cohort of professional brokers drives substantial inventory volume, creating acute supplier-concentration risk. ([source](https://www.sec.gov/Archives/edgar/data/1856031/000119312526103023/seat-20251231.htm))
 
+### `MKTPL-131` — inform_consumers_act_compliance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER onboard high-volume sneaker, watch, or luxury resellers onto a U.S. marketplace without automated KYC bank/TIN verification and buyer-facing seller disclosures.
+- **WHEN:** When a third-party marketplace seller crosses 200+ new or unused item sales totaling $5,000+ in gross revenue over 12 months.
+- **WHY:** The federal INFORM Consumers Act (15 U.S.C. § 45f, effective June 2023) mandates collection, verification, and consumer-facing disclosure of identity, tax, and bank data for high-volume sellers of new or unused goods (like deadstock sneakers), exposing non-compliant platforms to FTC enforcement and mandatory seller suspension.
+- **PROOF:** Under 15 U.S.C. § 45f (INFORM Consumers Act, effective June 2023), online marketplaces must collect, verify, and disclose identity, bank, and tax details for third-party sellers reaching 200+ new or unused items and $5,000+ in 12-month gross revenue. ([source](https://www.pearlcohen.com/the-inform-consumers-act-a-guide-to-compliance-for-online-marketplaces/))
+
+### `MKTPL-132` — kdp_termination_royalty_forfeiture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat unpaid 60-day KDP accrued royalties as guaranteed receivables or rely on litigation to recover balances from a terminated account
+- **WHEN:** When building a self-publishing operation dependent on Amazon Kindle Direct Publishing payouts and account standing
+- **WHY:** The 60-day payout lag keeps two months of earned royalties inside Amazon's control; under Section 5.4.8, an account-wide ban forfeits all unpaid royalties—even from compliant books—and mandatory individual arbitration makes recovering small-to-mid balances cost-prohibitive.
+- **PROOF:** KDP Terms and Conditions pay ~60 days after month-end, assert permanent royalty forfeiture under Section 5.4.8 upon breach termination (even across unflagged titles), and mandate individual arbitration with a class-action waiver per WritersWeekly and IFM Synergy analyses. ([source](https://writersweekly.com/this-weeks-article/amazon-closed-my-kdp-account-after-almost-10-years-and-kept-my-royalties))
+
+### `MKTPL-133` — kdp_select_exclusivity_kenp_cap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT enroll a digital book in KDP Select while expecting to sell the ebook direct on your own website or monetize reads past 3,000 KENP
+- **WHEN:** When enrolling ebooks in Amazon KDP Select (Kindle Unlimited) or pricing long-form box sets and omnibuses for KENP payouts
+- **WHY:** KDP Select locks digital distribution exclusively to Amazon for 90-day cycles (even barring direct sales on your own site and stranding rights during account freezes), while the 3,000-page KENP cap truncates Global Fund payouts on ultra-long titles or box sets.
+- **PROOF:** Amazon KDP Select Terms enforcing strict 90-day web-wide digital exclusivity alongside Kindle Unlimited KENP anti-fraud rules capping compensated reads at 3,000 normalized pages per book per customer. ([source](https://kdp.amazon.com/terms-and-conditions))
+
+### `MKTPL-134` — app_store_rev_share_aggregation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model Shopify App Store revenue share on net post-refund receipts or expect separate Partner accounts to reset the $1M exemption
+- **WHEN:** Building financial models, multi-app portfolios, or M&A carve-outs for Shopify App Store businesses
+- **WHY:** Charging 15% on gross sales before refunds inflates the effective take-rate on high-refund merchant cohorts, while mandatory Associated Developer Account aggregation under the Partner Program Agreement triggers immediate 15% taxation across acquired or spun-out apps.
+- **PROOF:** Shopify App Store Revenue Share documentation (updated effective June 16, 2025, counting revenue from Jan 1, 2025) replaced the annual $1M exemption reset with a one-time $1,000,000 USD lifetime cap aggregated across all apps and Associated Developer Accounts, charging 15% above $1M (or 15% from dollar zero if prior-year App Store revenue >=$20M or gross company revenue >=$100M) on gross sales without deducting refunds, plus a separate 2.9% processing fee and regional Regulatory Operating Fees. ([source](https://shopify.dev/docs/apps/launch/distribution/revenue-share))
+
+### `MKTPL-135` — section_321_de_minimis_repeal (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER predicate cross-border D2C unit economics on permanent Section 321 duty-free Entry Type 86 air-parcel clearance
+- **WHEN:** Modeling pricing, gross margins, or fulfillment lanes for sub-$800 parcels shipped direct from China or Hong Kong to U.S. consumers
+- **WHY:** Section 321 (19 U.S.C. § 1321) is revocable by Executive Order and CBP interim final rules indefinitely suspending Entry Type 86 and informal release pathways. Losing de minimis immediately subjects low-value parcels to 10-digit HTS tariffs, formal or adjusted informal entry filings, and per-parcel customs fees, erasing thin direct-from-factory margins overnight.
+- **PROOF:** 19 U.S.C. § 1321 (Section 321) $800/day de minimis threshold, Entry Type 86 suspension via CBP interim final rules and Executive Orders stripping China/Hong Kong and global de minimis eligibility, and PDD Holdings (Temu) / Shein Form 20-F/10-K trade-policy risk disclosures. ([source](https://www.platton.ai/insights/customs/section-321-de-minimis/))
+
+### `MKTPL-136` — dropshipper_ior_recharacterization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume operating strictly as a digital storefront or fulfillment intermediary insulates you from Importer of Record liability
+- **WHEN:** Marketing and collecting payment for direct-from-China dropshipped goods while leaving customs entry under a foreign factory or nominal U.S. shell
+- **WHY:** When nominal U.S. entities or foreign sellers improperly clear goods, CBP pierces the arrangement and assigns strict Importer of Record liability to the online seller or fulfillment entity that actually controls the importation—imposing full back duties and 19 U.S.C. § 1592 penalties regardless of "pure marketer" framing.
+- **PROOF:** CBP enforcement piercing nominal U.S. entities and foreign dropshipper shells to assign strict Importer of Record (IOR) liability to online sellers controlling importation. ([source](https://www.braumillerlaw.com/antidumping-countervailing-duties/))
+
+### `MKTPL-141` — schedule_a_tro_asset_freeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave operating working capital sitting inside Amazon, Shopify Payments, PayPal, or Stripe balances when selling unvetted supplier SKUs
+- **WHEN:** Testing generic, white-label, or factory-catalog products on U.S. e-commerce platforms without independent trademark and patent clearance
+- **WHY:** Brand owners routinely file mass-joinder "Schedule A" lawsuits and obtain ex parte TROs with zero prior notice, compelling payment processors to immediately freeze 100% of merchant funds. Because federal defense litigation fees rapidly exceed the frozen balance, sellers are forced to forfeit frozen cash in settlement or default judgment.
+- **PROOF:** Federal "Schedule A" mass-joinder IP lawsuits utilizing ex parte Temporary Restraining Orders (TROs) served directly on Amazon, Shopify Payments, PayPal, and Stripe to freeze merchant balances. ([source](https://www.kokoip.com/knowledge-base/shopify-patent-and-design-infringement-enforcement-playbook))
+
 ### `MKTPL-005` — platform_economics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER conflate demand-side network effects with supply-side economies of scale when modeling platform unit economics or competitive moats.
 - **WHEN:** Strategic modeling and pricing analysis of information and communication technology platforms versus traditional manufacturing businesses.
 - **WHY:** Economies of scale cut the supplier's average production cost with volume, whereas network effects raise customer utility and willingness to pay as compatible user count grows; confusing the two misallocates capital between cost reduction and user-network expansion.
 - **PROOF:** Economic distinction between network externalities (demand-side willingness-to-pay growth) and economies of scale (supply-side average production cost decline in manufacturing). ([source](https://en.wikipedia.org/wiki/Network_effect))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `MKTPL-115` — fba_aged_fifo_surcharge_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume replenishing fresh FBA stock resets inventory aging or ignore the 271-day FIFO surcharge cliff
@@ -228,6 +288,12 @@
 - **WHEN:** When prompting LLMs to estimate click/response metrics for cold-start e-commerce ad campaigns without pre-existing campaign performance logs.
 - **WHY:** Numerical CTR anchors distort the LLM's internal calibration and induce severe prediction bias; on real Google Ads e-commerce campaign data, replacing explicit CTR anchors with a relative qualitative banner-blindness signal reduces MAE by 77.3%.
 - **PROOF:** What Matters for LLM Persona Simulation: Signal Form in Cold-Start E-Commerce Advertising (77.3% lower MAE than LLM configurations using explicit CTR anchors, and 51.3% lower MAE than best non-LLM baseline). ([source](http://arxiv.org/abs/2611.08840v1))
+
+### `MKTPL-129` — chargeback_prevention_blindspot (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on Verifi RDR or Ethoca pre-dispute auto-refund alerts to keep a high-risk continuity merchant out of Visa VAMP.
+- **WHEN:** When engineering chargeback prevention and alert stacks for high-risk subscription or continuity billing funnels.
+- **WHY:** Pre-dispute alerts intercept formal TC15 chargebacks before filing, but they do not suppress underlying TC40 fraud reports generated by issuers—so friendly-fraud or stolen-card traffic still inflates the VAMP numerator unless qualified under Compelling Evidence 3.0 (CE 3.0) prior-transaction linkage.
+- **PROOF:** Disputed.ai VAMP Thresholds Guide & Visa VAMP Fact Sheet (2025): Pre-dispute resolution removes TC15 disputes contingent on extract timing, but does not remove TC40 fraud reports; only Compelling Evidence 3.0 (CE 3.0) qualification excludes eligible TC40 fraud records. ([source](https://disputed.ai/resources/guides/understanding-vamp-thresholds))
 
 ### `MKTPL-012` — checkout_fulfillment_attribution (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** In e-commerce fulfillment, do not force every order through a single delivery courier just to maximize carrier volume rebates instead of offering customers a courier choice.
@@ -420,6 +486,24 @@
 - **WHEN:** When investing upfront capital in product testing and long-form SEO content tied to a dominant marketplace's affiliate program
 - **WHY:** Once organic buyer intent routes through the aggregator, the monopoly merchant captures the demand surplus during demand surges or margin squeezes by cutting payout tiers 50-65% overnight, destroying content ROI retroactively
 - **PROOF:** In April 2020 during surging pandemic e-commerce demand, Amazon Associates unilaterally slashed affiliate commissions from 8% down to 3% on furniture/home improvement/pets, 6% to 3% on beauty/industrial, and down to 1% on grocery ([source](https://martech.org/big-amazon-affiliate-commission-rate-cuts-among-latest-program-changes/))
+
+### `MKTPL-138` — chargeback_delivery_proof_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume FTC-compliant shipping-delay notices or stagnant consolidator tracking protect against Visa Reason Code 13.1 chargebacks
+- **WHEN:** Multi-handoff cross-border parcels sit weeks between origin consolidators and last-mile carriers with stagnant tracking updates
+- **WHY:** Card issuers do not adjudicate FTC delay-consent compliance—they require proof of doorstep delivery. Long tracking blackouts prompt customers to file Visa Reason Code 13.1 ("Merchandise Not Received") disputes before reaching support, and merchants lose those chargebacks automatically without timely final-mile delivery proof.
+- **PROOF:** Visa Reason Code 13.1 (Merchandise/Services Not Received) adjudication requiring proof of timely doorstep delivery, overriding FTC 16 CFR Part 435 delay-extension compliance. ([source](https://www.mannypay.io/beyond-the-swipe/industries/dropshipping/dropshipping-chargebacks-winning-disputes-on-supplier-shipped-orders/))
+
+### `MKTPL-139` — split_shipment_chargeback_spiral (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER capture full upfront payment on multi-SKU dropshipped carts that split across separate overseas warehouses
+- **WHEN:** Fulfilling multi-item customer orders from disparate foreign suppliers with asynchronous transit times
+- **WHY:** Charging the full cart upfront and shipping SKUs in separate international boxes causes buyers receiving only a partial delivery to file "Item Not Received" chargebacks against the entire transaction value while the remaining parcels are still in unrecoverable overseas transit.
+- **PROOF:** Split-shipment partial fulfillment pattern generating full-order "Item Not Received" chargebacks when staggered overseas parcels arrive separately. ([source](https://www.chargeblast.com/blog/split-shipment-chargebacks-partial-fulfillment-disputes))
+
+### `MKTPL-140` — visa_vamp_rolling_reserves (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT scale cross-border ad spend without liquidity sized for an abrupt 10%–50% acquirer rolling reserve over 90–180 days
+- **WHEN:** Shipping delays and unrefunded cancellations push merchant dispute ratios toward Visa VAMP or Mastercard monitoring thresholds
+- **WHY:** Breaching card-network dispute thresholds causes acquiring banks to lock 10% to 50% of daily card settlements in 90–180 day rolling reserves or terminate processing outright. Because ad platforms and overseas factories still require upfront payment, a multi-month settlement holdback starves working capital and bankrupts unit-profitable stores.
+- **PROOF:** Visa VAMP (Visa Acquirer Monitoring Program) and Mastercard Excessive Chargeback Program enforcement triggering 10%–50% daily settlement holdbacks for 90–180 days or account termination. ([source](https://www.mannypay.io/beyond-the-swipe/industries/dropshipping/dropshipping-chargebacks-winning-disputes-on-supplier-shipped-orders/))
 
 ### `MKTPL-086` — emerging_market_cold_start_llm (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER fine-tune cold-start multilingual LLM relevance matchers directly on raw emerging-market labels in a single pass without self-distillation filtering.

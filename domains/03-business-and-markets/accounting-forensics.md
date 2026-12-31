@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`116` distilled walls · `27` Diamond S3)
+# Corporate Accounting & Tax Audits (`165` distilled walls · `48` Diamond S3)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (87)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (135)
 
 ### `ACCT-043` — litigation_contingency_footnote_bankruptcy_lag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat management and legal counsel's 'more likely than not' non-recovery footnote opinion and an unqualified audit report as sufficient protection against catastrophic loss from pending fraud or rescission suits.
@@ -136,6 +136,132 @@
 - **WHEN:** Carrying physical single-family homes as GAAP inventory on a corporate balance sheet across quarterly reporting cycles
 - **WHY:** Under GAAP lower-of-cost-or-net-realizable-value (LCNRV), write-downs are recorded property-by-property into Cost of Revenue, expected gains on appreciated homes cannot offset losers, and valuation adjustments cannot be reversed upward if prices rebound.
 - **PROOF:** Opendoor's Form 10-K disclosures reflect property-by-property LCNRV accounting that forced $737M in non-offsettable, non-reversible inventory valuation adjustments in FY 2022. ([source](https://www.sec.gov/Archives/edgar/data/1801169/000180116923000024/open-20221231.htm))
+
+### `ACCT-155` — trader_tax_mark_to_market (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER miss the prior-year unextended tax-return due date to file an IRC § 475(f) mark-to-market election if you trade high-turnover equities in an individual or pass-through prop account.
+- **WHEN:** Structuring tax elections for an active proprietary trader or high-frequency trading entity outside a corporate broker-dealer.
+- **WHY:** Without a timely § 475(f) election (due by the prior year's unextended April return deadline, or 75 days from inception for new entities), wash-sale disallowances (IRC § 1091) and the $3,000 capital loss limit create phantom taxable income; continuing to trade past the deadline bars retroactive 9100 relief under Knish.
+- **PROOF:** IRS IRC § 475(f) and Tax Court rulings Vines v. Commissioner (126 T.C. 279, relief granted because trading stopped) vs. Knish v. Commissioner (T.C. Memo. 2006-268, § 301.9100-3 relief denied because post-deadline trading constituted prohibited hindsight). ([source](https://cases.justia.com/federal/appellate-courts/ca9/06-16820/0616820-2011-02-25.pdf?ts=1411055758))
+
+### `ACCT-156` — cannabis_280e_cogs_cap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on IRC Section 263A uniform capitalization (UNICAP) rules to absorb cannabis dispensary rent, overhead, or retail labor into COGS under Section 280E.
+- **WHEN:** When structuring tax accounting, unit economics, and store-level EBITDA models for state-legal cannabis dispensaries and resellers.
+- **WHY:** Harborside held that IRC § 280E bars § 263A capitalization for Schedule I/II traffickers, confining retail dispensaries to narrow § 471 invoice-and-freight COGS while disallowing rent, SG&A, payroll, and interest—pushing effective tax rates above 70% and triggering positive federal cash taxes even on pre-tax GAAP net losses.
+- **PROOF:** Patients Mutual Assistance Collective Corp. v. Commissioner (Harborside), 151 T.C. No. 11 (2018): U.S. Tax Court endorsed IRS CCA 201504011, reading IRC § 263A out of the code for § 280E taxpayers and limiting cannabis resellers to narrow pre-1986 IRC § 471 inventory cost rules. ([source](https://www.gmlaw.com/news/another-280e-defeat-for-the-cannabis-business-taxpayer/))
+
+### `ACCT-159` — sportsbook_ggr_promo_tax_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy national promotional bonus budgets uniformly into jurisdictions that tax Gross Gaming Revenue (GGR) without full promotional credit deductions.
+- **WHEN:** When pricing sign-up bonuses, bonus bets, and VIP free-play offers for regulated mobile sportsbooks.
+- **WHY:** When a jurisdiction taxes GGR at 51% without deducting promotional credits, every bonus bet won by a customer or hedged by a matched-betting arbitrageur incurs 51% state tax on the gross win with zero tax shield on the bonus cost, inverting unit contribution margins on low-hold straight bets.
+- **PROOF:** New York State Comptroller Report (Sports Wagering in New York): New York enforces a 51% tax on mobile sports betting GGR with zero deduction permitted for promotional free bets or bonus credits. ([source](https://www.osc.ny.gov/files/reports/pdf/sports-wagering-in-new-york.pdf))
+
+### `ACCT-163` — valuation_allowance_and_interest_tax_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model zero cash income tax during GAAP pre-tax losses in leveraged, high-interest GPU buildouts
+- **WHEN:** When forecasting post-tax cash flows and liquidity runways for leveraged AI infrastructure companies
+- **WHY:** Nondeductible warrant/preferred fair-value adjustments, statutory business interest deduction limitations (IRC § 163(j)), and full deferred tax asset valuation allowances prevent net operating losses from offsetting taxable income across jurisdictions, creating real cash tax leakage during GAAP loss years.
+- **PROOF:** CoreWeave's 2025 Form 10-K shows $119M income tax expense in 2024 despite a $(744)M pre-tax loss (-16% effective tax rate) and $36M tax expense in 2023 on a $(558)M pre-tax loss, caused by nondeductible fair-value losses ($756M in 2024), business interest deduction caps, and a full valuation allowance on U.S. deferred tax assets. ([source](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm))
+
+### `ACCT-166` — personal_goodwill_tax_allocation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allocate veterinary sale proceeds to personal goodwill for capital-gains tax treatment if the seller signed a prior corporate non-compete
+- **WHEN:** Structuring tax allocations in veterinary practice buyouts where sellers seek to bypass C-corp double taxation
+- **WHY:** Sellers routinely try to reclassify practice value as personal goodwill to pay capital-gains rates and avoid corporate-level tax, but an existing employment contract or non-compete with the clinic entity legally vests that goodwill in the corporation, causing the IRS to disallow personal goodwill and impose double taxation.
+- **PROOF:** In Martin Ice Cream Co. v. Commissioner, 110 T.C. 189 (1998) and Norwalk, the Tax Court held personal goodwill belongs to the shareholder only when no prior employment agreement or non-compete transferred client relationships and intangible reputation to the corporation before the sale. ([source](https://www.thetaxadviser.com/issues/2015/apr/tax-clinic-07-apr-2015/))
+
+### `ACCT-167` — contingency_case_cost_tax (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deduct advanced client litigation expenses under IRC § 162 on a contingency firm's tax return when operating under a standard net-fee retainer.
+- **WHEN:** Modeling working capital, cash taxes, and retainer agreements for contingency-fee law firms
+- **WHY:** The IRS treats reimbursable case advances as balance-sheet client loans rather than current expenses, forcing firms to pay ordinary income tax on cash spent on experts and discovery while waiting years for a case loss under IRC § 166 or settlement reimbursement.
+- **PROOF:** Under IRS Rev. Rul. 75-120 and Canelo v. Commissioner, net-fee client cost advances are non-deductible loans deductible only as bad debt under IRC § 166 when lost; Boccardo v. Commissioner, 56 F.3d 1016 (9th Cir. 1995), permitted IRC § 162 deductions only for gross-fee contracts with no client repayment obligation, which the IRS rejects outside the Ninth Circuit. ([source](https://www.woodllp.com/Publications/Articles/pdf/Lawyers_Who_Deduct.pdf))
+
+### `ACCT-168` — tax_credit_promoter_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume Ridgely v. Lew shields a contingency-fee ERC or specialty credit boutique from federal promoter classification and fee-crippling penalties.
+- **WHEN:** Structuring pricing, revenue mix, or client onboarding for an ERC or specialty employment-tax credit boutique.
+- **WHY:** Crossing the 20% contingent-fee or 50% gross-receipts promoter threshold shifts the business out of ordinary preparer defenses into strict promoter liability, exposing both the firm to 50% gross-income penalties and clients to 20% employment-tax penalties that trigger immediate fee-refund and malpractice demands.
+- **PROOF:** Statutory COVID-ERTC promoter rules classify firms deriving >20% of gross receipts from ERC work with contingent fees (or >50% overall, or >20% exceeding $500,000), triggering $1,000 per-failure due-diligence fines, IRC § 6700 penalties (50% of gross income derived), and IRC § 6676's 20% excessive-claim penalty expanded to employment taxes (Form 941-X). ([source](https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2025/emp-retention-credit-rules.pdf))
+
+### `ACCT-170` — rd_tax_credit_eligibility (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT claim IRC § 41 R&D tax credits on fixed-price client engineering or software contracts without proving success-contingent payment and retained IP rights.
+- **WHEN:** Scoping and underwriting R&D tax credit studies for B2B engineering, architecture, or custom software development clients.
+- **WHY:** Standard fixed-price SOWs look 'at-risk' to non-tax operators, but unless compensation literally fails if the research fails and the contractor retains substantial IP rights under Treas. Reg. § 1.41-4A(d), 100% of the claimed credit collapses on audit.
+- **PROOF:** In Meyer, Borgman & Johnson, Inc. v. Commissioner (8th Cir. 2024, ~$190,000 disallowed) and Tangel v. Commissioner (T.C. Memo. 2021-1), courts held that fixed-price contracts requiring professional performance—rather than payment contingent on research success—or broad IP/NDA clauses trigger the § 41(d)(4)(H) funded-research exclusion. ([source](https://law.justia.com/cases/federal/appellate-courts/ca8/23-1523/23-1523-2024-05-06.html))
+
+### `ACCT-172` — section_174_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT pitch standalone IRC § 41 R&D credit studies without modeling IRC § 174 capitalization and mandatory accounting method changes.
+- **WHEN:** Selling or amending R&D tax credits for software or R&D-heavy SMBs with low cash reserves or foreign contractors.
+- **WHY:** Identifying additional QREs without coordinating § 174 amortization forces clients to defer deductions over 5 to 15 years, creating phantom taxable income whose near-term tax bill can exceed the credit and trigger client lawsuits.
+- **PROOF:** Starting in 2022 under TCJA IRC § 174 rules, companies had to capitalize and amortize domestic R&D expenses over 5 years (and 15 years for foreign R&D) and execute complex accounting method changes, turning uncoordinated § 41 R&D credit claims into immediate cash-flow crunches. ([source](https://www.eisneramper.com/insights/technology/section-174a-rd-expensing-deduction-strategy-0426/))
+
+### `ACCT-173` — auditor_independence_contracts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT include client indemnification or hold-harmless clauses covering the auditor's own negligence in an SEC audit engagement letter.
+- **WHEN:** Drafting or reusing commercial advisory engagement-letter templates for SEC-registered or attest audit engagements.
+- **WHY:** Standard B2B limitation-of-liability and indemnity boilerplate protects advisory margins, but in an audit engagement it creates a prohibited mutuality of interest that invalidates the firm's independence and voids the issued audit report.
+- **PROOF:** Under SEC Rule 2-01 of Regulation S-X and Codification Section 602.02.f.i ('Indemnification by Client'), an engagement letter releasing or indemnifying the auditor for its own negligent acts destroys independence, unlike clauses limited solely to knowing misrepresentations by management. ([source](https://www.sec.gov/files/litigation/admin/2016/34-77447.pdf))
+
+### `ACCT-174` — auditor_independence_ar (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT issue an audit or attest report while carrying significant prior-year unpaid client fees older than one year.
+- **WHEN:** Issuing current-year attest opinions for cash-constrained clients with aged accounts receivable balances.
+- **WHY:** Partners routinely carry slow-paying audit clients to preserve the relationship, unaware that >1-year-old receivables legally convert into a prohibited financial stake in the client's solvency and disqualify the audit opinion.
+- **PROOF:** Under AICPA Code of Professional Conduct ET sec. 1.230.010, independence threats are unacceptable if significant unpaid fees at the current attest report's issue date relate to services provided more than one year prior; SEC rules similarly bar significant unpaid prior-period fees on issuer audits. ([source](https://pub.aicpa.org/codeofconduct/ethicsresources/et-cod.pdf))
+
+### `ACCT-177` — private_equity_aps_governance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume a PE-backed Alternative Practice Structure MSO firewall insulates the attest entity from SEC or PCAOB independence rules.
+- **WHEN:** Structuring private-equity roll-ups or MSO/ASA splits of CPA firms that retain public or regulated attest practices.
+- **WHY:** Founders treat the MSO/attest legal split as a complete regulatory wall, only to discover that the PE fund's unrelated portfolio investments and MSO-leased labor can poison attest independence across the entire firm.
+- **PROOF:** Under SEC Rule 2-01, AICPA PEEC guidance, and NASBA/state board reviews, shared branding, IT systems, leased staff under an Administrative Services Agreement (ASA), and commercial links between a PE sponsor's portfolio companies and the attest firm still trigger disqualifying independence impairments. ([source](https://www.icpas.org/resources/publications/insight-magazine/article-search/detail/summer-2025/the-ethics-of-alternative-practice-structures-in-the-accounting-profession))
+
+### `ACCT-179` — fractional_cfo_payroll_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT accept bank check-signing, EFT release, or AP creditor-prioritization authority as a fractional CFO for distressed startups.
+- **WHEN:** Scoping bank-access, treasury-approval, and cash-management duties in fractional CFO or outsourced controller engagements.
+- **WHY:** Fractional CFOs take payment-approval seats to be 'hands-on,' unknowingly crossing into § 6672 responsible-person status where paying even essential suppliers or net wages ahead of IRS payroll deposits creates non-dischargeable personal tax liability.
+- **PROOF:** Under IRC § 6672 (Trust Fund Recovery Penalty), federal courts apply a 'totality of the circumstances' control test regardless of 'fractional' or contractor titles; directing cash to vendors over withheld payroll taxes with knowledge satisfies 'willfulness' without evil intent, imposing 100% personal liability. ([source](https://tax.thomsonreuters.com/news/cfo-was-liable-for-the-trust-fund-recovery-penalty/))
+
+### `ACCT-181` — preneed_cashflow_j_curve (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER scale commission-heavy preneed installment sales without funding the multi-decade cash-flow J-curve created by state trust-deposit mandates and ASC 606 deferral.
+- **WHEN:** Structuring preneed cemetery/funeral sales compensation, working capital, and growth targets.
+- **WHY:** State statutes lock 80% to 100% of customer cash inside third-party trusts until death or physical delivery decades later, and ASC 606 defers revenue recognition until performance, while 100% of sales commissions and overhead are paid in cash upfront—starving operating liquidity even as deferred revenue backlog grows past $1B.
+- **PROOF:** StoneMor Inc. 2021 Form 10-K ($1,056.3M deferred revenue backlog trapped until delivery while state laws force 80%-100% trust deposits) and SEC Administrative Proceeding 34-87732 (restatements misstating LP capital by >$10M and understating revenue by ~$30M). ([source](https://www.sec.gov/Archives/edgar/data/1753886/000095017022005236/ston-20211231.htm))
+
+### `ACCT-182` — landfill_expansion_airspace_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER take per-ton landfill depletion and ARO accrual rates at face value without isolating unpermitted 'probable expansion' airspace assumptions.
+- **WHEN:** Auditing landfill unit economics, depreciation/depletion margins, or municipal permitting risk.
+- **WHY:** Operators amortize capital and closure/post-closure costs per ton over both permitted and unpermitted 'probable expansion' airspace. If state or local authorities deny an expansion permit, remaining tons collapse abruptly—spiking per-ton depletion and ARO catch-up charges and pulling closure forward by decades.
+- **PROOF:** Waste Management 2025 Form 10-K (p. 58: per-ton depletion and closure/post-closure rates divide basis by 'remaining permitted and expansion airspace'; $898M depletion on 129M tons = $6.96/ton in 2025) and Republic Services 2015 Form 10-K (5B cubic yards of permitted and probable expansion capacity subject to expansion permits). ([source](https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm))
+
+### `ACCT-192` — lifo_inventory_taxation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT draw down year-end vehicle inventory counts at a LIFO-elected dealership without budgeting for the IRC § 472 LIFO-layer liquidation tax recapture bill.
+- **WHEN:** When managing year-end stock levels or allocation shortfalls for an auto dealership reporting inventory on LIFO.
+- **WHY:** LIFO defers income tax by matching high current vehicle replacement costs against sales while leaving decades-old low-cost layers on the balance sheet. When supply shocks or intentional de-stocking drop year-end unit counts below historical baselines, those low-cost layers liquidate, triggering a massive phantom ordinary-income tax bill with no cash relief.
+- **PROOF:** IRC § 472 dealer LIFO accounting & Supply Chain Disruptions Relief Act (IRC § 473 relief effort): pandemic-era microchip and production shortages emptied dealership lots, liquidating historical LIFO layers and converting decades of deferred LIFO reserves into immediate taxable ordinary income. ([source](https://www.barnesdennig.com/lifo-relief-dealerships/))
+
+### `ACCT-193` — cash_reporting_aml (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat cashier's checks, money orders, or bank drafts of $10,000 or less as exempt from IRS Form 8300 reporting on a motor vehicle sale.
+- **WHEN:** When receiving split down payments, cash, cashier's checks, or money orders at a retail vehicle finance desk.
+- **WHY:** General businesses ignore cashier's checks under $10,000 because issuing banks file CTRs above $10,000. Because car sales are statutory "designated reporting transactions" under 26 U.S.C. § 6050I, multiple <=$10,000 cashier's checks or cash combinations aggregating >$10,000 trigger mandatory 15-day Form 8300 filings and criminal anti-structuring exposure.
+- **PROOF:** 26 U.S.C. § 6050I / IRS Form 8300: auto sales are classified as "designated reporting transactions," expanding "cash" to include cashier's checks, bank drafts, and money orders of <=$10,000 and requiring Form 8300 filing within 15 days plus written customer notice by Jan 31. ([source](https://www.irs.gov/businesses/small-businesses-self-employed/report-of-cash-payments-over-10000-received-in-a-trade-or-business-motor-vehicle-dealership-qas))
+
+### `ACCT-196` — merchant_model_tax_interchange_drag (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT shift an OTA from agency commission to merchant-of-record payments without pricing interchange, fraud chargebacks, and municipal occupancy-tax 'pay-to-play' litigation reserves
+- **WHEN:** Transitioning accommodation or tour distribution from 'Hotel Collect' (agency) to 'Merchant of Record' checkout flows
+- **WHY:** Acting as merchant of record exposes the platform's full retail markup to local occupancy/excise tax audits and 'pay-to-play' procedural rules that force full cash prepayment of tax, interest, and penalties just to access judicial review—simultaneously draining cash while card interchange and chargebacks eat into net take rate.
+- **PROOF:** Booking Holdings' 2024 10-K notes that shifting toward merchant revenues ($14.142B vs $8.524B agency) increases variable payment-processing and credit-loss expenses that compress operating margins; Expedia's 2022 10-K warns that municipalities (e.g., City of Los Angeles) impose 'pay-to-play' prepayment of disputed hotel occupancy taxes before permitting court challenges. ([source](https://s202.q4cdn.com/757635260/files/doc_financials/2022/ar/EXPE2022-Annual-Report-FINAL.pdf))
+
+### `ACCT-199` — section_174_nre_tax_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT expense bespoke CAM toolpath engineering, prototype fixture design, or process-development NRE as immediate COGS without screening for IRC Section 174 capitalization.
+- **WHEN:** When a custom fabrication shop incurs heavy upfront engineering, CAM programming, and experimental fixture NRE on novel customer parts.
+- **WHY:** Under TCJA-amended IRC Section 174, Specified Research and Experimental (SRE) labor and CAM/process-development costs must be capitalized and amortized over 5 years domestically rather than deducted in-year, creating phantom taxable income and cash tax bills even when NRE margins are zero or negative.
+- **PROOF:** TCJA-amended IRC Section 174 requiring 5-year domestic capitalization and amortization of Specified Research and Experimental (SRE) engineering, tooling-development, and software/CAM programming expenditures. ([source](https://www.cbh.com/insights/articles/irc-section-174-news-accounting-guidance-for-tax-year-2024/))
+
+### `ACCT-201` — ma_personal_goodwill_tax (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign a blanket IP/employment assignment transferring personal audience goodwill into a C-Corp—nor assert personal goodwill in an asset sale without an independent valuation.
+- **WHEN:** Structuring an M&A asset sale of a creator-led C-Corp or S-Corp with built-in gains exposure
+- **WHY:** Under Martin Ice Cream Co. v. Commissioner (110 T.C. 189), personal goodwill avoids 40%-50% corporate-plus-shareholder double taxation only if never assigned to the entity via employment/IP agreements; conversely, arbitrary APA allocations trigger IRS recharacterization as ordinary non-compete income.
+- **PROOF:** Martin Ice Cream Co. v. Commissioner (110 T.C. 189) allows single-layer capital gains on personal goodwill only absent corporate employment/IP assignments, saving 40%-50% C-Corp asset-sale double taxation when backed by independent valuation. ([source](https://bluecloudcpa.com/guides/small-business-tax-planning-personal-goodwill-business-sale-strategy))
+
+### `ACCT-202` — deferred_revenue_tax_mismatch (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sell multi-year or 'lifetime' upfront coaching and community bundles assuming income taxes defer pro-rata across the contract life like GAAP ASC 606 revenue.
+- **WHEN:** Collecting 2-year, 3-year, or lifetime upfront cash packages on accrual accounting to fund CAC or commissions
+- **WHY:** While ASC 606 spreads deferred revenue over all service years, IRC § 451(c) caps tax deferral at the immediately following tax year—accelerating 100% of remaining Year 2+ cash into Year 2 taxable income and creating a phantom tax bill after cash was spent.
+- **PROOF:** ASC 606 vs. IRC § 451(c)(1)(B) and Treas. Reg. § 1.451-8 allow at most a 1-year tax deferral of advance payments, accelerating all remaining Year 2+ unearned cash from multi-year memberships into Year 2 taxable income. ([source](https://www.thetaxadviser.com/issues/2022/jul/sec-451-regulations-reduce-revenue-acceleration/))
 
 ### `ACCT-006` — corporate_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume privately held companies are exempt from the Sarbanes–Oxley Act (SOX) when destroying records or impeding federal investigations.
@@ -443,6 +569,168 @@
 - **WHY:** Legacy pandemic payouts flowed through Other Income to absorb massive exhibitor refund liabilities, masking structural fragility; after 2022 renewals removed communicable disease coverage, any future health-driven show cancellation leaves deferred exhibitor revenues unbacked by insurance.
 - **PROOF:** Emerald Holding's Form 10-K disclosed collecting >$370M in cumulative 2020-2021 cancellation insurance proceeds (recorded as Other Income, net) under legacy $100M-$190M limits, while explicitly warning that post-2022 policy renewals exclude communicable disease coverage. ([source](https://www.sec.gov/Archives/edgar/data/1579214/000156459020023198/eex-10q_20200331.htm))
 
+### `ACCT-157` — cannabis_280e_uncertain_tax_positions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat early IRS refund checks received from amended non-280E tax returns as permanent free cash flow or unencumbered liquidity.
+- **WHEN:** When valuing multi-state cannabis operators (MSOs) or underwriting debt covenants tied to post-tax cash flow prior to final federal rescheduling.
+- **WHY:** The IRS continues to reject non-280E amended claims and warn that § 280E remains enforceable until DEA rescheduling is finalized, forcing operators that receive automated refund disbursements to record offsetting Uncertain Tax Position liabilities subject to full clawback, interest, and penalties.
+- **PROOF:** Trulieve Cannabis Corp. Form 8-K (Feb 29, 2024) & HBK analysis: Trulieve filed amended returns claiming $174M ($143M federal, $31M state), collected ~$113M, received a $1.2M rejection notice, and booked a $180M Uncertain Tax Position liability ($152M tied to the 280E challenge) on its Dec 31, 2023 balance sheet. ([source](https://hbkgroup.com/insights/trulieves-amended-returns/))
+
+### `ACCT-158` — cannabis_280e_entity_taint (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle ancillary non-cannabis services, consulting, or lounges inside a plant-touching legal entity without separate, economically viable stand-alone books.
+- **WHEN:** When designing legal entity structures for cannabis operators bundling wellness services, lounges, tech, or real estate with THC sales.
+- **WHY:** While CHAMP allowed deductions for a genuinely separate caregiving business, Olive established that ancillary amenities or services lacking independent revenue and profit intent collapse into a single Schedule I trafficking business, tainting and disallowing 100% of the entity's operating expense deductions under § 280E.
+- **PROOF:** CHAMP v. Commissioner (128 T.C. 173, 2007) vs. Olive v. Commissioner (792 F.3d 1146, 9th Cir. 2015) & Canna Care (Freeman Law 280E analysis): Courts disallow 100% of SG&A deductions unless the non-cannabis activity proves an independent trade or business with separate revenue and profit motive. ([source](https://freemanlaw.com/section-280e-and-the-taxation-of-cannabis-businesses/))
+
+### `ACCT-160` — sportsbook_per_wager_tax_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model state sportsbook taxes as fixed flat-rate GGR percentages insulated from mid-cycle progressive bracket hikes or per-wager transaction taxes.
+- **WHEN:** When underwriting multi-year unit economics, minimum stake thresholds, and micro-betting products in state-licensed iGaming.
+- **WHY:** States can stack graduated AGR brackets (scaling to 40% in Illinois) with flat statutory per-wager fees (up to $0.50/bet regardless of stake or promo status), destroying unit margins on sub-$5 recreational and bonus bets and forcing politically damaging customer surcharges.
+- **PROOF:** DraftKings Inc. SEC Form 8-K Exhibit 99.1 (June 12, 2025): DraftKings disclosed Illinois tax hikes "more than triple[d] our tax rate over the past two years," forcing it to announce a $0.50 per-wager transaction fee on all IL mobile bets effective Sept 1, 2025. ([source](https://www.sec.gov/Archives/edgar/data/1883685/000110465925058959/tm2517895d1_ex99-1.htm))
+
+### `ACCT-161` — fbo_omnibus_subledger_shortfall (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER delegate end-user sub-ledgering of pooled FBO omnibus accounts to BaaS middleware without daily automated bank-to-ledger reconciliation
+- **WHEN:** Operating neobank, wallet, or payment-ramp programs atop sponsor-bank For-Benefit-Of (FBO) custodial accounts
+- **WHY:** When middleware maintains sub-ledgers separately from the sponsor bank's pooled FBO cash accounts, settlement timing mismatches, fees, and chargebacks compound into an unattributable cash shortfall. Upon middleware insolvency, partner banks freeze all omnibus FBO withdrawals and regulators enforce consumer-protection and safety-and-soundness orders.
+- **PROOF:** Synapse Financial Technologies filed Chapter 11 in April 2024 leaving a $65M-$96M FBO ledger reconciliation shortfall at Evolve Bank & Trust, triggering a June 14, 2024 Federal Reserve cease-and-desist order against Evolve and an August 2025 CFPB stipulated judgment against Synapse. ([source](https://www.consumerfinance.gov/enforcement/actions/synapse-financial-technologies-inc/))
+
+### `ACCT-162` — tax_lease_rev_proc_2001_28 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure a tax-advantaged equipment lease with under 20% initial at-risk equity or under 20% expected end-of-term residual value
+- **WHEN:** Pricing single-investor or leveraged equipment leases that pass accelerated tax depreciation benefits to lessees via lower rent
+- **WHY:** Breaching the 20% equity or 20% residual floor strips the lessor of tax ownership and retroactively disallows accelerated depreciation deductions, turning thin-margin tax-arbitrage leases deeply negative after tax recapture and penalties.
+- **PROOF:** IRS Rev. Proc. 2001-28 safe-harbor guidelines: true-lease tax status requires >=20% minimum unconditional equity investment and >=20% expected residual value of original cost at lease expiration, or the IRS recharacterizes the deal as a conditional sale. ([source](https://www.warren-selbert.com/docs/definitions/Leasing/IRSTrueLeaseGuidelines.pdf))
+
+### `ACCT-164` — asc606_distributor_variable_consideration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER recognize gross sell-in revenue on distributor shipments under ASC 606 without modeling variable-consideration reserves for ship-and-debit, price protection, and stock rotation
+- **WHEN:** Recognizing revenue on semiconductor sales routed through global franchised component distributors
+- **WHY:** Distributor list prices at shipment rarely equal final net realization because OEM design-reg quotes trigger retroactive ship-and-debit claims and cyclical ASP erosion triggers price-protection credits across unsold channel inventory. Underestimating these ASC 606 variable-consideration reserves artificially inflates gross margin until channel claims hit.
+- **PROOF:** Under US GAAP ASC 606, semiconductor 10-Ks disclose replacing sell-through deferral with sell-in recognition upon shipment, requiring upfront contra-revenue reserves for ship-and-debit design-registration rebates, channel price-protection credits on ASP drops, and refund liabilities/recovery assets for stock-rotation returns (typically 5%–10% semi-annually). ([source](https://www.sec.gov/Archives/edgar/data/833640/000083364017000126/R9.htm))
+
+### `ACCT-165` — ip_royalty_audit_clawback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat self-reported licensee royalty accruals or independent regional licensing JVs as settled revenue without enforceable unit-shipment audit access
+- **WHEN:** Structuring per-die semiconductor IP royalty reporting, accrual accounting, and regional sub-licensing joint ventures
+- **WHY:** Complex multi-architecture royalty tiers (e.g., Armv9) create systematic reporting mismatches settled only via adversarial audits and retroactive clawbacks; delegating local enforcement to an autonomous regional JV can sever the licensor's ability to verify shipment volumes or collect disputed royalties.
+- **PROOF:** Arm Holdings plc Form 20-F discloses that accrual-based royalty revenue relies on licensee estimates subject to retroactive true-ups and royalty audit clawbacks, and details historical friction enforcing Intellectual Property License Agreement (IPLA) audit rights and obtaining timely financial data from independent entity Arm China. ([source](https://investors.arm.com/node/8281/html?ref=vlsi.kr))
+
+### `ACCT-169` — contingent_fee_ethics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT charge contingent fees once a tax return or refund claim crosses into an IRS examination or involves an audit-client relationship.
+- **WHEN:** Extending a tax-credit or refund boutique's contingent fee structure into IRS audit defense or attest-firm cross-sells.
+- **WHY:** Founders over-read Ridgely as a blanket green light for success fees; the moment an exam notice arrives or an attest affiliate touches the account, contingent billing triggers Circular 230 discipline or total audit-opinion disqualification.
+- **PROOF:** While Ridgely v. Lew (D.D.C. 2014) enjoined Circular 230 (31 C.F.R. § 10.27) for pre-audit ordinary refund claims outside 31 U.S.C. § 330 'practice,' § 10.27 still governs adversarial IRS representation, and PCAOB Rule 3521 voids independence if a registered firm charges any contingent fee to an audit client. ([source](https://www.journalofaccountancy.com/news/2014/jul/201410558/))
+
+### `ACCT-171` — rd_credit_substantiation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT aggregate an entire first-of-a-kind engineering or software project into § 41 QREs without proving 80% systematic experimentation.
+- **WHEN:** Preparing R&D tax credit substantiation studies for custom manufacturing, shipbuilding, or bespoke engineering firms.
+- **WHY:** Boutiques routinely conflate novelty or custom client-specification testing with statutory experimentation; falling even slightly below the 80% threshold on a business component wipes out the entire credit for that project, not just the unsubstantiated fraction.
+- **PROOF:** In Little Sandy Coal Company, Inc. v. Commissioner (7th Cir. 2023), the Seventh Circuit affirmed complete disallowance of R&D credits on first-in-class vessel designs because the taxpayer failed to substantiate the IRC § 41(d)(1)(C) 'substantially all' (80%) process-of-experimentation threshold. ([source](https://www.dlapiper.com/en/insights/publications/2023/03/whats-enough-seventh-circuit-affirms-tax-courts-disallowance-of-section-41))
+
+### `ACCT-175` — pcaob_non_audit_services (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT bundle financial-system design or executive personal tax prep with an issuer audit engagement to expand account LTV.
+- **WHEN:** Cross-selling advisory software implementation or C-suite individual tax compliance into public-company audit accounts.
+- **WHY:** High-margin advisory and executive tax add-ons trigger strict non-audit independence bans even when priced at hourly rates, forcing issuer restatements/re-audits and multi-million-dollar SEC disgorgement and penalties.
+- **PROOF:** In Sept 2019, the SEC fined PwC >$7.9 million across 19 engagements for 15 issuers after PwC performed prohibited IT/GRC software design and management functions and violated PCAOB Rule 3525; PCAOB Rule 3523 independently bars any tax service to officers in financial reporting oversight roles or their immediate family. ([source](https://www.sec.gov/newsroom/press-releases/2019-184))
+
+### `ACCT-176` — auditor_marketing_independence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT showcase or advocate for the investment potential of active audit clients at firm-sponsored investor conferences.
+- **WHEN:** Designing growth marketing, capital-markets roadshows, or investor-showcase events for an audit practice.
+- **WHY:** Using audit-firm brand equity to help small-cap audit clients raise capital aligns the auditor with management's stock promotion, triggering PCAOB advocacy-threat independence sanctions across dozens of engagements at once.
+- **PROOF:** In 2019, the PCAOB sanctioned Marcum LLP and Marcum Bernstein & Pinchuk LLP (and their heads of independence) for impairing auditor independence by hosting Microcap and China investor conferences where the firms publicly advocated for the investment potential of dozens of active audit clients. ([source](https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-sanctions-two-firms-and-one-individual-for-auditor-independence-violations_712))
+
+### `ACCT-180` — preneed_loss_contract_impairment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER project future expected trust investment returns to offset rising fulfillment costs when testing price-guaranteed preneed contracts for loss-contract impairment.
+- **WHEN:** Valuing or auditing price-guaranteed preneed funeral and cemetery trust portfolios under US GAAP.
+- **WHY:** GAAP loss-contract testing requires deducting current unrealized portfolio losses from contract proceeds without crediting anticipated future yield. When interest rates rise or markets dip, paper unrealized losses immediately push estimated trust proceeds below inflation-adjusted delivery costs, forcing immediate earnings charges and potential operating cash top-ups.
+- **PROOF:** Service Corporation International Form 10-K ('Loss Contract Analysis' compares sales price + realized earnings minus net unrealized losses at current quoted prices against direct delivery costs, explicitly excluding future expected returns) and Carriage Services 2025 Form 10-K (Note 8: 0.25% rate rise cuts fixed-income trust value ~0.82%). ([source](https://www.sec.gov/Archives/edgar/data/89089/000008908917000006/sci-12312016x10k.htm))
+
+### `ACCT-183` — fincen_31cfr1027_aml (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER operate a secondary luxury watch or jewelry resale business above $50,000/year without a formal written BSA/AML program, compliance officer, training, and independent audit.
+- **WHEN:** When buying and selling pre-owned gold or platinum watches and gemstone jewelry exceeding $50,000 in annual volume.
+- **WHY:** Under FinCEN's 31 CFR Part 1027, finished watches or jewelry deriving >=50% of their value from precious metals or stones are "covered goods"; crossing $50,000 in prior-year purchases and sales legally converts a fashion/watch reseller into a BSA-regulated dealer with mandatory AML testing and IRS Form 8300 reporting over $10,000 cash.
+- **PROOF:** FinCEN rule 31 CFR Part 1027 classifies dealers buying and selling >=$50,000/year in finished watches/jewelry deriving >=50% of value from precious metals or stones as "covered dealers" requiring a written risk-based AML program, independent audits, and Form 8300 filings within 15 days for >$10,000 cash. ([source](https://www.fincen.gov/news/news-releases/dealers-precious-metals-stones-or-jewels-required-establish-anti-money-0))
+
+### `ACCT-184` — cayman_pfic_tax_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT hold fractionalized physical art inside an offshore segregated portfolio company without automating annual PFIC QEF compliance for U.S. shareholders.
+- **WHEN:** Structuring cross-border fractional art vehicles through Cayman Islands Segregated Portfolio Companies for U.S. investors.
+- **WHY:** Offshore SPCs holding passive artwork trigger U.S. Passive Foreign Investment Company (PFIC) or CFC rules; without timely annual QEF elections and Form 8621 filings, gains face punitive excess-distribution ordinary tax rates plus IRS interest penalties.
+- **PROOF:** Masterworks 2025 SEC Form 1-A (CIK 0001956601) discloses that each Series holds artwork via a segregated portfolio of Masterworks Cayman, SPC, causing it to be treated as a PFIC and/or CFC whose art-sale gains allocate PFIC/Subpart F income to shareholders absent protective elections. ([source](https://www.sec.gov/Archives/edgar/data/1956601/000149315225011207/partiiandiii.htm))
+
+### `ACCT-185` — collectibles_capital_gains_ira_prohibition (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT market fine art or fractional collectibles as eligible for IRA custody or standard 15-20% long-term capital gains rates.
+- **WHEN:** Pitching after-tax return comparisons or retirement-account suitability for art, rare coins, wine, and collectibles funds.
+- **WHY:** Collectibles suffer a 28% statutory federal LTCG ceiling plus NIIT, and IRC § 408(m) disqualifies IRA purchases into immediate deemed distributions—destroying modeled after-tax compounding if founders assume standard equity tax treatment.
+- **PROOF:** Fried Frank's Taxation of Collectibles memorandum documents that long-term gains on artworks, antiques, and collectibles face a 28% maximum federal capital gains rate (rather than standard preferential rates) and IRC § 408(m) treats any IRA acquisition of collectibles as an immediate taxable distribution. ([source](https://www.friedfrank.com/uploads/siteFiles/Publications/Zhang_TN_Taxation%20of%20Collectibles.pdf))
+
+### `ACCT-186` — asc_926_content_impairment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reclassify or pull SVOD streaming originals from a platform or pivot distribution models without modeling immediate ASC 926-20 fair-value impairment write-downs.
+- **WHEN:** Managing SVOD content libraries, rationalizing merged catalogs, or shifting content off owned DTC platforms
+- **WHY:** Capitalized film and series costs carry unamortized balance-sheet value predicated on a specific 'predominant monetization strategy' (individual vs. group library); removing titles or altering monetization triggers immediate non-cash P&L impairment for the excess carrying value over discounted cash flows.
+- **PROOF:** Under FASB ASC 926-20-35-12 / ASU 2019-02, Paramount Global recorded $2.37B (2023) and $1.12B (2024) in strategic programming impairments, Warner Bros. Discovery took $2B–$3.5B in content write-downs (plus $9.1B goodwill impairment), and Disney booked ~$1.5B in streaming content removal charges. ([source](https://ir.paramount.com/static-files/fa6ba7ec-196f-4d13-b8c1-bc9f80053c43))
+
+### `ACCT-187` — irc_181_expiration_timing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pitch immediate Year-1 production-cost tax write-offs under IRC § 181 for U.S. films commencing principal photography after December 31, 2025.
+- **WHEN:** Structuring U.S. film/TV private equity syndications and investor tax-shield cash flow projections
+- **WHY:** Investors expecting an immediate Year-1 write-off against production spend face a 1–3 year deduction delay until commercial release ('placed in service') under § 168(k), blowing up promised after-tax IRR timelines.
+- **PROOF:** IRC Section 181 (which allowed immediate expensing of up to $15M/$20M in production costs when incurred) expired for productions starting after Dec 31, 2025; fallback 100% bonus depreciation under IRC § 168(k) is deferred until the film is 'placed in service' (released). ([source](https://www.peasebell.com/insights/section-181-expired-film-production-2026/))
+
+### `ACCT-188` — royalty_accrual_double_counting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER book accrued music royalty receivables across multi-quarter lag periods without track-level cash-to-statement reconciliation against prior-period estimates
+- **WHEN:** When preparing GAAP/IFRS financial statements or NAV updates for music funds receiving lagged foreign and PRO royalty statements
+- **WHY:** Foreign collecting societies and sub-publishers remit royalties 6 to 18 months in arrears with opaque statement cutoffs; booking pipeline accruals without automated cash-application reversals double-counts the same royalty period and inflates reported NAV and adviser fees.
+- **PROOF:** Hipgnosis Songs Fund RNS / Portfolio Adviser (March 18, 2024): a double-counting error in accrued revenue by investment adviser Hipgnosis Song Management forced an additional 7.6% reduction in Operative NAV from 92.08p to 85.02p per share on top of the Shot Tower valuation markdown. ([source](https://portfolio-adviser.com/hipgnosis-valuation-reduced-further-7-6-following-double-counting-error/))
+
+### `ACCT-190` — returnable_consignment_reserves (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER recognize gross shipment value as earned cash or revenue on trade books sold on a returnable basis without booking an ASC 606 refund liability
+- **WHEN:** When shipping physical frontlist or trade books to bookstores, wholesalers, or mass merchants under returnable trade terms
+- **WHY:** Under ASC 606, shipments with a right of return cannot be recognized in full; publishers must record a refund liability and recovery asset, and small swings in return rates trigger multi-million-dollar operating-income hits and cash/credit clawbacks 6-12 months post-shipment.
+- **PROOF:** ASC 606 refund liability accounting and Scholastic Corporation Form 10-K sensitivity disclosures showing a 1 percentage-point shift in its reserve-for-returns rate moves operating income by $2.4M (FY2020), $4.3M (FY2024), and $5.1M (FY2026). ([source](https://investor.scholastic.com/static-files/625d6a1c-8459-4bb2-a9a5-c684632e80fa))
+
+### `ACCT-191` — unearned_advance_impairment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER value capitalized unearned author advances on a publisher balance sheet as recoverable assets without strict historical earndown write-offs
+- **WHEN:** When underwriting frontlist book advances or auditing prepaid royalty-advance assets on a publisher balance sheet
+- **WHY:** Upfront advances sit on the balance sheet as assets until earned out, yet most frontlist books never earn out; once future recovery looks doubtful, accounting rules force immediate impairment write-offs directly against operating income.
+- **PROOF:** Scholastic Corporation's FY2026 Form 10-K carries a $92.7M reserve against unearned royalty advances (up from $86.9M prior year); United States v. Penguin Random House trial evidence showed $250k+ advances (~2% of commercial books / ~1,200 titles/year) rely on rare blockbusters to subsidize widespread frontlist write-offs. ([source](https://investor.scholastic.com/static-files/625d6a1c-8459-4bb2-a9a5-c684632e80fa))
+
+### `ACCT-194` — fleet_depreciation_accounting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite shared micro-mobility unit economics on 12-to-18-month straight-line vehicle depreciation or "Ride Profit before Vehicle Depreciation" metrics.
+- **WHEN:** When modeling scooter/e-bike payback periods, reporting unit margins to investors, or sizing fleet capex facilities.
+- **WHY:** Presenting "Ride Profit" excluding depreciation hides physical attrition from vandalism, theft, and multi-rider fatigue; early consumer-grade fleets suffered sub-30-day average lifespans before reaching 3-to-6-month break-even, turning positive trip contribution margins into structural cash burn.
+- **PROOF:** Quartz analysis of Louisville open-data trip records showed early Bird scooters averaged a 28.8-day lifespan versus 3-to-6-month break-even targets, while Bird's SEC S-1/10-K separated "Ride Profit before Vehicle Depreciation" from "Depreciation on revenue-earning vehicles" (modeled over 12-18 months) before its Dec 2023 Chapter 11 filing. ([source](https://qz.com/1561654/how-long-does-a-scooter-last-less-than-a-month-louisville-data-suggests))
+
+### `ACCT-195` — booking_to_departure_fx_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hedge booking-to-departure FX exposure solely on forecasted annual merchant revenue while ignoring daily-fluctuating net foreign-denominated payable and deposit balances
+- **WHEN:** Managing multi-currency merchant-of-record OTAs or tour operators collecting traveler payments in one currency weeks or months before paying hotel/airline suppliers in another
+- **WHY:** Booking-to-stay settlement lags create volatile, path-dependent balance-sheet remeasurement exposure across deferred merchant bookings and merchant accounts payable. Static or revenue-only forward hedges mismatch daily shifts in currency mix and cancellation timing, locking in unexpected P&L FX losses when rates swing.
+- **PROOF:** Expedia Group's FY2022 10-K discloses $40M in net foreign exchange rate losses in 2022 (and $48M in 2021) despite holding $2.8B notional in FX forwards, because the net asset/liability composition of foreign-denominated cash, AR, deferred merchant bookings, and merchant AP fluctuates daily. ([source](https://s202.q4cdn.com/757635260/files/doc_financials/2022/ar/EXPE2022-Annual-Report-FINAL.pdf))
+
+### `ACCT-197` — childcare_ebitda_quality (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite trailing childcare center EBITDA or cost-of-services ratios without stripping out ERC and stabilization grants booked as opex offsets
+- **WHEN:** Performing Quality of Earnings diligence or valuing multi-site childcare acquisitions off historical 2021-2024 financials
+- **WHY:** Large childcare operators book government relief grants and Employee Retention Credits as direct reductions to 'Cost of services' rather than non-operating income, artificially depressing reported labor-to-revenue percentages and inflating apparent unit-level EBITDA that vanishes once grants expire.
+- **PROOF:** KinderCare Learning Companies SEC Form S-1/10-K disclosures show government assistance, stabilization grants, and Employee Retention Credits (ERC) are recorded as direct offsets reducing 'Cost of services (excluding depreciation and impairment),' masking underlying 72%-83% run-rate cost ratios. ([source](https://www.sec.gov/Archives/edgar/data/1873529/000095017025043210/klc-20241228.htm))
+
+### `ACCT-198` — section_179_recapture_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT elect full IRC Section 179 expensing on a debt-financed $200k-$500k 5-axis CNC without modeling multi-year >50% business-use continuity against customer churn.
+- **WHEN:** When a machine shop claims upfront Section 179 expensing on high-capex CNC or additive equipment placed in service for an anchor program.
+- **WHY:** If anchor-customer reshoring or order cuts drop active business use of the machine to 50% or less (or trigger liquidation) during its recovery period, Form 4797 Part IV recaptures the excess Section 179 deduction over MACRS as ordinary taxable income precisely when shop cash flow is distressed.
+- **PROOF:** IRS Publication 946 & Form 4797 Part IV Section 179 recapture rules requiring >50% business use throughout the asset recovery period or triggering ordinary-income recapture of the excess deduction over standard MACRS. ([source](https://www.irs.gov/publications/p946))
+
+### `ACCT-200` — reverse_factoring_liquidity_snapback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat 90-to-120-day supplier payables backed by bank reverse-factoring facilities as permanent free working capital rather than short-term financial debt.
+- **WHEN:** When funding low-margin facilities management growth by stretching subcontractor payment terms via bank Early Payment Facilities.
+- **WHY:** Classifying reverse-factored supplier payables under trade creditors disguises true financial leverage and flatters operating cash flow. When fixed-price contract losses hit and credit confidence dips, banks pull the facility and suppliers demand cash upfront—instantly reversing working capital and forcing liquidation.
+- **PROOF:** Carillion plc 2018 UK Parliamentary Joint Inquiry & NAO report: Carillion stretched suppliers to 120 days and classified ~£498 million in Santander Early Payment Facility bank debt as "other creditors," collapsing after an £845 million July 2017 contract profit warning. ([source](https://committees.parliament.uk/committee/164/work-and-pensions-committee/news/97957/carillion-used-its-suppliers-to-prop-up-failing-business-model/))
+
+### `ACCT-203` — chargeback_guarantee_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER value or underwrite an indemnified fraud/KYC guarantee business at software SaaS gross-margin multiples without pricing vertical-specific CTB (Chargebacks-to-Billings) loss ratios.
+- **WHEN:** Pricing indemnification/chargeback-guaranteed onboarding or transaction-approval APIs across heterogeneous merchant verticals.
+- **WHY:** Guarantee APIs function economically as short-duration insurance underwriters rather than 80%-margin software; a single attack wave or mix shift into high-chargeback verticals spikes the CTB ratio and permanently caps GAAP gross margins near ~52%.
+- **PROOF:** Riskified Ltd.'s FY2024 and FY2025 Form 20-F filings report GAAP gross profit margins of 51%-52% ($344.6M FY2025 revenue) because net chargeback guarantee payouts sit in Cost of Revenue and fluctuate with high-risk verticals like Tickets & Travel. ([source](https://www.sec.gov/Archives/edgar/data/1851112/000185111226000007/rskd-20251231.htm))
+
+### `ACCT-178` — tax_data_privacy_7216 (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT transmit taxpayer return data to third-party AI copilots or offshore preparers without a standalone IRC § 7216 written consent.
+- **WHEN:** Deploying generative AI tax workflows or offshoring Form 1040 preparation to cut seasonal labor costs.
+- **WHY:** Unlike general B2B SaaS NDAs, § 7216 contains no automatic exception for 'enterprise AI' or anonymized prompts, and return preparation cannot be conditioned on signing consent—exposing preparers to criminal misdemeanor prosecution and FTC Safeguards Rule enforcement.
+- **PROOF:** Under Treas. Reg. § 301.7216-1(b)(5) and Rev. Proc. 2013-14, sending client data to external AI platforms (even no-training enterprise tiers) or overseas preparers without explicit, non-conditioned prior consent naming the vendor violates IRC § 7216 (criminal misdemeanor: up to 1 year prison/$1,000 fine) and § 6713 ($250/disclosure, up to $10,000/yr). ([source](https://www.cpajournal.com/2025/08/26/considerations-for-tax-return-preparers-outsourcing-overseas/))
+
 ### `ACCT-001` — audit_cutoff_forensics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely on point-in-time published balance-sheet snapshots to verify deleveraging without auditing post-publication cash borrowings and repurchases of recently "sold" assets.
 - **WHEN:** External audits or forensic leverage reviews of financial institutions reporting asset sales and debt reductions right before financial-statement cutoff dates.
@@ -527,7 +815,7 @@
 - **WHY:** Because the SEC does not recognize EBITDA as part of Generally Accepted Accounting Principles (GAAP), presenting un-reconciled EBITDA omits borrowing costs, taxes, and asset-depreciation charges and violates SEC periodic-reporting rules.
 - **PROOF:** U.S. SEC requirement that companies registering securities with it and filing periodic reports reconcile non-GAAP EBITDA to GAAP net income. ([source](https://en.wikipedia.org/wiki/Earnings_before_interest%2C_taxes%2C_depreciation_and_amortization))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `ACCT-144` — factoring_concentration_cap_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER model working-capital availability as proportional to gross accounts receivable growth when single-customer sales exceed the factor's concentration cap
@@ -630,6 +918,12 @@
 - **WHEN:** Structuring percentage-of-revenue royalties across wholesale, SaaS/hardware bundles, or multi-entity corporate distribution networks
 - **WHY:** Self-reporting licensees systematically classify promotional discounts, co-op advertising, internal handling, and anticipated return reserves as 'Net Sales' deductions—or allocate zero value to licensed IP inside product bundles—silently shrinking the royalty base by double-digit percentages.
 - **PROOF:** Empirical royalty-audit data compiled by Stout and Modus Alliance shows 85% to 90% of audited licensees underreport royalties, with formal audits recovering an average of 10% to 25% (up to 30%) of previously reported royalties—frequently caused by unauthorized promotional allowances, bundled free-goods allocation, and below-market affiliate transfers. ([source](https://www.stout.com/en/insights/article/auditing-self-reporting-agreements))
+
+### `ACCT-189` — royalty_incontestability_timebar (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a label or publishing deal with a 1-to-2-year royalty incontestability clause lacking a fraud/manifest-error tolling carve-out and fee-shifting threshold
+- **WHEN:** When executing recording, distribution, or publishing administration contracts with multi-year recoupment horizons
+- **WHY:** Artists rarely audit while unrecouped in years 1-3; once a 1- or 2-year incontestability bar lapses, historical misallocations of foreign streaming receipts or uncredited advances become legally unrecoverable even if later discovered.
+- **PROOF:** UpSound Music Business Glossary (Accounting & Audit Rights): record and publishing contracts issue semi-annual statements (60-90 days post June 30 / Dec 31) paired with incontestability windows that bar challenges after 1-3 years unless extended to 3+ years with 5%-10% underpayment fee-shifting. ([source](https://upsound.org/en/glossary/audit-rights/))
 
 ### `ACCT-102` — tax_software_upsell_avoidance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pay an online tax software W-2 import convenience upsell without first choosing manual entry to check if registered-employer auto-fetch triggers anyway.

@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`60` distilled walls · `12` Diamond S3)
+# Oil & Gas, Offshore & Pipelines (`71` distilled walls · `20` Diamond S3)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `OIL-001` — blowout_preventer_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -52,6 +52,54 @@
 - **WHEN:** Responding to mud erupting onto the drill floor and high-volume methane surging out of a subsea marine riser.
 - **WHY:** A mud-gas separator is sized only for minor gas pockets; blowout volumes instantly overwhelm it and dump a dense explosive methane cloud onto the main deck and into diesel generator air intakes, causing engine overspeed and explosions.
 - **PROOF:** Fractograph & Failure Point Docs Macondo postmortem: flow was routed into the mud-gas separator rather than the 14-inch overboard diverter; the separator overwhelmed within seconds and vented raw methane straight into Engine Room Three's open air intakes, detonating at 9:49 p.m. ([source](https://www.youtube.com/watch?v=Wki1OngdIB0))
+
+### `OIL-080` — insolvency_aro_super_priority (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite senior secured E&P or quarry debt on the assumption that a bankruptcy receiver can disclaim dead wells and distribute profitable asset proceeds to secured lenders.
+- **WHEN:** When pricing first-lien reserve-based loans, acquisition debt, or distressed credit over mature oil, gas, or aggregate assets with end-of-life AROs.
+- **WHY:** When end-of-life abandonment obligations are classified as public regulatory duties rather than provable financial claims, receivers cannot abandon uneconomic wells under insolvency statutes, granting environmental liabilities de facto super-priority that wipes out secured creditor recoveries.
+- **PROOF:** In Orphan Well Association v. Grant Thornton Ltd., 2019 SCC 5 (Redwater), the Supreme Court of Canada ruled AER abandonment and reclamation orders are non-provable public duties rather than bankruptcy claims, forcing liquidation proceeds from producing wells to pay AROs ahead of secured lenders—a rule later extended beyond oil and gas in Re Mantle Materials Group. ([source](https://www.scc-csc.ca/judgments-jugements/cb/2019/37627/))
+
+### `OIL-081` — offshore_predecessor_decommissioning_liability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a divestiture of late-life offshore Outer Continental Shelf leases with buyer ARO-assumption indemnities as a permanent release from plugging and abandonment liability.
+- **WHEN:** When divesting or underwriting balance-sheet liabilities for mature offshore oil and gas platforms, wells, and pipelines in federal OCS waters.
+- **WHY:** Federal OCS decommissioning liability attaches joint-and-severally to every prior lessee in the chain of title when the obligation accrued; if a thinly capitalized buyer files Chapter 11 and returns idle blocks, BOEM/BSEE compels predecessors to fund 100% of P&A costs regardless of contractual indemnities.
+- **PROOF:** After Apache sold Gulf of Mexico Shelf assets to Fieldwood Energy for ~$3.75B in 2013, Fieldwood's August 2020 Chapter 11 (facing $9B–$12B in BOEM/BSEE decommissioning estimates) pushed ~187 leases back onto predecessors under 30 CFR § 556.604 / § 250.1701, forcing Apache to book a $1.2B contingent liability ($446M net loss) and hitting BP (~$422M) and Chevron. ([source](https://media.clarkhill.com/wp-content/uploads/2021/03/15103947/THE-FIELDWOOD-ENERGY-SAGA.pdf))
+
+### `OIL-083` — sec_full_cost_ceiling_test (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ignore the 12-month trailing first-day-of-month pricing lag under SEC Regulation S-X Rule 4-10 when modeling full-cost E&P book equity and debt covenants.
+- **WHEN:** When auditing full-cost upstream E&P balance sheets, net-worth loan covenants, or post-acquisition purchase price allocations during volatile commodity cycles.
+- **WHY:** Because the Rule 4-10 ceiling test averages 12 historical first-day-of-month prices rather than forward strips, sharp or prolonged commodity drops force cumulative non-cash write-downs that cannot be written back up when spot prices recover, permanently eroding book equity.
+- **PROOF:** Under SEC Regulation S-X Rule 4-10 full-cost accounting, E&P issuers must run a quarterly ceiling test using the unweighted arithmetic average of the first-day-of-the-month commodity price for the preceding 12 months, triggering mandatory non-cash impairment write-downs whenever capitalized costs exceed the ceiling. ([source](https://www.sec.gov/Archives/edgar/data/1506932/000110465913082888/R12.htm))
+
+### `OIL-084` — midstream_dedication_365_rejection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build dedicated midstream gathering pipelines or underwrite ship-or-pay Minimum Volume Commitments assuming acreage dedications automatically survive Chapter 11 rejection as real property covenants.
+- **WHEN:** When drafting upstream-midstream gathering, processing, and MVC dedication contracts tied to dedicated oil and gas acreage.
+- **WHY:** If a gathering dedication applies only to severed hydrocarbons at the wellhead or lacks strict state-law privity and real-property conveyance language, a distressed E&P debtor can reject the contract under 11 U.S.C. § 365, leaving the midstream operator with stranded pipe and a general unsecured claim.
+- **PROOF:** In In re Sabine Oil & Gas Corp., the bankruptcy court authorized the debtor under 11 U.S.C. § 365 to reject midstream gathering agreements as executory contracts because under applicable Texas law they lacked horizontal/vertical privity and failed to touch and concern the mineral estate as covenants running with the land. ([source](https://www.hfblaw.com/blog/take-it-or-leave-it-gathering-agreements-in-a-post-sabine-world))
+
+### `OIL-085` — vpp_stream_bankruptcy_recharacterization (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER embed lender-like default acceleration, minimum volume guarantees, or downside price floors inside a Volumetric Production Payment or metal stream intended to sit outside a bankruptcy estate.
+- **WHEN:** When structuring non-dilutive commodity financings via Volumetric Production Payments (VPPs), ORRIs, or mineral streaming agreements.
+- **WHY:** When a funder retains debt-like protections instead of bearing genuine mineral-in-place production and price risk, bankruptcy courts recharacterize the transaction as a disguised financing, pulling the revenue stream back into the debtor's estate and priming or cramming down the funder.
+- **PROOF:** As analyzed in Chapter 11 litigation such as In re ATP Oil & Gas, courts evaluate risk-shifting, remedies upon default, and pricing mechanics to decide whether a purported VPP or stream conveyance is a disguised secured loan subject to the automatic stay, cramdown, DIP priming, or unsecured status if backup liens were unperfected. ([source](https://www.willkie.com/publications/2015/04/business-reorganization-and-restructuring-digest))
+
+### `OIL-086` — carved_out_production_payment_tax (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a carved-out Volumetric Production Payment as an immediate asset sale for U.S. federal income tax simply because it is conveyed as a real-property interest for bankruptcy insulation.
+- **WHEN:** When modeling after-tax cash flows, gain/loss recognition, and depletion eligibility for U.S. oil, gas, and mining production-payment financings.
+- **WHY:** U.S. tax law intentionally diverges from state property law: IRC § 636(a) treats a carved-out VPP as debt rather than a sale, leaving the producer taxed on future production revenues dedicated to repaying the VPP and denying the buyer cost/percentage depletion on an economic interest.
+- **PROOF:** Under IRC § 636(a), a carved-out production payment is statutorily treated as a mortgage loan on the mineral property rather than an economic interest transferred out, meaning upfront cash is non-taxable loan proceeds and extracted production used to satisfy the VPP remains gross income to the operator. ([source](https://www.law.cornell.edu/cfr/text/26/1.636-1))
+
+### `OIL-088` — hedge_variation_margin_squeeze (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enter large short swap or collar derivative hedges without sizing cash/LOC revolver headroom for overnight variation-margin calls during violent upward price spikes.
+- **WHEN:** When executing forward commodity swaps or collars to lock in E&P debt-service cash flows under margined ISDA or exchange-cleared credit support annexes.
+- **WHY:** Physical reserves in the ground are illiquid while derivative variation margin settles daily in cash; a sharp price rally triggers immediate multi-hundred-million-dollar collateral calls before wellhead revenues are collected, creating a paradoxical liquidity crisis at peak commodity prices.
+- **PROOF:** During the 2022 natural gas price surge toward ~$10/mmBtu, out-of-the-money short derivative hedges forced U.S. gas producers including EQT Corporation and Chesapeake Energy to post massive overnight cash collateral and letters of credit for variation-margin calls despite holding appreciating physical gas reserves. ([source](https://www.sec.gov/Archives/edgar/data/33213/000003321323000008/eqt-20221231.htm))
+
+### `OIL-090` — percentage_depletion_65_percent_cap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume statutory oil-and-gas percentage depletion provides an unconditional tax shield during low-income or debt-restructuring years without enforcing the 65% taxable-income cap.
+- **WHEN:** When modeling U.S. after-tax royalty distributions, IRC § 263(c) IDC-heavy drilling budgets, or distressed E&P tax shields.
+- **WHY:** Because IRC § 613A(d)(1) caps percentage depletion at 65% of taxable income, aggressive upfront Intangible Drilling Cost expensing or commodity downturn losses shrink taxable income toward zero and strand expected percentage-depletion benefits.
+- **PROOF:** Under IRC § 613A(d)(1), an independent producer or royalty owner's aggregate oil and gas percentage depletion deduction is strictly capped at 65% of taxable income (computed before depletion and certain loss carrybacks), causing deductions to be disallowed or deferred into carryover when taxable income collapses. ([source](https://www.law.cornell.edu/uscode/text/26/613A))
 
 ### `OIL-013` — sour_service_metallurgy (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume ambient or sub-ambient operating temperatures protect wet H2S steel equipment from sulfide stress cracking.
@@ -245,6 +293,18 @@
 - **WHY:** Extreme blowout flow and axial loads induce elastic buckling that pushes the drill pipe off-center against the wellbore wall outside the blind shear ram's cutting blades, defeating the guillotine even when nitrogen accumulators fire.
 - **PROOF:** Failure Point Docs & Fractograph (citing Det Norske Veritas forensic examination): the 400-ton Cameron BOP blind shear ram fired, but elastic buckling pushed the drill pipe ~3 inches off-center outside the blade path so it could not shear and seal. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
 
+### `OIL-082` — asset_transfer_bonding_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite late-life onshore oilfield acquisitions or divestitures assuming legacy blanket-bond caps remain transferable to the buyer.
+- **WHEN:** When modeling M&A exits or rollup acquisitions of mature, stripper, or idle onshore wells in states enacting orphan-well transfer statutes.
+- **WHY:** Transfer-triggered full-cost bonding rules force buyers to lock up cash or surety capacity equal to 100% of undiscounted P&A and restoration costs upon title transfer, often exceeding the remaining PV-10 of producing cash flows and rendering mature assets unsaleable.
+- **PROOF:** California Assembly Bill 1167 (the Orphan Well Prevention Act) requires any acquirer of marginal, low-producing, or idle oil and gas wells to post upfront financial assurance bonds covering 100% of estimated plugging, abandonment, and site restoration costs, stalling traditional late-life asset transfers. ([source](https://www.gov.ca.gov/wp-content/uploads/2023/10/AB-1167-Signing.pdf))
+
+### `OIL-087` — rbl_borrowing_base_redetermination (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size E&P liquidity buffers assuming Reserve-Based Lending revolver capacity remains fixed between borrowing cycles like a standard corporate credit line.
+- **WHEN:** When managing working capital, CapEx budgets, and revolver utilization for upstream E&P companies financed with Reserve-Based Lending facilities.
+- **WHY:** RBL banks cut internal price decks during commodity downturns, slashing the borrowing base below already-drawn balances and triggering mandatory deficiency paydowns or cash-collateral traps precisely when operating cash flows shrink and equity markets close.
+- **PROOF:** Upstream RBL facilities undergo semi-annual spring/fall (plus ad hoc) borrowing base redeterminations off Proved Developed Producing (PDP) reserve reports discounted by lender price decks; falling oil/gas prices create immediate borrowing base deficiencies with short cure periods (e.g., 6 months) or debt acceleration into Chapter 11. ([source](https://www.energypolicy.columbia.edu/publications/reserve-base-lending-and-the-outlook-for-shale-oil-and-gas-finance/))
+
 ### `OIL-005` — live_leak_intervention_hazards (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT strip insulation from, poke with pike poles or hooks, erect scaffolding underneath, or attempt a temporary clamp on a leaking, corroded high-temperature hydrocarbon pipe while the process unit remains online without an isolation valve.
 - **WHEN:** Responding to a hydrocarbon leak on an insulated, high-temperature (e.g., 640°F) refinery line that has no upstream shut-off valve and suspected wall thinning.
@@ -299,7 +359,7 @@
 - **WHY:** Thermal energy from the superheated viscous fuel boils the trapped underlying water layer beneath the high-viscosity liquid cap, producing violent steam-driven frothing and overflow (frothover) even without fire.
 - **PROOF:** Frothover phenomenon in heated viscous-fuel vessels and tanks. ([source](https://en.wikipedia.org/wiki/Boilover))
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+## Tier A — Empirical Failure Modes & Postmortems (7)
 
 ### `OIL-024` — tank_pool_fire_hazards (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume a water-immiscible liquid fuel is immune to boilover solely because it lacks a wide multi-species boiling-point mixture.
@@ -312,6 +372,12 @@
 - **WHEN:** Completing an exploratory deepwater well where pore-pressure and fracture-gradient margins have collapsed after heavy mud losses.
 - **WHY:** A continuous long-string casing relies on a single primary cement barrier pathway from pay zone to wellhead under tighter equivalent circulating density constraints, forfeiting the redundant mechanical barrier of a liner top packer and tieback seal.
 - **PROOF:** Failure Point Docs & Fractograph Macondo postmortem: after stopping drilling at 18,360 ft due to collapsed drilling margin, BP chose a 9-7/8 by 7-inch long-string casing over the liner-and-tieback preferred by internal reviews to save time and millions of dollars. ([source](https://www.youtube.com/watch?v=IEmQOz4967U))
+
+### `OIL-089` — parent_child_frac_hit_interference (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate virgin "parent" well type curves directly onto tight infill "child" wells without discounting for fracture-driven interference and parent depletion.
+- **WHEN:** When booking proved undeveloped (PUD) drilling locations and spacing infill wells adjacent to producing unconventional shale parent wells.
+- **WHY:** Depleted parent drainage zones act as pressure sinks that draw child-well hydraulic fractures asymmetrically, watering out or sanding off the parent well while leaving the child well with permanently lower EUR and forcing SEC reserve write-downs.
+- **PROOF:** In unconventional shale plays such as the Permian Basin, fracturing infill child wells near depleted parent wells induces "frac hits" (fracture-driven interactions) that disrupt reservoir pressure and permanently degrade Estimated Ultimate Recovery (EUR) across parent and/or child wells, triggering SEC proved-reserve downward revisions and asset impairments. ([source](https://petro.ai/blog/calculating-eur-change-for-a-frac-hit-parent-well-positive-negative-neutral/))
 
 ### `OIL-020` — pipeline_cathodic_protection (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT rely solely on passive galvanic sacrificial-anode cathodic protection for long steel pipelines; power the protection system with an external DC electrical source.

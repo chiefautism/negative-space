@@ -1,9 +1,15 @@
-# Mining, Tailings Dams & Geotech (`48` distilled walls · `1` Diamond S3)
+# Mining, Tailings Dams & Geotech (`56` distilled walls · `2` Diamond S3)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
+
+### `GEO-078` — sovereign_concession_constitutionality (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sink multi-billion-dollar mine CapEx or underwrite a mineral stream on an executive concession renewal without verifying domestic constitutional procurement and legislative ratification validity.
+- **WHEN:** When committing project finance, stream deposits, or construction CapEx to greenfield or renewed mining concessions in politically contested jurisdictions.
+- **WHY:** A host-country Supreme Court can retroactively invalidate a duly passed concession law on constitutional or procedural bidding grounds, instantaneously zeroing out revenue while keeping massive sunk CapEx trapped under care-and-maintenance and years-long ISDS arbitration.
+- **PROOF:** In November 2023, Panama's Supreme Court unanimously ruled Law 406 unconstitutional following protests over lack of competitive bidding, shutting down First Quantum Minerals' ~$10B Cobre Panamá mine (~5% of Panama GDP), triggering ~$20B ISDS claims and forcing streamer Franco-Nevada to write down >$1B (~$1.17B) to near zero in SEC disclosures. ([source](https://www.mining.com/franco-nevadas-panama-arbitration-set-for-2026-hearing/))
 
 ### `GEO-041` — msha_warrantless_inspection_authority (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER refuse warrantless entry to an MSHA inspector or demand a search warrant before allowing a Mine Act inspection.
@@ -94,6 +100,42 @@
 - **WHEN:** Challenging warrantless federal safety inspections of an aggregate quarry under Marshall v. Barlow's, Inc. as distinct from underground coal mining.
 - **WHY:** Congress incorporated the 1966 Metal and Nonmetallic Mine Safety Act into the 1977 Federal Mine Safety and Health Act (30 U.S.C. Sec. 802(h)(1)), placing surface stone and gravel quarries inside the statutory 'mine' regime where warrantless inspections survive Fourth Amendment scrutiny.
 - **PROOF:** Marshall v. Halquist Stone Co. (E.D. Wisconsin, 1981-04-28), rejecting Halquist's attempt to invoke Marshall v. Barlow's, Inc. against 30 U.S.C. Sec. 802(h)(1) and Sec. 813 warrantless inspections. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GEO-079` — resource_nationalism_equity_seizure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume legacy mining-convention tax stabilization clauses prevent a host state from enforcing retroactive equity dilution and physical bullion seizures.
+- **WHEN:** When operating producing gold or base-metal mines in frontier jurisdictions undergoing regime changes or mining-code overhauls.
+- **WHY:** Sovereign authorities hold physical leverage over borders, customs permits, personnel, and on-site doré inventories; they can halt exports and seize bullion to force distressed renegotiation long before international ICSID tribunals can issue enforceable awards.
+- **PROOF:** Mali's August 2023 Mining Code (Law No. 2023-040) lifted combined state and local investor equity participation up to 35% and stripped tax exemptions, culminating in operational shutdowns at Barrick's Loulo-Gounkoto complex, detention of senior staff, state seizure of gold stocks, and ICSID arbitration before a multi-hundred-million-dollar settlement. ([source](https://www.afronomicslaw.org/category/analysis/barrick-mining-corporation-v-republic-mali-loulo-gounkoto-mining-complex-icsid))
+
+### `GEO-080` — sovereign_export_tax_assessment (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER export unrefined mineral concentrates through offshore trading affiliates without stress-testing against punitive sovereign export bans and retroactive tax assessments exceeding mine equity.
+- **WHEN:** When exporting mineral concentrates or doré from developing-market jurisdictions under scrutiny for under-declared export values.
+- **WHY:** Tax authorities can freeze concentrate exports while compounding multi-decade retroactive valuation claims with statutory penalties and interest that exceed national GDP, paralyzing cash flow until the operator surrenders equity ownership or joint-venture control.
+- **PROOF:** In July 2017, the Tanzania Revenue Authority served Acacia Mining (Bulyanhulu and Buzwagi mines) with a $190B tax, penalty, and interest assessment ($40B alleged unpaid taxes plus $150B penalties/interest covering 2000–2017) alongside concentrate export bans, collapsing equity value and forcing majority owner Barrick to buy out minorities and form the Twiga Minerals JV. ([source](https://www.internationaltaxreview.com/article/2a68raha94goaj1qeqb59/acacias-190-billion-tanzania-tax-bill-sends-shockwaves-through-mining-sector))
+
+### `GEO-081` — mineral_royalty_tax_stacking (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model host-country gross mineral royalties as automatically deductible against corporate income tax in mine-level after-tax cash flow projections.
+- **WHEN:** When underwriting mine feasibility NPVs, sensitivity tables, or sliding-scale royalty regimes in copper and bulk-commodity jurisdictions.
+- **WHY:** Disallowing deductibility of revenue-based mineral royalties from Corporate Income Tax stacks a gross-revenue tax directly on top of net-income tax, creating double taxation that wipes out equity margins during commodity downturns even when operating cash flow is thin.
+- **PROOF:** Zambia's prior Mineral Royalty Tax (MRT) regime disallowed deducting MRT when computing Corporate Income Tax (CIT), subjecting copper miners to double taxation and >100% effective marginal tax burdens in low-margin cycles and stalling exploration investment until Zambia re-introduced MRT deductibility. ([source](https://bowmanslaw.com/insights/zambia-re-introduces-the-deductibility-of-the-mineral-royalty-for-corporate-income-tax-assessment-purposes/))
+
+### `GEO-082` — smcra_self_bonding_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on unsecured corporate balance-sheet self-bonding to cover surface-mining reclamation liabilities whose eligibility disappears during commodity downturns.
+- **WHEN:** When managing reclamation financial assurance for capital-intensive surface coal or hardrock mines under SMCRA or state bonding rules.
+- **WHY:** Self-bonding qualification depends on financial-ratio and credit-rating thresholds that fail right when commodity prices collapse, triggering mandatory emergency replacement with cash trusts, letters of credit, or third-party surety bonds that drain revolver liquidity into bankruptcy.
+- **PROOF:** Entering 2015–2016 Chapter 11 restructurings, Peabody Energy, Arch Coal, and Alpha Natural Resources carried $2.4B–$3.6B in combined SMCRA self-bonded reclamation liabilities that became worthless unsecured promises, prompting state regulators to mandate replacement with surety/LOC collateral and permanently reshape successor capital structures. ([source](https://ieefa.org/resources/ample-evidence-least-12-states-coal-companies-are-no-position-meet-their-cleanup))
+
+### `GEO-083` — ore_grade_continuity_write_down (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit underground mine development CapEx on wide-spaced resource drilling in structurally complex gold deposits without dense infill verification of orebody continuity.
+- **WHEN:** When transitioning structurally complex, high-grade vein or shear-hosted gold projects from inferred/indicated resource models into underground shaft sinking and mill construction.
+- **WHY:** Interpolating sparse surface drill intercepts across folded, discontinuous shoots systematically overstates mineralized tonnage and continuity; once underground headings expose barren internal waste, unit mining costs explode and trigger immediate impairment and insolvency.
+- **PROOF:** After reporting 1.129M oz of indicated mineral resources in 2013 at its Phoenix Gold Project (F2 Gold System, Red Lake), Rubicon Minerals' underground drilling revealed far more erratic, discontinuous mineralization than modeled, forcing development suspension, drastic resource cuts, SEC/SEDAR write-downs, and CCAA creditor protection. ([source](https://www.sec.gov/Archives/edgar/data/1057791/000105779113000068/ex992.pdf))
+
+### `GEO-085` — streaming_offshore_transfer_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route international mineral streams through low-tax offshore subsidiaries without pricing arm's-length onshore parent capital-raising and structuring markups defensible against tax-authority transfer-pricing clawbacks.
+- **WHEN:** When structuring cross-border royalty and metal-streaming vehicles that finance foreign mines via offshore subsidiaries using onshore public-market capital.
+- **WHY:** Domestic revenue authorities attack offshore streaming structures by attributing stream profits to onshore executive management and equity/debt capital raising, triggering multi-year retroactive reassessments, compounding interest, and punitive transfer-pricing penalties.
+- **PROOF:** The Canada Revenue Agency pursued Wheaton Precious Metals (formerly Silver Wheaton) over 2005+ Cayman Islands subsidiary streaming income for hundreds of millions in back taxes and penalties, settling in December 2018 only after raising the Canadian parent's service-fee markup from 20% to 30% (including capital-raising costs) to keep foreign stream income untaxed in Canada. ([source](https://www.wheatonpm.com/news/news-details/2018/Wheaton-Precious-Metals-Reaches-Settlement-on-Canadian-Tax-Dispute-Regarding-Foreign-Income/default.aspx))
 
 ### `GEO-002` — acid_rock_drainage (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER disturb sulfide-rich rock formations or coastal/estuarine acid sulfate soils via large-scale excavation without isolating oxidation runoff from watercourses.
@@ -209,7 +251,7 @@
 - **WHY:** Penetrating an unvented, pressurized pocket rapidly discharges flammable coalbed methane into active workings, creating an explosive atmosphere upon contact with an ignition source.
 - **PROOF:** Coal-mine explosions caused by breaching trapped coalbed methane ("firedamp") pockets—historically termed "bags of foulness" when highly pressurized—in bituminous coal seams and adjacent strata. ([source](https://en.wikipedia.org/wiki/Firedamp))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+## Tier A — Empirical Failure Modes & Postmortems (13)
 
 ### `GEO-068` — seismic_soil_liquefaction_mechanisms (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
@@ -282,6 +324,12 @@
 - **WHEN:** When specifying ground-motion selection criteria to represent in-situ seismicity for large tailings dams under strong earthquakes.
 - **WHY:** Scalar time-domain and source IMs omit how the dam's dynamic filtering interacts with record frequency content, allowing compliant records to cause drastically different crest settlements up to global failure.
 - **PROOF:** arXiv paper "Screening of seismic records to perform time-history dynamic analyses of tailings dams: a power-spectral based approach" (2020-09-14) reports that records compliant with IMs including PGA, AI, CAV, distance, and duration still produce insignificant damage up to global failure. ([source](http://arxiv.org/abs/2009.06426v2))
+
+### `GEO-084` — nugget_effect_stope_dilution (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER project mill-head gold grades directly from unadjusted block models in extreme nugget-effect epithermal deposits without tight stope-dilution controls and bulk-sample reconciliation.
+- **WHEN:** When designing underground stopes, grade-control sampling grids, and mill-feed reconciliation protocols for coarse-gold or nugget-effect epithermal deposits.
+- **WHY:** Extreme nugget effects skew small-core assays while stope overbreak adds zero-grade wall rock; even modest unmodeled dilution sharply depresses mill head grade and recoverable ounces per tonne, compressing operating margins beneath fixed-cost debt service.
+- **PROOF:** At Pretium Resources' high-grade epithermal Brucejack Mine (Valley of the Kings, British Columbia), extreme nugget-effect gold distribution made ore-grade reconciliation, unexpected mining dilution, and strict stoping discipline critical operational variables required to prevent mill-head grades from diverging below reserve block models. ([source](https://cmic-footprints.laurentian.ca/sites/default/files/mcleish_2016smc_mcgill_university_phd_british_columbia_canada_other_mineral_deposit_types_epithermal_au.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

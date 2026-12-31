@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`113` distilled walls · `24` Diamond S3)
+# Power Grids, Blackouts & Dams (`120` distilled walls · `26` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (82)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -112,6 +112,18 @@
 - **WHEN:** Developing or financing merchant Battery Energy Storage Systems (BESS) or residential VPP aggregations in deregulated ISO markets like ERCOT where ancillary procurement caps are fixed.
 - **WHY:** Grid ancillary services (ECRS, RRS, Regulation) have rigid, finite MW procurement ceilings; rapid fleet doubling saturates the order book within 12-18 months, collapsing clearing prices >70% and pushing assets into lower-margin energy arbitrage where midday solar also compresses spreads.
 - **PROOF:** Modo Energy benchmarks show ERCOT fleet-average BESS revenues collapsed >71% YoY from ~$192/kW-year ($16/kW-month) in 2023—shortly after June 2023 ECRS launch—to ~$55/kW-year ($4.63/kW-month) in 2024 as AS (~70-80%+ of prior income) saturated. ([source](https://modoenergy.com/research/en/ercot-battery-energy-storage-revenues-energy-markets-ancillary-services-capacity-location-owners-operators-annual-report-2024))
+
+### `GRID-153` — utility_tort_rate_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume constitutional strict liability for utility wildfires guarantees rate-case recovery from captive ratepayers.
+- **WHEN:** Operating investor-owned electric transmission or distribution grids in jurisdictions enforcing inverse condemnation without cost-recovery safe harbors.
+- **WHY:** Under California Article I, Section 19 and Barham v. Southern California Edison, courts impose strict liability on IOUs for equipment-sparked wildfires regardless of negligence. Yet utility commissions independently apply strict hindsight prudence tests to block passing those billions into customer rates, creating a fatal solvency pincer.
+- **PROOF:** After the 2007 Witch, Guejito, and Rice fires ($2.4B claims), the CPUC denied SDG&E's $379M rate-recovery request under Public Utilities Code § 451's prudent-manager standard—upheld on appeal—while the same inverse-condemnation pincer drove PG&E into Jan 2019 Chapter 11 over >$30B in wildfire liabilities and a $25.5B settlement. ([source](https://www.utilitydive.com/news/sdge-urges-quick-action-by-california-supreme-court-on-wildfire-cost-recov/543288/))
+
+### `GRID-156` — utility_ratemaking_constitutional_law (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume the Fifth Amendment Takings Clause bars regulators from disallowing sunk costs of cancelled utility plants.
+- **WHEN:** Evaluating recovery risk on cancelled or indefinitely delayed regulated generation and transmission projects in US jurisdictions.
+- **WHY:** Under Duquesne Light v. Barasch, regulators are not constitutionally required to use a prudent-investment formula; they may apply strict "used and useful" statutes to deny both return on and amortization of cancelled assets that never render public service.
+- **PROOF:** In Duquesne Light Co. v. Barasch, 488 U.S. 299 (1989), the U.S. Supreme Court upheld Pennsylvania's statutory "used and useful" exclusion barring recovery of abandoned nuclear plant CapEx so long as the utility's overall rate structure remains just and reasonable. ([source](https://www.eba-net.org/wp-content/uploads/2023/02/25_8EnergyLJ3031987.pdf))
 
 ### `GRID-020` — hydro_dam_engineering (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT assume soils emerging from multi-year drought can absorb extreme storm runoff at baseline rates when managing reservoir inflows and damaged spillways.
@@ -406,6 +418,36 @@
 - **WHEN:** Securitizing or accounting for residential and C&I solar-plus-storage leases where battery hardware forms a material share of capitalized system value.
 - **WHY:** Unlike 25-year silicon PV panels, lithium-ion batteries suffer calendar/cycle capacity fade and sharp capex price deflation; faster-than-modeled degradation or hardware obsolescence forces downward residual-value write-downs that erode SPE collateral coverage.
 - **PROOF:** SEC 10-K filings for residential solar-plus-storage operators disclose that sales-type lease net investments rely on estimated unguaranteed residual values of hardware, creating collateral and impairment risk if battery values decline or degrade. ([source](https://www.sec.gov/Archives/edgar/data/1375877/000110465926041976/R10.htm))
+
+### `GRID-151` — post_isa_transformer_stranding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER commit GPU debt or build capex on an approved Interconnection Service Agreement before substation transformers ship
+- **WHEN:** When sequencing GPU procurement, construction financing, and commercial RFS dates after utility queue approval
+- **WHY:** Signing an Interconnection Service Agreement no longer clears the critical path: 3-to-4-year substation transformer and transmission backlogs strand completed shells and GPU debt with zero revenue while six months of energization slip cuts project IRR nearly in half.
+- **PROOF:** PJM data (Data Center Knowledge, May 2026) shows projects took 3+ years to sign an ISA plus 4+ more years waiting downstream post-approval (21 GW stuck in engineering/procurement); Wood Mackenzie cites substation transformer lead times >160 weeks (up to 210 weeks). Data Center Frontier shows a 6-month delay halves a 60 MW facility's IRR from 17.1% to 8.8%. ([source](https://www.datacenterknowledge.com/energy-power-supply/why-ai-data-center-projects-face-years-of-delays-after-approval))
+
+### `GRID-152` — rto_large_load_curtailment_mandate (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite firm 99.99% uptime colocation in PJM or SPP without matching dedicated generation or upgrade cost buffers
+- **WHEN:** When siting >20 MW AI data centers in PJM, SPP, or ERCOT wholesale transmission footprints
+- **WHY:** Federal and RTO large-load rules increasingly condition fast-track interconnection on non-firm curtailable service or 100% network-upgrade cost assignment, violating standard enterprise/AI SLAs unless backed by expensive Bring-Your-Own-Generation (BYOG) capacity.
+- **PROOF:** PJM's Independent Market Monitor filed a Nov 25, 2025 FERC complaint to block large data centers unless reliably served without blackouts after data center load drove $16.6B in higher capacity costs; DOE's Oct 23, 2025 § 403 ANOPR assigns 100% network upgrade costs to >20 MW loads and PJM's NCBL proposal mandates priority curtailment. ([source](https://www.utilitydive.com/news/pjm-data-center-interconnection-market-monitor-ferc-complaint/806527/))
+
+### `GRID-154` — first_of_a_kind_rate_recovery (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT fund first-of-a-kind utility generation inside a regulated rate base without binding pre-approved abandonment recovery.
+- **WHEN:** Deploying unproven IGCC, clean-coal, or experimental generation assets within a traditional cost-of-service regulated utility subsidiary.
+- **WHY:** Cost-of-service regulation imposes asymmetric technology risk: upside is capped at authorized ROE, while commissioning failures and cost tripling trigger "used and useful" disallowances and forced asset conversion—wiping out multiples of subsidiary equity.
+- **PROOF:** Southern Company's Mississippi Power Kemper IGCC plant ballooned from a $2.2B-$2.9B budget to ~$7.5B before the coal gasifier was abandoned to run on natural gas alone, forcing >$6B in shareholder write-downs, ratepayer refunds, and federal investigations. ([source](https://www.utilitydive.com/news/doj-opens-investigation-into-kemper-plant-as-southern-warns-of-possible-ma/553936/))
+
+### `GRID-155` — nuclear_megaproject_prudency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on initial regulatory project certification to shield multi-billion-dollar generation CapEx overruns from rate-base caps.
+- **WHEN:** Executing multi-year regulated nuclear or baseload construction under state public service commission monitoring dockets.
+- **WHY:** When EPC contractors collapse and schedules slip across multiple rate cycles, commissions pivot from ongoing construction monitoring to negotiated settlement caps that permanently strip billions of overrun CapEx from the rate base, leaving equity to absorb unrecoverable debt service.
+- **PROOF:** On Georgia Power's Plant Vogtle Units 3 & 4 expansion (exceeding $10B for Georgia Power's share), a 2023 Georgia Public Service Commission stipulation capped capital cost recovery from ratepayers at ~$7.56B and forced shareholders to absorb a $2.6B disallowance. ([source](https://psc.ga.gov/site/assets/files/7668/media_advisory_8_30_23_vogtle_prudency_stipulation.pdf))
+
+### `GRID-157` — regulated_water_balance_sheet (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER load a price-capped utility with heavy inflation-indexed debt solely because its Regulatory Capital Value (RCV) is inflation-linked.
+- **WHEN:** Structuring Whole Business Securitizations or acquisition leverage for regulated water or grid utilities under five-year RPI/CPIH price reviews.
+- **WHY:** Index-linked debt accretes inflation directly onto principal every period, whereas RCV inflation adjustments trickle into cash flows slowly over multi-year price determinations. Inflation spikes balloon nominal leverage and break interest-cover buffers just as mandatory CapEx spikes.
+- **PROOF:** Thames Water's heavy RPI/CPIH index-linked bond stack drove statutory net debt above £15B while Ofwat's PR24 framework demanded massive sewage/network CapEx and ~70% target gearing with dividend restrictions, forcing emergency debt-for-equity restructuring talks. ([source](https://www.ofwat.gov.uk/wp-content/uploads/2024/12/PR24-final-determinations-Aligning-risk-and-return-appendix.pdf))
 
 ### `GRID-137` — synchroscope_breaker_closing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.

@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`202` distilled walls · `28` Diamond S3)
+# Manufacturing & Medical Devices (`207` distilled walls · `29` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (125)
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -112,6 +112,12 @@
 - **WHEN:** When matching glaze thermal expansion to a clay body on functional ware with rims or sharp edges.
 - **WHY:** When the clay contracts more than the glaze during cooling, it squeezes the glaze under extreme compression until razor-sharp chunks of glaze violently pop off the surface—a defect known as shivering.
 - **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") warns that shivering—when glaze shrinks less than the body—is far more dangerous than crazing because chunks of glaze literally pop off sharp edges like rims. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-283` — itar_ddtc_deemed_export (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT skip DDTC registration or let foreign-national machinists view customer CAD/CAM files simply because your CNC shop never ships parts outside the U.S.
+- **WHEN:** When a domestic CNC job shop or 3D-printing bureau quotes, programs, or machines any article on the U.S. Munitions List (USML).
+- **WHY:** Under 22 CFR § 122.1, engaging in the business of manufacturing USML defense articles or furnishing defense services inside the U.S. requires DDTC registration even with zero physical exports; moreover, allowing H-1B visa holders, green-card applicants, or unvetted foreign-national employees or visitors to access CAD blueprints, G-code, or shop-floor drawings constitutes an illegal deemed export carrying statutory penalties exceeding $1.2M per violation, 3-to-5-year Consent Agreements with a Special Compliance Officer (SCO), and debarment.
+- **PROOF:** 22 CFR § 122.1 domestic USML manufacturing registration mandate and DDTC enforcement framework (>$1.2M statutory penalty per violation, 3-5 year Consent Agreements, mandatory external Special Compliance Officer). ([source](https://deccs.pmddtc.state.gov/ddtc_public?id=ddtc_kb_article_page&sys_id=384b968adb3cd30044f9ff621f961941))
 
 ### `MFG-169` — fdm_post_processing (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on acetone vapor smoothing to cure Z-axis inter-layer weakness in upright-printed ASA parts
@@ -569,6 +575,18 @@
 - **WHY:** Unlike uniform ambient e-commerce SKUs, irregularly shaped perishables jam custom robotics while rotating weekly menus prevent line stabilization, locking in massive fixed depreciation and startup labor inefficiencies that collapse plant gross margins and force distressed asset-light divestitures.
 - **PROOF:** Blue Apron's 500,000 sq ft Linden, NJ automated facility (opened 2017) operated as its 'worst margin operating center' during ramp per SEC 10-K/executive disclosures; in June 2023 Blue Apron offloaded Linden and Richmond facilities to FreshRealm for up to $50M ($25M upfront) under a 10-year exclusive fulfillment deal. ([source](https://www.sec.gov/Archives/edgar/data/1701114/000155837022002191/aprn-20211231x10k.htm))
 
+### `MFG-282` — proprietary_warranty_burn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bundle multi-year maintenance or theft-recovery warranties onto vehicles built with proprietary, non-standard drivetrain and electronic modules.
+- **WHEN:** When architecting hardware BOMs and bundled service/warranty plans for connected e-bikes or micro-mobility vehicles.
+- **WHY:** Custom e-shifters, frame-integrated batteries, and bespoke motor controllers lock third-party bike shops out of the repair ecosystem, forcing 100% of field failures back onto company-owned service centers and turning high component failure rates into uncapped cash-drain liabilities.
+- **PROOF:** VanMoof burned >$180M in VC, lost nearly €80M/year in both 2021 and 2022, and entered Dutch bankruptcy in July 2023 with €143.8M in debt after high failure rates in its proprietary e-shifters and custom electronics overwhelmed its "Peace of Mind" warranty and Bike Hunter repair obligations. ([source](https://nltimes.nl/2023/08/23/vanmoof-debts-144-million-euros-went-bust))
+
+### `MFG-285` — marketplace_spread_compression (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on reverse-bid digital manufacturing marketplace portals for core machine utilization without auditing true spindle-hour margin after platform spread capture.
+- **WHEN:** When a CNC job shop or 3D-printing bureau fills machine capacity through software-enabled on-demand manufacturing marketplaces.
+- **WHY:** Two-sided manufacturing marketplaces monetize the spread between AI-driven buyer quotes and algorithmically compressed supplier payouts—extracting 30% to 35%+ gross margin on parts—leaving participating job shops absorbing setup, CAM, and first-article scrap risk at depressed effective hourly rates.
+- **PROOF:** Xometry Form 10-K & investor disclosures (AI dynamic buyer quoting minus algorithmically minimized supplier payouts yielding 30%–35%+ marketplace gross margins, alongside ~88% Supplier Services ad margins). ([source](https://investors.xometry.com/static-files/cc7ede7a-66cd-45fe-b154-17f1b376d5a3))
+
 ### `MFG-014` — ivd_liquid_handling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run automated liquid-handler mixing and aspiration steps on PCR Master Mix without bubble/foam mitigation or foam-aware aspiration verification.
 - **WHEN:** During automated IVD enrichment processing on liquid handlers (e.g., Hamilton Microlab STAR) performing sequential mixing and small-volume aspiration of PCR Master Mix.
@@ -725,13 +743,19 @@
 - **WHY:** A bankruptcy trustee uses strong-arm creditor powers to strip imperfectly marked statutory tool liens down to general unsecured claims paying pennies on the dollar, and downstream verified-statement payments can extinguish unperfected builder liens entirely.
 - **PROOF:** Under the Michigan Special Tools Lien Act (MCL 570.541 et seq.), the court in C.G. Automation v. Key Plastics held that placing identity tags on removable risers or separate plates fails the permanent-marking requirement, invalidating the toolmaker's statutory lien in bankruptcy. ([source](https://www.wnj.com/updates/moldbuilders-tool-builders-beware-permanent-means-permanent/))
 
+### `MFG-284` — export_control_rfq_routing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT email customer CAD models, blueprints, or metal-powder specs to offshore estimators or overseas bureaus solely to generate quotes before ITAR/EAR screening.
+- **WHEN:** When an on-demand 3D-printing bureau or CNC shop routes RFQs internationally for DFM review, quoting, or overflow production.
+- **WHY:** Electronically transmitting controlled technical data abroad purely to obtain a price quote or supplier bid constitutes an unauthorized export under ITAR § 128.11 and EAR, triggering simultaneous DDTC, BIS, and DOJ False Claims Act enforcement when parts link to DoD or NASA programs.
+- **PROOF:** 3D Systems Corp. (~$27M Feb/Mar 2023 coordinated settlement: DDTC $20M 36-month Consent Agreement with $10M suspended + SCO, BIS $2.77775M for 19 EAR violations, and DOJ FCA $2.27M-$4.54M) after Quickparts emailed aerospace/spacecraft CAD and metal alloy powder data to China and Germany for quotes. ([source](https://www.justice.gov/usao-ndtx/pr/3d-printing-company-pay-454-million-settle-false-claims-act-allegations-export))
+
 ### `MFG-007` — electronic-components (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT use non-solid aluminum electrolytic capacitors whose liquid electrolyte composition has not been chemically validated against internal corrosion and gas evolution under load.
 - **WHEN:** High-volume PC and power electronics (motherboards, video cards, power supplies) incorporating sealed, non-solid aluminum electrolytic capacitors.
 - **WHY:** A faulty electrolyte formulation corrodes the internal capacitor structure while generating gas; because the aluminum can is sealed, gas pressure builds until the capacitor case physically ruptures, causing premature board-level failure.
 - **PROOF:** The 1999–2007 Capacitor Plague across major electronics brands (motherboards, video cards, power supplies), traced to Taiwanese-manufactured capacitors with faulty electrolyte composition. ([source](https://en.wikipedia.org/wiki/Capacitor_plague))
 
-## Tier A — Empirical Failure Modes & Postmortems (81)
+## Tier A — Empirical Failure Modes & Postmortems (82)
 
 ### `MFG-155` — small_batch_enclosure_manufacturing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts ("semi-custom") is inexpensive in small production quantities.
@@ -1200,6 +1224,12 @@
 - **WHEN:** Visually inspecting dried, unfired glazed bisqueware before loading it into the glaze kiln.
 - **WHY:** Detachment caused by oil, dust, overfired bisque, or lateral shrinkage occurs invisibly at the hidden interface beneath the glaze coat, so relying on outward smoothness sends compromised ware into the kiln where it parts and crawls.
 - **PROOF:** Washington Street Studios ("Understanding Pottery Chapter 19 Glaze Defects", part 4) warns that subsurface bond failure is invisible from the outside, making a bad bond look like a great glaze application before firing. ([source](https://www.youtube.com/watch?v=zO-X-0BnPRc))
+
+### `MFG-281` — msl_floor_life_popcorning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER populate PCBs with authentic gray-market plastic-packaged ICs lacking SAE AS6496 chain-of-custody without IPC/JEDEC J-STD-020 baking verification
+- **WHEN:** Assembling surface-mount boards using broker-sourced, surplus, or aged-date-code integrated circuits during component shortages
+- **WHY:** Even 100% genuine, non-counterfeit chips suffer silent moisture ingress and lead oxidation when stored outside sealed dry-packs. Standard automated pick-and-place reflow temperatures flash absorbed moisture inside the mold compound, cracking dies or lifting wire bonds invisibly until boards fail months later in the field.
+- **PROOF:** Authentic gray-market components outside SAE AS6496 authorized channels routinely arrive with compromised Moisture Barrier Bags (MBBs), missing desiccant/HICs, or expired floor life; reflowing moisture-laden ICs exceeding IPC/JEDEC J-STD-020 MSL limits causes instant internal steam vaporization, die delamination ("popcorning"), and latent field failures with zero OCM warranty. ([source](https://www.ozdisan.com/componentbyozdisan/en/all/moisture-sensitivity-level))
 
 ### `MFG-037` — component-manufacturing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER manufacture or source specialty chemical components (such as electrolytic capacitor formulations) from an informally copied competitor trade-secret recipe acquired via employee defection without full analytical chemistry verification.

@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`119` distilled walls · `24` Diamond S3)
+# Investing, Trading & Financial Risk (`157` distilled walls · `37` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -106,6 +106,72 @@
 - **WHEN:** Scaling high-cost non-bank digital SMB lending in markets where deposit-funded commercial banks and subsidized SBA programs serve prime borrowers
 - **WHY:** Creditworthy SMBs use expensive fintech credit only briefly until establishing bankable operating history, then refinance ("graduate") into low-cost bank or SBA loans. Repeat borrowers disproportionately skew toward deteriorating credits rejected by banks, while raising interest rates to offset rising losses accelerates prime-borrower exit (Stiglitz-Weiss adverse selection), collapsing LTV-to-CAC ratios.
 - **PROOF:** Funding Circle exited the US market in June 2024—selling its US unit to iBusiness Funding for ~£33M and surrendering its SBA SBLC license—after group pre-tax losses widened to £33.2M in 2023 amid heavy US cash burn against incumbent bank and SBA competition. ([source](https://businesscloud.co.uk/news/funding-circle-disposes-of-loss-making-us-business/))
+
+### `FIN-168` — net_capital_haircuts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size a single-issuer market-making or block-facilitation position above 10% of tentative net capital without pre-modeling the undue concentration surcharge.
+- **WHEN:** Managing concentrated overnight or intraday inventory inside a broker-dealer computing net capital under SEC Rule 15c3-1.
+- **WHY:** Once a single-name position crosses 10% of tentative net capital, Rule 15c3-1(c)(2)(vi) stacks a punitive undue concentration haircut onto the excess slice, shrinking final net capital non-linearly and triggering forced inventory liquidations or capital-withdrawal freezes.
+- **PROOF:** SEC Rule 15c3-1(c)(2)(vi) imposes an additional undue concentration charge (typically an extra 50% on top of the standard market-risk haircut) on any non-exempt security position exceeding 10% of tentative net capital. ([source](https://www.sec.gov/about/offices/oia/oia_market/key_rules.pdf))
+
+### `FIN-170` — broker_dealer_registration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a U.S. off-exchange proprietary trading broker-dealer budget assuming Exchange Act Rule 15b9-1 exempts you from FINRA membership and regulatory fees.
+- **WHEN:** Launching or operating a non-customer proprietary trading firm executing across multiple exchanges, ATSs, or off-exchange venues.
+- **WHY:** The 2023 amendment to Rule 15b9-1 eliminated the proprietary-trading carve-out, compelling cross-market prop firms into mandatory FINRA membership, supervisory compliance overhead, and potential Trading Activity Fee (TAF) exposure on off-exchange sales not covered by Notice 23-16.
+- **PROOF:** SEC August 2023 Final Rule amending Exchange Act Rule 15b9-1 to strip the off-exchange proprietary-trading exemption, paired with FINRA Regulatory Notice 23-16 restricting Trading Activity Fee (TAF) exemptions exclusively to proprietary fills on exchanges where the firm is already a member. ([source](https://www.finra.org/rules-guidance/notices/23-19))
+
+### `FIN-171` — short_sale_locate_exemptions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume your Reg SHO Rule 203(b)(2)(iii) bona-fide market-maker locate exemption remains valid if your clearing firm carries an unclosed fail-to-deliver in that ticker.
+- **WHEN:** Market-making or shorting hard-to-borrow equities through a third-party clearing broker under SEC Regulation SHO.
+- **WHY:** Under Reg SHO Rule 204(b), a single unclosed settlement fail at the clearing firm drops both the clearing participant and every introducing broker-dealer routing through it into the penalty box, stripping even bona-fide market makers of locate-free shorting in that security until pre-borrowed.
+- **PROOF:** SEC Regulation SHO Rule 204(b) and FINRA Reg SHO guidance establishing that an unclosed fail-to-deliver at a clearing participant locks out all introducing broker-dealers routing through it from shorting without a pre-borrow, overriding Rule 203(b)(2)(iii) market-maker exceptions. ([source](https://www.finra.org/rules-guidance/guidance/reports/2025-finra-annual-regulatory-oversight-report/regulation-sho))
+
+### `FIN-177` — warehouse_receipt_attornment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat blank-endorsed warehouse receipts as valid legal delivery or transfer of constructive possession in a commodity repo without formal warehouse operator attornment.
+- **WHEN:** Structuring commodity inventory repos, buy-back financing, or collateralized metal loans under English law or cross-border port storage.
+- **WHY:** Under Section 29(4) of the Sale of Goods Act 1979, ordinary warehouse receipts are mere evidential tokens of bailment—not documents of title like bills of lading or LME warrants. Without the warehouse keeper formally attorning to the new holder, handing over endorsed receipts fails to effect legal delivery, blocking recovery of the repurchase price if metal is missing or locked down.
+- **PROOF:** Mercuria Energy Trading Pte Ltd v Citibank NA [2015] EWHC 1481 (Comm) (Qingdao port metals scandal): Citibank failed to obtain summary judgment for the $270M repurchase price after tendering blank-endorsed warehouse receipts without warehouse attornment. ([source](https://www.casemine.com/judgement/uk/5a8ff7dd60d03e7f57eb28a9))
+
+### `FIN-180` — exchange_trade_cancellation_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price exchange-cleared commodity futures fills as irreversible legal entitlements during disorderly short squeezes without modeling exchange rulebook cancellation risk.
+- **WHEN:** Trading illiquid or squeeze-prone exchange commodity contracts or relying on executed fills to flatten physical or options exposure.
+- **WHY:** Exchange rulebooks grant clearing houses broad emergency powers to suspend trading and retroactively void executed trades to avert systemic clearing failure, leaving winning longs exposed on offsetting physical or OTC legs. English courts confirmed that canceling trades under exchange powers does not unlawfully infringe property rights under human rights law.
+- **PROOF:** Elliott Associates & Jane Street v LME (March 2022): LME suspended nickel trading and cancelled ~$12B in trades; English courts rejected Elliott's ~$472M damages claim and upheld LME's cancellation authority. ([source](https://www.stephensonharwood.com/insights/court-of-appeal-finds-for-london-metal-exchange-in-elliott-nickel-trade-cancellation-litigation/))
+
+### `FIN-189` — vamp_ratio_double_counting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model Visa monitoring risk solely off net chargeback-to-sales percentages without tracking combined TC40 fraud and TC15 dispute double-counts
+- **WHEN:** Underwriting Card-Not-Present payment portfolios or building dispute-prevention flows for payment processors and PayFacs
+- **WHY:** Under the Visa Acquirer Monitoring Program (VAMP), the ratio numerator sums both TC40 fraud alerts and TC15 chargebacks over TC05 settled transactions. A single unauthorized transaction reported as TC40 that escalates into a TC15 chargeback counts twice in the numerator, doubling the effective rate and triggering $8-per-item fines or acquirer portfolio breach.
+- **PROOF:** Visa Acquirer Monitoring Program (VAMP) calculates (TC40 + TC15) / TC05, capping merchants at 1.5% Excessive (with a 1,500-event monthly floor) effective April 1, 2026 and acquirer portfolios at 0.5% Above Standard / 0.7% Excessive, with $8 per excess disputed/fraud transaction. ([source](https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf))
+
+### `FIN-190` — mtl_permissible_investment_exclusion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER count foreign-corridor receivables, >30-day agent balances, or fiat assets against crypto liabilities toward state MTL permissible investments
+- **WHEN:** Managing treasury liquidity and capital adequacy for state-licensed money transmitters or stablecoin/remittance ramps
+- **WHY:** State examiners test permissible investments continuously at all times, not just quarter-end, and strip out illiquid foreign receivables, trapped emerging-market balances, >30-day delegate receivables, and mismatched fiat/crypto assets—creating an instant statutory trust deficiency and license suspension even when the company is GAAP solvent.
+- **PROOF:** CSBS Model Money Transmission Modernization Act (MTMA) Section 10.03 (adopted across 35+ states) enforces continuous 100% coverage, caps single-delegate receivables at 10%, excludes >30-day/doubtful/undue-risk foreign receivables, and requires like-kind virtual-currency matching (mirroring 23 NYCRR Part 200). ([source](https://www.csbs.org/sites/default/files/2023-02/CSBS%20Money%20Transmission%20Modernization%20Act.pdf))
+
+### `FIN-198` — infrastructure_refinancing_economics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model 100% of post-construction debt refinancing spread compression into PFI/PPP sponsor equity IRR projections.
+- **WHEN:** Underwriting greenfield PPP equity returns predicated on refinancing high-margin construction debt once completion risk expires.
+- **WHY:** Standardized PPP/PFI regimes classify post-completion margin compression or tenor extensions as "qualifying refinancing gains" subject to mandatory authority approval and 50% to 70% cash clawbacks, evaporating modeled equity IRR lift.
+- **PROOF:** HM Treasury standardized PFI/PF2 contracts and refinancing codes enforce mandatory public-sector gain-sharing clawbacks—historically splitting qualifying refinancing windfalls 50:50 to 70:30—requiring authority consent and capping private sponsor upside. ([source](https://www.gov.uk/government/publications/pfippp-finance-guidance))
+
+### `FIN-199` — litigation_finance_duration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite litigation-finance debt capacity or fund liquidity using concluded-case Weighted Average Life (WAL) when active portfolio duration is lengthening and carries 6-to-10-year appellate tails.
+- **WHEN:** Structuring debt maturities, hurdle rates, or fixed-multiple pricing for commercial litigation finance portfolios
+- **WHY:** Litigation settlements follow a skewed survival curve where fast wins exit early and drag-out cases stay stuck in appeals or sovereign collection. Funding multi-year active cases with shorter-dated corporate debt creates an asset-liability refinancing crunch while time decay crushes realized IRR on capped multiples.
+- **PROOF:** Burford Capital's 2024 and 2025 Form 10-K filings report concluded-asset WAL at 2.6 years (87%/83% ROIC, 26% IRR) while active deployed WAL stretched from 3.1 years (2024) to 3.3 years (2025) against ~4.5-4.7 year debt WAM, and outlier cases like Petersen/YPF (filed 2015) exceeded 10 years. ([source](https://www.sec.gov/Archives/edgar/data/1714174/000171417426000007/bur-20251231.htm))
+
+### `FIN-203` — unregistered_broker_dealer_platform_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER collect transaction-linked sourcing fees on direct platform primary securities offerings without a registered broker-dealer.
+- **WHEN:** Selling continuous series of Regulation A+ fractional asset securities directly through a platform's own web checkout.
+- **WHY:** Repeatedly marketing series offerings for transaction-based fees or facilitating secondary ATS resales without Exchange Act § 15(a) broker-dealer registration exposes the issuer to SEC enforcement and Section 29(b) investor rescission demands for full principal plus interest.
+- **PROOF:** Masterworks 2025 Form 1-A (CIK 0001956601) warns in Risk Factors that Masterworks is not a registered broker-dealer under the Securities Exchange Act of 1934 or state laws and could face claims that direct primary sales and ATS facilitation require broker-dealer registration. ([source](https://www.sec.gov/Archives/edgar/data/1956601/000149315225011207/partiiandiii.htm))
+
+### `FIN-172` — after_hours_pin_risk (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave near-the-money short options positions unflattened into the 4:00 p.m. ET expiration close assuming OTM settlement or protective spread legs eliminate overnight assignment risk.
+- **WHEN:** Managing an options market-making or volatility-arbitrage book into expiration Friday under OCC Rule 805.
+- **WHY:** OCC Rule 805 gives option holders until 5:30 p.m. ET—90 minutes after the 4:00 p.m. equity close—to submit Contrary Exercise Advices; post-close earnings or macro news lets counterparties selectively exercise OTM shorts after protective long legs have lapsed, leaving unhedged Monday stock exposure.
+- **PROOF:** OCC Rule 805 Exercise-by-Exception ($0.01 ITM automatic exercise at 4:00 p.m. ET) combined with the 5:30 p.m. ET Contrary Exercise Advice deadline documented in Nasdaq/OCC expiration guidance. ([source](https://listingcenter.nasdaq.com/rulebook/phlx/rules/Phlx%20Options%206B))
 
 ### `FIN-051` — trading_desk_governance (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** NEVER promote or move a middle-office compliance employee onto an active front-office derivatives trading desk without independent, tamper-proof oversight and strict control separation.
@@ -341,11 +407,137 @@
 - **WHY:** Uncapped upfront commissions on gross funded volume without clawbacks reward brokers for churning existing borrowers into second, third, and fourth simultaneous daily-ACH MCAs ("stacking") or fee-heavy "reverse consolidations." Combined daily debits rapidly exceed the merchant's operating cash margin, guaranteeing strategic default or bankruptcy and destroying net recovery across all stacked positions.
 - **PROOF:** Industry ISO channel structures documented in Troutman litigation analyses and OnDeck 10-K/regulatory records pay 5%–15%+ commissions on funded volume; NYAG's Yellowstone Capital case detailed 18,000+ merchants trapped in stacked daily-ACH advances up to 820% APR. ([source](https://www.troutman.com/insights/in-re-kossoff-pllc-takeaways-for-smb-lenders-and-funders/))
 
+### `FIN-169` — joint_back_office_margin (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER structure a proprietary trading desk inside a Joint Back Office (JBO) account without keeping liquidating equity strictly above $1,000,000 and above SEC haircut levels.
+- **WHEN:** Using a Regulation T § 220.7 JBO arrangement with a carrying broker-dealer to obtain exempt proprietary margin leverage.
+- **WHY:** If account equity drops below the $1M floor or below SEC Rule 15c3-1 position haircuts, the carrying broker must absorb the deficiency as a dollar-for-dollar deduction against its own net capital, forcing immediate position liquidation or JBO termination regardless of strategy alpha.
+- **PROOF:** Regulation T (12 CFR § 220.7) and FINRA JBO interpretive rules requiring at least $1,000,000 in minimum liquidating equity (exclusive of ownership stock in the carrying firm) and mandating direct SEC Rule 15c3-1 net-capital deductions on carrying brokers for any JBO haircut shortfall. ([source](https://www.finra.org/rules-guidance/notices/00-51))
+
+### `FIN-173` — adverse_selection_sniping (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price passive limit-order market-making spreads off average realized volatility without subtracting winner-take-all stale-quote sniping losses.
+- **WHEN:** Quoting continuous two-sided passive liquidity on continuous limit order books against faster cross-venue arbitrageurs.
+- **WHY:** Because latency arbitrage is a winner-take-all 5-10 microsecond race consuming ~20% of major equity volume, even marginally slower market makers suffer systematic adverse selection whenever their stale quotes get picked off before cancel messages arrive.
+- **PROOF:** Aquilina, Budish & O'Neill (2022 QJE / FCA Occasional Paper, BIS summary): exchange message-level data shows 5-10 microsecond latency-arbitrage races drive ~20% of FTSE 350 volume and impose a ~0.42-0.5 bps (~£60M/yr UK, ~$5B/yr global) tax on passive liquidity. ([source](https://www.bis.org/publications/working-paper-955-quantifying-high-frequency-trading-arms-race))
+
+### `FIN-178` — commodity_repo_risk_allocation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a commodity repo sale of metal backed by third-party-authenticated warehouse receipts is void for common mistake if the receipts later prove forged.
+- **WHEN:** Acting as seller or intermediary in structured metal repo trades relying on warehouse operator verification of receipts.
+- **WHY:** English Commercial Court precedent holds that standard repo contracts allocate the risk of counterfeit or non-existent collateral to the seller, so common mistake does not void the trade even when the warehouse operator mistakenly authenticated the forged receipts. Warehouse operators also shield themselves with limitation clauses tested under UCTA 1977, leaving the repo seller exposed.
+- **PROOF:** Natixis v Marex Financial and Access World [2019] EWHC 2549 (Comm): Natixis recovered tens of millions in hedge close-out losses from seller Marex on forged nickel warehouse receipts mistakenly authenticated by Access World. ([source](https://www.nortonrosefulbright.com/content/dam/nrf-eds/media-library/files/nrf/inside-disputes/inside-disputes-six-key-cases-on-commodities-disputes-question-3.pdf))
+
+### `FIN-179` — variation_margin_liquidity_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hedge long physical inventories or forward production 1:1 with centrally cleared short futures without committed cash lines sized for extreme intraday variation-margin spikes.
+- **WHEN:** Running hedged physical metal or natural gas books where futures hedges mark-to-market daily while physical cargoes monetize slowly.
+- **WHY:** Variation margin is symmetric in accounting but asymmetric in liquidity timing: when prices spike violently, short paper hedges generate immediate intraday cash calls from clearing houses while paper gains on physical inventory cannot be monetized or pledged instantaneously. Procyclical margin models escalate cash demands precisely when credit dries up, triggering insolvency or bailouts.
+- **PROOF:** 2022 LME nickel crisis (prices >$100,000/tonne; LME Clear faced ~$20B intraday margin calls on Tsingshan hedges) and Dutch TTF gas surge (€227–€339/MWh in 2022, forcing a multi-billion-euro German state bailout of Uniper). ([source](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202211_01~173476301a.en.html))
+
+### `FIN-184` — fcpa_benchmark_manipulation_nexus (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume foreign state-oil-company bribery risks only DOJ FCPA exposure while staying insulated from US derivatives regulators if you trade around price benchmarks.
+- **WHEN:** Sourcing physical crude or fuel oil tenders from state-owned enterprises while trading swaps or futures settled against Platts Market on Close (MOC) assessments.
+- **WHY:** US regulators now link overseas tender corruption directly to Commodity Exchange Act (CEA) fraud and benchmark manipulation jurisdiction. Securing corrupt tender advantages or skewing physical trades during Platts MOC windows triggers dual DOJ criminal FCPA forfeitures plus massive CFTC manipulation penalties and disgorgement.
+- **PROOF:** DOJ & CFTC enforcement sweep (>$1.7B combined penalties): Vitol paid $163M+ including a $95M CFTC penalty tying foreign bribery to Platts fuel-oil benchmark manipulation; Glencore paid >$1.1B (DOJ/CFTC); Gunvor paid $661M (DOJ Ecuador); Trafigura paid ~$126M (DOJ Brazil). ([source](https://www.gibsondunn.com/wp-content/uploads/2021/01/what-the-cftcs-settlement-with-vitol-inc-portends-about-enforcement-trends.pdf))
+
+### `FIN-185` — cat_bond_liquidity_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER package lower-layer indemnity catastrophe bonds from litigation-stressed primary insurers inside open-ended UCITS funds with frequent NAV redemptions
+- **WHEN:** Structuring retail or open-ended UCITS cat-bond funds and marking secondary ILS books immediately after catastrophe landfall
+- **WHY:** In thin post-landfall OTC markets, dealers widen quotes to price unknown loss creep and trapped-collateral lockup before claims adjusters even inspect sites, forcing daily/weekly NAV vehicles to crystallize artificial losses or fire-sale notes to meet redemptions.
+- **PROOF:** Following Hurricane Ian's Sept 28, 2022 Florida landfall (Verisk $42B-$57B estimate), the Swiss Re Global Cat Bond Index fell ~10% and its US hurricane sub-index ~32% by Sept 30 on thin dealer quotes embedding liquidity and trapped-collateral discounts, forcing UCITS funds to book NAV markdowns on Florida indemnity bonds that later settlements partly reversed (index ended 2022 down 2.2%). ([source](https://algopolis.eu/glossary/hurricane-ian-shock-to-the-cat-bond-market))
+
+### `FIN-186` — ucits_unlisted_threshold (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT cure a UCITS 10% unlisted-asset breach by cross-listing illiquid stocks on thin venues like TISE
+- **WHEN:** When an open-ended UK or EU UCITS fund approaches the 10% NAV limit on unquoted or unlisted equities.
+- **WHY:** Thin technical listings do not create real trading depth; during redemption waves, early redeemers exit at stale NAVs (first-mover advantage) while remaining investors are trapped, triggering regulatory redress orders.
+- **PROOF:** FCA Final Notice (Apr 2024) on Link Fund Solutions over LF Woodford Equity Income Fund (suspended June 3, 2019) cited TISE secondary listings to bypass the 10% unlisted cap; preliminary redress reached £298M, settling up to £230M. ([source](https://www.fca.org.uk/publication/decision-notices/woodford-investment-management-ltd-2025.pdf))
+
+### `FIN-187` — marketing_rule_hypothetical_performance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER publish annualized short-window backtests or model returns on public sites without audience-relevance policies
+- **WHEN:** When marketing hedge fund, SMA, or quantitative strategies via websites, apps, or mass pitch decks.
+- **WHY:** SEC Marketing Rule 206(4)-1 bars hypothetical performance unless written policies ensure it matches the specific recipient's financial situation—which public distribution inherently fails—resulting in strict enforcement sweeps.
+- **PROOF:** In Aug 2023, SEC fined Titan Global Capital Management >$1M ($850K penalty, $192,454 disgorgement, $7,598 interest) under Rule 206(4)-1 for advertising 2,700% annualized crypto returns from a 3-week window without written relevance policies. ([source](https://www.sec.gov/newsroom/press-releases/2023-153))
+
+### `FIN-191` — weekend_bank_closure_stablecoin_depeg (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER back a 24/7 redeemable stablecoin or instant crypto-fiat ramp with uninsured commercial bank deposits lacking weekend settlement rails
+- **WHEN:** Designing stablecoin reserve custody, mint/redeem liquidity, or weekend crypto-fiat market-making desks
+- **WHY:** Traditional Fedwire and commercial banking rails shut down Friday evening through Monday morning while on-chain DEXs and perpetual markets trade 24/7. A bank receivership or cutoff on Friday afternoon traps reserves behind closed settlement windows, triggering immediate secondary-market depegs and redemption bank runs before reserves can be wired out.
+- **PROOF:** When Silicon Valley Bank was seized by the FDIC on Friday, March 10, 2023, $3.3 billion of Circle's USDC cash reserves were frozen over the weekend while Uniswap and Curve traded nonstop, depegging USDC to $0.87-$0.88 until U.S. government intervention. ([source](https://www.galaxy.com/insights/research/usdcs-fall-below-usd1-sends-ripples-across-defi))
+
+### `FIN-192` — non_cls_fx_herstatt_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price or settle emerging-market FX corridors assuming CLS Payment-versus-Payment protection eliminates Herstatt gap exposure
+- **WHEN:** Executing cross-border FX settlement or liquidity provisioning in non-G10 and emerging-market currency corridors
+- **WHY:** CLS Payment-versus-Payment (PvP) only covers 18 currencies, forcing emerging-market legs onto gross bilateral correspondent settlement across misaligned time zones and weekend/holiday calendars. One leg pays out hours or days before the counter-currency settles, exposing full principal—not just mark-to-market spread—to counterparty default.
+- **PROOF:** BIS Triennial Survey data shows ~$2.2 trillion of daily deliverable FX turnover (nearly one-third of all global deliverable FX, up from $1.9T) remains exposed to Herstatt settlement risk because CLS PvP natively settles only 18 major sovereign currencies. ([source](https://www.bis.org/publications/qr-202212/fx-settlement-risk-unsettled-issue))
+
+### `FIN-193` — em_corridor_capital_control_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER quote emerging-market B2B pay-in/pay-out spreads off official spot FX rates without pricing capital-control repatriation and bond-hedge costs
+- **WHEN:** Operating local-collection cross-border acquiring or payout corridors in capital-controlled emerging markets
+- **WHY:** Strict central-bank repatriation gates (such as Argentina's CEPO or Nigerian FX rationing) trap collected local currency onshore while merchants demand hard-currency USD/EUR settlement. Processors must either absorb parallel-market FX haircuts and expensive sovereign-bond conversion spreads or freeze merchant payouts, collapsing corridor unit economics.
+- **PROOF:** dLocal Limited's Form 20-F filings disclose multi-million-dollar local merchant and corporate balances constrained by Argentina's CEPO capital controls, sovereign-bond repatriation hedging structures, IAS 29 hyperinflation adjustments, and Nigerian official-versus-parallel FX spreads. ([source](https://www.sec.gov/Archives/edgar/data/1846832/000095017023011942/dlo-20221231.htm))
+
+### `FIN-194` — nacha_unauthorized_return_ceiling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance instant payout or stablecoin mints against inbound ACH debits without enforcing controls below Nacha's 0.5% unauthorized return ceiling
+- **WHEN:** Offering instant ACH bank-funding into remittances, wallets, or crypto/stablecoin on-ramps
+- **WHY:** Because ACH debits settle asynchronously and consumers can file R10/R29 unauthorized returns weeks after instant payout or irreversible on-chain withdrawal, fraudsters drain funds while pushing the ODFI/Third-Party Sender past the rolling 60-day 0.5% unauthorized ceiling, causing sponsor-bank termination of ACH rails.
+- **PROOF:** Nacha Operating Rules enforce a strict 0.5% Unauthorized Entry Return Rate cap (return codes R05, R07, R10, R29) measured over a rolling 60-day period; breaching it triggers mandatory ODFI inquiry, fines, and suspension of ACH origination privileges. ([source](https://www.nacha.org/rules/ach-network-risk-and-enforcement-topics))
+
+### `FIN-195` — fleet_abs_collateral_triggers (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance high-volatility fleet assets through ABS Variable Funding Notes without stress-testing mark-to-market collateral deficiency and OEM concentration triggers
+- **WHEN:** Structuring bankruptcy-remote vehicle ABS facilities, dynamic overcollateralization tests, and fleet equity cushions
+- **WHY:** Rental fleet ABS facilities run continuous mark-to-market valuation tests and OEM concentration caps; when secondary prices fall, collateral deficiency triggers force immediate cash equity injections or rapid amortization right as operating cash flow weakens.
+- **PROOF:** Hertz Vehicle Financing III LLC (HVF III) 2024 Form 10-K disclosures: declining EV fair values pressured ABS asset-coverage and fleet equity cushions, requiring formal May 2024 facility amendments to cut the Tesla concentration limit and extend Series 2021-A Variable Funding Notes. ([source](https://www.sec.gov/Archives/edgar/data/47129/000165785325000015/htz-20241231.htm))
+
+### `FIN-197` — warehouse_lending_double_pledging (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance funds on warehouse credit lines or purchase ABS pools based on originator-reported loan tapes without independent electronic chattel-paper and VIN-level lien control
+- **WHEN:** Funding subprime auto or equipment warehouse revolvers and auditing collateral uniqueness prior to securitization
+- **WHY:** Relying on paper-trail attestations and delayed perfection lets distressed originators pledge the exact same VIN/contract across multiple warehouse lenders, wiping out senior collateral recovery overnight upon bankruptcy.
+- **PROOF:** Tricolor Holdings LLC (Sept 2025 Chapter 7; Dec 2025 DOJ SDNY indictment; Aug 2026 SEC complaint): executives raised >$1.9B in ABS and ~$900M-$1B in warehouse debt by fabricating loans, masking delinquencies, and double-pledging identical auto receivables across facilities. ([source](https://www.sec.gov/newsroom/press-releases/2026-77-sec-charges-former-executives-fraud-connection-19-billion-collapse-subprime-auto-lender-tricolor))
+
+### `FIN-200` — irrevocable_bid_disclosure_deregulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on municipal auction deregulation to drop pre-sale disclosures for irrevocable bids or house-backed guarantees.
+- **WHEN:** Designing catalog disclosures and bidder terms for lots backed by third-party irrevocable bids in New York.
+- **WHY:** Removing city-level DCA signage rules creates a false sense of legal freedom; undisclosed third-party guarantee fee-sharing or reserve manipulation still exposes auctioneers to statutory buyer avoidance under NY UCC § 2-328 and state consumer-fraud claims that destroy room confidence.
+- **PROOF:** New York City Council's 2022 deregulation repealed municipal DCA licensing and specific city-level disclosure mandates for chandelier bidding and irrevocable bids/guarantees, but houses remain exposed to NY UCC § 2-328, NY General Business Law, and common-law fraud remedies if bidding mechanics mislead buyers. ([source](https://www.charlesrussellspeechlys.com/en/insights/expert-insights/quick-reads/102hsam-surprise-deregulation-of-new-yorks-auction-market-what-why-and-what-next/))
+
+### `FIN-201` — art_backed_loan_collateral_perfection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT extend art-backed loans relying solely on borrower wall-display custody or unacknowledged third-party warehouse receipts.
+- **WHEN:** Structuring recourse or non-recourse credit facilities collateralized by high-value art stored in homes or freeports.
+- **WHY:** A UCC-1 filing alone does not stop a borrower from physically moving or double-selling collateral, nor does it defeat a warehouseman's lien; without physical possession or a binding tri-party bailee attornment, the lender loses operational control upon default.
+- **PROOF:** Day Pitney's art-financing legal guidance establishes that perfecting UCC Article 9 security interests in art collateral requires public UCC-1 filings paired with either lender vault possession or executed third-party bailee/freeport control agreements barring release without lender consent. ([source](https://www.daypitney.com/from-collection-to-collateral-what-families-should-know-about-art-financing))
+
+### `FIN-202` — fractional_manager_going_concern_orphan (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch single-asset Series LLCs without ring-fenced cash reserves covering multi-year storage, insurance, and SEC 1-K reporting independent of the parent.
+- **WHEN:** Operating a multi-series Reg A+ fractional collectibles platform dependent on ongoing primary drop fees to fund overhead.
+- **WHY:** Series LLCs segregate liabilities on paper, yet every series relies on the parent sponsor for vault storage, specialty insurance, Form 1-K audits, and eventual asset liquidation; if primary issuance slows and the sponsor hits going-concern distress, non-voting investors are stranded in orphaned illiquid assets.
+- **PROOF:** RSE Collection, LLC (Rally) Form 1-A POS (CIK 0001688804) discloses an auditor going-concern warning that RSE Markets' liquid capital is insufficient for 12 months of operational obligations across the Company and each listed Series, alongside 0.75% custody fees and up to 50% Free Cash Flow management fees. ([source](https://www.sec.gov/Archives/edgar/data/1688804/000168880423000010/rsec1apos.htm))
+
+### `FIN-204` — art_market_aml_freeport_kyc (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT transfer title to artworks inside bonded freeports or handle €10,000+ European art deals without full UBO and source-of-funds KYC.
+- **WHEN:** Custodying, trading, or financing high-value artworks through bonded freeport warehouses or European art market intermediaries.
+- **WHY:** Freeport storage shields works from immediate customs duties, not AML enforcement; paper title transfers inside freeports trigger FATF/5AMLD KYC mandates and banking de-risking that freeze sale proceeds if beneficial ownership cannot be verified.
+- **PROOF:** White & Case's art-market AML analysis highlights that bonded freeports—historically flagged by FATF for anonymous paper title transfers—alongside EU art dealers and auction houses face statutory AML/KYC customer due diligence and suspicious-activity reporting duties under 5AMLD. ([source](https://www.whitecase.com/insight-alert/money-laundering-issues-art-market))
+
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.
 - **WHEN:** Ingesting free daily OHLCV price feeds for systematic strategy simulation before computing indicators.
 - **WHY:** Unverified free feeds frequently contain missing sessions, bad ticks, or unadjusted spikes; a single corrupted price print can trigger a massive fictional profit in simulation that completely misleads strategy evaluation.
 - **PROOF:** hander quant ('Why Almost Every Backtest Lies: Build an Honest Backtest in Python') warning that free market data contains errors where a single bad price creates a completely fictional fantastic trade. ([source](https://www.youtube.com/watch?v=mzXxkAdfswE))
+
+### `FIN-167` — pre_trade_risk_controls (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on alert-only cumulative capital caps or partial-fleet router deploys without hard, automated pre-trade execution blocks.
+- **WHEN:** Operating an automated equity router or direct-market-access prop desk subject to Exchange Act Rule 15c3-5.
+- **WHY:** Reusing a dormant feature flag during a partial server rollout can trigger legacy execution logic at wire speed, while email-only cumulative loss alerts fail to halt order flow until millions of erroneous orders accumulate billions in unhedged principal exposure.
+- **PROOF:** SEC Release No. 34-70694 against Knight Capital Americas LLC: on Aug 1, 2012, an un-updated server in its SMARS router caused 45-minute losses exceeding $460M ($461M) across 154 stocks with ~$6.65B in unintended positions, resulting in a $12M SEC penalty for violating Rule 15c3-5 and Reg SHO. ([source](https://www.sec.gov/newsroom/press-releases/2013-222))
+
+### `FIN-175` — luld_etf_liquidity_halts (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER leave automated ETF market-making or stop-loss execution algos active using stale primary-exchange reference prices when constituent equities are delayed or halted.
+- **WHEN:** Market-making Exchange-Traded Products (ETPs/ETFs) during market-open gap shocks or NYSE Rule 48 delayed openings.
+- **WHY:** When underlying basket stocks delay opening, ETFs print against stale reference prices and repeatedly trip LULD collars; automated risk controls misread real dislocations as corrupt feeds and withdraw liquidity, causing cascading reopening loops and 20%-40%+ NAV discounts.
+- **PROOF:** SEC Staff Post-Mortem on August 24, 2015: a record 1,278 Limit Up-Limit Down (LULD) halts occurred, with 83% (1,058 pauses across 327 ETPs) hitting ETFs/ETPs and driving temporary secondary discounts of 20% to over 40% below actual NAV. ([source](https://www.sec.gov/files/litigation/admin/2018/33-10463.pdf))
+
+### `FIN-176` — self_trade_wash_compliance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run multiple independent prop strategies under common beneficial ownership on futures exchanges without exchange-native Self-Match Prevention (SMP) enabled.
+- **WHEN:** Operating multi-strategy or multi-pod proprietary trading desks executing simultaneously on CME Group exchanges (CME, CBOT, NYMEX, COMEX).
+- **WHY:** Under CME Rule 534, opposing buy and sell fills between accounts with common beneficial ownership that negate market risk—even via uncoordinated automated bots—constitute prohibited wash trades triggering disciplinary fines, profit disgorgements, and multi-year exchange suspensions.
+- **PROOF:** CME Rule 534 Notices of Disciplinary Action (including fines and profit disgorgements against Virtu Financial subsidiaries and individual prop traders) prohibiting direct/indirect cross-trades and common-ownership wash fills. ([source](https://www.cmegroup.com/notices/disciplinary/2022/07/COMEX-20-1273-BC-2-VIRTU-FINANCIAL-GLOBAL-MARKETS-LLC.html))
 
 ### `FIN-038` — position_sizing (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT raise your bet to a fixed fraction of bankroll after wins without proportionally shrinking it after losses.
@@ -353,7 +545,7 @@
 - **WHY:** Bet sizes ratchet upward during winning streaks while remaining elevated during drawdowns; given an unbounded sequence of trials, an inevitable losing streak strikes at an inflated stake size and exhausts the entire finite bankroll.
 - **PROOF:** Gambler's ruin formulation (Wikipedia): a persistent bettor who raises stakes to a fixed fraction after a win but fails to reduce them after a loss goes broke with certainty, even on positive-EV bets. ([source](https://en.wikipedia.org/wiki/Gambler%27s_ruin))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+## Tier A — Empirical Failure Modes & Postmortems (63)
 
 ### `FIN-065` — manager_selection_and_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
@@ -390,6 +582,18 @@
 - **WHEN:** Trading or shorting deep-ITM American call options or spreads immediately before a large special dividend ex-date
 - **WHY:** Call holders who exercise before the ex-date capture the cash dividend (e.g., $2/share on an 8% DISH payout) ahead of the ex-dividend share drop, triggering mass early exercise, overnight open-interest collapse, and assignment on short call legs.
 - **PROOF:** DISH 1/21/2012 $5/$2.5c credit spread dropping from 52,000 hourly volume and ~550 OI to dead overnight on 2011-11-15 $2/share special ex-dividend ([source](https://money.stackexchange.com/questions/129670/how-is-it-possible-that-these-deep-itm-stock-options-on-dish-went-from-52-000-vo))
+
+### `FIN-174` — exchange_fee_tier_cliffs (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a tick-constrained market-making strategy whose net positive expectancy depends on top-tier monthly exchange maker rebates without modeling tier-miss cliffs.
+- **WHEN:** Pricing passive quoting strategies in $0.01-spread tick-constrained equities under exchange volume-tiered maker-taker schedules.
+- **WHY:** Exchange rebates hinge on non-linear monthly Total Consolidated Volume (TCV) thresholds capped under SEC Rule 610(c) at $0.0030/share; missing a tier cutoff by a fraction of a basis point retroactively slashes per-share rebates across the whole month and pushes marginal algos into negative-EV volume chasing.
+- **PROOF:** SEC Rule 610(c) ($0.0030/share access fee cap) and SEC market-structure releases analyzing volume-tiered maker-taker rebate conflicts and non-linear Total Consolidated Volume (TCV) cliff distortions. ([source](https://www.sec.gov/spotlight/emsac/memo-maker-taker-fees-on-equities-exchanges.pdf))
+
+### `FIN-182` — efp_logistics_basis_blowout (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat London spot bullion and New York futures linked by Exchange-for-Physical (EFP) contracts as fungible when bar-size refining or air-freight bottlenecks can sever delivery.
+- **WHEN:** Running cross-hub bullion or physical-to-futures EFP arbitrage books across London Good Delivery (400 oz) and COMEX deliverable bars.
+- **WHY:** EFP spreads remain tight only while physical metal can be cheaply flown in passenger belly cargo and refined into exchange-deliverable bar specs. When flights ground and refineries shut, deliverable futures decouple from spot hubs, blowing out the EFP basis and triggering massive mark-to-market VaR breaches on hedged books.
+- **PROOF:** March 2020 Gold EFP crisis: COVID-19 grounded passenger cargo flights and shuttered Swiss refineries, blowing the London-COMEX EFP spread out to ~$70/oz; HSBC disclosed a single-day ~$200M loss and 12 VaR breaches that month. ([source](https://www.financemagnates.com/institutional-forex/hsbc-takes-200-million-hit-on-gold-volatility-spurred-by-cocona/))
 
 ### `FIN-055` — corporate_finance (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT repeatedly issue large amounts of overvalued company stock to finance acquisitions of other companies.
@@ -660,6 +864,30 @@
 - **WHEN:** Operating an API middleware layer monetizing transaction volume by onboarding startups onto sponsor banks.
 - **WHY:** Regulators hold the chartered bank—not the middleware—liable for AML look-backs, CIP gaps, and partner exit plans; once consent orders hit, banks ban unvetted startup onboarding and internalize compliance, eliminating the middleware's high-volume startup pipeline.
 - **PROOF:** Amid 2024 sponsor-bank enforcement orders, BaaS middleware Solid abruptly wound down while Treasury Prime executed sweeping layoffs and abandoned fintech acquisition to pivot into selling software directly to banks. ([source](https://www.bankingdive.com/news/treasury-prime-lay-off-40-50-employees-marketing-liaison-direct-fintech-partner-chris-dean/708770/))
+
+### `FIN-181` — stack_and_roll_basis_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER hedge multi-year fixed-price physical supply commitments by stacking and rolling front-month futures without stress-testing cash margin drains across contango-to-backwardation shifts.
+- **WHEN:** Structuring long-term fixed-price refined product or energy delivery contracts hedged with short-term rolling exchange futures.
+- **WHY:** Front-month futures settle in immediate cash while long-term physical supply revenues arrive years later. When spot prices drop or curve basis shifts unfavorably, rolling the futures stack crystallizes massive realized variation-margin cash outflows upfront despite theoretical long-term economic offset, causing fatal liquidity exhaustion.
+- **PROOF:** Metallgesellschaft AG / M&M Refining (1993–1994): Hedging long-term fixed-price heating oil and gasoline supply contracts with rolling short-term futures caused ~$1.3B in losses when oil crashed and basis shifted. ([source](https://drpress.org/ojs/index.php/HBEM/article/view/9403/9160))
+
+### `FIN-183` — borrowing_base_lag_haircut (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume rising commodity prices automatically expand available working capital under borrowing-base facilities fast enough to fund higher-cost replacement cargoes.
+- **WHEN:** Financing physical inventories and receivables under periodic weekly or monthly borrowing-base credit lines during rapid price inflation.
+- **WHY:** Borrowing-base availability resets on lagged periodic reporting schedules while banks apply 20% to 40% liquidity haircuts (advance-rate discounts) on volatile commodities. When prices surge, you need cash immediately at the higher spot price to buy cargoes and post margin, creating an acute liquidity deficit before the next redetermination clears.
+- **PROOF:** ICC / trade finance borrowing-base mechanics: Volatile metal and soft commodity inventories face 20%–40% liquidity haircuts (60%–80% advance rates) with weekly or monthly valuation lags that squeeze cash during rapid price inflation. ([source](https://academy.iccwbo.org/trade-finance/article/a-comprehensive-introduction-to-commodity-trade-finance/))
+
+### `FIN-188` — semiliquid_gating_run_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT pair hard 2%/5% semi-liquid NAV redemption caps with preferential MFN side-letter liquidity carve-outs
+- **WHEN:** When structuring semi-liquid real estate/private credit vehicles or institutional funds with MFN side letters.
+- **WHY:** Once redemption queues breach 2% monthly/5% quarterly caps, MFN-elected shorter lock-ups force managers to liquidate the most liquid assets first for favored LPs while gating and concentrating illiquidity on remaining investors.
+- **PROOF:** Non-listed perpetual vehicles like BREIT/BCRED cap repurchases at 2% monthly and 5% quarterly NAV via pro-rata gating; granting preferential side-letter liquidity via MFN clauses drains liquid reserves onto non-preferred LPs. ([source](https://www.privatedebtinvestor.com/cliffwater-blackstone-cap-redemptions-from-semi-liquid-funds/))
+
+### `FIN-196` — subprime_abs_repurchase_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on originator Representation and Warranty (R&W) repurchase covenants as primary credit protection against collateral fraud in subprime auto ABS
+- **WHEN:** Sizing credit enhancement, subordination, and originator counterparty risk in subprime auto ABS tranches
+- **WHY:** R&W buybacks exhibit acute wrong-way risk: the exact discovery of pervasive powerbooking or invalid collateral that triggers mandatory sponsor repurchases also triggers regulatory fines and warehouse freezes that render the sponsor insolvent.
+- **PROOF:** KBRA auto ABS rating methodology: systemic origination fraud or powerbooking triggers R&W loan-buyback obligations and CFPB/regulatory enforcement simultaneously, bankrupting thinly capitalized originators before they can fund ABS trust repurchases. ([source](https://www.kbra.com/publications/VLpSzykg))
 
 ### `FIN-066` — margin_debt (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT leave even a tiny brokerage margin debit unpaid or assume a small dollar amount shields your credit score.

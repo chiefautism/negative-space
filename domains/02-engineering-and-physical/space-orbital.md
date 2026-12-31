@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`87` distilled walls · `23` Diamond S3)
+# Orbital Mechanics & Spacecraft (`94` distilled walls · `24` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -82,6 +82,12 @@
 - **WHEN:** When designing solid rocket propellant geometry for heavy launch vehicles that cannot actively throttle solid motors during ascent through maximum aerodynamic pressure.
 - **WHY:** Solid motors cannot shut down or throttle electrically after ignition; without forward star-shaped vanes that boost liftoff thrust and then burn away to reduce surface area, peak thrust coincides with Max-Q and overstresses the ascending vehicle structure.
 - **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining the 11-pointed star grain cast into the forward Space Shuttle SRB segment. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-138` — fcc_five_year_deorbit_compliance (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design a propellantless smallsat constellation above ~550 km or assume foreign ITU filings exempt the system from the FCC 5-year deorbit rule.
+- **WHEN:** Selecting orbital altitude, propulsion hardware, and RF licensing jurisdiction for commercial LEO smallsat constellations.
+- **WHY:** Because the FCC binds foreign-licensed operators seeking U.S. RF market access to the 5-year limit, skipping propulsion forces deployment below ~550 km where severe atmospheric drag shortens satellite life and inflates constellation replenishment CapEx.
+- **PROOF:** Under the FCC 5-Year Deorbit Rule (replacing the 25-year voluntary guideline), all LEO satellites under 2,000 km—including foreign-licensed operators seeking U.S. market access—must deorbit within 5 years of mission completion, confining unpropelled passive-drag sats to roughly <400-550 km. ([source](https://www.fcc.gov/document/fcc-adopts-new-5-year-rule-deorbiting-satellites-0))
 
 ### `SPACE-006` — atmospheric_entry_edl (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT model hypersonic reentry heating as primarily skin-friction drag while neglecting frontal gas compression.
@@ -268,6 +274,42 @@
 - **WHEN:** When qualifying electrical connectors feeding battery-powered propellant pump motors on orbital launch vehicles.
 - **WHY:** A connection that tests solid on the ground can become intermittent under ascent vibration, spiking electrical resistance and generating enough heat to melt the plastic potting resin, unplugging the connector, cutting pump power, and shutting down the engine.
 - **PROOF:** Scott Manley ('NASA's Bob & Doug Return To Earth, Making History...') summarizing Rocket Lab's flight failure investigation where vibration caused an intermittent connection to melt potting resin and disconnect the propellant pump motor. ([source](https://www.youtube.com/watch?v=gQRZuQDRUdc))
+
+### `SPACE-135` — rideshare_manifest_and_delay_contracts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign standard rideshare launch agreements assuming symmetric delay remedies or unlimited payload rebooking flexibility across launch windows.
+- **WHEN:** Negotiating rideshare launch contracts and modeling revenue start dates for smallsat payloads dependent on launch dates.
+- **WHY:** Asymmetric rideshare manifests shift schedule carry cost entirely onto the satellite operator: a minor payload readiness slip forfeits 5-10% per rebook up to a hard count cap, whereas the launch provider can delay up to 365 days past the slot window before owing an interest-free refund.
+- **PROOF:** SpaceX SmallSat Rideshare Program terms impose a 5% to 10% rebooking fee and cap the number of customer-initiated rebookings per payload, while allowing customer termination for SpaceX launch delays only after delays exceed 365 days past the end of the designated launch slot—refunding monies paid without interest. ([source](https://web.unica.it/unica/protected/550735/0/def/ref/MAT284794/))
+
+### `SPACE-136` — earth_observation_government_monopsony (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model U.S. defense Earth-observation IDIQ awards or reported RPO backlog as committed recurring SaaS ARR against fixed constellation depreciation.
+- **WHEN:** Forecasting top-line cash flows, debt covenants, and constellation replenishment CapEx for commercial Earth-observation operators.
+- **WHY:** Government monopsony contracts (NRO EOCL, NGA IDIQs) execute via 6-to-12-month funded task orders subject to appropriations timing and modification/cancellation, creating severe quarterly revenue lumpiness against fixed orbital depreciation schedules.
+- **PROOF:** Planet Labs EX-99.1 discloses short-cycle task orders like a $21.9M 1-year NGA Luno B IDIQ extension and $7.5M 6-month U.S. Navy renewal, while BlackSky's 2025 10-K (bksy-20251231.htm) explicitly warns backlog is not a guarantee of future revenue and NRO/EOCL budget timing realignments alter near-term forecasts. ([source](https://www.sec.gov/Archives/edgar/data/1753539/000175353926000049/bksy-20251231.htm))
+
+### `SPACE-137` — earth_observation_capacity_cannibalization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sell dedicated satellite tasking capacity to sovereign defense buyers without pricing the opportunity cost of cannibalized multi-tenant imagery inventory.
+- **WHEN:** Structuring Earth-observation pricing tiers between multi-tenant commercial data subscriptions and sovereign dedicated-capacity leases.
+- **WHY:** Multi-tenant EO models rely on selling the same pixel stream repeatedly at near-zero marginal cost; granting sovereign defense buyers exclusive orbital tasking over high-demand regions reverts the platform into a capacity-capped hardware lease.
+- **PROOF:** Planet Labs (SEC Form 8-K EX-99.1) leaned on sovereign and defense dedicated-capacity deals—including an eight-figure 1-year international Defense & Intelligence dedicated capacity contract across Pelican, SkySat, and PlanetScope plus a 2-year 7-figure Greek deal via ESA—to offset soft broad commercial enterprise demand. ([source](https://www.sec.gov/Archives/edgar/data/1836833/000119312526257401/pl-ex99_1.htm))
+
+### `SPACE-139` — spectrum_milestone_surety_bonds (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT separate launch-manifest contingency planning from FCC spectrum deployment milestones backed by Treasury surety bonds.
+- **WHEN:** Managing FCC spectrum license compliance, launch schedules, and balance-sheet collateral for LEO/MEO satellite constellations.
+- **WHY:** Rideshare slips or launcher anomalies compound into an existential regulatory cliff: missing the FCC deployment percentage forfeits the core RF spectrum asset while simultaneously triggering a U.S. Treasury surety-bond draw against distressed cash.
+- **PROOF:** Under FCC satellite licensing rules (Federal Register 2025-22019 / DOC-428637A2), licensees must hit statutory constellation deployment percentages by fixed deadlines backed by surety/performance bonds; missing milestones triggers license revocation, spectrum forfeiture, and U.S. Treasury bond collection. ([source](https://www.federalregister.gov/documents/2025/12/05/2025-22019/space-modernization-for-the-21st-century))
+
+### `SPACE-140` — space_insurance_rate_and_capacity_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget satellite launch and in-orbit insurance using trailing soft-market loss ratios or assume unlimited per-risk market capacity.
+- **WHEN:** Structuring project finance, insurance coverage limits, and launch CapEx budgets for GEO or high-value LEO spacecraft.
+- **WHY:** The global space insurance premium pool ($550M-$625M) is smaller than a single mega-satellite claim, so one or two anomalies (such as ViaSat-3, Inmarsat-6, or SpainSat NG-2 swinging 2025 loss ratios from 15% to 75%) trigger abrupt carrier exits, rate spikes, and syndication shortfalls.
+- **PROOF:** Back-to-back 2023 losses—ViaSat-3 F1 (~$420M Viasat recovery / ~$770M insured loss estimate) and Inmarsat-6 F2 (~$348M payout)—drove the 2023 space insurance loss ratio past 200% against a global GWP pool of only ~$550M-$625M, with single-risk capacity capped around $300M-$500M and carriers like HDI Global stepping back. ([source](https://growthmarketreports.com/report/space-insurance-market-global-industry-analysis))
+
+### `SPACE-141` — satellite_partial_loss_insurance_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave novel high-throughput satellite deployments partially self-insured or rely on ambiguous constructive-total-loss (CTL) triggers for mechanical subsystem failures.
+- **WHEN:** Negotiating launch-plus-in-orbit space insurance policies and debt-financing covenants for novel spacecraft architectures.
+- **WHY:** A partial mechanical failure (such as an unfurled reflector) can destroy >90% of commercial revenue capacity while keeping the bus alive; without tight CTL throughput thresholds and full insured limits, the operator absorbs massive unhedged CapEx impairment.
+- **PROOF:** Viasat's ViaSat-3 F1 (SEC Form 8-K EX-99.1 / Inmarsat FY23 Consolidated FS) suffered a mechanical reflector deployment failure wiping out over 90% of planned throughput capacity on a partially insured asset, while Inmarsat-6 F2's orbit-raising battery failure required a ~$348M full-policy claim. ([source](https://www.sec.gov/Archives/edgar/data/797721/000119312523254650/d546192dex991.htm))
 
 ### `SPACE-121` — cryogenic_turbopump_fod_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.

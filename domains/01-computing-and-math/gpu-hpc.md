@@ -1,9 +1,9 @@
-# GPU Kernels, HPC & ML Infra (`104` distilled walls · `21` Diamond S3)
+# GPU Kernels, HPC & ML Infra (`109` distilled walls · `21` Diamond S3)
 
 > Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
 
 ### `HPC-007` — gpu_memory_subsystem_architecture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume obfuscating GPU memory coalescing to stop timing side channels requires sacrificing cryptographic throughput or keeping Miss Status Holding Registers (MSHRs) isolated per warp.
@@ -130,6 +130,36 @@
 - **WHEN:** When diagnosing latency spikes or CPU/disk stalls using time-averaged monitoring dashboards.
 - **WHY:** Short bursts hitting 100% utilization for seconds at a time build up run-queue saturation and severe tail latency while averaging out to <= 80% over 5-minute reporting windows, masking the bottleneck completely.
 - **PROOF:** Brendan Gregg's "The USE Method" ("Does Low Utilization Mean No Saturation?"), citing a customer suffering CPU latency spikes whose 5-minute monitoring never exceeded 80% despite hitting 100% CPU for seconds at a time. ([source](https://www.brendangregg.com/usemethod.html))
+
+### `HPC-126` — gpu_depreciation_schedule_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extend GPU accounting useful lives to 6 years while underwriting 5-year amortizing debt against those chips
+- **WHEN:** When modeling unit economics, EBITDA coverage, and debt amortization for leveraged GPU neocloud clusters
+- **WHY:** Straight-line 6-year depreciation artificially inflates GAAP operating income and EBITDA coverage on paper while doing zero to slow cash debt service, causing economic obsolescence on NVIDIA's 18-24 month chip cadence to wipe out operating margins mid-loan.
+- **PROOF:** CoreWeave 2025 Form 10-K extended computing equipment useful life from 5 to 6 years (saving $20M in 2023 expense), yet 2025 net interest of $1,229M drove a $(1,167)M net loss on $5,131M revenue; Kerrisdale modeling shows GB200 EBIT margins drop from ~20.5% (6-yr) to <=0% (4-5 yr). ([source](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm))
+
+### `HPC-127` — gpu_collateral_advance_rate_reset (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite GPU-backed debt or ABS assuming 80% advance rates and 50% Year-3 residual silicon values
+- **WHEN:** When structuring GPU-collateralized delayed draw term loans (DDTLs) or asset-backed securities
+- **WHY:** When a new GPU architecture ships, secondary resale and hourly rental values across every borrower's fleet collapse simultaneously rather than idiosyncratically, triggering correlated LTV covenant breaches and sharp lender advance-rate cuts at refinancing.
+- **PROOF:** AI Realist (Feb 2026) documents H100 rentals falling 80% in 30 months ($8-$10/hr to ~$2), H200 falling 68% in 17 months ($10.60 to $3.39), and B200 falling 73% in 9 months ($14 to <$3), breaching 50%-at-3-years ABS models; Charg reports GPU loan advance rates compressed from 80% to 50-60% by Nov 2026. ([source](https://www.airealist.ai/p/two-markets-one-asset-the-gpu-debt))
+
+### `HPC-128` — spv_ringfencing_vs_parent_liquidity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat an investment-grade rating on a ring-fenced GPU SPV loan as proof of consolidated parent solvency
+- **WHEN:** When evaluating neocloud creditworthiness or structuring parent-guaranteed GPUs alongside non-recourse SPV project facilities
+- **WHY:** Ring-fenced SPV facilities achieve investment-grade pricing only by pledging the best hyperscaler contracts and newest GPUs away from parent creditors, starving the consolidated operating company of unencumbered collateral and leaving it with sub-1.0x liquidity and punishing interest coverage.
+- **PROOF:** CoreWeave's 2025 10-K shows $21.6B debt ($6.708B due in 2026, DDTL 1.0 at 15%, $4.165B OEM/software debt at 10%) and $1,229M net interest producing a $(1,167)M net loss; in 2026 GDCH and AI Realist note ring-fenced Meta-backed DDTL 4.0 rated A3 (SOFR+225 bps) while parent current ratio sat at 0.46, FCF hit -$4.7B, and parent 5-yr CDS traded at 640-1,208 bps. ([source](https://www.globaldatacenterhub.com/p/coreweaves-85b-quarter-when-gpu-debt))
+
+### `HPC-129` — conditional_rpo_and_delivery_termination_outs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER count headline RPO or take-or-pay backlog at face value when agreements contain facility-deadline termination outs
+- **WHEN:** When valuing neocloud Remaining Performance Obligations (RPO) as borrowing-base collateral for project loans
+- **WHY:** Take-or-pay AI compute contracts typically accrue fees only upon capacity delivery and acceptance, letting creditworthy buyers walk away or extract SLA service credits—collapsing the loan's collateral base—if third-party data center delivery slips.
+- **PROOF:** Anthropic's S-1 (cited by PSZJ) discloses ~$186.2B of compute commitments are conditioned on counterparty financing, facilities, or permits—including a $34.9B Lambda contract made terminable by either party when Lambda missed its facility-lease deadline; CoreWeave's 2025 10-K also notes power shortages already forced customer service credits. ([source](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm))
+
+### `HPC-130` — ddtl_swap_and_amortization_cash_squeeze (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER draw GPU DDTLs without reserving cash for 45-day mandatory 75% swap hedges and early principal amortization
+- **WHEN:** When managing draw schedules and treasury liquidity on GPU-collateralized delayed draw term loan facilities
+- **WHY:** Undrawn commitment fees (0.50%), mandatory 75%-notional swap execution within 45 days, and rigid monthly/quarterly amortization schedules kick in on fixed calendar dates even if data center energization or customer acceptance lags.
+- **PROOF:** CoreWeave's 2025 Form 10-K (Note 10, Debt) discloses its $2.6B DDTL 3.0 (SOFR+4.00%) mandates interest-rate swaps covering >=75% of anticipated floating loans within 45 days of close, monthly principal amortization starting April 2026 (9 months post-close), and 0.50% undrawn commitment fees, driving $6,708M in 2026 current debt maturities. ([source](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm))
 
 ### `HPC-005` — floating_point_numerics (`SCAR-S2` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT add small floating-point increments to large-magnitude accumulators assuming uniform numeric spacing across exponents.

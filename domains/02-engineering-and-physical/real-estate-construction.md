@@ -1,9 +1,9 @@
-# Real Estate & Construction (`182` distilled walls · `20` Diamond S3)
+# Real Estate & Construction (`208` distilled walls · `28` Diamond S3)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (143)
 
 ### `REAL-028` — structural_framing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT substitute standard screws for nails when attaching structural joists or other shear-loaded framing connections, even if the screws are at least as thick and long as the specified nails.
@@ -71,11 +71,59 @@
 - **WHY:** Routine corporate cash-pooling ('robbing Peter to pay Paul' across jobs) violates statutory fiduciary trusts attached to each project's draw, piercing the corporate veil to impose personal, bankruptcy-non-dischargeable liability and felony charges on officers who signed the checks.
 - **PROOF:** Under Texas Property Code Chapter 162, misapplying $500+ of project trust funds with intent to defraud is a third-degree felony with personal officer liability; under NY Lien Law Article 3-A, diverting project draws is prosecutable as larceny with civil liability requiring zero fraudulent intent. ([source](https://www.redlineconstructionsolutions.com/insights/construction-trust-fund-statutes-personal-liability))
 
+### `REAL-377` — cmbs_bad_boy_carveouts (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign a non-recourse CMBS loan agreement that embeds a "maintain solvency" or "pay debts as they come due" covenant inside the Single Purpose Entity (SPE) separateness representations without expressly excluding market-driven cash-flow insolvency.
+- **WHEN:** Structuring CMBS or portfolio mortgage debt through a bankruptcy-remote SPE backed by a sponsor non-recourse carve-out guaranty.
+- **WHY:** When property NOI collapses in a downturn and the SPE cannot pay debts as they come due, lenders in states without anti-Cherryland statutes can characterize ordinary operating insolvency as an SPE separateness breach, flipping non-recourse debt into full personal recourse against the sponsor.
+- **PROOF:** In Wells Fargo Bank, N.A. v. Cherryland Mall Limited Partnership (remanded 300 Mich. App. 361, 2013), an $8.7 million CMBS mall loan defaulted leaving a ~$2.1 million deficiency; the court initially held guarantor David Schostak personally liable because insolvency breached the SPE covenant, prompting Michigan's retroactive Nonrecourse Mortgage Loan Act (2012 PA 67) to nullify the judgment. ([source](https://law.justia.com/cases/michigan/court-of-appeals/2013/300-mich-app-361.html))
+
+### `REAL-378` — foreclosure_guaranty_enforcement (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on New York's RPAPL § 1301 "one action rule" during a stayed mortgage foreclosure to shield a bad-boy carve-out guarantor from an immediate concurrent personal money judgment.
+- **WHEN:** Defaulting on a New York commercial mortgage and using a last-minute borrower bankruptcy petition to stay a scheduled foreclosure auction.
+- **WHY:** While RPAPL § 1301 bars a lender from simultaneously foreclosing and suing the borrower on the note without leave of court, New York courts treat a bad-boy guarantor as a separate obligor, enabling instant personal collection while the asset foreclosure is stayed.
+- **PROOF:** In 172 Madison (NY) LLC v. NMP-Group LLC (N.Y. Sup. Ct. 2013), the borrower on a $29 million non-recourse Manhattan loan filed Chapter 11 one hour before the foreclosure sale, and the court allowed the lender to pursue an immediate money judgment against the guarantor notwithstanding RPAPL § 1301. ([source](https://www.alston.com/-/media/files/insights/publications/2013/10/ifinance-advisoryi-bad-boy-guaranties-and-bankrupt/files/click-to-view-finance-advisory-pdf/fileattachment/13778madison172.pdf))
+
+### `REAL-383` — cmbs_ara_aser_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat an Appraisal Reduction Amount (ARA) in a CMBS trust as mere paper accounting without modeling the immediate Appraisal Subordination Entitlement Reduction (ASER) P&I advance cutoff.
+- **WHEN:** Underwriting subordinate CMBS tranches or negotiating special-servicing workouts once a loan passes 60+ days delinquency or triggers a Control Appraisal Event.
+- **WHY:** Once an ARA exceeds 90% appraisal thresholds, the ASER mechanism immediately halts servicer P&I advances and shifts controlling-class voting power away from junior B-piece holders, cutting off cash flow and stripping negotiation leverage simultaneously.
+- **PROOF:** Academy Securities' CMBS PSA analysis details that an ARA equals loan balance plus advances and expenses minus 90% of updated appraised value, triggering an ASER that prohibits the Master Servicer from advancing P&I to the extent of the reduction, causing immediate interest shortfalls to subordinate bondholders. ([source](https://academysecurities.com/wp-content/uploads/CMBS_Credit_Focus_Negative_ASER.pdf))
+
+### `REAL-387` — retail_lease_drafting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume courts will strike down a retail tenant's 50%+ co-tenancy rent cut as an illegal "liquidated damages penalty" when the lease frames the reduction as conditional "alternative performance" rent.
+- **WHEN:** Drafting or litigating shopping-center co-tenancy rent-reduction clauses conditioned on anchor operations or occupancy thresholds.
+- **WHY:** Avoiding words like "breach" or "default" and framing reduced rent as an "if X, then Y" pricing tier shields the tenant's rent cut from penalty invalidation, locking the landlord into permanently depressed cash flow until co-tenancy is cured.
+- **PROOF:** In JJD-HOV Elk Grove, LLC v. Jo-Ann Stores, LLC, 80 Cal. App. 5th 409 (2022), the California Court of Appeal broke from Grand Prospect Partners v. Ross Dress for Less, 232 Cal. App. 4th 1332 (2015), enforcing conditional lower co-tenancy rent ("if 3 anchors or 60% occupied, Fixed Minimum Rent; if not, Alternative Rent") as valid alternative performance rather than a penalty. ([source](https://www.crowell.com/en/insights/client-alerts/california-contract-law-update-conditional-payment-clauses))
+
+### `REAL-395` — childcare_building_codes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT sign a commercial lease for infant or young-toddler care in an unsprinklered or upper-floor retail shell assuming Group E educational code applies
+- **WHEN:** Selecting commercial real estate or budgeting tenant improvements for a childcare facility serving infants and toddlers
+- **WHY:** Serving more than five children under 2.5 years old reclassifies a daycare from Group E to Institutional Group I-4 under IBC Section 903.2.6, triggering mandatory full automatic fire sprinkler retrofits unless every care room sits strictly on the level of exit discharge and features its own direct exterior exit door.
+- **PROOF:** International Building Code (IBC) Section 903.2.6 mandates automatic fire sprinkler systems throughout Group I-4 day care facilities (required when serving more than 5 children <= 2.5 years old) unless every care room is at the level of exit discharge with a direct exterior exit door. ([source](https://codes.iccsafe.org/s/IFC2021P2/chapter-9-fire-protection-and-life-safety-systems/IFC2021P2-Pt03-Ch09-Sec903.2.6))
+
+### `REAL-397` — homestead_mechanic_lien_forfeiture (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT start labor or materials on a homestead repair before securing a written contract signed by both spouses and complying with waiting-period rules
+- **WHEN:** Closing residential roof replacements or major HVAC retrofits on owner-occupied homesteads where mechanic's lien security backs non-payment collection
+- **WHY:** Under Texas Property Code § 53.254 and Texas Constitution Art. XVI § 50, getting only one spouse's signature on a tablet in the kitchen—or executing the contract after emergency tarping or work begins—renders any subsequent mechanic's lien legally unenforceable. Homeowners can invoke Property Code § 53.160 for expedited summary removal, stripping the contractor of collateral and leaving only unsecured breach-of-contract claims.
+- **PROOF:** Texas Property Code § 53.254 and § 41.007 void homestead mechanic's liens absent a prior written contract signed by both spouses, a 5-day credit waiting period, a 3-day rescission right, and execution at a lender, attorney, or title office; § 53.160 allows summary expungement. ([source](https://txlien.com/2025/11/19/texas-homestead-lien-requirements-for-contractors/))
+
+### `REAL-400` — pace_super_priority_lien_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pitch PACE energy-efficiency financing as non-intrusive to home sales or refinancing when it records a super-priority property tax lien
+- **WHEN:** Offering Property Assessed Clean Energy (PACE) financing for residential HVAC, roofing, or solar retrofits through door-to-door sales teams
+- **WHY:** Because PACE assessments attach as super-priority property tax liens taking precedence over existing mortgages, telling homeowners the financing will not impede a future sale or refinance invites joint FTC and State AG enforcement, mandatory restitution funds, and lender-network deplatforming.
+- **PROOF:** The FTC and California AG reached a $3M consumer relief settlement with Ygrene Energy Fund over door-to-door contractors misrepresenting PACE financing that recorded first-priority tax liens ahead of mortgages and blocked sales or refinances. ([source](https://www.ftc.gov/news-events/news/press-releases/2025/07/ftc-sends-more-29-million-consumers-harmed-home-improvement-financing-firm))
+
 ### `REAL-009` — electrical_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT declare a residential 120/240V split-phase electrical service healthy based on near-120V leg-to-neutral readings without first switching off all 240V and multi-wire branch circuit (MWBC) breakers and measuring leg-to-leg voltage.
 - **WHEN:** Troubleshooting intermittent half-house power loss or flickering lights in a North American 120/240V split-phase residential electrical panel.
 - **WHY:** When one incoming hot pole breaks upstream, any active 240V resistive load (such as an electric water heater) bridges the live leg to the dead leg in series; with modest 120V loads, the dead leg still measures near 120V to neutral, masking the open pole while the voltage across the two hot legs collapses far below 240V.
 - **PROOF:** Answer explains that when a 240V water heater cycles on during an open incoming hot pole, technicians read 122V and 115V leg-to-neutral and declare everything normal because they failed to shut off 240V/MWBC breakers and measure across the two hot legs (which would read ~7V instead of 240V). ([source](https://diy.stackexchange.com/a/184022))
+
+### `REAL-394` — self_storage_statutory_caps (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run automated >10% self-storage ECRI or dynamic web-rate repricing algorithms without a geo-fenced kill switch tied to state and county emergency declarations.
+- **WHEN:** Operating automated ECRI and dynamic street-rate pricing engines across self-storage portfolios in emergency-regulated states like California.
+- **WHY:** Because statutory price-gouging laws like California Penal Code § 396 cover storage services for 30+ days post-wildfire or disaster proclamation, automated double-digit ECRI cycles or post-discount rate resets trigger misdemeanor liability, DA enforcement, mandatory refunds, and permanent injunctions.
+- **PROOF:** Under California Penal Code § 396—which explicitly caps "storage services" price hikes at 10% during declared emergencies—Napa, Sonoma, and Solano County District Attorneys obtained a stipulated judgment against Public Storage (PS Orangeco, Inc.) requiring $140,000 in civil penalties/costs, full refunds, courtesy credits, and a permanent injunction. ([source](https://www.napacounty.gov/Archive.aspx?ADID=867))
 
 ### `REAL-004` — concrete_curing_and_thermal_control (`DIAMOND-S3` · `SPEC` · `ENCYC`)
 - **DON'T:** DO NOT allow the temperature of fresh concrete to exceed 65 °C during setting and hardening.
@@ -400,6 +448,90 @@
 - **WHEN:** Expanding boutique group-training franchises whose unit-level EBITDA model assumes standardized build-out CapEx and capped occupancy rent.
 - **WHY:** Boutique class throughput is capped by daily schedule slots and coach bandwidth rather than extra floor area; expanding box size by 20%-30% inflates permanent rent and build-out debt without increasing per-class AUV, destroying debt-service coverage.
 - **PROOF:** Chapter 11 court filings for 30+ unit F45 franchisee Mad Fitness Group revealed that building studios 20%-30% larger than standard F45 formats inflated build-out and rent costs until units could not service leases, triggering mass closures. ([source](https://athletechnews.com/f45-franchisee-mad-fitness-group-files-for-chapter-11-bankruptcy/))
+
+### `REAL-375` — liquid_cooling_retrofit_fitout_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER buy legacy 5-to-15 kW air-cooled data centers expecting cheap liquid-cooling retrofits or high-margin fit-out fees
+- **WHEN:** When converting legacy colocation or mining shells to closed-loop direct-to-chip liquid cooling for high-density GPUs
+- **WHY:** Tenant fit-out installations run near-zero gross margins (~5%) while gutting older power/cooling plants generates asset-abandonment write-downs, and any liquid-cooling supply-chain slip pushes back Ready-for-Service dates, delaying lease revenue and triggering securities/SLA claims.
+- **PROOF:** Pari Passu notes 5-15 kW air-cooled halls lack the power, cooling, and floor architecture for 50-100+ kW AI racks without major rebuilds; Applied Digital's Q1 FY26 Form 8-K shows $25.0M cost of revenue on $26.3M HPC fit-out revenue (~4.9% gross margin) plus $1.8M asset-abandonment losses, and AI Realist notes CoreWeave suffered a Feb 2026 securities suit and 34% stock drop over third-party build delays. ([source](https://www.sec.gov/Archives/edgar/data/1144879/000114487925000068/apldq126earningsrelease.htm))
+
+### `REAL-376` — rating_agency_split_data_center_abs (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER price data center ABS/CMBS refinancing assuming Moody's Aaa senior spreads will survive rating-agency convergence
+- **WHEN:** When issuing or refinancing data center ABS/CMBS tranches reliant on AAA-restricted pension and insurance buyers
+- **WHY:** A multi-notch methodology gap between Moody's (Aaa) and S&P (A+ cap) artificially widens the buyer base; if Moody's or Fitch converges downward to embed tenant capex-cycle and GPU obsolescence risks, AAA-mandated buyers must dump or refuse refinancings.
+- **PROOF:** AI Realist (Feb 2026) documents Moody's first Aaa data center ABS ($830M Compass Datacenters at SOFR+120 bps) diverging sharply from S&P's sector-wide A+ cap on data center ABS ($34.4B cumulative across 69 deals; QTS junior notes 23x oversubscribed) while Fitch launched a consultation to incorporate GPU obsolescence into ratings. ([source](https://www.airealist.ai/p/two-markets-one-asset-the-gpu-debt))
+
+### `REAL-379` — cmbs_bad_boy_carveouts (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave "unpermitted indebtedness" or "unauthorized transfer or encumbrance" full-recourse carve-outs open-ended without explicit exclusions for contested mechanic's liens, bonded statutory liens, and ordinary trade payables.
+- **WHEN:** Negotiating non-recourse carve-out guaranties on value-add, construction-heavy, or high-TI office, mall, and hotel properties.
+- **WHY:** Distressed note buyers routinely argue that unpaid contractor mechanic's liens or routine vendor debts constitute prohibited "transfers" or "indebtedness" triggering full loan recourse rather than actual-loss indemnification, forcing protracted litigation to defend personal net worth.
+- **PROOF:** In CP III Rincon Towers, Inc. v. Cohen (S.D.N.Y. 2014), the successor lender on a $110 million non-recourse loan sued sponsor Richard D. Cohen for full personal recourse over contractor mechanic's liens and HOA debts before Judge Batts granted summary judgment narrowing the carve-out text. ([source](https://www.friedfrank.com/uploads/siteFiles/Publications/Light%20On%20The%20Horizon%20For%20'Bad%20Boy'%20Guarantors.pdf))
+
+### `REAL-380` — mezzanine_ucc_foreclosure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume mezzanine debt carries a multi-year judicial foreclosure runway or that a court will invalidate restrictive Intercreditor "Qualified Transferee" auction rules under UCC § 9-610(b).
+- **WHEN:** Layering mezzanine financing atop a CMBS senior mortgage where the property-owning LLC membership interests are pledged under UCC Article 9.
+- **WHY:** Pledged LLC equity is personal property subject to non-judicial UCC Article 9 foreclosure in weeks, and New York courts strictly enforce Intercreditor "Qualified Transferee" bidder gates that lock out undercapitalized buyers and wipe out sponsor equity rapidly.
+- **PROOF:** On January 27, 2026, in WWP Mezz LLC v. WWP Mezz Investment Company LLC (Worldwide Plaza), Justice Andrea Masley (N.Y. Sup. Ct. Commercial Division) vacated a TRO and denied SL Green's injunction, ruling that restricting UCC auction bidders to Intercreditor "Qualified Transferees" was commercially reasonable under UCC § 9-610(b). ([source](https://www.whiteandwilliams.com/resources-alerts-Court-Denies-Injunction-in-Battle-of-Titans-of-New-York-Real-Estate-and-Allows-UCC-Sale-of-Pledged-Equity-Interests-to-Proceed))
+
+### `REAL-381` — intercreditor_agreements (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER buy or underwrite a junior mezzanine loan assuming you can execute a UCC equity foreclosure without first curing all senior CMBS defaults or paying off an accelerated senior mortgage.
+- **WHEN:** Pricing or enforcing remedies on a distressed mezzanine tranche subordinated to a senior CMBS trust under a standard Intercreditor Agreement.
+- **WHY:** Unambiguous Intercreditor Agreement cure-all conditions (such as Section 6(d) gates) give senior special servicers injunction power to block any UCC equity sale until the mezzanine lender pays off accelerated senior debt in full.
+- **PROOF:** In Bank of America, N.A. v. PSW NYC LLC (N.Y. Sup. Ct. 2010, Stuyvesant Town-Peter Cooper Village), the court enjoined mezzanine lenders from proceeding with a UCC foreclosure sale until they cured senior defaults and paid off the accelerated senior mortgage as required by the Intercreditor Agreement. ([source](https://www.akingump.com/a/web/6792/aogQV/100929_real_estate_alert_ny_court_ruling_binds.pdf))
+
+### `REAL-382` — cmbs_special_servicing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model recovery on a distressed office CMBS or SASB loan by deducting only brokerage costs from gross liquidation proceeds while ignoring compounding servicer advances, workout fees, and Appraisal Reduction Amounts.
+- **WHEN:** Evaluating note payoffs, bond recoveries, or distressed equity buyouts on CMBS loans entering prolonged special servicing.
+- **WHY:** Under CMBS PSAs, master/special servicer P&I and property advances, advance interest, and 1%–2% liquidation or workout fees sit senior to AAA Class A principal in the waterfall, eroding tens of millions from sale proceeds and destroying even senior-tranche principal.
+- **PROOF:** In the May 2024 liquidation of 1740 Broadway (621,000 SF NYC office; $308M SASB loan originally appraised at $605M), $179.5M ($289/SF) gross sale proceeds lost $62.3M to special servicing workout fees, servicer advances, and expenses, leaving $117.2M for $157.5M Class A bonds—a $40.3M (25.6%) loss severity on AAA-originated paper. ([source](https://cred-iq.com/blog/2024/05/31/ratings-remorse-an-inside-look-into-the-191-million-loss-of-the-aaa-nyc-office-tower/))
+
+### `REAL-384` — office_cash_traps (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on headline in-place DSCR in a CMBS office loan without modeling "major tenant" cash-trap triggers that sweep 100% of excess cash flow 12–18 months before lease expiration.
+- **WHEN:** Acquiring or refinancing multi-tenant office buildings with concentrated rollover (>20% GLA or single full-floor anchor tenants).
+- **WHY:** Cash management sweeps lock up 100% of excess cash in lender TI/LC escrows the moment a major tenant gives non-renewal notice or goes dark, starving equity cash flow precisely when the landlord must fund massive TIs, leasing commissions, and free rent to re-tenant.
+- **PROOF:** Fitch CMBS Large Loan Rating Criteria require structural cash traps capturing 100% of excess cash flow upon DSCR degradation or major-tenant go-dark/non-renewal events until stabilized DSCR recovers (e.g., two consecutive quarters) and replacement tenants take occupancy, while normalizing office TI/LC outlays in sustainable NCF. ([source](https://assets.fitchratings.com/downloadFile?slug=structured-finance/cmbs-large-loan-rating-criteria-07-07-2021&reportType=report&sfReport=false))
+
+### `REAL-385` — cre_clo_rate_caps (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite floating-rate CRE CLO or transitional bridge debt assuming an initial interest rate cap renews at origination pricing or runs coterminous with loan maturity.
+- **WHEN:** Financing or extending floating-rate SOFR bridge/CRE CLO loans on transitional office, hotel, or value-add assets.
+- **WHY:** When short-dated rate caps expire mid-term in a high-volatility rate cycle, servicers demand cash escrows for vastly more expensive replacement caps; sponsors unable to fund the escrow breach extension covenants or absorb +200 bps debt-service spikes that drive DSCR below 1.0x.
+- **PROOF:** CRED iQ's study of ~700 CRE CLO loans ($30B+ notional) found 40% of rate caps expired prior to loan maturity while uncapped note rates jumped ~200 bps above capped effective rates as SOFR rose from ~0.5% to ~4.5%; KBRA's 2026 CRE CLO study (6,919 loans, 227 deals) documented a 22.9% cumulative distress rate (44.2% for 2022 vintages; 34.4% lodging, 26.2% office). ([source](https://cred-iq.com/blog/2023/03/23/cre-clo-interest-rate-cap-agreements-risks-and-opportunities/))
+
+### `REAL-386` — mall_cotenancy_clauses (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite enclosed mall or lifestyle-center inline NOI as independent of anchor dark clauses without modeling the cascading percentage-rent switches and kick-out rights triggered by co-tenancy failures.
+- **WHEN:** Acquiring, lending on, or redeveloping multi-anchor shopping centers where department stores occupy key anchor boxes.
+- **WHY:** When a single anchor files Chapter 11, rejects its lease, and goes dark past the cure window, dozens of inline tenants simultaneously convert fixed rent to low percentage-of-sales rent or exercise termination kick-outs, turning one anchor loss into a portfolio-wide NOI collapse.
+- **PROOF:** In its FY2020 Form 10-K prior to its June 2021 Chapter 11 filing, Washington Prime Group disclosed that anchor store closures triggered widespread inline co-tenancy claims reducing fixed minimum rents and expense reimbursements and enabling early tenant store closures across its malls. ([source](https://www.sec.gov/Archives/edgar/data/1594686/000159468621000006/wpg-20201231.htm))
+
+### `REAL-388` — ground_lease_resets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER acquire or finance a commercial leasehold facing a 20-to-25-year Fair Market Value (FMV) ground-rent reset whose valuation clause leaves "as if vacant and unimproved" vs. "encumbered by existing building/subleases" undefined.
+- **WHEN:** Underwriting leasehold office towers, urban hotels, or retail centers approaching a scheduled FMV land-rent reset.
+- **WHY:** Ambiguous FMV reset clauses—where New York and California courts apply opposite presumptions on ignoring vs. including lease encumbrances—can double or triple ground rent overnight, wiping out leasehold equity and trapping the asset in multi-year appraisal litigation.
+- **PROOF:** In Vornado Realty Trust's 25-year ground-rent reset dispute at Manhattan's PENN 1 (Korpenn LLC v. One Penn Plaza LLC), ambiguous appraisal treatment of a disputed retail sublease and zoning produced divergent valuations ($15M vs. $20M+ annually) before the NY Supreme Court vacated the appraisal award for appearance of impropriety. ([source](https://www.morrisoncohen.com/siteFiles/files/Value%20Based%20Rent%20Resets.pdf))
+
+### `REAL-390` — hotel_pip_franchise_defaults (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size hotel CapEx solely around a 4% CMBS FF&E reserve while ignoring brand-mandated Property Improvement Plans (PIPs) and binding-arbitration liquidated-damages acceleration on flag termination.
+- **WHEN:** Acquiring, refinancing, or renewing flagged hotels under Marriott, Hilton, Wyndham, or Choice franchise agreements.
+- **WHY:** Mid-term, renewal, or transfer PIPs routinely exceed 4% FF&E escrows by millions ($8k–$25k+/key); deferring the PIP triggers brand termination—destroying loyalty/GDS RevPAR—while mandatory FAA arbitration locks in accelerated 3–5 year royalty liquidated damages.
+- **PROOF:** Third Circuit enforcement precedent documented by Lathrop GPM confirms federal courts routinely uphold binding arbitration awards granting franchisors (e.g., Wyndham, Choice) accelerated liquidated damages and unpaid fees when franchisees default on brand standards/PIPs, blocking statutory limitation defenses waived outside arbitration. ([source](https://www.lathropgpm.com/insights/third-circuit-confirms-arbitration-award-ruling-franchisee-had-waived-statutory-and-contractual-limitations-arguments/))
+
+### `REAL-392` — hotel_fiduciary_agency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER execute a branded Hotel Management Agreement allowing the operator to retain undisclosed centralized purchasing rebates or vendor markups under the guise of an arm's-length vendor program.
+- **WHEN:** Structuring or auditing group-purchasing, centralized shared-service charges, and vendor rebate clauses in branded HMAs.
+- **WHY:** Under the Woolley v. Embassy Suites and 2660 Woodley Road agency doctrine, a hotel manager is a fiduciary agent—exposing the operator to fiduciary-breach damages for undisclosed kickbacks while preserving the owner's raw legal power to revoke agency and lock out the manager overnight.
+- **PROOF:** In 2660 Woodley Road Joint Venture v. ITT Sheraton Corp., 369 F.3d 732 (3d Cir. 2004), the Third Circuit affirmed breach-of-fiduciary-duty liability against Sheraton for secretly retaining vendor rebates and surcharges under its Sheraton Purchasing Resource program, reinforcing common-law agency duties in HMAs. ([source](https://caselaw.findlaw.com/court/us-3rd-circuit/1111178.html))
+
+### `REAL-393` — self_storage_ecri_rate_wars (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite new self-storage lease-ups or acquisitions using public REIT "average rent per occupied square foot" when oversupply rate wars have pushed introductory street/web rates 25%–35% below in-place rents.
+- **WHEN:** Underwriting greenfield self-storage lease-ups or value-add acquisitions in high-supply MSAs against stabilized REIT comps.
+- **WHY:** REITs hold 92%+ occupancy by slashing web move-in rates as a loss-leader funnel while harvesting annual ECRIs from sticky legacy tenants; a new lease-up has zero legacy tenant base to reprice and burns cash for years filling units at 34%-discounted street rates while high-paying tenants roll down on churn.
+- **PROOF:** Extra Space Storage's FY2025 Form 10-K (1,804 same-store properties) reported $19.91/SF average annual rent per occupied sq ft vs. $13.16/SF on new leases (~34% move-in discount); TractIQ Q3 2024 REIT tracking likewise recorded Extra Space advertised rates down -59.9% vs. -4.2% occupied rent, and $121 move-in vs. $175 move-out rates (~30% roll-down). ([source](https://selfstoragecost.com/extra-space-storage-cost))
+
+### `REAL-396` — florida_aob_statutory_ban (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER underwrite storm-restoration collections on post-loss Assignment of Benefits (AOB) or insurer fee-shifting in Florida
+- **WHEN:** Designing intake agreements, claim-collection workflows, or working-capital models for Florida roofing and water-mitigation contractors
+- **WHY:** SB 2-A completely prohibits AOBs on property policies issued or renewed on or after January 1, 2023 and eliminates one-way attorney's fees, removing third-party litigation leverage against slow carriers; even on legacy pre-2023 policies under Fla. Stat. § 627.7152, omitting a written itemized estimate, 14-day cancellation notice, or statutory warnings invalidates the assignment and triggers summary judgment for lack of standing.
+- **PROOF:** Florida SB 2-A (Dec 2022) banned property insurance AOBs for policies issued or renewed on or after Jan 1, 2023 and repealed one-way attorney's fees; Fla. Stat. § 627.7152 strictly voids non-compliant pre-2023 assignments. ([source](https://www.myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/consumer-guides/english---assignment-of-benefits.pdf))
 
 ### `REAL-008` — electrical_code (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT calculate conduit fill for multiconductor NM cable using standard NEC Chapter 9 single-conductor wire tables.
@@ -731,7 +863,7 @@
 - **WHY:** Black, powdery corrosion on copper is caused by active hydrogen sulfide off-gassing rather than normal aging; misdiagnosing it as isolated equipment wear leaves the toxic drywall in place to corrode replacement components and harm occupant respiratory health.
 - **PROOF:** Laboratory and field findings in the Chinese drywall scandal establish that blackened, powdery copper surfaces (affecting pipes, electrical wiring, AC coils, and silver) alongside a rotten-egg odor are a specific chemical reaction with hydrogen sulfide and an early diagnostic indicator of contaminated drywall. ([source](https://en.wikipedia.org/wiki/Chinese_drywall_scandal))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (59)
 
 ### `REAL-261` — value_add_revenue_vs_capex_risk (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER treat a projected monthly rent shortfall as equivalent in risk to a one-time renovation cost overrun in value-add sensitivity underwriting.
@@ -1003,6 +1135,24 @@
 - **WHY:** Regulated banks avoid aggressive bridge deals with stretched underwriting; non-bank debt funds win that exact adversely selected deal flow and package the floating-rate mortgages into CLOs, leaving them disproportionately exposed when market stress hits.
 - **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') contrast between banks that avoided aggressive boom-era bridge loans and non-bank debt funds/mortgage REITs that won them and packaged them into CLOs. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
 
+### `REAL-389` — office_expense_stops (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign or underwrite an office Base-Year operating-expense stop in a partially vacant building without requiring symmetric 95%–100% occupancy gross-up on the Base Year using the exact same formula as comparison years.
+- **WHEN:** Negotiating or auditing modified-gross / full-service gross office leases during building lease-up or high-vacancy periods.
+- **WHY:** Because variable costs (janitorial, utilities, management fees) are artificially depressed at 50% occupancy, an un-grossed Base Year triggers phantom expense pass-through spikes as the building leases up—or exposes landlords to audit clawbacks if subsequent years are grossed up asymmetrically.
+- **PROOF:** Office lease underwriting documentation (Adventures in CRE) details how unadjusted variable expenses in a partially occupied Base Year distort subsequent-year escalation pass-throughs once occupancy rises, fueling tenant lease-audit disputes and double-dipping claims. ([source](https://www.adventuresincre.com/understanding-leases-office-buildings-part-i/))
+
+### `REAL-391` — hotel_key_money_clawbacks (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat hotel brand "key money" as free equity without carving out repayment forgiveness upon operator default or performance failure and explicitly addressing buyer-assumption risk upon asset sale.
+- **WHEN:** Negotiating upfront key-money inducements in long-term branded Hotel Management Agreements or acquiring key-money-encumbered hotels.
+- **WHY:** Without an explicit forgiveness trigger tied to performance-test termination, firing an underperforming brand manager forces the owner to refund unamortized key money—and Host Hotels' 2024 Form 10-K ($680M Ritz-Carlton O'ahu purchase net of $45M Marriott key money) shows how massive these embedded obligations can be.
+- **PROOF:** Akerman LLP's hospitality practice analysis documents that hotel key money amortizes straight-line over 15–20 year HMA terms with immediate repayment clawbacks on early termination unless waived for operator default/performance failure, and buyers on sale frequently inherit contingent repayment exposure for cash the seller pocketed. ([source](https://www.akerman.com/en/perspectives/alternatives-to-key-money-in-hotel-management-agreements.html))
+
+### `REAL-398` — commission_callback_margin_phantom (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pay HVAC technicians immediate commissions on gross invoiced revenue while accounting for warranty callbacks in separate service P&L buckets
+- **WHEN:** Designing field-technician compensation plans and job-costing accounting workflows in residential HVAC and plumbing operations
+- **WHY:** Paying spiffs on top-line revenue at invoice completion incentivizes rushed installations by under-trained crews amidst 20%–25% annual attrition. Because manufacturer parts warranties exclude diagnostic labor, freight, and replacement refrigerant—and ERP/FSM tools book callbacks as standalone zero-revenue service tickets—the install division shows illusory 35%–40% margins while senior techs burn out fixing peers' rework.
+- **PROOF:** Industry postmortem data shows 20%–25% tech attrition (costing $5,000 to 100%+ of salary) plus immediate sales commissions leave original installs showing 35%–40% paper gross margin while unbilled callbacks, freight, and secondary refrigerant bleed cash flow. ([source](https://tradies-success-academy.com/articles/why-do-warranty-callbacks-keep-eating-my-profit-every-month-hvac/))
+
 ### `REAL-290` — concrete_surface_finishing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT paint freshly poured concrete before allowing roughly 30 days for internal mixing water to escape.
 - **WHEN:** Applying paint or surface coatings over newly placed Portland cement slabs, walls, or masonry.
@@ -1062,6 +1212,12 @@
 - **WHEN:** Temporarily removing vinyl siding courses around complex roof, window, and flashing intersections to install behind-wall waterproofing.
 - **WHY:** Custom-cut end pieces, J-channel notches, and weathered panels around tight roof-to-window transitions will not align cleanly if mixed up, turning reassembly into trial-and-error guesswork that risks damaged locks or visible gaps.
 - **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Sampson Flat Roof Leak' numbered every single removed piece of vinyl siding in a box so each panel went back into its exact original slot after the behind-siding flashing was completed. ([source](https://www.youtube.com/watch?v=514s4P4jLu4))
+
+### `REAL-399` — seer2_a2l_installation_rework (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT price SEER2 and R-454B (A2L) equipment replacements using legacy R-410A flat-rate labor hours without digital commissioning buffers
+- **WHEN:** Updating HVAC flat-rate price books and field installation checklists for post-SEER2 and A2L refrigerant equipment rollouts
+- **WHY:** SEER2 variable-speed blowers, communicating control boards, and mildly flammable A2L refrigerants demand longer evacuation, nitrogen brazing, and strict static-pressure/airflow verification. Leaving legacy labor estimates unadjusted causes technicians to skip commissioning steps under time pressure, triggering peak-summer low-pressure faults and unbilled warranty truck rolls.
+- **PROOF:** Transitioning to SEER2 efficiency rules and mildly flammable A2L refrigerants (R-454B) requires heavier variable-speed coils/blowers, A2L-rated leak detectors, nitrogen brazing, and mandatory static-pressure/superheat QA logs, otherwise tripping communicating faults and callbacks. ([source](https://tradies-success-academy.com/articles/how-hvac-technicians-can-stop-warranty-callbacks-eating-profit/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (6)
 
