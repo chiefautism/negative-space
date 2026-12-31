@@ -1,9 +1,9 @@
-# Cryptographic Protocols, ZK, MPC & Attacks — Negative-Space Constraints (`44` verified)
+# Cryptographic Protocols, ZK, MPC & Attacks — Negative-Space Constraints (`46` verified)
 
 > Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir Frozen Heart, invalid-curve & RNG bugs  
-> **Compressed constraints:** `44` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `46` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
 
 ### `CRYPTO-001` — block_cipher_modes
 - **DON'T:** NEVER apply a raw block cipher primitive directly to payloads larger than a single fixed block.
@@ -185,85 +185,97 @@
 - **WHY IT BREAKS:** Without CA-backed or mutual endpoint authentication, an active MITM establishes separate connections with each victim and silently controls the entire session.
 - **PROOF:** Active MITM eavesdropping on unencrypted Wi-Fi vs. TLS CA authentication ([source](https://en.wikipedia.org/wiki/Man-in-the-middle_attack))
 
-### `CRYPTO-031` — oracle_attacks
+### `CRYPTO-031` — openssl_quic_handshake_performance
+- **DON'T:** Do not invoke `OSSL_DECODER_CTX_new_for_pkey` on hot QUIC or TLS handshake paths in OpenSSL 3.0 expecting OpenSSL 1.1 single-threaded throughput.
+- **WHEN (Context/Regime):** When decoding keys via `OSSL_DECODER_CTX_new_for_pkey` in OpenSSL 3.0 during high-frequency QUIC handshakes, even inside a single-threaded process.
+- **WHY IT BREAKS:** Unlike OpenSSL 1.1, OpenSSL 3.0's `OSSL_DECODER_CTX_new_for_pkey` unconditionally acquires and releases `pthread_rwlock` locks and performs case-insensitive string hashtable lookups against `OSSL_LIB_CTX`, turning ~26% of CPU time into lock and lookup overhead and doubling handshake test latency.
+- **PROOF:** GitHub issue openssl/openssl#20286 ("3.0 performance degraded due to locking") shows `quic_lib_tests --gtest_filter=*ZeroRttDisabled*` time doubling in OpenSSL 3.0 vs 1.1 even in a single-threaded binary: `perf report` shows `__pthread_rwlock_rdlock` (8.38%) + `__pthread_rwlock_unlock` (7.65%) consuming ~16% CPU and case-insensitive hashtable lookup (`getrn` 4.98%, `ossl_tolower` 3.37%, `ossl_lh_strcasehash` 3.30%, `OPENSSL_strcasecmp` 2.72%, `ossl_lib_ctx_get_data` 2.29%) consuming ~10% CPU inside `OSSL_DECODER_CTX_new_for_pkey`. ([source](https://github.com/openssl/openssl/issues/20286))
+
+### `CRYPTO-032` — oracle_attacks
 - **DON'T:** NEVER expose a decryption oracle that returns plaintext or decryption feedback for arbitrary chosen ciphertexts.
 - **WHEN (Context/Regime):** When untrusted callers can submit crafted ciphertexts to a decryption endpoint.
 - **WHY IT BREAKS:** Under a chosen-ciphertext attack (CCA), adversaries probe chosen ciphertexts and use leaked decryption outputs to recover the secret key.
 - **PROOF:** Chosen-ciphertext attack (CCA) model (Luby, Bellare et al.) ([source](https://en.wikipedia.org/wiki/Chosen-ciphertext_attack))
 
-### `CRYPTO-032` — password_hash_salting
+### `CRYPTO-033` — password_hash_salting
 - **DON'T:** NEVER store password hashes without unique per-password salts generated via a key derivation function.
 - **WHEN (Context/Regime):** Password databases storing hashed credentials susceptible to database leakage.
 - **WHY IT BREAKS:** Unsalted hashes let attackers with a leaked hash database recover plaintext passwords via precomputed rainbow tables that trade storage for massive compute savings over brute force.
 - **PROOF:** Rainbow table space-time tradeoff attack (Philippe Oechslin / Martin Hellman) ([source](https://en.wikipedia.org/wiki/Rainbow_table))
 
-### `CRYPTO-033` — preboot_memory_isolation
+### `CRYPTO-034` — preboot_memory_isolation
 - **DON'T:** DO NOT permit unauthenticated removable-disk booting or leave sensitive encryption keys in volatile system RAM on physically accessible hosts.
 - **WHEN (Context/Regime):** Hosts reachable by physical attackers within seconds to minutes of power-off or hard reset.
 - **WHY IT BREAKS:** Hardware memory remanence bypasses software disk encryption layers, allowing a lightweight removable-disk OS to read residual RAM contents directly.
 - **PROOF:** Cold boot / platform reset attack memory acquisition ([source](https://en.wikipedia.org/wiki/Cold_boot_attack))
 
-### `CRYPTO-034` — ram_key_remanence
+### `CRYPTO-035` — ram_key_remanence
 - **DON'T:** NEVER rely on full disk encryption—even with a Trusted Platform Module (TPM)—to protect keys kept in DRAM or SRAM against physical reset access.
 - **WHEN (Context/Regime):** Running or recently powered-off machines exposed to physical access while encryption keys reside in volatile RAM.
 - **WHY IT BREAKS:** DRAM and SRAM data remanence keeps memory contents readable for seconds to minutes after power-off, letting a hard reset and removable-media OS boot dump pre-boot keys.
 - **PROOF:** Cold boot attack against full disk encryption and TPM-equipped systems ([source](https://en.wikipedia.org/wiki/Cold_boot_attack))
 
-### `CRYPTO-035` — secure_aggregation_vs_he
+### `CRYPTO-036` — rsa_fault_injection
+- **DON'T:** Do NOT run unprotected RSA signing implementations (such as standard WolfSSL RSA signing) on multi-tenant FPGA-CPU hosts assuming practical Rowhammer key-faulting is too slow or rare.
+- **WHEN (Context/Regime):** Executing RSA signature generation in software (e.g., WolfSSL) on shared host DRAM alongside untrusted FPGA tenants.
+- **WHY IT BREAKS:** Accelerated FPGA-to-DRAM Rowhammering corrupts RSA state or intermediate values in memory within tens of signing operations (58 signatures on average), turning transient DRAM bit flips into deterministic cryptographic fault attacks.
+- **PROOF:** In 'JackHammer: Efficient Rowhammer on Heterogeneous FPGA-CPU Platforms' (arXiv:1912.11523v3), FPGA-driven JackHammer reliably induces a fault in WolfSSL RSA signing after an average of 58 signatures (25% faster than CPU Rowhammer), and in some scenarios produces faulty signatures >3x more often and nearly 3x faster than conventional CPU Rowhammer. ([source](http://arxiv.org/abs/1912.11523v3))
+
+### `CRYPTO-037` — secure_aggregation_vs_he
 - **DON'T:** Do not use Homomorphic Encryption (HE) as the gradient-protection mechanism in Vertical Federated Learning when state-of-the-art Secure Aggregation modules satisfy the security requirements.
 - **WHEN (Context/Regime):** Designing cross-organization Vertical Federated Learning systems (e.g., financial fraud detection or disease detection) where data points are split across participants and training throughput matters.
 - **WHY IT BREAKS:** Homomorphic Encryption imposes a 910× to 38,000× runtime slowdown over Secure Aggregation without improving model training performance, creating severe computational bottlenecks in iterative VFL gradient exchange.
 - **PROOF:** arXiv:2305.11236v1 ('Efficient Vertical Federated Learning with Secure Aggregation') empirically showed that VFL with Secure Aggregation matches training performance while achieving a 9.1e2 to 3.8e4 speedup compared to Homomorphic Encryption. ([source](http://arxiv.org/abs/2305.11236v1))
 
-### `CRYPTO-036` — side_channel_hardware
+### `CRYPTO-038` — side_channel_hardware
 - **DON'T:** DO NOT let cryptographic hardware execution timing or power draw vary across secret-dependent branches.
 - **WHEN (Context/Regime):** When executing cryptographic primitives on semiconductor devices observable via power probes.
 - **WHY IT BREAKS:** Semiconductor voltage transitions move electric charges proportional to instructions, allowing Simple Power Analysis (SPA) to visually extract key-dependent execution paths from power traces.
 - **PROOF:** Simple Power Analysis (SPA), Kocher, Jaffe, and Jun (1998) ([source](https://en.wikipedia.org/wiki/Power_analysis))
 
-### `CRYPTO-037` — side_channel_hardware
+### `CRYPTO-039` — side_channel_hardware
 - **DON'T:** NEVER leave intermediate cryptographic values correlated with unmasked secret bits across repeated hardware operations.
 - **WHEN (Context/Regime):** When a hardware device performs multiple operations under the same secret key with measurable current draw.
 - **WHY IT BREAKS:** Differential Power Analysis (DPA) applies statistical correlation across multiple power traces to isolate tiny charge variations and recover secret intermediate states.
 - **PROOF:** Differential Power Analysis (DPA), Kocher, Jaffe, and Jun (1998) ([source](https://en.wikipedia.org/wiki/Power_analysis))
 
-### `CRYPTO-038` — ssl3_downgrade_fallback
+### `CRYPTO-040` — ssl3_downgrade_fallback
 - **DON'T:** NEVER allow TLS clients or servers to fall back to SSL 3.0 during connection negotiation.
 - **WHEN (Context/Regime):** TLS deployments supporting automatic downgrade fallback to SSL 3.0.
 - **WHY IT BREAKS:** Downgrading to SSL 3.0 exposes a padding oracle enabling plaintext recovery at an average rate of 256 SSL 3.0 requests per encrypted byte.
 - **PROOF:** POODLE (CVE-2014-3566, Google Security Team, October 14, 2014) ([source](https://en.wikipedia.org/wiki/POODLE))
 
-### `CRYPTO-039` — sslv2_fleet_decommissioning
+### `CRYPTO-041` — sslv2_fleet_decommissioning
 - **DON'T:** DO NOT treat disabling SSLv2 on only the primary TLS server as complete remediation when the certificate is deployed elsewhere.
 - **WHEN (Context/Regime):** Multi-server environments reusing a public key certificate across hosts where any secondary host retains SSLv2.
 - **WHY IT BREAKS:** Even after patching OpenSSL on the TLS host, any separate SSLv2 server holding the same certificate continues leaking key material usable against the TLS server.
 - **PROOF:** DROWN OpenSSL patch limitation (CVE-2016-0800) ([source](https://en.wikipedia.org/wiki/DROWN_attack))
 
-### `CRYPTO-040` — symmetric_block_ciphers
+### `CRYPTO-042` — symmetric_block_ciphers
 - **DON'T:** NEVER deploy single-pass DES with its 56-bit key for confidentiality.
 - **WHEN (Context/Regime):** When protecting data against modern cryptanalysis or compute hardware.
 - **WHY IT BREAKS:** Exponential compute growth (Moore's law) and cryptanalysis make exhaustive search over the 56-bit keyspace practical.
 - **PROOF:** DES 56-bit brute-force exhaustion ([source](https://en.wikipedia.org/wiki/Triple_DES))
 
-### `CRYPTO-041` — symmetric_block_ciphers
+### `CRYPTO-043` — symmetric_block_ciphers
 - **DON'T:** NEVER use Triple DES (3DES / TDEA) for active encryption after 2023.
 - **WHEN (Context/Regime):** When encrypting new data rather than decrypting legacy ciphertexts.
 - **WHY IT BREAKS:** 3DES caps effective security at 112 bits and suffers from vulnerabilities exposed in CVE-2016-2183, driving NIST deprecation in 2019 and disallowance by end of 2023.
 - **PROOF:** CVE-2016-2183 and NIST 3DES disallowance (2023) ([source](https://en.wikipedia.org/wiki/Triple_DES))
 
-### `CRYPTO-042` — tls_padding_validation
+### `CRYPTO-044` — tls_padding_validation
 - **DON'T:** DO NOT deploy TLS implementations with non-strict padding verification when disabling SSL 3.0 fallback.
 - **WHEN (Context/Regime):** TLS implementations processing padded ciphertexts without strict padding validation.
 - **WHY IT BREAKS:** Weak padding validation replicates the POODLE padding oracle directly over TLS without needing an SSL 3.0 downgrade.
 - **PROOF:** POODLE variant against TLS (CVE-2014-8730, December 8, 2014) ([source](https://en.wikipedia.org/wiki/POODLE))
 
-### `CRYPTO-043` — tls_spdy_compression
+### `CRYPTO-045` — tls_spdy_compression
 - **DON'T:** NEVER enable protocol-level compression on HTTPS or SPDY sessions carrying secret authentication cookies.
 - **WHEN (Context/Regime):** Authenticated web sessions using HTTPS or SPDY with protocol compression enabled.
 - **WHY IT BREAKS:** Compression ratio differences leak secret web cookie contents across encrypted frames, allowing authentication session hijacking.
 - **PROOF:** CRIME (CVE-2012-4929) ([source](https://en.wikipedia.org/wiki/CRIME))
 
-### `CRYPTO-044` — zero_knowledge_signatures
+### `CRYPTO-046` — zero_knowledge_signatures
 - **DON'T:** NEVER apply the Fiat–Shamir transformation to a private-coin interactive proof of knowledge.
 - **WHEN (Context/Regime):** When converting an interactive proof of knowledge into a non-interactive digital signature scheme.
 - **WHY IT BREAKS:** The transformation requires verifier random coins to be public throughout the protocol; private verifier randomness breaks soundness or zero-knowledge when replaced by a deterministic hash.

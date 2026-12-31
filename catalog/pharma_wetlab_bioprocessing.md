@@ -1,7 +1,7 @@
-# Pharma Manufacturing, Wet-Lab & Bioprocessing — Negative-Space Constraints (`33` verified)
+# Pharma Manufacturing, Wet-Lab & Bioprocessing — Negative-Space Constraints (`34` verified)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP/483, cold chain & chirality  
-> **Compressed constraints:** `33` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `34` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
 
@@ -179,7 +179,7 @@
 - **WHY IT BREAKS:** Mycoplasma and all Mollicutes completely lack a peptidoglycan cell wall around their cell membrane, leaving beta-lactam antibiotics—which inhibit peptidoglycan cell-wall synthesis—without a molecular target and rendering the organisms naturally resistant.
 - **PROOF:** Universal intrinsic beta-lactam resistance across the genus Mycoplasma and class Mollicutes (including clinically significant species reassigned to other Mollicutes genera in 2018). ([source](https://en.wikipedia.org/wiki/Mycoplasma))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (4)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (5)
 
 ### `LAB-030` — clinical_gastroenterology_safety
 - **DON'T:** DO NOT prescribe ranitidine long-term for upper-GI symptoms without excluding gastric malignancy and monitoring for enteric infection
@@ -187,19 +187,25 @@
 - **WHY IT BREAKS:** Lowering gastric acid alleviates dyspeptic symptoms while masking underlying stomach cancer and increases susceptibility to Clostridioides difficile colitis and pneumonia.
 - **PROOF:** Ranitidine safety profile associating H2 acid blockade with masked stomach cancer and increased Clostridioides difficile colitis risk ([source](https://en.wikipedia.org/wiki/Ranitidine))
 
-### `LAB-031` — pharma_clinical_safety
+### `LAB-031` — drug_repurposing
+- **DON'T:** Do not default to developing a brand-new drug or product from scratch when an existing compound demonstrates a strong, marketable off-label effect.
+- **WHEN (Context/Regime):** When clinical usage or testing of an existing pharmaceutical compound reveals an unexpected secondary physiological effect with broad demand.
+- **WHY IT BREAKS:** Developing a novel drug from scratch imposes vastly higher R&D cost, failure risk, and timeline than repurposing an existing compound whose baseline formulation and safety profile are already established.
+- **PROOF:** April Dunford ('Why Most B2B Positioning Fails — And How to Fix It'): Discussing Viagra—originally developed to treat heart conditions before patients reported vascular side effects—Dunford and host highlight that "it's way easier to repurpose a drug for another purpose than it is to develop a new one," noting Pfizer embraced and marketed the new indication nationally. ([source](https://www.youtube.com/watch?v=OMcDFjC_YPA))
+
+### `LAB-032` — pharma_clinical_safety
 - **DON'T:** DO NOT administer thalidomide to HIV-positive patients without monitoring HIV viral load and severe systemic toxicities.
 - **WHEN (Context/Regime):** Thalidomide treatment for HIV-associated complications (aphthous ulcers, HIV-associated wasting syndrome, diarrhea, or Kaposi's sarcoma).
 - **WHY IT BREAKS:** Thalidomide use in HIV-infected patients has been reported to increase HIV viral load alongside inducing severe adverse events including tumor lysis syndrome, blood clots, and peripheral neuropathy.
 - **PROOF:** Clinical reports of increased HIV viral load in patients treated with thalidomide for HIV-associated aphthous ulcers, wasting syndrome, diarrhea, and Kaposi's sarcoma. ([source](https://en.wikipedia.org/wiki/Thalidomide))
 
-### `LAB-032` — pk_pd_index_calculation
+### `LAB-033` — pk_pd_index_calculation
 - **DON'T:** DO NOT confuse safety-based therapeutic index (TD50/ED50) with efficacy-based therapeutic index, or equate clinical administered-dose TI with development plasma-exposure TI
 - **WHEN (Context/Regime):** Evaluating or comparing therapeutic index metrics between preclinical/development plasma-exposure models and clinical approved-indication dosing
 - **WHY IT BREAKS:** Drug development computes TI from plasma exposure levels whereas clinical TI uses TD50/ED50 doses, and safety-based TI requires a higher ratio while efficacy-based TI requires a lower ratio—inverting interpretation if confused.
 - **PROOF:** Opposite optimization directions of safety-based TI (higher preferable) versus efficacy-based TI (lower preferable) and dose vs plasma-exposure calculation bases ([source](https://en.wikipedia.org/wiki/Therapeutic_index))
 
-### `LAB-033` — wetlab_contamination_biofilm
+### `LAB-034` — wetlab_contamination_biofilm
 - **DON'T:** DO NOT apply planktonic-calibrated antibiotic killing or clearance assumptions to surface-adherent microbial colonies.
 - **WHEN (Context/Regime):** Eradicating bacteria already embedded in a three-dimensional surface-attached biofilm on biotic tissues or abiotic equipment surfaces.
 - **WHY IT BREAKS:** Biofilm cells are physiologically distinct from planktonic cells of the same organism and sit inside a water-retaining polymeric EPS hydrogel that acts as a physical barrier against toxins, antibiotics, bacterivory, and host immune defenses while sharing nutrients internally.

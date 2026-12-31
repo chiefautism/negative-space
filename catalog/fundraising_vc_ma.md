@@ -1,7 +1,7 @@
-# Venture Capital, Fundraising, Boards & M&A — Negative-Space Constraints (`50` verified)
+# Venture Capital, Fundraising, Boards & M&A — Negative-Space Constraints (`56` verified)
 
 > SAFE dilution traps, liquidation preferences, bad mergers, earnouts & board deadlocks  
-> **Compressed constraints:** `50` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `56` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (31)
 
@@ -191,7 +191,7 @@
 - **WHY IT BREAKS:** Liquidation preferences create a senior payout queue requiring preferred investors' invested capital to be returned first; common holders receive distributions only from residual proceeds remaining after senior preference claims are satisfied.
 - **PROOF:** Venture finance liquidation preferences queue investor claims so preferred investors receive their investment money back first before other company owners in a sale, public offering, dividend, or liquidation event. ([source](https://en.wikipedia.org/wiki/Liquidation_preference))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (15)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (21)
 
 ### `VC-032` — board_governance
 - **DON'T:** DO NOT raise institutional VC funding expecting to keep 100% of your CEO time focused on building the product and company.
@@ -235,75 +235,111 @@
 - **WHY IT BREAKS:** Spending founder bandwidth on external status signals simulates startup progress while starving the actual value-creation loop of shipping code, putting it in users' hands, observing reaction, and iterating.
 - **PROOF:** Michael Seibel (YC) talk "The Biggest Mistakes First-Time Founders Make": Seibel calls chasing press, hiring, conferences, and investors over pushing product and talking to users "cargo culting the startup" ("prioritizing sizzle over steak"). ([source](https://www.youtube.com/watch?v=D56QeyyQMLI))
 
-### `VC-039` — founder-investor dynamics
+### `VC-039` — early_stage_iteration
+- **DON'T:** Do NOT treat early pre-launch or immediate post-launch startup ideas as heavy, fixed commitments rather than rapidly cycling through assumptions.
+- **WHEN (Context/Regime):** Operating an early-stage startup pre-launch or shortly after launch before achieving product-market fit.
+- **WHY IT BREAKS:** Remaining attached to an unproven early version of an idea slows learning and burns scarce time via opportunity cost instead of rapidly testing assumptions to locate the viable version of the product.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", contrasting full-company pivots (like Glitch with 100 employees shutting down to become Slack) against early-stage startups that move too slowly by failing to constantly iterate ideas. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
+### `VC-040` — external_platform_dependency
+- **DON'T:** Do NOT keep building a startup whose takeoff depends on an external macro adoption wave outside your control.
+- **WHEN (Context/Regime):** Your startup's growth is blocked waiting for a third-party hardware platform, ecosystem, or macro trend to reach mainstream adoption.
+- **WHY IT BREAKS:** Founders have zero control over third-party adoption timelines, leaving the company passively stalled hoping someone else executes while runway and opportunity cost burn away.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", citing startups waiting for mainstream VR headset adoption (e.g., Facebook VR hardware) or mainstream crypto adoption as canonical triggers to pivot. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
+### `VC-041` — founder-investor dynamics
 - **DON'T:** Do NOT place investors at the center of your startup by treating them like teachers or bosses whose 'A' grade you win with a pitch deck rather than focusing on customers.
 - **WHEN (Context/Regime):** Founders transitioning from school or corporate hierarchies (such as mid-level Big Tech engineering roles) into startup building and pitching.
 - **WHY IT BREAKS:** Pattern-matching employee/student authority-pleasing onto VCs optimizes the company for pitch theater instead of solving customer problems, depriving the business of the real customer demand that actually compels investment.
 - **PROOF:** Michael Seibel and YC co-host, 'YC Founders Made These Fundraising Mistakes (Part 1)'—diagnoses investor-pleasing as misplaced school/corporate authority pattern-matching that distracts founders from customer pull. ([source](https://www.youtube.com/watch?v=6606a2ka-jQ))
 
-### `VC-040` — fundraising timing & traction leverage
+### `VC-042` — founder_focus_opportunity_cost
+- **DON'T:** Do NOT attempt to work on multiple startup ideas simultaneously when evidence shows your primary idea is not working.
+- **WHEN (Context/Regime):** Holding onto an underperforming startup concept while wanting to explore alternative ideas.
+- **WHY IT BREAKS:** Execution capacity only supports one venture at a time; splitting attention or lingering on an idea with negative evidence incurs direct opportunity cost against committing fully to a viable alternative.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", identifying opportunity cost and the constraint that "you can only really work on one thing at a time" as the primary reason founders must cleanly pivot. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
+### `VC-043` — fundraising timing & traction leverage
 - **DON'T:** Do NOT fundraise pre-product or pre-metrics in hopes of avoiding investor judgment on weak revenue or launch traction.
 - **WHEN (Context/Regime):** Pre-launch founders deciding whether to pitch investors on a deck before building an MVP and testing customer demand.
 - **WHY IT BREAKS:** Pre-metric fundraising is usually fear-based avoidance of discovering nobody wants the product; in ~97% of cases, launching an MVP with real customers and a growing metric provides vastly higher investor leverage and closes rounds dramatically faster.
 - **PROOF:** Michael Seibel and YC co-host, 'YC Founders Made These Fundraising Mistakes (Part 1)'—cites a founder who pitched 140 investors for 2 angel checks without growth versus raising a seed round in 1 week with growing metrics, noting an MVP with customers gives higher leverage ~97% of the time. ([source](https://www.youtube.com/watch?v=6606a2ka-jQ))
 
-### `VC-041` — fundraising_strategy
+### `VC-044` — fundraising_strategy
 - **DON'T:** DO NOT plan capital-intensive (e.g., hardware) startup liquidity, round sizing, and milestone timing using SaaS capital-requirement templates.
 - **WHEN (Context/Regime):** Modeling early-stage funding tranches and runway for hardware or other high-upfront-CapEx ventures.
 - **WHY IT BREAKS:** Capital-intensive businesses require much larger upfront cash before revenue than SaaS startups; planning with SaaS funding sizes and timing forces painful emergency dilution or kills the company mid-build.
 - **PROOF:** Hardware vs. SaaS dilution failure analysis by `jacquesm` in HN "Show HN: Startup funding simulator". ([source](https://news.ycombinator.com/item?id=39120647))
 
-### `VC-042` — M&A Deal Structuring
+### `VC-045` — M&A Deal Structuring
 - **DON'T:** DO NOT accept a buyer-managed M&A earnout without strict post-closing operational covenants protecting target attainment.
 - **WHEN (Context/Regime):** Valuation disagreements bridged by a 3–5 year earnout deferring 10%–50% of purchase price while the buyer assumes operational management post-closing.
 - **WHY IT BREAKS:** Once the buyer controls operations, buyer mismanagement or poor execution can cause the business to miss earnout thresholds, permanently forfeiting the seller's deferred 10%–50% consideration.
 - **PROOF:** M&A earnouts (typically deferring 10%–50% of purchase price over 3–5 years) expose sellers to buyer mismanagement causing the acquired company to miss predefined performance targets when the buyer runs the business. ([source](https://en.wikipedia.org/wiki/Earnout))
 
-### `VC-043` — M&A Deal Structuring
+### `VC-046` — M&A Deal Structuring
 - **DON'T:** DO NOT grant a seller-managed M&A earnout without strict accounting controls over expense recognition and revenue reporting.
 - **WHEN (Context/Regime):** Acquisitions (especially by PE sponsors lacking operational expertise) where sellers continue managing the business during a 3–5 year earnout period.
 - **WHY IT BREAKS:** Because deferred payouts hinge on predefined financial performance metrics, seller-managers face a direct moral hazard to understate or defer expenses and inflate revenue, distorting earnout payouts against the buyer.
 - **PROOF:** M&A and private equity earnout structures (10%–50% deferred over 3–5 years) create incentives for sellers managing post-closing operations to minimize/understate expenses or overstate revenue to manipulate earnout calculations. ([source](https://en.wikipedia.org/wiki/Earnout))
 
-### `VC-044` — M&A Financial Diligence
+### `VC-047` — M&A Financial Diligence
 - **DON'T:** DO NOT close multi-billion-dollar enterprise software acquisitions on seller-reported financials without forensic verification against accounting improprieties and management misrepresentations.
 - **WHEN (Context/Regime):** Large enterprise software acquisitions ($11.7B deal scale) where deal pricing relies on management-represented historical revenues and accounting records.
 - **WHY IT BREAKS:** Undisclosed accounting improprieties or misrepresentations inflate the acquisition valuation above true underlying economic performance, forcing massive post-close asset write-downs ($8.8B, or ~75% of purchase price, within 12 months).
 - **PROOF:** Hewlett-Packard acquired Autonomy Corporation for $11.7 billion (£7.4 billion) in October 2011 and wrote off $8.8 billion within one year, citing serious accounting improprieties and outright misrepresentations by prior management. ([source](https://en.wikipedia.org/wiki/Autonomy_Corporation))
 
-### `VC-045` — M&A Strategy
+### `VC-048` — M&A Strategy
 - **DON'T:** DO NOT execute stock-financed megamergers at peak popularity valuations when the acquirer's core cash-flow engine depends on an access technology facing secular substitution.
 - **WHEN (Context/Regime):** Stock-funded acquisition of a major media/conglomerate target executed at peak incumbent scale (>20 million users) during an active platform transition (dial-up to broadband).
 - **WHY IT BREAKS:** Technological substitution of the core distribution channel (broadband replacing dial-up) rapidly shrinks the acquirer's subscriber base and operating relevance after closing, destroying the equity currency used to justify the merger.
 - **PROOF:** AOL (over 20 million dial-up consumers in 2000) purchased Time Warner for stock in 2001 in the largest merger in US history, then shrank rapidly as dial-up declined and broadband rose, leading to a 2009 spin-off. ([source](https://en.wikipedia.org/wiki/AOL))
 
-### `VC-046` — seed_to_series_a_conviction
+### `VC-049` — product_market_fit_uncanny_valley
+- **DON'T:** Do NOT let "a little bit of traction" and sunk-cost loss aversion keep you grinding on an idea that lacks real product-market fit.
+- **WHEN (Context/Regime):** A startup has accumulated modest initial usage (a few users) after substantial founder effort, yet growth and retention remain weak.
+- **WHY IT BREAKS:** While an outright total failure lets founders declare idea bankruptcy immediately with zero regret, a trickle of traction feeds loss aversion and traps founders in the "uncanny valley of product-market fit" for long periods.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", noting from YC batches that immediate total-failure ideas give founders an advantage over "uncanny valley of product-market fit" startups with a few users that trap talented teams for years. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
+### `VC-050` — seed_to_series_a_conviction
 - **DON'T:** Do not commit to a seed-funded startup around a leftover pivot that neither co-founder views as their life's work.
 - **WHEN (Context/Regime):** Continuing a pivoted project ("eBay power-seller tools") that simply kept going through a seed round without deep founder conviction in the mission.
 - **WHY IT BREAKS:** Without genuine excitement to sustain endurance, hitting the Series A fundraising wall triggers a rapid drop in team morale, turning an early acquihire into a graceful exit rather than pushing through.
 - **PROOF:** Harj Taggar on Y Combinator Light Cone ("How Top 1% Founders Navigate Co-founder Conflict"), explaining how his 2007 startup with Patrick Collison raised a seed round, failed to raise a Series A, lost morale, and took an acquihire within a year. ([source](https://www.youtube.com/watch?v=bvjyaz4ZiVI))
 
+### `VC-051` — startup_strategy_discipline
+- **DON'T:** Do NOT pivot chronically or switch into a new idea solely because a TechCrunch article or recent VC round hyped a hot trend.
+- **WHEN (Context/Regime):** Evaluating a pivot after seeing press coverage of competitors raising venture funding in a trendy sector.
+- **WHY IT BREAKS:** Chasing media fundraising hype or chronically resetting ideas prevents you from ever following a single hypothesis all the way through to real execution signal.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", explicitly rejecting hype-driven TechCrunch fundraising pivots and chronic serial idea-switching as invalid pivot criteria. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
+### `VC-052` — survivorship_bias_decision_making
+- **DON'T:** Do NOT use inspirational "never give up, succeeded after 5 years" founder anecdotes to justify delaying a pivot.
+- **WHEN (Context/Regime):** Weighing whether to persist with a struggling startup based on motivational stories of eventual long-term breakthroughs.
+- **WHY IT BREAKS:** Survivorship-bias anecdotes mask base-rate probabilities just like lottery-winner stories; treating outliers as an operating strategy displaces statistical decision-making and accountability.
+- **PROOF:** Dalton Caldwell (Y Combinator partner), "All About Pivoting", likening 5-year persistence anecdotes to someone winning the lottery after playing daily for 5 years—true stories that are statistically non-actionable. ([source](https://www.youtube.com/watch?v=8pNxKX1SUGE))
+
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (4)
 
-### `VC-047` — board_governance
+### `VC-053` — board_governance
 - **DON'T:** DO NOT design corporate governance so the CEO faces zero board-level accountability or termination threat.
 - **WHEN (Context/Regime):** Structuring board firing authority over a founder-CEO in a scaling company.
 - **WHY IT BREAKS:** Without the board's power to fire the CEO, subordinates avoid the CEO's displeasure by telling them only what they want to hear, destroying executive perspective and blocking necessary leadership changes during crises.
 - **PROOF:** CEO echo-chamber failure mechanism analyzed by `snowwrestler` in HN "Boards are dangerous to founder/CEOs". ([source](https://news.ycombinator.com/item?id=29320078))
 
-### `VC-048` — cofounder_governance
+### `VC-054` — cofounder_governance
 - **DON'T:** DO NOT confront or try to remove a co-founder with vague accusations ("he isn't doing anything") or without first briefing a trusted board member.
 - **WHEN (Context/Regime):** Initiating a co-founder exit or firing in a board-backed startup where the co-founder may retaliate.
 - **WHY IT BREAKS:** Broad, unspecific attacks turn the conflict personal and provoke active business sabotage; instead, alerting a trusted board member to derailment risk and presenting an irreducible list contrasting evident strengths against specific unmet duties forces an objective separation.
 - **PROOF:** Co-founder separation protocol by `georgespencer` in HN "Ask HN: How to fire your co-founder?". ([source](https://news.ycombinator.com/item?id=6967516))
 
-### `VC-049` — cofounder_governance
+### `VC-055` — cofounder_governance
 - **DON'T:** DO NOT evaluate a finance/operations co-founder's contribution solely by visible daily product-engineering or sales-and-marketing output.
 - **WHEN (Context/Regime):** Assessing co-founder workload parity between a product/S&M founder and a founder managing finances.
 - **WHY IT BREAKS:** Financial administration carries high personal stress without producing daily product commits or sales pipeline artifacts, causing product-centric founders to falsely equate non-visible finance work with zero contribution.
 - **PROOF:** Product-vs-finance co-founder blindspot identified by `bushido` and `thiloberlin` in HN "Ask HN: How to fire your co-founder?". ([source](https://news.ycombinator.com/item?id=6967516))
 
-### `VC-050` — fundraising_strategy
+### `VC-056` — fundraising_strategy
 - **DON'T:** DO NOT raise early-stage angel or VC money expecting investors to act in your personal interest or without budgeting for financial-governance complexity.
 - **WHEN (Context/Regime):** Deciding whether to bootstrap or raise an early angel round when hiring a dedicated CFO is uneconomic.
 - **WHY IT BREAKS:** External capital is structurally deployed to make investors money rather than serve the founder; raising buys time while converting you into an agent working for outside stakeholders and introduces cap-table/ownership overhead you cannot afford a CFO to manage.

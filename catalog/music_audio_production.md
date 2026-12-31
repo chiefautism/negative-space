@@ -1,7 +1,7 @@
-# Music Production, Audio Mastering & Industry Deals — Negative-Space Constraints (`31` verified)
+# Music Production, Audio Mastering & Industry Deals — Negative-Space Constraints (`34` verified)
 
 > Phase cancellation, comb filtering, loudness war, tinnitus, 360 deals & sample-clearance traps  
-> **Compressed constraints:** `31` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `34` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
 
@@ -131,7 +131,7 @@
 - **WHY IT BREAKS:** Even when rumble lies below human hearing thresholds, the sub-bass mechanical energy causes intermodulation that modulates the amplitude of higher audible frequencies; weighted curves mask it, requiring unweighted measurement and a phono rumble filter.
 - **PROOF:** Unweighted rumble response curve measurement and phono pre-amplifier rumble filtering preventing infrasonic intermodulation. ([source](https://en.wikipedia.org/wiki/Rumble_%28noise%29))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (7)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (10)
 
 ### `AUDIO-022` — amplification_and_loudspeakers
 - **DON'T:** DO NOT rely solely on listening by ear to verify that an amplifier is operating free of waveform clipping.
@@ -157,19 +157,37 @@
 - **WHY IT BREAKS:** Electronic equipment along the analog chain from source to listener imposes hard maximum peak-level limits; exceeding those limits causes overload and fidelity degradation on playback hardware.
 - **PROOF:** 1940s-era 7-inch single and subsequent vinyl/cassette loudness race bounded by physical playback equipment limits. ([source](https://en.wikipedia.org/wiki/Loudness_war))
 
-### `AUDIO-026` — music_copyright
+### `AUDIO-026` — mixing_eq_dsp
+- **DON'T:** Do not apply standard minimum-phase EQ cuts to carve low-end frequencies on overlapping bass and kick tracks without switching to linear-phase mode or checking post-EQ phase correlation.
+- **WHEN (Context/Regime):** Carving low-end overlap between kick and bass tracks with an equalizer (such as FabFilter Pro-Q 3).
+- **WHY IT BREAKS:** Standard (minimum-phase) EQ filtering alters the phase response and unseen waveform shape of the frequencies around the cutoff, which can shift two tracks into destructive phase alignment and create more phase cancellation than before (avoidable with linear-phase mode at the cost of slight latency).
+- **PROOF:** "The Phase Cancellation Mistake Every Producer Makes (Part 1)" FabFilter Pro-Q 3 low-end EQ phase-shift demonstration. ([source](https://www.youtube.com/watch?v=t1jDVzkIppY))
+
+### `AUDIO-027` — mixing_phase_alignment
+- **DON'T:** Do not double or layer tracks with identical or nearly identical waveforms in the same frequency range without altering phase, timing, or mono/stereo waveform geometry.
+- **WHEN (Context/Regime):** Layering instruments sharing the same low-end or mid-frequency range (e.g., kick and bass or doubled synths/tracks).
+- **WHY IT BREAKS:** Identical or phase-opposed overlapping waveforms interfere destructively—canceling toward 0 dB or hollowing out shared frequencies—so stacking another track thins the sound instead of thickening it.
+- **PROOF:** "The Phase Cancellation Mistake Every Producer Makes (Part 1)" freeze-and-flatten waveform cancellation demo. ([source](https://www.youtube.com/watch?v=t1jDVzkIppY))
+
+### `AUDIO-028` — mixing_phase_alignment
+- **DON'T:** Do not rely on a tiny timing nudge alone to cure phase cancellation between overlapping tracks without verifying the resulting waveform alignment.
+- **WHEN (Context/Regime):** Shifting a layered or conflicting track slightly in time to separate it from another track in the same frequency band.
+- **WHY IT BREAKS:** A small offset leaves the waveforms only marginally out of phase, preserving partial destructive interference so the summed tracks remain weak and thin compared to muting or properly decorrelating the conflicting layer.
+- **PROOF:** "The Phase Cancellation Mistake Every Producer Makes (Part 1)" track-offset A/B comparison. ([source](https://www.youtube.com/watch?v=t1jDVzkIppY))
+
+### `AUDIO-029` — music_copyright
 - **DON'T:** DO NOT assume owning, licensing, or transferring a master recording grants rights to the underlying musical composition.
 - **WHEN (Context/Regime):** Acquiring, licensing, sampling, or distributing a recorded audio performance and its post-recording mixes or edits.
 - **WHY IT BREAKS:** A master recording covers only the recorded performance (and derived analog/digital copies), whereas the underlying musical composition remains a separate copyright owned by the songwriter unless explicitly sold or transferred separately.
 - **PROOF:** Dual-copyright structure in recorded music separating the sound-recording master from the songwriter's composition copyright. ([source](https://en.wikipedia.org/wiki/Master_recording))
 
-### `AUDIO-027` — music_copyright_and_clearance
+### `AUDIO-030` — music_copyright_and_clearance
 - **DON'T:** DO NOT lock a sample-based production for commercial distribution before securing sample clearance for recognizable catalog recordings.
 - **WHEN (Context/Regime):** Producing tracks built around samples from well-known commercial recordings using samplers or DAWs.
 - **WHY IT BREAKS:** Clearance negotiations with rights holders of well-known sources are legally complex and can be prohibitively expensive, rendering an already completed mix unreleasable or financially unviable.
 - **PROOF:** Commercial sample-clearance bottlenecks in hip-hop and electronic music (e.g., James Brown, Loleatta Holloway, and Led Zeppelin catalog clearances). ([source](https://en.wikipedia.org/wiki/Sampling_%28music%29))
 
-### `AUDIO-028` — vinyl_playback_and_phono
+### `AUDIO-031` — vinyl_playback_and_phono
 - **DON'T:** DO NOT use a turntable built with low-quality ball bearings and a lightweight platter for wide-bandwidth phono reproduction.
 - **WHEN (Context/Regime):** Mechanical vinyl playback on audio systems capable of reproducing deep low frequencies.
 - **WHY IT BREAKS:** Low-quality ball bearings and light platters fail to suppress vibration from the centre bearing, drive pulleys/belts, and disc irregularities—unlike slide bearings and heavier platters—injecting continuous deep resonant rumble into the signal path.
@@ -177,19 +195,19 @@
 
 ## Tier B — Behavioral, Cognitive & Social Failure Mechanics (3)
 
-### `AUDIO-029` — recording_contracts
+### `AUDIO-032` — recording_contracts
 - **DON'T:** DO NOT sign a 360 deal expecting to retain traditional recording-contract control over non-recorded artist income streams.
 - **WHEN (Context/Regime):** Negotiating a recording agreement in which a music company offers larger upfront advances plus marketing and touring support in exchange for expanded participation.
 - **WHY IT BREAKS:** Unlike traditional recording contracts limited to recorded-music revenue, a 360 deal entitles the company to a percentage across live performances, merchandise sales, endorsement deals, and songwriting royalties, forfeiting what were previously exclusive artist revenue domains.
 - **PROOF:** Early-2000s music industry 360-deal shift following the collapse of recorded-music profit margins, capturing artist touring, merch, and sponsorship shares. ([source](https://en.wikipedia.org/wiki/360_deal))
 
-### `AUDIO-030` — vocal_processing
+### `AUDIO-033` — vocal_processing
 - **DON'T:** DO NOT substitute AutoTune for a vocoder or talk box (or vice versa) expecting equivalent vocal synthesis behavior.
 - **WHEN (Context/Regime):** Choosing vocal signal processors for studio post-production mixing or real-time live performance.
 - **WHY IT BREAKS:** AutoTune measures and corrects pitch on the input vocal signal via a proprietary pitch-detection/correction algorithm, operating on fundamentally different principles from vocoders or talk boxes and yielding completely different sonic results.
 - **PROOF:** Antares AutoTune (released September 19, 1997) proprietary pitch-correction mechanism versus vocoder and talk box synthesis. ([source](https://en.wikipedia.org/wiki/AutoTune))
 
-### `AUDIO-031` — vocal_processing
+### `AUDIO-034` — vocal_processing
 - **DON'T:** DO NOT engage aggressive 'Cher effect' AutoTune settings when the production requires transparent, naturalistic correction of off-key vocal pitch.
 - **WHEN (Context/Regime):** Correcting off-key vocal inaccuracies with Antares AutoTune in post-production or live vocal chains.
 - **WHY IT BREAKS:** Pushing AutoTune beyond subtle correction deliberately distorts the vocal contour into quantized pitch-step artifacts ('Cher effect') rather than transparently disguising off-key errors.

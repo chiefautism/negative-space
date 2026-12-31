@@ -1,7 +1,7 @@
-# Real Estate, Architecture & Construction — Negative-Space Constraints (`41` verified)
+# Real Estate, Architecture & Construction — Negative-Space Constraints (`45` verified)
 
 > Structural collapses, defective materials, liens, zoning/HOA & leveraged development busts  
-> **Compressed constraints:** `41` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `45` | **Back to:** [README.md](../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
 
@@ -221,7 +221,7 @@
 - **WHY IT BREAKS:** An interior wall is structurally load-bearing if joists terminate over it, if gravity loads stack from a beam/wall above or below, if doorways carry vertical 2x6+ structural headers, or if the ceiling/floor joists cannot safely clear-span between flanking bearing walls; removing it leaves overhead loads unsupported and risks collapse.
 - **PROOF:** Answer details required checks before removal: whether joists are cut short and meet atop the wall, whether a bearing wall/beam sits above or below, whether openings have solid vertical 2x6+ headers (versus cripples on a flat 2x4), and whether existing joists can span between flanking bearing walls without the wall. ([source](https://diy.stackexchange.com/a/37301))
 
-## Tier A — Repeated Empirical Failure Modes & Postmortems (5)
+## Tier A — Repeated Empirical Failure Modes & Postmortems (9)
 
 ### `REAL-037` — building_operations_and_safety
 - **DON'T:** DO NOT continue occupying or operating upper floors of a building once large structural cracks appear.
@@ -229,26 +229,50 @@
 - **WHY IT BREAKS:** Large visible structural cracks indicate imminent structural failure; failing to evacuate and shut down all occupancy after crack discovery exposes occupants to fatal total collapse within hours or days.
 - **PROOF:** On 23 April 2013, large cracks were discovered in the building. The shops and the bank on the lower floors immediately closed, but the... [collapsed on 24 April 2013, with a confirmed death toll of 1,134]. ([source](https://en.wikipedia.org/wiki/Rana_Plaza_collapse))
 
-### `REAL-038` — construction_permitting_and_geotech
+### `REAL-038` — capital_allocation_hold_vs_sell
+- **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.
+- **WHEN (Context/Regime):** Deciding whether to liquidate a good-condition property losing a small amount monthly (e.g., -$100/month) in a growing market (such as South Carolina) with $20k–$30k+ in equity.
+- **WHY IT BREAKS:** Projecting Year-1 negative cash flow into perpetuity ignores rising rents that push the asset past breakeven, ongoing mortgage principal paydown, and leveraged equity appreciation; selling into a merely breakeven or slower-growing business destroys long-term net worth.
+- **PROOF:** David Greene, "How to Handle Negative Cash Flow in Real Estate (Part 2)" -$100/month holding cost vs. $20-30k-to-$100k equity compounding analysis. ([source](https://www.youtube.com/watch?v=yrX4HlM470s))
+
+### `REAL-039` — construction_permitting_and_geotech
 - **DON'T:** DO NOT construct multi-story commercial or industrial buildings on the site of a former pond without proper permits.
 - **WHEN (Context/Regime):** Siting and erecting a multi-story commercial/factory building over a former pond footprint while bypassing permitting.
 - **WHY IT BREAKS:** Bypassing proper permits eliminates regulatory structural and site-suitability oversight on a compromised former-pond site, allowing unsafe multi-story construction that culminates in catastrophic structural failure.
 - **PROOF:** It was constructed in 2006 on the site of a former pond, and was built without proper permits. ([source](https://en.wikipedia.org/wiki/Rana_Plaza_collapse))
 
-### `REAL-039` — electrical_safety
+### `REAL-040` — electrical_safety
 - **DON'T:** DO NOT use uninsulated tools on circuits presumed to be shut off, and DO NOT treat insulated screwdrivers as permission to work on live circuits.
 - **WHEN (Context/Regime):** Performing maintenance or repairs on residential electrical circuits believed to be de-energized.
 - **WHY IT BREAKS:** Relying on a single shutoff barrier fails when concurrent human or mechanical lapses occur—such as a lockout failing, someone re-energizing the breaker, a missed isolator, wet footing, and physical startle—making insulated tools an essential redundant layer rather than a substitute for de-energizing.
 - **PROOF:** Answer emphasizes avoiding single points of failure: fatal electrocution occurs when multiple lapses align simultaneously (lockout padlock falls off, someone turns breaker back on, isolator switch missed, standing in a puddle, uninsulated screwdriver, and startle). ([source](https://diy.stackexchange.com/a/138368))
 
-### `REAL-040` — real_estate_finance
+### `REAL-041` — market_regime_strategy_fit
+- **DON'T:** Do not demand immediate monthly cash flow from appreciation-market real estate or abandon appreciation assets without evaluating equity rotation, and do not buy appreciation-heavy negatively cash-flowing properties without active earned income to cover holding costs.
+- **WHEN (Context/Regime):** Investing during high-interest-rate, landlord-crowded regimes or in high-appreciation coastal markets (such as California) where initial cash flow is zero or negative.
+- **WHY IT BREAKS:** Forcing cash-flow underwriting onto appreciation markets causes investors either to miss millionaire-making equity gains or to run out of liquidity if they lack outside income, whereas matching strategy to regime—sustaining holding costs via active income in appreciation markets and rotating harvested equity into multi-unit cash-flow markets (e.g., Phoenix/Jacksonville)—captures both compounding equity and scalable cash flow.
+- **PROOF:** David Greene, "How to Handle Negative Cash Flow in Real Estate (Part 1 & Part 3)" California equity vs. Phoenix (6-7x units) and 2021 BiggerPockets 35%-appreciation survey. ([source](https://www.youtube.com/watch?v=yrX4HlM470s))
+
+### `REAL-042` — real_estate_finance
 - **DON'T:** DO NOT rely on high credit-agency risk ratings or above-government yields when buying or holding mortgage-backed securities (MBSes) and collateralized debt obligations (CDOs) backed by high-risk subprime mortgages.
 - **WHEN (Context/Regime):** During housing bubbles when securitized debt (MBSes, CDOs) offers higher yields than government securities alongside high agency risk ratings.
 - **WHY IT BREAKS:** High agency ratings and attractive yields conceal the underlying credit fragility of high-risk subprime mortgage pools; when the housing bubble collapses and interest rates rise, widespread borrower delinquencies trigger mass foreclosures and severe devaluation of the housing-related securities.
 - **PROOF:** The housing bubble preceding the crisis was financed with mortgage-backed securities (MBSes) and collateralized debt obligations (CDOs), which initially offered higher interest rates (i.e., better returns) than government securities, along with attractive risk ratings from rating agencies. Despite being highly rated, most of these financial instruments were made up of high-risk subprime mortgages. ([source](https://en.wikipedia.org/wiki/Subprime_mortgage_crisis))
 
-### `REAL-041` — real_estate_finance
+### `REAL-043` — real_estate_finance
 - **DON'T:** DO NOT underwrite or finance housing-bubble expansion with high-risk subprime mortgages exposed to high interest rates.
 - **WHEN (Context/Regime):** Late-cycle housing bubbles where high-risk subprime borrowers face elevated or rising interest rates.
 - **WHY IT BREAKS:** High interest rates combined with a collapsing housing bubble push unprecedented numbers of subprime borrowers into missed repayments and delinquency, setting off mass foreclosures that destroy collateral recovery and devalue mortgage-linked securities.
 - **PROOF:** The collapse of the 2000s United States housing bubble and high interest rates led to unprecedented numbers of borrowers missing mortgage repayments and becoming delinquent. This ultimately led to mass foreclosures and the devaluation of housing-related securities. ([source](https://en.wikipedia.org/wiki/Subprime_mortgage_crisis))
+
+### `REAL-044` — rental_financing_heloc
+- **DON'T:** Do not count on expanding or increasing a Home Equity Line of Credit (HELOC) on a property after you move out and convert it to a tenant-occupied rental.
+- **WHEN (Context/Regime):** Trying to tap additional equity via a HELOC on a property owned outright or with high equity where a tenant resides and you no longer live there.
+- **WHY IT BREAKS:** Lenders curtail or refuse HELOC limit increases once a property loses owner-occupied primary-residence status, stranding usable equity unless you sell or pursue investment-property refinancing.
+- **PROOF:** David Greene, "How to Handle Negative Cash Flow in Real Estate (Part 1)" Elijah South Carolina rental property HELOC case. ([source](https://www.youtube.com/watch?v=yrX4HlM470s))
+
+### `REAL-045` — rental_underwriting_property_tax
+- **DON'T:** Do not underwrite a converted primary-residence rental using your owner-occupied property tax rate.
+- **WHEN (Context/Regime):** Evaluating whether to rent out or sell a former primary residence (e.g., in South Carolina) after moving out.
+- **WHY IT BREAKS:** Removing primary-residence status triggers a sharp property tax hike upon conversion to rental classification, which can wipe out thin projected margins and push an otherwise healthy property into negative monthly cash flow.
+- **PROOF:** David Greene, "How to Handle Negative Cash Flow in Real Estate (Part 1)" South Carolina 2017 townhouse primary-to-rental tax jump analysis. ([source](https://www.youtube.com/watch?v=yrX4HlM470s))

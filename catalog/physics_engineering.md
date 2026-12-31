@@ -1,9 +1,9 @@
-# Physics & Hard Engineering — Negative-Space Constraints (`20` verified)
+# Physics & Hard Engineering — Negative-Space Constraints (`25` verified)
 
 > Aerospace, civil, structural, nuclear, thermal & control-system disasters  
-> **Compressed constraints:** `20` | **Back to:** [README.md](../README.md)
+> **Compressed constraints:** `25` | **Back to:** [README.md](../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (18)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
 
 ### `PHYS-001` — aerospace_avionics
 - **DON'T:** NEVER leave dead legacy flight-software routines active on a new launch vehicle when its trajectory exceeds the predecessor's kinematic bounds without integer-overflow protection.
@@ -65,49 +65,79 @@
 - **WHY IT BREAKS:** Transferring too early pushes the initiation phase into MPM where stress accuracy and boundary conditions degrade; transferring too late carries distorted FEM mesh errors into the MPM runout simulation.
 - **PROOF:** arXiv:2407.05185v1 ("Sequential hybrid finite element and material point method to simulate slope failures") establishes from two granular column and two slope failure simulations that the FEM-to-MPM transfer time must fall strictly after the initiation mechanism and before excessive mesh distortion. ([source](http://arxiv.org/abs/2407.05185v1))
 
-### `PHYS-011` — non_hermitian_quantum_numerics
+### `PHYS-011` — geotechnical_seepage_soil_mechanics
+- **DON'T:** Do NOT permit an excessive hydraulic gradient (too high a pressure difference across too short a seepage flow path) through or beneath a granular-soil dam embankment or foundation.
+- **WHEN (Context/Regime):** When a water-retaining dam creates a steep reservoir-to-tailwater pressure differential across a short flow path through granular soil.
+- **WHY IT BREAKS:** Per Darcy's Law, a high hydraulic gradient accelerates seepage water between soil grains; pore water pushes particles apart against gravity, destroying the inter-particle friction that provides granular soil its shear strength and triggering quicksand-like structural failure.
+- **PROOF:** In Practical Engineering's 'How Quicksand Causes Dam Failures', Grady uses a clear acrylic dam cross-section model to show that raising the hydraulic gradient under Darcy's Law forces high-rate seepage between soil particles, stripping away inter-particle friction and soil shear strength. ([source](https://www.youtube.com/watch?v=eImtYyuQCZ8))
+
+### `PHYS-012` — hydraulic_transients_pump_controls
+- **DON'T:** Do NOT allow pipeline pumps to stop abruptly without rotational inertia (such as flywheels) or controlled spin-down rates in large liquid pipelines.
+- **WHEN (Context/Regime):** When designing and specifying operational controls for pumped large-scale water pipelines susceptible to power loss or rapid shutdown.
+- **WHY IT BREAKS:** Instantaneous pump stoppage collapses the deceleration window for the entire fluid column, generating steep water-hammer pressure surges rather than gradual momentum dissipation.
+- **PROOF:** In Practical Engineering's 'What is Water Hammer?', Grady identifies adding flywheels to pumps so they spin down slowly—increasing the time over which momentum changes—alongside operational limits on valve opening/closing speeds as standard engineering controls against pipeline rupture. ([source](https://www.youtube.com/watch?v=xoLmVFAFjn4))
+
+### `PHYS-013` — hydraulic_transients_water_hammer
+- **DON'T:** Do NOT snap-close valves rapidly at the downstream end of long, large-diameter, or high-velocity liquid pipelines.
+- **WHEN (Context/Regime):** When shutting off flow in confined liquid-filled pipelines, particularly large-diameter transmission mains or high-flow lines.
+- **WHY IT BREAKS:** Because water is effectively incompressible, abruptly arresting millions of kilograms of moving fluid leaves its momentum nowhere to dissipate, converting kinetic energy into an extreme pressure shockwave against the valve and pipe walls that can rupture the pipeline like a bomb.
+- **PROOF:** In Practical Engineering's 'What is Water Hammer?', Grady demonstrates both via momentum calculation (80 million kg of water in a 1 m diameter, 100 km pipeline—equivalent to ~10 freight trains) and on an instrumented 30 m PVC test pipeline that sudden valve closure produces violent pressure spikes whereas gentle closure sharply attenuates them. ([source](https://www.youtube.com/watch?v=xoLmVFAFjn4))
+
+### `PHYS-014` — non_hermitian_quantum_numerics
 - **DON'T:** Do NOT assume an accurate eigenvalue spectrum guarantees accurate non-Hermitian Hamiltonian time evolution, and do NOT trust numerical diagonalization or evolution of NHSE systems without checking the eigenvector condition number.
 - **WHEN (Context/Regime):** Numerically diagonalizing or time-evolving non-Hermitian Hamiltonians exhibiting the non-Hermitian skin effect (NHSE), such as Hatano-Nelson or symplectic Hatano-Nelson models, at moderate-to-large system sizes.
 - **WHY IT BREAKS:** Strong non-normality from the NHSE causes the condition number to scale exponentially with system size; rounding errors corrupt wave functions far earlier than eigenvalues, so wave-function instability breaks Hamiltonian evolution even when the computed spectrum remains accurate.
 - **PROOF:** arXiv:2504.07812v3 ("Numerical instability of non-Hermitian Hamiltonian evolutions") compares high-precision calculations on Hatano-Nelson and symplectic Hatano-Nelson models against Kawabata et al. (Phys. Rev. X 13, 021007, 2023), showing exponential condition-number scaling and inaccurate evolution despite a reliable spectrum. ([source](http://arxiv.org/abs/2504.07812v3))
 
-### `PHYS-012` — nuclear_engineering
+### `PHYS-015` — nuclear_engineering
 - **DON'T:** DO NOT proceed with blackout-cooling simulation tests or initiate a reactor shutdown while a nuclear reactor is in an unstable state following an accidental power drop
 - **WHEN (Context/Regime):** During nuclear reactor testing or operation after an unintended drop in reactor power has placed the core into an unstable operating regime
 - **WHY IT BREAKS:** Executing a shutdown while the reactor is already unstable can interact with underlying reactor design flaws to produce an uncontrollable power surge instead of halting the reaction; the surge ruptures reactor components, causes loss of coolant, and triggers destructive steam explosions.
 - **PROOF:** Chernobyl disaster (April 26, 1986, reactor 4): operators conducted a test simulating reactor cooling in blackout conditions after an accidental drop in reactor power, then shut down the reactor while unstable; underlying design flaws triggered an uncontrollable power surge, rupturing reactor components, losing coolant, and causing steam explosions (500,000+ response personnel; estimated US$700 billion total cost). ([source](https://en.wikipedia.org/wiki/Chernobyl_disaster))
 
-### `PHYS-013` — nuclear_engineering
+### `PHYS-016` — nuclear_engineering
 - **DON'T:** DO NOT leave a nuclear plant's backup energy sources for post-shutdown cooling vulnerable to the same extreme seismic or flooding hazard that severs the external electrical grid
 - **WHEN (Context/Regime):** In nuclear power plants located in earthquake- and tsunami-prone regions, where active reactor cooling remains mandatory even after reactor shutdown
 - **WHY IT BREAKS:** Reactor shutdown does not eliminate the need for active cooling; when an earthquake and tsunami simultaneously knock out the offsite electrical grid and damage nearly all on-site backup power sources via common-mode failure, the resulting inability to cool the shut-down reactors compromises containment and releases radioactive contaminants into the environment.
 - **PROOF:** Fukushima Daiichi nuclear accident (March 11, 2011): the Tōhoku earthquake and tsunami caused electrical grid failure and simultaneously damaged nearly all of the plant's backup energy sources, preventing sufficient cooling of the reactors after shutdown, compromising containment, and releasing radioactive contaminants. ([source](https://en.wikipedia.org/wiki/Fukushima_nuclear_accident))
 
-### `PHYS-014` — plasma_em_pic_simulation
+### `PHYS-017` — pipeline_sizing_flow_velocity
+- **DON'T:** Do NOT undersize pipeline diameters solely to save upfront pipe cost when conveying large volumetric flow rates in valved or pumped systems.
+- **WHEN (Context/Regime):** During hydraulic design of pressurized water pipelines that will experience valve closures or pump shutoffs.
+- **WHY IT BREAKS:** Reducing pipe diameter for a fixed flow rate forces higher fluid velocity, increasing the momentum change upon sudden flow stoppage and amplifying destructive hydraulic transient pressure spikes.
+- **PROOF:** In Practical Engineering's 'What is Water Hammer?', Grady shows on a fixed-diameter 30 m PVC test rig that higher flow velocities produce proportionally larger pressure spikes upon valve closure, noting that smaller, cheaper pipes raise flow velocity and worsen water hammer. ([source](https://www.youtube.com/watch?v=xoLmVFAFjn4))
+
+### `PHYS-018` — plasma_em_pic_simulation
 - **DON'T:** Do NOT run Electromagnetic Particle-in-Cell (EM-PIC) simulations of relativistically drifting cold plasmas with standard grid Maxwell solvers and unfiltered high-|k| modes.
 - **WHEN (Context/Regime):** Simulating a cold plasma drifting at relativistic velocities in an EM-PIC code.
 - **WHY IT BREAKS:** Numerical dispersion in grid Maxwell solvers couples the drifting plasma's beam modes to electromagnetic modes in Fourier space, driving an unphysical instability; a spectral solver with a |k| low-pass filter suppresses this coupling without altering modes of physical interest or lowest-Brillouin-zone EM modes.
 - **PROOF:** arXiv:1211.0953v2 ("Numerical instability due to relativistic plasma drift in EM-PIC simulations") derives the numerical dispersion relation and asymptotic growth rate matching 3D EM-PIC simulations, and shows that a spectral solver combined with a |k| low-pass filter eliminates the instability while preserving physical modes. ([source](http://arxiv.org/abs/1211.0953v2))
 
-### `PHYS-015` — safety_critical_software
+### `PHYS-019` — safety_critical_software
 - **DON'T:** NEVER allow unsynchronized concurrent execution (race conditions) in software paths controlling safety-critical physical dose or actuator delivery.
 - **WHEN (Context/Regime):** Real-time multitasking software directly controlling high-energy medical radiation therapy beams (Therac-25, 1982–1987).
 - **WHY IT BREAKS:** Concurrent programming race conditions corrupt control state during operator-machine sequencing, causing the accelerator to emit radiation up to 250x normal intensity without physical attenuation.
 - **PROOF:** AECL's Therac-25 linear accelerator suffered at least six radiation overdose incidents between 1985 and 1987, including patient deaths, after race conditions delivered up to 250 times the normal radiation dose. ([source](https://en.wikipedia.org/wiki/Therac-25))
 
-### `PHYS-016` — structural_aerodynamics
+### `PHYS-020` — structural_aerodynamics
 - **DON'T:** DO NOT keep a long-span suspension bridge in service relying solely on retrofit damping measures when wind induces persistent vertical deck oscillation from construction onward.
 - **WHEN (Context/Regime):** Long-span suspension bridges (third-longest main span class) exposed to moderate steady winds (~40 mph / 64 km/h) after exhibiting vertical deck galloping.
 - **WHY IT BREAKS:** Surface damping retrofits fail to eliminate the underlying aeroelastic instability; steady wind feeds energy into an alternating twisting (torsional) oscillation whose amplitude grows until the deck structurally tears apart.
 - **PROOF:** The 1940 Tacoma Narrows Bridge ("Galloping Gertie") exhibited vertical wind-driven motion from deck construction onward that persisted despite several damping measures, before collapsing on November 7, 1940 in 40 mph (64 km/h) winds. ([source](https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_%281940%29))
 
-### `PHYS-017` — structural_engineering
+### `PHYS-021` — structural_engineering
 - **DON'T:** DO NOT fire a general contractor to override their structural objections to load-bearing concrete column changes and replace them with a captive in-house builder to push through unvetted structural modifications
 - **WHEN (Context/Regime):** During construction and post-completion structural modifications of multi-story reinforced-concrete commercial buildings
 - **WHY IT BREAKS:** Removing an independent general contractor who refuses structurally questionable column alterations eliminates engineering resistance to unsafe modifications of load-bearing concrete support columns; combined with further unsafe modifications across the structure's lifespan, the columns fail under load, causing catastrophic collapse and criminal negligence liability.
 - **PROOF:** Sampoong Department Store collapse (June 29, 1995, Seoul): chairman Lee Joon wanted changes to the concrete support columns that raised structural concerns, fired the general contractor when they resisted, completed construction with his in-house company, and made additional unsafe modifications over the building's lifespan; the building collapsed, killing 502 and injuring 937 (Lee Joon convicted of criminal negligence, 10 years 6 months reduced to 7 years 6 months on appeal). ([source](https://en.wikipedia.org/wiki/Sampoong_Department_Store_collapse))
 
-### `PHYS-018` — wireless_networked_control
+### `PHYS-022` — wave_celerity_surge_suppression
+- **DON'T:** Do NOT build rigid, high-wave-celerity confined piping networks without elastic surge-attenuation elements (such as air-bladder anti-surge devices, spring-loaded relief valves, or free-surface water towers).
+- **WHEN (Context/Regime):** When designing rigid-material or buried-ground water pipelines where high wave celerity prevents natural pipe-wall flex from absorbing pressure transients.
+- **WHY IT BREAKS:** In a rigid confined system, high wave celerity allows hydraulic pressure waves to propagate rapidly and reflect back and forth with minimal attenuation until cumulative pressure spikes break valves, joints, or pipe walls.
+- **PROOF:** In Practical Engineering's 'What is Water Hammer?', Grady demonstrates on his 30 m rig that adding an air-bladder anti-surge device absorbs shock energy and reduces peak pressure, and cites spring-loaded relief valves and urban water towers (allowing a free surface to move) as necessary to attenuate waves in rigid buried pipe networks. ([source](https://www.youtube.com/watch?v=xoLmVFAFjn4))
+
+### `PHYS-023` — wireless_networked_control
 - **DON'T:** Do NOT model wireless broadcast average consensus assuming uncorrelated link outages when predicting convergence speed or jointly optimizing control and network parameters.
 - **WHEN (Context/Regime):** Finite, fixed relative formations of possibly mobile wireless nodes running average consensus over framed slotted ALOHA broadcast channels subject to path loss, interference, and Nakagami fading.
 - **WHY IT BREAKS:** Shared interference and fading geometry induce correlated packet outages across broadcast links, altering the L2-joint spectral and numerical radii that govern consensus convergence speed (making convergence faster under positive correlation than uncorrelated models predict) and miscalibrating joint control-network parameter choices.
@@ -115,13 +145,13 @@
 
 ## Tier A — Repeated Empirical Failure Modes & Postmortems (2)
 
-### `PHYS-019` — aerospace_tps_operations
+### `PHYS-024` — aerospace_tps_operations
 - **DON'T:** DO NOT treat prior non-fatal launches with external-tank insulating foam shedding as acceptable safety margin to continue flying without eliminating debris strikes on fragile thermal protection tiles.
 - **WHEN (Context/Regime):** Reusable orbital launch systems with foam-insulated cryogenic external tanks mounted adjacent to wing thermal protection system (TPS) tiles across multi-flight programs.
 - **WHY IT BREAKS:** Survival of prior minor or near-catastrophic debris hits reflects statistical luck in strike mass and location rather than structural tolerance; continuing operations without eliminating shedding eventually produces a strike energetic enough to breach the heat shield.
 - **PROOF:** Prior Space Shuttle missions experienced external-tank foam shedding causing minor to near-catastrophic damage, normalizing the risk until a foam strike on Space Shuttle Columbia (STS-107) breached left-wing thermal protection tiles and killed all seven astronauts on February 1, 2003. ([source](https://en.wikipedia.org/wiki/Space_Shuttle_Columbia_disaster))
 
-### `PHYS-020` — safety_critical_operations
+### `PHYS-025` — safety_critical_operations
 - **DON'T:** DO NOT dismiss field operator overdose or fault reports on software-controlled safety-critical equipment out of engineer confidence in the design.
 - **WHEN (Context/Regime):** Post-deployment clinical operation of computer-controlled radiation therapy accelerators when operators report unexpected patient injury or anomalous machine behavior.
 - **WHY IT BREAKS:** Dismissing operator anomalies prevents timely root-cause investigation of rare, non-deterministic software race conditions, leaving lethal failure modes active across subsequent patient treatments.
