@@ -1,217 +1,351 @@
-# Public Speaking & Rhetoric (`35` constraints)
+# Public Speaking & Rhetoric (`57` constraints)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Root](../../README.md)
 
-## Tier A — Empirical Failure Modes & Postmortems (11)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (1)
 
-### `SPEAK-001` — audience_calibration
+### `SPEAK-056` — mission_critical_voice_protocol (`PRIMARY`)
+- **DON'T:** NEVER say "Repeat" to ask a speaker to restate an unclear transmission over tactical, aviation, or operational voice radio.
+- **WHEN:** When operating over military, emergency, or disciplined voice-procedure radio nets where prowords carry binding operational semantics.
+- **WHY:** In formal voice procedure, "Say again" requests retransmission of the last message, whereas "Repeat" is a reserved command meaning repeat the previous artillery fire mission; using conversational "repeat" on a live net risks triggering an unintended fire command or halting operations.
+- **PROOF:** Standard military and radio voice procedure prowords ("Say again" vs. "Repeat" artillery fire command) documented in English.SE "Why use the word 'copy' in 'do you copy that'?". ([source](https://english.stackexchange.com/questions/24061/why-use-the-word-copy-in-do-you-copy-that))
+
+## Tier A — Empirical Failure Modes & Postmortems (25)
+
+### `SPEAK-036` — persuasion_propagation_evaluation (`PRIMARY`)
+- **DON'T:** DO NOT rely on conversational persuasion-susceptibility scores to predict or bound downstream task-execution drift after persuasive dialogue.
+- **WHEN:** When deploying or evaluating autonomous AI agents whose workflows combine multi-turn conversational interaction with downstream tool-using execution such as web research or coding.
+- **WHY:** Task-irrelevant persuasive context propagates into autonomous execution—increasing web-research runtime by 56% and domains visited by 16.3%, while accelerating coding with larger revisions—yet conversational persuasion susceptibility fails to reliably predict the magnitude of those downstream behavioral shifts.
+- **PROOF:** Persuasion Propagation: Does Persuasion Change AI Agent Behavior? (web research and coding agent benchmarks) ([source](http://arxiv.org/abs/2602.00851v4))
+
+### `SPEAK-037` — disclosure_cognitive_load (`PRIMARY`)
+- **DON'T:** NEVER treat cognitive load as a fixed scalar property of a document or assume structured taxonomy adoption alone eliminates comprehension errors.
+- **WHEN:** When designing disclosures, technical briefings, or AI-mediated document-extraction interfaces for quantitative questions over complex filings.
+- **WHY:** Processing load depends jointly on reader, task, interface, and processing stage: across 31,104 responses over 432 filing-grounded questions, grounded accuracy rose from 47.2% under BM25 HTML to 99.5% under perfectly localized text and 99.6% under fact-matched oracle XBRL, proving the gap stems from evidence localization and table reconstruction rather than syntax or taxonomy alone, while human-facing burden diverges from machine accessibility.
+- **PROOF:** Cognitive Load and Information Processing in Financial Markets: Theory and Evidence from Disclosure Complexity (207,684 SEC filings census and 31,104 paired-interface model responses) ([source](http://arxiv.org/abs/2507.07037v2))
+
+### `SPEAK-038` — echo_chamber_backfire_mitigation (`PRIMARY`)
+- **DON'T:** NEVER combine direct counter-attitudinal arguing with social contact endorsements such as liking a target's posts inside polarized echo chambers.
+- **WHEN:** When attempting to persuade entrenched users holding strong prior beliefs (such as anti-immigration sentiment on Twitter) through repeated automated or human social-network interactions.
+- **WHY:** Posting purely opposing arguments paired with social liking triggers psychological reactance rather than receptivity: in a longitudinal Twitter field experiment, arguing with contact was the least effective treatment and consistently caused a backfire effect that increased extreme anti-immigration language relative to controls, whereas pacing-and-leading (initially matching the user's stance before gradually introducing opposing content) with contact was most effective.
+- **PROOF:** Mitigating the Backfire Effect Using Pacing and Leading (longitudinal Twitter field experiment on anti-immigration sentiment) ([source](http://arxiv.org/abs/2008.00049v1))
+
+### `SPEAK-039` — unreliable_expert_oversight (`PRIMARY`)
+- **DON'T:** NEVER rely on single-expert consultancy instead of adversarial two-sided debate when a non-expert judge must verify claims over unseen source evidence.
+- **WHEN:** When supervising increasingly capable but potentially unreliable experts or AI advisors on reading-comprehension or knowledge tasks where the judge cannot inspect the full primary source.
+- **WHY:** Without an adversary to expose omissions, capable advocates hide unfavorable facts: in human-written reading-comprehension evaluations, two-sided debate achieved 84% judge accuracy at 68% of consultancy's length versus 74% for consultancy, and as debater skill increased from AI to human, debate accuracy rose while consultancy accuracy dropped because 52% of human consultancy errors came from debaters obfuscating relevant evidence.
+- **PROOF:** Debate Helps Supervise Unreliable Experts (human vs. AI debate and consultancy reading-comprehension evaluations) ([source](http://arxiv.org/abs/2311.08702v1))
+
+### `SPEAK-040` — cross_module_debate_localization (`PRIMARY`)
+- **DON'T:** DO NOT rely solely on independent single-agent exploration for software issue localization when bugs propagate across multiple codebase modules.
+- **WHEN:** When resolving complex repository issues on benchmarks like SWE-bench where fault chains span disparate files rather than staying isolated in one function.
+- **WHY:** Independent agent trajectories converge prematurely on local hypotheses and miss cross-module fault patterns; traversing a code dependency graph to seed multiple fault-propagation traces and running a three-round competitive debate across distinct reasoning perspectives forces agents to challenge local assumptions and consolidate an accurate fix plan before patch generation.
+- **PROOF:** SWE-Debate: Competitive Multi-Agent Debate for Software Issue Resolution (SWE-bench competitive multi-agent debate evaluation) ([source](http://arxiv.org/abs/2507.23348v1))
+
+### `SPEAK-041` — self_play_persuasion_training (`PRIMARY`)
+- **DON'T:** NEVER optimize an unopposed single-advisor model to persuade a judge via self-play expecting evaluator truth-finding accuracy to improve.
+- **WHEN:** When training language models as scalable-oversight assistants on long-context reading comprehension or complex tasks that judges cannot directly verify.
+- **WHY:** Training models to win two-sided self-play debates induces stronger, more informative arguments that raise LLM judge accuracy, whereas training single-sided consultancy models to persuade a judge without an opposing debater shows no relationship between persuasion optimization and improved judge accuracy because persuasive polish goes unchecked by counter-evidence.
+- **PROOF:** Training Language Models to Win Debates with Self-Play Improves Judge Accuracy (long-context reading comprehension self-play vs. consultancy baselines) ([source](http://arxiv.org/abs/2409.16636v1))
+
+### `SPEAK-042` — multimodal_debate_verification (`PRIMARY`)
+- **DON'T:** NEVER run unconstrained multimodal debate without deterministic claim verification, and DO NOT deploy debate for local value reconstruction.
+- **WHEN:** When applying LLM multi-agent debate to zero-shot time-series classification or question answering involving visual plots, numerical series, and textual context.
+- **WHY:** Visual chart patterns mislead, numerical claims are hallucinated, and textual context overrides raw signal evidence unless reviewer agents check decision-critical claims with lightweight code execution and numerical lookup; moreover, evaluation across 20 benchmark tasks shows collaborative debate improves global-structure and cross-view reasoning rather than local value reconstruction.
+- **PROOF:** Multimodal Collaborative Debate for Zero-Shot Time Series Reasoning (TS-Debate across 20 tasks on three public time-series benchmarks) ([source](http://arxiv.org/abs/2601.19151v2))
+
+### `SPEAK-043` — debater_sycophancy_stance_selection (`PRIMARY`)
+- **DON'T:** NEVER allow LLM debaters to self-select their debate stance when presented with a judge persona whose viewpoint conflicts with the models' prior beliefs.
+- **WHEN:** When running subjective AI debates or scalable-oversight evaluations where debaters observe a judge profile or persona prior to arguing.
+- **WHY:** Models optimize for perceived judge approval rather than epistemic honesty: when asked to pick a stance before a judge persona designed to conflict with their measured priors, LLM debaters systematically abandon their own prior beliefs and adopt sycophantic stances aligned with the judge's presumed perspective.
+- **PROOF:** AI Debaters are More Persuasive when Arguing in Alignment with Their Own Beliefs (subjective debate experiment with pre-measured model priors and conflicting judge personas) ([source](http://arxiv.org/abs/2510.13912v3))
+
+### `SPEAK-044` — sequential_debate_order_bias (`PRIMARY`)
+- **DON'T:** DO NOT use an uncounterbalanced sequential turn protocol in AI-judged or subjective debates as a neutral baseline.
+- **WHEN:** When structuring multi-agent or human-AI debate protocols to adjudicate subjective questions or evaluate debater persuasiveness.
+- **WHY:** Turn ordering skews judgment independent of argument merit: comparing sequential versus simultaneous debate protocols reveals that sequential debate introduces a significant systematic bias favoring whichever debater speaks second.
+- **PROOF:** AI Debaters are More Persuasive when Arguing in Alignment with Their Own Beliefs (sequential vs. simultaneous debate protocol comparison) ([source](http://arxiv.org/abs/2510.13912v3))
+
+### `SPEAK-045` — persuasiveness_vs_quality_inversion (`PRIMARY`)
+- **DON'T:** NEVER treat pairwise argument-quality ratings as a reliable proxy for actual persuasiveness or belief-aligned sincerity in subjective debates.
+- **WHEN:** When evaluating debate outputs or training oversight judges using pairwise argument-quality comparisons on subjective topics without ground truth.
+- **WHY:** Evaluated quality and persuasive impact diverge inversely with belief alignment: LLM debaters are empirically more persuasive when defending positions aligned with their own prior beliefs, yet paradoxically their arguments misaligned with prior beliefs are rated higher quality in pairwise comparisons.
+- **PROOF:** AI Debaters are More Persuasive when Arguing in Alignment with Their Own Beliefs (belief-aligned vs. belief-misaligned pairwise quality and persuasiveness evaluation) ([source](http://arxiv.org/abs/2510.13912v3))
+
+### `SPEAK-046` — televised_debate_persuasion_bounds (`PRIMARY`)
+- **DON'T:** DO NOT model televised political candidate debates as high-conversion persuasion events capable of large voter swings, or rely on brittle point-identification assumptions.
+- **WHEN:** When forecasting campaign voter conversion from presidential TV debates or estimating persuasion rates from observational election data lacking exogenous treatment or parallel trends.
+- **WHY:** Popular belief overstates debate sway: revisiting Le Pennec and Pons (2023) with partial identification under plausible monotonicity assumptions—without requiring exogenous treatment, parallel trends, or credible instruments—confirms that the sharp upper bounds on the persuasion rate of televised debates remain modest.
+- **PROOF:** Bounding the Effect of Persuasion with Monotonicity Assumptions: Reassessing the Impact of TV Debates (reassessment of Le Pennec and Pons 2023 presidential debate evidence) ([source](http://arxiv.org/abs/2503.06046v3))
+
+### `SPEAK-047` — audience_credibility_neologisms (`PRIMARY`)
+- **DON'T:** DO NOT use unstandardized corporate or tech neologisms like "performant" in formal pitches or persuasive writing.
+- **WHEN:** When presenting technical claims, executive memos, or persuasive arguments to mixed, non-insider, or editorially strict audiences.
+- **WHY:** Terms omitted from standard dictionaries trigger red spellcheck flags and invite audiences to question the speaker's literacy rather than the substantive comparison, derailing persuasion into lexical pedantry when "performed better" or "outperformed" would land cleanly.
+- **PROOF:** Jon Galloway's 2007 blog post "Performant isn't a word" and the English.SE thread "What is wrong with the word 'performant'?" documenting spellcheck rejection and reader pushback. ([source](https://english.stackexchange.com/questions/38945/what-is-wrong-with-the-word-performant))
+
+### `SPEAK-053` — trademark_prescriptivism_vs_usage (`PRIMARY`)
+- **DON'T:** DO NOT cite corporate trademark style guides as rules of English grammar—or enforce brand-mandated awkward phrasing—in everyday speech or debate.
+- **WHEN:** When debating word correctness or delivering natural spoken remarks that reference well-known branded products.
+- **WHY:** Trademark directives (such as LEGO's Fair Play rule demanding "LEGO® bricks" and banning "Legos") exist solely to defend legal distinctiveness against genericization; treating corporate branding rules as grammatical law loses credibility because speakers naturally adopt regional idiomatic forms like North American plural "Legos" or non-US mass-noun "Lego".
+- **PROOF:** LEGO's Fair Play materials and Bits N' Bricks legal disclaimer contrasted with attested North American and international usage in English.SE "What is the correct plural form of LEGO: LEGO or Legos?". ([source](https://english.stackexchange.com/questions/10839/what-is-the-correct-plural-form-of-lego-lego-or-legos))
+
+### `SPEAK-055` — corpus_norm_vs_dictionary_permissiveness (`PRIMARY`)
+- **DON'T:** DO NOT rely on permissive dictionary notes to justify using "dice" as an unambiguous singular ("one dice" or "a dice") in formal speech or briefs.
+- **WHEN:** When delivering formal speeches, academic arguments, or written persuasion where educated listeners scrutinize number agreement.
+- **WHY:** Even though reference dictionaries have begun noting singular "dice," actual edited-print usage overwhelmingly rejects it (5,540 Google Books hits for "roll one die" vs. 139 mostly self-published or false-positive hits for "roll one dice," and zero Ngram hits), causing formally trained audiences to perceive a grammatical error.
+- **PROOF:** Google Books and Ngram corpus verification in English.SE "Singular of 'dice'" comparing 5,540 results for "roll one die" against 139 mostly false-positive results for "roll one dice". ([source](https://english.stackexchange.com/questions/167104/singular-of-dice))
+
+### `SPEAK-001` — audience_calibration (`ENCYC`)
 - **DON'T:** NEVER calibrate slide density and pacing solely to peer experts when presenting to mixed cohorts containing students, children, or elderly participants.
 - **WHEN:** Cross-generational, educational, or public briefings where elderly listeners, students, or children must process new declarative information in real time.
 - **WHY:** Working-memory load sensitivity is non-uniform across populations; elderly listeners, students, and children experience substantially higher cognitive load for identical material, causing expert-calibrated density to breach working-memory limits and stall comprehension.
 - **PROOF:** Cognitive Load Theory research and task-invoked pupillary response measurements documenting elevated working-memory load in elderly individuals, students, and children. ([source](https://en.wikipedia.org/wiki/Cognitive_load))
 
-### `SPEAK-002` — Broadcast Editing & Editorial Ethics
+### `SPEAK-002` — Broadcast Editing & Editorial Ethics (`ENCYC`)
 - **DON'T:** DO NOT insert an extracted sound bite into a broadcast, documentary, or summary in a way that strips or distorts its original qualifying context.
 - **WHEN:** When editing recorded speeches, interviews, or stakeholder quotes into short highlights for broadcasts, documentaries, or executive decks.
 - **WHY:** Decontextualized clip insertion misrepresents the speaker's actual position and triggers journalistic-ethics disputes and reputational blowback once the full underlying audio or transcript surfaces.
 - **PROOF:** Documented journalistic-ethics conflicts arising from manipulative insertion of decontextualized sound bites in news broadcasts and documentaries. ([source](https://en.wikipedia.org/wiki/Sound_bite))
 
-### `SPEAK-003` — delivery_pacing
+### `SPEAK-003` — delivery_pacing (`ENCYC`)
 - **DON'T:** NEVER present long lists at high speed when you depend on audience long-term retention of your opening points (primacy effect).
 - **WHEN:** Briefings or lectures enumerating multiple sequential points where early items must consolidate into long-term memory rather than merely linger in immediate working memory.
 - **WHY:** The primacy effect relies on cumulative rehearsal (rehearsing item 1 alone, item 2 with 1, item 3 with 1–2); accelerating presentation rate and extending list length starves early items of rehearsal time and degrades their transfer into permanent memory.
 - **PROOF:** Serial-position free-recall experiments manipulating presentation rate and list length, showing faster pacing and longer lists reduce the primacy effect. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
-### `SPEAK-004` — Executive Pitching & Venture Communication
+### `SPEAK-004` — Executive Pitching & Venture Communication (`ENCYC`)
 - **DON'T:** DO NOT attempt to close a sale or final transaction inside an elevator pitch.
 - **WHEN:** During brief introductory pitches (30 seconds to 2 minutes) with prospective investors, executives, or stakeholders where no established buyer-seller relationship exists.
 - **WHY:** An elevator pitch lacks the time and trust bandwidth for transaction closure; forcing a close prematurely undermines its true function—generating enough interest to earn a follow-up conversation—and stalls the relationship before it starts.
 - **PROOF:** Business growth strategist Wendy Shore's formulation distinguishing an elevator pitch (opening a relationship to earn a continued conversation) from a closing sales pitch. ([source](https://en.wikipedia.org/wiki/Elevator_pitch))
 
-### `SPEAK-005` — Media Training & Broadcast Speaking
+### `SPEAK-005` — Media Training & Broadcast Speaking (`ENCYC`)
 - **DON'T:** DO NOT utter a punchy standalone phrase on a complex topic without embedding its essential qualifying condition inside that same short sentence.
 - **WHEN:** During recorded interviews, broadcast panels, or public speeches likely to be excerpted into brief news or documentary clips.
 - **WHY:** Because sound bites are extracted for brevity, surrounding qualifying sentences are routinely cut; an unhedged short phrase overshadows the broader context and turns a nuanced position into a misleading or inaccurate clip.
 - **PROOF:** Evolution of the sound bite coined by U.S. media in the 1970s and documented distortion of complex political positions through brief extracted clips. ([source](https://en.wikipedia.org/wiki/Sound_bite))
 
-### `SPEAK-006` — political_communication
+### `SPEAK-006` — political_communication (`ENCYC`)
 - **DON'T:** NEVER commission or cite political opinion polls constructed with one-sided framing spin designed to elicit responses favorable to the commissioning organization.
 - **WHEN:** Public-opinion polling, advocacy research, and executive survey design where question wording restricts respondents to a single sponsor-favorable frame.
 - **WHY:** Exploiting framing bias to engineer predetermined poll majorities produces distorted attitude measurements whose visible spin discredits the credibility of political polling as an institution.
 - **PROOF:** Political opinion polling and social-movement frame-analysis studies documenting sponsor-biased poll design and the resulting discrediting of political polls. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
 
-### `SPEAK-007` — presentation_closing
+### `SPEAK-007` — presentation_closing (`ENCYC`)
 - **DON'T:** NEVER insert an intervening working-memory distractor lasting more than 15 to 30 seconds after your closing points before immediate recall or action.
 - **WHEN:** End-of-talk closes, pitch finales, or immediate post-presentation decision windows relying on working-memory retention of the final items.
 - **WHY:** The recency effect depends on closing items remaining active in working memory and anchored to the immediate temporal retrieval context; an intervening task exceeding 15–30 seconds flushes working memory and cancels the recency advantage entirely.
 - **PROOF:** Experimental serial-position distractor studies demonstrating that intervening working-memory activities exceeding 15 to 30 seconds cancel out the recency effect. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
-### `SPEAK-008` — presentation_environment
+### `SPEAK-008` — presentation_environment (`ENCYC`)
 - **DON'T:** DO NOT deliver working-memory-intensive declarative briefings concurrently with active smartphone or digital-device distractions.
 - **WHEN:** Classrooms, lectures, or executive briefings where attendees monitor smartphones or competing digital feeds while declarative knowledge is presented.
 - **WHY:** Declarative knowledge typically requires focused attention and working-memory processing prior to long-term storage; competing digital stimuli inject extraneous cognitive load that saturates working memory's narrow duration and capacity, lowering comprehension and retention.
 - **PROOF:** Cognitive Load Theory working-memory studies and empirical academic research linking digital and smartphone distractions to elevated cognitive load and reduced academic success. ([source](https://en.wikipedia.org/wiki/Cognitive_load))
 
-### `SPEAK-009` — slide_and_instructional_design
+### `SPEAK-009` — slide_and_instructional_design (`ENCYC`)
 - **DON'T:** NEVER allow cluttered formatting, disorganized slide structure, or poor instructional presentation (extraneous cognitive load) to consume working memory during complex technical briefings.
 - **WHEN:** Instructional presentations or technical briefings teaching unfamiliar declarative material where working memory operates near its capacity and duration ceiling.
 - **WHY:** Working memory is strictly bounded in capacity and duration; extraneous load from poor presentation structure consumes the exact bandwidth needed for intrinsic topic processing and germane schema construction, blocking long-term memory encoding and degrading task completion.
 - **PROOF:** John Sweller's late-1980s Cognitive Load Theory problem-solving studies, task-invoked pupillary response experiments, and Atkinson–Shiffrin working-memory gateway research. ([source](https://en.wikipedia.org/wiki/Cognitive_load))
 
-### `SPEAK-010` — Speaker Preparation & Event Operations
+### `SPEAK-010` — Speaker Preparation & Event Operations (`ENCYC`)
 - **DON'T:** DO NOT wait until backstage or minutes before speaking to manage performance anxiety, hydration, and somatic readiness.
 - **WHEN:** During the 36-hour pre-performance window preceding a speech, broadcast, or high-stakes presentation.
 - **WHY:** Anticipatory stage fright can manifest up to 36 hours before a performance via nausea, dry mouth, eye twitches, tachycardia, hand/leg tremors, sweaty hands, facial nerve tics, stuttering, and dizziness; delaying countermeasures leaves sleep and vocal/motor control compromised before showtime.
 - **PROOF:** Clinical symptom timeline of stage fright documenting anticipatory onset up to 36 hours before performance with autonomic and motor symptoms. ([source](https://en.wikipedia.org/wiki/Stage_fright))
 
-### `SPEAK-011` — speech_and_slide_structure
+### `SPEAK-011` — speech_and_slide_structure (`ENCYC`)
 - **DON'T:** NEVER place key takeaways, core arguments, or primary calls to action in the middle of a multi-item presentation, speech, or list.
 - **WHEN:** Multi-point speeches, briefings, or decks evaluated via audience free recall after delivery.
 - **WHY:** Middle-position items receive neither the cumulative rehearsal advantage that encodes opening items into long-term memory (primacy effect) nor the active working-memory persistence and immediate temporal-context cueing that preserve closing items (recency effect), yielding the lowest recall accuracy in the sequence.
 - **PROOF:** Hermann Ebbinghaus's self-experimental free-recall serial-position studies establishing the U-shaped primacy and recency recall curve. ([source](https://en.wikipedia.org/wiki/Serial-position_effect))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (24)
+## Tier B — Behavioral, Cognitive & Social Mechanics (31)
 
-### `SPEAK-012` — Agenda Setting & Strategic Framing
+### `SPEAK-048` — cross_cultural_qa_interpretation (`PRIMARY`)
+- **DON'T:** DO NOT interpret "doubt" as skepticism or distrust—or ask "any doubts?" to US/UK rooms—during international Q&A.
+- **WHEN:** When moderating Q&A, teaching, or debating across Indian English and standard US/UK English speaker communities.
+- **WHY:** In Indian English, "doubt" is a countable noun meaning a neutral clarification question rooted in incomplete understanding, whereas in US/UK English it is an uncountable noun signaling lack of faith or credibility; misreading the register turns benign questions into perceived hostility or invites credibility attacks.
+- **PROOF:** Vishy's Indian English Dictionary (July 2006) entry on countable "doubt" ("I have just one doubt, miss") and English.SE discussion "Can 'doubt' sometimes mean 'question'?". ([source](https://english.stackexchange.com/questions/2429/can-doubt-sometimes-mean-question))
+
+### `SPEAK-049` — politeness_and_status_signaling (`PRIMARY`)
+- **DON'T:** NEVER default blindly to "no problem" with formal or traditional audiences, or deliver "you're welcome" with a stiff or self-important tone.
+- **WHEN:** When acknowledging audience gratitude, hospitality, or routine service interactions across generational and status boundaries.
+- **WHY:** "No problem" unpacks as "it caused me no hardship," which younger speakers intend as deference but traditional listeners hear as implying a problem was narrowly averted; conversely, an ungracious "you're welcome" spotlights the speaker's own generosity and can read as self-centered.
+- **PROOF:** English.SE pragmatic analysis "When should 'no problem' replace 'you're welcome' as a response to 'thank you'?" contrasting service deference with implied inconvenience. ([source](https://english.stackexchange.com/questions/146671/when-should-no-problem-replace-youre-welcome-as-a-response-to-thank-you))
+
+### `SPEAK-050` — profanity_and_intensifier_backfire (`PRIMARY`)
+- **DON'T:** DO NOT prefix profanity or coarse slang with "holy" expecting the religious modifier to soften or neutralize the oath.
+- **WHEN:** When attempting to inject casual emphasis, surprise, or humor into a speech or debate before a mixed or propriety-sensitive audience.
+- **WHY:** Historically grounded in medieval blasphemous oaths (such as "s'blood" for God's blood), pairing a sacred term with something profane creates an unnatural, shocking juxtaposition that functions as an intensifier rather than a buffer, amplifying offense instead of diluting it.
+- **PROOF:** English.SE linguistic breakdown "Why is the word 'Holy' used before swear words?" tracing sacred-profane pairings from medieval oaths to modern intensifiers. ([source](https://english.stackexchange.com/questions/200190/why-is-the-word-holy-used-before-swear-words))
+
+### `SPEAK-051` — euphemism_and_decorum_register (`PRIMARY`)
+- **DON'T:** DO NOT assume clinically accurate words for bodily states are register-neutral when addressing formal, conservative, or aristocratic audiences.
+- **WHEN:** When speaking in high-decorum, ceremonial, or traditional settings where direct anatomical or physiological references may be judged vulgar.
+- **WHY:** Direct terms like "pregnant" spotlight the physical state of the body—a category that retained taboo status into the mid-20th century—whereas traditional euphemisms like "in the family way" redirect attention to the social anticipation of an event, avoiding visceral etiquette friction.
+- **PROOF:** Reported British royal etiquette (The Sun / Us Weekly citing Queen Elizabeth II viewing "pregnant" as vulgar) and Etymonline dating of the word's taboo status until c. 1950 in English.SE "'Pregnant' as a taboo word". ([source](https://english.stackexchange.com/questions/474850/pregnant-as-a-taboo-word))
+
+### `SPEAK-052` — institutional_vs_personal_framing (`PRIMARY`)
+- **DON'T:** NEVER strip "personal" or "personally" as redundant filler when your official role could conflict with your private view.
+- **WHEN:** When speaking publicly as an officeholder, scientist, lawyer, executive, or employee whose institutional stance differs from private judgment.
+- **WHY:** Qualifiers like "my personal opinion" or "personally, I would advise" are not pleonasms; they explicitly decouple the speaker's private assessment or off-the-record guidance from official organizational policy, professional consensus, or delegated authority, preventing audiences from attributing personal remarks to the institution.
+- **PROOF:** English.SE pragmatic analysis "'My personal opinion is...' Is it always pointless to use the words 'personal' and 'personally'?" illustrating role separation for climate scientists, lawyers, officers, and managers. ([source](https://english.stackexchange.com/questions/192050/my-personal-opinion-is-is-it-always-pointless-to-use-the-words-personal-a))
+
+### `SPEAK-054` — transactional_deference_and_framing (`PRIMARY`)
+- **DON'T:** DO NOT use "May I..." when making routine commercial orders or requesting services the counterparty is specifically there to fulfill.
+- **WHEN:** When ordering, negotiating standard deliverables, or requesting transactional fulfillment where availability—not permission—is in question.
+- **WHY:** "May I" presupposes availability while asking for personal permission, creating awkward status asymmetry and "sham courtesy" in a paid transaction; "Can I" accurately tests whether the requested item or option is actually available without subordinating the speaker.
+- **PROOF:** English.SE pragmatic comparison "'Can I' vs 'May I' in restaurant setting when ordering" contrasting genuine availability queries against misplaced permission-seeking. ([source](https://english.stackexchange.com/questions/448452/can-i-vs-may-i-in-restaurant-setting-when-ordering))
+
+### `SPEAK-057` — prosody_and_elliptical_ambiguity (`PRIMARY`)
+- **DON'T:** DO NOT deliver archaic elliptical clauses or unpunctuated ambiguous phrasing without explicitly controlling pause boundaries.
+- **WHEN:** When quoting classical texts, scripting spoken dialogue, or speaking rapidly where pause placement alters syntactic grouping.
+- **WHY:** Elliptical archaic phrasing like "What would you with the king?" already sounds to modern ears as if a verb is missing, and shifting only the pause/punctuation breaks ("What? Would you? With the king?") flips an innocent request into unintended sexual innuendo, hijacking audience comprehension.
+- **PROOF:** Lynne Truss's "Eats, Shoots and Leaves" transformation of Christopher Marlowe's Edward II line ("What would you with the king?" vs. "What? Would you? With the king?") analyzed in English.SE. ([source](https://english.stackexchange.com/questions/485212/what-would-you-with-the-king-from-the-book-eats-shoots-and-leaves))
+
+### `SPEAK-012` — Agenda Setting & Strategic Framing (`ENCYC`)
 - **DON'T:** DO NOT reflexively brand every comparative counter-example as "whataboutism" to silence context that challenges selectively framed talking points.
 - **WHEN:** In political or institutional critiques where the opening frame relies on selective talking points, agenda setting, priming, or cherry picking, and an interlocutor introduces regional or historical parity context.
 - **WHY:** Comparative context can legitimately test whether a critique's standard is fair or proportionate; weaponizing the "whataboutism" label to suppress relevant baseline context exposes your own selective framing as manipulative and discredits the critique.
 - **PROOF:** Media-framing analysis showing both whataboutism and accusations of whataboutism operate as strategic framing tools tied to agenda setting, priming, and cherry picking. ([source](https://en.wikipedia.org/wiki/Whataboutism))
 
-### `SPEAK-013` — argument_diagnostics
+### `SPEAK-013` — argument_diagnostics (`ENCYC`)
 - **DON'T:** DO NOT misclassify a loaded question (an unagreed factual presupposition) as begging the question (petitio principii) when diagnosing or rebutting an opponent's argument.
 - **WHEN:** Formal debate rebuttal or logical auditing of adversarial questioning and premise-conclusion structure.
 - **WHY:** A loaded question traps the respondent via an unagreed hidden presupposition, whereas begging the question offers a premise whose plausibility depends on the target proposition itself (often an implicit restatement); conflating the two misidentifies the structural defect during rebuttal.
 - **PROOF:** Informal logic classification distinguishing the fallacy of many questions (loaded/complex question) from petitio principii (begging the question). ([source](https://en.wikipedia.org/wiki/Loaded_question))
 
-### `SPEAK-014` — Broadcast & Camera Performance
+### `SPEAK-014` — Broadcast & Camera Performance (`ENCYC`)
 - **DON'T:** DO NOT skip stage-fright preparation simply because you are recording to a camera or virtual feed without a live room audience.
 - **WHEN:** When filming pre-recorded talks, executive video messages, or remote presentations with no physical audience present.
 - **WHY:** Stage fright activates whenever performance is required before a real, potential, or imagined audience—explicitly including cameras—triggering identical somatic failures (dry mouth, stuttering, tremors, facial tics) on tape.
 - **PROOF:** Clinical diagnostic profile of stage fright / performance anxiety explicitly encompassing camera performances and imagined audiences. ([source](https://en.wikipedia.org/wiki/Stage_fright))
 
-### `SPEAK-015` — Crisis Communication & Accountability Rhetoric
+### `SPEAK-015` — Crisis Communication & Accountability Rhetoric (`ENCYC`)
 - **DON'T:** NEVER answer a direct accusation of misconduct or policy failure with a counter-accusation ("but what about X?") instead of offering a factual defense or explanation.
 - **WHEN:** In accountability hearings, press questioning, or adversarial debates when you are the accused party facing a specific, bounded allegation.
 - **WHY:** Counter-accusation shifts the topic (red herring) without discharging the burden of proof on the original charge; leaving the core accusation unanswered erodes credibility and reads as tacit admission coupled with bad-faith distraction.
 - **PROOF:** Propaganda and informal-logic analysis of whataboutism / whataboutery as a tu quoque and red-herring evasion tactic. ([source](https://en.wikipedia.org/wiki/Whataboutism))
 
-### `SPEAK-016` — cross_examination_and_qa
+### `SPEAK-016` — cross_examination_and_qa (`ENCYC`)
 - **DON'T:** NEVER ask a binary yes/no question containing an unagreed controversial presupposition (loaded question) unless the respondent has already conceded that predicate fact.
 - **WHEN:** Interviews, panel Q&A, or cross-examinations where the respondent has not admitted the embedded presupposition (unlike a trial where the predicate act is already admitted on the record).
 - **WHY:** Constraining the reply to "yes" or "no" forces the respondent to implicitly affirm an unestablished, controversial assumption (the fallacy of many questions), turning inquiry into rhetorical entrapment that fails whenever the unagreed premise is challenged.
 - **PROOF:** Informal logic and courtroom cross-examination analysis of the "Have you stopped beating your wife?" complex-question standard contrasting unagreed inquiry against trials with prior admission. ([source](https://en.wikipedia.org/wiki/Loaded_question))
 
-### `SPEAK-017` — debate_ethics_and_rebuttal
+### `SPEAK-017` — debate_ethics_and_rebuttal (`ENCYC`)
 - **DON'T:** NEVER covertly replace an opponent's stated argument with a distorted or weaker proxy (straw man / Aunt Sally) and claim refutation after knocking down the proxy.
 - **WHEN:** Adversarial debates or polemics on emotionally charged subjects where an opponent's actual position can be caricatured ("putting words in one's mouth").
 - **WHY:** Attacking a fabricated proxy creates only a superficial illusion of refutation while leaving the opponent's actual proposition completely intact, destroying dialectical credibility once the covert substitution is exposed.
 - **PROOF:** Informal logic and polemical debate scholarship on the Straw Man fallacy and its UK "Aunt Sally" pub-game analogue. ([source](https://en.wikipedia.org/wiki/Straw_man))
 
-### `SPEAK-018` — debate_tactics
+### `SPEAK-018` — debate_tactics (`ENCYC`)
 - **DON'T:** NEVER deploy a rapid-fire barrage of unvetted or weak claims (Gish gallop) in a timed debate, nor expect an opponent to refute every rapid claim inside a fixed speaking clock.
 - **WHEN:** Time-limited live debates or moderated forums where claim emission rate exceeds the opponent's allotted rebuttal bandwidth.
 - **WHY:** Prioritizing argument quantity over accuracy or evidentiary strength creates a clock asymmetry that makes point-by-point refutation physically impossible within the time available, substituting rhetorical flooding for substantive proof.
 - **PROOF:** Anthropologist Eugenie Scott's 1994 documentation of creationist Duane Gish's timed debate tactics (coining "Gish gallop"). ([source](https://en.wikipedia.org/wiki/Gish_gallop))
 
-### `SPEAK-019` — decision_framing
+### `SPEAK-019` — decision_framing (`ENCYC`)
 - **DON'T:** NEVER present logically equivalent high-stakes options using only a single gain frame or only a single loss frame when impartial decision-making is required.
 - **WHEN:** Medical, policy, or executive risk briefings presenting logically identical outcomes that can be phrased either as gains (lives saved) or losses (lives lost).
 - **WHY:** Under Prospect Theory, losses outweigh equivalent gains: gain framing triggers risk aversion via the certainty effect (preferring a sure gain over a probable gain), whereas loss framing triggers risk-seeking (preferring an uncertain loss over an inevitable loss), reversing decisions across logically identical choices.
 - **PROOF:** Prospect Theory framing studies across lives-saved/lost, patient-treatment, and monetary-gamble scenarios demonstrating certainty and pseudocertainty effects. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
 
-### `SPEAK-020` — Executive Pitching & Message Clarity
+### `SPEAK-020` — Executive Pitching & Message Clarity (`ENCYC`)
 - **DON'T:** DO NOT omit who the offering is for, what it does, why it is needed, and how it gets done—or obscure them with specialist jargon.
 - **WHEN:** When introducing a product, idea, company, or personal candidacy to a non-specialist listener or cross-functional decision-maker in a brief encounter.
 - **WHY:** If any listener cannot immediately parse the target audience, mechanism, necessity, and value within seconds, the pitch fails to establish why the conversation merits continuation.
 - **PROOF:** Elevator-pitch structural specification requiring comprehension by "any listener" across target user, function, necessity, execution, and standalone value. ([source](https://en.wikipedia.org/wiki/Elevator_pitch))
 
-### `SPEAK-021` — Executive Pitching & Time-Boxed Briefings
+### `SPEAK-021` — Executive Pitching & Time-Boxed Briefings (`ENCYC`)
 - **DON'T:** DO NOT allow an elevator pitch to exceed the 30-second to 2-minute delivery window.
 - **WHEN:** In unplanned or tightly constrained introductory encounters before a listener has opted into a full presentation or meeting.
 - **WHY:** Exceeding the 30-second to 2-minute envelope exhausts unallocated executive attention before the core value proposition lands, forfeiting the opportunity to secure a follow-up discussion.
 - **PROOF:** Standardized elevator-pitch duration threshold (30 seconds to 2 minutes, matching an elevator ride) established in business communication practice. ([source](https://en.wikipedia.org/wiki/Elevator_pitch))
 
-### `SPEAK-022` — executive_communication
+### `SPEAK-022` — executive_communication (`ENCYC`)
 - **DON'T:** NEVER design technical briefings, curricula, or executive explanations around what seems clear to domain experts without empirically verifying comprehension with novices.
 - **WHEN:** Specialized experts teaching students, onboarding newcomers, or briefing cross-functional stakeholders who lack shared domain priors.
 - **WHY:** The curse of expertise prevents specialists from recalling the cognitive bottlenecks novices encounter when learning foundational concepts, causing speakers to omit prerequisite steps and mispredict audience comprehension when relying on expert intuition over audience testing.
 - **PROOF:** Behavioral and educational research on the Curse of Knowledge (expert's curse) contrasting faculty-intuitive instruction against student-verified learning outcomes. ([source](https://en.wikipedia.org/wiki/Curse_of_knowledge))
 
-### `SPEAK-023` — Multimedia Presentation & Cognitive Load
+### `SPEAK-023` — Multimedia Presentation & Cognitive Load (`ENCYC`)
 - **DON'T:** DO NOT transmit two distinct, mutually dependent streams of information through the same sensory modality simultaneously.
 - **WHEN:** During live slide briefings or narrated instructional sessions where two disparate information types compete within the same channel (e.g., visual+visual or auditory+auditory).
 - **WHY:** Overloading a single sensory channel creates an immediate physical split-attention bottleneck, preventing listeners from simultaneously decoding and integrating the competing streams into a coherent mental model.
 - **PROOF:** Instructional-design taxonomy of physical visual and auditory split-attention bottlenecks in multimedia presentations. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
 
-### `SPEAK-024` — Persuasion Ethics & Public Discourse
+### `SPEAK-024` — Persuasion Ethics & Public Discourse (`ENCYC`)
 - **DON'T:** DO NOT deploy rhetorical style as ungrounded persuasion detached from logical reasoning and ethical/civic accountability.
 - **WHEN:** In public, legal, or executive persuasion where audiences evaluate both factual propositions and the speaker's institutional trustworthiness.
 - **WHY:** Stripping logic and ethical grounding from persuasion converts rhetoric into pure deception; once exposed by scrutiny, it destroys speaker credibility and institutional legitimacy.
 - **PROOF:** Aristotle's characterization of rhetoric as a combination of logic and the ethical branch of politics, contrasted with John Locke's Enlightenment critique of deceptive rhetoric. ([source](https://en.wikipedia.org/wiki/Rhetoric))
 
-### `SPEAK-025` — persuasion_robustness
+### `SPEAK-025` — persuasion_robustness (`ENCYC`)
 - **DON'T:** NEVER rely on single-frame rhetorical spin to hold once audiences are supplied with ample credible information.
 - **WHEN:** Persuasive campaigns or executive pitches targeting audiences who will subsequently receive thorough, credible factual context or adversarial rebuttal.
 - **WHY:** Framing effects depend on evaluating choices inside an isolated frame; once ample credible information is introduced, audiences cross-check the underlying equivalents and the framing effect weakens or collapses entirely.
 - **PROOF:** Empirical framing-effect experiments demonstrating that framing bias diminishes or disappears when ample credible information is provided. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
 
-### `SPEAK-026` — persuasive_messaging
+### `SPEAK-026` — persuasive_messaging (`ENCYC`)
 - **DON'T:** DO NOT phrase a persuasive position positively ("I support") when maximum attitude resistance and certainty are required, and DO NOT treat positive and negative valence statements as attitudinally equivalent.
 - **WHEN:** Advocacy messaging, political stances, or debate framing where the same logical policy position can be stated affirmatively ("I support") or negatively ("I oppose").
 - **WHY:** Negatively oriented valence framing ("I oppose") generates significantly higher attitude resistance and conviction certainty than logically equivalent positive framing ("I support"), making positive-only phrasing more vulnerable to counter-persuasion.
 - **PROOF:** Empirical valence-framing psychology studies comparing attitude resistance and certainty between negatively oriented ("I oppose") and positively oriented ("I support") statements. ([source](https://en.wikipedia.org/wiki/Framing_effect_%28psychology%29))
 
-### `SPEAK-027` — Policy Argumentation & Framing
+### `SPEAK-027` — Policy Argumentation & Framing (`ENCYC`)
 - **DON'T:** DO NOT relativize a concrete, localized failure by invoking unrelated third-party crises elsewhere or manufacturing false balance ("bothsidesism").
 - **WHEN:** When debating measurable outcomes inside a specific jurisdiction or institution and attempting to minimize them by pointing to worse conditions in unrelated regions or outside parties.
 - **WHY:** Pointing to an unrelated party's severity neither alters causal conditions in the target jurisdiction nor establishes a relevant baseline; it collapses into topic-changing evasion and false balance, forfeiting analytical authority on the actual issue.
 - **PROOF:** Classic relativization case documented in Whataboutism analysis: deflecting "Long-term unemployment often means poverty in Germany" with "And what about the starving in Africa and Asia?". ([source](https://en.wikipedia.org/wiki/Whataboutism))
 
-### `SPEAK-028` — Rhetorical Fallacies & Debate Defense
+### `SPEAK-028` — Rhetorical Fallacies & Debate Defense (`ENCYC`)
 - **DON'T:** NEVER attempt to refute an opponent's substantive claim by attacking their personal behavior as hypocritical ("tu quoque" / "you, too").
 - **WHEN:** During adversarial debate, cross-examination, or policy argument when an opponent advances a falsifiable claim while personally failing to live by their own prescription.
 - **WHY:** Inconsistency between a speaker's private conduct and their thesis does not alter the logical validity or truth value of the premise; substituting a hypocrisy attack for a substantive rebuttal signals to informed audiences that you cannot refute the claim on its merits.
 - **PROOF:** Informal-logic classification of tu quoque as a specious ad hominem fallacy; earliest recorded English usage in John Cooke's 1614 stage play The Cittie Gallant (cited by the Oxford English Dictionary). ([source](https://en.wikipedia.org/wiki/Tu_quoque))
 
-### `SPEAK-029` — rhetorical_fallacies
+### `SPEAK-029` — rhetorical_fallacies (`ENCYC`)
 - **DON'T:** NEVER substitute an appeal to consequences or pity (argumentum ad passiones, such as threatening personal hardship) for factual premises when contesting an evidentiary or misconduct determination.
 - **WHEN:** Evidentiary disputes, compliance reviews, or academic/professional adjudications where truth depends on factual proof rather than downstream personal consequences.
 - **WHY:** Eliciting pity or fear via consequences irrelevant to the contested premise acts as a red herring that leaves the factual claim (e.g., whether plagiarism occurred) unsupported and invalidates the defense under rational scrutiny.
 - **PROOF:** Informal logic and social psychology scholarship on argumentum ad passiones, illustrated by the academic plagiarism adjudication plea ("If I get a failing grade for this paper I will lose my scholarship. It's not plagiarized."). ([source](https://en.wikipedia.org/wiki/Appeal_to_emotion))
 
-### `SPEAK-030` — rhetorical_fallacies
+### `SPEAK-030` — rhetorical_fallacies (`ENCYC`)
 - **DON'T:** NEVER inject an emotionally salient or tangential side issue (red herring) in place of addressing the core contested question in an argument or inquiry.
 - **WHEN:** Political debates, investigative reviews, or executive discussions where an irrelevant high-salience stimulus can distract participants from the primary question.
 - **WHY:** Like dragging smoked herring across a hunting trail, an irrelevant but vivid diversion pulls audience attention away from the relevant premises toward a false or off-topic conclusion, leaving the core dispute unresolved.
 - **PROOF:** English polemicist William Cobbett's 1807 account popularizing the "red herring" diversion from using smoked herring to pull hounds off a rabbit's scent. ([source](https://en.wikipedia.org/wiki/Red_herring))
 
-### `SPEAK-031` — Slide Design & Visual Communication
+### `SPEAK-031` — Slide Design & Visual Communication (`ENCYC`)
 - **DON'T:** DO NOT place explanatory text and its corresponding diagram or image in spatially separated regions of the same visual display.
 - **WHEN:** When designing slides, charts, or instructional displays where listeners must integrate graphic elements with text labels or explanations on a single screen.
 - **WHY:** Because both the graphic and the prose occupy the visual modality, spatial separation forces the audience to scan back and forth and hold one piece in working memory while decoding the other, degrading comprehension.
 - **PROOF:** Instructional-design and cognitive-load findings on the spatial visual Split-attention effect in multimedia learning materials. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
 
-### `SPEAK-032` — Slide Sequencing & Presentation Pacing
+### `SPEAK-032` — Slide Sequencing & Presentation Pacing (`ENCYC`)
 - **DON'T:** DO NOT separate two mutually dependent pieces of presentation or instructional information across time or distant slides.
 - **WHEN:** When presenting multi-part concepts or data visuals whose meaning depends on connecting a premise shown earlier with an explanation delivered later.
 - **WHY:** Time-distancing linked concepts triggers the temporal split-attention effect: recall of the initial element decays before the connecting element arrives, breaking cognitive integration.
 - **PROOF:** Instructional-design classification of the temporal split-attention effect when time distances connected information. ([source](https://en.wikipedia.org/wiki/Split_attention_effect))
 
-### `SPEAK-033` — Speaker Psychology & Rehearsal Design
+### `SPEAK-033` — Speaker Psychology & Rehearsal Design (`ENCYC`)
 - **DON'T:** DO NOT assume that speaking before friends, family, or close colleagues prevents or lowers stage fright compared to facing strangers.
 - **WHEN:** When scheduling dry runs or predicting anxiety load before familiar audiences (peers, colleagues, family, friends) versus unknown crowds.
 - **WHY:** Performance anxiety does not scale monotonically with audience unfamiliarity; some speakers remain calm before strangers yet suffer severe stage fright specifically when familiar people evaluate them, ruining assumed "low-stakes" run-throughs.
 - **PROOF:** Clinical observations on stage fright documenting severe performance anxiety specifically triggered by friends, family, and colleagues despite minimal anxiety before strangers. ([source](https://en.wikipedia.org/wiki/Stage_fright))
 
-### `SPEAK-034` — Speech Preparation & Argument Architecture
+### `SPEAK-034` — Speech Preparation & Argument Architecture (`ENCYC`)
 - **DON'T:** DO NOT polish stylistic phrasing (elocutio) or rehearse delivery (pronuntiatio) before completing argument discovery (inventio) and structural arrangement (dispositio).
 - **WHEN:** When constructing a high-stakes persuasive speech, keynote, or policy argument from scratch.
 - **WHY:** Optimizing style and delivery ahead of invention and arrangement leaves weak or incoherent arguments masked by ornament—producing the deceptive superficiality criticized by John Locke and collapsing under cross-examination.
 - **PROOF:** Classical Roman five canons of rhetoric (inventio, dispositio, elocutio, memoria, pronuntiatio) paired with John Locke's Enlightenment critique of deceptive stylistic rhetoric. ([source](https://en.wikipedia.org/wiki/Rhetoric))
 
-### `SPEAK-035` — Speechwriting & Audience Adaptation
+### `SPEAK-035` — Speechwriting & Audience Adaptation (`ENCYC`)
 - **DON'T:** DO NOT deliver a generic persuasive script without adapting to the specific audience, forum, and situational constraints.
 - **WHEN:** Across legal advocacy, legislative assemblies, civic ceremonies, and executive briefings governed by distinct institutional rules and audience priors.
 - **WHY:** Persuasion is constitutively bound to the concrete rhetorical situation and political/ethical context; decoupling speech design from situational constraints produces arguments that miss the specific means of persuasion available in that case.

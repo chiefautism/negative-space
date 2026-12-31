@@ -1,201 +1,351 @@
-# Urban Planning & Civic Transit (`32` constraints)
+# Urban Planning & Civic Transit (`57` constraints)
 
 > Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (13)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
 
-### `URBAN-001` — common_pool_resources
+### `URBAN-036` — eminent_domain_remainder_damages (`PRIMARY`)
+- **DON'T:** NEVER base a remainder-damages claim in a partial road-easement condemnation on estimated costs of a future screening wall and landscaping.
+- **WHEN:** When a home-rule municipality condemns a roadway easement for planned divided arterials under a thoroughfare plan across part of a larger tract.
+- **WHY:** Courts preclude recovery of remainder damages for unbuilt screening walls and landscaping as a matter of law when those mitigation costs are speculative and conjectural, leaving the landowner with zero compensable remainder damages.
+- **PROOF:** John Wayne Coble v. City of Mansfield, Texas (Court of Appeals of Texas, 2004-02-12): City took a 2.42-acre road easement from Coble's 25.76-acre tract for planned six-lane arterials; appellate court affirmed $0 remainder damages because claimed screening-wall and landscaping costs were speculative and conjectural as a matter of law. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-037` — land_acquisition_zoning_due_diligence (`PRIMARY`)
+- **DON'T:** DO NOT rely on municipal tax-assessment classifications, warranty deeds, or adjacent homes as proof that a vacant lot is buildable.
+- **WHEN:** When purchasing an undeveloped subdivision parcel in hillside or canyon terrain without investigating local zoning and slope ordinances prior to closing.
+- **WHY:** Tax notices classifying a lot for residential use and neighboring dwellings do not override pre-existing slope ordinances prohibiting development; after permit denial, buyers can be barred from rescinding the purchase contract even when both parties assumed the lot was buildable.
+- **PROOF:** Arnell v. Salt Lake County Board of Adjustment (Court of Appeals of Utah, 2005-04-07): General contractor bought Lot 13 near Brighton for $95,000 by warranty deed after tax notices listed 'secondary residence or commercial land,' only to be blocked by a 1997 Slope Ordinance; summary judgment denying rescission against seller Madsen was affirmed. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-038` — adjacent_parcel_takings_standing (`PRIMARY`)
+- **DON'T:** NEVER bring a Fifth Amendment takings claim against a city for allowing a neighbor to demolish its houses for a private parking lot.
+- **WHEN:** When a municipality permits an adjacent commercial business to raze residential homes it owns and construct a private parking lot on the cleared space.
+- **WHY:** Municipal authorization allowing a private owner to convert its own residential parcels into a private parking lot does not state a Fifth Amendment taking of neighboring property, resulting in dismissal at the pleading stage.
+- **PROOF:** RBD Property, LLC v. City of Berwyn (Seventh Circuit, 2021-02-01): Seventh Circuit affirmed dismissal for failure to state a claim where neighboring owner RDB Properties sued Berwyn for Fifth Amendment takings after the city allowed a local business to demolish residential homes it owned and build a private parking lot. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-039` — downzoning_ripeness_and_res_judicata (`PRIMARY`)
+- **DON'T:** DO NOT sell a downzoned urban development site and sue for sunk development costs before seeking a variance or submitting a compliant plan.
+- **WHEN:** When a municipal board downzones an urban assemblage mid-planning (e.g., capping height from 17 stories to 8 stories) after pre-development costs are incurred.
+- **WHY:** Selling the land without securing a final, authoritative determination via a variance application or compliant building proposal renders a federal regulatory takings claim unripe, forfeits recovery of sunk development costs, and triggers res judicata against subsequent lawsuits.
+- **PROOF:** Sudarsky v. City of New York (Second Circuit, 2001-11-14): After Manhattan lots were downzoned to an 8-story cap in October 1987, Sudarsky sold the site in 1988 without seeking a variance or submitting a revised 8-story proposal; his 1989 federal takings claim for $10M in lost development costs was dismissed as unripe, and his 1993 state and 1999 federal suits were barred by res judicata. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-040` — transit_easement_permit_exaction (`PRIMARY`)
+- **DON'T:** NEVER assume a municipal demand for an underground subway pedestrian-tunnel easement as a building-permit condition is an unconstitutional taking.
+- **WHEN:** When developing high-density urban parcels adjacent to subway infrastructure where city officials condition building permits on a pedestrian-tunnel transit easement.
+- **WHY:** Courts can reject Fifth Amendment exaction challenges on the merits by holding that conditioning high-density urban building permits on granting an underground subway pedestrian-tunnel easement is a permissible permit condition rather than an unconstitutional taking.
+- **PROOF:** Sudarsky v. City of New York (Second Circuit, 2001-11-14, citing Sudarsky v. City of New York, 779 F. Supp. 287 (S.D.N.Y. 1991)): Federal district court held on the merits that requiring a transit easement on East 52nd and East 53rd Street lots for an underground subway pedestrian tunnel was not an impermissible condition on a building permit. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-041` — coastal_armoring_erosion_externality (`PRIMARY`)
+- **DON'T:** DO NOT install a permanent shoreline stone revetment under a historic-site exception without accounting for accelerated erosion on adjacent private parcels.
+- **WHEN:** When state agencies armor a coastal site under a statutory exception (e.g., CAMA historic sites) adjacent to private oceanfront condos stripped of natural erosion barriers.
+- **WHY:** Hardened shoreline revetments protect the armored parcel while increasing erosion rates on immediately adjacent unprotected beaches, and general statutory bans on permanent revetments prevent neighbors from installing matching protection without protracted variance litigation.
+- **PROOF:** Riggings Homeowners, Inc. v. Coastal Resources Commission (Court of Appeals of North Carolina, 2013-08-06): After 1926 highway quarrying removed natural coquina rock north of The Riggings condos and the State built a 1995-1996 stone revetment south at Fort Fisher under CAMA's historic-site exception, erosion accelerated at The Riggings, prompting variance denial and appellate remand. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-042` — watershed_sanitary_buffer_compliance (`PRIMARY`)
+- **DON'T:** DO NOT acquire lakeside acreage for a septic-served residential subdivision without auditing legacy municipal watershed sanitary buffer rules and Court of Claims proof deadlines.
+- **WHEN:** When subdividing vacant shoreline land bordering a lake or tributary watercourse that serves as a municipality's sole drinking-water source.
+- **WHY:** Century-old public-health watershed buffers (such as 300-foot no-septic zones) prohibit subsurface waste disposal across buildable envelopes, while filing a Lucas categorical takings claim late or violating Court of Claims expert-disclosure rules (22 NYCRR § 206.21) bars the valuation evidence needed to prove the claim.
+- **PROOF:** Monroe Equities LLC v. State (New York State Court of Claims, 2014-08-25): Claimant bought 16.8 acres on Mombasha Lake in 2005 for a 3-lot single-family subdivision subject to a 1920 state 300-foot no-septic buffer protecting the Village of Monroe's sole water supply; its $1M Lucas takings suit faced dismissal for late filing and preclusion of expert proof under 22 NYCRR § 206.21. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-043` — variance_and_permit_dormancy_expiration (`PRIMARY`)
+- **DON'T:** NEVER leave a granted zoning variance or building permit idle past the municipal construction-start deadline without securing a formal renewal.
+- **WHEN:** When a zoning board authorizes a variance or special exception for physical improvements in a municipality enforcing six-month commencement sunset ordinances.
+- **WHY:** Statutory dormancy provisions automatically void both building permits and variance authorizations if physical improvement is not substantially started within the fixed window (or is discontinued for that period) unless formally extended or renewed by the board.
+- **PROOF:** Jones v. Zoning Board of Adjustment (Supreme Court of Pennsylvania, 1966-11-29): Pittsburgh Building Code § 220 and Zoning Ordinance § 3003-3A rendered building permits and nursing-home variance approvals void if physical improvement was not substantially started within six months or formally renewed by the board. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-044` — coastal_cccl_erosion_and_ripeness (`PRIMARY`)
+- **DON'T:** DO NOT underwrite high-density coastal townhome deals downdrift of inlet jetties on expiring federal beach nourishment without establishing CCCL permitting ripeness.
+- **WHEN:** When developing oceanfront land downdrift of inlet jetties governed by statutory Coastal Construction Control Lines (CCCL) and 30-year erosion-projection bans.
+- **WHY:** Inlet jetties induce chronic downdrift erosion that triggers statutory 30-year seasonal high-water permit prohibitions once time-limited federal beach nourishment expires, and obtaining a trial-court takings judgment without first satisfying administrative ripeness results in appellate reversal.
+- **PROOF:** State, Department of Environmental Protection v. Beach Group Investments, LLC (District Court of Appeal of Florida, 2016-08-03): Developer contracted an $8.72M buyout for a 17-unit townhome site south of Fort Pierce Inlet jetties where federal nourishment expired in 2021 under Fla. Stat. § 161.053's 30-year erosion bar; appellate court reversed the trial takings judgment on ripeness. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-045` — thoroughfare_exaction_waiver_trap (`PRIMARY`)
+- **DON'T:** NEVER condition a subdivision or building permit on developer funding for a planned thoroughfare extension across a floodplain and assume developer compliance waives exaction claims.
+- **WHEN:** When a city requires a multifamily developer to pay road construction costs for a future master-planned arterial extension crossing the parcel and a floodplain as a permit condition.
+- **WHY:** Imposing thoroughfare-extension construction payments unrelated to serving the project as a condition on building or subdivision approval exposes the municipality to state constitutional exaction liability that cannot be defeated on summary judgment by claiming waiver or estoppel from the developer's permit compliance.
+- **PROOF:** Sefzik v. City of McKinney (Court of Appeals of Texas, 2006-08-15): McKinney conditioned a 15-acre apartment development permit on paying road costs for a planned 'New Wilmeth Road' extension across the parcel's southwest corner and floodplain; appellate court reversed summary judgment for the City on waiver and estoppel and remanded the Texas Const. art. I, § 17 exaction claim. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-046` — state_environmental_vs_local_zoning_authority (`PRIMARY`)
+- **DON'T:** DO NOT assume obtaining state environmental, drain-commissioner, and natural-resources permits for pile-supported wetland structures entitles a project to a local zoning variance.
+- **WHEN:** When proposing elevated piling and boardwalk construction on a lake island or wetland parcel requiring both state resource permits and local municipal zoning relief.
+- **WHY:** State environmental, drain-commissioner, and natural-resources approvals only satisfy state-level environmental statutes and do not preempt or compel local Zoning Boards of Appeals, which retain independent authority to deny municipal zoning variances.
+- **PROOF:** David Hoffman v. Porter Township (Michigan Court of Appeals, 2015-04-21): Even after securing Michigan DEQ, Cass County Drain Commissioner, and Michigan DNR authorizations to build a 2,348 sq ft home on elevated pilings over a Shavehead Lake island/wetland, Porter Township's ZBA independently denied the zoning variance. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-047` — as_applied_rezoning_exhaustion (`PRIMARY`)
+- **DON'T:** DO NOT file a direct declaratory-judgment lawsuit claiming a rezoning is confiscatory as applied without first applying to the Board of Zoning Appeals for a variance.
+- **WHEN:** When a local governing body rezones commercial land to a more restrictive classification (e.g., B-3 to PMD) and the owner challenges the ordinance as confiscatory as applied.
+- **WHY:** Until the landowner invokes the Board of Zoning Appeals to vary specific terms of the zoning ordinance, legislative power has not been fully and finally applied to the parcel, requiring dismissal of direct declaratory-judgment attacks for failure to exhaust administrative remedies.
+- **PROOF:** Gayton Triangle Land Co. v. Board of Supervisors (Supreme Court of Virginia, 1976-03-05): After Henrico County rezoned Gayton's 1.83-acre B-3 commercial parcel to PMD planned industrial, Gayton sued directly for declaratory judgment without seeking a BZA variance; Virginia Supreme Court held the as-applied constitutional attack barred for failure to exhaust administrative remedies. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-048` — temporary_takings_parcel_as_a_whole (`PRIMARY`)
+- **DON'T:** NEVER claim a compensable Fifth Amendment temporary taking based solely on lost use of one damaged amenity within a larger property.
+- **WHEN:** When a homeowners association challenges municipal nuisance or permitting delays affecting a single common element (such as a storm-damaged fishing pier) while the rest of the development remains usable.
+- **WHY:** Temporary regulatory taking claims require denial of all economically viable use of the property as a whole; the South Carolina Court of Appeals unanimously reversed a $900,000 master-in-equity award because blocking pier reconstruction did not deprive the condominium association of all economically viable use of its overall property.
+- **PROOF:** Sea Cabins on the Ocean IV Homeowners Ass'n v. City of North Myrtle Beach, 337 S.C. 380, 523 S.E.2d 193 (Ct. App. 1999); cert. granted, Supreme Court of South Carolina (2001-06-11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-049` — condominium_common_element_takings (`PRIMARY`)
+- **DON'T:** DO NOT fold exposed coastal or high-risk marine infrastructure into a condominium's master-deed common elements if standalone takings protection is needed.
+- **WHEN:** When structuring ownership of an expensive, storm-vulnerable structure (such as a 900-foot Atlantic Ocean fishing pier) under a horizontal property act alongside residential condo units.
+- **WHY:** Including the pier in the association's common elements under a master deed (S.C.Code Ann. §§ 27-31-10 to -420) merges it into the larger condominium parcel for takings analysis, defeating a $900,000 temporary-taking award when municipal actions block only the pier while the remaining property retains economically viable use.
+- **PROOF:** Sea Cabins on the Ocean IV Homeowners Ass'n v. City of North Myrtle Beach, Supreme Court of South Carolina (2001-06-11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-050` — post_disaster_nuisance_abatement (`PRIMARY`)
+- **DON'T:** DO NOT pair a 45-day post-storm nuisance demolition order with a new rebuild-restricting franchise ordinance while owners are seeking permit extensions.
+- **WHEN:** When a coastal municipality regulates hurricane-damaged private piers after an owner notifies the city manager of intent to rebuild and obtains extensions to file a repair permit application.
+- **WHY:** Declaring storm-damaged pilings a public nuisance with a 45-day removal deadline while concurrently advancing a Beach Franchise Ordinance on rebuilding exposes the city to inverse condemnation claims for affirmative and aggressive actions, which produced a $900,000 temporary-taking trial judgment before appellate reversal.
+- **PROOF:** Sea Cabins on the Ocean IV Homeowners Ass'n v. City of North Myrtle Beach, Supreme Court of South Carolina (2001-06-11) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-051` — zoning_structure_yard_restrictions (`PRIMARY`)
+- **DON'T:** NEVER anchor a large antenna or utility frame to concrete footings in a front yard when zoning restricts structures to rear yards.
+- **WHEN:** When installing ground-mounted equipment (e.g., a 12-by-12-foot satellite television antenna on concrete bases and angle-iron supports) under an ordinance defining a structure as anything constructed on or attached to the ground.
+- **WHY:** Broad zoning definitions of "structure" encompass any ground-attached assembly regardless of whether it is a building; in Snellville, concrete-and-iron anchoring triggered a declaratory judgment and permanent injunction forcing removal of the front-yard antenna.
+- **PROOF:** Gouge v. City of Snellville, 249 Ga. 91, 287 S.E.2d 539 (Supreme Court of Georgia, 1982-02-23) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-052` — topography_line_of_sight_zoning (`PRIMARY`)
+- **DON'T:** DO NOT assume lot topography or sole unobstructed satellite line-of-sight creates an implied exemption from front-yard structure bans.
+- **WHEN:** When site terrain makes the front yard the only physically viable location on a residential lot for direct satellite reception or unobstructed line-of-sight.
+- **WHY:** Absent an explicit statutory variance or preemption, physical reception impossibility in the rear yard does not bar injunctive enforcement of a rear-yard-only ordinance; the trial court still entered a temporary and permanent injunction prohibiting front-yard placement.
+- **PROOF:** Gouge v. City of Snellville, 249 Ga. 91, 287 S.E.2d 539 (Supreme Court of Georgia, 1982-02-23) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-053` — home_business_license_vs_zoning (`PRIMARY`)
+- **DON'T:** NEVER treat a valid municipal home-business license as authorization to place operational or demonstration structures in prohibited yards.
+- **WHEN:** When operating a licensed home occupation (such as selling satellite television antennas from a residence) that relies on outdoor yard-mounted equipment.
+- **WHY:** A municipal business license authorizes commercial activity only within existing zoning boundaries and does not waive dimensional yard rules; Snellville enforced Article III and Article IV § 600 via permanent injunction despite having issued Gouge a valid home-business license.
+- **PROOF:** Gouge v. City of Snellville, 249 Ga. 91, 287 S.E.2d 539 (Supreme Court of Georgia, 1982-02-23) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-054` — zoning_board_appeal_evidence (`PRIMARY`)
+- **DON'T:** DO NOT litigate a Nebraska board-of-adjustment appeal assuming judicial review is strictly frozen to the municipal hearing record.
+- **WHEN:** When contesting or defending a county or municipal board of adjustment zoning decision in a Nebraska district court evidentiary review.
+- **WHY:** Under Nebraska zoning-appeal precedent, in deciding whether a board of adjustment's decision is supported by the evidence, the district court is required to consider any additional evidence it receives, changing the factual record on which arbitrary-or-unreasonable review turns.
+- **PROOF:** Dolezal-Soukup v. Dodge Cty. Bd. of Adjustment, 308 Neb. 63 (Nebraska Supreme Court, 2020-12-31) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-055` — zoning_appellate_standard_of_review (`PRIMARY`)
+- **DON'T:** NEVER appeal a district court's board-of-adjustment ruling expecting de novo appellate re-evaluation of the zoning board's record.
+- **WHEN:** When appealing a Nebraska district court judgment that reviewed a board of adjustment decision, whether or not the district court took additional evidence.
+- **WHY:** Irrespective of whether the district court received additional evidence, the appellate court reviews the district court's decision—not the board's—only for abuse of discretion or error of law, and will not disturb factual findings supported by competent evidence.
+- **PROOF:** Dolezal-Soukup v. Dodge Cty. Bd. of Adjustment, 308 Neb. 63 (Nebraska Supreme Court, 2020-12-31) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-056` — substandard_lot_single_separate_ownership (`PRIMARY`)
+- **DON'T:** NEVER assume pre-ordinance single-and-separate ownership entitles a buyer or contract vendee to area variances as of right on a severely undersized lot.
+- **WHEN:** When a contract vendee applies for a building permit and variances on an undeveloped parcel far below zoning minimums (e.g., 3,948 sq ft and 40 ft frontage in a 10,000 sq ft / 80 ft Town of Babylon B Residence zone).
+- **WHY:** Asserting pre-ordinance single-and-separate ownership and practical difficulty does not compel a zoning board to grant sweeping dimensional relief; the Town of Babylon ZBA's denial was upheld and the CPLR Article 78 dismissal affirmed with costs on appeal.
+- **PROOF:** Sakrel, Ltd. v. Roth, Appellate Division of the Supreme Court of New York, Second Department (1991-10-24) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-057` — compounding_bulk_and_setback_variances (`PRIMARY`)
+- **DON'T:** DO NOT propose a single-family house footprint on a substandard infill parcel that stacks side-yard, rear-yard, and FAR variances onto lot-size deficiencies.
+- **WHEN:** When designing residential infill on a nonconforming 40-foot-wide, ~4,000-square-foot lot subject to Town of Babylon Code § 213-79(A) (10,000 sq ft lot, 80 ft width, 18 ft side yard, 40 ft rear yard).
+- **WHY:** Piling five simultaneous variances onto one permit application—reducing lot area by 60%, frontage by 50%, side yard from 18 to 5.43 ft, rear yard from 40 to 22 ft, and exceeding FAR by 4.5%—defeats practical-difficulty and single-and-separate-ownership arguments on Article 78 review.
+- **PROOF:** Sakrel, Ltd. v. Roth, Appellate Division of the Supreme Court of New York, Second Department (1991-10-24) ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `URBAN-001` — common_pool_resources (`ENCYC`)
 - **DON'T:** DO NOT leave a rivalrous, capacity-constrained shared infrastructure or resource open to unlimited use without ownership or exclusion rules.
 - **WHEN:** Shared resources or civic infrastructure accessed by many users where none owns the asset or holds the authority to exclude excess demand.
 - **WHY:** Individual users capture immediate usage benefits while externalizing congestion or depletion across all other users, driving aggregate consumption past carrying capacity until the resource is degraded or destroyed.
 - **PROOF:** Tragedy of the commons mechanism contrasted with the anticommons in Michael Heller (1998) and Buchanan & Yoon. ([source](https://en.wikipedia.org/wiki/Tragedy_of_the_anticommons))
 
-### `URBAN-002` — highway_flow_dynamics
+### `URBAN-002` — highway_flow_dynamics (`ENCYC`)
 - **DON'T:** DO NOT allow abrupt lead-vehicle decelerations at tight, under-damped following headways in dense highway traffic streams.
 - **WHEN:** Near-capacity, high-density highway lanes where vehicle spacing is tight enough for individual braking reactions to couple.
 - **WHY:** Under the accordion effect, a single deceleration by a lead vehicle is over-amplified by each successive follower, spawning a stop-and-go shockwave that propagates upstream against vehicle flow while slashing throughput and increasing crash risk, fuel burn, and emissions.
 - **PROOF:** Fluid-dynamic traffic wave ("ghost jam" / "traffic snake") and accordion-effect propagation mechanics. ([source](https://en.wikipedia.org/wiki/Traffic_wave))
 
-### `URBAN-003` — multimodal_equilibrium
+### `URBAN-003` — multimodal_equilibrium (`ENCYC`)
 - **DON'T:** NEVER expand urban road capacity expecting peak equilibrium automobile speeds to exceed the door-to-door speed of equivalent public transport journeys.
 - **WHEN:** Urban road networks where commuters can choose between private cars and public transport (or the next-best modal alternative).
 - **WHY:** Road improvements induce additional vehicle trips (induced demand) until equilibrium car traffic speed drops back to match average door-to-door public transit speed, delivering zero lasting congestion relief.
 - **PROOF:** Downs–Thomson paradox (also Pigou–Knight–Downs paradox) formalized by Anthony Downs, John Michael Thomson, Arthur Cecil Pigou, and Frank Knight. ([source](https://en.wikipedia.org/wiki/Downs%E2%80%93Thomson_paradox))
 
-### `URBAN-004` — multimodal_equilibrium
+### `URBAN-004` — multimodal_equilibrium (`ENCYC`)
 - **DON'T:** NEVER implement road upgrades that make public transport less convenient to use or divert capital away from public transit systems.
 - **WHEN:** Urban transport budgets and corridor redesigns where road expansions compete directly with public transit convenience or funding.
 - **WHY:** Degrading transit convenience or starving transit capital slows down door-to-door public transport journeys; because car equilibrium speed tracks transit speed, slowing transit actively worsens road congestion.
 - **PROOF:** Downs–Thomson paradox transit-disinvestment mechanism demonstrating higher equilibrium road congestion after transit-degrading road investments. ([source](https://en.wikipedia.org/wiki/Downs%E2%80%93Thomson_paradox))
 
-### `URBAN-005` — network_equilibrium
+### `URBAN-005` — network_equilibrium (`ENCYC`)
 - **DON'T:** NEVER add a new road link or shortcut to a congested network assuming extra capacity strictly improves overall traffic flow.
 - **WHEN:** Congested multi-path road networks, electrical power grids, or biological flow networks where agents independently pick routes.
 - **WHY:** Adding a new link shifts individual route choices to a new equilibrium that slows down overall flow across the network rather than accelerating it.
 - **PROOF:** Dietrich Braess (1968) mathematical proof of Braess's paradox and observed traffic-flow improvements when existing major roads are closed. ([source](https://en.wikipedia.org/wiki/Braess%27s_paradox))
 
-### `URBAN-006` — network_equilibrium
+### `URBAN-006` — network_equilibrium (`ENCYC`)
 - **DON'T:** DO NOT assume a malfunctioning or gridlocked routed network can only be rescued by adding edges rather than removing strategic links.
 - **WHEN:** Malfunctioning or severely congested routed networks trapped in an equilibrium degraded by redundant links.
 - **WHY:** Removing specific links eliminates equilibrium-degrading route choices, allowing remaining flow paths to reorganize into faster overall network throughput.
 - **PROOF:** Braess's paradox network-pruning theorem and empirical cases of improved traffic flow following major road closures. ([source](https://en.wikipedia.org/wiki/Braess%27s_paradox))
 
-### `URBAN-007` — network_traffic_control
+### `URBAN-007` — network_traffic_control (`ENCYC`)
 - **DON'T:** DO NOT permit vehicles to enter a signalized street-grid intersection unless downstream block capacity can fully clear them across the box.
 - **WHEN:** Intersecting multi-lane street grids operating under excess demand where queue lengths equal or exceed block spacing.
 - **WHY:** Vehicles stranded inside an intersection physically block perpendicular cross-traffic on the next signal phase; cross-street queues then spill back into upstream intersections, preventing any vehicle from advancing forward or backing up and bringing network flow to a complete standstill.
 - **PROOF:** Urban grid-plan intersection deadlock mechanism ("gridlock"). ([source](https://en.wikipedia.org/wiki/Gridlock))
 
-### `URBAN-008` — property_rights_assembly
+### `URBAN-008` — property_rights_assembly (`ENCYC`)
 - **DON'T:** DO NOT fragment ownership and exclusion rights across multiple independent holders over a single infrastructure corridor, parcel assembly, or technology stack without an aggregation override (eminent domain, laches, patent pools, or unified licensing).
 - **WHEN:** Projects or supply chains requiring multi-party consent where every rights holder possesses the unilateral legal power to exclude others (e.g., land parcels, patent thickets, submarine patents).
 - **WHY:** Because each separate owner can veto access, coordination breaks down into holdouts and overlapping exclusion claims, preventing a usable commons or integrated network from emerging and stranding socially valuable infrastructure in chronic under-utilization.
 - **PROOF:** Michael Heller (1998) and James M. Buchanan & Yong Yoon formalization of the tragedy of the anticommons; Heller & Eisenberg (1998 Science) on competing patent rights blocking affordable biomedical products. ([source](https://en.wikipedia.org/wiki/Tragedy_of_the_anticommons))
 
-### `URBAN-009` — rail_operations
+### `URBAN-009` — rail_operations (`ENCYC`)
 - **DON'T:** DO NOT project dedicated high-speed track velocities across through-running services that transition onto legacy conventional rail lines.
 - **WHEN:** Hybrid high-speed rail services splicing purpose-built track onto conventional rail networks at intermediate junctions (e.g., Handsacre).
 - **WHY:** Conventional rail infrastructure imposes a 200 km/h (125 mph) speed cap—a 37.5% drop from 320 km/h (200 mph)—eroding journey-time benefits wherever dedicated high-speed track is deferred or truncated.
 - **PROOF:** High Speed 2 Class 895 rolling stock operating profile: 320 km/h (200 mph) on dedicated HS2 track vs. 200 km/h (125 mph) maximum on the West Coast Main Line beyond Handsacre. ([source](https://en.wikipedia.org/wiki/High_Speed_2))
 
-### `URBAN-010` — transit_operations
+### `URBAN-010` — transit_operations (`ENCYC`)
 - **DON'T:** NEVER operate scheduled transit vehicles at regular intervals along a shared corridor without active spacing or headway recovery.
 - **WHEN:** Public transport routes (buses or trains) dispatched at regular scheduled intervals along a common route subject to lead-vehicle delays.
 - **WHY:** Once a leading vehicle cannot keep schedule and falls behind, trailing vehicles catch up to it, collapsing uniform intervals into unstable multi-vehicle platoons.
 - **PROOF:** Bus bunching (clumping, convoying, piggybacking, or platooning) phenomenon in scheduled bus and rail operations. ([source](https://en.wikipedia.org/wiki/Bus_bunching))
 
-### `URBAN-011` — urban_governance
+### `URBAN-011` — urban_governance (`ENCYC`)
 - **DON'T:** NEVER vest an unelected official with simultaneous multi-agency titles and unappropriated control over monopoly bridge and tunnel toll revenues.
 - **WHEN:** Unelected regional infrastructure authorities (such as the Triborough Bridge Authority) collecting continuous roadway, bridge, and tunnel tolls while holding overlapping executive posts.
 - **WHY:** Self-retaining toll surpluses create an autonomous capital flywheel insulated from elections, allowing one unelected planner to lock in highway-centric development for decades without legislative or voter check.
 - **PROOF:** Robert Moses's 40+ year tenure in New York (up to 12 simultaneous titles and Triborough Bridge Authority toll control used to fund Cross Bronx, BQE, LIE, and major crossings). ([source](https://en.wikipedia.org/wiki/Robert_Moses))
 
-### `URBAN-012` — urban_microclimate
+### `URBAN-012` — urban_microclimate (`ENCYC`)
 - **DON'T:** DO NOT build dense urban districts with dark, high-absorptivity land surfaces and buildings that block airflow corridors.
 - **WHEN:** Dense urban infrastructure (~0.5% of Earth's land housing >50% of population) experiencing weak winds and atmospheric blocking conditions in summer or winter, especially at night.
 - **WHY:** Modified heat-absorptive surfaces store daytime solar radiation (compounded secondarily by waste heat) and suppress nocturnal cooling, creating sharper nighttime heat islands that accelerate ground-level ozone formation and alter downwind monthly rainfall.
 - **PROOF:** Urban heat island (UHI) climatology showing nighttime temperature spikes under weak-wind blocking conditions and elevated urban ozone production. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-### `URBAN-013` — watershed_thermal_runoff
+### `URBAN-013` — watershed_thermal_runoff (`ENCYC`)
 - **DON'T:** DO NOT discharge uncooled urban surface runoff from heat-island impervious cover directly into local streams.
 - **WHEN:** Warm-weather drainage across cities dominated by dark, modified land surfaces without green roofs, shade canopy, or thermal attenuation.
 - **WHY:** Sensible heat retained in modified urban pavements and roofs transfers directly into stormwater flowing into adjacent streams, raising receiving water temperatures, degrading water quality, and thermally stressing stream ecosystems.
 - **PROOF:** Urban heat island watershed impact documentation linking heated urban runoff to degraded stream water quality and aquatic ecosystem stress. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
-### `URBAN-014` — airport_siting
+### `URBAN-033` — untolled_highway_lane_expansion (`PRIMARY`)
+- **DON'T:** NEVER expect untolled highway widening—even tripling or quadrupling capacity from 8 to 25 lanes—to eliminate chronic congestion without demand pricing.
+- **WHEN:** When widening high-demand untolled commuter corridors (8+ lanes) without parallel tolling or demand management, leaving the corridor saturated even during off-peak lane reductions.
+- **WHY:** Unpriced road capacity attracts enough latent commuter volume to fill the expanded width back to saturation; because baseline volume stays near capacity around the clock, even half-capacity off-peak roadwork at 3am triggers gridlock, whereas a parallel tolled route maintains lower congestion.
+- **PROOF:** Ontario Highway 401 in Toronto expanded from 8 lanes to 25 lanes in sections yet remains perpetually congested, even jamming at 3am during lane-halving roadwork, unlike a parallel tolled highway to the north (HN #7965077, astrodust). ([source](https://news.ycombinator.com/item?id=7965077))
+
+### `URBAN-034` — corridor_downstream_bandwidth_mismatch (`PRIMARY`)
+- **DON'T:** DO NOT pipe new 2-to-3-lane outer suburban feeder roads into unexpanded 2-to-3-lane inner-city corridors without matching downstream arterial capacity.
+- **WHEN:** When constructing or widening outer-ring feeder highways that merge 2-3 lanes of additional traffic into legacy downtown arterials left unexpanded for decades.
+- **WHY:** Increasing upstream road bandwidth without expanding downstream urban capacity shifts the bottleneck inward rather than resolving it; commuters travel rapidly on the first half of their trip only to converge simultaneously into an oversubscribed inner corridor, collapsing speeds to 5 mph or worse for the final 5-10 miles.
+- **PROOF:** Metropolitan road builds connecting newly constructed outer commuter roads into downtown arterials unupgraded for 40 years produce high-speed outer travel followed by 5 mph crawls over the last 5-10 miles (HN #7965077, StillBored). ([source](https://news.ycombinator.com/item?id=7965077))
+
+### `URBAN-014` — airport_siting (`ENCYC`)
 - **DON'T:** NEVER build a remote greenfield replacement airport while keeping the closer incumbent airport open and splitting international from domestic traffic.
 - **WHEN:** Hub-and-spoke passenger markets siting a new international airport 39 km (24 mi) from the city center while leaving a closer legacy airport (Dorval/Trudeau) operating.
 - **WHY:** Bifurcating international and domestic/transborder traffic plus long ground access starves the remote airport of passenger volume, halting expansion after Phase 1 and forcing complete abandonment of passenger service within 29 years.
 - **PROOF:** Montréal–Mirabel International Airport (YMX): opened Oct 1975 (39 km from Montreal) with 1975–1997 international flight mandate while Dorval stayed open; last passenger flight Oct 2004, terminal demolished 2016, apron turned into a racing course. ([source](https://en.wikipedia.org/wiki/Montr%C3%A9al%E2%80%93Mirabel_International_Airport))
 
-### `URBAN-015` — arterial_road_design
+### `URBAN-015` — arterial_road_design (`ENCYC`)
 - **DON'T:** DO NOT combine high-speed, high-volume through-traffic road geometry with frequent curb cuts and direct access to strip malls or drive-throughs on the same arterial ("stroad").
 - **WHEN:** Wide urban or suburban arterials simultaneously tasked with moving high-volume regional traffic and serving adjacent automobile-oriented retail driveways.
 - **WHY:** Streets require low speeds for safe shop and residential access while roads require uninterrupted speed for volume; forcing one corridor to serve both creates conflicting turning and braking movements that degrade throughput, elevate crash exposure, and raise construction/maintenance costs per trip served.
 - **PROOF:** North American "stroad" arterial critique contrasting dedicated streets (slow destination access) against dedicated roads (high-speed volume movement). ([source](https://en.wikipedia.org/wiki/Stroad))
 
-### `URBAN-016` — civic_architecture
+### `URBAN-016` — civic_architecture (`ENCYC`)
 - **DON'T:** NEVER replace low-rise slums with concentrated, segregated modernist high-rise blocks assuming architectural form alone prevents crime and social collapse.
 - **WHEN:** Urban-renewal housing projects erecting uniform 11-story modernist towers that concentrate de facto racial segregation and poverty.
 - **WHY:** Architectural flaws creating hostile and unsafe common spaces—compounded by concentrated poverty and segregation—overwhelm subsequent remediation efforts and lock in rapid abandonment.
 - **PROOF:** Pruitt–Igoe (designed by Minoru Yamasaki, 1954): failure of repeated turnaround initiatives, televised 1972 implosion ("doomed from the outset" per Architectural Review), and site vacancy persisting to 2024. ([source](https://en.wikipedia.org/wiki/Pruitt%E2%80%93Igoe))
 
-### `URBAN-017` — food_access_planning
+### `URBAN-017` — food_access_planning (`ENCYC`)
 - **DON'T:** DO NOT design food-desert interventions solely around reducing physical distance to a supermarket without solving transit, affordability, and socio-economic barriers.
 - **WHEN:** Low-income census tracts located >1 mile (1.6 km) from a supermarket in urban/suburban areas or >10 miles (16 km) in rural areas where residents lack adequate transportation.
 - **WHY:** Low household purchasing power and inadequate transit deter large supermarket chains from entering or surviving, and even nearby fresh food remains inaccessible if affordability and mobility constraints force reliance on calorie-dense, nutrient-poor processed foods, driving obesity, diabetes, and cardiovascular disease.
 - **PROOF:** 2025 USDA food-access findings (12.8% of US population in low-income/low-access tracts; 22 million in food deserts) on multi-factor structural barriers. ([source](https://en.wikipedia.org/wiki/Food_desert))
 
-### `URBAN-018` — food_access_planning
+### `URBAN-018` — food_access_planning (`ENCYC`)
 - **DON'T:** DO NOT permit disproportionate fast-food and convenience-store saturation ("food swamps") in low-income neighborhoods lacking fresh-food grocers.
 - **WHEN:** Urban neighborhoods with scarce supermarkets and high density of fast-food outlets and fast-food advertising serving transit-constrained households.
 - **WHY:** High availability and marketing of sugar- and fat-dense fast food combined with the absence of affordable meats, fruits, and vegetables locks residents—especially children—into nutrient-poor diets that elevate chronic obesity, diabetes, and cardiovascular risk.
 - **PROOF:** Food swamp and childhood obesity research documented alongside USDA low-income/low-access tract data. ([source](https://en.wikipedia.org/wiki/Food_desert))
 
-### `URBAN-019` — highway_planning
+### `URBAN-019` — highway_planning (`ENCYC`)
 - **DON'T:** NEVER prescribe roadway widening or traffic-decongestant capacity expansion as a cure for metropolitan traffic congestion.
 - **WHEN:** Urban and suburban road networks with suppressed automobile trip demand and expandable land-use footprints.
 - **WHY:** Adding roadway capacity incentivizes greater automobile usage (induced traffic) that rapidly consumes the new supply, leaving congestion persistent while driving urban sprawl and affordable-housing pressure.
 - **PROOF:** Induced demand (consumption of road capacity) and inverse reduced-demand dynamics in transportation planning (cited by planner Jeff Speck). ([source](https://en.wikipedia.org/wiki/Induced_demand))
 
-### `URBAN-020` — highway_siting
+### `URBAN-020` — highway_siting (`ENCYC`)
 - **DON'T:** NEVER route urban expressways through dense neighborhoods by demolishing large swaths of low-income housing into replacement public housing projects.
 - **WHEN:** High-capacity urban expressways and arterial projects bisecting dense inner-city low-income residential districts.
 - **WHY:** Bulldozing intact low-income neighborhoods into isolated public housing projects destroys urban social fabric and provokes fierce civic resistance that eventually halts further expressway expansion.
 - **PROOF:** Robert Moses's Cross Bronx Expressway and urban-renewal displacements, culminating in 1960s–1970s backlash against the proposed Lower Manhattan Expressway. ([source](https://en.wikipedia.org/wiki/Robert_Moses))
 
-### `URBAN-021` — industrial_zoning_fire_load
+### `URBAN-021` — industrial_zoning_fire_load (`ENCYC`)
 - **DON'T:** NEVER concentrate lumber yards, fuel, and chemical stores alongside dense timber buildings in a compact area.
 - **WHEN:** When zoning flammable industrial storage adjacent to high-density wooden structures.
 - **WHY:** Contiguous industrial fuel loads and wooden structures remove firebreaks, escalating localized ignitions into city-scale conflagrations.
 - **PROOF:** Great Chicago Fire of 1871, worsened by concentrated lumber facilities, wood houses, fuel, and chemicals in a small area. ([source](https://en.wikipedia.org/wiki/List_of_industrial_disasters))
 
-### `URBAN-022` — land_acquisition
+### `URBAN-022` — land_acquisition (`ENCYC`)
 - **DON'T:** NEVER expropriate ultra-massive peripheral land reserves upfront on speculative 50-million-passenger-per-year airport forecasts before Phase 1 demand materializes.
 - **WHEN:** Greenfield airport megaprojects acquiring tens of thousands of hectares (396.6 km2) upfront for multi-phase ultimate capacity.
 - **WHY:** Controversial over-expropriation generates severe public backlash while traffic shortfalls halt expansion beyond Phase 1, forcing the state to unwind the seizure and retrocede 83% of the land.
 - **PROOF:** Montréal–Mirabel land expropriation: 39,660 hectares (98,000 acres) seized, followed by 32,780 hectares (81,000 acres) deeded back to original owners in 1989 due to lack of traffic. ([source](https://en.wikipedia.org/wiki/Montr%C3%A9al%E2%80%93Mirabel_International_Airport))
 
-### `URBAN-023` — land_use_zoning
+### `URBAN-023` — land_use_zoning (`ENCYC`)
 - **DON'T:** DO NOT mandate single-use zoning alongside low-density, discontinuous (leapfrogging) periphery development.
 - **WHEN:** Rapidly expanding municipal fringes financed by property and sales taxes where residential, commercial, and employment zones are legally segregated across fragmented parcels.
 - **WHY:** Spatial segregation of daily uses and discontinuous leapfrog gaps destroy walkability and compact transit catchment, forcing reliance on private automobiles and lengthening commutes while increasing transport costs, pollution, and countryside loss.
 - **PROOF:** North American urban sprawl and European Environment Agency peri-urbanisation analyses linking separated uses and leapfrogging to car dependency and infrastructure cost burdens. ([source](https://en.wikipedia.org/wiki/Urban_sprawl))
 
-### `URBAN-024` — megaproject_finance
+### `URBAN-024` — megaproject_finance (`ENCYC`)
 - **DON'T:** NEVER start civil construction on an isolated interior rail segment without committed full-buildout funding for terminal-to-terminal metropolitan connections.
 - **WHEN:** Multi-hundred-mile public rail megaprojects (494-mile Phase 1 at $89B–$128B) building a 171-mile non-metro Initial Operating Segment ($36.7B).
 - **WHY:** Capital drains into an isolated interior segment whose revenue service slips to 2033–2034 and still requires $54B–$84B in interim extensions (via Gilroy to Bakersfield or Palmdale) just to reach one metro edge by 2038.
 - **PROOF:** California High-Speed Rail (CAHSR): 2008 ballot authorization, 2015 Central Valley start, $13.8B spent by Aug 2025 on a $36.7B Merced–Bakersfield IOS while $89B–$128B Phase 1 lacks funding commitment. ([source](https://en.wikipedia.org/wiki/California_High-Speed_Rail))
 
-### `URBAN-025` — megaproject_governance
+### `URBAN-025` — megaproject_governance (`ENCYC`)
 - **DON'T:** NEVER tie a high-speed rail network's delivery model to uncontracted northern regional branches across multi-decade political cycles.
 - **WHEN:** Multi-branch intercity rail schemes spanning 15–26+ year delivery timelines (2010 proposal to >=2036 service) exposed to fiscal project resets.
 - **WHY:** Schedule slippage and escalating budgets trigger progressive scope amputations that eliminate regional branches (eastern Midland/East Coast/Leeds and western Crewe/Wigan/Manchester), stranding the project as a truncated London–Birmingham trunk.
 - **PROOF:** UK High Speed 2 (HS2): 2012 Y-network cut back between Nov 2021 and Oct 2023 (dropping Leeds and Manchester branches), followed by a 4-year Birmingham–Handsacre deferral in Oct 2025 and opening slip from 2026 to >=2036. ([source](https://en.wikipedia.org/wiki/High_Speed_2))
 
-### `URBAN-026` — metropolitan_land_use
+### `URBAN-026` — metropolitan_land_use (`ENCYC`)
 - **DON'T:** DO NOT increase regional commuter transport speeds without pairing the expansion with land-use growth containment.
 - **WHEN:** Introducing higher-speed roads or rail corridors into metropolitan areas with developable peripheral land.
 - **WHY:** Each improvement in locomotion expands the spatial radius reachable within the fixed ~30-minute one-way commute budget, incentivizing households to relocate to more distant residential zones and locking in longer daily travel distances.
 - **PROOF:** Bertrand Russell observation cited in Lewis Mumford's Technics and Civilization (1934) and Marchetti's constant spatial expansion dynamics. ([source](https://en.wikipedia.org/wiki/Marchetti%27s_constant))
 
-### `URBAN-027` — parking_policy
+### `URBAN-027` — parking_policy (`ENCYC`)
 - **DON'T:** DO NOT impose fixed minimum parking mandates on new residential or commercial developments (e.g., 1 stall/apartment, 1/300 sq ft retail, 1/100 sq ft dining).
 - **WHEN:** Urban and infill housing, retail, restaurant, hospital, or civic construction where parking mandates exceed unsubsidized market demand.
 - **WHY:** Forcing developers to build excess stalls ($28,000 surface/non-garage or $56,000 structured garage per space excluding land) embeds an implicit driver subsidy into project capex, inflating residential rents by nearly 20%, shrinking housing supply and density, and degrading walkability.
 - **PROOF:** US municipal parking minimums empirical cost analysis ($28,000 non-garage and $56,000 garage per space ex-land; ~20% rent inflation; housing supply surge post-repeal). ([source](https://en.wikipedia.org/wiki/Parking_mandates))
 
-### `URBAN-028` — public_housing
+### `URBAN-028` — public_housing (`ENCYC`)
 - **DON'T:** NEVER construct high-density public housing via one-time federal capital grants without structurally solvent local operating and maintenance funding in a shrinking city.
 - **WHEN:** Large-scale urban public housing complexes (33 eleven-story high-rises) built inside municipalities experiencing precipitous population decline and housing-authority fiscal strain.
 - **WHY:** Federal capital builds the towers, but declining population and local fiscal deficits starve ongoing maintenance, triggering rapid physical decay, crime, >66% vacancy within 16 years, and total demolition within 18 years.
 - **PROOF:** Pruitt–Igoe (St. Louis, Missouri): 33 eleven-story towers occupied 1954, >2/3 vacant by 1970 due to maintenance failure, local housing authority fiscal problems, and population decline; demolished 1972–1976. ([source](https://en.wikipedia.org/wiki/Pruitt%E2%80%93Igoe))
 
-### `URBAN-029` — rail_integration
+### `URBAN-029` — rail_integration (`ENCYC`)
 - **DON'T:** DO NOT budget a 220 mph (350 km/h) high-speed rail corridor purely on greenfield mileage while underestimating shared conventional metro-track integration costs.
 - **WHEN:** Intercity high-speed rail lines entering dense metropolitan corridors (Bay Area and Greater Los Angeles) on shared conventional passenger tracks.
 - **WHY:** Running high-speed services into urban cores over shared tracks forces major capital upgrades to legacy rail lines and commuter-rail junctions (such as Metrolink) before full corridor completion is viable.
 - **PROOF:** California High-Speed Rail Phase 1 capital expenditures on conventional passenger line upgrades in the San Francisco Bay Area and Greater Los Angeles (including Palmdale–Metrolink connection). ([source](https://en.wikipedia.org/wiki/California_High-Speed_Rail))
 
-### `URBAN-030` — transport_economics
+### `URBAN-030` — transport_economics (`ENCYC`)
 - **DON'T:** DO NOT justify or evaluate urban transport speed and capacity investments primarily on projected aggregate travel-time savings.
 - **WHEN:** Cost-benefit appraisal of highways, transit expansions, or speed upgrades in urbanizing or rapidly motorizing cities.
 - **WHY:** People preserve a roughly constant ~1-hour daily travel-time budget (~30 minutes one-way); instead of banking saved minutes, commuters trade faster speeds for longer trip distances (Jevons paradox / Lewis–Mogridge position), causing induced travel that cancels net travel-time savings.
 - **PROOF:** Cesare Marchetti & Yacov Zahavi travel-time budget; David Metz analysis of British National Travel Survey; Robert Cervero critique of World Bank transport project evaluations. ([source](https://en.wikipedia.org/wiki/Marchetti%27s_constant))
 
-### `URBAN-031` — urban_forestry
+### `URBAN-031` — urban_forestry (`ENCYC`)
 - **DON'T:** DO NOT rely on low-canopy turf/shrubs—or plant urban trees without matching canopy species to local climate and water availability—when mitigating urban heat islands.
 - **WHEN:** Selecting urban greening interventions across cities with differing background climates and municipal water budgets.
 - **WHY:** Non-tree vegetation delivers substantially less shade and evaporative cooling than tree canopies, while tree cooling performance itself fails if local climate stress or insufficient water availability restricts canopy growth and transpiration.
 - **PROOF:** 2025 review of 115 urban heat island vegetation studies establishing tree superiority contingent on canopy size, local climate, and water supply. ([source](https://en.wikipedia.org/wiki/Urban_heat_island))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 
-### `URBAN-032` — land_use_governance
+### `URBAN-035` — incumbent_zoning_suburban_commute_lockin (`PRIMARY`)
+- **DON'T:** NEVER expect driver persuasion or isolated road policies to curb suburban car-commuting while incumbent-controlled land-use rules block urban housing supply near jobs.
+- **WHEN:** When urban land-use and zoning policy is captured by a small politically active subset of incumbents so market demand cannot trigger denser housing near employment centers.
+- **WHY:** Because restrictive land-use laws prevent developers from building housing where jobs and families are concentrated, rational households selecting the best available option within constrained supply are pushed into distant suburbia—locking in auto-dependent commuting regardless of commuter preferences.
+- **PROOF:** HN #18778674 practitioner analysis (closeparen) noting incumbent-dominated land-use laws decouple housing construction from market demand and force households into suburbia. ([source](https://news.ycombinator.com/item?id=18778674))
+
+### `URBAN-032` — land_use_governance (`ENCYC`)
 - **DON'T:** NEVER allow hyper-local residents to hold unconditional siting veto via strict land-use regulations over regionally essential safety, housing, or clean-energy infrastructure.
 - **WHEN:** Local land-use permitting regimes governing projects with proximate perceived friction but broad regional public utility.
 - **WHY:** Proximity asymmetry leads residents to oppose projects they would support if built farther away, exploiting strict local zoning to block even low-externality safety and housing infrastructure until YIMBY counter-coalitions intervene.

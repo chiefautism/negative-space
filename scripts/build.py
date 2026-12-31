@@ -134,28 +134,33 @@ def main() -> None:
     by_pillar: dict[str, list[dict]] = defaultdict(list)
     by_domain: dict[str, list[dict]] = defaultdict(list)
     tiers = defaultdict(int)
+    kinds = defaultdict(int)
 
     for r in rows:
         dom = r["domain"]
         if dom not in DOMAIN_MAP:
             raise SystemExit(f"Unmapped domain: {dom}")
         pillar_slug = DOMAIN_MAP[dom][0]
+        src_url = r["source_url"]
+        src_kind = "encyclopedia" if "wikipedia.org" in src_url.lower() else "primary_blood"
         rec = {
             "id": r["id"],
             "pillar": pillar_slug,
             "domain": dom,
             "subdomain": r["subdomain"],
             "signal_tier": r["signal_tier"],
+            "source_kind": src_kind,
             "dont": r["dont"],
             "when": r["when"],
             "why_it_breaks": r["why_it_breaks"],
             "proof": r["proof"],
-            "source_url": r["source_url"],
+            "source_url": src_url,
         }
         enriched.append(rec)
         by_pillar[pillar_slug].append(rec)
         by_domain[dom].append(rec)
         tiers[rec["signal_tier"]] += 1
+        kinds[src_kind] += 1
 
     with jsonl_path.open("w", encoding="utf-8") as f:
         for rec in enriched:
@@ -215,13 +220,18 @@ def main() -> None:
                 ("A", "Tier A — Empirical Failure Modes & Postmortems"),
                 ("B", "Tier B — Behavioral, Cognitive & Social Mechanics"),
             ]:
-                t_items = [x for x in items if x["signal_tier"] == tier]
+                # Sort primary_blood ahead of encyclopedia within each tier
+                t_items = sorted(
+                    [x for x in items if x["signal_tier"] == tier],
+                    key=lambda x: (0 if x["source_kind"] == "primary_blood" else 1, x["id"]),
+                )
                 if not t_items:
                     continue
                 d_lines.append(f"## {tlabel} ({len(t_items)})")
                 d_lines.append("")
                 for x in t_items:
-                    d_lines.append(f"### `{x['id']}` — {x['subdomain']}")
+                    badge = "PRIMARY" if x["source_kind"] == "primary_blood" else "ENCYC"
+                    d_lines.append(f"### `{x['id']}` — {x['subdomain']} (`{badge}`)")
                     d_lines.append(f"- **DON'T:** {x['dont']}")
                     d_lines.append(f"- **WHEN:** {x['when']}")
                     d_lines.append(f"- **WHY:** {x['why_it_breaks']}")
@@ -238,10 +248,16 @@ def main() -> None:
         })
 
     unique_urls = len({r["source_url"] for r in enriched})
+    pb_count = kinds["primary_blood"]
+    enc_count = kinds["encyclopedia"]
+    pb_pct = round(100.0 * pb_count / max(len(enriched), 1), 1)
 
-    # Write compact data/manifest.json (~12 KB instead of duplicating 4 MB JSONL)
+    # Write compact data/manifest.json (~12 KB instead of duplicating JSONL)
     manifest = {
         "total_constraints": len(enriched),
+        "primary_blood_count": pb_count,
+        "primary_blood_pct": pb_pct,
+        "encyclopedia_count": enc_count,
         "total_domains": len(DOMAIN_MAP),
         "total_pillars": len(PILLARS),
         "unique_source_urls": unique_urls,
@@ -254,12 +270,13 @@ def main() -> None:
     llms = [
         "# negative-space",
         "",
-        f"> {len(enriched):,} verified, context-bound negative constraints (WHAT NOT TO DO + exact regime + causal failure mechanism + grounded real-world proof) across {len(DOMAIN_MAP)} domains organized into {len(PILLARS)} pillars.",
+        f"> {len(enriched):,} verified, context-bound negative constraints ({pb_count:,} primary-blood / {pb_pct}% non-Wikipedia) across {len(DOMAIN_MAP)} domains organized into {len(PILLARS)} pillars.",
         "",
         "## Machine-Readable Entry Points",
         "- [data/constraints.jsonl](data/constraints.jsonl): Complete JSONL dataset (one verified constraint per line)",
         "- [data/manifest.json](data/manifest.json): Domain taxonomy, paths, and counts",
-        "- [src/negspace/cli.py](src/negspace/cli.py): Unified CLI (`negspace search`, `negspace cage`, `negspace loop`)",
+        "- [SOURCES.md](SOURCES.md): Verified open registry of 40+ primary-blood failure archives & prior art",
+        "- [src/negspace/cli.py](src/negspace/cli.py): Unified CLI (`negspace search`, `negspace cage --primary-only`, `negspace loop`, `negspace add`)",
         "",
         "## Pillars & Domains",
     ]
@@ -276,7 +293,7 @@ def main() -> None:
         "> **Experience is the entire space of what you could do, minus everything you learned NOT to do.**  ",
         "> Inspired by [*The Constraints Are the Spec*](https://chiefofautism.com/blog/constraints-are-the-spec/) · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
         "",
-        f"**`{len(enriched):,}`** verified constraints · **`{len(DOMAIN_MAP)}`** domains · **`{len(PILLARS)}`** pillars · **`{unique_urls:,}`** unique primary source URLs · **`Tier S: {tiers['S']:,}`** / **`A: {tiers['A']:,}`** / **`B: {tiers['B']:,}`** · zero dependencies.",
+        f"**`{len(enriched):,}`** verified constraints (**`{pb_count:,}` primary blood · `{pb_pct}%` non-Wikipedia**) · **`{len(DOMAIN_MAP)}`** domains · **`{len(PILLARS)}`** pillars · **`{unique_urls:,}`** unique source URLs · **`Tier S: {tiers['S']:,}`** / **`A: {tiers['A']:,}`** / **`B: {tiers['B']:,}`** · zero dependencies.",
         "",
         "---",
         "",
@@ -311,13 +328,16 @@ def main() -> None:
         "negspace search --domain dating_social --limit 20",
         "negspace search \"Chapter 11\" --limit 10",
         "",
-        "# Compile a BM25-ranked Constraint Cage for ANY problem (code, math, business, hardware, life)",
-        "negspace cage \"B2B SaaS enterprise pricing and SAFE fundraising dilution\" --top 15",
-        "negspace cage \"PID integral windup Kalman filter firmware OTA\" --top 15",
+        "# Compile a BM25-ranked Constraint Cage for ANY problem (use --primary-only to exclude Wikipedia)",
+        "negspace cage \"B2B SaaS enterprise pricing and SAFE fundraising dilution\" --primary-only --top 15",
+        "negspace cage \"PID integral windup Kalman filter firmware OTA\" --primary-only --top 15",
         "",
         "# Generate a Synthesizer + Adversarial Prosecutor prompt pack (or run live via headless `claude` CLI)",
-        "negspace loop \"Design a cloud FHE inference service\" --top 15 --mode prompt",
-        "negspace loop \"Design a B2B hardware HaaS capital structure\" --top 15 --mode claude --max-rounds 4",
+        "negspace loop \"Design a cloud FHE inference service\" --primary-only --top 15 --mode prompt",
+        "negspace loop \"Design a B2B hardware HaaS capital structure\" --primary-only --top 15 --mode claude --max-rounds 4",
+        "",
+        "# CEGIS writeback: commit a newly discovered counterexample/failure wall straight into the corpus",
+        "negspace add --domain math --subdomain topology_compactness --tier S --dont \"...\" --when \"...\" --why \"...\" --proof \"...\" --source-url \"https://...\"",
         "",
         "# Direct SQL over the canonical dataset with DuckDB",
         "duckdb -c \"SELECT pillar, count(*) AS walls FROM read_json_auto('data/constraints.jsonl') GROUP BY 1 ORDER BY 1;\"",
@@ -351,8 +371,8 @@ def main() -> None:
         "```text",
         "negative-space/",
         "├── data/",
-        "│   ├── constraints.jsonl   # Canonical machine-readable dataset (4,364 records, 1 JSON/line)",
-        "│   └── manifest.json       # Lightweight index of pillars, domains, paths & counts",
+        f"│   ├── constraints.jsonl   # Canonical machine-readable dataset ({len(enriched):,} records, 1 JSON/line)",
+        "│   └── manifest.json       # Lightweight index of pillars, domains, primary-blood share & counts",
         "├── domains/                # 85 Markdown catalogs grouped cleanly into 6 top-level pillars",
         "│   ├── 01-computing-and-math/",
         "│   ├── 02-engineering-and-physical/",
@@ -360,19 +380,20 @@ def main() -> None:
         "│   ├── 04-strategy-and-institutions/",
         "│   ├── 05-media-and-craft/",
         "│   └── 06-biology-and-human/",
-        "├── src/negspace/           # Zero-dependency CLI (`negspace search | cage | loop | stats | domains`)",
+        "├── src/negspace/           # Zero-dependency CLI (`negspace search | cage | loop | add | stats | domains`)",
         "├── scripts/",
         "│   ├── build.py            # Regenerates domains/, manifest.json, README.md & llms.txt from JSONL",
         "│   └── verify.py           # Strict CI integrity check (schema, IDs, URLs, link & count parity)",
+        "├── SOURCES.md              # Curated registry of 40+ open primary-blood failure archives & prior art",
         "├── llms.txt                # Agent-ready index",
         "└── pyproject.toml",
         "```",
         "",
-        "## Primary Data Sources",
+        "## Primary Data Sources ([Full Verified Registry → `SOURCES.md`](SOURCES.md))",
         "",
-        "- **Government & Regulatory Archives:** SEC EDGAR (`8-K` Item 1.03 Chapter 11 Bankruptcies & Item 4.02 Accounting Restatements), NHTSA Federal Automotive Recalls API, openFDA Device/Drug/Food Recalls, ClinicalTrials.gov Terminated Phase 3 & Safety Trials, US CSB Chemical Safety Investigation Videos.",
-        "- **Engineering, Crypto & Math Archives:** MathOverflow & 20+ technical StackExchange sites, arXiv (FHE/ZK/MPC, GPU SDC, SMT soundness, compilers, BGP, quant finance, ML safety, clinical bias), PostgreSQL *Don't Do This* Wiki, OWASP Cheat Sheet Series, Rustonomicon UB chapters, `d-xo/weird-erc20`, `SunWeb3Sec/DeFiHackLabs`, `crytic/not-so-smart-contracts`, `danluu/post-mortems`, `danluu/debugging-stories`, `kdeldycke/awesome-falsehood`, `hjacobs/kubernetes-failure-stories`, and production bug trackers (ClickHouse, vLLM, DuckDB, etcd, PyTorch, Redis, Rust, Go, Kubernetes, Kafka, Envoy, OpenSSL, TFHE-rs, OpenFHE).",
-        "- **Human, Business, Legal & Behavioral Archives:** Hacker News postmortem dissections, 50+ long-form YouTube talks & investigations (US CSB, Practical Engineering, Charlie Munger, Nassim Taleb, Howard Marks, Chris Voss, April Dunford, Rory Sutherland, Atul Gawande, Martin Kleppmann, Marcos Lopez de Prado, YC, John Gottman, Esther Perel), and curated disaster/paradox/precedent corpora.",
+        "- **Formal Proofs & Security Registries:** Lean 4 `mathlib4/Counterexamples`, `pi-base/data` Topology Counterexamples, MITRE CWE XML (CVE-backed software, crypto, compiler & hardware weaknesses), `Cyfrin/audit-checklist` (Solodit), `DeFiHackLabs/DeFi-Hack-Chronicle`, `SmartContractSecurity/SWC-registry`, `d-xo/weird-erc20`, `crytic/not-so-smart-contracts`, OWASP Cheat Sheets, PostgreSQL *Don't Do This* & `sbdchd/squawk`, Rustonomicon UB, C++ FQA, `BashPitfalls`, `wtfpython`/`wtfjs`, `openbmc/docs`, `Quartz/bad-data-guide`, `equinor/ml-pitfalls`, AI Incident Library.",
+        "- **Government, Aviation, Rail, Construction & Medical Blood Archives:** Harvard COLD Cases (8M+ U.S. court opinions), CUAD (41 lawyer-annotated contract traps), SEC EDGAR (`8-K` 1.03 Chapter 11 & 4.02 Restatements), NASA ASRS (110k+ pilot confessions), FRA Form 54 Railroad Accidents, NHTSA Automotive Recalls, CPSC SaferProducts Recalls, OSHA Construction Causal Trees (`constructcie`), US CSB & NRC Human Factors Ontology, IBM FailureSensorIQ & FMEA tables, TRIZ 39×39 Contradiction Matrix, Retraction Watch (50k+ retracted papers), FDA MAUDE & FAERS death/interaction reports, ClinicalTrials.gov Terminated Phase 3 trials.",
+        "- **Practitioner Trenches:** 30+ StackExchange verticals (MathOverflow, Quant, Chess, Poker, Sound, Photo, Pets, Cooking, Law, Money, Workplace, Outdoors, Expatriates, DIY, Mechanics, Fitness, Psychology, History, Economics, Chemistry, MedicalSciences, Academia, Writing, DevOps, DBA, Space, Electronics), Hacker News war-story dissections, arXiv failure-mode literature, `semanser/awesome-startup-postmortems`, `codyogden/killedbygoogle`, `yamanalab/ec-darkpattern`, and 50+ long-form expert YouTube talks.",
         "",
         "## Schema (`data/constraints.jsonl`)",
         "",
@@ -383,6 +404,7 @@ def main() -> None:
         '  "domain": "defi_web3_smart_contracts",',
         '  "subdomain": "erc20_flash_mint",',
         '  "signal_tier": "S",',
+        '  "source_kind": "primary_blood",',
         '  "dont": "NEVER assume ERC20.totalSupply() has a realistic upper bound below type(uint256).max during a single transaction.",',
         '  "when": "Reading totalSupply() or performing supply-dependent calculations inside a transaction that can interact with flash-mintable tokens like DAI.",',
         '  "why_it_breaks": "A flash-mintable token allows anyone to mint up to type(uint256).max tokens for the duration of a single transaction as long as they are returned by transaction end.",',

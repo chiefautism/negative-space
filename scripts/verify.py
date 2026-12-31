@@ -14,7 +14,7 @@ MANIFEST = ROOT / "data" / "manifest.json"
 README = ROOT / "README.md"
 LLMS = ROOT / "llms.txt"
 
-REQUIRED = {"id", "pillar", "domain", "subdomain", "signal_tier", "dont", "when", "why_it_breaks", "proof", "source_url"}
+REQUIRED = {"id", "pillar", "domain", "subdomain", "signal_tier", "source_kind", "dont", "when", "why_it_breaks", "proof", "source_url"}
 
 
 def main() -> None:
@@ -41,6 +41,8 @@ def main() -> None:
         seen_ids.add(cid)
         if r["signal_tier"] not in ("S", "A", "B"):
             errors.append(f"{cid}: invalid tier {r['signal_tier']}")
+        if r["source_kind"] not in ("primary_blood", "encyclopedia"):
+            errors.append(f"{cid}: invalid source_kind {r['source_kind']}")
         if not str(r["source_url"]).startswith(("http://", "https://")):
             errors.append(f"{cid}: invalid source_url {r['source_url']}")
         if len(r["dont"]) < 20 or len(r["when"]) < 15 or len(r["why_it_breaks"]) < 30:
@@ -73,6 +75,9 @@ def main() -> None:
 
     if manifest_doms != set(by_dom.keys()):
         errors.append(f"Domain set mismatch: manifest={len(manifest_doms)} vs jsonl={len(by_dom)}")
+
+    if not (ROOT / "SOURCES.md").exists():
+        errors.append("Missing SOURCES.md")
 
     # Ensure root stays spotless (no stray harvest_*.py or swarm_*.py scripts)
     stray = sorted(p.name for p in ROOT.glob("*.py"))
