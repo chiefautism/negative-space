@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Personal Finance, Scams & Freelancing
 focus: Predatory debt, scams, scope creep, non-payment & sequence-of-returns
 stats:
-  total: 118
-  code_provable: 7
-  informal_only: 111
-  diamond_s3: 17
+  total: 129
+  code_provable: 9
+  informal_only: 120
+  diamond_s3: 21
 walls:
   - id: PERS-160
     subdomain: options_pin_risk
@@ -20,6 +20,36 @@ walls:
     why: Post-4:00 PM price drift can push a pinned short strike in-the-money after the long leg expires worthless, silently converting a defined-risk spread into massive leveraged overnight equity exposure across illiquid extended-hours gaps.
     proof: "Option Alpha's 0DTE partial-ITM assignment analysis documents how physically settled ETF options (SPY, 100 shares/contract) held into expiration near the short strike can result in the short leg being assigned via the OCC while the long leg expires OTM, leaving traders holding unwanted overnight share exposure vulnerable to after-hours and next-open price gaps unlike cash-settled European SPX options."
     src: https://optionalpha.com/learn/0dte-partial-in-the-money-assignment
+  - id: PERS-180
+    subdomain: client_concentration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Your agency or dev shop lands a high-paying enterprise anchor account and lets it grow past 35-40% of monthly billings while halting outbound sales
+    forbid: DO NOT allow a single anchor client to exceed 25-35% of annual revenue or agency gross income without a diversification cap and 2-4 month cash buffer
+    unless: A temporary >30% anchor client is acceptable for 6-12 months when deliberately used to fund a new niche capability or team buildout while actively prospecting into an adjacent vertical (2Bobs)
+    instead: Cap long-term single-client exposure at 20-25% across an 8-15 client roster, staff excess surges with vetted 1099 contractors, and maintain 2-4 months of overhead in cash reserves
+    why: A single client above 35-40% distorts delivery capacity into 85-95% over-utilization on one champion; when that champion leaves or pauses a sprint, fixed payroll stays sticky during the 60-90 day sales lag, turning an apparently stable agency cash-negative overnight and triggering steep buyer valuation discounts
+    proof: David C. Baker & Blair Enns (2Bobs, 600-700 firm valuations) warn clients >25% crush M&A multiples and threaten survival; python_math_sim shows losing a 40% client on $100k/mo rev ($85k/mo opex) flips +$15k/mo profit to -$25k/mo burn, eating $75k across a 90-day sales/AR lag
+    src: https://www.peterkang.com/exploring-client-concentration-in-an-agency-business/
+  - id: PERS-187
+    subdomain: bench_and_capacity
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Your consulting or delivery team is working full 40-hour weeks while tracked client-billable hours drift below 68% of a 2,000-hour annual baseline
+    forbid: NEVER tolerate sub-68% billable utilization across delivery staff without diagnosing pricing, scoping, and unbilled admin leakage
+    unless: Senior partners and practice directors whose explicit role is rainmaking, mentoring, and account expansion—provided junior/mid delivery staff bill above 75-85% to keep the firm-wide composite >=75%
+    instead: "Track firm-wide utilization against SPI Research's 75% target (1,500 billable hrs/yr per delivery role) and compare estimated vs actual hours weekly to eliminate unbilled rework and hidden bench drag"
+    why: Payroll is a fixed step-cost on a 2,000-hour year, so every 1% drop in utilization equals 20 lost billable hours per consultant going straight off the bottom line; a mere 5-point utilization slide wipes out over a third of operating profit
+    proof: "SPI Research 2026 Benchmark (509 PS firms) shows average utilization fell to 67.6% (1,352 hrs) vs 75% target at $130k fully loaded cost; python_math_sim confirms +5 pts utilization (67.6%->72.6% at $150/hr, $50k overhead) lifts EBITDA +65.8% ($22.8k->$37.8k), matching Marcel Petitpas's 50-80% profit-lift rule"
+    src: https://spiresearch.com/billable-utilization-benchmarks/
   - id: PERS-057
     subdomain: usury_borrower_liability
     tier: S
@@ -163,6 +193,34 @@ walls:
     why: "When common equity is underwater, preferred investors can bypass common resistance entirely by paying cash retention bonuses exclusively to current executives to secure board approval, extinguishing former founders' and employees' stock without compensation."
     proof: "Dealroom's 2024 analysis of FanDuel's 2018 exit shows two major preferred investors used drag-along rights to force common acceptance of a $465M sale below the $559M preference stack by allocating a ~$30M retention/parachute carve-out to sitting executives ($11M+ CEO, $6M+ CLO, $13M exec team), leaving 100+ ex-employees with $0 whose 2020 lawsuit failed on appeal in 2022."
     src: https://dealroom.co/news/51625-sell-for-half-a-billion-get-almost-nothing-fanduel-exit-fiasco-explained/
+  - id: PERS-185
+    subdomain: agency_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Your agency bills clients for ad spend, software licenses, print/production, or 1099 contractors and budgets salaries off top-line Gross Billings
+    forbid: NEVER measure team payroll, overhead, or profit targets against Gross Revenue instead of Adjusted Gross Income (AGI) when pass-through costs exist
+    unless: A pure-play consultancy with zero pass-through media, software, or outside contractors where Gross Revenue equals AGI verbatim
+    instead: "Subtract all external pass-throughs and COGS (ad spend, media, 1099 labor) first to compute Adjusted Gross Income (AGI), then enforce the 55-25-20 split: <=55% W2 people costs, <=25% overhead, >=20% net profit"
+    why: "Pass-through dollars create an illusion of scale; budgeting 55% payroll against Gross Revenue instead of AGI silently pushes true labor costs to 70-85% of real agency income, leaving owners wondering why a \"$5M agency\" cannot make payroll"
+    proof: "Drew McLellan (Agency Management Institute) analyzed hundreds of agencies and established that Gross Revenue is a vanity metric: healthy firms budget 55% of AGI to W2 people, 25% to overhead, and 20% to EBITDA profit"
+    src: https://agencymanagementinstitute.com/video/the-most-important-metric-for-agency-profitability/
+  - id: PERS-186
+    subdomain: agency_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Your agency is busy every week and hitting revenue targets yet ends the month with less than 15-20% EBITDA after paying founders a market salary
+    forbid: DO NOT try to fix low agency profitability by slashing office overhead before auditing Delivery Margin and Average Billable Rate (ABR) vs ACPH
+    unless: Your agency already exceeds 60% agency-wide Delivery Margin and carries bloated legacy real-estate leases or redundant executive overhead exceeding 30% of AGI
+    instead: Measure Delivery Margin ((AGI - Delivery Cost) / AGI) and ABR vs Average Cost Per Hour (ACPH); target >=50% agency-wide Delivery Margin (60-70%+ at the project level) by raising ABR to 2.5-3x ACPH before cutting minor G&A
+    why: When project-level Delivery Margin sits below 50% (because ABR is under 2x ACPH), every new dollar sold under-recovers non-billable PTO, holidays, and shared delivery tools (4-8% of AGI), meaning faster sales growth actually accelerates cash-flow distress
+    proof: "Marcel Petitpas (Parakeeto, reviewing hundreds of agencies annually) notes overhead cuts barely move profit while poor Delivery Margin (<50% agency-wide, <60% project-level) causes \"busy but broke\" growth; only 9% of agency leaders nail project profitability"
+    src: https://www.parakeeto.com/blog/profitability-drivers/
   - id: PERS-032
     subdomain: freelancing:contracts
     tier: A
@@ -1115,6 +1173,76 @@ walls:
     why: "Under Delaware's 2025 DGCL § 144 Safe Harbor Statute, disinterestedness alone no longer shields a transaction if back-channel founder pressure shows the committee lacked good faith, stripping statutory protection and restoring entire fairness injunction risk."
     proof: "In In re Cloudflare, Inc. Stockholder Litigation, Consol. C.A. No. 2026-0772-JTL (Del. Ch. Oct. 16, 2026), founders sought a dual-class recapitalization enabling ~$2.1B in equity sales without losing 50.3% voting control (only 15.6%-17.7% outside votes favored it); despite 2025 DGCL § 144's disinterested-director presumption, late-night resignation texts, unauthorized assurances, and advisor 'narrative' notes showed a 'controlled mindset,' forfeiting safe harbor and enjoining the deal."
     src: https://www.reedsmith.com/our-insights/blogs/viewpoints/102o5se/delaware-court-of-chancery-enjoins-founder-control-recapitalization-despite-appro/
+  - id: PERS-182
+    subdomain: pipeline_and_founder_delivery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Your agency wins a surge of projects and the founder stops outbound outreach, pipeline follow-ups, and content/BD habits to personally rescue delivery
+    forbid: DO NOT let the founder pull 100% into delivery firefighting and halt business development when the team hits full capacity
+    unless: Only during a brief 1-2 week existential crisis when a dedicated BD partner or automated outbound/referral engine continues running independently without founder input
+    instead: Firewall 1-5 hours every week for non-negotiable BD—reaching out to 1-2 past prospects weekly and publishing authority insights—and empower delivery leads to enforce scope so the founder never becomes the sole delivery bottleneck
+    why: Because agency sales cycles take 60-90 days to convert into collected cash, the bank balance during a busy delivery quarter reflects sales made two months earlier; halting BD when busy creates an unavoidable revenue cliff the moment current projects wrap up
+    proof: David Hoos (Haus Advisors) and Karl Sakas show B2B agency sales cycles carry a 60-to-90-day lag from proposal to cash; stopping BD during a delivery feast guarantees an empty pipeline two months later, forcing panic discounting and toxic-client intake during famine
+    src: https://www.hausadvisors.com/blog/feast-famine-cycle
+  - id: PERS-184
+    subdomain: client_onboarding_retention
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Your team finishes a sales kickoff call and goes heads-down in internal setup for weeks without visible quick wins or proactive check-ins until Month 3
+    forbid: DO NOT go quiet on a new client during the first 30 days after kickoff or coast without a formal Day-90 value review
+    unless: Transactional single-deliverable sprints under 2 weeks where final handoff occurs before Day 21 and no ongoing retainer exists
+    instead: "Run a structured 30-60-90 onboarding cadence: daily/48h response updates in Week 1, a visible quick-win deliverable within Days 14-21, weekly/bi-weekly syncs that are never cancelled for lack of updates, and a formal Day-90 QBR tying work to business ROI"
+    why: "New clients experience immediate buyer's remorse after signing; internal setup silence is interpreted as incompetence, causing executive sponsors to disengage, delegate meetings to junior staff, and cancel at the 90-day mark before results compound"
+    proof: "Phloz's retention playbook and Kaizan/Vendasta onboarding benchmarks show churn is decided in the first 90 days via perceived attention: response latency stretches 90 days before cancellation, and scope questions invert from \"can we also\" to \"why are we paying for\""
+    src: https://phloz.com/blog/agency-client-retention-playbook
+  - id: PERS-188
+    subdomain: pricing_and_discounting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: A prospect pushes back on a fixed-price or retainer proposal saying your quote is 15-20% above their budget
+    forbid: DO NOT cut your hourly rate or give flat percentage discounts to win price-sensitive deals while keeping the exact same scope
+    unless: You deliberately discount an initial flagship case study in a brand-new vertical where the non-cash marketing asset is explicitly budgeted as customer acquisition cost
+    instead: Hold your price per unit of value and offer 2-3 tiered scope options—removing deliverables, extending timeline, or splitting into a phased MVP—so reduced price always equals reduced delivery cost
+    why: Delivery labor costs do not shrink when you discount an invoice; giving away 15% on price while delivering 100% of the hours turns healthy 20% net-margin work into break-even burnout that crowds out full-price clients
+    proof: Jonathan Stark and Karl Sakas demonstrate that discounting price without reducing scope comes 100% out of net profit (a 15% discount on a 15-20% margin business erases nearly all profit) and anchors low-margin expectations for future renewals
+    src: https://jonathanstark.com/how-to-prevent-scope-creep
+  - id: PERS-189
+    subdomain: scope_and_change_orders
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: A prospective SaaS or enterprise client hands over a vague PRD or asks you to adopt a new architectural pattern (like DDD) inside a fixed-price, fixed-deadline contract
+    forbid: NEVER sign a fixed-price custom software build based on ambiguous client feature lists or unfamiliar architecture without a paid upfront Discovery & Roadmap phase
+    unless: You are deploying a standardized, repeatable productized build (e.g., identical Shopify/CRM migration template) your team has shipped 10+ times with known edge cases
+    instead: Sell a standalone, fixed-price 1-2 week paid Discovery & Architecture phase first—having developers estimate every line item, black-box risk, and automated test requirement before quoting the build
+    why: Estimating black-box integrations or unfamiliar architectures upfront forces engineers into optimistic guesswork; once signed fixed-price, every hidden dependency or omitted automated test turns into unpaid overtime and production fire-drills
+    proof: "Mad Devs' fixed-price SaaS failure postmortem stresses \"software development price is infinite\" without a developer-built roadmap and worst-case risk buffers; Cesar Aguirre's dev.to postmortem shows undefined \"start doing DDD\" burned 2-3 weeks of a 1-month project"
+    src: https://maddevs.io/blog/lessons-learned-from-a-project-with-a-fixed-price-contract/
+  - id: PERS-190
+    subdomain: scope_and_change_orders
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: "Your agency relies on recurring retainers that have vague \"ongoing support\" language, no monthly capacity cap, and unchanged pricing for over a year"
+    forbid: "DO NOT let monthly retainers run on \"set-and-forget\" autopilot for 18+ months without scope caps, outcome scorecards, and scheduled rate refreshes"
+    unless: Short-term 60-to-90-day transitional maintenance retainers with an explicit end date and pre-negotiated hourly overage billing
+    instead: Pair outcome-focused retainers with explicit monthly capacity/deliverable ceilings, present a clear performance scorecard every quarter, and bake in annual or semi-annual scope and pricing reviews with pre-approved add-on menus
+    why: "Vague retainers create asymmetric expectations: clients treat them as all-you-can-eat staff augmentation while wage inflation erodes margins yearly; meanwhile, complacent AMs stop showing proactive ROI, triggering sudden cancellation reviews"
+    proof: "Karl Sakas warns that agencies >$10M run on retainers yet kill margins when scopes stay untouched for 18+ months, \"unlimited access\" expectations form, and Account Managers stop proactively bringing insights—turning cash cows into silent churn statistics"
+    src: https://sakasandcompany.com/recurring-revenue/
   - id: PERS-053
     subdomain: interview_to_offer_leverage
     tier: B
@@ -1313,3 +1441,31 @@ walls:
     why: At death, each co-owned account passes outright to the surviving child named on that specific account rather than into an equalizing pool, creating extreme windfalls ($250,000 vs. $2,500) that trigger post-death family fights and litigation.
     proof: "Greg Jimeno (Chesapeake Wills & Trusts) in 'The #1 Maryland Estate Planning Mistake', contrasting a son placed on a $250,000 brokerage account against a daughter placed on a $2,500 checking account."
     src: https://www.youtube.com/watch?v=CI_hFWJ3i5Y
+  - id: PERS-181
+    subdomain: scope_and_change_orders
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: "A client asks in Slack, Figma comments, or a Friday call for \"just one quick dashboard or extra feature\" inside a fixed-price project or flat retainer"
+    forbid: NEVER accept fixed-price software builds or unlimited-sounding retainers without an explicit out-of-scope gate and signed change-order workflow
+    unless: Trivial goodwill adjustments taking under 30 minutes that directly reinforce the primary goal can be absorbed intentionally—provided you still notify the client it was a complimentary exception
+    instead: Train delivery leads to pause, acknowledge the idea, label it outside the current Statement of Work, and issue a written change order showing added cost and shifted deadlines before touching code or design
+    why: "Scope creep happens in casual DMs where junior PMs say yes to avoid conflict; absorbing \"small\" changes not only forfeits direct revenue, it delays finishing the project so you keep paying full team salaries while blocking the next paying engagement from starting"
+    proof: "Karl Sakas (Sakas & Company) documents how unbilled out-of-scope work erodes 20-30% net margins down to 5-10% or losses across 7 human traps (people-pleasing, panic, guilt, expediency); Mad Devs' fixed-price SaaS failure postmortem confirms unlogged feature tweaks derail timelines and budgets"
+    src: https://sakasandcompany.com/agency-scope-creep/
+  - id: PERS-183
+    subdomain: bench_and_capacity
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: "A prospect says \"we are definitely signing next week\" and you extend full-time W2 job offers early to avoid staffing delays"
+    forbid: NEVER hire full-time salaried engineers or account staff on verbal client promises before the contract is signed and the mobilization deposit clears
+    unless: You have 80%+ multi-quarter retainer visibility (Karl Sakas) and 3+ months of cash reserves explicitly earmarked to carry onboarding ramp time
+    instead: Hold a pre-vetted bench of flexible 1099/freelance specialists for rapid surge staffing and trigger full-time W2 offers only after signed SOWs, cleared deposits, and >80% confirmed capacity utilization
+    why: Enterprise procurement routinely slips 30-90 days or dies after verbal approval; pre-hiring full-time salaries converts hypothetical pipeline into guaranteed bi-weekly payroll burn that forces desperate, margin-destroying deal-taking
+    proof: Dev shop postmortems and agency capacity benchmarks show payroll consumes 55-75% of revenue; carrying 3-5 unallocated salaried developers on the bench during a 60-day deal slip drains 3-month cash reserves in 60-90 days
+    src: https://www.projectworks.com/blog/client-concentration-risk

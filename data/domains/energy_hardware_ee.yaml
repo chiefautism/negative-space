@@ -3,9 +3,9 @@ pillar: 02-engineering-and-physical
 title: Electrical Engineering & Thermal
 focus: Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 stats:
-  total: 103
+  total: 104
   code_provable: 53
-  informal_only: 50
+  informal_only: 51
   diamond_s3: 21
 walls:
   - id: EE-006
@@ -1194,3 +1194,17 @@ walls:
     why: Water permeating silicone gel accumulates preferentially along the continuous gel-to-FR-4 boundary, forming an interfacial conductive moisture film that bridges even wide 5-10 mm planar clearances. Physically milling a narrow slit through the FR-4 laminate interrupts this continuous moisture-collection plane and redistributes tangential electric stress, outperforming double the unslotted creepage distance.
     proof: Univ. of Rostock (MDPI Energies 16(14):5353, 2023, Fig. 9-10) demonstrated that milling a 4 mm x 1 mm intermediate slit in a 5 mm FR-4 gap raised 90 C water-aged PD inception from 3.884 kV to 12.91 kV (3.3x) and raised near-failure withstand from 26.08 kV to 36.35 kV—outperforming an unslotted 10 mm gap (31.32 kV).
     src: https://www.mdpi.com/1996-1073/16/14/5353
+  - id: EE-180
+    subdomain: bom_part_spec_discipline
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Finalizing component part numbers on a production BOM and specifying decoupling capacitors on power rails
+    forbid: NEVER abbreviate IC part numbers, drop packaging/RoHS suffixes, or run ceramic capacitors near rated voltage without 2x voltage headroom
+    unless: You have measured the exact DC-bias derating curve from the vendor datasheet at worst-case operating temperature and confirmed sufficient effective capacitance.
+    instead: Spell out complete manufacturer orderable part numbers including reel-size and lead-free suffixes, specify resistor wattage and capacitor dielectric (e.g., X7R), and derate ceramic caps by 2x (10V rated on 5V rails, 6.3V on 3.3V)
+    why: Missing suffix characters trigger 3x reel over-buys or logic threshold failures, while DC-bias derating shrinks nominal ceramic capacitance across an entire production batch simultaneously.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 1 & 2) cites `LM3670MFX-3.3/NOPB` where omitting `/NOPB` orders leaded solder and the `X` suffix switches from 1,000-piece to 3,000-piece reels, plus a `VHC` vs `VHCT` substitution that flipped TTL/CMOS thresholds; ceramic caps lose capacitance under DC bias near rated max voltage, so 2x voltage headroom prevents edge-case brownouts."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/

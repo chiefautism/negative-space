@@ -3,11 +3,28 @@ pillar: 02-engineering-and-physical
 title: Manufacturing & Medical Devices
 focus: FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
 stats:
-  total: 248
+  total: 271
   code_provable: 10
-  informal_only: 238
-  diamond_s3: 37
+  informal_only: 261
+  diamond_s3: 47
 walls:
+  - id: MFG-341
+    subdomain: tooling_hostage_prevention
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    confirmations: 2
+    if: You are commissioning custom injection molds or metal dies with a Chinese manufacturer.
+    forbid: "NEVER pay 100% upfront for custom tooling or assume a paid 'Mold Fee' invoice alone proves you own and can relocate the steel mold."
+    unless: The tooling is already housed at a separate, independent mold shop that contracts directly with you rather than your assembly vendor.
+    instead: Pay tooling in staged gates (30-40% start, 30% T1/T2 samples, 30% MP approval), rivet a permanent asset serial plate onto the mold base, verify dated open-cavity photos, and bind a 7-day no-release-fee handover in a bilingual red-chopped agreement.
+    why: Without physical asset-plate proof, staged acceptance, and an explicit bilingual ownership and release-window clause, physical possession on the factory floor lets an unethical supplier hold your steel hostage right as your product scales.
+    proof: "Maple Sourcing, ChinaSift, and Harris Sliwoski document factories treating invoice-only 'mold fees' ($5,000+) as mere engineering fees—later demanding 30%-40% unit-price hikes, storage fees, or release fees when buyers try to move tooling."
+    src: https://chinasift.com/industry/217.html
+    extra_src:
+      - https://harris-sliwoski.com/chinalawblog/who-owns-your-molds-how-overseas-factories-hold-tooling-hostage-and-how-to-stop-them/
   - id: MFG-227
     subdomain: glaze_fit_thermal_expansion
     tier: S
@@ -337,6 +354,62 @@ walls:
     why: Designing around a sensational spec like 4 tons of simultaneous platen force multiplies structural mass, gear hardness, and power-supply cost to solve a physics problem that does not exist for the end user
     proof: Juicero engineered its press for 4 tons (8,000 lbs) of force to compress an entire 64-sq-in pulp pack at once, yet Bloomberg showed hand-squeezing yielded 7.5 oz in 90 seconds versus 8 oz in ~2 minutes from the $699/$399 press, triggering full refunds and shutdown Sept 1, 2017
     src: https://aayushjain.com/graveyard/juicero
+  - id: MFG-334
+    subdomain: quality_fade
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: "A Chinese factory wins your initial order with an unexpectedly low \"honeymoon\" price and delivers a flawless Batch 1."
+    forbid: NEVER squeeze a factory down to a zero-margin introductory price without locking material specs and expecting Batch 2+ to hold Golden Sample quality.
+    unless: You run an open-book cost-plus partnership with a transparent BOM and independent lab/QC checks on every lot.
+    instead: "Negotiate an open-BOM price where the supplier's sustainable margin is explicit, and measure hidden material specs (weight, wall thickness, active ingredient concentration, copper strand count) on every batch."
+    why: "Factories that underbid to win tooling and switching-cost lock-in survive by executing 'quality fade'—tiny, progressive, unannounced downgrades in Batch 2 through Batch 6 that slip past visual checks until field failure rates spike."
+    proof: "Paul Midler ('Poorly Made in China', King Chemical bath-products case) documents suppliers cutting fragrance, diluting shampoo formulas, and thinning bottle plastic batch by batch after lowball pricing; Case Engelen (Titoma) notes buyers even rotate suppliers every 2 years to counter progressive fade."
+    src: https://qualityinspection.org/quality-fade-china-manufacturing/
+  - id: MFG-339
+    subdomain: ic_counterfeit_swaps
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: Your electronics assembly relies on active ICs, MCUs, or power-management silicon sourced through local brokers or turnkey Shenzhen factories.
+    forbid: NEVER rely on checking chip top-marks or sampling one unit per reel to screen for substituted or counterfeit ICs in Shenzhen supply chains.
+    unless: Every IC is supplied directly by you on consignment from authorized OEM distributors with serialized reel traceability.
+    instead: Enforce a strict Approved Manufacturer List (AML) sourced from authorized franchised distributors, mandate 100% electrical/functional test jigs on the factory floor, and ban unapproved pin-compatible swaps.
+    why: Huaqiangbei counterfeiters use production laser engravers on blank packages and mix authentic parts with remarked clones or e-waste pulls in the same reel, defeating visual inspection and single-piece spot checks unless every finished board must pass a real functional test jig.
+    proof: "Andrew 'bunnie' Huang ('Well Executed Counterfeit Chips' & 'On Counterfeit Chips') documented virgin-package Fairchild 74LCX244 logic buffers laser-marked as expensive STMicroelectronics ST19CF68 MCUs, plus e-waste reballed scrap and thin mixes of real and fake chips inside single reels."
+    src: https://www.bunniestudios.com/blog/2007/well-executed-counterfeit-chips/
+  - id: MFG-343
+    subdomain: crowdfunding_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Setting pre-order or Kickstarter pledge pricing and allocating campaign proceeds before cutting production tooling
+    forbid: NEVER treat crowdfunding or pre-order revenue as startup equity or price rewards near 1x raw electronics BOM cost
+    unless: The hardware tooling is already paid for and existing mass-production COGS is verified with binding factory quotes.
+    instead: Price pre-orders against full landed COGS (BOM + assembly labor + tooling amortization + freight + duties + 3-5% scrap/returns buffer) and ring-fence campaign funds strictly as delivery liabilities
+    why: Every pre-order dollar is a physical fulfillment debt owed 9 to 12 months before delivery; omitting tooling, ocean freight, duties, and yield fallout turns every incremental backer into a guaranteed cash loss.
+    proof: "Coolest Cooler raised $13,285,226 from 62,642 backers ($165-$185 early pledges, ~$212 avg) below actual Chinese manufacturing cost, later demanded $97 extra shipping, and ceased operations in Dec 2019 with 20,000+ backers unfulfilled; Zano raised GBP 2.3M (~$3.5M) from ~12,000 backers and liquidated. Documented in Bolt's Crowdfunding is Debt analysis."
+    src: https://blog.bolt.io/crowdfunding-is-debt/
+  - id: MFG-346
+    subdomain: factory_test_jigs
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Setting up functional end-of-line quality gates for PCBA and final assembly ahead of PVT and mass production
+    forbid: NEVER outsource production test-program authoring to your contract manufacturer even when they offer to write it for free
+    unless: The product is a simple passive or commodity assembly where the CM contractually guarantees 100% defect liability with zero rework pass-through.
+    instead: Engineer, own, and maintain your own pogo-pin test jig and linear pass/fail test software with remote SSH/VPN update capability and barcode-linked serial audit logs
+    why: Factories are paid on shipped output and lack design intent, so factory-written tests routinely skip subtle failure modes and pass marginal boards into your retail channel.
+    proof: "Andrew \"bunnie\" Huang (Exclave & The Factory Floor Part 2) documents factories' incentive to pass as much material as fast as possible with primitive tests; his NeTV2 pogo-pin fixture checks 12 DC voltages, FPGA JTAG ID, firmware load, and DRAM in under 20 seconds, catching ~80% of PCB solder faults within +/-1mm mechanical accuracy."
+    src: https://www.bunniestudios.com/blog/2018/exclave-hardware-testing-in-mass-production-made-easier/
   - id: MFG-287
     subdomain: bga_pad_geometry
     tier: A
@@ -429,6 +502,76 @@ walls:
     why: Most OEE losses stem from upstream starvation, scheduling, and changeovers rather than operator pace; punitive, high-friction MES forms cause night-shift rejection, dummy reason codes, and shadow paper logs.
     proof: Walker Reynolds (4.0 Solutions) documented legacy plants discovering true 30-40% OEE and jumping to ~80% within 60-90 days simply by showing real-time scheduling, changeover, and starvation bottlenecks to the shop floor rather than policing operator speed.
     src: https://www.youtube.com/watch?v=0gd4CcZYo9s
+  - id: MFG-335
+    subdomain: quality_fade_detection
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: You are running repeat production reorders (Batch 2, 3, 4+) over 6 to 24 months with the same Guangdong or Shenzhen supplier.
+    forbid: DO NOT inspect Batch N only against Batch N-1 or rely on memory instead of retaining and comparing physical samples from every production run.
+    unless: Automated dimensional and material lab testing (e.g., XRF/FTIR/weight-spec telemetry) logs every lot against absolute engineering tolerances.
+    instead: Archive a dated, signed retention sample from every single shipment and inspect Batch N directly against both Batch 1 (the Golden Sample) and Batch N-1 side by side.
+    why: Quality fade works precisely because each individual delta between consecutive batches is too small to trigger an alarm; comparing only adjacent lots normalizes slow drift until the product is unrecognizable from the original baseline.
+    proof: "Paul Midler ('Poorly Made in China') and QualityInspection.org (Renaud Anjoran) show incremental shifts—such as 5% thinner gauges or slightly watered-down formulations—stay below single-batch rejection thresholds yet accumulate into severe product failure by Batch 4-6."
+    src: https://www.chinese-point.com/library/poorly-made-in-china.html
+  - id: MFG-337
+    subdomain: pilot_run_validation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: A Shenzhen factory hands you 3 to 5 pristine pre-production units and immediately pushes for deposit release to run 5,000+ units.
+    forbid: "DO NOT assume a flawless Golden Sample proves the factory's mass-production line can hold tolerances and yield at full volume."
+    unless: The product uses mature, already-tooled off-the-shelf assemblies with documented Cpk > 1.33 line telemetry from prior runs.
+    instead: Audit a pilot run (First Article / DUPRO inspection) made on the actual mass-production molds, fixtures, and line operators, and require dedicated factory test jigs for 100% functional screening.
+    why: Factories routinely assign their best engineers to baby-sit the Golden Sample off the main line; once regular line workers take over without automated test jigs, process variation, sink marks, and solder defects spike immediately.
+    proof: "QualityInspection.org and Andrew 'bunnie' Huang ('The Factory Floor') emphasize that a Golden Sample only proves senior engineers can hand-craft one good unit off-line, not that line operators and multi-cavity molds can maintain consistency across thousands of units."
+    src: https://qualityinspection.org/what-to-do-with-samples-from-chinese-suppliers/
+  - id: MFG-340
+    subdomain: post_cny_turnover_quality
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Your first batch of the year is being assembled in the 4 to 6 weeks immediately following Chinese New Year reopening.
+    forbid: "DO NOT treat the factory's post-Chinese New Year reopening date as the date production resumes at normal pre-holiday quality."
+    unless: The factory documents >90% line and QC-staff return retention for your specific line before restarting production.
+    instead: Require an on-site first-article / in-process (DUPRO) audit on the first post-CNY run to verify operator training, machine calibration, and the competence of newly hired QC inspectors and technicians.
+    why: Importers focus only on line assemblers, forgetting that experienced QC inspectors and machine technicians also switch jobs after CNY; green operators plus green inspectors on uncalibrated lines cause defect spikes on March/April shipments.
+    proof: QualityInspection.org (Renaud Anjoran & Adrian Leighton) notes typical Chinese factory annual turnover hits 30% to 50%, with post-CNY migration draining not only line workers but experienced QC inspectors, technicians, and engineers who are replaced by green hires.
+    src: https://qualityinspection.org/chinese-new-year-2027-factory-closures-quality-risks/
+  - id: MFG-344
+    subdomain: dfm_tolerances_yield
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Optimizing a board or enclosure BOM for DFM between EVT and PVT when unit margins look tight
+    forbid: NEVER chase penny-level BOM savings using tolerance-sensitive circuits or multi-step painted trims that force factory rework
+    unless: The component is non-critical and 100% automated rework costs less per finished unit than the upgraded part or process.
+    instead: Spend extra BOM cents on active regulation (e.g., current-feedback driver ICs) or integrated processes (double-shot molding) and track effective yielded COGS (unit COGS * built / good units) plus compounding multi-step yield
+    why: Passive component tolerances (e.g., 20% LED Vf variation creating 40% current/brightness swing) pair at random in volume, creating 10-40% rework and scrap invoices that far exceed the cost of designing tolerance immunity into the hardware.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 2 & 3; The Hardware Hacker) demonstrates that 10 sequential steps at 99% yield drop cumulative yield to 90.4% (0.99^10), and on a $10 COGS product at 80% yield (effective cost $12.50), spending $1 for an IC that lifts yield to 99% improves net unit profit by $1.38; on Chumby, stencil spray-painted trim suffered >40% scrap rates."
+    src: https://www.bunniestudios.com/blog/2013/the-factory-floor-part-2-of-4on-design-for-manufacturing/
+  - id: MFG-345
+    subdomain: industrial_design_dfm
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Translating minimalist industrial design renderings into injection-molded or machined production enclosure CAD
+    forbid: "NEVER specify unpainted glossy \"honest\" finishes, zero-draft walls, or micro-CNC features on a startup budget without visiting the line"
+    unless: You have Fortune-500 CapEx to fund custom machine lines and pay for 40%+ cosmetic scrap rates.
+    instead: Visit the target factory early to design within processes running daily on their floor, and default to matte/textured finishes and generous parting lines that hide normal molding blemishes
+    why: Minimalist unpainted surfaces have zero visual camouflage for normal molding artifacts like sink marks and flow lines, forcing startup factories without Apple-scale capital into ruinous cosmetic rejection rates.
+    proof: "Bolt (No, You Can't Manufacture That Like Apple Does) notes Apple bought 10,000 CNC machines to make 1M unibody MacBooks/year and uses 20-micron laser-drilled sleep-light holes; bunnie Huang (The Factory Floor Part 3) warns unpainted minimalist finishes lay naked every burr, gate, sink mark, and knit line unless tools are constantly maintained."
+    src: https://blog.bolt.io/manufacture-like-apple/
   - id: MFG-003
     subdomain: clinical_it_hl7
     tier: S
@@ -1742,6 +1885,75 @@ walls:
     why: Unisolated dust-collection ducts act as flame-accelerating conduits, allowing a primary spark or ember deflagration in one mill or dryer to propagate rapidly across interconnected equipment
     proof: "Didion Milling Inc. (Cambria, WI, May 31 2017; CSB Dec 2023 report): roller, hammer, and gap mills tied into shared dust collection ducts lacked effective explosion isolation, causing fatal blasts killing 5 and injuring 14"
     src: https://www.csb.gov/didion-company-explosion-and-fire-/
+  - id: MFG-336
+    subdomain: golden_sample_control
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: You are signing off on pre-production (PP) samples before authorizing mass production of hardware or consumer goods.
+    forbid: NEVER approve a Golden Sample via a WeChat photo or leave a single unsealed prototype on the factory floor as your production standard.
+    unless: Every cosmetic, tactile, and dimensional check is fully captured by calibrated automated optical/CMM fixtures that require zero physical reference unit.
+    instead: "Sign, date, and tamper-seal three identical PP units (fēngyàng / 封样) with their reference ID written into the PO: one stays with you, one goes to your third-party inspector, and one stays sealed at the factory."
+    why: Third-party QC inspectors often lack deep category expertise (e.g., counting paint vs. lacquer layers) and rely on a physical control sample; without a tamper-evident sealed unit tied to the PO, factories swap the reference unit or dismiss defects as normal variance.
+    proof: "QC Advisor and Renaud Anjoran (QualityInspection.org) document that unsealed samples or photo sign-offs trigger the classic 'No one can match sample 100%' defense during disputes, whereas sealed triple-copy PP samples anchor AQL pass/fail enforcement."
+    src: https://www.qcadvisor.com/blog/golden-sample-approval-china/
+  - id: MFG-347
+    subdomain: npi_pilot_runs
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Exiting DVT with functioning engineering prototypes while facing investor or Kickstarter pressure to hit volume delivery dates
+    forbid: NEVER jump from hand-built EVT or DVT prototypes straight to a 10,000-unit mass production order without passing a PVT pilot run
+    unless: The unit is a non-electronic, single-part commodity cast/extrusion already proven on identical tooling with historical >98% FPY.
+    instead: Execute a 50-to-500-unit PVT pilot run on 100% hard production tooling at actual factory line speed and require target First-Pass Yield (FPY) before releasing mass-production POs
+    why: Skilled engineers unconsciously compensate for tight fits, loose connectors, and long assembly steps in the lab; a pilot run exposes those tolerances against unskilled line labor before you buy 10,000 defective units.
+    proof: Eclipse Capital (The Industrial Scaling Playbook) reports that despite hand-crafted prototypes, Tesla Model S/X early production hit zero First-Pass Yield and a connector needing a lab wiggle turns into a 4% line failure rate; Instrumental (Build Better Handbook) records EVT functional fallout up to ~40% and DVT cosmetic yields starting near 0%.
+    src: https://eclipse.capital/blog/the-industrial-scaling-playbook-why-most-hardware-startups-fail
+  - id: MFG-348
+    subdomain: enclosure_rf_thermal
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Co-developing PCBA layouts and injection-molded or metal enclosures across separate electrical and mechanical engineers
+    forbid: NEVER release enclosure steel tooling before testing thermal dissipation, RF antenna detuning, and tolerance stack-up inside a representative housing
+    unless: The enclosure is an oversized open-air frame with zero wireless radios, zero tight port cutouts, and negligible heat density.
+    instead: Maintain a shared ECAD/MCAD Interface Control Document (ICD) with Z-height/fastener keep-outs, exchange true measured 3D component CAD, and run continuous thermal soak and RF range tests inside a closed prototype box before cutting steel
+    why: Enclosure plastics, batteries, and metal screws alter RF impedance and trap IC heat, while solder float shifts ports; discovering this after steel is cut costs tens of thousands in mold modifications and months of schedule slip.
+    proof: "Robin Lawson (Where Hardware Startups Break #2) documents sealed processors throttling, batteries/steel fasteners detuning wireless antennas, and solder float binding USB-C/tactile switches; Humane's $699 AI Pin ($230M raised) suffered severe body-worn thermal throttling and shipped ~10,000 units vs 100,000 target before selling assets for $116M; Hardware FYI notes >=1W ICs rely on PCB copper traces as heatsinks."
+    src: https://roblaweng.substack.com/p/where-hardware-startups-break-2-the
+  - id: MFG-353
+    subdomain: cosmetic_formulation_qa
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Launching emulsions, alcohol mists, anhydrous balms, or essential-oil/fragrance formulas into plastic, aluminum-lined, or pump-dispensed primary packaging
+    forbid: DO NOT greenlight commercial beauty, skincare, or fragrance runs from 2-week glass-beaker bench samples without 90-day 40-45C in-package stability testing.
+    unless: Repeating an unchanged, previously validated formula inside the exact same polymer, resin grade, liner, and closure supplier.
+    instead: Fill both glass control jars and actual commercial containers (including pumps, droppers, and gaskets) with 30-40% extra test batch and run 8-12 week 40-45C, 25C, 4C, freeze-thaw, and light-box checks before bulk filling.
+    why: A formula stable in an inert glass beaker frequently leaches plasticizers, absorbs fragrance into PE/PP walls, drops preservative below minimum inhibitory concentration, or jams swollen rubber pump gaskets within 60-90 days inside real packaging.
+    proof: Cosmetic chemist Perry Romanowski (Chemists Corner) establishes 45C for 8-12 weeks as the accelerated proxy for ~1 year room-temp shelf life, while Genie Team compatibility testing documents citrus terpenes (limonene) cracking PET/PS by week 8, rubber dropper bulbs swelling, and plastic walls scavenging scents and preservatives.
+    src: https://www.madebygenie.com/blog/packaging-compatibility-stability-testing-cosmetics
+  - id: MFG-356
+    subdomain: ip_protection_contracts
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: Disclosing proprietary product designs, BOMs, or tooling drawings to a mainland Chinese factory or OEM supplier before production.
+    forbid: NEVER rely on a Western-style Non-Disclosure Agreement (NDA) or English-only email signature when sharing CAD files, BOMs, or tooling specs with a PRC manufacturer.
+    instead: "Execute a bilingual (Chinese-prevailing) PRC-law NNN (Non-Disclosure, Non-Use, Non-Circumvention) agreement stamped with the supplier's registered company chop (公章) and enforceable in local PRC courts."
+    why: Western NDAs only bar leaking secrets to third parties; a PRC factory can legally comply with an NDA while running unauthorized night shifts using your designs and selling identical goods directly to your customers unless Non-Use and Non-Circumvention are explicitly bound under PRC law.
+    proof: PRC contract practice analyzed by Harris Sliwoski / China Law Blog distinguishes Western secrecy-only NDAs from PRC NNN agreements; factories routinely run extra third-shift production without disclosing drawings to outsiders, remaining compliant with an NDA while competing directly.
+    src: https://harris-sliwoski.com/chinalawblog/china-nnn-agreements-the-ten-most-asked-questions-answered/
   - id: MFG-312
     subdomain: opc_plc_comms
     tier: A
@@ -2698,6 +2910,62 @@ walls:
     why: Multi-decade local plants accumulate undocumented custom scheduling rules and edge exceptions; a simultaneous multi-plant cutover overwhelms support teams and freezes regional supply simultaneously.
     proof: Haribo attempted to transition 16 factories across 10 countries from 1980s legacy systems to SAP S/4HANA in late 2018 without smoothly mapping historical workloads, causing severe distribution bottlenecks and up to a 25% drop in flagship Goldbears sales.
     src: https://tadviser.com/index.php/Project:Haribo_(SAP_S/4HANA)
+  - id: MFG-338
+    subdomain: resin_material_swaps
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: You are releasing injection-molded enclosures, bottles, or mechanical parts for multi-batch mass production in China.
+    forbid: "DO NOT write generic material callouts like 'ABS plastic' or 'silicone' on a BOM without specifying exact resin grades, virgin-to-regrind ratios, and supplier lot verification."
+    unless: Your product is an uncritical disposable packaging item where structural strength, UV stability, and food/skin contact compliance are irrelevant.
+    instead: Lock the exact resin manufacturer/grade, 0% unapproved regrind limits, and unit gram-weight tolerances in the spec, and verify raw material bags and part weights during DUPRO/PSI checks.
+    why: Plastic resin is one of the easiest inputs for a molder to dilute silently because regrind or lower-grade pellets look identical on a WeChat photo yet fail months later under UV exposure, drop impact, or chemical contact.
+    proof: "Paul Midler ('Poorly Made in China') and Shenzhen sourcing case studies (QualityInspection.org / SourcingAgencyInChina) document factories silently blending recycled or brittle resin and thinning plastic bottle walls on Batch 2+, causing cracking, yellowing, and leakage."
+    src: https://www.cfr.org/articles/poorly-made-china-well-worth-it
+  - id: MFG-342
+    subdomain: subcontracting_ghost_shifts
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Your factory faces tight lead times, specialized secondary processes (plating, molding, printing), or sudden capacity squeezes.
+    forbid: DO NOT allow production without physically binding the audited factory street address and reconciling material inputs against unauthorized subcontracting or night-time ghost shifts.
+    unless: Every sub-tier processor (e.g., anodizing or PCB fabrication) is pre-audited, named on your Approved Vendor List, and inspected separately.
+    instead: Restrict manufacturing exclusively to the audited facility address, run unannounced during-production (DUPRO) floor checks, and verify raw-material/component consumption against packed output to block unvetted sub-shops and unauthorized third shifts.
+    why: Rather than admit a capacity shortfall and lose miànzi, primary factories silently farm work out to cheaper unvetted workshops—instantly breaking material traceability, process controls, and IP containment.
+    proof: "Harris Sliwoski (China Law Blog), Andrew 'bunnie' Huang, and sourcing audits document factories quietly outsourcing to unvetted backyard shops to save face on capacity—or running off-hours 'ghost shifts' that skip QC steps and leak units onto 1688/Taobao."
+    src: https://harris-sliwoski.com/chinalawblog/china-nnn-agreements-the-ten-most-asked-questions-answered/
+  - id: MFG-349
+    subdomain: seasonal_factory_calendar
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Planning Q1 NPI milestones, T1/T2 mold trials, or seasonal inventory builds with factories in China or Vietnam
+    forbid: NEVER schedule initial tooling trials, golden-sample approvals, or first-batch MP builds in the 3 weeks before or 3 weeks after Chinese New Year
+    unless: You keep a full-time independent quality engineer physically on the factory floor throughout the pre-holiday rush and post-holiday ramp.
+    instead: Freeze ECOs 6+ weeks pre-CNY, complete pre-CNY third-party inspections by early January, or hold golden-sample sign-offs and MP start until full line staffing stabilizes in late February to March
+    why: Rushing golden samples before CNY pushes CMs to lock flawed parts with skeleton/temp crews, and post-holiday worker turnover erases line know-how so mass production drifts immediately upon restart.
+    proof: "China Quality Service's 2027 CNY field calendar shows the statutory break is only 9 days (5-13 Feb 2027), yet factory workers depart 1-3 weeks early (mid-Jan), pre-CNY inspection cutoffs hit 7-10 Jan for US West Coast, and post-CNY 20-40% worker turnover delays full line stability until late Feb/early Mar while spiking defect rates from temp labor."
+    src: https://www.chinaqualityservice.com/industry-updates/chinese-new-year-factory-shutdown-calendar
+  - id: MFG-350
+    subdomain: tooling_mold_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Releasing CAD for first-article (T1) injection molding tools and signing manufacturing service agreements with a CM
+    forbid: NEVER cut initial injection-mold steel with excess plastic in tight mechanical fits or sign CM contracts without explicit bilingual tooling ownership
+    unless: The part geometry is non-mating decorative trim with >=1mm clearance to every adjacent mechanical feature.
+    instead: "Bias initial critical mold dimensions \"tool-safe\" (under-sized plastic so you grind steel away rather than welding steel back) and execute bilingual English/local-language contracts affirming 100% client ownership and retrieval rights over physical molds"
+    why: Adding metal back onto hardened mold steel requires welding and re-machining, while ambiguous ownership lets an angry factory or its sub-tier mold shop lock your molds in storage when you try to switch vendors.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 3) advises cutting initial molds \"tool-safe\" for buttons and tight fits because removing steel is easy while adding steel is slow and costly; Robin Lawson warns toolmakers earn revenue on every revision, creating misaligned incentives; China Quality Service notes CMs often subcontract molds locally and hold uncontracted tools hostage during disputes."
+    src: https://www.bunniestudios.com/blog/2013/the-factory-floor-part-3-of-4industrial-design-for-upstarts/
   - id: MFG-311
     subdomain: iiot_architecture
     tier: S
@@ -2776,6 +3044,20 @@ walls:
     why: A primary deflagration ruptures enclosures and creates a pressure wave that lofts settled fugitive dust into an explosive room-scale cloud, driving far more destructive secondary explosions
     proof: "Didion Milling Inc. (Cambria, WI, May 31 2017; CSB Dec 2023 report): poor fugitive corn dust management allowed a primary equipment ignition to trigger devastating secondary explosions and structural collapse, killing 5 and injuring 14"
     src: https://www.csb.gov/didion-company-explosion-and-fire-/
+  - id: MFG-354
+    subdomain: cpg_procurement_and_filling
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Procuring multi-part beauty/CPG packaging BOMs (bottles, long-lead pumps/droppers, caps, labels, folding cartons) for scheduled contract-manufacturer filling runs
+    forbid: DO NOT cut packaging component purchase orders on the same date or at 1:1 batch quantities without staggered lead-time offsets and a 5-10% filling-line scrap buffer.
+    unless: Sourcing a turnkey single-component stock jar filled manually in micro-batches where replacements arrive within 48 hours.
+    instead: Schedule backwards from the target kit-ready date using component-specific lead times, include a 5-10% scrap allowance on high-jam items like pumps/dip tubes, and lock filling slots only against released complete kits.
+    why: "A filling line cannot run a partial BOM: a single missing or defective $0.18 pump strands thousands of dollars of mixed bulk formula, forfeits paid contract-manufacturer line slots, and forces weeks of rescheduling delays."
+    proof: "Boyu Packaging BOM reorder framework highlights that custom pumps commonly take 8+ weeks versus 4-5 weeks for bottles (causing \"bottles are here, pumps are late\" line-downs), and cosmetic contract manufacturers routinely incur 5-10% mechanical scrap from bent dip tubes, bowl-sorter jams, and torque misthreading."
+    src: https://www.boyupackaging.com/cosmetic-packaging-reorder-planning/
   - id: MFG-318
     subdomain: pilot_scaling
     tier: A
@@ -2789,3 +3071,45 @@ walls:
     why: Showcase pilots succeed via heroic manual CSV exports and one-off PLC hacks that cannot be replicated across dozens of brownfield plants with different controllers, starving ROI when scaling stalls.
     proof: "McKinsey's Global Industry 4.0 surveys found 70-74% of manufacturing pilots never scale past pilot purgatory, 85% of companies linger over 1 year (28% over 2 years) across ~8 disconnected pilots, and fewer than 30% achieve enterprise-wide rollout."
     src: https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/its-the-last-it-ot-mile-that-matters-in-avoiding-industry-40s-pilot-purgatory
+  - id: MFG-351
+    subdomain: cm_partner_selection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Selecting a contract manufacturer and negotiating assembly pricing for early-stage hardware volumes (under 10,000 units)
+    forbid: NEVER place a 1,000-to-5,000 unit startup build with a mega-CM where you lack direct access to the factory boss (`laoban`) or an open BOM
+    unless: You route through an established manufacturing aggregator (like Dragon or HAX) that bundles startup volume into Tier-1 factory leverage.
+    instead: Right-size to the largest factory where you have regular direct access to the `laoban`, require an open BOM separating parts, excess, labor, margin, and NRE, and consider domestic PCBA assembly below 1,000 units
+    why: Low-volume startups are a nuisance to mega-factories and get bumped off SMT lines by million-unit buyers, while opaque quotes or razor-thin labor squeezing incentivize hidden quality corner-cutting.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 4) documents that squeezing CM margins below survival leads factories to silently mix defective units into lots or swap in novice engineers, notes 200-part PCBA labor runs $2-$3 in China vs $20-$30 in the US, and shows US assembly often wins below 1k units once ~23% un-licensed import duties, line fees, and courier costs are tallied."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/the-factory-floor-part-4-of-4picking-and-maintaining-a-partner/
+  - id: MFG-355
+    subdomain: apparel_cutting_and_qc
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Moving from approved single-yardage pre-production samples (PPS) into bulk apparel cutting and sewing across multiple fabric rolls
+    forbid: DO NOT allow apparel factories to spread and cut tightly wound bulk knit rolls immediately without 24-hour relaxation or mix dye-lot shade bands within a single garment.
+    unless: Producing garment-dyed styles deliberately sewn from unbleached PFD (prepared-for-dyeing) fabric where the entire assembled garment is dyed together post-sewing.
+    instead: Mandate 24-48 hour roll relaxation in cutting SLAs, segregate bulk rolls by Delta-E shade band (A/B/C) with bundle ticketing so sleeves and bodies come from the same lot, and wash-test first-off bulk pilot garments before full sewing.
+    why: "Subtle roll-to-roll color shifts invisible on an isolated swatch become glaring defects once a darker sleeve is sewn onto a lighter bodice, and unrelaxed bulk fabric snaps back asymmetrically after the customer's first wash."
+    proof: ICM Factory Direct and Voyager Textile garment QC postmortems document how sample rooms hand-relax 1-yard cuts from one roll while rushed bulk floors cut tensioned knits immediately and mix dye lots, causing elastic snap-back post-wash shrinkage and visible two-tone sleeve-vs-body shading.
+    src: https://icmfactorydirect.com/blog/fabric-shading-why-shade-variation-happens-and-how-factories-control-it/
+  - id: MFG-352
+    subdomain: test_fixture_ux
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Building end-of-line production test jigs and writing standard operating procedures for factory line workers
+    forbid: NEVER design factory test stations that require operators to read English text, run CLI commands, or decode blinking LEDs
+    unless: The assembly is ultra-low-volume (<25 units/year) aerospace/medical gear tested exclusively by certified electrical test engineers.
+    instead: Automate tests to a single physical clamp/button press with color-and-icon pass/fail indicators, hard-code test Wi-Fi SSIDs, and verify every external port, button, and LED via an inside/outside checklist
+    why: Line test operators work long repetitive shifts without engineering training or English fluency; cognitive friction or ambiguous indicators directly cause missed failures and defective units tossed into the pass bin.
+    proof: "Andrew \"bunnie\" Huang (Exclave) recounts a startup whose 10-tester line yielded 1 unit per 5 minutes instead of 1/minute because \"running\" and \"fail\" LED blink patterns looked similar, plus an Arduino-derivative creator who expected laborers to type `avrdude` CLI commands and read multimeters, and Chumby One returns caused by omitting a physical power-button press test."
+    src: https://www.bunniestudios.com/blog/2018/exclave-hardware-testing-in-mass-production-made-easier/

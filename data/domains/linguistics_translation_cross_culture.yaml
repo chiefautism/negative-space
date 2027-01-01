@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Localization, Unicode & Culture
 focus: Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms
 stats:
-  total: 72
+  total: 82
   code_provable: 43
-  informal_only: 29
-  diamond_s3: 8
+  informal_only: 39
+  diamond_s3: 11
 walls:
   - id: LOC-130
     subdomain: unicode_case_folding
@@ -43,6 +43,34 @@ walls:
     why: The written trial transcript preserves only the English output of the court interpreters rather than the source-language Hmong testimony, so three bilingual Hmong experts on remand had to examine both the audio tape and the transcript to identify translation problems—and appellate counsel omitted the issue on direct appeal, forcing the defendant to raise it in a pro se supplemental brief.
     proof: State v. Her, 510 N.W.2d 218 (Minn. Ct. App. 1994)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: LOC-151
+    subdomain: pipeline_forecasting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: MENA
+    if: "Forecasting a Gulf enterprise deal to close this month because an executive smiled warmly and said \"Inshallah, next week.\""
+    forbid: "NEVER log verbal enthusiasm or \"Inshallah\" timelines as committed pipeline or booked revenue in your forecast."
+    unless: The phrase accompanies an already-countersigned contract schedule paired with an issued purchase order number.
+    instead: Keep deals at zero commit until a physical signature, formal PO, or deposit clears, and ask collaboratively what internal steps remain before next week.
+    why: "In Gulf Arabic communication, blunt refusal violates hospitality and causes social friction, so \"Inshallah\" can signal sincere intent subject to shifting priorities or a polite face-saving deflection."
+    proof: "Erin Meyer's The Culture Map classifies GCC business as high-context and relationship-based where direct refusal is avoided; GetPuller (Dec 2026) documents UAE deals stalling quietly after warm meetings lacking dated next steps."
+    src: https://erinmeyer.com/books/the-culture-map/
+  - id: LOC-152
+    subdomain: cross_cultural_negotiation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: UAE
+    if: Pitching an Emirati conglomerate or semi-government entity with blunt Silicon Valley debate tactics because Dubai looks cosmopolitan.
+    forbid: "NEVER mistake Dubai's Westernized free-zone skyline for flat, egalitarian decision-making inside local Emirati enterprises."
+    unless: Meeting exclusively inside a Western multinational subsidiary or fully expat-led venture startup in DIFC.
+    instead: Identify whether counterparts operate from the expat corporate track or Gulf Arabic hierarchy, defer to the senior host, and raise substantive disagreements privately offline.
+    why: Two overlapping professional cultures coexist in the UAE; expat teams move fast and transactionally, while Emirati leadership preserves explicit hierarchy where challenging a senior decision-maker publicly kills trust.
+    proof: CultureFlow (Mar 2026) documents that despite an 88%+ non-Emirati workforce, Gulf Arabic World Values Survey power distance governs senior Emirati rooms where public counter-arguments against leaders are unacceptable.
+    src: https://cultureflow.no/blog/cross-cultural-meeting-uae/
   - id: LOC-066
     subdomain: mt_stale_preference_dpo
     tier: A
@@ -102,6 +130,20 @@ walls:
     why: Masculine-only UI strings exclude female users in direct interaction and poison the training/reference corpora used by MT, text prediction, and spell-checking, degrading linguistic accuracy across all downstream language technologies.
     proof: "Gilad Almosnino (Chairman of Hebrew Support Committee at Standards Institution of Israel, Localization Academy Podcast #36) on single-gender UI strings hurting both user inclusivity and downstream MT, text prediction, and spellcheck accuracy."
     src: https://www.youtube.com/watch?v=K3R6W20s29M
+  - id: LOC-147
+    subdomain: cross_cultural_persuasion
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: FR
+    if: Presenting a new technical architecture, strategy proposal, or B2B platform to French or German senior stakeholders in initial evaluation meetings.
+    forbid: "DO NOT open French or German executive pitches with US-style 'applications-first' ROI case studies and quick tactical demos before establishing conceptual logic."
+    unless: Pitching operational US-founded startups or UK/Nordic product buyers who prefer concrete demos and immediate practical outcomes first.
+    instead: "Use a 'principles-first' deductive structure: lay out the underlying theoretical framework, first-principles assumptions, and system logic before presenting practical case studies and ROI numbers."
+    why: French and German buyers treat jumping straight to practical conclusions without proving the theoretical foundation as intellectually sloppy, prompting them to pick apart your premise mid-pitch.
+    proof: Erin Meyer (The Culture Map / Corporate Mapping Tool) places France and Germany firmly on the Principles-First persuasion side, contrasting sharply with US Applications-First buyers who want bottom-line examples before theory.
+    src: https://erinmeyer.com/corporate-mapping-tool-report/
   - id: LOC-128
     subdomain: database_collation_locale
     tier: S
@@ -352,6 +394,20 @@ walls:
     why: "Polite deference and mitigated phrasing ('priority', 'running out') lack binding procedural trigger weight in low-context regulatory environments like US ATC, where controllers treat hedged requests as routine congestion traffic until complete system exhaustion."
     proof: "NTSB Report AAR-91-04 (DCA90MA019) on Avianca Flight 052 (January 25, 1990, Cove Neck, NY; 73 fatalities) found that after 1 hour 17 minutes of holding, the crew told JFK ATC they were 'running out of fuel' and requested 'priority' without declaring an 'emergency,' resulting in four-engine fuel exhaustion 16 miles from the airport."
     src: https://www.ntsb.gov/investigations/Pages/DCA90MA019.aspx
+  - id: LOC-148
+    subdomain: cross_cultural_negotiation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    if: Conducting sales discovery, commercial reviews, or partnership negotiations with UK enterprise stakeholders and executives.
+    forbid: "NEVER log British buyer phrases like 'Very interesting', 'I hear what you say', or 'That is a brave proposal' as positive pipeline signals in your CRM."
+    unless: Working with blunt regional hubs or startup founders who explicitly break UK polite norms, though probing for real blockers still protects forecast accuracy.
+    instead: "Decode UK understatement as masked objection—probe immediately with calm, low-pressure diagnostic questions ('Where do you see the main friction in practice?') to surface the real blocker."
+    why: "Non-British reps consistently misread polite British dismissal as cautious interest, keeping dead deals in 'Commit' for quarters while the buyer has mentally moved on."
+    proof: "The Anglo-EU Translation Guide (reported by The Independent, 2015) documents that British 'I hear what you say' means 'I disagree and will not discuss further', 'Very interesting' means 'clearly nonsense', and 'With the greatest respect' means 'you are wrong'."
+    src: https://www.independent.co.uk/news/uk/home-news/chart-shows-what-british-people-say-what-they-really-mean-and-what-others-understand-a6730046.html
   - id: LOC-063
     subdomain: nmt_beam_search_decoding
     tier: A
@@ -843,3 +899,87 @@ walls:
     why: "An idiom that is benign in Iberian and most LatAm Spanish can be a vulgar slang double entendre in one country—translating 'find a time' as 'encontrar un hueco' meant 'sexually find a hole' in Chile, sparking 'Google porn' blog backlash."
     proof: "Luke Schwartz (Google TechTalks IMUG Meetup) on Google Calendar's 'find a time' feature being translated as 'encontrar un hueco' and triggering backlash in Chile."
     src: https://www.youtube.com/watch?v=GmGOXQSFDqQ
+  - id: LOC-146
+    subdomain: korean_credibility_and_myeongham
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: KR
+    if: Localizing corporate credibility pages and conducting first in-person B2B sales meetings in South Korea.
+    forbid: "NEVER publish faceless '#1 in Asia' boasting on Korean B2B pages or casually pocket a Korean buyer's business card (myeongham) out of sight."
+    unless: You are running an informal virtual community meetup with developers where physical card exchange does not occur.
+    instead: Display real leadership photos, titles, founding year, and specific checkable client outcomes on your site, and exchange physical myeongham with both hands before placing received cards neatly on the table during the meeting.
+    why: "In a high-power-distance, long-term-oriented market, unverified bragging and careless handling of a counterpart's card signal disrespect for hierarchy and lack of institutional staying power."
+    proof: Kira Khoroshilova (Diary of an SEO) cites Hofstede scores for South Korea—Power Distance 60, Long-Term Orientation 86, Motivation toward achievement 39—showing quiet credentialed proof outperforms loud boasting, while Linkorea flags myeongham etiquette as an active rank audit.
+    src: https://diaryofanseo.com/insights/how-to-sell-to-south-koreans/
+  - id: LOC-149
+    subdomain: cross_cultural_feedback
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: DE
+    if: Receiving critical feedback on a proposal, prototype, or commercial pitch from German or Dutch stakeholders during evaluation or post-demo Q&A.
+    forbid: "DO NOT treat blunt German or Dutch negative feedback paired with strong 'upgraders' as personal hostility or an automatic deal cancellation."
+    unless: Hearing repeated refusal to engage on next steps or formal procurement disqualification notices after flaws are flagged.
+    instead: "Separate direct critique from relationship warmth: thank them calmly for the explicit diagnosis, address each technical flaw point-by-point in writing, and verify what concrete fix restores alignment."
+    why: "Anglo-American teams conditioned to 'praise sandwiches' panic or get defensive when hit with unvarnished German/Dutch critique, abandoning salvageable deals where bluntness was actually honest engagement."
+    proof: "Erin Meyer (The Culture Map / Corporate Mapping Tool) places Germany and the Netherlands far toward Direct Negative Feedback, using unvarnished criticism and upgraders ('totally', 'absolutely') without praise-sandwiches, unlike US/UK diplomatic cushioning."
+    src: https://erinmeyer.com/corporate-mapping-tool-report/
+  - id: LOC-150
+    subdomain: localization_copywriting
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: LATAM
+    if: Localizing ad creatives, SaaS interfaces, or outbound sales scripts across Brazil, Mexico, and the Southern Cone (Argentina and Uruguay).
+    forbid: "DO NOT serve Spanish copy to Brazil, deploy European Castilian (vosotros) in LATAM, or push Mexican 'tú' marketing copy into Argentina without voseo."
+    unless: Internal English-only developer API documentation or global engineering portals explicitly designed for bilingual technical staff.
+    instead: "Maintain a dedicated native Brazilian Portuguese (PT-BR) track separate from Portugal Portuguese, localize Mexico and Andean Spanish without Castilian vosotros, and adapt voseo ('vos podés') and regional slang via in-country native copywriters."
+    why: "'Neutral LATAM Spanish' is an artificial dubbing construct that sounds robotic in sales copy, Brazil speaks Portuguese rather than Spanish, and everyday nouns carry radically different or explicit slang meanings from Mexico City to Buenos Aires."
+    proof: "EPAM and Cot4Translation localization audits document immediate user bounce when Spanish or PT-PT is served in Brazil's 200M+ PT-BR market, when Castilian 'vosotros' alienates LATAM buyers, or when innocent words like 'cajeta', 'concha', or 'coger' turn vulgar across Mexico-Argentina borders."
+    src: https://solutionshub.epam.com/blog/post/localization-vs-translation
+  - id: LOC-153
+    subdomain: cross_cultural_negotiation
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: KSA
+    if: Opening a Riyadh or Abu Dhabi executive meeting by plugging in a laptop and pitching product features within two minutes.
+    forbid: NEVER cut short opening Arabic coffee (gahwa), dates, and hospitality conversation to rush straight into slide three.
+    unless: Brief tactical check-in calls with an already-contracted implementation crew during active delivery sprints.
+    instead: "Accept hospitality graciously, match the host's pace on travel and shared connections, and wait for the senior host to invite business talk."
+    why: In Gulf business culture, the coffee and personal conversation are not warm-up fluff; they are the live character evaluation where impatience signals you are transactional and unsafe for long-term partnership.
+    proof: "CultureFlow (Mar 2026) emphasizes that opening hospitality \"is the meeting, in a meaningful sense\"; U.S. Commercial Service KSA guide notes Saudis test personal ease and trust as gracious hosts before serious commitments."
+    src: https://cultureflow.no/blog/cross-cultural-meeting-uae/
+  - id: LOC-154
+    subdomain: executive_messaging
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: MENA
+    if: Sending mixed Arabic-English WhatsApp price quotes inline or arriving at Saudi meetings with English-only business cards.
+    forbid: NEVER mix right-to-left Arabic prose with inline English SKUs on the same WhatsApp line or skip bilingual business cards.
+    unless: Internal engineering or API integration threads conducted strictly in English among technical staff.
+    instead: "Carry dual-sided English/Arabic business cards, match the buyer's language, put product codes and currency-coded prices on separate lines, and verify translations."
+    why: Bidirectional text rendering scrambles mixed Arabic-Latin quotes and numbers on mobile screens, while dual-sided Arabic/English cards signal preparation and respect at initial Saudi introductions.
+    proof: BlackCat SCRM (Nov 2026) documents RTL/LTR scrambling in mixed WhatsApp lines and Eastern Arabic numeral risks (٤٫٢٠ vs 4.20); U.S. Commercial Service KSA guide advises bringing ample English/Arabic business cards.
+    src: https://blackcatscrm.com/blog/selling-to-middle-east-whatsapp
+  - id: LOC-155
+    subdomain: keigo_ui_copy
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: JP
+    if: Writing product UI copy, error states, onboarding prompts, or customer-support templates in Japanese.
+    forbid: NEVER translate English UI imperatives, CTA buttons, or error alerts literally into casual or blunt Japanese without Keigo honorific calibration.
+    unless: Casual consumer gaming or Gen-Z social entertainment apps intentionally adopting a playful character persona.
+    instead: Apply Teineigo/Sonkeigo/Kenjougo register consistently—softening CTAs and phrasing system errors apologetically while ensuring clean Kanji/Kana line breaks.
+    why: In Japanese B2B and consumer software, Keigo register functions as a primary trust and competence signal; brusque machine-translated copy destroys brand credibility instantly.
+    proof: "Element NYC Japanese UX localization guidelines show blunt translated directives (\"Wrong password\", \"Click here\") signal arrogance and low reliability, driving elevated bounce rates in Japanese apps."
+    src: https://elementnyc.com/en/blog/japan-localization-guide/

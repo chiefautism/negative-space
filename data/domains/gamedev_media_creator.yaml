@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Game Dev, Film & Virtual Economies
 focus: Netcode cheats, virtual hyperinflation, development hell & box-office flops
 stats:
-  total: 129
-  code_provable: 29
-  informal_only: 100
-  diamond_s3: 26
+  total: 153
+  code_provable: 31
+  informal_only: 122
+  diamond_s3: 34
 walls:
   - id: MEDIA-002
     subdomain: deterministic_lockstep
@@ -158,6 +158,90 @@ walls:
     why: Chasing broad browse-algorithm views causes severe creator burnout while diluting click-through rates and commercial intent, whereas a fresh search-intent channel attracts buyers actively hunting for a paid system.
     proof: Thomas Frank burned out chasing views and sponsorships on his ~3M-subscriber main channel and launched a separate niche channel (Thomas Frank Explains) focused solely on Notion tutorials, doubling his income past $100K/mo ($2.5M+ total) via evergreen email funnels.
     src: https://www.youtube.com/watch?v=OKl0C3zg0LU
+  - id: MEDIA-180
+    subdomain: steam_visibility
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Forecasting launch-week unit sales from cumulative Steam wishlists collected over 3+ years of development
+    forbid: "NEVER count multi-year Kickstarter or \"target gameplay\" wishlists at a 15-20% conversion rate when projecting launch revenue"
+    unless: Older wishlists of 1-2 years still convert near median if the game maintained continuous playable updates and strong recent velocity.
+    instead: Weight recent 12-month wishlist velocity separately and validate live buyer demand with a playable demo 1 to 3 months before launch
+    why: Unverified early-concept wishlists decay over multi-year dev cycles as players churn or lose interest, causing catastrophic launch-week CCU misses despite high raw wishlist totals.
+    proof: GameDiscoverCo (Simon Carless) tracked Arcadian Atlas launching with 90,000 wishlists (over half from before Aug 2019, adding just 1,500 followers in its final year) and getting only 73 Week 1 reviews (0.02 ratio vs 0.15 median), while Space Mechanic Simulator (2015 target trailer, 9k+ followers) peaked at 82 CCU.
+    src: https://newsletter.gamediscover.co/p/miss-miss-hit-why-three-steam-launches
+  - id: MEDIA-181
+    subdomain: demo_and_festivals
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: "Selecting which Steam Next Fest edition to enter with your game's single allowed lifetime participation slot"
+    forbid: NEVER enter Steam Next Fest early with fewer than 1,000 wishlists expecting the festival to bootstrap discovery from zero
+    unless: Entering below 2,000 total wishlists can still break out if a viral creator video spikes 2-week pre-fest velocity immediately before opening day.
+    instead: Reserve your one Steam Next Fest slot for the final festival before release after banking 2,000 to 10,000+ wishlists via smaller festivals and creator outreach
+    why: Steam Next Fest only gives every game a baseline floor of impressions for the first two days before routing almost all ranking-widget traffic to high-momentum demos, wasting your one-shot slot if you enter cold.
+    proof: "Chris Zukowski's Feb 2026 Steam Next Fest benchmark (n=182 games) found pre-fest wishlists correlated at Spearman r=0.825 with event gains: 0-999 pre-fest entrants earned a median 322 wishlists vs 5,215 median for 10,000-99,999 entrants and 12,882 median for 100,000+ entrants."
+    src: https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/
+  - id: MEDIA-182
+    subdomain: steam_launch_ops
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Orchestrating launch-day community activation on Steam for a newly released commercial indie title
+    forbid: NEVER rely on free Steam activation keys for your first 10 reviews or let your launch page sit under 10 paid reviews past launch day
+    unless: The 10-review count triggers with any mix of Positive or Negative paid reviews, though dropping below 40% positive (Mostly Negative) causes algorithmic suppression.
+    instead: Mobilize your pre-launch email list, Discord fans, and day-one buyers to purchase and leave honest reviews within hours so you clear 10 paid reviews immediately
+    why: "Free-key reviews are excluded from Steam's 10-review display threshold; below 10 paid reviews, your store page lacks a rating icon and shoppers treat it as untested shovelware."
+    proof: Chris Zukowski documented traffic jumps (e.g., 100 to 878 daily visits) immediately upon hitting 10 paid reviews, confirming Valve excludes free-key reviews from the 10-review threshold required to display the positive/mixed rating badge.
+    src: https://howtomarketagame.com/2022/01/25/why-your-first-10-reviews-are-the-most-important/
+  - id: MEDIA-183
+    subdomain: steam_launch_ops
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Deciding post-launch roadmap after a properly marketed Steam launch (demo, streamers, 7k+ wishlists) stalls in Month 1
+    forbid: "NEVER spend years patching a well-marketed Month-1 flop expecting an \"Among Us\" comeback once launch widgets have fired"
+    unless: A genuine post-launch turnaround is viable only when the initial release was functionally unmarketed (e.g., single non-English language, ~100 wishlists, zero creator seeding).
+    instead: Accept that the market tested and rejected the core loop, ship critical bug fixes, and move immediately to prototyping a new game design
+    why: "Steam's launch-window widgets only trigger once at release and never reopen; if thousands of players and creators already saw and passed on the game, patches rarely change its ceiling."
+    proof: "Chris Zukowski's Steam vs. People Algorithms analysis shows rare late bloomers like Terminus: Zombie Survivors only turned around because they launched unmarketed (100 wishlists, Korean only), whereas marketed launches exhaust Popular Upcoming, New & Trending, and Discovery Queue permanently."
+    src: https://howtomarketagame.com/2025/01/20/steam-vs-people-algorithms/
+  - id: MEDIA-194
+    subdomain: youtube_distribution
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Scaling YouTube Shorts alongside a flagship long-form or podcast channel
+    forbid: DO NOT publish viral, untargeted YouTube Shorts onto your main long-form channel assuming Shorts subscribers automatically convert into long-form viewers.
+    unless: Short-first comedy/meme channels whose primary business model is brand-integrated Shorts rather than long-form AdSense or deep-dive B2B funnels.
+    instead: House experimental or clipped Shorts on a separate secondary Clips channel, or strictly publish Shorts on the main channel only when thematically tied via the Related Video link to a matching long-form asset.
+    why: Shorts viewers are conditioned for 30-second dopamine swipes; flooding your subscriber pool with them trains the recommendation system to serve long-form uploads to users who bounce immediately, poisoning long-form distribution.
+    proof: AIR Media-Tech channel data shows Shorts generate a fraction-of-a-dollar RPM (<2-5% of typical channel revenue) while attracting transient swipe-feed subscribers who skip long-form uploads on the Home feed, depressing long-form CTR and distribution.
+    src: https://air.io/en/air-data-findings/youtube-shorts-rpm-vs-long-form-how-much-do-shorts-earn-in-2026
+  - id: MEDIA-202
+    subdomain: podcast_monetization
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Scheduling sponsor ad breaks and total ad load inside a podcast episode
+    forbid: DO NOT pack extra pre-roll and mid-roll ad reads past 10% of total podcast episode runtime to squeeze short-term inventory revenue.
+    unless: Short 5-10 minute daily news briefings where a single 30-second sponsor read mathematically exceeds 10% runtime but remains the sole interruption.
+    instead: Cap total ad load strictly at or under 10% of episode duration, keep pre-rolls crisp (15-30s) for awareness, and reserve 60s host-read narrative spots for mid-roll peak attention.
+    why: Over-stuffing ad inventory destroys sponsor CPA/ROAS first—causing renewal rates to evaporate—and conditions loyal listeners (34% of whom rarely/never skip ads) to start fast-forwarding every break.
+    proof: National Public Media, Oxford Road, and Sounds Profitable ad-load research shows exceeding a 10% ad-time share triggers a sharp 25%-40% collapse in listener conversion rates, even when baseline episode completion stays around 70%.
+    src: https://www.nationalpublicmedia.com/insights/articles/podcastings-advertising-threshold-ad-load-and-listener-retention/
   - id: MEDIA-166
     subdomain: virtual_ecology_faucet_drain
     tier: A
@@ -291,6 +375,34 @@ walls:
     why: Short-form platform algorithms expire winning formats within months, and creators disregard direction from founders who no longer test hooks in the feed themselves.
     proof: "Jay Raavi (NomadTable) remained one of his app's top-performing creators alongside ~60 contracted creators specifically to detect dying formats early and retain credibility when directing creative pivots."
     src: https://www.youtube.com/watch?v=0sO2OSN3jZw
+  - id: MEDIA-193
+    subdomain: youtube_retention
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Structuring minutes 1 to 4 of a 10+ minute YouTube narrative video
+    forbid: NEVER front-load all your pacing energy into the 30-second hook and let minutes 1 through 3 unfold at a slow chronological crawl.
+    unless: Single-take lecture recordings or live unedited Q&A streams where narrative escalation is structurally absent.
+    instead: Compress early chronological setup aggressively in minutes 1-3 and engineer a major escalation or re-hook spectacle right around the 180-second (Minute 3) mark plus micro re-hooks every 20-40 seconds.
+    why: Once initial click curiosity decays after 90-120 seconds, viewers abandon flat chronological exposition en masse at the 3-minute mark, collapsing average view duration (AVD).
+    proof: "MrBeast's internal production manual flags Minute 3 (180 seconds) as a severe secondary retention cliff across videos averaging 13m37s, requiring rapid timeline compression in minutes 1-3 and a scheduled escalation beat at 3:00."
+    src: https://increditors.com/video-pacing-youtube-retention-science/
+  - id: MEDIA-195
+    subdomain: youtube_cadence
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Setting a monthly publishing cadence for a monetized YouTube channel
+    forbid: NEVER force a high-frequency upload quota (e.g., 15+ long-form videos per month) under the assumption that total views and RPM scale linearly with output.
+    unless: Daily news commentary or stock/sports recap channels whose audience explicitly expects same-day coverage of discrete external events.
+    instead: Cap publishing frequency to the cadence where each video receives full packaging and retention craft, prioritizing views-per-unique-viewer and session duration over raw upload count.
+    why: Publishing faster than your core audience can consume triggers internal feed competition, dragging down early click velocity on each upload and diluting both algorithmic reach and advertiser-bid RPM.
+    proof: "AIR Media-Tech's multi-niche dataset (\"Does Posting More on YouTube Hurt Your RPM\") documents sharp drops in per-video views and blended RPM when upload volume pushes past audience absorption, forcing a channel's own uploads to cannibalize each other."
+    src: https://air.io/en/air-data-findings/does-posting-more-on-youtube-hurt-your-rpm
   - id: MEDIA-053
     subdomain: narrative_quest_design
     tier: B
@@ -745,6 +857,20 @@ walls:
     why: Paywalled tiers split editorial bandwidth and cap free subscriber growth, directly shrinking the total reach and sponsorship inventory that power high-six-figure newsletter economics.
     proof: "While scaling Marketing Examined to $845,601/year primarily via sponsorships and organic X/SEO distribution, Alex Garcia launched and subsequently had to shut down a paid newsletter tier (\"Growth Marketing Examined\")."
     src: https://www.youtube.com/watch?v=5MaPEK-yVVY
+  - id: MEDIA-191
+    subdomain: youtube_packaging
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Planning a new YouTube long-form video from concept to shoot
+    forbid: NEVER book guests, write a full script, or roll cameras before locking and validating the final title and thumbnail packaging.
+    unless: Breaking news or raw live-event coverage where real-time access precedes post-event framing, provided multiple thumbnail angles are shot on-site.
+    instead: Draft 3-5 title/thumbnail pairings first, test curiosity-gap legibility at mobile size, and kill any video idea whose packaging fails before filming a single frame.
+    why: Viewers cannot watch a video they never click, and trying to invent a clickable angle in the edit bay forces awkward clickbait mismatches that cause immediate early drop-off.
+    proof: "Paddy Galloway and MrBeast's production system mandate packaging-first ideation: if an idea cannot generate an immediate curiosity gap in a high-contrast thumbnail and crisp title before production starts, the shoot is scrapped regardless of filming excitement."
+    src: https://outlierkit.com/resources/mrbeast-growth-strategy/
   - id: MEDIA-021
     subdomain: anti_cheat_architecture
     tier: A
@@ -829,6 +955,36 @@ walls:
     why: Directly forcing LLMs to inspect tactical lines in-context breaks down on concrete move nuances; reliable explanation requires comparing pre-computed branches from an external search tree, which also demands heavy token budgets.
     proof: "HN veteran Bootvis in \"Show HN: A Claude Code skill to analyze your chess games\" thread reports that forcing the model to look at lines in detail failed, requiring search-tree extraction and compare-and-contrast across variants."
     src: https://news.ycombinator.com/item?id=49857528
+  - id: MEDIA-199
+    subdomain: newsletter_unit_econ
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Scaling paid newsletter memberships past ~50 subscribers ($500+/month gross)
+    forbid: DO NOT stay on a 10% revenue-share newsletter platform once paid subscription revenue scales past ~$490/month without auditing the platform-tax crossover.
+    unless: "Writers generating under ~$400/mo whose primary growth engine depends directly on Substack's internal Notes and Recommendations social graph."
+    instead: Model net take-home against flat-fee media ESPs (e.g., $49/mo Beehiiv Scale at 0% rev-share) plus dedicated DNS control once paid revenue exceeds the $490/mo break-even threshold.
+    why: Percentage revenue-shares feel free at zero revenue but compound into a steep permanent margin tax at scale while leaving you on shared sending infrastructure without custom domain isolation.
+    proof: "Exact crossover math: $49/mo flat fee divided by Substack's 10% cut equals $490.00/mo gross paid revenue (49 subs at $10/mo); at $5,000/mo gross, a 10% rev-share leaks $451.00/mo ($5,412.00/yr) in avoidable platform fees."
+    src: https://www.emailplatformreview.com/blog/beehiiv-vs-substack/
+  - id: MEDIA-200
+    subdomain: newsletter_retention
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Operating a paid newsletter, Substack, or creator membership tier
+    forbid: DO NOT treat an 8%-10% monthly paid subscriber churn rate as normal consumer subscription friction while trying to out-acquire the leak.
+    unless: Seasonal or cohort-based bootcamps explicitly priced as short-term 1-3 month intensive access passes rather than evergreen recurring media.
+    instead: Default checkout nudges to annual plans, instrument Day-1 to Day-30 onboarding value delivery, and benchmark monthly paid churn below 2% (<1% for top-decile retention).
+    why: At 8% monthly churn you must replace nearly two-thirds of your entire paid base every year just to stay flat, turning creator recurring revenue into an exhausting acquisition treadmill.
+    proof: "Lenny Rachitsky's subscription benchmarks place healthy monthly consumer churn under 2% (<1% great); compounding math shows 2%/mo churn retains 78.5% of a cohort after 12 months, whereas 8%/mo churn wipes out 63.2% (only 36.8% retained)."
+    src: https://www.lennysnewsletter.com/p/monthly-churn-benchmarks
   - id: MEDIA-023
     subdomain: competitive_meta_balance
     tier: A
@@ -1302,6 +1458,90 @@ walls:
     why: Halting all player-to-player liquidity cuts off legitimate trade income and locks capital inside shared company treasuries; if fixed sinks like rent and repairs keep charging, honest players go insolvent while exploiters hold off-ledger wealth.
     proof: "Amazon Game Studios New World (Nov 2, 2021): disabling P2P trading, currency mailing, guild treasuries, and Trading Posts locked players out of company bank gold and trade income while repair costs and property rent remained active, sparking intense player backlash."
     src: https://www.dexerto.com/new-world/new-world-disables-trading-post-gold-duplication-exploit-1689147/
+  - id: MEDIA-184
+    subdomain: steam_visibility
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Choosing a launch date for a paid indie game on Steam that needs front-page store discovery to succeed
+    forbid: NEVER hit the Steam release button with fewer than 7,000 wishlists expecting organic store browsing to carry launch sales
+    unless: "Works if riding a massive pre-existing YouTube subculture trend (Backrooms: Escape Together launched with 500 wishlists in 2 weeks and still sold 100,000+ copies)."
+    instead: Hold release and stack demos, themed festivals, and creator outreach until you cross 7,000 to 10,000+ wishlists to qualify for Popular Upcoming
+    why: Popular Upcoming only showcases the top 10 titles releasing within 7 days; launching below that cutoff forfeits ~1,000 daily wishlists of free front-page visibility right at release.
+    proof: "Chris Zukowski's launch benchmarks set 7,000-10,000 wishlists as the practical floor to enter Popular Upcoming (top 10 games releasing within 7 days; rarely 5,500 in quiet weeks), which generates ~1,000 wishlists/day (~$2,000/day equivalent at 20% conversion and $10 price)."
+    src: https://howtomarketagame.com/2022/09/25/archive-how-many-wishlists-should-i-have-when-i-launch-my-game/
+  - id: MEDIA-185
+    subdomain: demo_and_festivals
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Planning the rollout schedule for a playable Steam demo ahead of Steam Next Fest
+    forbid: NEVER debut an unvetted demo for the first time on Day 1 of Steam Next Fest without prior live testing and creator seeding
+    unless: Shipping a few days before Next Fest can survive if the exact demo build already survived weeks of private Steam/Discord playtesting (Parcel Simulator tested with ~15 Discord players first).
+    instead: Release your demo weeks or months early to debug on cold players in smaller festivals, and send keys to creators 3 to 4 weeks pre-fest so videos land on opening day
+    why: Because Next Fest throttles impressions after the first 48 hours based on early engagement, Day-1 crashes or pacing friction burn your peak algorithmic window before you can patch them.
+    proof: "Chris Zukowski's Oct 2024 Next Fest survey showed top earners launched demos 3+ weeks to months early and pitched creators ahead; Parcel Simulator jumped from 11 wishlists/day (7,000 over 640 days) to 362 wishlists/day (42,000 total) after releasing and iterating its demo."
+    src: https://howtomarketagame.com/2024/11/13/how-do-you-promote-a-game-before-steam-next-fest/
+  - id: MEDIA-186
+    subdomain: multiplayer_netcode
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: "Scoping a solo or small first-time indie team's debut commercial Steam project"
+    forbid: NEVER add real-time online multiplayer netcode to a first commercial indie game assuming Asset Store plugins handle it out of the box
+    unless: Viable if an experienced netcode engineer leads the architecture or the design uses turn-based/asynchronous networking immune to physics desyncs and small matchmaking pools.
+    instead: Ship a tightly scoped single-player or local couch game first, or use simple asynchronous/co-op P2P relays where 150ms latency does not break core physics
+    why: Client-authoritative plugins break on player collisions, host-authoritative models give non-hosts 2x ping penalties, and low Day-1 player counts turn PvP matchmaking into dead lobbies that trigger refund spirals.
+    proof: "In KungFu Kickball's Game Developer postmortem (\"Online Multiplayer the Hard Way\"), Jonah Wallerstein hit physics-authority fights in Photon PUN, lost his mid-dev Asset Store lockstep plugin when support was dropped, and had to build custom server-authoritative lockstep from scratch."
+    src: https://www.gamedeveloper.com/game-platforms/online-multiplayer-the-hard-way
+  - id: MEDIA-187
+    subdomain: pricing_and_discounting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Scheduling post-launch Steam discount cycles after the initial release-month sales wave subsides
+    forbid: NEVER run a 10-15% post-launch discount expecting Steam wishlist sale emails, nor ignore deep-discount price waitlists
+    unless: Launch-week discounts of 10-15% still work because Steam sends release-day wishlist emails regardless of discount percentage.
+    instead: "Discount by at least 20% on an ~8-week cadence to trigger Valve's wishlist email blast, and step down deeper only after plateauing at each price tier"
+    why: Steam suppresses wishlist-sale notification emails below 20% off after launch, while price-sensitive wishlisters sit on third-party trackers waiting for specific deeper price floors.
+    proof: "Chris Zukowski's Steam discounting data shows 20% is the minimum threshold that fires wishlist notification emails, and public IsThereAnyDeal waitlist tracking for Forager revealed massive pent-up demand that converted sharply only on its first deep discount."
+    src: https://howtomarketagame.com/2020/10/16/how-much-and-when-should-you-discount-your-game-on-steam/
+  - id: MEDIA-190
+    subdomain: scope_and_production
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Setting production scope and environment count for a small indie team or solo Steam project
+    forbid: NEVER let uncontained feature creep (25 levels, level editors, extra biomes) stretch a small indie project into a 3+ year burn march
+    unless: Veteran designer Tom Francis (Heat Signature) notes scope creep works only when it strictly deepens an already-fun core prototype rather than multiplying unrelated content pipelines.
+    instead: Impose hard structural scope locks early (e.g., single-room loop or 4 polished levels) and cut every side feature that does not deepen the core mechanic
+    why: Each extra biome, mode, or editor multiplies art, QA, and polish exponentially (the final 10% takes far longer than planned), causing solo burnout and cash exhaustion before launch.
+    proof: Darts Games hard-scoped Do No Harm to a single environment in a 1-year push and grossed ~$480k in Month 1 (105k wishlists, 44k units), while Paul Schnepf cut The Ramp from 25 levels + editor to 4 levels to ship in 8 months after abandoning 20 prior prototypes.
+    src: https://newsletter.gamediscover.co/p/how-do-no-harm-grossed-500k-in-month
+  - id: MEDIA-197
+    subdomain: newsletter_deliverability
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Managing weekly or daily newsletter sends above 2,500 subscribers
+    forbid: DO NOT keep blasting unengaged subscribers who have not opened an email in 90+ days just to brag about a larger total list size.
+    unless: Once-a-quarter major re-engagement win-back campaigns explicitly segmented away from your primary sending domain or IP pool.
+    instead: Run an automated 90-day sunset/re-engagement flow and suppress non-openers to protect inbox placement, keeping open rates in the 40%-55% band and per-issue unsubscribes under 0.2%-0.4%.
+    why: Mailbox providers score sender reputation by engagement ratio; mailing dead addresses trains Gmail and Yahoo to route even your active readers into Promotions or Spam, crushing sponsor click delivery.
+    proof: Newsletter operators on Beehiiv/ESP stacks report Gmail and Yahoo spam filters penalize sender reputation when high shares of 90+ day non-openers are blasted repeatedly; trimming dead weight preserves 40%-55% open benchmarks and 2%-5% CTR.
+    src: https://www.reddit.com/r/beehiiv/comments/1s3mzjn/why_your_beehiiv_open_rates_might_be_dropping_and/
   - id: MEDIA-047
     subdomain: economy_item_design
     tier: B
@@ -1456,3 +1696,101 @@ walls:
     why: Working privately removes external accountability and peer tool discovery, causing completion rates to crater—practitioner experience puts finishing odds around 1% solo versus 90% inside an active jam or monthly shipping community.
     proof: "HN veteran jseutter in \"Post mortem of my one game a month\" thread reports Pyweek community participation raised finishing probability from ~1% to ~90% and surfaced critical tooling like Pyglet via IRC."
     src: https://news.ycombinator.com/item?id=8756157
+  - id: MEDIA-196
+    subdomain: youtube_shorts
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Diagnosing why YouTube Shorts stall in the feed after initial testing
+    forbid: DO NOT evaluate YouTube Shorts performance by raw view spikes or 30-second retention curves instead of the first-few-seconds swipe-away threshold.
+    unless: Shorts engineered purely as mid-funnel retargeting clips for an existing warm audience rather than cold Shorts-shelf discovery.
+    instead: "Optimize the opening visual frame and audio cut to clear a 70%-90% \"stayed-to-watch\" rate versus swiped-away in the first 1-3 seconds before iterating on the ending."
+    why: Unlike long-form browsing where thumbnails pre-qualify intent, Shorts viewers enter mid-swipe with zero commitment and bail within 2 seconds if the first frame looks like filler.
+    proof: "Paddy Galloway's multi-thousand YouTube Shorts study (cited by PerchSight) shows breakout Shorts consistently clear a 70%-90% stayed-to-watch rate past the initial swipe threshold, while sub-60% Shorts get throttled immediately."
+    src: https://perchsight.com/blog/good-stayed-to-watch-rate-on-youtube-shorts
+  - id: MEDIA-198
+    subdomain: newsletter_infrastructure
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Migrating ESPs, switching to a custom domain, or onboarding a sudden viral subscriber spike
+    forbid: NEVER import a legacy CSV list or viral giveaway haul and blast 100% of subscribers at once from a fresh custom sending domain.
+    unless: Small lists under ~500 double-opted-in subscribers already warmed on the same verified sending domain.
+    instead: Configure SPF, DKIM, and DMARC records first, suppress unverified old leads, and warm up sending volume in staggered daily batches starting with your most engaged 30-day openers.
+    why: ISPs treat abrupt zero-to-ten-thousand send spikes from a new domain as identical to spambot behavior, permanently scarring domain reputation before your first cohort even sees an issue.
+    proof: Newsletter infrastructure postmortems show sudden volume spikes on unwarmed custom domains trigger immediate ESP throttling and ISP spam-tab placement, whereas shared-infrastructure platforms like Substack also expose writers to cross-tenant IP reputation hits.
+    src: https://ownletter.com/compare/substack-vs-beehiiv
+  - id: MEDIA-201
+    subdomain: podcast_distribution
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Distributing an audio-first podcast onto YouTube alongside native videos
+    forbid: NEVER use automated RSS-to-YouTube ingestion to dump static cover-art audio podcast episodes onto your main YouTube channel.
+    unless: Archival legacy episodes uploaded strictly for search/back-catalog completeness on an unpromoted secondary archive channel.
+    instead: "Produce native multi-cam video with chapter markers inside YouTube's dedicated /podcasts playlist architecture, or isolate audio-only archives away from your main video channel."
+    why: YouTube treats every upload on a channel as evidence of viewer satisfaction; dumping low-retention static audio files trains the algorithm to downgrade impressions for your visual flagship videos.
+    proof: Practitioner breakdowns of YouTube podcast ops confirm YouTube users expect native visual movement; static-image RSS audio dumps trigger severe early drop-off that drags down channel-wide engagement and recommendation signals.
+    src: https://www.creatoressentials.com/glossary/youtube-podcasts/
+  - id: MEDIA-192
+    subdomain: youtube_retention
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Editing the first 30 seconds of a YouTube long-form upload
+    forbid: "DO NOT open a YouTube video with channel logos, \"Hey guys welcome back\" greetings, or 30 seconds of setup backstory before delivering on the thumbnail promise."
+    unless: Established daily vloggers or ASMR/ambient channels whose core audience explicitly tunes in for slow, familiar ritual openings.
+    instead: Open cold inside the core conflict or visual payoff within 5-15 seconds, explicitly validate the title/thumbnail promise by second 30, and hold >75% first-30s retention.
+    why: "YouTube's view validation and Home-feed distribution hinge on surviving the initial 30-second swipe/bounce window; slow throat-clearing hemorrhages 40-55% of clicks before the core premise even starts."
+    proof: "MrBeast's leaked 36-page handbook (\"How to Succeed in MrBeast Production\") cites a 60M-click video losing 21M viewers in minute 1 while holding 39M past 1:00 by dropping a house by crane at 0:30; outlier growth channels hold >75% at 30s vs 45-60% for plateaued channels."
+    src: https://cdn.prod.website-files.com/6623b7720b009050313e701c/66ede69453b7bbadcd2f05a8_How-To-Succeed-At-MrBeast-Production%20(2).pdf
+  - id: MEDIA-203
+    subdomain: sponsorship_ops
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Vetting brand partnerships and structuring sponsor integrations across YouTube, podcast, and newsletter
+    forbid: NEVER take misaligned one-off cash-grab sponsors or swap authentic host-read integrations for generic script-read filler.
+    unless: Clearly labeled programmatic display networks (e.g., newsletter footer fills) sold strictly as remnant awareness inventory with explicit editorial separation.
+    instead: Reject non-endemic products your audience will distrust, sell multi-month anchor sponsorships bundled across video + podcast + companion newsletter, and deliver personal host-read use cases.
+    why: One predatory or irrelevant sponsor destroys years of parasocial credibility; meanwhile, one-off transactional ad hunting forces constant sales overhead instead of predictable multi-quarter anchor revenue.
+    proof: Sounds Profitable / Edison Research data show host-read ads achieve up to 86% brand recall and 51% purchase consideration (with 34% never skipping); Colin & Samir pair strict creator-first vetting with multi-month omnichannel anchor deals across YouTube and The Publish Press.
+    src: https://crevrya.arrivaldevelopers.com/case-studies/colin-and-samir-sponsorships-publish-press
+  - id: MEDIA-188
+    subdomain: store_page_conversion
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Deciding when an indie game in pre-production is ready to go live as a Steam Coming Soon page
+    forbid: "NEVER delay launching your Steam Coming Soon page for 6+ months waiting for \"final art\", nor publish it without a gameplay trailer and 3 distinct biomes"
+    unless: Single-room games (e.g., Papers, Please or Do No Harm) prove depth instead through screenshots showing distinct visitor characters, mechanics, and escalating UI states.
+    instead: Lock genre and art style, build 3 distinct environments plus a 30-second gameplay trailer and pro capsule, and publish your Coming Soon page immediately
+    why: Every month spent delaying the store page forfeits compounding festival and creator wishlists, yet launching too bare without a trailer or visual variety makes shoppers write the page off as shovelware.
+    proof: "Chris Zukowski's Coming Soon readiness rules show shoppers require 3 biomes to distinguish depth from single-asset flips, and his qualitative tests show pages lacking a trailer get dismissed as amateur even without an algorithmic penalty."
+    src: https://howtomarketagame.com/2025/03/10/when-should-i-post-my-steam-coming-soon-page/
+  - id: MEDIA-189
+    subdomain: creator_outreach
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Running YouTube and Twitch influencer outreach for an upcoming Steam demo and 1.0 launch
+    forbid: NEVER dump creator emails into bulk ESP lists or expect a single launch-day streamer blast to carry sales without months of outreach
+    unless: "Bulk email tools like Mailchimp or Kit are valid only for press or creators who explicitly opted into your studio's media list."
+    instead: Send short, screenshot-rich personal emails (Wanderbots bullet format) to hundreds of niche creators 3-4 weeks pre-demo and again post-launch, while manually vetting inbound Keymailer requests
+    why: Non-consensual Mailchimp blasts trip spam filters, while personal cold emails get read and silently skipped unless your hook and capsule double as a clickable YouTube thumbnail—requiring hundreds of pitches over months.
+    proof: "Parcel Simulator dev Dan emailed creators individually (Wanderbots format) pre-demo and post-launch, netting ~7,000 wishlists from Real Civil Engineer and 2.3M+ views from Let's Game It Out (who never replied beforehand), plus manual Keymailer approvals ($25/mo) to block key scammers."
+    src: https://howtomarketagame.com/2025/08/26/the-demo-effect-from-7000-wishlists-to-42000/

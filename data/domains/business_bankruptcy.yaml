@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 349
-  code_provable: 31
-  informal_only: 318
-  diamond_s3: 80
+  total: 355
+  code_provable: 32
+  informal_only: 323
+  diamond_s3: 84
 walls:
   - id: BIZ-135
     subdomain: startup_corp_dev_ma
@@ -122,6 +122,23 @@ walls:
     why: RBF sweeps deduct a fixed percentage of gross top-line revenue starting day one, blind to bottom-line profit; if COGS or Meta CAC spikes compress net margin to 10%, a 12% top-line sweep consumes 120% of operating cash flow and accelerates cash exhaustion.
     proof: "Ask-Luca's audit of 148 verified merchant reviews across Clearco, Wayflyer, 8fig, and Uncapped shows 8%-20% top-line sweeps (and Clearco sample offers up to 30% of weekly revenue) wipe out operating cash when ROAS dips or inventory takes 90 days to turn."
     src: https://ask-luca.com/blogs/revenue-based-financing
+  - id: BIZ-433
+    subdomain: gym_annual_prepayment_cash_trap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: global
+    if: Running a New Year or Black Friday 12-month paid-in-full (PIF) promotion that dumps upfront bulk cash into the operating account
+    forbid: NEVER treat discounted annual gym or studio prepayments as immediately spendable Q1 profit or deploy the lump sum on buildouts and draws
+    unless: Upfront lump-sum cash is strictly isolated in a dedicated reserve account releasing only 1/12th per month to operating cash
+    instead: Escrow 11/12ths of prepaid cash as a deferred-service reserve releasing only 1/12th monthly for rent and payroll, or sell non-discount specialty add-on programs instead
+    why: Annual prepayments convert predictable monthly recurring revenue into a front-loaded liability; spending the lump sum early leaves full coaching and rent obligations due in Q3/Q4 with zero incoming cash from those members
+    proof: "Chris Cooper & Kaleda Connell (Two-Brain Business): 20% PIF discounts give loyal members >2 months free and starve Q4 MRR; 12-month cash simulation of a 150-member gym ($19,500/mo opex) selling 70 PIFs ($100,800 cash) and spending $70k in Q1 hits negative cash (-$700) by Month 7 on a -$4,500/mo structural burn, whereas escrowing 1/12th monthly yields +$3,900/mo positive cashflow all year"
+    src: https://twobrainbusiness.com/beat-black-friday-2023/
   - id: BIZ-004
     subdomain: bank_holding_company_ring_fencing
     tier: S
@@ -1015,6 +1032,38 @@ walls:
     why: "Courts treat the statutory brief-statement requirement as a strict condition precedent: even a genuine liquidity collapse cannot retroactively cure a vague Day-1 notice, exposing the bankruptcy estate to full 60-day back-pay claims"
     proof: "In re Yellow Corp. (Del. Bankr., 2025): the bankruptcy court approved an $8.75M WARN class settlement and ruled employers completely forfeit statutory WARN exceptions if initial notices omit precise, legally sufficient explanations"
     src: https://www.jacksonlewis.com/insights/detail-matters-recent-court-decision-finds-insufficient-information-limits-employer-reliance-warn-exceptions
+  - id: BIZ-428
+    subdomain: collections_working_capital
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: UAE
+    if: Modeling UAE B2B cash runway on Western Net-30 collection assumptions and relying solely on automated invoice emails.
+    forbid: DO NOT treat contractual payment terms in the UAE as self-enforcing or budget runway without a 90-to-120-day collection buffer.
+    unless: Standardized SaaS subscriptions collected upfront via corporate card or backed by an irrevocable bank letter of credit.
+    instead: Collect 40-50% upfront retainers, tie tranches to signed delivery milestones, run D-10/D+1/D+15 escalations, and deploy executive relationships to clear Accounts Payable bottlenecks.
+    why: Half of UAE B2B sales run on trade credit, yet internal AP approval chains and customer liquidity constraints stretch collections well past due dates, starving under-capitalized vendors of working capital.
+    proof: Atradius 2025 UAE Payment Practices Barometer reports only 34% of B2B invoice value is paid on time, 58% is overdue (41% from customer payment-process delays), and 8% becomes bad-debt write-offs across 47-day average terms.
+    src: https://group.atradius.com/dam/jcr%3Aea4cb9db-19de-4ea4-8a78-db90458274e3/payment-practices-barometer-asia-2025-uae-en.pdf
+  - id: BIZ-431
+    subdomain: cash_flow_commingling
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: US
+    if: Managing multiple active projects where Project A suffers cost overruns or slow draw collection while Project B receives a fresh deposit or progress draw.
+    forbid: "DO NOT use Project B's progress draws or customer deposits to cover Project A's payroll, supplier bills, or cost overruns (\"robbing Peter to pay Paul\")."
+    unless: Only a documented, interest-bearing corporate intercompany bridge backed by verified collectible receivables on Project A avoids silent insolvency.
+    instead: Tag every deposit and progress draw in project-level job-cost accounts, review a portfolio rolling weekly cash-flow forecast, and maintain a working-capital credit line sized to trough deficits.
+    why: "Construction inflows lag front-loaded labor and material outflows (56 days average DSO vs. 30 days assumed), so plugging Project A's hole with Project B's cash masks a bleeding job on paper until one delayed draw triggers cascading insolvency across all active sites."
+    proof: "Billd's 2025 National Subcontractor Market Report (800+ construction pros) found GCs assume 30-day pay while subs wait 56 days on average, 43% lack working capital for delays, and 35% pick and choose which invoices to pay; commercial roofer James McVeigh (Construction Liberation) documented how flying blind forces firms to rob Peter to pay Paul."
+    src: https://www.constructiondive.com/news/subcontractors-cash-flow-profit-payment/746232/
   - id: BIZ-140
     subdomain: startup_cash_flow_contingency
     tier: A
@@ -1141,6 +1190,22 @@ walls:
     why: Baking pizzas inside moving vehicles caused molten cheese to slide in corners and added massive truck capex, maintenance, and regulatory complexity—yielding worse food quality and higher per-unit costs than stationary pizzerias.
     proof: Backed by a $375M SoftBank Vision Fund round at a $2.25B valuation in 2018 (~$425M-$500M+ total raised), Zume burned ~$10M/month on transit pizza trucks where melting cheese slid during transport, shuttered pizza ops in early 2020 (>50% layoffs), and liquidated in mid-2023.
     src: https://www.howtheygrow.co/p/why-zume-died-how-melting-cheese
+  - id: BIZ-432
+    subdomain: retainage_insolvency
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: UK
+    if: Operating as a Tier 2 or Tier 3 subcontractor under commercial contracts where 3%–5% cash retention is held by a main contractor for 12–24 months post-practical completion without a ring-fenced trust account.
+    forbid: NEVER assume held cash retentions are safe from upper-tier insolvency or rely on uncollected retention balances to fund ongoing payroll and plant costs.
+    unless: Retentions backed by a verified third-party retention bond or deposited into a legally segregated, dual-signatory project trust account.
+    instead: Demand project bank accounts, retention bonds, or separate ring-fenced trust accounts where possible, monitor main-contractor credit distress signals quarterly, and exclude uncollected retentions from short-term liquidity forecasts.
+    why: "Unless held in a segregated trust account, withheld retentions sit in the main contractor's general operating cash; when the main contractor enters administration, subcontractors rank as unsecured creditors and lose years of earned margin overnight."
+    proof: "UK licensed insolvency practitioner Louise Longley reported via Red Flag Alert Q2 2026 data that 101,568 UK construction businesses sat in significant financial distress—the #1 sector for Creditors' Voluntary Liquidation enquiries—with retention disputes commonly triggered in final months before upstream collapse wipes out unsecured sub balances."
+    src: https://www.insolvencypractitioners.co.uk/sectors/construction-businesses
   - id: BIZ-156
     subdomain: trademark_dispute_insolvency_leverage
     tier: B
@@ -3324,6 +3389,22 @@ walls:
     why: Physical manufacturing and regulatory certification schedules are inherently lumpy; a single 60-day supplier or engineering delay freezes the next cash tranche while fixed factory payroll and tooling burn continue unabated.
     proof: Fisker Automotive was approved for a $529M DOE ATVM loan, drew $192M, and collapsed into 2013 Chapter 11 after the DOE froze remaining tranches in June 2011 over missed production milestones; Veev similarly collapsed in Nov 2023 after raising $600M when the second tranche of its $400M round fell through.
     src: https://publicintegrity.org/environment/energy-department-bet-on-fisker-automotive-ends-in-bankruptcy/
+  - id: BIZ-429
+    subdomain: lease_break_even_discipline
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    if: Negotiating a site lease, equipment finance, and fixed utility/service commitments before opening a cafe or restaurant
+    forbid: DO NOT sign a restaurant or cafe lease whose rent and standing fixed costs only pencil out at peak-month or hoped-for forecast volume.
+    unless: Pop-up concessions or percentage-of-sales stadium/airport leases with zero minimum rent guarantee and variable utility pass-throughs.
+    instead: Stress-test rent and all fixed overhead against pessimistic off-peak Tuesday trade, calculate the exact daily break-even drink/cover floor, and walk away if survival requires hitting best-case projections.
+    why: Ramp-up volume almost always arrives slower than founders model while fixed standing charges start on day one, starving working capital during quiet winter months before word-of-mouth ever matures.
+    proof: VEA Group documents that rent, business rates, standing utilities, equipment finance, and base rota cost virtually the same on a wet Tuesday in February as on a busy Saturday in July; committing to a lease that only works at forecast volume turns the forecast itself into an unforgiving fixed cost.
+    src: https://veagroup.com/knowledge/why-do-coffee-shops-fail
   - id: BIZ-056
     subdomain: capex_working_capital_death_spiral
     tier: A
@@ -4818,3 +4899,19 @@ walls:
     why: Across hundreds of startup autopsies, running out of cash is downstream of building something without market demand or losing money on every unit sold; bridge cash merely delays insolvency while compounding debt.
     proof: Aggregate startup postmortem databases (CB Insights, Failory, IdeaProof) show ~35-42% of failures stem from no market need and ~29-38% from running out of cash—illustrated by Quibi shutting down with ~$350M still in the bank once its lack of market fit was undeniable.
     src: https://ideaproof.io/questions/why-startups-fail
+  - id: BIZ-430
+    subdomain: cash_collection_ar
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    if: You sign a Net-30 or Net-60 enterprise client while paying your engineering or creative team bi-weekly payroll out of operating cash
+    forbid: NEVER start custom project delivery without an upfront mobilization deposit or continue shipping milestones when invoices are 15+ days past due
+    unless: Long-tenured Fortune 500 procurement portals with multi-year clean payment history where you hold a dedicated working-capital credit line priced into your margin
+    instead: Collect a 30-50% non-refundable mobilization deposit before kickoff, tie subsequent invoices to objective milestone approvals rather than calendar end, and enforce an automatic work-pause clause at 15 days past due
+    why: Agencies rarely die from lack of paper profit—they die from timing mismatches between bi-weekly salary outflows and 60-to-90-day B2B invoice collections; working unpaid past-due sprints effectively turns a small shop into an interest-free bank for the client
+    proof: Software agency postmortems show bi-weekly payroll against Net-60 receivables creates lethal cash-flow gaps even when P&L shows paper profit; delaying collection by one 30-day enterprise cycle can bounce payroll without upfront deposits and strict stop-work triggers
+    src: https://dev.to/canro91/three-post-mortem-lessons-from-a-failed-software-project-53jo

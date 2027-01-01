@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 173
-  code_provable: 19
-  informal_only: 154
-  diamond_s3: 45
+  total: 200
+  code_provable: 21
+  informal_only: 179
+  diamond_s3: 53
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -56,6 +56,21 @@ walls:
     why: Two-sided double-auction pricing assumes every trade set has strictly one buyer and one seller; applying it without external competition and multi-category trade reduction breaks strong budget balance or truthfulness across multi-party trade chains.
     proof: "arXiv:1911.08094v2 (\"Strongly Budget Balanced Auctions for Multi-Sided Markets\") generalizes Segal-Halevi et al. (2016) from buyer-seller pairs to arbitrary multi-category trade sets using external competition, multilateral trade reduction, and multiple ascending prices to preserve obvious truthfulness and strong budget balance."
     src: http://arxiv.org/abs/1911.08094v2
+  - id: OPS-226
+    subdomain: long_lead_procurement
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    if: Scheduling electrical procurement according to the traditional field build sequence—waiting until foundation, framing, or final electrical submittals are complete before ordering switchgear or transformers.
+    forbid: DO NOT wait for site mobilization or final 100% construction drawings to release purchase orders for electrical switchgear, pad-mount transformers, or large HVAC units.
+    unless: Small residential or tenant-improvement jobs using standard off-the-shelf 200A–400A panels verified in local distributor warehouse stock before permit issuance.
+    instead: Reverse-engineer from the target energization date on day one, lock factory production slots via early-release packages or Letters of Intent during preconstruction, and enforce strict 5-to-10-day submittal review cycles.
+    why: Medium-voltage switchgear and pad-mount transformers take longer to fabricate than the entire core-and-shell build; ordering chronically late halts commissioning and energization, forcing months of extended general conditions and temporary power burn.
+    proof: DataCenterScope and Terrapin Consulting Group 2026–2027 U.S. benchmarks document low-voltage switchgear at 32–80 weeks, 15 kV medium-voltage gear at 52–80 weeks (up to 95 weeks), and 26% price hikes since 2025; Python schedule math confirms ordering 52-week gear at week 20 on a 52-week build causes a 20-week slip ($560k extra burn at $28k/wk).
+    src: https://datacenterscope.com/power/data-center-switchgear-cost/
   - id: OPS-018
     subdomain: aviation_safety
     tier: S
@@ -284,6 +299,76 @@ walls:
     why: Off-Invoice discounts above 15% incentivize distributors to forward-buy months of inventory at the promo price and resell it post-promo at full wholesale margin, inflating trade spend with zero incremental consumer lift.
     proof: "Startup CPG's Managing Distributors playbook establishes 10%-15% as the ceiling for Off-Invoice discounts specifically to prevent UNFI/KeHE distributors from \"bridge buying\" excess stock at promo prices."
     src: https://startupcpg.com/managing-distributors
+  - id: OPS-227
+    subdomain: cash_conversion_cycle
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Transitioning a post-crowdfunding or seed-stage hardware product from direct-to-consumer sales into big-box retail distribution
+    forbid: NEVER scale big-box retail orders at 25%+ monthly growth while paying contract manufacturers 50/50 cash terms against Net 60-90 retail payouts
+    unless: You hold dedicated non-dilutive inventory financing or factory Net 60-90 credit terms matching your retail receivables window.
+    instead: Keep early volume concentrated in Direct-to-Consumer (Shopify/prepaid card) or negotiate consignment/VMI and asset-backed inventory credit lines before accepting Net 60-90 retail POs
+    why: In hardware, factories demand 50% upfront and 50% upon shipment two months before warehouse arrival, while retailers pay 60 to 90 days after delivery—so faster unit growth widens the cash trough and bankrupts gross-margin-positive companies.
+    proof: "Berkeley Sourcing Group 3-year hardware cash-flow model ($25 landed cost, $50 wholesale, 1,000-unit MOQ, 50% down / 50% on receipt, 2-month manufacturing+ocean lead time vs Net 90 retail payout) shows 25% MoM high-growth trajectories burn cash deepest into the red; Bolt's Pebble postmortem notes $230M cumulative sales still ended in 2016 insolvency after missing a $100M Pebble Time target at $82M."
+    src: https://www.berkeleysg.com/cash-flow-is-a-hardware-startup-killing-business/
+  - id: OPS-232
+    subdomain: ocean_fcl
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Stuffing ocean FCL containers on wooden pallets or with wooden dunnage across tropical-to-temperate sea lanes
+    forbid: NEVER treat an ISPM 15 heat-treatment stamp as proof of dry wood or skip hanging calcium-chloride container desiccants on multi-week ocean FCL voyages
+    unless: Short coastal voyages under 48 hours using plastic pallets and hermetically sealed moisture-barrier drum packaging
+    instead: Verify pallet wood moisture below 20% with a pin moisture meter (demanding kiln-dried timber), keep container floor moisture under 15%, leave wall/ceiling air gaps, and hang calculated calcium-chloride desiccant poles in corrugated wall recesses
+    why: Green timber and damp container floors act as internal humidifiers inside a sealed steel box; when the roof cools at night past the dew point, condensation drips onto cartons, collapsing stacks and voiding marine insurance under improper-packing rules
+    proof: JitPackTech & Proteus Cargo marine loss audits show ISPM 15 HT (56°C for 30 min) kills pests without drying wood; green pallets hold 20%-40%+ moisture, causing container rain condensation and insurance claim denials under Institute Cargo Clauses inherent-vice exclusions
+    src: https://jitpacktech.com/blog/pallet-mould-sea-freight
+  - id: OPS-233
+    subdomain: cold_chain
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Pre-cooling an empty refrigerated trailer or container prior to loading temperature-sensitive cargo
+    forbid: NEVER pre-cool an empty reefer trailer with its doors open against an unrefrigerated ambient loading dock
+    unless: Facility docks equipped with pressurized inflatable dock seals opening directly into a temperature-matched cold-storage anteroom
+    instead: Keep trailer doors closed—or sealed tightly against a refrigerated dock shelter—during pre-cooling (roughly 90 minutes for fresh loads and 2 to 4 hours for deep-frozen loads), and turn the TRU off while doors are open at non-refrigerated docks
+    why: Running a reefer unit with open doors at an ambient dock pulls warm, humid outside air directly across the cold interior, causing immediate condensation on walls and heavy frost buildup on evaporator coils that degrades cooling capacity before a single pallet is loaded
+    proof: Entourage Freight Solutions cold-chain dock benchmarks establish ~90-minute fresh and 2-to-4-hour frozen pre-cool windows sealed, warning that open-door pre-cooling at ambient docks draws humid air that freezes evaporator coils and causes water/frost damage
+    src: https://www.entouragefreightsolutions.com/cold-chain-logistics-best-practices-temperature-control-from-warehouse-to-delivery
+  - id: OPS-234
+    subdomain: cold_chain
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Programming Transport Refrigeration Unit (TRU) operating mode for chilled, living, or narrow-band cold-chain loads
+    forbid: NEVER run a reefer unit in Start-Stop (Cycle-Sentry) fuel-saving mode on fresh produce, cut flowers, or pharmaceuticals
+    unless: Deep-frozen commodities (-18°C or colder such as frozen meat or ice cream) where minor air temperature swings cannot thaw core product
+    instead: Lock the TRU into Continuous Run mode with calibrated fresh-air exchange vents where produce respiration demands it, reserving Start-Stop mode strictly for hard-frozen loads
+    why: When Start-Stop shuts the compressor off to save diesel, air stagnates and respiration heat builds in the middle of the load; when the unit restarts, it blasts sub-freezing discharge air across the top layer, causing irreversible top-freeze burn on chilled goods
+    proof: Dispatch Republic reefer operations manuals show cut flowers (+2°C to +4°C), fresh produce, and GDP pharma suffer top-freeze and respiration heat buildup under Start-Stop cycling, whereas deep-frozen meat or ice cream tolerate minor thermal swings
+    src: https://dispatchrepublic.com/reefer-trailers-101-everything-you-need-to-know/
+  - id: OPS-236
+    subdomain: truckload_procurement
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Running truckload procurement and routing guide execution heading into Q4 retail peak season or holiday compression windows
+    forbid: NEVER build annual routing guides purely on lowest paper contract rates without pre-vetted secondary backup capacity ahead of Q4 peak
+    unless: Dedicated private fleet or multi-year committed drop-trailer contracts with binding volume-and-rate guarantees and severe non-performance penalties
+    instead: Weight RFP awards by historical tender-acceptance compliance alongside rate, track Outbound Tender Rejection Index (OTRI) weekly against the 7%-8% inflection point, and lock pre-committed mini-bid or dedicated backup capacity before primary acceptance drops below 90%
+    why: Paper-rate routing guides designed for soft markets collapse simultaneously across primary and secondary tiers once spot rates exceed contract rates, dumping late-day freight into the open spot market at maximum emergency premiums
+    proof: FreightWaves SONAR OTRI benchmarks show balanced markets sit at 5%-7%, crossing 7%-8% signals spot inflection, and Q4 squeezes drive OTRI to 13%-18%+ (primary compliance <88%-90%) alongside ~19% short-window spot rate spikes as carriers chase spot freight
+    src: https://www.freightwaves.com/news/2025s-peak-retail-season-the-best-for-trucking-in-years
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -332,6 +417,21 @@ walls:
     why: Coupling networks of damped oscillators causes resonance and phase interactions across material-flow links that invert local damping into growing oscillations, driving self-amplifying business cycles and pulsating output.
     proof: "Paper \"Supply and Production Networks: From the Bullwhip Effect to Business Cycles\" (analytical stability conditions for networks of damped oscillators)."
     src: http://arxiv.org/abs/cond-mat/0411486v1
+  - id: OPS-224
+    subdomain: 3pl_order_accuracy_metrics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: EU
+    if: You are evaluating 3PL performance SLAs or onboarding a warehouse where multi-item baskets are common and errors are billed or absorbed monthly.
+    forbid: "NEVER sign or audit a 3PL fulfillment SLA claiming \"99%+ accuracy\" without forcing per-order denominator reporting and internal-plus-customer error tracking."
+    unless: Every order in your store is strictly a single-SKU, single-unit shipment where unit, line, and order denominators are mathematically identical.
+    instead: Contractually require >=99.5% per-order accuracy (including warehouse catches and customer tickets) backed by mandatory barcode scan-pack verification in the WMS.
+    why: 3PLs hide weak picking behind unit-level denominators and customer-complaint-only logs (ignoring silent churn), so multi-unit baskets multiply picking mistakes into $30–$75+ double-shipment losses and lost customer LTV.
+    proof: Waredock (citing WERC DC Measures 2025 >=99.68% best-in-class) shows 14 errors across 2,000 orders/4,600 lines/6,800 units look like 99.79% unit accuracy but only 99.30% order accuracy (99.70% unit accuracy at 3.4 units/order compounds to 98.98% order accuracy), while Voxware puts each mis-pick at $30–$75+ ($400k–$600k/year per DC).
+    src: https://www.waredock.com/magazine/order-accuracy-3pl/
   - id: OPS-096
     subdomain: jit_panic_hoarding_squeeze
     tier: A
@@ -514,6 +614,20 @@ walls:
     why: Tying a hardware product to bespoke refrigerated fulfillment compounds fixed distribution burn with spoilage losses, while supplier-serving DRM adds BOM failure modes that alienate buyers
     proof: Juicero added Wi-Fi and an optical QR-code camera to block expired or third-party pouches while operating a bespoke cold-chain produce delivery network; it burned ~$4M/month on ~$120M raised and suspended operations Sept 1, 2017 after >1M packs, admitting standalone fresh logistics could not scale
     src: https://iotportal.co.uk/news/what-happened-to/juicero-connected-juicer/
+  - id: OPS-235
+    subdomain: ltl_freight
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Receiving LTL shipments with intact-looking outer cartons, shrink-wrapped pallets, or Shipper Load and Count (SLC) bills of lading
+    forbid: NEVER sign a clean Proof of Delivery without inspecting suspicious cartons or let more than 5 business days pass before requesting an OS&D inspection
+    unless: Shipments moving under a bespoke shipper-carrier contract that explicitly waives NMFC Item 300135 timelines in favor of a longer claim window
+    instead: Inspect compromised outer wraps while the driver waits or write conditional exceptions on the delivery receipt, and if concealed damage is discovered later, email OS&D within 5 business days requesting an inspection while preserving all original cartons and dunnage untouched
+    why: A clean POD establishes a legal presumption of good-order delivery, and SLC notations let carriers deny internal piece or condition liability; once the 5-business-day NMFC clock expires or boxes are thrown away, recovering concealed damage claims becomes nearly impossible
+    proof: Dayton Freight and Transportation & Logistics Council (TLC) NMFC Item 300135 guidance confirms missing the 5-business-day notice and inspection window shifts the legal burden onto the consignee to prove transit causation, and discarding cartons causes automatic claim denial
+    src: https://daytonfreight.com/national-motor-freight-classification-for-claims/
   - id: OPS-045
     subdomain: aviation_human_factors
     tier: B
@@ -1227,6 +1341,62 @@ walls:
     why: Scaling unvalidated vertical integration multiplies coordination handoff losses across heterogeneous physical job sites while locking billions into illiquid factory CapEx that sells for cents on the dollar in Chapter 11
     proof: "Katerra raised $2B-$3B+ (including SoftBank Vision Fund's $865M Series D and $700M follow-on, peaking at $4B valuation), built/bought CLT and prefabrication factories (Spokane, India, Saudi Arabia) and architecture firms, reaching 8,000 staff and ~$1.5B revenue with mounting losses because standardized factory parts failed site-specific soil, code, and climate constraints, filing Chapter 11 June 2021"
     src: https://www.planmysaas.com/startup-failures/katerra
+  - id: OPS-221
+    subdomain: cny_lead_time_buffer
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Your production window falls within 6 weeks before or after Spring Festival (Chinese New Year).
+    forbid: NEVER schedule production or vessel bookings assuming Chinese New Year only shuts down factories for the 5-to-8 day official calendar holiday.
+    unless: You run fully automated lights-out production with zero migrant assembly labor and 100% stocked components already on-site.
+    instead: Add a 4-to-6 week buffer around official holiday dates, count backward from sub-tier component supplier closures, and split urgent orders into pre-CNY and post-CNY batches rather than forcing an all-at-once crunch.
+    why: Factories rarely tell Western buyers early that line operators are departing weeks before CNY or that upstream molders and PCB shops closed earlier; forcing the full batch into the final pre-holiday week guarantees rushed assembly and skipped rework.
+    proof: "InTouch Quality and QualityInspection.org (CNY 2027 guidance: official break Feb 5-13, 2027) report that ~2.2 billion annual migration trips start weeks early as workers cash accrued overtime and sub-suppliers close ahead of assembly plants, disrupting chains for 4-6+ weeks."
+    src: https://www.intouch-quality.com/blog/how-chinese-new-year-affects-manufacturing
+  - id: OPS-228
+    subdomain: bom_sourcing_avl
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Selecting microcontrollers, PMICs, RF transceivers, or custom laminates during schematic capture and PCB stack-up definition
+    forbid: NEVER lock a BOM onto a single-source IC or >12-week lead-time component without pre-validating a pin-and-firmware alternate on real prototypes
+    unless: You have already secured and physically bonded the entire lifecycle inventory of that chip in your own warehouse prior to tooling release.
+    instead: Qualify 2-3 alternate sources per critical BOM line (or dual-footprint layouts) with HAL-abstracted firmware, run a small prototype batch populated with the Plan-B chip, and verify factory stock of standard FR-4 laminates and 4-layer stack-ups
+    why: "Factories deprioritize incomplete SMT kits, and even \"pin-compatible\" chips hide different bypass-cap, clock-tree, and register quirks that turn an emergency chip swap into a 3-to-6-month redesign."
+    proof: AESTECHNO supply-chain data cites 2021 MCU/MPU lead times exceeding 52 weeks, with drop-in swaps requiring 2-4 weeks retest, dual-source qualification 8-12 weeks, and un-alternated redesign + CE/RED re-certification taking 3-6 months; AnyPCBA notes non-stock laminates stretch PCB lead times from 2 weeks to 2 months and missing chips deadlock SMT lines.
+    src: https://www.aestechno.com/en/electronic-component-shortages/
+  - id: OPS-237
+    subdomain: 3pl_warehousing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Conducting daily or weekly cycle counts in a multi-client 3PL warehouse or high-velocity fulfillment center
+    forbid: NEVER display expected WMS on-hand bin quantities on handheld screens during cycle counts at a 3PL warehouse
+    unless: Final supervisor recount verification after an initial blind variance has already been flagged and locked for audit
+    instead: Enforce blind cycle counts that hide system book quantities on the RF scanner, trigger automatic supervisor recounts on variance thresholds, and require root-cause reason codes before authorizing WMS adjustments
+    why: Showing expected quantities induces human confirmation bias—workers glance at a full shelf and tap confirm without counting, masking mispicks and receiving errors until phantom inventory triggers short-ships and missed SLAs
+    proof: The Art of Logistics and WERC DC Measures benchmarks show laggard warehouses (<90% accuracy, 1 in 10 locations wrong) suffer phantom inventory from visual confirmation bias, whereas top-quartile 3PLs reach 99.5%+ location accuracy via blind counts and risk-based frequency
+    src: https://theartoflogistics.com/lessons/1-2-3-inventory-management/
+  - id: OPS-239
+    subdomain: freight_security
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Assigning and dispatching truckload freight through motor carriers or freight brokers, especially on high-value or spot loads
+    forbid: NEVER rely solely on one-time RMIS carrier onboarding checks without real-time dispatch re-verification before releasing high-value freight
+    unless: Dedicated asset carriers operating pre-registered tractor/trailer VINs with continuous ELD/GPS integration and established direct facility access badges
+    instead: Re-verify carrier identity at dispatch against historical verified phone/email logs, flag last-minute changes to insurance, dispatch contacts, or factoring/banking details, and require dock-side driver/MC verification before loading
+    why: Strategic theft rings hijack dormant or legitimate MC numbers and spoof dispatch emails after onboarding passes; treating sudden carrier contact swaps or truck-delay excuses as routine hands high-value loads directly to fictitious pickups and triggers negligent-selection liability
+    proof: Verisk CargoNet reports ~$725M in annual US/Canadian cargo theft losses (>$300M/quarter, averaging $340,000-$500,000+ per stolen load), driven by chameleon carriers, hijacked MC/DOT numbers, double-brokering, and fictitious pickups slipping past static onboarding checks
+    src: https://www.cargonet.com/news-and-events/cargonet-in-the-media/2026-q2-theft-trends/
   - id: OPS-068
     subdomain: multi_tier_material_consolidation
     tier: A
@@ -1907,6 +2077,90 @@ walls:
     why: Sales brokers are compensated on top-line PO volume rather than net collected cash, leaving 2%-10% of gross wholesale revenue to bleed out silently through uncontested shortage and compliance codes.
     proof: Two-person Reno brand Good Day Chocolate saw UNFI/KeHE deductions erode cash flow while lacking bandwidth to contest cryptic portal codes until deploying Roma, recovering $38,000 initially and over $60,000 in invalid deductions.
     src: https://www.runroma.com
+  - id: OPS-223
+    subdomain: tiktok_shop_mcf_packaging
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: You sell on both Amazon FBA and TikTok Shop and want to avoid splitting inventory into Fulfilled by TikTok (FBT) or a neutral 3PL.
+    forbid: DO NOT route TikTok Shop customer orders through Amazon Multi-Channel Fulfillment (MCF) as a long-term fulfillment shortcut.
+    unless: "You pay extra for Amazon MCF's explicit unbranded packaging option where eligible and can consistently meet TikTok Shop's 48-hour dispatch and OTDR 80%+ thresholds."
+    instead: Use a channel-agnostic 3PL with fast EDI carrier scans or allocate hero TikTok SKUs to FBT rather than shipping Amazon-branded boxes to TikTok buyers.
+    why: Receiving an Amazon-logoed box after buying on TikTok makes impulse shoppers assume dropshipping or unauthorized reselling, triggering dispute tickets and low seller ratings that drag down your Shop Performance Score.
+    proof: "Nova Analytics' Antoine reports MCF ships TikTok Shop orders in Amazon-branded packaging (\"the Amazon box problem\") at slower 3–5 day delivery than FBT's $0.45–$1.20/cu ft storage and $2.80–$5.50 fulfillment tier, driving buyer confusion and negative Shop reviews."
+    src: https://novadata.io/resources/news/tiktok-shop-fulfillment-mandate-march-2026
+  - id: OPS-229
+    subdomain: packaging_ista_testing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Approving retail or shipping carton designs for direct-to-consumer parcel or ocean-freight hardware shipments
+    forbid: NEVER greenlight mass-production shipping based on flat lab drops or ISTA 1A alone without sequential ISTA 2A or 3A parcel validation
+    unless: Goods ship exclusively via dedicated full-truckload air-ride pallets between controlled company warehouses with zero parcel handling.
+    instead: Run sequential ISTA 2A ($600-$1,500) or ISTA 3A ($1,000-$3,500) testing—combining humidity, compression, random vibration, and corner/edge tumbles—and deploy mechanical G-factor shock/20-degree tilt indicators on high-value freight
+    why: Parcel networks inflict 15 to 20 touchpoints with corner impacts and vibration fatigue after sea humidity weakens cardboard by up to 50%, destroying solder joints and enclosures that passed flat steel-plate drops.
+    proof: QualityInspection.org notes ISTA 1A (~$500) covers only 3 non-simulation tests while ISTA 2A (6 sequential tests including 0.5-1.5m drops) and 3A (11 tests including rotational tumbles) simulate real transit; Wan-Yo reports 70% of real drops hit corners/edges and precision electronics fail at 25G-37G vs 75G-100G castings, with uncertified e-commerce hardware seeing 5-15%+ transit breakage.
+    src: https://qualityinspection.org/ista-testing-stop-product-damage-in-transit/
+  - id: OPS-238
+    subdomain: port_drayage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Managing import ocean FCL drayage, customs clearance, and empty container returns across congested port terminals
+    forbid: NEVER assume port demurrage free time starts when your trucker arrives or ignore weekend calendar-day counting on Last Free Day clocks
+    unless: Carrier-haulage (door-to-door) contracts where the ocean carrier explicitly bears all port terminal storage and equipment detention risk in writing
+    instead: Pre-clear customs 48 to 72 hours before vessel berth, track actual vessel discharge/availability timestamps daily, negotiate 7 to 10+ free days in service contracts, and confirm the exact designated empty-return depot before dispatch
+    why: Waiting until arrival to clear customs or book drayage burns free time before a chassis is even dispatched, and dropping empties at the wrong depot leaves detention ticking at escalating daily tiers that can exceed the ocean freight bill
+    proof: Container xChange Demurrage & Detention benchmarks show standard 3-7 demurrage and 5-10 detention free days often start at vessel discharge and include calendar weekends, with $75-$300+/day tiered fees pushing US gateway D&D past $2,600+ per container two weeks post-discharge (20x+ Busan/Dalian)
+    src: https://www.container-xchange.com/blog/demurrage-detention
+  - id: OPS-240
+    subdomain: 3pl_warehousing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Designing warehouse rack layouts and slotting multi-SKU inventory across selective, push-back, or drive-in storage bays
+    forbid: NEVER slot low-velocity or long-tail SKUs with only 1 to 3 pallets into deep-lane drive-in or push-back pallet racking
+    unless: Single-SKU seasonal bulk builds where an entire 4-to-6-deep lane is reliably filled and depleted FIFO/LIFO in single lot waves
+    instead: Reserve deep-lane racks strictly for high-volume uniform SKUs, move long-tail SKUs to selective racks, carton flow, or shelving, and reslot quarterly using ABC velocity data whenever cube utilization drops below 75%
+    why: Part-empty deep-lane slots cannot accept different SKUs or lot numbers without blocking access, silently stranding empty rack cube while 3PLs either absorb unbilled space or bill clients for phantom capacity
+    proof: WhereHowSpace and warehousing benchmarks document 16% to 30% storage capacity loss from honeycombing in mis-slotted deep lanes—occupying 100% of rack footprint at 50%-60% cube utilization while static slotting leaves picker travel at 50%-60% of total warehouse labor
+    src: https://wherehowspace.com/guides/warehouse-honeycombing-rack-selection
+  - id: OPS-241
+    subdomain: 3pl_warehousing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Receiving inbound multi-SKU or rainbow pallets from factories or vendors into a 3PL fulfillment warehouse
+    forbid: NEVER accept and put away mixed-SKU rainbow pallets as single WMS license plates without breaking down and segregating items at receiving
+    unless: Pre-built cross-dock retail store displays shipped intact to a single final consignee via pass-through LPN without piece picking
+    instead: Require itemized ASNs with GS1-128 barcode labels upfront, staff and price a dedicated dock segregation workflow to break down, scan, and re-LPN every SKU before putaway, and never log mixed pallets into unified rack bins
+    why: Putting an unsegregated rainbow pallet into deep storage tricks the WMS into treating mixed goods as single-SKU stock, causing pickers to waste massive time digging through layers or bypassing bins as unrecorded shortages
+    proof: Vimaan 3PL operational benchmarks show mixed-SKU pallets increase receiving labor by 30% to 50% compared to uniform pallets; skipping dock-level breakdown shifts the error downstream into failed pick waves, digging labor, and chronic phantom inventory
+    src: https://vimaan.ai/resources/blog/managing-mixed-pallets-in-high-volume-3pl-warehouses/
+  - id: OPS-242
+    subdomain: cold_chain
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Loading palletized or boxed temperature-controlled cargo inside refrigerated trailers or ocean reefer containers
+    forbid: NEVER load a reefer trailer above the red ceiling load line, flush against the front bulkhead, or directly on non-T-bar floors without air channels
+    unless: Ambient dry-van backhauls moving non-temperature-sensitive freight with the refrigeration unit powered completely off
+    instead: Keep cargo strictly below the red ceiling load line so the ceiling air chute reaches the rear doors, maintain a front bulkhead air-return gap, load on pallets over clean unobstructed T-floor rails, and clear floor drains before loading
+    why: Reefer cooling depends on a continuous front-to-back ceiling loop returning under the floor; blocking airflow starves the rear and bottom layers of chilled air while fooling the front return thermostat into thinking the entire trailer is on setpoint
+    proof: Dispatch Republic reefer loading manuals explain that blocking the ceiling chute, front return bulkhead, or aluminum T-floor channels short-circuits cold air back to the front return sensor, causing silent hot spots and rear-pallet spoilage while dashboard telemetry reads normal
+    src: https://dispatchrepublic.com/reefer-trailers-101-everything-you-need-to-know/
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -1940,6 +2194,20 @@ walls:
     why: Large private fleets trade competitive pay and 5-on/2-off predictability for tight operational control—including tracking tablets across 9,000 trucks, dash cams, and close pre-trip monitoring—causing rapid burnout and friction for drivers expecting hands-off independence.
     proof: "Wendover Productions (\"How the Trucking Industry Got So Terrible\"): documents Walmart installing tracking tablets in 9,000 trucks in 2022 alongside dash cams and suspected pre-trip monitoring, creating privacy and micromanagement tension despite six-figure earning potential."
     src: https://www.youtube.com/watch?v=yIZRffLA294
+  - id: OPS-243
+    subdomain: 3pl_warehousing
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Devanning floor-loaded ocean containers at a 3PL warehouse for downstream regional distribution or rack storage
+    forbid: NEVER leave pallet footprint standards (Euro 1200x800mm vs. US GMA 48x40 in) unspecified in a 3PL devanning SLA
+    unless: Domestic single-region fulfillment where all upstream suppliers and downstream retailers standardize exclusively on one local pallet footprint
+    instead: Specify exact pallet dimensions (Euro 1200x800mm vs. GMA 48x40 in), max stack height, weight limits, and material/wrapping fees in the 3PL SLA before the container arrives at the dock
+    why: If a 3PL automatically builds 48x40 pallets for European racks—or Euro pallets under US per-pallet storage billing—each container splits into extra billable pallet positions or gets rejected at regional cross-docks
+    proof: EA-Log and WarehousingCosts 3PL benchmarks note Euro pallets cover 0.96 m² vs ~1.2 m² for US 48x40 pallets; defaulting to the wrong footprint on 40ft container unloads ($600-$1,200+ labor plus $15-$30/pallet) inflates monthly pallet storage ($14.00-$19.50/pallet/mo, $25+ West Coast) or forces repalletization
+    src: https://ea-log.com/en/articles/warehouse-storage-cost-calculation
   - id: OPS-216
     subdomain: erp_cutover
     tier: S
@@ -1952,3 +2220,115 @@ walls:
     why: Every major cutover suffers a temporary post-launch productivity dip; triggering that dip at maximum throughput capacity turns transient order-routing glitches into unrecoverable shipment backlogs and lost retail shelf space.
     proof: Hershey compressed a 48-month SAP R/3, CRM, and supply-chain rollout into ~30 months and went live right before Halloween 1999, locking candy inside automated warehouses, causing >$100M in unfulfilled orders, a 19% Q3 profit drop, and an 8% single-day stock crash.
     src: https://intent-solutions.ai/hershey-erp-failure/
+  - id: OPS-244
+    subdomain: ltl_freight
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Building and unitizing palletized freight for multi-touch Less-Than-Truckload (LTL) cross-dock transit
+    forbid: NEVER ship LTL pallets with carton overhang or without four full-length corner boards and stretch wrap anchored around the wood pallet base
+    unless: Single-stop dedicated full-truckload (FTL) shipments using rigid custom steel racks or returnable dunnage braced directly to trailer E-track walls
+    instead: Keep all cartons flush or slightly inset from the 48x40 deck, install full-length corner boards on all four vertical corners, and rope-stretch-wrap starting around the pallet base with 50%+ overlap and multiple top-tier passes
+    why: LTL pallets cross multiple forklifts and terminal floors; overhanging boxes get sheared by tines and crushed by top-loaded freight, while unanchored wrap lets the stack telescope off the wood skid and gives carriers a clean legal denial on damage claims
+    proof: TForce Freight and ABF/ArcBest LTL packaging guidelines document that pallet overhang reduces vertical stacking strength by up to 30%, triggers $50-$500+ automated-dimensioner reweigh/reclass fees, and voids freight claims as improper packaging, versus $2-$5/pallet for corner boards and quality wrap
+    src: https://www.tforcefreight.com/ltl/apps/PackingInstructions
+  - id: OPS-245
+    subdomain: cold_chain
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Staging, loading, or transshipping refrigerated or frozen freight across warehouse loading docks
+    forbid: NEVER leave cold-chain cargo staging at an open unsealed loading dock beyond 30 minutes or rely solely on post-trip USB loggers
+    unless: Fully enclosed temperature-controlled cold-dock anterooms sealed by pressurized dock shelters matching the trailer setpoint
+    instead: Enforce a strict sub-30-minute open-door dock dwell cap unless using inflatable dock seals and refrigerated shelters, log digital timestamps at every custody handoff, and deploy real-time IoT telemetry alerting within 15 minutes of excursion onset
+    why: Even with the reefer running, ambient heat soak during prolonged open-door dock dwell overwhelms TRU capacity, and passive post-trip USB loggers only prove the load is ruined after arrival rather than enabling mid-route intervention
+    proof: East Coast Warehouse and Tive cold-chain failure guides identify the loading dock as the top thermal break point, showing unsealed dock dwell >30 minutes drives silent cumulative drift while active 15-minute IoT alerts enable rescue before passive USB loggers reveal total spoilage at destination
+    src: https://eastcoastwarehouse.com/silent-failures-cold-chain-handling/
+  - id: OPS-222
+    subdomain: amazon_fba_replenishment_lead_time
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: You are calculating when to trigger supplier purchase orders for replenishable FBA inventory across overseas manufacturing and ocean/air freight.
+    forbid: NEVER set Amazon FBA reorder points using only factory production and ocean transit days while ignoring FBA check-in lag and spike safety stock.
+    unless: You replenish solely from a domestic 3PL using Amazon Partnered Carrier LTL/SPD into a single regional hub with verified <48-hour dock-to-stock check-in times.
+    instead: Include 7 to 14 business days for FBA inbound receiving in Total Lead Time and add explicit safety stock calculated as (Max Daily Sales - Avg Daily Sales) × Max Lead Time.
+    why: Even when containers land at the port on schedule, FBA check-in backlogs routinely add one to two weeks of unsellable transit status, turning textbook average-lead-time reorder points into recurring stockouts during promo peaks.
+    proof: "EcomBrainly's worked operator math (18 units/day avg, 30 spike, 22d factory + 10d freight + 7d FBA receiving = 39d, max lead 45d) sets Reorder Point at 882 units with 540 safety stock, whereas ignoring receiving and spikes under-orders by 540+ units."
+    src: https://ecombrainly.com/amazon-inventory-management/
+  - id: OPS-246
+    subdomain: retail_compliance
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Fulfilling prepaid or collect purchase orders bound for major retail distribution centers such as Walmart DCs
+    forbid: NEVER treat carrier appointment windows, unloading turn times, and ASN accuracy casually when shipping to big-box retail DCs
+    unless: Small-parcel direct-to-consumer (DTC) or independent B2B wholesale accounts with no MABD routing guide or vendor chargeback program
+    instead: Staff pick-and-stage ahead of Must Arrive By Date (MABD) cutoffs, verify 100% case-fill and ASN accuracy before dispatch, pre-audit lumper budgets, and schedule realistic carrier appointment buffers to keep origin dwell under 2 hours
+    why: Origin dock delays cause downstream missed DC appointments that compound 3% COGS OTIF invoice deductions with hourly carrier detention penalties and carrier lane boycotts
+    proof: Walmart OTIF compliance benchmarks enforce >=90% Prepaid On-Time (98% Collect-Ready) and >=95% In-Full thresholds with 3% COGS chargebacks per non-compliant case ($15,000+ on a 5% miss across $10M volume), alongside $50-$100/hr driver detention after 2-hour free time and $150-$400+ lumper fees
+    src: https://3plcowboy.com/walmart-otif-compliance/
+  - id: OPS-247
+    subdomain: 3pl_warehousing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Devanning floor-loaded 20ft or 40ft ocean containers at a 3PL receiving dock
+    forbid: NEVER move floor-loaded container cartons into deep warehouse storage before door-open photography and line-by-line PO reconciliation
+    unless: Pre-palletized factory-sealed domestic loads accompanied by verified unit-level LPN barcodes and pre-ship photo manifests
+    instead: Photograph container seals, interior moisture, and load condition immediately upon opening the doors, reconcile carton counts line-by-line against the itemized packing list during unloading, and capture crushed or short-shipped evidence before pallet putaway
+    why: Once loose cartons are stacked onto house pallets and pushed into deep racking, it is impossible to prove whether crush damage, wet boxes, or unit shortages occurred inside the ocean container or on the 3PL warehouse floor
+    proof: WarehousingCosts devanning benchmarks show a 40ft floor-loaded container takes 2-3 workers 3-6 hours ($600-$1,200+ labor, 24-48h dock-to-WMS vs WERC <3.1-3.5h best-in-class palletized); discovering shortages or crush damage days later in deep rack voids ocean/factory insurance claims
+    src: https://warehousingcosts.com/guides/container-devanning-cost
+  - id: OPS-225
+    subdomain: 3pl_dim_weight_packaging
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Your 3PL ships apparel, supplements, or compact consumer goods whose physical weight is low relative to standard stock carton dimensions.
+    forbid: DO NOT let 3PL packers default to oversized standard corrugated boxes with void fill for lightweight or soft D2C products.
+    unless: The SKU is fragile glass or precision hardware requiring crush-zone dunnage where damage replacement costs exceed DIM weight surcharges.
+    instead: Mandate poly mailers, right-sized cartons, or box-on-demand sizing and audit weekly carrier invoices for Dimensional (DIM) weight surcharges.
+    why: Warehouse packers grab the fastest nearby carton under pick-speed pressure, forcing you to pay parcel carriers for shipping trapped air and pushing fulfillment overhead above 15% of net sales.
+    proof: "Staci Americas documents US carrier DIM divisors of 139 (L×W×H / 139) overriding scale weight on bulky cartons, while Attribute's benchmarks show poorly packaged brands breach 15%–20% shipping-to-revenue versus 6%–10% for optimized operations."
+    src: https://www.staciamericas.com/blog/mastering-dimensional-weight-dim-weight-in-e-commerce-fulfillment-optimizing-costs-and-efficiency
+  - id: OPS-230
+    subdomain: bom_completeness
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Issuing a Bill of Materials to a contract manufacturer for NPI costing and first-run procurement
+    forbid: NEVER send an electronics-only BOM for production quoting while omitting screws, labels, manuals, retail boxes, and master cartons
+    unless: An external fulfillment 3PL separately procures and owns all final pack-out cartons and printed inserts under a separate kitting PO.
+    instead: Maintain a single top-level production BOM covering PCBA, fasteners, plastics, batteries, serial stickers, manuals, inner boxes, and outer master cartons—with actual component manufacturers (not distributors) on the AVL
+    why: Cheap mechanical and packaging items frequently have multi-week print or die-cut lead times; missing a $0.50 master carton halts container loading even after every PCBA passes test.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 1) warns that omitting cheap items like master cartons leaves finished inventory stranded on the factory loading dock awaiting pack-out, and notes founders routinely list distributors like Digikey as the manufacturer instead of actual makers like TDK, Murata, or AVX, risking unstable filter-cap substitutions."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/
+  - id: OPS-231
+    subdomain: inventory_excess_management
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Locking final purchase-order quantities for a crowdfunding fulfillment batch or first commercial production run
+    forbid: NEVER order exact 1:1 finished units against pre-order demand without a DOA/warranty buffer and explicit excess-reel accounting
+    unless: "The factory runs continuous daily replenishment orders where leftover reels roll cleanly into next week's build without pause."
+    instead: "Order a 3-5% excess unit buffer for returns, transit damage, and warranty swaps, and demand an explicit \"excess\" column on the CM quote reconciling full-reel MOQ leftovers"
+    why: Without spare finished goods on hand, every DOA or shipping-damaged unit becomes a refund and lost customer, and hidden component reel excess turns into surprise invoices or gray-market clones.
+    proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 4) explains the \"hot-dogs-and-buns\" reel trap (10,000-unit build using 3,000-piece reels leaves 2,000 excess parts across 4 reels); ordering 1,000 units for 1,000 backers forces cash refunds on damaged units because restarting a factory line for 12 replacements is impossible, while un-itemized excess feeds gray markets or surprise end-of-run invoices."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/the-factory-floor-part-4-of-4picking-and-maintaining-a-partner/

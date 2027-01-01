@@ -3,16 +3,16 @@ title: Marketing, Distribution, Brand & Growth Loops
 regime: Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)
 backbone: Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity
 stats:
-  total: 208
-  diamond_s3: 42
+  total: 228
+  diamond_s3: 48
   code_provable: 4
-  informal_only: 204
-  stpa: {omitted: 64, wrong_regime: 87, bad_timing: 27, overdone: 30}
+  informal_only: 224
+  stpa: {omitted: 68, wrong_regime: 96, bad_timing: 31, overdone: 33}
 stages:
   - stage: 01_positioning_category_brand
     title: 1. Positioning, Brand Architecture & Rebrands
     criterion: Distinctiveness, Recall, Zero Brand Dilution
-    count: 40
+    count: 42
     diamond_s3: 5
     walls:
       - id: MKT-202
@@ -443,6 +443,21 @@ stages:
         why: "Competing head-on for generic web-app prompts forces direct comparison against heavily funded incumbents with massive distribution; failing to ship the specific output targets incumbents ignore and missing high-intent '[competitor] alternatives/pricing' SEO captures zero switchers."
         proof: David and Daniel grew Shipper to $50K/month without paid ads by mining negative reviews of major AI builders for unsupported outputs (native mobile apps and Chrome extensions) and ranking targeted SEO pages for competitor alternatives and pricing alongside Reddit and Product Hunt launches.
         src: https://www.youtube.com/watch?v=Nnpz1wsTjBI
+      - id: MKT-290
+        subdomain: risk_averse_copy_localization
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: JP
+        if: Writing Japanese website headlines, ad copy, or outbound emails for risk-averse enterprise evaluators and middle managers.
+        forbid: "DO NOT translate aggressive US hype copy like 'Disrupt your industry' or '10x faster' directly into Japanese B2B marketing or sales messaging."
+        unless: You are marketing to an explicit innovation lab or early-stage startup founder explicitly seeking radical generative-AI workflow replacement.
+        instead: Reframe value propositions around operational stability, error prevention, seamless integration with existing workflows, and steady team productivity using formal keigo.
+        why: Japanese evaluators stake their internal reputation on choosing a safe, enduring vendor; hype language makes you look reckless and gives conservative committee reviewers an easy excuse to block the deal.
+        proof: "01GROWTH's Japan localization playbook and Hofstede risk-aversion analyses show that disruptive Silicon Valley hyperbole signals vendor instability and arrogance to Japanese buyers, lowering inquiry conversion."
+        src: https://www.01growth.com/en/post/localizing-global-marketing-strategies-for-japan
       - id: MKT-093
         subdomain: behavioral_economics_problem_solving
         tier: B
@@ -517,10 +532,25 @@ stages:
         why: "Prospects neither care about nor retain multi-sentence mission statements; without a 1–2 word label (e.g., \"the real estate guy\" or \"digital business builder\"), the market cannot repeat your identity back and word-of-mouth reinforcement collapses."
         proof: "Alex Hormozi (\"Why direct response marketers get rich...not wealthy\") on compressing brand recall to one or two words like \"digital business builder\" rather than a declarative mission statement."
         src: https://www.youtube.com/watch?v=Ec41cSp_tWc
+      - id: MKT-293
+        subdomain: localization_social_proof
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: DE
+        if: Localizing sales collateral, proof points, and customer support commitments for Germany, Austria, and Switzerland.
+        forbid: DO NOT lead DACH sales decks with Silicon Valley startup logos or expect English-only case studies and support hours to close German Mittelstand deals.
+        unless: Selling developer-first open-source tooling exclusively to English-speaking Berlin engineering teams that already operate in English internally.
+        instead: Secure German-language reference customers from comparable DACH firms, translate all contracts and security docs into native regional German, and staff human support during CET hours.
+        why: Mittelstand buyers optimize for long-term vendor stability and risk minimization; US-only references and English-only support prove you lack commitment to their operational reality.
+        proof: Wouter van de Velde (SellSuccessfully DACH playbook, €120K+ deals) and ChangeMy.AI market-entry analysis emphasize that German buyers evaluate 30+ criteria, discount US startup logos, and treat native German support during CET hours plus EU hosting as baseline requirements.
+        src: https://sellsuccessfully.io/blog/european-b2b-saas-sales-playbook/
   - stage: 02_channel_market_fit
     title: 2. Channel-Product Fit, Platform Risk & Distribution
     criterion: Marginal CAC, Channel Concentration Risk
-    count: 17
+    count: 19
     diamond_s3: 1
     walls:
       - id: MKT-228
@@ -740,11 +770,41 @@ stages:
         why: Even strong free-to-paid conversion (~12%) cannot sustain a high-COGS cloud product when absolute top-of-funnel volume is too small to cover fixed team burn and compounding AWS storage bills for free users
         proof: Everpix achieved a 12.4% conversion rate (6,800 paid users at $4.99/mo out of 55,000 total) on $2.3M funding, spent virtually nothing on marketing, and shut down in 2013 over an unpaid $35,000 AWS bill
         src: https://www.inc.com/julie-bort/the-rise-and-fall-of-everpix.html
+      - id: MKT-303
+        subdomain: localization
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        if: Publishing a Steam Coming Soon page or indie release with constrained localization funds
+        forbid: NEVER leave your Steam store page English-only simply because full in-game localization is not in budget yet
+        unless: Clearly label store-page-only language support (not falsely ticking in-game language flags) to avoid angry negative reviews from non-English buyers at launch.
+        instead: Translate your Steam store page text and key bullets into Simplified Chinese, Russian, German, Japanese, and Spanish ($100-$300/language) and monitor regional wishlists first
+        why: More than 60% of Steam shoppers use non-English store interfaces, and Steam suppresses unlocalized pages in regional discovery widgets even for UI-light games.
+        proof: Valve Steamworks data confirms >60% of Steam users browse in non-English languages and Steam deprioritizes unlocalized pages; GameDiscoverCo noted Punch Club 2 ($1.4M gross in 18 days) earned 24% of copies and 18% of revenue from Asia vs low single digits for the original.
+        src: https://presskit.gg/field-guides/steam-page-localization
+      - id: MKT-306
+        subdomain: audience_ownership
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        if: Launching or monetizing a YouTube, podcast, or social creator brand
+        forbid: NEVER build a creator business 100% on rented social algorithms without capturing an owned email or SMS subscriber list from day one.
+        unless: Purely experimental creator accounts testing content-market fit for fewer than 90 days before committing to an ongoing audience vertical.
+        instead: Embed a high-intent lead magnet or companion newsletter signup in every video description, pinned comment, and podcast show note to convert rented reach into owned inbox access.
+        why: A single platform policy tweak or recommendation shift can slash social reach by 80% overnight; without an owned list, you cannot reliably notify buyers, launch products, or prove guaranteed impressions to sponsors.
+        proof: Digital benchmarks show organic social reaches only 1%-5% of followers (0.5%-1% conversion) and can drop overnight on algorithm changes, whereas healthy email lists achieve 95%+ inbox delivery and 1%-5% campaign conversion (5%-10%+ on automated flows)—3x-5x higher efficiency.
+        src: https://misarmail.com/blogs/email-marketing-vs-social-media
   - stage: 03_paid_ads_creative_unit_econ
     title: 3. Paid Acquisition, Ad Fraud, Creative & ROAS
     criterion: Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %
-    count: 43
-    diamond_s3: 12
+    count: 46
+    diamond_s3: 13
     walls:
       - id: MKT-195
         subdomain: ad_fraud_incentives
@@ -858,6 +918,21 @@ stages:
         why: Top-of-funnel install quality and willingness to enter a paywall differ nearly 3x between iOS and Android, so blended CPI targets systematically overpay for Android installs; yet once an Android user starts a trial, their ~32.5% conversion matches iOS.
         proof: "RevenueCat's State of Subscription Apps shows iOS converts D35 downloads to paid at 2.6% vs 0.9% on Google Play (~2.9x higher), with 66-75% of apps deriving >80% revenue from iOS—yet trial-to-paid conversion is nearly identical (32.6% iOS vs 32.5% Android)."
         src: https://www.revenuecat.com/state-of-subscription-apps
+      - id: MKT-298
+        subdomain: d2c_meta_creative_fatigue
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        if: A prospecting creative hits 7-day frequency >= 3.0 concurrent with a >= 15% week-over-week CTR drop, or relies on discount codes to maintain conversion.
+        forbid: DO NOT let a fatigued Meta hero ad creative keep spending just because platform ROAS still sits above your paper break-even threshold.
+        unless: The ad sits inside a small, high-LTV retargeting pool where frequency naturally runs higher with verified incremental lift and zero margin-eroding coupon reliance.
+        instead: Trigger a creative refresh at frequency 2.5–3.0 by rotating fresh hooks and angle variants weekly so new assets replace fatigued winners within 3–5 days.
+        why: "A decaying hero ad hides behind blended ROAS while discount codes quietly subsidize the hook's lost stopping power—cutting contribution dollars per ad dollar from $1.08 to $0.31 long before Ads Manager flashes red."
+        proof: "DataDrew's Sumit Bansal (citing Madgicx: -45% conversion likelihood by 4th view, +50–80% CPA past 5 views) proves a creative dropping from 4.0x ROAS in Week 1 to 2.8x in Week 3 (using SAVE10) lost only 30% ROAS while real contribution profit collapsed 71% ($5,400 to $1,565, wasting ~$3,800/week)."
+        src: https://datadrew.io/blog/ad-creative-fatigue-signals/
       - id: MKT-126
         subdomain: click_fraud_sinkhole_mitigation
         tier: A
@@ -1058,6 +1133,21 @@ stages:
         why: Retail investors will not invest into illiquid private stock on an empty campaign page solely from cold ads; paying 3.5% CTR ad prices without social proof or founder selling drives investor CAC above net capital raised.
         proof: "Shane Liddell (Smart Crowdfunding, 3,000+ founders advised: https://cfwatchdog.com/why-most-equity-crowdfunding-campaigns-fail-before-they-start/) documented 1,700 paid-ad visitors at 3.5% CTR yielding ZERO conversions without founder outreach; Atlas Rd ($150M raised) and Miso Robotics Form 1-K ($4.13M-$4.99M/yr marketing spend) highlight severe ROAS compression."
         src: https://atlas-rd.com/blog/part-2-ad-spend/
+      - id: MKT-299
+        subdomain: d2c_meta_marginal_roas
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: IN
+        if: You double or sharply hike daily ad budgets on a D2C store (especially with Cash-on-Delivery confirmation and Return-to-Origin lag) and evaluate results after 48 hours.
+        forbid: NEVER judge a Meta budget increase by blended campaign ROAS, nor stack >20% budget edits every 2–3 days during volatile delivery.
+        unless: A catastrophic tracking outage or broken checkout URL is burning pure clicks with zero add-to-cart events, requiring an immediate emergency pause.
+        instead: Calculate Marginal ROAS (mROAS) on the incremental spend alone, pace budget steps cleanly, and let a full week mature until delivery/RTO settles before cutting or scaling.
+        why: The ad auction exhausts cheap converters first; a polite blended ROAS conceals that every incremental rupee is buying negative-margin cold clicks, while impatient edits trap ad sets in perpetual Learning Limited noise.
+        proof: "GoHND's Ankit Prajapati demonstrates scaling spend from ₹30k at 3.0x ROAS to ₹60k at 2.4x blended ROAS yields only ₹54k extra revenue (1.8x marginal ROAS), while 3-day stacked edits trigger Meta learning resets and Day-2 panic cuts lock in false negatives under COD/RTO lag."
+        src: https://www.gohnd.com/blog/meta-ads-break-when-you-scale/
       - id: MKT-042
         subdomain: unit economics & retention-adjusted CAC
         tier: A
@@ -1254,6 +1344,21 @@ stages:
         why: Apple withholds conversion values and multi-window postbacks whenever per-campaign install density falls into crowd-anonymity Tier 0, starving bid optimization of conversion feedback even when users are subscribing in-app.
         proof: Snapchat SKAdNetwork documentation and advertiser postmortems show Tier 0 low-volume campaigns receive NULL conversion values on Postback 1 and have SKAN 4 Postbacks 2 and 3 dropped entirely.
         src: https://businesshelp.snapchat.com/s/article/skadnetwork-privacy-thresholds?language=en_US
+      - id: MKT-307
+        subdomain: newsletter_acquisition
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        if: Running paid acquisition or CPA cross-promotions to scale a free newsletter list
+        forbid: NEVER buy paid newsletter ads, SparkLoop boosts, or cross-promotions without enforcing a hard CPA ceiling anchored to verified 12-month subscriber LTV.
+        unless: VC- or enterprise-backed media arms intentionally subsidizing subscriber CAC above 12-month LTV to capture strategic category share or high-ticket B2B pipeline.
+        instead: Calculate 12-month revenue per subscriber (sponsor CPM + digital products + paid tier) first, cap CPA well below LTV, and pay only on validated U.S./target-geo openers who clear quality filters.
+        why: Paying $4+ per subscriber for unengaged giveaway or bot-adjacent clicks burns working capital months before sponsor CPMs or 1%-3% free-to-paid conversions can ever pay back acquisition cost.
+        proof: Matt McGarry (Newsletter Operator) benchmarks valid U.S. subscriber CPA via SparkLoop/magic-link partnerships at $3.50-$5.00 against $30-$50 sponsor CPMs (40-50% opens) and $10-$15 typical 12-month LTV—leaving zero margin if low-intent signups go unfiltered.
+        src: https://www.newsletteroperator.com/p/4-newsletter-growth-strategies
       - id: MKT-091
         subdomain: advertising_creative_foundations
         tier: B
@@ -1310,9 +1415,27 @@ stages:
   - stage: 04_organic_seo_content_ugc
     title: 4. Organic, SEO, Influencers, UGC & Build-in-Public
     criterion: Qualified Intent %, Viral K-Factor, Cohort Retention
-    count: 42
-    diamond_s3: 14
+    count: 46
+    diamond_s3: 15
     walls:
+      - id: MKT-291
+        subdomain: naver_ecosystem_seo
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: KR
+        confirmations: 2
+        if: Planning organic search acquisition, content marketing, and brand credibility for South Korean B2B or B2C buyers.
+        forbid: "DO NOT invest exclusively in Google SEO on an external .com site for South Korea discovery while ignoring Naver's closed content ecosystem."
+        unless: Your buyers are strictly Korean software engineers searching English-language API docs or academic papers on Google.
+        instead: "Run a dual-engine strategy: pair Google SEO for technical/English dev queries with an active official Naver Blog (2-4 posts/month) and Naver Cafe community presence to capture domestic commercial search."
+        why: Naver functions as a walled portal ecosystem that surfaces its own Blogs, Cafes, and KnowledgeiN above external corporate domains; without a Naver footprint, domestic evaluators treat you as invisible.
+        proof: "InterAd (citing InternetTrend.co.kr 2025 data) reports Naver expanded its Korean search share from 58.14% in 2024 to 62.86% in 2025 versus Google's 29.55%, prioritizing Naver Blogs, Cafes, and AI Briefing summaries."
+        src: https://www.interad.com/en/insights/korean-search-engine-market-share
+        extra_src:
+          - https://inquivix.com/naver-c-rank-dia-smart-block/
       - id: MKT-206
         subdomain: creator_sponsorship_execution
         tier: S
@@ -1809,6 +1932,50 @@ stages:
         why: Viewer retention drops sharply before the outro of technical tutorials, causing most high-intent prospects who already got their answer to exit before ever seeing the product pitch or signup link.
         proof: Growing Arvow (formerly Journalist AI) from $0 to $70K-$79K/month via YouTube with $0 spent on paid ads, Vasco Monteiro found that placing CTAs strictly at the end of tutorials lost high-intent buyers and lifted signups by moving soft product bridges into the intro and middle segments.
         src: https://www.youtube.com/watch?v=VZ1XspToV1E
+      - id: MKT-297
+        subdomain: tiktok_shop_affiliate_screening
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        if: You are recruiting TikTok Shop affiliates and shipping free product samples to scale shoppable video volume.
+        forbid: NEVER raise open-plan TikTok Shop affiliate commissions to 20%+ or filter creator outreach by high vanity follower minimums.
+        unless: You are running a tightly vetted, invite-only targeted collaboration with creators who have verified historical GMV and sample-to-post completion >80%.
+        instead: Keep open-plan rates disciplined at 10%–15%, reserve 20%–25% bonuses for proven posters, pitch 3 niche-coherent SKUs, and screen out Promote-inflated or AI-spam profiles.
+        why: High open-plan payouts act as a magnet for free-sample farmers and bot-inflated accounts facing 60-day payout freezes, burning inventory COGS and outbound postage while small niche accounts generate the actual checkout volume.
+        proof: "CreatoHunt's Dec 2026 seller cohorts show raising open-plan rates from 15% to 20% attracted sample hunters that spiked cost per posted video, while Kalodata data for Nov 2026 shows top-10 US affiliates hit $27.2M GMV including @simply.relentlesss generating $2.04M with just 13.5K followers."
+        src: https://creatohunt.com/blog/tiktok-shop-affiliate-profitability-guide
+      - id: MKT-302
+        subdomain: store_page_conversion
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        if: Selecting developer-assigned tags and auditing user-applied tags on a Steam store page
+        forbid: "NEVER burn your top Steam tag slots on broad umbrellas like \"Indie\", \"Action\", or \"Adventure\" instead of specific sub-genre tags"
+        unless: Broad tags can sit at the bottom of the 20-tag list once all niche sub-genre, camera, and theme tags are already established.
+        instead: "Fill your top tag slots with ultra-specific sub-genre, mechanic, and theme tags (e.g., \"Colony Sim\", \"Deckbuilder\") matching your top-selling direct competitors"
+        why: "Steam routes traffic via hundreds of tag-driven widgets (\"More Like This\", themed sales); generic tags pit your tiny indie directly against saturated AAA blockbusters instead of niche genre buyers."
+        proof: "Chris Zukowski's Steam 101 Tagging guide shows Valve's themed sales (e.g., Pirate Sale, City Builder Sale) auto-filter invites by specific tags, and \"More Like This\" widgets match games by tag overlap rather than broad umbrellas."
+        src: https://howtomarketagame.com/2020/11/12/steam-101-how-to-tag-your-game/
+      - id: MKT-308
+        subdomain: technical_seo
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: KR
+        if: Relying on Google Search Console or subfolder registration to get Korean web pages indexed on Naver
+        forbid: DO NOT submit a /ko subfolder to Naver Search Advisor, use JavaScript/meta-refresh home redirects, or serve HTML/5xx responses on robots.txt.
+        instead: "Register the full host on searchadvisor.naver.com, keep the <meta name=\"naver-site-verification\"> tag permanently in <head>, submit both XML sitemap and RSS feed, and serve text/plain robots.txt allowing Yeti/1.1."
+        why: Naver runs a separate index crawled by Yeti that ignores Google Search Console; subfolder URLs cannot be verified, JS redirects fail verification, and a 5xx robots.txt response causes Yeti to treat the entire host as disallowed.
+        proof: "Naver Search Advisor & Yeti/1.1 crawler specification documented Oct 2026: host-only registration, RSS + sitemap submission, and 5xx robots.txt treated as Disallow: / (10/16 Korean queries triggered AI Briefing citing crawled pages)."
+        src: https://nqsolution.kr/en/insights/naver-seo-for-foreign-websites
       - id: MKT-048
         subdomain: influencer-category-saturation
         tier: B
@@ -1848,8 +2015,8 @@ stages:
   - stage: 05_funnels_email_conversion
     title: 5. Landing Pages, Email Deliverability, Launches & Scarcity
     criterion: Opt-In->Paid %, Inbox Placement, Spam/Phishing Risk
-    count: 42
-    diamond_s3: 4
+    count: 48
+    diamond_s3: 7
     walls:
       - id: MKT-216
         subdomain: email_deliverability_and_trust
@@ -1893,6 +2060,51 @@ stages:
         why: "Congress mandated that all Reg CF offering pitches and hype live solely on the registered intermediary's portal; adding enticing investment claims (\"buy stock in our rocket ship\") alongside offering terms outside the portal violates Rule 204 and risks halting the raise."
         proof: CrowdCheck attorney Andrew Stephenson (https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/) and Fourscore Business Law explain that mentioning any of the 4 Rule 204(b) triggers outside the portal turns your entire product website into an illegal non-compliant securities offer.
         src: https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/
+      - id: MKT-292
+        subdomain: kakaotalk_crm_infrastructure
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: KR
+        if: Designing post-signup onboarding, transactional alerts, and customer retention messaging for South Korean users.
+        forbid: NEVER rely on email drip campaigns or WhatsApp/Messenger flows as your primary retention and lifecycle notification channel in South Korea.
+        unless: You are delivering formal B2B contract documents, invoices, or multi-party enterprise correspondence to corporate work inboxes.
+        instead: Anchor transactional notices on pre-approved KakaoTalk Alimtalk templates (up to 1,000 characters) and build a KakaoTalk Channel friend list for metered FriendTalk promotions, falling back to SMS only on non-delivery.
+        why: Email marketing dies in unread personal inboxes used only for receipts, whereas KakaoTalk sits in the primary chat feed; note also that promotional Channel sends are metered per-send times list size, requiring disciplined list hygiene.
+        proof: Comms8 reports KakaoTalk reaches 40M+ MAU (96.3% of South Korean smartphone users) with 3x-5x higher open rates than email, while MarketPilot notes Koreans treat personal email as a receipt archive and Alimtalk achieves ~90%+ practical visibility.
+        src: https://www.marketpilot.it/en/korea-marketing/kakaotalk-marketing
+      - id: MKT-301
+        subdomain: demo_and_festivals
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        if: Reviewing Steam Next Fest or post-demo analytics where total demo players far exceed post-demo wishlist additions
+        forbid: NEVER pull your demo or panic-rewrite your game solely because 75-85% of demo players do not wishlist afterward
+        unless: Median playtime collapsing under 5 minutes alongside negative demo reviews signals genuine onboarding failure or crashes rather than normal Steam shopper behavior.
+        instead: Evaluate demo performance by total wishlists gained, median playtime by genre, and creator pickup rather than chasing a high demo-to-wishlist ratio
+        why: "Steam shoppers reject linear funnel logic: most Next Fest wishlists come from store visitors who never boot the demo, while excited fans often skip demos to avoid spoilers or forget to click wishlist after playing."
+        proof: "Chris Zukowski's June 2026 Steam Next Fest dataset shows median demo-to-wishlist conversion is 19.3% (30th percentile 15.9%, 70th percentile 23.2%), with multiple 15,000+ wishlist Diamond hits sitting below 15%, and 68-88% of Next Fest wishlists coming from non-players."
+        src: https://howtomarketagame.com/2026/06/30/nobody-plays-demos-and-that-is-ok/
+      - id: MKT-309
+        subdomain: messaging_lifecycle
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: KR
+        if: Sending promotional upsells in KakaoTalk AlimTalk templates or blasting Kakao marketing messages 24/7 across timezones
+        forbid: NEVER include promotional copy or >40 variables in Kakao AlimTalk templates, and NEVER send Kakao Brand Messages outside 08:00–20:50 KST or without opt-out labels.
+        unless: Holding explicit separate statutory night-time consent from the Korean recipient under Article 50 of the Network Act.
+        instead: Send strictly non-commercial order/auth notices via pre-approved AlimTalk templates (~2 business days review via official dealers like NHN Cloud or Solapi) with SMS fallback, and restrict opt-in promotions to Kakao Brand Message within 08:00–20:50 KST.
+        why: "Kakao rejects any AlimTalk template containing marketing language—even though AlimTalk reaches non-friend phone numbers—and South Korea's Network Act Article 50 bans commercial electronic messages during night hours without separate consent."
+        proof: "Article 50 of the Network Act and Kakao Business specs (2026): Brand Message replaced FriendTalk Jan 2026; AlimTalk costs ~13 KRW/msg, caps at 40 variables, and promotional Brand Messages require (광고) prefix and 08:00–20:50 KST delivery."
+        src: https://nqsolution.kr/en/insights/kakaotalk-channel-alimtalk
       - id: MKT-266
         subdomain: checkout_economics
         tier: A
@@ -2279,6 +2491,21 @@ stages:
         why: Cheaper SKUs or aggressive trial copy reliably win raw conversion percentage while silently destroying revenue per user, whereas higher price tiers can dramatically expand ARPU without proportionally hurting conversion.
         proof: "Superwall's A/B testing guide warns aggressive offers inflate trial starts while collapsing realized LTV via Day-1 churn/refunds; conversely, Planner 5D's 3-tier price test lifted ARPU by 83% on its highest tier."
         src: https://superwall.com/case-studies/planner-5d
+      - id: MKT-296
+        subdomain: whatsapp_broadcast_quality
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: IN
+        if: Operating WhatsApp Business API marketing and retention broadcasts to Indian consumer phone numbers.
+        forbid: NEVER blast unsegmented promotional broadcasts to full COD customer phone lists, send late-night promos, or disguise marketing offers as WhatsApp Utility templates.
+        unless: Strictly transactional order-confirmation, shipping-alert, or NDR rescue messages triggered by an active customer order.
+        instead: "Segment broadcasts strictly by purchase recency and SKU affinity, cap promotional blasts to 1-2 per week with a clear \"Reply STOP\" opt-out, label offers honestly as Marketing templates, and pause immediately if WhatsApp Manager quality slips from Green to Yellow."
+        why: "Indian buyers rapidly tap \"Block / Report Spam\" on unsolicited or late-night D2C blasts (especially numbers harvested from COD checkouts); exceeding ~1-2% block rates flips templates to Red, triggering automated pauses and permanent template disablement."
+        proof: "TheAutomate's 2026 WhatsApp Quality Rating documentation details Meta's 7-day rolling block/report/mute scoring: Red-rated templates auto-pause 3 hours (1st offense), 6 hours (2nd), and permanently disable with Error 132015 (3rd), blocking business portfolio upgrades from 2K to 10K/100K+ daily messaging tiers."
+        src: https://theautomate.ai/blog/whatsapp-quality-rating/
       - id: MKT-089
         subdomain: luxury_scarcity_allocation_gating
         tier: B
@@ -2378,11 +2605,41 @@ stages:
         why: Repeated hard bounces and spam-trap hits signal unhygienic scraped lists to Microsoft 365 and Google Workspace filters, permanently degrading domain trust.
         proof: "Woodpecker's multi-million-email dataset found raw unverified cold email lists average a 5.1% bounce rate, whereas domains exceeding 2%-3% bounces trigger ISP reputation throttling and automated spam-folder placement."
         src: https://woodpecker.co/blog/cold-email-statistics/
+      - id: MKT-304
+        subdomain: store_page_conversion
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        if: Commissioning and designing the main and small Steam capsule assets for store search results and discovery widgets
+        forbid: NEVER draw your own Steam capsule art or use raw cropped screenshots unless you are a commercial illustrator
+        unless: Only skip hiring out if a team member already has professional commercial key-art illustration credits matching top genre sellers.
+        instead: Hire a professional illustrator to paint high-contrast capsule art modeled on top-selling genre tropes with bold typography readable at tiny thumbnail size
+        why: Steam displays your capsule thumbnail across hundreds of thousands of high-speed impressions; amateur typography or unreadable screenshots waste every algorithmic impression you earn.
+        proof: "Chris Zukowski calls capsule art \"dollar for dollar the best use of your marketing money,\" showing top Steam sellers converge on genre symbols (tools/helmets in crafting, thrusters in space sims) and high-legibility Left-Text-Right-Character layouts even for pixel-art games."
+        src: https://howtomarketagame.com/2025/03/10/when-should-i-post-my-steam-coming-soon-page/
+      - id: MKT-305
+        subdomain: store_page_conversion
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        if: Cutting the primary store trailer that autoplays on your Steam page and Discovery Queue
+        forbid: NEVER waste the first 5 seconds of your Steam trailer on studio logos, publisher cards, or slow fade-in cinematics
+        unless: Recognized AAA/household-name studios or major hit sequels can lead with a brief brand sting because the studio logo itself creates immediate click intent.
+        instead: Open on frame 1 (0-5 seconds) with punchy, readable core gameplay and move all studio logos, title slates, and Wishlist calls-to-action to the end of a 30-60s cut
+        why: Unknown indie studio logos carry zero equity with browsing Steam shoppers and act as pure friction before the player sees what the game actually plays like.
+        proof: "Trailer editor Derek Lieu and Chris Zukowski's Steam qualitative browsing studies show Discovery Queue shoppers bounce in under 10 seconds on non-gameplay intros and skip trailers missing immediate gameplay verification."
+        src: https://howtomarketagame.com/2025/01/20/steam-vs-people-algorithms/
   - stage: 06_attribution_measurement_pr
     title: 6. Attribution, Incrementality & Reputation/PR Backfire
     criterion: True Lift vs Last-Click, Streisand/Osborne Risk
-    count: 24
-    diamond_s3: 6
+    count: 27
+    diamond_s3: 7
     walls:
       - id: MKT-187
         subdomain: experimental_validity_trap
@@ -2468,6 +2725,21 @@ stages:
         why: Once deployed globally, ad-network optimization algorithms re-target toward users who eagerly start low-commitment 30-day trials rather than high-intent buyers, collapsing cohort conversion below the isolated test average.
         proof: "Sunflower sobriety app (founder Koby Conrad, $1M run rate in 10 months, Sub Club): a 30-day trial beat a 7-day trial on RPI in an isolated test, but upon full rollout ad algorithms found lower-intent users who never converted and erased the win."
         src: https://subclub.fm/episodes/why-this-1m-app-wants-to-go-free-koby-conrad-sunflower
+      - id: MKT-295
+        subdomain: meta_capi_cod_attribution
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: IN
+        if: Running Meta Ads for an Indian D2C storefront where 50-70% of checkout volume arrives via Cash-on-Delivery.
+        forbid: DO NOT fire the Meta Pixel or CAPI Purchase event immediately when a shopper clicks Place Order on an Indian COD checkout.
+        unless: Storefronts with >85% prepaid order share where checkout completion closely matches realized delivered revenue.
+        instead: Hold COD checkout events server-side (via sGTM or webhook middleware) as a custom COD_Submitted event, and fire the official Purchase or Delivered CAPI event only after WhatsApp/OTP confirmation or 3PL delivery confirmation while feeding RTO_Order back as a negative signal.
+        why: "When 30-50% of COD orders are fake or rejected at the doorstep, firing Purchase at checkout trains Meta's bidding algorithm to find more impulse-clicking non-payers—inflating Ads Manager ROAS while draining cash on dead shipping fees."
+        proof: PixelFly delayed-tracking benchmarks and Amazon SmartBiz CAPI setups report 30-50% of unverified COD checkouts cancel or RTO in India/Bangladesh; holding Purchase until confirmation/delivery yields >95% conversion-signal accuracy and stops Meta from optimizing for fake buyers.
+        src: https://pixelfly.io/delayed-purchase-tracking-cod-orders
       - id: MKT-178
         subdomain: itp_client_cookie_truncation
         tier: S
@@ -2669,6 +2941,21 @@ stages:
         why: "Willingness-to-pay, payment friction, and plan elasticity differ sharply across OS ecosystems and currencies (e.g., $9.99/week is mid-tier in the US but premium in Brazil); pooling heterogeneous segments produces Simpson's-like cancellation that hides real regional wins and losses."
         proof: "Adapty illustrates that a price increase winning +15% in the US and losing -20% in Latin America blends to a false draw, causing teams to keep suboptimal prices everywhere; Adapty's 2026 data ranks localization #1 in LTV win rate (62.3% vs 34.6% for visuals), and Daily Horoscope lifted trial starts 183% via country-localized paywalls."
         src: https://adapty.io/blog/paywall-ab-testing-mistakes/
+      - id: MKT-294
+        subdomain: promotional_pricing_trust
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: BR
+        if: "Running seasonal mega-sale promotional campaigns for Brazil's Black Friday or Mexico's El Buen Fin."
+        forbid: "DO NOT artificially inflate catalog prices weeks before Brazil's Black Friday or Mexico's El Buen Fin only to slash them back to baseline."
+        unless: Exclusive limited-edition multi-SKU holiday bundles that have no prior standalone historical price anchor.
+        instead: Display transparent 30-to-60-day price histories on hero SKUs, concentrate genuine discounts on targeted clearance stock, and tighten anti-fraud velocity checks on abnormally high-ticket baskets during the sale spike.
+        why: "Consumers and price-tracking watchdogs (PROCON, Reclame Aqui, PROFECO) scrape pre-event prices and publicly shame fake markups as 'Black Fraude', while surging promotional traffic simultaneously camouflages high-ticket fraud attacks."
+        proof: "Merchant Fraud Journal (citing Serasa Experian) and Actowiz El Buen Fin studies report over 60% of Mexican shoppers suspect pre-sale markup manipulation, Brazilian buyers punish 'Black Fraude' on Reclame Aqui, and fraudulent Black Friday orders in Brazil average 68% higher basket values than legitimate orders."
+        src: https://www.merchantfraudjournal.com/black-friday-fraud-orders-in-brazil-ran-68-above-legitimate-orders-serasa-experian-data-shows/
       - id: MKT-141
         subdomain: direct_response_reputation_risk
         tier: B
@@ -2695,3 +2982,18 @@ stages:
         why: Without ATT consent (~65-80% opt-out), IDFA is zeroed and deterministic click-to-subscription attribution vanishes; keeping attribution, paywall, and StoreKit revenue in separate tools leaves ad algorithms optimizing on blind or biased modeled signals.
         proof: Meta reported a projected $10B lost revenue hit for 2022 after iOS 14.5 ATT pushed global opt-in rates down to ~20-35%, breaking deterministic cross-app ad attribution for Meta and Snap.
         src: https://subclub.com/episode/performance-marketing-in-a-post-idfa-world
+      - id: MKT-300
+        subdomain: d2c_platform_roas_vs_cm3
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        if: You review weekly paid social performance in Ads Manager showing 3.5x–4.2x ROAS while cash reserves shrink or fail to match projected profits.
+        forbid: DO NOT allocate Shopify D2C ad budgets using Meta or TikTok platform-reported ROAS without reconciling against storewide MER and CM3.
+        unless: You run deterministic holdout or geo-lift incrementality experiments that calibrate platform-specific attribution multipliers against verified bank deposits.
+        instead: Manage weekly scaling ceilings via blended MER (Shopify net revenue / total ad spend) and CM3 after COGS, 3PL fulfillment, gateway fees, and return reserves.
+        why: Ad platforms take credit for organic and branded search demand while remaining blind to landed product, shipping, and refund costs—making 4x dashboard ROAS routinely coincide with negative real cash flow.
+        proof: Ask-Luca reports post-iOS 14.5 Meta statistically models ~70% of conversions and over-reports attributed revenue by 20%–40% while omitting 35%–50% COGS and €8–€18 fulfillment, causing D2C founders to understate true CAC by 40%–60%.
+        src: https://ask-luca.com/blogs/declining-platform-roas-vs-true-profitability

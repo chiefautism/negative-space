@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 238
-  code_provable: 42
-  informal_only: 196
-  diamond_s3: 41
+  total: 261
+  code_provable: 45
+  informal_only: 216
+  diamond_s3: 46
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -92,6 +92,21 @@ walls:
     why: Friction piles transfer the building dead load into the intermediate sand layer, which distributes elevated effective vertical stress across and beyond the footprint into the underlying overconsolidated clay, driving years-long slow pore-water drainage and uneven consolidation tilt.
     proof: "Millennium Tower (San Francisco, completed 2009): 58-story, 605-ft concrete tower supported by ~950 precast friction piles (~80 ft long) driven into Marine Sands (40-90 ft) above Old Bay Clay (90-220 ft) instead of bedrock (>200 ft) settled ~17 inches vertically by July 2017 vs. 6 inches total expected (1 inch by completion plus 5 inches long-term), per the July 28, 2017 City & County of San Francisco Structural Safety Review Report."
     src: https://media.api.sf.gov/documents/MillenniumTowerSafetyReviewReport_EyBYQaD.pdf
+  - id: REAL-445
+    subdomain: retainage_cash_trap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    if: Pricing a competitive subcontract at a 4% to 6% net profit margin under a prime contract that withholds 10% retainage on every monthly progress draw until project closeout.
+    forbid: "NEVER treat 5%–10% contractual retainage as \"guaranteed late profit\" without financing its cash-flow gap or pricing the cost of working capital into your base bid."
+    unless: Zero-retainage contracts, rapid 30-day closeouts, or public jobs where retainage sits in an interest-bearing escrow account payable to the contractor.
+    instead: Price working-capital financing costs directly inside bids and change orders, negotiate retainage step-downs at 50% completion, and secure credit capacity before peak negative cash troughs hit.
+    why: Withholding 10% retainage on a 5% net-margin job locks up 200% of total expected profit, turning the contractor into an involuntary zero-interest lender who remains cash-negative at 100% completion until closeout disputes resolve.
+    proof: "Billd's 2025 National Subcontractor Market Report (800+ pros) showed firms that priced working-capital costs into bids achieved 24% profit margins vs. 17% for those that didn't; Python cash-flow math confirms 10% retainage on a $2M, 5%-margin job withholds $200,000 against $100,000 total profit ($-100k cash deficit before release)."
+    src: https://www.constructiondive.com/news/subcontractors-cash-flow-profit-payment/746232/
   - id: REAL-028
     subdomain: structural_framing
     tier: S
@@ -356,6 +371,34 @@ walls:
     why: "40 CFR 312.22 legally assigns five AAI elements—environmental cleanup lien searches (312.25), specialized knowledge (312.28), purchase price vs. uncontaminated FMV (312.29), commonly known facts (312.30), and obviousness (312.31)—to the prospective landowner; leaving them unassigned voids AAI even when the consultant's report looks complete."
     proof: "Per 40 CFR Part 312 (referenced in iSi Environmental's 40 CFR 312 regulatory breakdown and EPA's ASTM E1527-21 rule at 87 FR 76578, effective Feb. 13, 2023), a Phase I consultant's report omits the five 40 CFR 312.22 buyer inquiries unless assigned and documented, while an unrecorded discounted purchase price under 312.29 or undisclosed data gap under 312.20(g) voids BFPP and innocent landowner defenses."
     src: https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/
+  - id: REAL-455
+    subdomain: house_flipping_financing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Selecting a hard-money or private construction lender for a fix-and-flip project
+    forbid: NEVER pick a hard-money lender solely on a 1-2% lower interest rate without vetting their construction draw inspection and disbursement turnaround time
+    unless: Financing a light cosmetic flip entirely with internal cash reserves where lender draws are not needed until completion.
+    instead: Vet lenders specifically for 48-hour draw turnaround after inspection and maintain an internal liquid cash buffer so subcontractors are paid immediately at milestone completion regardless of lender back-office lag.
+    why: A lender whose back office takes 1 to 3 weeks to inspect and release draw funds starves the contractor of cash flow, causing crews to walk off to active job sites; remobilizing departed subs adds 30+ days of dead time that destroys far more profit in carry costs than a 1% lower rate saves.
+    proof: "BiggerPockets flipper postmortem (\"The Silent Profit Killer: Draw Delays\") documents 1-3 week hard-money draw freezes causing contractors to walk off jobs, setting timelines back 30 days vs 48-hour draw lenders."
+    src: https://www.biggerpockets.com/forums/67/topics/1296826-the-silent-profit-killer-draw-delays
+  - id: REAL-460
+    subdomain: rental_tenant_screening
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Calling rental references while screening prospective long-term residential tenants
+    forbid: "NEVER stop landlord verification at the applicant's current landlord or call unverified cell phone numbers typed onto the application"
+    unless: Applicant is relocating from long-term family homeownership with verified deed history and zero prior rental history.
+    instead: Always call the prior-to-last landlord (two residences back) and cross-check property ownership via public tax assessor records before dialing.
+    why: "A current landlord desperate to evict or offload a late-paying, destructive tenant has a direct financial incentive to give a glowing reference so the problem moves out; the prior landlord has zero stake in the move and tells the truth—while assessor checks catch fake \"friend\" references."
+    proof: "Mission Realty (RentingRichmond) & Landager screening postmortems flag current-landlord glowing-reference traps and friend-number spoofing, noting bad-tenant turnover and eviction costs consume 1.5 to 3 months' rent per incident."
+    src: https://rentingrichmond.com/blog/screening-mistakes-that-lead-to-bad-tenants/
   - id: REAL-261
     subdomain: value_add_revenue_vs_capex_risk
     tier: A
@@ -471,6 +514,34 @@ walls:
     why: "Even a fully compliant BFPP exempt from personal CERCLA Section 107(a) liability faces a statutory Section 107(r) windfall lien up to the value increase attributable to EPA's cleanup, persisting without statute-of-limitations expiration until satisfied or all response costs are recovered."
     proof: "EPA's Bona Fide Prospective Purchasers and New Amendments to CERCLA memorandum (CERCLA Sections 101(40), 107(r), 107(r)(2), Brownfields Amendments enacted Jan. 11, 2002) confirms a Section 107(r) windfall lien attaches automatically when U.S. response costs are incurred—notwithstanding Section 113 limitations—up to the FMV increase at sale or disposition, requiring a pre-closing Section 107(r)(2) settlement to secure financing."
     src: https://www.epa.gov/sites/default/files/documents/bonf-pp-cercla-mem.pdf
+  - id: REAL-446
+    subdomain: bid_day_scope_gaps
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Awarding trade packages under bid-day deadline pressure by picking the lowest lump-sum subcontractor quote without reading every exclusion, qualification, and Division 01 interface.
+    forbid: NEVER award the lowest subcontractor bid on total price alone without a line-by-line scope-gap audit across adjacent trade boundaries and exclusions.
+    unless: Pure unit-price contracts with explicit owner-verified quantities where excluded scope items are separately bid or self-performed under a dedicated allowance.
+    instead: "Build a trade-interface scope checklist from the drawings and Division 01 requirements, level every bidder's exclusions side-by-side, and insert explicit plug allowances or pre-award scope addenda for boundary items before signing subcontracts."
+    why: "A bid is often lowest precisely because the subcontractor excluded gray-area boundary work that adjacent trades also excluded; on a lump-sum or GMP prime contract, the owner already bought a complete building, so unpriced gaps drain straight from the GC's fee."
+    proof: "MeltPlan's preconstruction scope-gap analysis documents that boundary items excluded by adjacent trades (firestopping, blocking/backing, cutting and patching, equipment connections, testing/commissioning support) slip past bottom-line leveling and hit the GC's fee; SFAA data shows margin squeeze drove US surety loss ratios to 24.9% in 2024."
+    src: https://www.meltplan.com/glossary/what-is-scope-gap
+  - id: REAL-461
+    subdomain: rental_tenant_screening
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Verifying applicant income during tenant onboarding for residential rentals
+    forbid: NEVER approve a tenant solely on uploaded PDF paystubs or automatically reject small-business employees flagged by static PDF fraud-detection software
+    unless: Government housing-voucher tenants whose guaranteed subsidy portion is verified directly via the issuing housing authority portal.
+    instead: Verify income at the source via direct bank-account ACH deposit streams or login-based payroll APIs (e.g., The Work Number), and look up employer HR phone numbers independently on corporate registries or LinkedIn instead of dialing numbers on the application.
+    why: "Online \"paystub factories\" generate flawless PDFs paired with a friend's phone number as \"HR,\" slipping past visual inspection; conversely, automated document scanners frequently false-positive on legitimate QuickBooks, Wave, or Patriot Payroll templates from small employers, costing operators qualified tenants and days of $100-$200/day vacancy bleed."
+    proof: Landager & Burnt fraud-detection analyses document both widespread paystub-factory PDF spoofing and automated scanner false positives on QuickBooks/Wave/Patriot payrolls causing $100-$200/day urban vacancy losses.
+    src: https://burnt.com/blog-the-false-positive-problem-when-fraud-detection-tools-reject-good-tenants
   - id: REAL-012
     subdomain: electrical_systems
     tier: S
@@ -723,6 +794,36 @@ walls:
     why: Bridge-loan extensions require meeting minimum DSCR thresholds (often >1.25x) and purchasing fresh interest-rate caps; after rapid SOFR hikes, replacement cap premiums exceed operating cash flow and force principal buy-ups to cure DSCR, exhausting modest reserves and triggering capital calls or foreclosure.
     proof: "Trepp's July 20, 2023 study of $3.6 billion in CRE CLO bridge loans across five multifamily syndicators (Tides Equities, GVA Investments, Nitya Capital, ZMR Capital, Rise48 Equity) documented 96% floating-rate debt, a 0.98x weighted-average DSCR (NCF) on CRE CLO loans versus 1.70x on CMBS, and 80% maturing by end-2024 unable to clear 1.25x extension hurdles or buy new rate caps."
     src: https://www.trepp.com/trepptalk/multifamily-syndicators-come-under-scrutiny-cre-clo-floating-rate
+  - id: REAL-454
+    subdomain: str_underwriting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    if: Underwriting a short-term rental acquisition using AirDNA Rentalizer or peak-season comps
+    forbid: NEVER underwrite a short-term rental acquisition at 100% of AirDNA projected gross revenue or extrapolate peak-season months across the year
+    unless: Buying an established STR with 24+ months of audited P&L statements and verified booking-platform payout exports in a year-round non-seasonal urban market.
+    instead: Apply a 15% haircut to both AirDNA projected ADR and occupancy (underwrite at 85% ADR and 85% occupancy), cross-check local competitor calendars in off-peak months, and verify historical bank statements on existing listings.
+    why: AirDNA aggregates zip-code scraped data that includes gross figures before platform fees and cannot distinguish custom layouts, view corridors, or off-season demand troughs; fixed overhead (mortgage, utilities, insurance) keeps burning 12 months a year even when winter occupancy collapses.
+    proof: MagicBnB underwriting benchmark (85% ADR x 85% occupancy margin-of-safety rule); python_math_sim confirms extrapolating 4 peak months ($320 ADR, 85% occ = $97,920/yr) yields +$25,978 net vs -$9,520 annual loss when modeling true shoulder ($220, 55%) and off-season ($150, 28%) troughs against $4,200/mo fixed carry.
+    src: https://magicbnb.io/blog/how-to-read-airdna-data-without-overpaying
+  - id: REAL-456
+    subdomain: house_flipping_rehab
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    if: Underwriting holding costs, loan carry, and exit timing on a residential fix-and-flip
+    forbid: NEVER model flip holding costs on a best-case 8-week rehab schedule or omit 8-10% selling costs from Maximum Allowable Offer math
+    unless: Executing a repeatable 3-week paint-and-flooring lipstick flip with pre-ordered materials and a locked retail buyer.
+    instead: Stress-test every flip MAO against a 2x rehab duration (+60-90 days carry for permits, inspections, and seasonal DOM slowdown), include 8-10% fixed selling costs, and add a 10-20% rehab contingency buffer.
+    why: Hard-money interest (10-15%+ annualized), vacant property insurance, taxes, and utilities burn cash daily without adding value; when delays push listing past spring into late fall, rising Days on Market compounds the carry bleed and forces price cuts.
+    proof: "J. Scott (\"The Book on Flipping Houses\") 8-10% fixed selling-cost & 10-20% contingency rule; python_math_sim on a $300k ARV flip ($160k buy, $50k rehab, $2,750/mo carry) shows a 3-month overrun + 15% rehab bump slashes net profit 32.0% ($49,250 to $33,500)."
+    src: https://reiprime.com/book-review/flipping-houses-j-scott
   - id: REAL-008
     subdomain: electrical_code
     tier: S
@@ -1889,6 +1990,62 @@ walls:
     why: "Ground rent sits senior to all leasehold debt and equity with zero NOI elasticity; once building cash flow or sponsor liquidity fails to cover fixed monthly ground rent, lease termination strips 100% of the lessee's equity and improvements back to the fee owner in weeks."
     proof: "Cooper Union's Sept. 27, 2024 presidential update confirmed R&S Chrysler LLC (RFR), ground lessee of the Chrysler Building since 2019 on Cooper's 1902 land asset, stopped making monthly ground lease payments in 2024, triggering Cooper Union's Sept. 13, 2024 termination notice effective Sept. 27, 2024 and direct takeover of tenant rent collection via Cushman & Wakefield."
     src: https://cooper.edu/about/presidents-messages/update-chrysler-building
+  - id: REAL-441
+    subdomain: design_completeness
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: "Facing schedule pressure from an owner to mobilize excavation, foundations, or steel while the architect's drawings are still at 50-60% progress sets or marked \"Not For Construction.\""
+    forbid: NEVER mobilize field crews or lock a lump-sum or GMP price on incomplete progress drawings without written scope assumptions and a 10% design-development contingency.
+    unless: Pure cost-plus or Time-and-Materials enabling packages where design evolution directly adjusts contract price and schedule without a cap.
+    instead: Split fast-track releases into discrete packages with hard Definition-of-Done gates, review all pricing assumptions with the designer pre-GMP, and carry a dedicated 10% to 20% design-evolution contingency.
+    why: Quantities and structural complexity invariably grow between 60% progress drawings and 100% issued-for-construction sets; once crews are in the dirt, field clashes and missing details force tear-outs while the contractor absorbs unpriced scope under a fixed or capped price.
+    proof: "In Middlesex Corp. v. Fay, Spofford & Thorndike (Mass. Super. Court, 2019), the design-builder locked pricing on preliminary drawings with only a 1-2% contingency against expert testimony requiring 10%, resulting in $4M of unrecovered structural steel overrun; HKA's 9th CRUX Insight report found design failures drive 40.5% of global project disputes."
+    src: https://gotlawstl.com/fast-track-design-build/
+  - id: REAL-443
+    subdomain: subcontractor_deposits
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: A specialty subcontractor demands a 30% to 50% upfront deposit at contract signing before mobilizing labor or delivering materials to the jobsite.
+    forbid: "NEVER disburse more than 30% upfront as an unverified lump-sum deposit directly to a subcontractor's operating account without factory PO proof, joint checks, or lien waivers."
+    unless: Custom-fabricated equipment (e.g., structural steel or architectural millwork) requiring a non-refundable manufacturer deposit, provided funds go via joint check to the vendor or bonded stored-material agreement.
+    instead: Cap mobilization draws at 2% to 5%, pay custom material deposits via joint checks to the supplier or upon verified bill-of-lading/stored-material inspection, and exchange every dollar for a matching conditional lien waiver.
+    why: "Handing 30%+ cash upfront removes your financial leverage before physical progress occurs; a distressed sub uses your deposit to plug holes on older jobs, defaults mid-project, and leaves unpaid suppliers filing mechanics' liens that force you to pay twice."
+    proof: Levelset payment risk analysis shows heavily front-loaded deposits leave GCs and owners paying far ahead of physical work, while the Surety & Fidelity Association of America (SFAA) reported US surety direct loss ratios hit 24.9% in the first nine months of 2024—a five-year high driven by subcontractor defaults.
+    src: https://www.levelset.com/blog/front-load-schedule-of-values/
+  - id: REAL-449
+    subdomain: utility_daylighting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Breaking ground with mechanical excavators or trenchers near painted surface locate marks or as-built utility drawings without physically exposing buried lines first.
+    forbid: "NEVER dig mechanically within tolerance zones of painted utility marks without physically daylighting (\"potholing\") buried pipes and cables via hand digging or vacuum excavation first."
+    unless: Shallow hand-grading (<12 inches) in verified virgin fill after documented ground-penetrating radar (GPR) and utility clearance confirm zero buried infrastructure.
+    instead: Spend $300–$800 per hydro or vacuum pothole to visually confirm the exact depth, diameter, and horizontal offset of every crossing utility before mechanical trenching begins, and log depth photos in the daily site report.
+    why: As-built utility drawings and surface paint marks routinely miss actual pipe depth and lateral drift; a single backhoe strike triggers tens of thousands in direct repair bills plus a 29:1 multiplier in crew standby, sub remobilization, idle equipment rent, and schedule delays.
+    proof: Common Ground Alliance (CGA) data cited by TerraFlow Geomatics shows an excavator hits a buried line every 60 seconds in North America (>400,000 US strikes/year, $30B annual cost, $56,000 average direct repair, >$100,000 for high-pressure gas), while UK case-study research found indirect/social costs hit a 29:1 ratio over direct repairs ($1.6M total impact per $56k strike).
+    src: https://www.terraflow.ca/resources/blog/the-30-billion-problem-how-much-utility-strikes-actually-cost-your-business
+  - id: REAL-458
+    subdomain: house_flipping_due_diligence
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Acquiring a pre-1980s house or a property with mature front-yard trees for flipping or rental hold
+    forbid: DO NOT assume underground sewer lines are intact just because toilets flush and drains run during a walk-through
+    unless: New construction or properties with documented PVC sewer lateral replacement verified by recent municipal permit records.
+    instead: Order a $150-$250 video sewer camera scope during the inspection contingency window on every pre-1980s home or tree-lined lot before closing.
+    why: Clay tile, cast iron, and Orangeburg pipes silently develop root intrusion, bellies, and structural collapses underground; discovering a crushed main line post-closing under a concrete driveway or city sidewalk turns a minor plumbing repair into a catastrophic unbudgeted excavation.
+    proof: BiggerPockets flipper due-diligence postmortems cite $150-$250 sewer scopes preventing $10,000-$20,000 main-line replacements—and $30,000-$40,000+ when excavation runs beneath concrete driveways or municipal sidewalks.
+    src: https://www.biggerpockets.com/forums/67/topics/1219457-i-am-wondering-about-a-sewer-scope-thoughts
   - id: REAL-227
     subdomain: dam_cascade_hydrology
     tier: A
@@ -2597,6 +2754,76 @@ walls:
     why: Early shoring removal (~3 days post-pour) dumps heavy immature concrete weight onto bare, non-composite steel beams before the slab develops stiffness or bond, overloading under-designed members into progressive collapse.
     proof: "Hard Rock Hotel New Orleans (October 12, 2019; OSHA citations): 16th-floor steel beams were severely under-designed, beam shoring/falsework plans were missing on site, and temporary shores were stripped as early as 3 days post-pour before upper floors collapsed (3 workers killed)."
     src: https://www.osha.gov/news/newsreleases/dallas/20200403
+  - id: REAL-444
+    subdomain: long_lead_windows
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Ordering a multi-unit custom aluminum or clad-wood window package (8 to 14+ weeks lead time) during framing or relying on preliminary architectural window schedules without verified field dimensions.
+    forbid: NEVER release a custom window factory order using rough architectural estimates, and NEVER wait until rough framing is finished before initiating the glazing submittal queue.
+    unless: Replacement jobs using standard stock window sizes held in local distributor warehouse inventory, or pre-framed openings built strictly to pre-ordered factory dimensions.
+    instead: Lock glass specs (U-factor/Low-E) and custom RAL finishes early, pull verified rough-opening width, height (to the nearest 1/8 inch), and wall-depth specs as framing plans lock, and obtain written factory confirmation before production starts.
+    why: Custom window lead times only start after shop drawings and exact 1/8-inch rough-opening specs are confirmed; late orders or mismeasured openings leave the building envelope open for months, stalling insulation, drywall, and interior finishes through bad weather.
+    proof: Gladiator Window & Doors production benchmarks show custom aluminum packages require 8–14 weeks (vs. 1–3 weeks for stock), specialty Low-E glass for U-factors <=0.30 adds 1–2 weeks, and unconfirmed 1/8-inch rough-opening specs stall engineering queues by 1–2+ weeks before fabrication begins.
+    src: https://gladiatorwindowanddoors.com/blogs/news/aluminum-window-lead-times-how-long-do-custom-windows-take
+  - id: REAL-447
+    subdomain: concealed_conditions
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Pricing a fixed-price renovation of an older building where structural framing, subfloors, plumbing, or wiring are concealed behind intact drywall, tile, or plaster.
+    forbid: NEVER sign a lump-sum remodeling contract that prices behind closed walls without either a paid exploratory demolition phase or an explicit concealed-conditions exclusion clause.
+    unless: New ground-up construction on verified geotechnical soils where no existing concealed structure exists, or cost-plus remodeling contracts where unforeseen repairs pass through transparently.
+    instead: Sell a standalone Time-and-Materials (T&M) investigative demolition phase to open key wall and floor cavities first, photo-document existing framing and MEP, and lock the fixed-price build contract only after hidden conditions are exposed.
+    why: Homeowners treat a fixed price as an absolute guarantee regardless of hidden dry rot, knob-and-tube wiring, or undersized joists; discovering hidden structural defects mid-job without exploratory demo turns into an unpaid scope battle that wipes out job profit.
+    proof: Remodeling practitioners in Journal of Light Construction (JLC) emphasize that standard contingency allowances rarely cover severe hidden dry rot or structural/code failures, recommending separate T&M exploratory demolition phases and explicit concealed-conditions exclusions before fixing a remodeling price.
+    src: https://www.jlconline.com/business/change-orders-for-design-builders_o/
+  - id: REAL-448
+    subdomain: moisture_acclimation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Compressing the interior finish schedule by delivering or installing hardwood flooring over concrete slabs while drywall joint compound, plaster, or primer coats are still drying or before permanent HVAC is operational.
+    forbid: NEVER deliver or install hardwood flooring until all wet trades are 100% dry, permanent HVAC has run at service conditions for 5+ days, and ASTM F2170 in-situ concrete RH probes pass limits.
+    unless: Installing waterproof inorganic finishes (such as porcelain tile over a high-RH-rated uncoupling/vapor membrane) or bare concrete sealing.
+    instead: Sequence wet trades (concrete, drywall mud, texture, prime) to full completion first, stabilize interior climate at 60–80°F and 30–50% RH via permanent HVAC for 5–7 days, and document 24-hour equilibrated ASTM F2170 probe readings (typically <=75% RH) before wood delivery.
+    why: Drywall mud injects hundreds of gallons of water into interior air that wood absorbs before installation, while concrete slabs emit hidden vapor long after looking surface-dry; rushing wood in causes severe cupping, buckling, and voided manufacturer warranties.
+    proof: National Wood Flooring Association (NWFA) installation guidelines prohibit wood delivery until wet trades are dry and permanent HVAC runs at living conditions; Protimeter ASTM F2170 standards require drilling 40%-depth slab probes with 24-hour equilibration (replacing unreliable surface calcium chloride tests) to prevent slab-moisture cupping and $7k–$15k+ callbacks.
+    src: https://blog.protimeter.com/blog/astmf2170-regulation-concrete-rh-testing
+  - id: REAL-451
+    subdomain: daily_cost_visibility
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Reviewing project labor, material, and change-order profitability only when the accounting team closes the monthly books 7 to 15 days after month-end.
+    forbid: NEVER manage active field labor productivity and cost variances using monthly financial closes that arrive 30 to 45 days after the money is spent.
+    unless: Tiny fixed-duration jobs under 2 weeks total runtime where final job costing happens immediately upon completion.
+    instead: Track weekly committed costs, field labor hours-to-complete, and pending change-order logs in a live job-cost system connected to field daily reports so variances trigger crew or scope adjustments within days.
+    why: On a fast-moving build, 30 to 45 days of cost blindness turns a moderate crew-productivity bleed or unbilled trade extra into an irreversible overrun long before leadership sees it on the P&L, leaving zero runway to course-correct.
+    proof: "FullClarity's synthesis of McKinsey Global Institute (85% of projects over budget across 20 countries, 28% average overrun, 95% of construction data unused) and Project Control Academy data shows 30-to-45-day monthly cost lags prevent PMs from catching variances in time, while PMI found communication breakdowns cause one-third of project failures."
+    src: https://fullclarity.com/construction-cost-overruns-causes-and-fixes/
+  - id: REAL-459
+    subdomain: house_flipping_due_diligence
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Specifying finishes and pulling ARV comps for a residential flip
+    forbid: "NEVER install luxury finishes above the neighborhood buyer pool's ceiling or cross a \"double-yellow-line\" arterial barrier when selecting ARV comps"
+    unless: Repositioning an infill property in a rapidly gentrifying historic district where recent 90-day comps already prove upper-tier sales velocity.
+    instead: Match finish grade strictly to the tightest 90-day comps within a half-mile radius in the same school zone and micro-pocket, and apply an automatic >=10% ARV haircut for properties backing onto busy roads or commercial strips.
+    why: Buyers shopping in a $300k starter neighborhood will not pay $380k for waterfall marble islands and designer fixtures because appraisals and buyer budgets hit a hard neighborhood price ceiling; meanwhile, unvetted scope creep on finishes quietly erodes net margin dollar-for-dollar.
+    proof: "BiggerPockets 5-year flipping postmortem documents >=10% micro-location value penalties on busy roads / wrong sides of \"double-yellow lines\" and unrecoverable CapEx loss from luxury over-improvements."
+    src: https://www.biggerpockets.com/blog/10-lessons-learned-from-5-years-flipping
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -2674,3 +2901,101 @@ walls:
     why: "Locking in below-market stepped rents without an independent FMV valuation permanently impairs the fee owner's endowment cash flows while creating rigid multi-decade escalations that destabilize future lessees when office market rents diverge."
     proof: As documented by the Committee to Save Cooper Union, in 2006—12 years before the Jan. 1, 2018 expiration—Cooper Union trustees (including William Sandholm, COO of Tishman Speyer client Rose Associates) renegotiated the Chrysler Building lease to $32.5M in 2018 (one-third of the $97.5M value implied to the WSJ), $41M in 2028, and $55M in 2038; Abu Dhabi Investment Council paid $800M for 90% of the leasehold in 2008 versus a 2009 $420M lease-stream appraisal.
     src: http://savecooperunion.org/updates/what_if_coopers_annual_rent_from_the_chrysler_building_was_tripled.php
+  - id: REAL-442
+    subdomain: change_order_execution
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: "A homeowner, owner's rep, or architect casually asks the superintendent or lead carpenter during a site walk to move a wall, add outlets, or upgrade a finish \"while you're already in there.\""
+    forbid: "DO NOT swing a hammer or authorize field crews to execute any scope change on a verbal promise to \"sort it out on the final invoice.\""
+    unless: Immediate life-safety stabilization in the field (e.g., shoring an active collapse or stopping live water intrusion), documented immediately with timestamped photos and a same-day written directive.
+    instead: "Issue a standardized written Change Order or Additional Work Authorization specifying cost and schedule days, get the client's signature—and upfront payment where policy allows—before touching the work, and incentivize field leads to capture paperwork."
+    why: Verbal field changes break document control so downstream trades build to the master drawings and create tear-out rework, while clients forget casual authorizations by closeout and attempt to renegotiate lump-sum balances when emotional fatigue sets in.
+    proof: "Journal of Light Construction (JLC) remodeling operators report that collecting change order payments upfront upon signature prevents end-of-job renegotiations and sticker shock (averaging $750 per change order even on $10,000 jobs), while PlanGrid/FMI's survey of 600 pros found miscommunication drives 26% of rework."
+    src: https://www.jlconline.com/remodeling/collect-change-order-payments-up-front-collect-at-the-end-of-the-job/
+  - id: REAL-457
+    subdomain: house_flipping_rehab
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Paying general contractors or subcontractors on a residential renovation or flip
+    forbid: "NEVER pay contractors large upfront deposits (>10-20%) or issue weekly calendar payments (\"every Friday\") detached from completed scope"
+    unless: Ordering bespoke, non-returnable custom cabinetry or specialty windows paid directly to the supply house rather than through the contractor.
+    instead: Lock an itemized line-by-line Scope of Work before Day 1, tie every draw strictly to verified milestone completion (e.g., rough MEP passed inspection, drywall hung/taped), and require signed written change orders for any addition.
+    why: Paying by the calendar or advancing 40-50% upfront destroys your only leverage when productivity stalls; if a contractor burns through advance funds or abandons the site mid-project, hiring a replacement crew to finish half-done work costs a massive rescue premium.
+    proof: BiggerPockets & J. Scott flip execution playbooks enforce <=10-20% material deposits max and milestone-gated draws verified on-site before releasing funds.
+    src: https://www.biggerpockets.com/bpp10-j-scott-podcast-flipping-101
+  - id: REAL-450
+    subdomain: pre_pour_inspection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Ready-mix concrete trucks are scheduled for a morning footing, wall, or elevated deck pour while trades are still finishing conduit sleeves, anchor bolts, or rebar ties.
+    forbid: NEVER release concrete trucks to the site or start pumping before a dedicated pre-pour checklist verifies formwork bracing, rebar cover/ties, and rigidly secured MEP embeds/anchor bolts.
+    unless: Non-structural temporary mud slabs or site-leveling lean concrete pours containing zero reinforcement, embeds, or dimensional load-bearing tolerances.
+    instead: Enforce a hard pre-pour inspection gate the afternoon prior using a signed digital checklist (subgrade/vapor barrier, form dimensions/bracing, rebar spacing/chairs, anchor bolts/sleeves tied rigidly, pour access/weather plan) with timestamped photos.
+    why: Once concrete hits the chute, a shifted anchor bolt, missing conduit sleeve, or blown-out form turns a 15-minute fix into jackhammering cured concrete, epoxy-doweling delays, structural sign-offs, and rejected inspections that derail downstream framing.
+    proof: Corfix concrete pre-pour inspection protocols establish verified hold points across formwork bracing, rebar clearances/chairs, subgrade/vapor barriers, and rigidly tied embeds/waterstops because post-pour tear-outs drive a major share of the 5% average direct field rework documented by CII.
+    src: https://www.corfix.com/pre-pour-concrete-checklist-download-page/
+  - id: REAL-452
+    subdomain: field_document_control
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Issuing updated architectural or MEP bulletins, RFI responses, or addendum sheets via email while field foremen continue building from rolled paper sets or cached PDFs in the job trailer.
+    forbid: NEVER leave superseded paper drawings or un-logged email RFI attachments in active field circulation where foremen can install from outdated revisions.
+    unless: Single-sheet minor repair jobs with zero design revisions or multi-trade coordination.
+    instead: Maintain a single cloud-synced master drawing set on field tablets with automatic slip-sheeting, physically red-stamp or remove superseded trailer paper sets, and require superintendents to log and brief every revision before layout begins.
+    why: When field staff hunt across scattered emails and paper rolls for revised cut sheets, trades install partitions, penetrations, and rough-ins to obsolete coordinates—triggering demolition, schedule conflicts, and margin-eroding rework.
+    proof: "The PlanGrid & FMI \"Construction Disconnected\" survey of 600 US construction pros (49% GCs, 36% specialty trades) found personnel lose 14+ hours/week to non-optimal work—including 5.5 hours/week hunting for revised drawings/cut sheets and 4 hours/week assessing rework—costing $177B/year, with 22% of rework ($14.3B) traced to poor project information."
+    src: https://www.constructiondive.com/news/industry-could-be-overspending-177b-per-year-study-finds/529450/
+  - id: REAL-462
+    subdomain: rental_asset_management
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Leasing single-family or multi-family rental units under vacancy pressure
+    forbid: DO NOT waive pet-damage deposits, skip third-party pet screening, or wait until move-out to inspect the interior of an occupied rental unit
+    unless: Commercial triple-net (NNN) leases where the tenant contractually bears full interior repair and restoration responsibility.
+    instead: Require standardized third-party pet profiles on every animal, collect non-refundable pet fees and monthly pet rent where permitted, and run scheduled bi-annual interior maintenance walk-throughs (filter changes + leak/pet checks).
+    why: "Unapproved pets and unchecked interior wear turn minor scratches into urine-soaked subfloors requiring full Kilz sealing, subfloor replacement, and chewed-door remediation that wipe out years of cash flow—while a 1.5-3 months' rent turnover hit compounds the loss."
+    proof: "Landager property operations benchmarks report bad-tenant/damage turnovers cost 1.5 to 3 months' rent, while healthy portfolios enforce bi-annual interior inspections and <5% annual vacancy / >=95% on-time rent collection by the 5th."
+    src: https://landager.com/en/blog/tenant-screening/5-tenant-screening-mistakes-that-cost-landlords
+  - id: REAL-453
+    subdomain: rework_cost_capture
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Running commercial or industrial builds where frequent client scope tweaks and late consultant design details tempt crews to proceed out-of-sequence or rework completed assemblies informally.
+    forbid: NEVER proceed with out-of-sequence installation around late design details or absorb undocumented owner scope tweaks without formal notice and photo-tracked rework cost logs.
+    unless: Pre-approved design-assist allowances where minor field routing adjustments are explicitly budgeted inside the GMP trade contingency.
+    instead: Log every late design bulletin, RFI delay, and scope deviation in real time with photo-documented labor and material hours, and hold affected work zones until coordinated shop drawings and signed change directives clear.
+    why: Direct field rework averaging 5% of contract value completely wipes out typical 1.5% to 3% GC net profit margins; absorbing out-of-sequence disruption without contemporaneous logs forfeits recovery when closeout claims hit.
+    proof: "Construction Industry Institute (CII) data cited by OpenSpace puts direct field rework at an average 5% of total project cost (2%–20% range, or $2.5M on a $50M project), while PlanGrid/FMI tied $31B+ in annual US rework to miscommunication (26%) and bad project info (22%), and HKA's 9th CRUX report found design failures drive 40.5% of global project disputes."
+    src: https://www.openspace.ai/blog/cost-of-rework-in-construction/
+  - id: REAL-463
+    subdomain: rental_asset_management
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Managing inbound tenant maintenance tickets across a residential rental portfolio
+    forbid: "NEVER let non-emergency maintenance work orders sit unaddressed past 72 hours just to \"save cash this month\""
+    unless: Tenant-caused cosmetic requests explicitly excluded under lease terms during the final 30 days prior to a scheduled move-out.
+    instead: Enforce a 24-48 hour turnaround SLA on routine work orders and track monthly portfolio KPIs (vacancy <=3-5%, turnover <=30-50%, on-time rent >=95% by day 5).
+    why: "Slow maintenance turnaround breeds adversarial tenant behavior, drives annual turnover above 60% (costing 1.5-3 months' rent per turn), and lets tiny plumbing or roof leaks rot framing and subfloors into five-figure CapEx emergencies."
+    proof: "Property management KPI benchmarks tie >72-hour maintenance lag directly to >60% annual turnover (vs 30-50% healthy baseline) and 1.5-3 months' rent make-ready/vacancy losses per turnover."
+    src: https://landager.com/en/blog/tenant-screening/5-tenant-screening-mistakes-that-cost-landlords

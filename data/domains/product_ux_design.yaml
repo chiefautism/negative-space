@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Product Design, UX & Human Factors
 focus: Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps
 stats:
-  total: 163
+  total: 171
   code_provable: 4
-  informal_only: 159
-  diamond_s3: 47
+  informal_only: 167
+  diamond_s3: 49
 walls:
   - id: UX-138
     subdomain: paywall_sequencing
@@ -26,6 +26,44 @@ walls:
     src: https://www.youtube.com/watch?v=32vqaJa90kw
     extra_src:
       - https://www.youtube.com/watch?v=hKqLceTPLWM
+  - id: UX-219
+    subdomain: ui_information_density_trust
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_onboarding_paywall_activation
+    stpa: wrong_regime
+    geo: JP
+    confirmations: 2
+    if: Designing or localizing B2B SaaS landing pages, product comparison pages, or enterprise portals for Japanese buyers.
+    forbid: "DO NOT deploy sparse, minimalist Silicon Valley landing pages with a single headline and 'Start Free Trial' button as your primary Japanese market interface."
+    unless: Your product is a consumer visual brand or design-forward mobile app targeting Gen-Z aesthetics where minimalist brand storytelling is the product identity.
+    instead: Build high-information-density Japanese pages featuring explicit technical specs, security badges, full pricing tables, company history, and customer logos upfront as visual trust signals.
+    why: Japanese buyers treat exhaustive upfront specifications and dense disclosures as proof of thoroughness and low risk; sparse pages look unfinished or evasive about hidden fees and edge cases.
+    proof: Brandon Hill (CEO of btrax) and Tim Romero (Disrupting Japan) document over 10+ years of US-Japan localization that high information density builds buyer trust in Japan, whereas sparse Western minimalism triggers suspicion and stalls conversion.
+    src: https://www.disruptingjapan.com/the-lies-myths-and-secrets-of-japanese-ui-design/
+    extra_src:
+      - https://www.eu-japan.eu/sites/default/files/e-commerce_in_japan.pdf
+  - id: UX-220
+    subdomain: zero_defect_packaging_qc
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_core_workflow_mental_models
+    stpa: wrong_regime
+    geo: JP
+    confirmations: 2
+    if: Managing QC acceptance criteria and pre-shipment inspection for cosmetic bottles, cartons, or luxury retail packaging bound for Japan.
+    forbid: NEVER rely on standard ISO 2859-1 AQL cosmetic defect tolerances (such as Major 2.5 or Minor 4.0) when shipping cosmetic or premium retail packaging to Japanese distributors.
+    unless: The shipment consists of internal industrial B2B bulk components hidden inside machinery where retail unboxing appearance is explicitly waived in writing.
+    instead: Enforce zero-defect (Ac=0) visual criteria on primary display surfaces backed by 100% automated optical or multi-stage manual sorting plus 100% vacuum-seal and torque checks against an agreed Visual Defect Catalog.
+    why: Japanese retailers and consumers equate outer packaging flaws with a compromised or unhygienic product inside, turning statistically minor cosmetic variances into full-container quarantines and reverse-logistics losses.
+    proof: Yunshan Packaging and Sunronpack QC standards contrast standard AQL Level II tolerances (Major 2.5 / Minor 4.0) with strict brand requirements where micro-scratches, off-center foil, or trapped dust trigger full-lot rejection and returns.
+    src: https://yunshanpackaging.com/quality-control/
+    extra_src:
+      - https://mindmelt.jp/insights/brands-that-failed-in-japan
   - id: UX-112
     subdomain: medical_device_ui_concurrency
     tier: S
@@ -2133,6 +2171,54 @@ walls:
     why: Early market-leader status evaporates when a competitor eliminates setup drudgery; mainstream consumers overwhelmingly abandon richer tools requiring manual maintenance in favor of effortless automated utility
     proof: "Wesabe (Marc Hedlund) launched 10 months before Mint as the early PFM leader, but manual bank uploads and community tagging lost decisively to Mint's automated aggregation and low-friction onboarding"
     src: https://medium.com/10-thousand-ways-to-fail/why-wesabe-lost-to-mint-c5a439c3f513
+  - id: UX-221
+    subdomain: otoiawase_vs_plg_funnel
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_onboarding_paywall_activation
+    stpa: omitted
+    geo: JP
+    if: Designing the primary conversion funnel and PoC workflow for B2B SaaS in Japan.
+    forbid: NEVER force Japanese B2B buyers exclusively into unassisted self-serve free trials without a prominent human Otoiawase (inquiry form) and pre-scoped pilot criteria.
+    unless: You are selling a bottom-up individual developer utility priced under a few thousand yen per month on personal credit cards.
+    instead: Feature a clear Japanese inquiry form (Otoiawase) alongside trial options, deliver rapid human CS onboarding, and limit pilots to one team for 90 days with 3 pre-agreed conversion metrics.
+    why: Japanese evaluators want human reassurance on security and integration before investing team time; unassisted free trials expire untouched, while open-ended PoCs become unpaid consulting traps.
+    proof: Nihonium (Yuga Koda) and YKBridge highlight that inquiry forms outperform self-serve trials for mid-market/enterprise Japan SaaS, while unscoped PoCs stall indefinitely unless capped at 90 days with 3 written success metrics.
+    src: https://nihonium.io/effective-lead-generation-strategies-for-b2b-saas-in-japan/
+  - id: UX-222
+    subdomain: playtesting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_problem_scope_validation
+    stpa: bad_timing
+    geo: global
+    if: Putting an early work-in-progress vertical slice onto Steam to gather external feedback and telemetry
+    forbid: NEVER publish a rough, feature-incomplete prototype as a public Steam Demo page where players can leave permanent negative reviews
+    unless: Password-protected or unlisted itch.io builds let you run rough public tests without exposing a Steam store page to permanent demo reviews.
+    instead: Run rough external tests using Steam Playtest on a separate appID (no public user reviews) and ship a public Demo only after polishing the first 10-20% slice
+    why: "Valve's dedicated demo store pages expose unfinished demos to permanent negative reviews that depress wishlist conversion and crater Next Fest rankings before 1.0 even ships."
+    proof: Steamworks docs and Chris Zukowski highlight that standalone demo pages allow permanent public user reviews whereas Steam Playtest runs on a separate review-free appID; Parcel Simulator polished its first 10-20% warehouse slice like a final release before opening its Demo.
+    src: https://howtomarketagame.com/2025/08/26/the-demo-effect-from-7000-wishlists-to-42000/
+  - id: UX-225
+    subdomain: authentication_onboarding
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_onboarding_paywall_activation
+    stpa: omitted
+    geo: KR
+    if: Shipping Korean social OAuth sign-in on a global app assuming email and profile scopes work out of the box
+    forbid: NEVER deploy Kakao Login requesting email/phone scopes or Naver Login to production without completing Business App verification and Naver app review.
+    unless: Operating strictly in sandbox mode with pre-registered Naver test accounts and requesting only Kakao nickname and profile image.
+    instead: Register a D-U-N-S number for foreign-entity Kakao Business App approval (3–5 business days), pass Naver Login review with mandatory state parameter, or omit account_email if only a stable OAuth ID and nickname are needed.
+    why: KakaoTalk reaches ~49M MAU of 51M Koreans, making Kakao/Naver login essential, yet Kakao blocks account_email and phone scopes without Business App review (whose individual route assumes Korean ID), while Naver blocks all non-test users until review approval.
+    proof: "Kakao Developers & Naver Developers 2026 OAuth specs (kauth.kakao.com, nid.naver.com): KOE004/KOE006 errors, 3–5 business day Kakao Business App review requiring D-U-N-S for foreign firms, and mandatory Naver review plus state parameter."
+    src: https://nqsolution.kr/en/insights/kakao-naver-login-integration
   - id: UX-045
     subdomain: forms
     tier: B
@@ -2309,3 +2395,50 @@ walls:
     why: App Review physically inspects both the custom paywall view and App Store Connect description; omitting tappable EULA links or explicit renewal wording on the binary screen itself causes repeated boilerplate 3.1.2(c) rejections.
     proof: Documented Guideline 3.1.2(c) postmortems show apps with `$4.99 / month - Start Free Trial` buttons rejected across 2 review cycles (4-day launch delay) until explicit EULA links (`apple.com/.../stdeula/`) and inline renewal copy were added to binary and metadata.
     src: https://appstorereject.com/rejections/apple/3/guideline-312-subscriptions-missing-eula-or-terms-of-use-link
+  - id: UX-223
+    subdomain: playtesting
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_onboarding_paywall_activation
+    stpa: wrong_regime
+    geo: global
+    if: Testing first-time user experience, tutorial readability, and difficulty progression before demo or 1.0 launch
+    forbid: NEVER rely on friends, family, or Discord fans as your primary playtesters for onboarding clarity or difficulty balance
+    unless: Friends and family are valuable for a single 1-day smoke test to verify fresh-PC installs, missing DLLs, and launch crashes before sending builds to strangers.
+    instead: Watch cold strangers play silently without coaching or hints (via Steam Playtest recordings or local booths) and fix every spot where they stall or quit
+    why: Friends pull punches out of politeness and share insider context from your devlogs, while daily developer play creates severe difficulty blindness that breaks cold-player onboarding.
+    proof: "In The Ramp's Game Developer postmortem, Paul Schnepf noted testing with himself and close peers made the game \"Dark Souls\" hard until strangers hit a wall; David Pittman's Eldritch postmortem similarly showed close-circle testing hides wild hardware bugs."
+    src: https://www.gamedeveloper.com/design/postmortem-i-the-ramp-i-
+  - id: UX-224
+    subdomain: form_input_validation
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_core_workflow_mental_models
+    stpa: wrong_regime
+    geo: JP
+    if: Localizing signup, checkout, CRM, or B2B lead-capture forms for Japanese users.
+    forbid: NEVER deploy web forms in Japan with Given-First name order, no Furigana field, or ASCII-only validation that rejects full-width Zenkaku characters.
+    unless: Internal English-only developer console explicitly restricting inputs to Romanized ASCII identifiers.
+    instead: Order fields Family Name then Given Name, add a Katakana/Hiragana Furigana field, normalize Zenkaku/Hankaku widths, and auto-fill top-down Prefecture addresses via 7-digit postal code (XXX-XXXX).
+    why: Japanese keyboards default to full-width Zenkaku characters and Kanji names require phonetic Furigana readings for database sorting, causing rigid Western regexes to block valid Japanese customers at signup.
+    proof: Element NYC Japan localization engineering benchmarks document high form abandonment when Japanese IMEs input full-width Zenkaku text into ASCII-only validators or lack Furigana sorting and XXX-XXXX postal lookup.
+    src: https://elementnyc.com/en/blog/japan-localization-guide/
+  - id: UX-226
+    subdomain: checkout_typography
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_core_workflow_mental_models
+    stpa: wrong_regime
+    geo: KR
+    if: Adapting a Western Street, City, State, ZIP checkout form and default CSS typography directly into Korean
+    forbid: "DO NOT ship free-text Western address fields or default CSS syllable-breaking (word-break: normal) on Korean checkout and SaaS UIs."
+    instead: "Embed the free Kakao Postcode popup (no API key) or MOIS Juso API for 5-digit road-name address lookup plus unit-detail input, use family-name-first single name fields and 010-XXXX-XXXX phone formats, and set word-break: keep-all in CSS."
+    why: Korean addresses run largest-to-smallest (Province to District to Road to Building to Unit) with both road-name (2014) and legacy lot-number systems, so free-text Western forms break shipping/dispatch while default CSS breaks Hangul words mid-syllable.
+    proof: "MOIS 2014 road-name address & Aug 2015 5-digit postcode standards implemented via Kakao Postcode / Juso API (business.juso.go.kr), plus NQ Solution 2026 Korean UX localization spec (word-break: keep-all, year-first dates, zero-decimal KRW)."
+    src: https://nqsolution.kr/en/insights/korean-address-search-api

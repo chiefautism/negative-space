@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Hiring, Management & Org Design
 focus: Broken incentives, interview traps, retention killers & org pathologies
 stats:
-  total: 186
+  total: 203
   code_provable: 5
-  informal_only: 181
-  diamond_s3: 37
+  informal_only: 198
+  diamond_s3: 41
 walls:
   - id: ORG-201
     subdomain: stack_ranking_pips
@@ -387,6 +387,54 @@ walls:
     why: Small 10-15% cuts are driven by psychological avoidance rather than unit-economics math. Waiting 6-12 months between sequential layoffs drains the cash buffer needed to survive a market freeze and traps surviving employees in perpetual layoff anxiety, destroying execution velocity.
     proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com; and Mercury interview, mercury.com/blog/elad-gil) documents how startups copy a mimetic 10-15% layoff band to avoid hard conversations, end up doing 2-3 sequential cuts anyway to reach the real 40-50% adjustment, and burn critical cash between rounds—contrasting this with Airbnb's decisive 25% single COVID cut."
     src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
+  - id: ORG-271
+    subdomain: recruiting_desk_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
+    geo: US
+    if: A placed permanent candidate gets an offer and prepares to resign from their current employer inside a 30-to-90-day placement guarantee window
+    forbid: NEVER celebrate a candidate verbal offer acceptance without running pre-resignation counteroffer inoculation and locking explicit guarantee void conditions in writing
+    unless: Unemployed or laid-off candidates who have no incumbent employer capable of extending a counteroffer (though onboarding/first-day no-show check-ins still apply)
+    instead: Role-play the resignation and likely counteroffer days before notice—anchoring the candidate to their original push factors—and ensure client agreements void the 60-90 day guarantee if role, manager, or comp changes or invoices go unpaid
+    why: "Recruiters lose huge chunks of billed margin to preventable Week-1 fall-offs and counteroffers; without pre-closing resignation prep and explicit void clauses, a client's manager change or comp cut can still stick the agency with a free re-search"
+    proof: "RevenueBench (citing Top Echelon survey: 44.9% of recruiters carry 90-day guarantees, 20.0% 60-day, 20.3% 30-day) documents how mid-window fall-offs force unpaid replacement searches or fee refunds unless void conditions and pre-close prep protect the desk"
+    src: https://revenuebench.io/guides/placement-guarantees-explained
+  - id: ORG-275
+    subdomain: customer_onboarding_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    geo: global
+    if: Celebrating closed-won enterprise or mid-market deals and handing customers a self-serve knowledge base with passive CS check-ins.
+    forbid: DO NOT leave newly closed B2B SaaS customers unguided after signature without tracking 7-to-14-day activation milestones and Time-to-First-Value.
+    unless: Ultra-low-ACV (<$20/month) consumer or prosumer PLG tools where automated in-app onboarding checklists replace human-led onboarding unit-economically.
+    instead: Execute a scripted Day-1 Sales-to-CS handoff with a milestone-gated onboarding checklist that flags stalled technical setup or missed aha-moments within 7 to 14 days.
+    why: Buyer urgency evaporates immediately after contract signature; if setup stalls in weeks 1-2, teams revert to spreadsheets and annual non-renewal becomes inevitable months early.
+    proof: ChartMogul, ProfitWell, and SaaS Capital benchmark data show 60% to 70% of total annual SaaS customer churn originates in the first 90 days (heavily concentrated in the first 30 days) due to stalled Time-to-Value.
+    src: https://www.saasmag.com/time-to-value-saas-onboarding-retention-2026/
+  - id: ORG-278
+    subdomain: champion_churn_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    geo: global
+    if: "Noticing an account's primary buyer or executive sponsor bounced an email or updated LinkedIn to a new company."
+    forbid: "DO NOT treat a customer champion's departure or job change as a minor CRM contact update to address at the next scheduled check-in."
+    unless: Deeply entrenched multi-department systems of record (e.g., core payroll or ERP) locked in by active multi-stakeholder steering committees.
+    instead: "Trigger a same-week Champion Churn playbook: drop the account health score automatically, multi-thread into 2-3 surviving users, re-pitch executive ROI to the replacement, and prospect the champion's new firm."
+    why: Incoming replacement leaders inherit zero loyalty to your software and routinely rip out incumbent tools in their first 90 days to install their preferred vendor stack.
+    proof: Gainsight and Planhat Customer Success operational benchmarks identify champion departure as one of the sharpest leading triggers of unexpected logo/ARR churn, requiring immediate relationship-map alerts and multi-threading playbooks.
+    src: https://www.gainsight.com/essential-guide/churn/
   - id: ORG-075
     subdomain: hiring_fairness_metrics
     tier: A
@@ -538,6 +586,22 @@ walls:
     why: "Macro hiring slowdowns artificially suppress quit rates (\"staying while looking\"), masking a 51% passive-exit pipeline and collapsing manager engagement that triggers sudden wave departures the moment hiring rebounds"
     proof: "Gallup's Global Workplace report found global engagement at 20%, manager engagement down to 22%, and 51% of \"secure\" workers actively job-hunting; Lattice tracked eNPS plunging 33.3 to 24.8 and leadership confidence dropping 9.4 points"
     src: https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx
+  - id: ORG-273
+    subdomain: salon_booth_rent_vs_commission
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
+    geo: US
+    if: A commission salon stylist with fluctuating books or walk-in dependence considers moving to booth rental or a private suite to keep 100%
+    forbid: NEVER jump from a commission salon to fixed weekly booth rent on gross-ticket envy before auditing true net margin after color, fees, and solo overhead
+    unless: The stylist holds a self-generated, waitlisted clientele booked 4+ weeks out with proven retail attachment and color-cost control
+    instead: Audit chair utilization, self-sourced vs salon-sourced repeat rate, and backbar/color cost percentage on tiered commission, transitioning only once booked 85-90%+ weeks ahead
+    why: Keeping 100% of gross revenue while absorbing fixed weekly rent, backbar inventory, merchant fees, and zero walk-in traffic crushes net take-home pay during every slow month
+    proof: "Thriving Stylist & salon P&L benchmarks: commission salons routinely net only 0-8% owner margin due to $1,000s in color-room stock, front-desk payroll, and marketing; stylists jumping to fixed booth rent prematurely before ~$5,500-$6,500+/mo steady solo revenue end up \"booked and broke\" and return to commission"
+    src: https://thrivingstylist.com/blog/commission-vs-booth-rental-where-is-the-money-really-at/
   - id: ORG-147
     subdomain: hiring_bar_calibration
     tier: B
@@ -1079,6 +1143,54 @@ walls:
     why: A large bank balance creates organizational pressure to hire across every function before the business model works. Fixed payroll (e.g., ~$20M/year at 100 staff) cannot be unwound smoothly when revenue growth lags or market multiples contract, converting multi-year runway into forced layoffs and an unfundable burn multiple.
     proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com) contrasts historical norms of 5-20 employees at $1M ARR with post-raise bubble overhiring where startups with $1M-$2M revenue raised $100M at $1B valuations and hired 100-150 people—citing one startup that reached nearly 400 employees on <$1M revenue before shutting down in 2022—and notes in his Mercury interview that 100 employees drives ~$20M/yr in fixed burn."
     src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
+  - id: ORG-266
+    subdomain: country_manager_hiring
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: EU
+    if: Making the first European GTM leadership hire after domestic US traction to build pipeline from near-zero brand awareness in Europe.
+    forbid: "DO NOT hire an enterprise 'rolodex' executive from a legacy giant like Oracle or Salesforce as your first European Country Manager and delegate Europe remotely from HQ."
+    unless: Scaling an already established $20M+ EMEA business unit with proven local playbook, brand recognition, and dedicated inbound lead flow.
+    instead: Send a trusted HQ culture-carrier or hire an entrepreneurial builder willing to run founder-led discovery, paired with active CEO travel to close lighthouse accounts during the first 18–24 months.
+    why: Corporate sales VPs optimize existing pipelines and teams, not zero-brand discovery; without HQ product clout and executive air cover, they burn runway for 12–18 months without closing repeatable deals.
+    proof: Startuprad.io and Frontline Ventures benchmarks (200+ expanding software firms) find >80% of US B2B expansions stall within 12–18 months when expecting legacy managers to plug in rolodexes instead of rebuilding GTM over 18–24 months of sustained presence.
+    src: https://www.startuprad.io/post/why-us-b2b-companies-fail-in-europe-and-how-to-fix-it
+  - id: ORG-274
+    subdomain: customer_success_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
+    geo: global
+    if: Managing SaaS customer accounts by checking health scores and usage dashboards only 30 to 60 days before annual renewal.
+    forbid: DO NOT ignore a 14-day drop in customer login velocity or core-feature usage and wait until renewal month to intervene.
+    unless: Purely seasonal SaaS products (such as annual tax filing or event ticketing tools) whose legitimate usage drops to zero outside active season windows.
+    instead: Stream daily DAU/WAU and depth-of-adoption telemetry into automated CS alert queues so CSMs intervene within days of a usage cliff.
+    why: By renewal week the customer has already stopped building habits, selected a competitor, and mentally churned—making last-minute save discounts futile.
+    proof: "Lincoln Murphy (Sixteen Ventures) formalized that \"churn is a symptom, not a disease\" preceded by early usage drops; ChartMogul benchmarks show median SaaS monthly churn at 3%-5.6% while top-quartile CS teams keep churn <2.5% and NRR >120% (vs 104% median)."
+    src: https://sixteenventures.com/churn-symptom/
+  - id: ORG-277
+    subdomain: employee_onboarding_ops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
+    geo: global
+    if: Expecting newly hired engineers, reps, or CSMs to ramp by shadowing meetings and reading scattered wiki pages without structured milestones.
+    forbid: DO NOT onboard new hires into active Slack channels and ticket queues without a milestone-based 30-60-90 checklist and a designated peer buddy.
+    unless: Founding engineers (#1-#3) at a pre-product startup building v0 side-by-side at the same desk with co-founders before formal systems exist.
+    instead: Pair every new hire with a non-manager peer buddy (targeting >8 check-ins in 90 days) and a 30-60-90 outcome plan gated on shipping a first low-risk PR or deliverable in week 1.
+    why: "Without a safe non-evaluating peer for \"stupid questions\" and concrete 30-60-90 proof points, hires silently stall for months and churn before reaching full productivity."
+    proof: "Microsoft's internal onboarding study found 97% of new hires meeting their buddy >8 times in 90 days felt productive quickly vs 56% meeting once (73% for 2-3, 86% for 4-8); Gallup finds only 12% of employees strongly agree their org does great onboarding."
+    src: https://techcommunity.microsoft.com/blog/viva_insights_blog/every-new-employee-needs-an-onboarding-buddy/3862435
   - id: ORG-072
     subdomain: llm_resume_screening
     tier: A
@@ -2269,6 +2381,70 @@ walls:
     why: "Anchoring exclusively on the CEO's diagnosis turns the new executive into an adversarial enforcer against their own team, triggering passive resistance, key-engineer flight, and executive termination within months"
     proof: "Will Larson (Stripe/Carta/Calm CTO) documented how new execs crash in months 1–6 by anchoring solely on the CEO's view; Stripe COO Claire Hughes Johnson (<200 to >7,000 scale) mandated fast separation plus MOC postmortems without adding heavy defensive bureaucracy"
     src: https://lethain.com/balancing-ceo-peers-engineering/
+  - id: ORG-267
+    subdomain: market_expansion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: overdone
+    geo: EU
+    if: "Planning physical office expansion, legal entity setup, and regional headcount allocation for a US B2B company's initial European entry."
+    forbid: NEVER open multiple European country offices simultaneously on day one before anchoring and stabilizing a single primary regional hub.
+    unless: Acquiring an existing European competitor that already operates profitable local offices in Munich, Paris, and London.
+    instead: Concentrate first-wave GTM hiring in one proven landing hub (London, Dublin, or Amsterdam) and wait roughly 18 months until playbook repeatability before opening secondary DACH or Paris offices.
+    why: Spreading thin headcount across Paris, Munich, and London simultaneously multiplies management overhead, fragments local learnings, and exhausts burn before any single region reaches critical mass.
+    proof: "Frontline Ventures' European Expansion Report 2023 (200+ US software companies, via Tech.eu) shows 90% of sales-led expansions land first in London, Dublin, or Amsterdam (~6 years post-founding) and wait ~18 months before adding 2 more EU offices; top-quartile execution yields ≥28% (up to 40%) IPO revenue and +55% EV lift."
+    src: https://tech.eu/2023/06/29/how-us-companies-succeed-and-fail-at-european-expansion/
+  - id: ORG-270
+    subdomain: recruiting_desk_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: global
+    if: A client asks your recruiting desk to work a contingent search at 15-20% alongside multiple competing agencies with slow hiring-manager feedback loops
+    forbid: "DO NOT accept non-exclusive \"cattle call\" contingent job orders from clients blasting 5+ recruiting agencies simultaneously without hard intake qualification"
+    unless: A strategic anchor account where taking a difficult contingent req is a deliberate foot-in-the-door loss leader paired with an agreed path to exclusive retained work on future hires
+    instead: Qualify orders ruthlessly—decline unworkable reqs, require direct hiring-manager intake and 48-hour feedback SLAs, or pitch an exclusive/contained search (25-35% fee or split retainer) so fill rate exceeds 75%
+    why: "In a contingency race, working a \"ghost req\" with 4 competitors cuts expected value per recruiter hour by 80%+; top-billing desks treat order qualification—not sourcing volume—as their primary profit filter"
+    proof: TalentPrism and Bullhorn GRID benchmarks show top staffing desks exceed 75-85% fill rates by declining bad reqs, whereas unvetted multi-agency orders drag fill rates below 60% and burn recruiter hours on roles already at offer stage elsewhere
+    src: https://blog.talentprism.ai/posts/staffing-agency-kpis-metrics/
+  - id: ORG-272
+    subdomain: staffing_redeployment
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: bad_timing
+    geo: US
+    if: Your contract staffing desk places contractors on fixed-term assignments and only reaches out after the client sends an end-of-assignment notice
+    forbid: "DO NOT wait until a contract worker's assignment ends to start shopping their next placement or treat redeployment as an afterthought"
+    unless: Specialized one-off project consultants hired strictly for a rare client-specific compliance skill with zero recurring market demand
+    instead: Contact every active contractor at least 7-14 days before their projected end date, maintain an active redeployment pipeline, and target a 40-60%+ redeployment rate across ending assignments
+    why: In US staffing, temp/contract accounts for ~89% of industry volume (SIA/ASA); letting vetted, credentialed workers walk to rival agencies at project end forces you to pay 3-5x acquisition cost repeatedly to refill identical reqs
+    proof: TalentPrism staffing KPI data shows recruiting a brand-new candidate costs 3-5x more than redeploying an active contractor; agencies below 25% redeployment constantly churn acquisition spend, while 60-75%+ desks generate massive margin expansion
+    src: https://blog.talentprism.ai/posts/staffing-agency-kpis-metrics/
+  - id: ORG-279
+    subdomain: qbr_cadence_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: global
+    if: Preparing quarterly customer executive reviews by exporting Zendesk ticket summaries and product changelog slides.
+    forbid: DO NOT run Quarterly Business Reviews (QBRs) as tactical slide decks reciting closed support tickets, bug fixes, and feature release notes.
+    unless: Post-outage executive recovery meetings where transparent review of SLA breaches and remediation timelines is mandatory before discussing future value.
+    instead: Send tactical support and bug updates asynchronously in weekly/monthly ops summaries and dedicate live QBRs strictly to quantified business ROI, executive KPIs, and next-quarter expansion plans.
+    why: Once executive sponsors stop attending tactical QBRs, CS teams get trapped at the admin user level and lose visibility into looming budget freezes or competitive evaluations.
+    proof: Gainsight QBR playbooks show tactical ticket-recap reviews drive executive sponsors out of the room and leave renewals vulnerable to CFO cuts, whereas outcome-focused EBRs underpin top-tier >120% NRR (vs 104% median).
+    src: https://www.gainsight.com/blog/quarterly-business-review-qbr/
   - id: ORG-052
     subdomain: hiring
     tier: B
@@ -2556,6 +2732,22 @@ walls:
     why: "Under Goodhart's Law, linking survival-level penalties to an unverified proxy metric guarantees employees will manufacture the metric rather than real value once quotas exceed natural customer demand"
     proof: "Wells Fargo (\"Gr-Eight\" cross-selling program): unachievable daily account quotas led frontline bankers to open >3 million unauthorized fake accounts using forged signatures, resulting in 5,300+ employee firings and senior executive ousters"
     src: https://corpgov.law.harvard.edu/2019/02/06/the-wells-fargo-cross-selling-scandal-2/
+  - id: ORG-276
+    subdomain: agile_ceremonies
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: global
+    if: Facilitating a 15-minute daily engineering standup where each person addresses their update to the manager or Scrum Master.
+    forbid: DO NOT run daily standups as a round-robin manager status report reciting yesterday/today updates instead of surfacing and clearing blockers.
+    unless: Fully asynchronous distributed teams across 8+ time zones that replace live standups with structured daily written Slack/Linear check-ins.
+    instead: Walk the active sprint board right-to-left (closest-to-Done items first) as a peer-to-peer coordination huddle, swarming stuck tickets and taking >60-second debugging offline.
+    why: Status-theater standups reward performative busyness, hide blocked reviews until the end of the sprint, and waste prime morning maker focus for every engineer in the room.
+    proof: "Jason Yip's seminal Martin Fowler pattern guide (\"It's Not Just Standing Up\") and Atlassian agile playbooks document that person-centric round-robins degrade into upward status theater, whereas right-to-left board walking exposes WIP bottlenecks immediately."
+    src: https://martinfowler.com/articles/itsNotJustStandingUp.html
   - id: ORG-252
     subdomain: layoff_execution
     tier: A
@@ -2570,6 +2762,54 @@ walls:
     why: Humiliating mass-call terminations destroy trust among surviving high performers, provoke immediate leaks and customer/investor backlash, and frequently force board-level removal of the offending executive
     proof: "Better.com (Dec 2021): CEO Vishal Garg fired ~900 employees (9%–15% of staff) on a single brief Zoom webinar weeks before Christmas and accused them of \"stealing\" hours, triggering executive leave, SPAC turmoil, and his eventual board ouster"
     src: https://edition.cnn.com/2021/12/05/business/better-ceo-fires-employees
+  - id: ORG-269
+    subdomain: labor_matrix_and_rostering
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: UK
+    if: Forecasting weekly hospitality labor rotas and evaluating shift profitability across kitchen and floor teams
+    forbid: "DO NOT build weekly staff schedules by copy-pasting last week's rota or budgeting shift hours from base hourly wages and gross till receipts."
+    unless: Fixed-hour skeleton crews in tiny 1-2 person espresso bars operating at absolute minimum safe opening coverage regardless of slow hours.
+    instead: Build rotas from an hourly cover-driven labor matrix (staffing stations to projected covers and SPLH), budget off fully-loaded hourly labor costs against net-of-VAT sales, and explicitly schedule/track non-service prep, opening, closing, and admin hours.
+    why: Copy-pasting static rotas overstaffs dead Tuesday afternoons while starving Friday rushes—wrecking ticket times and burning out staff—while omitting non-service prep/admin hours and employer burden leaves budgets silently underwater by a third.
+    proof: WorkSchedule and Havenue show using gross-of-VAT sales flatters UK labor% by ~20%, while base-wage budgets miss ~29% in holiday/employer overhead (turning a £12.71 base wage into ~£16.40/hr loaded); Havenue also notes unrostered admin/menu-typing hours and chaotic scheduling trigger costly turnover across kitchen stations.
+    src: https://www.workschedule.uk/guides/labour-cost-percentage-hospitality-benchmarks
+  - id: ORG-280
+    subdomain: async_focus_ops
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: overdone
+    geo: global
+    if: Expecting engineers, analysts, and operators to stay green on Slack and accept ad-hoc sync invites throughout all core hours.
+    forbid: DO NOT normalize constant real-time Slack responsiveness and scattered ad-hoc meetings across engineering and ops maker hours.
+    unless: Active Sev-0/Sev-1 production outages or live customer escalation bridges demanding synchronous cross-team incident command.
+    instead: Protect daily 2-to-4-hour uninterrupted async focus blocks, batch non-urgent questions into threaded docs, and confine sync calls to fixed office-hour windows.
+    why: Interrupting deep debugging every 2 minutes destroys flow state, forces real coding into late evenings, and drives silent team burnout.
+    proof: "Microsoft's 2025 Work Trend Index (\"Breaking down the infinite workday\") found knowledge workers are interrupted every 2 minutes during core hours (up to 275 daily interruptions including off-hours), leaving 48% reporting chaotic, fragmented work."
+    src: https://news.microsoft.com/de-ch/2025/06/17/new-microsoft-study-reveals-the-rise-of-the-infinite-workday-40-of-employees-check-email-before-6-a-m-evening-meetings-up-16/
+  - id: ORG-281
+    subdomain: incident_learning_ops
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: global
+    if: Running post-incident reviews that single out who ran the command or merged the bug, followed by filing unowned Jira tickets.
+    forbid: DO NOT blame individual engineers for human error in postmortems or write 15-item remediation wish lists that never receive sprint capacity.
+    unless: Malicious sabotage, intentional security bypasses, or reckless policy violations outside good-faith operational execution under Just Culture rules.
+    instead: Conduct blameless systemic postmortems (assuming operators acted rationally with available context) capped at 2-4 owned, SLA-tracked structural fixes (>80% completion target).
+    why: "Blaming humans drives error reporting underground while unowned 15-item postmortem backlogs accumulate \"action-item debt\" that guarantees the exact same outage recurs."
+    proof: "John Allspaw's Etsy Code as Craft (\"Blameless PostMortems and a Just Culture\") and Google SRE / Atlassian benchmarks show blameless reviews plus capping owned action items at 2-4 (>80%-90% SLA completion) prevents repeat outage classes."
+    src: https://www.etsy.com/codeascraft/blameless-postmortems
   - id: ORG-233
     subdomain: day_one_transition_sequencing
     tier: B
@@ -2600,3 +2840,35 @@ walls:
     why: "If a co-founder departs in month 6 holding 30%–50% fully vested common stock, the remaining team works for years to enrich a \"dead equity\" holder who can still exercise common voting/information rights and kill future VC interest—causing fatal cap-table paralysis and co-founder lawsuits."
     proof: "Mark Suster (Both Sides of the Table, \"Why Lawsuits Are On the Rise at Startups\") mandates a 4-year/1-year-cliff schedule for every founder with zero \"special deals,\" echoed by YC Lecture 18 (Kirsty Nathoo & Carolynn Levy) as mandatory pre-VC hygiene."
     src: https://startupclass.samaltman.com/courses/lec18/
+  - id: ORG-268
+    subdomain: expansion_timing
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
+    geo: EU
+    if: Evaluating when to transition from organic inbound EMEA revenue to dedicated on-the-ground European leadership and sales hiring.
+    forbid: DO NOT wait until Series C/D to formalize European go-to-market or expect remote US reps to scale past early organic EMEA pull.
+    unless: Operating a tightly domestic-regulated product (e.g., US-only healthcare billing or local data brokers like ZoomInfo at 11% non-NA) whose core value does not travel cross-border.
+    instead: Track organic European revenue share closely and deploy your first regional head around ~8–12% organic EU share or ~$1.5M European ARR to capture the path to $3M–$24M+.
+    why: Delaying physical presence until year six cedes market share to well-funded local European competitors while remote US AEs miss timezone, cultural, and trust thresholds.
+    proof: "Frontline Ventures' European Expansion Report 2023 (200+ SaaS firms) finds companies average 8–12% organic EU revenue before planting a flag (wait too long—6 years on average—and local rivals take share), while Jason Lemkin (SaaStr) benchmarks hiring the first regional GM at $1.5M European ARR; leaders like HubSpot (54% non-US) and Zendesk (28% EMEA) hit ~20–28%+ in Europe."
+    src: https://www.saastr.com/frontline-ventures-saas-companies-at-ipo-get-about-20-of-their-revenue-from-europe/
+  - id: ORG-282
+    subdomain: support_escalation_ops
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
+    geo: global
+    if: Allowing Zendesk or Intercom support agents to file customer-blocking bugs into Jira/Linear queues with zero feedback loop or SLA tracking.
+    forbid: DO NOT let frontline customer support escalations vanish into unprioritized engineering backlogs without bidirectional status sync and First Response Time SLAs.
+    unless: "Low-priority cosmetic requests or non-reproducible edge cases explicitly triaged as \"won't fix\" with immediate transparent communication back to the customer."
+    instead: Enforce channel-appropriate First Response Time SLAs (1-4h email, seconds chat), link support tickets to tracked eng bugs with impacted-ARR counts, and deflect routine tier-1 queries via verified docs/AI.
+    why: When escalated tickets rot silently in engineering backlogs, support teams lose customer trust, CSAT drops below benchmarks, and unresolved early-life friction locks in 90-day churn.
+    proof: Zendesk FRT and SQM Group SaaS support benchmarks show B2B SaaS First Contact Resolution sits at 50%-60% (vs 70%-75% cross-industry), world-class CSAT requires >=85% (vs 70%-78% average), and stalled early support bugs fuel the 60%-70% 90-day churn window.
+    src: https://www.zendesk.com/blog/analytics-and-data/customer-analytics/first-reply-time/

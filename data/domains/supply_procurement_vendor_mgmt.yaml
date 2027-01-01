@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Procurement & Vendor Management
 focus: Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits
 stats:
-  total: 103
+  total: 109
   code_provable: 4
-  informal_only: 99
-  diamond_s3: 28
+  informal_only: 105
+  diamond_s3: 29
 walls:
   - id: PROC-005
     subdomain: procurement_auction_design
@@ -264,6 +264,20 @@ walls:
     why: "Unlike EAR content rules, UFLPA imposes a zero-de-minimis strict rebuttable presumption where even a microscopic trace of XUAR or Entity List input taints the entire shipment unless overcome by \"clear and convincing evidence.\""
     proof: "Per DHS's August 19, 2025 UFLPA Strategy Update (implementing Pub. L. No. 117-78 and 19 U.S.C. § 1307, effective June 21, 2022), the rebuttable presumption bars entry of any good produced wholly or in part in XUAR or by a listed entity with no de minimis threshold, driving >16,000 CBP shipment exams (~$3.7B value through July 2025) and a 48% denial rate on detained 2024 shipments."
     src: https://www.dhs.gov/sites/default/files/2025-08/25_0819_plcy_uflpa-strategy-2025-update-508.pdf
+  - id: PROC-155
+    subdomain: open_bom_quoting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: You are comparing CM/EMS quotations in Shenzhen for a hardware build of hundreds to tens of thousands of units.
+    forbid: NEVER accept a black-box unit quote or engage in component cost whack-a-mole without an itemized Open-BOM breakdown.
+    unless: "You are purchasing a simple commoditized off-the-shelf SKU where you benchmark multiple competing vendors' landed market prices directly."
+    instead: "Require an Open-BOM quotation breaking out every MPN, reel excess ('hot dogs and buns' MOQ leftovers), labor, overhead, and NRE, and walk away if savings on one line silently reappear on another."
+    why: Opaque lump-sum pricing hides reel-excess padding and unsustainable unit margins; when a factory cannot make honest margin transparently, its survival instinct forces hidden shortcuts in labor skill and defect sorting.
+    proof: "Andrew 'bunnie' Huang ('The Factory Floor, Part 4') notes that 3,000-piece component reels on a 10,000-unit build leave 2,000 pieces of excess and warns that factories losing money on opaque quotes inevitably mix defective units into lots or move novice engineers onto your account."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/the-factory-floor-part-4-of-4picking-and-maintaining-a-partner/
   - id: PROC-127
     subdomain: bidder_entry_shortlisting
     tier: A
@@ -1112,6 +1126,34 @@ walls:
     why: EU environmental and REACH limits (0.01% cadmium by weight) are enforced at customs irrespective of direct dermal exposure risk, stranding entire regional distribution hubs and requiring physical disassembly and component rework across millions of units.
     proof: In December 2001, Dutch authorities blocked >1.3 million Sony PlayStation (PS one) consoles and 800,000 accessories in a Netherlands warehouse after peripheral cables tested at 3x to 20x the EU 0.01% by-weight cadmium limit, forcing Sony to halt shipments and replace cables across inventory despite arguing no direct user health risk; similarly, EU Safety Gate Alert SR/03796/26 (2026) withdrew necklace V48677314 for 81.3% cadmium under REACH.
     src: https://www.cnet.com/culture/sony-swaps-playstation-one-cables/
+  - id: PROC-156
+    subdomain: factory_right_sizing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: You are qualifying and selecting a contract manufacturer in the Pearl River Delta for a 1,000 to 20,000 unit hardware run.
+    forbid: DO NOT hire a massive Tier-1 factory where your order is tiny rounding error, nor an owner who only chases deals and never walks the production floor.
+    unless: Your order volume exceeds several million dollars annually, giving you dedicated Tier-1 key-account line priority.
+    instead: Pick the largest factory where you still get direct, regular access to the lǎobǎn (owner), and verify on-site that the owner actively oversees shop-floor quality rather than purely brokering sales.
+    why: In Chinese factories, line scheduling and engineering escalation flow downward strictly from the lǎobǎn; without direct access to the owner, your urgent rework or delivery slip is invisible when a larger customer demands capacity.
+    proof: "Andrew 'bunnie' Huang ('The Factory Floor, Part 4': 'If you can't talk with the boss, you're nobody') and Renaud Anjoran (QualityInspection.org) highlight that oversized factories bump small buyers off lines for mega-clients while deal-making 'old-style' bosses tolerate quality fade."
+    src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/the-factory-floor-part-4-of-4picking-and-maintaining-a-partner/
+  - id: PROC-158
+    subdomain: wire_fraud_verification
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: "You receive an email or chat notice right before a wire transfer claiming the supplier's bank details changed due to an audit, tax freeze, or Hong Kong entity switch."
+    forbid: "DO NOT wire a deposit or 70% balance to an emailed 'updated bank account' without live out-of-band video or voice verification with your known factory contact."
+    unless: The bank beneficiary change was verified in person at the factory and countersigned with the physical corporate red chop on an audited bank letter.
+    instead: Call or WeChat-video the known factory owner or finance lead at a previously verified number/account and require them to verbally confirm and hold up the stamped bank instruction sheet on camera.
+    why: Hackers deliberately time fake bank-change emails for the final 70% wire because buyers are rushing to catch vessel cutoffs and assume Hong Kong/offshore account switches are routine in Chinese export trade.
+    proof: "Farhon Supply Chain documents Business Email Compromise (BEC) attackers silently monitoring trade threads and spoofing look-alike domains (e.g., '@factory-cn.co' vs '@factory-cn.com') precisely at the 70% balance-wire window to divert five-figure payments."
+    src: https://farhon.com/blog/china-30-70-payment-terms-pre-shipment-qc-bank-change-fraud/
   - id: PROC-079
     subdomain: supplier_relationship_leverage
     tier: B
@@ -1145,3 +1187,45 @@ walls:
     why: RoHS thresholds apply strictly per homogeneous material rather than total device mass, so a sub-tier assembly shop substituting cheaper Sn-Pb solder on a single board triggers immediate EU border rejection and cross-border Safety Gate marketplace delisting.
     proof: In EU Safety Gate Alert SR/03947/26 (published Dec 28, 2026; border rejection effective Dec 14, 2026), Swedish authorities rejected China-made USB projector G303 at the border under RoHS 2 because its solder contained up to 27% lead by weight—270x the 0.1% per-homogeneous-material limit—propagating alerts across EU member states and online marketplaces.
     src: https://walsay.com/eu-safety-gate-lead-cadmium-dec28-en/
+  - id: PROC-160
+    subdomain: guanxi_face_negotiation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: You are negotiating initial unit pricing, rework responsibility, or tighter QC terms with a Chinese factory boss or sales manager.
+    forbid: DO NOT open Chinese factory negotiations with aggressive Western price-hammering or direct accusations when pushing for spec compliance or discounts.
+    unless: You are executing a pure spot commodity purchase on an anonymous B2B auction with zero ongoing relationship.
+    instead: "Open by building guānxì (personal rapport, mutual contacts, business context) and blame external forces ('our retail auditors/compliance rules tie our hands') rather than attacking the supplier's integrity."
+    why: Public confrontation causes acute loss of miànzi, turning factory managers defensive and evasive; blaming an external buyer/auditor lets the boss agree to your strict terms while saving face in front of staff.
+    proof: "LiveLingo's China sourcing guide reports relationship-first guānxì openings unlock 15% to 30% better pricing than confrontational haggling, while Harris Sliwoski notes preserving miànzi lets factories concede on rework without losing social standing."
+    src: https://harris-sliwoski.com/chinalawblog/how-to-negotiate-with-your-chinese-manufacturers/
+  - id: PROC-157
+    subdomain: psi_balance_gate
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: CN
+    if: A factory finishes production under standard 30/70 payment terms and asks for the 70% balance to book the container or release goods.
+    forbid: NEVER wire the 70% final balance after receiving factory WeChat photos of closed cartons without a passing independent AQL pre-shipment inspection.
+    unless: You are shipping under a confirmed Letter of Credit (L/C) that independently requires a signed third-party inspection certificate for bank negotiation.
+    instead: Write into the PO that the 70% balance releases only within 5 business days of written approval of an independent PSI (at 100% built, >=80% packed) passing AQL 0 Critical / 2.5 Major / 4.0 Minor against the sealed Golden Sample.
+    why: Once the 70% balance wire clears, your practical financial leverage drops to zero and ocean return freight to China costs more than the goods, leaving defective containers as a total write-off or weak credit-note bargaining chip.
+    proof: "Farhon Supply Chain's 30/70 benchmark shows a $290 independent PSI (1.9% of a $15,000 order) catches a 12% defect rate while you hold $10,500 leverage, forcing seller-paid rework and avoiding $2,400-$18,000+ in unrecoverable goods/freight/duty losses."
+    src: https://farhon.com/blog/china-30-70-payment-terms-pre-shipment-qc-bank-change-fraud/
+  - id: PROC-159
+    subdomain: wechat_mianzi_decoding
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: You coordinate daily production updates, engineering changes, and ship dates with Chinese factory reps over WeChat.
+    forbid: "NEVER treat casual WeChat affirmations ('no problem', 'almost ready', 'don't worry') or binary yes/no questions as confirmed schedules or binding spec changes."
+    unless: Every engineering change order (ECO) and schedule milestone is already tracked inside a shared ERP/MES portal with timestamped factory sign-off.
+    instead: "Ask verifiable open questions ('Send a 15-second video of our line running today and a photo of raw material lot labels'), frame tight timelines with an honorable out, and recap every WeChat agreement in a formal email confirmation."
+    why: "Asking 'Can you ship Tuesday?' backs a Chinese rep into a face-saving 'Yes' even when sub-suppliers are late; WeChat is a rapport and photo tool, so unconfirmed chat promises evaporate when a rep quits or a schedule slips."
+    proof: "LiveLingo and Harris Sliwoski (China Law Blog) document how miànzi (face-saving) turns blunt refusals into polite WeChat 'Yes / We try' stalling, while sales rep turnover and unrecorded chat specs erase accountability in disputes."
+    src: https://www.livelingo.io/guides/how-to-negotiate-with-factories-in-china

@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Burnout, Addiction & Habits
 focus: Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 stats:
-  total: 112
+  total: 114
   code_provable: 0
-  informal_only: 112
+  informal_only: 114
   diamond_s3: 16
 walls:
   - id: MIND-072
@@ -1240,3 +1240,31 @@ walls:
     why: Addictive tendencies are rooted in avoiding ordinary boredom via intensity, thrill-seeking, and escapism; substituting constant high-stimulation thrills keeps driving steep pleasure-pain tilts instead of letting recovery stabilize around tolerable everyday boredom.
     proof: "Dr. Anna Lembke (\"Essentials: Understanding & Treating Addiction\", part 4), noting that people in recovery must learn to live with things being a little boring a lot of the time and avoid the intensity, thrill-seeking, and escapism at the core of addiction."
     src: https://www.youtube.com/watch?v=i4gvIeA3RcI
+  - id: MIND-227
+    subdomain: creator_burnout
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Scaling past solo hobby uploads into a weekly YouTube/podcast media schedule
+    forbid: NEVER run a weekly creator operation by reinventing bespoke video concepts and hand-editing every multi-cam cut from scratch each week.
+    unless: Boutique documentary filmmakers publishing 2-4 high-budget tentpole essays per year with multi-month production buffers between releases.
+    instead: Lock in repeatable weekly show formats (predictable narrative pillars), automate multi-cam switching/slicing with templates (e.g., Autopod), and delegate backend packaging/clipping to fractional ops or specialized editors.
+    why: Starting from a blank page every Monday while pulling late-night edit shifts creates unsustainable cognitive and physical debt, pushing 37% of burned-out creators toward quitting entirely.
+    proof: Colin & Samir documented escaping severe creator burnout by shifting from ad-hoc reinvention to a repeatable weekly show format + Publish Press companion template + standardized editing automation, while Billion Dollar Boy (2025, n=1,000) reports 52% creator burnout (40% creative fatigue).
+    src: https://www.creatorcampfire.co/articles/how-colin-samir-went-from-burnout-to-booming-ft-josh-kaplan/
+  - id: MIND-228
+    subdomain: creator_burnout
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Transitioning from part-time creator income to full-time media operator
+    forbid: DO NOT rely solely on volatile platform AdSense payouts and algorithmic virality as your household paycheck without diversified retainers or owned products.
+    unless: Creators maintaining a full-time day job or 12+ months of liquid cash runway specifically budgeted to absorb algorithmic swings during channel ramp-up.
+    instead: Cover baseline monthly burn with recurring anchor sponsorships, paid memberships, or owned-list products before scaling production overhead, and decouple self-worth metrics from daily view swings.
+    why: "When next month's rent depends on this week's algorithm click-through rate, creators over-upload, take bad sponsors, and panic-pivot formats—accelerating financial anxiety and career exit."
+    proof: "Billion Dollar Boy's July 2025 survey (n=1,000 US/UK creators) found 52% experienced burnout and 55% ranked financial instability as the #1 severity driver (while C4MH/Lupiani 2025, n=500+, recorded 62%-69% burnout and 9 in 10 lacking specialized support)."
+    src: https://www.billiondollarboy.com/news/over-half-of-creators-face-burnout

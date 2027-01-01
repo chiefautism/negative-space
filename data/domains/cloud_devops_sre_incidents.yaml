@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cloud Infrastructure & SRE Outages
 focus: CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
 stats:
-  total: 228
+  total: 231
   code_provable: 107
-  informal_only: 121
-  diamond_s3: 61
+  informal_only: 124
+  diamond_s3: 62
 walls:
   - id: SRE-015
     subdomain: multi_tenant_cloud_covert_channels
@@ -463,6 +463,20 @@ walls:
     why: Co-locating failure logs with exhausted backup volumes silences error reporting precisely when backups stop recording, leaving teams trusting stale partial archives until catastrophic data loss hits.
     proof: "Pixar Toy Story 2 (1998) incident: assets exceeded the 4 GB backup tape limit so backups quietly stalled while a full log volume suppressed error alerts; after rm -r -f * wiped ~90% of files, only Galyn Susman's home SGI copy saved the film."
     src: https://thenextweb.com/news/how-pixar-almost-deleted-toy-story-2-twice
+  - id: SRE-284
+    subdomain: batch_size_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Enforcing blanket weekday deploy freezes or weekly release trains to minimize the number of production deployment events.
+    forbid: DO NOT ban Friday deployments by accumulating multi-week deployment freezes that bundle dozens of pull requests into one giant release batch.
+    unless: Explicit peak-traffic commercial freeze windows (such as Black Friday retail freezes) entered only after code hardening and dedicated hotfix lanes.
+    instead: Deploy tiny, incremental 1-to-2 PR batches continuously across the week with automated CI gates and feature flags decoupling deploy from user release.
+    why: Freezing pipelines forces 60+ unrelated changes into a single deploy where colliding bugs multiply outage blast radius and turn root-cause isolation into an hours-long needle-in-a-haystack hunt.
+    proof: Google DORA State of DevOps benchmarks show elite high-frequency small-batch teams hold 0%-5% change failure rates, whereas low-performing large-batch teams (e.g., 60-PR bundled trains) suffer 46%-60% change failure rates.
+    src: https://pandev-metrics.com/docs/blog/deployment-frequency-metrika
   - id: SRE-041
     subdomain: kubernetes_cpu_throttling
     tier: A
@@ -1846,6 +1860,20 @@ walls:
     why: Shared control-plane credentials let a single account compromise delete all snapshots simultaneously, while shared physical buildings or power zones let a single fire destroy both primary and backup media together.
     proof: "Code Spaces (June 17, 2014) shut down permanently after a console intruder wiped EC2, EBS snapshots, AMIs, and S3 backups in the same AWS account during a 12-hour DDoS; OVHcloud's March 9–10, 2021 SBG2 Strasbourg fire incinerated Bati Courtage's paid same-building backups alongside primary servers (ruled a fault Jan 26, 2023)."
     src: https://www.infoworld.com/article/2608076/murder-in-the-amazon-cloud.html
+  - id: SRE-285
+    subdomain: on_call_hygiene
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Paging on-call engineers via SMS/phone for transient CPU spikes, low-severity warnings, or alerts that auto-resolve without human action.
+    forbid: DO NOT leave noisy, non-actionable, or self-healing infrastructure alerts wired to real-time human on-call paging queues.
+    unless: Zero-tolerance financial ledger, payment-integrity, or safety-critical invariants where any single anomaly requires immediate human halt verification.
+    instead: Page humans strictly on user-impacting SLO burns requiring immediate action, route noisy predictive warnings to async tickets, and audit/prune top noisy alerts weekly at on-call handoff.
+    why: Habitual false-positive paging triggers alarm fatigue so responders ignore or snooze real outages while your most experienced SREs burn out and quit.
+    proof: PagerDuty State of Digital Operations data reveals 30%-50% of enterprise alerts are noise, average on-call engineers receive ~50 alerts/week with only 2%-5% needing urgent action, and 74% suffer alert fatigue driving attrition among the top 10% most-interrupted responders.
+    src: https://www.businesswire.com/news/home/20210728005070/en/PagerDuty-State-of-Digital-Operations-Report-Underscores-Business-and-Human-Costs-of-Pandemic
   - id: SRE-071
     subdomain: service_mesh_sidecar_traffic
     tier: A
@@ -2627,3 +2655,17 @@ walls:
     why: Domains like medium.com return HTTP 403 to automated crawlers while serving full content to browsers; replacing them with archive links solely to pass CI deprives readers of the live page, whereas only true 404s need replacement.
     proof: ".github/contributing.zh.md (URL section): explicitly distinguishes crawler-blocking 403 responses (such as medium.com, excluded via [tool.lychee] exclude in pyproject.toml) from reader-broken 404s."
     src: https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md
+  - id: SRE-283
+    subdomain: release_management
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Shipping unflagged infrastructure, database, or multi-feature application releases on Friday afternoon or right before a holiday weekend.
+    forbid: NEVER deploy unflagged, manual-QA, high-blast-radius changes on Friday afternoon or right before company holidays when responder staffing drops.
+    unless: Your team runs trunk-based micro-batches behind feature flags with automated canary rollbacks, observability alerts, and a <0.1% change failure rate (per Honeycomb).
+    instead: Cut off unflagged risky infra/schema pushes by Thursday afternoon, and ship Friday code only behind instant-off feature flags with automated canary rollbacks and active telemetry alerts.
+    why: Friday 4 PM outages trap depleted skeleton crews into weekend emergency war rooms and rushed hotfixes when overnight traffic or delayed batch jobs trigger cascading failures.
+    proof: Honeycomb CTO Charity Majors and incident.io postmortem analyses establish that safe Friday deploys require automated canaries, instant feature-flag kill switches, and <0.1% change failure rates—guardrails absent in manual-QA release teams.
+    src: https://www.infobip.com/developers/blog/testing-in-production-deploying-on-fridays-and-how-to-be-a-happy-developer-with-charity-majors-cto-at-honeycomb

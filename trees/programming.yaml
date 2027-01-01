@@ -3,11 +3,11 @@ title: Software Engineering, Distributed Systems & Production Reliability
 regime: Regime A — Hybrid (TLA+/DST/Fuzz Code-Provable + Postmortem Operational Informal)
 backbone: Architecture & Boundaries -> Concurrency & State -> Distributed Systems & Time -> APIs, Queues & Retries -> Observability, Deploys & Rollbacks -> Performance & Complexity
 stats:
-  total: 249
-  diamond_s3: 46
+  total: 250
+  diamond_s3: 47
   code_provable: 122
-  informal_only: 127
-  stpa: {omitted: 62, wrong_regime: 142, bad_timing: 22, overdone: 23}
+  informal_only: 128
+  stpa: {omitted: 62, wrong_regime: 142, bad_timing: 22, overdone: 24}
 stages:
   - stage: 01_architecture_boundaries_rewrites
     title: 1. Architecture, Big-Bang Rewrites, Abstractions & Coupling
@@ -2492,8 +2492,8 @@ stages:
   - stage: 05_deploys_migrations_rollbacks
     title: 5. Deploys, Feature Flags, Backward Compatibility & Rollbacks
     criterion: Instant Safe Rollback, Zero Config-Push Outages
-    count: 27
-    diamond_s3: 3
+    count: 28
+    diamond_s3: 4
     walls:
       - id: PROG-454
         subdomain: billing_infrastructure
@@ -2538,6 +2538,21 @@ stages:
         why: Postbacks 2 and 3 structurally drop fine conversion values and only evaluate updates made during Days 3-7 and Days 8-35; developers who only instrument Window 1 or look for fine `conversion-value` keys misread blank postbacks as SDK failures.
         proof: SKAN 4.0 specification and SKAN Guide breakdowns confirm Postbacks 2 (Days 3-7) and 3 (Days 8-35) never support fine 0-63 values and return empty/omitted data if updates are only called in Window 1.
         src: https://skanguide.com/skan-4/conversion-values/
+      - id: PROG-455
+        subdomain: code_review_cadence
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        if: Submitting sprawling multi-hundred-line pull requests to avoid creating multiple small reviews for teammates.
+        forbid: DO NOT bundle multi-day features into >700-line pull requests expecting peer reviewers to catch subtle defects in one pass.
+        unless: Automated mechanical refactors such as generated schema definitions or deterministic rename-only codemods requiring no behavioral logic review.
+        instead: Slice or stack daily work into focused <200-line PRs with narrow diffs and enforce a team norm of sub-1-hour first-review pickup times.
+        why: Oversized diffs trigger reviewer procrastination, superficial rubber-stamping, and merge conflicts, silently stalling cycle times and leaking avoidable bugs into production.
+        proof: LinearB engineering benchmarks show PRs under 200 lines achieve <1 hour pickup time (up to 20x faster), whereas >793-line PRs wait >16 hours for initial review and drive >7% code rework rates.
+        src: https://linearb.io/blog/pull-request-pickup-time
       - id: PROG-002
         subdomain: build_systems_perl_dependencies
         tier: S

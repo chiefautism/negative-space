@@ -3,11 +3,45 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 127
-  code_provable: 22
-  informal_only: 105
-  diamond_s3: 30
+  total: 171
+  code_provable: 29
+  informal_only: 142
+  diamond_s3: 45
 walls:
+  - id: MKTPL-177
+    subdomain: checkout_payments
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: BR
+    confirmations: 2
+    if: Operating an e-commerce storefront or digital subscription checkout targeting Brazilian consumers.
+    forbid: DO NOT launch a Brazilian checkout with international credit cards alone or force mobile shoppers through multi-app QR code redirects for Pix.
+    unless: High-ticket enterprise B2B procurement orders settled exclusively via corporate wire (TED) or pre-approved invoice (faturamento) over R$ 50,000.
+    instead: Integrate native Pix as a primary checkout option alongside frictionless in-session Pix copia e cola or Open Finance 1-Click Pix flows that confirm payment without forcing app-switching drop-offs.
+    why: Credit cards reach less than two-thirds of Brazilian adults and suffer frequent limit or fraud declines, so omitting Pix locks out a massive share of ready buyers, while clunky external QR code redirects cause measurable mobile cart abandonment.
+    proof: EBANX Beyond Borders data shows Pix reaches ~97% of Brazilian adults (~170M people vs. ~65% for credit cards) and commands 42-44% (trending toward 48%+) of e-commerce volume, lifting global merchant revenue by 16% to up to 37% and expanding customer bases by 25% in 6 months.
+    src: https://business.ebanx.com/en/press-room/press-releases/adding-pix-lifts-global-merchant-revenue-by-up-to-37-in-brazil-ebanx-data-shows
+    extra_src:
+      - https://www.ebanx.com/en/latin-america/brazil/
+  - id: MKTPL-211
+    subdomain: checkout_payments
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: KR
+    confirmations: 2
+    if: Presenting a raw 16-digit credit card PAN/CVV input in USD to South Korean consumers at checkout
+    forbid: DO NOT force South Korean shoppers through a raw card-number entry form in USD without issuer-app redirect flows and local wallets.
+    unless: Selling strictly to expatriates or corporate buyers holding internationally enabled Visa/Mastercard/Amex cards with overseas billing enabled.
+    instead: Price all line items in KRW (min 100 KRW, zero decimals), implement redirect/return handling for issuer-selection AppCard authentication (Shinhan, Hyundai, Samsung), and offer Kakao Pay, Naver Pay, and Toss/virtual accounts via Stripe KR methods or a Korean PG.
+    why: South Korean domestic cards use issuer selection plus out-of-band mobile app authentication rather than manual PAN entry, and shoppers expect issuer-funded installments on purchases of 50,000 KRW+ plus local wallets and virtual-account bank transfers.
+    proof: "Stripe South Korean Payment Methods Docs: KRW-only (min 100 KRW), issuer-app redirect required, 50,000 KRW+ installment support, and Stripe omits Toss Pay, real-time bank transfer, and virtual accounts."
+    src: https://docs.stripe.com/payments/countries/korea
+    extra_src:
+      - https://docs.stripe.com/payments/kr-card/accept-a-payment
   - id: MKTPL-001
     subdomain: ad_tech_auctions
     tier: S
@@ -72,6 +106,51 @@ walls:
     why: Percentage brokerage spreads shrink proportionally during spot-rate downturns, instantly wiping out contribution margin while software R&D and trailer leases stay fixed—and starving M&A exits because strategic buyers suffer the same downturn simultaneously
     proof: Convoy raised ~$1.1B hitting a $3.8B valuation in April 2022, collapsed when spot freight rates fell ~30% in the 2023 freight recession atop drop-and-hook trailer costs, laid off 533 staff, and shut down in October 2023
     src: https://www.freightwaves.com/news/convoy-co-founder-reflects-on-digital-brokerages-rise-and-fall
+  - id: MKTPL-201
+    subdomain: tiktok_shop_contribution_margin
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    if: You are scaling a low-AOV ($15–$25) SKU on TikTok Shop using GMV Max ads, creator affiliate commissions, and promotional coupons.
+    forbid: NEVER scale TikTok Shop SKUs or approve 20% affiliate commissions based on GMV Max dashboard ROAS without subtracting stacked fees on net discounted price.
+    unless: The low-AOV SKU is an intentional loss-leader refill item with proven >40% repeat purchase velocity on your own Shopify store within 45 days.
+    instead: Compute Max Sustainable Affiliate Commission from net collected price after coupons, shipping, platform fees, GMV Max spend, and returns—and bundle SKUs to lift AOV above $38 before scaling.
+    why: GMV Max credits organic and creator-driven orders inside its attributed ROAS view, masking that fixed $5 parcel shipping plus double take-rates (platform fee underneath creator payout) turn high-ROAS low-ticket orders cash-negative.
+    proof: "CreatoHunt's KT Quan Tran and r/TikTokshop $20 SKU audit ($5 COGS, $5 ship, 25% GMV Max, 20% affiliate, 9% platform fee) yield -$0.80 loss at full price and -$2.64 with a 20% coupon; bundling a 2-pack at $38 ($5.50 ship) flips contribution margin to +$1.98/order."
+    src: https://creatohunt.com/blog/tiktok-shop-affiliate-profitability-guide
+  - id: MKTPL-204
+    subdomain: d2c_reverse_logistics_tcr
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: You scale a D2C brand (especially apparel, footwear, or impulse goods) carrying a 10%–30% return rate without modeling reverse logistics per SKU.
+    forbid: NEVER treat D2C customer returns as a simple top-line revenue deduction when forecasting net profit and allowable CAC.
+    unless: Your category is consumable or non-returnable with verified <2% refund rates and zero reverse-shipping recovery exposure.
+    instead: Calculate True Cost of a Return (CAC + outbound shipping + non-refundable gateway fee + return label + 3PL inspection + damage write-off) and steer shoppers to instant exchanges.
+    why: Every returned order destroys sunk CAC and outbound freight while adding inbound shipping, 3PL restock labor, and a ~14-day dock cash freeze—requiring nearly two fresh profitable sales just to break even on one return.
+    proof: "Syncost's Muaadh models a $150 AOV item (+$45.35 kept profit vs -$80.65 return loss: $45 CAC, $15 outbound, $4.65 unrefunded fee, $12 label, $4 3PL inspection) yielding a 1.78x Break-Even Replacement Ratio; at 5,000 orders a 15% return rate cuts net profit from $226,750 to $132,250, turning cohort-negative at 36%."
+    src: https://www.syncost.com/blogs/ecommerce-return-rate-reverse-logistics-margin-trap
+  - id: MKTPL-214
+    subdomain: card_network_dispute_monitoring
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Processing card-not-present (CNP) Visa transactions at scale (>=1,500 monthly combined fraud and dispute events) in US, EU, APAC, or LAC
+    forbid: "NEVER manage Visa dispute compliance solely by raw chargeback rate while ignoring TC40 fraud-report double-counting against VAMP's 1.5% (150 bps) cliff"
+    unless: Merchant operates exclusively in CEMEA where the VAMP Excessive threshold remains 2.2% (220 bps), or stays below the 1,500 monthly combined event volume floor
+    instead: Track (TC40 + TC15) / TC05 monthly, enroll in Verifi RDR / pre-dispute alerts, and submit Compelling Evidence 3.0 packets to carve events out of the VAMP numerator
+    why: VAMP adds TC40 issuer fraud reports and TC15 disputes in the numerator over settled CNP TC05 transactions, so a single disputed fraud transaction counts twice—turning a 0.8% raw chargeback rate into 1.6% VAMP and triggering $8/event fines and acquirer termination
+    proof: "Visa Acquirer Monitoring Program (VAMP) Fact Sheet 2025 & April 1, 2026 update: Excessive merchant threshold tightened from 2.2% to 1.5% (150 bps) outside CEMEA (2.2%) at >=1,500 events, with ~$8/event excessive fines and 50/70 bps acquirer portfolio caps"
+    src: https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf
   - id: MKTPL-061
     subdomain: low_ticket_bizopp_rule_trap
     tier: S
@@ -305,6 +384,90 @@ walls:
     why: Brokers verify historical payouts during a short cooling-off window, but when a seller fixes a penalty by buying links from the same kind of link farm, the next Google update strips remaining rankings and wipes out ~90% of enterprise value.
     proof: Hooshmand paid $50,000 ($52,500 total) on Empire Flippers (~32x monthly earnings, already down from $80K–$90K pre-update) for an Amazon affiliate site that passed cooling-off, then crashed 80%+ in traffic (500 sessions/day to near zero) to ~$5,000 value ($40,000 net loss) after prior manual-action links were simply swapped for fresh paid backlinks.
     src: https://hooshmand.net/empire-flippers-failure-story/
+  - id: MKTPL-179
+    subdomain: payment_acquiring_pricing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: BR
+    if: Selling B2B SaaS, software subscriptions, or digital goods into Brazil from a US or European billing stack.
+    forbid: DO NOT bill Brazilian SaaS or digital buyers in USD through cross-border card acquiring or price via raw spot-rate USD conversion.
+    unless: Global multinational enterprise contracts settled directly by a US or European parent treasury in USD.
+    instead: Process through a local Brazilian acquirer or Merchant of Record in BRL at purchasing-power-adjusted tiers (40-60% of US list price for SMBs), favoring annual contracts and local Pix plus domestic card rails.
+    why: "Brazilian issuing banks treat foreign-acquired charges as high-risk or block cards lacking international enablement, crushing authorization rates, while USD cross-border billing passes an unexpected 3.5% IOF surcharge plus FX volatility onto the buyer's statement."
+    proof: PayRetailers, Antom, and SaaSDash benchmarks show cross-border card decline rates in LATAM hit 65-85% (only 15-35% approval) vs. 75-85% with local acquiring, while cross-border billing adds a 3.5% IOF surcharge and local BRL + Pix SaaS checkouts lift trial-to-paid conversion 35-55%.
+    src: https://www.payretailers.com/en/blog/why-cross-border-payments-fail-latam-2
+  - id: MKTPL-190
+    subdomain: quick_commerce_unit_econ
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: IN
+    if: Expanding an Indian D2C brand onto 10-minute quick commerce platforms (Blinkit, Zepto, Instamart) to offset rising Meta ad CAC.
+    forbid: NEVER list sub-70% gross-margin SKUs or full catalogs on Blinkit, Zepto, or Swiggy Instamart treating the headline 15-25% commission as the full channel cost.
+    unless: Well-funded brands deliberately buying metro shelf visibility with a loss-leader hero SKU backed by clear retail halo tracking.
+    instead: Restrict Q-commerce listings to high-velocity, >70% gross-margin trial SKUs (e.g., skincare, specialty snacks) managed strictly on net Contribution Margin after ads, freight, and write-offs, while funneling repeat buyers back to your own D2C website.
+    why: The negotiated 15-25% commission is only the top line; mandatory sponsored search bidding (10-30% of sales), ad-wallet listing fees, secondary warehouse freight, and expiry write-offs consume two-thirds of shelf price and wipe out lower-margin categories.
+    proof: "Purple Circle CEO Ashish Rai's ₹599 skincare unit-econ breakdown (75% gross margin, ₹150 COGS) shows 25% commission (₹150), 10% in-app ads (₹60), dark-store freight (₹25), and damages/expiry (₹18) leave only ₹196 (33%) net realization—making <70% gross-margin goods cash-negative without website repeat orders."
+    src: https://purplecircledigital.com/quick-commerce-profitable-d2c-brand/
+  - id: MKTPL-192
+    subdomain: sea_live_commerce_kos_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: SEA
+    if: Launching or scaling live-commerce and short-video creator campaigns on TikTok Shop or Shopee Live in Indonesia, Vietnam, Thailand, or Malaysia.
+    forbid: NEVER brief Southeast Asian TikTok Shop or Shopee Live creators like Instagram brand KOLs focused on polished aesthetic storytelling.
+    unless: Pure top-of-funnel awareness launches on Instagram/YouTube explicitly separated from TikTok Shop GMV conversion budgets.
+    instead: Build or hire dedicated Key Opinion Seller (KOS) live hosts and daily streaming setups trained in 3-second hooks, live on-camera proof, real-time objection handling, and flash-checkout urgency inside the 2-minute impulse window.
+    why: "SEA live commerce converts passive scrollers in under two minutes through \"shoppertainment\" rather than search intent; polished brand-messaging reels stall in the feed, whereas trained KOS sellers drive the ~32-37% live/content share of SEA platform GMV."
+    proof: "ContentGrip & Content Collision Account Director Dinda Anandita (citing Cube's 2025 Influencer Marketing SEA report and Momentum Works data showing TikTok Shop SEA doubled to $45.6B GMV in 2025—71% of global GMV—with >80% of SEA buyers purchasing via affiliate creator content) identify KOL-style briefing as the top SEA live-commerce mistake."
+    src: https://www.contentgrip.com/tiktok-shop-strategy-southeast-asia/
+  - id: MKTPL-198
+    subdomain: amazon_fba_ipi_capacity
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: You are importing full-container factory orders for FBA and considering sending the entire batch directly to Amazon rather than staging overflow externally.
+    forbid: DO NOT ship four-to-six-month container loads straight into FBA fulfillment centers just to amortize ocean freight per unit.
+    unless: Your SKU has ultra-high proven velocity turning 7x+ every 90 days and a 4–6 month container still clears within 60 days of FBA check-in during non-Q4 months.
+    instead: Hold bulk container inventory in a lower-cost 3PL buffer warehouse and drip-feed 30 to 60 days of supply into FBA while keeping your IPI score above 550.
+    why: Overstuffing FBA turns a freight-cost saving into aged-inventory surcharges, 3x Q4 storage rates ($0.78 to $2.40/cu ft), and a sub-400 IPI penalty that throttles restock caps even on your unrelated bestselling SKUs right before Prime Day or Q4.
+    proof: "Canopy Management's Chuck Kessler documents Amazon tightening capacity forecasts from 6 to 5 months, starting aged surcharges at 181 days (stepping up at 271+ days, $6.90/cu ft at 365+ days), and imposing ASIN-level restock caps on winners when account IPI falls below 400."
+    src: https://canopymanagement.com/amazon-ipi-how-to-protect-your-fba-storage-and-fees/
+  - id: MKTPL-207
+    subdomain: beauty_marketplace_fulfillment
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Replenishing topical beauty, skincare, haircare, or personal-care ASINs into Amazon FBA fulfillment centers
+    forbid: DO NOT manufacture beauty/skincare SKUs with a 24-month shelf life or hold 36-month batches >6 months in a 3PL before shipping to Amazon FBA.
+    unless: Fulfilling solely via FBM (Fulfilled by Merchant) or direct DTC channels without Amazon FBA check-in gates.
+    instead: "Validate 36-month+ stability and calculate backwards from Amazon's 900-day remaining-shelf-life check-in cliff so manufacturing, ocean transit, and 3PL prep total well under 195 days before FBA receipt."
+    why: Even products labeled only with a Period-After-Opening (PAO) jar icon are treated by Amazon as expirable; a minor freight or 3PL staging delay past day 195 turns sellable inventory into non-reimbursable FBA disposal losses.
+    proof: "Adeel Imrani's FBA Seller Central audit and SNS Prep Center's 2026 FBA compliance guide document Amazon's 900-day minimum remaining shelf-life threshold for beauty/personal care (disqualifying 24-month/730-day SKUs outright and leaving ~195 days for 36-month SKUs), with non-compliant units destroyed at seller cost since Jan 1, 2026."
+    src: https://adeelimrani.com/blog/amazon-fba-expiration-date-requirements-beauty/
+  - id: MKTPL-210
+    subdomain: payment_gateways
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: KR
+    if: Incorporating a South Korean subsidiary and attempting to onboard it directly onto Stripe
+    forbid: "NEVER design a South Korean corporate entity's billing architecture around opening a native Stripe merchant account in Korea."
+    unless: Using a bona fide parent or affiliate entity incorporated in a Stripe-supported country (e.g., US, UK, SG, JP, HK, EU) with local bank account, tax ID, and physical mail address.
+    instead: "Contract a domestic Korean PG (Toss Payments, KG Inicis, NHN KCP, NicePay) or cross-border aggregator (Eximbay, Hecto Financial) using your Korean business registration, or bill cross-border from an eligible entity in one of Stripe's 28 supported countries."
+    why: "Although Stripe processes Korean payment methods for foreign merchants, South Korea is absent from Stripe's supported business countries, blocking any Korean-registered company (including foreign subsidiaries) from opening a Stripe account."
+    proof: "Stripe Global Availability & Docs (verified Oct 2026): 28 supported foreign countries may accept KRW methods (with Kakao Pay excluded even for Singapore-based Stripe accounts), while Korean entities cannot register and require domestic PG contracts."
+    src: https://hectofinancial.com/en/blog/stripe-korea
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -329,6 +492,21 @@ walls:
     why: "Numerical CTR anchors distort the LLM's internal calibration and induce severe prediction bias; on real Google Ads e-commerce campaign data, replacing explicit CTR anchors with a relative qualitative banner-blindness signal reduces MAE by 77.3%."
     proof: "What Matters for LLM Persona Simulation: Signal Form in Cold-Start E-Commerce Advertising (77.3% lower MAE than LLM configurations using explicit CTR anchors, and 51.3% lower MAE than best non-LLM baseline)."
     src: http://arxiv.org/abs/2611.08840v1
+  - id: MKTPL-199
+    subdomain: amazon_fba_low_inventory_fee
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    geo: US
+    if: You are optimizing FBA replenishment cadence to minimize storage fees by targeting lean under-30-day stock levels at fulfillment centers.
+    forbid: NEVER run FBA inventory right on the 28-to-29-day supply line to minimize monthly storage fees on fast-turning SKUs.
+    unless: The ASIN qualifies for Amazon exemptions such as new professional sellers or low-volume SKUs shipping under 20 units in the trailing 7 days.
+    instead: "Target a 35-to-45-day (4 to 6 week) days-of-supply operating band so inbound receiving delays and demand spikes clear Amazon's 28-day dual-window floor."
+    why: Amazon penalizes both short-term and long-term supply falling under 28 days on every shipped unit, so realistic FBA check-in jitter turns a storage-saving 29-day target into a per-unit fulfillment surcharge that exceeds saved storage rent.
+    proof: "EcomSanity's 2027 Amazon fee breakdown shows $0.32–$1.11/unit standard and $0.81–$3.50/unit oversize Low-Inventory-Level Fees below 28 days; Monte Carlo simulation (10,000 runs, sigma=4.5d receiving jitter, 15% demand CV) shows targeting 29 days breaches 28 days in 43.28% of weeks vs 3.54% at 42 days."
+    src: https://www.ecomsanity.com/blog/amazon-fba-low-inventory-level-fee
   - id: MKTPL-115
     subdomain: fba_aged_fifo_surcharge_cliff
     tier: A
@@ -351,6 +529,148 @@ walls:
     why: Pre-dispute alerts intercept formal TC15 chargebacks before filing, but they do not suppress underlying TC40 fraud reports generated by issuers—so friendly-fraud or stolen-card traffic still inflates the VAMP numerator unless qualified under Compelling Evidence 3.0 (CE 3.0) prior-transaction linkage.
     proof: "Disputed.ai VAMP Thresholds Guide & Visa VAMP Fact Sheet (2025): Pre-dispute resolution removes TC15 disputes contingent on extract timing, but does not remove TC40 fraud reports; only Compelling Evidence 3.0 (CE 3.0) qualification excludes eligible TC40 fraud records."
     src: https://disputed.ai/resources/guides/understanding-vamp-thresholds
+  - id: MKTPL-186
+    subdomain: partial_cod_risk_scoring
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: IN
+    if: Configuring D2C checkout rules to cut COD RTO without crushing top-of-funnel conversion in Tier-2 and Tier-3 Indian cities.
+    forbid: NEVER enforce a blanket upfront Partial-COD token (₹99-₹199 via UPI) or 100% prepaid requirement across all first-time Tier-2/Tier-3 buyers.
+    unless: High-ticket fragile or custom made-to-order SKUs (>₹2,500) where even one doorstep refusal creates an unrecoverable write-off.
+    instead: Run cross-brand network risk scoring at checkout (GoKwik, Razorpay, or Shiprocket Sense) to leave pure COD open for clean profiles while dynamically enforcing a ₹49-₹199 UPI Partial-COD token or prepaid-only gate strictly on flagged phone numbers, device IDs, and >45% RTO pin codes.
+    why: Blanket upfront UPI tokens on genuine first-time Tier-2/3 shoppers who came expecting COD cause severe checkout abandonment and spike Meta CPA, whereas dynamic risk-gating isolates serial RTO offenders and high-risk pin codes while keeping clean buyers friction-free.
+    proof: "GoKwik's network across 100-220M Indian shopper profiles and GrowwwTech's Shipway FY25 playbook document 15-30% immediate payment-step drop-off when Partial-COD is forced on COD-expecting users, versus ~18-20% net RTO reduction and <5-10% RTO on converted Partial-COD orders when triggered dynamically on high-risk cohorts."
+    src: https://growwwtech.com/blog/reduce-rto-ecommerce-india-playbook
+  - id: MKTPL-205
+    subdomain: european_fashion_marketplaces
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: DE
+    if: Launching or pricing apparel assortments on Zalando or German e-commerce channels where pay-after-delivery and try-at-home bracketing are normalized
+    forbid: NEVER enter German or DACH fashion marketplaces using US/UK ~20% return assumptions or multi-parcel split shipments that double reverse-freight charges.
+    unless: Selling standardized hardgoods or fixed-size accessories where DACH bracketing behavior does not occur.
+    instead: Bake a 45-55% return buffer into German channel pricing, enforce single-box outbound consolidation, and localize true-to-size fit notes and model measurements before scaling ad spend.
+    why: German fashion shoppers treat home delivery as a zero-commitment fitting room via invoice payment and free returns, destroying contribution margins for brands that budget standard 18-25% return rates.
+    proof: "Follo Agency's Zalando Return Solutions analysis documents ~50% average return rates on Zalando Germany (with 57% of all Zalando customer-care tickets tied to returns), while Souldi's European benchmark shows up to EUR 15 per returned parcel plus 20-40% item value erosion."
+    src: https://folloagency.com/insights/everything-you-need-know-about-zalando-return-solutions-zrs
+  - id: MKTPL-213
+    subdomain: pix_limits_mcc_med_disputes
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: BR
+    if: Scaling high-ticket cross-border transactions, recurring SaaS subscriptions, or regulated-MCC sales in Brazil on Pix rails.
+    forbid: DO NOT rely on cross-border Pix for tickets above US$3,000, recurring charges without a bank-app Pix Automático mandate, or card-style MED dispute appeals.
+    unless: Using a domestic Brazilian PSP account explicitly enabled for higher Pix limits on non-prohibited MCCs.
+    instead: "Route tickets above US$3,000 via local-entity acquiring or Boleto (up to R$49,999.99), capture Pix Automático mandates via SetupIntent/PaymentIntent in the buyer's banking app, and implement pre-shipment fraud screening."
+    why: Foreign operators treat Pix like an uncapped ACH transfer or Visa chargeback flow, only to be blocked by cross-border US$3,000/day caps, MCC bans, failed subscription renewals exceeding bank-app mandates, and uncontestable MED fundclawbacks.
+    proof: "Stripe Pix specification: cross-border Pix caps at US$3,000/payment, US$3,000/day, and US$10,000/month per customer per business; MCCs 5047, 5122, 5912, 6051, 7995, 8062, 8071, 8099 and telehealth/crypto are prohibited; Pix Automático fails any charge above the authorized mandate; and Central Bank MED dispute outcomes are final with no appeal or representment."
+    src: https://docs.stripe.com/payments/pix
+  - id: MKTPL-185
+    subdomain: cod_rto_verification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    confirmations: 2
+    if: Shipping Cash-on-Delivery D2C orders in India from checkout directly to warehouse dispatch without buyer confirmation.
+    forbid: NEVER manifest or hand over unverified Indian COD orders to couriers based on checkout completion alone.
+    unless: Repeat loyal buyers with multiple previously delivered COD orders on file, or sub-24-hour hyperlocal deliveries where impulse regret before arrival is minimal.
+    instead: Trigger an automated WhatsApp confirmation loop immediately post-checkout (with a 4-hour reminder and 12-hour auto-cancel) plus an automated IVR call fallback for non-WhatsApp numbers or orders above ₹1,000.
+    why: Over 60% of Indian D2C checkouts are COD, and 40-50% of RTO comes from impulse clicks, duplicate checkouts, or buyers who forget they ordered by the time the rider arrives; each failed round-trip destroys ₹120-₹400 in two-way freight, packaging, and trapped stock.
+    proof: Shiprocket Annual D2C Benchmark, IAMAI reports, and Shipway FY25 data (cited via BoldFlow Labs and GrowwwTech) show COD accounts for 60-65% of non-metro volume with 26-35% baseline RTO (peaking >40% in fashion/beauty vs <2% prepaid), while pre-dispatch WhatsApp confirmation cuts RTO below 14% at ~₹0.115/message versus ₹20-₹35 per manual tele-verification call.
+    src: https://www.boldflowlabs.com/blog/how-d2c-brands-cut-rto-rates-whatsapp-verification
+    extra_src:
+      - https://www.gokwik.co/blog/what-is-return-to-origin-rto-in-ecommerce
+  - id: MKTPL-178
+    subdomain: checkout_aov_conversion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: BR
+    confirmations: 2
+    if: Selling mid-to-high-ticket physical goods, electronics, apparel, or annual digital plans to Brazilian consumers.
+    forbid: DO NOT present only single-lump-sum card payments or cap installments at 3x when competitors offer 10x-12x parcelamento sem juros.
+    unless: Ultra-low-ticket impulse purchases under R$ 30 where installment MDR and receivable anticipation fees wipe out unit contribution margin.
+    instead: Enable local credit card parcelamento up to 10x-12x and pair it with Pix Parcelado so credit-constrained buyers can pay in monthly installments while you receive 100% of funds upfront.
+    why: "Brazilian consumers evaluate affordability by monthly installment size ('quanto é a parcela?') rather than total sticker price; omitting multi-month installments causes immediate checkout abandonment or steep AOV compression."
+    proof: EBANX and PagBrasil studies report over 60% of Brazilian cardholders regularly buy in installments, boosting Average Order Value (AOV) by up to 2.7x (+98% to +169% in gaming) and lifting total revenue for global merchants in Brazil by up to 40% (+20% average TPV).
+    src: https://business.ebanx.com/en/press-room/press-releases/installment-payments-boost-revenue-of-global-companies-in-brazil-by-40-reveals-ebanx
+    extra_src:
+      - https://www.ebanx.com/en/latin-america/brazil/
+  - id: MKTPL-180
+    subdomain: inventory_payment_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: BR
+    confirmations: 2
+    if: Accepting boleto bancário payment slips on limited-stock e-commerce SKUs, flash sales, or physical fulfillment orders.
+    forbid: DO NOT reserve scarce inventory for 2-3 days on unpaid boleto slips or issue plain offline-only barcodes without a Pix QR fallback.
+    unless: Pre-vetted B2B enterprise invoicing (boleto faturado) on net terms for non-scarce digital or service deliverables.
+    instead: Embed an instant Pix QR code directly on every boleto PDF (or deploy accelerated Boleto Flash with WhatsApp reminders) and hold warehouse picking until real-time payment webhook confirmation.
+    why: Roughly half of generated traditional boletos expire unpaid after sitting pending for days, creating ghost orders that lock scarce inventory away from paying buyers and delay fulfillment while waiting on multi-day clearing.
+    proof: PagBrasil and Transfero operational benchmarks show traditional boleto conversion averages only 45-50% (over 50% expire unpaid) with 1-3 business day settlement lag, whereas Pix settles via instant webhook with zero unpaid expiration lockup.
+    src: https://www.pagbrasil.com/blog/news/boleto-conversion/
+    extra_src:
+      - https://docs.stripe.com/payments/boleto
+  - id: MKTPL-181
+    subdomain: cash_o2o_fulfillment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: MX
+    confirmations: 2
+    if: Operating mass-market e-commerce in Mexico where roughly half the population is unbanked or underbanked and relies on OXXO cash vouchers.
+    forbid: DO NOT pick and pack OXXO cash-voucher orders prior to store settlement or attempt card-style refunds for returned cash purchases.
+    unless: High-ticket B2B transactions above OXXO cash-deposit limits where SPEI instant bank transfers are mandatory.
+    instead: Support OXXO Pay and SPEI at checkout, gate warehouse picking strictly behind payment-confirmed webhooks, use short voucher expiration timers with WhatsApp nudges, and credit cash-order returns into a sticky digital wallet.
+    why: Generating an OXXO barcode is effortless, so 20-40% of shoppers never walk to the store to pay; picking unpaid orders burns fulfillment labor, and routing cash refunds into a digital wallet converts one-off cash buyers into repeat digital spenders.
+    proof: "Nuvei, PCMI, and Americas Market Intelligence (AMI) benchmarks report ~50% unbanked/underbanked reliance makes OXXO essential in Mexico, yet 20-40% of generated OXXO vouchers expire unpaid; Mercado Libre's payment-gated picking and Mercado Pago wallet refunds help keep returns under 10% vs. 15-20% market average."
+    src: https://americasmi.com/insights/did-mercado-libre-solve-reverse-logistics-in-latin-america/
+    extra_src:
+      - https://docs.stripe.com/payments/oxxo
+  - id: MKTPL-193
+    subdomain: sea_live_cod_rejection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: SEA
+    confirmations: 2
+    if: Hosting flash-sale livestreams on TikTok Shop or Shopee Live targeting buyers in the Philippines, Vietnam, or Indonesia.
+    forbid: DO NOT run hype-driven live-commerce flash deals paired with unconstrained COD across COD-heavy SEA markets without prepaid wallet incentives.
+    unless: Repeat consumable household staples with low impulse regret sold to verified low-cancellation buyer cohorts.
+    instead: Lock exclusive livestream vouchers, free-shipping subsidies, and coin discounts to prepaid e-wallets (GCash, ShopeePay, GoPay, QRIS) or embedded BNPL (SPayLater), while scripting KOS hosts to state exact sizing, flaws, and terms clearly on camera to curb doorstep remorse.
+    why: "Countdown flash deals trigger intense live-stream impulse buying that cools into buyer's remorse during 3PL transit; when paired with zero-commitment COD, doorstep rejections spike far above the 15% regional COD baseline, creating double freight and damaged-return losses."
+    proof: Digital in Asia (citing McKinsey data) documents ~15% baseline failed-delivery rates in COD-heavy SEA markets like the Philippines and Vietnam, prompting Shopee, Lazada, and TikTok Shop to restrict livestream vouchers to prepaid wallets/BNPL and suspend COD for serial rejectors.
+    src: https://digitalinasia.com/digital-payments-southeast-asia-ecommerce/
+    extra_src:
+      - https://digitalinasia.com/cash-on-delivery-southeast-asia/
+  - id: MKTPL-219
+    subdomain: payfac_reserves_cashflow
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Rapidly scaling e-commerce, digital goods, dropshipping, or pre-order volume on PayFac aggregators like Stripe or PayPal
+    forbid: NEVER scale ad spend 5x-10x overnight or ship pre-orders without tracking on a single Stripe or PayPal account, and NEVER open duplicate accounts under the same EIN/SSN if held
+    unless: Merchant operates on a pre-underwritten dedicated merchant account with contractually capped reserve covenants and pre-approved volume headroom
+    instead: Pre-notify processor risk teams with ad-spend receipts and supplier invoices before volume spikes, upload carrier tracking immediately, and maintain redundant merchant acquiring MIDs
+    why: Algorithmic underwriting treats sudden 5x-10x sales spikes or unverified pre-orders as bust-out fraud risk, locking 10%-25% (or 100% on AUP freeze) of gross revenue for 90-180 days and starving working capital; duplicate accounts are auto-linked and permanently banned
+    proof: "PayPal Account Reserves & Stripe Rolling Reserves documentation: Sudden volume spikes, delayed fulfillment, or AUP risk trigger 10%-25%+ rolling reserves held 90-180 days or full payout freezes up to 120-180 days"
+    src: https://stripe.com/resources/more/rolling-reserves-101-what-they-are-why-they-matter
   - id: MKTPL-054
     subdomain: ipo_regulatory_disclosure
     tier: S
@@ -793,6 +1113,76 @@ walls:
     why: Rolling up 2-3x EBITDA sellers at 7x on pandemic demand spikes without functioning accounting controls turns minor demand normalization and FBA fee hikes into existential inventory write-downs and debt defaults.
     proof: "Thrasio acquired 200+ Amazon FBA brands at up to 7x EBITDA despite allegedly lacking a functioning general ledger (2020 audit unfinished until mid-2022) and committing a $450M \"fat-finger\" inventory order ($800M excess inventory), burning $2M–$3M/day across $3.4B raised before filing Chapter 11 in Feb. 2024 ($500M debt cut) and facing a Dec. 2024 trustee lawsuit."
     src: https://rollupeurope.com/p/rollups-from-hell-vol-3-thrasio-atm-for-the-founders-with-an-amazon-side-hustle
+  - id: MKTPL-187
+    subdomain: last_mile_ndr_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Managing Indian last-mile 3PL shipments when tracking flips to Customer Unavailable, Door Locked, or Customer Refused (NDR).
+    forbid: "NEVER trust courier NDR remarks at face value or wait passively for the courier's automated second delivery attempt."
+    unless: Shipments where the buyer confirms on the Day-1 WhatsApp prompt that they genuinely missed the rider or requested rescheduling.
+    instead: "Send an automated WhatsApp NDR check to the buyer on Day 1 within hours of the scan asking if the rider called or visited, and attach any \"No\" screenshot plus call logs to a same-day aggregator ticket to force a genuine re-attempt and reroute volume off chronic fake-scan courier lanes."
+    why: "Overloaded Indian delivery riders assigned 80-150 stops a day routinely clear quotas by punching fake \"customer unavailable\" or \"refused\" handheld scans on difficult or COD parcels without knocking or calling; after 2-3 unchallenged fake scans, the AWB auto-flips to RTO."
+    proof: Metaport and Robnu operational analyses document Indian metro delivery quotas of 80-150 parcels/day driving clustered fake NDR scans where a courier-pincode lane spikes from ~12% to ~26% RTO in two weeks, and brands lose the 24-48h NDR window unless Day-1 WhatsApp buyer-proof tickets intervene.
+    src: https://metaport.in/handle-fake-delivery-attempts-in-ecommerce/
+  - id: MKTPL-194
+    subdomain: sea_local_ewallet_checkout
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: SEA
+    if: Operating a D2C web store or cross-border payment stack serving shoppers in Indonesia, the Philippines, or Malaysia.
+    forbid: NEVER launch a Southeast Asian D2C checkout built around credit cards or manual bank transfers without dominant local e-wallets and national QR rails.
+    unless: B2B corporate procurement portals billing enterprise finance departments via corporate cards or bank wire invoices.
+    instead: Integrate country-specific dominant wallets and QR standards via local acquiring—GoPay/DANA/OVO + QRIS in Indonesia, GCash in the Philippines, PromptPay in Thailand—with direct app-switch SDK flows and multi-wallet failover monitoring.
+    why: "Credit cards reach under 20% of Indonesians while mobile wallets and QRIS/GCash dominate everyday transactions; missing a buyer's local wallet causes half of Indonesian shoppers to walk away at payment, and broken redirect app-switches drop mobile bandwidth users silently."
+    proof: Asian Banking & Finance / Xendit and Waffo Indonesia reports show 51% of Indonesian and 31% of Malaysian shoppers abandon carts when preferred local methods (QRIS, GoPay, DANA, OVO) are missing, while Digital in Asia reports GCash serves 94M users (63.6M daily txns) in the Philippines and Indonesia sees ~42% e-wallet checkout share vs <20% credit card penetration.
+    src: https://asianbankingandfinance.net/exclusive/indonesias-e-commerce-boom-hits-payment-gap
+  - id: MKTPL-197
+    subdomain: amazon_fba_bsr_stockouts
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Your FBA inventory on a ranked ASIN drops below lead-time cover while a replenishment shipment is still in transit or stuck in receiving.
+    forbid: NEVER let an active FBA hero ASIN hit zero units just to capture a few extra days of full-price velocity before a delayed shipment arrives.
+    unless: You are deliberately discontinuing a seasonal or end-of-life SKU with no plan to restock and want full sell-out without carrying FBA removal fees.
+    instead: Pause off-Amazon traffic, trim Sponsored Products bids, raise the retail price slightly to throttle unit velocity, or activate a temporary FBM backup offer until FBA units check in.
+    why: A stockout does not pause your ranking in place; it wipes out daily sales velocity history while in-stock competitors take your keyword slots and Buy Box, turning days of saved margin into weeks or months of elevated ACOS just to rebuild rank.
+    proof: "Jungle Scout expert Eva Hart and EcomBrainly note Amazon's algorithm treats zero stock as lost relevance—suppressing the listing, stripping the Buy Box, and forcing costly post-restock PPC spend to re-earn BSR; 68% of U.S. buyers expect 0–3 day delivery."
+    src: https://ecombrainly.com/amazon-inventory-management/
+  - id: MKTPL-203
+    subdomain: tiktok_shop_ldr_sla_fulfillment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: You self-fulfill TikTok Shop orders from an internal warehouse or 3PL running afternoon carrier pickups while scaling paid Shop ads or creator spikes.
+    forbid: NEVER treat TikTok Shop fulfillment SLAs like flexible FBM handling windows or leave unshipped orders sitting past SLA assuming late dispatch fixes the score.
+    unless: Your TikTok Shop SKU inventory sits inside Fulfilled by TikTok (FBT), where TikTok absorbs pick-pack and carrier handoff SLAs.
+    instead: Enforce a pre-2:00 PM order cutoff marked Awaiting Collection by 3:00 PM for same-day carrier scan, keep LDR under 4%, and log carrier scan timestamps for appeals.
+    why: TikTok Shop ties fulfillment health directly to paid ad delivery and cash settlement speed; once unshipped backlog enters the LDR numerator, a single warehouse bottleneck freezes working capital and starves your ads simultaneously.
+    proof: "Common Thread Collective documents TikTok Shop's June 15, 2026 LDR formula adding unshipped-past-SLA orders directly into the numerator alongside late shipments (plus 5-day US auto-cancellations per CreatoHunt), throttling ad placement efficiency and shifting payouts from 8-day to 31-day holds."
+    src: https://commonthreadco.com/blogs/coachs-corner/tiktok-shop-ldr-late-dispatch-rate-june-2026
+  - id: MKTPL-206
+    subdomain: cod_reverse_logistics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Selling D2C apparel or lifestyle goods in India where COD remains a dominant checkout option across Tier 2 and Tier 3 cities
+    forbid: DO NOT scale impulse social-ad traffic to unrestricted Cash-on-Delivery (COD) checkouts in Indian fashion without pre-dispatch intent confirmation and fast NDR intervention.
+    unless: Order mix is >90% prepaid or restricted to hyperlocal verified repeat buyers with <10% historical RTO.
+    instead: Run automated WhatsApp/OTP order confirmation plus COD risk scoring before dispatch, offer small prepaid checkout nudges, and trigger automated NDR re-attempts within 2-4 hours of any failed delivery.
+    why: Unlike Western post-delivery fit returns, Indian COD fashion bleeds cash before the box is ever opened because impulse shoppers reject parcels at the doorstep, turning forward freight, return freight, and 2-3 week transit stock lockup into pure loss.
+    proof: ClickPost and Unicommerce India D2C benchmarks show fashion COD Return-to-Origin (RTO) rates average 31%-37% (reaching 30-40% in non-metro tiers) versus roughly 5% for prepaid orders, trapping nearly 1 in 3 COD parcels in two-way freight loss loops.
+    src: https://www.clickpost.ai/blog/strategies-to-reduce-return-to-origin-rates-in-ecommerce
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -951,6 +1341,21 @@ walls:
     why: Guaranteed seller buyouts convert an asset-light marketplace into a leveraged dealer holding depreciating physical stock; when late-stage financing stalls, trapped inventory and bloated SG&A burn trigger rapid insolvency
     proof: Beepi raised ~$149M-$150M at a $560M peak valuation, burned ~$7M/month across ~300 staff with guaranteed car buyouts and lavish spending (including a $7M office renovation), and went bust in 2016-2017 after Fair.com and DGDG deals collapsed
     src: https://techcrunch.com/2017/02/16/car-startup-beepi-sold-for-parts-after-potential-exits-to-fair-and-then-dgdg-broke-down/
+  - id: MKTPL-215
+    subdomain: card_testing_enumeration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Running an online Visa checkout or tokenized card-saving flow vulnerable to automated card-testing or credential-stuffing bots
+    forbid: DO NOT expose unprotected guest-checkout, donation, or card-entry endpoints without bot/rate-limit defenses under Visa VAMP enumeration monitoring
+    unless: Entity processes strictly card-present (POS) transactions or stays well below the 300,000 monthly enumerated-attempt volume floor
+    instead: Enforce server-side velocity limits, behavioral bot challenges, and payment-intent CAPTCHA/friction before authorization requests reach the card network
+    why: VAMP monitors total enumerated authorization attempts (both approved and declined) divided by total authorizations; card-testing spikes trigger Excessive enumeration sanctions and processor shutdown even when zero chargebacks occur
+    proof: "Visa VAMP Enumeration Ratio rule: Excessive status triggers at >=20% enumerated authorization attempts (approved + declined) alongside >=300,000 enumerated attempts in a calendar month"
+    src: https://www.nmi.com/blog/vamp-what-you-need-to-know-about-visas-acquirer-monitoring-program/
   - id: MKTPL-012
     subdomain: checkout_fulfillment_attribution
     tier: A
@@ -1395,6 +1800,117 @@ walls:
     why: High-ACV B2B relationships repeat over multi-year horizons, giving both parties strong financial incentive to take invoicing offline to bypass a 5-15% take rate unless credit terms, compliance, and reconciliation depend on staying on-platform
     proof: Cross-marketplace postmortems compiled in Failory and semanser/awesome-startup-postmortems document repeated B2B marketplace failures where buyers and suppliers moved to direct Net-30 invoicing after initial matching, starving GMV monetization
     src: https://www.failory.com/failures
+  - id: MKTPL-183
+    subdomain: last_mile_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: BR
+    if: Configuring checkout shipping address forms and last-mile carrier routing for deliveries across Brazil.
+    forbid: DO NOT rely solely on 8-digit CEP auto-fill without requiring a structured complemento (unit/block) and ponto de referência, nor promise door delivery in restricted CEPs.
+    unless: B2B pallet freight delivered exclusively to verified industrial park loading docks with pre-registered warehouse gate coordinates.
+    instead: Run live 8-digit CEP lookup to lock city and state, enforce complemento for multi-unit buildings, include a dedicated ponto de referência landmark box, and surface restricted-delivery (área de risco) CEPs upfront for PUDO locker or depot pickup.
+    why: A single Brazilian CEP often covers an entire city block or multi-tower apartment complex, and informal zones lack sequential numbering; without unit numbers and landmarks, couriers fail first delivery attempts or dump parcels at pickup agencies without alerting the buyer.
+    proof: "Tech in Brazil and Brazilian last-mile benchmarks report 5-10% first-attempt delivery failure rates driven heavily by missing complemento ('Endereço incompleto') or unnumbered streets, while restricted área de risco CEPs silently divert parcels to depot pickup ('Aguardando Retirada')."
+    src: https://techinbrazil.com/how-to-validate-shipping-addresses-in-brazil
+  - id: MKTPL-191
+    subdomain: dark_store_replenishment_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Managing Purchase Orders (POs), inventory allocation, and ad spend across Blinkit, Zepto, and Instamart dark stores in India.
+    forbid: DO NOT treat quick-commerce dark stores as passive wholesale accounts by over-dumping slow inventory or letting hero SKUs stock out.
+    unless: Short-window festive gifting packs with pre-negotiated platform buyback or guaranteed promotional sell-through windows.
+    instead: Track dark-store-level Days on Hand (DOH), PO fill rates, On-Shelf Availability (OSA), and D+3 ad attribution daily—keeping hero trial SKUs continuously stocked while pulling slow movers before expiry or forced discounting hits.
+    why: Every dark store carries massive fixed CapEx and tightly rationed bin space across 5,000-20,000 SKUs; running out of stock craters algorithmic OSA visibility overnight, while over-shipping slow SKUs traps working capital and triggers expiry/damage deductions.
+    proof: "Mint and Economic Times reporting on Blinkit/Instamart dark-store scaling (₹2-2.5 Cr CapEx per >5,000 sq. ft. dark store holding 5,000-20,000 SKUs) alongside Purple Circle's ~3% damage/expiry write-off benchmark shows understocked SKUs lose search rank via OSA penalties while overstocked SKUs incur dead-stock write-offs."
+    src: https://www.livemint.com/industry/retail/swiggy-blinkit-eternal-instamart-quick-commerce-inventory-led-model-dark-stores-11759046666909.html
+  - id: MKTPL-195
+    subdomain: sea_marketplace_channel_fit
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: SEA
+    if: Operating multi-marketplace consumer brand storefronts across Shopee, Lazada, and TikTok Shop in Southeast Asia.
+    forbid: NEVER copy-paste identical pricing, SKU assortments, and campaign playbooks across Shopee, Lazada, and TikTok Shop in Southeast Asia.
+    unless: Micro-merchants testing 1-2 hero SKUs on a single platform before investing in dedicated content/LIVE production capacity.
+    instead: Launch Shopee (search/velocity capture) and TikTok Shop (video/LIVE discovery) simultaneously with fee-adjusted pricing, then add LazMall in months 4-6 for brand-led, lower-voucher-pressure margins while tracking how TikTok discovery spills over into Shopee brand searches.
+    why: Shopee shoppers hunt stacked vouchers and price deals, Lazada/LazMall rewards official-store listing quality and higher-margin authenticity, and TikTok Shop demands continuous video/LIVE output; treating them as one storefront with different logos bleeds margin and starves algorithmic rank.
+    proof: "Commerceplus's SEA Marketplace Commerce guide (\"Chapter 3\") details how Shopee's voucher-and-velocity algorithm, Lazada's LazMall quality/fulfillment bias, and TikTok Shop's discovery-to-search spillover function as separate operational layers where identical playbooks either starve Shopee velocity or crush Lazada brand margin."
+    src: https://www.commerceplus.asia/guide/chapter-3-marketplace-commerce/
+  - id: MKTPL-202
+    subdomain: tiktok_shop_regional_take_rates
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: SEA
+    if: You are expanding a TikTok Shop catalog cross-border into SEA/LATAM markets or trying to fix underwater unit margins on an active affiliate campaign.
+    forbid: DO NOT copy-paste US or EU TikTok Shop margin assumptions into Southeast Asia or LATAM stores, nor slash active creator commission rates mid-campaign.
+    unless: The platform itself forces a category-wide commission cap reset and you proactively offer targeted retainer or performance bonuses to top creators.
+    instead: Model country-specific VAT-inclusive take-rates before launch and fix margins via SKU bundling or promo exclusions rather than cutting payouts of top performing creators.
+    why: Regional TikTok Shop Mall take-rates in SEA are more than double US baseline rates, while creators monitor rate changes immediately—under 30-day protection rules or mid-campaign drops they redirect volume to rival brands or Amazon Storefronts.
+    proof: "Cube Asia's Nov 2026 tracker logs mandatory pre-affiliate fees at 19.53%–22.21% in Thailand (23.01% Mall FMCG) and 11.88%–24.18% in Vietnam (25.80% Mall FMCG)—reaching 38%–45% with 15%–20% affiliate pay; Nova Analytics notes June 2026 cuts from 20% to 10%–15% drove creators back to Amazon Associates."
+    src: https://creatohunt.com/blog/tiktok-shop-affiliate-profitability-guide
+  - id: MKTPL-209
+    subdomain: wholesale_retail_compliance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Fulfilling wholesale purchase orders into Target, Walmart, Ulta, or Sephora distribution centers where automated scanners and strict OTIF windows govern remittance
+    forbid: NEVER ship big-box wholesale POs without pre-dock ASN/EDI, UCC-128 label, and TI-HI pallet audits, or lump invalid retail deductions into unapplied trade spend.
+    unless: Operating solely direct-to-consumer or shipping small boutique wholesale orders via standard parcel carriers with zero EDI/routing-guide contracts.
+    instead: Audit pallet configuration, barcode placement, and EDI 856 ASN accuracy at the 3PL dock prior to pickup, separate valid promo accruals from invalid shortage/OTIF chargebacks, and dispute discrepancies with signed POD/BOL within 30-90 day windows.
+    why: Retail DCs levy automated percentage-based fines for missed delivery appointments or unscannable UCC-128 labels and quietly short-pay invoices; treating those deductions as normal marketing expense erodes 5-15% of wholesale net realized revenue.
+    proof: "Alder's CPG deductions benchmark shows retail chargebacks, OTIF fines, and trade deductions consume 2-10% of gross revenue (seven figures annually on a $50M brand), and commingling valid trade spend with unverified shortage/compliance short-pays causes teams to silently forfeit recoverable cash."
+    src: https://meetalder.com/blog/cpg-deductions-automated-recovery
+  - id: MKTPL-212
+    subdomain: upi_first_checkout_conversion
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Designing checkout conversion and payment-rail UX for Indian D2C websites and mobile web storefronts
+    forbid: NEVER deploy a card-first, multi-page guest checkout flow for Indian D2C consumers instead of a UPI-first, 1-click autofill flow with prepaid incentives.
+    instead: Default checkout to UPI-first (1-click UPI intent / QR / autofill checkout via stacks like Razorpay Magic Checkout or GoKwik) and offer a modest prepaid UPI discount (e.g. INR 50 off) that costs less than the 25-30% COD RTO forward+reverse shipping drag.
+    why: Card penetration and 3DS OTP drop-offs depress conversion in India, pushing shoppers into COD by default unless instant UPI intent and prepaid incentives actively intercept them before order placement.
+    proof: Razorpay Magic Checkout and GoKwik benchmarks show UPI/prepaid orders suffer only 2-3% RTO compared to 25-30% on COD, while address autofill + 1-click UPI intent/prepaid nudges convert COD-leaning buyers into low-RTO prepaid transactions and cut checkout drop-offs.
+    src: https://razorpay.com/blog/cash-on-delivery/
+  - id: MKTPL-217
+    subdomain: fraud_monitoring_3ds
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Processing >=1,000 monthly Mastercard CNP e-commerce transactions with rising Reason Code 4837 or 4863 fraud disputes
+    forbid: DO NOT run unauthenticated high-ticket Mastercard CNP e-commerce flows with <10% 3DS (US/CA) or <50% 3DS (EU) once fraud chargebacks approach $50,000/month
+    unless: Monthly fraud chargebacks stay under USD/EUR 50,000, fraud ratio stays under 0.50%, or 3DS utilization exceeds regional mandates
+    instead: Enable EMV 3D Secure (3DS 2.0) above minimum regional utilization thresholds (>=10% non-regulated, >=50% regulated EU) and score fraud before authorization
+    why: Unlike ECM which gives a second-month grace window for fines, Mastercard EFM triggers immediately in a single calendar month when all four criteria coincide—penalizing merchants specifically for under-utilizing EMV 3DS
+    proof: "Mastercard Excessive Fraud Merchant (EFM) FAQ: Simultaneous breach of >=1,000 e-com txns, >=USD/EUR 50,000 RC 4837/4863 fraud chargebacks, >=0.50% (50 bps) ratio, and low 3DS (<10% non-regulated / <50% regulated) triggers EFM in a single month"
+    src: https://www.jpmorgan.com/content/dam/jpm/merchant-services/documents/payment-network-updates/MC_ExcessiveFraud_FAQ_02092022.pdf
+  - id: MKTPL-218
+    subdomain: friendly_fraud_representment
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Defending recurring or returning-customer Visa Reason Code 10.4 fraud chargebacks using historical transaction metadata
+    forbid: NEVER hash Account IDs or rely on Device ID plus Device Fingerprint alone when building Visa Compelling Evidence 3.0 packets for 10.4 friendly-fraud disputes
+    unless: Dispute is filed under non-10.4 reason codes or merchant has fewer than two prior transactions aged 120-365 days on the same credential
+    instead: Persist cleartext Account/Login ID, public IPv4/IPv6, Device ID/Fingerprint, shipping address, email, and SKU descriptions across all transactions for >=365 days and match IP or Device ID plus one distinct secondary element across two undisputed txns 120-365 days prior
+    why: Visa rejects CE 3.0 liability-shift packets if Account IDs are hashed, if prior transactions are outside the 120-365 day window, or if merchants pair Device ID with Device Fingerprint (which Visa treats as one element rather than two)
+    proof: "Visa Compelling Evidence 3.0 rules (Stripe CE 3.0 spec): Requires 2 prior undisputed, fraud-free txns 120-365 days before dispute, product descriptions, cleartext Account ID, and >=2 matching elements (IP or Device ID/Fingerprint, which count as one type, plus a distinct element)"
+    src: https://support.stripe.com/questions/how-does-stripe-support-visa-compelling-evidence-3-0
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -1417,6 +1933,23 @@ walls:
     why: Over-restricting what a creator can say strips out their natural cadence and audience-tested instincts, consistently producing stiffer, worse-performing ads than briefs that combine essential guardrails with delivery flexibility.
     proof: "Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', drawing on his dual perspective as advertiser and creator) observes that strictly scripted ad integrations consistently underperform ads where creators have flexibility to sound natural."
     src: https://www.youtube.com/watch?v=IRyR9PzSnM8
+  - id: MKTPL-196
+    subdomain: sea_voucher_stacking_margin
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: SEA
+    confirmations: 2
+    if: Setting SKU prices and opting into 9.9/11.11 Mega-Campaigns, Coins Cashback, or Free Shipping programs on Shopee or Lazada.
+    forbid: DO NOT price SEA marketplace SKUs off old 2-5% commission assumptions or co-fund Mega-Campaign voucher stacks without modeling post-discount contribution margin.
+    unless: Deliberate seasonal inventory-clearance events aimed strictly at liquidating slow-moving stock for working capital.
+    instead: Bake the full post-burn fee stack (base commission, transaction/payment fees, fixed order fees, voucher/free-shipping co-funding, and platform ads) into SKU pricing, separate platform retention from true brand retention, and audit net contribution margin per campaign.
+    why: "SEA marketplace buyers expertly stack platform, e-wallet, free-shipping, and merchant vouchers on one checkout while platform fees are frequently assessed pre-discount—turning high-GMV mega-sale spikes cash-negative and creating an illusion of brand loyalty that actually belongs to the marketplace's coins ecosystem."
+    proof: "Momentum Works / Digital in Asia data shows Shopee commanding ~53% of SEA's $157.6B 2025 platform GMV ($127B global GMV on 13.9B orders), while Commerceplus and SEA seller benchmarks document post-burn total fee stacks (commissions, payment fees, subsidies, ads) consuming 15-25% as buyers stack platform, wallet, shipping, and shop vouchers."
+    src: https://digitalinasia.com/tiktok-shop-shopee-gmv-tracker/
+    extra_src:
+      - https://selltosoutheastasia.com/marketplaces/shopee/
   - id: MKTPL-171
     subdomain: disintermediation
     tier: S
@@ -1445,3 +1978,116 @@ walls:
     why: Door-to-door residential courier dispatch hits physical route-density limits; when every order loses cash and average consumers ship only a few times per year, growth multiplies cash burn instead of creating leverage
     proof: Shyp raised $62M under CEO Kevin Gibbon promising $5 residential pickup-and-pack service, lost money on every consumer pickup, failed a late B2B SMB pivot, and shut down in March 2018
     src: https://qz.com/work/1239854/kevin-gibbon-wrote-an-apology-letter-for-his-failed-company
+  - id: MKTPL-216
+    subdomain: card_network_dispute_monitoring
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Processing Mastercard transactions where monthly transaction volume is flat, seasonal, or declining month-over-month
+    forbid: NEVER let Mastercard monthly chargebacks hit 100+ and 1.50% of prior-month transactions, risking forced termination and a 5-year MATCH/TMF listing
+    unless: Monthly chargeback count remains strictly under 100 events or ratio stays below 150 basis points
+    instead: Monitor chargebacks_this_month / transactions_last_month daily, issue proactive refunds via Ethoca alerts before chargebacks post, and maintain sub-0.9% dispute buffers ahead of seasonal volume drops
+    why: "Because Mastercard divides this month's chargebacks by last month's transaction count, a post-peak volume contraction magnifies the ratio; breaching ECM/HECM escalates monthly fines and triggers acquirer termination onto the 5-year MATCH blacklist"
+    proof: "Mastercard ECM Guide: Tier 1 ECM triggers at >=100 chargebacks and >=1.50% (150 bps); Tier 2 HECM at >=300 and >=3.00% (300 bps); termination for cause places business and principals on MATCH/TMF for 5 years"
+    src: https://www.jpmorgan.com/content/dam/jpm/merchant-services/payment-network-updates/documents/mastercard-excessive-chargeback-program-guide.pdf
+  - id: MKTPL-220
+    subdomain: mcc_miscoding_laundering
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Onboarding or running sub-merchants, multi-brand storefronts, supplements, crypto, gambling, adult, or online pharmacy flows via an acquirer or PayFac
+    forbid: DO NOT assign a generic retail or SaaS MCC to regulated high-risk verticals or route shadow third-party storefronts through an approved Merchant ID
+    unless: None—accurate MCC assignment and prohibition of undisclosed factoring/transaction laundering are mandatory network and statutory rules
+    instead: Classify every storefront under its exact vertical MCC, register high-integrity-risk merchants under Visa VIRP / Mastercard BRAM, and require separate underwritten MIDs per legal merchant
+    why: "Acquirers and PayFacs face escalating $25,000+ to million-dollar BRAM/VIRP assessments passed directly to merchants, 5-year MATCH bans, and federal FTC injunctions for 'assisting and facilitating' deceptive billing or masking high-risk traffic"
+    proof: "Mastercard BRAM, Visa Integrity Risk Program (VIRP), and FTC v. Nuvei / Humboldt enforcement: Non-compliance, MCC miscoding, and transaction laundering trigger $25,000+ to 7-figure card-network fines plus FTC Section 5 / TSR 'assisting and facilitating' liability"
+    src: https://www.ftc.gov/system/files/ftc_gov/pdf/Nuvei-Complaint.pdf
+  - id: MKTPL-208
+    subdomain: beauty_3pl_operations
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Managing dated skincare, fragrance, or low-preservative beauty SKUs across DTC fulfillment, retail DC shipments, and customer returns
+    forbid: DO NOT house perishable or clean-beauty CPG inventory in a standard FIFO apparel/dry-goods 3PL that lacks mandatory lot-code scanning and FEFO picking, or auto-restock opened returns.
+    unless: Selling non-perishable dry tools (brushes, combs, hardware) with no batch stability decay or tamper seals.
+    instead: Enforce strict FEFO (First Expired, First Out) allocation with lot-code scanning at receiving/picking, segregate production lots on B2B pallets, and grade every returned unit individually (seal check) before restock or write-off.
+    why: Standard FIFO picks by warehouse arrival date rather than manufacture date, so a delayed restock of an older batch gets trapped behind newer inventory until it expires or triggers full-pallet retail rejections.
+    proof: NextStock beauty 3PL workflows and SNS Prep Center B2B compliance benchmarks show wholesale retail DCs reject entire truckloads arriving below 75-80% remaining shelf life or with mixed batch codes, while auto-restocking unsealed returned creams contaminates clean stock and triggers customer spoilage complaints.
+    src: https://nextstock.io/industries/cosmetics-and-beauty
+  - id: MKTPL-182
+    subdomain: checkout_ux
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: BR
+    if: Building or localizing a cross-border checkout flow for Brazilian B2C and B2B shoppers.
+    forbid: DO NOT omit the CPF/CNPJ field for Brazilian checkouts, hardcode numeric-only CNPJ validation, or display the tax-ID box to non-Brazilian buyers.
+    unless: Checkout flows that explicitly block Brazilian shipping addresses and Brazilian local payment methods.
+    instead: Conditionally reveal a B2C (CPF) / B2B (CNPJ) toggle only when Brazil is selected, with automatic input masking, frontend checksum validation supporting alphanumeric CNPJs, and inline microcopy explaining customs and nota fiscal necessity.
+    why: Payment processors and customs brokers cannot process Brazilian transactions without a valid CPF or CNPJ, yet unmasked inputs or rigid numeric-only regexes silently fail on newer alphanumeric corporate CNPJs and abrupt ID fields spook unfamiliar shoppers.
+    proof: EBANX payment documentation and PagBrasil checkout guides confirm CPF (11 digits) or CNPJ (14-character alphanumeric) is mandatory for Brazilian acquiring and customs, and note that numeric-only legacy validators break newer alphanumeric CNPJs while unexplained prompts increase cart abandonment.
+    src: https://docs.ebanx.com/docs/pay-in/processing/payment-methods/country-specific/brazil/brazil-country-overview
+  - id: MKTPL-184
+    subdomain: supply_chain_freight
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: BR
+    if: Importing physical inventory through Brazilian ports like Santos or dispatching high-value e-commerce trucks in São Paulo and Rio de Janeiro.
+    forbid: DO NOT promise 48-hour port-to-door timelines in Brazil, budget only 3 days of port free-time, or ship branded high-value electronics unescorted in Southeast hotspots.
+    unless: Domestically manufactured low-value bulk commodities moving inside private closed-loop Tier-1 fulfillment corridors outside Southeast theft hotspots.
+    instead: Budget 15-20 days of clearance buffer for physical Canal Vermelho customs inspections (vs. 3-5 days for Canal Verde), ship in plain unbranded cartons, and mandate GPS geofencing plus armed escorts (escolta armada) on high-risk Southeast corridors.
+    why: Customs physical inspection queues and private-agent document handoffs routinely trigger steep bonded-terminal storage charges, while highway hijacking (roubo de carga) around São Paulo and Rio targets recognizable consumer electronics and apparel loads.
+    proof: Tier2 Systems customs guides and Overhaul Brazil cargo-theft data show Canal Vermelho physical inspections add 7-15+ days (eating past typical 7-14 day container free-time into high storage fees), while a double-digit share of nationwide cargo theft targets e-commerce electronics and apparel around SP/RJ.
+    src: https://www.over-haul.com/blog/e-commerce-in-brazil-cargo-theft
+  - id: MKTPL-188
+    subdomain: volumetric_weight_disputes
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Manifesting Indian D2C orders through shipping aggregators or 3PLs (Shiprocket, iThink Logistics, Delhivery) for lightweight or bulky SKUs.
+    forbid: DO NOT declare naked product weight at manifest or ship SKUs in arbitrary oversized boxes without post-pack weighing and dimension logging.
+    unless: Courier flyer programs (such as Delhivery flyers defaulting to dead weight up to 1 kg) where rigid box volumetric dimensions do not apply.
+    instead: Lock standardized corrugated box sizes to each SKU, weigh the fully taped parcel (with fillers) rounded up to the courier billing slab (e.g., 500g), and capture a scale-plus-ruler dimension photo at packing to contest hub weight discrepancies within the 7-working-day window.
+    why: A 200g item in a slightly oversized or bulging box triggers automated hub volumetric scanners (L×B×H / 5000) and gets billed at 1 kg+, silently draining prepaid courier wallets through auto-accepted deductions when teams miss the 7-day photo-proof dispute clock.
+    proof: iThink Logistics and Shiprocket Weight Discrepancy docs confirm Indian couriers bill max(actual weight, L×B×H/5000) at automated hub scanners and auto-accept deductions from seller wallets after the 7-working-day dispute window if scale-and-tape photographic proof is missing.
+    src: https://www.ithinklogistics.com/blog/weight-discrepancy/
+  - id: MKTPL-189
+    subdomain: checkout_address_hygiene
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: IN
+    if: Designing a mobile D2C checkout form serving Tier-2, Tier-3, and Tier-4 shoppers across India.
+    forbid: DO NOT rely on unvalidated free-text manual address boxes without pin-code-to-city matching, house numbers, and landmark prompts.
+    unless: Returning logged-in buyers checking out to a previously delivered, courier-verified address on file.
+    instead: Deploy OTP/Truecaller network address auto-fill (GoKwik/Shopflo) paired with automated pin-code-to-city/state matching, mandatory house/flat and landmark fields, and 10-digit mobile validation before order dispatch.
+    why: "Indian buyers frequently enter landmark-only strings like \"near Birla Temple\" with mismatched pin codes; riders on tight metro or Tier-3 routes without house numbers or reachable phones cannot locate the doorstep and mark the shipment RTO."
+    proof: "Pragma CEO Monodeep Bhattacharjee and GoKwik benchmarks identify vague/incomplete addresses (\"near Birla Temple\") as causing 15-20% of total Indian RTO, while auto-fetching pre-verified shopper addresses from 80-140M+ profiles cuts manual typos by ~50% and auto-fills up to 90% of checkout fields."
+    src: https://www.bepragma.ai/blogs/rto-reduction-tool
+  - id: MKTPL-200
+    subdomain: amazon_fba_stranded_inventory
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Units sit inside Amazon fulfillment centers without an active buyable offer due to pricing-bound errors, missing compliance attributes, or catalog merges.
+    forbid: DO NOT leave stranded FBA inventory sitting in Seller Central queues as a low-priority operations backlog while fixing other catalog fires.
+    unless: The ASIN is temporarily in a short 24–48 hour automated catalog verification window where Seller Support confirms reinstatement is already processing.
+    instead: Audit the Stranded Inventory tab weekly as urgent P0 tickets—relist immediately or trigger a removal/liquidation order if a SKU is permanently blocked.
+    why: "Stranded units are pure deadweight in Amazon's eye: you pay full warehouse rent on unsellable cubic feet while zero-velocity aging drags down your IPI score and shrinks FBA capacity for healthy SKUs."
+    proof: Canopy Management and EcomBrainly note stranded units accrue full monthly storage ($0.78–$2.40/cu ft) and aged surcharges while generating zero sales, directly depressing two IPI pillars (stranded % and 90-day sell-through) toward the 400 capacity-cut floor.
+    src: https://canopymanagement.com/amazon-ipi-how-to-protect-your-fba-storage-and-fees/

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 125
-  code_provable: 1
-  informal_only: 124
-  diamond_s3: 16
+  total: 155
+  code_provable: 3
+  informal_only: 152
+  diamond_s3: 26
 walls:
   - id: RETAIL-030
     subdomain: bankruptcy_executory_noncompete_rejection
@@ -144,6 +144,104 @@ walls:
     why: Pivoting from high-CAC DTC into three-tier wholesale stacks 15%-25% distributor margins, 30%-50% retail margins, and trade spend, inverting sub-45% raw margin brands into cash burn per case.
     proof: Startup CPG benchmarks cite 40%-45% median and 50%+ target gross margins (flagging <20% as uninvestable) to survive 15%-25% distributor + 30%-40% retail cuts; Haus ($17M+ raised) folded in Aug 2022 after DTC CAC spiked and wholesale margin/Constellation deal collapsed.
     src: https://www.forbes.com/sites/ericaduecy/2023/05/02/after-the-fall-of-vc-backed-aperitif-brand-haus-co-founder-woody-hambrecht-returns-with-new-drinks-ventures/
+  - id: RETAIL-191
+    subdomain: actual_vs_theoretical_cost
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Reviewing kitchen profitability when overall food cost percentage looks stable around 28-32%
+    forbid: DO NOT rely on overall food cost percentage alone without measuring weekly Actual-vs-Theoretical (AvT) variance by ingredient category.
+    unless: Single-item street-food or mono-product kiosks with fewer than five ingredients where raw unit counts reconcile directly to daily register sales.
+    instead: "Run weekly Actual-vs-Theoretical (AvT) variance comparing POS recipe-depletion cost against physical count usage, keeping variance under 2 percentage points and auditing gaps in order: recipe mapping, receiving, then portioning."
+    why: A steady 30% overall food cost can hide a 5-point operational leak masked by menu-mix shifts toward high-margin drinks or starches, preventing operators from spotting whether losses stem from line over-portioning, short deliveries, or unlogged staff meals.
+    proof: FORCS (Steven Mamis) benchmarks healthy AvT variance below 2 points and flags >4-5 points as systematic theft, waste, or stale recipe pricing; UK auditor David Holden (Clarity by DH) reports poorly controlled kitchens leak 5-8% AvT (£1,500-£2,400/month on £30k spend) vs. 1-2% in disciplined sites.
+    src: https://www.useforcs.com/blog/actual-vs-theoretical-food-cost/
+  - id: RETAIL-193
+    subdomain: delivery_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Evaluating third-party delivery app partnerships (DoorDash, Uber Eats, Grubhub) or launching a delivery-only ghost kitchen
+    forbid: NEVER treat 30% delivery-app commissions as a variable marketing cost on dine-in menu pricing or launch storefront-less virtual brands dependent on aggregator feeds.
+    unless: Enterprise QSR chains (e.g., pizza or wing franchises) with national brand pull, <22% food cost, negotiated sub-15% enterprise aggregator fees, and dense multi-channel volume.
+    instead: Price delivery menus with a dedicated markup or streamlined high-margin travel items, treat aggregators strictly as one-time top-of-funnel acquisition, and aggressively convert repeat buyers to owned direct-ordering pickup/delivery channels.
+    why: "Handing 30% of top-line revenue to a gatekeeper in a 3-8% net-margin business forces operators into a death spiral: paying extra for sponsored placement to get volume, then degrading ingredients and shrinking portions until bad reviews trigger algorithmic demotion."
+    proof: "ForkFox unit-econ data shows 28-32% food + 25-30% labor + 15-20% rent/packaging + 30% DoorDash commission totals 98-112% of revenue; across Philadelphia, SF, and Oakland ghost kitchens, quality scores fell from mid-80s to 70s by month 9 and ended in shuttered or 'zombie kitchens' by month 18, while Uber Eats delisted thousands of storefront-less brands in March 2023 (Modern Retail)."
+    src: https://forkfox.ai/the-dish/ghost-kitchen-revolution/
+  - id: RETAIL-196
+    subdomain: kitchen_layout
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Designing, retrofitting, or troubleshooting a commercial kitchen layout for dine-in or high-volume takeout
+    forbid: DO NOT build a kitchen line around existing plumbing/gas hookups or cram the dish pit into leftover corners with clean/dirty cross-traffic.
+    unless: Micro-kiosks (<150 sq ft) using single-use compostable packaging and zero reusable cookware/warewashing cycles.
+    instead: Sequence the six zones linearly (Receiving -> Prep -> Line -> Pass -> Warewashing return loop), place under-counter low-boy fridges directly under each station, and give the dish pit dedicated dirty-in and clean-out lanes.
+    why: "Layout mistakes are paid for with cooks' footsteps forever: forcing cooks to leave their station for communal reach-ins or collide with servers/dishwashers creates physical choke points that no extra headcount can cure."
+    proof: "Crewli's kitchen design analysis shows warewashing is the most under-sized zone: when starved of landing and clean-out lanes, mid-rush service stalls simply because no clean sauté pans return to the line; meanwhile distant communal reach-ins add 3-5 wasted steps per ticket across a 300-cover night."
+    src: https://crewli.io/blog/restaurant-kitchen-layout
+  - id: RETAIL-199
+    subdomain: cafe_drink_costing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Setting menu prices or launching loyalty promos at an independent coffee shop, bakery-cafe, or specialty drink bar
+    forbid: NEVER price cafe drinks by copying neighboring coffee shops without costing espresso dial-in waste, purge shots, milk poured away, remakes, and cups.
+    unless: Established high-volume chains that have already verified unit contribution margin on exact local supplier pricing and use loss-leader drip coffee strictly to attach high-margin pastries.
+    instead: Cost every beverage line-by-line from your actual supplier contracts—explicitly adding grinder dial-in loss, purge shots, steamed milk waste, remake rate, and disposable cups/lids—before setting prices or discounts.
+    why: Copying local prices feels like market discipline, but uncounted barista realities (morning dial-ins, 10-15% steamed milk left in pitchers, sleeve/lid costs) silently turn high-volume lattes into negative-margin transactions.
+    proof: "VEA Group's cafe failure analysis shows operators who copy street prices inherit a competitor's rent, milk volume contract, and staffing base; if true fully-loaded drink cost exceeds street price, loyalty offers and extended hours that operators use to 'fix volume' actually accelerate daily cash burn."
+    src: https://veagroup.com/knowledge/why-do-coffee-shops-fail
+  - id: RETAIL-203
+    subdomain: shrinkage_leverage_math
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: EU
+    if: Evaluating whether to invest management time in daily shrinkage/breakage tracking versus top-line guest marketing
+    forbid: NEVER treat shrinkage and breakage as small pocket change compared to winning more covers, or leave broken bottles and spilled stock unlogged.
+    unless: Zero-inventory commissary drop-off kiosks operating strictly on pre-sealed individual retail units counted end-of-shift.
+    instead: Maintain a mandatory daily breakage, spoilage, and comp log at every bar and pass, separating documented accidents from unexplained stock disappearance on weekly counts.
+    why: Operators chase incremental covers to fix thin profits, forgetting that every dollar/euro of unlogged kitchen or bar shrinkage is 100% pure net profit lost—requiring 10x to 15x as much top-line revenue just to break even on the leak.
+    proof: "Lukas Stojetz (Barbrain, DACH hospitality) proves the leverage: a €400,000-revenue restaurant at 30% COGS (€120,000 stock) loses €1,200 per 1% of shrinkage; at an 8% net margin, offsetting that €1,200 loss requires €15,000 in extra guest revenue (€1,200 ÷ 0.08)."
+    src: https://www.barbrain.com/en/blog/schwund-und-bruch
+  - id: RETAIL-211
+    subdomain: medspa_salon_first_rebook
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Front desk pushes aggressive checkout rebooking for first-time medspa or salon guests without securing a card-on-file deposit
+    forbid: NEVER measure or bonus front-desk rebooking volume on first-time medspa or salon visits without pairing every booking with a vaulted card or deposit
+    unless: Guests are established recurring members past their second completed visit whose cancellation risk has settled to ~4%
+    instead: "Pair checkout rebooking with a tokenized card-on-file deposit and a 72h/24h two-way SMS confirmation sequence focused on getting guests through visit #2"
+    why: Polite checkout yeses from unanchored first-time guests create phantom schedule inventory that cancels silently weeks later, blocking prime slots until it is too late to refill
+    proof: "Zenoti 2026 Beauty & Wellness Benchmark Report (Medspa Edition, North America): overall 14% cancellation rate masks a 37% cancellation rate on first-rebook (2nd visit) bookings; locations pushing >30% rebooking rates see 52% of those appointments fail to materialize, whereas after visit #2 cancellations drop to 4%"
+    src: https://www.zenoti.com/thecheckin/medspa-cancellation-rate
+  - id: RETAIL-218
+    subdomain: studio_aggregator_cannibalization
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: A capacity-constrained boutique Pilates, yoga, or cycling studio lists classes on ClassPass or Groupon to fill open spots
+    forbid: NEVER expose peak-hour studio capacity or unlimited trial inventory to third-party discount aggregators at ~40-50% payout floors without off-peak caps
+    unless: A newly launched studio under 30% utilization temporarily caps aggregator inventory strictly to off-peak mid-day classes with a firm exit date
+    instead: Gate aggregator inventory strictly to dead off-peak hours with hard spot caps (or exit aggregators), acquire direct trials via owned funnels, and retain 100% of direct member billing
+    why: Full-price $150-$250/mo members discover cheaper aggregator credits and migrate off direct billing, displacing profitable peak-hour capacity with negative-margin traffic and platform lock-in
+    proof: "Gymdesk & Quick Elements studio analyses + Wodify benchmarks (Erik Evans, Top Gun Fitness, 89% 90-day retention): ClassPass pays confidential floors \"often lower\" (~40-50% of direct rates) plus free trial spots; a 10-yr HIIT/Pilates studio became locked into aggregators for $3,500/mo (20-30% of revenue) unable to switch POS, while \"Grouponers\" fuel the 45% 90-day gym churn spike"
+    src: https://gymdesk.com/blog/classpass-for-business
   - id: RETAIL-050
     subdomain: perishable_markdown_cadence
     tier: A
@@ -156,6 +254,21 @@ walls:
     why: Waiting for a late single markdown forfeits both high-freshness revenue and waste reduction; stochastic dynamic programming experiments show multiple early, inventory-conditioned successive price reductions simultaneously increase revenue and cut waste across quality-seeking and price-sensitive buyers.
     proof: "Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (numerical experiments comparing single vs. multiple early successive markdown policies)"
     src: http://arxiv.org/abs/2608.23046v1
+  - id: RETAIL-204
+    subdomain: str_dynamic_pricing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Enforcing a static 3-night or longer minimum stay alongside dynamic pricing software like PriceLabs
+    forbid: DO NOT keep rigid 3-to-7-night minimum stay restrictions locked across trapped gaps between existing bookings or throughout slow shoulder seasons
+    unless: High-end destination estates where local HOA rules cap turnover frequency or single-night party risk outweighs $14k/year in shoulder-gap revenue.
+    instead: Enable automated Orphan Gap Management rules in PriceLabs to drop minimum stays to 1 or 2 nights exclusively for gaps trapped between confirmed bookings, and relax far-out 4-night minimums to 1-2 nights inside a 14-day booking window.
+    why: "Booking platform search engines hide any listing whose minimum-stay rule exceeds a traveler's search dates; no matter how aggressively a dynamic pricing algorithm discounts an isolated 2-night Tuesday-Wednesday gap, the listing remains completely invisible in search results."
+    proof: "Revenuenaire and Rakidzich PriceLabs benchmarks: three 4-night bookings leaving 2-night gaps yield 6 unbookable orphan nights/month; python_math_sim shows at $200 ADR that static 3-night minimums silently erase $1,200/month ($14,400/year) per listing."
+    src: https://revenuenaire.com/insights/airbnb-orphan-night-pricing/
   - id: RETAIL-051
     subdomain: franchise_vertical_integration
     tier: A
@@ -178,6 +291,34 @@ walls:
     why: Studios treat empty spots as zero-marginal-cost perishable inventory, but high-frequency wholesale bookings trigger tiered instructor payroll bonuses and accelerate hardware wear-and-tear while compressing RPV by 50%-70%, pushing studio margins negative.
     proof: Public studio postmortems from The Pad (San Francisco) and Yoga Vida (New York) documented 50%-70% lower revenue per visit on ClassPass and failing net margins as doubled attendance accelerated wear-and-tear and payroll.
     src: https://www.vice.com/en/article/classpass-is-squeezing-studios-to-the-point-of-death/
+  - id: RETAIL-197
+    subdomain: ticket_latency_metrics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Monitoring KDS ticket performance and diagnosing guest complaints about slow food during peak service
+    forbid: NEVER judge kitchen speed by overall average ticket time instead of per-station P90 and P95 tail latency.
+    unless: Single-station fast-casual assembly lines (e.g., chipotle-style make lines) where every customer order traverses the identical sequential queue in under 3 minutes.
+    instead: Track hourly P90 and P95 ticket times broken down by individual station (grill, fryer, pizza, cold) and rebalance menu items off whichever single station breaches target P90.
+    why: Fast cold-station tickets and quiet off-peak hours pull down the arithmetic mean, creating false comfort while the bottlenecked hot station (grill, tandoor, or single fryer) silently strands one in five dinner tables past 20 minutes.
+    proof: WalnutPOS ticket analytics demonstrate how an all-station 10.3-minute mean hides a 15.1-minute overall P90 and an 18.0-minute P90 / 18.9-minute P95 on an overloaded grill (24 tickets at 12.5m avg) while the cold section runs 7.0m avg / 8.7m P90; PosBytz notes it is that slowest 10-25% of 8 pm tables that post 1-star reviews.
+    src: https://www.walnutpos.com/tools/kitchen-ticket-times
+  - id: RETAIL-202
+    subdomain: waste_and_par_levels
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    if: Diagnosing elevated kitchen food cost or enforcing prep par levels and walk-in FIFO rotation
+    forbid: DO NOT treat food waste as an unavoidable customer-plate problem or hang a paper wastage log on the wall without daily prep root-cause reviews.
+    unless: All-you-can-eat buffets where post-service chafing-dish discards dominate and must be controlled via smaller late-service batch pans.
+    instead: Track pre-consumer waste daily by cause (over-prep, spoilage, burn/drop) and use that log to recalibrate daily prep par sheets against POS day-of-week sales and weather forecasts.
+    why: "Operators assume plate waste is the culprit, when two-thirds of binned money is over-prepped batches and expired walk-in stock; a wastage sheet filed without asking 'why did we prep 4kg and sell 1.5kg?' is pointless paper theater."
+    proof: "Clarity by DH (citing WRAP's Guardians of Grub) reports UK hospitality wastes £3.2B/year (~£10,000/outlet, 2-4% of revenue in a 4-7% net-margin sector), with 66% occurring BEFORE food reaches the customer: 45% in prep, 21% in spoilage, and only 34% on guest plates."
+    src: https://www.claritybydh.com/post/food-waste-in-uk-hospitality-an-operational-problem-that-s-fixed-by-data
   - id: RETAIL-070
     subdomain: menu_engineering_and_guest_perception
     tier: B
@@ -662,6 +803,76 @@ walls:
     why: Even when express clauses appear to grant franchisors wide discretion, courts apply the implied duty of good faith to police arbitrary or self-dealing exercises—turning unchecked supplier markups, forced below-cost promos, or ad-fund redirections into surviving system-wide class actions.
     proof: "Bonnano v. Quizno's Franchise Co., LLC, 2008 U.S. Dist. LEXIS 21678 (D. Colo. Mar. 5, 2008) & Dayan v. McDonald's Corp., 125 Ill. App. 3d 972 (1984), analyzed in Berman Fink Van Horn (2010): arbitrary exercise of reserved franchisor discretion (alongside Burger King $1 cheeseburger below-cost and KFC grilled-chicken ad-fund suits) yields jury-triable bad-faith claims when franchisees' reasonable expectations are frustrated."
     src: https://www.bfvlaw.com/the-implied-duty-of-good-faith-and-fair-dealing-in-franchise-relationships/
+  - id: RETAIL-190
+    subdomain: prime_cost_tracking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    if: Running weekly P&L reviews or calculating food cost % for an active restaurant, bar, or cafe
+    forbid: NEVER manage food and labor costs off a monthly P&L statement or treat weekly supplier invoice totals as your actual food cost.
+    unless: Ultra-low-inventory pop-ups or daily-cleared seafood stalls that buy 100% of stock fresh each morning and hold zero overnight inventory can approximate usage from daily invoices.
+    instead: Calculate Prime Cost (food + beverage + fully-loaded labor) weekly using actual usage—Beginning Inventory + Purchases minus Ending Inventory—and track daily shift Sales Per Labor Hour (SPLH) against targets (55-65% prime cost full-service, 50-60% QSR).
+    why: Monthly P&Ls arrive weeks after cash is gone, turning financial management into an autopsy; meanwhile equating supplier purchases to consumption whipsaws reported food cost up when walk-ins are stocked and hides real leakage when stock is drawn down.
+    proof: CPA Yarik Yarosh (Blue Cloud CPA) shows buying $15,000 of stock while inventory grows $2,000 over $40,000 revenue yields a 32.5% real food cost vs. a misleading 37.5% purchase ratio; Jim Laube (RestaurantOwner.com) documents that weekly prime cost tracking adds 2-5%+ to bottom-line profit.
+    src: https://bluecloudcpa.com/guides/restaurant-bookkeeping-food-cost-prime-cost
+  - id: RETAIL-192
+    subdomain: menu_engineering
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Designing or auditing a full-service, casual dining, or izakaya menu experiencing slow tickets and high spoilage
+    forbid: NEVER run a bloated 50-60+ item menu packed with single-use specialty SKUs in an attempt to please every guest preference.
+    unless: High-volume ethnic dim-sum or banquet kitchens using standardized frozen/par-cooked components with near-zero shelf spoilage and dedicated batch-steaming stations.
+    instead: "Engineer a focused menu around high-margin 'Star' items and cross-utilize core proteins, sauces, and produce across 3-4 dishes, cutting the bottom 20-25% low-volume 'Dog' SKUs quarterly."
+    why: Every extra low-velocity dish fragments walk-in inventory, creates single-use ingredient spoilage, slows server order-taking, and destroys line-cook muscle memory during rush hours—turning high gross revenue into zero take-home cash.
+    proof: "PSI Restaurant Consulting audited a Brooklyn venue generating $118,400/month gross revenue with $0 net profit; trimming 25% of low-margin menu clutter halved kitchen ticket times and unlocked a path to 22% net margin ($26,048/month). In Japan's izakayas (Dojo Business), 50+ small-plate menus routinely inflate prep waste beyond the 4-10% baseline."
+    src: https://psirconsulting.com/the-menu-bloat-bottleneck-is-your-kitchen-bleeding-profits/
+  - id: RETAIL-195
+    subdomain: bar_shrinkage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Operating a cocktail bar, pub, or full-service restaurant beverage program with spirits and draft beer
+    forbid: NEVER let bartenders free-pour spirits without jiggers or wait until month-end to count bar liquor bottles.
+    unless: High-speed rail-only dive bars using automated gun/electronic metered pour systems calibrated to exact shot volumes per trigger.
+    instead: Mandate measured jiggers or metered pourers for all spirit builds, run weekly bottle-weight spot counts on top-moving spirits, and reconcile POS ring-ins against actual depletion every 7 days.
+    why: Free-pouring feels faster and more hospitable to regulars, yet a consistent 0.4 oz heavy pour wastes nearly 3.5 drinks out of every 750ml bottle while masking unrecorded bartender comps and under-ringing until cash disappears.
+    proof: Sculpture Hospitality and The Neat Profit report unmonitored bars lose 15-20% of beverage inventory to shrinkage ($75,000-$100,000/year on $500k sales), with ~40% from overpouring 0.25-0.5 oz extra on a 1.5 oz pour (a 16-33% giveaway dropping 750ml bottle yield from 16.8 drinks to ~13.3 at 1.9 oz), ~30% theft/under-ringing, and ~15% breakage.
+    src: https://theneatprofit.com/guides/how-much-do-bars-lose-to-shrinkage
+  - id: RETAIL-206
+    subdomain: str_turnover_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Operating an STR with standard 10:00 AM checkout to 2:00-4:00 PM same-day check-in turnovers
+    forbid: DO NOT rely on washing, drying, and folding sheets and heavy bath towels on-site during a 4-hour same-day turnover window
+    unless: Low-turnover seasonal rentals with mandatory 24-hour buffer nights blocked between every reservation.
+    instead: "Stock three complete sets of quick-dry linens per bed (3x rule: one on the bed, one clean folded in an owner's panic closet, one off-site in laundry rotation) so cleaners strip and immediately remake beds in minutes."
+    why: Residential washers and dryers cannot reliably finish multiple loads of thick sheets and comforters inside a 4-hour window alongside full cleaning; waiting on dryer cycles delays check-in, triggers hostile first impressions, and drives 1-star cleanliness reviews that tank platform search visibility.
+    proof: Hospitable & Turno 4-hour turnover SOPs document the 3x linen par-level standard and lightweight quick-dry hospitality linens to prevent dryer-cycle delays from causing late guest check-ins.
+    src: https://help.hospitable.com/en/articles/7178662-connect-hospitable-with-turno-to-automate-your-cleaning-operations
+  - id: RETAIL-208
+    subdomain: str_risk_management
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Facing a double-booking, maintenance failure, or missed turnover on a confirmed Airbnb reservation
+    forbid: NEVER cancel a confirmed Airbnb reservation casually to rebook at a higher rate or avoid resolving an operational hiccup
+    unless: Verified major disruptive events or documented utility/structural emergencies accepted by platform support for penalty-free cancellation.
+    instead: Prevent double-bookings with real-time PMS channel sync and resolve mid-turnover issues via emergency local crews or co-hosts; if a property becomes truly uninhabitable, relocate the guest proactively to a comparable nearby unit before check-in.
+    why: A host-initiated cancellation triggers immediate payout forfeiture plus a sliding penalty fee (10% over 30 days out, 25% between 48 hours and 30 days, 50% inside 48 hours, minimum $50), permanently locks those calendar dates from rebooking, strips Superhost status, and suppresses search rank.
+    proof: "Airbnb official host cancellation policy & Haven 2026 cost breakdown: 10%/25%/50% sliding fee ($50 min), full payout loss, automatic calendar block on canceled dates, and Superhost 0%-cancellation breach."
+    src: https://www.bookwithhaven.com/blog/airbnb-host-cancellation-fees-what-it-actually-costs-to-cancel-a-guest
   - id: RETAIL-043
     subdomain: restaurant_survival_modeling
     tier: A
@@ -1346,6 +1557,104 @@ walls:
     why: Replacing high DTC parcel/return costs with 40%-50% big-box wholesale discounts and massive upfront production MOQs merely trades variable ad/freight burn for compressed margin and working-capital lock-in.
     proof: "Casper expanded out of bulky-freight DTC into wholesale partners (Target, Costco, Macy's), absorbing 40%-50% retail wholesale margins and large production MOQs while struggling for profitability until being taken private."
     src: https://modern-mba.com/case/casper
+  - id: RETAIL-198
+    subdomain: floor_to_kitchen_pacing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Managing front-of-house seating flow, server POS entry, and plate handoff during dinner or weekend brunch rushes
+    forbid: DO NOT seat the dining room in an unpaced burst or let servers batch-fire tickets without a dedicated expediter owning the pass.
+    unless: Counter-service or self-seating cafes with <6-minute pre-baked/assembly ticket times where queue visibility naturally paces customer arrival.
+    instead: "Pace host seating to the kitchen's real-time cook capacity, require servers to stagger KOT ticket firing, and assign one dedicated expediter to own the pass, call drops, and sequence complete tables."
+    why: Flooding the POS rail at once does not make food arrive faster—it forces cooks into multi-ticket panic, causes burnt/missed modifiers, and clogs the pass with orphaned plates while guests wait longer than a 10-minute host-stand wait would have taken.
+    proof: PosBytz and r/Chefit line cooks document that seating 10 tables (40 covers) within 15 minutes sends 40 orders to the rail simultaneously, exceeding the physical throughput of a single fryer, grill, or tandoor; without a pass expediter, incomplete dishes die under heat lamps waiting on straggling sides.
+    src: https://posbytz.com/en/blog/fix-long-kitchen-ticket-times-peak-hour/
+  - id: RETAIL-200
+    subdomain: receiving_and_internal_controls
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Receiving morning food/beverage deliveries or delegating purchasing and inventory authority to kitchen/bar managers
+    forbid: NEVER check off supplier deliveries with the invoice in hand, skip weighing catch-weight cases, or let one manager order, receive, pay, and count stock.
+    unless: Sole-proprietor owner-operated micro-cafes where the owner personally places, physically receives, weighs, and pays every single invoice themselves.
+    instead: "Enforce 'blind receiving'—counting units and weighing catch-weight proteins on a calibrated dock scale before viewing the invoice—and split duties so different people place orders, receive goods, and approve payments."
+    why: Rushing drivers through the back door by check-marking their invoice guarantees you pay for shorted cases, melted-ice water weight, and damaged produce—while combined ordering/receiving/counting authority invites internal ghost-ordering.
+    proof: "Travis Traini (fs STRATEGY, via RestoBiz) notes that supplier delivery errors 'almost always benefit the distributor at the expense of the restaurant,' and warns that letting one staffer order, receive, pay, and count enables them to order extra goods for themselves completely undetected."
+    src: https://www.restobiz.ca/common-restaurant-operations-mistakes-and-how-to-fix-them/
+  - id: RETAIL-201
+    subdomain: invoice_audit_and_price_creep
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    if: Auditing weekly broadline/produce invoices and running walk-in inventory counts across restaurant or multi-site operations
+    forbid: "NEVER run 'set-and-forget' weekly supplier orders or rely on unverified manual clipboard stocktakes without line-item invoice auditing."
+    unless: Fixed-price annual supply contracts with automated EDI invoice-matching that automatically block off-contract unit price hikes before payment.
+    instead: Audit every supplier invoice line-by-line against contracted prices immediately upon receipt to catch price creep and claim short-delivery credits, and standardize unit conversions (cases vs. kg/each) before every count.
+    why: Vendors routinely nudge staple prices up $0.25-$1.00 or £0.50 a week; combined with manual unit-conversion errors in counts, weeks of gross profit evaporate before a monthly P&L reveals the drift.
+    proof: JJ Tan (Founder, Jelly) reports manual inventory errors (fatigue miscounts, case-vs-unit mix-ups, transposed digits, unclaimed credits) plus silent supplier price creep erode 2-5% of gross profit in UK venues—a 32% to 34% drift on a £500k site silently loses ~£1,667/month before monthly accounts close.
+    src: https://www.getjelly.co.uk/blog/manual-inventory-errors-restaurants/
+  - id: RETAIL-209
+    subdomain: str_risk_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Hosting weekend or local-resident bookings in whole-home short-term rentals
+    forbid: DO NOT rely solely on house-rule checkboxes to stop unauthorized parties without objective, real-time decibel monitoring
+    unless: Owner-occupied homestays or remote rural cabins miles from the nearest neighbor.
+    instead: Install privacy-safe decibel monitors (e.g., NoiseAware or Minut), disclose them openly in the listing description, and configure automated SMS alerts to guests the moment noise thresholds breach quiet-hour limits.
+    why: Neighbors complain to cities and platforms long before an absentee host learns a party is happening; open disclosure deters party bookers up front, while automated first-breach text nudges de-escalate gatherings before thousands in property damage or listing suspension occur.
+    proof: NoiseAware AutoResolve & RentalScaleUp industry benchmarks show automated decibel-triggered SMS interventions resolve up to 90% of noise/gathering disruptions in under 30 minutes with zero audio recording.
+    src: https://noiseaware.com/features/
+  - id: RETAIL-215
+    subdomain: field_truck_stock_parts_run
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: Operating a multi-van HVAC or plumbing service fleet without per-truck min/max stock replenishment tied to closed invoices
+    forbid: DO NOT let field technicians manage van inventory from memory or leave active job sites for mid-repair supply house runs for common parts
+    unless: Diagnosis reveals a rare OEM heat exchanger, compressor, or proprietary commercial valve that must be special-ordered post-inspection
+    instead: Track each van as its own stock location with standardized bin layouts, invoice-driven replenishment for top 80 repair parts, and pre-dispatch photo triage
+    why: A mid-job parts run burns 60-90 non-billable minutes of driving and counter waiting, destroying a full revenue slot while leaving homeowners stranded half a day
+    proof: "inFlow Inventory field service data (covering 190,000+ U.S. plumbing/HVAC/electrical firms in 2023 Census): tracking truck stock on paper or memory turns missing parts into second trips and lost afternoons; standardizing per-van min/max stock and parts matching eliminates 60% of parts-related delays toward 85-90%+ first-time fix rates"
+    src: https://www.inflowinventory.com/blog/best-inventory-management-software-for-field-service/
+  - id: RETAIL-216
+    subdomain: salon_phone_vs_online_booking
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: A hair salon or spa relies on front-desk phone calls during open hours as its primary booking channel
+    forbid: DO NOT force salon guests onto a single-threaded business-hours phone line without self-serve Google, Instagram, and web booking
+    unless: Complex clinical or multi-provider aesthetic procedures requiring live nurse triage before slot confirmation
+    instead: Activate Google Reserve, Instagram bio links, and a homepage Book Now widget paired with automated SMS reminders so after-hours searches convert 24/7
+    why: Over 40% of local beauty searches happen after business hours when the desk is dark, and phone-only scheduling bottlenecks multi-client intake during peak shifts
+    proof: "Zenoti benchmark data across 30,000+ salons: salons running online booking as their primary channel earn 33% more revenue per guest than phone-primary salons (over 40% of client searches happen after hours), and top-10% salons earn 4x median salon revenue with >65% rebooking and <6% no-shows"
+    src: https://www.zenoti.com/thecheckin/salon-management-best-practices-for-growth
+  - id: RETAIL-219
+    subdomain: dental_front_desk_call_leakage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: A 3-to-6 operatory dental clinic runs front-desk checkouts, insurance verification, and inbound calls through the same desk or closes phones at lunch
+    forbid: DO NOT leave dental clinic phone lines unstaffed during the 12-1 pm lunch break or force one checkout coordinator to juggle live patient lines simultaneously
+    unless: Clinic operates a dedicated off-desk call team with staggered shifts covering opening through closing continuously
+    instead: Stagger front-desk lunch coverage, decouple inbound scheduling phones from physical check-in/out desks, or deploy PMS-integrated live/voice overflow handling
+    why: Prospective patients and broken-crown emergencies hang up without leaving voicemails and book the next Google listing, destroying sunk ad spend and multi-year family LTV
+    proof: "Dental Economics & Clockwork benchmarks: dental clinics miss 30-38% of business-hours calls (40-60% during peak/lunch); for a 3-6 operatory clinic receiving 300-500 calls/mo, a 35% miss rate = 105-175 missed calls/mo (60-65% new-patient), losing $63,000-$105,000/mo in year-1 production ($850-$1,300/pt; $8,000-$10,000+ LTV)"
+    src: https://www.dentaleconomics.com/practice/article/55385634/the-economics-of-missed-calls-quantifying-revenue-loss-in-dental-practices
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B
@@ -1390,3 +1699,116 @@ walls:
     why: Tip income fluctuates wildly with customer mood, shift timing, and local tipping norms rather than employer pay structure, masking low base wages and invalidating cross-market labor comparisons.
     proof: "James Hoffmann (\"The Surprising Things We Discovered In The Cost Of A Cappuccino\") deliberately excluded tips from US barista wage data in the Cappuccino Index because tips are erratic and distort comparisons against non-tipping markets like Canada or Europe."
     src: https://www.youtube.com/watch?v=WtlE3BW9Nqs
+  - id: RETAIL-213
+    subdomain: hvac_plumbing_dispatch_routing
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    geo: global
+    if: Assigning daily residential HVAC or plumbing service calls first-in-first-out across a metro area without zip-code zoning
+    forbid: NEVER dispatch residential HVAC or plumbing technicians across town on a first-come drag-and-drop queue ignoring geographic zones
+    unless: Handling P1 emergencies (8-12% of volume) where pulling the nearest qualified tech off a non-urgent job commands 60-80% emergency rate premiums
+    instead: Lock technicians into geographic quadrants, lock morning sequence optimization for the first two stops, and dynamically re-route around early or late completions
+    why: Zig-zag dispatch turns billable wrench hours into unpaid windshield time, burning fuel and dropping 1 to 2 revenue-producing call slots per truck every single day
+    proof: "HVAC Software Hub analysis of 200+ HVAC companies: inefficient routing costs $8,400/truck/yr and caps utilization at 55-65% vs 75-85% for routed leaders (ABC Heating grew from 4.2 to 6.1 jobs/truck/day, +$127k/yr on same labor); 200-day Monte Carlo grid sim confirms FIFO zig-zag burns 22.3% windshield time (5.54 jobs/day) vs 7.9% (6.00 jobs/day, +8.3% slot capacity) under quadrant + nearest-neighbor clustering"
+    src: https://hvacsoftwarehub.com/hvac/dispatch/hvac-dispatch-best-practices/
+  - id: RETAIL-194
+    subdomain: portion_control
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Portioning high-cost proteins, gravies, cheese, and sauces during prep or peak line service
+    forbid: DO NOT allow line cooks to eyeball portions, scoop proteins freehand, or price recipes from gross purchase weight without trim-yield testing.
+    unless: "Ultra-low-cost bulk garnishes (e.g., chopped scallions or parsley) where weighing takes more labor seconds than the ingredient's fractional cent cost."
+    instead: Enforce calibrated portion tools (spoodles, color-coded scoops, pre-portioned deli cups) and digital scales for high-cost proteins, while costing every recipe on net edible yield after trim and cooking loss.
+    why: Cooks subconsciously equate heavy portions with hospitality under rush pressure; adding an unmeasured half-ounce per plate across hundreds of covers a week silently erodes gross margin and makes theoretical recipe costs pure fiction.
+    proof: "FORCS (useforcs.com) shows eyeballed portions and unmapped trim yields push AvT food cost variance above 4-5 percentage points; in India's cloud kitchen sector (RenoBill), operating blind on bulk biryani/gravy portions causes silent shrinkage worth ₹1.5-4 lakhs annually on mid-sized volumes."
+    src: https://renobill.com/blog/food-cost-mistakes-killing-restaurant-profits
+  - id: RETAIL-207
+    subdomain: str_turnover_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Scheduling back-to-back STR turnovers between departing and arriving guests
+    forbid: NEVER depend on a single independent cleaner managed through manual text threads without a cross-trained backup crew
+    unless: An owner-operator lives next door to a single unit and blocks same-day check-ins on weekdays.
+    instead: Connect PMS calendars to automated cleaner dispatch (e.g., Turno) with at least one pre-vetted backup cleaner holding lockbox codes and photo checklists, plus an on-site panic closet for 90-minute emergency turnovers.
+    why: When a solo cleaner texts two hours before a 3:00 PM Friday check-in with car trouble or quits, scrambling on demand forces 3x emergency cleaning rates or a host-initiated cancellation that triggers algorithmic search demotion and payout penalties.
+    proof: Turno & Hospitable operational postmortems highlight Friday 3 PM solo-cleaner flakes causing either 3x emergency replacement fees or cascading host cancellations and 1-star review rank drops.
+    src: https://turno.com/
+  - id: RETAIL-210
+    subdomain: hvac_plumbing_inbound_calls
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    if: A homeowner calls with an urgent HVAC or plumbing breakdown during lunch (12-1 pm), peak weather, or after hours
+    forbid: DO NOT let inbound calls roll to voicemail or ring past 90 seconds unstaffed during lunch hours, peak weather, or after hours
+    unless: Calls are strictly non-urgent commercial RFP inquiries where buyers expect scheduled next-day callbacks
+    instead: Route overflow and after-hours rings to a 24/7 live CSR, answering service, or instant SMS/voice callback within 90 seconds
+    why: Urgent home-service callers will not wait on voicemail; they dial the next Google Maps listing in under 90 seconds while your paid marketing spend leaks straight to competitors
+    proof: "Clockwork Q1 2026 audit of 1,247 U.S. home service contractors (2.4M+ calls): 38% of calls missed (>90s), peaking at 47% during 12-1 pm lunch and 84% after hours; 72% hang up without voicemail and 81% immediately call the next search listing, costing $78,400/yr ($612 avg missed emergency invoice)"
+    src: https://runclockwork.com/research/missed-call-crisis
+  - id: RETAIL-212
+    subdomain: appointment_card_on_file
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: Scheduling high-ticket or long-duration dental operatory, medspa room, or salon chair blocks for new or unverified clients
+    forbid: DO NOT hold 60-to-120-minute dental, medspa, or salon chair blocks without a vaulted card-on-file and explicit 24-hour cancellation fee consent
+    unless: Operating a walk-in-only express barbershop or urgent-care queue where empty chairs fill within minutes from lobby foot traffic
+    instead: Capture a tokenized card-on-file at booking, enforce a standardized 24h flat or 50% fee at POS, and trigger 72h/24h/2h SMS confirm-or-reschedule links with waitlist auto-fill
+    why: Chair and operatory time is perishable inventory; a no-show or <24h cancellation leaves provider payroll and room overhead running at 100% while zero revenue is collected
+    proof: "ADA Health Policy Institute poll (~1,200 dentists): nearly 82% named no-shows and <24h cancellations as what kept schedules unfilled; Dental Economics puts 1 no-show/day at $20,000-$70,000/yr lost production, while Zenoti 3-message SMS sequences cut salon no-shows 25-40% in month one (top 10% stay <1% in Henry Schein One 2026 Catalyst Index)"
+    src: https://www.tensorlinks.com/blog/true-cost-of-no-show-appointments/
+  - id: RETAIL-214
+    subdomain: gym_14_day_attendance_outreach
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    if: A regular boutique gym or studio member logs zero check-ins across a rolling 14-day window without notice
+    forbid: DO NOT wait for a monthly billing decline or cancellation email before noticing a regular gym member has missed 14 consecutive days
+    unless: The member has a logged travel or medical hold with a confirmed return date already scheduled with their coach
+    instead: Configure automated 14-day zero-check-in alerts in gym management software and have a coach send a personal, non-guilt text or voice check-in offering a specific class slot
+    why: Members rarely quit overnight; once a 14-day absence breaks their training habit loop, apathy hardens into embarrassment and quiet attrition before the next billing cycle
+    proof: "Wodify data across 5,000+ gyms & Two-Brain Business (Chris Cooper): 45% of new clients cancel within 90 days (53% of survivors stay 1+ year); extending retention by 3 months on 150 clients at $150/mo adds $40,000/yr net owner benefit, and class attendance drops steepest Thursday-Sunday requiring proactive coach intervention"
+    src: https://www.wodify.com/blog/behind-the-numbers-90-day-client-retention
+  - id: RETAIL-205
+    subdomain: str_dynamic_pricing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Running automated STR dynamic pricing tools such as PriceLabs, Beyond Pricing, or Wheelhouse
+    forbid: NEVER run dynamic pricing software on default settings without hard minimum floor prices and weekly manual event calendar overrides
+    unless: Managing 100+ homogeneous urban studio units with mature in-house revenue-management rule sets and automated pacing alerts.
+    instead: Lock strict minimum floor prices below which the algorithm cannot drop, and conduct a 30-minute weekly manual audit 30-90 days out to price local weddings, conferences, and shoulder-season demand spikes.
+    why: "Pricing algorithms scrape nearby competitor calendars; when a few inexperienced neighbors panic-discount far in advance, autopilot tools mirror their cuts in a race to the bottom while simultaneously missing localized hyper-local demand surges that haven't hit macro scraping signals yet."
+    proof: Freewyld Foundry & AirDNA dynamic pricing benchmarks warn that default autopilot settings leak thousands per listing via premature far-out discounting and missed micro-events; BnBMastery recommends weekly 30-90 day manual overrides.
+    src: https://freewyldfoundry.com/blog/dynamic-pricing-airbnb/
+  - id: RETAIL-217
+    subdomain: salon_checkout_rebook_habit
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: A salon client finishes a recurring cut or color appointment and approaches checkout
+    forbid: "DO NOT close out a salon POS ticket with 'call us when you are ready' and hope returning guests remember to rebook weeks later"
+    unless: One-off bridal/event styling or first-time medspa visits booked without an attached deposit and confirmation workflow
+    instead: Make pre-booking the next maintenance visit (6-8 weeks out) the default step before payment at checkout, tracked weekly per stylist and service line
+    why: Unbooked guests stretch 6-week maintenance cycles into 10-12 weeks or drift to competitors, creating unpredictable chair gaps that cannot be filled retroactively
+    proof: "Professional Beauty Association (PBA) 2025 survey & Regulr 2026 operator benchmarks: average salons rebook 30-40% vs 65%+ at elite salons; every 10-point rebooking lift drives 12-18% higher annual revenue (a $500k salon at 30% reaches $650k-$700k at 60%)"
+    src: https://regulr.ai/blog/salon-rebooking-rate

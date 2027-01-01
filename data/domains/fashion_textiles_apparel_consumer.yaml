@@ -3,11 +3,41 @@ pillar: 03-business-and-markets
 title: Apparel, Textiles & Consumer Goods
 focus: Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking
 stats:
-  total: 122
-  code_provable: 14
-  informal_only: 108
-  diamond_s3: 18
+  total: 130
+  code_provable: 16
+  informal_only: 114
+  diamond_s3: 22
 walls:
+  - id: CPG-201
+    subdomain: apparel_merchandising_planning
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Planning replenishment purchase orders for multi-size apparel SKUs where core sizes sold out mid-season
+    forbid: DO NOT compute apparel size-curve reorders from raw historical units sold without normalizing by weeks-in-stock per size variant.
+    unless: All sizes remained continuously 100% in stock across every location throughout the entire measurement window.
+    instead: Compute true unconstrained weekly sales velocity (units sold divided by active in-stock weeks) per size variant and add waitlist/back-in-stock demand before cutting the next PO.
+    why: "Stockout censoring creates a fatal velocity illusion: sizes that sell out fastest record artificially low raw unit totals, causing planners to under-buy winners and repeat excess orders of slow XS and XXL tail sizes."
+    proof: "Acturica 10-season empirical apparel benchmark (~179 style-colours, $635,840 seasonal inventory) + python_math_sim on a 1,000-unit tee ($60 MSRP, $24 COGS, 12-week season): under a naive bell curve, size L stocks out at week 7.1 showing 200 raw units vs M's 280 (tricking planners into thinking M outsells L by 40%), despite L's true velocity of 28.3/wk vs M's 23.3/wk, leaving 190 dead units liquidated at $21 and cutting gross profit by 20.6% ($28,590 vs $36,000)."
+    src: https://acturica.com/research/apparel-size-curve-study
+  - id: CPG-203
+    subdomain: reverse_logistics_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    if: Scaling vanity-sized or fit-sensitive online apparel (dresses, denim, tailored sets) with high bracketing and free return shipping
+    forbid: DO NOT price DTC fashion SKUs or greenlight paid media CPA targets on shipped gross margin while ignoring 30-45% return rates and reverse-logistics dwell depreciation.
+    unless: Selling non-fitted accessories or low-return (<10%) basics with non-refundable return shipping charged to the buyer.
+    instead: Model unit economics on net kept revenue after all-in return cost-to-serve ($10-$65/return), 30-60 day resale dwell markdowns, and incentivize instant size exchanges over cash refunds.
+    why: A cheaper 3PL return-processing contract only shaves a few dollars off warehouse labor while leaving inbound freight, non-refunded payment fees, 30-60 day missed-season dwell, and 40-70% markdown losses untouched.
+    proof: "Retail Ops Toolkit (KB Prakash) & Souldi (Joan Guich) benchmarks ($10-$65 all-in return cost-to-serve, 30-60 day resale dwell, returned apparel reselling at 30-60% of ticket) + python_math_sim on an $80 MSRP / $24 COGS garment ($7 outbound, $14 return processing, $2.62 payment fee, 30% markdown to $32): jumping from 15% to 40% returns drops contribution per shipped order from $41.07 to $32.22, flipping a $35 CAC acquisition from +$6.07 profit to -$2.78 cash loss."
+    src: https://www.retailopstoolkit.com/blog/retail-returns-and-reverse-logistics
   - id: CPG-052
     subdomain: fabric_dresser_tv_stand_sturdy_act_tip_over
     tier: S
@@ -207,6 +237,34 @@ walls:
     why: Online advertising simultaneously stimulates gross demand and increases product returns via direct and cross-product effects; planning inventory on gross ad-lifted demand rather than net demand distorts stocking and erodes realized profit.
     proof: Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), linear net-demand and return formulation for Amazon fashion retail.
     src: http://arxiv.org/abs/2611.16778v1
+  - id: CPG-204
+    subdomain: footwear_fit_operations
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Merchandising footwear SKUs online where customers cannot physically try shoes on for toe-box squeeze or instep height
+    forbid: NEVER rely solely on heel-to-toe length conversion charts for online footwear while omitting forefoot width, volume, and last-fit guidance.
+    unless: Selling adjustable open-toe sandals or single-last footwear lines with verified historical return rates below 10%.
+    instead: "Publish width/volume fit descriptors and crowd-sourced fit feedback (\"runs narrow, size up half\") per last, and pair multi-size bracketers with instant exchange flows."
+    why: Standard footwear size charts only measure length, ignoring the dominant failure mode—forefoot width and instep volume—which forces 40-60% of online footwear buyers to bracket multiple sizes.
+    proof: Eightx (Matt Putra, 2026) reports median online footwear returns at 18-19% for single-brand DTC and 25-30% for multi-brand (2-3x the ~5% in-store median), citing Buldt et al. (2018) showing 58% of wearers are in shoes too narrow vs 38% too long, while sizing tools cut returns 15-30%.
+    src: https://eightx.co/blog/average-footwear-return-rate-benchmarks
+  - id: CPG-207
+    subdomain: agile_apparel_supply_chain
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CN
+    if: Operating trend-driven apparel lines with short trend half-lives where forecast error routinely leaves 30%+ seasonal overstock
+    forbid: "NEVER lock 100% of a seasonal fashion style's cut volume 4-6 months ahead when micro-batch testing or uncommitted greige fabric can validate winners first."
+    unless: Manufacturing evergreen core basics (plain white crew tees, raw selvedge denim) with multi-year stable demand and steep mill-run cost penalties.
+    instead: Reserve raw base fabric uncommitted and launch 100-200 unit initial test cuts (or 300-500 unit pilot runs), scaling deep reorders only on proven 3-7 day sell-through signals.
+    why: Committing full seasonal depth upfront trades theoretical per-unit factory savings for catastrophic forecast error; small test cuts treat early manufacturing margin as cheap market-validation insurance.
+    proof: "Shein's Guangzhou Panyu cluster model (LATR) launches 100-200 unit initial test cuts with 3-7 day reorder cycles holding unsold inventory near 10-15%, echoing Kasra Ferdows et al.'s HBR Rapid-Fire Fulfillment finding on Zara's rapid-response batch replenishment."
+    src: https://jingsourcing.com/b-why-is-shein-so-cheap/
   - id: CPG-032
     subdomain: plush_accessory_phthalates
     tier: S
@@ -790,6 +848,20 @@ walls:
     why: "Repurposing Amazon variation trees to transfer \"Best Seller\" badges and thousands of reviews to new SKUs—or auto-holding <4-star reviews—constitutes per-se deceptive endorsement manipulation under FTC enforcement."
     proof: "In 2023, the FTC fined supplement maker The Bountiful Company (Nature's Bounty) $600,000 in its first-ever \"review hijacking\" enforcement over false Amazon variation relationships, following Fashion Nova's $4.2M penalty for suppressing 1–3 star reviews."
     src: https://www.dglaw.com/ftc-orders-the-bountiful-company-to-pay-600000-in-fines-in-first-case-challenging-review-hijacking/
+  - id: CPG-202
+    subdomain: size_curve_allocation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Buying initial seasonal depth across distinct apparel categories such as fitted dresses, slim denim, and boxy streetwear tees
+    forbid: NEVER apply one generic brand-wide bell-curve ratio (such as 1-2-3-2-1) across different silhouettes or order deep XS/XXL tails before validating fit-block demand.
+    unless: Launching a brand-new silhouette with zero historical category analogs where a slightly adjusted bell curve acts only as a small initial test batch.
+    instead: Segment size curves by fit block and sales channel, cap fringe XS/XXL exposure using waitlist or small pilot runs, and rebalance reorders after 6-8 weeks of live variant sell-through.
+    why: Different garment silhouettes attract physically different customer distributions; forcing a uniform bell curve simultaneously creates broken core sizes within weeks and dead fringe inventory that drains gross margin via 60-70% clearances.
+    proof: Acturica 10-season apparel study across skewed DTC catalogs (contemporary dresses skewing 0-4, streetwear tees skewing L-XXL, slim denim skewing 28-31 waist) showed statistical fit-block curves generated +$95,477 more gross profit per season (+24.1%, $491,048 vs textbook bell curve), cut lost full-price sales by 44.8% ($313,862 to $173,249), and freed 43.6% ($70,307) of cash trapped in leftover sizes.
+    src: https://acturica.com/research/apparel-size-curve-study
   - id: CPG-059
     subdomain: digital_textile_tileability
     tier: A
@@ -1342,6 +1414,34 @@ walls:
     why: "Channel-specific compliance gates freeze 100% of payouts in funds reserves for 2–8 weeks during re-testing, and TikTok's NIH UL bot invalidates mega-dosed hero formulas outright until a new batch is manufactured and certified."
     proof: Amazon mandates Seller Central routing through approved TICs (NSF, Eurofins, Mérieux, Certified Labs) with ISO 17025 lab data and suppresses ASINs over minor Supplement Facts mismatches, while TikTok Shop auto-freezes supplements exceeding NIH adult ULs until reformulated and re-tested.
     src: https://northwestpn.com/assets/docs/NWPN-Amazon-TikTok-Shop-Un-Gating-Guide.pdf
+  - id: CPG-205
+    subdomain: beauty_assortment_planning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Scaling color cosmetics or multi-shade beauty lines across contract manufacturers with high per-SKU minimums and outsourced 3PL fulfillment
+    forbid: NEVER launch 30-40 complexion shades upfront at rigid factory MOQs or bundle multiple shades under one warehouse parent SKU with text notes.
+    unless: Operating an on-demand custom tinting model or holding guaranteed retail shelf commitments that subsidize long-tail MOQ exposure.
+    instead: Concentrate upfront inventory and paid acquisition on the 5-8 core head shades (70-80% of demand), assign a distinct scannable barcode and variant SKU to every shade, and serve edge shades via smaller-batch runs.
+    why: Unlike apparel that merely discounts, dated beauty inventory expires and separates; forcing full CM MOQs across 30+ edge shades freezes working capital while visually identical shade codes trigger high 3PL picking errors.
+    proof: NextStock cosmetics 3PL operations data shows teams using one parent SKU with shade notes suffer chronic mis-picks and inaccurate counts across near-identical tubes, while beauty assortment benchmarks show 70-80% of sales come from 5-8 head shades as perishable long-tail shades expire under multi-thousand-unit CM MOQs.
+    src: https://nextstock.io/industries/cosmetics-and-beauty
+  - id: CPG-206
+    subdomain: dtc_assortment_strategy
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Chasing top-line revenue growth in DTC apparel, footwear, or beauty by expanding seasonal palettes and new product lines ahead of organic demand pull
+    forbid: DO NOT multiply a hero-SKU brand prematurely into dozens of colorways and adjacent categories without enforcing strict SKU-rationalization pruning.
+    unless: Running an ultra-short-cycle micro-batch test model (<200 units per SKU) with near-zero upfront factory commitment.
+    instead: Cap SKU count per core silhouette (remembering 5 colors x 6 sizes = 30 SKUs), kill the bottom 20% slow-movers every season, and require 90-180 day zero-sale triggers to liquidate dead capital.
+    why: Every new colorway fragments forecast accuracy across the entire size curve, locking liquid marketing cash inside slow-moving warehouse pallets that incur 20-30% annual carrying fees before deep markdowns.
+    proof: Demand Planning (Patrick Bower) and Shopify apparel inventory analyses show adding 5 colors across 6 sizes multiplies a single style to 30 SKUs while carrying costs eat 20-30% of inventory value annually; fractionalized demand across bloated catalogs drove historic post-IPO inventory write-downs and margin collapse at DTC pioneers like Allbirds.
+    src: https://demand-planning.com/2020/11/05/solving-the-sku-proliferation-problem/
   - id: CPG-149
     subdomain: apparel_tech_pack_ownership
     tier: B
@@ -1364,3 +1464,17 @@ walls:
     why: "The 'Made in the US' claim carries negligible weight compared to actual garment quality, air freight is available from overseas factories when speed matters, and domestic factory-to-warehouse shipping still incurs freight fees that erase most perceived savings."
     proof: "Marshall Crews (\"How to Find the Best Manufacturer for your Clothing Brand in 2027\") noting that 'Made in the US' carries zero weight over build quality, air freight works from overseas, and domestic factory shipping still costs money."
     src: https://www.youtube.com/watch?v=aNZ3iJltgqQ
+  - id: CPG-208
+    subdomain: returns_governance
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    if: Running an omnichannel or DTC apparel brand where return handling sits isolated in support tickets while merchandising keeps reordering high-return styles
+    forbid: DO NOT house returns analytics inside Customer Service measured only on NPS and refund speed without SKU-level P&L feedback to merchandising and paid acquisition.
+    unless: Running a tiny (<20 SKU) catalog where the founder personally reviews every weekly return ticket and ad-spend decision.
+    instead: Assign returns to a cross-functional P&L owner, track net return rate and return-reason codes by SKU weekly, and pause ads or fix pattern/PDP copy whenever outlier SKUs breach return thresholds.
+    why: Customer Service optimizes for fast refunds rather than margin preservation, hiding the few toxic-fit SKUs that quietly consume 40% of reverse-logistics labor and burn paid acquisition dollars.
+    proof: Retail Ops Toolkit (KB Prakash, 2026) documents that moving returns out of Customer Service into cross-functional P&L governance typically uncovers 30-50% overspending on returns handling and 2-4 percentage points of hidden category margin erosion, with the worst 5% of SKUs driving up to 40% of return volume.
+    src: https://www.retailopstoolkit.com/blog/retail-returns-and-reverse-logistics

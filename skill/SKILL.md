@@ -27,8 +27,9 @@ description: Pure-YAML negative-space failure audit using native Unix tools (rg,
    Commit to running any matched deterministic CLI tools directly. Draft a complete, practically deployable core design first.
 2. **Pull Top 10–15 Triggered Walls from Relevant Domain YAML / Tree:**
    ```bash
-   # Direct grep with clean YAML context blocks
+   # Direct grep with clean YAML context blocks (or filter by market/region via geo:)
    rg -i -C 5 "<keyword1>|<keyword2>" data/domains/<domain>.yaml | head -n 90
+   rg -i -C 5 "geo: (CN|JP|KR|DE|EU|BR|IN|SEA|UAE|KSA|MENA|US)" data/domains/ | head -n 90
 
    # Top Diamond S3 walls are sorted to the very top of every domain YAML file
    head -n 95 data/domains/<domain>.yaml
