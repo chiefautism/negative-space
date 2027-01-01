@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Clinical Trials & Medicine
 focus: Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
 stats:
-  total: 194
+  total: 195
   code_provable: 16
-  informal_only: 178
+  informal_only: 179
   diamond_s3: 51
 walls:
   - id: BIO-005
@@ -2211,6 +2211,21 @@ walls:
     why: A missed decimal point turns 0.5 mL into 5 mL (10x overdose), confusing mg for mL on a 100 mg/mL solution multiplies dose 100-fold, and household teaspoons vary more than two-fold in volume.
     proof: ISMP Canada Safety Bulletin ISMPCSB2002-01 and NCPDP metric standards detail 10-fold pediatric overdoses from missing decimal points (.5 read as 5; 5.0 read as 50), mg-vs-mL confusion, and oversized syringes.
     src: https://ismpcanada.ca/wp-content/uploads/ISMPCSB2002-01OralSolutions.pdf
+  - id: BIO-264
+    subdomain: inpatient_medication_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: A bedside nurse hands you a cup of hospital pills or connects a new IV bag during an inpatient stay.
+    forbid: NEVER swallow unfamiliar pills or allow a new infusion without asking what each medication is and why it was newly ordered.
+    unless: Patient is incapacitated in active resuscitation where an advocate monitors the medication administration record.
+    instead: Ask the nurse to name every pill, its milligram dose, what symptom it treats, and verify it was intentionally ordered rather than a held home drug or mix-up.
+    why: "Cross-covering night doctors and hurried medication passes can accidentally duplicate doses, restart held blood thinners, or bring another patient's PRN drug."
+    proof: Frontline ER/ICU nurse safety advisories on r/nursing and BMJ Open Quality audits (e002121) document 15% to 20%+ baseline medication discrepancies across inpatient transitions.
+    src: https://www.reddit.com/r/nursing/comments/too919/protect_yourself_and_your_patients_a_few_tips_and/
   - id: BIO-242
     subdomain: analgesic_safety
     tier: A

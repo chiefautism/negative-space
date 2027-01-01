@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Personal Finance, Scams & Freelancing
 focus: Predatory debt, scams, scope creep, non-payment & sequence-of-returns
 stats:
-  total: 182
+  total: 225
   code_provable: 9
-  informal_only: 173
-  diamond_s3: 41
+  informal_only: 216
+  diamond_s3: 50
 walls:
   - id: PERS-160
     subdomain: options_pin_risk
@@ -401,6 +401,111 @@ walls:
     why: Over-utilizing partners above 80% freezes business development, creating a boom-bust revenue cliff when natural 30–50% annual fractional churn hits; over-utilizing staff triggers burnout and quality collapse.
     proof: "Octayne (2026 Consulting Utilization Benchmarks) sets senior consultants at 55–70% and firm-wide blended sweet spot at 70–75%; Collective 54's Greg Alexander notes 48 productive weeks/yr creates a hard utilization ceiling; SPI Research (2026 benchmark of 509 firms, $63B revenue) shows industry utilization fell to 67.6% with 9.9% EBITDA vs. >=75% / >=15% top-tier targets."
     src: https://octayne.ai/insights/utilization-benchmarks-consulting-firms/
+  - id: PERS-255
+    subdomain: medicare_observation_trap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: A Medicare patient spends two or more nights in a hospital bed or ER unit and will likely need post-hospital Skilled Nursing Facility (SNF) rehab.
+    forbid: NEVER assume sleeping overnight in a hospital gown means you were formally admitted as a Medicare Part A inpatient eligible for rehab coverage.
+    unless: Patient is enrolled in a Medicare Advantage plan that explicitly waives the 3-day inpatient SNF rule or requires no post-acute rehab.
+    instead: "Ask immediately whether you are 'Inpatient' or 'Outpatient Observation,' demand the mandatory MOON notice at 24 hours, and push utilization review or BFCC-QIO to convert 2+ midnight stays."
+    why: "Hospitals increasingly park multi-night patients under outpatient 'Observation Status' (Part B), which fails Medicare's 3-consecutive-day inpatient rule and sticks patients with 100% of SNF bills."
+    proof: Medicare Part A rules and ACEP MOON guidelines require 3 consecutive inpatient days for SNF coverage; observation hours (Part B) do not count, leaving patients liable for full nursing-home rehab costs.
+    src: https://www.acep.org/administration/reimbursement/reimbursement-faqs/observation-care-payments-to-hospitals-faq
+  - id: PERS-262
+    subdomain: payment_rails
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Receiving a check or mobile-deposit image from an online buyer, remote job offer, or acquaintance asking you to forward excess funds
+    forbid: "NEVER spend, withdraw, or wire back money from a deposited check just because your banking app labels it 'available'"
+    unless: "Cashier's checks verified directly inside a branch or via an independently looked-up phone number for the issuing bank"
+    instead: "Reject any overpayment or 'send back the difference' check immediately; for normal checks, wait 2-3+ weeks for full clearing before spending funds"
+    why: "Banking regulations force banks to show check funds as 'available' within days—weeks before the check actually clears—so when the counterfeit check bounces, the bank claws back 100% from you"
+    proof: FTC Fake Check Scam alerts and r/Scams logs show victims losing thousands per bounce because federal funds-availability rules surface cash days before counterfeit checks return unpaid
+    src: https://consumer.ftc.gov/articles/how-spot-avoid-report-fake-check-scams
+  - id: PERS-277
+    subdomain: salary_negotiation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: job_seeker_employee
+    if: You have stayed at the same company for 3+ years receiving standard 2% to 4% merit raises without testing the external market
+    forbid: DO NOT assume loyal performance and routine 3% annual merit raises at one employer will keep your pay aligned with market rates
+    unless: Unless your employer delivers large internal promotion jumps, equity refreshers, or pension accruals that measurably outpace external offers
+    instead: Benchmark external roles every 18 to 24 months and switch employers when internal pay lags market rates by 10%+ to reset your compounding base
+    why: Companies cap internal merit pools at 2% to 4% while allocating far larger budgets to attract outside hires; staying loyal silently imposes a compounding loyalty tax over your career.
+    proof: Federal Reserve Bank of Atlanta Wage Growth Tracker data (1997-2026) shows job switchers out-earned stayers in 325 of 356 months (91%), averaging 4.3% vs 3.6% raises—compounding $60k to ~$203k vs ~$166k
+    src: https://www.apollotechnical.com/job-hopping-salary-increase/
+  - id: PERS-278
+    subdomain: resignation_exit
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You resign and your manager, HR rep, or teammates ask politely where you are going next during your notice period
+    forbid: NEVER tell your current boss, HR, or chatty coworkers the name of your new employer when handing in your resignation notice
+    unless: Unless an enforceable written contract or legal conflict-of-interest disclosure explicitly obligates naming your next employer
+    instead: "Decline politely with a vague script like 'I am taking time to finalize next steps' and wait 2 to 3 months after starting before updating LinkedIn"
+    why: You have zero legal duty to disclose your destination; vindictive managers or nervous competitors can contact your new employer to smear you or issue non-compete threats before your start date.
+    proof: r/jobs and r/careerguidance resignation threads warn petty bosses and owners have called new employers within the 2-week notice window to badmouth departing staff or threaten non-competes, getting offers pulled
+    src: https://www.reddit.com/r/jobs/comments/10u0kjo/resigning_on_monday_should_i_tell_my_employer/
+  - id: PERS-283
+    subdomain: joint_debt_liability
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: partner_spouse
+    if: You and a spouse or ex-spouse are separating finances and dividing credit cards or co-signed loans in a divorce settlement
+    forbid: NEVER leave joint credit cards open or assume a divorce decree stops banks from pursuing you for co-signed auto, student, or card debt assigned to your ex
+    unless: Unless the lender itself executes a formal written release of liability removing your name from the note
+    instead: Pay off and formally close every joint credit card prior to finalizing, and make sole-name refinancing of any co-signed car, mortgage, or loan a hard condition of the settlement
+    why: "Creditors are not parties to your divorce judgment; telling a collections agency 'the judge ordered my ex to pay it' has zero legal force against your credit report or wages"
+    proof: "Forbes Advisor and divorce attorneys emphasize a divorce decree binds only the two spouses, not the lender: both co-signers stay jointly and severally liable, so missed payments by an ex still wreck your credit and trigger collections against you"
+    src: https://www.forbes.com/advisor/credit-cards/how-to-untangle-joint-credit-card-debt-in-divorce/
+  - id: PERS-284
+    subdomain: beneficiary_hygiene
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: partner_spouse
+    if: You have experienced a marriage, divorce, birth of a child, or remarriage and hold employer retirement accounts or life insurance
+    forbid: NEVER assume updating your will overrides beneficiary forms on 401(k)s, IRAs, pensions, or life insurance policies after marriage, divorce, or remarriage
+    unless: Unless an active court decree or QDRO specifically requires maintaining an ex-spouse as beneficiary for support security
+    instead: "Log in to every plan administrator and insurer immediately after any life event or final decree to update both primary and contingent beneficiary designations directly on the institution's forms"
+    why: People spend thousands rewriting a will while an untouched 20-year-old HR portal form silently hands 100% of their retirement nest egg or life payout to an ex-partner
+    proof: Divorce and estate counsel (Forbes; Weinberger Law Group) stress beneficiary forms are contracts that override wills—and under federal ERISA law for employer plans, they often preempt state divorce-revocation statutes, legally paying an ex-spouse decades later
+    src: https://www.forbes.com/sites/andrewrosen/2026/12/31/gray-divorce-and-the-retirement-plan/
+  - id: PERS-285
+    subdomain: settlement_tax_qdro
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: partner_spouse
+    if: You are negotiating a divorce settlement involving a house, cash savings, and an employer-sponsored 401(k) or pension
+    forbid: NEVER trade $1 of home equity or cash for $1 of pre-tax 401(k) in a breakup, or delay filing a QDRO until after the divorce is finalized
+    unless: Unless you are dividing purely Roth/after-tax accounts or IRA transfers handled via direct decree-backed transfer-incident-to-divorce rules
+    instead: Value every asset on an after-tax, liquidity-adjusted basis with a CDFA, and have a QDRO specialist draft and file the Qualified Domestic Relations Order concurrently with the final divorce judgment
+    why: "Trading tax-free cash or equity for pre-tax retirement dollars at face value quietly surrenders 20% to 35%+ in future taxes, while an unfiled QDRO turns a 'won' pension award into worthless paper"
+    proof: The Institute for Divorce Financial Analysts (IDFA) and Willick Law Group warn pre-tax 401(k) balances lose heavy value to income taxes upon withdrawal—and without a court-approved, plan-accepted QDRO, an ex-spouse can lose all legal right to collect if the participant retires or dies
+    src: https://institutedfa.com/learning-center/top-ten-financial-errors-divorce/
   - id: PERS-032
     subdomain: freelancing:contracts
     tier: A
@@ -554,6 +659,36 @@ walls:
     why: Even when a homeowner pays a deposit by check, a 7-day bank hold or Net-30 terms forces you to fund materials out of pocket right when your cash cushion is thinnest.
     proof: Renno.pro shows Net-30 was built for corporate AP departments—not a solo builder fronting £4,000 on a £20,000 job—while r/smallbusiness owners warn national banks routinely impose 7-day check holds and $3,000 daily caps that freeze material buys.
     src: https://www.renno.pro/blog/staged-payments-for-contractors
+  - id: PERS-254
+    subdomain: cash_vs_insurance
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: Buying generic prescriptions or scheduling shoppable MRIs, CTs, or lab panels on a high-deductible health plan before meeting your deductible.
+    forbid: NEVER assume running a test or prescription through your health insurance automatically gives you a lower price than paying cash directly.
+    unless: "You have already met or will imminently hit your annual out-of-pocket maximum so insurance covers 100% and cash payments wouldn't count toward deductible."
+    instead: "Ask upfront for the facility's flat self-pay cash rate (or check cash pharmacy tools) and compare it to your insurer's allowed deductible amount before handing over your card."
+    why: "Commercial insurer rates are negotiated off inflated hospital chargemasters, often forcing high-deductible patients to pay 2x-4x more with insurance than the same hospital's cash price."
+    proof: Johns Hopkins researchers in JAMA Network Open (reported by Forbes) found 40% to 50% of U.S. hospitals set self-pay cash prices lower than their median commercial insurance-negotiated rates.
+    src: https://www.forbes.com/sites/gebai/2024/04/21/why-are-cash-prices-lower-than-health-insurance-negotiated-prices/
+  - id: PERS-263
+    subdomain: medical_billing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: everyday_consumer
+    if: "Facing a large medical, dental, or veterinary bill where clinic staff pitch a '0% interest' specialty financing card like CareCredit"
+    forbid: "DO NOT sign up for a '0% promo' deferred-interest medical credit card without first requesting an itemized bill and in-house 0% plan"
+    unless: If a private vet or dentist offers zero in-house payment plans and you guarantee full payoff at least 1-2 months before the promo deadline
+    instead: Ask for an itemized bill, hospital financial assistance/charity care, and a true 0% provider payment plan; if forced onto deferred interest, autopay 100% 60 days early
+    why: "Deferred interest is not true 0% intro APR: missing full payoff by a single dollar or day triggers 25%+ interest charged retroactively back to day one on the entire original bill"
+    proof: CFPB investigation into medical credit cards documented hundreds of millions in retroactive deferred-interest charges (often >25% APR) plus lost medical-debt credit protections
+    src: https://www.consumerfinance.gov/data-research/research-reports/medical-credit-cards-and-financing-plans/
   - id: PERS-001
     subdomain: credit-card
     tier: S
@@ -1133,6 +1268,170 @@ walls:
     why: Once the client has the finished asset or keys, all leverage reverses—you bear 100% of the collection risk over tiny nitpicks.
     proof: r/freelance ($12k stalled deployment case) and Renno.pro show that once keys or live code are handed over, client urgency vanishes and minor snagging tweaks become excuses to withhold 100% of the final check.
     src: https://www.reddit.com/r/freelance/comments/tzgkv5/what_would_you_do_if_you_had_a_client_that_is_12k/
+  - id: PERS-245
+    subdomain: auto_financing_traps
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: The only way a used car fits your monthly cash flow is by stretching the loan term out to 6 or 7 years (72 to 84 months).
+    forbid: "NEVER take a 72- or 84-month auto loan to make a used car's monthly payment fit your budget, especially at double-digit used-car APRs."
+    unless: Manufacturer-subsidized 0%-1.9% promotional financing where you have zero negative-equity risk and can pay off the loan early if needed.
+    instead: Cap used-car financing at 48-60 months maximum; if the payment still strains your budget, buy a cheaper vehicle or save a bigger down payment first.
+    why: Slow 6- to 7-year amortization paired with rapid used-car depreciation and 10%+ APR keeps you underwater (owing more than the car is worth) right when major aging repairs hit.
+    proof: Experian reports ~31%-35% of vehicle loans now exceed 72 months at 10.5%-11.6% average used APRs, while Edmunds Q1/Q2 tracking ties 72-84 month terms directly to record negative equity.
+    src: https://www.experianplc.com/newsroom/press-releases/2026/new-experian-automotive-report-shows-nearly-one-third-of-automot
+  - id: PERS-247
+    subdomain: lease_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Signing a joint residential lease with roommates, a romantic partner, or as a parent/friend guarantor
+    forbid: NEVER co-sign a shared lease with a roommate or partner assuming paying your split shields your credit or stops an eviction filing
+    unless: "You sign an explicit by-the-bed individual lease that legally isolates each tenant's rent, damages, and eviction liability to their own room"
+    instead: "Check the lease for joint-and-several liability, choose individual by-the-bed leases when available, or vet roommates' income and credit rigorously and execute a signed roommate reimbursement agreement before move-in"
+    why: Landlords ignore private roommate split agreements; if a roommate skips town or trashes the apartment, the landlord can collect 100% of unpaid rent and damages from you or your co-signer and file an eviction against your name even if you paid your share on time
+    proof: Tenant Resource Center and GWU Off-Campus Housing guidance confirm every co-tenant and co-signer on a joint lease is independently liable for 100% of rent and damages, and 1 missed share triggers eviction records on 100% of signers
+    src: https://www.tenantresourcecenter.org/joint_and_several_liability
+  - id: PERS-250
+    subdomain: charity_care
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: Facing a large US hospital bill (uninsured, underinsured, or high deductible) from a tax-exempt nonprofit hospital.
+    forbid: NEVER pay a nonprofit hospital bill or let it hit collections before checking your household income against its mandatory Financial Assistance Policy.
+    unless: Care delivered exclusively at a verified for-profit hospital or independent clinic not covered by hospital 501(r) rules.
+    instead: Confirm 501(c)(3) status and file a charity care (FAP) application—within 240 days of the first bill, or via free nonprofit Dollar For—to slash or erase the balance.
+    why: Federal law forces nonprofit hospitals to forgive or discount care (often 40%-100% off) for families up to 200%-400%+ of the poverty level, yet over half of eligible patients are never told.
+    proof: IRS Section 501(r)(4) requires written FAPs capping charges at Amounts Generally Billed (AGB) with a 240-day window; Dollar For research shows only 29% of eligible patients receive relief, leaving $14B/yr unclaimed.
+    src: https://www.irs.gov/charities-non-profits/financial-assistance-policy-and-emergency-medical-care-policy-section-501r4
+  - id: PERS-261
+    subdomain: payment_rails
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: everyday_consumer
+    if: Paying a stranger for tickets or used goods, or being instructed by a caller to send a P2P transfer to verify or protect your account
+    forbid: "NEVER send a Zelle, Venmo, or Cash App transfer to strangers, marketplace sellers, or 'to secure your own bank account'"
+    unless: Splitting dinner, rent, or small bills with trusted friends or family whose identity you verified directly in person
+    instead: Pay strangers only with cash in person at a safe exchange spot or via credit card / PayPal Goods & Services with buyer protection
+    why: "Because you physically hit 'Send,' banks classify social-engineered P2P scams as authorized transfers rather than unauthorized hacks, leaving your cash unrecoverable once deposited"
+    proof: "FTC tracked $3.5B in 2025 imposter scam losses, and Zelle moved $1.2T across 4.2B transfers where scam-induced 'authorized' P2P payments face steep Regulation E recovery barriers"
+    src: https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one
+  - id: PERS-272
+    subdomain: salary_negotiation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: A recruiter opens a screening call by asking what you currently earn or what salary number you are expecting
+    forbid: "NEVER disclose your current salary or blurt out the first lowball number before asking the role's budgeted pay range"
+    unless: Unless an online portal forces a mandatory numeric box, in which case enter a market-researched upper-target range rather than prior pay
+    instead: "Deflect politely and ask: 'To make sure we are aligned on scope, what is the budgeted salary range set aside for this role?'"
+    why: Sharing past underpayment anchors your new offer to an old discount rather than market value, and naming a low number first caps your offer even when their budget was higher.
+    proof: Recruiter Mina Qasimyar (JobAiro) and r/cscareerquestions hiring threads show whoever names the first figure anchors the band, routinely pricing candidates below the approved budget ceiling
+    src: https://jobairo.com/blog/how-to-answer-salary-expectations-on-a-recruiter-call
+  - id: PERS-273
+    subdomain: resignation_exit
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You hand in your resignation and your current employer suddenly scrambles with a pay raise or promotion counteroffer to keep you
+    forbid: NEVER accept a panicked retention counteroffer from your current boss after you have already resigned for another job
+    unless: Unless pay was literally your sole grievance, you trust your direct manager completely, and you accept stalled future raises and flight-risk stigma
+    instead: Decline the counteroffer politely and proceed to the new employer, treating the match solely as proof you were previously underpaid
+    why: Resigning marks you as disloyal; bosses frequently use counteroffers to buy 3 to 6 months to finish critical handoffs or hire and train your cheaper replacement before managing you out.
+    proof: Robert Half research found 52% of employees who accept a counteroffer leave within 12 months (19% in under 6 months), while 59% of bosses extend counteroffers mainly to prevent immediate disruption
+    src: https://www.roberthalf.com/au/en/about/press/bosses-beware-counteroffers-dont-achieve-retention
+  - id: PERS-274
+    subdomain: performance_reviews
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: Your manager and HR place you on a 30-to-90-day Performance Improvement Plan (PIP) with subjective or shifting criteria
+    forbid: DO NOT burn 60-hour weeks trying to pass a vague Performance Improvement Plan instead of job hunting externally
+    unless: Unless the PIP specifies purely objective, attainable numeric targets and your manager genuinely backs your recovery in writing
+    instead: "Treat the PIP as a Paid Interview Period: complete minimal documented compliance to avoid firing for cause while interviewing full-tilt elsewhere"
+    why: Most corporate PIPs are written after leadership has already decided on separation, serving as litigation defense so your eventual exit looks documented rather than retaliatory.
+    proof: Sales reps and managers across r/sales and r/careerguidance report 30-to-90-day PIPs function primarily as HR legal paper trails before termination, urging staff to treat them as a Paid Interview Period
+    src: https://www.reddit.com/r/sales/comments/1iqrkwv/pipd_if_terminated_how_have_folks_addressed_that/
+  - id: PERS-279
+    subdomain: cohabitation_property
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: partner_spouse
+    if: You and an unmarried partner are purchasing real estate together, especially with unequal down payments or incomes
+    forbid: NEVER buy a house with an unmarried partner without signing a written cohabitation agreement or Declaration of Trust before closing
+    instead: Hire a real estate or family lawyer before closing to draft a binding co-ownership contract specifying down-payment reimbursement, ownership percentages, expense splits, and a fixed-formula buyout/exit clause
+    why: A single-family home cannot be sliced in half; without a buyout formula on paper, an ex can force an ill-timed open-market sale while litigation fees eat your equity
+    proof: "Real estate and family law practitioners (Birkholz Law; Williams Teusink) warn unmarried splits have no divorce-court safety net: disputes force civil partition-by-sale lawsuits costing tens of thousands in legal fees and often default to 50/50 equity splits regardless of who paid the deposit"
+    src: https://birkholzlaw.com/when-unmarried-couples-split-what-happens-to-the-property/
+  - id: PERS-280
+    subdomain: cohabitation_property
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: partner_spouse
+    if: You are buying a home with an unmarried partner and leaving your name off the deed because of credit scores or loan qualifying
+    forbid: "NEVER pay the down payment or fund mortgage payments on a house titled solely in an unmarried partner's name without a recorded legal agreement"
+    unless: Unless you are strictly paying reasonable rent as a tenant with zero expectation of equity return
+    instead: Wait until both names can be on title with a co-ownership agreement—and update wills or hold title appropriately—or keep your cash out and pay normal market rent under a written lease
+    why: "Goodwill evaporates in a breakup: without your name on the deed or a written loan/equity contract, years of mortgage and renovation payments can legally vanish as 'gifts' or rent"
+    proof: "Real estate attorneys (Lasher; Birkholz Law) warn an off-deed contributor holds zero paper ownership, cannot file a partition suit, and must fight costly 'unjust enrichment' or 'constructive trust' claims—while an unmarried co-owner's death without a will passes their share to blood heirs, not you"
+    src: https://www.lasher.com/husband-wife-partner-significant-other-risks-of-home-buying-as-an-unmarried-couple/
+  - id: PERS-281
+    subdomain: prenup_engineering
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: partner_spouse
+    if: You and your fiance decide to sign a prenuptial agreement to protect premarital assets, businesses, or debt boundaries
+    forbid: "NEVER spring a prenuptial agreement in the final weeks before a wedding, share one lawyer, or rely on vague 'fair and reasonable' wording"
+    unless: Unless both parties have near-zero separate assets, no business interests, and explicitly waive a prenup after reviewing state/local default marital property laws
+    instead: Start the prenup process 3 to 6 months before the wedding with full financial disclosure, separate independent attorneys for each partner, and explicit clauses covering kids or career pauses
+    why: "A rushed or one-sided prenup fails twice: it poisons wedding trust upfront and gets thrown out by a judge years later right when you rely on it"
+    proof: "Family law practitioners and r/HENRYfinance / r/wealthforwomen divorce post-mortems warn courts routinely void prenups signed under last-minute wedding duress or without independent counsel, while vague 'reasonable support' clauses trigger tens of thousands in litigation fees"
+    src: https://www.meetneptune.com/blog/prenup-reddit-questions-couples-ask
+  - id: PERS-282
+    subdomain: career_sacrifice_protection
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: partner_spouse
+    if: You plan to become a stay-at-home parent or pause your career so your spouse can chase a demanding job or move
+    forbid: "NEVER quit your job, turn down career advancement, or relocate to support a partner's income without written financial protections and ongoing retirement contributions in your own name"
+    unless: Unless you already hold independent liquid net worth or passive income sufficient to support yourself without spousal earnings
+    instead: Fund an independent retirement account in your name, secure term life/disability insurance, and document career-sacrifice compensation or postnuptial/prenuptial safeguards before stepping out of the workforce
+    why: Years out of the workforce permanently shrink your earning power and Social Security/pension credits, and short-term spousal support rarely covers the cost of rebuilding a stalled career
+    proof: Certified Divorce Financial Analysts (CDFAs) and r/wealthforwomen / r/Divorce practitioners warn non-financial sacrifices carry zero automatic dollar value in a split, frequently leaving stay-at-home parents structurally underfunded for workforce re-entry years later
+    src: https://www.reddit.com/r/wealthforwomen/comments/1r973z2/prenup_mistakes_to_avoid_at_all_cost/
   - id: PERS-170
     subdomain: retirement_drawdown
     tier: A
@@ -1811,6 +2110,140 @@ walls:
     why: Silence over email hides whether the customer is angry about a defect or short on cash—and letting six weeks pass without talking kills recovery odds.
     proof: "TradePlanr's collection ladder shows emails are easily left unread, while a Day-7 phone call immediately distinguishes an unvoiced quality complaint from a cash squeeze needing a written payment plan."
     src: https://tradeplanr.com/blog/how-to-chase-a-late-invoice-politely
+  - id: PERS-248
+    subdomain: renters_insurance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Moving into any rented apartment or house without an active individual HO-4 renters policy
+    forbid: "DO NOT skip buying your own renters insurance policy assuming the landlord's building insurance covers your belongings or accidental liability"
+    unless: You own zero high-value personal property and carry standalone umbrella personal liability coverage that explicitly covers leased residential premises
+    instead: Buy an independent renters insurance policy covering replacement-cost personal property, hotel loss-of-use relocation, and $100,000-$300,000 in personal liability before move-in day
+    why: "A landlord's policy protects only the landlord's building; if a pipe bursts you lose everything with zero payout, and if your guest or kitchen mistake triggers a fire or sprinkler flood, the landlord's insurer can sue you personally for the building repairs"
+    proof: r/Insurify and r/realestateinvesting landlord threads confirm landlord building policies cover 0% of tenant belongings or hotel relocation and insurers subrogate directly against uninsured tenants for accidental fire or water damage
+    src: https://www.reddit.com/r/Insurify/comments/1o86pec/renters_insurance_does_what_your_landlords_policy/
+  - id: PERS-251
+    subdomain: outpatient_pricing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: A doctor orders a non-emergency MRI, CT scan, ultrasound, or routine blood panel while you have an unmet deductible or are paying cash.
+    forbid: NEVER default to the hospital-affiliated outpatient imaging center or lab on the referral slip without price-checking an independent freestanding facility.
+    unless: Acute trauma, stroke, or unstable emergency where immediate in-house ER imaging is medically required.
+    instead: Ask for a transferable imaging order, call an accredited freestanding center for their all-inclusive flat price (scan plus radiologist read), and compare against your hospital quote.
+    why: Hospital outpatient departments tack on massive facility fees to subsidize emergency infrastructure, turning an identical $350-$500 scan into a $1,500-$3,000+ deductible hit.
+    proof: Healthcare pricing analyses (Smith Direct Care / MDSave) show freestanding imaging centers and independent cash labs cost 50% to 80% less than hospital outpatient departments for identical scans.
+    src: https://smithdirectcare.com/cash-pay-healthcare-is-growing-and-it-might-save-you-more-than-using-insurance/
+  - id: PERS-252
+    subdomain: medical_credit_trap
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: "A hospital, dental, or clinic billing desk pitches a '0% promotional interest' medical credit card such as CareCredit."
+    forbid: NEVER put medical bills onto a deferred-interest medical credit card before exhausting itemized audits, 501(r) charity care, and interest-free hospital plans.
+    unless: Confirmed true 0% non-deferred APR card on auto-pay well before expiration after all charity care and billing audits are exhausted.
+    instead: Negotiate a direct 0% interest payment plan with the hospital billing office after charity care and code audits, preserving federal medical-debt protections.
+    why: Medical credit cards convert protected medical debt into consumer credit—and missing one payment or leaving $1 unpaid at promo end triggers ~26.99% retroactive interest from Day 1.
+    proof: The CFPB ordered GE Capital / CareCredit to refund $34.1 million to over 1 million consumers deceived by clinic-pitched deferred-interest cards charging ~26.99% retroactively.
+    src: https://www.consumerfinance.gov/archive/newsroom/cfpb-orders-ge-carecredit-to-refund-34-1-million-for-deceptive-health-care-credit-card-enrollment/
+  - id: PERS-253
+    subdomain: surprise_billing_protections
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: Paying out-of-pocket for scheduled medical care while uninsured or self-pay, or receiving an emergency/in-network hospital visit with out-of-network doctors.
+    forbid: NEVER accept an unexpected out-of-network ER/anesthesia balance bill or pay a self-pay bill that exceeds your Good Faith Estimate by $400+.
+    unless: Patient knowingly signed a valid written notice-and-consent waiver for non-emergency out-of-network specialist care.
+    instead: Invoke the federal No Surprises Act to block illegal out-of-network balance billing, or file Patient-Provider Dispute Resolution within 120 days if a self-pay bill beats the GFE by $400+.
+    why: Out-of-network radiologists, anesthesiologists, and ER doctors routinely try balance-billing patients at in-network hospitals, and clinics often bill far above pre-visit quotes unless challenged.
+    proof: Under the federal No Surprises Act (HealthBillCentral GFE Guide), uninsured/self-pay patients can trigger federal PPDR arbitration whenever final charges exceed a Good Faith Estimate by $400 or more.
+    src: https://healthbillcentral.com/blog/good-faith-estimate-guide
+  - id: PERS-258
+    subdomain: insurance_investing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: "Being pitched whole life or permanent cash-value life insurance as a tax-free investment or 'be your own bank' vehicle"
+    forbid: "NEVER buy whole life, universal life, or 'infinite banking' cash-value insurance pitched as an investment or retirement plan"
+    unless: Rare ultra-high-net-worth estate-tax liquidity or special-needs trust funding after maxing every tax-advantaged retirement account
+    instead: Buy cheap level term life insurance only if dependents rely on your income, and invest the premium difference in low-cost broad index funds
+    why: Front-loaded agent commissions and internal fees devour early premiums for 5 to 15+ years before breaking even, while policy loans accrue interest and trigger tax-bomb lapses if mismanaged
+    proof: White Coat Investor and SOA/LIMRA persistency analyses note first-year agent commissions consume 50%-110%+ of base premiums, keeping cash value negative for 5-15+ years with heavy early surrenders
+    src: https://www.whitecoatinvestor.com/whole-life-insurance-bad-way-to-save-for-retirement/
+  - id: PERS-260
+    subdomain: payment_rails
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: everyday_consumer
+    if: Paying online merchants, restaurants, gas pumps, or booking hotels and rental cars with a payment card
+    forbid: DO NOT use your primary checking-account debit card for online purchases, gas pumps, or travel when you have a credit card paid in full
+    unless: If you struggle with overspending on credit and carry revolving 20%+ APR balances, use a separate low-balance checking debit card for daily purchases
+    instead: "Pay with a credit card on full-statement autopay every month so fraudulent charges lock up the bank's credit line rather than your rent money"
+    why: Debit fraud drains real cash from your checking account during investigations—causing bounced rent or overdrafts—and federal EFTA liability escalates to unlimited loss if reported past 60 days
+    proof: Under federal TILA vs. EFTA rules cited by NerdWallet and Michigan AG, credit card fraud liability caps at $50 ($0 in practice), while debit jumps to $500 after 2 business days and unlimited after 60 days
+    src: https://www.nerdwallet.com/article/credit-cards/credit-card-vs-debit-card-which-is-safer-online
+  - id: PERS-265
+    subdomain: payment_rails
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: everyday_consumer
+    if: Paying rent, taxes, or contractors with a physical paper check sent through the mail
+    forbid: DO NOT drop paper checks into standalone outdoor blue USPS collection boxes or leave outgoing checks in curbside mailboxes
+    unless: If a recipient strictly demands a mailed paper check, send it via USPS Certified Mail from inside a staffed post office counter
+    instead: Use electronic ACH/bank bill pay, or hand-deliver physical checks directly to a postal clerk inside a post office lobby written in gel ink
+    why: Organized mail-theft rings fish envelopes from street collection boxes and use household acetone to wash away payee and amount lines while preserving your real signature and routing numbers
+    proof: FinCEN issued a nationwide alert noting bank check-fraud SARs roughly doubled, with altered/washed checks accounting for ~44% of mail-theft check fraud cases
+    src: https://www.fincen.gov/news/news-releases/fincen-issues-alert-nationwide-surge-mail-theft-related-check-fraud-schemes
+  - id: PERS-275
+    subdomain: compensation_benefits
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: job_seeker_employee
+    if: "You compare two competing offers and one company pitches a higher headline 'total rewards' package loaded with target bonuses and perks"
+    forbid: "DO NOT evaluate a job offer on inflated 'total compensation' summaries without subtracting health premiums, deductibles, and unvested cliffs"
+    instead: Calculate guaranteed base salary minus annual healthcare out-of-pocket costs, 4-to-5-year 401(k) vesting forfeitures, and realistic bonus payout history
+    why: Employers pad weak base salaries with discretionary bonuses that pay zero in down years, multi-year 401(k) vesting schedules forfeited on a 2-year hop, and costly high-deductible medical plans.
+    proof: Compensation analyses (Fast Company ME) document employers masking low base pay behind discretionary target bonuses, 4-to-5-year vesting cliffs, and lifestyle perks that fail to raise net pay
+    src: https://fastcompanyme.com/work-life/companies-are-using-benefits-to-replace-a-competitive-salary-is-it-working/
+  - id: PERS-276
+    subdomain: layoffs_severance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: job_seeker_employee
+    if: Your struggling employer freezes budgets, drops hints about restructuring, or pressures unhappy employees to quit voluntarily
+    forbid: "NEVER resign preemptively ahead of rumored layoffs just to 'leave on your own terms' without another signed job offer"
+    unless: Unless you already hold a countersigned new offer with a cleared background check ready to start
+    instead: Stay on payroll while quietly interviewing externally so if cuts arrive first you collect full severance pay and unemployment insurance
+    why: Quitting voluntarily eliminates your legal claim to unemployment benefits and forfeits severance packages, saving your employer thousands in exit payouts at your direct financial expense.
+    proof: r/careerguidance veterans repeatedly document voluntary quitters waiving weeks of severance and statutory unemployment insurance that laid-off coworkers collected immediately
+    src: https://www.reddit.com/r/careerguidance/comments/13yc0mc/should_i_resign_with_no_job_lined_up_or_wait/
   - id: PERS-053
     subdomain: interview_to_offer_leverage
     tier: B
@@ -2128,6 +2561,124 @@ walls:
     why: "Most Day-1 late payments are simple oversights or buried emails; waiting 2-3 weeks to avoid feeling awkward drops you to the bottom of the client's bill stack."
     proof: "Intuit QuickBooks Small Business Insights and TradePlanr's trade collection ladder note 43-59% of small-business invoices run late, while Chaser's report shows firms chasing 90%+ of invoices promptly cut DSO sharply."
     src: https://tradeplanr.com/blog/how-to-chase-a-late-invoice-politely
+  - id: PERS-244
+    subdomain: auto_financing_traps
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: You plan to finance any part of a used car purchase at a dealership instead of paying the full out-the-door amount in cash.
+    forbid: NEVER walk into a dealership finance office without a written auto loan pre-approval and APR quote from your own bank or credit union.
+    unless: Paying cash in full with zero financing contingencies on the out-the-door price.
+    instead: Obtain a written pre-approval (APR and term cap) from a credit union before visiting the lot, then let the dealer try to beat that exact rate and term.
+    why: "Without a competing baseline APR in writing, F&I managers mark up your lender buy-rate (\"holding points\") and pocket the extra interest spread as hidden dealer reserve."
+    proof: r/askcarsales insider threads & Experian rate reports show used-car APRs average 10.5%-11.6% and dealers routinely pad buy-rates by 2+ points (e.g., quoting 8% on a 6% approval).
+    src: https://www.experian.com/blogs/ask-experian/used-car-loan-rates/
+  - id: PERS-256
+    subdomain: consumer_lending
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Being asked by a boyfriend, girlfriend, friend, or relative to co-sign an auto loan, private student loan, or credit card
+    forbid: NEVER co-sign a car, student, or personal loan for anyone unless you can pay the full balance yourself as a gift
+    unless: Co-signing with a legal spouse inside a shared household budget where both names hold title and track every payment
+    instead: Decline to co-sign; offer only a fixed cash gift you can afford to lose, or let them save a larger down payment and build credit independently
+    why: Co-signing is not vouching for character—you assume 100% legal liability for missed payments, fees, collections, and credit damage while often holding zero ownership rights to the car or asset
+    proof: CreditCards.com consumer survey cited by financial advocates found 38%-40% of cosigners paid part or all of the debt, 28% saw credit-score drops, and 26% damaged the relationship
+    src: https://consumer.ftc.gov/articles/cosigning-loan-faqs
+  - id: PERS-257
+    subdomain: identity_protection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: everyday_consumer
+    if: Having an active Social Security number while not actively applying for a mortgage, auto loan, or new credit card this week
+    forbid: DO NOT leave your Equifax, Experian, TransUnion, and Innovis credit reports unfrozen until after identity theft hits
+    unless: Temporarily thaw the specific bureau a lender, landlord, or utility pulls for a 24-48 hour window during legitimate applications
+    instead: Freeze all four credit bureaus online for free today, store the credentials in your password manager, and temporarily thaw only on the day you apply for credit
+    why: "Mass data breaches have already exposed most adults' SSNs and dates of birth; fraud alerts only ask lenders to call, whereas a credit freeze blocks unauthorized new credit lines cold"
+    proof: Federal law makes credit freezes free across bureaus; FTC guidance and r/personalfinance confirm freezes block new-account hard pulls far more effectively than paid credit monitoring
+    src: https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts
+  - id: PERS-259
+    subdomain: credit_debt
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Carrying revolving credit card debt around 20%-25%+ APR or paying only the monthly minimum on your card statement
+    forbid: NEVER carry a 22%-25% APR credit card balance while paying only minimums or hoarding excess cash in low-yield savings
+    unless: "Hold a bare-minimum $1,000-$2,000 checking buffer for rent and utilities so an unexpected bill doesn't bounce or force payday borrowing"
+    instead: "Treat 25% APR debt as a financial emergency: keep a small starter cash buffer and throw every spare dollar at the highest-APR principal balance first"
+    why: Minimum payments shrink alongside your balance, locking you into paying mostly compounding interest for decades and guaranteeing a risk-free -25% return against any savings account
+    proof: CFPB Credit Card Market Report shows revolving balances averaging ~22.4%-25% APR, where shrinking minimum-payment formulas (1%-2% plus interest) trap borrowers in multi-decade persistent debt
+    src: https://www.consumerfinance.gov/data-research/research-reports/the-consumer-credit-card-market/
+  - id: PERS-266
+    subdomain: job_offers
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You receive an enthusiastic verbal job offer by phone and the hiring manager asks how soon you can give notice
+    forbid: NEVER resign or give notice at your current job on a verbal offer before a signed written offer clears all background and reference checks
+    instead: Wait until you hold a countersigned written offer letter AND written confirmation that background, employment, and reference checks have cleared before submitting notice
+    why: Verbal offers are non-binding and regularly vanish due to sudden hiring freezes, pulled headcount approvals, or third-party background check errors, leaving you unemployed with zero recourse.
+    proof: r/jobs and r/interviews practitioner threads document dozens of rescinded verbal offers where workers gave 2-week notice before budget freezes or background glitches cost them both jobs
+    src: https://www.reddit.com/r/jobs/comments/1tto8sz/got_a_verbal_offer_told_my_manager_i_was_leaving/
+  - id: PERS-267
+    subdomain: salary_negotiation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You receive a written job offer that meets your minimum baseline and feel tempted to sign immediately out of relief
+    forbid: DO NOT accept a new job offer on the spot without politely countering on base salary, signing bonus, or start-date terms
+    unless: Unless the employer enforces a rigid union pay scale, civil-service grade, or standardized new-grad cohort rate
+    instead: Thank the recruiter, ask for 24 to 48 hours to review the full offer packet, and submit one calm, market-benchmarked counter-proposal
+    why: Initial offers almost always build in negotiation headroom below the band cap; skipping the ask permanently lowers your starting base and every percentage raise compounded on top of it.
+    proof: Fidelity Investments Career Assessment research found roughly 87% of workers who countered on salary, benefits, or compensation received at least some of what they requested
+    src: https://www.fidelity.com/learning-center/smart-money/how-to-negotiate-salary
+  - id: PERS-268
+    subdomain: resignation_exit
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: job_seeker_employee
+    if: You feel burned out or frustrated at work and consider rage-quitting before securing your next role
+    forbid: NEVER quit your current job without another signed offer lined up or at least 3 to 6 months of liquid cash reserves
+    unless: Unless staying poses an immediate physical safety hazard, illegal liability, or severe acute medical crisis
+    instead: Enforce strict boundary-level output during work hours while aggressively interviewing elsewhere until you sign a written replacement offer
+    why: Voluntary resignation disqualifies you from unemployment insurance and severance while stripping your paycheck leverage and triggering hiring-manager skepticism over employment gaps.
+    proof: r/careerguidance and r/jobs practitioners highlight that voluntary quitters forfeit unemployment benefits and face multi-month search panic without a 3-to-6-month emergency fund
+    src: https://www.reddit.com/r/jobs/comments/yruh5j/for_those_who_quit_a_job_without_another_one/
+  - id: PERS-286
+    subdomain: veterinary_budgeting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: pet_owner
+    if: Budgeting for pet adoption and ongoing care before an accidental ingestion or acute illness occurs
+    forbid: DO NOT bring home a dog or cat without either an emergency vet reserve or active accident/illness pet insurance.
+    instead: Build a dedicated $4,000-$5,000 emergency vet fund or enroll in pet insurance before adopting, while knowing local 24/7 ER clinics accept CareCredit or Scratchpay.
+    why: A single swallowed sock, toy, or corn cob triggers an immediate $3,500-$8,000 surgical bill; without liquidity or coverage, owners are forced into economic euthanasia over a treatable obstruction.
+    proof: CareCredit/Synchrony veterinary cost data places canine intestinal foreign-body blockage surgery at an average of $4,383, with typical bills spanning $3,471 to $7,976 depending on endoscopy vs resection.
+    src: https://www.carecredit.com/well-u/pet-care/cat-and-dog-intestinal-blockage-surgery-cost-and-financing/
   - id: PERS-204
     subdomain: collections_stop_work
     tier: A
@@ -2187,6 +2738,79 @@ walls:
     why: "Looking at one combined checking balance makes you feel richer than you are, causing you to spend tax money and next month's material budget on personal expenses."
     proof: r/smallbusiness Year-1 postmortems repeatedly cite commingled personal/business accounts and unreserved tax cash as top beginner traps that wreck bookkeeping, pierce LLC liability protection, and trigger surprise tax crunches.
     src: https://www.reddit.com/r/smallbusiness/comments/1xnlgmp/whats_the_biggest_bookkeeping_mistake_youve_seen/
+  - id: PERS-246
+    subdomain: ownership_budgeting
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: "Setting your target home purchase price from a mortgage lender's pre-approval letter"
+    forbid: DO NOT buy a home at your maximum lender pre-approval limit without reserving cash for annual maintenance and closing shocks
+    unless: "You have a separate, dedicated liquid emergency repair reserve covering at least 3%-5% of the home's value untouched after closing"
+    instead: Underwrite your monthly budget with an additional 1%-2% of the purchase price per year for repairs (2%-3% for older homes) on top of PITI and 2%-6% closing costs
+    why: Lenders approve you based on gross debt-to-income ratios that ignore broken furnaces, sewer backups, and roof leaks, turning max-approval buyers house-poor on the first major repair
+    proof: PropertyMeld maintenance benchmark recommends saving at least 1% of purchase price annually ($3,000/yr on a $300k home), scaling to 2%-3% on older homes, plus 2%-6% closing costs
+    src: https://propertymeld.com/blog/what-is-the-1-rule-in-maintenance/
+  - id: PERS-249
+    subdomain: medical_billing
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: "Receiving a US hospital or ER billing statement that lumps charges into vague categories like 'Pharmacy,' 'Lab,' or 'Medical Supplies.'"
+    forbid: NEVER pay a summary hospital bill or accept a payment plan before obtaining a line-by-line itemized bill with 5-digit CPT/HCPCS codes.
+    unless: "Small fixed copay verified at the point of service against your insurance plan's published copay schedule."
+    instead: "Demand the full CPT-coded itemized bill, match every code against your insurer's EOB and care timeline, and dispute duplicate, unbundled, or phantom charges in writing."
+    why: Summary bills conceal rampant overbilling where facilities charge for unopened surgical kits, extra bed days after discharge, or split one bundled procedure into multiple fees.
+    proof: Medical billing advocacy audits (Hathr.ai / Umbra Health Advocacy) report that up to 80% of US medical bills contain at least one billing error such as duplicate or phantom charges.
+    src: https://umbrahealthadvocacy.com/medical-billing-errors-are-common-dont-pay-that-medical-bill-just-yet/
+  - id: PERS-264
+    subdomain: auto_financing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: "Sitting with a car salesperson or finance manager who asks 'What monthly payment are you looking to stay around?'"
+    forbid: NEVER tell a car salesperson your target monthly payment or negotiate a vehicle purchase around monthly installments
+    instead: Arrive with a pre-approved credit union loan rate and negotiate strictly on the itemized Out-The-Door (OTD) total price before discussing financing
+    why: Disclosing a monthly target lets the dealer stretch the loan to 72-84 months, inflate the APR, and pack in warranties while hitting your payment—leaving you underwater in negative equity for years
+    proof: FTC car-financing guidance and r/personalfinance practitioners warn dealers use 72-84 month stretched terms and back-end add-ons to hide thousands in extra cost behind a low monthly number
+    src: https://consumer.ftc.gov/articles/financing-or-leasing-car
+  - id: PERS-269
+    subdomain: performance_reviews
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: Annual performance review season is months away and you finish a major project, bug save, or cross-team assist
+    forbid: DO NOT work quietly all year assuming your manager will remember your accomplishments when raises and promotions are decided
+    instead: Spend 5 to 10 minutes every Friday logging shipped deliverables, measurable metrics, and stakeholder praise in a private running Brag Document
+    why: Review cycles suffer severe recency bias favoring the last 2 to 4 weeks; invisible maintenance and early-year wins get forgotten unless you supply bulleted impact at calibration time.
+    proof: "Engineer Julia Evans' Brag Document method (jvns.ca) shows managers suffer recency bias and forget major projects from 6+ months earlier unless handed concrete weekly artifacts and metrics"
+    src: https://jvns.ca/blog/brag-documents/
+  - id: PERS-270
+    subdomain: resignation_exit
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You submit two-week notice at a frustrating employer and HR schedules an exit interview asking why you are leaving
+    forbid: NEVER burn bridges on exit by roasting your boss, storming out mid-handoff, or venting personal grievances in an exit interview
+    unless: Unless you are formally documenting illegal harassment, discrimination, wage theft, or safety violations with legal counsel
+    instead: Deliver clean handoff documentation to teammates and keep exit interview comments brief, neutral, and focused strictly on non-personal operational facts
+    why: Exit interviews almost never reform toxic leadership, whereas emotional complaints stay in HR files and turn former peers into hostile back-channel references across tight industries.
+    proof: r/careerguidance discussions and workplace advisors warn exit interviews carry near-zero upside while lasting 2 weeks of unprofessional conduct permanently poisons future informal references
+    src: https://www.reddit.com/r/careerguidance/comments/1umzjsm/would_you_burn_a_bridge_with_your_employer_if/
   - id: PERS-181
     subdomain: scope_and_change_orders
     tier: B
@@ -2260,3 +2884,17 @@ walls:
     why: Paper invoices look great while rent and payroll come due every two weeks; late-paying customers routinely push undercapitalized startups into insolvency
     proof: U.S. Bank/SCORE cites poor cash flow in 82% of small business failures, and r/smallbusiness owners report profitable-on-paper shops failing under Net 30/60 payment delays
     src: https://www.reddit.com/r/smallbusiness/comments/1gyu8dr/net_3060_is_killing_my_small_business_cash_flow/
+  - id: PERS-271
+    subdomain: job_search
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: job_seeker_employee
+    if: You spot an attractive opening on LinkedIn or an aggregator board that has been continuously reposted for weeks or across dozens of cities
+    forbid: DO NOT rely solely on one-click Easy Apply buttons on third-party job boards for listings reposted across months
+    instead: "Verify the requisition exists on the employer's official careers page, apply directly inside their ATS portal, and skip multi-month zombie reposts"
+    why: Many chronically reposted listings are ghost jobs maintained for optics or resume harvesting, and third-party scrapers bury your resume behind thousands of unvetted clicks.
+    proof: r/jobs hiring-side contributors flag continuous multi-month reposts and multi-city duplicates as ghost-job markers and report direct company-ATS applications avoid aggregator spam dead-ends
+    src: https://www.reddit.com/r/jobs/comments/19cryv2/is_there_any_way_to_filter_out_ghost_jobs/

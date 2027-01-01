@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Social Dynamics, Dating & Relations
 focus: Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration
 stats:
-  total: 112
+  total: 121
   code_provable: 0
-  informal_only: 112
+  informal_only: 121
   diamond_s3: 15
 walls:
   - id: SOCIAL-213
@@ -751,6 +751,57 @@ walls:
     why: "Negative affect ratios and lack of positive-to-negative buffering during low-stakes, non-conflict \"events of the day\" conversations erode baseline trust just as fatally as overt fights, signaling structural decay years before separation."
     proof: "Carrere & Gottman (1999) and Gottman & Levenson (1999) found that affect patterns and positive-to-negative ratios during both conflict and non-conflict \"events of the day\" / Oral History interviews forecast divorce at ~80-83% accuracy."
     src: https://www.researchgate.net/publication/374670606_Predicting_Marital_Stability_and_Divorce_in_Newlywed_Couples
+  - id: SOCIAL-239
+    subdomain: inlaw_boundaries
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_boundaries_self_respect
+    stpa: omitted
+    geo: global
+    role: partner_spouse
+    if: In-laws offer unsolicited parenting advice, drop by unannounced, demand holiday priority, or interfere in your household decisions
+    forbid: "NEVER force your spouse to be the 'bad guy' setting boundaries with your parents or vent marital fights to your extended family"
+    unless: Unless a spouse is isolated by domestic abuse and requires outside family support for physical safety
+    instead: "Enforce the Primary Alliance: agree privately as a couple on house and holiday boundaries, keep marital conflicts confidential, and have each partner deliver and enforce limits with their own family of origin"
+    why: Extended family forgives their own child after a fight while holding a permanent grudge against your spouse; failing to shield your partner makes them feel secondary and unsafe in their own marriage
+    proof: Marriage counselors and premarital guides (MeetNeptune; Connect Couples Therapy) identify unaddressed in-law triangulation—where one spouse refuses to back their partner against their own parents—as a top driver of early-marriage breakdown
+    src: https://www.meetneptune.com/blog/questions-to-ask-before-marriage
+  - id: SOCIAL-240
+    subdomain: conflict_communication
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_conflict_communication_gottman
+    stpa: bad_timing
+    geo: global
+    role: partner_spouse
+    if: A fight escalates to yelling, racing pulse, tunnel vision, or silent shutdown where neither person is listening anymore
+    forbid: DO NOT keep arguing when either partner is physiologically flooded, nor stonewall and disappear indefinitely without a return time
+    unless: Unless you need immediate physical separation for safety, in which case do not force a scheduled return alone
+    instead: Call a structured timeout for at least 20 minutes to physically self-soothe without rehearsing comebacks, and state an exact time—no later than 24 to 48 hours—when you will resume calmly
+    why: Fighting while flooded locks in verbal cruelty you cannot unsay, while open-ended silent withdrawal trains your partner to panic or escalate just to get a response
+    proof: Gottman physiological monitoring shows when heart rates exceed 100+ BPM during conflict, productive reasoning collapses; a >=20-minute self-soothing pause with a guaranteed return is the clinical antidote to stonewalling
+    src: https://www.gottman.com/blog/the-four-horsemen-recognizing-criticism-contempt-defensiveness-and-stonewalling/
+  - id: SOCIAL-241
+    subdomain: financial_control_defense
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_boundaries_self_respect
+    stpa: bad_timing
+    geo: global
+    role: partner_spouse
+    if: Your partner controls all passwords, hides statements, or gets hostile when you ask about money and you suspect deception or an impending split
+    forbid: DO NOT confront a financially controlling or secretive spouse about divorce or missing money before securing baseline copies of tax returns and pulling your own credit report
+    unless: Unless you are simply opening a routine transparency conversation with a cooperative, non-controlling partner
+    instead: Quietly pull your free credit report to spot secret loans in your name, save copies of past tax returns, W-2s, and statements you already have legal access to, set up a private email, and consult a family lawyer early
+    why: Once a secretive spouse realizes you are checking the books or preparing to leave, digital records disappear overnight and joint cash can vanish before a judge ever sees the file
+    proof: Divorce attorneys (Disso; MoneySavingExpert) note either owner on a joint account can legally withdraw 100% of funds before court injunctions (ATROs) take effect; alerting a controlling spouse prematurely often triggers rapid asset draining or portal lockouts
+    src: https://www.cbsnews.com/boston/news/financial-infidelity-bankrate-survey-couples-money-secrets/
   - id: SOCIAL-006
     subdomain: apologies
     tier: B
@@ -1556,3 +1607,103 @@ walls:
     why: Insight into why your nervous system reacts does not alter real-time conflict habits; without deliberately learning and practicing concrete repair and communication tools, couples keep repeating destructive fights.
     proof: "Jimmy on Relationships (\"Healing Avoidant Attachment: The Essential First Step\", part 4) stating that understanding your past does not help the present until you learn new relationship tools and stop repeating failing fights."
     src: https://www.youtube.com/watch?v=itjiaFQPXcU
+  - id: SOCIAL-233
+    subdomain: premarital_alignment
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_trust_commitment_longterm
+    stpa: omitted
+    geo: global
+    role: partner_spouse
+    if: You and your partner are planning to move in together, combine households, or get engaged
+    forbid: NEVER move in, buy property, or get married before having an explicit, honest conversation aligning on existing debts, spending styles, children, in-law boundaries, and how you handle conflict
+    instead: Schedule dedicated sit-downs—or 4-6 sessions of structured premarital counseling—to put hard numbers on debt, spending caps, kid timelines, holiday splits, and fight rules in writing before signing a lease or license
+    why: Romantic chemistry hides incompatible life defaults until shared rent, kids, or stressful holidays force a crisis when exit costs are already massive
+    proof: Couples research summarized by Denver/BYU family studies and PREPARE/ENRICH clinical inventories finds couples who complete premarital counseling have a 30% to 50% lower divorce rate than those who skip alignment
+    src: https://mydenvertherapy.com/premarital-counseling-statistics/
+  - id: SOCIAL-234
+    subdomain: financial_transparency
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_trust_commitment_longterm
+    stpa: omitted
+    geo: global
+    role: partner_spouse
+    if: You are preparing to share rent, open a joint account, or get married to a long-term partner
+    forbid: DO NOT merge finances or marry without both partners pulling and sharing full credit reports, student loan balances, credit card debt, and monthly spending habits
+    unless: Unless you maintain strictly separate households and zero shared legal, tax, or credit obligations
+    instead: Do a full open-book money audit together—credit scores, all liabilities, income, and a firm dollar threshold above which any purchase requires a quick check-in first
+    why: Undisclosed debt and secret accounts detonate trust overnight once discovered, and marital liabilities often entangle both partners legally regardless of who ran up the balance
+    proof: Bankrate and Motley Fool Money surveys report 40% to 42% of partnered adults admit financial infidelity (hidden debt, cards, or accounts), and 52% of married people treat secret spending as cheating equal to physical infidelity
+    src: https://www.fool.com/money/research/financial-infidelity/
+  - id: SOCIAL-236
+    subdomain: conflict_communication
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_conflict_communication_gottman
+    stpa: wrong_regime
+    geo: global
+    role: partner_spouse
+    if: You are frustrated with your spouse during a disagreement over chores, money, or parenting
+    forbid: "NEVER use eye-rolling contempt, sarcasm, mockery, name-calling, or 'you always / you never' character attacks during an argument"
+    instead: "Stick strictly to the single current incident with a gentle startup ('I felt stressed when X happened; next time I need Y') and actively voice daily appreciation for what your partner gets right"
+    why: Contempt communicates disgust and moral superiority rather than a solvable complaint; once a partner feels despised, defensiveness and permanent emotional shutdown follow rapidly
+    proof: "Dr. John Gottman's longitudinal lab studies predicted divorce with roughly 90% to 94% accuracy (93.6% cited) by tracking his Four Horsemen, identifying contempt as the single strongest predictor of divorce"
+    src: https://www.gottman.com/blog/this-one-thing-is-the-biggest-predictor-of-divorce/
+  - id: SOCIAL-237
+    subdomain: conflict_communication
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_conflict_communication_gottman
+    stpa: overdone
+    geo: global
+    role: partner_spouse
+    if: A marital fight escalates and you feel tempted to shock your partner or win compliance by threatening to leave
+    forbid: NEVER drop empty divorce threats, talk of packing bags, or separation ultimatums in a fight unless you actually intend to file papers
+    unless: Unless you are genuinely stating a final exit boundary or leaving an abusive relationship
+    instead: Ban the D-word during arguments altogether; if you are overwhelmed, call a concrete timeout to cool off and resolve the actual issue—or calmly discuss counseling if the pattern persists
+    why: Weaponizing divorce turns every disagreement into an existential survival threat, destroying the psychological safety needed for honest negotiation and breeding deep resentment
+    proof: "Marriage counselors impose a strict 'D-word ban' and r/Marriage / r/relationships veterans report repeated empty divorce threats trap partners in chronic fight-or-flight until the threatened spouse finally calls the bluff and files"
+    src: https://www.reddit.com/r/relationships/comments/1pd5f38/wife_of_17_years_threatens_divorce_in_almost/
+  - id: SOCIAL-238
+    subdomain: financial_transparency
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_trust_commitment_longterm
+    stpa: wrong_regime
+    geo: global
+    role: partner_spouse
+    if: One partner handles day-to-day bill paying or investing in a marriage or long-term partnership
+    forbid: NEVER let one spouse hold 100% blind control over all bank logins, credit cards, tax filings, investment portals, and household passwords
+    unless: Unless both partners hold verified independent access to their own separate emergency accounts and full copies of annual tax returns
+    instead: Keep shared read-only visibility via a joint password vault, put both names on major accounts and tax filings, and hold a 15-minute monthly cash-flow review together
+    why: "Financial blindness is the fastest path to helplessness in crisis, illness, or divorce: if your partner disappears, dies, or turns hostile, you cannot even see where the household money lives"
+    proof: Family law and financial-abuse practitioners (Disso; Bankrate 40%-42% financial-infidelity surveys) document that financially blind spouses routinely get locked out of funds or blindsided by secret debt, requiring subpoenas and forensic accountants to locate basic assets
+    src: https://disso.com/financial-abuse-divorce/
+  - id: SOCIAL-235
+    subdomain: conflict_resolution
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_conflict_communication_gottman
+    stpa: bad_timing
+    geo: global
+    role: partner_spouse
+    if: "Your partner's habit, broken agreement, or tone leaves you simmering, keeping score, or withdrawing emotionally"
+    forbid: NEVER swallow small recurring hurts and let resentment fester silently for weeks or months to keep artificial peace
+    unless: Unless raising an issue immediately risks physical or emotional safety in an abusive household
+    instead: "Cool down if heated, then bring up the single specific behavior calmly using 'I feel / I need' framing within 24 to 48 hours before it calcifies into a grievance list"
+    why: Unspoken irritations compound silently into permanent contempt; when you finally explode months later over a minor trigger, your partner only sees disproportionate rage instead of the root fixable issue
+    proof: "Marriage and family therapists enforce a 24-to-48-hour cool-down-and-return rule: letting unmet needs accumulate turns small solvable friction into entrenched resentment and scorekeeping that drives chronic marital distress"
+    src: https://www.reddit.com/r/Marriage/comments/oox5ua/my_wife_keeps_threatening_divorce_in_arguments_is/

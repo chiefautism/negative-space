@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 215
+  total: 236
   code_provable: 29
-  informal_only: 186
-  diamond_s3: 54
+  informal_only: 207
+  diamond_s3: 59
 walls:
   - id: MKTPL-177
     subdomain: checkout_payments
@@ -558,6 +558,36 @@ walls:
     why: "A \"cheap\" unit cost on 1,800 unsold units is a 100% cash loss, while breaking even on a small expensive test batch teaches you what buyers actually want without killing the business."
     proof: Founders on r/smallbusiness and Starter Story warn that chasing low unit cost on large initial MOQs traps cash in dead stock for years, whereas Junk In Your Trunks paid ~$18.57/unit for 35 test trunks before bulk.
     src: https://www.reddit.com/r/smallbusiness/comments/1thbsru/first_order_moq_and_inventory_managing/
+  - id: MKTPL-273
+    subdomain: unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Budgeting cash reserves and simplified revenue tax (USNO 6%) for Wildberries or Ozon payouts
+    forbid: NEVER calculate your USNO 6% tax reserve from the net bank payout arriving on Mondays or run self-buyouts without pricing in the gross revenue tax hit.
+    unless: "Operating on USNO 'Income minus Expenses' (15%) or general taxation where verified platform fee reports are deductible expenses."
+    instead: Accrue USNO 6% against the full buyer-paid realization price in the weekly sales report (before commissions, logistics, and ad offsets), and eliminate self-buyouts.
+    why: Marketplace commissions, logistics, and ads are netted before bank payout, so reserving 6% on Monday bank deposits understates actual tax owed by ~35-45%, while self-buyouts legally count as taxable revenue on top of fees.
+    proof: "Alexey Mozgachev's vc.ru audit shows on 500,000 RUB gross sales where 185,000 RUB was netted for fees/ads (315,000 RUB bank payout), taxing payout (18,900 RUB) understates actual 30,000 RUB tax—plus 1,800 RUB extra tax on 30,000 RUB self-buyouts."
+    src: https://vc.ru/id6221737/3336372-oshybki-v-yunit-ekonomike-na-wildberries-i-ozon
+  - id: MKTPL-283
+    subdomain: mobile_money_checkout
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Configuring Safaricom Daraja M-Pesa Express (STK Push) API credentials and webhook endpoints on cloud servers
+    forbid: "DO NOT put 'mpesa', 'm-pesa', or 'safaricom' in Daraja CallBackURLs or generate STK password timestamps from UTC server clocks"
+    unless: Third-party aggregators (Paystack, ScanPay, Flutterwave) that wrap Daraja authentication and callbacks directly
+    instead: Use a neutral webhook path such as /payhooks/stk, force timestamps to Africa/Nairobi (EAT), and pass Store number as ShortCode with Till as PartyB
+    why: "Safaricom's gateway silently drops callbacks containing branded keywords and rejects UTC timestamps with cryptic failures, causing 100% silent callback blackouts in production despite passing naive URL/code checks"
+    proof: "CiraIQ's Daraja debugging postmortem documents Safaricom silently blocking callback URLs containing 'M-Pesa'/'Safaricom' in any casing, rejecting UTC password timestamps, and failing Buy Goods calls when Till is passed as ShortCode"
+    src: https://ciraiq.com/blog/mpesa-stk-push-not-working
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -706,6 +736,51 @@ walls:
     why: "Referral fees (15%), pick-and-pack fulfillment, storage surcharges, and launch PPC easily consume 50-70% of gross revenue, turning a \"2x markup\" into a guaranteed loss."
     proof: Steve Chou (MyWifeQuitHerJob) warns rising FBA fees, tariffs, and PPC mean products often need ~6x landed cost (40%+ gross margin floor) to survive, echoing r/smallbusiness FBA sellers who lost $15k on thin-margin launches.
     src: https://mywifequitherjob.com/product-idea-scorecard/
+  - id: MKTPL-285
+    subdomain: payment_fraud_prevention
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: NG
+    role: africa_ops_operator
+    if: Accepting large instant NIP bank transfers at Nigerian retail counters, POS stands, or wholesale pickups
+    forbid: DO NOT assume settled Nigerian NIP bank transfers are immune from loss or skip buyer identity/delivery logging on high-ticket sales
+    unless: Small-ticket everyday retail sales below merchant KYC/audit thresholds
+    instead: Record buyer full name, phone, ID photo, and CCTV/signed-waybill handover proof on large transfers to defend against upstream fraud recall freezes
+    why: While NIP transfers have no card-style chargeback button, funds coming from hacked or scammed third-party accounts trigger inter-bank fraud freezes that lock merchant accounts for months if you cannot prove legitimate delivery
+    proof: "Pryme Nigeria's fraud and chargeback reports cite Kwara POS operators having bank accounts frozen for over two months over a ₦158,000 stolen-fund transfer and NIBSS recording ₦25.85 billion in 2025 digital payment fraud losses"
+    src: https://www.mypryme.com/blog/chargebacks-nigeria
+  - id: MKTPL-274
+    subdomain: returns_disputes
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: "Picking up returned unidentified ('obezlichka') items at a Wildberries PVZ to contest unfair barcode or shortage charges"
+    forbid: "NEVER take returned 'obezlichka' boxes home before filming or submit a phone-camera barcode scan as proof for a Wildberries unreadable-barcode dispute."
+    unless: "Low-value items where return freight and staff time exceed the unit's landed wholesale cost."
+    instead: Film a continuous, unedited 1-2 minute video inside the PVZ before opening the parcel, showing package, item, WB label, and a live scan test using a dedicated handheld scanner (e.g., Zebra DS8178) per unit.
+    why: Wildberries automatically rejects disputes filmed outside the PVZ, spliced clips, or smartphone-camera scans because warehouse intake uses handheld laser/2D hardware; without PVZ handheld-scanner footage, reimbursement claims fail on technicality.
+    proof: "SelSup's WB FBW dispute playbook documents that WB rejects off-site videos, edited clips, batch-only videos, and phone-camera scans, explicitly requiring continuous PVZ-opening video and handheld scanners matching warehouse Zebra DS8178 gear."
+    src: https://selsup.ru/blog/qr-priyomka-na-vajldberriz-i-drugie-sposoby-snizit-kolichestvo-obezlichki-i-poter-na-marketplejsah/
+  - id: MKTPL-284
+    subdomain: mobile_money_checkout
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Handling non-zero ResultCode callbacks from M-Pesa STK Push checkout attempts in Kenya
+    forbid: DO NOT treat Daraja ResultCode 1032 (cancelled) or 1037 (unreachable) as hard declines or spam-retry STK prompts immediately
+    unless: Asynchronous background subscription billing retries without an interactive shopper waiting on screen
+    instead: Pause and ask before resending on 1032, SMS/show Paybill details on 1037, and enforce a 60-second cooldown on 1001 USSD-session conflicts
+    why: Buyers often press Cancel on 1032 just to check their balance or Fuliza limit before paying; immediately spamming another prompt triggers 1001 session collisions and abandons recoverable sales
+    proof: "CiraIQ's M-Pesa result-code reference distinguishes 1032 (buyer checking amount/balance), 1037 (phone off/out of signal -> SMS Paybill), and 1001 (active prompt collision requiring a 1-minute wait)"
+    src: https://ciraiq.com/blog/mpesa-stk-push-not-working
   - id: MKTPL-185
     subdomain: cod_rto_verification
     tier: S
@@ -1453,6 +1528,36 @@ walls:
     why: Ignoring shipping, tariffs, packaging, and warehouse receiving quietly turns a product that looked profitable on paper into a cash loss on every sale.
     proof: Operator breakdowns show a $10 factory FOB item routinely reaches $16+ landed once freight, drayage, tariffs, and warehouse receiving are included, wiping out naive margins on marketplaces.
     src: https://mywifequitherjob.com/importing-wholesale-products-from-china/
+  - id: MKTPL-267
+    subdomain: inventory_ranking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Managing a hero SKU on Wildberries or Ozon when warehouse stock drops below transit lead time plus safety buffer
+    forbid: NEVER let a top-performing marketplace card hit zero stock or leave auto-advertising running when stock runs out.
+    unless: Planned seasonal SKU phase-out that will not be restocked.
+    instead: Trigger replenishment before buffer depletion, slow velocity early via controlled price steps or pausing ads, and maintain FBS backup stock bridged to the same card.
+    why: Out-of-stock immediately drops organic search rank and resets accumulated regional localization history, forcing weeks of heavy ad spend to rebuild lost positions while unpaused campaigns burn budget on unavailable SKUs.
+    proof: "Topseller's OOS teardown (winter jacket stock running dry by early November) and WB Academy's OOS guide show zero stock collapses organic SEO rank, erases localization, and forces weeks of expensive ads to recover."
+    src: https://journal.topseller.ru/out-of-stock
+  - id: MKTPL-282
+    subdomain: payment_fraud_prevention
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Collecting M-Pesa payments for high-resale electronics, crypto/OTC trades, or high-value retail in Kenya
+    forbid: NEVER accept personal M-Pesa Send Money transfers for irreversible handovers of high-liquidity goods or digital assets in Kenya
+    unless: Low-value repeat local customers where reversal risk is immaterial
+    instead: Receive into Pochi la Biashara (*334#, confirming Pochi balance, not personal wallet) or a Buy Goods Till with Auto Schedule bank sweep
+    why: Scammers send genuine P2P M-Pesa funds, wait for handover, then text 456 or claim a wrong-number transfer to Safaricom days later—reversing funds out of personal wallets while keeping the goods
+    proof: "Wireme's Kenya merchant guide documents buyers reversing personal Send Money transfers days after taking goods via Safaricom reversal claims, whereas Pochi la Biashara (869,020 accounts by Sept 2024) blocks reversals without merchant consent"
+    src: https://blog.wireme.io/the-m-pesa-reversal-scam-and-the-3-ways-sellers-shut-it-down/
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -2331,6 +2436,94 @@ walls:
     why: Going out of stock right after paid ads start working wastes customer-acquisition momentum, kills marketplace keyword rank, and invites knockoffs to steal your buyers.
     proof: Suffolk Latch Company founder Carl Benson notes selling out triggers up to a 9-month restock wait, and Starter Story / r/smallbusiness founders lose ad and SEO momentum when 2-month factory delays hit after scaling ads.
     src: https://www.reddit.com/r/smallbusiness/comments/156beya/inventory_issue_for_small_business/
+  - id: MKTPL-268
+    subdomain: returns_disputes
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Receiving weekly payout reports or FBW acceptance acts showing unexplained logistics, storage, or shortage deductions on Wildberries
+    forbid: NEVER wait until quarter-end or accumulate months of deductions before filing formal portal objections to Wildberries reports.
+    instead: Reconcile every weekly report and FBW acceptance act immediately, submit itemized portal objections within the 7-day acceptance / contractual window, and archive weekly SKU stock snapshots.
+    why: Under marketplace offer terms, silence past the objection deadline legally deems the report approved by the seller, destroying pre-trial leverage and slashing recovery odds from 60-80% down to 5-15%.
+    proof: "SoykaSoft's analysis of 1,825 Ozon and WB lawsuits shows sellers with continuous documentation and timely objections recover 60-80% pre-trial versus only 5-15% without records."
+    src: https://vc.ru/soykasoft/3007995-iski-sellerov-k-marketplejsam
+  - id: MKTPL-269
+    subdomain: returns_disputes
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Receiving buyer return requests in the Kaspi Partner cabinet or returns and complaints in the Allegro Seller panel
+    forbid: NEVER leave incoming Kaspi return requests or Allegro returns and complaints unreviewed past the platform countdown timer.
+    instead: "Assign daily SLA ownership to inspect and respond in-panel with photo/video evidence before Kaspi's request timer expires or Allegro's 7-day refund / 14-day complaint window closes."
+    why: Missing the countdown triggers automatic return approval on Kaspi, automatic Buyer Protection payouts billed to your Allegro balance, and legal acceptance of defect complaints after 14 days without appeal.
+    proof: "Kaspi Partner Guide (refund/q2798) confirms expired return requests auto-approve, while bTOP's Allegro guide documents auto-refunds after 7 days of return delivery and statutory complaint acceptance after 14 days."
+    src: https://guide.kaspi.kz/partner/ru/shop/refund/q2798
+  - id: MKTPL-270
+    subdomain: fulfillment_labeling
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: cis_ecom_b2b_operator
+    if: Fulfilling Allegro Smart! orders through an ERP, courier API, or Wysylam z Allegro in Poland
+    forbid: "NEVER omit or overwrite the buyer's masked Allegro order email in carrier dispatch data, nor remove required Allegro Delivery or Paczkomaty InPost methods from Smart! price lists."
+    unless: Oversized items physically unable to fit parcel lockers, which qualify for courier-only Smart! rules.
+    instead: Map the exact order email verbatim through your OMS/courier integration, keep the full Allegro Delivery package (including InPost lockers) within fee caps, and maintain a Polish return address.
+    why: Omitting the order email breaks Smart! attribution and bills you the full non-Smart carrier tariff, while dropping even one required delivery method or a Polish return address strips the Smart! badge from all your offers.
+    proof: "easySales' Allegro Smart! guide documents that carrier billing relies on the buyer order email—without it, carriers charge full non-Smart rates (10.99-14.99 PLN)—and removing InPost Paczkomaty strips the Smart! badge across offers."
+    src: https://easy-sales.com/blog/en/allegro-smart-for-sellers/
+  - id: MKTPL-272
+    subdomain: compliance_marking
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Selling mandatory-marked goods (apparel, footwear, textiles) under Chestny Znak on Wildberries or Ozon FBO/FBS
+    forbid: NEVER reuse a Chestny Znak DataMatrix code across units, ship with a mismatched TN VED code, or re-send returned goods with torn KIZ stickers back to FBO.
+    unless: Product categories exempt from mandatory CRPT Chestny Znak marking.
+    instead: Scan every individual DataMatrix code via 1C/WMS/EDO during picking, verify TN VED alignment on the SKU card, and inspect returned units to re-issue damaged KIZs before re-listing.
+    why: "Duplicate or damaged KIZ codes fail automatic FNS/CRPT checks at warehouse intake and returns, triggering card blocks, paid 'obezlichka' auto-returns, and statutory confiscation risk."
+    proof: "GetMark's 2026 marketplace marking guide documents that duplicate or unscannable KIZ codes trigger automatic card blocks, warehouse rejection into paid PVZ auto-return, and fines up to 100,000+ RUB with stock confiscation."
+    src: https://getmark.ru/blog/o-markirovke/markirovka-dlya-marketplejsov-ozon-wildberries-yandex-market/
+  - id: MKTPL-279
+    subdomain: mobile_money_checkout
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Operating automated M-Pesa STK Push checkouts in Kenya across real mobile carrier networks
+    forbid: "DO NOT rely solely on Daraja's async callback or mark an order permanently failed when no webhook arrives in 45 seconds"
+    unless: Managed Kenyan PSP integrations that run Daraja status-query reconciliation natively before emitting webhooks
+    instead: "Persist CheckoutRequestID, actively poll Daraja's STK Push Query endpoint after ~60 seconds, and show a C2B Paybill/Till fallback on timeout"
+    why: Safaricom does not retry dropped callbacks indefinitely; when a buyer enters their PIN and gets debited while the webhook drops, unqueried orders fail to ship and trigger duplicate payment attempts
+    proof: "CiraIQ's M-Pesa production postmortem documents lost Safaricom callbacks leaving paid customers marked unpaid unless backends store CheckoutRequestID and query Daraja directly"
+    src: https://ciraiq.com/blog/mpesa-stk-push-not-working
+  - id: MKTPL-280
+    subdomain: payment_disputes
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: NG
+    role: africa_ops_operator
+    if: Accepting online or POS card payments for electronics or physical goods in Nigeria
+    forbid: DO NOT rely on WhatsApp chat screenshots as chargeback evidence or assume multi-day response windows on Nigerian card sales
+    unless: Account-to-account NIP bank transfers where card-network chargeback rules do not apply
+    instead: Attach signed delivery notes or timestamped rider GPS/photo proof to every order and upload complete evidence within 16 hours of dispute alerts
+    why: "Cardholders have up to 120 days to file a 'not received' dispute while CBN-regulated gateways give merchants as little as 16 hours before auto-debiting the full sale from payouts"
+    proof: "Pryme Nigeria's chargeback guide cites Paystack's 16-hour merchant response window (reduced from 24h by CBN rules) versus 90–120 day cardholder dispute windows, using a ₦180,000 phone loss example"
+    src: https://www.mypryme.com/blog/chargebacks-nigeria
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -2368,6 +2561,35 @@ walls:
     why: Amazon FBA and big-box DCs reject entire pallets that breach minimum remaining shelf-life windows, turning sellable inventory into unbudgeted return freight, chargebacks, and forced write-offs.
     proof: "Operators Newsletter (\"You Should Quit, Here's How + Why\", Sharoon Thomas checklist) flags channel-specific Amazon vs DTC shelf-life rejection thresholds as a primary cause of silent inventory write-offs."
     src: https://operatorscontent.com/p/you-should-quit-heres-how-why
+  - id: MKTPL-271
+    subdomain: returns_disputes
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: cis_ecom_b2b_operator
+    if: Issuing partial or full refunds to buyers for canceled or returned orders on Allegro
+    forbid: NEVER refund an Allegro buyer via direct bank transfer or outside the Allegro Orders or Returns dashboard.
+    instead: "Process all buyer refunds directly through Allegro's Orders or Returns form from your Allegro Finance balance, and verify transaction rebates within 45 days."
+    why: "Off-platform refunds fail to trigger Allegro's automated transaction rebate system, causing you to forfeit your sales commission refund and pay full commission on returned orders."
+    proof: "bTOP's Allegro Returns & Complaints guide warns that refunds processed outside Allegro block automated transaction commission rebates and force manual 45-day claims."
+    src: https://btop.pl/en/allegro-returns-and-complaints/
+  - id: MKTPL-281
+    subdomain: marketplace_fulfillment
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: AFRICA
+    role: africa_ops_operator
+    if: Selling fashion, electronics, or consumer goods on Jumia Nigeria or Jumia Kenya marketplaces
+    forbid: DO NOT list on Jumia using stock photos without scale/size specs or ignore SKUs approaching a 5% monthly quality-return rate
+    unless: Direct-to-consumer own-website sales governed solely by merchant return policies
+    instead: Photograph actual stock beside a ruler or model, pad fragile packaging for sorting hubs, and price in a ~10% return/failed-delivery handling margin
+    why: Description and size mismatches drive returns that push seller scores below 3.0, triggering punitive +20% to +75% commission surcharges and automatic FBJ SKU delistings
+    proof: "Pryme's breakdown of Jumia's April 2026 seller policy details +20% to +75% extra commission surcharges when seller score drops below 3.0 and FBJ product delisting at >=5% monthly quality returns (min 5 returns)"
+    src: https://www.mypryme.com/blog/jumia-returns-and-penalties-for-sellers
   - id: MKTPL-196
     subdomain: sea_voucher_stacking_margin
     tier: B
@@ -2562,6 +2784,81 @@ walls:
     why: Once a factory holds 100% of your cash, you have zero leverage if production runs months late or half the units fail quality checks.
     proof: Steve Chou (MyWifeQuitHerJob) and r/FulfillmentByAmazon operators identify 30% down and 70% upon completion before shipment as the standard factory safeguard against non-delivery and leverage loss.
     src: https://mywifequitherjob.com/how-to-buy-from-alibaba/
+  - id: MKTPL-265
+    subdomain: unit_economics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Pricing apparel, footwear, or try-on SKUs on Wildberries or Ozon using only headline commission and one-way delivery cost
+    forbid: NEVER calculate marketplace unit economics assuming 100% buyout or single-leg shipping on categories with try-ons and PVZ refusals.
+    unless: Non-returnable sealed consumables with verified >95% buyout history across 90+ days.
+    instead: Compute effective logistics per sold unit as (forward_shipping + (1 - buyout_rate) * return_shipping) / buyout_rate before ordering stock.
+    why: Every unbought item incurs both outbound and return freight deducted from your payout while generating zero revenue, multiplying true per-sale logistics 2.5x at 50% buyout and turning apparent 20-25% margin negative at 35% buyout.
+    proof: "Alexey Mozgachev's unit-economics teardown on vc.ru shows a 1,890 RUB SKU (600 RUB COGS, 22% fee, 90 RUB outbound / 50 RUB return) drops from +482 RUB profit at 100% buyout to 230 RUB logistics at 50% buyout and net loss at 35% buyout."
+    src: https://vc.ru/id6221737/3336372-oshybki-v-yunit-ekonomike-na-wildberries-i-ozon
+  - id: MKTPL-266
+    subdomain: pricing_automation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Enabling Wildberries smart pricing, Ozon auto-pricing, or Kaspi repricing bots to win the Buy Box or Good Price badge
+    forbid: NEVER activate an automated repricer or marketplace smart-pricing toggle without a hard minimum floor price covering all fees and return logistics.
+    unless: Deliberate end-of-season liquidation of dead stock where selling below cost recovers more cash than ongoing storage/disposal fees.
+    instead: Hard-code a per-SKU minimum price floor (COGS + take_rate + effective_logistics + tax + min_profit), cap step-downs at 1-2% with a 2-4 hour cooldown, and exclude low-margin SKUs.
+    why: Uncapped repricers enter overnight price wars with competitor bots, dumping stock below unit cost across thousands of orders that cannot be mass-canceled without triggering Ozon price quarantine or WB/Kaspi penalties.
+    proof: "Evgeny Lenkov's vc.ru case documents Moscow electronics seller Stanislav waking up to a 22% overnight bot price crash and 3,000 loss-making orders after enabling WB smart pricing without a hard floor."
+    src: https://vc.ru/marketplace/3160460-lovushka-tsenobrazovaniya-na-wildberries-i-ozon
+  - id: MKTPL-275
+    subdomain: mobile_money_checkout
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Launching consumer digital checkout or e-commerce payment flows targeting Kenyan shoppers
+    forbid: NEVER launch Kenyan digital checkout with only cards or manual Paybill typing without native M-Pesa STK Push
+    unless: Closed B2B enterprise procurement portals settling via corporate RTGS or EFT invoices
+    instead: Trigger a native M-Pesa STK Push pre-filled with amount and order reference, keeping Paybill/Till only as a timeout fallback
+    why: Manual Paybill flows force buyers out of checkout into the SIM toolkit, where mistyped business numbers, wrong account references, and wrong amounts cause severe cart abandonment
+    proof: "ScanPay Africa's M-Pesa integration docs show pre-filling amount and order reference via STK Push prevents mistyped Paybill numbers and lets shoppers confirm in one PIN prompt"
+    src: https://scanpay.africa/mpesa-stk-push.html
+  - id: MKTPL-277
+    subdomain: payment_fraud_prevention
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: NG
+    role: africa_ops_operator
+    if: Fulfilling transfer-paid orders or agent cash-outs in Nigerian retail, social commerce, or POS stands
+    forbid: "NEVER release goods to a dispatch rider or hand out POS cash based on a buyer's phone screen or SMS alert"
+    unless: Pre-funded escrow orders where the licensed escrow provider confirms settlement in its portal before dispatch
+    instead: Verify the settled credit directly inside your own merchant banking app, POS terminal ledger, or webhook dashboard before handover
+    why: Fraudsters use flash-transfer apps and spoofed SMS headers that look identical to bank credit alerts to steal high-value stock or cash before the merchant sees zero Naira settled
+    proof: "Pryme Nigeria's POS safety desk and HarrenaPay document flash-transfer apps and spoofed SMS notifications deceiving Lagos POS agents and WhatsApp sellers until live ledger verification became mandatory"
+    src: https://www.mypryme.com/blog/pos-agent-fraud-prevention
+  - id: MKTPL-278
+    subdomain: payment_fraud_prevention
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: ZA
+    role: africa_ops_operator
+    if: Shipping marketplace or social-commerce orders via Pudo lockers or door-to-door couriers in South Africa
+    forbid: NEVER drop a parcel into a Pudo locker or hand it to a courier based only on an emailed EFT proof-of-payment PDF
+    unless: Vetted B2B trade accounts operating on signed credit terms
+    instead: "Hold the parcel until cleared funds reflect in your bank's available balance or an Instant EFT gateway confirms final settlement"
+    why: Bank EFT PDFs and SMS notifications are trivially forged, and once a parcel is placed in a Pudo locker or handed to a courier driver, the scammer collects it anonymously and vanishes
+    proof: MyBroadband and South African seller reports on r/askSouthAfrica document buyers sending forged bank EFT proof-of-payment PDFs to trick sellers into dropping items into Pudo lockers before funds clear
+    src: https://www.reddit.com/r/askSouthAfrica/comments/1fdnlr9/did_i_get_scammed_how_does_this_scam_work/
   - id: MKTPL-208
     subdomain: beauty_3pl_operations
     tier: A
@@ -2651,6 +2948,21 @@ walls:
     why: Multiplying colors and sizes multiplies your MOQ cash outlay exponentially and traps your money in slow-moving XS/3XL or unpopular color dead stock.
     proof: Operators on r/InventoryManagement note 5 colors x 6 sizes creates 30 SKUs (1,500 units at just 50 MOQ), leaving fringe sizes as dead stock while 20% of SKUs drive 80% of sales; Bro Glo launched with 1 SKU.
     src: https://www.reddit.com/r/InventoryManagement/comments/1hj9apd/how_many_skus_are_too_much_for_a_small_business/
+  - id: MKTPL-276
+    subdomain: mobile_money_checkout
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: KE
+    role: africa_ops_operator
+    if: Accepting Kenyan customer phone numbers on checkout forms that trigger M-Pesa STK Push requests
+    forbid: DO NOT pass raw 07..., 011..., or +254... strings to Daraja or reject 0110/0111 mobile prefixes
+    unless: Non-Kenyan payment forms outside Safaricom Daraja MSISDN validation rules
+    instead: Strip spaces and plus signs, convert leading 0 to 254, and accept both 2547XXXXXXXX and 2541XXXXXXXX 12-digit MSISDN formats
+    why: Daraja rejects STK requests containing a plus sign or leading zero, while phone validators hardcoded to 07XX lock out millions of legitimate Safaricom 0110/0111+ subscribers
+    proof: "CiraIQ's Daraja production troubleshooting guide documents silent STK drops on +254/leading-0 inputs, and The Star reported Safaricom rolling out 0110/0111 prefixes after 07XX exhaustion"
+    src: https://www.the-star.co.ke/news/kenya/2020-02-18-safaricom-rolls-out-new-0110-0111-mobile-prefixes
   - id: MKTPL-182
     subdomain: checkout_ux
     tier: B

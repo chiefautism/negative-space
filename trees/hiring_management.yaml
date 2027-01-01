@@ -3,17 +3,17 @@ title: Hiring, Incentives, Org Design & Executive Management
 regime: Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)
 backbone: Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations
 stats:
-  total: 289
-  diamond_s3: 64
+  total: 291
+  diamond_s3: 65
   code_provable: 6
-  informal_only: 283
-  stpa: {omitted: 98, wrong_regime: 99, bad_timing: 56, overdone: 36}
+  informal_only: 285
+  stpa: {omitted: 99, wrong_regime: 100, bad_timing: 56, overdone: 36}
 stages:
   - stage: 01_hiring_interviews_selection
     title: 1. Hiring Signals, Interviews, References & Executive Hires
     criterion: 90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius
-    count: 84
-    diamond_s3: 14
+    count: 85
+    diamond_s3: 15
     walls:
       - id: ORG-216
         subdomain: screening_and_assessments
@@ -120,6 +120,21 @@ stages:
         why: "Incumbent employers find panic-matching budget overnight because replacement is costlier; candidates who haven't pre-committed to their non-monetary exit drivers fold to the path of least resistance."
         proof: "Rework's Counter-Offer & Closing Playbooks cite a 31-study review putting median turnover cost at 23.5% of annual wage (2% to ~150%), making a $15k panic raise cheaper than ~$23.5k replacement cost on a $100k role unless recruiters pre-empt the counter pre-offer."
         src: https://resources.rework.com/guides/hiring-playbooks/counter-offer-playbook
+      - id: ORG-372
+        subdomain: job_search
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: job_seeker_employee
+        if: You reach late-stage interviews at a target company where mutual LinkedIn connections or former colleagues overlap with your past teams
+        forbid: "NEVER assume final-round interviewers will only speak to the 2 or 3 friendly references you listed on HR's official form"
+        instead: Pre-brief trusted mutual contacts before interviews, mend cold relationships before exiting past jobs, and expect quiet LinkedIn back-channel checks
+        why: Hiring managers routinely bypass curated reference sheets to message former peers off the record; a single lukewarm or bitter back-channel reply silently kills offers without warning.
+        proof: r/careerguidance and hiring-manager threads document off-the-record back-channel reference checks via LinkedIn mutuals sinking final-round candidates with zero feedback or explanation
+        src: https://www.reddit.com/r/careerguidance/comments/1mvm7wr/what_to_do_about_a_bad_back_channel_reference/
       - id: ORG-075
         subdomain: hiring_fairness_metrics
         tier: A
@@ -2577,7 +2592,7 @@ stages:
   - stage: 04_management_feedback_trust
     title: 4. Management Operating Cadence, Delegation & Accountability
     criterion: Clear Ownership, Zero Micromanagement/Abdication
-    count: 52
+    count: 53
     diamond_s3: 7
     walls:
       - id: ORG-275
@@ -2758,6 +2773,22 @@ stages:
         why: By renewal week the customer has already stopped building habits, selected a competitor, and mentally churned—making last-minute save discounts futile.
         proof: "Lincoln Murphy (Sixteen Ventures) formalized that \"churn is a symptom, not a disease\" preceded by early usage drops; ChartMogul benchmarks show median SaaS monthly churn at 3%-5.6% while top-quartile CS teams keep churn <2.5% and NRR >120% (vs 104% median)."
         src: https://sixteenventures.com/churn-symptom/
+      - id: ORG-371
+        subdomain: workplace_hr
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: job_seeker_employee
+        if: You feel mistreated, stressed, or frustrated with a difficult manager and consider booking an informal chat with HR to talk it through
+        forbid: NEVER vent personal frustrations, burnout, or conflicts with your boss to HR assuming HR is your confidential therapist or advocate
+        unless: Unless you are filing a formal, evidence-backed report of illegal discrimination, harassment, wage theft, or statutory leave violations
+        instead: Vent only to outside mentors or friends, and escalate to HR strictly documented, date-stamped policy or legal violations with copies saved privately
+        why: Human Resources exists to protect the company from legal and operational risk; informal venting gets logged, relayed to management, and flags you as a morale or litigation liability.
+        proof: "Former HR directors and managers on r/careeradvice and r/managers confirm HR's mandate is shielding corporate liability, routinely briefing leadership within days on employee complaints"
+        src: https://www.reddit.com/r/careeradvice/comments/1rfe99w/exit_hr_director_here_and_i_need_to_be_brutally/
       - id: ORG-003
         subdomain: cofounder_conflict_decision_making
         tier: A

@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Live Events, Festivals & Venues
 focus: "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
 stats:
-  total: 131
+  total: 148
   code_provable: 7
-  informal_only: 124
-  diamond_s3: 20
+  informal_only: 141
+  diamond_s3: 23
 walls:
   - id: EVENT-174
     subdomain: temporary_stage_structures
@@ -219,6 +219,21 @@ walls:
     why: Economic hardship or mid-stream corporate budget cuts do not qualify as legal Force Majeure; if client MSA dates lag vendor lock-ins, the agency legally absorbs 80-100% of non-refundable hotel, AV, and fabrication penalties.
     proof: "Institution's event cancellation exposure framework and Cabrera Law's cancellation analysis show mismatched client/vendor lock-in dates leave agencies personally liable for 80-100% supplier buyouts when corporate budgets freeze."
     src: https://institutionhq.com/resources/insights/event-production-cancellation-exposure
+  - id: EVENT-214
+    subdomain: tent_safety
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Operating a frame or pole event tent outdoors when thunderstorm squalls, microbursts, or 35+ mph gusts are forecasted or approaching
+    forbid: NEVER lace all tent sidewalls tightly shut when high winds hit, and NEVER rely on unengineered water jugs or keep guests inside a tent during 35+ mph winds or lightning
+    unless: Engineered permanent steel-and-glass pavilions rated as permanent shelter by local building code
+    instead: Drop leeward/strategic sidewalls to vent wind rather than trapping uplift, verify engineered concrete/ballast weights with friction mats when staking is impossible, and evacuate all guests into a permanent sturdy building at 35+ mph winds or lightning threats
+    why: Intuitively closing tent walls to block wind turns the canopy into a giant parachute, multiplying uplift forces until concrete blocks slide or stakes pull out during sudden gusts
+    proof: "IFAI Tent Ballasting Seminar (Nick Deninno & Rob Roberts, tent.textiles.org) & Tent and Table wind guide: sealed sidewalls turn a tent into an airfoil creating uplift that rips stakes/sliding ballast; tents are temporary structures requiring evacuation at 35+ mph or lightning"
+    src: https://tent.textiles.org/wp-content/uploads/sites/16/2019/01/Ballasting-seminar-IFAI-Nick-Deninno-Rob-Roberts.pdf
   - id: EVENT-176
     subdomain: rf_wireless_coordination
     tier: A
@@ -249,6 +264,36 @@ walls:
     why: Rookies check gross lbs and interior cab width, then either punch caster wheels through an unplated cab floor or wedge an 8-foot truss cart when the inner drop-gate refuses to close.
     proof: "VenueQuoter ASME A17.1 freight-elevator guide and 801 Figueroa dock specs: a 3,000 lb LED cart on small casters inside a 10,000 lb cab can exceed floor point-load ratings and punch through the deck or jam because inner safety gates reduce clear cab depth."
     src: https://venuequoter.com/blog/the-tested-guide-to-freight-elevator-point-load-ratings
+  - id: EVENT-215
+    subdomain: catering_bar_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Timing the cake cutting and catering dessert plating flow at a wedding reception
+    forbid: NEVER schedule tiered cake cutting after peak open dancing begins or leave buttercream/fondant cakes sitting in warm lights or sun for 4 hours before cutting
+    unless: Display-only faux cake tiers paired with pre-sliced sheet cakes held inside a chilled kitchen walk-in
+    instead: Cut the cake during the transition into dinner (right after the grand entrance) so the photographer shoots it pristine, then whisk it straight to the kitchen to be sliced and plated quietly during dinner service
+    why: Stopping a roaring dance floor at 9:30 PM clears the room permanently, while leaving a multi-tier buttercream cake under warm tent/room lights for 4 hours causes structural sliding before the knife touches it
+    proof: "SD Celebrations reception failure guide & Double Knot Twins ops breakdown: cutting cake mid-dancing kills packed dance-floor momentum, post-dinner cutting catches a slammed kitchen unable to plate dessert in time, and 4 hours under warm lights melts/leans tiers"
+    src: https://sdcelebrations.co.uk/things-that-could-go-wrong-at-your-wedding-reception/
+  - id: EVENT-216
+    subdomain: wardrobe_floral_emergencies
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Handling wedding-day gown stains or overnight floral storage before the ceremony
+    forbid: NEVER rub a liquid stain pen (like Tide-to-Go) onto a silk, satin, or lace wedding gown, and NEVER store hydrangea or boutonniere florals inside a kitchen fridge holding fruit or vegetables
+    unless: Machine-washable polyester casual wear or artificial silk/dried floral installations
+    instead: Blot gown spills dry with a clean white cloth, lift oil spots with cornstarch/baby powder (mask dry scuffs with white chalk, apply perfume/hairspray strictly before dressing), and store flowers only in a dedicated 34-38°F ethylene-free floral cooler while submerging wilted hydrangeas underwater
+    why: "Both \"helpful\" shortcuts destroy wedding visuals silently: stain-pen solvents permanently ring silk under flash photography, and household fridge ethylene + <34°F coils freeze-burn and wilt blooms hours before the aisle"
+    proof: "J. Majors Bridal stain FAQ & You Floral hydrangea guide: liquid stain pens strip silk dye and leave permanent water rings larger than the spot; kitchen produce emits ethylene gas that drops petals overnight and hydrangea stems sap-seal within minutes out of water"
+    src: https://www.jmajors.com/post/wedding-day-cleaning-freshness-kit-faqs-for-brides
   - id: EVENT-156
     subdomain: temporary_stage_lateral_stabilization
     tier: S
@@ -993,6 +1038,36 @@ walls:
     why: In-house AV providers often kick 40-60% of revenue back to the hotel; once the master space contract is signed, bringing outside production triggers surprise patch, liaison, and mandatory rigging stand-by fees at non-negotiable rack rates.
     proof: Anthony Reda (Founder, AVP.Live) and CTS AVL document that hotel in-house AV revenue-share splits run 40-60% back to the property, enabling unnegotiated outside-vendor surcharges, rigging monopolies, and daily patch fees post-signature.
     src: https://www.ctsavl.com/hotel-av-contracts-decoded-where-the-costs-hide-and-how-to-protect-your-budget/
+  - id: EVENT-209
+    subdomain: outdoor_infrastructure
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Powering tent lighting, DJ/band audio, catering hot boxes/coffee urns (1,000-1,500W each), and restroom trailers outdoors
+    forbid: NEVER power a tented wedding off distant household outlets or rent a loud 65-75 dB construction gas generator instead of a sound-baffled towable unit
+    unless: Permanent event pavilions equipped with verified dedicated 100A+ camlock/spider-box distribution panels
+    instead: Total every simultaneous amperage draw (typically 3,000-7,000W / 30-60A+ without HVAC, or 20kW+ with HVAC/full kitchen), separate catering heat loads from audio circuits, and rent a sound-baffled WhisperWatt diesel generator
+    why: Voltage drop over 150-foot cords fries audio amps and trips house breakers mid-toast, while noisy construction generators ruin ceremony audio and guest conversation
+    proof: "GetSilentPower tent-power breakdown: long extension cords from a house suffer voltage drop and trip breakers when 1,000-1,500W coffee urns kick on alongside 800-3,500W DJ rigs, while 65-75 dB open-frame generators drown out vows and speeches"
+    src: https://www.getsilentpower.com/how-to-power-a-tent-wedding
+  - id: EVENT-210
+    subdomain: outdoor_infrastructure
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: wedding_event_planner
+    if: Installing staked event tents or routing heavy box trucks and restroom trailers onto rural lawns, pastures, or gravel driveways
+    forbid: NEVER drive 3-4 foot tent stakes or send 10-26 ton catering/rental box trucks onto unpaved farm grass without an 811 utility markout, private irrigation map, and wet-ground track mats
+    unless: Indoor hotel ballrooms or engineered concrete pads using verified ballast-only tent anchoring
+    instead: "File an 811 \"Call Before You Dig\" locate 2-3 business days ahead for public lines, get the owner's map of private sprinklers/septic lines, check branch clearances/turnaround radius, and stage turf track mats if rain is forecast"
+    why: "Puncturing a buried gas, electric, or septic line halts setup and triggers catastrophic liability, while one sunken 20-ton catering or generator truck blocks every other vendor's load-in"
+    proof: "IFAI / Advanced Textiles Association 811 Call Before You Stake guide: tent stakes go 3-4 feet deep and 811 does NOT mark private irrigation, septic, or landscape wiring; heavy delivery trucks sink immediately into wet turf without track mats"
+    src: https://tent.textiles.org/811-call-before-you-stake/
   - id: EVENT-127
     subdomain: entry_queue_geometry
     tier: A
@@ -1411,6 +1486,81 @@ walls:
     why: "ECI covers only unexpected perils strictly beyond the insured's and its contractors' control; voluntary fear-driven pullouts, vendor bankruptcies, unscheduled profits, or unilateral preemptive cancellations trigger total claim denials."
     proof: "Lou Novick (Arthur J. Gallagher & Co., \"Top Ten Event Cancellation Insurance Claims\") warns that while cancellation rests with the organizer, coverage determination rests with the carrier—and low attendance, fear, or unscheduled expenses void claims."
     src: https://www.ajg.com/news-and-insights/top-ten-event-cancellation-insurance-claims/
+  - id: EVENT-207
+    subdomain: timeline_buffers
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Organizing post-ceremony family formal portraits before cocktail hour ends or dinner opens
+    forbid: NEVER schedule extended-family formal groupings during cocktail hour or budget less than 3-5 minutes per portrait grouping plus a 10-15 minute recovery buffer
+    unless: First-look weddings where all immediate family portraits are completed before the ceremony
+    instead: Restrict formal shot lists to immediate family (parents, siblings, grandparents) at 3-5 minutes per grouping, add a 10-15 minute buffer right after, and capture extended aunts/uncles/cousins on the dance floor later
+    why: Missing relatives stall family portraits by 20-30 minutes, pushing grand entrance back so plated entrees sit under heat lamps and dry out while guests wait in the reception hall
+    proof: "WeddingMath timeline template & Great Big Photography World guide: 10 family groupings routinely consume 30-40 minutes because relatives wander off to bars/restrooms; moving extended family to the reception keeps dinner from going cold"
+    src: https://www.weddingmath.com/guides/wedding-day-timeline-template
+  - id: EVENT-208
+    subdomain: guest_shuttle_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Transporting wedding guests or the wedding party via coach buses or shuttles between hotels and venues
+    forbid: NEVER copy raw Google Maps car driving times for 30+ passenger wedding shuttles or schedule guest buses to arrive less than 20 minutes before ceremony start
+    unless: All guests staying on-property within walking distance of the ceremony lawn
+    instead: Add 25-30% extra transit time on top of GPS car estimates for bus speed and boarding delays, and schedule guest shuttles to arrive 20-30 minutes before the ceremony start time
+    why: Motorcoaches accelerate slowly, cannot make tight turns, and burn 10-15 minutes boarding; holding the ceremony for one late shuttle cascades straight into dinner and vendor overtime
+    proof: "Plan With Juno buffer sizing guide: loading 40+ guests onto a coach bus adds 10-15 minutes per stop and buses travel slower than sedans; arriving 20-30 min early gives guests restroom and seating time without delaying vows"
+    src: https://planwithjuno.app/guides/wedding-day-timeline-buffer-sizing-guide
+  - id: EVENT-211
+    subdomain: catering_bar_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Managing wedding buffet service, plated pacing, and vendor meal timing during reception dinner
+    forbid: NEVER run a single-sided buffet for 75+ guests, dump hot backup food onto cold chafer pans, or feed your photographer and DJ at the exact same time as seated guests
+    unless: Seated plated dinners with 1 server per 10-12 guests where vendors eat in a separate 15-minute window before toasts
+    instead: Deploy double-sided or duplicate mirror-image buffets (releasing furthest tables first or via serpentine flow), swap fresh hot backup pans in from the kitchen, and feed key vendors right before guests or immediately after the couple finishes eating
+    why: Buffet bottlenecks starve the back half of the room and push toasts late, while feeding photographers during peak guest dining guarantees missed reactions and speeches
+    proof: "CaterCamp & Double Knot Twins catering ops guides: single-sided buffets stall 150-guest receptions past 45 minutes, dumping hot food onto lukewarm pans dilutes temperature, and vendors eating with guests miss spontaneous toasts and head-table moments"
+    src: https://catercamp.com/blog/buffet-vs-plated-catering
+  - id: EVENT-212
+    subdomain: catering_bar_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Staffing and provisioning an open bar or BYOB reception bar for 75+ guests
+    forbid: NEVER force guests to queue at the alcohol bar for water, offer more than 2 custom cocktails, or calculate ice without doubling/tripling for beer and wine tubs
+    unless: Venue-operated full-service bars with commercial on-site ice machines and automated pour-station staffing
+    instead: Staff 1 bartender per 50-75 guests for full open bars (2 separate bar stations for 150+ guests), place self-serve water stations away from the bar, cap signature cocktails at 1-2 pre-batched recipes, and budget 1.5-2 lbs of ice per guest (2x-3x if chilling tubs)
+    why: Bar queues kill cocktail-hour energy and trigger dehydration; running out of ice 2 hours before last call forces warm drinks and emergency gas-station runs
+    proof: "Swigs Bartending FAQ & r/weddingplanning bar breakdowns: custom muddled cocktails slow lines to a crawl, water-seekers double queue congestion, and un-multiplied ice estimates melt out mid-reception when beer troughs are added"
+    src: https://www.swigsbartending.ca/faq
+  - id: EVENT-213
+    subdomain: regional_crowd_power_ops
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: NG
+    role: wedding_event_planner
+    if: Coordinating a high-attendance Nigerian Owambe or multi-hundred-guest reception with live band and souvenir distribution
+    forbid: NEVER cater a Nigerian Owambe or high-variance cultural reception strictly to RSVP headcount or leave souvenir cartons unguarded and sound/AC on a single hall generator
+    unless: Strict invite-only destination micro-weddings with biometric/QR gate security and plated kitchen counts
+    instead: "Provision 20-30% extra food buffer beyond confirmed RSVPs, hire a dedicated silent generator exclusively for live band/DJ/lighting, station professional bouncers at doors and couple's spray floor, and distribute souvenirs strictly table-by-table or by tag"
+    why: In Owambe culture, extended plus-ones and gatecrashers rapidly exhaust exact-count food, while grid + single-generator voltage drops silence the live band and unguarded souvenirs spark aisle scrambles
+    proof: "Jane Michael Ekanem / BellaNaija Nigerian wedding crowd-control guide & local operator breakdowns: uninvited plus-ones routinely swell guest counts by 20-30%, single hall generators collapse under AC + live-band loads, and open souvenir cartons trigger stampedes"
+    src: https://www.bellanaija.com/2016/08/jane-michael-ekanem-5-ways-to-control-the-crowd-at-your-nigerian-wedding/
   - id: EVENT-125
     subdomain: entry_queue_progress_psychology
     tier: B
@@ -1467,6 +1617,81 @@ walls:
     why: Grip, electric, and camera crews wrap 60 to 90 minutes after camera wrap; calculating turnaround from camera wrap silently steals sleep until cumulative microsleeps cause fatal highway crashes
     proof: "Lowerated and Storiara cite 1997 Pleasantville 2nd AC Brent Hershman's fatal post-wrap drowsy crash after a roughly 19-hour day (documented in Who Needs Sleep?) and 10-to-12h union turnaround minimums"
     src: https://www.lowerated.com/post/what-is-turnaround-in-film
+  - id: EVENT-200
+    subdomain: day_of_coordination
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Running a multi-vendor wedding or private event with 4+ contracted suppliers arriving on site
+    forbid: "NEVER leave the bride or groom fielding vendor arrival calls, missing-item texts, or timeline fires on the wedding morning, and NEVER hire a \"day-of\" coordinator who only receives a binder 48 hours prior"
+    unless: Micro-elopements under 15 guests with a single all-inclusive venue/officiant package
+    instead: Hire a month-of coordinator who takes over all vendor confirmations, timelines, and contract checks 4-6 weeks before the event, while keeping a master digital folder of every contract and direct vendor phone number as backup
+    why: Wedding mornings collapse when vendors call the couple during hair, makeup, or getting dressed; a 4-6 week handoff lets the coordinator catch missing load-in times and payment gaps before wedding week
+    proof: r/weddingshaming & practitioner coordinator post-mortems show coordinators handed a binder 48 hours out cannot untangle logistics, while couples taking morning vendor calls become stressed general contractors missing HMU and photo blocks
+    src: https://www.reddit.com/r/weddingshaming/comments/pgskwy/disaster_wedding_coordinator_and_rude_guests/
+  - id: EVENT-201
+    subdomain: weather_contingency
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Scheduling an outdoor ceremony, cocktail hour, or open-air dinner where rain or storms are possible
+    forbid: NEVER book an outdoor ceremony or reception without a written Plan B space you accept and an explicit weather flip call-time written into the production schedule
+    unless: Permanent indoor-only venues with covered valet/porte-cochere guest drop-off
+    instead: Lock in a written indoor or tented Plan B and set an unemotional cutoff time (e.g., 10:00 AM on wedding morning) after which the flip decision is final
+    why: Waiting until the last hour triggers mass panic, ruined attire, and elderly guests standing in mud because chairs and audio rigs cannot be moved and dried safely under 60 minutes
+    proof: "PreciousPicsPro Backup Planning Guide & Double Knot Twins ops breakdown: delaying the weather call until 1 hour pre-ceremony leaves staff unable to wipe or relocate 100+ chairs in time, forcing soaked attire and umbrella-blocked views"
+    src: https://www.preciouspicspro.com/wiki/backup-planning-guide
+  - id: EVENT-202
+    subdomain: vendor_contracts_backups
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Contracting wedding or milestone event photography where key moments cannot be re-staged
+    forbid: NEVER hire an amateur friend photographer without written dual-card-slot capture, backup camera body/flash clauses, and explicit no-unvetted-substitute terms
+    unless: Casual non-milestone parties where lost or blurry documentation carries zero consequence
+    instead: Require proof of full galleries shot in harsh sun and dark receptions, dual-slot simultaneous memory-card recording, at least two pro bodies/flashes on site, and written client approval for any associate substitute
+    why: Amateurs routinely freeze in low-light receptions and carry single-point-of-failure gear; one corrupted SD card or dead speedlight leaves zero recoverable photos of irreversible moments
+    proof: "Marta May Photography disaster analysis & PreciousPicsPro guide: single-card corruption, failed flash units, or slow shutter speeds in dark reception halls permanently destroy unrepeatable moments like the first kiss and ring exchange"
+    src: https://martamayphotography.co.uk/wedding-photography-disaster-how-to-avoid-it/
+  - id: EVENT-204
+    subdomain: timeline_buffers
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Building the morning getting-ready timeline for bridal party hair and makeup (HMU)
+    forbid: NEVER schedule hair and makeup with zero finish cushion or put the bride in the styling chair first before bridesmaids and mothers
+    unless: Solo-stylist elopements with only one person getting hair and makeup done
+    instead: Budget 30-45 minutes per individual service (~90 minutes total per person for both hair and makeup), put the bride last or second-to-last, and insert a 15-30 minute finish buffer before putting on the gown
+    why: Early HMU overruns cascade down the entire day—compressing portraits, delaying ceremony start, making plated dinner go cold, and triggering evening venue overtime penalties
+    proof: "Plan With Juno timeline buffer sizing guide: HMU is the #1 culprit delaying the entire day; scheduling the bride last preserves freshness while a 15-30 min cushion prevents gown-zipping and photo blocks from slipping into dinner"
+    src: https://planwithjuno.app/guides/wedding-day-timeline-buffer-sizing-guide
+  - id: EVENT-205
+    subdomain: outdoor_infrastructure
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Planning an outdoor or non-plumbed venue event lasting 4-6+ hours without permanent multi-stall restrooms
+    forbid: NEVER book an outdoor farm, estate, or tented wedding without provisioning at least 1 portable restroom per 50 guests plus dedicated 20-amp power and water hookups for trailers
+    unless: Venues with permanent indoor plumbing rated for the full peak guest occupancy
+    instead: Deploy at least 1 portable unit per 50 guests (increasing count by 15-20% when serving alcohol), and for luxury restroom trailers confirm a garden-hose water spigot and 1-2 dedicated 20A/110V circuits within 50 feet
+    why: "Under-specifying toilets creates 20+ minute guest queues and overloaded septic tanks, while forgetting a restroom trailer's dedicated 20A circuits and 50-ft water line leaves toilets unflushable mid-reception"
+    proof: "United Rentals porta-potty sizing guide & United Site Services trailer specs: 1 unit per 50 guests (+15-20% with alcohol) prevents 20-minute queues; luxury trailers trip venue breakers without 1-2 dedicated 20A lines within 50 ft"
+    src: https://www.unitedrentals.com/solutions/specialty-solutions/reliable-onsite-services/how-many-porta-potties-per-person
   - id: EVENT-184
     subdomain: corporate_av_signal_chain
     tier: A
@@ -1512,6 +1737,36 @@ walls:
     why: Talent riders typically lock 25-50% non-refundable deposits upfront and 100% full-fee liability inside 30 days; if the client postpones or walks away, the talent agency enforces full payment directly against the signatory agency.
     proof: "Backstage and GigTools talent-contract standards document that non-refundable 25-50% booking deposits escalate to 100% full-fee \"pay-or-play\" liability inside 30 days of show date regardless of client cancellation."
     src: https://www.backstage.com/magazine/article/what-is-pay-or-play-30130/
+  - id: EVENT-203
+    subdomain: vendor_contracts_backups
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Hiring audio, MC, and music services for ceremony vows, toasts, and reception dancing
+    forbid: NEVER rely on an amateur friend DJ or a consumer Bluetooth speaker/laptop without pro PA redundancy, wireless mic management, and written backup gear clauses
+    unless: Acoustic-only ceremonies under 25 guests where no speeches or dancing are planned
+    instead: Contract a professional wedding DJ/emcee who carries spare speakers, backup mixer/controller, backup laptop, and dual wireless mics, and coordinates cue transitions directly with the coordinator
+    why: A wedding DJ controls event pacing and ceremony audibility; blown speakers, overheated laptops, or uncurated mic feedback kill reception energy and leave vows inaudible
+    proof: "BookMoreBrides wedding DJ failure breakdown: amateur DJs trigger piercing mic feedback loops, mispronounce family names during introductions, and halt the reception permanently when a single amp or laptop overheats without spares"
+    src: https://www.bookmorebrides.com/9-reasons-why-hiring-an-amateur-wedding-dj-is-a-huge-mistake/
+  - id: EVENT-206
+    subdomain: venue_curfew_load_in
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wedding_event_planner
+    if: Contracting a reception venue with strict noise curfews, service elevators, or load-out deadlines
+    forbid: "NEVER schedule music right up to the venue's hard curfew minute or skip pre-verifying loading dock, freight elevator dimensions, and strike-window overtime penalties"
+    unless: Private single-story residences with zero noise ordinances and multi-day rental access
+    instead: Cut reception music at least 15 minutes before hard venue close for lights-up and guest exit, and measure freight elevator car/door clearances and dock-to-room cart distance during the site visit
+    why: "Venues charge steep hourly overtime the minute guests or floral strike crews linger past curfew, and oversized arches or subwoofers fail load-in if elevator door heights and shared docks weren't checked"
+    proof: "WeddingMath timeline guide & venue site-visit checklists: ending music at 10:45 PM for an 11:00 PM close prevents $500-$2,000/hr venue/vendor overtime fees, while unmeasured freight elevators strand DJ subwoofers and floral arches at load-in"
+    src: https://www.weddingmath.com/guides/wedding-day-timeline-template
   - id: EVENT-185
     subdomain: festival_stage_changeovers
     tier: B

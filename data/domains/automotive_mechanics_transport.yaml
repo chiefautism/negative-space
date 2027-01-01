@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Automotive Mechanics & NHTSA Recalls
 focus: Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
 stats:
-  total: 176
+  total: 213
   code_provable: 19
-  informal_only: 157
-  diamond_s3: 30
+  informal_only: 194
+  diamond_s3: 38
 walls:
   - id: AUTO-203
     subdomain: can_bus_off_faults
@@ -307,6 +307,79 @@ walls:
     why: Static 60 ohms only confirms the two 120-ohm backbone termination resistors exist in parallel; when powered on, a shorted module transceiver, water-logged star splice, or open spur branch can still corrupt differential frames or drag the bus bias voltage off 2.5V.
     proof: "Pine Hollow Auto Diagnostics (Chevy Truck & Infiniti CAN case studies) & PicoAuto CAN Library: a 60-ohm static reading (two 120-ohm terminators in parallel) misses live transceiver lockups, bus capacitance faults, or open spur wires past a CAN splitter block."
     src: https://www.youtube.com/@PineHollowAutoDiagnostics
+  - id: AUTO-274
+    subdomain: vehicle_history_fraud
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: "A dealer or private seller hands you a spotless vehicle history printout as reassurance that a physical inspection or lift check isn't necessary."
+    forbid: "NEVER treat a clean \"0 Accidents\" Carfax or AutoCheck report as proof a car has never been wrecked, frame-repaired, or flooded."
+    instead: Treat a clean Carfax only as a starting filter, then check fender/hood bolt paint for tool marks, panel gaps, short-term interstate title hops, and pay for a lift PPI.
+    why: History reports only record events reported by participating police, insurers, and shops—cash collision fixes and multi-state title washing erase major wrecks and floods from the paper trail.
+    proof: Carfax Flood & mechanic inspection guides explicitly note cash-paid body-shop repairs, non-reporting shops, and interstate title washing routinely leave wrecked or flood cars with clean reports.
+    src: https://www.carfax.com/flood
+  - id: AUTO-275
+    subdomain: pre_purchase_inspection
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: "Your OBD-II scan tool shows no active fault codes and no dashboard warning light, but one or more emissions/system readiness monitors read \"Incomplete\" or \"Not Ready.\""
+    forbid: "NEVER assume zero Check Engine lights and zero stored trouble codes mean the engine is healthy when OBD-II readiness monitors show \"Not Ready.\""
+    instead: "Refuse to buy until the car completes a full 50-100 mile mixed drive cycle and passes a re-scan with all readiness monitors set to \"Ready,\" or walk away immediately."
+    why: Sellers disconnect the battery or clear fault codes minutes before your visit so the Check Engine light stays dark until the ECU finishes its next multi-trip self-test on your drive home.
+    proof: "Mechanic PPI protocols warn cleared DTCs reset OBD-II readiness monitors to \"Not Ready,\" masking $1,500+ catalytic converter, O2 sensor, and misfire faults until the buyer drives 50+ miles."
+    src: https://www.motormaniaclub.com/guides/spot-an-accident-damaged-or-flood-damaged-used-car
+  - id: AUTO-282
+    subdomain: tires_braking_safety
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: homeowner_driver
+    if: You drive in rain or highway speeds and your tire tread approaches 4/32 inch or you skip monthly cold-pressure checks
+    forbid: "NEVER wait until the 2/32-inch \"penny test\" legal minimum to replace tires or drive with pressure down 25% or more."
+    unless: Dedicated dry-track competition tires use shallower tread designs intentionally for dry grip only and should never be driven on wet public highways.
+    instead: "Check cold tire pressures monthly against the driver's door-jamb sticker (never the sidewall max) and start shopping for new tires at 4/32 inch using the quarter test (George Washington's head)."
+    why: "The famous 2/32-inch Lincoln penny test measures the point where a tire is already legally bald—in heavy rain at highway speed, water-evacuation channels have already collapsed by 4/32 inch, causing hydroplaning long before Lincoln's hair shows."
+    proof: NHTSA crash research shows tires underinflated by >=25% are roughly 3x as likely to be involved in a crash, while AAA wet-pavement testing proved tires at 4/32 inch (above the 2/32 legal minimum) still add hundreds of feet to stopping distances.
+    src: https://newsroom.aaa.com/2018/06/tread-lightly-worn-tires-drivers-risk/
+  - id: AUTO-297
+    subdomain: engine_lubrication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Changing or topping off engine oil in a four-stroke motorcycle that shares engine oil with a wet clutch
+    forbid: NEVER pour standard automotive car engine oil or JASO MB scooter oil into a motorcycle with an oil-bathed wet clutch.
+    unless: Motorcycles with dry clutches and separate transmission gearboxes follow dedicated engine and gear oil ratings rather than JASO MA.
+    instead: Pour motorcycle-specific oil explicitly rated JASO MA or JASO MA2 so clutch friction plates lock cleanly without friction-modifier slip.
+    why: Automotive oils contain molybdenum and energy-conserving friction modifiers built for car dry clutches; in a motorcycle wet clutch, those additives make plates slip under throttle and glaze from heat.
+    proof: Maxmo Lubricants & FortNine/RevZilla guides explain how automotive fuel-economy friction modifiers coat wet-clutch plates, causing RPM flare and necessitating oil, filter, and clutch recovery.
+    src: https://maxmo-lubricants.com/blog/motorcycle-clutch-slips-after-oil-change
+  - id: AUTO-298
+    subdomain: hydraulic_bleeding
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Topping off or flushing a motorcycle brake reservoir stamped for DOT 4, DOT 5.1, or DOT 5
+    forbid: NEVER mix silicone-based DOT 5 brake fluid with glycol-based DOT 3, DOT 4, or DOT 5.1 fluid—even for a minor top-off.
+    unless: Only after complete brake system disassembly, solvent flushing, and replacing every rubber seal and hose can a system convert between glycol and silicone.
+    instead: Check the exact DOT rating on the reservoir cap and match glycol-to-glycol (DOT 4 or 5.1) or silicone-to-silicone (DOT 5) strictly without cross-mixing.
+    why: Despite sounding like an upgrade over DOT 4, DOT 5 is silicone-based while DOT 5.1 is glycol-based; mixing them separates into a thick jelly sludge that destroys seals and plugs brake lines into failure.
+    proof: HDForums shop threads & Torque Brake Fluid specs document phase-separated gel sludge and ruined caliper seals whenever purple silicone DOT 5 meets glycol DOT 4 or DOT 5.1.
+    src: https://www.hdforums.com/forum/frame-suspension-front-end-brakes/51405-shoot-me-i-mixed-dot4-and-dot-5-now-what.html
   - id: AUTO-220
     subdomain: ignition_service
     tier: A
@@ -409,6 +482,51 @@ walls:
     why: Iron oxide occupies several times the volume of base steel; bolting a brand-new sensor onto an uncleaned rusty pad reproduces the exact excessive tone-ring air gap and low-speed signal dropout immediately.
     proof: "South Main Auto (Eric O., GM truck/SUV Rust Belt ABS diagnostics): expanding rust beneath the sensor flange lifts the sensor out of the knuckle by fractions of a millimeter, dropping inductive AC voltage below the ABS module threshold under 5 mph."
     src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-276
+    subdomain: dealer_pricing_negotiation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: A dealership refuses to honor its lower internet/OTD price unless you finance through them, or adds a surcharge if you try to pay cash.
+    forbid: "NEVER accept a \"cash buyer\" price penalty or lose a below-market OTD deal over financing—when you can verify zero prepayment penalty and pay off the loan immediately."
+    unless: The loan contract carries an explicit prepayment penalty, non-refundable origination fee, or precomputed (Rule of 78s) interest structure.
+    instead: Confirm in writing that the simple-interest contract has zero prepayment penalty, finance to lock the lower OTD price, and pay off the entire principal balance in week 1.
+    why: Dealers discount cars when they expect finance-reserve kickbacks; taking a no-penalty simple-interest loan captures their discounted OTD price while capping your interest cost to a few days.
+    proof: r/askcarsales & r/whatcarshouldIbuy practitioner threads confirm dealers mark up cash prices to protect lender reserve kickbacks, while paying off a no-penalty simple-interest loan in month 1 costs minimal interest.
+    src: https://www.reddit.com/r/askcarsales/comments/1caqyq1/comfortable_with_otd_price_and_want_to_pay_in/
+  - id: AUTO-283
+    subdomain: lubrication_powertrain
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: You plan to keep your vehicle past the factory warranty (60,000-100,000 miles) and drive short trips, stop-and-go traffic, or extreme temperatures
+    forbid: "NEVER stretch engine oil to 10,000-15,000 miles under city/short-trip driving or believe \"lifetime\" automatic transmission fluid never needs changing."
+    unless: True pure-highway long-haul fleets verified by periodic used-oil analysis (UOA) can safely extend oil drains, and manual transmissions use gear oil intervals rather than ATF.
+    instead: Change full-synthetic oil every 5,000 miles under real-world severe service and drain-and-fill transmission fluid every 50,000 to 60,000 miles (avoiding late aggressive flushes on already-slipping 180k-mile units).
+    why: "Automakers advertise ultra-long oil and \"lifetime\" transmission intervals to lower 5-year cost-of-ownership numbers; by year six, fuel dilution and heat turn stretched oil into tar-like camshaft sludge and cooked ATF destroys valve bodies right after the warranty expires."
+    proof: "Independent mechanics (European Auto Tech, Pablo's Performance, r/MechanicAdvice) warn OEM 10k-15k oil and \"lifetime\" ATF claims only target warranty periods (5 yr/60k-100k mi); thermal breakdown oxidizes oil into passage-clogging sludge and degrades ATF clutch friction, recommending 5k oil and 50k-60k ATF service."
+    src: https://www.europeanautotech.net/sludge-the-repercussions-of-failing-to-promptly-change-your-oil-at-regular-intervals
+  - id: AUTO-299
+    subdomain: fasteners_threading
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Installing an aluminum square-taper crank arm onto a steel bottom bracket spindle
+    forbid: NEVER apply gritty carbon assembly paste onto a square-taper bicycle crank spindle thinking it prevents loose crank arms.
+    unless: Clamped carbon-to-carbon or carbon-to-alloy tubes (seatposts, handlebars) require silica assembly paste; wedged metal tapers never do.
+    instead: Install either clean and dry per strict manufacturer spec or with a thin film of bearing grease per Jobst Brandt/Sheldon Brown, while greasing fixing bolt threads for accurate torque.
+    why: Silica grit in carbon paste galls and scores the soft aluminum crank bore and creates false torque resistance before the arm wedges to proper spindle depth, causing the crank square to wallow out rapidly.
+    proof: "Sheldon Brown (Jobst Brandt's crank analysis) & BikeGremlin explain why square tapers are precision interference wedges that fail when silica friction paste blocks seating depth."
+    src: https://www.sheldonbrown.com/brandt/installing-cranks.html
   - id: AUTO-180
     subdomain: motorcycle_countersteering_dynamics
     tier: S
@@ -1471,6 +1589,110 @@ walls:
     why: ECMs calculate millisecond injection and spark timing from exact edge timing and hysteresis margins; low-grade aftermarket sensors shift signal phase or amplitude enough to desynchronize fuel/spark without always setting an immediate circuit code.
     proof: "Rainman Ray's Repairs & Pine Hollow Auto Diagnostics: budget aftermarket cam/crank sensors exhibit skewed Hall switching thresholds, altered air-gap sensitivity, and EMI glitches that trigger crank-no-start, hot-soak stalls, or false correlation DTCs straight out of the box."
     src: https://www.youtube.com/@RainmanRaysRepairs
+  - id: AUTO-268
+    subdomain: mechanical_test_drive
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: You arrive to inspect a used car and feel warmth on the hood, valve cover, or upper radiator hose before anyone turns the key.
+    forbid: NEVER test-drive or evaluate a used internal-combustion car whose engine is already warmed up; DO NOT judge engine health without a true cold start.
+    unless: Pure battery-electric vehicles (BEVs) with no combustion engine or oil-fed timing tensioners, though cold-soak HVAC and battery checks still apply.
+    instead: Instruct the seller beforehand to leave the car cold overnight, touch the engine to verify ambient temperature, then listen at crank for timing-chain rattle and watch the exhaust for smoke.
+    why: Warm oil and heat-expanded metal hide weak timing-chain tensioners, hard cold-fuel cranking, piston slap, and worn valve-stem seals that blow blue or white smoke on a cold crank.
+    proof: Mechanic inspection guides document pre-warming engines as a classic flipper tactic that suppresses cold-start timing-chain clatter, dry lifter tick, and blue valve-seal smoke for hours.
+    src: https://www.autokings.com/blog/4-most-common-used-car-scams-and-how-to-avoid-them
+  - id: AUTO-269
+    subdomain: fi_office_addons
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: The finance manager slides a contract or menu across the desk with pre-installed dealer add-ons or claims a $500-$3,000 protection package is mandatory.
+    forbid: NEVER pay for nitrogen tires, VIN etching, paint/fabric sealant, or GPS trackers in F&I, or believe claims that any add-on is required by the lender.
+    instead: Decline every dealer add-on line by line, tell the F&I manager to deduct pre-installed items from the OTD total, and buy GAP insurance from your own auto insurer if needed.
+    why: Lenders only ever require standard comprehensive/collision auto insurance—dealer add-ons carry 80-95% markups that get rolled into your loan principal and accrue interest for years.
+    proof: r/whatcarshouldIbuy buyer logs & FTC enforcement actions document $3,000+ in surprise F&I add-ons pitched as mandatory across 97 dealer groups (200+ rooftops) warned by the FTC.
+    src: https://www.reddit.com/r/whatcarshouldIbuy/comments/1v0l1ez/the_3000_in_dealer_addons_that_show_up_after_you/
+  - id: AUTO-270
+    subdomain: auto_financing_traps
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: "A dealership urges you to take the car home tonight—especially on a Sunday or late evening—while they \"finalize\" bank financing over the next few days."
+    forbid: "NEVER drive a used car off the lot on a conditional \"spot delivery\" agreement without written confirmation that third-party lender funding is 100% final."
+    unless: Paying cash in full or handing over a funded, verified credit-union draft that requires no contingent dealer-arranged lender underwriting.
+    instead: Use your own credit-union check or leave the car parked at the dealership until lender approval is unconditional; if called back to re-sign, demand written denial and unwind the deal.
+    why: In yo-yo scams, dealers call days or weeks later claiming financing fell through to force you into a higher APR or larger down payment while stalling on returning your trade-in vehicle.
+    proof: "Edmunds & FTC motor-vehicle roundtable files document Sunday/evening spot deliveries turning into \"yo-yo financing\" callbacks demanding higher APRs, extra cash down, or withholding trade-ins."
+    src: https://www.edmunds.com/car-loan/dont-fall-prey-to-spot-delivery-scams-and-yo-yo-financing.html
+  - id: AUTO-279
+    subdomain: engine_cooling_diagnostics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your dashboard check-engine light starts blinking/flashing or the coolant temperature gauge spikes above normal operating range
+    forbid: "NEVER keep driving \"just to the next exit or home\" when the check-engine light is FLASHING or the temperature gauge climbs into the red."
+    unless: A steady (non-flashing) amber check-engine light with normal temperature gauge and smooth running permits driving calmly to scan codes, though you should still tighten the fuel cap and check soon.
+    instead: "Pull over safely immediately, shut off the engine without letting it idle to \"cool down,\" and call roadside assistance for a tow to a diagnostic shop."
+    why: Five extra minutes of overheating warps aluminum cylinder heads and blows head gaskets ($3,000-$5,000+ rebuilds), while a flashing CEL dumps raw fuel into an 1,800 F catalytic converter and melts the core.
+    proof: AAA Auto Repair and Firestone Complete Auto Care guidelines state a flashing CEL signals an active severe misfire dumping unburned fuel that destroys the catalytic converter, while driving overheated warps cylinder heads and blows head gaskets into multi-thousand-dollar engine failures.
+    src: https://www.firestonecompleteautocare.com/blog/maintenance/flashing-check-engine-light-causes/
+  - id: AUTO-280
+    subdomain: lubrication_powertrain
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: A red oil-pressure warning icon lights up or flashes while the engine is running (not just during the key-on bulb check)
+    forbid: NEVER drive even half a mile when the red oil-can pressure warning light illuminates on the dash.
+    unless: If an oil-level (amber/yellow) sensor warns of low level with normal pressure, you can stop at the nearest safe lot and top up with the spec oil grade before continuing.
+    instead: Shift safely to the shoulder and kill the ignition within seconds, check the dipstick after letting oil settle, and tow the car for a mechanical pressure-gauge test.
+    why: Unlike a low-level sensor, the red light means zero pressurized oil is reaching crankshaft and camshaft bearings—turning a $40 pressure switch or minor leak into a seized, metal-shaved engine block in under a minute.
+    proof: "Mechanic diagnostics (BiTurbo Auto) differentiate yellow oil-level warnings from the red oil-pressure light: zero pressure destroys protective oil film and causes metal-on-metal bearing welding, seizure, or thrown rods in under 60 seconds."
+    src: https://www.biturboauto.com/blog/oil-pressure-light-60-seconds/
+  - id: AUTO-292
+    subdomain: drivetrain_maintenance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Adjusting rear drive chain tension on a motorcycle equipped with rear swingarm suspension
+    forbid: NEVER tension a motorcycle drive chain like a guitar string with zero slack or set slack without checking rear axle alignment.
+    unless: Rigid hardtail frames with zero rear suspension travel do not tighten during bumps, though chain tight spots still require minimal running slack.
+    instead: "Find the chain's tightest spot, set free play to the swingarm spec (typically 25 to 35 mm) with weight geometry accounted for, and align the rear wheel evenly."
+    why: As the rear suspension compresses, the swingarm arc increases the distance between the countershaft sprocket and rear axle; an overly tight chain pulls taut mid-bump, wrecking output shaft bearings or snapping.
+    proof: "RevZilla Common Tread & Ari Henning's Shop Manual show swingarm compression increases sprocket-to-axle center distance, causing zero-slack chains to bind bearings and snap links."
+    src: https://www.revzilla.com/common-tread/aris-answers-maintenance-101
+  - id: AUTO-293
+    subdomain: engine_lubrication
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Installing a new spin-on oil filter on a motorcycle engine during routine oil service
+    forbid: NEVER spin a new motorcycle oil filter onto the engine block without verifying the old rubber O-ring came off with the old filter.
+    unless: Internal cartridge drop-in oil filters use housing cover O-rings rather than a spin-on engine boss gasket.
+    instead: Wipe the engine filter boss clean, verify by eye and touch that no old O-ring remains stuck to the block, and coat the new gasket lightly with clean oil before tightening to spec.
+    why: If the old rubber gasket sticks to the engine block and you spin a new filter on top of it, full startup oil pressure blows the double seal apart, dumping hot engine oil onto the rear tire.
+    proof: RevZilla Common Tread maintenance checklists warn that double-gasketing blows out under oil pressure seconds after startup, risking engine seizure and oil-soaked rear-tire crashes.
+    src: https://www.revzilla.com/common-tread/basic-motorcycle-maintenance-checklist-9-simple-steps-for-a-worry-free-riding-season
   - id: AUTO-072
     subdomain: compressed_air_rail_induction_limit
     tier: A
@@ -1984,6 +2206,124 @@ walls:
     why: Mechanical teardowns cost hours of non-billable guesswork if the fault is actually an ignition/injector issue or a clogged exhaust; pressure waveforms resolve breathing, sealing, and cam timing symmetry non-invasively.
     proof: "Pine Hollow Auto Diagnostics (PHAD 265-psi Pressure Transducer Kit) & PicoAuto Library: starter amp-clamp peaks reveal low compression cylinders in seconds, while in-cylinder pressure pockets pinpoint timing tooth shifts and restricted exhausts without removing a valve cover."
     src: https://www.pinehollowdiagnostics.com
+  - id: AUTO-271
+    subdomain: vehicle_history_fraud
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: A used car smells strongly of vanilla/ozone deodorizer, has suspiciously new carpets, or comes from a hurricane/flood-prone region with a clean title.
+    forbid: NEVER trust your nose or a freshly detailed cabin to rule out flood damage; DO NOT skip inspecting bare metal under the carpet, seat rails, and spare-tire well.
+    instead: Lift floor mats, pry up a door-sill edge to feel padding for silt, shine a light on unpainted seat-track bolts for rust, and check the trunk spare well and headlamps for moisture lines.
+    why: Flood flippers steam-clean seats and bomb the interior with fragrance, but salt and silt still corrode unpainted seat brackets, trunk wells, and wiring connectors—causing chronic electrical gremlins months later.
+    proof: Carfax Flood Inspection & The Car Connection guides highlight heavy air fresheners masking mildew, rusty unpainted seat bolts, silt under carpets, and fogged gauges as top flood tells.
+    src: https://www.carfax.com/flood
+  - id: AUTO-272
+    subdomain: fi_office_addons
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: "An F&I manager pitches a \"bumper-to-bumper\" aftermarket service contract during final signing after hours of negotiation fatigue."
+    forbid: "NEVER buy a $2,000-$4,000 third-party extended warranty on the spot in the F&I office or rely on the finance manager's verbal summary of coverage."
+    unless: A manufacturer-backed OEM Certified Pre-Owned (CPO) or factory service contract whose written exclusion schedule and deductible you verified before signing.
+    instead: Decline third-party warranties in the box; if you want coverage on a complex late-model vehicle, demand the full exclusion list upfront or price an OEM-backed plan separately later.
+    why: Aftermarket contracts bury exclusions for seals, sensors, wear items, and pre-existing faults in fine print while adding thousands to your financed loan balance from day one.
+    proof: r/askcarsales & r/whatcarshouldIbuy F&I breakdowns show third-party dealer service contracts sold for $2,000-$4,000+ carry heavy dealer markups and strict exclusion clauses compared to OEM plans.
+    src: https://www.reddit.com/r/whatcarshouldIbuy/comments/1v0l1ez/the_3000_in_dealer_addons_that_show_up_after_you/
+  - id: AUTO-273
+    subdomain: title_and_odometer_fraud
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: A 7-to-15-year-old used car shows unusually low mileage (e.g., under 50,000 miles) alongside worn interior touchpoints or gaps in service records.
+    forbid: NEVER take a digital dashboard odometer reading at face value without cross-checking physical pedal/wheel wear and secondary ECU mileage logs.
+    instead: Check brake-pedal rubber, steering-wheel leather shine, driver seat-bolster sag, door-jamb oil stickers, seatbelt date tags, and run an advanced OBD-II scan on ABS/transmission modules.
+    why: Cluster-reprogramming tools alter digital dash mileage in minutes, but flippers routinely fail to wipe secondary control-module logs and cannot erase physical wear from 150,000+ miles.
+    proof: DOJ used-car fraud advisories & mechanic scan guides warn digital rollbacks leave worn-to-metal pedals and un-reset true mileage counters inside ABS and transmission control modules.
+    src: https://www.justice.gov/archives/opa/blog/10-tips-avoid-being-scammed-unscrupulous-practices-used-car-industry
+  - id: AUTO-281
+    subdomain: lubrication_powertrain
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: "Your vehicle uses a rubber timing belt on an interference engine design and nears the manufacturer's mileage or age limit"
+    forbid: NEVER run a rubber timing belt past its mileage or year interval on an interference engine.
+    unless: Non-interference engines (rare in modern cars) and metal timing chains do not follow rubber-belt age replacement schedules, though chains still suffer tensioner wear if oil changes are neglected.
+    instead: Verify your engine design and replace the timing belt, tensioners, idler pulleys, and belt-driven water pump together on schedule (typically 60,000-100,000 miles or 7-10 years).
+    why: Rubber dries and cracks with age even at low mileage, and skipping the water pump or pulley bearings during a belt job lets a seized $60 pulley shred a brand-new belt and bend every valve in the head.
+    proof: YourMechanic and Car Talk repair data show snapped belts on interference engines slam pistons into open valves, bending valves and damaging cylinder heads for $2,000-$4,000+ rebuilds or $3,000-$5,000 engine swaps vs preventative belt/pump kit service.
+    src: https://www.yourmechanic.com/article/bent-valves-and-other-common-issues-after-a-timing-belt-snaps
+  - id: AUTO-291
+    subdomain: drivetrain_maintenance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Running a multi-speed bicycle drivetrain across thousands of kilometers without measuring chain pitch elongation
+    forbid: NEVER keep riding a bicycle chain past 0.5% to 0.75% wear or put a fresh chain onto a shark-finned cassette worn past 1.0%.
+    unless: Single-speed chains on thick steel cogs tolerate slightly higher elongation before skipping, though sprocket hook wear still accelerates.
+    instead: Measure chain wear regularly with a chain checker tool and replace 11/12-speed chains at 0.5% wear (or 9/10-speed at 0.75%) before cassette cogs deform.
+    why: Stretched chain pins ride up onto the tops of cassette teeth and carve them into hooked shark-fins; past 1.0% wear, a brand-new chain will skip violently under load until you replace the entire cassette.
+    proof: BikeXtreme & Lakeside Bike Co. shop guides establish the 0.5% to 0.75% chain-checker threshold that prevents 1.0%+ pitch stretch from destroying cassettes and chainrings.
+    src: https://www.bikextreme.it/en/blog/basic-bike-maintenance-guide-b9.html
+  - id: AUTO-294
+    subdomain: engine_lubrication
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Reinstalling an engine oil drain plug into an aluminum motorcycle crankcase or oil sump
+    forbid: NEVER reuse a flattened oil drain plug crush washer or tighten a drain bolt into an aluminum sump without starting threads by hand.
+    unless: Drain bolts fitted with reusable O-rings or undamaged bonded Dowty seals only require replacement when elastomer shows flattening or cracks.
+    instead: Install a fresh copper or aluminum crush washer on every oil change, thread the bolt several full turns by hand, and finish to factory Nm spec with a torque wrench.
+    why: A previously crushed metal washer loses its sealing compliance and weeps oil, tempting mechanics to wrench the steel bolt tighter until the soft aluminum crankcase threads strip out.
+    proof: Valvoline Global & Mending Motos motorcycle maintenance guides trace stripped aluminum sump threads directly to reused flat crush washers and feel-based over-torquing.
+    src: https://www.valvolineglobal.com/ar-ksa/common-motorcycle-oil-problems-and-how-to-fix-them/
+  - id: AUTO-295
+    subdomain: tire_safety
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Mounting or removing tight bicycle tires on carbon-fiber road, gravel, or mountain rims
+    forbid: NEVER pry stubborn clincher or tubeless tires off or onto carbon-fiber bicycle rims with bare steel tire levers.
+    unless: Heavy steel-rim motorcycle wheels use coated steel tire spoons with rim protectors, which must never be used on carbon bicycle rims.
+    instead: "Pinch both tire beads all the way into the rim's deep center channel for slack, and use smooth composite plastic levers or plastic-coated levers only where needed."
+    why: Carbon rim bead hooks fracture and delaminate under concentrated metal prying leverage, and sharp metal tips easily slice tubeless rim tape or chip structural carbon walls.
+    proof: "Sheldon Brown's tire-tool guides & Bike24 workshop notes warn that bare metal levers gouge and crack carbon bead hooks, emphasizing center-well drop-channel slack first."
+    src: https://www.sheldonbrown.com/tire-tools.html
+  - id: AUTO-296
+    subdomain: brake_systems
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Removing a wheel for transport or pressing caliper pistons back to fit thick new disc brake pads
+    forbid: NEVER squeeze a hydraulic disc brake lever with the rotor removed or push caliper pistons back without checking reservoir fluid level.
+    unless: Mechanical cable-actuated disc brakes have no hydraulic fluid reservoir or self-adjusting pistons to over-extend or overflow.
+    instead: Insert a plastic pad spacer or bleed block into open bicycle calipers, and monitor or syringe excess fluid from full motorcycle reservoirs before retracting pistons.
+    why: Pulling an empty lever pushes pistons out of their seals or jams pads together, while pushing pistons back against a topped-up master cylinder overflows corrosive DOT fluid onto paint and switches.
+    proof: Park Tool repair guides & Mending Motos brake walkthroughs document piston pop-outs without bleed blocks and topped-off reservoir overflows stripping handlebar paint.
+    src: https://mendingmotos.com/motorcycle-maintenance-mistakes-beginners-make/
   - id: AUTO-248
     subdomain: electrical_diagnostics
     tier: S
@@ -2121,6 +2461,140 @@ walls:
     why: Even microscopic oil droplets in compressed air instantly contaminate atomized paint droplets, ensuring fisheyes land directly inside the wet film regardless of how cleanly the panel was wiped.
     proof: Strands Industrial Coatings compressed-air defect investigation reports that trace compressor oil, air-tool lubricant, or moisture bypassing saturated desiccant beads atomizes directly through the fluid nozzle, seeding widespread fisheyes and pinholes across the entire panel.
     src: https://strandsindustrialcoatings.com/fisheyes-with-air-spray-guns/
+  - id: AUTO-263
+    subdomain: dealer_pricing_negotiation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: "A salesperson asks what monthly payment you want to stay around before you have agreed in writing on the vehicle's total purchase price."
+    forbid: NEVER state a target monthly payment or negotiate a car purchase by monthly payment instead of the out-the-door (OTD) total price.
+    instead: Demand a written, itemized out-the-door (OTD) price (car + tax + title + registration + doc fee) via email or text before discussing financing terms.
+    why: "Dealers hit any monthly payment target without cutting the car's price by stretching the loan to 72-84 months and hiding thousands in F&I add-ons inside the financed balance."
+    proof: r/askcarsales & CarEdge OTD guides; CarEdge reports used-car payments jumped 46% post-pandemic while 13% of FTC-scrutinized dealers scored D or F on upfront price transparency.
+    src: https://caredge.com/guides/out-the-door-price
+  - id: AUTO-264
+    subdomain: pre_purchase_inspection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: You are ready to buy a used vehicle from a dealer or private seller, even if it has a clean history report or a dealer-certified inspection sheet.
+    forbid: "NEVER buy a used car without paying $100-$250 for an independent third-party mechanic's pre-purchase inspection (PPI) up on a hydraulic lift."
+    unless: Buying a vehicle under full factory bumper-to-bumper warranty or a sub-$1,500 strictly as-is parts car where a $200 PPI exceeds 10% of the purchase price.
+    instead: "Hire your own independent shop (never the seller's mechanic) to put the car on a lift for frame, suspension, leak, and OBD-II checks; walk away if the seller refuses."
+    why: Ground-level walkarounds hide bent control arms, wrinkled unibody rails from wrecks, RTV-patched oil pans, and localized flood corrosion only visible underneath on a lift.
+    proof: Independent mechanic inspection protocols & The Car Connection guides peg a lift PPI at $100-$250, catching hidden frame welds, one-sided suspension swaps, and wiped fault codes.
+    src: https://www.motormaniaclub.com/guides/spot-an-accident-damaged-or-flood-damaged-used-car
+  - id: AUTO-267
+    subdomain: title_and_odometer_fraud
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: car_buyer
+    if: You are buying from a private seller who wants to meet at a gas station or claims they are selling the car for an uncle, sister, or friend.
+    forbid: NEVER hand over money to a private seller if the name on their government photo ID does not match the owner name printed on the vehicle title.
+    unless: Licensed dealerships using official dealer title reassignment forms, or verified estate sales accompanied by court letters testamentary and a death certificate.
+    instead: "Check the seller's driver's license against the title name and VIN (dash plus door jamb) in person, and inspect at the registration address or walk away immediately."
+    why: "Unlicensed auction flippers (\"curbstoners\") jump open titles to dodge taxes and dealer liability, leaving you with DMV penalties, forged assignment chains, or an unreturnable lemon."
+    proof: "Dupaco consumer fraud bulletins & DOJ used-car scam advisories flag title-to-ID mismatches (\"selling for a relative\") and parking-lot meetups as the primary signature of illegal curbstoners."
+    src: https://www.dupaco.com/learn/blog/what-curbstoning-is-and-how-to-protect-yourself-from-it
+  - id: AUTO-277
+    subdomain: garage_diy_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: You lift a vehicle at home for an oil change, brake job, or undercarriage inspection
+    forbid: NEVER put any part of your body underneath a car supported only by a hydraulic floor jack or scissor jack.
+    unless: Emergency roadside spare-tire swaps still require flat ground, parking brake, and wheel chocks, and you never crawl under the vehicle even during a roadside tire change.
+    instead: Park on flat, solid concrete (not hot asphalt or slopes), chock the grounded wheels, lower the car onto weight-rated jack stands at factory frame points, shake-test the car, and slide a removed wheel under the frame as backup.
+    why: A hydraulic jack is a lifting tool, not a holding device; a blown O-ring seal, bumped handle, or stand sinking into summer asphalt drops 3,500+ pounds onto your chest instantaneously with zero warning.
+    proof: Mechanic safety standards (WSA Tools / BendPak / ToolSource) stress hydraulic seals bypass and valves fail without warning; thousands are crushed/injured annually when lifting on soft asphalt or trusting jacks without rated stands and wheel chocks.
+    src: https://wsatools.com/how-to-use-jack-stands-safely-step-by-step/
+  - id: AUTO-278
+    subdomain: engine_cooling_diagnostics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your engine temperature gauge is elevated, steam is coming from under the hood, or you just shut off a hot engine
+    forbid: NEVER open a radiator cap or pressurized coolant overflow cap while the engine is hot or overheating.
+    unless: Checking a cold, unpressurized atmospheric overflow bottle before starting the engine is safe, provided the radiator hoses are completely cool to the touch.
+    instead: Shut off the engine, keep the hood closed or stand well clear, and wait until the engine and upper radiator hose cool completely before touching any cooling-system cap.
+    why: Cooling systems stay pressurized around 15 psi so coolant stays liquid above 212 F (100 C); cracking the cap flashes superheated liquid instantly into steam and blasts scalding fluid into your face and arms.
+    proof: AAA Auto Repair overheating protocol warns the cooling system runs under extreme pressure and opening a hot radiator or reservoir cap erupts boiling coolant and steam, causing severe scalding burns.
+    src: https://www.aaa.com/autorepair/articles/car-overheating-8-causes-and-solutions
+  - id: AUTO-284
+    subdomain: brake_systems
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Lubricating a bicycle chain or freeing sticky pivot hardware on a disc-brake bike
+    forbid: NEVER spray aerosol WD-40, penetrating oil, or liquid chain lube anywhere near disc brake rotors or calipers.
+    unless: Only lubricate a chain in place when the rotor is removed or physically shielded; never aerosolize near an exposed disc.
+    instead: Remove the rear wheel or shield the rotor and caliper with cardboard or a clean shop rag, drip lube onto each roller, and wipe excess oil dry.
+    why: Aerosol mist drifts across the hub, and porous sintered or organic brake pads absorb oils like a sponge, instantly destroying friction with loud squealing and near-zero stopping power.
+    proof: Mobile Bike Mechanic UK & BikeRadar shop guides document that a single drop of aerosol lube or bare-skin oil forces full pad replacement and 90%+ isopropyl rotor scrubbing.
+    src: https://mobilebikemechanic.uk/blog/disc-brake-contamination-fix.html
+  - id: AUTO-286
+    subdomain: carbon_assembly
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Installing or adjusting carbon-fiber handlebars, stems, brake lever clamps, or seatposts
+    forbid: NEVER tighten carbon cockpit or seatpost clamp bolts by feel without a calibrated torque wrench and carbon assembly paste.
+    unless: Metal-on-metal interfaces with no carbon components do not need silica grit paste, though calibrated torque specs still apply.
+    instead: Coat the carbon clamping surface with gritty carbon assembly compound, then tighten bolts evenly to the laser-etched max torque (typically 4 to 6 Nm) using a torque wrench.
+    why: Carbon fiber cannot yield or stretch like aluminum; exceeding its rated clamping torque by even a couple of Nm crushes and delaminates fibers, causing sudden catastrophic failure under load.
+    proof: BikeRadar & Park Tool workshop standards emphasize manufacturer max ~5 Nm limits on carbon components and silica friction paste to prevent slippage without over-clamping.
+    src: https://www.bikeradar.com/advice/workshop/5-common-bike-maintenance-mistakes
+  - id: AUTO-288
+    subdomain: hydraulic_bleeding
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Maintaining a hydraulic motorcycle or DOT-fluid bicycle brake system past two years of service
+    forbid: NEVER leave glycol-based DOT 3, DOT 4, or DOT 5.1 brake fluid unflushed beyond 2 years even if the fluid still looks clear.
+    unless: Pure silicone DOT 5 (non-hygroscopic, purple) does not absorb water into solution, though accumulated free moisture still requires periodic purging.
+    instead: Flush and bleed the entire brake circuit every 2 years using fresh fluid from a newly opened bottle matching the master cylinder cap specification.
+    why: Glycol brake fluid is hygroscopic and absorbs ambient moisture through rubber hoses and seals; absorbed water drops the fluid boiling point so heavy braking boils it into compressible vapor lock.
+    proof: Torque Brake Fluid technical bulletins & RevZilla shop maintenance guides document moisture ingress slashing wet boiling points and triggering vapor lock fade past the 2-year interval.
+    src: https://www.torquebrakefluid.eu/terminology/
+  - id: AUTO-290
+    subdomain: tire_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Riding a motorcycle immediately after mounting brand-new front or rear street tires
+    forbid: NEVER lean aggressively, snap hard throttle, or weave sharply on brand-new motorcycle tires during the first 100 km (60 to 100 miles).
+    unless: Track slicks pre-heated on tire warmers to full operating temperature require less mileage, though smooth cured surfaces still demand a progressive out-lap.
+    instead: Ride smoothly and gradually increase lean angles over the first 100 km so the rubber goes through heat cycles and naturally opens its surface micro-texture.
+    why: Brand-new tires exit curing molds smooth and slick with minimal surface micro-roughness; sudden lean angles or jerky weaving before scrub-in breaks tire grip unpredictably.
+    proof: FortNine & RevZilla tire break-in guides warn against violent weaving and aggressive leaning during the first 100 miles while cured mold-smooth rubber scrubs in.
+    src: https://fortnine.ca/en/how-to-break-in-your-tires-faster-better-and-safer
   - id: AUTO-259
     subdomain: harness_diagnostics
     tier: A
@@ -2136,6 +2610,79 @@ walls:
     why: Static bench checks freeze mechanical boundary conditions; without dynamic mechanical agitation and current flow, micro-fractured strands and loose terminal crimps hide behind normal baseline readings.
     proof: "South Main Auto ('shake test') & Pine Hollow Auto Diagnostics: fractured copper strands inside intact wire insulation often rest touching while stationary and cold, passing static checks until engine torque or road vibration parts the break."
     src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-265
+    subdomain: pre_purchase_inspection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: A seller schedules your viewing after sunset, under artificial lot lights, or during rain when the exterior paint and glass are wet.
+    forbid: NEVER inspect or finalize a used car purchase in the dark, inside a dimly lit bay, or while the body panels are wet from rain or a fresh wash.
+    instead: Reschedule for bright, dry daylight and sight down every body panel at shallow angles for wavy clearcoat, mismatched paint shade, and uneven fender-to-hood gaps.
+    why: Wet clearcoat and harsh overhead lot lights mask aftermarket paint texture, masking-tape ridges along rubber trim, hail dimples, and misaligned panels from unreported body work.
+    proof: Independent mechanic & buyer inspection checklists warn sellers routinely stage wet or dusk viewings because bright dry daylight immediately exposes orange-peel resprays and overspray tape lines.
+    src: https://www.motormaniaclub.com/guides/spot-an-accident-damaged-or-flood-damaged-used-car
+  - id: AUTO-266
+    subdomain: mechanical_test_drive
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_buyer
+    if: The salesperson or seller tries to steer your test drive onto a short, flat, low-speed loop around the dealership or neighborhood block.
+    forbid: NEVER buy a used car after a 5-minute neighborhood loop without test-driving 20-30 minutes across highway speeds, bumps, and stop-and-go traffic.
+    instead: Insist on a 20-30 minute route reaching 50-70 mph, testing firm braking, speed bumps, straight-line alignment pull, and whether the temp gauge creeps past center in traffic.
+    why: Short 30 mph loops keep transmission fluid cool and hide torque-converter shudder under load, warped-rotor highway vibration, alignment pulls, and slow head-gasket overheating.
+    proof: Mechanic test-drive protocols specify 20-30 minutes up to 50-70 mph to surface delayed transmission slipping, high-speed wheel-bearing hum, warped rotors, and cooling-system creep.
+    src: https://www.autokings.com/blog/4-most-common-used-car-scams-and-how-to-avoid-them
+  - id: AUTO-285
+    subdomain: drivetrain_maintenance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Servicing a dusty, muddy, or grit-caked bicycle chain after wet or off-road rides
+    forbid: NEVER drip fresh chain lube onto a dirty, grit-caked chain without degreasing and wiping it clean first.
+    unless: In a mid-ride emergency rainstorm, wipe grit through a rag first and add only minimal lube to quiet squeaks until a full post-ride wash.
+    instead: Degrease and scrub the chain clean, let it dry completely, apply one small drop per inner roller while backpedaling, wait 5 to 10 minutes, and wipe the outer plates dry.
+    why: Fresh oil mixes with sand and road dust to form an abrasive grinding paste that works inside pin-bushing clearances and rapidly wears away cassette teeth and chainrings.
+    proof: Lakeside Bike Co. & BikeXtreme shop maintenance manuals show riding oiled dirty chains turns grit into grinding paste that chews up cassette cogs and forces early drivetrain replacement.
+    src: https://www.lakesidebikeco.com/articles/9-essential-maintenance-tips-pg235.htm
+  - id: AUTO-287
+    subdomain: wheel_bearing_service
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Washing caked mud and road grime off a mountain, gravel, or road bicycle after a wet ride
+    forbid: "NEVER aim a high-pressure washer at a bicycle's wheel hubs, bottom bracket, headset, or suspension pivots."
+    unless: If a pressure washer is the only water source at a muddy venue, stand meters back using a wide low-pressure mist and never point near bearing junctions.
+    instead: Rinse gently with a low-pressure garden hose or bucket of soapy water and soft-bristled brushes, keeping direct spray away from all bearing seals.
+    why: High-pressure water jets blast straight past rubber lip seals, forcing moisture, detergent, and grit into cartridge bearings and stripping waterproof grease until races pit and seize.
+    proof: BikeRadar pro mechanic shop guides warn that pressure washers drive water past sealed bottom bracket, headset, and hub seals, causing gritty creaks and early bearing failure.
+    src: https://www.bikeradar.com/advice/workshop/free-pro-mechanic-tips-to-make-your-bike-last-longer
+  - id: AUTO-289
+    subdomain: fasteners_threading
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bike_moto_mechanic
+    if: Installing or swapping pedals onto aluminum or alloy-insert bicycle crank arms
+    forbid: NEVER install bicycle pedals dry into aluminum crank arms or turn the left non-drive-side pedal clockwise to tighten it.
+    unless: Tandem crossover timing cranks can reverse standard drive orientation depending on which side carries the timing chain.
+    instead: Coat pedal threads with grease or anti-seize, then thread the right drive-side clockwise and the left non-drive-side counter-clockwise—always turning toward the front wheel.
+    why: Dry steel spindles gall and seize permanently into softer aluminum cranks via galvanic corrosion, while forcing the reverse-threaded left pedal clockwise strips crank threads cleanly out.
+    proof: DPP-Shop & Lakeside Bike Co. maintenance guides highlight galvanic cold-welding on dry crank threads and the left-hand counter-clockwise thread direction to prevent stripped cranks.
+    src: https://dpp-shop.com/blogs/bicycle-maintenance/how-to-lubricate-your-bike
   - id: AUTO-262
     subdomain: aftermarket_interference
     tier: B

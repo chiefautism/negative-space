@@ -3,11 +3,11 @@ title: B2B Sales, Pricing & Revenue Architecture
 regime: Regime A — Metric Exists (Winning by Design Bowtie + David Skok SaaS Unit Economics)
 backbone: Awareness / ICP -> Outbound -> Discovery -> Demo / POC -> Pricing & Packaging -> Negotiation & Close -> Commit->Onboard Handoff -> Retention & Expansion
 stats:
-  total: 522
+  total: 525
   diamond_s3: 120
   code_provable: 20
-  informal_only: 502
-  stpa: {omitted: 144, wrong_regime: 251, bad_timing: 70, overdone: 57}
+  informal_only: 505
+  stpa: {omitted: 146, wrong_regime: 252, bad_timing: 70, overdone: 57}
 stages:
   - stage: 01_icp_positioning
     title: 1. ICP, Positioning & Category Messaging
@@ -2792,7 +2792,7 @@ stages:
   - stage: 05_pricing_packaging
     title: 5. Pricing Architecture, Packaging & Unit Economics
     criterion: ACV, Gross Margin %, LTV/CAC, Bracket Economics
-    count: 132
+    count: 133
     diamond_s3: 42
     walls:
       - id: SALES-470
@@ -3839,6 +3839,22 @@ stages:
         why: A 50% markup on a $100 cost creates a $150 price—only a 33% margin ($50 profit)—so giving a customer a 35% or 50% discount off retail forces you to lose cold cash on every sale.
         proof: "r/smallbusiness operator breakdowns show the exact trap: a $100 item marked up 50% to $150 yields just a 33% margin, and a 50% discount off retail sells it for $75—an immediate $25 cash loss per unit."
         src: https://www.reddit.com/r/smallbusiness/comments/1yixa7j/margin_vs_markup_a_50_markup_is_only_a_33_margin/
+      - id: SALES-633
+        subdomain: fx_inventory_pricing
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: NG
+        role: africa_ops_operator
+        if: Pricing imported electronics, apparel, cosmetics, or spare parts held in Nigerian warehouse or retail inventory
+        forbid: DO NOT price imported Naira shelf inventory off historical landed cost or stale official FX rates during currency depreciation
+        unless: Locally produced goods with zero imported inputs, packaging, or FX-denominated debt obligations
+        instead: Reprice SKUs continuously to current parallel-market USD replacement cost and sweep Naira sales rapidly into restock or FX hedges
+        why: "Selling stock at last month's Naira landed cost wipes out real working capital whenever the parallel FX rate jumps, leaving the business cash-positive on paper yet unable to restock the same units"
+        proof: "Veriv Africa's consumer-goods report tracked the Naira depreciating 40.9% officially to ₦1,535/USD and ~30% parallel to ₦1,656/USD in 2024, stranding static-priced sellers unable to afford restock cycles"
+        src: https://www.verivafrica.com/insights/navigating-the-storm-the-impact-of-currency-devaluation-on-nigerias-consumer-goods-industry
       - id: SALES-010
         subdomain: agency_unit_economics_pricing
         tier: A
@@ -4641,7 +4657,7 @@ stages:
   - stage: 06_negotiation_closing
     title: 6. Negotiation, Discounting, Procurement & Comp
     criterion: Close Rate %, Realized Discount %, Cash Upfront %
-    count: 91
+    count: 92
     diamond_s3: 18
     walls:
       - id: SALES-106
@@ -5769,6 +5785,22 @@ stages:
         why: Sending an unanchored quote reduces your solution to a stripped-down price sheet, lets competitors anchor evaluation criteria, and forfeits momentum into endless email tag.
         proof: "30MPC (BAMFAM: Book A Meeting From A Meeting) and John Barrows warn unscheduled proposals vanish into black holes, while Gong Labs shows skipping next steps drops close rates up to 71% (~5% vs ~20%), whereas specific date/time CTAs hit a 37% booking rate and fastest deals spend 53% more time on next steps in meeting 1."
         src: https://www.gong.io/blog/driving-next-steps-isnt-enough-this-is-what-really-moves-deals-forward
+      - id: SALES-631
+        subdomain: b2b_credit_risk
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: CIS
+        role: cis_ecom_b2b_operator
+        if: "Receiving a first-time wholesale or B2B order where the buyer requests 14-60 day deferred payment ('otsrochka')"
+        forbid: NEVER ship a first B2B wholesale order on deferred payment terms on sales targets or verbal assurances without checking public registries.
+        unless: Backed by an irrevocable bank letter of credit, bank guarantee, or approved non-recourse B2B factoring limit.
+        instead: "Screen the buyer's INN/BIN across EGRUL, KAD Arbitr (defendant supplier lawsuits), and FSSP bailiff debts first, and require 100% prepayment or small tiered limits on order one."
+        why: Cash-strapped buyers routinely cycle through new suppliers as free working-capital credit while already carrying active supply-debt lawsuits and frozen or empty accounts under bailiff enforcement.
+        proof: "Delovoy Shchit's vc.ru counterparty checklist shows a 15-minute check of egrul.nalog.ru, kad.arbitr.ru, and fssp.gov.ru exposes chronic non-payers with active supplier lawsuits and bailiff freezes before receivables lock up cash."
+        src: https://vc.ru/legal/3321786-proverka-kontragentov-besplatnye-shagi
       - id: SALES-488
         subdomain: price_anchoring
         tier: A
@@ -5898,7 +5930,7 @@ stages:
   - stage: 07_handoff_onboarding_impact
     title: 7. Sales->CS Handoff (Leaky Knot) & Time-to-Impact
     criterion: TTFV Days, First-Value Attainment %, 90-Day Churn
-    count: 26
+    count: 27
     diamond_s3: 4
     walls:
       - id: SALES-448
@@ -6267,6 +6299,22 @@ stages:
         why: Making a newly signed client re-explain their business exposes internal chaos on Day 1 and hides unspoken pitch promises that inevitably explode into Month-2 scope disputes.
         proof: "Kaizan's 30-60-90 agency onboarding playbook mandates Week-0 sales handover and written 30-day criteria; Customer Success Association attributes 23% of churn to poor onboarding alone, and Swydo reports 41% of departing agency clients cite scope/service misalignment."
         src: https://kaizan.ai/blog/playbooks-and-templates/client-onboarding-process-30-60-90/
+      - id: SALES-632
+        subdomain: b2b_credit_risk
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: CIS
+        role: cis_ecom_b2b_operator
+        if: "Dispatching wholesale B2B goods on deferred payment or multi-drop delivery to a corporate buyer's warehouse"
+        forbid: "NEVER release B2B goods against messenger scans or unsigned driver receipts without verifying the recipient's legal authority to sign."
+        unless: Advance 100% cleared prepayment with buyer-arranged EXW self-pickup where risk transfers at your loading dock under a signed gate pass.
+        instead: Require an original signed UPD or waybill stamped by the buyer—or signed under a valid power of attorney (doverennost) matched to ID—or legally binding EDO before handoff.
+        why: In CIS commercial arbitration, missing original delivery documents signed by an authorized person strips your proof of delivery, letting a defaulting buyer deny ever receiving the shipment.
+        proof: Collect.md and PlanFact commercial debt recovery guides document that missing original delivery documents signed by an authorized representative is the primary reason suppliers lose court debt-recovery claims.
+        src: https://www.collect.md/ru/recuperare-creante-comerciale/
   - stage: 08_retention_expansion_scale
     title: 8. Retention, Churn, Expansion & Cash-Flow Scaling
     criterion: NRR %, Logo Retention %, CAC Payback Months

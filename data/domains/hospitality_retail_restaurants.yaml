@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 215
+  total: 248
   code_provable: 3
-  informal_only: 212
-  diamond_s3: 44
+  informal_only: 245
+  diamond_s3: 50
 walls:
   - id: RETAIL-030
     subdomain: bankruptcy_executory_noncompete_rejection
@@ -302,6 +302,80 @@ walls:
     why: Thin steaks have a high surface-area-to-volume ratio and minimal thermal mass, turning cold before any equilibration benefit accrues; placing any hot seared steak flat on a cold plate traps escaping vapor underneath, condensing into liquid that turns the Maillard crust soggy.
     proof: "J. Kenji López-Alt's Serious Eats steak physics guides and Chris Young's controlled resting tests ('Proof Resting Doesn't Keep Meat Juicy') show resting primarily equilibrates carryover heat rather than reabsorbing juices, while thin cuts cool fast and flat plates trap steam that ruins crust crispness."
     src: https://www.youtube.com/watch?v=pYA8H8KaLNg
+  - id: RETAIL-294
+    subdomain: foodborne_pathogens
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Cooling or storing leftover steamed rice, fried rice, or cooked pasta after a meal
+    forbid: NEVER eat or re-fry cooked rice or pasta left sitting at room temperature for over two hours.
+    unless: Rice is acidified with sushi vinegar to pH <4.1 under verified commercial HACCP protocols or held continuously above 140F.
+    instead: Spread warm rice shallowly so it cools fast and refrigerate within 2 hours (1 hour if kitchen exceeds 90F); if left out longer, discard it completely.
+    why: Unlike ordinary food bacteria, Bacillus cereus spores survive boiling and its vomit-inducing cereulide toxin survives frying or microwaving—so reheating spoiled counter rice does not make it safe.
+    proof: Utah State University Extension food-safety bulletin warns Bacillus cereus spores survive boiling temperatures, germinate in the Danger Zone after >2 hours (>1 hour above 90F), and produce heat-stable emetic toxins unaffected by reheating.
+    src: https://extension.usu.edu/answers/articles/how-long-can-cooked-rice-sit-out
+  - id: RETAIL-295
+    subdomain: foodborne_pathogens
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Unpacking raw chicken, turkey, or duck breasts before seasoning and roasting
+    forbid: NEVER wash or rinse raw chicken or poultry under the kitchen sink faucet before cooking.
+    unless: None — thermal cooking to 165F kills surface bacteria cleanly, whereas tap water cannot detach tightly bound poultry flora.
+    instead: Remove straight from packaging onto a dedicated raw-prep board, pat dry with disposable paper towels if searing, wash hands/boards with hot soap, and cook to 165F internal temperature.
+    why: Rinsing does not strip bacteria bound to poultry skin; instead it turns tap water into a pressurized mist that seeds raw pathogens three feet across drying racks, sponges, and ready-to-eat produce.
+    proof: USDA FSIS 2019 observational study found rinsing raw poultry aerosolizes Salmonella and Campylobacter droplets up to 3 feet across sinks, faucets, sponges, and nearby salad prep, with contamination persisting even after sink wipe-downs.
+    src: https://www.usda.gov/about-usda/news/press-releases/2019/08/20/washing-raw-poultry-our-science-your-choice
+  - id: RETAIL-296
+    subdomain: thermal_shock_hazards
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Pulling a piping-hot glass casserole dish from the oven or transferring chilled glass into heat
+    forbid: NEVER move modern US Pyrex glass baking dishes directly from fridge/freezer to hot oven, or set hot glass onto cold/wet stone or metal.
+    unless: Verified borosilicate bakeware (such as European-made PYREX or laboratory borosilicate) explicitly rated for freezer-to-oven thermal shock.
+    instead: Set hot glass dishes only onto a bone-dry wooden board, cork trivet, or folded dry potholder, and let refrigerated glass dishes warm toward room temperature before baking.
+    why: Most US Pyrex sold since the late 1990s is tempered soda-lime glass rather than borosilicate; a single wet spot on granite chills the bottom while the rim stays 400F, exploding the dish into razor shrapnel.
+    proof: "ChemEd Xchange analysis by Tom Kuntzleman documents Corning's late-1990s shift of US consumer Pyrex from low-expansion borosilicate glass to soda-lime glass, which shatters explosively under rapid thermal shock."
+    src: https://www.chemedx.org/blog/pyrex-any-other-name
+  - id: RETAIL-310
+    subdomain: ota_payments_and_vcc_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Settling an OTA reservation paid via a Booking.com Virtual Credit Card (VCC) at your POS terminal or PMS payment gateway
+    forbid: NEVER run a pre-authorization on a Booking.com Virtual Credit Card (VCC), NEVER charge one cent above its loaded balance, and DO NOT leave VCCs uncharged past 12 months
+    unless: Guest-owned personal physical credit cards, where pre-authorizations for incidentals remain standard practice
+    instead: "Wait until the VCC activation date, check the exact loaded balance in Payments Clarity, capture that exact amount in one direct sale transaction, and collect local city taxes/incidentals on the guest's own card"
+    why: Pre-authorizations on VCCs trigger issuing-bank fraud locks or tie up funds so final capture declines, charging even one cent of unincluded city tax fails instantly, and uncollected balances forfeit permanently at 12 months
+    proof: YourNextGuest Booking.com VCC operational guide detailing issuing-bank fraud locks from pre-auths, instant declines when overcharging by 1 cent for city tax, and permanent card expiration 12 months post-checkout
+    src: https://www.yournextguest.com/blog/booking-com-virtual-credit-card
+  - id: RETAIL-311
+    subdomain: pest_control_and_room_quarantine
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: A guest reports bedbugs or housekeeping spots shed skins or dark fecal spots on mattress seams in a hotel room or hostel dorm
+    forbid: "NEVER spray over-the-counter bug spray, strip and drag the mattress down the hallway, or move a complaining guest's luggage straight into a fresh room unchecked"
+    instead: Quarantine the room in-place (move nothing), bag and heat-treat guest belongings before relocation, inspect all four adjacent rooms (left, right, above, below), and call certified heat/targeted pest pros immediately
+    why: OTC sprays scatter bedbugs through electrical conduits and baseboards into neighboring rooms, while dragging infested mattresses or uninspected luggage turns a single-room problem into a multi-floor shutdown
+    proof: 514 Extermination hotel bedbug protocol instructing staff to move nothing upon discovery and inspect all four adjacent rooms because bedbugs disperse through electrical conduits and baseboards
+    src: https://www.514extermination.com/en/articles/punaises-de-lit-hotel-montreal-prevention-protocole
   - id: RETAIL-050
     subdomain: perishable_markdown_cadence
     tier: A
@@ -544,6 +618,21 @@ walls:
     why: "Allowing a cashier to manually pop a drawer and void a cash ticket after the guest pays lets them pocket the cash silently. Worse, adjusting deposits to \"fix\" overages or checking shifts in isolation hides rhythmic multi-day skimming patterns that only weekly per-employee aggregation reveals."
     proof: "The Restaurant Boss (Ryan Gromfin) & LevelCFO: single-shift drawers look clean while an employee runs +$8 Tuesday and -$12 Thursday; on a $2M restaurant, each 1% leakage costs $20K/year."
     src: https://therestaurantboss.com/handle-cash-restaurant-part-2/
+  - id: RETAIL-312
+    subdomain: linen_and_laundry_logistics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Managing room turnover and laundry logistics during high-occupancy weekends or with an outsourced commercial laundry vendor
+    forbid: DO NOT operate an independent hotel on a 3-par linen baseline under peak surges, and DO NOT put hot sheets straight from the dryer onto beds without resting
+    unless: Ultra-low-occupancy properties under 30% occupancy with gentle air/low-heat finishing and 24-hour shelf dwell
+    instead: Maintain at least a 4-par linen baseline (1 on bed, 1 in laundry, 1 resting, 1 shelf buffer) so laundered cotton rests 24 hours to regain ~8% ambient moisture before bedding, and enforce stayover reuse during spikes
+    why: A 3-par stock leaves zero margin when weekend laundry slips, and cycling bone-dry hot cotton straight onto beds strips its natural moisture regain and doubles linen replacement costs
+    proof: 1Concier and Threadlyne Global linen guides showing 3-par collapses on peak weekend delays and hot-from-dryer cotton lacking ~8% ambient moisture regain suffers rapid fiber tearing and greying
+    src: https://www.1concier.com/low-par-level-for-hotel-linens-costs-more-than-it-saves/
   - id: RETAIL-070
     subdomain: menu_engineering_and_guest_perception
     tier: B
@@ -1276,6 +1365,140 @@ walls:
     why: Uncapped CAM pools let landlords pass management fees, roof replacements, and tax jumps straight onto your monthly check, quietly wiping out thin operating margins.
     proof: TowerCorp and Krieg DeVault lease analyses show NNN/CAM fees inflate occupancy costs by 20%-40% and can spike monthly bills 15%-30% overnight, while Ryan Gromfin (The Restaurant Boss) benchmarks base rent under 6% and total occupancy under 10% of sales.
     src: https://towercorp.com/hidden-costs-of-commercial-real-estate-leases-every-business-owner-should-know/
+  - id: RETAIL-287
+    subdomain: fire_and_burn_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Lifting a 400F+ pan, cast iron handle, or roasting tray off the stove or out of the oven
+    forbid: NEVER grab a hot skillet handle, baking sheet, or Dutch oven with a damp or wet kitchen towel.
+    unless: None — dry insulation is mandatory for any surface above boiling temperature.
+    instead: Use only a bone-dry folded side towel or dry silicone/insulated oven mitts, checking first that no sink water or sauce soaked the fabric.
+    why: Water conducts heat far faster than dry cotton and flashes instantly into superheated steam on contact with 400F+ cookware, driving scalding vapor straight through the weave into your palm.
+    proof: Line-cook safety rules documented across r/YouShouldKnow and r/AskReddit warn that moisture in a towel flashes into live steam on 400F+ metal, burning skin faster than grabbing bare-handed.
+    src: https://www.reddit.com/r/YouShouldKnow/comments/19dt50c/ysk_when_removing_a_hot_item_from_inside_the/
+  - id: RETAIL-289
+    subdomain: knife_and_prep_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: A chef knife, cleaver, or paring knife slips off the counter or out of your hand mid-prep
+    forbid: NEVER reach out with your hands or stick out a foot to catch a falling kitchen knife.
+    unless: None — a chipped knife tip costs $10 to regrind, whereas severed flexor tendons require surgery.
+    instead: "Step straight back, pull your feet clear, yell 'Sharp!' if anyone is nearby, and let the blade hit the floor undisturbed."
+    why: A dropped knife tumbles and rotates unpredictably in mid-air; human catch reflexes clamp down blindly on whichever part arrives first, which is just as likely to be the razor edge as the handle.
+    proof: "Universal restaurant-line rule ('a falling knife has no handle') documented in culinary safety threads: spinning blades lacerate tendons and arteries when reflexively grabbed mid-air."
+    src: https://www.reddit.com/r/woodworking/comments/1qxv9oq/a_falling_knife_has_no_handle_is_a_common_kitchen/
+  - id: RETAIL-290
+    subdomain: knife_and_prep_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Thin-slicing potatoes, onions, radishes, or cucumbers on a mandoline slicer
+    forbid: NEVER push vegetables across a mandoline slicer bare-handed, especially on the final inch of produce.
+    unless: Using a commercial rotary or enclosed-hopper slicer whose feed chute physically isolates fingers from the blade plane.
+    instead: Lock the supplied food-holder guard onto the vegetable or wear a fitted ANSI cut-resistant glove on your guiding hand, and switch to a chef knife for the last nub.
+    why: Mandoline blades sit completely exposed at a shallow angle; when the vegetable shrinks or slips on slick starch, momentum drives your bare fingertips straight across the razor bevel.
+    proof: Cambom audit of CPSC NEISS 2023-2025 data reports 436,000 annual US kitchen ER visits (84% cuts), and r/AskCulinary practitioners flag mandolines as the top cause of fingertip amputations without guards or Kevlar/HPPE gloves.
+    src: https://www.reddit.com/r/AskCulinary/comments/1uicsn/are_cutresistant_gloves_useful_for_cooking/
+  - id: RETAIL-291
+    subdomain: pressure_and_steam_hazards
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Pureeing hot soup, chili, or pan sauce in a closed pitcher countertop blender
+    forbid: NEVER fill a standard countertop blender with boiling-hot soup and clamp the sealed center cap shut.
+    unless: The blender is specifically engineered with a vented hot-soup program and you leave the steam vent unobstructed beneath a towel.
+    instead: "Use an immersion stick blender directly in the pot, or cool liquid slightly, fill under halfway, pop out the lid's center vent cap, and hold a folded dry towel firmly over the vent on low speed."
+    why: High-speed blades whip air into near-boiling liquid, triggering an instant phase flash into expanding steam that turns a sealed pitcher into a pressurized geyser aimed at your upper body.
+    proof: r/Cooking and Serious Eats burn reports document sealed hot-liquid blenders erupting in under two seconds as trapped steam pressure blows the lid off, scalding faces and ceilings.
+    src: https://www.reddit.com/r/Cooking/comments/k3w1ue/home_cooks_of_reddit_dont_blend_hot_liquids_i/
+  - id: RETAIL-292
+    subdomain: cookware_chemical_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Cooking eggs, fish, or pancakes in a PTFE-coated nonstick pan
+    forbid: NEVER preheat an empty PTFE (Teflon) nonstick skillet on high heat or leave it dry over an open flame.
+    unless: Using uncoated stainless steel, cast iron, or carbon steel cookware designed for 500F+ dry preheating.
+    instead: Add butter, oil, or food before lighting the burner, keep heat at low to medium, and reserve high-heat searing for cast iron, carbon steel, or clad stainless steel.
+    why: Without food or oil to absorb thermal energy, thin aluminum nonstick pans rocket past 500F in two to three minutes, ruining the release layer and off-gassing irritating fluoropolymer fumes.
+    proof: Cookware safety testing cited by BergHOFF shows empty PTFE nonstick pans exceed 500F-550F (260C-288C) within minutes, degrading the polymer coating and emitting toxic fumes linked to polymer fume fever and pet bird fatalities.
+    src: https://www.berghoff.lv/en/pages/kitchenware-mistakes
+  - id: RETAIL-293
+    subdomain: foodborne_pathogens
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Defrosting frozen chicken breasts, ground beef, or roasts before cooking
+    forbid: DO NOT thaw frozen meat, poultry, or seafood sitting out on the kitchen counter at room temperature.
+    unless: Thin seafood or cutlets thawed under cold running water at 70F or below and cooked within two hours.
+    instead: Thaw overnight in the refrigerator, submerge sealed packages in cold tap water changed every 30 minutes, or use the microwave defrost setting and cook immediately.
+    why: While the frozen core stays solid for hours, the outer millimeter of meat warms into the 40F-140F Danger Zone and breeds Salmonella or Staphylococcus long before the center thaws.
+    proof: USDA FSIS temperature guidelines establish the 40F-140F Danger Zone where pathogenic bacteria can double in as little as 20 minutes, enforcing a strict 2-hour cumulative room-temp limit (1 hour above 90F).
+    src: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/how-temperatures-affect-food
+  - id: RETAIL-304
+    subdomain: hostel_pms_and_channel_mapping
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Connecting a hostel or hybrid boutique hotel to Hostelworld and OTAs via Cloudbeds or Little Hotelier
+    forbid: DO NOT map a multi-bed dorm as a 1-unit room, leave per-person vs per-room derived pricing unverified, or edit rates manually inside individual OTA extranets
+    unless: Single-channel properties operating without a channel manager or multi-bed dorms
+    instead: Map each dorm by exact bed count in the channel manager, verify derived private-room occupancy multipliers, and push every rate or availability edit strictly through the PMS/channel manager
+    why: Misconfigured per-person pricing sells an entire private double room for a single bed price, while manual extranet edits break sync and get overwritten on the next automated push
+    proof: Cloudbeds Hostelworld FAQ documenting massive dorm overbookings from room-vs-bed mapping mismatches and private double rooms sold at single-bed prices from derived pricing errors
+    src: https://myfrontdesk.cloudbeds.com/hc/en-us/articles/5908743117595-Hostelworld-FAQ
+  - id: RETAIL-307
+    subdomain: front_desk_cyber_and_fraud
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Front-desk or reservations staff access Booking.com Extranet and guest WhatsApp/email accounts on shared reception terminals
+    forbid: "NEVER run shared, un-2FA'd Booking.com Extranet logins on front-desk PCs where staff open unverified attachments or click external guest links"
+    instead: Enforce per-user 2FA on Extranet accounts, isolate Extranet sessions from casual email/browsing, and warn arriving guests never to pay card-reverification links sent over WhatsApp
+    why: "Infostealers harvest live guest names, dates, and phone numbers straight from your Extranet, enabling convincing WhatsApp payment scams under your hotel's name that trigger chargebacks and destroy trust"
+    proof: "Sekoia.io threat intelligence report on PureRAT and infostealer campaigns hijacking hotel Booking.com Extranet sessions to pull guest booking data and run \"I Paid Twice\" WhatsApp phishing scams"
+    src: https://www.sekoia.com/blog/phishing-campaigns-i-paid-twice-targeting-booking-com-hotels-and-customers
+  - id: RETAIL-309
+    subdomain: energy_and_generator_budgeting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: NG
+    role: hotel_general_manager
+    if: Budgeting room rates and off-peak operations for an independent or 20-room boutique hotel in Lagos or grid-unstable Nigerian/West African cities
+    forbid: NEVER price off-peak rooms on grid utility assumptions or run a large single baseload diesel generator 12-24 hours a day for a handful of occupied rooms
+    unless: Properties connected to reliable industrial estate microgrids or full solar-battery baseload coverage
+    instead: Bake diesel plus generator servicing (~85% fuel / ~15% maintenance) at 30-45% of room revenue into your floor rate, pair solar/inverter or tiered smaller gen-sets for low-load nights, and cluster guests into one wing
+    why: When captive diesel power consumes 40-50% of room revenue, discounting rooms at 30% occupancy while running a full-size baseload generator makes every occupied night cash-negative
+    proof: The Sun Nigeria report citing HAPSSSA General Secretary Gbenga Isola that up to 40% of hotel revenue (and 45-50% at 20-room hotels per HelloJanus) goes to diesel fuel and generator maintenance
+    src: https://thesun.ng/about-40-of-hotel-revenue-goes-to-diesel-and-generator-maintenance-gbenga-isola-hapsssa-general-secretary/
   - id: RETAIL-043
     subdomain: restaurant_survival_modeling
     tier: A
@@ -2298,6 +2521,66 @@ walls:
     why: Retrofitting a commercial kitchen exhaust shaft, makeup air unit, or grease interceptor in a leased shell can blow an entire restaurant build-out budget before opening day.
     proof: SVN Bluestone, NatLawReview, and LeaseLens analyses document mixed-use landlords forcing tenants to fund costly odor scrubbers and multi-tenant grease-line clogs creating sudden thousand-dollar bills.
     src: https://www.svnbluestone.com/restaurant-tenants-grease-traps/
+  - id: RETAIL-288
+    subdomain: knife_and_prep_safety
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Setting up a cutting board on a slick countertop before using a sharp chef knife
+    forbid: DO NOT chop on a bare plastic or wood cutting board resting directly on a smooth granite, quartz, or steel counter.
+    unless: The cutting board already has integrated full-perimeter rubber feet that grip dry stone without flexing.
+    instead: Lay a flat, wrung-out damp kitchen towel, damp paper towel, or dedicated non-slip mat underneath the board so it locks motionless before the first cut.
+    why: A tiny splash of vegetable juice or condensation underneath an unanchored board turns smooth stone into an ice rink, causing the board and knife blade to skid mid-stroke.
+    proof: Professional line cooks on r/AskCulinary require a damp towel under every board on stainless or stone prep tables to eliminate lateral slip while chopping at speed.
+    src: https://www.reddit.com/r/AskCulinary/comments/ipior7/how_to_deal_with_the_general_workings_of_a_large/
+  - id: RETAIL-305
+    subdomain: ota_payments_and_noshows
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: A Booking.com guest fails to arrive or their guaranteed card declines under a chargeable cancellation or no-show policy
+    forbid: "DO NOT miss the 48-hour post-checkout-date Extranet no-show marking window, and DO NOT click \"waive fee\" when marking a chargeable no-show"
+    unless: Discretionary full-refund waivers explicitly approved by the GM for force majeure
+    instead: "Mark the reservation as a no-show in the Extranet between midnight on the check-out date and 48 hours after while explicitly selecting \"charge no-show fee\" so commission is waived or VCC funds release"
+    why: Missing the 48-hour window leaves you paying 15-20% OTA commission on phantom revenue, while accidentally waiving the fee locks or zeroes out the Virtual Credit Card payout
+    proof: Guesty Booking.com VCC guide specifying the midnight-to-48h no-show reporting window and warning that accidentally submitting a fee waiver locks or inactivates the associated VCC
+    src: https://help-lite.guesty.com/hc/en-gb/articles/24924894957981-Refunding-a-Booking-com-VCC-payment
+  - id: RETAIL-306
+    subdomain: ota_pricing_and_fee_transparency
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Charging mandatory linen, cleaning, or facility fees at a hostel or independent hotel listed on Hostelworld or Booking.com
+    forbid: DO NOT strip mandatory linen, cleaning, or local resort fees out of OTA API price configurations just to rank cheaper in search results and collect them at check-in
+    unless: Truly optional add-on rentals (such as an extra towel or locker padlock) that guests can decline at check-in
+    instead: "Configure all mandatory linen, cleaning, and tax fees inside your channel manager's OTA fee-structure mapping so the total stay cost displays transparently before booking"
+    why: Springing surprise mandatory fees at check-in sparks immediate front-desk arguments, review-score tanking, and algorithmic visibility demotions on Hostelworld and Booking.com
+    proof: Cloudbeds Hostelworld troubleshooting documentation showing unmapped or omitted mandatory linen/city fees trigger guest disputes, bad reviews, and OTA search-ranking penalties
+    src: https://myfrontdesk.cloudbeds.com/hc/en-us/articles/217327187-Hostelworld-Troubleshooting
+  - id: RETAIL-308
+    subdomain: direct_booking_and_eea_parity
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: hotel_general_manager
+    if: Operating an independent hotel or hostel inside the European Economic Area (EEA) where Booking.com is regulated under the Digital Markets Act
+    forbid: DO NOT keep your direct website prices artificially locked at or above your Booking.com public rate out of habit or fear of legacy parity clauses inside the EEA
+    unless: Properties operating outside the EEA where binding narrow-parity contracts still apply
+    instead: Price your direct booking engine intentionally below Booking.com (or bundle lower direct rates with perks) to convert comparison shoppers who discover you on OTAs first
+    why: "The EU Digital Markets Act stripped Booking.com's parity clauses across the EEA; self-imposing parity surrenders 15-25% commission margin to OTAs when shoppers check your own website"
+    proof: European Commission DMA factsheet confirming Booking.com is legally prohibited from enforcing contractual rate parity clauses on EEA hotels, allowing lower direct prices and better direct conditions
+    src: https://digital-markets-act.ec.europa.eu/factsheet-how-dma-ensures-businesses-using-bookingcom-are-free-set-their-prices-and-bookingcom-2026-09-28_en
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B
@@ -2605,6 +2888,109 @@ walls:
     why: Spending your cash buffer on shiny new kitchen iron leaves zero runway to survive slow opening months, staffing surprises, or food cost spikes.
     proof: UpFlip operator breakdowns and The Restaurant Boss warnings document first-time restaurant owners wiping out working capital on brand-new walk-ins and combi ovens, while surviving founders slash startup capex using liquidation auctions and verified used gear.
     src: https://www.youtube.com/watch?v=Uc2_Ot3g9Iw
+  - id: RETAIL-280
+    subdomain: fire_and_burn_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Cooking oil or pan grease ignites into open flames on a burner
+    forbid: NEVER throw water onto a burning grease or oil pan on the stove.
+    unless: You have a Class K or ABC dry-chemical fire extinguisher aimed from safe distance after cutting the heat source.
+    instead: Turn off the burner immediately, slide a snug metal lid or baking sheet across the pan to starve it of oxygen, and leave it covered until completely cool.
+    why: Water sinks beneath hotter burning oil and flashes instantly into steam, atomizing blazing droplets into a violent fireball that spreads up cabinets and onto your face.
+    proof: NFPA Home Cooking Fires statistical report shows cooking causes 44% of all reported home fires, 42% of injuries (4,150/year), 18% of deaths (470/year), and $1.15 billion in annual property damage.
+    src: https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-cooking-fires
+  - id: RETAIL-282
+    subdomain: knife_and_prep_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Slicing hard vegetables, boneless proteins, or herbs with a chef knife that drags or crushes food instead of biting cleanly
+    forbid: DO NOT force a dull blade through dense produce, squash, or meats during prep work.
+    unless: None — dull blades are universally less predictable under load than properly sharpened ones.
+    instead: Hone the edge before prep or sharpen it on a whetstone so the blade bites cleanly under light controlled pressure with curled-knuckle claw grip.
+    why: A dull edge requires heavy downward force to break through food skin, so the instant it skates sideways off a tomato or onion curve it accelerates straight into your guide fingers.
+    proof: Cambom audit of 2023-2025 CPSC NEISS data records 436,000 US kitchen-tool and appliance ER visits per year (~1,200/day), 84% of which are cuts; r/Cooking line-cook threads highlight dull blades slipping off curved skins under excess force.
+    src: https://www.reddit.com/r/Cooking/comments/liju6q/i_was_just_reminded_of_how_incredibly_dangerous/
+  - id: RETAIL-297
+    subdomain: ota_distribution_and_direct_booking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Booking.com, Expedia, or Hostelworld drive over 70% of your independent hotel or hostel reservations
+    forbid: DO NOT treat OTAs as passive long-term demand partners without capturing direct guest emails and offering repeat-stay direct perks
+    unless: Single-season remote pop-up lodges with near-zero repeat traveler base
+    instead: "Treat the 15-25% OTA commission strictly as a first-stay customer acquisition cost, capture guest email/phone at Wi-Fi login or check-in, and offer a direct-booking perk (early check-in, breakfast, or welcome drink) for stay #2"
+    why: Paying 15-25% commission repeatedly on returning guests quietly hollows out operating margin while leaving your baseline occupancy vulnerable to OTA algorithm ranking shifts
+    proof: The Growth Bully hotel direct-booking guide and r/askhotels operator reports documenting 15-25% OTA commission bleed when properties fail to convert first-stay OTA guests into repeat direct bookers
+    src: https://thegrowthbully.com/bytes/hotel-direct-bookings
+  - id: RETAIL-298
+    subdomain: revenue_management_and_pricing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Shoulder or slow-season occupancy dips below budget and nearby competitors start cutting public room rates
+    forbid: NEVER slash your public Best Available Rate (BAR) across the board or chase neighboring hotels down into a local price war
+    unless: Perishable same-day distress inventory under 24 hours to arrival sold strictly through opaque closed channels
+    instead: Hold your public anchor BAR steady and fence discounts behind value-add packages (free breakfast, parking, late checkout), mobile-only/closed-user-group rates, or 30-day non-refundable advance tiers
+    why: Blanket discounting does not generate new destination travel demand; it triggers competitor matching, trains guests to wait for sales, and destroys the ADR floor you need when peak season returns
+    proof: RoomPriceGenie and Profitroom revenue management analyses showing a 10% rate cut requires an unrealistic room-night surge during low-demand periods, whereas value-adds preserve ADR and GOPPAR
+    src: https://roompricegenie.com/maximizing-hotel-room-revenue-with-strategic-discounting/
+  - id: RETAIL-299
+    subdomain: front_desk_and_housekeeping_sync
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Checking arriving guests into rooms during busy afternoon turnover windows at a boutique hotel or hostel
+    forbid: DO NOT assign or hand over keys to any room until Housekeeping has flipped PMS status from Vacant Dirty (VD) to Vacant Clean (VC) or Inspected and cleared maintenance flags
+    instead: Enforce a live PMS status gate (VD -> VC -> Inspected) plus an instant housekeeper defect flag that blocks defective rooms as OOS/OOO before Front Desk can assign them
+    why: Checking tired travelers into an uncleaned room or one with a broken lock or leaking sink triggers immediate check-in confrontation, compensation demands, and permanent 1-star review damage
+    proof: Frontdesko hotel housekeeping operational standard requiring strict VD-to-VC-to-Inspected PMS gating and immediate housekeeper work-order flagging before front-desk assignment
+    src: https://frontdesko.app/hotel-housekeeping-checklist
+  - id: RETAIL-300
+    subdomain: preventive_maintenance_and_plant_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Entering a high-occupancy holiday or weekend surge with reduced on-site engineering coverage
+    forbid: NEVER postpone boiler, chiller, pump, or VIP room checks until the Friday evening check-in rush or wait for guests to report weekend failures
+    unless: Small seasonal properties shutting down completely for off-season mothballing
+    instead: Run a Friday afternoon plant and VIP pre-arrival check (boiler pressure gauges, backup pumps set to Auto, smart locks, and HVAC under load) and enforce a 15-min triage / 20-min room-move rule
+    why: Weekend emergency boiler or HVAC failures hit full-house occupancy when parts suppliers are closed and contractor overtime spikes, forcing expensive room rebates and emergency walks
+    proof: StayTidyGM preventive maintenance checklist prescribing Friday afternoon plant/VIP walks, twice-daily Saturday/Sunday 09:00 and 17:00 boiler checks, and 15-min response / 20-min move triage
+    src: https://www.staytidygm.com/guides/hotel-preventive-maintenance-schedule
+  - id: RETAIL-303
+    subdomain: ota_compliance_and_account_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: A guest has already booked through Booking.com or Expedia and you want to avoid paying the 15-25% commission on that active reservation
+    forbid: NEVER message an OTA-booked guest on-platform or via WhatsApp asking them to cancel on Booking.com and rebook direct or wire the fee offline
+    instead: Honor the OTA booking cleanly as contracted and only invite the guest to book direct at check-in or post-stay for future trips
+    why: OTAs run automated keyword and pattern monitoring on internal messages; caught circumvention triggers immediate listing suspension or permanent platform ban, wiping out baseline occupancy overnight
+    proof: r/Bookingcom property-owner and guest case reports documenting Booking.com monitoring off-platform fee-transfer and cancellation solicitations and suspending non-compliant properties
+    src: https://www.reddit.com/r/Bookingcom/comments/1u22dk5/property_owner_asked_me_to_transfer_the_fee/
   - id: RETAIL-205
     subdomain: str_dynamic_pricing
     tier: A
@@ -2693,6 +3079,65 @@ walls:
     why: Paying to bring new customers into a dirty shop or disorganized crew guarantees they never return and warn others away with public reviews.
     proof: Both Tommy Mello (A1 Garage Door Service) and Ryan Gromfin (The Restaurant Boss) stress across operator trainings that marketing cannot fix a broken or messy operation—ads only multiply bad first impressions and burn cash faster.
     src: https://www.contractorgrowthnetwork.com/podcast/scaling-your-contracting-business-w-tommy-mellow/
+  - id: RETAIL-281
+    subdomain: kitchen_plumbing_disposal
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Disposing of rendered bacon grease, pan drippings, or leftover frying oil after cooking
+    forbid: NEVER pour hot bacon fat, meat drippings, or used cooking oil down the kitchen sink drain, even with hot water or dish soap.
+    unless: Using a commercial grease trap or dedicated food-oil recycling container built to intercept lipids before the sewer line.
+    instead: Pour or scrape cooled fat into a disposable jar or tin can for the trash, and wipe greasy skillets with a paper towel before washing.
+    why: Hot liquid oil chills and solidifies like candle wax against cold downstream pipes, trapping food scraps into rock-hard blockages; hot tap water and soap only push the clog farther down the main line.
+    proof: Licensed plumber Juan Martinez documents solidified drain-line grease clogs costing $100-$350 for basic snaking, $250-$600 for branch lines, $400-$1,000+ for hydro-jetting, and $800-$3,000 for after-hours emergency backups.
+    src: https://juanandonlyplumber.com/blog/grease-down-the-drain/
+  - id: RETAIL-285
+    subdomain: food_safety_and_doneness
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: home_cook
+    if: Cooking steaks, roasts, burgers, or poultry where undercooking risks pathogens and overcooking dries out meat
+    forbid: DO NOT guess meat or poultry doneness by cooking time, juice color, or finger-poke tests alone.
+    unless: Thinly sliced deli or stir-fry strips cooked well past boiling/smoking point where core temperature equilibrates almost instantly.
+    instead: "Insert an instant-read digital thermometer into the thickest center away from bone and pull at USDA safe minimums: 145F whole cuts (3-min rest), 160F ground meat, 165F poultry."
+    why: Color and firmness vary wildly with fat content, cut thickness, and aging—hamburgers can brown prematurely before reaching 160F, leaving E. coli alive while chicken breasts dry out from fearful overcooking.
+    proof: USDA FSIS food-safety standards specify minimum internal temperatures of 145F (+3-min rest) for whole beef/pork/lamb, 160F for ground meats, and 165F for poultry, noting visual color is an unreliable pathogen indicator.
+    src: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/how-temperatures-affect-food
+  - id: RETAIL-301
+    subdomain: hvac_and_guestroom_maintenance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: Preparing guestroom HVAC units (PTAC, VTAC, or fan coils) ahead of seasonal temperature swings or full-house holiday weekends
+    forbid: NEVER skip shoulder-season PTAC/fan-coil filter, coil, and condensate drain cleaning right before peak summer heat or winter heating weekends
+    unless: Properties undergoing full off-season mechanical shutoff and winterization
+    instead: Clean or replace filters, flush condensate drain lines to prevent overflow, inspect for musty coil mold, and verify thermostat calibration against a reference thermometer before peak demand hits
+    why: Clogged condensate pans overflow onto carpets and ceilings below during the first humid full-occupancy weekend, taking multiple rooms Out of Order simultaneously
+    proof: ATAC HVAC hotel preventive maintenance guide detailing pre-season PTAC/VTAC filter, coil, and condensate drain clearing plus thermostat calibration to prevent peak-load breakdowns and water leaks
+    src: https://atachvac.com/blog/hotel-preventive-hvac-maintenance
+  - id: RETAIL-302
+    subdomain: front_desk_and_overbooking
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hotel_general_manager
+    if: A channel-sync lag or late stayover extension forces your boutique hotel or hostel into an overbooked night with zero remaining beds or rooms
+    forbid: "NEVER tell an arriving guest with a confirmed reservation \"we are full\" at the desk without already holding a confirmed walked room and transport"
+    instead: Maintain pre-negotiated walk agreements with equal-or-better nearby properties, secure the replacement room before the guest arrives, pay the rate difference and taxi, and offer a goodwill perk proactively
+    why: Leaving a booked traveler stranded at night with no alternative turns a recoverable inventory glitch into an OTA breach penalty, credit card chargeback, and scorched-earth public review
+    proof: Kimchee small-property overbooking guide detailing real-time two-way channel manager sync plus pre-arranged neighbor walk agreements covering transfer and price difference
+    src: https://kimchee.io/blog/overbooking-prevention-small-property
   - id: RETAIL-274
     subdomain: bread_fermentation_physics
     tier: B
@@ -2708,3 +3153,48 @@ walls:
     why: "Yeast and lactic acid bacteria rates shift sharply with dough temperature, causing clock-based schedules to wildly under- or over-proof; meanwhile, yeast in autolyse triggers premature gas/acid production and salt's hygroscopic pull tightens gluten before full hydration."
     proof: "ChainBaker's 'How Bread Dough Temperature Affects Fermentation' and 'Baking Step Number 2: Autolyse' establish the 24-26 °C (75-79 °F) final dough temperature benchmark for predictable yeast/LAB activity and show flour-water autolyse boosts extensibility without premature fermentation or salt tightening."
     src: https://www.chainbaker.com/baking-step-number-2-autolyse/
+  - id: RETAIL-283
+    subdomain: tool_care_and_longevity
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Cleaning chef knives, paring knives, or wooden-handled kitchen blades after prep
+    forbid: NEVER put good chef knives or high-carbon kitchen blades into an automatic dishwasher.
+    unless: Cheap stamped stainless utility or butter knives explicitly rated dishwasher-safe that you replace rather than hone.
+    instead: Hand-wash immediately with warm soapy water, rinse, and dry completely with a towel before placing on a magnetic strip or knife block.
+    why: High-pressure water jets slam the thin cutting edge against racks and silverware, while caustic detergent and prolonged steam heat pit the steel and crack wood or riveted handles.
+    proof: Practitioner consensus across r/chefknives and line-cook threads documents abrasive detergent etching, edge rolling from utensil collision, handle delamination, and flash rusting from dishwasher cycles.
+    src: https://www.reddit.com/r/chefknives/comments/1hiclt2/given_the_choice_between_leaving_knives_to_rudt/
+  - id: RETAIL-284
+    subdomain: cookware_care
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Washing a seasoned cast iron or carbon steel pan after searing or baking
+    forbid: NEVER put a cast iron skillet in the dishwasher or leave it soaking submerged in the sink.
+    unless: You are intentionally stripping failed seasoning down to bare iron with lye or electrolysis to re-season from scratch.
+    instead: Wash by hand with warm water (and a drop of modern dish soap if needed), scrub stuck bits, dry immediately on a low burner, and wipe on a microscopic coat of oil.
+    why: Hours of hot steam and alkaline dishwasher detergent strip away polymerized oil seasoning and trigger rapid oxidation, leaving the cooking surface rusted and sticky.
+    proof: Line cooks and home cooks on r/Cooking and r/AskCulinary document stripped seasoning and flash rust within a single dishwasher cycle, confirming modern lye-free dish soap by hand is safe when dried promptly.
+    src: https://www.reddit.com/r/Cooking/comments/62sobw/cast_iron_bottom_rack_or_top_in_the_dishwasher/
+  - id: RETAIL-286
+    subdomain: thermal_searing_technique
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: home_cook
+    if: Searing chicken thighs, steaks, scallops, or mushrooms in a frying pan
+    forbid: NEVER drop wet protein into a cold or overcrowded skillet expecting a crisp brown crust.
+    unless: You are intentionally braising, poaching, or sweating aromatics in covered liquid rather than building a Maillard crust.
+    instead: Pat surfaces bone-dry with paper towels (or dry-brine uncovered in the fridge), preheat the pan until oil shimmers, and sear in uncrowded batches with air gaps between pieces.
+    why: "Water on meat or trapped steam from crowded pieces consumes the pan's thermal energy in evaporation at 212F, boiling the exterior gray and rubbery instead of browning."
+    proof: "Culinary science consensus on r/AskCulinary and r/Cooking notes surface moisture clamps pan temperature at water's 212F boiling point, blocking the 300F+ Maillard browning reaction until liquid boils off."
+    src: https://www.reddit.com/r/AskCulinary/comments/c0xdmj/i_know_youre_supposed_to_pat_meat_dry_to_get_a/

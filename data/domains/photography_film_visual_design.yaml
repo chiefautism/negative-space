@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Film, Photography & Data Viz
 focus: 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts
 stats:
-  total: 216
+  total: 227
   code_provable: 12
-  informal_only: 204
-  diamond_s3: 35
+  informal_only: 215
+  diamond_s3: 37
 walls:
   - id: VIS-080
     subdomain: copyright_claim_assignment_standing
@@ -198,6 +198,21 @@ walls:
     why: Full utilization on underpriced or scope-creeping fixed-fee shoots merely accelerates senior creative burnout at a collapsed ABR, turning busy quarters into high-attrition cash crunches.
     proof: Parakeeto capacity benchmarks show healthy delivery staff operate at 65-80% weekly (50-60% company-wide annualized), while sustained >85% utilization triggers burnout, quality defects, and masks depressed ABR on over-serviced accounts.
     src: https://parakeeto.com/blog/resource-utilization-capacity-planning-for-marketing-agency-2/
+  - id: VIS-316
+    subdomain: prepress_bleed_trapping
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Placing white vector marks, knockouts, or reversed text over colored backgrounds in Illustrator or InDesign before plate output
+    forbid: NEVER export print PDFs with white vector logos or text set to Overprint instead of Knockout
+    unless: White channel is a named Spot White ink plate (e.g., opaque white ink underprint on clear BOPP/metallic film) intentionally set to overprint CMYK or substrate
+    instead: "Strip any accidental Overprint Fill/Stroke flags from all white objects and inspect every final PDF in Acrobat Output Preview with \"Simulate Overprinting\" toggled on before sending to press"
+    why: In standard CMYK separation, white represents 0% ink; setting 0% ink to overprint instructs the RIP not to knock out the background plates below it, so the underlying color prints solidly straight through the missing white object.
+    proof: "PrintPlanet thread #23247 and PaperPrintServices prepress logs show white vectors (0% CMYK) accidentally flagged Overprint look normal in standard PDF readers yet vanish 100% on RIP plates unless checked via Acrobat Simulate Overprinting."
+    src: https://printplanet.com/threads/white-cmyk-overprints.23247/
   - id: VIS-123
     subdomain: color_management
     tier: A
@@ -460,6 +475,21 @@ walls:
     why: Unlimited monthly retainers without a concurrency gate let one demanding client queue 5-8 parallel projects simultaneously, collapsing turnaround SLAs and turning lean unit economics deeply negative.
     proof: Brett Williams (Designjoy) scaled a productized design agency to multi-million dollar revenue at ~95-99% margin with zero employees and ~$95/mo software overhead by enforcing a strict 1-active-request queue and no meetings.
     src: https://startupfounderstories.com/stories/brett-williams-designjoy
+  - id: VIS-317
+    subdomain: offset_press_ink
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: print_packaging_prod
+    if: Printing heavy coverage of Pantone Reflex Blue on coated or matte offset sheets scheduled for tight-turnaround bindery finishing
+    forbid: DO NOT run heavy Pantone Reflex Blue solids into immediate cutting, folding, or saddle-stitching without ink substitution or extended cure rest
+    unless: Press is running UV-cured or LED-UV ink systems that cross-link Pigment Blue 61 instantly under UV lamps rather than relying on slow oxidation
+    instead: "Substitute an \"Imitation Reflex Blue\" mix (carbazole violet + process blue) when client approval allows, or lift small stack heights, rest sheets over a weekend, and seal with compatible aqueous coating"
+    why: Alkali blue pigment particles lack crystalline packing and trap moisture/fountain solution, creating a brittle, porous surface skin that passes finger-touch checks yet smears and burnishes under bindery clamp and folder roller friction.
+    proof: "PrintPlanet thread #22617 and Samco Printers press logs show Pigment Blue 61 (alkali blue) requires ~2x ink film thickness and forms a porous sponge-like film that feels \"false dry\" to touch yet scuffs and rubs off during folding/cutting."
+    src: https://printplanet.com/threads/imitation-reflex-blue.22617/
   - id: VIS-131
     subdomain: perceptual_color
     tier: B
@@ -844,6 +874,36 @@ walls:
     why: Once ad spend touches a video, consumer platform music licenses void immediately. If background music is flattened onto the vocal track, editors cannot strip the copyrighted song without destroying the voiceover, forcing costly reshoots while ad accounts accumulate copyright strikes.
     proof: UGC.ng (1,650+ vetted creators) documents that Meta Rights Manager and YouTube Content ID strip audio into dead silence or reject ads within 48 hours of paid launch—resetting learning and triggering Business Manager IP strikes—because Sony/Universal/Warner blanket licenses cover organic posts only and forbid paid ads
     src: https://ugc.ng/blog/commercial-music-rights-in-ugc-ads
+  - id: VIS-312
+    subdomain: offset_press_ink
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Building deep blacks, heavy shadow gradients, or dense multi-color backgrounds for sheetfed or web offset printing
+    forbid: "NEVER exceed the substrate's Total Ink Coverage limit (>300–320% coated, >240–260% uncoated) in CMYK shadows"
+    unless: Running UV-cured offset or UV-inkjet presses where instant UV lamp polymerization cures heavy ink films before sheet stacking
+    instead: Run Acrobat Output Preview / RIP ink-limit checks with the target ICC profile to cap Total Area Coverage at 300% on coated stock (240–260% uncoated) and build rich blacks cleanly (e.g., C60 M40 Y40 K100)
+    why: Offset paper fibers cannot absorb >300% wet ink fast enough before sheets hit the delivery pile, transferring wet ink onto the back of the sheet above (set-off) and gluing stacks together.
+    proof: Sun Print Solutions and CIS offset shops (Druk-S) enforce a 300–340% TAC cap on coated sheetfed paper and 240–260% on uncoated stock; 400% CMYK builds prevent ink absorption and cause delivery-pile smudging and sheet bricking.
+    src: https://sunprintsolutions.com/in-offset-printing-proper-ink-coverage-is-critical-for-success/
+  - id: VIS-313
+    subdomain: prepress_bleed_trapping
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Setting fine legal text, ingredient lists, or thin reversed sans-serif/serif type in white over dark multi-ink process artwork
+    forbid: NEVER knock out tiny 5–8pt white text or hairline graphics out of a 4-color CMYK background
+    unless: Printing a solid Pantone spot color background where the reversed text knocks out of a single physical plate with zero multi-plate registration error
+    instead: Increase reversed type above 8–9pt in a bolder weight, simplify the background beneath small white copy to 1–2 solid ink plates (e.g., 100% K only), or apply subtle stroke/trapping per press tolerances
+    why: Four separate CMYK plates must align simultaneously around microscopic negative-space gaps; even normal 0.1 mm press jitter pushes cyan, magenta, or yellow dots across thin letter stems and closes counters.
+    proof: GPX Method and Kete Group registration logs show 4-color presses drift 0.05–0.2 mm across plates from sheet stretch and mechanical play; knocking 5–8pt white letters out of 4 plates bleeds colored ink into counters and makes text unreadable.
+    src: https://gpxmethod.com/en/risorse/fuori-registro-stampa
   - id: VIS-059
     subdomain: vlm_misleader_detection
     tier: A
@@ -2288,6 +2348,36 @@ walls:
     why: Giving away raw footage for free transfers your high-margin repurposing and cutdown revenue to an in-house junior editor or cheaper competitor while turning your lighting and direction into an unpaid asset library.
     proof: Video production contract benchmarks (Creatives Grab Coffee & Cabana Studio) show agencies price raw footage buyouts as a +30% to +50% add-on over base production fees to offset cannibalized future editing revenue.
     src: https://www.creativesgrabcoffee.com/video-production-contracts-protect-your-business/
+  - id: VIS-314
+    subdomain: prepress_color
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Formatting paragraphs, captions, nutritional tables, or thin dark rules over white or tinted CMYK backgrounds
+    forbid: DO NOT set small black body text (<12pt) or fine black rules in 4-color Rich Black or set them to knockout
+    unless: Large display headlines or solid blocks (>18–24pt) sitting over white paper where 100% K alone looks washed-out charcoal and controlled Rich Black depth is required
+    instead: Build all black text under 12pt strictly as 0C 0M 0Y 100K and set it to Overprint so black ink prints cleanly atop underlying tints without leaving registration gaps
+    why: Any microscopic misregistration between four plates creates fuzzy multi-colored fringes around small letters, while knocking out 100% K over colored backgrounds exposes hairline white paper gaps whenever sheets stretch.
+    proof: PrintPlanet pressroom threads and VSL Print prepress rules warn that 4-channel Rich Black text under 12pt develops cyan/magenta halo ghosts on minor plate drift, whereas 100% K set to overprint prevents white gap halos.
+    src: https://printplanet.com/threads/word-pdf-rgb-cmyk-problems-for-a-new-self-publishing-author-help-please.273770/page-2
+  - id: VIS-315
+    subdomain: packaging_dieline_finishing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: print_packaging_prod
+    if: Preparing luxury packaging or covers with metallic hot-foil stamping, blind emboss, or selective spot UV varnish
+    forbid: NEVER submit hot foil stamping or spot UV varnish artwork embedded as raster CMYK pixels
+    unless: Running digital inkjet raised spot UV (e.g., Scodix/MGI) whose RIP accepts 300–600 dpi grayscale height maps explicitly requested by the shop
+    instead: Separate finishing artwork onto its own dedicated 100% black Spot Color vector layer (e.g., Varnish/Foil) set to Overprint, keeping strokes >=0.25–0.5pt (0.3 mm) with a 0.2–0.5 mm trap overlap if abutting ink
+    why: Brass stamping dies are etched from clean vector paths and screen-coated UV spreads physically across sub-0.3 mm gaps; embedding finishing masks into CMYK plates forces manual redraw or causes visible misalignment.
+    proof: Pergament Packaging and Esko prepress specs require pure vector spot channels tagged Overprint for brass foil dies and UV screens; fine lines under 0.3 mm bridge shut and rasterized masks shift off-register during die stamping.
+    src: https://pergament.md/blog-ru/5-oshibok-v-makete-upakovki/
   - id: VIS-061
     subdomain: chart_multilingual_localization
     tier: B
@@ -2518,6 +2608,66 @@ walls:
     why: Changing one narrative premise after principal photography or rough-cut assembly forces re-shoots, re-recorded narration, and full timeline rebuilds that wipe out the entire production margin.
     proof: The Futur and Creatives Grab Coffee video production contract playbooks document that skipping pre-production written sign-off turns rough-cut reviews into structural discovery, multiplying post-production hours past fixed budgets.
     src: https://www.creativesgrabcoffee.com/video-production-contracts-protect-your-business/
+  - id: VIS-307
+    subdomain: prepress_color
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Preparing brand artwork, photos, or vector packaging layouts for commercial offset or digital press production
+    forbid: NEVER export or send RGB artwork files to a commercial offset or packaging printer
+    unless: Print job uses a dedicated expanded-gamut hexachrome/RGB-workflow photo lab or inkjet fine-art printer explicitly requesting sRGB/AdobeRGB
+    instead: "Convert all artwork to CMYK early using the shop's target ICC profile (e.g., GRACoL2006_Coated1v2 or FOGRA39) and manually adjust out-of-gamut colors before export"
+    why: Additive screen RGB contains neon and saturated shades physically impossible to reproduce with subtractive CMYK ink on paper, so unmonitored RIP conversion clips and muddies colors unpredictably.
+    proof: UPrinting and Thysse commercial prepress workflows report that RIP auto-conversion of sRGB electric blues and bright greens shifts prints into muddy purple or gray; shops require GRACoL2006_Coated1v2 (NA) or FOGRA39 (EU/CIS) CMYK profiles.
+    src: https://www.uprinting.com/blog/top-10-print-errors-and-how-to-prevent-them/
+  - id: VIS-308
+    subdomain: prepress_bleed_trapping
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Laying out full-bleed cards, brochures, labels, or custom folding cartons for guillotine trimming or die-cutting
+    forbid: NEVER terminate background fills, photos, or flood colors flush at the trim line without bleed
+    unless: Printing bordered layouts with an intentional uniform white paper margin wider than 5 mm around all edges
+    instead: Extend all edge-touching graphics at least 3 mm (0.125 in) past the trim line on sheetfed work and 5 mm on packaging or bound booklets, keeping live elements 3–4 mm inside trim
+    why: High-speed paper stacks shift slightly under clamp pressure and guillotine blades or steel-rule dies drift by fractions of a millimeter, exposing raw white stock along cut edges if ink stops at the trim line.
+    proof: VSL Print (NYC) and Pergament Packaging prepress guides specify 3 mm (0.125 in) bleed for flat sheetfed work and 5 mm for packaging/multi-page runs because guillotine and die-cutter mechanical tolerances leave white unprinted edge slivers.
+    src: https://www.vslprint.com/blog/what-are-common-offset-printing-mistakes-8-expert-tips-to-avoid
+  - id: VIS-309
+    subdomain: prepress_typography
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Submitting Illustrator, InDesign, CorelDRAW, or PDF print masters to an outside print shop or packaging converter
+    forbid: DO NOT send open native files or PDFs with unembedded or unoutlined live fonts to press
+    unless: Shop explicitly requests live editable text with packaged font files because last-minute regulatory copy edits must happen on their prepress desk
+    instead: Keep an editable master file for yourself, then convert all text to vector outlines/curves on the print copy or export PDF/X-1a or PDF/X-4 with 100% font embedding verified
+    why: Prepress RIP stations almost never hold proprietary client font licenses; without embedded glyphs or vector curves, the RIP silently swaps fonts, destroying spacing, kerning, and line breaks across plates.
+    proof: Thysse commercial prepress operators document that missing font files trigger automatic RIP substitution to Courier or Times New Roman, causing text reflow and broken layouts; shops mandate outlined curves or verified PDF/X-1a/X-4 embedding.
+    src: https://thysse.com/blog/avoiding-common-prepress-mistakes-a-complete-guide-to-flawless-print-production/
+  - id: VIS-311
+    subdomain: barcode_print_qa
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: print_packaging_prod
+    if: Placing UPC, EAN, or GS1 barcodes on retail cartons, pouches, metallic foil bags, or colored kraft packaging
+    forbid: NEVER print retail barcodes in red/warm inks, on raw metallic foil, or with clipped quiet zones
+    unless: Using a strictly internal 2D QR/DataMatrix read solely by optical camera imagers that have been validated on the final substrate
+    instead: Print dark bars (black, dark blue, or dark green) inside a solid matte white opaque box preserving full GS1 quiet zones, and verify with a calibrated ISO/IEC verifier rather than a phone camera
+    why: Retail laser scanners rely on high optical contrast in red light; red bars disappear, shiny substrates bounce glare into the sensor, and porous kraft dot-gain swells dark bars into adjacent spaces.
+    proof: GS1 US and Soontomax packaging guides warn that red/warm bars reflect 630–670 nm red laser scanners as white space, bare foil blinds sensors via specular glare, and clipped quiet zones fail POS scans—requiring an ISO/IEC verifier grade check.
+    src: https://www.gs1us.org/upcs-barcodes-prefixes/how-to-use-your-upc-barcodes/place-barcodes-on-products
   - id: VIS-272
     subdomain: commercial_print_prepress
     tier: A
@@ -2608,3 +2758,18 @@ walls:
     why: Teams routinely log 75% of their week to client codes that producers later write off because fixed-fee or retainer caps were already breached, hiding chronic underpricing until cash runs dry.
     proof: "Agency Management Institute (AMI \"Billability vs. Utilization\") and Parakeeto benchmark >=75% logged billability against >=60% realized utilization; the gap exposes unbilled over-servicing and write-offs."
     src: https://agencymanagementinstitute.com/billability-vs-utilization/
+  - id: VIS-310
+    subdomain: packaging_dieline_finishing
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: CIS
+    role: print_packaging_prod
+    if: Positioning typography, regulatory copy, or graphic borders on folding cartons, tri-fold brochures, or presentation folders
+    forbid: NEVER place small text, thin borders, or barcodes directly across dieline crease and score lines
+    unless: Artwork is an intentional wrap-around background pattern or continuous graphic engineered specifically to bridge a scored spine with soft-crease relief
+    instead: Offset all text, logos, and critical graphics at least 3–5 mm away from every score, fold, and crease line, keeping dieline strokes on a separate non-printing spot layer
+    why: Creasing rules compress and stretch board fibers along the fold, cracking solid ink layers and distorting or swallowing small characters right at the crease hinge.
+    proof: Flyer-Online (CIS print shop) and Morice Packaging dieline specs require a 3–5 mm safe margin from crease lines (bigovka) because mechanical folding fractures ink on heavy cardstock and pulls text into the fold gutter.
+    src: https://flyer-online.ru/blog/top-8-oshibok-v-maketah-poligrafii-k-chemu-oni-privodjat-na-praktike

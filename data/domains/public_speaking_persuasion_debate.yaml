@@ -3,9 +3,9 @@ pillar: 05-media-and-craft
 title: Public Speaking & Rhetoric
 focus: Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede
 stats:
-  total: 59
+  total: 69
   code_provable: 7
-  informal_only: 52
+  informal_only: 62
   diamond_s3: 11
 walls:
   - id: SPEAK-056
@@ -554,6 +554,51 @@ walls:
     why: "Spending debate clock time defending yourself signals weakness and concedes the opponent's framing—\"if you defend yourself, you're already losing\"—whereas counter-attacking first flips defensive pressure back onto the rival before you pitch."
     proof: "IE Insights (\"Public Speaking Tricks Politicians Use\", part 2) contrasting media bridging with debate bridging: \"If you defend yourself, you're already losing\" so speakers counter-attack the attacker and then sell."
     src: https://www.youtube.com/watch?v=jtgV7QhPrIA
+  - id: SPEAK-138
+    subdomain: competitive_rebuttal
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Questioning an opponent during debate cross-examination, crossfire, or a hostile policy Q&A
+    forbid: "NEVER ask open-ended \"how\" or \"what do you think\" questions during cross-examination that hand control of the floor back to your opponent"
+    unless: Unless you are in an exploratory negotiation discovery call where your goal is getting the counterpart to talk freely rather than scoring debate points.
+    instead: "Ask tight binary (\"Yes/No\" or \"Either/Or\") questions mapped to a pre-planned speech implication, and politely reclaim your time once they answer"
+    why: Open-ended questions invite a skilled opponent to filibuster, burn down your clock, and re-deliver their strongest talking points on your time.
+    proof: "Atlanta Urban Debate League and NSDA coaching guides train debaters to lock opponents into binary questions and cut off filibustering (\"Thank you, you've answered my question, I'll reclaim my time\") rather than asking open questions."
+    src: https://www.atlantadebate.org/pf-rebuttals-and-blocks
+  - id: SPEAK-139
+    subdomain: competitive_rebuttal
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Delivering a closing rebuttal, final focus, or summary response in a structured debate or formal review
+    forbid: NEVER introduce brand-new arguments or evidence in late summary or rebuttal speeches instead of extending and weighing existing points
+    unless: Unless directly answering a brand-new point or distortion raised by the opposing speaker in the immediately preceding speech.
+    instead: Signpost each opponent point in order and apply DR. MO (Deny, Reverse/Turn, Minimize, Outweigh) to extend earlier arguments and win the evaluation framework
+    why: "Debate judges disregard late-breaking new contentions on the flow, while leaving an opponent's earlier points unanswered (\"dropped\") concedes them automatically."
+    proof: "Atlanta Urban Debate League's Public Forum Rebuttal guide budgets 20-30 seconds to framework comparison, ~3 minutes to ordered contention refutation via DR. MO, and 30-45 seconds to extending existing arguments using pre-written blocks."
+    src: https://www.atlantadebate.org/pf-rebuttals-and-blocks
+  - id: SPEAK-141
+    subdomain: executive_memos
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Running a strategic proposal review or executive decision meeting where complex trade-offs must be evaluated honestly
+    forbid: NEVER allow bullet-point slide decks or bullet-filled docs to replace complete-sentence narrative memos in high-stakes decision reviews
+    unless: Unless the format is an external keynote, live product demo, or quick 15-minute tactical check-in where a one-page brief suffices.
+    instead: "Require a 4-6 page narrative memo written in full sentences and start the meeting with 10-30 minutes of silent \"study hall\" reading before anyone speaks"
+    why: Bullet points let authors hint at ideas without connecting cause and effect, whereas complete narrative sentences expose flawed logic and ensure every attendee actually reads the facts before speaking.
+    proof: "In his June 9, 2004 S-team email banning PowerPoint (explicitly closing the \"bullet points in Word\" loophole) and 2023 remarks, Jeff Bezos noted silent reading of a 6-page narrative takes ~30 minutes and prevents presenters from hiding sloppy thinking."
+    src: https://www.seabridge.space/post/the-amazon-6-page-memo-writing-that-forces-clarity
   - id: SPEAK-048
     subdomain: cross_cultural_qa_interpretation
     tier: B
@@ -664,3 +709,107 @@ walls:
     why: Novel concepts require mental effort to process and get dismissed or forgotten, whereas repeating a digestible slogan exploits the illusory-truth effect—familiarity reduces cognitive friction and causes listeners to assign truth to the claim.
     proof: "IE Insights (\"Public Speaking Tricks Politicians Use\", part 2) explaining the illusory-truth effect with Donald Trump's repeated \"drain the swamp\" slogan catching on purely through repetition."
     src: https://www.youtube.com/watch?v=jtgV7QhPrIA
+  - id: SPEAK-140
+    subdomain: stage_blocking
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Telling a multi-scene story or presenting contrasting options on a physical stage or front-of-room space
+    forbid: NEVER pace aimlessly across the stage or step back over spots where you previously anchored earlier characters or scenes
+    unless: Unless constrained behind a fixed podium microphone where walking off-spot cuts your audio.
+    instead: Let physical story actions drive every step and lock distinct characters, objects, or timelines to fixed spots on stage for consistent visual callbacks
+    why: Unmotivated pacing leaks nervous energy and blurs transitions, whereas spatially consistent anchors let the audience instantly recall earlier emotions just by watching where you stand.
+    proof: "1999 Toastmasters World Champion Craig Valentine (\"3 Staging Strategies\") warns speakers to remember every stage placement from start to finish so they never accidentally \"have lunch on your uncle's grave\" by drifting across an earlier scene."
+    src: https://craigvalentine.com/3-staging-strategies-to-help-your-audience-really-see-your-speech/
+  - id: SPEAK-132
+    subdomain: slide_delivery
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Presenting a talk, pitch, or quarterly briefing with projected slides in front of a live room
+    forbid: NEVER turn your back to the room to read bullet-heavy slides or a longhand script verbatim
+    unless: Only read verbatim when quoting exact legal language, formal motions, or safety warnings where a single word cannot change.
+    instead: Build slides as visual anchors for the audience and deliver your spoken points directly to the room from short cue keywords
+    why: Audiences read much faster than you speak, so reciting text on screen breaks eye contact, makes you look underprepared, and causes listeners to tune out in seconds.
+    proof: Media and presentation coach Steve Bustin (Brighton Business School) and Ashley Barriteau (Mic Drop Workshop) warn that reading slides or longhand scripts breaks audience connection and leaves you stranded if the projector fails.
+    src: https://blogs.brighton.ac.uk/bbsblog/2017/03/23/the-10-things-youre-doing-wrong-in-your-presentations-and-how-to-fix-them-by-steve-bustin/
+  - id: SPEAK-133
+    subdomain: speech_openings
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Stepping up to speak when you feel nervous, rushed, hoarse, or handed imperfect slides
+    forbid: NEVER open your presentation with an apology or self-deprecating disclaimer about nerves, time, or slide quality
+    unless: Only acknowledge a disruption after delivering your opening hook if a severe audio loss or literal emergency blocks comprehension.
+    instead: Plant your feet, pause briefly, and open immediately with your prepared hook, key statistic, or core recommendation
+    why: An opening apology drops your vocal energy, puts you on the back foot, and primes a sympathetic audience to look for weaknesses they otherwise would have ignored.
+    proof: "Speech coaches Jamie Silva (Silva Speech Coaching, \"Never explain, never apologize\"), Steve Bustin, and Ashley Barriteau (Mic Drop Workshop) document that novice speakers sabotage middling-to-good talks upfront by flagging flaws nobody noticed."
+    src: https://micdropworkshop.com/blog/public-speaking-mistakes
+  - id: SPEAK-134
+    subdomain: meeting_design
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Scheduling a meeting to resolve an operational choice, budget trade-off, or project blocker
+    forbid: DO NOT book a default 60-minute calendar block with a vague topic title, a crowded invite list, and no named decision owner
+    unless: Unless the session is an open-ended brainstorm or team retrospective where exploration rather than a single decision is the explicit goal.
+    instead: Write the exact decision question and options in a one-page pre-read, invite only 2-3 required people, book a short slot, and log a named owner and deadline
+    why: Without a written question and pre-read, half the hour is burned figuring out what is being decided, and without a named owner the exact same issue resurfaces next week.
+    proof: "OakTech Systems (\"Book the Decision, Not the Hour\") and First Round Review's 100+ board-meeting analysis show default hour-long slots expand to fill the calendar with live data readouts and leave zero accountability without a decision log."
+    src: https://www.oaktechsystems.com/decision-meetings-book-the-decision-not-the-hour/
+  - id: SPEAK-135
+    subdomain: qa_facilitation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: "Fielding spoken questions from an unmic'd audience during a live talk, town hall, or streamed panel"
+    forbid: NEVER answer an off-mic audience question directly without first repeating or summarizing it into your microphone
+    unless: Unless the questioner already spoke clearly into a working audience roving mic audible to both the room and any livestream or recording.
+    instead: Repeat or concisely summarize the question into your microphone, pause 2 seconds, and then deliver your answer to the whole room
+    why: "Most of the room and anyone watching a recording cannot hear an unmic'd questioner, leaving listeners lost—while repeating the question cleanly buys you 2-3 seconds to compose a sharp answer."
+    proof: Mic Drop Workshop and executive speaking coaches treat repeating or bridging every question into the mic as a mandatory audio-and-pacing safeguard so room attendees and recordings do not miss half the exchange.
+    src: https://micdropworkshop.com/blog/public-speaking-mistakes
+  - id: SPEAK-136
+    subdomain: vocal_pacing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Feeling heart-rate spikes and nerves at the start of a talk or right after stumbling over a phrase
+    forbid: "DO NOT speed up your delivery or fill every pause with \"um,\" \"like,\" or \"so\" to outrun nervous energy"
+    instead: Deliberately slow down to a tempo that feels uncomfortably slow to you and replace every filler word with a silent breath
+    why: Adrenaline warps your internal clock so a frantic sprint feels normal to you while leaving listeners three slides behind, and filler-heavy speaker reels get speakers rejected by event buyers.
+    proof: Ashley Barriteau (Mic Drop Workshop) advises recording a 3-minute baseline to physically count filler words, then practicing at an uncomfortably slow pace that normalizes when stage adrenaline kicks in.
+    src: https://micdropworkshop.com/blog/public-speaking-mistakes
+  - id: SPEAK-137
+    subdomain: meeting_design
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Running a board meeting, executive review, or recurring team sync where background metrics already exist
+    forbid: NEVER spend live meeting minutes walking slide-by-slide through historical metrics and status updates attendees could read beforehand
+    unless: Unless breaking operational data arrived minutes before the meeting and no pre-read window existed.
+    instead: Send background metrics in a written pre-read ahead of time and dedicate live room time to 2-4 substantive debates and unresolved trade-offs
+    why: Reciting known numbers live drains executive attention before the room ever reaches the hard strategic trade-offs that actually require real-time debate.
+    proof: "Drawing on 100+ board meetings, First Round Review notes that bad meetings recite pre-read updates (\"dog-and-pony shows\") while effective ones protect room time for 2-4 critical conversations that pressure-test thinking."
+    src: https://review.firstround.com/board-meetings-101-for-early-stage-founders/

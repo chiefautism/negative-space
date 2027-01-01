@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Electrical Engineering & Thermal
 focus: Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 stats:
-  total: 135
+  total: 138
   code_provable: 70
-  informal_only: 65
-  diamond_s3: 34
+  informal_only: 68
+  diamond_s3: 35
 walls:
   - id: EE-006
     subdomain: emi_shielding_usb
@@ -357,6 +357,21 @@ walls:
     why: "Internal ECM low-side MOSFET drivers lack individual replaceable fuses; leaving the root-cause shorted coil or solenoid plugged in repeats the exact overcurrent destructive transient on the new ECU's silicon die."
     proof: "Pine Hollow Auto Diagnostics PCM driver case studies: an internally shorted ignition coil primary draws massive current spikes through the PCM's internal solid-state MOSFET driver, instantly frying the brand-new replacement computer on first key-on."
     src: https://www.youtube.com/@PineHollowAutoDiagnostics
+  - id: EE-214
+    subdomain: short_diagnostics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Diagnosing a shorted main system bus rail (such as MacBook PPBUS_G3H at ~12.6V) reading under 20 ohms to ground
+    forbid: NEVER inject voltage onto a shorted MacBook PPBUS_G3H rail before measuring resistance directly from PPBUS_G3H to the CPU/GPU Vcore coils
+    unless: PPBUS_G3H-to-Vcore coil resistance measures high (>50 ohms), confirming the short is isolated to a PPBUS_G3H filter capacitor rather than a high-side Vcore FET
+    instead: Measure ohm resistance between PPBUS_G3H and every CPU/GPU Vcore inductor first; if it reads under 1 ohm (0.3-0.8 ohms), pull the shorted high-side Vcore MOSFET and re-test before applying any power
+    why: A shorted high-side Vcore DrMOS/MOSFET fuses the 12.6V PPBUS_G3H bus straight into the 1V CPU silicon; injecting even 2V-3V onto PPBUS_G3H drives heavy current through the blown FET directly into the CPU die, guaranteeing permanent processor death
+    proof: "Repair.wiki's MacBook Pro A1708 PPBUS_G3H repair guide warns that 0.3-0.8 ohms between PPBUS_G3H and CPU Vcore coils indicates a shorted high-side CPU MOSFET bridging main bus power straight into the CPU"
+    src: https://repair.wiki/w/MacBook_Pro_A1708_Not_turning_on,_PPBUS_G3H_shorted_to_ground_repair
   - id: EE-101
     subdomain: mixed_signal_pcb_grounding
     tier: A
@@ -1269,6 +1284,21 @@ walls:
     why: Commercial ceilings routinely bundle unswitched emergency circuits and 3-phase shared neutrals inside the same fixture box; 277V punches through dry skin resistance far more easily than 120V, and opening a shared neutral while standing on a ceiling T-bar grid puts lethal phase potential across your hands.
     proof: "NIOSH FACE 277V commercial lighting electrocution reports (e.g., NJ9006, MD94022, GA87-34 in CDC stacks) document fatal worker electrocutions on ladders and lifts from unswitched 277V feeds and live shared neutrals in \"switched-off\" ceiling boxes."
     src: https://stacks.cdc.gov/view/cdc/164499
+  - id: EE-213
+    subdomain: short_diagnostics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Using a bench power supply or short-killer tool to thermally locate a shorted capacitor on an unknown or low-voltage motherboard rail
+    forbid: "NEVER inject 5V, 12V, or charger-level 19V into a shorted logic board rail without first verifying the rail's nominal voltage on the schematic"
+    unless: Primary battery or charger input buses (such as 12.6V PPBUS_G3H) after explicitly verifying high resistance (>50 ohms) to all CPU/GPU Vcore inductors
+    instead: Start voltage injection strictly at 1.0V with a 2A-3A current limit while scanning with a thermal camera or 99% isopropyl alcohol evaporation
+    why: Delicate 0.8V-1.2V silicon rails like CPU Vcore and 1.0V PCH sit directly downstream; injecting 5V+ instantly destroys the processor or PCH die before a shorted MLCC decoupling capacitor ever heats up
+    proof: NorthridgeFix and Louis Rossmann short-injection protocols mandate starting at 1.0V (2-3A limit) because Vcore and PCH rails natively operate at 0.8V-1.2V and die irreversibly if hit with 5V or 19V
+    src: https://northridgefix.com/shop/test-tools/power-supply-short-injection-detector-with-voltage-and-current-control/
   - id: EE-102
     subdomain: mixed_signal_pcb_layout_partitioning
     tier: A
@@ -1645,6 +1675,20 @@ walls:
     why: Standard mains-powered oscilloscopes tie all BNC outer shields directly to AC Protective Earth; connecting the ground clip to any non-earth-referenced potential establishes a low-impedance short-circuit path through the probe lead and scope chassis.
     proof: "EEVblog #279 (Dave Jones, 'How NOT To Blow Up Your Oscilloscope!') demonstrates that the probe ground clip connects directly through the coax shield to the BNC shell and mains Protective Earth (PE); clipping it to a 120V/230V hot or neutral-offset node creates a dead short straight to earth, vaporizing the probe wire, PCB traces, or scope front-end."
     src: https://www.eevblog.com/2012/05/18/eevblog-279-how-not-to-blow-up-your-oscilloscope/
+  - id: EE-212
+    subdomain: battery_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Extracting a puffed, swollen, or soft-pouch lithium-ion battery glued into a laptop palmrest or smartphone housing
+    forbid: NEVER wedge, lever, or pry under a swollen lithium-ion battery with sharp metal spatulas, scalpels, or flathead screwdrivers
+    instead: Drip 99% isopropyl alcohol along the adhesive perimeter to dissolve the glue, lift gently with a blunt plastic card or spudger, and immediately place the removed pack in a sand-filled fireproof bucket
+    why: Swollen pouches are pressurized with flammable electrolyte vapor and strained separator layers; a single metal nick shorts the cathode and anode directly, triggering instant thermal runaway and a 700C+ chemical jet fire
+    proof: iFixit swollen battery safety protocols mandate never puncturing, bending, or prying pressurized cells with metal tools and require non-conductive adhesive softening plus sand or metal bucket containment for e-waste disposal
+    src: https://www.ifixit.com/Wiki/What_to_do_with_a_swollen_battery
   - id: EE-188
     subdomain: conduit_and_pulling
     tier: A

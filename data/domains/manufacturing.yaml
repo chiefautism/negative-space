@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Manufacturing & Medical Devices
 focus: FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
 stats:
-  total: 271
+  total: 277
   code_provable: 10
-  informal_only: 261
-  diamond_s3: 47
+  informal_only: 267
+  diamond_s3: 49
 walls:
   - id: MFG-341
     subdomain: tooling_hostage_prevention
@@ -572,6 +572,36 @@ walls:
     why: Minimalist unpainted surfaces have zero visual camouflage for normal molding artifacts like sink marks and flow lines, forcing startup factories without Apple-scale capital into ruinous cosmetic rejection rates.
     proof: "Bolt (No, You Can't Manufacture That Like Apple Does) notes Apple bought 10,000 CNC machines to make 1M unibody MacBooks/year and uses 20-micron laser-drilled sleep-light holes; bunnie Huang (The Factory Floor Part 3) warns unpainted minimalist finishes lay naked every burr, gate, sink mark, and knit line unless tools are constantly maintained."
     src: https://blog.bolt.io/manufacture-like-apple/
+  - id: MFG-361
+    subdomain: merch_dtf_curing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: AU
+    role: print_packaging_prod
+    if: Applying DTF transfers onto synthetic polyester jerseys, hoodies, or sublimated athletic blanks
+    forbid: NEVER press standard white DTF TPU powder at normal 320°F+ cotton temperatures onto red, maroon, or dark 100% polyester merch blanks
+    unless: Printing onto 100% ring-spun cotton or non-disperse-dyed natural fibers that do not sublimate under heat press temperatures
+    instead: Use carbon-black anti-migration DTF powder (or dye-blocker white) and drop press temperature to 260°F–290°F (125°C–140°C) with adjusted dwell time, testing a sample overnight before running the batch
+    why: Disperse dyes in polyester sublimate into gas above ~280–300°F and continue migrating slowly upward through uncapped white ink and clear TPU adhesive for hours after the shirt cools.
+    proof: Redback Premium Ink (AU) and Lawson Screen & Digital report standard DTF transfers on red/dark polyester look crisp right off the press, then 12–24 hours later gasified disperse dyes bleed through white ink to turn prints pink or muddy brown.
+    src: https://www.redbackpremiumink.com.au/post/what-is-dye-migration-in-dtf-printing
+  - id: MFG-362
+    subdomain: corrugated_engineering
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Specifying corrugated board ECT/BCT strength for palletized cartons stored in non-climate-controlled warehouses, cold chains, or maritime shipping containers
+    forbid: DO NOT size corrugated shipping cartons strictly to dry 50% RH lab ECT ratings for summer warehouses or ocean freight
+    unless: Cartons operate exclusively inside climate-controlled (<55% RH) air-freight or dry retail backrooms with short dwell times under load
+    instead: Apply a 1.5x–2x environmental safety factor (upgrade ECT or move from single-wall to double-wall), add moisture-barrier coatings, and column-stack pallets off the floor
+    why: Hygroscopic cellulose fibers absorb ambient moisture and break internal hydrogen bonds while starch flute-tip adhesives soften, causing boxes well below short-term crush limits to creep and buckle days later.
+    proof: OKGo Packaging and TAPPI/NMFTA corrugated strength curves show boxes tested at 50% RH drop to 68% strength at 80% RH (32% loss) and lose 50–60% at 90–95% RH, triggering delayed pallet creep collapse under constant load.
+    src: https://www.okgopackaging.com/learn/heat-humidity-box-strength/
   - id: MFG-003
     subdomain: clinical_it_hl7
     tier: S
@@ -1954,6 +1984,21 @@ walls:
     why: Western NDAs only bar leaking secrets to third parties; a PRC factory can legally comply with an NDA while running unauthorized night shifts using your designs and selling identical goods directly to your customers unless Non-Use and Non-Circumvention are explicitly bound under PRC law.
     proof: PRC contract practice analyzed by Harris Sliwoski / China Law Blog distinguishes Western secrecy-only NDAs from PRC NNN agreements; factories routinely run extra third-shift production without disclosing drawings to outsiders, remaining compliant with an NDA while competing directly.
     src: https://harris-sliwoski.com/chinalawblog/china-nnn-agreements-the-ten-most-asked-questions-answered/
+  - id: MFG-358
+    subdomain: packaging_dieline_finishing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Setting up coating, UV, or lamination masks on custom folding cartons, sleeve boxes, or glued mailer dielines
+    forbid: "NEVER allow aqueous varnish, spot UV coating, or plastic lamination to cover a box's glue flap"
+    unless: Using specialized plasma-treated or reactive hot-melt adhesives explicitly qualified by the converter to bond onto coated/laminated surfaces
+    instead: "Explicitly knock out a bare unvarnished \"No Coating / Glue Area\" mask across every manufacturer glue flap on the dieline so adhesive bonds directly to raw paperboard fibers"
+    why: Standard PVA and folding-carton adhesives rely on mechanical penetration into raw cellulose fibers; sealed polymer varnishes and BOPP laminates block absorption, causing seams to shear open under drop or stacking load.
+    proof: Morice Packaging and Cubitpack converting checklists document side-seam delamination and boxes popping open during transit when aqueous/UV varnish or soft-touch film seals the glue flap; factories require stripped glue-tab blankets.
+    src: https://morice.co/guides/packaging-dielines-explained
   - id: MFG-312
     subdomain: opc_plc_comms
     tier: A
@@ -2966,6 +3011,36 @@ walls:
     why: Adding metal back onto hardened mold steel requires welding and re-machining, while ambiguous ownership lets an angry factory or its sub-tier mold shop lock your molds in storage when you try to switch vendors.
     proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 3) advises cutting initial molds \"tool-safe\" for buttons and tight fits because removing steel is easy while adding steel is slow and costly; Robin Lawson warns toolmakers earn revenue on every revision, creating misaligned incentives; China Quality Service notes CMs often subcontract molds locally and hold uncontracted tools hostage during disputes."
     src: https://www.bunniestudios.com/blog/2013/the-factory-floor-part-3-of-4industrial-design-for-upstarts/
+  - id: MFG-359
+    subdomain: merch_dtf_curing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: print_packaging_prod
+    if: Operating a DTF curing oven, heat press, or conveyor tunnel for t-shirts, hoodies, and custom apparel batches
+    forbid: DO NOT cure DTF transfers by dial guesswork or skip the post-peel finishing press on merch garments
+    unless: Running an inline automated DTF shaker-oven with calibrated thermocouple feedback that has already passed wash-test validation for the exact film/powder batch
+    instead: "Verify actual oven/platen surface temp with an IR thermometer (320°F–350°F / 160°C–175°C), inspect for a uniform glossy \"orange peel\" glue melt, and finish every garment with a 5–10s Teflon re-press after peeling"
+    why: Oven dial readouts often drift 20–40°F from actual film surface temperature, leaving TPU powder either uncoalesced or brittle, while skipping the final re-press leaves ink sitting loosely on top of cotton fibers.
+    proof: Ryonet (screenprinting.com) and Lawson Screen & Digital report undercured sugary DTF powder washes off in 1–2 washes while overcured powder turns glass-brittle and cracks; IR thermometer verification plus a 5–10s finishing re-press locks ink into weave.
+    src: https://www.screenprinting.com/es/blogs/news/ways-to-properly-cure-dtf-prints
+  - id: MFG-360
+    subdomain: corrugated_engineering
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Imposing packaging dielines onto press sheets or specifying flute orientation for shipping and retail corrugated boxes
+    forbid: NEVER fold rigid/carton paperboard cross-grain or lay corrugated flutes horizontally on load-bearing walls
+    unless: Box is a non-stacking flat mailer or inner tray where horizontal bending stiffness across the base outweighs vertical pallet compression
+    instead: Align primary carton folds parallel to paperboard grain direction and orient corrugated flutes vertically (top-to-bottom) relative to how boxes stack on pallets
+    why: Cellulose fibers resist bending across their length and snap on tight creases, while corrugated flutes act as vertical structural columns whose arch geometry collapses if loaded sideways.
+    proof: Yuan Packaging and DielineMaker engineering specs show folding paperboard across the grain fractures outer liners along creases, while orienting corrugated flutes horizontally cuts vertical Edge Crush Test (ECT) stacking strength by 50–60%.
+    src: https://yuanpackaging.com/journal/corrugated-box-design
   - id: MFG-311
     subdomain: iiot_architecture
     tier: S
@@ -3058,6 +3133,21 @@ walls:
     why: "A filling line cannot run a partial BOM: a single missing or defective $0.18 pump strands thousands of dollars of mixed bulk formula, forfeits paid contract-manufacturer line slots, and forces weeks of rescheduling delays."
     proof: "Boyu Packaging BOM reorder framework highlights that custom pumps commonly take 8+ weeks versus 4-5 weeks for bottles (causing \"bottles are here, pumps are late\" line-downs), and cosmetic contract manufacturers routinely incur 5-10% mechanical scrap from bent dip tubes, bowl-sorter jams, and torque misthreading."
     src: https://www.boyupackaging.com/cosmetic-packaging-reorder-planning/
+  - id: MFG-357
+    subdomain: packaging_structural_testing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: print_packaging_prod
+    if: Ordering bulk custom folding cartons, mailer boxes, or rigid packaging with internal inserts for physical product shipping
+    forbid: DO NOT approve a 5,000–10,000 unit custom box run off 3D renders or digital PDF proofs alone
+    unless: Reordering an identical repeat SKU on the exact same qualified die, board grade, and product SKU dimensions with zero hardware changes
+    instead: Order an unprinted structural white sample cut from exact production board caliper, load the real product and inserts inside, and run multi-angle drop and lock-tab tests before releasing mass production
+    why: Flat vector dielines have zero caliper thickness, so digital mockups cannot reveal inner-cavity shrinkage, bowed panels, rattling inserts, or tuck locks popping open under real drop kinetic energy.
+    proof: Cubitpack and Neat Packaging production guides show digital renders hide 2 mm tuck-flap gaps, insert rattle, and bottom seam blowout; factories require passing physical white-sample drop tests with real product weight before cutting mass dies.
+    src: https://cubitpack.com/services/testing
   - id: MFG-318
     subdomain: pilot_scaling
     tier: A

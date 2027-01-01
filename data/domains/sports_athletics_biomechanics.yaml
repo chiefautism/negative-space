@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Sports Science & Biomechanics
 focus: ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 stats:
-  total: 136
+  total: 142
   code_provable: 2
-  informal_only: 134
-  diamond_s3: 25
+  informal_only: 140
+  diamond_s3: 27
 walls:
   - id: SPORT-051
     subdomain: sideline_staff_liability
@@ -200,6 +200,21 @@ walls:
     why: VO2max and mitochondrial oxidative capacity exhibit one of the steepest inverse mortality gradients in medicine, far outperforming any supplement; Zone 2 builds mitochondrial density and metabolic flexibility while Zone 5 intervals expand peak cardiac output and oxygen delivery.
     proof: "Mandsager et al. (2018, JAMA Network Open) cited by Dr. Peter Attia demonstrated that high cardiorespiratory fitness (VO2max) dramatically lowers all-cause mortality risk—exceeding the protective effect of avoiding smoking—while Attia's Zone 2 framework targets 1.7-2.0 mmol/L lactate for mitochondrial health."
     src: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2707428
+  - id: SPORT-195
+    subdomain: stimulant_pain_masking
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You feel a nagging tendon ache or under-recovered low back tightness and reach for double-scoop pre-workout to force the session
+    forbid: NEVER slam 200–400 mg of pre-workout caffeine to push through localized joint tweaks, sharp back pain, or 48-hour under-recovery.
+    unless: Fatigue purely from normal workday mental tiredness where joints and tendons are completely pain-free and rested, taken early enough to protect sleep.
+    instead: Skip the heavy stimulants, drop load by 50% or switch to a pain-free neutral-spine variation (like high-handle trap bar or light cardio), and assess joint recovery first.
+    why: High-dose stimulants blunt perceived exertion and mask warning pain, tricking your nervous system into loading compromised tissues until a dull tweak turns into a blown disc or torn tendon.
+    proof: BodySpec clinical recovery guidelines warn 200–400 mg caffeine masks fatigue and nociceptive pain signals, driving compensatory movement patterns and acute re-injury.
+    src: https://www.bodyspec.com/blog/post/muscle_recovery_a_sciencebacked_guide_to_heal_faster
   - id: SPORT-039
     subdomain: concussion_injury_risk_modeling
     tier: A
@@ -300,6 +315,21 @@ walls:
     why: Overconfident young athletes without restored neuromuscular capacity immediately play at full game speed and cutting intensity, overloading an under-prepared graft or contralateral knee.
     proof: Webster et al. (Am J Sports Med, 2019) documented a readiness paradox in young ACLR athletes where high ACL-RSI scores (>=65-70/100) accelerated return to aggressive pivoting exposure and were associated with higher risk of second ACL injury when physical readiness lagged.
     src: https://doi.org/10.1177/0363546518825258
+  - id: SPORT-193
+    subdomain: pre_lift_static_stretching
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are warming up right before heavy lower-body compound lifts or sprint/power work
+    forbid: NEVER hold prolonged 30–60 second static stretches right before heavy squats, deadlifts, or explosive lifts.
+    unless: Brief, targeted mobilization of an extremely tight antagonist muscle immediately followed by dynamic activation drills.
+    instead: Perform 5–8 minutes of active dynamic mobility (leg swings, bodyweight pause squats, glute bridges, inchworms) pre-lift, and save long static holds for after your workout.
+    why: Long static holds calm motor neurons and temporarily reduce passive tendon stiffness, robbing you of explosive force and structural stability right when you put a heavy barbell on your shoulders.
+    proof: UH Hospitals sports medicine & Therapeutic Associates PT report 30–60s pre-lift static stretching depresses neural drive, lowers peak force output, and loosens needed joint stiffness.
+    src: https://www.uhhospitals.org/blog/articles/2023/07/dynamic-stretching-how-to-properly-warm-up-for-exercise
   - id: SPORT-167
     subdomain: hamstring_rehabilitation
     tier: B
@@ -1483,6 +1513,21 @@ walls:
     why: Because upper-body force routes through the hands, grip strength tracks systemic muscle mass and neuromuscular integrity, while eccentric strength provides the deceleration control needed to recover balance during trips and prevent catastrophic hip fractures.
     proof: "Dr. Peter Attia ('Avoiding Injury, Part II: Grip Strength' and Episode #202 / AMA #27) details epidemiology linking low grip strength to sarcopenia, falls, and higher all-cause mortality, pairing grip resilience with eccentric strength to maintain stability and arrest momentum during slips."
     src: https://peterattiamd.com/avoiding-injury-part-ii-grip-strength/
+  - id: SPORT-194
+    subdomain: tendon_recovery_spacing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You lifted heavy compound movements yesterday and are still sore or stiff around 24–48 hours later
+    forbid: DO NOT blast the same heavy axial lift (like maximal deadlifts or squats) on back-to-back days without recovery spacing.
+    unless: Low-intensity sub-maximal technique work (<50% load) programmed specifically for movement skill rather than tissue overload.
+    instead: Wait at least 48 to 72 hours before reloading the same heavy axial pattern, and use light walking or mobility drills for active recovery in between.
+    why: Protein synthesis and connective-tissue matrix repair peak 24–48 hours post-lift; hammering heavy spinal loads again mid-repair compounds micro-trauma into chronic strain.
+    proof: PubMed recovery physiology & PT guidelines show 0–24h inflammatory signaling and 24–48h DOMS/matrix remodeling require 48–72h before repeating heavy axial loading.
+    src: https://pubmed.ncbi.nlm.nih.gov/30779596/
   - id: SPORT-103
     subdomain: intermediate_program_adherence
     tier: B
@@ -1550,6 +1595,51 @@ walls:
     why: Same-day re-exposure risks catastrophic secondary trauma during acute neurometabolic vulnerability, while prolonged isolation beyond 48 hours delays autonomic and vestibular recovery.
     proof: Patricios et al. (2023 Amsterdam Consensus Statement, BJSM) mandates zero same-day return after suspected concussion, limits relative rest to 24-48 hours because prolonged strict rest worsens deconditioning and symptoms, and endorses early sub-symptom aerobic exercise.
     src: https://doi.org/10.1136/bjsports-2023-106898
+  - id: SPORT-190
+    subdomain: beginner_training_volume
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You have not lifted consistently in months and are writing your Week 1 workout plan full of motivation
+    forbid: NEVER jump straight from a sedentary lifestyle to a brutal 6-day-a-week gym split in Week 1.
+    unless: Experienced lifters returning from a brief 1–2 week deload or vacation with an established connective-tissue base.
+    instead: Start with 2 to 3 full-body sessions per week with at least one rest day between workouts, leaving 2–3 reps in reserve per set for Month 1.
+    why: Skeletal muscles adapt quickly, but tendons and ligaments have poor blood supply and remodel over months; 6 days/week outpaces tissue repair and triggers patellar/achilles tendonitis and quitting by Week 3.
+    proof: PT Josh Few & r/Fitness beginner protocols warn muscles adapt fast while slower-vascularized tendons/ligaments overload into tendonitis and Week-3 burnout on 6-day splits.
+    src: https://www.joshfewpersonaltraining.co.uk/10-beginner-gym-mistakes-to-avoid-josh-few-pt/
+  - id: SPORT-191
+    subdomain: spinal_bracing_ego_lifting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are loading a squat, deadlift, or bench press and your spine rounds or joints cave before you finish the reps
+    forbid: "DO NOT ego-lift heavy barbells or deadlift with a rounded lower back just to match someone else's plate weight."
+    unless: Advanced competitive powerlifters intentionally using controlled upper-back rounding under coach supervision.
+    instead: Drop the weight immediately, control a 2–3 second lowering phase with a neutral braced spine, and log your sets/reps on a proven linear program instead of program-hopping.
+    why: Rounding your lumbar spine under heavy load forces spinal discs and passive ligaments to absorb shear stress your muscles were supposed to carry, turning one ego set into months of sciatica or PT rehab.
+    proof: r/Fitness beginner routine consensus & PT biomechanics show lumbar flexion shifts load from erectors onto intervertebral discs and passive ligaments under shear stress.
+    src: https://www.reddit.com/r/workout/comments/1m0i1u7/i_want_to_start_the_basic_beginner_routine_on_the/
+  - id: SPORT-192
+    subdomain: cold_loading_warmup_sets
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You just arrived at the gym from your car or desk and are stepping into the squat rack or bench station
+    forbid: NEVER walk into the gym cold and load your working plates onto the barbell on your very first set.
+    unless: Light physical therapy activation drills using minimal bodyweight or band resistance.
+    instead: Do 3–5 minutes of light rowing/cycling or dynamic drills, then run progressive warm-up sets (empty bar x 10, light x 5, moderate x 3) before your first working set.
+    why: Cold muscles and tendons are stiffer and lack synovial joint lubrication, while an unprimed nervous system misfires bracing mechanics right when heavy weight hits your back.
+    proof: FitHouse Gym coaching & PT warm-up progressions show cold connective tissue is mechanically stiffer and unprimed motor patterns spike tear risk on sudden heavy sets.
+    src: https://fithousegym.club/blog-7-mistakes-beginners-make-at-the-gym/
   - id: SPORT-177
     subdomain: recovery_monitoring
     tier: A

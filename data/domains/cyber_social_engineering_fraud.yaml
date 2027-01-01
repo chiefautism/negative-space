@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
-  total: 111
+  total: 121
   code_provable: 12
-  informal_only: 99
-  diamond_s3: 30
+  informal_only: 109
+  diamond_s3: 33
 walls:
   - id: FRAUD-171
     subdomain: auction_antitrust_cartels
@@ -275,6 +275,35 @@ walls:
     why: Counterfeiters exploit the near-identical density of tungsten and gold by tuning alloy sleeves so overall buoyant weight passes basic scales, whereas sound speed differs by nearly 60% and creates sharp internal boundary echoes.
     proof: Gold Silver Select and Evident Scientific data show gold (19.32 g/cm3) and tungsten (19.25 g/cm3) differ by only 0.07 g/cm3 in density, whereas ultrasonic velocity jumps from ~3,240 m/s in gold to ~5,180 m/s in tungsten.
     src: https://ims.evidentscientific.com/en/applications/ut-testing-gold-bars
+  - id: FRAUD-196
+    subdomain: atm_dark_patterns
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Using an overseas ATM or card reader that displays two prompts or color-coded buttons after you select a cash amount
+    forbid: "NEVER tap green 'Yes/Continue/Guarantee Rate' prompts on a foreign ATM without reading every conversion screen word-for-word"
+    unless: Home-country ATMs displaying no foreign exchange rate or dual-currency choice
+    instead: "Press the red/Decline/Without Conversion button on both the initial screen and any 'Are you sure?' follow-up prompt so the terminal bills in local currency"
+    why: "ATM UIs deliberately invert intuitive button colors and add a deceptive 'Are you sure you do not want a guaranteed rate?' screen so autopilot 'Yes' taps opt you straight back into a 5-15% markup"
+    proof: "r/travel and r/LifeProTips field reports document foreign ATMs pairing green 'Accept' / red 'Decline' dark patterns with a second confirmation prompt that re-enables 5-15% DCC markup if clicked"
+    src: https://www.reddit.com/r/travel/comments/1vp99er/dynamic_currency_conversion_what_did_i_do_wrong/
+  - id: FRAUD-201
+    subdomain: impersonation_fraud
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: "Receiving an inbound phone call whose caller ID displays your exact bank's name, 800-number, or local police precinct"
+    forbid: DO NOT trust inbound caller ID as proof of identity or read back one-time passcodes during an incoming call
+    instead: Treat any incoming security call as untrusted, hang up without confirming details, and place a fresh outbound call to the number on the back of your card
+    why: Fraudsters trivially spoof caller ID metadata to display the exact fraud-line number printed on your debit card while coaching you to read SMS login codes that authorize account takeover
+    proof: FCC caller ID spoofing advisories and FTC Consumer Sentinel data document bank impersonators spoofing real card-back numbers in nearly $1B of 2025 business impersonation losses
+    src: https://www.fcc.gov/general/caller-id-spoofing
   - id: FRAUD-045
     subdomain: spear_phishing_feature_engineering
     tier: A
@@ -365,6 +394,21 @@ walls:
     why: Skilled cabinet restorers blend modern conversion varnishes and spot stains seamlessly in daylight, but UV fluorescence immediately separates historic natural shellac from later synthetic coatings and swapped replacement drawers.
     proof: Artisans of the Valley technical notes establish that natural lac-bug shellac used in traditional French polish fluoresces a characteristic warm orange or peach-salmon under UV, exposing modern polyurethane, lacquer, or mismatched replacement parts.
     src: https://www.artisansofthevalley.com/ed_shellac.shtml
+  - id: FRAUD-197
+    subdomain: ota_booking_traps
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Selecting the cheapest connecting itinerary on an online travel agency or flight meta-search site mixing carriers
+    forbid: NEVER book a multi-leg itinerary on a cheap flight aggregator without checking whether it secretly spliced two separate tickets
+    unless: "Booking directly on an airline's own website where all segments share a single ticket number and protected connection"
+    instead: "Filter out 'self-transfer' / 'virtual interline' results, check baggage-recheck disclaimers before paying, and verify single-ticket pricing directly with the airline"
+    why: Discount OTAs silently splice unrelated one-way fares into what looks like a normal layover, stripping you of through-checked bags, transit-zone immunity, and missed-flight rebooking
+    proof: r/Travel_Hack and r/travel threads (including travelers who saved $180 upfront only to lose onward flights) document cheap OTAs burying virtual-interline self-transfer warnings in checkout fine print
+    src: https://www.reddit.com/r/travel/comments/1ugbg9g/i_saved_180_by_booking_separate_flights_it_may/
   - id: FRAUD-070
     subdomain: bec_litigation_standing
     tier: S
@@ -792,6 +836,50 @@ walls:
     why: Employee biographical facts and org-chart relationships are publicly scrapable, allowing fluent callers to pass knowledge-based checks and hijack MFA.
     proof: "Darknet Diaries Ep 144 'Rachel' (Rachel Tobac) & 2023 MGM Resorts CISA/Scattered Spider advisories: vishing callers used LinkedIn OSINT to persuade help-desk staff into resetting VIP MFA."
     src: https://darknetdiaries.com/episode/144/
+  - id: FRAUD-199
+    subdomain: account_security
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Securing your primary email, bank login, brokerage, or crypto exchange with two-factor authentication
+    forbid: DO NOT rely on SMS text-message codes as your primary two-factor method when app-based TOTP or passkeys exist
+    unless: If a legacy bank offers only SMS 2FA, lock your carrier line with a port-out PIN and never read one-time codes to inbound callers
+    instead: Switch to an authenticator app (TOTP), passkey, or hardware security key, and lock your mobile carrier account with a port-out PIN
+    why: Attackers socially engineer mobile carrier reps into porting your phone number to their SIM card, silently hijacking every SMS login and password-reset code within minutes
+    proof: FBI IC3 recorded 971 U.S. SIM-swap complaints totaling $17,366,758 in losses (down from $26M-$48M prior peaks), and CISA warns SMS MFA is vulnerable to interception and phishing
+    src: https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa
+  - id: FRAUD-202
+    subdomain: impersonation_fraud
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: "Posting about a scam loss online and receiving DMs from 'ethical hackers,' recovery specialists, or purported FBI IC3 officers"
+    forbid: NEVER pay upfront fees, taxes, or retainers to anyone on social media or messaging apps claiming they can recover stolen crypto or scam funds
+    instead: Ignore and block all unsolicited recovery DMs immediately, and file free official reports only with FBI IC3, ReportFraud.ftc.gov, and your bank
+    why: "No private hacker or DM contact can reverse a confirmed blockchain transfer or wire; 'recovery scammers' are the original fraud rings or copycats double-dipping on desperate victims"
+    proof: FBI IC3 explicitly warns that criminals impersonate IC3 officials (e.g., via Telegram) to demand fake recovery fees, and r/Scams flags 100% of recovery DMs as secondary fraud
+    src: https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams
+  - id: FRAUD-205
+    subdomain: sim_swap_defense
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: AFRICA
+    role: everyday_digital_user
+    if: Using a mobile phone number tied to M-Pesa, OPay, PalmPay, WhatsApp, or bank USSD/app resets
+    forbid: NEVER leave mobile money, WhatsApp, or bank accounts protected only by SMS OTPs without locking your SIM/number against unauthorized porting.
+    unless: An account enforces hardware FIDO2 keys or non-SMS recovery and forbids SMS password resets entirely.
+    instead: "Set a carrier SIM-swap/port-out PIN with your mobile operator, enable WhatsApp's built-in Two-Step Verification PIN, switch banking/email to app-based TOTP or passkeys, and call your telco immediately if signal suddenly drops to \"No Service.\""
+    why: "When your phone number is both your identity and your recovery channel, a single rogue SIM replacement hands attackers your SMS reset codes—sudden unexplained \"No Service\" while others nearby have bars is the live attack signal."
+    proof: "I&M Bank Kenya & ESET Africa SIM-swap fraud reports: bribed or socially engineered telco agents transfer a victim's number to an attacker's SIM, letting fraudsters intercept SMS OTPs to drain M-Pesa/OPay wallets, trigger instant digital loans, and hijack WhatsApp to scam contacts."
+    src: https://www.imbankgroup.com/ke/information-security/sim-swap-fraud/
   - id: FRAUD-048
     subdomain: microblog_phishing_classification
     tier: A
@@ -1189,6 +1277,35 @@ walls:
     why: Skilled restorers color-match inpainting invisibly under gallery lighting, but the difference in binder aging and UV absorption immediately exposes repaired tears, altered signatures, and damaged skies under 365 nm illumination.
     proof: LLB Auction forensic triage guidelines establish that aged natural varnishes fluoresce greenish-yellow or milky white under UV, whereas modern retouching and overpaint absorb UV and stand out as stark dark opaque blotches.
     src: https://www.llb-auction.com/insights/the-saleroom/provenance-and-condition/spotting-a-forgery-before-you-bid-triage-from-lot-page-to-laboratory
+  - id: FRAUD-203
+    subdomain: impersonation_fraud
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: "Receiving an innocent-looking 'wrong number' text (e.g., 'Are we still on for lunch?') from an unknown number that tries to build rapport"
+    forbid: "DO NOT reply to unsolicited 'wrong number' texts or move conversations with online strangers to WhatsApp or Telegram for crypto tips"
+    instead: Delete and report the message as junk without replying, and never deposit funds onto any trading platform recommended by an online acquaintance
+    why: Organized scam compounds use wrong-number texts to groom targets over weeks before steering them onto rigged crypto apps showing fake profits until withdrawals are blocked behind fake taxes
+    proof: "FBI IC3 reports investment fraud—dominated by wrong-number 'pig butchering' crypto scams—as the #1 loss category exceeding $8.5B annually out of $20B+ total IC3 cybercrime losses"
+    src: https://www.secretservice.gov/investigations/pig-butchering
+  - id: FRAUD-204
+    subdomain: browser_extensions
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_digital_user
+    if: Installing or maintaining browser extensions in Chrome, Edge, or Firefox on a machine used for sensitive logins
+    forbid: NEVER install unvetted productivity, AI-sidebar, or video-downloader browser extensions—or leave old unused extensions enabled—in a browser profile used for banking and email.
+    unless: "The extension is restricted in browser settings to specific non-sensitive hostnames or \"When you click the extension\" with zero persistent DOM access."
+    instead: "Prune extensions down to minimal open-source/trusted essentials, restrict site access permissions to \"On click\" rather than \"All websites,\" and keep sensitive banking in a clean extension-free browser profile."
+    why: Legitimate extensions are frequently bought by data brokers or attackers and silently auto-updated; broad DOM permissions let them read page contents, tokens, and credentials across every tab you open.
+    proof: "BleepingComputer & Malwarebytes extension investigations: over 100 Chrome Web Store \"sleeper\" extensions built high user trust before silent updates or ownership buyouts weaponized \"read and change all data on all websites\" permissions to steal Google OAuth2 tokens and session data."
+    src: https://www.bleepingcomputer.com/news/security/over-100-chrome-extensions-in-web-store-target-users-accounts-and-data/
   - id: FRAUD-057
     subdomain: persuasion_authority_exploitation
     tier: B
@@ -1326,3 +1443,31 @@ walls:
     why: Smooth double-digit yields without transparent borrower collateral come from circular token subsidies or secret rehypothecation; an exchange database flag like allow_negative can bypass liquidation engines and drain billions overnight.
     proof: "Patrick Boyle & Coffeezilla investigations of FTX/Alameda & Celsius/Anchor (2022): Gary Wang's allow_negative code flag let Alameda run an undisclosed $65B backdoor credit line while ~20% Anchor/yield promises masked insolvency before bankruptcy."
     src: https://www.youtube.com/watch?v=ygP9drB62Eo
+  - id: FRAUD-198
+    subdomain: account_security
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Setting up or updating logins for your primary email, bank, brokerage, or tax accounts
+    forbid: NEVER reuse passwords across your primary email and financial accounts or tweak an old password with a number
+    instead: Use a password manager to generate unique 16+ character random passwords for every site, starting with your primary email
+    why: Your primary email is the master password-reset key for every bank and brokerage; automated credential-stuffing bots replay leaked passwords from minor site breaches across thousands of financial logins
+    proof: Verizon DBIR consistently identifies stolen credentials as a top initial breach vector; Have I Been Pwned indexes billions of leaked logins exploited via credential stuffing
+    src: https://www.verizon.com/business/resources/reports/dbir/
+  - id: FRAUD-200
+    subdomain: impersonation_fraud
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_consumer
+    if: Receiving an urgent call, text, or pop-up claiming to be your bank fraud dept, police, or government agency demanding immediate transfers
+    forbid: "NEVER transfer funds to a 'safe account,' feed cash into a Bitcoin ATM, or read gift card PINs to anyone who contacted you"
+    instead: Hang up immediately, wait for a clean dial tone, and call your bank directly using the number printed on the back of your physical card
+    why: Once cash enters a crypto ATM, gift card serial, or wire transfer it is irreversibly fenced; no real bank, police department, or government agency ever secures money by making you move it
+    proof: FTC Consumer Sentinel reported $3.5B in imposter scam losses in 2025 (nearly $1B business/bank impersonation) and a $10,000 median loss on Bitcoin ATM scams in H1 2024
+    src: https://www.ftc.gov/news-events/news/press-releases/2024/09/new-ftc-data-shows-massive-increase-losses-bitcoin-atm-scams

@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Parenting & Child Development
 focus: Whole-language failures, learned helplessness, fixed-mindset praise & SIDS
 stats:
-  total: 93
+  total: 109
   code_provable: 3
-  informal_only: 90
-  diamond_s3: 12
+  informal_only: 106
+  diamond_s3: 15
 walls:
   - id: PED-156
     subdomain: childcare_unit_economics
@@ -119,6 +119,20 @@ walls:
     why: Shock confrontations with adult inmates neither build prosocial coping skills nor resolve environmental drivers; instead they induce oppositional defiance, peer-status bravado, or criminal identity reinforcement, elevating recidivism above doing nothing at all.
     proof: "Petrosino et al. (Cochrane Database Syst Rev 2013, 9 randomized/quasi-randomized trials, 7 in meta-analysis): Scared Straight significantly increased official crime vs no-treatment controls (fixed-effect OR=1.68, 95% CI 1.20–2.36; random-effects OR=1.72, 95% CI 1.13–2.62; e.g., Finckenauer 1982 NJ: 41% vs 11%; Michigan D.O.C. 1967: 43% vs 17%)."
     src: https://artefacts-discovery.researcher.life/full_text/DA-2/c5/c5ca5a7afdfc387088e0933662b84219/full_text/196e6ae89a871a041da5c92cf34cb299.pdf
+  - id: PED-185
+    subdomain: car_safety
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: parent_caregiver
+    if: Driving an infant or toddler in a quiet rear-facing seat when sleep-deprived or when the usual drop-off parent changes
+    forbid: "NEVER rely on 'I would never forget my baby' or memory alone when driving a sleeping child during a changed morning routine"
+    instead: Put your phone, purse, work badge, or left shoe in the back seat next to the car seat every trip, and always lock parked cars so kids cannot climb in
+    why: Under stress and routine shifts, brain autopilot runs the habitual commute to work and overwrites working memory while a parked car heats 20°F in 10 minutes
+    proof: "NHTSA & KidsAndCarSafety data: ~38 US children die yearly in hot cars—53% forgotten in back seats (mostly routine shifts) and 29% entering unlocked cars alone"
+    src: https://www.nhtsa.gov/campaign/heatstroke
   - id: PED-101
     subdomain: family_neighborhood_and_peer_selection
     tier: A
@@ -141,6 +155,34 @@ walls:
     why: According to cognitive evaluation theory, controlling task-contingent payments shift the perceived locus of causality from internal autonomy and competence to external coercion, eroding baseline voluntary engagement once incentives cease.
     proof: "Deci (1971, detailed by PsychologyNotesHQ): undergraduates paid $1 per Soma puzzle solved during Session 2 spent significantly less free-choice time working on puzzles in Session 3 after payment ended compared with unpaid controls."
     src: https://www.psychologynoteshq.com/overjustification-effect/
+  - id: PED-184
+    subdomain: motivation_praise
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Your child solves a tough puzzle, brings home an easy high grade, or completes a drawing quickly and looks to you for validation
+    forbid: "NEVER praise a child with fixed-trait labels like 'You're so smart/gifted/a natural!' when they solve a problem or finish work easily"
+    instead: "Praise specific effort, strategy, and persistence—like 'You kept testing different ways until that puzzle clicked!'—rather than innate intelligence"
+    why: "Labeling kids 'smart' turns every future mistake into terrifying proof they lost their gift, causing them to avoid hard challenges and quit fast to protect the label"
+    proof: "Mueller & Dweck (1998, JPSP): 67% of intelligence-praised kids chose easy look-smart tasks next, whereas 92% of effort-praised kids chose harder learning puzzles"
+    src: https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf
+  - id: PED-186
+    subdomain: medication_safety
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Dosing liquid fever reducer, antibiotics, or allergy medicine for an infant or toddler at home or while traveling
+    forbid: "NEVER measure children's liquid medicine with a household silverware teaspoon or tablespoon, or eyeball between 'tsp' and 'mL'"
+    instead: "Use only a metric oral syringe marked in milliliters (mL) and double-check the child's current weight-based mL dose before every single administration"
+    why: Kitchen spoons vary 2x to 3x in actual volume and confusing teaspoons with tablespoons or mL can triple a dose, turning routine acetaminophen or antihistamines toxic
+    proof: "NIH/Pediatrics dosing studies (Yin et al.) and AAP metric policy: 40-41% of parents mis-measured doses, with kitchen-spoon users twice as likely to err as mL-syringe users"
+    src: https://publications.aap.org/pediatrics/article/135/4/e20150072/33600/Metric-Units-and-the-Preferred-Dosing-of-Orally
   - id: PED-056
     subdomain: education_research_statistics
     tier: S
@@ -351,6 +393,64 @@ walls:
     why: Anticipating a completion reward immediately converts exploratory engagement into a minimum-effort hurdle to earn the prize, causing children to rush output and degrade quality even before the reward contingency ends.
     proof: "Lepper, Greene, & Nisbett (JPSP 1973, N=51): during the rewarded session itself, drawing counts did not differ (2.61 expected vs 2.44 unexpected vs 2.33 control), but blind judges rated expected-award drawings significantly worse in quality (2.18/5) than unexpected-award (2.85, t=3.01, p<.01) or no-award drawings (2.69, t=2.08, p<.05)."
     src: https://www.heartofcharacter.org/wp-content/uploads/Undermining_Childrens_Intrinsic_Interest_with_Ext-1.pdf
+  - id: PED-180
+    subdomain: home_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: You keep single-load liquid laundry detergent packets in a home with crawlers or toddlers ages 1 to 3
+    forbid: NEVER store bright liquid laundry pods in low under-sink cabinets or decant them into open clear jars or decorative tubs
+    instead: Store pods in their original opaque, child-resistant latch container on a locked high shelf, or use liquid/powder detergent until kids are older
+    why: To a toddler, squishy neon pods resemble candy or bath toys; biting one squirts pressurized concentrated surfactant into the throat and eyes, causing chemical burns and airway swelling
+    proof: CPSC and US Poison Control surveillance documented tens of thousands of pediatric detergent-packet exposures, concentrated heavily in toddlers ages 1 to 3
+    src: https://parade.com/news/most-dangerous-household-items-kids
+  - id: PED-181
+    subdomain: home_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Anyone in the household owns neodymium desk toys, loose magnetic spheres, or cracked magnetic building tiles near children under 6
+    forbid: NEVER keep tiny high-powered rare-earth magnet sets in homes with young kids or assume swallowed magnets will pass safely on their own
+    instead: Remove small rare-earth magnet sets from the home entirely and seek immediate ER X-rays if even two magnets—or one magnet plus metal—may be missing
+    why: Two swallowed neodymium magnets snap together across separate loops of bowel wall, cutting off blood flow until tissue dies, perforates, and causes sepsis
+    proof: "Nationwide Children's Hospital 25-center Pediatrics study (~600 cases): 56% required hospitalization, 46% needed surgery or endoscopy, and nearly 10% were life-threatening"
+    src: https://www.nationwidechildrens.org/newsroom/news-releases/2022/02/middelberg_magnets_pediatrics
+  - id: PED-182
+    subdomain: car_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Your toddler turns 2 years old or sits cross-legged in a convertible rear-facing car seat whose shell still fits them
+    forbid: NEVER turn a toddler forward-facing at age 2 just because they hit a birthday, look cramped, or have bent legs touching the seatback
+    unless: "Child has physically exceeded the seat's stated rear-facing height or weight maximum (or 1-inch head clearance rule)"
+    instead: "Keep the child rear-facing until they hit the exact maximum rear-facing height or weight limit printed on your seat's label (often 40-50 lbs / age 3-4)"
+    why: "A toddler's head is heavy relative to still-ossifying neck bones; in a frontal crash, rear-facing cradles the head and spine instead of violently snapping the neck forward"
+    proof: "AAP / HealthyChildren.org car safety policy mandates rear-facing to the seat's highest manufacturer limit—well past age 2 and often through age 4"
+    src: https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Rear-Facing-Car-Seats-for-Infants-Toddlers.aspx
+  - id: PED-183
+    subdomain: car_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Strapping an infant or toddler into a car seat in freezing weather when bundling up feels faster than warming the car
+    forbid: NEVER buckle a child into a car seat harness while they are wearing a puffy winter coat, down jacket, or thick snowsuit
+    unless: Thin, non-compressible fleece layers that pass the strap pinch test without loosening the harness adjuster
+    instead: Buckle them in thin snug layers (passing the collarbone pinch test), then put the winter coat on backwards over the buckled harness or tuck a blanket on top
+    why: Crash impact crushes fluffy coat insulation completely flat in milliseconds, leaving inches of hidden slack in the harness straps that lets a child slip out or eject
+    proof: AAP and Certified Child Passenger Safety Technicians (HealthyChildren.org) warn puffy coats compress flat in crashes and prescribe thin layers under the harness
+    src: https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Winter-Car-Seat-Safety-Tips.aspx
   - id: PED-053
     subdomain: educational_wellbeing_nlp_triage
     tier: A
@@ -638,6 +738,50 @@ walls:
     why: Without training, learners copy verbatim sentences when the text is open (skipping generative synthesis) or narrow memory encoding exclusively onto the few points summarized while sacrificing comprehension of the larger unsummarized remainder.
     proof: "Dunlosky et al. (2013) rated summarization low utility: Dyer et al. (1979) found zero overall benefit from summarizing without text because gains on summarized points were offset by losses on unsummarized text; Anderson & Thiede (2008) found no test benefit, whereas 6th graders needed five 45–50 min training sessions (Rinehart et al. 1986) to benefit."
     src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PED-177
+    subdomain: emotional_regulation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: A child aged 2 to 5 starts melting down in public, in the car, or at home and you feel desperate for immediate silence
+    forbid: NEVER hand over an unsupervised tablet or YouTube autoplay to shut down a toddler tantrum or buy instant emotional quiet
+    unless: Acute medical emergencies or painful procedures in a clinic where short distraction is clinically directed
+    instead: Stay calm nearby to co-regulate, name their feeling in short phrases, let the wave crest, and reserve screens for planned, time-boxed periods
+    why: Using a screen as a digital pacifier hijacks distress with instant dopamine, starving young kids of practice tolerating frustration and wiring worse meltdown loops later
+    proof: JAMA Pediatrics longitudinal studies (Radesky 2022; Fitzpatrick 2024, ages 3.5-5.5) proved device-soothing creates a bidirectional loop that worsens anger and reactivity
+    src: https://www.michiganmedicine.org/health-lab/frequently-using-digital-devices-soothe-young-children-may-backfire
+  - id: PED-178
+    subdomain: discipline_boundaries
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: A child ignores a simple boundary and you feel tempted to escalate warnings or threaten canceling a future trip or throwing away all toys
+    forbid: "NEVER issue empty threats, fractional countdowns ('1... 2... 2.5...'), or massive punishments you are unwilling to enforce on the spot"
+    instead: Give one calm, clear instruction at eye level, and if ignored, immediately step in physically or enforce a small consequence you will execute right now
+    why: Stretching counts to 2.5 or making fake nuclear threats teaches children your first five warnings are empty noise, forcing you to yell before they comply
+    proof: r/Parenting and r/Preschoolers practitioner threads plus 1-2-3 Magic clinical protocols confirm dropping bluff threats and enforcing on count 3 cuts chronic defiance
+    src: https://www.reddit.com/r/Parenting/comments/a3cguw/i_dont_know_how_to_handle_my_kids_7_and_3_so_all/
+  - id: PED-179
+    subdomain: emotional_regulation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: A toddler or young child melts down over a trivial trigger—like the wrong cup color—late in the afternoon or before a meal
+    forbid: NEVER lecture, reason with, or demand apologies from a screaming child who is actively hungry, overtired, or mid-meltdown
+    unless: Immediate intervention needed solely to stop hitting, biting, or running into danger (use brief physical blocking without lecturing)
+    instead: Fix biological HALT basics first (protein snack, water, dim quiet room, early bedtime) and save any behavior talk until calm returns
+    why: "During acute hunger, exhaustion, or amygdala hijack, the child's prefrontal cortex is offline—five-minute logic lectures sound like hostile noise and pour fuel on the fire"
+    proof: "Potegal & Davidson tantrum research (ages 18-60 mo): 75% of tantrums last <=5 minutes (modal 0.5-1 min); talking/arguing at anger peak only prolongs distress"
+    src: https://pubmed.ncbi.nlm.nih.gov/12806226/
   - id: PED-023
     subdomain: adolescent_discipline
     tier: B
@@ -1034,3 +1178,89 @@ walls:
     why: Assuming surface-sharing is required for closeness exposes the infant to avoidable sudden infant death risks, whereas a separate bassinet positioned right next to the bed preserves proximity for midnight cares and breastfeeding without shared-surface hazards.
     proof: The Doctors Bjorkman emphasize there is no significant detriment from not sharing a surface and recommend placing a bassinet right next to the bed to foster breastfeeding and ease midnight cares safely.
     src: https://www.youtube.com/watch?v=oa5y5ApoG2Q
+  - id: PED-171
+    subdomain: home_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: You have lithium coin-cell batteries in key fobs, remotes, tea lights, or musical cards in a home with children under 6
+    forbid: "NEVER leave loose button batteries or unsecured snap-shut battery compartments within a young child's reach"
+    instead: Lock spares in a high cabinet, tape over non-screw battery doors, and go straight to the ER if a cell goes missing
+    why: Swallowed 20mm lithium coin cells generate current in wet esophageal tissue, burning a hole in as little as 2 hours and risking fatal hemorrhage
+    proof: "Safe Kids / Pediatrics study: pediatric battery ER visits doubled over a decade to one every 75 minutes, with 84-85% in kids age 5 and under and over 10% hospitalized"
+    src: https://www.safekids.org/press-release/new-study-finds-battery-related-injuries-children-more-doubled-recent-decade
+  - id: PED-172
+    subdomain: water_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: parent_caregiver
+    if: A toddler aged 1 to 4 is near a backyard pool, bathtub, spa, or bucket of standing water—even outside swim time
+    forbid: "NEVER rely on arm floaties, group awareness, or 'I only looked away for a second' around accessible pools, tubs, or buckets"
+    instead: "Install four-sided isolation fencing with self-latching gates and assign one designated adult 'water watcher' within arm's reach"
+    why: Real toddler drowning is swift and silent—children do not splash or yell—and brief unsupervised backyard access causes fatal submersion or anoxic brain injury in minutes
+    proof: "CDC drowning data: drowning is the #1 leading cause of death for US children ages 1 to 4, with toddler rates jumping 28% in recent years, mostly in home pools"
+    src: https://www.cdc.gov/drowning/risk-factors/index.html
+  - id: PED-173
+    subdomain: home_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: parent_caregiver
+    if: A dresser, bookcase, or TV sits in any bedroom or living area a crawling infant or climbing toddler can reach
+    forbid: NEVER leave heavy dressers, bookshelves, or freestanding TVs unanchored just because they feel heavy and stable empty
+    unless: Unit is built-in cabinetry permanently screwed to wall framing
+    instead: Bolt every unit into wall studs with metal anti-tip straps and install drawer stops so multiple drawers cannot open at once
+    why: "Opening two lower drawers shifts the center of gravity forward like a lever, letting a toddler's climbing weight pull the entire unit down onto their chest and crush breathing"
+    proof: CPSC NEISS tip-over reports and STURDY Act rulemaking track hundreds of children treated or hospitalized yearly from furniture and TV tip-overs
+    src: https://www.cpsc.gov/s3fs-public/2022_Tip_Over_Report_Final.pdf
+  - id: PED-174
+    subdomain: feeding_nutrition
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: "Soothing a baby's cough, sweetening purees, or sharing table snacks with an infant under 1 year old"
+    forbid: NEVER give raw, cooked, or processed honey—including honey-glazed crackers or baked goods—to an infant under 12 months old
+    instead: Wait until after the first birthday for any honey product and use plain mashed fruit or pediatrician-approved saline/cool-mist care
+    why: "Honey can contain Clostridium botulinum spores that germinate in an infant's immature gut, releasing neurotoxin that causes muscle paralysis and respiratory failure"
+    proof: American Academy of Pediatrics / HealthyChildren.org feeding guidelines strictly ban all honey under age 1 to prevent infant botulism
+    src: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Solid+Foods+(Baby+Foods)
+  - id: PED-175
+    subdomain: feeding_nutrition
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Prepping snacks or packing lunchboxes with grapes, cherry tomatoes, or hot dogs for toddlers and preschoolers under age 4
+    forbid: NEVER serve whole grapes, cherry tomatoes, or round coin-sliced hot dogs to children under 4 years old
+    instead: Slice grapes and cherry tomatoes lengthwise into quarters, and split hot dogs lengthwise into narrow strips before dicing
+    why: "A whole grape or round hot-dog disc matches the exact diameter and elasticity of a toddler's airway, wedging tight like a rubber cork that back blows struggle to clear"
+    proof: CDC Infant and Toddler Nutrition and AAP choking-prevention guidance specify lengthwise quartering of grapes and cherry tomatoes until at least age 4
+    src: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html
+  - id: PED-176
+    subdomain: sleep_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: parent_caregiver
+    if: Laying an infant under 12 months down for a nap or overnight sleep when exhausted
+    forbid: "NEVER put loose blankets, crib bumpers, pillows, or stuffed toys in an infant's crib, or leave a baby sleeping in swings or bouncers"
+    unless: Supervised active travel while properly buckled in a vehicle-installed car seat
+    instead: Place the baby flat on their back on a firm, bare crib or bassinet mattress in a fitted sheet and wearable sleep sack
+    why: Soft bedding traps exhaled carbon dioxide around the nose, while inclined bouncers or unmounted car seats let heavy infant heads slump chin-to-chest and kink the airway
+    proof: AAP Safe Sleep guidelines and Pediatrics infant-mortality reviews show major shares of sitting-device suffocations happen during routine non-travel sleep outside flat cribs
+    src: https://www.aap.org/en/patient-care/safe-sleep/healthy-children-safe-sleep-articles/

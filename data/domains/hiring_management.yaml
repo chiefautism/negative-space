@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Hiring, Management & Org Design
 focus: Broken incentives, interview traps, retention killers & org pathologies
 stats:
-  total: 289
+  total: 291
   code_provable: 6
-  informal_only: 283
-  diamond_s3: 64
+  informal_only: 285
+  diamond_s3: 65
 walls:
   - id: ORG-201
     subdomain: stack_ranking_pips
@@ -660,6 +660,22 @@ walls:
     why: "When partners vanish after the pitch, elite passive C-suite targets refuse to engage junior associates; conversely, when partners do their own list-building past 60% utilization, the firm's origination pipeline dries up two quarters later."
     proof: "Wilton & Bain and PE search analyses document how SHREK \"pitch-partner bait-and-switch\" handoffs stall PE mandates when juniors lack sector credibility, while consulting/search utilization benchmarks (Octayne) show senior partner delivery utilization above 60% chokes business development and creates a scaling ceiling."
     src: https://octayne.ai/insights/utilization-benchmarks-consulting-firms/
+  - id: ORG-372
+    subdomain: job_search
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
+    geo: global
+    role: job_seeker_employee
+    if: You reach late-stage interviews at a target company where mutual LinkedIn connections or former colleagues overlap with your past teams
+    forbid: "NEVER assume final-round interviewers will only speak to the 2 or 3 friendly references you listed on HR's official form"
+    instead: Pre-brief trusted mutual contacts before interviews, mend cold relationships before exiting past jobs, and expect quiet LinkedIn back-channel checks
+    why: Hiring managers routinely bypass curated reference sheets to message former peers off the record; a single lukewarm or bitter back-channel reply silently kills offers without warning.
+    proof: r/careerguidance and hiring-manager threads document off-the-record back-channel reference checks via LinkedIn mutuals sinking final-round candidates with zero feedback or explanation
+    src: https://www.reddit.com/r/careerguidance/comments/1mvm7wr/what_to_do_about_a_bad_back_channel_reference/
   - id: ORG-075
     subdomain: hiring_fairness_metrics
     tier: A
@@ -1859,6 +1875,23 @@ walls:
     why: In a 2-5 person shop, one toxic or incompetent employee consumes your time, causes lost clients and rework, and drives your best workers to quit.
     proof: "Founders on r/Entrepreneurs (\"Our first bad hire cost us $180k and nearly killed...\") and r/smallbusiness cite keeping bad hires 3-6 months as their costliest regret, with DOL/SHRM placing bad-hire costs at 30% to 50-200% of salary."
     src: https://www.reddit.com/r/Entrepreneurs/comments/1p495fn/our_first_bad_hire_cost_us_180k_and_nearly_killed/
+  - id: ORG-371
+    subdomain: workplace_hr
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: global
+    role: job_seeker_employee
+    if: You feel mistreated, stressed, or frustrated with a difficult manager and consider booking an informal chat with HR to talk it through
+    forbid: NEVER vent personal frustrations, burnout, or conflicts with your boss to HR assuming HR is your confidential therapist or advocate
+    unless: Unless you are filing a formal, evidence-backed report of illegal discrimination, harassment, wage theft, or statutory leave violations
+    instead: Vent only to outside mentors or friends, and escalate to HR strictly documented, date-stamped policy or legal violations with copies saved privately
+    why: Human Resources exists to protect the company from legal and operational risk; informal venting gets logged, relayed to management, and flags you as a morale or litigation liability.
+    proof: "Former HR directors and managers on r/careeradvice and r/managers confirm HR's mandate is shielding corporate liability, routinely briefing leadership within days on employee complaints"
+    src: https://www.reddit.com/r/careeradvice/comments/1rfe99w/exit_hr_director_here_and_i_need_to_be_brutally/
   - id: ORG-072
     subdomain: llm_resume_screening
     tier: A

@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Burnout, Addiction & Habits
 focus: Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 stats:
-  total: 134
+  total: 144
   code_provable: 0
-  informal_only: 134
-  diamond_s3: 23
+  informal_only: 144
+  diamond_s3: 24
 walls:
   - id: MIND-072
     subdomain: suicide_superseding_cause_defense
@@ -219,6 +219,20 @@ walls:
     why: Over 99% of competitive gaming wrist complaints are flexor/extensor tendon capacity overload rather than median nerve entrapment; immobilizing a reactive tendon weakens tissue endurance further so pain rebounds worse upon return to full practice.
     proof: 1HP esports physical therapists Dr. Matthew Hwu (LA Valiant PT) and Dr. Elliot Smithson report true carpal tunnel syndrome accounts for under 1% of gamer wrist cases they treat, while DiFrancisco-Donoghue et al. (2019, BMJ Open Sport & Exercise Medicine, PMC6350739) found 36% wrist pain and 32% hand pain in 3-10 h/day players with only 2% seeking medical care.
     src: https://1-hp.org/wrist-tendonitis-treatment/
+  - id: MIND-250
+    subdomain: alcohol_rem_rebound
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are winding down for bed and tempted to pour wine, beer, or liquor to fall asleep quickly
+    forbid: NEVER use alcohol as a nightcap to knock yourself out faster before bed.
+    instead: Finish any alcoholic drink at least 3 to 4 hours before bedtime, hydrate with water, and wind down with dim light or reading.
+    why: "Alcohol is sedation, not sleep: once your liver clears it around 3:00 AM, your heart rate spikes, REM rebounds violently, and your night shatters into micro-awakenings."
+    proof: Sleep Foundation & sleep clinicians document that 4–5h liver clearance triggers a 3:00 AM sympathetic surge and REM rebound after suppressing early-night REM.
+    src: https://www.sleepfoundation.org/nutrition/alcohol-and-sleep
   - id: MIND-133
     subdomain: bipolar_ii_ssri_misdiagnosis
     tier: A
@@ -877,6 +891,21 @@ walls:
     why: No-suicide contracts have zero empirical efficacy, alienate distressed clients by framing care as liability-shielding compliance, and lull clinicians into under-responding to acute lethal risk
     proof: Stanley, Brown et al. (2018, JAMA Psychiatry) found the Safety Planning Intervention with structured follow-up yielded 45% fewer suicidal behaviors over 6 months (OR = 0.56, p = .03) and doubled outpatient engagement (OR = 2.06)
     src: https://pubmed.ncbi.nlm.nih.gov/29998307/
+  - id: MIND-249
+    subdomain: caffeine_sleep_architecture
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You want restorative slow-wave deep sleep and plan to be asleep by 10:00–11:00 PM
+    forbid: NEVER drink coffee, energy drinks, or pre-workout within 10 to 12 hours of your target bedtime just because you can still fall asleep fast.
+    unless: Shift workers strategically timing caffeine before an overnight shift, provided they still protect their post-shift sleep window.
+    instead: Set a hard caffeine curfew at 12:00–1:00 PM (10–12 hours before bed) and switch to decaf or herbal tea after lunch.
+    why: Residual caffeine blocks adenosine receptors and quietly strips away deep slow-wave sleep even when you knock out immediately on your pillow.
+    proof: AASM Sleep Education notes caffeine blocks adenosine receptors with a 3–7h average half-life (up to 10h), leaving ~25% active 10–14h later at midnight.
+    src: https://sleepeducation.org/sleep-caffeine/
   - id: MIND-058
     subdomain: habit_adherence_under_fatigue
     tier: A
@@ -1172,6 +1201,81 @@ walls:
     why: Late-night ranked grinding delays circadian onset and elevates physiological arousal, initiating a self-reinforcing stress loop that degrades non-REM deep sleep recovery and slows next-day tactical reaction speed.
     proof: Moen et al. (2022, Frontiers in Sports and Active Living, doi:10.3389/fspor.2021.697535) tracked 27 Counter-Strike players across 56 days (1,243 radar-monitored nights) and found better game performance correlated with longer sleep (r = 0.55) and lower NREM respiration stress (r = -0.44), while poor performance triggered fragmented deep sleep the next night.
     src: https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.697535/full
+  - id: MIND-252
+    subdomain: social_jetlag_sleep_debt
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You cut weekday sleep short for work or late nights and plan to catch up by sleeping until noon on Saturday and Sunday
+    forbid: NEVER sleep 5–6 hours Monday through Friday assuming a 10:30 AM weekend lie-in will erase your sleep debt.
+    unless: Recovering from an acute one-off travel red-eye or illness rather than a chronic weekly schedule.
+    instead: Protect 7–9 hours on weeknights, cap weekend wake-up drift within 60 minutes of your weekday alarm, and take a 20-minute early-afternoon nap if needed.
+    why: Shifting wake times by 4+ hours every weekend gives your circadian clock the biological equivalent of flying NY-to-LA and back, causing Monday fog and Sunday insomnia without restoring metabolic recovery.
+    proof: Harvard Health & Better Sleep Clinic note 6h weekdays create a 10h debt that weekend catch-up fails to fix for insulin sensitivity while adding 4.5h social jetlag.
+    src: https://www.harvardhealth.org/blog/weekend-catch-up-sleep-wont-fix-the-effects-of-sleep-deprivation-on-your-waistline-2019092417861
+  - id: MIND-253
+    subdomain: bedroom_thermal_environment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are setting your bedroom thermostat or bedding before going to sleep for the night
+    forbid: DO NOT try to sleep in a warm, stuffy bedroom above 70°F (21°C) under heavy blankets.
+    unless: Frail elderly individuals or infants who require warmer ambient room temperatures per pediatric/medical guidance.
+    instead: Cool your bedroom to 60–67°F (15–19°C), use breathable bedding, and get 10–15 minutes of outdoor morning sunlight within 30–60 minutes of waking.
+    why: Your core body temperature must drop to initiate and hold slow-wave sleep; an overheated room blocks heat dissipation and causes restless tossing in light sleep stages.
+    proof: National Sleep Foundation recommends 60–67°F (15–19°C) ambient bedroom temperatures to trigger the core body temperature drop needed for sustained deep sleep.
+    src: https://www.thensf.org/sleep-tips/
+  - id: MIND-255
+    subdomain: meal_timing_reflux_sleep
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are planning dinner timing or late snacks before heading to bed for the night
+    forbid: NEVER lie flat in bed right after eating a heavy dinner or late-night meal within 3 hours of sleep.
+    unless: Endurance athletes in peak multi-session training blocks who need a small, easily digestible liquid/carb snack under sports-dietitian supervision.
+    instead: Finish your last full meal at least 3 hours before lying down, sleep on your left side, and elevate your head slightly if prone to reflux.
+    why: Lying horizontal without gravity holding stomach contents down pushes acid into your throat, inflaming airway tissue, worsening snoring, and waking you with micro-arousals.
+    proof: Banner Health sleep/GI clinicians document that lying flat with a full stomach triggers nocturnal GERD and airway-narrowing suction loops that fragment sleep.
+    src: https://www.bannerhealth.com/healthcareblog/teach-me/understanding-the-connection-between-gerd-and-snoring
+  - id: MIND-257
+    subdomain: protein_recovery_basics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are lifting weights and trying to recover or build lean muscle without tracking how much protein you actually eat
+    forbid: NEVER treat whey protein powder or BCAAs as magic muscle builders while ignoring your total daily protein target from real food.
+    unless: "Patients with chronic kidney disease or medical protein restrictions who must follow a physician's lower protein ceiling."
+    instead: Hit 1.6 to 2.2 g of protein per kg of bodyweight daily across 3–5 meals using meat, eggs, dairy, tofu, or legumes, and use whey only as cheap food convenience.
+    why: BCAAs are redundant when daily protein is adequate, and skipping total grams leaves your muscles and tendons short of amino acids needed to repair training micro-trauma.
+    proof: BodySpec & r/nutrition evidence-based guidelines set optimal muscle/connective-tissue synthesis at 1.6–2.2 g/kg/day (0.3–0.4 g/kg/meal) plus 3–5 g/day creatine.
+    src: https://www.bodyspec.com/blog/post/muscle_recovery_a_sciencebacked_guide_to_heal_faster
+  - id: MIND-258
+    subdomain: daily_step_baseline
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You sit at a desk for 8–10 hours a day outside your 3x/week gym workouts and wonder why your energy and fat loss stall
+    forbid: DO NOT skip daily walking and low-level movement just because you lifted weights for 45 minutes or did a hard gym session.
+    unless: Acute lower-limb injury, stress fracture, or medical bed-rest restrictions requiring non-weight-bearing recovery.
+    instead: Build a baseline of 7,000 to 10,000 daily walking steps (e.g., 10-minute post-meal walks) to keep NEAT calorie burn and recovery blood flow high without spiking fatigue.
+    why: Sitting 10 hours between 45-minute workouts tanks Non-Exercise Activity Thermogenesis (NEAT) and leaves hips stiff; steady walking burns meaningful energy for $0 without adding recovery debt.
+    proof: r/Fitness & r/nutrition practitioner consensus ranks 7,000–10,000 NEAT steps/day ahead of fat-burner supplements or extra high-cortisol cardio for sustainable fat loss and energy.
+    src: https://www.reddit.com/r/crossfit/comments/v7xg96/are_supplements_worth_the_money_for_the_average/
   - id: MIND-045
     subdomain: bayesian_rationality_order_effects
     tier: B
@@ -1494,6 +1598,51 @@ walls:
     why: Starting from a blank page every Monday while pulling late-night edit shifts creates unsustainable cognitive and physical debt, pushing 37% of burned-out creators toward quitting entirely.
     proof: Colin & Samir documented escaping severe creator burnout by shifting from ad-hoc reinvention to a repeatable weekly show format + Publish Press companion template + standardized editing automation, while Billion Dollar Boy (2025, n=1,000) reports 52% creator burnout (40% creative fatigue).
     src: https://www.creatorcampfire.co/articles/how-colin-samir-went-from-burnout-to-booming-ft-josh-kaplan/
+  - id: MIND-251
+    subdomain: circadian_screen_hygiene
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You are already under the covers at night and reaching for your phone to check news or social feeds
+    forbid: DO NOT doomscroll phones, tablets, or bright screens while lying in bed trying to get sleepy.
+    unless: On-call medical or emergency responders who must monitor an alert pager/phone overnight.
+    instead: Leave your phone charging outside the bedroom, use a basic alarm clock, and read a physical book under warm dim light if you cannot sleep after 20 minutes.
+    why: Short-wavelength screen light suppresses melatonin while algorithmic feeds lock your brain in alert beta-wave arousal, training your brain to treat bed as a waking desk.
+    proof: Sleep clinicians & Polar sleep hygiene guidelines confirm blue-spectrum screen light suppresses melatonin while beta-wave feed arousal delays slow-wave sleep onset.
+    src: https://www.polar.com/us-en/guide/social-jetlag
+  - id: MIND-254
+    subdomain: sleep_apnea_screening
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: everyday_athlete
+    if: You get 7–9 hours in bed yet wake up exhausted with morning headaches, dry mouth, or partner-reported loud snoring
+    forbid: DO NOT normalize loud snoring, gasping, or waking up with throbbing headaches and dry mouth as harmless fatigue.
+    unless: Temporary nasal congestion from an acute cold that resolves completely within a week.
+    instead: Ask a primary care doctor or sleep clinician for an at-home or in-lab sleep apnea evaluation instead of buying more caffeine or sleep gummies.
+    why: Untreated Obstructive Sleep Apnea collapses your airway repeatedly overnight, dropping blood oxygen and shredding sleep architecture so no amount of extra hours in bed ever feels restful.
+    proof: Providence ENT & sleep clinics identify loud snoring plus morning headaches from CO2 retention/O2 drops as hallmark signs of Obstructive Sleep Apnea.
+    src: https://www.providenceent.com/beyond-loud-snoring-5-hidden-signs-you-might-have-obstructive-sleep-apnea/
+  - id: MIND-256
+    subdomain: supplement_priority_pyramid
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: everyday_athlete
+    if: You are browsing supplement stacks for energy, fat loss, or muscle growth while your sleep, steps, or protein are broken
+    forbid: DO NOT spend $200/month on fat-burners, BCAAs, test boosters, or greens powders while sleeping 5.5 hours, eating low protein, and barely walking.
+    unless: Targeted single-nutrient supplementation prescribed to correct a bloodwork-confirmed deficiency such as Vitamin D3 or iron.
+    instead: Fix 7–9 hours of sleep, hit 7,000–10,000 daily steps for $0, eat whole-food protein first, and only consider cheap creatine monohydrate or whey for convenience.
+    why: Chronic 5.5-hour sleep craters testosterone, spikes cortisol, and tanks recovery while 2,000-step days crush NEAT calorie burn; no pill bottle can out-supplement missing basics.
+    proof: r/personaltraining & r/Fitness coaches report 95% of pricey stacks (BCAAs, fat burners, greens) yield <1% edge while failing to rescue 5h sleep or 2,000-step days.
+    src: https://www.reddit.com/r/personaltraining/comments/1ohk7g5/clients_always_ask_about_supplements_i_think_ive/
   - id: MIND-228
     subdomain: creator_burnout
     tier: A

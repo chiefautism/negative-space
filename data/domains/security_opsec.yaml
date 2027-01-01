@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cybersecurity, AppSec & OpSec
 focus: OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain
 stats:
-  total: 424
+  total: 438
   code_provable: 241
-  informal_only: 183
-  diamond_s3: 101
+  informal_only: 197
+  diamond_s3: 104
 walls:
   - id: SEC-182
     subdomain: mixed_radix_ip_parsing
@@ -1257,6 +1257,40 @@ walls:
     why: PIR sensors detect rapid thermal and motion differentials rather than human presence inside, so exterior temperature plumes trip the strike without a badge.
     proof: "Darknet Diaries Ep 134 'Deviant' (Deviant Ollam): physical red teamers trigger unshielded interior PIR REX sensors through door gaps using compressed canned air or warmers to release electric strikes from outside."
     src: https://darknetdiaries.com/episode/134/
+  - id: SEC-627
+    subdomain: data_recovery_triage
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_secrets_keys_supply_chain
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: An external or internal mechanical hard drive starts clicking, scraping, dropping off USB, or throwing I/O read errors
+    forbid: NEVER put a clicking hard drive in the freezer, shake it, or run OS file-explorer drag-and-drop copies on a failing mechanical disk.
+    unless: The data has zero monetary or sentimental value and you accept permanent destruction.
+    instead: Power off a clicking drive immediately at room temperature for a cleanroom lab; if it spins silently with bad sectors only, clone sector-by-sector with GNU ddrescue or HDDSuperClone (and test shucking a dead USB-SATA enclosure bridge) onto a healthy target drive.
+    why: Every spin-up with damaged heads scrapes magnetic coating off the platters into dust, and thermal contraction plus room-air condensation turns recoverable firmware/head faults into permanent physical media destruction.
+    proof: "Rossmann Repair Group & 300 Dollar Data Recovery lab teardowns: the 1990s stiction freezer myth causes internal condensation shorts and platter corrosion on modern drives, while Explorer drag-and-drop hammers damaged heads over bad sectors into a fatal platter scratch."
+    src: https://rossmanngroup.com/symptoms/hard-drive-freezer-trick-myth
+  - id: SEC-629
+    subdomain: infostealer_malware
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Suspecting or discovering that an infostealer binary or malicious extension ran on your computer
+    forbid: NEVER try to recover from an infostealer infection by running an antivirus scan and changing your passwords on the same compromised PC.
+    unless: Forensics have definitively confirmed the file was never executed and no browser profile directory was accessed.
+    instead: "Disconnect Ethernet/Wi-Fi immediately, move to a clean phone on cellular data, click \"Sign out everywhere / Revoke all sessions\" on every major account FIRST, change passwords and audit recovery emails there, then wipe and clean-install the OS from a clean USB."
+    why: Changing a password alone often leaves active OAuth/session cookies alive for days, and consumer AV removal frequently misses scheduled tasks or persistence droppers left behind on the host.
+    proof: "r/cybersecurity_help incident response guides: changing passwords on the infected PC feeds new credentials straight to persistent stealer tasks while stolen session cookies stay valid on attacker browsers until explicitly revoked server-side."
+    src: https://www.reddit.com/r/cybersecurity_help/comments/1up8c0s/help_pc_infected_with_an_infostealer_session/
   - id: SEC-211
     subdomain: oauth_open_redirect_exfiltration
     tier: A
@@ -1498,6 +1532,23 @@ walls:
     why: When a privileged insider participates in triage, they observe detection gaps in real time and can alter logs or misdirect forensic hypotheses.
     proof: "Darknet Diaries Ep 178 'Ubiquiti': Nickolas Sharp joined internal response discussions around the breach he staged, gaining visibility into containment and investigative leads."
     src: https://darknetdiaries.com/episode/178/
+  - id: SEC-628
+    subdomain: storage_media_longevity
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Putting offline backup media into a drawer or safe for 6+ months of cold archival storage
+    forbid: DO NOT archive backups on unpowered SSDs, SD cards, or USB thumb drives for multi-year cold storage—or assume merely plugging an SSD in briefly refreshes its cells.
+    unless: Media is powered and actively scrubbed/rewritten on a documented <=6 month schedule while stored at cool room temperature.
+    instead: Use mechanical HDDs (or optical/LTO media) for multi-year cold storage; if using SSDs, keep them in rotation and run active checksum scrubs plus a full read/rewrite every 6–12 months in a cool room.
+    why: Flash memory relies on trapped electrical charge that tunnels out over time—especially in dense TLC/QLC cells and hot storage—causing silent bit rot unless cells are actively read, verified, and rewritten.
+    proof: "r/DataHoarder JEDEC NAND retention discussions: consumer TLC/QLC flash leaks trapped gate electrons within ~1 year unpowered (even faster in warm rooms or cheap SD/USB NAND), and passive power-on does not force the controller to rewrite fading voltage cells."
+    src: https://www.reddit.com/r/DataHoarder/comments/1k0zceo/unpowered_ssd_endurance_investigation_finds/
   - id: SEC-613
     subdomain: redteam_engagement_safety
     tier: B
@@ -4414,6 +4465,40 @@ walls:
     why: A physical drop-box plugged into an internal jack bypasses internet-facing firewalls and initiates encrypted outbound tunnels from inside the trusted zone.
     proof: "Darknet Diaries Ep 41 'Just Visiting' (Jack Rhysider, guests JekHyde & Carl): physical pentesters bypassed perimeter security to plant a rogue drop-box on an internal jack for persistent remote access."
     src: https://darknetdiaries.com/episode/41/
+  - id: SEC-622
+    subdomain: cloud_sync_traps
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Keeping working documents or family archives in a desktop-synced cloud folder such as OneDrive, Google Drive, or Dropbox
+    forbid: NEVER rely on cloud file-sync tools like OneDrive, Google Drive, or Dropbox as your sole backup against accidental deletion or ransomware.
+    unless: The cloud target enforces write-once-read-many (WORM) object lock or immutable snapshots that cannot be deleted by the client endpoint.
+    instead: Pair cloud sync with an independent, versioned or immutable backup target (offline external HDD or dedicated backup service with point-in-time snapshots) isolated from live sync clients.
+    why: Sync is built to mirror the latest local state everywhere—good or bad; if malware encrypts your folder or you delete a directory unnoticed past the 30–93 day trash window, the cloud copy dies too.
+    proof: "AbetIT & 2nd Chance PC Techs practitioner reports: sync engines replicate local deletions and ransomware-encrypted files upward in seconds, while Google Drive trash purges after 30 days and OneDrive retention expires after up to 93 days."
+    src: https://abetit.com/why-google-drive-and-onedrive-are-not-true-backups-the-ransomware-reality/
+  - id: SEC-624
+    subdomain: disk_encryption_recovery
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_secrets_keys_supply_chain
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Updating firmware, resetting BIOS/Secure Boot settings, or servicing hardware on a modern Windows 10/11 PC
+    forbid: DO NOT run a BIOS/UEFI firmware update, reset CMOS, or hand a Windows 11 laptop to a repair shop for board work without first verifying and backing up your 48-digit BitLocker recovery key.
+    unless: BitLocker / Device Encryption is explicitly confirmed disabled in Control Panel and manage-bde -status shows Protection Off.
+    instead: Check BitLocker status, verify your 48-digit key at aka.ms/myrecoverykey (checking all personal, school, and work Microsoft accounts) or save a printed/offline copy, and run Suspend-BitLocker before firmware updates.
+    why: Windows binds disk decryption to the motherboard TPM state; any firmware or hardware change invalidates that seal and leaves zero backdoor if the 48-digit recovery key was never recorded.
+    proof: "r/sysadmin & r/techsupport repair-shop lockout cases: Windows 11 enables device encryption automatically; BIOS updates or motherboard swaps alter TPM/Secure Boot PCR hashes, triggering an un-bypassable 48-digit BitLocker lock screen where the only alternative is wiping the drive."
+    src: https://www.reddit.com/r/sysadmin/comments/11inj3l/laptop_keeps_asking_for_bitlocker_recovery_key/
   - id: SEC-128
     subdomain: hardware_security
     tier: A
@@ -5753,6 +5838,57 @@ walls:
     why: Hard assumptions of perimeter trust allow a single compromised contractor session to escalate immediately to full administrative control via internal secret sprawl.
     proof: "Uber Sept 2022 incident (CISA / industry postmortems): after bypassing MFA on a contractor account, the attacker found hardcoded admin credentials in PowerShell scripts to take over cloud and Slack systems."
     src: https://cisa.gov
+  - id: SEC-623
+    subdomain: credential_hygiene
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_authn_authz_sessions
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Logging into financial, email, or identity-critical web accounts on a personal desktop or laptop browser
+    forbid: "DO NOT save banking, email, or primary account passwords inside your web browser's built-in password manager."
+    unless: Using a hardened enterprise browser profile locked behind a hardware-backed OS keychain with mandatory re-authentication on every autofill.
+    instead: Disable browser password saving and store credentials in a dedicated, encrypted password manager (e.g., Bitwarden, KeePassXC, 1Password) protected by a strong master password and hardware/TOTP 2FA.
+    why: "Any script running under your user account can query or dump your browser's local credential store without knowing a separate vault passphrase, turning one careless click into full credential exposure."
+    proof: "r/cybersecurity_help infostealer postmortems: commodity stealers target Chrome/Edge/Firefox AppData local profile databases first because saved passwords and autofill cards sit in predictable local stores decryptable under the logged-in Windows user context."
+    src: https://www.reddit.com/r/cybersecurity_help/comments/1v6xoqq/infostealer_malware_took_my_browser_cookies/
+  - id: SEC-625
+    subdomain: filesystem_ejection
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Disconnecting portable USB drives or camera cards formatted with exFAT across Windows or macOS machines
+    forbid: "NEVER unplug an exFAT-formatted external drive, flash drive, or camera SD card without running your OS \"Safely Eject\" command first."
+    unless: The drive is formatted in a journaled filesystem (NTFS/APFS/ext4) with write-caching disabled and zero open file handles.
+    instead: "Always run Safely Remove Hardware / Eject and wait for confirmation and drive LED activity to stop; if an interrupted ejection turns the volume RAW, DO NOT click \"Format\"—run chkdsk /f, Disk Utility First Aid, or TestDisk."
+    why: "Without a filesystem transaction journal, an interrupted metadata flush corrupts the directory tree itself, making intact files invisible and tempting users into clicking the OS \"Format disk\" prompt."
+    proof: "r/DataHoarder & SuperUser filesystem analyses: unlike NTFS or ext4, exFAT is non-journaled; yanking the cable before OS write-caching flushes leaves the File Allocation Table and bitmap mismatched, turning the disk RAW on next mount."
+    src: https://www.reddit.com/r/DataHoarder/comments/1wx9sva/how_likely_is_unplugging_an_exfat_usb_drive/
+  - id: SEC-626
+    subdomain: raid_fallacy
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Storing critical files on a multi-bay NAS or desktop RAID array for redundancy
+    forbid: NEVER treat a NAS or desktop RAID array (RAID 1, 5, or 6) as a backup—and never rebuild a degraded array before backing up irreplaceable data elsewhere.
+    unless: The data is disposable media cache where losing the entire volume is acceptable.
+    instead: Treat RAID strictly as uptime hardware and back the array up to an independent offline drive or off-site cloud storage; if one disk fails, verify or refresh your backup before starting the parity rebuild.
+    why: RAID only survives isolated disk hardware death; the intense sustained read load of rebuilding a large array frequently kills a second aging drive mid-rebuild and turns redundancy into total loss.
+    proof: "raidisnotabackup.com & r/DataHoarder rebuild failure logs: RAID mirrors deletions and ransomware instantly, and reading 100% of remaining multi-terabyte companion drives during a RAID 5 parity rebuild frequently hits an Unrecoverable Read Error (URE), collapsing the entire array."
+    src: https://www.raidisnotabackup.com/
   - id: SEC-501
     subdomain: cover_traffic_limits
     tier: B
@@ -6045,6 +6181,74 @@ walls:
     why: Manual deprovisioning lags and shared credentials create lingering access paths and destroy audit attribution during insider investigations.
     proof: "Darknet Diaries Ep 178 'Ubiquiti' (Nickolas Sharp insider case): retained VPN and shared AWS/GitHub credentials enabled an insider to exfiltrate source code and mask attribution."
     src: https://darknetdiaries.com/episode/178/
+  - id: SEC-616
+    subdomain: backup_architecture
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Storing years of irreplaceable personal photos, financial documents, or project archives on consumer devices
+    forbid: NEVER store irreplaceable family photos, tax records, or work archives on a single laptop SSD or a single always-plugged-in external USB drive.
+    unless: Temporary scratch or cache files that can be re-downloaded or regenerated in minutes without loss.
+    instead: "Maintain a 3-2-1 backup: 3 total copies across 2 different media types (e.g., local drive plus external HDD), with 1 copy offline/air-gapped or in versioned immutable cloud backup."
+    why: Any single drive will eventually fail, get dropped, suffer a power surge, or be encrypted by malware; keeping a second drive permanently plugged into the same machine only gives two copies in one failure domain.
+    proof: "Backblaze 3-2-1 practitioner guide & r/DataHoarder field reports: an always-connected external USB drive shares power surges, theft, and ransomware blast radius with the host PC, wiping both copies simultaneously."
+    src: https://www.backblaze.com/learning-center/3-2-1-backup-strategy
+  - id: SEC-617
+    subdomain: 2fa_device_lifecycle
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_authn_authz_sessions
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Upgrading, factory-resetting, selling, or trading in a smartphone that hosts 2FA authenticator apps
+    forbid: DO NOT factory-reset, wipe, or trade in your old phone before transferring all TOTP authenticator tokens and verifying saved recovery codes.
+    unless: Authenticator tokens are already verified as synced in a cross-device encrypted vault you can log into independently on another machine.
+    instead: "Enroll the new phone or a secondary hardware/synced authenticator (e.g., Aegis encrypted export, Bitwarden, Ente) and print/store every platform's 10 single-use recovery codes before wiping the old device."
+    why: Single-device authenticators store cryptographic TOTP seeds only in local app storage; wiping the handset destroys them instantly and can permanently lock you out of email, cloud storage, and banking.
+    proof: "r/sysadmin & r/techsupport lockout postmortems: Google falls into a push-prompt loop to the wiped phone, while Microsoft automated recovery explicitly refuses password resets when 2FA is active without the 25-character key."
+    src: https://www.reddit.com/r/sysadmin/comments/1f82sw1/2fa_on_phone_backup_for_phone_loss/
+  - id: SEC-618
+    subdomain: infostealer_malware
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Running software, utilities, or entertainment media on a primary daily-driver PC or Mac
+    forbid: NEVER install cracked software, keygens, pirated games, or unverified game trainers/mods on a computer used for email, banking, or personal accounts.
+    unless: Running inside an air-gapped, snapshot-reverted sandbox VM that holds no personal credentials, cookies, or wallet files.
+    instead: Use legitimate open-source alternatives or official licensed builds; if you must inspect untrusted binaries, isolate them inside a disposable offline VM with zero logged-in browser profiles.
+    why: Modern infostealers execute in seconds and clone live authenticated browser session tokens rather than needing your password or 2FA code, bypassing login alerts completely.
+    proof: "r/cybersecurity_help & r/techsupport incident threads: modern infostealers (RedLine, Vidar, Raccoon) bundled in cracked installers sweep AppData browser profiles for active session cookies, hijacking Google/Discord/Meta accounts with zero 2FA prompt."
+    src: https://www.reddit.com/r/cybersecurity_help/comments/1y4ubcr/how_a_hidden_pc_infostealer_hijacked_my_instagram/
+  - id: SEC-620
+    subdomain: backup_verification
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Relying on automated local or cloud backup jobs to protect critical personal or business files
+    forbid: NEVER assume a backup works just because the backup software dashboard shows green checkmarks without running an actual test restore.
+    unless: Data is non-critical and you have no requirement to recover it after hardware loss.
+    instead: "Run a scheduled quarterly or bi-annual restore drill: pull random files and old versions to a separate test folder, open them, and confirm you still have the decryption password or key."
+    why: Backup agents silently skip locked files, misconfigured paths, or fail silently on corrupted snapshots; only an end-to-end restore into a clean directory proves the recovery chain works.
+    proof: "Backblaze 3-2-1 backup practitioners & r/sysadmin rule (\"a backup that hasn't been restored doesn't exist\"): silent archive corruption, excluded subfolders, and missing encryption passphrases are routinely discovered only during a crash."
+    src: https://www.backblaze.com/blog/3-2-1-backup-best-practices-using-the-cloud/
   - id: SEC-605
     subdomain: physical_perimeter
     tier: A
@@ -6062,3 +6266,37 @@ walls:
     why: Props and trade attire trigger authority and familiarity biases, allowing intruders to skip reception screening and enter internal zones unchallenged.
     proof: "Darknet Diaries Ep 40 'No Parking' (Kyle) & Ep 95 'Jon & Brian's Big Adventure' (RedTeam Security): hard hats, high-vis vests, and clipboards let testers walk straight through service doors and restricted facilities."
     src: https://darknetdiaries.com/episode/40/
+  - id: SEC-621
+    subdomain: credential_hygiene
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_authn_authz_sessions
+    stpa: omitted
+    geo: global
+    role: everyday_digital_user
+    if: Centralizing dozens or hundreds of unique logins inside a password manager vault
+    forbid: DO NOT store your password manager master password and vault recovery codes solely in your head or inside the digital vault itself.
+    unless: Using an organization-managed enterprise SSO/password manager where an IT admin holds break-glass recovery authority.
+    instead: Write or print a physical Emergency Sheet containing your vault URL, master password, and 2FA recovery codes, and lock it in a fireproof home safe or safe deposit box.
+    why: Password managers eliminate password reuse by turning 200 weak points into one strong master secret, which makes losing that one secret or its 2FA seed an unrecoverable single point of failure.
+    proof: "r/sysadmin break-glass emergency sheet practice: without an offline physical recovery sheet, a concussion, sudden phone loss, or memory lapse locks both the owner and surviving family out of every account permanently."
+    src: https://www.reddit.com/r/sysadmin/comments/1yc4ymw/keeping_a_copy_of_emergency_access_accounts_in_a/
+  - id: SEC-619
+    subdomain: hardware_usb_opsec
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: US
+    role: everyday_digital_user
+    if: Charging a phone or mobile device in public transit hubs, hotels, or shared workspaces
+    forbid: DO NOT plug your smartphone or laptop directly into a public USB charging port at airports, hotels, or cafes without a physical USB data blocker.
+    unless: Using your own verified AC wall brick into a mains socket or your personal portable power bank.
+    instead: Plug your own AC wall adapter into a standard electrical outlet, charge from a personal power bank, or place a physical USB data blocker (data pins removed) inline between cable and port.
+    why: A public USB socket can hide a microcontroller behind the faceplate; physically severing the data pins or using your own mains adapter eliminates the data channel completely.
+    proof: "FBI Denver & FCC consumer advisories plus ISACA operational guidance: standard USB cables wire Data+ and Data- alongside VBUS power pins, enabling compromised ports or planted cables to attempt data exfiltration or payload injection."
+    src: https://urgentcomm.com/cybersecurity/fbi-fcc-warn-on-juice-jacking-at-public-chargers-but-what-s-the-risk-

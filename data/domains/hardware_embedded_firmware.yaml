@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Embedded Systems, RTOS & IoT
 focus: Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
 stats:
-  total: 123
+  total: 136
   code_provable: 57
-  informal_only: 66
-  diamond_s3: 25
+  informal_only: 79
+  diamond_s3: 27
 walls:
   - id: FW-012
     subdomain: heterogeneous_dram_rowhammer
@@ -261,6 +261,36 @@ walls:
     why: Lead inductance (1-2 uH/m) and ultra-low-ESR ceramic input caps form an underdamped high-Q series LC tank; hot-plugging a live voltage step rings up to twice VIN as lead magnetic energy dumps into the capacitor, instantly blowing 36V-40V rated buck ICs.
     proof: "Linear Technology Application Note AN88 (Goran Perica, \"Ceramic Input Capacitors Can Cause Overvoltage Transients\") shows via bench waveforms that hot-plugging long power leads into ceramic-only inputs rings to >=2x VIN (e.g., >48V on a 24V supply), destroying buck converters unless damped with electrolytic ESR."
     src: https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf
+  - id: FW-163
+    subdomain: cleaning_diagnostics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Receiving a liquid-damaged smartphone or laptop motherboard covered in dried residue, mineral crust, or green/white corrosion
+    forbid: NEVER drop a liquid-damaged logic board into an ultrasonic cleaner BEFORE completing a full microscope visual inspection
+    unless: Sticky sugary soda or seawater immersion threatening rapid active rot, and only after high-resolution microscope photos record every corroded zone
+    instead: Inspect and photograph every corroded trace, burned pad, and missing resistor under a microscope first; use the ultrasonic bath only at the end of the repair to clear flux and final grime
+    why: Ultrasonic cavitation blasts off the crusty oxidation trails and discolored solder joints that pinpoint which exact capacitor shorted or which 0201 resistor rotted off its pad, destroying your diagnostic map before repair starts
+    proof: Repair.wiki visual inspection standards and Louis Rossmann board-repair workflows warn that ultrasonic cleaning first erases corrosion-trail evidence, turning targeted 10-minute fault tracing into hours of blind schematic probing
+    src: https://repair.wiki/w/Visual_Inspection_-_Repair_Basics
+  - id: FW-164
+    subdomain: short_diagnostics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Measuring resistance to ground on a modern laptop or phone CPU/GPU Vcore inductor with a standard multimeter
+    forbid: NEVER condemn a CPU as shorted or inject voltage just because CPU Vcore measures 1 to 5 ohms and makes the continuity buzzer beep
+    unless: Older low-current microcontrollers or higher-voltage rails (3.3V, 5V, 12V) whose healthy resistance to ground measures hundreds of ohms to kilo-ohms
+    instead: Switch the multimeter to Diode Mode and compare voltage drop against a known-good donor board (typically 0.015V-0.050V normal vs 0.000V-0.002V dead short) before diagnosing a Vcore short
+    why: Modern high-core-count processors draw massive current under 1V and naturally have ultra-low DC impedance that trips standard multimeter continuity beepers (<30-50 ohms), fooling techs into ripping off healthy Vcore capacitors or cooking good CPUs
+    proof: LaptopRepairEngineer and Repair.wiki short-circuit diagnostics show healthy CPU Vcore coils routinely reading 1-5 ohms and 0.015V-0.050V in diode mode while triggering continuity beepers, whereas true shorts collapse to 0.000V-0.002V
+    src: https://www.reddit.com/r/LaptopRepairEngineer/comments/1sjj4fb/shorted_cpu_vcore_dont_panic_heres_how_to_isolate/
   - id: FW-095
     subdomain: dma_cache_coherency
     tier: A
@@ -976,6 +1006,36 @@ walls:
     why: Timer ISRs keep firing even when the main superloop is deadlocked or memory-corrupted, and an idle task still runs when a high-priority mutex deadlock stalls networking or control loops; blindly petting the watchdog masks silent zombie hangs in deployed fleets.
     proof: "Memfault Interrupt (\"A Practical Guide to Watchdogs for Embedded Systems\") and Jack Ganssle document how ISR-based or single-task watchdog kicking keeps deadlocked application threads alive indefinitely, prescribing multi-task heartbeat bitmasks and early-warning coredump capture."
     src: https://interrupt.memfault.com/blog/firmware-watchdog-best-practices
+  - id: FW-157
+    subdomain: display_repair
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Softening frame adhesive around a non-OLED LCD screen assembly or cleaning glue residue near an LCD panel perimeter
+    forbid: NEVER squirt or pool isopropyl alcohol near the open frame seams or rear edges of an intact LCD display panel
+    unless: Glass-only OLED panels with sealed pixel layers and no multi-sheet backlight diffuser stack (still keep IPA away from exposed COF display flex seams)
+    instead: Apply tiny controlled drops onto a spudger or wipe away from the backlight slit, or use controlled dry heat (60C-80C) to soften adhesive without liquid ingress
+    why: Capillary action pulls IPA straight between the stacked optical diffuser and prism sheets inside the LCD backlight assembly, leaving permanent staining, delamination marks, and uneven brightness even after drying
+    proof: iFixit repair threads document permanent bright blotches and dark mottled tide-marks trapped inside LCD backlight diffuser sheets after IPA seepage, leaving full screen assembly replacement as the only reliable fix
+    src: https://www.ifixit.com/Answers/View/143901/Isopropyl+alcohol+in+LCD+-+will+it+go+away
+  - id: FW-160
+    subdomain: thermal_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Repasting high-performance laptops (such as ASUS ROG) or consoles engineered with gallium-based liquid metal thermal interface material
+    forbid: NEVER apply gallium liquid metal like standard silicone paste or let it contact bare aluminum heatsinks or unmasked SMD capacitors
+    unless: Factory nickel-plated copper coldplates equipped with intact OEM foam containment gaskets
+    instead: Seal surrounding SMD capacitors with conformal coating/Kapton and foam dams, apply a microscopic thin film only to nickel-plated copper, and swab up every stray micro-bead
+    why: Liquid metal is highly electrically conductive—one stray droplet migrating under vibration shorts CPU/GPU SMDs—and gallium chemically alloys with aluminum, crumbling bare aluminum cooling fins into brittle powder
+    proof: DIYFixTool and laptop repair shop teardowns document immediate motherboard short circuits and chemically corroded aluminum heatsinks when technicians over-apply gallium liquid metal or spill droplets off the silicon die
+    src: https://www.diyfixtool.com/blogs/news/7-common-phone-repair-mistakes-beginners-make-and-how-to-avoid-them
   - id: FW-096
     subdomain: ota_cache_handoff
     tier: A
@@ -1390,6 +1450,48 @@ walls:
     why: volatile only stops the compiler from caching a variable in a CPU register or eliding loads/stores; it does NOT emit hardware memory barriers, nor does it make read-modify-write increments or multi-word transfers atomic against mid-access interrupts.
     proof: "Barr Group (\"How to Use C's volatile Keyword\") demonstrates that while volatile prevents compiler register-caching on hardware registers and ISR flags, read-modify-write sequences and multi-byte variables still suffer torn reads and race conditions without critical sections or atomics."
     src: https://barrgroup.com/embedded-systems/how-to/c-volatile-keyword
+  - id: FW-158
+    subdomain: bga_rework
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Cleaning old lead-free solder off PCB pads or BGA footprints before placing a reballed IC or new FPC connector
+    forbid: NEVER drag dry copper desoldering wick across PCB pads or grind down on a BGA footprint with a small conical iron tip
+    instead: Saturate the solder braid with fresh flux, use a wide chisel or knife tip with high thermal mass, and lift the braid straight up while solder remains fully molten
+    why: Dry braid or a thermally starved conical tip cools and freezes onto the copper pad mid-stroke, turning the woven copper wick into an abrasive file that rips fragile surface pads off the fiberglass substrate
+    proof: Steel City IT microsoldering repair guides and iPad Rehab training identify dry wicking and insufficient tip thermal mass as the leading cause of ripped 0.1mm copper pads and torn trace barrels during BGA site prep
+    src: https://www.steelcityit.co.uk/post/micro-soldering-repair
+  - id: FW-159
+    subdomain: microsoldering_flux
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Drag-soldering fine-pitch FPC connectors, bridging micro-jumpers, or reflowing SMDs when solder suddenly turns clumpy, dull, or spiky
+    forbid: NEVER keep holding a soldering iron or hot air wand on a joint once the flux has smoked off into a burnt crust
+    instead: Pull the heat away immediately, apply fresh tacky/gel flux onto the pins, and re-apply clean heat for 1-2 seconds so surface tension snaps pins apart cleanly
+    why: Once active flux boils away, molten solder forms an instant oxide skin that refuses to flow, causing stubborn solder bridges across 0.4mm-pitch pins and overheating PCB laminate into delamination
+    proof: "EEVblog microsoldering analyses of Rossmann's board work highlight replenishing fresh gel flux whenever solder stops wetting smoothly instead of cranking iron temperatures higher on oxidized joints"
+    src: https://www.eevblog.com/forum/repair/rossmann_s-repair-videos-using-tons-of-liquid-flux-for-no-apparent-reason/
+  - id: FW-161
+    subdomain: bga_rework
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Desoldering or reflowing BGA chips, charging ICs, or EMI shields seated adjacent to plastic connectors or epoxy-underfilled processors
+    forbid: NEVER aim 380C-420C hot air blindly next to plastic FPC connectors or underfilled CPUs without thermal masking and board preheating
+    instead: Preheat the board uniformly, shield nearby plastic headers and underfilled ICs with reflective Kapton/aluminum tape or coins, and use low-melt bismuth solder for removing shields or connectors
+    why: Localized hot-air gradients warp multi-layer boards, melt plastic connector pins in seconds, and expand rigid epoxy underfill beneath adjacent BGAs, squeezing molten solder balls into hidden internal bridges
+    proof: Steel City IT BGA rework breakdowns document warped multi-layer PCBs, melted FPC housings, and displaced neighboring SMDs when technicians apply localized hot air without preheating or thermal shielding
+    src: https://www.steelcityit.co.uk/post/micro-soldering-repair
   - id: FW-064
     subdomain: embedded_career_hardware_access
     tier: B
@@ -1423,6 +1525,21 @@ walls:
     why: "The bootloader's QFU/QFM parser requires target partition identifiers and optional Vendor/Product ID metadata headers; raw linker outputs lack this DFU envelope and are rejected or flashed to invalid offsets unless wrapped via qm_make_dfu.py."
     proof: "firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst (qm_make_dfu): \"the compiled binary needs to be converted to a QM (Quark Microcontroller) compatible DFU file before downloading to the device... using dfu-util-qda\"."
     src: https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst
+  - id: FW-162
+    subdomain: display_repair
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Troubleshooting a laptop or iPhone that boots, chimes, or draws normal boot current while the display stays completely dark
+    forbid: "NEVER order a replacement LCD assembly or reflow a GPU on a 'black screen' device before running an angled flashlight and backlight test"
+    unless: OLED panels (which lack a separate rear backlight layer; verify with external display output or a known-good test panel)
+    instead: Shine a bright flashlight at a shallow angle across the dark LCD to check for a faint image, test external video output, and measure backlight anode diode mode and fuse continuity
+    why: If a faint logo or UI is visible under an angled flashlight, the GPU and LCD matrix are working and only the backlight boost circuit or board fuse is dead—swapping the screen wastes money and leaves the blown board fuse unfixed
+    proof: Repair.wiki MacBook and smartphone diagnostic guides use the angled flashlight test to separate live LCD matrices with blown backlight fuses, filters, or boost diodes from genuinely dead screens or GPUs
+    src: https://repair.wiki/w/Visual_Inspection_-_Repair_Basics
   - id: FW-149
     subdomain: esd_protection_layout
     tier: S
@@ -1454,6 +1571,50 @@ walls:
     why: Tombstoned decoupling caps, reversed polarity diodes, or solder bridges under QFN/BGA pads turn an unrestricted 5A supply into an instant trace-vaporizing arc welder that destroys your only prototype before you can even measure a rail.
     proof: Altium board bring-up guidelines warn that a tight 50-100 mA current clamp during initial power-on prevents thermal destruction of misoriented ICs and solder bridges, exposing shorts safely via CC-mode voltage collapse instead of destroying the prototype.
     src: https://resources.altium.com/p/expert-tips-safely-powering-up-your-new-pcb-first-time
+  - id: FW-152
+    subdomain: power_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Opening any smartphone or laptop chassis to probe, reseat connectors, or remove EMI shields and screws
+    forbid: NEVER poke, pry, or touch a smartphone or laptop motherboard or display flex connector with metal tweezers or screwdrivers before unplugging the battery connector first
+    unless: Measuring live voltage rails under schematic-guided power-on diagnostics with insulated multimeter probe tips
+    instead: Disconnect the battery FPC or header first using a non-conductive plastic spudger and hold the power button for 5 seconds to discharge residual capacitors before touching the board with metal tools
+    why: Live battery voltage (3.8V to 13V) remains energized on primary power rails like PPBUS_G3H and VDD_MAIN even when powered off; one millimeter slip bridges a high-voltage backlight or main rail directly to ground or a 1.8V CPU data line, killing the board instantly
+    proof: Louis Rossmann and iFixit repair teardowns document blown backlight drivers and shorted PMICs on MacBooks and iPhones caused by metal pry tools slipping near energized LCD/eDP connectors while the battery remained plugged in
+    src: https://www.ifixit.com/Wiki/Electronics_Water_Damage
+  - id: FW-153
+    subdomain: pcb_assembly
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Disassembling iPhones, iPads, or MacBooks that mix differing screw lengths around logic board standoffs and connector brackets
+    forbid: NEVER pile removed screws together loosely or guess fastener placement when reassembling multi-layer smartphone or tablet logic boards
+    unless: Uniform-length outer chassis case screws explicitly verified identical by length gauge or caliper
+    instead: Map every removed screw onto a gridded magnetic screw mat or printed layout chart matching its exact standoff hole before lifting any shield or bracket
+    why: Standoffs sit directly above buried internal PCB copper layers; driving a screw even 0.5mm too long drills straight through the standoff base and shears internal data and power traces in layers 2 through 4
+    proof: Repair.wiki and iPad Rehab document classic long-screw damage on iPhones and iPad Pro 12.9-inch 5th/6th Gen (severing internal PP3V3_BSB traces under standoffs), causing boot loops, touch failure, or no-power faults requiring microscopic jumper reconstruction
+    src: https://repair.wiki/w/IPad_Pro_12.9_5th_Gen_not_powering_on_due_to_long_screw_damage
+  - id: FW-154
+    subdomain: liquid_damage
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Receiving a water-, beverage-, or moisture-damaged phone or laptop for liquid damage repair or data recovery
+    forbid: NEVER bury a water-damaged phone or laptop in uncooked rice or power it on to test if it still works
+    instead: Open the chassis immediately, unplug the battery, remove EMI shields, and scrub corrosion and mineral deposits off the bare logic board with 99% isopropyl alcohol
+    why: Rice cannot pull moisture trapped under BGA packages and EMI shields, while dissolved water minerals plus standby battery voltage drive galvanic electrolysis that eats copper traces and IC solder balls within hours; rice starch also clogs fans and ports
+    proof: "iFixit ('Rice is for dinner, not repair') and Rossmann Repair Group data-recovery teardowns show rice-treated phones arriving days later with severe green copper-oxide rot under BGA shields because standby battery power kept driving corrosion"
+    src: https://www.ifixit.com/Wiki/Electronics_Water_Damage
   - id: FW-131
     subdomain: digital_hardware_design
     tier: A
@@ -1499,6 +1660,34 @@ walls:
     why: A 6S LiPo pack can dump 200+ amps into a microscopic solder whisker or reversed capacitor within milliseconds, destroying flight controllers, burning copper planes, and causing thermal venting before a human hand can yank the XT60 connector.
     proof: Unmanned Tech FPV build diagnostics document active smoke stoppers (VIFLY ShortSaver V2) tripping within 3 ms on solder bridges or reversed polarity, preventing multi-hundred-amp LiPo dead-short arc flashes from vaporizing PCB traces and MOSFETs.
     src: https://blog.unmanned.tech/smoke-stoppers-your-best-friend-for-fpv-drone-building/
+  - id: FW-155
+    subdomain: sensor_flex_handling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Lifting the front display assembly off a modern iPhone or flagship smartphone after cutting perimeter adhesive
+    forbid: NEVER yank or hinge a smartphone display open blindly like a book past 90 degrees before checking flex cable routing
+    instead: Support the screen at a shallow angle along its hinged side per teardown layout, unscrew retention brackets, and unclip the battery, display, and earpiece/Face ID flex cables first
+    why: Ultra-short 10-15mm ribbon cables carrying TrueDepth/Face ID flood illuminator or ambient light sensors sit taut near the bezel; tearing one permanently disables biometric unlock unless you perform micro-soldering and module reprogramming
+    proof: DIYFixTool and iFixit iPhone guides identify torn Face ID and earpiece flex ribbons as one of the highest-cost beginner display-swap errors because Apple serializes TrueDepth biometric components to the motherboard SoC
+    src: https://www.diyfixtool.com/blogs/news/7-common-phone-repair-mistakes-beginners-make-and-how-to-avoid-them
+  - id: FW-156
+    subdomain: esd_protection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electronics_repair_tech
+    if: Unplugging board connectors, swapping optical/CMOS sensors, or handling exposed motherboards on a repair bench
+    forbid: NEVER handle bare logic boards, camera modules, or exposed IC pins while ungrounded on static-generating surfaces
+    instead: Work on a grounded dissipative ESD mat with a tested grounded wrist strap and discharge static before touching bare PCB pads or camera modules
+    why: Technicians cannot feel electrostatic discharges below roughly 3kV, yet 100V-500V can punch microscopic dielectric craters through CMOS gate oxides, causing dead sensors or intermittent glitches weeks later
+    proof: DIYFixTool technician guides document silent CMOS image-sensor and IC gate-oxide blowouts from micro-shocks of a few hundred volts—far below the ~3,000V human sensory threshold—during ungrounded board swaps
+    src: https://www.diyfixtool.com/blogs/news/7-common-phone-repair-mistakes-beginners-make-and-how-to-avoid-them
   - id: FW-143
     subdomain: interrupt_concurrency
     tier: B

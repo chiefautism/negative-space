@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Veterinary, Pets & Livestock
 focus: Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity
 stats:
-  total: 155
+  total: 170
   code_provable: 0
-  informal_only: 155
-  diamond_s3: 27
+  informal_only: 170
+  diamond_s3: 30
 walls:
   - id: VET-061
     subdomain: feed_ingredient_insurance
@@ -238,6 +238,35 @@ walls:
     why: Pure oxygen cones operate in pressurized closed loops with zero atmospheric gas-exchange surface; increasing O2 masks neither CO2 buildup nor respiratory acidosis, allowing hypercapnia to suffocate fish internally via the Root effect
     proof: "Aquaculture France ('Carbon Dioxide in Aquaculture: The Silent Killer') and Global Seafood Alliance RAS unit-process analyses document that pure oxygen injection does not strip dissolved CO2; fish die of hypercapnia (Root-effect hemoglobin impairment) and nephrocalcinosis above 15–20 mg/L CO2 even at 120% DO saturation"
     src: https://aquaculturefrance.com/en/blog/carbon-dioxide-in-aquaculture-the-silent-killer-b144.html
+  - id: VET-286
+    subdomain: gastrointestinal_safety
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: "Discovering thread, ribbon, yarn, or holiday tinsel protruding from a cat's or dog's mouth or anus"
+    forbid: "NEVER pull on string, yarn, ribbon, dental floss, or tinsel hanging out of a cat's or dog's mouth or rectum."
+    instead: Leave the strand untouched, trim only dangerous trailing excess if instructed by a vet so they cannot swallow more, and take the pet to an ER immediately for imaging and surgical removal.
+    why: Intestinal contractions gather the bowel like an accordion along a taut string; tugging from either end turns the thread into a wire saw that slices multiple perforations through the gut wall.
+    proof: Veterinary surgery clinics (Animal Hospital of North Asheville) report linear foreign bodies anchor at the tongue base or stomach while peristalsis pleats the bowel; pulling saws directly through intestinal walls, causing fatal septic peritonitis.
+    src: https://www.ahna.net/resources/blog/linear-foreign-bodies-in-cats/
+  - id: VET-287
+    subdomain: behavioral_development
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Raising an 8-to-16-week-old puppy in an apartment or city before its final parvo/distemper booster series is complete
+    forbid: DO NOT lock a puppy indoors until 16 weeks of age awaiting final vaccines while skipping safe early socialization.
+    unless: Unless an active, vet-confirmed parvo outbreak requires avoiding high-traffic dog lawns—in which case still conduct carried, off-ground, and clean-surface exposures.
+    instead: Carry the puppy in your arms or a stroller past urban sights, use clean elevated benches, and enroll in vaccine-checked puppy classes starting at 7-8 weeks per AVSAB guidelines.
+    why: Waiting until 16 weeks misses the neurological window when curiosity outweighs fear; puppies kept isolated through week 16 develop lifelong sound sensitivity and fear reactivity toward hallway neighbors, elevators, and traffic.
+    proof: The AVSAB Position Statement on Puppy Socialization warns the primary socialization window closes around 12-14 weeks before neophobia surges, so strict 16-week quarantine causes more euthanasia from behavioral reactivity than infectious disease.
+    src: https://avsab.org/wp-content/uploads/2019/01/Puppy-Socialization-Position-Statement-FINAL.pdf
   - id: VET-133
     subdomain: invisible_fence_collateral_conditioning
     tier: A
@@ -346,6 +375,21 @@ walls:
     why: "Canine stress hormones clear much more slowly than triggering events pass; consecutive sub-threshold annoyances stack additively until the dog's cognitive ceiling collapses, turning a normally tolerant dog into an over-threshold biter over a trivial final touch near a paw or collar."
     proof: "AKC Expert Advice and Battersea Dogs & Cats Home behavior protocols describe cumulative trigger stacking (\"stress bucket\"), where sub-threshold stressors add cortisol until coping capacity overflows on a minor final stimulus."
     src: https://www.akc.org/expert-advice/training/how-to-avoid-trigger-stacking-in-dogs/
+  - id: VET-288
+    subdomain: behavioral_development
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Exposing an 8-to-16-week puppy to new dogs, noisy streets, or crowded public spaces during its socialization window
+    forbid: "DO NOT confuse \"socialization\" with flooding a puppy inside chaotic dog parks or forced greetings with every stranger and dog."
+    unless: Unless pairing one-on-one with a known, calm, vaccinated adult dog or supervised puppy class playgroup where both dogs show loose body language.
+    instead: "Keep distance below the puppy's fear threshold, reward calm disengagement and handler check-ins, and let the puppy observe quietly without forced physical greetings."
+    why: Socialization means building calm neutrality to the world, not forcing hyper-aroused contact; one bad dog-park ambush or overwhelmed greeting teaches a young brain that strangers and dogs predict panic.
+    proof: Certified trainers and veterinary behaviorists (Bark Social, Canine Learning Academy) note that overwhelming a sensitive puppy in chaotic dog parks triggers flooding, wiring defensive barking, lunging, and leash frustration into adulthood.
+    src: https://barksocial.com/blogs/sit-stay-read-the-bark-social-blog/how-to-socialize-a-puppy-the-critical-8-16-week-window
   - id: VET-105
     subdomain: feline_nocturnal_behavior_deterrence
     tier: B
@@ -1146,6 +1190,94 @@ walls:
     why: Hydrogen sulfide inhibits cellular respiration on contact at microgram-per-liter concentrations; even brief restart of a stagnant anaerobic sludge pipe flushes a lethal gas plume straight into the culture tank before generalized ORP probes react
     proof: "Global Seafood Alliance ('Hydrogen sulfide: toxic, but manageable') and Nofima CtrlAQUA/H2Salar findings show Desulfovibrio sulfate-reducing bacteria thrive in anoxic feed-sludge pockets (especially in sulfate-rich 2,700 mg/L seawater), generating microgram-per-liter H2S spikes that cause sudden mass mortality"
     src: https://www.globalseafood.org/advocate/hydrogen-sulfide-toxic-but-manageable/
+  - id: VET-279
+    subdomain: toxin_prevention
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Receiving florist bouquets, Easter lilies, or potting outdoor perennials in a home with cats
+    forbid: NEVER bring true lilies (Lilium or Hemerocallis species) or mixed florist bouquets containing lilies into a cat household.
+    instead: Ban all true lilies and daylilies completely from the house and yard, and rush any exposed cat to a 24/7 ER immediately for decontamination and IV fluids.
+    why: "Every part of true lilies—including microscopic pollen dusted onto a cat's coat and the water sitting in the vase—triggers rapid, irreversible renal tubular necrosis in cats within 24-72 hours."
+    proof: FDA warnings and r/CatAdvice ER accounts document that brushing against lily pollen and grooming it off fur, nibbling a single petal, or drinking vase water causes acute, fatal feline kidney failure.
+    src: https://www.reddit.com/r/CatAdvice/comments/1h6idqi/i_didnt_know_lilys_were_toxic/
+  - id: VET-280
+    subdomain: toxin_prevention
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Buying sugar-free gum, keto snacks, dental products, or specialty nut butters in a dog household
+    forbid: NEVER leave sugar-free gum, mints, baked goods, or xylitol-sweetened peanut butter where a dog can reach them.
+    instead: "Read every ingredient panel for \"xylitol\" or \"birch sugar\" before bringing products home and store purses, backpacks, and pill organizers zipped inside high cabinets."
+    why: Unlike humans, dogs absorb xylitol rapidly and dump massive amounts of insulin into the bloodstream, causing fatal neuroglycopenic shock within 15-60 minutes and fulminant hepatic necrosis.
+    proof: FDA alerts and ER vet discussions on r/dogs emphasize that even a single stick of xylitol gum triggers massive insulin release and severe hypoglycemia within minutes in small dogs, followed by acute liver failure.
+    src: https://www.reddit.com/r/dogs/comments/niwb8e/discussion_xylitol_is_deadly_when_consumed_by_dogs/
+  - id: VET-281
+    subdomain: toxin_prevention
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Treating multi-pet households for fleas and ticks with over-the-counter spot-on pipettes
+    forbid: NEVER apply dog spot-on flea and tick treatments containing permethrin to a cat or let cats groom freshly treated dogs.
+    unless: Unless a veterinarian specifically clears a cat-safe, non-pyrethroid topical or oral product for each species separately.
+    instead: Use strictly feline-labeled veterinary parasite preventives on cats and separate cats from permethrin-treated dogs until the application site is completely dry.
+    why: "Cats cannot glucuronidate synthetic pyrethroids like permethrin, so even cross-grooming a treated dog's neck transfers enough neurotoxin to trigger uncontrolled status epilepticus."
+    proof: Veterinary ER cases documented on r/Pets show that cats lack glucuronyl transferase to metabolize permethrin, leading to muscle tremors, hypersalivation, and life-threatening seizures requiring IV lipids and hospitalization.
+    src: https://www.reddit.com/r/Pets/comments/1c01ttb/flea_treatment_for_dogs_given_to_cat/
+  - id: VET-282
+    subdomain: feline_emergency
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: A male cat makes repeated trips to the litter box, squats straining, vocalizes, or licks his genitals with little or no urine output
+    forbid: DO NOT wait until morning or try home remedies if a male cat strains in the litter box without producing urine.
+    unless: Unless a veterinarian has already cleared obstruction via physical bladder palpation and imaging during that exact episode.
+    instead: Treat it as a top-priority emergency and drive immediately to a 24/7 veterinary ER for urethral catheterization and electrolyte stabilization.
+    why: Complete urethral obstruction traps potassium and uremic toxins in the bloodstream, stopping the heart via hyperkalemic arrhythmia or rupturing the bladder well before a routine next-day appointment.
+    proof: "Cornell Feline Health Center notes male cats' narrow, tapering urethras easily plug with crystals or mucus, and r/CatAdvice ER owners report bladder rupture, fatal hyperkalemia arrhythmias, and death within 24-48 hours."
+    src: https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease
+  - id: VET-283
+    subdomain: thermal_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Running quick errands by car with a dog on a seemingly mild 21-22°C (70°F) partly sunny day
+    forbid: NEVER leave a pet inside a parked car on a mild 70°F (22°C) sunny day, even with the windows cracked.
+    unless: Unless the vehicle is an actively monitored climate-controlled EV/pet-mode cabin with redundant thermal alerts—and even then, avoid leaving pets unattended when system faults can occur.
+    instead: Leave pets at home with water and climate control, or ensure another person stays outside with the dog in the shade rather than inside the cabin.
+    why: "Glass traps solar radiation via the greenhouse effect faster than open cracks ventilate, overwhelming a dog's panting-only thermoregulation and triggering brain damage and multi-organ failure within 15 minutes."
+    proof: AVMA Pets in Vehicles data shows cabin temperatures jump ~20°F in 10 minutes and over 40°F in an hour—exceeding 110°F (43°C) on a 70°F day—with cracked windows having negligible cooling effect and heatstroke carrying up to 50% mortality.
+    src: https://www.avma.org/resources-tools/pet-owners/petcare/pets-vehicles
+  - id: VET-285
+    subdomain: canine_emergency
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: A Great Dane, German Shepherd, Standard Poodle, or other deep-chested dog paces restlessly, drools, and retches repeatedly without bringing up vomit
+    forbid: DO NOT ignore non-productive retching, pacing, or a tight swollen belly in a large deep-chested dog.
+    unless: Unless the dog has previously undergone a verified gastropexy AND a veterinarian rules out dilatation—note that even pexied dogs can still suffer non-twisted gas bloat needing urgent care.
+    instead: Load the dog immediately and drive straight to the nearest surgical veterinary ER, calling ahead so they prepare decompression and exploratory surgery.
+    why: A twisted stomach traps gas and kinks major abdominal blood vessels, starving the heart of venous return and causing rapid gastric necrosis and irreversible shock if surgical untwisting is delayed.
+    proof: VCA Animal Hospitals warns Gastric Dilatation-Volvulus (GDV) twists the gas-filled stomach on its axis, cutting off blood flow to the stomach, spleen, and venous return to the heart, causing fatal cardiovascular shock within hours.
+    src: https://vcahospitals.com/know-your-pet/bloat-gastric-dilatation-and-volvulus-in-dogs
   - id: VET-044
     subdomain: feline_purring_pathology_triage
     tier: A
@@ -1642,6 +1774,20 @@ walls:
     why: Forcing a strange muzzle onto a panicked dog pairs the gear directly with fear and restraint, creating lifelong muzzle avoidance, while snug cloth muzzles clamp the jaws shut—blocking evaporative panting and risking rapid hyperthermia or aspiration during stress.
     proof: "Cornell Riney Canine Health Center (\"Basket Muzzle Training\") specifies pant-clearance basket muzzles and incremental positive-reinforcement nose-targeting so dogs neither fight the gear nor overheat during restraint."
     src: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/basket-muzzle-training
+  - id: VET-284
+    subdomain: dental_care
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Selecting long-lasting chew items for power-chewing dogs to keep them occupied
+    forbid: DO NOT give dogs rock-hard antlers, hooves, nylon chews, or weight-bearing marrow bones they can bite down on hard.
+    instead: Use the thumbnail-indent test—give only chews soft enough to dent slightly with a fingernail or flex slightly by hand, such as stuffed rubber toys.
+    why: When a dog crunches an object harder than tooth enamel, shear forces snap off a vertical slab of the carnassial tooth, leading to agonizing pulpitis, root abscesses, and four-figure dental surgery.
+    proof: Veterinary dentists and vet techs (r/AustralianShepherd slab-fracture reports) warn unyielding antlers shear vertical enamel slabs off the upper fourth premolar (carnassial tooth), exposing pulp and requiring a root canal or extraction.
+    src: https://www.reddit.com/r/AustralianShepherd/comments/1i2v2q4/has_your_aussie_ever_got_a_slab_fracture_on_their/
   - id: VET-056
     subdomain: feline_purring_distress_masking
     tier: B
@@ -1850,6 +1996,63 @@ walls:
     why: Vigorous twisting, jumping, and heavy panting on a stomach distended with kibble, water, and swallowed air destabilizes gastrohepatic ligaments, allowing the gas-filled stomach to twist 180–360° (GDV/bloat), strangling portal venous return and splenic perfusion into fatal shock within hours.
     proof: "Cornell Riney Canine Health Center (\"Gastric Dilatation-Volvulus (GDV) or Bloat\") identifies deep-chested conformation and vigorous exercise around large meals as primary GDV risk factors and advises strict pre/post-meal rest windows."
     src: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat
+  - id: VET-274
+    subdomain: toxin_prevention
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Preparing snacks or cleaning up dropped fruit in a household with dogs
+    forbid: NEVER feed a dog even a single grape, raisin, or currant as a treat or dropped snack.
+    instead: Keep all grapes, raisins, trail mix, and raisin bread strictly out of reach and call an emergency vet or Poison Control immediately if ingested.
+    why: Grape and raisin toxicity is idiosyncratic rather than strictly dose-dependent, so prior tolerance in another dog offers zero protection against sudden, irreversible acute renal failure.
+    proof: FDA Animal Health Literacy and ER vet reports (r/DogAdvice) document idiosyncratic grape toxicity where one dog tolerates a handful while another suffers sudden acute kidney failure from a single grape or raisin.
+    src: https://www.fda.gov/animal-veterinary/animal-health-literacy/potentially-dangerous-items-your-pet
+  - id: VET-275
+    subdomain: gastrointestinal_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Clearing dinner plates or holiday meat leftovers around begging dogs or cats
+    forbid: DO NOT give dogs or cats leftover cooked poultry, steak, pork, or rib bones to chew.
+    instead: Discard all cooked bones into a locked or dog-proof bin immediately and offer vet-approved rubber or enzymatic chews instead.
+    why: Cooking denatures collagen and turns bone brittle, causing it to shatter into razor-sharp splinters that puncture the esophagus, stomach, or intestines or pack into a concrete-like fecal impaction.
+    proof: ER veterinarians on r/dogs report frequent emergency surgeries and manual colon disimpactions from cooked turkey, steak, and rib bones splintering into sharp shards after cooking alters bone brittleness.
+    src: https://www.reddit.com/r/dogs/comments/zz7e4a/psa_seriously_do_not_feed_your_dog_cooked_bones/
+  - id: VET-276
+    subdomain: toxin_prevention
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Sharing cooked table scraps, pan drippings, or homemade broth with cats or dogs
+    forbid: NEVER share meat, broth, baby food, or table scraps seasoned with onions, garlic, chives, or allium powders with cats or dogs.
+    instead: Serve only plain, unseasoned cooked protein or species-appropriate pet food after checking ingredient labels for onion and garlic powder.
+    why: Allium organosulfur compounds oxidize hemoglobin inside red blood cells, causing delayed Heinz body hemolytic anemia, pale gums, weakness, and organ hypoxia days after ingestion.
+    proof: VCA Animal Hospitals and FDA toxicology guides warn that allium species (especially concentrated garlic and dried powders) cause oxidative Heinz body hemolytic anemia, with cats markedly more sensitive than dogs.
+    src: https://vcahospitals.com/know-your-pet/onion-garlic-chive-and-leek-poisoning-in-cats
+  - id: VET-277
+    subdomain: medication_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: A dog or cat appears feverish, limping, or in pain at home before seeing a veterinarian
+    forbid: NEVER give human OTC painkillers such as acetaminophen (Tylenol) or ibuprofen (Advil/Motrin) to a dog or cat.
+    unless: Unless explicitly prescribed and weight-dosed by a veterinarian for a specific canine-only indication (never in cats).
+    instead: Contact a licensed veterinarian for weight-dosed, species-approved analgesics and keep all human pill bottles in closed cabinets off counters.
+    why: Cats lack the liver enzymes needed to metabolize acetaminophen, causing lethal methemoglobinemia and liver necrosis, while human NSAIDs rapidly ulcerate pet GI tracts and shut down renal perfusion.
+    proof: Cornell Feline Health Center and VCA clinical guidance state acetaminophen is fatal to cats in any amount due to missing liver glucuronyl transferase, while ibuprofen triggers GI ulcers and acute kidney injury in both species.
+    src: https://www.vet.cornell.edu/hospitals/pharmacy/consumer-clinical-care-guidelines-animals/small-animal-toxins
   - id: VET-238
     subdomain: feline_handling
     tier: A
@@ -1865,3 +2068,18 @@ walls:
     why: Scruffing triggers sympathetic panic and loss of control—precipitating fatal respiratory arrest in fragile dyspneic cats and driving staff to get needle-tooth bites that inject Pasteurella deep into flexor tendon sheaths.
     proof: "Today's Veterinary Practice (Understanding the Cat) and Fear Free studies show pre-visit gabapentin significantly lowers stress scores, whereas forced scruffing escalates defensive biting; cat-bite surveys document 30-60% infection rates with deep Pasteurella multocida hand-tendon/joint inoculation."
     src: https://todaysveterinarypractice.com/behavior/understanding-the-cat/
+  - id: VET-278
+    subdomain: breed_selection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_owner
+    if: Choosing a dog breed while living in an apartment with standard 9-to-5 office hours and limited daily training time
+    forbid: DO NOT adopt a Belgian Malinois, Siberian Husky, or Border Collie on aesthetics alone for a sedentary apartment lifestyle.
+    unless: Unless the handler commits daily hours to structured scent/obedience work, decompression walks, and deliberate settle training.
+    instead: Match breed energy, herding/predatory drive, and vocalization to your real weekly schedule, prioritizing lower-drive companion breeds or verified adult foster dogs.
+    why: Working, sled, and herding breeds are genetically wired for hours of high-intensity movement and environmental vigilance; confined without an off-switch and job, they redirect into reactivity and destructive anxiety.
+    proof: Shelter trainers and behaviorists document high adolescent surrender rates of Malinois, Huskies, and Border Collies from apartments due to barrier frustration, shadow-chasing OCD, and destruction when denied structured work and off-switch training.
+    src: https://caninelearningacademy.com/early-puppy-socialization/

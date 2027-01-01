@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Surgery, Anesthesia & Diagnostics
 focus: Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 stats:
-  total: 286
+  total: 295
   code_provable: 2
-  informal_only: 284
-  diamond_s3: 56
+  informal_only: 293
+  diamond_s3: 58
 walls:
   - id: SURG-257
     subdomain: radiotherapy_treatment_planning
@@ -710,6 +710,21 @@ walls:
     why: "A plastic sleeve insulates the metal port from the broad abdominal wall, trapping induced current until it discharges into adjacent unseen bowel—producing delayed perforation days after an 'uneventful' operation."
     proof: AfPP Laparoscopic Surgery Standards document that hybrid metal-cannula/plastic-sleeve assemblies store lethal stray charge via capacitive coupling even through intact insulation, while >50% of shaft insulation cracks occur in the distal third outside the camera view.
     src: https://www.afpp.org.uk/wp-content/uploads/Standards-Collection-Laparoscopic-Surgery.pdf
+  - id: SURG-402
+    subdomain: patient_autonomy_ama
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: Hospital staff warn you that signing out Against Medical Advice (AMA) will cause your health insurance to deny payment for the entire stay.
+    forbid: NEVER stay in an unwanted hospital bed solely out of fear that leaving AMA automatically voids your insurance coverage for care already provided.
+    unless: Leaving prematurely poses real clinical danger (such as unstable sepsis, chest pain, or hypoxia) where medical risk—not insurance myths—justifies staying.
+    instead: Evaluate the genuine medical risks of leaving first; if you still choose to leave for home or another hospital, request prescriptions and follow-up instructions—coverage remains intact.
+    why: Doctors and nurses frequently repeat this coercive urban legend to deter departures, even though insurers reimburse covered hospital services rendered prior to an AMA discharge.
+    proof: A University of Chicago Medicine study (Schaefer et al., Journal of General Internal Medicine) reviewed thousands of hospitalizations and found zero cases where insurers denied payment for leaving AMA.
+    src: https://www.uchicagomedicine.org/forefront/news/do-patients-pay-when-they-leave-against-medical-advice
   - id: SURG-360
     subdomain: invasive_hemodynamics
     tier: B
@@ -725,6 +740,21 @@ walls:
     why: A tiny air bubble or wrist kink flattens the systolic peak into fake hypotension, fooling clinicians into pouring catecholamines or fluids into a normotensive patient.
     proof: Critical care hemodynamic standards (LITFL) show transducer misleveling introduces ~7.4 mmHg error per 10 cm height offset, while overdamping artificially underestimates systolic pressure and overestimates diastolic pressure even while MAP stays near true.
     src: https://litfl.com/arterial-line-and-pressure-transducer/
+  - id: SURG-403
+    subdomain: clinical_communication
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: A physician refuses to order a specific blood test or imaging scan that you asked for during a clinical evaluation.
+    forbid: "NEVER rely on the viral 'document your refusal in my chart' threat expecting it to legally force a doctor into ordering an unindicated test."
+    unless: Clinician refuses to document an objective symptom, vital sign, or explicit diagnostic concern you reported in the history.
+    instead: Ask calmly what conditions sit on their differential diagnosis, what treatment would change if the test were positive, what symptoms trigger re-testing, and seek a second opinion if needed.
+    why: Doctors confident in their evidence-based reasoning gladly chart why an unindicated test risks false-positive cascades, whereas turning the visit adversarial destroys collaborative diagnosis.
+    proof: Physician risk-management and patient-advocacy guides (Superpower / SVMIC / r/medicine) show clinicians readily document non-indication, while differential and return-precaution questions expose actual blind spots.
+    src: https://superpower.com/guides/general-health-testing/doctor-refuses-to-do-tests
   - id: SURG-256
     subdomain: radiotherapy_control_software
     tier: S
@@ -2587,6 +2617,51 @@ walls:
     why: Carboxyhemoglobin absorbs red light similarly to oxyhemoglobin, fooling standard two-wavelength pulse oximeters into reporting falsely normal SpO2 readings while tissue oxygen delivery and mitochondrial respiration collapse
     proof: PubMed 9792574 proves standard two-wavelength pulse oximetry cannot distinguish carboxyhemoglobin from oxyhemoglobin and consistently overestimates true arterial oxyhemoglobin saturation (SaO2) in CO poisoning
     src: https://pubmed.ncbi.nlm.nih.gov/9792574/
+  - id: SURG-399
+    subdomain: diagnostic_follow_up
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: Waiting on results for blood panels, biopsies, CT scans, MRIs, or X-rays ordered in an ER, hospital, or outpatient clinic.
+    forbid: "NEVER trust 'no news is good news' or accept a verbal 'labs are normal' without securing actual written copies of lab values and radiology reports."
+    unless: Rapid point-of-care test reviewed face-to-face with the exact printout or portal report already in your possession.
+    instead: "Download the full lab numbers and radiologist narrative from your patient portal (or request PDFs/discs) and check the bottom 'recommend follow-up' lines yourself."
+    why: Alert fatigue in EHR inboxes, vacationing doctors, and PCP-vs-specialist handoff gaps routinely leave abnormal biopsies, climbing creatinine, or incidental lung nodules unaddressed.
+    proof: NIH/PMC diagnostic follow-up studies (PMC4099464) document 6.8% to 62% of abnormal outpatient labs and 1% to 35%+ of abnormal imaging results lack documented follow-up.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4099464/
+  - id: SURG-400
+    subdomain: handoff_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: A hospitalized patient transfers between units (ER to floor, ICU to step-down) or crosses the 7 AM / 7 PM nursing shift change.
+    forbid: NEVER assume unit transfers or shift changes preserve critical orders, allergies, and baseline mental status without verifying with the incoming nurse.
+    unless: Routine outpatient clinic appointment with no inpatient admission or inter-unit transfer.
+    instead: Check in at the bedside or call shortly after shift change/transfer to confirm the incoming nurse knows the core diagnosis, active med holds, and baseline alertness.
+    why: Rushed handoffs between exhausted outgoing teams and overloaded incoming staff routinely drop subtle red flags like new slurred speech, held antibiotics, or dropping urine output.
+    proof: The Joint Commission Center for Transforming Healthcare (cited in PMC3312531) estimates 80% of serious medical errors involve miscommunication between caregivers during patient handoffs.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3312531/
+  - id: SURG-401
+    subdomain: rapid_response_escalation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: patient_advocate
+    if: A hospitalized patient suddenly develops shortness of breath, acute confusion, crashing vitals, or severe pain and floor staff brush off your concern.
+    forbid: NEVER wait politely until morning rounds when a loved one visibly deteriorates and bedside staff dismiss or delay responding to your alarm.
+    unless: Patient is already receiving active 1:1 ICU resuscitation or is enrolled in comfort-only hospice goals of care.
+    instead: Activate Condition H (Family-Initiated Rapid Response) via the hospital help line or tell the charge nurse/house supervisor you are requesting an immediate Rapid Response Team.
+    why: Overstretched floor staff can normalize early sepsis, hypoxia, or dehydration for hours, whereas calling Condition H bypasses hierarchy and brings critical-care clinicians within minutes.
+    proof: "The Josie King Foundation's Condition H (Condition Help) protocol, built after an 18-month-old died of ignored dehydration and sepsis at Johns Hopkins, is deployed across US hospitals for family RRT escalation."
+    src: https://josieking.org/programs/condition-help-condition-h/
   - id: SURG-023
     subdomain: surgical_safety_operations
     tier: A
@@ -3375,6 +3450,51 @@ walls:
     why: Diabetic autonomic neuropathy blunts classic substernal chest pain pathways, while inferior/posterior ischemia frequently presents as vagal epigastric discomfort; mislabeling it as GERD causes catastrophic delays to PCI or thrombolysis
     proof: PMC11344021 documents silent myocardial infarction and atypical epigastric/nausea presentations in diabetic patients with autonomic neuropathy frequently misdiagnosed as GERD or peptic ulcer disease, causing critical reperfusion delays
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11344021/
+  - id: SURG-395
+    subdomain: appointment_advocacy
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: Attending a major specialist, oncology, surgical consult, or ER visit where serious diagnoses or complex treatment plans are discussed.
+    forbid: NEVER go alone or rely on memory to retain spoken instructions from a stressful clinical visit.
+    unless: Routine prescription refill or minor administrative check-in with no new diagnostic or treatment decisions.
+    instead: Bring a trusted advocate (or dial them on speakerphone) whose sole job is writing verbatim notes and recording next steps.
+    why: Acute shock, pain, and 15-minute visit pressure immediately erase most spoken details and distort the small fraction patients think they remember.
+    proof: Kessels (2003, Journal of the Royal Society of Medicine / PMC539473) and Brown University / AARP reviews show 40% to 80% of medical information is forgotten immediately and nearly half of recalled details are incorrect.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC539473/
+  - id: SURG-396
+    subdomain: medication_reconciliation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: Checking into an emergency department, urgent care, or planned hospital admission while taking any prescriptions, OTC drugs, or supplements.
+    forbid: NEVER arrive without a written medication list or assume the hospital computer already knows your current doses and allergies.
+    unless: "Unresponsive emergency transport where EMS retrieves medications directly from the patient's home."
+    instead: Carry a dated paper or phone list (or physical pill bottles) listing exact drug names, milligram doses, schedules, supplements, and allergic reactions.
+    why: Unconnected EHR portals frequently show discontinued drugs or omit specialist prescriptions, causing triage teams to accidentally double-dose or withhold critical meds.
+    proof: AHRQ Patient Safety Network reviews report that 30% to 67% of hospital admissions contain at least one unintended medication discrepancy upon arrival.
+    src: https://psnet.ahrq.gov/issue/medication-errors-hospital-admission-and-discharge-risk-factors-and-impact-medication
+  - id: SURG-397
+    subdomain: elderly_inpatient_care
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: An elderly relative (especially with dementia, infection, post-op pain, or hearing/vision loss) stays overnight on a standard hospital floor.
+    forbid: NEVER leave a frail or confused older adult completely unattended overnight assuming floor nurses can watch them continuously.
+    unless: Patient is in a 1:1 or 1:2 ICU bed with continuous line-of-sight monitoring and zero fall or delirium risk.
+    instead: Rotate family sitters overnight, keep their glasses and hearing aids on, leave dim room lighting on, and demand a 1:1 safety sitter if acute agitation develops.
+    why: Night shifts run lean on staffing, turning unseen urinary retention, low oxygen, or sleeping pills into acute nighttime delirium, pulled IV lines, and catastrophic bed-exit falls.
+    proof: Aiken et al. (JAMA, PubMed 12387650) showed each extra patient per nurse raises inpatient mortality and failure-to-rescue odds by 7%, while geriatric delirium guides warn sensory deprivation triggers night falls.
+    src: https://pubmed.ncbi.nlm.nih.gov/12387650/
   - id: SURG-332
     subdomain: pulse_oximetry_monitoring
     tier: A
@@ -3420,3 +3540,18 @@ walls:
     why: Under negative intrathoracic venous pressure or the drag of advancing a stiff catheter over an unheld wire, the entire J-wire slides silently into the vena cava in less than two seconds.
     proof: "Retained guidewire safety analyses (PMC12231966) show distracted multitasking and teaching handoffs cause silent intravascular wire embolization—a preventable 'never event' requiring explicit post-insertion wire display and X-ray check."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12231966/
+  - id: SURG-398
+    subdomain: discharge_planning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: patient_advocate
+    if: Being discharged from an ER or inpatient ward with printed instructions and modified or newly added prescriptions.
+    forbid: NEVER sign discharge paperwork and leave after merely nodding along to a rushed 60-second verbal goodbye from staff.
+    unless: Direct ambulance transfer to another staffed acute-care hospital or inpatient skilled nursing facility.
+    instead: Repeat the care plan back in your own words (teach-back), physically cross out stopped home meds on the printout, lock in follow-up dates, and clarify ER return red flags.
+    why: Hospital printouts frequently list both old pre-admission drugs and new prescriptions side-by-side, causing confused patients at home to double-dose blood thinners or blood pressure meds.
+    proof: Frontline ER nurse accounts (r/nursing) and BMJ Open Quality (e002121) report ~17% baseline unintentional medication discrepancies at discharge and frequent bounce-back readmissions.
+    src: https://bmjopenquality.bmj.com/content/12/2/e002121

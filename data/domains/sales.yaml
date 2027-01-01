@@ -3,9 +3,9 @@ pillar: 03-business-and-markets
 title: Sales, Pricing & Negotiations
 focus: Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA
 stats:
-  total: 522
+  total: 525
   code_provable: 20
-  informal_only: 502
+  informal_only: 505
   diamond_s3: 120
 walls:
   - id: SALES-379
@@ -3583,6 +3583,23 @@ walls:
     why: "Seeing real work on a neighbor's property dissolves stranger skepticism immediately and clusters multiple jobs on the same block with zero extra travel time."
     proof: "Operators on r/sweatystartup and r/WindowCleaning call the 'neighbor knock' their highest-converting first-10-customer tactic because neighbors can physically see the finished work next door."
     src: https://www.reddit.com/r/sweatystartup/comments/1sz5f38/door_to_door_client_finding/
+  - id: SALES-633
+    subdomain: fx_inventory_pricing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: NG
+    role: africa_ops_operator
+    if: Pricing imported electronics, apparel, cosmetics, or spare parts held in Nigerian warehouse or retail inventory
+    forbid: DO NOT price imported Naira shelf inventory off historical landed cost or stale official FX rates during currency depreciation
+    unless: Locally produced goods with zero imported inputs, packaging, or FX-denominated debt obligations
+    instead: Reprice SKUs continuously to current parallel-market USD replacement cost and sweep Naira sales rapidly into restock or FX hedges
+    why: "Selling stock at last month's Naira landed cost wipes out real working capital whenever the parallel FX rate jumps, leaving the business cash-positive on paper yet unable to restock the same units"
+    proof: "Veriv Africa's consumer-goods report tracked the Naira depreciating 40.9% officially to ₦1,535/USD and ~30% parallel to ₦1,656/USD in 2024, stranding static-priced sellers unable to afford restock cycles"
+    src: https://www.verivafrica.com/insights/navigating-the-storm-the-impact-of-currency-devaluation-on-nigerias-consumer-goods-industry
   - id: SALES-095
     subdomain: competitive_discount_pricing
     tier: A
@@ -7318,6 +7335,23 @@ walls:
     why: A laundry list of unrelated services confuses prospects, makes you look like an amateur jack-of-all-trades, and makes quoting and scheduling chaotic for a solo operator.
     proof: "Nick Huber's Sweaty Startup guides and r/sweatystartup operators report narrowing down to 1-2 high-demand core services stops customer confusion and lets solo founders standardize quotes and delivery immediately."
     src: https://www.reddit.com/r/sweatystartup/comments/1bvniox/business_card_help/
+  - id: SALES-631
+    subdomain: b2b_credit_risk
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: "Receiving a first-time wholesale or B2B order where the buyer requests 14-60 day deferred payment ('otsrochka')"
+    forbid: NEVER ship a first B2B wholesale order on deferred payment terms on sales targets or verbal assurances without checking public registries.
+    unless: Backed by an irrevocable bank letter of credit, bank guarantee, or approved non-recourse B2B factoring limit.
+    instead: "Screen the buyer's INN/BIN across EGRUL, KAD Arbitr (defendant supplier lawsuits), and FSSP bailiff debts first, and require 100% prepayment or small tiered limits on order one."
+    why: Cash-strapped buyers routinely cycle through new suppliers as free working-capital credit while already carrying active supply-debt lawsuits and frozen or empty accounts under bailiff enforcement.
+    proof: "Delovoy Shchit's vc.ru counterparty checklist shows a 15-minute check of egrul.nalog.ru, kad.arbitr.ru, and fssp.gov.ru exposes chronic non-payers with active supplier lawsuits and bailiff freezes before receivables lock up cash."
+    src: https://vc.ru/legal/3321786-proverka-kontragentov-besplatnye-shagi
   - id: SALES-377
     subdomain: customer_onboarding
     tier: A
@@ -7603,6 +7637,23 @@ walls:
     why: Total strangers demand reviews and proof before trusting an unknown brand, whereas people who already know your character will give you your first paid jobs and first reviews.
     proof: "UpFlip's cleaning-business launch guide (Chris Mondragon) and r/sweatystartup / r/smallbusiness threads report founders repeatedly landing their first 3-10 paying clients from warm personal networks before cold outreach scales."
     src: https://www.upflip.com/features/skills
+  - id: SALES-632
+    subdomain: b2b_credit_risk
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: "Dispatching wholesale B2B goods on deferred payment or multi-drop delivery to a corporate buyer's warehouse"
+    forbid: "NEVER release B2B goods against messenger scans or unsigned driver receipts without verifying the recipient's legal authority to sign."
+    unless: Advance 100% cleared prepayment with buyer-arranged EXW self-pickup where risk transfers at your loading dock under a signed gate pass.
+    instead: Require an original signed UPD or waybill stamped by the buyer—or signed under a valid power of attorney (doverennost) matched to ID—or legally binding EDO before handoff.
+    why: In CIS commercial arbitration, missing original delivery documents signed by an authorized person strips your proof of delivery, letting a defaulting buyer deny ever receiving the shipment.
+    proof: Collect.md and PlanFact commercial debt recovery guides document that missing original delivery documents signed by an authorized representative is the primary reason suppliers lose court debt-recovery claims.
+    src: https://www.collect.md/ru/recuperare-creante-comerciale/
   - id: SALES-426
     subdomain: ringi_enablement_collateral
     tier: B

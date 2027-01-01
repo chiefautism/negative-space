@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 407
+  total: 446
   code_provable: 46
-  informal_only: 361
-  diamond_s3: 87
+  informal_only: 400
+  diamond_s3: 94
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -744,6 +744,66 @@ walls:
     why: When short-dated caps expire into a rate-hiking cycle, replacement premiums surge from tens of thousands to over $1M per property, draining liquidity and causing immediate covenant default even when occupancy holds.
     proof: "BiggerPockets & Adventures in CRE rate cap analyses and Tides Equities case coverage: rate cap replacement costs jumped from tens of thousands to $1M+ per property across Sunbelt bridge portfolios, triggering defaults."
     src: https://www.adventuresincre.com/glossary/interest-rate-cap/
+  - id: REAL-622
+    subdomain: contractor_payments
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Paying a general contractor for multi-trade renovation work involving subcontractors or major supply-house deliveries
+    forbid: NEVER issue a progress or final payment to a general contractor without collecting signed lien waivers from both the GC and downstream subs or suppliers
+    unless: It is a tiny one-person repair with zero subcontractors and all materials are purchased directly on your own credit card
+    instead: Demand a signed conditional lien waiver matching each progress check upon delivery (plus unconditional waivers only after checks clear) covering the GC, subcontractors, and major material suppliers
+    why: "Even when you pay your general contractor every dime owed, unpaid subcontractors and material suppliers can legally slap a mechanic's lien directly onto your house title, forcing you to pay twice to sell or refinance"
+    proof: "Levelset legal guides and r/FirstTimeHomeBuyer horror stories (1w0ecc6) document owners who paid their GC 100% yet still faced $15,000+ mechanic's liens from unpaid subs/lumberyards—forcing them to pay twice to clear title"
+    src: https://www.levelset.com/blog/lien-waivers-what-to-know-when-hiring-a-contractor/
+  - id: REAL-623
+    subdomain: insurance_underwriting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Buying a renovated flip or older home (30+ years) with cosmetic upgrades and a 15-to-20-year-old roof or original mechanicals
+    forbid: NEVER assume a freshly remodeled flip with quartz counters and new drywall is insurable without verifying the electrical panel, piping material, and roof age
+    unless: All electrical, supply plumbing, and roofing have documented permits and licensed full replacements verified by an independent inspector and bound by your chosen insurer before closing
+    instead: Inspect the breaker box label, exposed plumbing, and roof age immediately, get binding insurance quotes during your inspection period, and demand full replacement if Federal Pacific Stab-Lok, knob-and-tube, polybutylene, or worn shingles appear
+    why: Flippers routinely spend on trendy LVP floors and quartz while leaving fire-prone Stab-Lok panels, brittle polybutylene pipes, or 18-year-old roofs hidden—causing lenders or insurers to cancel coverage right at or weeks after closing
+    proof: Electrica & underwriting bulletins show insurers blacklist 1950s-1980s Federal Pacific Stab-Lok panels (which fail to trip on overloads), knob-and-tube wiring, polybutylene pipes, and 15-20+ yr roofs on 4-point checks, denying coverage or forcing ACV downgrades
+    src: https://www.electrica-inc.com/blog/stab-lok-panels-insurance
+  - id: REAL-636
+    subdomain: interstate_moving
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: "Signing the valuation section on an interstate mover's Bill of Lading or digital pickup tablet"
+    forbid: NEVER sign the free Released Value Protection waiver on a moving contract assuming standard carrier liability covers the replacement cost of broken or lost items
+    unless: You are moving exclusively low-value bulky items whose replacement value is under $0.60 per pound or you hold full-replacement third-party transit coverage
+    instead: Keep the federal default Full Value Protection ($6.00/lb minimum shipment valuation or declared lump sum) or purchase separate third-party transit insurance, and verify the valuation selection in writing before loading begins
+    why: "Movers slip the $0.60/lb Released Value waiver into pickup-day tablets as 'standard free coverage'; once signed, destroying your $1,000 TV or losing a 10-lb laptop legally caps their liability at $30 or $6"
+    proof: FMCSA valuation bulletins prove Released Value Protection caps carrier payout at $0.60/lb per article—yielding just $30 for a smashed 50-lb $1,000 TV—whereas Full Value Protection ($6.00/lb minimum) applies by default unless waived in writing
+    src: https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2023-07/PYM_Understanding%20Valuation_March23%20%28002%29.pdf
+  - id: REAL-648
+    subdomain: electrical_safety
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: homeowner_driver
+    if: You own or are inspecting a home built from the 1950s through the 1980s with a Federal Pacific Electric (Stab-Lok) breaker panel
+    forbid: NEVER assume an older Federal Pacific Electric (FPE) Stab-Lok electrical panel is safe just because the breakers never trip.
+    unless: If an FPE enclosure has already been professionally retrofitted with a UL-listed modern interior kit or replaced outright, confirm the interior labeling and breaker brand directly.
+    instead: Have a licensed electrician inspect the main panelboard and budget immediately to replace an FPE Stab-Lok panel with a modern listed breaker panel.
+    why: Homeowners mistake zero nuisance trips for a rock-solid electrical panel, when in reality defective Stab-Lok mechanisms jam internally and let overloaded wires glow red inside walls without cutting power.
+    proof: InterNACHI panelboard inspection guidance flags FPE Stab-Lok breakers (1950s-1980s) as a major fire defect due to documented high failure rates where breakers fail to trip during overloads or short circuits.
+    src: https://www.nachi.org/inspect-main-electric-panelboard.htm
   - id: REAL-261
     subdomain: value_add_revenue_vs_capex_risk
     tier: A
@@ -1142,6 +1202,36 @@ walls:
     why: Generic boilerplate can legally stick you with bringing an old building up to modern ADA/fire codes at move-in and paying to gut the space back to bare walls when you leave.
     proof: Commercial tenant guides from TheSpacePlace, Krieg DeVault, and Retail Specialists document tenants forced to pay for ADA restroom/sprinkler upgrades, costly exit tear-outs, and sudden lockouts when master tenants default on subleases.
     src: https://thespaceplace.net/are-you-losing-money-10-common-pitfalls-for-commercial-tenants-to-avoid/
+  - id: REAL-624
+    subdomain: insurance_underwriting
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Under contract on an existing home and scheduling due diligence before the inspection contingency expires
+    forbid: "NEVER wait until the week of closing to shop homeowners insurance or skip pulling the property's 7-year C.L.U.E. claims report"
+    unless: The property is brand-new construction on newly subdivided land with zero prior residential insurance policies or claim history
+    instead: Request the 7-year LexisNexis C.L.U.E. loss-history report from the seller on day one and bind full replacement-cost insurance quotes early—demanding proof of repair or concessions if prior water claims appear
+    why: "Even if you have never filed an insurance claim in your life, the previous owner's past water-damage or roof claims stay glued to the house's address for seven years and can make your policy unaffordable or unobtainable"
+    proof: NAR & Insure.com underwriting guides explain that 7 years of C.L.U.E. claims follow the property address rather than the seller—meaning 2+ prior water claims frequently trigger carrier denials, water exclusions, or steep surcharges for the new buyer
+    src: https://www.nar.realtor/homeowners-insurance/clue-report
+  - id: REAL-637
+    subdomain: utilities_and_fees
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: Shopping apartment buildings where water, gas, or trash are not billed directly by the municipal utility to an individual unit meter
+    forbid: DO NOT compare base rents without checking whether utilities are sub-metered or billed via a Ratio Utility Billing System (RUBS)
+    unless: All utilities are either individually sub-metered to your unit or flat-rate included in the base rent with a written cap
+    instead: Ask in writing whether the building uses RUBS (Ratio Utility Billing System), request the past 12 months of unit utility statements, and budget shared building spikes into your true monthly housing cost
+    why: Under RUBS, management divides total building utility bills—including common-area watering, leaks, and heavy-user neighbors—by square footage or headcount, so shutting off your thermostat or traveling 20 days a month barely lowers your bill
+    proof: r/washingtondc and r/TwinCities tenant reports document monthly RUBS utility charges surging into the hundreds of dollars for solo or traveling renters forced to subsidize whole-building usage
+    src: https://www.reddit.com/r/washingtondc/comments/18z82kv/apartment_building_uses_rubs_system_for/
   - id: REAL-480
     subdomain: valve_winterization
     tier: B
@@ -1157,6 +1247,21 @@ walls:
     why: When a standard brass ball valve is left 100% closed, a pocket of water remains locked inside the annular space around the ball; as that trapped water freezes and expands 9%, it cracks the rigid brass valve body even when the adjacent pipes are empty.
     proof: Multitanks frost-protection valve engineering guide documents that water expanding ~9% upon freezing inside the sealed hollow cavity of a fully closed brass ball valve cleanly splits the cast brass housing.
     src: https://www.multitanks.com/en/blog/wintering-garden-expert-guide-to-protect-valves-and-fittings-from-frost-n226
+  - id: REAL-638
+    subdomain: rental_scams
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: Applying for competitive apartments that charge non-refundable application or admin fees per adult applicant
+    forbid: NEVER pay a non-refundable $40-$100 apartment application fee blindly without confirming in writing that you are first in line or refunded if denied before screening
+    unless: The jurisdiction enforces strict reusable screening reports or prohibits non-refundable fees when prior applications are pending
+    instead: Ask management in writing how many pending applications sit ahead of yours, confirm whether fees are refunded if the unit leases before your credit report is pulled, and verify local statutory fee caps first
+    why: In tight rental markets, unscrupulous landlords and listing scammers keep hot units open after receiving qualified applicants purely to harvest $40-$100 non-refundable fees from dozens of applicants whose credit is never even pulled
+    proof: r/povertyfinance and r/renting threads document apartment hunters losing hundreds of dollars across repeated $40-$100 non-refundable application fees on listings with prior pending applicants or fake availability
+    src: https://www.reddit.com/r/povertyfinance/comments/1i26arv/application_fees_for_apartments_what_a_scam/
   - id: REAL-012
     subdomain: electrical_systems
     tier: S
@@ -3126,6 +3231,96 @@ walls:
     why: Clay platelets adsorb water molecules and swell with enormous uplift pressures when wet, then shrink during drought; because perimeter soils dry faster than slab interiors, differential loss of edge support leaves cantilevered concrete slabs cracking under their own weight.
     proof: "Practical Engineering (Grady Hillhouse, 'How Soil Destroys Buildings'): differential moisture shrinkage at slab edges vs. moist centers breaks 'you gotta have dirt underneath your concrete,' causing more US annual property damage than earthquakes, floods, hurricanes, and tornadoes combined."
     src: https://practical.engineering/blog/2018/7/1/how-soil-destroys-buildings
+  - id: REAL-615
+    subdomain: pre_purchase_inspection
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Under contract on any single-family or townhome with an underground lateral sewer line to the city main or septic tank
+    forbid: NEVER skip a separate sewer-line camera scope during inspection just because drains flow today or the house is relatively new
+    unless: The HOA or condo association owns and indemnifies the entire lateral sewer line from the building footprint to the street main in recorded CC&Rs
+    instead: Hire an independent plumber or scope specialist for $100-$300 to run a camera all the way to the city tap, watch the live monitor, and demand full replacement credits if roots, bellies, or Orangeburg/clay cracks appear
+    why: Standard home inspectors explicitly exclude underground sewer lines, and even 1990s-2000s PVC pipes get crushed by heavy construction equipment or develop low-spot bellies before backing up raw sewage post-closing
+    proof: r/RealEstateAdvice & r/FirstTimeHomeBuyer practitioners (1yx1th2, 1yxf3sq) report a $100-$300 scope prevents $5,000-$35,000+ (and up to $70,000 under city streets) sewer-line replacements missed by general home inspections
+    src: https://www.reddit.com/r/FirstTimeHomeBuyer/comments/1yxf3sq/im_buying_my_first_house_and_i_have_one_thing_to/
+  - id: REAL-617
+    subdomain: closing_security
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Preparing to wire earnest money, a down payment, or closing funds to a title company, escrow officer, or closing attorney
+    forbid: NEVER execute a closing wire transfer based solely on emailed instructions or a phone number listed inside an email
+    unless: "You are delivering a physical cashier's check in person at the title company's verified brick-and-mortar office"
+    instead: Call the escrow officer or title company using a trusted phone number obtained independently at the start of the transaction and verbally read back the ABA routing and account numbers before wiring
+    why: Hackers compromise agent or title email threads and swap in realistic fake wiring instructions right before closing—if you call the phone number inside that email, you call the scammer and lose your life savings permanently
+    proof: CFPB & FBI IC3 data reported by NAR shows $275M+ in annual real estate fraud (12,000+ complaints) and $3B+ in Business Email Compromise losses from spoofed closing emails; immediate IC3 + bank FIF recall within hours is critical
+    src: https://www.consumerfinance.gov/archive/blog/mortgage-closing-scams-how-protect-yourself-and-your-closing-funds/
+  - id: REAL-631
+    subdomain: interstate_moving
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: Booking an interstate or long-distance move from online search ads or quote-aggregator websites
+    forbid: NEVER hire a cheap online moving quote without verifying on FMCSA SAFER that the company is an actual asset-based carrier rather than a moving broker
+    unless: "You intentionally hire a disclosed, FMCSA-registered broker and independently vet the assigned motor carrier's USDOT number before pickup day"
+    instead: Look up the USDOT and MC numbers on safer.fmcsa.dot.gov to confirm active Household Goods motor-carrier authority, verify they own trucks and employ crews, and require an in-person or live video inventory survey before booking
+    why: Moving brokers own zero trucks and employ zero movers; rogue brokers hook you with lowball phone quotes without seeing your stuff, then hand your load to unvetted carriers who double or triple the price once your furniture is on their truck
+    proof: "FMCSA National Consumer Complaint Database records across 16,842 federal household-goods complaints show hostage loads are the #1 complaint at ~31%, followed by damaged/lost goods at ~24%, driven by broker-to-carrier handoffs"
+    src: https://www.fmcsa.dot.gov/protect-your-move/faq
+  - id: REAL-632
+    subdomain: interstate_moving
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: "Reviewing a mover's booking deposit demand or pickup-day Bill of Lading before loading starts"
+    forbid: NEVER pay a 30% to 50% upfront cash deposit or sign a blank or incomplete Bill of Lading on moving day
+    unless: Reserving a refundable credit-card booking hold with a major van line whose written order for service specifies payment upon delivery
+    instead: Use reputable carriers that collect payment at delivery, require every weight, cubic-foot, stair, and long-carry charge to be written in before a single box is loaded, and save the FMCSA hotline (1-888-368-7238)
+    why: Once scammers load your household goods onto their truck against a blank or non-binding contract, they invent phantom stair, packing, or weight surcharges and illegally hold your belongings hostage until paid in cash
+    proof: BBB 2024 moving statistics logged over 100,000 consumer inquiries, 718 formal complaints, and a $754 median scam loss from upfront-deposit no-shows and post-loading price gouging; federal rules cap non-binding delivery demands at estimate + 10%
+    src: https://www.bbb.org/article/news-releases/22659-know-your-mover-bbb-study-reveals-scammers-price-gouge-take-belongings-hostage-and-destroy-goods
+  - id: REAL-635
+    subdomain: interstate_moving
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: renter_mover
+    if: Vetting an interstate mover or broker found online before paying any booking fee
+    forbid: "NEVER trust a moving website's claimed decades in business or five-star badges without checking its USDOT registration age and address on FMCSA SAFER"
+    unless: Hiring a local same-city mover operating strictly intrastate under state utility-commission licensing rather than federal USDOT interstate authority
+    instead: "Verify the company's USDOT registration age, physical address, and out-of-service history on safer.fmcsa.dot.gov and BBB Scam Tracker, and walk away from newly registered USDOT numbers or virtual-office mailbox addresses"
+    why: "Rogue moving outfits abandon burned USDOT numbers after federal complaints pile up and immediately reopen as 'chameleon carriers' under fresh company names and virtual UPS-store addresses while keeping the same predatory crews"
+    proof: FMCSA Operation Protect Your Move 2024-2025 sweeps across 17 states conducted 62 targeted investigations and addressed 380 complaints—128 of them hostage loads—specifically targeting repeat-offender brokers and chameleon carriers cycling USDOT numbers
+    src: https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/operation-protect-your-move-2025-report
+  - id: REAL-646
+    subdomain: electrical_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: homeowner_driver
+    if: Your home has GFCI outlets or GFCI breakers protecting wet areas like kitchens, baths, basements, garages, and exteriors
+    forbid: NEVER assume a GFCI outlet near a kitchen sink, bathroom, garage, or patio still protects you just because power works at the receptacle.
+    unless: "AFCI/GFCI circuit breakers in the main panel are tested monthly via the breaker's own TEST button rather than an individual downstream outlet face."
+    instead: Press the TEST button monthly to confirm power cuts off immediately, hit RESET to restore it, and have an electrician replace any GFCI that fails to trip or reset.
+    why: A worn-out GFCI still passes 120V AC to your hair dryer or power tool just like a normal outlet, hiding the fact that its millisecond ground-fault trip circuit is dead until someone gets electrocuted near water.
+    proof: NFPA electrical-safety guidance recommends testing every GFCI outlet monthly via TEST/RESET buttons because internal sensing electronics degrade over time and silent failures leave outlets energized without shock protection.
+    src: https://www.nfpa.org/news-blogs-and-articles/blogs/2021/08/10/5-ways-to-check-ground-fault-circuit-interrupters-to-help-ensure-continued-safety-in-homes
   - id: REAL-227
     subdomain: dam_cascade_hydrology
     tier: A
@@ -4264,6 +4459,126 @@ walls:
     why: City permit queues move at government speed, not startup speed, and paying full rent on a locked construction site drains opening working capital fast.
     proof: Small-business owners on r/smallbusiness report expecting city permits in 4-6 weeks only to wait 4-12 months while bleeding thousands in monthly rent before serving a single customer.
     src: https://www.reddit.com/r/smallbusiness/comments/1rsnx79/commercial_leasing_red_flags/
+  - id: REAL-618
+    subdomain: ownership_budgeting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Calculating your post-closing monthly PITI housing payment on a home the seller has owned for several years
+    forbid: "NEVER use the seller's current annual property tax bill to estimate your future monthly mortgage escrow payment"
+    unless: "You confirmed directly with the local tax assessor's office that your jurisdiction does not reassess upon sale and already taxes the home at current market value"
+    instead: Contact the county tax assessor or apply local millage rates to your actual purchase price to model the post-sale reassessment jump before locking your budget
+    why: Long-time owners often pay artificially low taxes due to assessment caps or senior freezes; once the deed records at your purchase price, your second-year escrow payment can spike hundreds of dollars per month overnight
+    proof: HousingWire property-tax analysis documents buyers facing 40%+ post-purchase tax jumps when sale-triggered reassessments reset capped or long-held legacy tax bases (such as CA Prop 13 or local homestead caps) to market price
+    src: https://www.housingwire.com/articles/property-tax-reassessment-risk/
+  - id: REAL-620
+    subdomain: site_due_diligence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Inspecting the exterior perimeter, basement walls, and neighboring lot elevations of a home
+    forbid: NEVER ignore yard grading sloping toward the house, short downspouts dumping at the foundation, or uphill neighbor runoff
+    unless: A licensed structural engineer has evaluated the foundation and documented engineered perimeter French drains and waterproofing handling the full hillside load
+    instead: Verify soil slopes down away from the foundation for several feet, extend downspouts well clear of the house, check for horizontal/bowing foundation cracks, and confirm sump pumps have battery backups
+    why: Water pushed against foundation walls by negative grade or uphill neighbors causes hydrostatic pressure, horizontal wall cracks, and recurring basement flooding that simple interior paint cannot stop
+    proof: Structure Tech home inspectors and r/homeowners sloped-lot threads (rdt30o) cite negative grading, pooling water, and uphill neighbor French drains as primary drivers of bowing basement walls and chronic water intrusion
+    src: https://structuretech.com/what-is-the-biggest-red-flag-in-a-home-inspection/
+  - id: REAL-621
+    subdomain: hoa_due_diligence
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Buying into any HOA or condominium association with shared roofs, siding, roads, pools, or elevators
+    forbid: NEVER buy a condo, townhouse, or HOA property without reading the latest reserve study and board meeting minutes first
+    unless: You have explicit written verification of 70%+ reserve funding and sufficient cash liquidity to absorb a $10,000-$30,000 unexpected special assessment
+    instead: Review the current reserve study, balance sheet, and 12 months of HOA minutes during due diligence to check funded percentages against upcoming capital replacements before removing contingencies
+    why: Artificially low monthly HOA dues often mean the board kicked roof, siding, or structural maintenance down the road—sticking new buyers with mandatory five-figure special assessments right after moving in
+    proof: Nolo HOA legal guidance documents how underfunded reserve studies paired with aging roofs or siding trigger mandatory one-time special assessments split across every unit owner
+    src: https://www.nolo.com/legal-encyclopedia/homeowners-association/when-hoa-associations-can-impose-special-assessments.html
+  - id: REAL-633
+    subdomain: lease_traps
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: A landlord or leasing agent promises during a tour to repair broken cabinets, patch walls, or replace appliances before your lease starts
+    forbid: "DO NOT sign an as-is residential lease relying on a leasing agent's verbal promise to fix defects or clean before move-in"
+    unless: The landlord completes and photographs the physical repair before you sign the lease and verify it in person
+    instead: Require every promised repair, completion deadline, and rent-credit fallback to be written into a signed lease addendum before you sign or hand over your deposit
+    why: Standard lease integration clauses void prior verbal promises; once your signature is on the contract, management has zero legal obligation to spend money fixing issues they cheerfully promised during the tour
+    proof: r/AskReddit and r/NYCapartments renter postmortems routinely document unsigned verbal repair promises being ignored after move-in because written lease clauses override spoken assurances
+    src: https://www.reddit.com/r/AskReddit/comments/w8h3bp/renters_of_reddit_what_are_some_red_flags_when/
+  - id: REAL-634
+    subdomain: lease_renewal
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Signing a fixed-term apartment lease or approaching the final quarter of your current lease term
+    forbid: DO NOT assume a 12-month apartment lease automatically ends on its expiration date without checking for a 60-to-90-day written notice trap
+    unless: Your jurisdiction mandates statutory month-to-month conversion with short 30-day tenant notice that explicitly overrides contractual auto-renewal clauses
+    instead: Read the renewal and notice-to-vacate clause on day one, set calendar alerts 100 and 70 days prior to lease expiration, and deliver written non-renewal notice via the exact method required before the cutoff
+    why: Corporate landlords bury 60- or 90-day non-renewal deadlines in fine print and often send steep rent-hike offers after that window closes, trapping unprepared tenants in automatic extra-year renewals or 2-month penalty fees
+    proof: r/personalfinance and r/Renters threads document renters hit with auto-renewal lock-ins or hefty holdover fees after missing strict 60-to-90-day written notice windows when management delayed sending renewal offers
+    src: https://www.reddit.com/r/personalfinance/comments/15ho1e7/bogus_charges_and_fraudulent_ach_transfer_after/
+  - id: REAL-644
+    subdomain: plumbing_water_damage
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: You spot a faint brown ring, bubbling paint, or soft bulge on a ceiling below a bathroom, roof, or HVAC air handler
+    forbid: NEVER paint over, ignore, or leave a small brown ceiling water ring or sagging drywall bulge uninvestigated.
+    unless: If the stain is confirmed bone-dry and from an already-repaired historical leak via a moisture meter or thermal check, cosmetic sealing with stain-blocking primer is appropriate.
+    instead: Trace and fix the active leak above (shower pan, wax ring, flashing, or HVAC drain), puncture a bulging stain carefully into a bucket to prevent collapse, and dry wet framing/insulation within 24 to 48 hours.
+    why: A dime-sized brown ring on painted drywall usually means liters of trapped water are already rotting subfloor joists and growing mold above the ceiling—and waiting turns a covered sudden-pipe issue into an excluded slow-leak claim denial.
+    proof: Restoration pros (Palm Construction) note saturated drywall holds hundreds of pounds before collapsing; III warns standard homeowners policies routinely exclude gradual/slow pinhole leaks as maintenance neglect, and EPA requires drying within 24-48 hours to stop mold.
+    src: https://www.iii.org/press-release/water-damage-what%C2%92s-covered-what%C2%92s-not
+  - id: REAL-645
+    subdomain: plumbing_water_damage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your clothes washer is hooked up to hot and cold household water lines (especially on an upper floor)
+    forbid: NEVER keep standard black-rubber washing machine supply hoses in service past 5 years or leave them pressurized while away on trips.
+    unless: Installations with automatic solenoid/flow-sensing smart shut-off valves wired to leak pucks reduce unsupervised flood duration, though braided lines still fatigue over time.
+    instead: Inspect hoses annually for bulges or cracks, upgrade rubber lines to reinforced steel-braided hoses every 3 to 5 years, and shut off the washer valves (or main) before extended travel.
+    why: Rubber hoses sit under full 60+ psi street pressure 24/7, bulge internally near the crimps, and rupture silently—emptying hundreds of gallons per hour through second-floor bedrooms before anyone notices.
+    proof: Insurance Information Institute (III) water-damage guidelines advise annual hose checks for bulges/fraying, upgrading from rubber to steel-braided lines every 3-5 years, and shutting off washer supply valves before leaving home for extended periods.
+    src: https://www.iii.org/article/how-to-protect-your-home-from-water-damage
+  - id: REAL-647
+    subdomain: plumbing_water_damage
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your basement or crawlspace depends on an AC sump pump to stay dry during heavy rainstorms
+    forbid: NEVER rely on a single grid-powered sump pump without a battery or water-powered backup in a basement prone to groundwater intrusion.
+    unless: Homes with whole-house automatic standby generators with proven transfer switches still benefit from a secondary pump in case the primary AC float switch jams or the motor burns out.
+    instead: Install a secondary DC battery-backup pump (or municipal water-powered backup where code allows), test it quarterly with a bucket of water, and replace deep-cycle backup batteries every 3 to 5 years.
+    why: Severe storms knock out utility power or trip wet GFCI circuits at the exact moment groundwater inflow peaks, turning a dry finished basement into a multi-foot indoor pool in under an hour.
+    proof: Home inspectors (Structure Tech) and Family Handyman emphasize storms knock out grid power or trip GFCIs precisely when inflow peaks, noting deep-cycle sump backup batteries last 3-5 years and require quarterly bucket-fill tests.
+    src: https://www.familyhandyman.com/article/homeowners-guide-to-sump-pump-battery-backups/
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -4386,6 +4701,36 @@ walls:
     why: Billing owners for builder takeoff errors destroys trust and triggers legal disputes, while hiding internal rework inside allowances corrupts historical cost data so future bids repeat the exact same losses.
     proof: "Essential Craftsman (Scott Wadsworth) Spec House practice and JLC job-costing standards mandate redoing field mistakes on the builder's dime while isolating internal rework from client allowance overages."
     src: https://www.jlconline.com/management/business-planning/job-costing-for-survival_o
+  - id: REAL-616
+    subdomain: pre_purchase_inspection
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Selecting a home inspector once your purchase offer is accepted
+    forbid: "NEVER blindly hire the home inspector recommended by either the seller's agent or your own buyer's agent"
+    unless: "You independently verified the inspector's credentials, read three full unredacted sample reports, and confirmed zero referral ties or kickbacks with the transaction agents"
+    instead: Vet and hire an independent ASHI- or InterNACHI-certified inspector through independent reviews, verify their sample reports, and attend the entire inspection walk-through in person
+    why: "Inspectors who depend on real estate agents for daily referrals face intense pressure to downplay costly defects as 'routine maintenance' so commissions still close on schedule"
+    proof: "r/homeowners practitioners (1pkbtan) highlight the repeat-referral conflict: agents feed steady business to inspectors who don't 'kill deals,' whereas buyers only hire an inspector once every several years"
+    src: https://www.reddit.com/r/homeowners/comments/1pkbtan/never_go_with_the_home_inspector_recommended_by/
+  - id: REAL-619
+    subdomain: pre_purchase_inspection
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Performing due diligence on any home with a basement, slab-on-grade, or crawlspace foundation
+    forbid: "NEVER skip a dedicated radon test during your inspection window regardless of the home's age or foundation type"
+    unless: An active sub-slab depressurization system with a working manometer is already installed and has a current certified test reading below 4.0 pCi/L
+    instead: Run a certified 48-hour continuous radon monitor during the inspection window, negotiate $800-$2,500+ for active sub-slab depressurization if levels hit 4.0 pCi/L or higher, and verify post-mitigation retest results below 4.0 pCi/L
+    why: Radon is odorless and invisible, varies wildly house-to-house regardless of age, and loses you $1,000-$3,000+ in seller negotiation leverage if discovered only after contingencies expire
+    proof: EPA radon guidance sets 4 pCi/L as the action level requiring mitigation, with standard residential systems averaging $800-$2,500 ($1,000-$3,000+ for crawlspaces)
+    src: https://www.epa.gov/radon/how-much-can-radon-mitigation-system-cost
   - id: REAL-594
     subdomain: geotechnical_retaining
     tier: S
@@ -4895,6 +5240,111 @@ walls:
     why: "Landlords rarely volunteer the true age or code defects of hidden building systems, and an \"as-is\" signature transfers every failure directly to you."
     proof: "Daymark Engineers and r/Entrepreneur operator threads document tenants inheriting 15-to-20-year-old failing systems under \"as-is\" clauses and getting hit with $10,000-$30,000+ replacement bills weeks after move-in."
     src: https://daymarkengineers.com/blog/the-hidden-risks-of-restaurant-leases-why-an-engineers-expertise-is-essential/
+  - id: REAL-612
+    subdomain: pre_purchase_inspection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Submitting a competitive offer on a residential home in a fast-moving or multiple-offer market
+    forbid: NEVER waive the home inspection contingency completely just to win a competitive bidding war
+    unless: You are a cash-buyer investor tearing the structure down to the studs and underwriting a full gut-rehab budget into the purchase price
+    instead: Keep an inspection contingency (or at minimum conduct a pre-offer walk-and-talk inspection or retain an informational inspection right) instead of relying on seller disclosures
+    why: Seller disclosure forms only cover what the seller chooses to admit or knows about, leaving waived buyers 100% liable for five-figure structural, roof, and hidden wiring disasters after closing
+    proof: r/FirstTimeHomeBuyer thread (14nhaob) compiles buyers who waived inspections and immediately inherited rotting subfloors, failing roofs, foundation cracks, and DIY electrical costing tens of thousands of dollars
+    src: https://www.reddit.com/r/FirstTimeHomeBuyer/comments/14nhaob/those_of_you_that_waived_inspection_do_you_regret/
+  - id: REAL-613
+    subdomain: contractor_payments
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Signing a home remodeling or repair contract and setting the payment schedule with a contractor
+    forbid: DO NOT pay a renovation contractor 50% or more upfront in cash or large unverified deposits before work begins
+    unless: Special-order custom materials (such as fabricated cabinetry or windows) are paid directly by you to the supplier or delivered straight to your driveway upon payment
+    instead: "Cap the deposit at your state's statutory limit or 10%-33% max, pay by traceable check/card tied strictly to completed and inspected physical milestones, and hold back 10% retainage until final completion"
+    why: "Contractors demanding 50%+ upfront to 'buy materials' are often insolvent and robbing Peter to pay Paul—or ghost right after demo day, leaving your house gutted with no leverage"
+    proof: r/HomeImprovement practitioners (1wu76a7) and state contractor rules warn 50% upfront deposits signal cash-flow insolvency (using your money to finish their prior job), with 10% retainage held 30 days post-completion
+    src: https://www.reddit.com/r/HomeImprovement/comments/1wu76a7/contractor_wants_50_deposit_upfront_before/
+  - id: REAL-625
+    subdomain: security_deposits
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Moving into a newly leased apartment or rental house on key-pickup day
+    forbid: DO NOT unpack a single box or carry furniture inside before filming a slow, continuous walkthrough video of the empty unit
+    unless: Moving into a short-term furnished stay under 30 days with a full-service hotel-style damage waiver
+    instead: Film every floor corner, baseboard, wall, closet, window sill, tub grout, and inside the oven, microwave, and fridge while holding up the current date/time on a phone, email the filled-out move-in checklist plus close-up photos within 48 hours to 7 days, and back the video up to cloud storage
+    why: Friendly leasing agents frequently bill departing tenants to fund carpet replacements or wall repaints for scuffs and stains that existed before move-in; without dated empty-room video backed up off your phone, your word loses in small claims court
+    proof: r/Renters and r/LifeProTips tenant threads confirm dated empty-room video sent within the 48-hour to 7-day window stops pre-existing damage deductions, while local small-claims rules award 2x-3x the deposit for bad-faith withholding
+    src: https://www.reddit.com/r/LifeProTips/comments/1donxvg/lpt_take_a_video_of_your_apartmentrental_when_you/
+  - id: REAL-627
+    subdomain: pest_inspection
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Inspecting kitchens, bathrooms, and appliance alcoves during an apartment viewing
+    forbid: "NEVER judge an apartment's cleanliness at eye level without opening every under-sink cabinet and inspecting dark corners with a flashlight"
+    unless: Touring an empty detached single-family house where the landlord has a documented commercial exterminator clearance contract
+    instead: Open the cabinet doors under every kitchen and bathroom sink to check hinges, back walls, and baseboards for black pepper-like roach specks, rice-shaped mouse droppings, glue boards, snap traps, or cans of Raid—and walk out immediately if you see a dead roach
+    why: Fresh paint and air freshener mask active infestations during daytime showings; under-sink droppings, smear marks, or passive sticky traps prove the landlord is managing chronic roaches or rodents across the building
+    proof: r/Apartmentliving and r/NYCapartments renter checklists identify even 1 dead roach or hidden glue board under a sink as proof of a building-wide infestation rather than an isolated bug
+    src: https://www.reddit.com/r/Apartmentliving/comments/1mk6p97/red_flags_to_look_for_when_apartment_hunting/
+  - id: REAL-630
+    subdomain: rental_scams
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Responding to an online rental listing where the poster claims to be out of state, traveling, or unable to show the interior in person
+    forbid: NEVER send a deposit, holding fee, or application fee via Zelle, Venmo, or wire transfer before physically stepping inside the apartment
+    unless: "Renting directly through a verified institutional apartment building portal after confirming the property's official leasing office in person or by public phone directory"
+    instead: "Insist on walking inside the unit with a verified keyholder, cross-check the owner's name against county tax assessor records, and pay only via a traceable property portal, check, or credit card"
+    why: Scammers copy real listing photos, invent traveling-owner stories, and vanish as soon as an irreversible P2P transfer clears; banks refuse chargebacks because you authorized the transfer yourself
+    proof: FTC data reports tens of thousands of annual rental scam victims losing millions of dollars, and r/isthisascam warns banks treat user-authorized Zelle transfers as non-refundable
+    src: https://www.reddit.com/r/isthisascam/comments/1qtcqnv/rental_requires_deposit_via_wirezelle_before/
+  - id: REAL-639
+    subdomain: plumbing_water_damage
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: You move into a house or before you leave town on any trip while pressurized supply lines are active
+    forbid: NEVER wait until a pipe bursts at 2 AM to look for your main water shut-off valve, and DO NOT force a seized multi-turn gate valve with a wrench.
+    unless: "Apartment/condo units with no in-unit main shut-off must confirm building management's riser valve access and keep under-sink/toilet angle stops functional."
+    instead: Locate the main shut-off valve (basement/utility wall in cold climates; exterior wall or street meter box in warm climates), tag it, test it gently with a lower-floor faucet open, and upgrade old gate valves to a quarter-turn ball valve.
+    why: A burst 1/2-inch supply line dumps gallons per minute through ceilings, subfloors, and electrical panels while you hunt for a buried valve or watch an old gate-valve stem snap off in your hand.
+    proof: "Family Handyman & restoration plumbers note main shut-off is the #1 flood limiter and old multi-turn gate valves snap/leak if forced; EPA/restoration standards require drying within 24-48 hours to prevent mold."
+    src: https://www.familyhandyman.com/list/prevent-water-damage-while-you-are-away/
+  - id: REAL-640
+    subdomain: fire_safety_appliances
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: homeowner_driver
+    if: Your clothes dryer is installed indoors and takes longer than one normal cycle to dry a standard load
+    forbid: NEVER run a clothes dryer with a lint-clogged exhaust duct or a flexible plastic or thin-foil accordion transition hose behind the unit.
+    unless: Ventless heat-pump/condenser dryers have no exterior exhaust duct, though their internal secondary lint filters and condenser fins still require scheduled cleanout.
+    instead: Clean the lint screen every load, disconnect and vacuum the full exhaust duct and exterior flapper at least annually, and use rigid or semi-rigid smooth metal ducting.
+    why: Highly combustible lint bypasses the screen, packs into accordion ridges, chokes exhaust airflow, and traps heating-element heat until trapped lint or clothing ignites inside the wall or laundry room.
+    proof: NFPA reports 15,970 U.S. home fires/year involving dryers/washers (92% dryers), ~13 deaths, 400-444 injuries, and $238M property damage; failure to clean is the leading factor in 32%-34% of dryer fires, with lint first ignited in 26%-27%.
+    src: https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-fires-involving-clothes-dryers-and-washing-machines
   - id: REAL-450
     subdomain: pre_pour_inspection
     tier: A
@@ -5132,6 +5582,111 @@ walls:
     why: Renting per project transfers storage, depreciation, and repair headaches to the rental yard while keeping your balance sheet flexible.
     proof: Founders on r/sweatystartup emphasize that idle seasonal equipment acts as a balance-sheet anchor and advise renting from a yard until sustained utilization exceeds 4+ days per week year-round.
     src: https://www.reddit.com/r/sweatystartup/comments/1yfozkr/small_rental_business_advice/
+  - id: REAL-610
+    subdomain: site_due_diligence
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Touring a house or yard during dry, sunny weather before submitting an offer or waiving contingencies
+    forbid: "NEVER rely solely on a sunny, dry afternoon showing to judge a home's water and drainage behavior"
+    unless: The property sits in an arid desert microclimate with documented zero flood-zone risk and zero basement/crawlspace structure
+    instead: Visit or drive past the property during or right after a heavy downpour, check where street and driveway water pools, and inspect basements/crawlspaces for damp odors masked by candles or air fresheners
+    why: Sunny afternoons hide pooling driveways, flooded streets, leaking basements, and sellers burning strong candles or plug-in fresheners to cover musty mildew smells
+    proof: r/FirstTimeHomeBuyer & r/FirstTimeHomeBuying threads (19fje1h, 1ypfemj) document buyers touring in dry spells only to discover flooded basements and driveway lakes on the very first heavy storm
+    src: https://www.reddit.com/r/FirstTimeHomeBuyer/comments/19fje1h/about_to_buy_this_house_came_out_today_after_a/
+  - id: REAL-614
+    subdomain: permitting_compliance
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Hiring a contractor for structural, electrical, plumbing, HVAC, or room-addition renovations
+    forbid: NEVER let a contractor skip required building permits or convince you to pull an owner-builder permit for their work
+    unless: The work is strictly cosmetic (such as painting, flooring, or cabinet hardware replacement) confirmed exempt by your local building department
+    instead: Require the licensed contractor to pull all municipal permits in their own license number, verify the permit online with your city building department, and tie final payment to passed final municipal inspection sign-off
+    why: Skipping permits hides substandard wiring or framing from city inspectors and blows up future home sales; pulling an owner-builder permit makes you legally liable for injuries and code violations
+    proof: Wyman Legal Solutions construction advisories warn unpermitted work triggers stop-work orders, fines, or forced demolition of finished drywall at resale, and owner-builder permits shift full legal liability onto you
+    src: https://wymanlegalsolutions.com/category/construction/
+  - id: REAL-626
+    subdomain: apartment_inspection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Touring a rental apartment or house before submitting an application or signing a lease
+    forbid: DO NOT sign a lease after a quick walkthrough without testing water pressure, hot-water travel time, and a live toilet flush simultaneously
+    unless: Touring new construction where building water risers are still undergoing municipal pressure commissioning prior to occupancy
+    instead: Turn on the kitchen sink, bathroom sink, and shower at full blast simultaneously, flush the toilet mid-flow to check pressure drops, and time how long hot water takes to arrive
+    why: Weak trickles, scalding pressure drops when a toilet flushes, or multi-minute hot-water delays signal old galvanized pipes or failing regulators that landlords almost never fix mid-lease
+    proof: r/Apartmentliving and r/NYCapartments pre-lease tour checklists flag simultaneous 3-fixture flow plus a live flush as the 30-second catch for weak galvanized pipes and failing regulators
+    src: https://www.reddit.com/r/Apartmentliving/comments/1l1ytfo/first_time_renter_viewing_an_apartment_what_do_i/
+  - id: REAL-628
+    subdomain: apartment_inspection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Viewing any apartment in a concrete, thick brick, basement, or energy-efficient insulated building
+    forbid: DO NOT assume your cell phone works inside the apartment just because you had full bars on the sidewalk outside
+    unless: The unit has verified fiber internet installed and your mobile carrier supports reliable Wi-Fi calling with zero work-from-home cellular dependency
+    instead: Turn Wi-Fi off inside the unit during the tour, check signal bars in the bedroom and living room, and place a live test voice call before applying
+    why: Heavy concrete, brick, and low-E window coatings turn apartments into cellular dead zones where calls drop and SMS two-factor codes fail the day after you sign a 12-month lease
+    proof: r/LifeProTips and r/CellBoosters threads document tenants stuck in 12-month leases with 0 indoor bars forced to rely on spotty Wi-Fi calling or buy indoor signal boosters
+    src: https://www.reddit.com/r/LifeProTips/comments/qk2j5f/lpt_test_your_cell_service_at_apartmentshouses/
+  - id: REAL-629
+    subdomain: apartment_inspection
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: renter_mover
+    if: Evaluating an apartment after a peaceful daytime weekday showing
+    forbid: DO NOT sign a lease based solely on a quiet Tuesday 2 PM tour without scouting the building late at night on a weekend
+    unless: You are relocating internationally sight-unseen and have a short-term 30-day bridge lease before committing to a 12-month contract
+    instead: Walk or drive past the building between 10 PM and midnight on a Friday or Saturday night to check street, bar, and traffic noise plus real overnight parking capacity, and press your ear against shared walls during the tour
+    why: Daytime tours happen while neighbors are at work and nightlife is closed; paper-thin walls, traffic through single-pane glass, and full-capacity night parking lots ruin daily sleep once you are locked in
+    proof: r/Apartmentliving red-flag discussions pinpoint 10 PM-12 AM Friday/Saturday drive-bys as the primary check that exposes overflow parking and street-facing bar noise hidden during 2 PM tours
+    src: https://www.reddit.com/r/Apartmentliving/comments/1c6bnyc/can_yall_share_your_biggest_red_flags_when_it/
+  - id: REAL-641
+    subdomain: hvac_maintenance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your forced-air furnace or central air conditioner runs during peak heating or cooling seasons
+    forbid: NEVER run a central HVAC system for months on end without checking or replacing the return air filter.
+    unless: Thick 4-5 inch media cabinet filters are rated for longer intervals (often 6-12 months per manufacturer spec), though heavy dust, pets, or wildfire smoke still cut that interval sharply.
+    instead: Inspect the return air filter monthly, replace standard filters every 1 to 3 months, and clear the condensate drain line so water cannot back up into ceilings.
+    why: A dust-caked filter starves the blower of airflow, freezing the evaporator coil into a solid ice block that starves heat transfer, overworks or kills the compressor, and floods the air handler pan when the ice melts.
+    proof: ENERGY STAR Heating & Cooling Guide and Insurance Information Institute (III) advise monthly filter checks and changing at least every 1-3 months because choked airflow drops indoor coil temperature below freezing, turning condensation into ice.
+    src: https://www.energystar.gov/sites/default/files/asset/document/HeatingCoolingGuide%20FINAL_9-4-09_0.pdf
+  - id: REAL-642
+    subdomain: drainage_foundation
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: Your home has roof eaves, gutters, and downspouts exposed to seasonal rain, snowmelt, or tree debris
+    forbid: NEVER let gutters stay packed with leaves or let downspouts dump roof runoff right against your foundation wall.
+    unless: Homes tied into verified municipal storm-sewer underground pipes or dry wells must still inspect roof gutters and underground cleanouts for leaf-dam backups.
+    instead: Clean gutters and downspouts regularly and fit downspout extensions that discharge water at least 3 to 5 feet away from the foundation over outward-sloped soil.
+    why: Overflowing gutters cascade thousands of gallons of roof runoff directly along the footing perimeter, saturating expansive clay soil, cracking basement walls, and causing chronic foundation seepage.
+    proof: Insurance Information Institute (III) and IBHS home-protection guidance specify cleaning gutters/downspouts regularly and extending downspouts at least 3 to 5 feet away from the foundation to prevent pooling water and structural damage.
+    src: https://www.iii.org/article/how-to-protect-your-home-from-water-damage
   - id: REAL-453
     subdomain: rework_cost_capture
     tier: B
@@ -5190,3 +5745,33 @@ walls:
     why: Concrete poured through water segregates aggregate from cement paste and entrains water, spiking the water-to-cement ratio and leaving weak laitance seams or soil-contaminated necking zones that fail under axial or lateral structural loads.
     proof: "Practical Engineering (Grady Hillhouse, 'Why Bridges Don't Sink') & FHWA Drilled Shafts Manual: dropping concrete (or bentonite simulant in Hillhouse's demo) through water washes out cement and raises water-cement ratio, whereas a buried tremie displaces water without mixing."
     src: https://practical.engineering/blog/2024/7/2/why-bridges-dont-sink
+  - id: REAL-611
+    subdomain: site_due_diligence
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: home_buyer_renovator
+    if: Evaluating neighborhood noise, traffic, parking, and adjacent-neighbor behavior before buying a home
+    forbid: NEVER buy a house after only viewing it during midday weekday or quiet Sunday afternoon hours
+    unless: You are buying rural acreage with nearest roads, neighbors, and commercial corridors more than half a mile away
+    instead: Park outside on a Friday or Saturday night around 9 PM-midnight with the engine off and windows rolled down for 15-20 minutes, and visit once during weekday rush hour
+    why: Daytime ambient noise and commuter absences hide evening street-parking chaos, neighbor parties, barking dogs, and nighttime highway noise that carries farther in cooler night air
+    proof: r/RealEstate & r/homeowners buyers (1yecbb2) report daytime tours miss late-night highway tire/jake-brake amplification, street racing, barking dogs, and overflow street parking once residents return home
+    src: https://www.reddit.com/r/RealEstate/comments/1yecbb2/how_do_you_figure_out_how_noisy_a_place_is_before/
+  - id: REAL-643
+    subdomain: hvac_maintenance
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: homeowner_driver
+    if: You are connecting or sealing joints on dryer exhaust piping or HVAC supply/return sheet-metal ducts
+    forbid: "NEVER seal metal dryer vents or HVAC sheet-metal ductwork joints with ordinary cloth \"duct tape\"."
+    unless: Mechanical sheet-metal screws should NOT penetrate interior dryer exhaust ducts (they snag lint); use foil tape externally on flush-fitted dryer joints only.
+    instead: Clean the metal seam and wrap joints with UL-listed aluminum metal foil tape (or mastic on HVAC) rated for heat and airflow.
+    why: Standard cloth duct tape adhesive bakes brittle and peels off warm ducts, leaking humid, lint-laden exhaust or conditioned air straight into wall cavities, crawlspaces, and attics.
+    proof: Family Handyman and ENERGY STAR duct-sealing guides warn that standard cloth duct tape dries out, loses adhesive grip, and falls off under heat cycles, whereas UL-listed aluminum foil tape maintains an airtight seal.
+    src: https://www.familyhandyman.com/list/moisture-in-your-basement/

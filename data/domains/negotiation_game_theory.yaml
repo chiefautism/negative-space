@@ -3,10 +3,10 @@ pillar: 04-strategy-and-institutions
 title: Game Theory & Mechanism Design
 focus: Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship
 stats:
-  total: 148
+  total: 154
   code_provable: 48
-  informal_only: 100
-  diamond_s3: 47
+  informal_only: 106
+  diamond_s3: 50
 walls:
   - id: GAME-002
     subdomain: algorithmic_game_theory
@@ -345,6 +345,20 @@ walls:
     why: "A RUFO clause converts any voluntary holdout settlement into a mandatory retroactive payout across the entire restructured debt stock, erasing the debtor's settlement zone and paralyzing negotiations until the RUFO sunset date."
     proof: "Argentina's 2005 and 2010 exchange bonds (93% participation) included a RUFO clause through end-2014 alongside its Lock Law; settling up to $15B in holdout claims after the June 2014 U.S. Supreme Court denial threatened tens of billions in matching liabilities, forcing Argentina into default."
     src: https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf
+  - id: GAME-213
+    subdomain: tactical_empathy
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: "Pitching or negotiating with a client or colleague who responds to your argument or summary with \"You're right\""
+    forbid: "NEVER celebrate hearing \"You're right\" from a client or counterpart as a sign of agreement or deal progress"
+    instead: "Treat \"You're right\" as an impasse alarm, stop pushing your point, and label their perspective until they genuinely say \"That's right\""
+    why: "People say \"You're right\" out of exhaustion to end an annoying conversation without confronting you, whereas \"That's right\" signals they actually feel understood and are ready to collaborate."
+    proof: "Chris Voss (\"The Seduction of 'You're Right' in Negotiations\") warns that \"You're right\" is a classic brush-off people use to get an insistent talker away from their desk—and directly precedes prospects going dead silent on emails."
+    src: https://www.blackswanltd.com/newsletter/2015/03/the-seduction-of-youre-right/
   - id: GAME-090
     subdomain: public_information_congestion
     tier: A
@@ -458,6 +472,21 @@ walls:
     why: "Withdrawal is not passive neutrality—when one side controls resources, alternatives, or the default arrangement, refusing to engage preserves the status quo at zero concession cost; telling both sides to \"communicate nicer\" leaves the power asymmetry untouched and escalates the disadvantaged party's desperation."
     proof: "Empathi analysis of 58,221 completed relationship assessments (6,159 dual-partner couples) grounded in Christensen & Heavey's demand-withdraw research: 74.1% of dual-partner couples exhibited pursue-withdraw dynamics, with both partners typically claiming the other withdraws, while structural power and status-quo advantage incentivized non-engagement."
     src: https://empathi.com/blog/what-is-the-demand-withdraw-pattern/
+  - id: GAME-214
+    subdomain: tactical_empathy
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Uncertain why a negotiation counterpart is stalling on price, terms, or commitment
+    forbid: NEVER withhold a verbal label out of fear that guessing the wrong emotion or bottleneck will offend your counterpart
+    unless: Unless delivered in an accusatory or sarcastic tone rather than calm, downward-inflected curiosity.
+    instead: "Deliver a best-guess neutral label (even a deliberate mislabel like \"It seems like budget is blocking this\") and stay silent for their correction"
+    why: Human beings cannot resist correcting someone who misstates their problem—so a slightly wrong label triggers an immediate, honest confession of the real obstacle far faster than direct interrogation.
+    proof: "Black Swan Group coach Jorge Gayle (\"How Using Labels Can Help You Close More Deals\") shows that by the \"Laws of Negotiation Gravity,\" the urge to correct a wrong label (\"It seems like budgetary concerns...\") reliably forces the counterpart to reveal the true blocker (e.g., timeline)."
+    src: https://www.blackswanltd.com/newsletter/how-using-labels-can-help-you-close-more-deals
   - id: GAME-100
     subdomain: coercive_punishment_sequencing
     tier: B
@@ -547,6 +576,21 @@ walls:
     why: If everything appears spotless, an aggressive reviewer will keep digging until they find genuine vulnerabilities or extract costly concessions; deliberately leaving one minor, low-cost flaw visible lets them score their expected win and move on without scrutinizing core items.
     proof: "HN veteran thejteam in Salary Negotiations: What is Possible When There's no More Money: shares how 7-Eleven store managers deliberately left one display slightly wrong on regional inspections so the boss could ding them on it and move on without scrutinizing the rest of the store."
     src: https://news.ycombinator.com/item?id=5337641
+  - id: GAME-215
+    subdomain: concession_dynamics
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Hearing an opening offer from the other side that already meets or beats your target terms
+    forbid: "NEVER jump to accept a counterpart's opening offer immediately on the spot, even when the number beats your target"
+    unless: Unless buying a fixed-price retail item or accepting a standardized tariff with no post-agreement execution dependency.
+    instead: Pause, probe with a label or calibrated question to uncover terms and expectations, and let the counterpart feel they earned the agreement
+    why: "Anything gained too effortlessly makes the other side assume they overpaid or gave away too much, triggering buyer's remorse, foot-dragging, or post-deal renegotiation during delivery."
+    proof: "Chris Voss (\"What's the Deal with Anchoring in Negotiation?\", Rule No. 2) warns that even when you like the other side's opening offer, accepting it on the spot guarantees counterpart regret and downstream implementation headaches."
+    src: https://www.blackswanltd.com/newsletter/whats-the-deal-with-anchoring-in-negotiation
   - id: GAME-005
     subdomain: all_pay_auctions
     tier: S
@@ -1298,6 +1342,21 @@ walls:
     why: Non-secret ballots amplify militant peer pressure and mask moderate rank-and-file risk aversion, trapping leadership into a rigid strike posture whose membership cohesion collapses once management issues an ultimatum.
     proof: "In a declassified 1981 White House memo to Craig Fuller, Transportation Secretary Drew Lewis noted PATCO's rejection of the June 22, 1981 tentative deal (which reached 95% rejection) lacked secret ballots at every facility, allowing local representatives to exert institutional pressure before the catastrophic August 3 strike."
     src: https://www.reaganlibrary.gov/public/2020-12/40-199-12011813-OA8982-004-2020.pdf
+  - id: GAME-211
+    subdomain: tactical_empathy
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Facing a frustrated client, tense teammate, or hostile counterpart who is pushing back emotionally or stalling
+    forbid: NEVER argue facts, policy logic, or rational counterpoints before naming and diffusing the negative emotion in the room
+    unless: Unless you are in a timed formal debate round where judges score logical clash on the flow rather than interpersonal agreement.
+    instead: "Open with a neutral label (\"It seems like...\", \"It sounds like...\", \"It looks like...\") in a calm downward inflection to surface their unexpressed concern first"
+    why: "Unacknowledged negative emotion keeps your counterpart's threat response locked in so logic bounces off—and starting labels with \"I feel like...\" makes them defensive because it shifts focus onto you."
+    proof: "Black Swan Group coach Derek Gaunt (\"Hang a Label on It\") and Hexpandify's practitioner comparison of Voss vs. Getting to Yes note that neutral \"It seems/sounds/looks like...\" labels disarm defensive tension before logical problem-solving can land."
+    src: https://www.blackswanltd.com/newsletter/hang-a-label-on-it
   - id: GAME-094
     subdomain: continuous_game_uniqueness
     tier: A
@@ -1508,6 +1567,21 @@ walls:
     why: "Signaling that concessions will not avert conflict eliminates the counterparty's payoff for compromising and transforms an economic bargain into an existential sovereignty test requiring decisive defeat of the challenger."
     proof: "FAA Labor Relations Director James McGurrin documented that in the early hours of August 3, 1981—before two federal mediators and PATCO's chief lawyer—PATCO President Robert Poli stated the 7 a.m. strike would proceed even if all PATCO demands were granted, leaving zero negotiated exit before Reagan fired strikers."
     src: https://www.ebhsoc.org/journal/index.php/ebhs/article/download/155/136/311
+  - id: GAME-212
+    subdomain: price_anchoring
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Required to state a price or fee first in a commercial, freelance, or vendor negotiation
+    forbid: "NEVER throw out a raw, unbuffered price (\"naked number\") or an absurdly high extreme anchor just to leave room to haggle"
+    unless: Unless bargaining in a pure one-shot commodity market where extreme opening haggling is culturally expected by both sides.
+    instead: Defer naming price first when possible to gather their opening number, or precede your figure with an emotional anchor that frames expectations before the price lands
+    why: "Extreme anchors spook serious counterparts into walking away from viable deals and poison repeat business, while an unbuffered number hits the buyer's gut cold without value framing."
+    proof: "Chris Voss (\"What's the Deal with Anchoring in Negotiation?\") establishes Rule No. 1 (\"Extreme anchoring loses you deals that you otherwise would have made\") and Rule No. 4 (\"Never throw out a price naked\"), warning that extreme anchors wreck long-term deal reputation."
+    src: https://www.blackswanltd.com/newsletter/whats-the-deal-with-anchoring-in-negotiation
   - id: GAME-047
     subdomain: asymmetric_value_discovery
     tier: B
@@ -1684,3 +1758,18 @@ walls:
     why: Business decision-makers dismiss small absolute sums like a $7,000 scholarship as minor in commercial terms; leading with relative selectivity (such as two best out of 10,000 graduate students or only 0.05% of applicants) immediately proves top-1% caliber and raises callbacks.
     proof: "HN veteran SatvikBeri in patio11's Salary Negotiation thread: recounts a friend whose $7,000 graduate grant looked minor until she led on line one with 'only 0.05% of applicants got the grant' (two out of 10,000), driving significantly more callbacks."
     src: https://news.ycombinator.com/item?id=3501366
+  - id: GAME-210
+    subdomain: dynamic_silence
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: everyday_communicator
+    if: Naming a price, rejecting an extreme anchor, or delivering an emotional label in a live negotiation
+    forbid: NEVER keep talking or immediately soften your number when silence hangs in the room after you state your price or label
+    unless: Unless the counterpart asks a direct clarifying question about a line-item term rather than sitting in evaluative silence.
+    instead: "Stop speaking immediately and silently count \"one-one thousand, two-one thousand, three-one thousand\" until your counterpart speaks first"
+    why: Filling the awkward pause rescues your counterpart from processing your terms and tricks you into negotiating against yourself, whereas silence forces them to reveal their real constraint or counteroffer.
+    proof: "Former FBI lead hostage negotiator Chris Voss (\"What's the Deal with Anchoring in Negotiation?\") coaches negotiators to deliver a boundary and \"shut up and count one-one thousand, two-one thousand, three-one thousand\" so the next move stays with the counterpart."
+    src: https://www.blackswanltd.com/newsletter/whats-the-deal-with-anchoring-in-negotiation

@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 248
+  total: 256
   code_provable: 21
-  informal_only: 227
-  diamond_s3: 71
+  informal_only: 235
+  diamond_s3: 73
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -563,6 +563,21 @@ walls:
     why: "NMFTA's 13-tier density overhaul prioritizes pounds-per-cubic-foot over legacy commodity descriptions, and LTL carriers armed with automated cross-dock dimensioners are aggressively canceling legacy FAK protections—re-rating misclassified pallets to much higher classes and invalidating shipper lane discounts."
     proof: "FreightWaves (\"New LTL Freight Class Rules Take Effect on Saturday\" & \"What's All the Flak Over FAK\"): Cubiscan's Scooter Sayers and Averitt VP Mark Davis detail Docket 2025-1 (effective July 19, 2025) converting ~2,000 of 5,000 reviewed NMFC items (40% of catalog) to a 13-tier density scale (30-35 PCF Class 60, 35-50 Class 55, >50 Class 50) and warn carriers are eliminating or upcharging FAK programs."
     src: https://www.freightwaves.com/news/new-ltl-freight-class-rules-take-effect-on-saturday
+  - id: OPS-299
+    subdomain: working_capital
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Scaling B2B wholesale or marketplace B2B orders sourced from Chinese factories (30% deposit / 70% pre-shipment) while granting buyers 14-60 day deferred payment
+    forbid: NEVER fund rapid wholesale growth by matching upfront 30/70 China factory prepayments against deferred B2B buyer invoices without bridging the 75-120 day cash cycle.
+    unless: Holding liquid cash reserves exceeding 1.5x the full import-plus-receivables cycle or collecting 50-100% B2B customer prepayment before placing factory POs.
+    instead: Cap deferred-payment share, deploy non-recourse B2B factoring (releasing up to 90% on shipment) or supply-chain trade finance, and cut slow-turn SKUs via ABC/XYZ analysis.
+    why: Faster sales accelerate cash burn because cash exits upfront for 30% deposits and 70% pre-shipment balances months before deferred corporate invoices settle, driving profitable-on-paper wholesalers into insolvency.
+    proof: "PlanFact's receivables/payables teardown shows rapid paper-profit growth freezes cash in ~85-day import cycles (30d production + 35-45d freight + 10d customs) before 14-60d B2B payment terms begin, starving payroll and the next 70% factory balance."
+    src: https://planfact.io/blog/posts/oshibki-v-rabote-s-debitorskoj-i-kreditorskoj-zadolzhennostyu
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -897,6 +912,21 @@ walls:
     why: "Brokers routinely lose $20,000+ shortage disputes when a consignee opens an SL&C trailer missing two pallets because an intact seal shifts the burden of proof 100% back onto the shipper's dock records."
     proof: "Under 49 U.S.C. § 80113 (detailed in DockSnap's SL&C guide), when cargo moves under \"Shipper Load and Count\" and arrives with an intact seal, the carrier is legally shielded from shortage claims unless the shipper proves pre-seal loading counts via dock logs and visual evidence."
     src: https://docksnap.io/guides/shipper-load-and-count/
+  - id: OPS-303
+    subdomain: cold_chain_energy
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: ZA
+    role: africa_ops_operator
+    if: Designing solar-plus-battery backup power systems for cold-chain warehouses under South African load shedding
+    forbid: DO NOT size South African cold-storage lithium BESS purely for an 8-hour outage assuming overnight grid power will fully recharge it
+    unless: Ambient dry-goods warehouses running daytime-only shifts with minimal overnight load
+    instead: Account for back-to-back Stage 4 (16:00) and Stage 6 (00:00–04:30) gaps leaving <4h recharge, exploit cold-room thermal mass, and keep diesel recharge capacity
+    why: Evening Stage 4 followed by midnight Stage 6 leaves batteries half-depleted during critical pre-dawn hours, whereas ignoring frozen-product thermal inertia wastes millions of rand on oversized Li-ion banks
+    proof: "Cold Chain SA's energy analysis shows Stage 4 at 16:00 followed by Stage 6 at 00:00–04:30 leaves only ~4 hours to recharge 200–400 kWh banks, whereas loaded cold rooms store thermal energy that cuts battery sizing"
+    src: https://coldchainsa.com/powering-the-cold-chain-renewable-energy-solutions-for-south-african-cold-storage-operations/
   - id: OPS-045
     subdomain: aviation_human_factors
     tier: B
@@ -1756,6 +1786,21 @@ walls:
     why: "Importers mistakenly assume bonds reset cleanly on anniversary dates, but CBP's monthly rolling audit catches sudden tariff spikes mid-year; waiting for the notice leaves only 15 days to underwrite a new bond before cargo freezes at port."
     proof: Diaz Trade Law (citing Roanoke SVP Colleen Clarke at GTE 2025) notes CBP runs monthly rolling sufficiency checks on 12-month duties/taxes/fees by entry summary date; missing the 15-day cure window after an insufficiency notice freezes ACE entries and forces costly Single Transaction Bonds on every shipment.
     src: https://diaztradelaw.com/bond-insufficiency-notices-are-at-an-all-time-high-dont-let-this-happen-to-you/
+  - id: OPS-302
+    subdomain: cold_chain_energy
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: AFRICA
+    role: africa_ops_operator
+    if: Budgeting facility OpEx and backup power for warehouses, cold rooms, or retail stores in Nigeria or load-shedding South Africa
+    forbid: NEVER budget cold-chain, clinic, or warehouse power using grid tariffs alone without sizing diesel burn and compressor surge loads
+    unless: Facilities on contracted private IPP/wheeling power with SLA-backed uptime guarantees and zero cold-chain load
+    instead: Model daily generator diesel litres at local pump prices, size gensets/ATS for compressor startup surges, and pair solar/thermal storage where viable
+    why: Frequent grid collapses and rolling load shedding turn self-generated diesel power into a primary COGS driver, and under-sized gensets or failed ATS switches cause catastrophic perishable spoilage within hours
+    proof: Today Nigeria/PUNCH reported an Abeokuta cold room burning ₦218,400/day (120 L at ₦1,820/L) plus ₦1.3M in spoiled stock across two months, while Shoprite SA faced R1bn+/year and Astral Foods R1.9bn in load-shedding bills
+    src: https://www.todaynigeria.com/news/blackouts-cut-factory-output-cold-room-diesel
   - id: OPS-068
     subdomain: multi_tier_material_consolidation
     tier: A
@@ -2715,6 +2760,21 @@ walls:
     why: "Chameleon carrier rings dodge FMCSA bans and fatal crash histories by rotating DOT/MC numbers while reusing the exact same tractor VINs, officers, VOIP lines, and virtual addresses, and legitimate-looking 5-truck authorities that \"break bad\" book 100+ loads to steal high-value cargo."
     proof: "FreightWaves (\"Highway: Plaid for Freight\" & \"Congress Looks to Fight Chameleon Carrier Trucking Networks\"): Highway monitors 2.5M loads/mo and flags 5-truck fleets suddenly booking 100 loads or faulty ELD feeds; compliance analyst Rob Carpenter traced Indiana's 4-fatality chameleon network (AJ Partners / Sam Express) via shared VINs, officers, phones, and emails across DOT numbers."
     src: https://www.freightwaves.com/news/congress-looks-to-fight-chameleon-carrier-trucking-networks
+  - id: OPS-298
+    subdomain: warehouse_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Shipping bulky or ad-dependent SKUs nationally from a single central warehouse on Wildberries or Ozon
+    forbid: NEVER ignore a Localization Index below 65-70% or blindly scatter slow-moving SKUs across every regional hub without SKU-level margin math.
+    unless: Lightweight fast-moving SKUs whose buyers sit primarily in one home federal district and already hold >85% localization organically.
+    instead: Audit which specific SKUs drag down the 13-week Localization Index and split only high-velocity or heavy SKUs across core hubs (Moscow, Kazan, Yekaterinburg, Krasnodar) to target 85%+.
+    why: Low localization triggers up to +25% logistics surcharges instead of up to 50% discounts and 1.5-2x higher ad auction bids, whereas over-distributing slow SKUs locks working capital in storage fees on stagnant regional stock.
+    proof: "SoykaSoft's vc.ru Localization Index breakdown cites a bedding seller raising localization from 55% to 82% and cutting monthly ad spend from 150,000 to 95,000 RUB at identical sales volume (up to 50% freight discount vs +25% penalty)."
+    src: https://vc.ru/soykasoft/2979888-indeks-lokalizatsii-wildberries-ozon
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -2877,6 +2937,21 @@ walls:
     why: Waiting for perfect consolidator data past the 24-hour pre-lading cutoff guarantees a technical ISF violation and raises ATS inspection scores, turning a minor paperwork delay into a $5,000 claim plus a multi-thousand-dollar port exam hold.
     proof: "CBP enforces 19 CFR Part 149 with liquidated damages up to $5,000 per violation (up to $10,000 per shipment) against the importer's bond, and late or mismatched ISFs trigger Automated Targeting System (ATS) exam holds where port demurrage continues accruing."
     src: https://www.customsgenius.com/articles/isf-filing-penalties-cbp-late-filings-violations-enforcement
+  - id: OPS-300
+    subdomain: last_mile_dispatch
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: AFRICA
+    role: africa_ops_operator
+    if: Routing last-mile courier or e-commerce deliveries across sprawling metros like Lagos and Nairobi
+    forbid: NEVER dispatch riders using only Western street-number autocomplete or postal codes without landmark and phone checks
+    unless: Fixed parcel-locker hubs, pickup stations, or formally numbered CBD office towers
+    instead: Capture a GPS/WhatsApp location pin plus a concrete physical landmark and require a rider-to-buyer confirmation call before dispatch
+    why: Informal street numbering, unmarked lanes, and gated estates trap riders on wrong streets burning fuel while unverified buyers screen unknown numbers and trigger costly failed-delivery returns
+    proof: "OkHi's Nigeria/Kenya address deployments and Deblings Global's Lagos last-mile report show unstandardized street numbering causes stranded riders and waiting charges unless paired with GPS pins and landmarks"
+    src: https://www.okhi.com/
   - id: OPS-222
     subdomain: amazon_fba_replenishment_lead_time
     tier: A
@@ -2949,6 +3024,50 @@ walls:
     why: Automated terminal dimensioners and certified scales catch pallet overhang, stretch-wrap volume, and estimated weights ending in 0 or 5—triggering W&I inspection fees ($25-$40+), retroactive freight-class rebills, and voided discounts—while shipments exceeding 12 linear feet trigger punitive capacity-load minimums.
     proof: "FreightWaves (\"Do Changing LTL Limits Create New Hurdles for Shippers\") reports LTL carriers lowered linear-foot caps from 16 to 12 linear feet (>6 pallets) triggering punitive rates or split deliveries; carrier tariffs (Old Dominion/Saia) impose $25-$40+ W&I inspection fees plus retroactive reclass rebills when terminal dimensioners/scales catch overhang or rounded 0/5 weights."
     src: https://www.freightwaves.com/news/do-changing-ltl-limits-create-new-hurdles-for-shippers
+  - id: OPS-296
+    subdomain: warehouse_logistics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Creating product cards and shipping FBO cartons of rigid or boxed goods to Wildberries or Ozon warehouses
+    forbid: NEVER enter estimated or bare-product dimensions in the SKU card without measuring the fully packed outer box with a tape measure first.
+    instead: Measure length, width, and height of the final transit-ready package to the millimeter, photograph with a ruler, and audit weekly warehouse re-measurements.
+    why: Marketplace logistics and storage tariffs scale by volumetric liters; even a couple of centimeters of over-measured or bloated outer packaging silently multiplies fees across thousands of units for months.
+    proof: "Lawyer Svyatoslav Zalevsky's vc.ru case documents a 132-SKU thermos seller (26x12x12 cm packaging) recovering 1.67M RUB from Wildberries after proving warehouse over-charges on logistics and storage (arbitration case c94c1277-0051-494b-83be-76e20a9bf92f)."
+    src: https://vc.ru/marketplace/2792754-vyigrysh-protiv-wildberries-vozvrat-1-67-mln-rubley
+  - id: OPS-297
+    subdomain: fulfillment_labeling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: CIS
+    role: cis_ecom_b2b_operator
+    if: Labeling FBO/FBW units at an in-house warehouse or third-party fulfillment center for Wildberries long-tail storage
+    forbid: NEVER print Wildberries barcodes on cheap direct-thermal stickers or place only a single barcode on the outer polybag.
+    unless: High-velocity batches clearing warehouse shelves within 7-14 days under controlled dry transit.
+    instead: Print smear-proof thermal-transfer labels, affix one barcode to the item itself and a duplicate on the outer bag, and scan every unit with a TSD/scanner during packing.
+    why: "Direct-thermal ink fades or rubs off in weeks and torn bags lose their only ID, forcing Wildberries to classify units as unidentified stock ('obezlichka') and auto-ship them back to your PVZ at your expense."
+    proof: "SelSup's WB FBW acceptance guide notes Wildberries takes up to 10 business days to sort units and auto-returns unscannable items to PVZ at seller expense (10 RUB/unit/day storage after day 3, 38 RUB disposal after day 7)."
+    src: https://selsup.ru/blog/qr-priyomka-na-vajldberriz-i-drugie-sposoby-snizit-kolichestvo-obezlichki-i-poter-na-marketplejsah/
+  - id: OPS-301
+    subdomain: cod_return_control
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: NG
+    role: africa_ops_operator
+    if: Fulfilling social-commerce or D2C e-commerce orders on Pay-on-Delivery across congested Nigerian cities
+    forbid: NEVER dispatch zero-deposit Pay-on-Delivery orders across Lagos traffic without collecting an upfront logistics commitment fee
+    unless: Marketplace-subsidized PoD orders where the platform absorbs failed-delivery reverse logistics costs
+    instead: Require upfront payment of the dispatch fee (or a small commitment deposit) via transfer or escrow before rolling a rider
+    why: Impulse buyers routinely refuse PoD orders or turn off their phones after a two-hour Mainland-to-Island dispatch run, forcing the merchant to absorb double delivery fees on zero revenue
+    proof: "HarrenaPay's Lagos seller breakdown documents riders spending two hours in traffic only for buyers to reject PoD orders at the gate, leaving vendors paying outbound and return rider fares for nothing"
+    src: https://harrenapay.com/blog/receive-payment-safely-whatsapp-instagram-seller-nigeria
   - id: OPS-225
     subdomain: 3pl_dim_weight_packaging
     tier: B

@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Survival & Extreme Environments
 focus: Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents
 stats:
-  total: 150
+  total: 176
   code_provable: 3
-  informal_only: 147
-  diamond_s3: 28
+  informal_only: 173
+  diamond_s3: 30
 walls:
   - id: SURV-153
     subdomain: personal_anchor_fall_factors
@@ -229,6 +229,21 @@ walls:
     why: Core cooling still reaches fatal levels at 15-20 degrees C when thermoregulation or mobility is impaired, and end-stage paradoxical undressing plus post-fall bruises mimic smothering or sexual assault unless autopsy confirms gastric Wischnewsky spot hemorrhages.
     proof: Krispin, Zaitsev & Hiss (Harefuah 2011, PMID 21574352) reported an elderly man found naked in a field with a shirt over his head and blunt injuries initially raising suspicion of smothering/sexual violence; autopsy confirmed lethal hypothermia (noting 15-20 degrees C can be lethal) via gastric mucosal spot hemorrhages.
     src: https://pubmed.ncbi.nlm.nih.gov/21574352/
+  - id: SURV-276
+    subdomain: cold_water_immersion
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Falling unexpectedly into water colder than 15 C (59 F), even as a strong swimmer near shore
+    forbid: NEVER try to sprint-swim to shore during the first 60 seconds after falling into cold water
+    unless: "Wearing a sealed drysuit or immediately grasping a dock or boat hull within arm's reach"
+    instead: Float on your back with airway clear for 1 minute to ride out the gasp reflex, then self-rescue within 10 minutes
+    why: Cold shock triggers an uncontrollable gasp reflex and panic hyperventilation in the first minute that aspirates water immediately; swimming hard only puts your face into splash and waves
+    proof: "Dr. Gordon Giesbrecht's 1-10-1 cold-water research shows minute-1 involuntary gasp and 600-1000% hyperventilation drown swimmers long before minute-10 incapacitation or 1-hour hypothermia"
+    src: https://www.coldwaterbootcamp.com/pages/1_10_60v2.html
   - id: SURV-045
     subdomain: land_navigation
     tier: A
@@ -317,6 +332,21 @@ walls:
     why: Increasing cohesive storm-slab thickness and cold temperatures slow stabilization while supplying enough dynamic skier load to punch through thin crusts and propagate fractures across brittle buried surface hoar over hundreds of feet.
     proof: "NWAC's Feb 18-19, 2012 Stevens Pass snowpack analysis documented buried surface hoar (82-86 cm deep) previously unreactive due to burial by several thin crusts stepping down into a 32-inch x 200-ft fatal Tunnel Creek slide after 26 inches of new snow at 21-26 degrees F."
     src: http://media.nwac.us.s3.amazonaws.com/media/filer_public/7c/cb/7ccb60b3-2ef9-4251-b7ac-fe770085a68b/preliminary_tunnel_creek_avalanche_accident_2-19-2012.pdf
+  - id: SURV-263
+    subdomain: travel_insurance_and_cards
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: frequent_traveler
+    if: Booking separate self-transfer flights on a premium travel card (e.g., Chase Sapphire or Amex Platinum) expecting delay insurance to protect the connection
+    forbid: "NEVER assume your premium travel credit card's trip-delay insurance will cover a forfeited separate-ticket flight"
+    unless: "Separate comprehensive travel insurance carrying an explicit 'missed connection on separate tickets' coverage clause"
+    instead: "Verify your card's Benefit Guide delay window (often 6-12+ hours on single common-carrier itineraries) and book one through-ticket when relying on card protection"
+    why: "Even a modest 90-minute delay on leg 1 forfeits your separate leg 2 ticket, yet card trip-delay insurance won't trigger until 6-12+ hours of delay and often excludes separate-ticket misconnects"
+    proof: r/Travel_Hack and r/Flights cardholder reports note premium credit card trip-delay benefits typically require 6-12+ hour delays and single-ticket common-carrier itineraries, leaving 2-hour separate-ticket misses uncovered
+    src: https://www.reddit.com/r/Travel_Hack/comments/1yvi9kx/cheap_flight_site_secretly_booked_my_layover_as/
   - id: SURV-005
     subdomain: celestial_navigation
     tier: S
@@ -1155,6 +1185,65 @@ walls:
     why: "Prolonged peripheral vasoconstriction fails into terminal vasomotor paralysis, rushing warm core blood to cold skin and creating a deceptive burning sensation; stripping accelerates core heat loss as the victim's last effort immediately preceding unconsciousness and death."
     proof: Wedin, Vanggaard & Hirvonen (J Forensic Sci 1979, PMID 541627) analyzed 33 Swedish police cases of paradoxical undressing, documenting incidents even >0 degrees C, ethanol/drugs in 67% of males (mean BAC 0.16%) and 78% of females (mean BAC 0.18%), extremity purple spots, pulmonary edema, and gastric hemorrhages.
     src: https://pubmed.ncbi.nlm.nih.gov/541627/
+  - id: SURV-257
+    subdomain: flights_and_connections
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Assembling two separate, unprotected airline tickets (self-transfer) to cut international airfare costs
+    forbid: NEVER book separate self-transfer international flights with under 5-6 hours between legs (or under 4 hours domestic)
+    unless: You can comfortably afford to throw away the second ticket and buy a same-day walk-up replacement on the spot
+    instead: Book a single protected through-ticket, or leave at least 5-6 hours for international self-transfers—and an overnight stay for long-haul legs
+    why: With separate tickets, the second airline has zero obligation when leg 1 delays; you are treated as a no-show, your ticket is forfeited, and walk-up fares cost multiples of the original
+    proof: Aviation on-time stats show ~20-25% of flights delay 15+ minutes, and r/Flights veterans enforce 4h domestic / 5-6h+ international or overnight buffers for self-transfers
+    src: https://www.reddit.com/r/Flights/comments/16ym47p/self_transfers_do_or_dont/
+  - id: SURV-260
+    subdomain: documents_and_entry
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Crossing international borders with ADHD stimulants, sleep aids, or codeine painkillers (e.g., Adderall, Ambien, codeine)
+    forbid: DO NOT decant prescription meds into unmarked pill organizers or assume home prescriptions are legal abroad
+    unless: Unrestricted basic OTC remedies explicitly verified legal on the destination embassy customs page
+    instead: Check destination embassy narcotic restrictions before flying, keep pills in pharmacy-labeled bottles matching your passport, and bring a signed physician letter
+    why: Everyday Western prescriptions are classified as illegal narcotics in several countries; arriving with unmarked pills or restricted stimulants risks confiscation, deportation, or arrest
+    proof: Travel compliance advisories and r/travel warnings flag Japan, the UAE, and parts of Southeast Asia for banning or strictly restricting Adderall, codeine, and Ambien without prior permits
+    src: https://www.reddit.com/r/travel/comments/1clcqna/whats_the_worst_scam_youve_fallen_for_while/
+  - id: SURV-269
+    subdomain: winter_black_ice_control
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Driving on highways in freezing temperatures, rain, slush, or patchy snow and black ice
+    forbid: NEVER engage cruise control on wet, slushy, snow-covered, or potentially icy roadways
+    unless: Clear, completely dry pavement well above freezing with zero standing water, slush, or shaded frost
+    instead: Keep cruise control off and modulate throttle smoothly with your foot while watching bridge decks and shaded curves
+    why: When tires hydroplane or hit black ice, cruise control accelerates the slipping drive wheels to hold speed, causing a violent snap spin-out the instant grip returns
+    proof: Alberta Motor Association (AMA) northern winter driving instructors rank cruise control on wet or icy highways as a leading trigger of sudden snap spin-outs
+    src: https://ama.ab.ca/articles/winter-tips-from-driving-instructor
+  - id: SURV-270
+    subdomain: winter_driving_traction
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Driving an AWD or 4WD SUV, crossover, or truck on packed snow, slush, or winter ice
+    forbid: DO NOT assume all-wheel or four-wheel drive improves braking or cornering grip on snow or ice
+    instead: Fit four dedicated winter tires and stretch following distance to 8-10 seconds on snow and ice
+    why: AWD only helps accelerate forward; every vehicle already brakes on all four wheels, and heavier SUVs on hardened all-season rubber slide just as far or farther when stopping
+    proof: "Michelin and Team O'Neil winter driving instructors document that packed snow triples stopping distances and ice multiplies them up to 10x regardless of AWD drivetrain"
+    src: https://www.michelinman.com/auto/auto-tips-and-advice/winter-driving/safe-driving-distances-skid-recovery
   - id: SURV-051
     subdomain: search_and_rescue_navigation
     tier: A
@@ -1639,6 +1728,125 @@ walls:
     why: Severe hypoxia degrades psychomotor control, judgment, and memory while stationary rescue work in an active icefall zone keeps rescuers beneath recurring serac releases; moving one incapacitated climber at 8,200m+ frequently pulls rescuers into secondary fatal falls or icefalls.
     proof: "In K2's 2008 disaster (AAJ Vol. 55 No. 362), Jehan Baig fell while assisting with Dren Mandic's body before the main serac event, and Gerard McDonnell spent >=3 hours at ~8,200m trying to free 3 entangled climbers before a subsequent serac fall killed them; 4 of 11 dead were Pakistani/Nepali workers."
     src: https://americanalpineclub.org/publications/aaj/buried-by-the-mountain-the-time-has-come/
+  - id: SURV-258
+    subdomain: flights_and_connections
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Flying a self-transfer connection on separate airline tickets while checking a suitcase
+    forbid: DO NOT book a separate-ticket self-transfer with checked bags assuming luggage transfers airside between airlines
+    unless: Both airlines hold an explicit interline agreement and the origin agent prints a bag tag through to the final airport
+    instead: Travel carry-on only on separate tickets, or ensure you hold entry visas and 6-8+ hours to clear immigration, claim bags, re-check, and re-clear security
+    why: "Separate bookings strip airside transit protection: you must legally enter the layover country to retrieve and re-check luggage before bag-drop cutoff, or leg 1 agents will refuse boarding"
+    proof: r/TravelHacks and r/Flights reports show sluggish baggage belts plus immigration and security queues blow even 8-hour self-transfer layovers—or get passengers denied boarding on leg 1 without a transit visa
+    src: https://www.reddit.com/r/TravelHacks/comments/1si9092/how_do_you_handle_risk_with_separate_tickets/
+  - id: SURV-259
+    subdomain: airport_ground_transport
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Boarding a metered or negotiated street taxi at an international airport or transit hub
+    forbid: NEVER load your luggage into a taxi trunk before confirming the meter works or locking in the exact total fare
+    unless: Official prepaid airport taxi counter vouchers issued inside the terminal with fixed zone pricing
+    instead: "Confirm 'Meter?' and verify it is reset before bags go in; keep a hand on your bag at drop-off until payment and change are settled"
+    why: Once suitcases are locked inside the trunk, dishonest drivers hold physical leverage over your belongings to force inflated flat fees or claim the meter broke mid-ride
+    proof: r/travel and r/paris scam post-mortems document drivers locking doors or holding trunk luggage hostage to extort inflated fares when meter terms were not locked in upfront
+    src: https://www.reddit.com/r/travel/comments/1buuz41/whats_the_worst_youve_been_ripped_off/
+  - id: SURV-262
+    subdomain: flights_and_connections
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Buying a multi-carrier connection through a third-party agency (e.g., Kiwi, Trip.com, GoToGate) offering paid transfer protection
+    forbid: "DO NOT treat an OTA 'Self-Transfer Guarantee' as equivalent to an airline's legal duty to rebook a missed flight"
+    unless: "The OTA booking explicitly issues one unified PNR/ticket number recognized directly on the operating carrier's site"
+    instead: "Read the guarantee's exact payout cap before checkout—or skip the OTA and buy a single airline-issued ticket directly from the carrier"
+    why: Agency guarantees look like full protection at checkout, yet their fine print commonly caps compensation at the cheap original fare instead of buying a last-minute replacement seat home
+    proof: r/Flights analyses of Kiwi, Trip.com, and GoToGate self-transfer guarantees show fine print frequently caps payouts at original ticket price rather than covering costly last-minute walk-up flights
+    src: https://www.reddit.com/r/Flights/comments/1mq2a8v/selftransfer_tickets_and_selftransfer_guarantee/
+  - id: SURV-271
+    subdomain: winter_tires_balance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Equipping a front-wheel or rear-wheel drive car for freezing winter roads on a budget
+    forbid: NEVER install winter tires on only two wheels instead of all four corners of the vehicle
+    instead: Mount four matching winter tires with cold-pliable rubber and deep sipes across both front and rear axles
+    why: Front-only winter tires leave the rear axle loose so the tail snaps around under braking or lane changes; rear-only winter tires leave front tires unable to steer or stop
+    proof: AAA winter testing and driving instructors warn two-tire setups create severe front-to-rear grip imbalance, inducing spin-out oversteer or total steering loss on snowy curves
+    src: https://mwg.aaa.com/via/car/tips-driving-snow
+  - id: SURV-272
+    subdomain: winter_skid_recovery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Sliding or skidding on black ice or packed snow in a modern ABS-equipped vehicle
+    forbid: NEVER pump ABS brakes or stare directly at the guardrail or ditch during a winter skid
+    unless: Older non-ABS vehicles where controlled threshold braking or cadence pumping is required to prevent wheel lockup
+    instead: Hold firm steady pressure on the ABS brake pedal (or ease inputs to regain grip) and look/steer toward your open escape path
+    why: Pumping interrupts the rapid hydraulic pulsing of ABS and extends stopping distance, while staring at the obstacle steers your hands directly into what you are trying to miss
+    proof: "Team O'Neil Rally School instructors teach winter drivers that pumping defeats ABS modulation and that hands steer wherever eyes lock due to target fixation"
+    src: https://teamoneil.com/blog/team-oneil-tips-for-safe-winter-driving/
+  - id: SURV-273
+    subdomain: hiking_group_discipline
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Hiking in a group with mismatched paces, fading daylight, or intersecting backcountry trails
+    forbid: NEVER let fast hikers pull out of sight or split the party without pre-agreed junction stops
+    unless: Two fully self-sufficient sub-groups each carrying maps, headlamps, shelter, and radios deliberately splitting by plan
+    instead: "Match the slowest hiker's pace, assign a rear sweep, and require waiting together at every trail junction"
+    why: "Separated stragglers miss unmarked turns, drop down wrong drainages, or get injured alone with group gear in someone else's pack while leaders assume they are just behind"
+    proof: White Mountains guide and SAR analyses (Redline Guiding) document group separation at trail junctions as a recurring catalyst of solo lost-hiker emergencies
+    src: https://redlineguiding.com/2017/04/dangerous-separation/
+  - id: SURV-274
+    subdomain: hiking_hydration_turnaround
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Hiking a steep or exposed mountain trail where natural streams may be seasonal, dry, or unverified
+    forbid: DO NOT consume more than half your carried water before reaching your mountain turnaround point
+    unless: Hiking beside verified perennial flowing streams while carrying an intact filter or chemical purification kit
+    instead: Budget 0.5-1 L/hr for climbing and turn around immediately once your carried water hits 50% remaining
+    why: Mild-to-moderate dehydration degrades judgment, coordination, and navigation long before physical collapse, turning a routine descent into a disoriented SAR incident
+    proof: Mountain SAR rescuer gear guides (Northeast Alpine Start) budget 0.5-1 L/hr plus filtration and note dehydration triggers cognitive errors that cause wrong turns
+    src: https://northeastalpinestart.com/2025/10/27/whats-in-a-rescuers-pack-series-part-5-water-and-water-treatment/
+  - id: SURV-275
+    subdomain: hiking_lost_survival
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Discovering you have left the trail and cannot immediately retrace your steps to a known marker
+    forbid: NEVER keep walking in random directions or downhill into drainages once you realize you are lost
+    unless: Immediate localized danger at your spot (rockfall, flash flood, rising tide) requiring short movement to adjacent safe ground
+    instead: "Stop immediately ('Hug a Tree'), put on warm layers, blow 3 short whistle blasts, and stay visible"
+    why: Walking just 1 mile in an unknown direction quadruples the square-mile search grid, pushes you into dense brush, and moves you out of zones rescuers already cleared
+    proof: San Diego Mountain Rescue Team and West Valley SAR Hug-a-Tree protocols show staying put keeps subjects inside the Initial Planning Region, whereas wandering squares the search area
+    src: https://www.sdmrt.org/safety/hug-a-tree
   - id: SURV-056
     subdomain: wildlife_conflict_safety
     tier: B
@@ -1661,3 +1869,181 @@ walls:
     why: "At Bushman's Hole, Dion Dryer signaled everything was great with his flashlight out, yet within just 30 feet of ascent he had already lost consciousness and was sinking rapidly out of reach."
     proof: "MrBallen ('TOP 4 Bingeable SCARY STORIES • CLAUSTROPHOBIC Diving Stories [part 1]') describing the diver ahead of Dion Dryer checking back, seeing an OK signal, and finding Dion already sinking fast just 30 ft higher."
     src: https://www.youtube.com/watch?v=apKGvtv5xi4
+  - id: SURV-261
+    subdomain: airport_security
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Passing through busy airport security checkpoints with laptops or high-value electronics in open trays
+    forbid: NEVER send your laptop tray into the X-ray tunnel and walk to secondary screening out of sight of the exit belt
+    unless: Automated dual-track CT security lanes that lock high-value trays inside an enclosed spur until the passenger arrives
+    instead: Keep laptops in a slim protective sleeve, watch your tray enter the machine before stepping through the arch, and maintain line-of-sight on the exit belt
+    why: Opportunistic thieves lurk at the X-ray output rollers watching for passengers diverted to pat-downs or body scanners, grabbing laptops seconds before the owner reaches the belt
+    proof: r/travel checkpoint reports identify opportunistic grab-and-go laptop thefts off X-ray exit belts while owners are delayed in secondary screening lanes
+    src: https://www.reddit.com/r/travel/comments/1clcqna/whats_the_worst_scam_youve_fallen_for_while/
+  - id: SURV-251
+    subdomain: currency_and_payments
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Paying by card or withdrawing cash at a foreign ATM or merchant terminal that offers to bill in your home currency
+    forbid: NEVER select your home currency (USD, EUR, GBP) when a foreign ATM or card reader offers currency conversion
+    unless: "Domestic transactions billed natively in your card's own home currency"
+    instead: Always choose Decline Conversion / Charge in Local Currency and let your home card network run the exchange
+    why: Dynamic Currency Conversion lets the foreign ATM operator or merchant set an arbitrary inflated exchange rate on the spot, skimming 5% to 15% on top of any regular bank fees
+    proof: Consumer Reports and Wise FX comparisons document Dynamic Currency Conversion markups of 5% to 15% (up to 30% in tourist traps) over interbank-adjacent Visa/Mastercard rates
+    src: https://wise.com/us/blog/choose-local-currency-at-foreign-atm
+  - id: SURV-253
+    subdomain: airport_ground_transport
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: "Exiting international arrivals and being pitched a 'cheap ride' or private cab by someone walking the terminal"
+    forbid: NEVER accept a ride from an unmarked solicitor approaching you inside the arrivals hall or outside the official rank
+    unless: Pre-arranged hotel or verified tour driver waiting with your exact reservation name and matching booking confirmation
+    instead: Walk past all terminal solicitors straight to the official signed airport taxi queue outside or book in-app via Uber, Bolt, or Grab
+    why: Unofficial arrivals-hall drivers operate outside airport rate enforcement, frequently claiming broken meters, driving detours, or demanding inflated fares upon arrival
+    proof: r/travel and r/paris incident threads trace broken-meter overcharges and convoluted detour scams to unofficial terminal solicitors rather than official queues
+    src: https://www.reddit.com/r/paris/comments/qrf4mr/i_really_hate_making_posts_like_this_but_here/
+  - id: SURV-254
+    subdomain: documents_and_entry
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Booking or checking in for an international flight with fewer than 6 months left before passport expiration
+    forbid: DO NOT assume a passport that is legally valid for your trip dates will get you past international check-in
+    unless: Countries whose Timatic entry policy explicitly requires validity only for the duration of stay
+    instead: Renew your passport before booking if under 6 months remain, and verify exact destination rules in IATA Timatic or State Department pages
+    why: Airlines are fined and forced to fly passengers back at their own cost if entry is refused, so Timatic systems automatically block boarding passes when validity is short
+    proof: U.S. State Department guidance and IATA Timatic rules confirm airlines enforce 3-to-6-month validity windows at check-in and deny boarding for shortfalls
+    src: https://travel.state.gov/en/international-travel/planning/guidance/travel-industry.html
+  - id: SURV-255
+    subdomain: baggage_and_packing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Packing luggage for any flight where one or more bags will be checked into the aircraft hold
+    forbid: NEVER pack daily prescription medications, backup passport copies, house keys, or laptops in checked baggage
+    unless: Oversized medical hardware prohibited from cabin stowage under aviation rules (carry physician documentation)
+    instead: Keep all prescriptions, travel documents, electronics, and a 48-hour spare underwear/shirt/toiletry kit inside your carry-on personal item
+    why: Checked bags are regularly delayed for 48+ hours, misrouted on tight connections, or stolen from; losing daily meds or laptops in the hold can cripple an entire trip
+    proof: r/travel survival guidelines emphasize 48-hour carry-on survival kits because delayed or misrouted checked bags routinely separate passengers from critical meds and laptops
+    src: https://www.reddit.com/r/travel/comments/1clcqna/whats_the_worst_scam_youve_fallen_for_while/
+  - id: SURV-264
+    subdomain: hiking_clothing_hypothermia
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Hiking in cool, windy, rainy, or alpine terrain where sweat or precipitation can dampen clothing
+    forbid: NEVER wear cotton hoodies, jeans, or cotton base layers on mountain or backcountry hikes
+    unless: Short, flat urban park walks in warm dry weather within minutes of indoor shelter
+    instead: Wear synthetic polyester/nylon or merino wool base and mid-layers plus a waterproof shell
+    why: Cotton absorbs sweat and rain like a sponge, loses all insulating loft when wet, and chills your core rapidly when you stop moving or hit ridge wind
+    proof: Backpacker and Search-and-Rescue hiker-blunder logs report wet cotton conducts heat away up to 25x faster than dry air, causing hypothermia well above freezing
+    src: https://www.backpacker.com/skills/beginner-skills/professor-hike-top-10-beginner-hiker-blunders/
+  - id: SURV-268
+    subdomain: ocean_rip_currents
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Swimming at an ocean beach and suddenly feeling pulled rapidly seaward past breaking waves
+    forbid: NEVER swim straight toward shore against a rip current or burn energy panicking
+    unless: Pushed toward rocks or piers where parallel swimming hits hazards—float past the break and signal a lifeguard
+    instead: Float on your back to conserve energy, then swim parallel to the beach until free of the narrow rip channel
+    why: Rip currents move faster than Olympic swimmers and pull outward rather than under; fighting straight back exhausts you quickly, whereas swimming parallel exits the narrow channel
+    proof: United States Lifesaving Association (USLA) data shows rip currents cause over 80% of ocean lifeguard rescues, mostly from exhausted swimmers fighting straight shoreward
+    src: https://www.usla.org/page/ripcurrents
+  - id: SURV-252
+    subdomain: currency_and_payments
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Arriving at an international airport needing local currency right outside customs or baggage claim
+    forbid: NEVER exchange large sums of cash at airport currency exchange kiosks or arrivals-hall booths
+    unless: True cash-only emergency where no bank ATM accepts your card—limit exchange strictly to immediate bus or train fare
+    instead: Withdraw local cash from an official bank-branded ATM using a fee-reimbursing debit card, or go cashless with tap-to-pay
+    why: Airport currency booths target exhausted new arrivals with predatory buy/sell spreads and stacked commission fees that routinely wipe out 15% to 20% or more of your cash value
+    proof: r/travel and r/Prague traveler reports document 15% to 20%+ markups via poor spreads and hidden commissions at airport kiosks versus bank-branch ATMs
+    src: https://www.reddit.com/r/Prague/comments/1or4w2k/money_exchange_at_the_airport_is_a_scam/
+  - id: SURV-265
+    subdomain: hiking_time_management
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Starting a mountain ascent or multi-hour trail hike late in the morning or afternoon
+    forbid: DO NOT push toward a summit without a hard turnaround clock time regardless of remaining distance
+    unless: Carrying full overnight bivy shelter, insulated sleeping kit, and navigation gear for a planned night descent
+    instead: Start early and enforce an absolute turnaround time (e.g., 13:00) factoring rugged mountain pace and sunset
+    why: Steep, rocky terrain slows hiking speed far below flat-ground pace; a minor delay or fatigue on descent traps hikers above treeline in freezing darkness
+    proof: NH Fish and Game Conservation Officers cite late afternoon starts and missed turnarounds as a leading driver of overnight White Mountains rescues and negligence fines
+    src: https://nhfishgame.com/2025/10/27/hiker-rescued-in-the-mt-washington-snow/
+  - id: SURV-266
+    subdomain: hiking_lighting_navigation
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Heading onto any trail hike, including short afternoon loops expected to finish before sunset
+    forbid: NEVER leave a dedicated headlamp at home expecting your smartphone flashlight to get you down
+    instead: Pack a dedicated headlamp with spare batteries or power bank on every hike so both hands stay free
+    why: Phone LEDs drain batteries rapidly while occupying one hand, ruining balance on rocky scrambles and killing your GPS map and 911 calling ability simultaneously
+    proof: New York forest rangers rescued hikers trapped without lights in 4 separate incidents where darkness fell earlier than expected and smartphone batteries died
+    src: https://northeastexplorer.com/rangers-rescue-hikers-without-lights-in-4-separate-incidents-in-new-york/
+  - id: SURV-267
+    subdomain: hiking_trip_planning
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Departing on a backcountry hike, especially solo or in valleys with patchy cell coverage
+    forbid: NEVER head onto a mountain trail without leaving your route, vehicle info, and overdue trigger time
+    instead: Leave an exact trailhead, route, license plate, and hard call-911 cutoff time with an off-mountain contact
+    why: When nobody knows where you parked or which ridge you took, SAR teams lose critical daylight hours searching wrong drainages before narrowing the search zone
+    proof: Green Mountain Club SAR coordinators report that an explicit notified time and trailhead log shrink initial search localization from multi-day grids to hours
+    src: https://greenmountainclub.org/8-tips-avoid-search-and-rescue-services/
+  - id: SURV-256
+    subdomain: baggage_and_packing
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: frequent_traveler
+    if: Dropping off checked luggage at the airline counter before an international or connecting trip
+    forbid: DO NOT check a suitcase on multi-leg international flights without an active tracker hidden inside
+    unless: Traveling strictly carry-on only with bags remaining in your personal possession throughout the flight
+    instead: Tuck an Apple AirTag or Tile into an interior lining pocket of every checked bag before locking it at home
+    why: During irregular operations or missed scans, airline baggage desks often lose visibility; live tracker coordinates let you prove exactly where your bag is sitting
+    proof: r/travel frequent flyers consistently report AirTag readouts pinpoint exact terminals or warehouses holding lost bags when airline tracking systems go blind
+    src: https://www.reddit.com/r/travel/comments/1clcqna/whats_the_worst_scam_youve_fallen_for_while/

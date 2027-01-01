@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Emergency Response & Crowd Physics
 focus: Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires
 stats:
-  total: 127
+  total: 130
   code_provable: 13
-  informal_only: 114
-  diamond_s3: 33
+  informal_only: 117
+  diamond_s3: 35
 walls:
   - id: CRISIS-174
     subdomain: rocof_and_ufls_coordination
@@ -334,6 +334,34 @@ walls:
     why: By the time anemometers read critical wind speed, aerodynamic sail pressure jams knots and turns roof-deck access into a death trap; you either shed sail area early or clear everyone out.
     proof: "HSE Event Safety guidance and Thornton Tomasetti / Alberta Big Valley Jamboree postmortems: microbursts jump from calm to 50-60 mph (93-100 km/h) in minutes, pinning vinyl scrims under hundreds of pounds of sail tension so crew cannot safely reach or cut tie-lines before structural buckling begins."
     src: https://www.hseblog.com/temporary-structures-at-events/
+  - id: CRISIS-200
+    subdomain: submerged_vehicle_escape
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Your vehicle enters deep water such as a river, canal, retention pond, or submerged underpass
+    forbid: NEVER wait inside a sinking car for water to fill the cabin before trying to open the door
+    instead: "Execute SWOC in the first 60 seconds: Seatbelts off, Windows down or shattered, Out immediately, Children first"
+    why: Waiting wastes the 30-180 second floating window when power windows still roll down; once submerged, exterior pressure pins doors shut in pitch darkness with zero air pocket
+    proof: Dr. Gordon Giesbrecht plunged 80+ real vehicles with human test subjects, proving power windows still work during the 30-180s floating phase while waiting to equalize kills
+    src: https://www.cbc.ca/news/canada/manitoba/trapped-in-a-sinking-car-manitoba-researcher-knows-how-to-escape-1.761407
+  - id: CRISIS-201
+    subdomain: winter_stranded_vehicle
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Stranded inside a vehicle during a blizzard, heavy drifting snow, or prolonged winter highway standstill
+    forbid: NEVER run the engine to heat a snowbound car without clearing snow away from the exhaust tailpipe
+    instead: Stay with the vehicle, dig out the tailpipe after every snow drift, crack a downwind window, and idle 10 min/hour
+    why: A snow-blocked exhaust forces lethal, odorless carbon monoxide straight into the cabin while occupants mistake poisoning for sleepiness, whereas walking away risks whiteout freezing
+    proof: CDC and NWS winter storm advisories document recurring blizzard fatalities from odorless carbon monoxide backing into idling cars with snow-plugged exhausts
+    src: https://www.cdc.gov/natural-disasters/psa-toolkit/clear-snow-from-tailpipes.html
   - id: CRISIS-058
     subdomain: coupled_atmosphere_fire_spinup
     tier: A
@@ -1487,6 +1515,20 @@ walls:
     why: Odorless O2-deficient (<19.5%), H2S, or CO atmospheres incapacitate unprotected rescuers within seconds, while loose trench walls carrying >3,000 lbs per cubic yard collapse onto rescuers under tool vibration and edge weight—making most victims would-be rescuers.
     proof: NIOSH Alert 86-110 reports >60% of confined-space fatalities are would-be rescuers, and NIOSH trench cave-in bulletins note soil weighs >3,000 lbs per cubic yard, causing fatal secondary collapses and toxic/O2-deficient (<19.5%) knockdowns.
     src: https://archive.cdc.gov/www_cdc_gov/niosh/docs/86-110/default.html
+  - id: CRISIS-199
+    subdomain: floodwater_driving
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: outdoor_everyday_safety
+    if: Encountering a flooded roadway, low-water crossing, or underpass with flowing or murky water
+    forbid: NEVER drive a car, SUV, or pickup truck through moving floodwater or water hiding the pavement
+    instead: Turn around immediately and take a high-ground detour, even if the water looks only shin-deep
+    why: Just 15-30 cm of moving water breaks tire traction and floats most passenger cars while hiding washed-out pavement craters and swept-away bridges underneath
+    proof: "National Weather Service Turn Around Don't Drown data documents just 6 inches stalling cars, 12 inches (30 cm) floating sedans, and 24 inches sweeping away SUVs and trucks"
+    src: https://www.weather.gov/tsa/hydro_tadd
   - id: CRISIS-185
     subdomain: structural_firefighting
     tier: B

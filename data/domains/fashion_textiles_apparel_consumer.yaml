@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Apparel, Textiles & Consumer Goods
 focus: Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking
 stats:
-  total: 148
+  total: 165
   code_provable: 16
-  informal_only: 132
-  diamond_s3: 28
+  informal_only: 149
+  diamond_s3: 31
 walls:
   - id: CPG-201
     subdomain: apparel_merchandising_planning
@@ -229,6 +229,21 @@ walls:
     why: Flat tight pad-stitching eliminates differential canvas slack and turns a tailored lapel into a stiff, puckered board that fights the chest; rolling over the hand builds natural length disparity so the lapel springs back gracefully.
     proof: SewShare Tailoring Techniques Guide on finger-rolled differential canvas tension and underside-only stitch bite.
     src: https://sewshare.com/education/tailoring-techniques/
+  - id: CPG-237
+    subdomain: factory_qc_inspection
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: apparel_factory_sourcer
+    if: Writing QC inspection acceptance criteria and AQL sampling tables for apparel or footwear bulk shipments.
+    forbid: NEVER apply AQL 2.5 or 4.0 statistical defect allowances to critical safety or structural failure modes.
+    unless: None; critical consumer safety defects must never be absorbed into statistical AQL acceptance numbers.
+    instead: Gate critical safety and structural defects (broken needles, sharp metal burrs, failed snaps, delaminating soles) at strict 0-tolerance while reserving AQL 2.5/4.0 solely for minor cosmetic flaws.
+    why: Under standard AQL sampling tables, a factory can pass statistical lot acceptance while still shipping garments containing broken sewing needles or shoes with unsafe structural defects that trigger legal liability.
+    proof: TradeAiders & QIMA QC standards separate Critical defects (0-tolerance immediate batch rejection) from Major/Minor AQL 2.5-4.0 tolerances because one metal fragment triggers full recall.
+    src: https://www.tradeaiders.com/6-common-quality-control-problems-in-shoes-and-how-to-fix-them.html
   - id: CPG-081
     subdomain: conic_recourse_approximation
     tier: A
@@ -341,6 +356,36 @@ walls:
     why: "Pressing 3D tailored curves on a flat board flattens intentional chest volume into sharp rigid \"bullet dart\" peaks while heavy direct iron heat crushes wool fibers into permanent glossy shine marks."
     proof: "Patterns by PatternCos Tailor's Ham Pressing Guide (3D anatomical molding of wool darts and shoulder caps without bullet-tip peaks or iron shine)."
     src: https://patternsbypatterncos.com/how-to-make-a-tailors-ham-for-pressing-your-clothes/
+  - id: CPG-228
+    subdomain: color_dyeing_qc
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: apparel_factory_sourcer
+    if: Adjusting fabric weight/blend mid-development or rejecting A/B/C lab-dip submissions back to a dye house.
+    forbid: "NEVER reuse an approved lab-dip dye recipe across a changed fabric base or blend, or send vague comments like 'make it warmer'."
+    unless: Dyeing identical yarn lots on the exact same certified greige construction and finishing route.
+    instead: "Re-dip from scratch on the exact revised greige construction/blend and issue precise light-source feedback (e.g., 'too green under D65, cut yellow undertone half a shade')."
+    why: Cotton, polyester, and elastane absorb dye classes at totally different rates, so carrying a poplin or 100% cotton recipe onto heavy canvas or a stretch blend shifts the spectral curve and misses the shade.
+    proof: Burhan Enterprises lab-dip workflow documents that even minor fiber/construction shifts alter dye uptake and vague comments trigger weeks of wasted re-dip cycles across mills.
+    src: https://burhanenterprises.com/en/insights/lab-dips-explained
+  - id: CPG-239
+    subdomain: cutting_room_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: apparel_factory_sourcer
+    if: Spreading, cutting, and bundling cut components of high-elastane knits or synthetic activewear.
+    forbid: NEVER over-stack >20-30 elastane plies, cut immediately after spreading, run hot blades, or cinch rubber bands tightly around cut bundles.
+    unless: Heavy rigid canvas or denim lays cut with automated CNC single-ply or low-stretch cutters.
+    instead: Limit lays to 20-30 plies, rest the spread lay 1-2 hours before cutting with sharp cool blades, and stack cut bundles flat with loose ties instead of tight rubber bands.
+    why: Upper plies crush bottom layers, blade friction melts elastane edges together, and tight rubber bands permanently flute and stretch delicate neckline and cuff trim pieces before sewing.
+    proof: TextileIndustry.net & Maoxing SOPs mandate 1-2h post-spread rest, max 20-30 plies, cool blades (preventing elastane edge-fusing), and loose bundling so tight rubber bands do not flute necklines/cuffs.
+    src: https://www.textileindustry.net/fabrics-relaxation-procedure-of-apparel/
   - id: CPG-207
     subdomain: agile_apparel_supply_chain
     tier: B
@@ -1027,6 +1072,51 @@ walls:
     why: Linen possesses near-zero elastic recovery and even minor off-grain skew induces permanent rotational torque—making trouser creases spiral around the shin and side seams twist around the torso after pressing or damp wear.
     proof: Fabrics-store.com Linen Grainline Protocol (pulled-weft thread squaring and dual-point selvedge distance calibration).
     src: https://support.fabrics-store.com/hc/en-us/articles/4414492600333-How-to-Cut-Your-Linen-Straight-and-On-Grain
+  - id: CPG-229
+    subdomain: color_dyeing_qc
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: apparel_factory_sourcer
+    if: Moving from lab-dip sign-off into commercial bulk dyeing and multi-roll spreading on the cutting table.
+    forbid: NEVER clear a full 300 kg+ industrial dye run off a 10x10 cm beaker lab dip or mix different dye-lot rolls in one garment bundle.
+    unless: Garment-dyed styles where un-dyed greige garments are sewn together intentionally and dyed whole in one batch.
+    instead: Approve first-bulk shade-band yardage from the commercial dye vat before full lot dyeing, and enforce strict per-roll cutting separation with Lot/Roll/Ply bundle tickets.
+    why: Small laboratory beakers cannot match liquor ratios and heat dynamics of 300 kg commercial vats, and mixing plies from different rolls creates two-tone garments with mismatched sleeves and fronts.
+    proof: Runtang Textile tolerance workflows require commercial bulk shade bands off industrial 300 kg vats rather than relying solely on small laboratory beaker dips.
+    src: https://runtangtextile.com/fabric-lab-dip-workflow-tolerances-bulk/
+  - id: CPG-238
+    subdomain: cutting_room_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Handling elastane-blend activewear, stretch jersey, or Lycra wovens in the factory cutting room.
+    forbid: NEVER cut spandex or elastane-blend fabric straight off tightly wound rolls, and never stack heavy rolls on top of each other.
+    unless: 100% rigid non-stretch woven cotton/linen fabrics with zero elastane content and negligible winding elasticity.
+    instead: Feed fabric through a tensionless unroller, rest flat horizontally for 24-48 hours without roll stacking, and re-measure actual GSM and usable width post-relaxation before plotting cutting markers.
+    why: Tightly wound elastane rolls trap elastic tension that narrows and shortens panels the moment they leave the cutter, causing immediate off-spec measurements and artificially thin GSM readings.
+    proof: Maoxing cutting-room SOP specifies 24-48h flat relaxation without roll stacking and warns that unrelaxed stretch rolls read artificially low GSM and stretched width until settled.
+    src: https://www.gzmaoxing.com/en/guides/sportswear-fabric-cutting-room-relaxation-24-hours/
+  - id: CPG-242
+    subdomain: compliance_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: BD
+    role: apparel_factory_sourcer
+    if: Placing peak-season high-volume orders with lowest-bid factories in Bangladesh or Turkey under tight delivery pressure.
+    forbid: NEVER compress a 60-day production timeline into 40 days at lowest CMT price without auditing for hidden Tier-2 subcontracting.
+    unless: Dedicated, vertically integrated single-site mills where real-time line RFID/bundle tracking verifies 100% in-house sewing.
+    instead: Audit fabric consumption logs against active sewing-line headcount and electricity/production records via unannounced spot checks, and validate bulk repeatability on a pilot line batch before full scale.
+    why: "Overloaded Tier-1 factories squeezed on price and time quietly farm overflow to unvetted sweatshops with zero fire/structural safety and chaotic QC, turning a 'golden sample' approval into bulk failure."
+    proof: Fitinline sourcing audits document that compressed timelines and rock-bottom pricing trigger unauthorized Tier-2 subcontracting and Golden Sample discrepancies caught via capacity/output cross-checks.
+    src: https://fitinline.com/article/read/common-fashion-sourcing-mistakes-cost-quality-delivery/
   - id: CPG-059
     subdomain: digital_textile_tileability
     tier: A
@@ -1637,6 +1727,66 @@ walls:
     why: "Excess petroleum jelly mixes with plasma, dead epidermis, and ink inside the cartridge nozzle to choke needle movement and ink feed, tempting the artist to slow down and press harder until high-frequency strokes shred (\"chew\") the dermis into scarring."
     proof: Tattooing101 Hand Speed & Machine Voltage Guide detailing voltage-speed mismatch chewing and grease-emulsion needle clogging.
     src: https://tattooing101.com/learn/techniques/hand-speed-and-machine-voltage/
+  - id: CPG-232
+    subdomain: dimensional_stability
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: TR
+    role: apparel_factory_sourcer
+    if: Testing circular-knit cotton or blended jersey/fleece PPS runs from Istanbul, Bursa, Denizli, or Braga knitting clusters.
+    forbid: NEVER check only length and width shrinkage on circular-knit T-shirts, polos, or fleece without measuring post-wash seam torque.
+    unless: Warp-weft woven fabrics or flat-bed fully fashioned knitwear where circular-knit yarn twist does not apply.
+    instead: Measure vertical side-seam twist displacement after standard laundering and drying on the PPS, holding spirality strictly <=3-5% through yarn relaxation and wet-processing heat-setting.
+    why: Residual yarn twist from high-speed circular knitting releases when washed, pulling side seams diagonally across the torso and twisting plackets and pockets even when length and width specs pass.
+    proof: Brosan Textile QC guidelines explicitly enforce post-wash spirality/torque checks alongside linear shrinkage, capping side-seam vertical axis twist at 3% to 5% before bulk cutting.
+    src: https://brosantextile.com/quality-control
+  - id: CPG-234
+    subdomain: production_scheduling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Sourcing Italian leather, custom hardware, labels, or woven fabrics for European assembly between mid-July and late August.
+    forbid: NEVER assume Italian artisan trim, leather, or fabric mills stay open around August 15 just because a brand rep still answers emails.
+    unless: "Pre-positioned trim and leather stock already sitting inside a non-Italian sewing factory's own warehouse before July 15."
+    instead: Treat August as a complete component-sourcing and regional freight blackout (chiusura estiva) and lock every trim, heel, and fabric delivery into the factory before mid-July.
+    why: Even if an export manager answers phone calls, Italian dye houses, hardware foundries, and regional trucking carriers shut down for 2-4 weeks around Ferragosto, stranding assemblies missing one button or lining roll.
+    proof: "FlexLogistica documents Italy's Chiusura Estiva around Ferragosto (Aug 15) halting mills, trim suppliers, and logistics on skeleton crews for 2-4 weeks, rolling July misses into September."
+    src: https://flexlogistica.it/ferragosto-shuts-down-italy-the-august-15-logistics-freeze-sellers-underestimate/
+  - id: CPG-235
+    subdomain: production_scheduling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: TR
+    role: apparel_factory_sourcer
+    if: Scheduling Spring/Summer or Autumn collections in Turkey near Ramazan Bayramı (Eid al-Fitr) or Kurban Bayramı (Eid al-Adha).
+    forbid: "NEVER budget Turkey's 3-to-5 day statutory Eid calendar dates as your actual factory downtime window."
+    unless: Automated yarn spinning or non-Muslim holiday windows outside Ramazan/Kurban Bayramı.
+    instead: Verify the shifting lunar Eid dates each year (advancing ~10-11 days annually) and build a 10-to-14 day buffer covering dye houses, sewing lines, and Istanbul/Ankara freight corridors.
+    why: Factory workers traveling across Anatolia extend official 3-5 day breaks into 7-10 day absences while dye houses and logistics shut early, breaking tight nearshore drop dates.
+    proof: Texventure lead-time analysis confirms 3-5 day official Turkish Eid holidays stretch into 7-10 day real factory and dye-house productivity drains plus pre-holiday rush bottlenecks.
+    src: https://texventure.com/blog/garment-production-lead-time
+  - id: CPG-241
+    subdomain: footwear_bonding_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Loading boxed leather shoes or PU-soled footwear into ocean shipping containers for multi-week marine transit.
+    forbid: NEVER export leather or PU footwear by sea relying only on shoebox tissue paper without active moisture desiccants.
+    unless: Short-haul dry-van overland trucking within Europe taking under 48 hours in climate-stable conditions.
+    instead: Insert 3-5 g silica gel or clay desiccant packets inside every individual shoebox and hang container-grade desiccant poles/blankets along container walls before sealing doors.
+    why: "Day-night ocean temperature swings drop container air past dew point and drip 'container rain' onto cartons, breeding mold on leather uppers and triggering early hydrolysis in PU soles."
+    proof: "Dabesa & DryGelWorld footwear export guides specify 3-5 g in-box desiccants plus hanging container desiccants to stop dew-point 'container rain', leather mold rejections, and PU hydrolysis."
+    src: https://dabesa.mx/en/the-2-desiccants-in-footwear-logistics-for-humidity-control/
   - id: CPG-149
     subdomain: apparel_tech_pack_ownership
     tier: B
@@ -1704,6 +1854,111 @@ walls:
     why: Working top-to-bottom drags your wrist, green soap runoff, and paper towel across unworked purple hectograph dye like wet sandpaper, erasing your roadmap mid-session and forcing guesswork or misaligned re-stenciling.
     proof: Tattooing101 Stencil Retention Protocol (10-15 min drying cure, bottom-to-top lining progression, dab-not-swipe green soap mechanics).
     src: https://tattooing101.com/learn/tips-advice/how-to-keep-a-tattoo-stencil-from-wiping-off/
+  - id: CPG-227
+    subdomain: color_dyeing_qc
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Approving custom-dyed fabric lab dips or Pantone TCX targets from mills in Turkey, Portugal, or Bangladesh.
+    forbid: NEVER approve a custom fabric lab dip off a WhatsApp photo, smartphone screen, or uncalibrated office monitor.
+    unless: Standard stock-supported mill shades where buyer explicitly accepts existing commercial shade cards without custom dyeing.
+    instead: Require physical 10x10 cm dyed swatches on the exact bulk greige fabric and evaluate A/B/C options inside a standardized lightbox under D65 daylight, TL84 store fluorescent, and Illuminant A.
+    why: Phone cameras auto-white-balance and OLED displays distort hue and saturation, hiding metamerism where two dyes match outdoors under D65 daylight yet clash visibly under retail TL84 fluorescents.
+    proof: MfgMerch color-approval SOP mandates physical swatches checked inside D65 (6500K), TL84/CWF, and Illuminant A lightboxes plus Delta-E spectrophotometer verification to block metamerism.
+    src: https://mfgmerch.com/how-to-master-color-approval-in-apparel-manufacturing/
+  - id: CPG-230
+    subdomain: color_dyeing_qc
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: TR
+    role: apparel_factory_sourcer
+    if: Sourcing dark indigo denim, black fleece, or saturated red cotton wovens/knits from Turkish or Bangladeshi mills.
+    forbid: NEVER skip dry and wet crocking rub-fastness tests on dark indigo, jet-black, or saturated red cotton fabrics before cutting.
+    unless: Undyed raw ecru, bleached white, or solution-dyed synthetic yarns verified pigment-locked at extrusion.
+    instead: Require AATCC 8 or ISO 105-X12 dry and wet crocking lab reports scored on the 1-5 Gray Scale before bulk cutting, rejecting failing lots for re-scouring and dye-fixing.
+    why: "Unfixed excess surface dye in heavy dark baths rubs off onto consumers' skin, white undergarments, light upholstery, and leather bags upon friction or sweat, causing mass returns and stain claims."
+    proof: TradeAiders colorfastness standards flag deep indigo, black, and red as highest-risk for wet crocking failure under AATCC 8 / ISO 105-X12 friction testing against white test cloth.
+    src: https://www.tradeaiders.com/wiki/colorfastness-testing
+  - id: CPG-231
+    subdomain: dimensional_stability
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Approving a Pre-Production Sample (PPS) for cotton jersey, fleece, denim, or woven apparel in Turkey or Portugal.
+    forbid: NEVER authorize bulk cutting off raw unwashed Pre-Production Sample measurements without running standardized wash-shrinkage tests first.
+    unless: Dry-clean-only structured wool outerwear tested specifically under dry-cleaning dimensional stability protocols rather than wet wash.
+    instead: Finalize care-label wash temperature early, run ISO 6330 or AATCC 135 wash-and-dry shrinkage tests on the PPS, and require <=3-5% shrinkage via compactor pre-shrinking or pattern compensation before cutting.
+    why: "Finishing tension trapped in unwashed fabric releases during Wash #1, causing garments to shrink 5-8% in length or width and turning a true-to-spec M into an unwearable S after the customer's first wash."
+    proof: NS Tekstil (Turkey) PPS procedures mandate ISO 6330 / AATCC 135 wash-shrinkage verification within +/-3% to +/-5% tolerances (or pattern/compactor adjustment) prior to bulk cutting.
+    src: https://nstekstil.com.tr/the-complete-guide-to-clothing-manufacturing-process-step-by-step/
+  - id: CPG-233
+    subdomain: production_scheduling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Planning Autumn/Winter drops with knitwear, tailoring, or shoe factories in northern Portugal (Porto/Braga/Felgueiras) or Italy.
+    forbid: NEVER schedule bulk garment or footwear production across August in Portugal or Italy expecting normal factory lead times.
+    unless: Factories in non-European hubs (e.g., Bangladesh or Turkey) operating on non-August holiday calendars.
+    instead: Approve tech packs and PPS by late June so bulk finishes and clears shipping in July, or add a 3-to-4 week dead-time shutdown buffer spanning August.
+    why: Major Portuguese clusters shut completely for 2-3 weeks in August after a congested July rush, so even a minor late-July sampling slip pushes production straight into September.
+    proof: FrankyDune production calendars document 2-3 week complete factory shutdowns across northern Portugal (Porto, Braga, Guimarães) in August following a maxed-out July clearance rush.
+    src: https://www.frankydune.com/journal/the-factories-are-closing-now-what
+  - id: CPG-236
+    subdomain: factory_qc_inspection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: BD
+    role: apparel_factory_sourcer
+    if: Managing bulk apparel or footwear runs of 1,000+ units in Bangladesh, Turkey, or Portugal.
+    forbid: NEVER wait until Final Random Inspection (FRI) when 80% of units are cartoned to run your first bulk QC check.
+    unless: Ultra-small boutique sample runs under 50 pieces inspected 100% piece-by-piece by a single sample master.
+    instead: Mandate an Inline / During Production (DUPRO) inspection at 15-30% line completion so systemic stitching, shading, or bonding defects are fixed before bulk packing.
+    why: A systemic tension, grading, or sole-cement mistake caught at 80% packed means thousands of defective units already exist, forcing costly unpicking, air-freight penalties, or canceled retail windows.
+    proof: Sahaz Unified Source & TradeAiders QC protocols require inline DUPRO checks before packing because discovering systemic defects at FRI (80% packed) forces batch-wide unpicking or full remakes.
+    src: https://sahazunifiedsource.com/services/quality-control-inspection/
+  - id: CPG-240
+    subdomain: footwear_bonding_logistics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: apparel_factory_sourcer
+    if: Sourcing cemented or polyurethane (PU) midsole/outsole leather and athletic footwear from Portugal or European shoe factories.
+    forbid: NEVER judge footwear outsole adhesion off fresh-off-the-line hand flexing without curing discipline and tensile peel testing.
+    unless: Goodyear-welted or Blake-stitched leather soles relying primarily on mechanical lockstitching rather than cemented PU bonding.
+    instead: Enforce full primer/cement drying and heat-activation times on the lasting line, and mandate ISO 17708 / SATRA TM411 tensile peel tests (100 mm/min) paired with accelerated hydrolysis aging.
+    why: Rushed cement curing or expired primers pass casual factory bending yet delaminate in wear, while humidity slowly hydrolyzes ester bonds in PU soles until midsoles crumble months later.
+    proof: SATRA TM411 & QIMA footwear QC guides verify sole-to-upper bond force (N/mm) at 100 mm/min pull speed and pair peel tests with environmental hydrolysis conditioning on PU soles.
+    src: https://www.satra.com/knowledge-hub/test-methods/tm411
+  - id: CPG-243
+    subdomain: compliance_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: BD
+    role: apparel_factory_sourcer
+    if: Clearing finished woven or knit garments (especially childrenswear and EU retail lines) for packing in Bangladesh or Turkey.
+    forbid: NEVER ship EU-bound or snap-trimmed garments without 90N snap-pull logs, 100% needle-detector pass, and REACH/azo-amine clearance.
+    unless: 100% hardware-free, metal-free, undyed ecru adult garments shipped outside REACH/ASTM F963 jurisdictions (still keep needle detection if sewn).
+    instead: Pass 100% of finished garments through calibrated ferrous needle detectors, log 90N (~20 lb) snap/button pull tests, and verify third-party SGS/Intertek/BV REACH & restricted azo-amine lab reports per dye lot.
+    why: Broken sewing-needle tips hide in seams, under-crimped snaps detach below 90N into choking hazards, and prohibited azo dyes cleave into carcinogenic amines, triggering mandatory EU border seizures and recalls.
+    proof: Dressource factory compliance protocols enforce >=90N (~20 lb) ASTM F963 / 16 CFR 1500 pull tests, 100% conveyor needle detection, and SGS/Intertek/BV lab verification against carcinogenic azo amines under EU REACH.
+    src: https://dressource.com/au/factory/
   - id: CPG-226
     subdomain: bespoke_tailoring
     tier: A
