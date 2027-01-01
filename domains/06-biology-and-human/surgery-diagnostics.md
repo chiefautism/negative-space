@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`183` walls · `2` code-provable [1.1%] · `181` informal-only · `19` Diamond S3)
+# Surgery, Anesthesia & Diagnostics (`194` walls · `2` code-provable [1.0%] · `192` informal-only · `21` Diamond S3)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (146)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (153)
 
 ### `SURG-257` — radiotherapy_treatment_planning (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER allow treatment planning geometry engines to silently accept self-intersecting or overlapping shielding-block polygon contours instead of rejecting non-simple polygons.
@@ -82,6 +82,18 @@
 - **WHEN:** Closing a surgical cavity after emergency procedures, unplanned intraoperative changes, shift handovers, or high-bleed operations.
 - **WHY:** Manual counting breaks down precisely under cognitive load—rapid pack insertion during hemorrhage, shift changes mid-case, or undocumented additions—creating paired arithmetic or recording errors that cancel out and produce a false-reassuring 'correct' count. Treating that verbal declaration as closure clearance halts methodical wound exploration and prevents deploying adjunct radiofrequency/barcode tracking or intraoperative radiographs.
 - **PROOF:** Atul Gawande et al. NEJM study (2003) and The Joint Commission Sentinel Event Alert Issue 51 (2013): Gawande's review found roughly 88% of retained sponge cases had a formally declared 'correct count' at closure, while Joint Commission data logged 772 retained foreign object events (2005-2012) resulting in 16 deaths and roughly 95% requiring extended hospitalization. ([source](https://www.ncbi.nlm.nih.gov/books/NBK143227/))
+
+### `SURG-293` — just_culture_and_incident_reporting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER impose outcome-based criminal or 'three-strikes' punitive sanctions on clinicians who transparently self-report non-reckless at-risk workarounds after an adverse event.
+- **WHEN:** An investigation into a severe patient-harm event uncovers routine protocol drift (such as normalized ADC overrides) that the clinician truthfully disclosed to aid mitigation and root-cause analysis.
+- **WHY:** Retributive deterrence assumes fear prevents slips, yet human errors lack conscious disregard of perceived risk; weaponizing candid disclosures into criminal evidence destroys Just Culture, hides normalized override traps on other units, and diverts clinician cognitive bandwidth from care toward self-protective cover-ups.
+- **PROOF:** ISMP April 7, 2022 Special Issue Vol. 27 Issue 7 (State of Tennessee v. RaDonda Vaught, Case 2019-A-76, March 25, 2022 guilty verdict carrying 3–6 yrs felony neglect + 1–2 yrs negligent homicide): prosecutors repeatedly used Vaught's candid internal and Board of Nursing self-disclosures as admissions of guilt, prompting ISMP, ANA, AHA, ASHP, and IHI warnings that criminalizing human error drives reporting underground. ([source](https://www.ismp.org/sites/default/files/attachments/2022-04/20220407_0.pdf))
+
+### `SURG-296` — emergency_diagnostic_decision_making (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mandate an aggressive rule-out-aortic-dissection-before-anticoagulation policy for all undifferentiated emergency chest-pain patients based on 'rule out the worst-case killer first' heuristics.
+- **WHEN:** A chest-pain patient presents with an acute coronary syndrome (ACS) pretest probability far exceeding aortic dissection (AD) and waiting for gated aortic imaging would delay empiric anticoagulation.
+- **WHY:** Because AD and ACS have competing therapies (anticoagulation helps ACS but accelerates fatal rupture/tamponade in AD) and starkly asymmetric prevalence, delaying ACS treatment across low-suspicion chest-pain cohorts inflicts aggregate ischemic mortality exceeding the lives saved by catching rare atypical dissections.
+- **PROOF:** McNutt RA, Abrams RI, Hasler S (AHRQ WebM&M, May 2005, 'Diagnosing Diagnostic Mistakes'): decision-threshold analysis assuming AD:ACS <= 1:250, 100% survival gain from immediate AD detection, and just a 1% increase in death/MI from delaying ACS anticoagulation demonstrates that a blanket AD-first delay kills or causes MI in 2–3 ACS patients for every 1 AD patient saved. ([source](https://psnet.ahrq.gov/web-mm/diagnosing-diagnostic-mistakes))
 
 ### `SURG-088` — circular_anastomosis_donut_false_reassurance (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER accept complete tissue donuts and a visible Mylar-ring cut as proof of staple integrity after a high-force or silent circular stapler firing.
@@ -454,6 +466,30 @@
 - **WHEN:** Deploying or operating Automated Dispensing Cabinets (ADCs) during EHR transitions, pharmacy bottlenecks, or radiology/procedural sedation workflows.
 - **WHY:** When EHR sluggishness forces staff to use cabinet overrides as an everyday workaround, overrides stop signaling emergencies and erode mental vigilance. Alphabetical short-prefix searches place lethal neuromuscular blockers adjacent to routine sedatives, and habituated click-through muscle memory overrides even glaring pop-up warnings and physical cues like powder-versus-liquid vials.
 - **PROOF:** RaDonda Vaught / Vanderbilt University Medical Center CMS Investigation Report (2017 incident, 2022 criminal conviction): EHR transition delays normalized ADC overrides; typing 'VE' pulled vecuronium (a paralytic) instead of Versed (midazolam), and alert fatigue caused the nurse to bypass multiple pop-ups and reconstitute a powder vial before lethal administration. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9720757/))
+
+### `SURG-292` — off_unit_medication_safety (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy Barcode Medication Administration (BCMA) on inpatient wards while leaving radiology, procedural holding, or off-unit transit areas without scanners and EHR terminals alongside slow pharmacy verification.
+- **WHEN:** An EHR-ADC interface lag or pharmacy verification bottleneck normalizes daily ADC overrides before nurses transport patients to unequipped imaging or procedural suites.
+- **WHY:** Partial automation concentrates fatal risk at unit boundaries: chronic overrides neutralize upstream pharmacist review, and arriving in a scanner-free radiology corridor removes the final bedside verification barrier precisely where post-injection patient monitoring is weakest.
+- **PROOF:** ISMP & The Just Culture Company May 6, 2022 handout and ISMP April 7, 2022 Special Issue (Vanderbilt Dec 2017 incident): after a Nov 2017 EHR-ADC interface change delayed pharmacy verification, Charlene Murphey received ~20 prior medications via ADC override; Radiology lacked BCMA scanning and EHR terminals, and Ms. Murphey lay unmonitored for ~25 minutes before cardiac arrest. ([source](https://www.ismp.org/sites/default/files/attachments/2022-05/May%206%20handout.pdf))
+
+### `SURG-294` — medical_device_connectors (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on color-coding, warning labels, or line-tracing training as primary controls to prevent enteral, neuraxial, or vascular misconnections while universal Luer fittings remain in use.
+- **WHEN:** Patients have simultaneous small-bore lines (<8.5 mm inner diameter) across disparate clinical routes (enteral, IV, neuraxial, tracheostomy cuff, NIBP) in dim lighting or high-acuity care.
+- **WHY:** Color-coding induces visual complacency without altering connection physics: a universal 6° Luer taper mechanically mates any two lines regardless of plastic dye or printed tags, and under 3 a.m. fatigue, colour-blindness, or headlamp glare, clinicians trust the tactile fit over visual labels.
+- **PROOF:** FDA Medical Device Connectors guidance & ISO 80369 standard analysis (Joint Commission Sentinel Event Alert Issue 36, 2006; FDA 2010/2015 Guidance; MD Regulatory ISO 80369 technical review): FDA explicitly ruled color-coding and labeling alone unacceptable for 510(k) misconnection mitigation, requiring non-interconnectable geometry (e.g., NRFit 20% smaller with collar; ENFit reversed male/female orientation) verified under ISO 80369-1 Annex B load testing. ([source](https://mdregulatory.com/iso-80369/))
+
+### `SURG-297` — morbidity_mortality_auditing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow reviewers evaluating a suspected diagnostic miss in M&M conferences or root-cause audits to interpret radiographs or charts after learning the patient's fatal outcome.
+- **WHEN:** Auditing ambiguous emergency cases (e.g., pneumonia vs pulmonary edema on chest X-ray, or subtle aortic calcium signs) lacking a pre-deterioration gold-standard criterion.
+- **WHY:** Hindsight bias alters visual perception itself: knowing the patient died of pulmonary edema or dissection causes peer radiologists to perceive faint infiltrates or magnified calcium signs that outcome-blinded observers miss, misclassifying irreducible clinical ambiguity as preventable diagnostic error.
+- **PROOF:** McNutt RA, Abrams RI, Hasler S (AHRQ WebM&M, May 2005, citing Albaum et al. 1996 & Berlin 2001): university radiologists had only 'fair to good' interobserver reliability distinguishing pneumonia from heart failure on CXR, and in the 62-year-old AD WebM&M case the radiograph had to be magnified so readers could spot the subtle aortic calcium sign. ([source](https://psnet.ahrq.gov/web-mm/diagnosing-diagnostic-mistakes))
+
+### `SURG-299` — health_it_human_factors (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce rigid Barcode Medication Administration (BCMA) scan-rate compliance targets without fixing unreadable wristbands, dead scanner batteries, Wi-Fi dead zones, or tethered-cart ergonomics.
+- **WHEN:** Nurses encounter repeated barcode read failures, wireless dropouts, or bulky cart access barriers during time-pressured inpatient medication passes.
+- **WHY:** Mandating compliance metrics without removing physical friction induces systematic evasion rather than safe verification: nurses tape copied patient barcodes to carts, doorjambs, or belt rings and scan out of sequence, keeping 'BCMA compliance' dashboards green while eliminating real patient-drug matching.
+- **PROOF:** Koppel R, Wetterneck T, Telles JL, Karsh BT (JAMIA 2008; PMC2442264): multi-hospital observational study documented 15 distinct classes of BCMA workarounds (including affixing surrogate patient ID barcodes to computer carts, doorjambs, and nurses' belt rings, and scanning medications out of sequence) driven by 31 root causes. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2442264/))
 
 ### `SURG-042` — cemented_humeral_hemiarthroplasty_extrusion (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ream a humeral canal and insert surgical cement during shoulder hemiarthroplasty without assessing for an intraoperative humeral fracture.
@@ -881,7 +917,13 @@
 - **WHY:** Removing colored caps reduces vials to identical clear glass and white powder, while uniform shrink-wrap warning sleeves homogenize different drugs into identical silhouettes and obscure critical concentration text; loose OR vials returned to general refrigerators repeatedly cause fatal vaccine swaps.
 - **PROOF:** ISMP NurseAdviseERR (Vol. 14 Issue 8, Aug 2016) documented fatal infant atracurium mix-ups with hepatitis B vaccine in a nursery refrigerator, ED pancuronium given instead of influenza vaccine, and near-identical uncapped NOVAPLUS flumazenil/vecuronium and Mylan vecuronium/vancomycin vials. ([source](https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201608.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (34)
+### `SURG-300` — infusion_delivery_physics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume bi-directional smart-pump-to-EHR auto-programming guarantees safe delivery of secondary (IV piggyback) medications without verifying bag head-height differential and roller-clamp state.
+- **WHEN:** An intermittent secondary medication is hung into the upper Y-port of a primary infusion set on a pump lacking automated secondary flow management.
+- **WHY:** EHR auto-programming prevents rate/dose transcription errors yet cannot sense fluid-column head-height physics: failing to hang the primary bag lower than the secondary bag eliminates the pressure differential, causing both fluids to co-infuse unpredictably, stalling delivery, or infusing a high-alert drug far too fast.
+- **PROOF:** ISMP 2020 Smart Infusion Pump Guidelines (citing Cassano-Piché et al. 2012 & Pinkney et al. 2014): ISMP MERP analyses confirmed secondary infusions ran too fast or stayed completely uninfused despite accurate smart-pump programming; additionally, 31% of surveyed neonatal/pediatric nurses used the same parenteral pump for enteral feedings. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (38)
 
 ### `SURG-023` — surgical_safety_operations (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
@@ -972,6 +1014,24 @@
 - **WHEN:** Managing vaginal packing or perineal repair swabs across transitions from a labour/delivery room into an obstetric operating theatre.
 - **WHY:** Swabs inserted in the delivery room are frequently placed without formal theatre count-board entry, and once saturated with blood they visually blend into vaginal tissue and clots. When the patient moves to theatre under acute hemorrhage or repair urgency, the theatre team starts its count from zero—creating a structural blind spot where pre-transfer swabs are never reconciled at all.
 - **PROOF:** HSIB national investigation 'Detection of retained vaginal swabs and tampons following childbirth' (June 2021): vaginal swabs were the single most frequently reported category of retained foreign objects, driven by count-board variations between delivery suites and maternity theatres plus swab designs indistinguishable once blood-soaked, leaving women with delayed diagnosis, severe pain, and infection days after discharge. ([source](https://www.hssib.org.uk/patient-safety-investigations/detection-of-retained-vaginal-swabs-and-tampons-following-childbirth/investigation-report/))
+
+### `SURG-295` — medical_device_connectors (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy non-interconnectable ISO 80369 connectors (ENFit/NRFit) through a prolonged 'burn-down' of legacy Luer stock bridged by universal transition adapters without strict adapter quarantine.
+- **WHEN:** A facility phases in ISO 80369 enteral or neuraxial sets while legacy Luer tubing remains on unit shelves and bridging adapters are stocked at the bedside to prevent therapy delays.
+- **WHY:** Bridging adapters are introduced to maintain supply continuity, yet keeping Luer-to-ISO adapters freely accessible restores the exact mechanical cross-connection pathway between incompatible routes while adding unfamiliar multi-piece assembly steps and false confidence that conversion is complete.
+- **PROOF:** The Joint Commission Sentinel Event Alert Issue 53 (August 20, 2014, 'Managing Risk During Transition to New ISO Tubing Connector Standards'): warns that depleting legacy Luer supplies alongside temporary bridging adapters after the Oct 2014 rollout preserves fatal cross-connection risk across hospital, long-term care, and home-care transitions. ([source](https://www.infectioncontroltoday.com/view/joint-commission-alerts-organizations-tubing-misconnection-risks))
+
+### `SURG-301` — infusion_safety_auditing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER include a generic 'IV Fluid, No Drug' entry in a smart-pump DERS drug library without periodic bedside line-to-screen audits matching the physical bag to the selected library entry.
+- **WHEN:** Hospital quality dashboards track high DERS compliance rates (>95%) via pump log downloads while frontline nurses face programming friction or unlisted infusions.
+- **WHY:** Generic catch-all DERS entries create a compliance illusion: nurses under time pressure select 'IV Fluid, No Drug' to infuse active medications without triggering drug-specific limits, making automated CQI compliance reports look healthy while true dose-error protection is silently bypassed.
+- **PROOF:** ISMP 2020 Smart Infusion Pump Guidelines (Section 1.6 & 2017–2018 Surveys of >1,000 clinicians): ISMP explicitly warns that an 'IV Fluid, No Drug' DERS entry lets users administer unguarded medication infusions while logging 100% DERS compliance; in surveys, 74% of organizations lacked analytics to detect risky pump workarounds such as unnecessary bedside dilution. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
+
+### `SURG-302` — medical_device_interoperability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy wireless smart-pump-to-EHR auto-documentation or circulate rental infusion pumps without unique per-channel barcode serial verification and cached-data wiping.
+- **WHEN:** Pump channels are tagged with facility barcode labels for EHR interoperability or short-term rental pumps arrive from external vendors during high-census surges.
+- **WHY:** Automated charting induces blind trust in EHR infusion records; if one channel barcode ID resolves to two physical pumps, the EHR silently records conflicting rates on a high-alert drip, while unwiped rental pumps inject prior hospitals' alert histories into local CQI drug-library decisions.
+- **PROOF:** ISMP 2020 Smart Infusion Pump Guidelines (Sections 1.16 & 5.14, citing 2017 ISMP Alert Vol. 22 Issue 24): a single duplicated pump-channel barcode linked to more than one physical pump caused simultaneous EHR auto-documentation of IV insulin at two conflicting rates (3 mL/h and 60 mL/h); rental pumps with unwiped logs also contaminate local CQI metrics and expose residual PHI. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
 
 ### `SURG-180` — dsi_ketamine_dissociation_dosing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT administer large upfront boluses of ketamine (> 1 mg/kg initial) for Delayed Sequence Intubation (DSI) dissociation; give 1 mg/kg, wait seconds, and only add 0.5 mg/kg if needed.
@@ -1086,6 +1146,12 @@
 - **WHEN:** Investigating unexplained, refractory fever or fungemia weeks to months after major vascular, abdominal, or thoracic surgery.
 - **WHY:** Common post-op diagnoses like ventilator-associated pneumonia create strong cognitive framing that biases radiologists and surgeons away from inspecting the operative bed for foreign bodies. Even when a radiopaque marker appears on CT near a vascular graft, both groups overlook it unless retained surgical item is explicitly on the differential diagnosis, allowing indolent fungal or bacterial seeding to become lethal endocarditis.
 - **PROOF:** AHRQ WebM&M 'Did We Forget Something?' (September 2003, Verna C. Gibbs): a 76-year-old man developed persistent fever after right aorto-iliac aneurysm repair, was treated for two months for presumed ventilator-associated pneumonia, and died of Candida albicans endocarditis; autopsy revealed a retained surgical sponge whose metallic marker was retrospectively visible near the graft on an earlier abdominal CT. ([source](https://psnet.ahrq.gov/web-mm/did-we-forget-something))
+
+### `SURG-298` — emergency_diagnostic_decision_making (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exclude Stanford Type A aortic dissection solely because four-limb blood pressures and pulses are equal, troponins are negative, and bedside transthoracic echocardiogram (TTE) shows a normal aortic root.
+- **WHEN:** A severely hypertensive chest-pain patient has non-specific ST-T changes, normal cardiac enzymes, and a reassuring bedside TTE yet exhibits sharp discordance between severe pain and mild initial findings.
+- **WHY:** Clinicians anchor on the textbook triad (tearing back pain, pulse deficit, dilated root on TTE) and prematurely close on accelerated hypertension or ACS, overlooking that bedside TTE frequently misses arch dissections and one-third of surviving AD patients present atypically without pulse or neurological deficits.
+- **PROOF:** Kumar B, Kanna B, Kumar S (BMJ Case Rep 2011; PMC3189641, citing IRAD/Hagan et al. 2000 & von Kodolitsch 2000): 1/3 of ER-surviving aortic dissection patients present atypically with dull chest pain; a 51-year-old male (BP 246/140, equal 4-limb pulses, normal TTE root/wall motion) was deemed 'AD unlikely' by ED, attending, and cardiology until mild CXR mediastinal widening (pretest prob 0.39) + pain discordance prompted CT (LR 1.8) confirming Stanford Type A arch dissection. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3189641/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

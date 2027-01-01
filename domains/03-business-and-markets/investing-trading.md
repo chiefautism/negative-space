@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`163` walls · `60` code-provable [36.8%] · `103` informal-only · `41` Diamond S3)
+# Investing, Trading & Financial Risk (`174` walls · `66` code-provable [37.9%] · `108` informal-only · `44` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (110)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -107,6 +107,18 @@
 - **WHY:** Total return swaps split legal share ownership across prime-broker hedges while bypassing 13D/beneficial-ownership transparency, so each dealer assumes it can liquidate its slice smoothly until all dealers fire-sell the same illiquid float simultaneously.
 - **PROOF:** Paul, Weiss Credit Suisse Report (July 29, 2021) & FINMA Archegos Release (July 24, 2023): Archegos replicated identical concentrated single-name TRS positions (e.g., ViacomCBS) across multiple prime brokers simultaneously—reaching $120B gross exposure on $9–10B equity ($24B at CS alone, >8% float in one issuer)—causing ~$10B Street-wide fire-sale losses ($5.5B at CS). ([source](https://www.finma.ch/en/news/2023/07/20230724-mm-archegos/))
 
+### `FIN-223` — finite_horizon_compounding (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** DO NOT assume full Kelly leverage reaches high-confidence positive return milestones faster than conservative fractional Kelly over finite horizons
+- **WHEN:** Comparing levered growth-optimal allocations against unlevered or fractional-Kelly portfolios over 2-to-10-year investment horizons
+- **WHY:** Near the Kelly peak, marginal leverage increases portfolio standard deviation faster than geometric drift, widening outcome dispersion so that achieving a fixed confidence level of beating initial capital or T-bills takes nearly four times longer under full Kelly.
+- **PROOF:** Thorp (2006, Ch. 9, Example 7.2) on S&P 500 parameters (m=0.11, s=0.15, r=0.06): full Kelly f*=2.222 yields g_inf=0.1156 but requires 8.32*k^2 years to beat initial wealth V0 with k-sigma confidence (8.32 years for 84% at k=1), whereas unlevered f=1 (0.45*f*) achieves g_inf=0.09875 and hits 84% confidence in 2.31 years. ([source](https://gwern.net/doc/statistics/decision/2006-thorp.pdf))
+
+### `FIN-225` — etp_rebalancing_feedback_loop (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER hold or provide liquidity to daily-reset inverse volatility ETPs when issuer hedging concentration grows large relative to futures market depth
+- **WHEN:** Operating or trading daily-rebalanced inverse ETPs in volatility futures or thin derivative markets after extended low-volatility crowding
+- **WHY:** Under daily-reset rules, an inverse ETP losing NAV becomes over-leveraged relative to its daily target and must mechanically buy the spiking futures at the close; when ETPs hold a large market share, their own mandatory rebalancing drives futures higher, crushing AUM further in a self-reinforcing death spiral.
+- **PROOF:** Augustin, Cheng & Van den Bergen (2021, Financial Analysts Journal Q3 2021): on Feb 5, 2018, a volatility shock shrank XIV and SVXY AUM while raising their short notional VIX futures exposure, forcing massive mechanical VIX futures buying in a concentrated market that drove futures prices higher and triggered a negative feedback loop wiping out >90% of ETP value in one day. ([source](https://rpc.cfainstitute.org/research/financial-analysts-journal/2021/volmageddon-failure-short-volatility-products))
+
 ### `FIN-007` — cash_flow_quality_and_fcf (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not treat a reconciled ending cash balance, clean balance sheet, and unchanged income statement as evidence that Operating Cash Flow, Investing Cash Flow, or Free Cash Flow are free of material misstatement.
 - **WHEN:** When underwriting or auditing Operating Cash Flow and CapEx-derived Free Cash Flow on quarterly Form 10-Q filings of capital-intensive businesses.
@@ -202,6 +214,12 @@
 - **WHEN:** Managing an options market-making or volatility-arbitrage book into expiration Friday under OCC Rule 805.
 - **WHY:** OCC Rule 805 gives option holders until 5:30 p.m. ET—90 minutes after the 4:00 p.m. equity close—to submit Contrary Exercise Advices; post-close earnings or macro news lets counterparties selectively exercise OTM shorts after protective long legs have lapsed, leaving unhedged Monday stock exposure.
 - **PROOF:** OCC Rule 805 Exercise-by-Exception ($0.01 ITM automatic exercise at 4:00 p.m. ET) combined with the 5:30 p.m. ET Contrary Exercise Advice deadline documented in Nasdaq/OCC expiration guidance. ([source](https://listingcenter.nasdaq.com/rulebook/phlx/rules/Phlx%20Options%206B))
+
+### `FIN-221` — market_microstructure (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume automatic dividend reinvestment or purchases on major dividend payout dates execute free of marketwide price-pressure drag.
+- **WHEN:** Large index funds or retail DRIPs automatically deploy dividend cash into broad equities on peak corporate payout dates.
+- **WHY:** Even though dividend payment dates convey zero new information weeks after announcement and ex-dividend dates, predictable uninformed reinvestment demand temporarily pushes up aggregate value-weighted market prices across deep equity markets worldwide.
+- **PROOF:** Hartzmark & Solomon (FESE working paper, Predictable Price Pressure) document that a 1-SD increase in daily dividend payouts raises value-weighted market returns by 3.2 bps (vs 4.1 bps mean), with top-quintile payout days earning 4x bottom-quintile days (+12.8 bps on top-5 days of past 250) across 58 countries. ([source](https://www.fese.eu/app/uploads/2025/01/ppp-021722.pdf))
 
 ### `FIN-001` — backtest_overfitting_correction (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** Do not evaluate or select parameterized systematic portfolio strategies using unpenalized historical risk/return metrics without applying a degrees-of-freedom penalty (such as Covariance-Penalty Correction) for parameter count and sample size.
@@ -310,6 +328,30 @@
 - **WHEN:** Managing fund redemptions, capital distributions, and position-size limits relative to exchange open interest and dealer market depth.
 - **WHY:** Returning capital while holding gross exposures constant mechanically spikes leverage, while holding >5–10% of market open interest turns any forced liquidation into self-inflicted market impact that triggers margin calls across every remaining position.
 - **PROOF:** President's Working Group on Financial Markets LTCM Report (April 1999): At year-end 1997, LTCM returned ~$2.7B (36% of equity) down to $4.8B without reducing its >$100B securities book or >$1.4T notional derivatives (holding >5–10% open interest in major futures); when losses hit in September 1998, positions could not be unwound without destructive price impact, forcing a $3.6B 14-bank consortium rescue. ([source](https://home.treasury.gov/system/files/236/hedgfund.pdf))
+
+### `FIN-218` — retirement_drawdown (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER treat Year-1 crash survival or high 30-year nominal average returns as proof that sequence-of-returns risk has been neutralized.
+- **WHEN:** A retiree evaluates withdrawal sustainability using either first-year market stress tests or multi-decade nominal return projections.
+- **WHY:** A brief Year-1 drop in a rebalanced portfolio is absorbed by bond liquidity, and high 30-year nominal returns often accompany destructive inflation spikes; true retirement ruin is driven by an entire first decade of poor inflation-adjusted real returns eroding principal during ongoing draws.
+- **PROOF:** Michael Kitces (Oct 1, 2014) shows for a 60/40 portfolio that Year-1 equity returns have only a 0.21 correlation with Safe Withdrawal Rate (even -42% in Year 1 yielded 5.34% SWR) and 30-year nominal returns correlate slightly negatively with SWR, whereas first-10-year real equity returns jump to a 0.79 correlation. ([source](https://www.kitces.com/blog/understanding-sequence-of-return-risk-safe-withdrawal-rates-bear-market-crashes-and-bad-decades/))
+
+### `FIN-224` — parameter_estimation_asymmetry (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER plug unshrunk backtested sample mean returns directly into Kelly or mean-variance optimizers without conservative haircuts for estimation error
+- **WHEN:** Constructing optimal portfolios or sizing Kelly bets from historical return samples, factor backtests, or noisy alpha forecasts
+- **WHY:** Optimizer sensitivity to expected-return error dwarfs variance and covariance errors by an order of magnitude—especially at low Arrow-Pratt risk aversion like log utility—so modest overestimation of mean edge silently pushes live sizing past 2x true Kelly into negative growth.
+- **PROOF:** MacLean, Thorp & Ziemba (2010, Table 1 citing Chopra & Ziemba 1993): certainty-equivalent wealth losses from errors in means vs variances vs covariances follow a 20:2:1 ratio; at risk tolerance 50, mean errors inflict 22.50x the loss of covariance errors and 10.98x the loss of variance errors (56.84x and 21.42x at risk tolerance 75). ([source](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf))
+
+### `FIN-226` — absorbing_barrier_path_dependence (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER treat a mean-reverting asset as recoverable in an inverse ETP whose prospectus embeds an intraday or closing forced-termination trigger
+- **WHEN:** Betting on volatility mean-reversion via structured ETNs, inverse ETPs, or leveraged vehicles subject to acceleration clauses or maintenance liquidations
+- **WHY:** Even when the underlying process (volatility) reliably mean-reverts over weeks, an absorbing barrier (such as an 80% drop acceleration clause or margin closeout) locks in terminal realization at the trough, permanently severing the position before mean reversion occurs.
+- **PROOF:** Cboe & SEC Exhibit 99.1 data (Feb 2018): on Feb 5, 2018, S&P 500 fell -4.10% (2,762.13 to 2,648.94) while VIX jumped +115.6% (17.31 to 37.32) and VIX futures rose ~100% around the 4:00-4:15 PM ET close; XIV's >=80% drop triggered Credit Suisse's Event Acceleration (cash-settled Feb 21), and SVXY fell -88.4% ($105.60 to $12.24) before cutting leverage to -0.5x. ([source](https://www.yxinsights.com/p/volmageddon-2018))
+
+### `FIN-227` — realization_utility_trap (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER assume annual mark-to-market risk limits neutralize disposition-effect loss holding when traders derive utility from discrete trade realizations
+- **WHEN:** Designing trading risk controls, stop-loss governance, or behavioral models where entry cost serves as the psychological reference point at liquidation
+- **WHY:** Annual-wealth prospect theory fails to reliably generate the disposition effect and often predicts selling losers instead; the trap stems specifically from the discrete psychological jolt of realizing a loss relative to purchase price, causing traders to escalate commitment on underwater positions until external rules force exit.
+- **PROOF:** Barberis & Xiong (2009, Journal of Finance 64(2):751-784): solving optimal multi-period trading under Tversky-Kahneman (1992) preferences over T>=2 periods shows annual-profit prospect theory frequently predicts the opposite of the disposition effect across (mu, T) regimes, whereas utility defined over realized gains and losses reliably produces holding losers and selling winners. ([source](https://wxiong.mycpanel.princeton.edu/papers/disposition.pdf))
 
 ### `FIN-175` — luld_etf_liquidity_halts (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER leave automated ETF market-making or stop-loss execution algos active using stale primary-exchange reference prices when constituent equities are delayed or halted.
@@ -580,6 +622,30 @@
 - **WHEN:** Designing bank treasury investment policy, interest-rate risk limits, or capital-adequacy governance for banks holding long-duration fixed-income securities.
 - **WHY:** Accounting insulation (HTM non-mark-to-market and Category IV AOCI opt-out) hides real market-value insolvency only while deposits stay put. Once forced to sell AFS or raise capital, unrealized HTM losses become instantly visible to uninsured depositors, converting an accounting duration mismatch into an immediate solvency run.
 - **PROOF:** Federal Reserve SVB Review (April 28, 2023) & OIG Material Loss Review (Sept 25, 2023): SVB parked surging deposits in long-duration Treasuries and agency MBS (~65% >5y maturity, HTM/assets ~6x peers), removed rising-rate hedges by July 2022 to preserve short-term NII, and accumulated massive off-CET1 unrealized losses; selling $21B AFS at a $1.8B after-tax loss on March 8, 2023 triggered a $42B single-day run. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `FIN-217` — equity_compensation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hold discounted ESPP shares or employer stock long-term under the belief that a 10%–15% purchase discount compensates for single-stock risk.
+- **WHEN:** An employee participates in an Employee Stock Purchase Plan (ESPP) or holds concentrated vested employer equity past the earliest permissible sale window.
+- **WHY:** Single-stock exposure adds uncompensated idiosyncratic volatility without higher expected market return, destroying more certainty-equivalent economic value than typical purchase discounts; even risk-tolerant employees seeking high variance achieve superior risk-return by diversifying and applying leverage.
+- **PROOF:** Lisa Meulbroek, Harvard Business School Working Paper 02-058 (2002) shows employees holding 25% of total wealth in company stock sacrifice 42% of its market value over 10 years (52% over 15 years; 68%–80% at 100% concentration), and even 12.5% total-wealth concentration sacrifices 27% (48% for Internet firms at 117% volatility vs 22% diversified equity). ([source](https://www.hbs.edu/ris/Publication%20Files/02-058_7e51c79e-3ad6-4b75-96bf-d7d7336e1ce9.pdf))
+
+### `FIN-219` — retirement_drawdown (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply the unconditional 4% initial withdrawal rule blindly when retiring into historically elevated equity CAPE valuations.
+- **WHEN:** A near-retiree sets initial portfolio drawdown percentages while market-wide CAPE valuations exceed 25x earnings.
+- **WHY:** The classic 4% rule blends cheap and expensive historical starting points; retiring at rich starting valuations compresses expected first-decade real returns—the exact 10-year window responsible for roughly three-quarters of retirement survival or failure.
+- **PROOF:** Shiller CAPE and Pfau/Kitces empirical analyses (Real Investment Advice, Oct 2026) show starting CAPE <15 averaged ~9% 10-year real equity returns whereas starting CAPE >=25 shrank forward 10-year real returns to ~2%, pulling high-valuation safe withdrawal rates down to 3.0%–3.5% as the first decade drives ~77% of outcome. ([source](https://realinvestmentadvice.com/resources/blog/sequence-of-return-risk-the-math-that-breaks-retirements/))
+
+### `FIN-220` — dividend_traps (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER evaluate or hold high-dividend stocks on cash yield separately from price performance under the free-dividends illusion.
+- **WHEN:** An investor chases high trailing dividend yields or refuses to sell losing dividend-paying shares because cash payouts feel like steady profit.
+- **WHY:** Mental accounting separates cash dividends from the mechanical ex-dividend price reduction, blinding investors and analysts to capital erosion, suppressing rational loss-realization on deteriorating businesses, and silently shrinking portfolio weights when dividends are not reinvested.
+- **PROOF:** Hartzmark & Solomon (Journal of Finance 74(5), Oct 2019; CFA Institute Digest May 2020) analyzed CRSP (1991–1996) and Thomson Reuters institutional/fund data (1980–2015), finding a -0.50 correlation between daily prices and dividend yields yet a 1.1% lower mutual-fund and 0.7% lower institutional disposition effect on dividend payers. ([source](https://rpc.cfainstitute.org/research/cfa-digest/2020/05/dig-v5-n5-4))
+
+### `FIN-222` — asset_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on standard single-factor CAPM betas to measure sensitivity to aggregate dividend-yield risk across dividend or non-dividend stocks.
+- **WHEN:** A portfolio manager uses standard total-market CAPM regressions to neutralize factor risks or evaluate cross-sectional return drivers post-1978.
+- **WHY:** Bundling capital gains and dividends into one market factor lets capital-gains volatility (up to 1,000x larger) silence dividend-yield variance; when isolated, exposure to aggregate dividend-yield innovations carries a significant negative return premium even for non-dividend stocks.
+- **PROOF:** Di Carlo, Mondria & Tsiakas (Sept 2024) show market capital-gains variance is up to 1,000x market dividend-yield variance, drowning out dividend-yield betas in standard CAPM; sorting post-1978 stocks on dividend-yield innovation beta yields a High-minus-Low spread of -0.28%/month (t = -2.04) across payers and non-payers. ([source](https://jordimondria.com/assets/papers/DividendYield.pdf))
 
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.

@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`313` walls · `0` code-provable [0.0%] · `313` informal-only · `104` Diamond S3)
+# Law, Contracts & Corporate Governance (`328` walls · `0` code-provable [0.0%] · `328` informal-only · `108` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (252)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (263)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -520,6 +520,30 @@
 - **WHEN:** Evaluating whether a creditor may retain an unexpected wire transfer matching outstanding principal and interest under New York law
 - **WHY:** Even when a wire matches debt principal and interest to the penny, New York's discharge-for-value exception fails if the creditor lacks a present legal entitlement to immediate payment (unmatured principal) or if red flags like borrower insolvency and missing prepayment notices would prompt a prudent investor to inquire.
 - **PROOF:** In re Citibank August 11, 2020 Wire Transfers, No. 21-487 (2d Cir. Sept. 8, 2022): The Second Circuit reversed Judge Furman's 2021 judgment allowing lenders to keep over $500 million of Citibank's ~$900 million mistaken Revlon payoff, holding that the 2016 Term Loan had three years until maturity without prepayment notice and distressed restructuring put lenders on inquiry notice. ([source](https://law.justia.com/cases/federal/appellate-courts/ca2/21-487/21-487-2022-09-08.html))
+
+### `LAW-355` — capital_markets_information_suppression (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use defamation threats or SLAPP suits to silence third-party critics on the assumption that suppressing negative commentary protects equity value.
+- **WHEN:** Corporate counsel proposes threatening or suing short sellers, journalists, employees, or consumer reviewers to prevent adverse commentary from reaching investors.
+- **WHY:** Investors price a firm's legal ability to gag critics as an unverified-risk friction because managerial assurances that no hidden defects exist lack credibility. Removing suppression tools enables external verification that lowers required returns even though unfavorable news increases.
+- **PROOF:** Guernsey, Serfling & Yan (2025/2026), ECGI Finance Working Paper No. 1078/2025 (51,455 firm-years, 1987–2023): staggered state anti-SLAPP adoption lowered implied cost of equity by 45.5 bps (~6.9% of the 6.6% sample mean; 47.0 bps with controls, t = -3.97) while reducing bid-ask spreads, PIN, undervaluation, and stock crash risk despite higher RavenPack negative news and lower Glassdoor ratings. ([source](https://www.ecgi.global/sites/default/files/2026-10/fin-1078-2025_suppressing_third-party_information_and_firms_cost_of_equity_0.pdf))
+
+### `LAW-361` — ma_efforts_covenants (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat "commercially reasonable efforts" under Delaware law as a low-bar tier letting a party suspend costly compliance to protect margins.
+- **WHEN:** Drafting or performing post-signing interim operating covenants in Delaware M&A agreements that use tiered "efforts" labels.
+- **WHY:** Delaware courts reject a strict linguistic hierarchy among "commercially reasonable," "reasonable best," and "best" efforts, imposing an affirmative duty to take all reasonable steps to solve problems—so halting routine regulatory remediation post-signing hands the buyer a termination right.
+- **PROOF:** Akorn, Inc. v. Fresenius Kabi AG, C.A. No. 2018-0300-JTL (Del. Ch. Oct. 1, 2018), relying on Williams Cos. v. Energy Transfer Equity (Del. 2017): Akorn canceled regular quality audits at 4 sites post-signing, breaching its commercially reasonable efforts ordinary-course covenant and letting Fresenius terminate a $4.75B merger. ([source](https://www.potteranderson.com/insights/cases/Akorn-v-Fresenius-October-1-2018))
+
+### `LAW-364` — ip_assignment_clauses (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER draft employment or contractor IP assignment clauses using future-tense promises ("agrees to assign") instead of immediate present conveyance.
+- **WHEN:** Drafting or auditing PIIAs, visiting-researcher NDAs, or patent chains of title where an inventor collaborates with third parties.
+- **WHY:** Future-tense phrasing creates only an equitable promise to assign later, leaving legal title with the inventor; if the inventor later signs a third-party agreement with present-tense words ("hereby assigns"), title vests automatically in that third party upon invention, stripping the original employer of standing to sue.
+- **PROOF:** Board of Trustees of Leland Stanford Junior Univ. v. Roche Molecular Systems, Inc., 563 U.S. 776 (2011) (affirming 583 F.3d 832): Dr. Holodniy's "agree[d] to assign" Stanford contract lost co-ownership of 3 HIV PCR patents to Cetus's later "will assign and do[es] hereby assign" visitor clause despite Bayh-Dole NIH funding. ([source](https://www.law.cornell.edu/supremecourt/text/09-1159))
+
+### `LAW-366` — restrictive_covenants (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER draft overbroad sale-of-business non-competes under Delaware law assuming the Court of Chancery will blue-pencil them down if challenged.
+- **WHEN:** Tying M&A seller non-compete geography or prohibited-activity definitions to the buyer's national/global footprint rather than the acquired business.
+- **WHY:** Delaware Chancery now routinely refuses to reform overbroad covenants—even in sale-of-business deals—holding that judicial blue-penciling eliminates the incentive for precision and lets buyers chill competition risk-free, so any geographic or substantive overreach voids the entire restriction.
+- **PROOF:** Kodiak Building Partners v. Adams (Del. Ch. Oct. 6, 2022) voided a sale non-compete against a seller paid ~$1M; followed by Intertek (2023) and BluSky Restoration Contractors v. Robbins & Popwell (Del. Ch. Mar. 4, 2026), striking a 5-year worldwide non-compete exceeding the acquired regional footprint without blue-penciling. ([source](https://www.duanemorris.com/alerts/delaware_court_chancery_refuses_narrow_overbroad_restrictive_covenant_again_closely_0326.html))
 
 ### `LAW-089` — ny_appellate_procedure (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a New York trial court's sua sponte dismissal of a contract complaint is appealable as of right without seeking leave to appeal.
@@ -1421,6 +1445,48 @@
 - **WHY:** Unlike distribution-triggered GPLv2/v3, AGPLv3 triggers on remote network use and SSPL purports to require open-sourcing the entire surrounding orchestration and billing stack—while courts increasingly enforce OSS licenses as third-party-beneficiary contracts.
 - **PROOF:** Safeguard Legal Risk Analysis (2024): Elastic added AGPL in 8.16.0 (Aug 2024) and Redis added AGPLv3 in Redis 8, triggering source disclosure over network interaction; separately, in June 2024 the California Supreme Court allowed SFC's 2021 GPL/LGPL suit against Vizio SmartCast firmware to proceed as third-party-beneficiary contract claims. ([source](https://safeguard.sh/resources/blog/open-source-license-compliance))
 
+### `LAW-356` — capital_markets_information_suppression (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat heightened Item 1A reputational-risk disclosures after losing gag-suit leverage as a signal that equity risk is rising.
+- **WHEN:** After anti-SLAPP legislation limits defamation leverage, 10-K Item 1A risk factors add explicit language about external criticism and reputational exposure.
+- **WHY:** Naive readers equate expanded Item 1A risk-factor boilerplate with higher operational danger, but the disclosure shift reflects transparency about public scrutiny rather than underlying fragility; concurrent declines in speech litigation and information asymmetry cause investors to lower firm risk premiums.
+- **PROOF:** Guernsey, Serfling & Yan (2025/2026), ECGI Finance Working Paper No. 1078/2025 (pp. 22–23): post anti-SLAPP adoption, Item 3 speech-related litigation disclosures fell 7.2%–8.2% and Item 1A reputational-risk disclosures rose 4.1%–5.4%, yet market-based firm risk and implied cost of equity declined. ([source](https://www.ecgi.global/sites/default/files/2026-10/fin-1078-2025_suppressing_third-party_information_and_firms_cost_of_equity_0.pdf))
+
+### `LAW-357` — slapp_litigation_backfire (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sue a consumer reviewer or testing publication for defamation in a mandatory fee-shifting anti-SLAPP jurisdiction without pre-discovery proof of falsity.
+- **WHEN:** An independent publication or consumer watchdog publishes harsh product-testing results and management demands an immediate libel suit to force retraction.
+- **WHY:** Executives assume discovery leverage will intimidate smaller publishers into retracting, but mandatory anti-SLAPP strike motions freeze discovery and force the plaintiff to substantiate falsity upfront—producing rapid dismissal, court-certified validation of the negative review, and full reimbursement of the critic's legal fees.
+- **PROOF:** Guernsey, Serfling & Yan (2025/2026), ECGI Finance Working Paper No. 1078/2025 (fn. 1) & ICNL (2020): Sharper Image Corp. sued Consumers Union (Consumer Reports) over an unfavorable Ionic Breeze review; dismissed under California's mandatory fee-shifting anti-SLAPP statute after failing to prove testing flaws, forcing Sharper Image to pay $525,000 in defense fees. ([source](https://www.ecgi.global/sites/default/files/2026-10/fin-1078-2025_suppressing_third-party_information_and_firms_cost_of_equity_0.pdf))
+
+### `LAW-358` — slapp_litigation_backfire (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER file multi-million-dollar defamation claims against grassroots critics assuming strict-liability defamation burdens guarantee settlement leverage.
+- **WHEN:** A corporation or developer files outsized general/punitive damages claims against local activists, conservationists, or investigative reporters.
+- **WHY:** Plaintiff-friendly defamation pleading masks catastrophic asymmetric risk: targets prevail in 75–83% of disposed cases, judges increasingly impose punitive 'vexatious litigation' cost orders, and the disproportionate damages figure becomes the headline proof of corporate bullying.
+- **PROOF:** ICNL (2020), 'SLAPPs in the Global South' (pp. 12, 16–17): 75% (36/48) of disposed SLAPP suits favored defendants (vs 83% in Canan & Pring's U.S. sample) despite civil claims averaging >$10M (up to $130M in Jet Airways v. Josy Joseph); in Wraypex (South Africa, 2011), a R40M suit against three conservationists was dismissed with R1M vexatious-litigation costs as 'more harmful to the Plaintiff than the words complained of.' ([source](https://www.icnl.org/wp-content/uploads/SLAPPs-in-the-Global-South-vf.pdf))
+
+### `LAW-359` — slapp_litigation_backfire (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on English-rule cost shifting or discretionary judicial case-management alone to deter SLAPPs or cap defense-cost exposure.
+- **WHEN:** Evaluating litigation risk or statutory protection in jurisdictions using partial cost recovery, discretionary dismissal, or narrow petition-only anti-SLAPP rules.
+- **WHY:** Both plaintiffs and defendants misprice litigation friction when assuming loser-pays or discretionary judge oversight prevents abusive suits: partial 'necessary cost' awards leave ~67% of defense spend unrecovered, and trial judges rarely invoke discretionary dismissal early—allowing suits to drag on for years while destroying both sides' reputations.
+- **PROOF:** ICNL (2020), 'SLAPPs in the Global South' (pp. 22–24) & Gourley (2026), Lund University (pp. 20–21): Canadian 'necessary costs' recovery reimburses only ~1/3 of actual legal expenses, Québec's discretionary anti-SLAPP powers failed to stop multi-year dragging, and New York's 1992 permitting-only statute failed to protect a single newspaper for 15 years until the 2020 Civil Rights Law § 76-a reform. ([source](https://www.icnl.org/wp-content/uploads/SLAPPs-in-the-Global-South-vf.pdf))
+
+### `LAW-360` — defamation_forum_shopping (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT forum-shop cross-border defamation claims into plaintiff-friendly strict-liability jurisdictions detached from the publication's primary audience.
+- **WHEN:** A corporation considers suing an out-of-state or foreign publisher in a strict-liability venue with minimal local circulation nexus.
+- **WHY:** Strict-liability defamation shifts the burden of proving truth onto the publisher, making forum-shopping tempting; however, cross-border anti-SLAPP frameworks treat venue shopping, prior-restraint filings, and multi-claim harassment as explicit statutory evidence of abusive process warranting summary dismissal and fee sanctions.
+- **PROOF:** Borg-Barthet, Lobina & Zabrocka (2021), European Parliament JURI Study PE 694.782 (pp. 19–20, 37–42) & Gourley (2026), Lund University (p. 18): Brussels Ia/Rome II defamation forum-shopping, multiple parallel claims, prior-restraint demands, and disproportionate damages are codified abuse-of-process indicators triggering early anti-SLAPP dismissal and deterrent sanctions. ([source](https://www.europarl.europa.eu/RegData/etudes/STUD/2021/694782/IPOL_STU(2021)694782_EN.pdf))
+
+### `LAW-363` — ma_anti_reliance_fraud (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on an M&A indemnification cap, damage limitation, or anti-reliance clause to cap liability for knowing lies inside written contract reps.
+- **WHEN:** Negotiating exclusive-remedy indemnification caps, non-reliance clauses, and fraud carve-outs in Delaware private M&A agreements.
+- **WHY:** While robust anti-reliance language blocks claims based on oral side-promises outside the four corners, Delaware public policy forbids contracting away liability for intentional intra-contractual misrepresentation, exposing the seller to uncapped rescission or fraud damages regardless of the negotiated cap.
+- **PROOF:** ABRY Partners V, L.P. v. F&W Acquisition LLC (Del. Ch. 2006), adopted by the Delaware Supreme Court in 2021: Delaware enforces anti-reliance clauses barring extra-contractual fraud claims and caps for recklessness or gross negligence, but voids any contractual shield for deliberate, intentional fraud. ([source](https://www.mayerbrown.com/en/insights/publications/2021/03/delaware-supreme-court-adopts-abry-partners-framework-permitting-limitations-of-liability-for-fraud-except-for-intentional-fraud))
+
+### `LAW-367` — restrictive_covenants (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extend non-competes to parent affiliates or tie duration to holding illiquid incentive units in Delaware LLC or equity agreements.
+- **WHEN:** Inserting PE holding-company "Company and its Affiliates" definitions or equity-linked post-holding restriction clocks into management agreements.
+- **WHY:** Covering affiliates in unrelated sectors or countries exceeds the employer's legitimate economic interest in the employee's specific role, and starting the 2-year clock only upon divesting incentive units whose transfer management controls creates a potentially indefinite, facially unreasonable restraint.
+- **PROOF:** Sunder Energy v. Jackson, 305 A.3d 723 (Del. Ch. 2023) voided a 2-year post-unit-ownership covenant; Hub Group v. Knoll (Del. Ch. July 18, 2024) voided a 25-entity/4-country/42,000-zip-code covenant; Fortiline v. McCall (Del. Ch. Sept. 5, 2024) voided an all-subsidiary covenant across 8 managers. ([source](https://www.mofo.com/resources/insights/241003-kodiak-two-years-later-is-delaware-s-blue-pencil))
+
 ### `LAW-034` — liability (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a bare "I am not a lawyer" disclaimer alone without directing the recipient to seek qualified professional advice when offering specific guidance.
 - **WHEN:** Giving informal or online legal, medical, or engineering advice in US or Australian common-law contexts where a special relationship of reliance could arise.
@@ -1517,7 +1583,7 @@
 - **WHY:** Joining records on name alone or omitting middle names and updated disposition tracking mixes unrelated consumers' files and reports expunged/dismissed cases, directly violating FCRA's maximum-possible-accuracy standard and triggering multi-million-dollar CFPB/FTC redress orders.
 - **PROOF:** In October 2023, the CFPB and FTC hit TransUnion and TransUnion Rental Screening Solutions with a $23 million total enforcement package ($15M tenant-screening order + $8M security-freeze penalty) under FCRA 15 U.S.C. § 1681e(b) for inaccurate eviction matching and sealed/dismissed record reporting; CFPB similarly ordered $10.5M redress and a $2.5M fine against General Information Services. ([source](https://www.consumerfinance.gov/enforcement/actions/transunion-rental-screening-solutions-inc-and-trans-union-llc/))
 
-## Tier A — Empirical Failure Modes & Postmortems (56)
+## Tier A — Empirical Failure Modes & Postmortems (60)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER reply to an ex-employer's speculative trade-secret accusation to "prove your innocence," explain your clean-room build, or argue that overlapping features are public domain.
@@ -1794,6 +1860,30 @@
 - **WHEN:** Navigating buyer termination rights under an acquisition agreement conditioned on the terminating party not being in material breach
 - **WHY:** Acquisition agreements routinely bar a buyer from exercising MAE or Ordinary Course walk-away rights if the buyer materially breached its own Reasonable Best Efforts or Antitrust Approval covenants; deliberately slow-walking regulatory clearance hands the seller a specific-performance lifeline unless abandoned before causing material delay.
 - **PROOF:** Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018): Under the $4.75 billion Merger Agreement, Fresenius could terminate for Akorn's MAE or Ordinary Course breaches only if not itself in material breach; Fresenius prevailed only because its one-week February 2018 consideration of a two-month antitrust delay proved non-material. ([source](https://www.potteranderson.com/insights/cases/Akorn-v-Fresenius-October-1-2018))
+
+### `LAW-362` — ma_termination_rights (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a buyer's "reasonable best efforts" closing covenant bars it from auditing target compliance or exercising an MAE walk-away right.
+- **WHEN:** A target suffers a sharp post-signing downturn or whistleblower allegations while the buyer uses contractual access rights to investigate.
+- **WHY:** Delaware law holds that efforts covenants do not require either party to sacrifice its own negotiated contractual rights for its counterparty, and even a brief technical breach (a 1-week antitrust strategy detour) is non-material if the buyer keeps strategy control and meets the outside date.
+- **PROOF:** Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018): despite Fresenius briefly considering a 2-month antitrust delay in Feb. 2018 and investigating whistleblower letters, it validly exited the $4.75B deal after Akorn's EBITDA fell 86% and remediation cut standalone value by ~21%. ([source](https://www.potteranderson.com/insights/cases/Akorn-v-Fresenius-October-1-2018))
+
+### `LAW-365` — ip_bylaws_passive_vesting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume mandatory bylaw wording like inventions "shall be the property of the company" automatically transfers U.S. patent title.
+- **WHEN:** Relying on corporate policies, faculty handbooks, or university bylaws incorporated by reference into an offer letter for patent ownership.
+- **WHY:** Under Federal Circuit precedent, passive or indefinite verbs ("shall be the property of") without a present-tense active executing verb ("hereby assigns") act merely as a statement of intended disposition or future obligation, leaving legal title in the inventor.
+- **PROOF:** Omni MedSci, Inc. v. Apple Inc., Nos. 2020-1715, -1716 (Fed. Cir. Aug. 2, 2021): University of Michigan bylaws stating supported patents "shall be the property of the University" did not auto-assign two patents filed by a professor during a 2012 unpaid leave under his 1995 hiring agreement, defeating Apple's standing challenge. ([source](https://legalblogs.wolterskluwer.com/patent-blog/a-cautionary-tale-for-assignment-of-rights-in-us-patents/))
+
+### `LAW-368` — llc_fiduciary_amendment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER insert new restrictive covenants into an amended LLC operating agreement without explicitly flagging the material change to minority members.
+- **WHEN:** Restating or amending an LLC operating agreement to add non-compete or non-solicit covenants binding minority incentive-unit holders.
+- **WHY:** When managing members circulate a restated governance document as routine without highlighting arm's-length reductions in minority rights, Delaware Chancery treats the omission as a breach of fiduciary duty, invalidating the new covenants outright regardless of their substantive terms.
+- **PROOF:** Sunder Energy, LLC v. Jackson, 305 A.3d 723 (Del. Ch. 2023): the Court invalidated the covenants independently on fiduciary grounds because managing members circulated an amended LLC agreement without alerting minority members to the arm's-length addition of sweeping restrictive covenants. ([source](https://www.dechert.com/knowledge/onpoint/2023/12/delaware-court-nullifies-more-covenants--shifting-state-law.html))
+
+### `LAW-369` — ma_indemnification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT leave M&A agreements silent on sandbagging assuming Delaware protects known-breach claims, or assume pro-sandbagging overrides RWI exclusions.
+- **WHEN:** A buyer discovers a breach of seller representations during diligence and relies on Delaware governing law or Representation & Warranty Insurance (RWI).
+- **WHY:** Delaware Supreme Court dicta cast doubt on automatic pro-sandbagging under contractual silence, and RWI policies expressly exclude any loss arising from a breach known to the buyer at closing—meaning only a separate, knowledge-independent line-item indemnity preserves recovery.
+- **PROOF:** 2023 ABA Private Target M&A Deal Points Study (Oct. 2, 2023): 76% of 2022–Q1 2023 deals were silent on sandbagging (up from 68% in 2020–2021), 12% pro-sandbagging (down from 29%), 5% anti-sandbagging; Eagle Force Holdings v. Campbell (Del. 2018) unsettled Delaware's pro-sandbagging default. ([source](https://businesslawtoday.org/2023/10/summary-sandbagging-market-trends/))
 
 ### `LAW-045` — contract_drafting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.

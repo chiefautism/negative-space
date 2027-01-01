@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`87` walls · `17` code-provable [19.5%] · `70` informal-only · `21` Diamond S3)
+# Naval Architecture & Shipping (`95` walls · `17` code-provable [17.9%] · `78` informal-only · `23` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
 
 ### `SHIP-097` — fixed_ballast_freeboard_erosion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT rely on massive fixed bottom ballast to offset heavy upper-deck container foundations without accounting for lost freeboard.
@@ -124,6 +124,18 @@
 - **WHEN:** Routing vessels near intensifying tropical cyclones using graphical onboard routing software fed by asynchronous offshore email files
 - **WHY:** Clean graphical tracks obscure end-to-end data staleness; compounding forecast production lag and shipboard polling delays can place a vessel across a storm's actual recurving eye wall even as stale charts project safe clearance.
 - **PROOF:** NTSB/MAR-17/01 (SS El Faro, October 1, 2015): Bon Voyage System (BVS) cyclone data carried an inherent ~6-hour generation lag plus a 5h43m download delay (emailed Sept 30 at 23:02, downloaded Oct 1 at 04:45), leaving the graphical plot ~12 hours stale while fresher NHC text advisories arrived via Sat-C. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-157` — integrated_bridge_control_transfer (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT engage backup manual steering mode as a precaution on networked touchscreen bridges, or misread zeroed rudder angle as mechanical steering loss.
+- **WHEN:** Operating IBNS in backup manual mode when another watchstander touches a station transfer control and active rudders snap to 0 degrees without any audible alarm.
+- **WHY:** Backup manual mode allows unilateral station takeover without handoff confirmation and snaps rudders to the gaining station's wheel—or 0° if wheel-less—emitting zero loss-of-steering alarm; misinterpreting the override-to-manual button as aft-steering transfer delays recovery for minutes.
+- **PROOF:** NTSB/MAR-19/01 (USS John S. McCain, 2019): at 05:20:39 steering shifted unilaterally from helm (3° starboard) to wheel-less lee helm in computer-assisted mode, zeroing rudders without alarm; helmsman shunned the emergency-override-to-manual button for >2 min as heading swung 13.3° port. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1901.pdf))
+
+### `SHIP-159` — marine_machinery_flooding_stability (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER induce a deliberate opposite heel by turning across storm winds or shifting ballast when main engine sump oil sits near low-end operating height.
+- **WHEN:** Investigating starboard cargo-hold flooding by swinging heading 60° to port to put storm wind on the starboard beam while main lube oil sump level is ~25–26 inches.
+- **WHY:** When the main lube-oil pump suction bellmouth is offset laterally in the sump (e.g., 22 inches starboard of centerline, 10 inches off bottom), reversing into a sustained port list uncovers the bellmouth, inducts air, trips the low-oil-pressure steam cutoff, and kills propulsion.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, 2017): Section 2.4.1 showed sump oil kept at 26 inches with the suction bellmouth 22 inches starboard of centerline lost suction when the captain turned ~60° port at 0552 to inspect a starboard scuttle, tripping main propulsion off around 18° port list. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
 
 ### `SHIP-051` — tug_assist_channel_maneuvering (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER put an assisted ship at full speed ahead with hard-starboard helm near a channel mud bank while a low-freeboard tug is tethered alongside by a high bow line.
@@ -311,6 +323,24 @@
 - **WHY:** Brazed socket joints hide partial-bond voids undetectable without radiography; a submergence-pressure pinhole sprays directly across unshielded panels, tripping propulsion power needed to drive the hull upward.
 - **PROOF:** The USS Thresher (SSN-593) Court of Inquiry traced the loss sequence to a likely engine-room silver-braze piping failure spraying pressurized seawater onto electrical panels, triggering an automatic reactor scram and establishing the NAVSEA SUBSAFE full-penetration weld standard. ([source](https://archive.navalsubleague.org/2012/the-fatal-thresher-deep-dive-different-ocean-different-outcome))
 
+### `SHIP-160` — marine_machinery_flooding_stability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on bilge pumps or unmonitored deck scuttles to contain ingress where unarmored below-waterline sea-suction piping runs inside vehicle holds.
+- **WHEN:** Rolling in heavy seas with an unlogged open watertight deck scuttle above a vehicle hold housing an unprotected emergency fire pump 22 feet below the waterline.
+- **WHY:** Initial ingress floats lashed vehicles off the deck; adrift vehicles act as battering rams that sever the 6-inch sea-suction pipe (~2,600 gpm), outstripping 850-gpm bilge pumps 3:1, sinking freeboard, and submerging cargo-hold ventilation baffles to trigger fatal downflooding.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, 2017): Section 2.4.2 calculated a severed 6-in fire pump inlet 22 ft below waterline admits ~600 long tons/hr (~2,600 gpm) vs 600–850 gpm bilge capacity, sinking freeboard until port cargo-hold ventilation trunks downflooded hold 3. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-162` — electrical_blackout_recovery (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT substitute a non-auto-restarting fuel flushing pump for redundant diesel-generator service pumps, or leave standby HV breakers in Manual in channels.
+- **WHEN:** Operating marine diesel generators on a single flushing pump to avoid stagnant/contaminated booster piping, with standby transformer breaker HR2 in Manual and EDG radiator dampers in series.
+- **WHY:** After a blackout, a flushing pump requires manual restart two decks below the ECR while Manual HV breakers prevent 10-second TR2 auto-failover and a jammed radiator-damper limit switch blocks the 45-second EDG auto-start—causing a second fatal blackout as fuel pressure collapses.
+- **PROOF:** NTSB/MIR-25-40 (MV Dali, 2025): 7-month flushing-pump workaround forced a manual restart two decks down (causing blackout #2), Manual HR1/HR2 cost 48 s vs 10 s auto-transfer, and an un-signaled EDG radiator damper limit switch delayed emergency bus power to 70 s (vs 45 s IMO limit). ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-163` — roro_watertight_integrity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use "negative reporting" ("no deficiency reported means ready for sea") for watertight hull closures, or accelerate to full speed while trimmed by the head.
+- **WHEN:** Departing a single-deck ramp berth with forward ballast tanks flooded for bow-down trim (0.75–0.83 m by head) when bow-door status relies on silence rather than positive bridge verification.
+- **WHY:** Ambiguous handover plus negative reporting lets an asleep crewmember leave bow doors open; accelerating from 14 to 18 knots while bow-trimmed creates squat and a 2-meter bow wave over the spade, flooding an undivided car deck whose free-surface effect capsizes the ship within a minute.
+- **PROOF:** UK DoT Court Report No. 8074 (MV Herald of Free Enterprise, 1987): Standing Order 01.09 negative reporting plus ambiguous Chief/Second Officer handover, 0.75–0.83 m bow trim, and Combinator 6 acceleration to 18 kt drove a ~2 m bow wave over G deck, capsizing the ferry (>90°, 193 fatalities). ([source](https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf))
+
 ### `SHIP-050` — overtaking_and_lookout_watchkeeping (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT follow in the wake of a steamer ahead at night at overtaking speed without verifying whether its masthead lights indicate a tow astern.
 - **WHEN:** When closing on or trailing a slower vessel in a coastal channel at night (e.g., overtaking at 9 mph behind a 5 mph vessel showing stern and side lights).
@@ -358,6 +388,24 @@
 - **WHEN:** Securing semi-exposed weather decks and Ro-Ro cargo holds prior to heavy-weather passages where deck-edge water pooling can occur
 - **WHY:** Localized ingress through a single open scuttle breaks vehicle lashings via buoyancy before gross freeboard drops, turning floating cars into battering rams that rupture internal seawater piping and multiply flooding rates beyond bilge capacity.
 - **PROOF:** NTSB/MAR-17/01 (SS El Faro, October 1, 2015): seawater pooled on the semi-exposed second deck drained through an unsealed watertight scuttle into cargo hold No. 3, floating stowed automobiles off their lashings so loose vehicles ruptured internal seawater piping and accelerated downflooding. ([source](https://maritime-executive.com/article/video-ntsb-meets-to-consider-el-faro-conclusions))
+
+### `SHIP-156` — integrated_bridge_control_transfer (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER transfer propeller thrust control one shaft at a time between touchscreen bridge stations in a congested strait expecting throttles to stay ganged.
+- **WHEN:** Splitting helm and lee-helm duties on an Integrated Bridge and Navigation System (IBNS) touchscreen console while maneuvering near traffic in a Traffic Separation Scheme.
+- **WHY:** Shifting shaft control individually automatically decouples ("ungangs") port and starboard virtual throttles without physical lever mismatch feedback; subsequent speed reductions applied to one slider generate uncommanded asymmetric thrust that turns the vessel rapidly across traffic.
+- **PROOF:** NTSB/MAR-19/01 (USS John S. McCain, 2019): transferring port shaft control between 05:20:32 and 05:20:48 automatically unganged the IBNS throttles; the lee helmsman slowed only port thrust, creating unbalanced starboard thrust that drove DDG 56 port into tanker Alnic MC (10 sailors killed). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1901.pdf))
+
+### `SHIP-158` — hurricane_weather_routing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat scheduled commercial weather-routing graphic packages as current tropical cyclone telemetry without verifying raw NHC advisory issuance timestamps.
+- **WHEN:** Downloading emailed 6-hourly weather routing bundles (e.g., BVS) for storm avoidance when tropical update files are unselected or delayed by captain-to-bridge forwarding.
+- **WHY:** Regular commercial routing bundles embed NHC advisories already ~6 hours stale at delivery, and a server update fault silently duplicated the prior file to create 12-hour latency (plus 5+ hour inbox lag)—convincing the master he was clearing an outdated storm center.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, 2017): Table 4 and Section 1.10.3 showed BVS regular files lagged NHC advisories by ~6 hr, the 0500 Sept 30 file duplicated the 2300 Sept 29 file (12-hr latency), and the 2300 Sept 30 file wasn't downloaded until 0445 Oct 1 before sinking (33 fatalities). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-161` — electrical_blackout_recovery (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER heat-shrink wire-label identification bands over the insulated collar of spring-clamp terminal ferrules in high-voltage switchboard control circuits.
+- **WHEN:** Inspecting spring-clamp terminal blocks on shipboard HV step-down transformer undervoltage release (UVR) loops that pass static checks yet suffer vibration-induced trips.
+- **WHY:** Covering the ferrule's insulated collar increases outer circumference so the conductor pin stops short of full engagement in the spring-clamp gate; hull vibration causes arcing and micro-separation in the 110V DC UVR hold-in loop, instantly tripping both HV and LV main breakers.
+- **PROOF:** NTSB/MIR-25-40 (MV Dali / Key Bridge, 2025): heat-shrink label banding over Wire 1's blue ferrule collar in Terminal Block 381 blocked full insertion, causing intermittent arcing and opening the 110V DC HR1 UVR circuit—triggering underway blackout and Key Bridge collapse (6 fatalities). ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (25)
 

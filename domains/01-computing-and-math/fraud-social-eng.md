@@ -1,9 +1,9 @@
-# Social Engineering & Corporate Fraud (`78` walls · `10` code-provable [12.8%] · `68` informal-only · `22` Diamond S3)
+# Social Engineering & Corporate Fraud (`81` walls · `10` code-provable [12.3%] · `71` informal-only · `22` Diamond S3)
 
 > BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `FRAUD-111` — identity_theft_charging_unit (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER split repeated fraudulent uses of a single stolen payment card obtained in one course of conduct into multiple RCW 9.35.020(1) identity theft counts.
@@ -256,6 +256,24 @@
 - **WHEN:** When a self-directed fintech brokerage scales toward millions of retail accounts with instant ACH deposits and automated customer identification.
 - **WHY:** Missing name-matching on third-party bank links and non-originated ACH deposits lets account-takeover and stolen-ID rings launder funds via illiquid penny stocks and OTM options while understaffed AML teams accumulate multi-month backlogs.
 - **PROOF:** FINRA AWC No. 2019060756501 (March 7, 2025) revealed Robinhood had >19,000 accounts linked to third-party bank accounts transferring >$300M without third-party controls, closed >100,000 accounts after reviewing ~2M flagged accounts in a 2021 CIP lookback (finding thousands opened with stolen IDs), staffed only 2 AML analysts for ~1M daily trades (6-month alert lag), and excluded low-priced stocks and away-from-market OTM options from AML surveillance. ([source](https://www.finra.org/sites/default/files/2025-03/robinhood-AWC-030725.pdf))
+
+### `FRAUD-163` — dprk_laptop_farms (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat shipping corporate-locked hardware to a verified U.S. residential address and enforcing residential U.S. IP geofencing as proof that a remote engineer works domestically.
+- **WHEN:** During remote-hire hardware provisioning, MDM enrollment, and continuous VPN/IP geolocation enforcement for distributed engineering teams.
+- **WHY:** DPRK rings recruit U.S.-based facilitators via LinkedIn to host residential "laptop farms" where domestic accomplices unbox, power on, and sign into corporate laptops (or forward devices to Chinese border cities), giving overseas operators genuine U.S. corporate hardware and clean residential U.S. IPs that defeat geolocation controls.
+- **PROOF:** U.S. v. Christina Marie Chapman (DOJ OPA, Jul 24, 2025; 102-month prison sentence): Chapman ran an Arizona laptop farm (>90 corporate laptops seized, 49 shipped abroad including to a Chinese city on the DPRK border) for DPRK IT workers, defrauding 309 U.S. companies including Fortune 500 firms and generating >$17M. ([source](https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue))
+
+### `FRAUD-164` — dprk_stolen_identity_payroll (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume SSN background checks, IRS/SSA wage filings, and U.S. bank direct-deposit routing filter out sanctioned foreign IT operatives.
+- **WHEN:** When vetting remote technical hires or contractors through standard I-9, SSN, tax-reporting, and domestic ACH payroll checks.
+- **WHY:** By pairing stolen or borrowed U.S. citizen identities with a domestic facilitator who receives checks/direct deposits and files IRS and SSA wage reports under those real SSNs, every credit, tax, and banking validation returns clean domestic matches while salaries are laundered overseas.
+- **PROOF:** U.S. v. Christina Marie Chapman (DOJ OPA, Jul 24, 2025): DPRK conspirators used 68 stolen or borrowed U.S. citizen identities, falsely reported millions in wages to the IRS and SSA, forged payroll checks, and routed direct deposits through Chapman's U.S. financial accounts across 309 companies and 2 attempted federal agencies (ICE, FPS). ([source](https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue))
+
+### `FRAUD-165` — proxy_interviewer_and_profile_leasing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on a single live video interview or verified third-party marketplace profile (such as CodeMentor) as proof of ongoing operator identity.
+- **WHEN:** When screening remote engineering candidates or engaging external specialists on freelance coding platforms via one-off video calls.
+- **WHY:** DPRK cells sign formal remote-access contracts to lease verified marketplace accounts and laptops from compliant local collaborators while hiring third-country proxy interviewers and localized VPN port-forwarding—decoupling the person appearing on video from the covert operators executing work behind the machine.
+- **PROOF:** Kudelski Security Threat Research (Jun 30, 2026): researchers obtained signed remote-access contracts showing DPRK actors leasing collaborator laptops/identities to infiltrate CodeMentor (codementor.io) for 1:1 developer sessions, hiring Iran-based external interviewers, and masking C2/access via Astrill VPN port-forwarding and Japanese M247/VPS proxies. ([source](https://kudelskisecurity.com/research/how-dprks-contagious-interview-campaign-targets-developers))
 
 ### `FRAUD-160` — pig_butchering_grooming (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat an early small-value withdrawal or matching crypto rebate from an online trading platform as proof that deposited principal is real or recoverable.

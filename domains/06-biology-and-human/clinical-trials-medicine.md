@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`127` walls · `16` code-provable [12.6%] · `111` informal-only · `24` Diamond S3)
+# Clinical Trials & Medicine (`142` walls · `16` code-provable [11.3%] · `126` informal-only · `28` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (96)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -130,6 +130,30 @@
 - **WHEN:** When advancing nucleoside or nucleotide analogues from short-duration Phase 1/2 safety cohorts into 12-to-24-week chronic dosing studies.
 - **WHY:** Mitochondrial DNA incorporation acts as a delayed cumulative threshold bomb: hepatic and muscle oxidative phosphorylation collapses abruptly after months of silent mtDNA depletion and continues progressing fatally even after immediate drug cessation.
 - **PROOF:** In the fialuridine (FIAU) chronic hepatitis B trial (NEJM 1995, PMID 7565947, N=15 at 0.10 or 0.25 mg/kg/day), short-term Phase 1/2 trials appeared safe, but sudden lactic acidosis and hepatic failure erupted at Week 13; despite emergency drug withdrawal, 7 developed severe hepatotoxicity, 5 died, and 2 required liver transplants, with EM confirming widespread mitochondrial injury. ([source](https://pubmed.ncbi.nlm.nih.gov/7565947/))
+
+### `BIO-197` — food_allergy_immunology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce strict dietary peanut avoidance through infancy in high-risk infants with severe eczema or egg allergy who pass screening.
+- **WHEN:** Infant aged 4–10 months presents with severe eczema, egg allergy, or both without known prior peanut reaction.
+- **WHY:** Delaying oral peanut exposure leaves the infant vulnerable to transcutaneous epicutaneous sensitization through inflamed skin and household dust before gut-associated lymphoid tissue can establish oral tolerance, multiplying clinical allergy risk.
+- **PROOF:** LEAP randomized trial (Du Toit et al., NEJM 2015, as summarized by FARE): among >600 high-risk infants enrolled at 4–10 months with severe eczema or egg allergy, regular peanut consumption reduced age-5 peanut allergy by >80% compared with avoidance (mirroring the 10-fold higher peanut allergy rate in UK avoiders vs Israeli infants). ([source](https://www.foodallergy.org/resources/learning-early-about-peanut-allergy-leap))
+
+### `BIO-202` — herb_drug_interactions (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER co-administer St. John's wort with narrow-therapeutic-index CYP3A4 and P-glycoprotein substrates such as cyclosporine or HIV protease inhibitors like indinavir.
+- **WHEN:** Solid-organ transplant recipient on cyclosporine or HIV patient on indinavir initiates an OTC herbal mood supplement or shows unexplained subtherapeutic trough concentrations.
+- **WHY:** In vitro CYP3A4 induction models underestimate real-world trough collapse because St. John's wort simultaneously upregulates P-glycoprotein (P-gp) drug-efflux expression and transport in vivo, creating a synergistic intestinal-absorption barrier and clearance sink that even P-gp inhibitors like ritonavir fail to fully reverse.
+- **PROOF:** Hennessy et al. (Br J Clin Pharmacol, Jan 2002; healthy-volunteer RCT n=22: 600 mg SJW 3x/day x16 days vs placebo) showed PBMC P-gp expression rose 4.2-fold (MFI 7.0±1.9 to 29.5±14.3, p<0.05) and ritonavir-mediated efflux inhibition fell from 75.4±16.4% to 23.9±15.3% (p<0.05), explaining steep clinical trough drops in cyclosporine and indinavir. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC1874544/))
+
+### `BIO-204` — food_drug_pharmacokinetics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT attempt to bypass grapefruit-drug toxicity by separating morning grapefruit juice from an evening oral dose of a low-bioavailability CYP3A4 substrate.
+- **WHEN:** Patient taking an oral CYP3A4 substrate with low-to-intermediate baseline bioavailability (<10–30%, e.g., felodipine, colchicine, simvastatin, amiodarone, verapamil) drinks even 200–250 mL of grapefruit juice hours apart from dosing.
+- **WHY:** Grapefruit furanocoumarins undergo CYP3A4 metabolism into reactive intermediates that covalently suicide-inactivate intestinal enterocyte CYP3A4 and trigger rapid protein degradation; restoring first-pass metabolism requires de novo enzyme synthesis over 24–72 hours, and repeated daily intake compounds systemic overdose.
+- **PROOF:** University of Calgary CPT Pearl (2024/2025, citing Bailey et al. CMAJ 2013 & Lundahl et al. Eur J Clin Pharmacol 1995) notes a single 200 mL serving elevates felodipine XR Cmax for >=24 hours, Lown et al. (1997) found 0–8-fold inter-individual variability from baseline gut CYP3A4 levels, and a 50-year-old woman on 0.6 mg/day colchicine drinking 400–500 mL/day developed pancytopenia and AKI (creatinine doubled from 60s to 120). ([source](https://cumming.ucalgary.ca/sites/default/files/teams/127/CPT%20Pearl%20Grapefruit%20Juice.pdf))
+
+### `BIO-206` — exercise_electrolyte_physiology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT administer IV isotonic (0.9%) normal saline as empiric resuscitation for symptomatic exercise-associated hyponatremic encephalopathy unless clear volume depletion is confirmed.
+- **WHEN:** Collapsed athlete presents to a race medical tent or ED with confusion, vomiting, seizures, or blood sodium <135 mmol/L and standard dehydration protocols call for 0.9% saline.
+- **WHY:** In the presence of persistent exercise-induced non-osmotic AVP secretion, infusing 0.9% saline triggers urinary sodium excretion while the distal nephron retains the infused free water—paradoxically worsening fluid retention and driving serum sodium even lower instead of correcting cerebral edema.
+- **PROOF:** Hew-Butler et al. (Frontiers in Medicine, 2017) warn that IV isotonic saline exacerbates fluid retention and urinary sodium excretion during non-osmotic AVP secretion, whereas 100 mL IV boluses of 3% hypertonic saline every 10 min (up to 950 mL in severe encephalopathy) reversed symptoms with zero reported central pontine myelinolysis complications. ([source](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf))
 
 ### `BIO-007` — clinical_trial_inference (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use unadjusted asymptotic variance estimators for g-computation inference in small-sample or low-event-count randomized clinical trial analyses.
@@ -515,6 +539,54 @@
 - **WHY:** Approving an unvalidated biomarker surrogate on an abbreviated 3-week pivot with a 9-year confirmatory deadline and an overbroad disease label triggers medical revolt, label retraction, and payer National Coverage Determination denial—gutting commercial viability.
 - **PROOF:** Per the Dec 2022 House Joint Staff Report, after an Apr 7, 2021 council rejected traditional approval for Aduhelm, FDA pivoted on Apr 28 to accelerated approval (June 7, 2021) without reconvening AdComm, despite Feb 2018 FDA guidance calling beta-amyloid unreliable; broad labeling was narrowed July 7, 2021, and $56k/yr pricing ($12B/yr Medicare risk) ended in CMS non-coverage. ([source](https://oversightdemocrats.house.gov/imo/media/doc/2022-12-29.COR%20&%20E&C%20Joint%20Staff%20Report%20re.%20Aduhelm.pdf))
 
+### `BIO-198` — food_allergy_immunology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a 12-month hiatus from peanut consumption after early childhood tolerance automatically erases protection or induces allergy relapse.
+- **WHEN:** Child who established peanut consumption from infancy (4–10 months) through age 5 undergoes a prolonged temporary avoidance period.
+- **WHY:** Early dietary introduction during infancy induces durable immunological oral tolerance rather than transient desensitization, so protection persists across extended avoidance rather than resetting to baseline sensitivity.
+- **PROOF:** LEAP-On (Persistence of Oral Tolerance to Peanut, FARE summary): children who consumed peanut from infancy through age 5 and then strictly avoided peanut foods for a full year from age 5 to age 6 remained 74% less likely to have peanut allergy than lifelong avoiders. ([source](https://www.foodallergy.org/resources/learning-early-about-peanut-allergy-leap))
+
+### `BIO-199` — pediatric_infectious_disease (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer bactericidal antibiotics to clear gut Clostridium botulinum when infant botulism is suspected—and DO NOT delay antitoxin pending stool confirmation.
+- **WHEN:** Afebrile infant <12 months presents with acute constipation (90% of cases), poor suck, ptosis, weak cry, and hypotonia mimicking neonatal sepsis.
+- **WHY:** Bactericidal antibiotics lyse vegetative C. botulinum cells inside the intestinal lumen and release a sudden bolus of intracellular botulinum neurotoxin, accelerating neuromuscular and respiratory paralysis while clinicians wait days for mouse-bioassay stool confirmation.
+- **PROOF:** MSD Manual Professional Edition (citing Rao et al., CDC MMWR Recomm Rep 2021;70(2):1–30): stool confirmatory testing takes days so treatment must not wait, and antibiotics are withheld because they may lyse C. botulinum in the gut and increase toxin availability. ([source](https://www.msdmanuals.com/professional/infectious-diseases/anaerobic-bacteria/infant-botulism))
+
+### `BIO-201` — pediatric_infectious_disease (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT withhold or delay Human Botulism Immune Globulin (BIG-IV / BabyBIG) beyond early admission while pursuing exhaustive MRI, EMG, or stool toxin bioassays.
+- **WHEN:** Hospitalized infant presents with clinical hallmarks of infant botulism (constipation, bulbar weakness, descending hypotonia) before lab assays return.
+- **WHY:** BIG-IV only neutralizes circulating unbound neurotoxin, not toxin already internalized at motor endplates; delaying infusion while waiting days for confirmatory stool tests locks in weeks of avoidable paralysis, mechanical ventilation, and ICU morbidity.
+- **PROOF:** Arnon et al. (NEJM 2006, PMID 16452558, N=122 California RCT + N=382 open-label study): BIG-IV given within 3 days cut mean hospital stay from 5.7 to 2.6 weeks (P<0.001), ICU stay by 3.2 weeks (P<0.001), mechanical ventilation by 2.6 weeks (P=0.01), tube/IV feeding by 6.4 weeks, and hospital charges by $88,600 (open-label <=7 days: 2.2 weeks). ([source](https://pubmed.ncbi.nlm.nih.gov/16452558/))
+
+### `BIO-203` — herb_drug_interactions (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on combined oral contraceptives as sole pregnancy protection during concurrent standard-extract St. John's wort use, even in long-term adherent pill users.
+- **WHEN:** Woman stabilized on ethinyl estradiol/progestin oral contraceptives (>3 months) starts St. John's wort and develops breakthrough bleeding or assumes botanicals do not affect hormonal contraception.
+- **WHY:** St. John's wort induces CYP3A4 clearance of both ethinyl estradiol and progestins proportionally to systemic CYP3A induction, triggering intermenstrual bleeding, follicular maturation, and probable ovulation—while negative studies using low-hypericin extracts create false reassurance across standard commercial preparations.
+- **PROOF:** Hall et al. (Clin Pharmacol Ther, Dec 2003; n=12 women on Ortho-Novum 1/35 + SJW 300 mg 3x/day) observed breakthrough bleeding rise from 2/12 to 7/12 women, with midazolam oral clearance over twice as high in bleeders (215.9±66.5 vs 97.5±37.2 L/h, p=0.005); Berry-Bibee et al. (Contraception, Dec 2016) confirmed follicular growth and probable ovulation. ([source](https://scholarcommons.towerhealth.org/gme_int_med_resident_program_read/380/))
+
+### `BIO-205` — food_drug_pharmacokinetics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume switching from grapefruit to lime juice or citrus marmalade eliminates CYP3A4 drug-interaction risk, or trust a negative acute (<1-hour) co-ingestion screen.
+- **WHEN:** Patient on tacrolimus or another narrow-margin CYP3A4 substrate avoids whole grapefruit but consumes lime juice, Seville oranges, pomelos, or citrus marmalade, or an interaction study tests only <1 h co-exposure.
+- **WHY:** While 6',7'-dihydroxybergamottin (DHB) inhibits CYP3A4 >=85% within 30 minutes, bergamottin (BG)—present without DHB in foods such as lime juice—exhibits delayed, substrate-dependent onset that spares or activates certain substrates for <1 hour before catching up to >=70% inhibition and 40–50% enzyme degradation hours later.
+- **PROOF:** Paine et al. (J Pharmacol Exp Ther, 2005; PMID 15485894) showed in CYP3A4 Caco-2 cells that bergamottin spared/activated midazolam 1'-hydroxylation at <1 h yet hit >=70% inhibition by 3 h with 40–50% CYP3A4 protein loss after just 30-min exposure; Peynaud et al. (2007, in UCalgary CPT Pearl) reported severe tacrolimus overdosage from 1.5 kg of masked-grapefruit orange marmalade over 1 week. ([source](https://pubmed.ncbi.nlm.nih.gov/15485894/))
+
+### `BIO-207` — immunoassay_supplement_interference (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rule out acute myocardial infarction on a normal or low troponin value alone if the patient takes biotin supplements and the hospital runs an unmitigated streptavidin-biotin immunoassay.
+- **WHEN:** Patient with acute chest pain or ischemic symptoms has unexpectedly normal/low troponin while taking multivitamins, hair/skin/nail formulas (serum biotin >1 ng/mL), or therapeutic biotin up to 300 mg/day (>1,000 ng/mL).
+- **WHY:** Sandwich troponin immunoassays built on biotin-streptavidin capture rely on biotinylated antibodies anchoring to a streptavidin solid phase; high circulating biotin saturates streptavidin binding sites, preventing capture of the troponin-antibody complex and yielding a life-threatening false-negative troponin while historical IVD validation only tested 30 µg/day dietary levels (<1 ng/mL).
+- **PROOF:** FDA Safety Communications (Nov 2017, Nov 2019) and FDA Guidance for Industry (Oct 2020) document continued adverse event reports of falsely low troponin results on unmitigated assays (e.g., Cardiac STATus SPECTRAL'S TROPONIN I K014105, Nano-Check AMI cTnI K102131) and recommend testing up to 3,500 ng/mL biotin (3x the >1,000 ng/mL level seen at 300 mg/day). ([source](https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference))
+
+### `BIO-208` — immunoassay_supplement_interference (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT diagnose or treat hyperthyroidism from suppressed TSH and elevated free T4/T3 results that clash with a euthyroid clinical exam without first checking for biotin supplementation.
+- **WHEN:** Clinically euthyroid patient taking OTC hair/skin/nail supplements or high-dose biotin presents with a Graves'-like biochemical panel (falsely low TSH paired with falsely elevated free T4/T3).
+- **WHY:** Excess serum biotin produces opposite directional errors across immunoassay formats: in sandwich assays (such as TSH) free biotin blocks antibody capture to generate falsely LOW readings, whereas in competitive assays (such as free T4/T3) it displaces labeled analog to generate falsely HIGH readings—perfectly mimicking primary hyperthyroidism.
+- **PROOF:** FDA Guidance for Industry (Oct 2020, citing Piketty et al. 2017, Chun 2017, and Barbesino 2016) and FDA Safety Communications (Nov 2017, Nov 2019) document spurious endocrine immunoassay profiles from supplement-elevated serum biotin (>1 ng/mL to >1,000 ng/mL) causing misdiagnosis and inappropriate patient management. ([source](https://www.fda.gov/media/127915/download))
+
+### `BIO-209` — anticoagulation_nutrition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER instruct patients on warfarin therapy to strictly eliminate all dietary vitamin K rather than maintaining a stable, consistent daily vitamin K intake.
+- **WHEN:** Patient on maintenance warfarin therapy exhibits erratic INR swings or abruptly cuts out all green vegetables after hearing that vitamin K counteracts warfarin.
+- **WHY:** Stripping dietary vitamin K to near zero removes the physiological buffer against minor intake fluctuations, amplifying relative INR volatility and bleeding risk whenever small unrecognized vitamin K pulses occur—whereas steady daily phylloquinone intake (~65–80 µg/day) lets warfarin dosing equilibrate stably.
+- **PROOF:** Booth & Centurelli (Nutr Rev, 1999; PMID 10568341) established that consistent dietary vitamin K intake meeting 65–80 µg/day is the standard practice for stable anticoagulation, while Booth (Nutr Rev, 2010; PMID 20384848) and Lurie et al. (Br J Clin Pharmacol, 2010) highlight randomized trial evidence that dietary vitamin K guidance stabilizes unstable oral anticoagulation beyond CYP2C9/VKORC1 genetics. ([source](https://pubmed.ncbi.nlm.nih.gov/10568341/))
+
 ### `BIO-016` — interventional_endoscopy_oncology (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN:** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
@@ -581,7 +653,7 @@
 - **WHY:** Polyester-based polyurethane (PE-PUR) sound-abatement foam inside the air path degrades under heat, humidity, and especially ozone cleaning, releasing inhalable black particulates and invisible toxic/carcinogenic VOCs; however, abruptly stopping life-sustaining ventilators without a replacement causes immediate hypoxic fatality.
 - **PROOF:** FDA Class I Recall (June 2021) and April 9, 2024 federal district court Consent Decree impacting 15 million Philips Respironics CPAP, BiPAP, and ventilator devices globally; Philips reported a deceptive 0.03% complaint rate in 2020 prior to FDA section 518(a) testing orders. ([source](https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/foam-testing-summary-recalled-philips-ventilators-bipap-machines-and-cpap-machines))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -738,6 +810,24 @@
 - **WHEN:** Building or using Computerized Provider Order Entry (CPOE) workflows for pediatric weight-based medication dosing connected to automated pharmacy dispensing.
 - **WHY:** Automation bias flips human safeguards upside down: instead of catching absurd quantities, downstream pharmacists and nurses assume that because the EHR allowed the order and the dispensing robot counted 38.5 pills, a hidden clinical indication must justify it. Without hard, non-overridable physiological dose ceilings, digital automation accelerates lethal errors through every human checkpoint.
 - **PROOF:** UCSF Benioff Children's Hospital 38-fold Bactrim overdose case (2003, documented in Robert Wachter's 'The Digital Doctor'): a confusing weight-based EHR dropdown caused a resident to order 160 mg/kg instead of 4 mg/kg for 16-year-old Pablo Garcia; the pharmacy robot dispensed 38.5 pills and the bedside nurse trusted the computerized verification, causing a grand mal seizure and respiratory arrest. ([source](https://nursing.ucsf.edu/scienceofcaring/news/ucsf-and-others-strive-create-true-health-care-teams))
+
+### `BIO-200` — pediatric_infectious_disease (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT dismiss constipation plus subtle weak suck or head lag in an exclusively breastfed 2–4 month old as benign stool spacing—and NEVER give aminoglycosides for empiric sepsis coverage.
+- **WHEN:** Exclusively breastfed 2–4 month old develops multi-day constipation followed by quieter demeanor, poor latch/suck, and head lag.
+- **WHY:** Exclusive breastfeeding paradoxically correlates with higher infant botulism susceptibility via intestinal microbiome composition permitting spore germination, while empiric aminoglycosides directly compound presynaptic neuromuscular junction blockade and precipitate respiratory arrest.
+- **PROOF:** Don't Forget the Bubbles (2014/2026, citing Underwood et al., Pediatrics 2007;120:e1380 at Children's Hospital LA: 52 untreated vs 15 BIG-IV infants over 30 years): identifies exclusive breastfeeding as a risk factor (due to flora permitting spore germination), warns aminoglycosides worsen neuromuscular blockade, and shows BIG-IV within 10 days cuts ICU/ventilation stay. ([source](https://dontforgetthebubbles.com/infantile-botulism/))
+
+### `BIO-210` — endocrine_botanical_toxicity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER overlook black licorice, herbal teas, or licorice-flavored smoking-cessation candies when evaluating refractory hypokalemia, metabolic alkalosis, and hypertension with suppressed renin and aldosterone.
+- **WHEN:** Patient presents with unexplained severe hypokalemia (<2.6 mmol/L), metabolic alkalosis, and new or worsening hypertension while aldosterone and renin levels are paradoxically suppressed.
+- **WHY:** Glycyrrhizin (and glycyrrhetinic acid) inhibits renal 11β-hydroxysteroid dehydrogenase type 2 (11β-HSD2), blocking conversion of active cortisol into inactive cortisone; because cortisol binds mineralocorticoid receptors with equal affinity to aldosterone, local cortisol excess triggers pseudohyperaldosteronism with sodium retention and renal potassium wasting despite suppressed endogenous aldosterone.
+- **PROOF:** Albahlawan et al. (Cureus, Nov 2024; PMC11533832) report a 78-year-old man consuming daily licorice for smoking cessation who presented with BP 172/87 mmHg, serum K+ 2.3 mmol/L, metabolic alkalosis, and suppressed aldosterone/renin—differentiating pseudohyperaldosteronism from Conn's syndrome; Sontia et al. (J Clin Hypertens, 2008) confirm the 11β-HSD2 mechanism. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11533832/))
+
+### `BIO-211` — endocrine_botanical_toxicity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT expect oral/IV potassium chloride supplementation and standard antihypertensives (e.g., amlodipine) alone to normalize licorice-induced hypokalemia and hypertension while glycyrrhizin exposure or unblocked renal ENaC wasting persists.
+- **WHEN:** Patient's serum potassium stays <2.6 mmol/L and blood pressure remains 166–189/87–98 mmHg across days 1–4 of aggressive potassium repletion and calcium-channel-blocker therapy.
+- **WHY:** Ongoing cortisol stimulation of renal mineralocorticoid receptors keeps apical epithelial sodium channels (ENaC) maximally active, routing supplemental potassium straight into urinary excretion and sustaining volume-expanded hypertension until glycyrrhizin is stopped and distal ENaC/MR blockade (e.g., amiloride) is introduced.
+- **PROOF:** Albahlawan et al. (Cureus, Nov 2024; PMC11533832) documented serum K+ stuck at 2.3, 2.5, 2.3, and 2.4 mmol/L with BP 166–189/87–98 mmHg across hospital days 1–4 despite amlodipine and oral/IV K+ replacement, recovering to K+ 3.0–3.4 mmol/L and BP 135/90 mmHg only after stopping licorice and starting amiloride on day 5. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11533832/))
 
 ### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.

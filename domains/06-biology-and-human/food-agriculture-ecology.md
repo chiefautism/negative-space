@@ -1,9 +1,9 @@
-# Food Safety, Agriculture & Ecology (`149` walls · `0` code-provable [0.0%] · `149` informal-only · `14` Diamond S3)
+# Food Safety, Agriculture & Ecology (`154` walls · `0` code-provable [0.0%] · `154` informal-only · `15` Diamond S3)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `AGRI-021` — raw_dairy_pathogen_control (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
@@ -58,6 +58,12 @@
 - **WHEN:** Enforcing biosecurity reporting and eradication rules for soil-borne pathogens that permanently devalue infected farmland
 - **WHY:** When positive detection triggers uncompensated crop destruction and multi-decade land obsolescence, growers face existential incentives to conceal outbreaks or walk away from unquarantined fields—allowing floodwater, tools, and migrating labor to spread spores far faster than regulators can trace.
 - **PROOF:** FAO Food Outlook (Nov 2019, pp. 13–14): because Fusarium TR4 lacks any fungicide cure and ruins banana land for decades, "farms are abandoned without reporting and without being adequately quarantined," driving unreported spread across 17 countries including Colombia (Aug 2019), affecting 70% of plantations in Guangdong/Hainan and wiping out a 1,500-ha Mozambique farm within 4 years. ([source](https://openknowledge.fao.org/server/api/core/bitstreams/8c53fac1-1ecc-4014-b675-7773ab2dbd0c/content))
+
+### `AGRI-247` — ruminant_internal_medicine (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT withhold aggressive IV fluid resuscitation because a grain-overloaded cow has a distended, fluid-splashing rumen, and DO NOT combine oral antacids with IV sodium bicarbonate or attempt lavage in standing severe cases
+- **WHEN:** Cattle within 2–48 hours of acute grain/apple/bread-dough engorgement showing fluid-splashing left flank, ruminal pH <=5, sluggish palpebral reflex, and heart rate >120 bpm
+- **WHY:** L- and D-lactate accumulation creates a steep osmotic gradient that pulls intravascular water into the rumen, mimicking fluid fullness locally while causing lethal hemoconcentration and shock systemically; meanwhile, standing tube lavage risks fatal aspiration pneumonia and leaves compacted grain fermenting in the ventral sac.
+- **PROOF:** Constable (Merck Veterinary Manual, reviewed Jun 2022 / updated Sept 2026) documents that hyperosmolar ruminal lactate draws fluid into the rumen causing 10%–12% systemic dehydration and anuria (requiring up to 60 L/450 kg IV electrolytes/1.3% NaHCO3), warns oral/intraruminal antacids are undesirable alongside IV NaHCO3, and specifies rumenotomy over tube lavage in standing severe cattle to avoid aspiration and incomplete grain removal. ([source](https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants))
 
 ### `AGRI-001` — appliance-thermodynamics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -208,6 +214,24 @@
 - **WHEN:** Coordinating shared headwater reservoirs and downstream irrigation withdrawals across newly fragmented political jurisdictions
 - **WHY:** Upstream headwater controllers and downstream irrigation states optimize opposing seasonal release schedules, ignoring basin-wide environmental minimums and accelerating downstream salinization and toxic dust generation until binding interstate compacts restore joint allocation.
 - **PROOF:** UN Chronicle ("Dry Tears of the Aral", 1999/2017): after 1991 independence across the 690,000 km² Aral basin, upstream headwater states (Tajikistan, Kyrgyzstan) and downstream cotton/grain states (Uzbekistan, Kazakhstan, Turkmenistan) locked into competing withdrawals, leaving 3.5 million residents facing salt-dust storms, anemia, and collapsed fisheries until the 1995 Nukus framework. ([source](https://www.un.org/en/chronicle/article/dry-tears-aral))
+
+### `AGRI-249` — equine_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow horses access to trace cattle/poultry feed containing monensin or assume an acutely asymptomatic horse survived low-dose ionophore cross-contamination
+- **WHEN:** Equine barns receiving bulk grain from multi-species feed mills, sharing augers/buckets with cattle or poultry rations, or horses showing unexplained sweating, poor performance, or arrhythmias
+- **WHY:** Monensin acts as a Na+/H+ antiporter that floods cardiomyocytes with intracellular calcium; horses are 10–40x more sensitive than cattle, so sub-lethal exposure that causes no immediate colic can silently necrose myocardium and trigger fatal arrhythmias or sudden heart failure weeks later under exercise.
+- **PROOF:** Mercer & Carnevale (Merck Veterinary Manual, reviewed Sept 2022 / updated Sept 2025) report equine monensin LD50 is 2–3 mg/kg (vs 20 mg/kg in dogs and 20–80 mg/kg in cattle), noting that while cattle/poultry use monensin safely to prevent coccidiosis and lactic acidosis, feed-mill mixing errors or low-dose equine ingestion cause delayed cardiac failure and sudden death with no antidote. ([source](https://www.merckvetmanual.com/pharmacology/antibacterial-agents/ionophores-use-in-animals))
+
+### `AGRI-250` — ovine_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rule out chronic copper toxicosis in sheep based on safe current feed tests, normal serum copper, or non-elevated post-crisis liver copper, and NEVER feed sheep cattle/swine/goat rations (>25 ppm Cu or Cu:Mo >10:1)
+- **WHEN:** Sheep found dead or showing icterus, red/brown urine, and brown blood following routine shearing, transport, weather extremes, or multi-species mineral access
+- **WHY:** Ovine hepatocytes avidly store copper with minimal biliary excretion for up to 18 months without symptoms; stress abruptly ruptures lysosomes, dumping massive copper into red blood cells (15–20x plasma rise) while depleting hepatic stores and outlasting the original culprit feed, fooling both serum and liver copper assays.
+- **PROOF:** dvm360 Proceedings (Aug 2009) reports sheep accumulate copper in hepatocyte lysosomes for up to 18 months on feeds >25 ppm Cu or Cu:Mo >10:1 before shearing/transport triggers a 15–20x RBC copper surge, Heinz-body hemolysis, and "gun-metal blue" kidneys; AST/GGT rise 9 weeks early, whereas serum Cu (>2.0 ppm) is transient, post-release liver Cu drops, and current feed often tests normal. ([source](https://www.dvm360.com/view/copper-toxicity-sheep-and-goats-proceedings))
+
+### `AGRI-251` — ruminant_nutrition_medicine (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT dismiss feedlot ruminal acidosis simply because ruminal or serum lactate concentrations measure normal (0–5 mM), and DO NOT treat moderate ruminal lactate itself as purely toxic in high-nitrate rations
+- **WHEN:** Feedlot cattle showing depressed chewing activity, erratic dry-matter intake, diarrhea, and increased laminitis at ruminal pH 5.0–5.4 with borderline blood pH
+- **WHY:** Subacute ruminal acidosis is driven by volatile fatty acid accumulation (150–225 mM) and impaired ruminal wall VFA/bicarbonate exchange rather than D-lactic acidemia, so lactate assays read normal while subclinical rumenitis progresses; conversely, moderate lactate protects ruminants on high-nitrate forage by donating electrons to detoxify nitrite.
+- **PROOF:** Hernández et al. (ScientificWorldJournal 2014, PMC4247954, Table 1 & Section 3) contrast acute acidosis (pH <5.0, lactate 50–120 mM, VFA <100 mM) against subacute ruminal acidosis (pH 5.0–5.4, normal lactate 0–5 mM, elevated VFA 150–225 mM), and show physiological lactate acts as an essential electron donor reducing nitrite to ammonia to prevent nitrate toxicity. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4247954/))
 
 ### `AGRI-003` — baking-chemistry (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat applesauce (pectin) as a mechanism-equivalent drop-in substitute for oil in cakes or pie crusts expecting identical crumb and tenderness.
@@ -365,7 +389,7 @@
 - **WHY:** CIP fluids cannot penetrate tight mechanical compression interfaces between bolted faceplates and flat gaskets or rough non-continuous in-house splash-guard welds, allowing microbial biofilm to survive inside crevices and continuously re-seed every "certified clean" post-pasteurization batch.
 - **PROOF:** FDA Form 483 Observation 12 for Blue Bell Creameries Broken Arrow, OK (May 22, 2015): Freezer 1 was logged "clean" following CIP wash and sanitization on Mar 20, 2015, yet disassembling the front faceplate on Mar 22, 2015 revealed black mold-like organic residue trapped on the flat white gasket sealing the faceplate to the freezer body. ([source](https://www.fda.gov/files/about%20fda/published/Blue-Bell-Creameries--Inc.--Brenham--TX-483-Response-dated-5-22-15.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (85)
+## Tier A — Empirical Failure Modes & Postmortems (86)
 
 ### `AGRI-238` — supplier_audit_blindspots (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on state inspection registries or single-facility audits as proof of oversight across a supplier's full processing footprint
@@ -510,6 +534,12 @@
 - **WHEN:** Evaluating imported vertebrate predators to suppress native insect pests in open agricultural ecosystems
 - **WHY:** If the pest inhabits upper crop stalks while the predator forages on the ground, pest suppression fails completely; meanwhile the toxic invader poisons naive native apex predators and consumes beneficial insectivores, degrading ecosystem resilience and worsening secondary pest damage.
 - **PROOF:** Australian Cane Toad Biocontrol Postmortem (1935 Queensland introduction; ResearchGate analysis): imported from Hawaii to suppress native grey-backed cane beetles (Dermolepida albohirtum), ground-dwelling Rhinella marina could not reach beetles feeding high on sugar cane stalks while rapidly multiplying across Australia, poisoning native quolls, goannas, and snakes and eating beneficial predators of other crop pests. ([source](https://www.researchgate.net/publication/344503827_A_famous_failure_Why_were_cane_toads_an_ineffective_biocontrol_in_Australia))
+
+### `AGRI-248` — ruminant_internal_medicine (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT declare grain-overloaded cattle cured when appetite returns at day 3–4 or omit parenteral thiamine and bacterial rumenitis prophylaxis
+- **WHEN:** Feedlot or dairy cattle recovering from transient ruminal pH <=5.0 acidosis or abrupt transition onto finely ground corn/barley/wheat rations
+- **WHY:** Acidic chemical rumenitis destroys the mucosal barrier and enriches thiaminase-producing bacteria, so cattle that survive the initial shock often suffer delayed thiamine-deficiency polioencephalomalacia, fatal fungal rumen wall invasion at days 3–5, or portal Fusobacterium translocation producing lethal liver abscesses weeks later.
+- **PROOF:** Constable (Merck Veterinary Manual 2022/2026) reports that unadapted cattle can die from 10 kg of ground grain, notes ruminal thiaminase overproduction requires 5–10 mg/kg IM/IV thiamine q3h, and warns of fatal mycotic rumenitis relapse in 3–5 days; Bowen (OSU Small Ruminant Team, 2021) documents delayed Fusobacterium necrophorum hepatic abscesses and chronic laminitis weeks to months later. ([source](https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants))
 
 ### `AGRI-029` — cookware-maintenance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT dry-heat a non-stick pan without adding a small amount of oil first.

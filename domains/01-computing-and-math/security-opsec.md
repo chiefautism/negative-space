@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`380` walls · `248` code-provable [65.3%] · `132` informal-only · `86` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`390` walls · `249` code-provable [63.8%] · `141` informal-only · `87` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (271)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (279)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:crypto_poc_script`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -448,6 +448,12 @@
 - **WHEN:** When packaging or ingesting upstream open-source C/C++ release tarballs into Linux distributions and build pipelines
 - **WHY:** Autotools/M4 scripts and generated configure files inside distribution tarballs often differ substantially from Git HEAD, giving attackers a stealth channel to assemble binary payloads only at tarball-build time while keeping Git diffs clean.
 - **PROOF:** Rapid7 Apr 1, 2024 CVE-2024-3094 advisory: in XZ Utils 5.6.0 and 5.6.1, the Git repository held only obfuscated second-stage test-file artifacts while the activating M4 build macro was injected exclusively into the signed release tarballs, hijacking liblzma to interfere with sshd authentication via systemd. ([source](https://www.rapid7.com/blog/post/2024/04/01/etr-backdoored-xz-utils-cve-2024-3094/))
+
+### `SEC-550` — build_release_integrity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat Git source-control audits plus release-tarball SHA-256 verification as proof that distributed builds match reviewed repository code.
+- **WHEN:** Downstream packagers build from maintainer-uploaded release tarballs containing generated autotools or packaging scripts absent from Git tags.
+- **WHY:** Generated release scripts excluded from version control create an unreviewed gap between Git and distribution archives; SHA-256 verification on the tarball only confirms faithful download of a release artifact that may diverge from audited Git history.
+- **PROOF:** wal.sh (2026) documents CVE-2024-3094 in xz-5.6.0.tar.gz (Feb 24, 2024) and 5.6.1 (Mar 9, 2024), where a modified build-to-host.m4 absent from Git injected the backdoor during dpkg/rpm builds, proving asset hashes verify only what was uploaded, not source control. ([source](https://wal.sh/research/dependency-management-history/))
 
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
@@ -1265,6 +1271,12 @@
 - **WHY:** Supporting international characters in domain names introduces cross-script homographs and heterographs that appear identical or confusable to users while resolving to different underlying hosts.
 - **PROOF:** readme.zh.md (网络 section): cites 'IDN 很疯狂' noting that international characters in domain names mean supporting homographs (同形异义词) and heterographs (异形异义词). ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
 
+### `SEC-552` — package_registry_supply_chain (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT configure package managers to query private and public registries concurrently without explicit scope isolation, index priority, and public name reservation.
+- **WHEN:** Builds combine private registries with public fallbacks (`--extra-index-url` or dual upstreams) while internal package names leak via public bundles or CI output.
+- **WHY:** Standard resolvers compare versions across configured sources and select the highest version number or public match; registering a leaked internal name on a public index with a higher version lets external actors execute install scripts inside private CI pipelines.
+- **PROOF:** Endor Labs (2026) documents Alex Birsan's 2021 dependency confusion campaign compromising >35 enterprises including Apple, Microsoft, and PayPal (>$130,000 bounties), and the Dec 2022 PyTorch nightly compromise where a malicious PyPI torchtriton package stole SSH keys for 5 days. ([source](https://www.endorlabs.com/learn/dependency-confusion-how-attackers-poison-your-build))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1607,6 +1619,36 @@
 - **WHY:** Under SAML federation, cloud providers implicitly trust any assertion signed by the on-prem IdP certificate; compromising the on-prem signing key via a third-party network monitor lets attackers mint arbitrary cloud admin sessions with zero cloud-side vulnerability.
 - **PROOF:** Microsoft Jan 20, 2021 Solorigate deep dive: the trojanized SolarWinds.Orion.Core.BusinessLayer.dll update activated TEARDROP/RAINDROP in customer networks, enabling attackers to compromise on-premises AD FS signing certificates and forge Golden SAML tokens to impersonate any user into cloud SaaS services while bypassing MFA. ([source](https://www.microsoft.com/en-us/security/blog/2021/01/20/deep-dive-into-the-solorigate-second-stage-activation-from-sunburst-to-teardrop-and-raindrop/))
 
+### `SEC-548` — vulnerability_management (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT deploy high-noise automated security scanners or CI-less private advisory forks onto resource-strapped OSS maintainers without impact triage.
+- **WHEN:** Volunteer maintainers without security backgrounds manage upstream dependency alerts and private vulnerability disclosures under severe time constraints.
+- **WHY:** False-positive alert floods and private security forks without CI runners break tests and induce triage fatigue, pushing overwhelmed maintainers to disable security features, blindly auto-merge untested fixes, or abandon maintenance.
+- **PROOF:** Ayala et al. (arXiv:2409.07669v2, 2025) surveyed n=80 and interviewed n=22 GitHub Advisory Database maintainers (11 lone maintainers): scanner false-positive noise (L=24, I=10) and private forks lacking CI/CD drove PSF disabling, untested security PR merges, and maintainer departure. ([source](https://arxiv.org/html/2409.07669v2))
+
+### `SEC-549` — maintainer_burnout_succession (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT grant commit, release-signing, or domain-DNS authority to a helpful contributor simply because third-party accounts pressure a burned-out sole maintainer.
+- **WHEN:** An unpaid solo maintainer discloses health or bandwidth exhaustion on a mailing list while unfamiliar accounts agitate to elevate one active patch author.
+- **WHY:** Patient adversaries pair multi-year benign contributions with coordinated sock-puppet harassment that weaponizes maintainer guilt over slow releases, coercing unvetted handover of release keys, fuzzing notifications, and project domains.
+- **PROOF:** Russ Cox's XZ timeline (2024): between Oct 2021 and Mar 2024, "Jia Tan" built trust via clean patches while sock puppets "Jigar Kumar" and "Dennis Ens" pressured Lasse Collin after his June 8, 2022 mental-health note, gaining commit access (Dec 2022), release control (Mar 2023), and DNS control (Jan 2024). ([source](https://research.swtch.com/xz-timeline))
+
+### `SEC-553` — package_registry_supply_chain (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT auto-install newly published dependency versions without a release-age cooldown or retain maintainer recovery tied to unmonitored email domains.
+- **WHEN:** CI pipelines immediately resolve semver ranges upon registry publish or depend on dormant packages registered to personal maintainer domains.
+- **WHY:** Zero-cooldown resolution lets stolen maintainer tokens propagate self-replicating worms faster than registry takedowns can react, while expired maintainer email domains allow attackers to re-register the domain and reset passwords on long-dormant packages.
+- **PROOF:** wal.sh (2026) documents the May 2022 PyPI ctx takeover via an expired maintainer email domain (prompting PyPI domain-expiry unverification Aug 18, 2025) and the Sep 2025 Shai-Hulud npm worm via stolen tokens, driving release cooldowns in pnpm 10.16.0 (Sep 2025), npm 11.10.0 (Feb 2026), and Bundler 4.0.13 (Jun 2026). ([source](https://wal.sh/research/dependency-management-history/))
+
+### `SEC-555` — idp_incident_containment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT keep Okta or directory Sync servers online for operational continuity once an identity provider shows signs of Super Admin compromise.
+- **WHEN:** Immediately after anomalous admin activity, unauthorized SSO sessions, or credential-sniffing indicators appear on IdP or directory sync hosts.
+- **WHY:** When attackers already hold Super Admin access on IdP sync agents, they capture credentials and password changes live in transit; leaving sync infrastructure running to avoid customer disruption feeds newly rotated passwords straight to the adversary and delays the inevitable cold severance until after hypervisor encryption begins.
+- **PROOF:** MGM Resorts SEC Form 8-K (Oct 5, 2023) & ALPHV statement via Univ. of Hawaii West Oahu (Nov 2023): ALPHV admitted sniffing passwords on MGM Okta servers; MGM's subsequent emergency shutdown of Okta Sync servers halted hotel/casino operations in September 2023, cutting occupancy from 93% to 88% and causing ~$100M Adjusted Property EBITDAR impact plus <$10M Q3 advisory fees. ([source](https://www.sec.gov/Archives/edgar/data/789570/000119312523251667/d461062d8k.htm))
+
+### `SEC-557` — brandjacking_and_cross_registry_factory (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on Levenshtein typosquatting filters or npm-only monitoring to detect state-sponsored malicious open-source packages.
+- **WHEN:** When screening unfamiliar utility dependencies or relying on package-registry scanners across polyglot engineering environments.
+- **WHY:** State-backed campaigns replaced crude misspellings with plausible ecosystem-adjacent "brandjacking" (suffix additions, version mimicry), maintainer account takeovers on mega-packages, and simultaneous "factory model" deployment into less-monitored registries like Go Modules, crates.io, and Packagist.
+- **PROOF:** Sonatype Research (Jun 3, 2026) & CSA Research Note (Apr 9, 2026): only 9% of brandjacking packages rely on misspellings (favoring suffix addition like buffer-utilities and express-denv); UNC1069 ported >1,700 malicious packages across 5 registries (npm, PyPI, Go, crates.io, Packagist) and hijacked an axios maintainer on Mar 31, 2026 (~100M weekly downloads) to inject plain-crypto-js. ([source](https://www.sonatype.com/blog/lazarus-groups-latest-brandjacking-campaign-on-npm))
+
 ### `SEC-391` — rex_duster_inversion_and_aiming (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT hold a compressed-air spray duster upright or blast blindly against the door without adjusting gap offset when using R-134a vapor to trip an interior passive thermal REX sensor.
 - **WHEN:** Testing or exploiting an electronically locked door equipped with an interior passive infrared REX sensor using standard canned duster.
@@ -1631,7 +1673,13 @@
 - **WHY:** Defaulting to customer-fault attribution during early isolated reports allows an attacker operating inside the provider's own support or control plane weeks of undetected dwell time across additional tenants.
 - **PROOF:** Okta Nov 3, 2023 Root Cause timeline: Okta Security initially attributed 1Password's Sep 29, 2023 alert to customer malware/phishing, did not correlate BeyondTrust's Oct 2 report across multi-meeting triage (Oct 2-11), and only uncovered the compromised support-system service account on Oct 16—19 days after first alert—after a third customer reported on Oct 12 and BeyondTrust shared an IP IOC on Oct 13. ([source](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/))
 
-## Tier A — Empirical Failure Modes & Postmortems (101)
+### `SEC-556` — ide_and_githook_autoexec (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT clone or open an untrusted interview repository in a host IDE or run local git commands outside an isolated, credential-free container.
+- **WHEN:** Before opening a candidate-assessment folder in VS Code or running git commit/checkout on cloned third-party repositories.
+- **WHY:** Even if a developer avoids running npm install or starting the application, weaponized .vscode/tasks.json workspace configs and .githooks/pre-commit or .husky scripts trigger silently on IDE folder trust or routine git commands, immediately pulling host-specific RATs (InvisibleFerret/BeaverTail).
+- **PROOF:** SOC Prime / OpenSourceMalware & Kudelski Security (2026): Lazarus Contagious Interview and TaskJacker repos embedded .githooks/pre-commit scripts fetching OS-specific payloads from precommit.vercel.app/settings/{mac,linux,windows}?flag=5 on git commit, alongside .vscode/tasks.json auto-triggers and npm prepare backdoors. ([source](https://socprime.com/active-threats/lazarus-group-uses-git-hooks-to-hide-malware-dprks-contagious-interview-and-taskjacker-campaign-is-now-hiding-its-second-stage-loader-inside-git-hooks-that-download-invisibleferret-and-beave/))
+
+## Tier A — Empirical Failure Modes & Postmortems (103)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -2148,6 +2196,18 @@
 - **WHEN:** When provisioning sandbox/test cloud tenants and auditing legacy OAuth application consents across enterprise directories
 - **WHY:** Forgotten proof-of-concept OAuth apps often keep broad production scopes (like full Exchange access) while living in unmonitored, MFA-exempt test tenants that attackers can reach with basic password spraying.
 - **PROOF:** Analysis of Microsoft's Jan 2024 Midnight Blizzard breach disclosure: SVR-linked actors ran a low-volume password spray against a forgotten, MFA-less legacy non-production test tenant account, found a legacy test OAuth application retaining elevated permissions to corporate Microsoft 365, and abused that OAuth trust to read senior leadership and security-team emails. ([source](https://d0tslash.dev/posts/midnight-blizzard-and-the-solarwinds-lesson-we-forgot))
+
+### `SEC-551` — build_release_integrity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exempt binary test fixtures or autoconf compile-probe scripts from strict review and deterministic generation checks.
+- **WHEN:** Projects accept opaque hex-edited test vectors without readable generators or run inline C compile tests inside configure scripts to gate OS sandboxing.
+- **WHY:** Opaque test directories normalize unreviewable binary blobs that can store fragmented payload stages, while syntax typos in autoconf feature probes silently fail open—shipping builds with kernel sandboxing disabled without failing compilation.
+- **PROOF:** Russ Cox's XZ timeline (2024) shows Jia Tan merged hidden backdoor payloads inside binary test files on Feb 23 and Mar 9, 2024 under an existing "created by hand with a hex editor" convention, and broke Landlock sandbox detection on Feb 28, 2024 via a subtle C typo in configure. ([source](https://research.swtch.com/xz-timeline))
+
+### `SEC-554` — sbom_dependency_identity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT track CVE exposure or OSI license compliance using bare legacy package names and versions after a relicensing fork splits an upstream codebase.
+- **WHEN:** Organizations consume foundation forks alongside legacy-named artifacts sharing common pre-fork version baselines in SBOM pipelines.
+- **WHY:** Identical legacy names and version strings silently conflate diverging security-patch backports and incompatible OSI versus source-available licenses, invalidating vulnerability matching and legal compliance gates unless PURLs disambiguate fork lineage.
+- **PROOF:** Safeguard (2026) documents post-fork CVE backport gaps between Elasticsearch and OpenSearch, diverging fixes between Redis and Valkey, and SBOM inventory drift where ambiguous identifiers like "redis 7.2" fail to distinguish forked codebases unless PURLs are updated. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
 
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.

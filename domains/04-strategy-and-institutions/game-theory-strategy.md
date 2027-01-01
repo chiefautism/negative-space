@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`137` walls · `48` code-provable [35.0%] · `89` informal-only · `44` Diamond S3)
+# Game Theory & Mechanism Design (`140` walls · `48` code-provable [34.3%] · `92` informal-only · `45` Diamond S3)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (86)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
 
 ### `GAME-002` — algorithmic_game_theory (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -148,6 +148,12 @@
 - **WHEN:** Structuring creditor sweeteners to achieve >90% participation in a distressed sovereign bond swap.
 - **WHY:** An active RUFO clause turns into a self-imposed settlement trap: offering holdouts better terms triggers mandatory multi-billion-dollar repricing across the entire restructured pool, paralyzing negotiated resolution until the clause expires.
 - **PROOF:** Argentina 2005 & 2010 Exchange Prospectuses (RUFO expiring Dec 31, 2014): obligated Argentina to match any better holdout terms for the 93% who took ~30 cents on the dollar, deadlocking NML Capital settlement until RUFO expired for the 2016 deal. ([source](https://restructuring.weil.com/case-overviews/second-circuit-construes-pari-passu-clause-in-argentine-bond-issuance-but-the-saga-continues/))
+
+### `GAME-200` — common_value_bidding (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prune dominated intermediate bids in adverse-selection negotiations unless you also complete the conditional expectation update on acceptance
+- **WHEN:** When bidding or making take-it-or-leave-it offers where counterparty acceptance reveals their private valuation does not exceed your offer
+- **WHY:** Partial sophistication hurts: eliminating dominated intermediate bids pushes a bidder to an all-in corner bid (e.g., 99 instead of 0), inflicting strictly larger expected losses than naive mid-range heuristic bids when conditional adverse selection is ignored.
+- **PROOF:** Charness and Levin (2005, 12,360 lab bidding observations across 100VT/4VT/2VT) found 63%-80% positive overbidding even in an individual-choice takeover task; in 2VT, partially sophisticated bidders who ruled out intermediate bids and bid 99 instead of 0 lost 24.75 on average vs 17 for naive bidders in 100VT, and starting with 100VT yielded a negative zero-bid learning trend. ([source](http://www.johncbutler.com/Curses/origin_012405.pdf))
 
 ### `GAME-191` — buyer_psychology_indecision (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER escalate FOMO urgency, extra ROI claims, or feature options once an enterprise buyer exhibits moderate-to-high indecision.
@@ -502,6 +508,18 @@
 - **WHEN:** An extended stalemate strains tactical personnel, overtime budgets, or political patience while dialogue remains open
 - **WHY:** Internal logistical exhaustion creates an artificial urgency completely decoupled from risk inside the target room; tactical leaders project their own resource burnout onto the standoff as "stagnation" and override behavioral warnings with kinetic deadlines that trigger mass-casualty outcomes.
 - **PROOF:** DOJ Report to the Deputy Attorney General on the Events at Waco, Texas (Oct 8, 1993): Over the 51-day standoff following the Feb 28 deaths of 4 ATF agents, mounting operational strain and finite resources inside the FBI Hostage Rescue Team drove institutional pressure to force the April 19, 1993 gas insertion despite fierce opposition from negotiators predicting catastrophic fire and mass casualties. ([source](https://www.justice.gov/archives/publications/waco/report-deputy-attorney-general-events-waco-texas))
+
+### `GAME-199` — ultimatum_bargaining (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER propose an asymmetric split giving the counterparty 20% or less assuming rational self-interest guarantees acceptance
+- **WHEN:** In take-it-or-leave-it bargaining or split-the-surplus negotiations where the counterparty holds veto power
+- **WHY:** Because perceived exploitation and autonomy loss carry far stronger psychological weight than equivalent monetary gains, responders willingly incur 100% personal payoff loss to punish unfair proposers via negative reciprocity.
+- **PROOF:** Empirical Ultimatum Game studies integrating Brehm reactance and Baumeister (2001) negativity bias consistently find responders reject unfair splits of 20% or less—causing both parties to receive zero—to punish perceived injustice. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421318/))
+
+### `GAME-201` — winner_curse_mechanisms (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT diagnose persistent overbidding in competitive acquisitions as solely a rival-belief error or solely a conditional-reasoning flaw
+- **WHEN:** When designing auction formats or negotiation protocols where participants keep overbidding despite training on rival rationality or payoff distributions
+- **WHY:** Conditional reasoning ('winning implies rivals held lower signals') and belief formation about rival bidding rules interact super-additively; fixing only one channel leaves the amplifying interaction intact and collapses strategic sophistication.
+- **PROOF:** Koch and Penczynski (2018, Journal of Economic Theory 174(C):57-102) jointly tested transformed common-value auctions removing conditional reasoning and interventions aiding belief formation, showing both cognitive obstacles produce comparable reductions individually and amplify each other when jointly present. ([source](https://ideas.repec.org/a/eee/jetheo/v174y2018icp57-102.html))
 
 ### `GAME-195` — ultimatum_reactance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER issue hard binary ultimatums or countdown deadlines to an expressive, emotionally dysregulated subject

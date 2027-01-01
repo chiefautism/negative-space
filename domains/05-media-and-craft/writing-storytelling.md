@@ -1,9 +1,9 @@
-# Writing, Storytelling & Craft (`72` walls · `6` code-provable [8.3%] · `66` informal-only · `10` Diamond S3)
+# Writing, Storytelling & Craft (`76` walls · `6` code-provable [7.9%] · `70` informal-only · `12` Diamond S3)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
 
 ### `CRAFT-073` — copyright_first_sale_bundling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on copyright infringement claims or a "premium-only" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies.
@@ -46,6 +46,18 @@
 - **WHEN:** Placing non-artist collector or estate secondary-market inventory on consignment with a leveraged art gallery.
 - **WHY:** Under UCC Article 9, commercial consignments not covered by state artist-consignment trust statutes are treated as unperfected security interests; if the gallery files bankruptcy, its blanket-lien bank can sweep up consigned paintings as gallery inventory ahead of the true owner.
 - **PROOF:** Washington Journal of Law, Technology & Arts analysis of the Salander-O'Reilly Galleries collapse details how NY Arts and Cultural Affairs Law § 12.01 protects artist-consignors via a statutory trust (strengthened after Salander commingled sale proceeds), whereas non-artist collectors and dealers remain exposed to gallery creditors under UCC Article 9 unless protected by a UCC-1 filing. ([source](https://digitalcommons.law.uw.edu/cgi/viewcontent.cgi?article=1219&context=wjlta))
+
+### `CRAFT-127` — copywriting_and_persuasion (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT cut persuasive product or B2B copy down to brief slogans under the assumption that "nobody reads long copy."
+- **WHEN:** Editing high-ticket, B2B, or direct-response pages where stakeholders demand trimming word counts below ~350 words.
+- **WHY:** While ~90% of casual readers skip body copy regardless of length, the remaining ~10% are high-intent prospects who require specifics to convert; short copy starves serious buyers and forfeits the substantive-importance signal conveyed by length.
+- **PROOF:** Ogilvy on Advertising reports that across direct-response split-run tests (invented by Richard Stanton), long copy—explicitly over 350 words in B2B—consistently outsells short copy even though <10% of publication readers read B2B body copy. ([source](https://www.ryandelaney.co/book-notes/ogilvy-on-advertising-david-ogilvy))
+
+### `CRAFT-125` — prose_style_and_cognition (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT substitute longer, rarer thesaurus words or stylized fonts to make prose sound authoritative or intellectual.
+- **WHEN:** Drafting admissions essays, abstracts, or persuasive prose where writers reach for erudite synonyms or decorative fonts.
+- **WHY:** Needless lexical or typographic complexity degrades cognitive processing fluency, and readers unconsciously misattribute that reading friction to lower author intelligence—reversing only if an obvious external fault like low printer toner takes the blame.
+- **PROOF:** Daniel Oppenheimer's 2005 Applied Cognitive Psychology study (DOI: 10.1002/acp.1178) across 5 experiments (graduate applications, sociology abstracts, Descartes translations, Times New Roman vs. italicized Juice font, and low printer toner) found needless complexity lowered author intelligence ratings. ([source](https://www.sciencedaily.com/releases/2005/10/051031075447.htm))
 
 ### `CRAFT-072` — comic_character_rights (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER pitch self-developed comic characters and accept flat per-page fees or narrow print royalties without a written contract defining derivative and film rights.
@@ -119,7 +131,13 @@
 - **WHY:** Brutal vendor crunch cannot compress physically bounded render and compositing queues, forcing incomplete shots into opening-night DCPs and humiliating mid-run theatrical patches after critical reception is already sealed.
 - **PROOF:** Cats VFX crunch postmortem (Pajiba, Dec 2019): Rushed into a holiday release under round-the-clock crunch at MPC rendering digital fur and facial blending, director Tom Hooper tweaked CGI after theaters had already premiered the film and rushed updated files mid-run, yet Cats grossed only ~$75M globally. ([source](https://www.pajiba.com/film_reviews/why-do-they-look-like-that-we-have-to-talk-about-the-terrible-vfx-of-cats.php))
 
-## Tier A — Empirical Failure Modes & Postmortems (32)
+### `CRAFT-124` — narrative_structure (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER connect adjacent story beats with "and then" instead of causal "therefore" or adversative "but" transitions.
+- **WHEN:** Outlining 3-act beat boards where scenes appear chronologically plausible but lack causal necessity from prior beats.
+- **WHY:** "And then" chaining decouples scene outcomes from character choices, eliminating forward momentum and turning feature narratives into episodic sketch montages where viewers cannot feel why any scene matters.
+- **PROOF:** In their March 6, 2014 NYU masterclass, South Park creators Trey Parker and Matt Stone reported auditing every beat on their 3-act writers' room whiteboard so transitions use "therefore" or "but", noting "and then" guarantees a boring script. ([source](https://speakola.com/arts/matt-stone-trey-parker-nyu-writing-class-2014))
+
+## Tier A — Empirical Failure Modes & Postmortems (33)
 
 ### `CRAFT-004` — editorial_feedback_and_voice (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rewrite a cross-gender character's voice solely on unblinded "sounds written by a man/woman" critiques without running an anonymous or pen-name blind test.
@@ -216,6 +234,12 @@
 - **WHEN:** When a visual style relies on uncanny photorealistic blending of human faces onto non-human motion-captured bodies.
 - **WHY:** By the time a late teaser exposes revulsion at global scale, render pipelines and vendor capacity are already locked into final delivery quotas, leaving zero schedule runway to re-engineer character anatomy.
 - **PROOF:** Cats trailer & release postmortem (Pajiba, 2019): When the first trailer debuted in July 2019 ahead of a rushed December holiday window, the digital-fur "uncanny valley" character designs triggered immediate mass ridicule that late post-premiere CGI tweaks could not reverse, ending at ~$75M worldwide. ([source](https://www.pajiba.com/film_reviews/why-do-they-look-like-that-we-have-to-talk-about-the-terrible-vfx-of-cats.php))
+
+### `CRAFT-126` — character_and_stakes (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT write a climactic moral dilemma where genre or franchise expectations make the hero's virtuous choice a foregone conclusion.
+- **WHEN:** Drafting Act II–III turning points in family, franchise, or hero films where audiences already assume the happy return.
+- **WHY:** Predictability extinguishes dramatic tension regardless of plot spectacle; only by giving the opposing choice an undeniable, lived emotional truth can the audience momentarily believe the protagonist might defect.
+- **PROOF:** In Catmull (HBR R0809D, 2008), Toy Story 2 stalled because audiences knew a Disney/Pixar hero would return to Andy; tension only clicked when new leads added Jessie's "When She Loved Me" abandonment backstory, making the Japan museum feel like a real choice. ([source](https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf))
 
 ### `CRAFT-044` — narrative_tension_and_pacing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT eliminate narrative dissonance and unresolved tension when writing a low-stakes or antagonist-free slice-of-life story

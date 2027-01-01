@@ -1,9 +1,9 @@
-# Nutrition & Drug Interactions (`70` walls · `0` code-provable [0.0%] · `70` informal-only · `10` Diamond S3)
+# Nutrition & Drug Interactions (`78` walls · `0` code-provable [0.0%] · `78` informal-only · `17` Diamond S3)
 
 > Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `NUTR-050` — topical_miconazole_warfarin_cyp2c9 (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER prescribe oromucosal or topical miconazole for oral candidiasis to patients stabilized on warfarin without discontinuing or preemptively reducing warfarin and monitoring INR closely.
@@ -53,11 +53,53 @@
 - **WHY:** Hyperforin activates nuclear PXR to transcriptionally upregulate hepatic and intestinal CYP3A4 and P-glycoprotein over a 10-to-14-day lag; short trials miss the delayed >50% immunosuppressant drop that triggers irreversible allograft rejection.
 - **PROOF:** Tacrolimus interaction review (PMC9611668) & Ruschitzka/Barone case (PMID 10981246): 3-4 days of 900 mg/day SJW showed no CYP3A4 effect, whereas 14 days at 600 mg/day cut tacrolimus AUC by 57.8%; 4-8 weeks of SJW caused subtherapeutic cyclosporine, kidney-pancreas rejection, and permanent return to dialysis. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668/))
 
+### `NUTR-146` — chemoprevention_toxicology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prescribe high-dose beta-carotene supplements for lung cancer chemoprevention in active smokers based on observational dietary epidemiology.
+- **WHEN:** Current smoker exhibits low dietary carotenoid intake or low baseline serum beta-carotene and a preventive regimen extrapolates produce-consumption correlations to isolated beta-carotene pills.
+- **WHY:** Although endogenous serum beta-carotene in the ATBC placebo arm correlated inversely with lung cancer, pharmacological 20 mg/day dosing raises serum beta-carotene >10-fold and inverts the direction of effect in smoker lung tissue, increasing both lung cancer incidence and ischemic heart disease mortality.
+- **PROOF:** ATBC Study Group (NEJM, 1994; PMID 8127329; n=29,133 Finnish male smokers aged 50–69 followed 5–8 years, 876 lung cancers) found 20 mg/day beta-carotene caused an 18% higher lung cancer incidence (95% CI 3% to 36%) and 8% more total deaths, while alpha-tocopherol 50 mg/day gave no lung cancer reduction (-2%, 95% CI -14% to 12%). ([source](https://pubmed.ncbi.nlm.nih.gov/8127329/))
+
+### `NUTR-147` — chemoprevention_toxicology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER combine high-dose beta-carotene with preformed vitamin A (retinyl palmitate) in current/former heavy smokers or asbestos-exposed workers expecting synergistic chemoprevention.
+- **WHEN:** High-risk tobacco- or asbestos-exposed patient receives combined antioxidant/retinoid capsules supported by earlier preneoplastic bronchial or buccal-smear biomarker studies.
+- **WHY:** Short-term preneoplastic biomarker reversals fail to predict late-stage carcinogenesis in chronically damaged airway epithelium; supraphysiological beta-carotene plus retinyl palmitate acts as a tumor-promoting detriment rather than an antioxidant shield in smokers and asbestos workers, forcing early trial termination.
+- **PROOF:** CARET trial (U.S., terminated early in Jan 1996 after ~4 years across 18,314 current [60%] and former [39%] heavy smokers plus 22% asbestos-exposed workers taking 30 mg/day beta-carotene + 25,000 IU retinyl palmitate) showed 28% more lung cancers and 17% more deaths versus placebo (Vainio, Scand J Work Environ Health, 1996). ([source](https://www.sjweh.fi/Beta-carotene-and-cancer-risk-or-protection-,238892,0,2.html))
+
+### `NUTR-148` — exercise_electrolyte_physiology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT instruct endurance or recreational exercisers to "drink as much as possible" or consume fluids ahead of thirst during prolonged physical activity.
+- **WHEN:** Athlete in a marathon, ultramarathon, football practice, military march, short bike ride, or yoga class forces scheduled fluid intake at aid stations despite absent thirst.
+- **WHY:** Exercise stress, pain, nausea, heat, IL-6 release, NSAIDs, and SSRIs drive non-osmotic arginine vasopressin (AVP) secretion that blocks renal free-water excretion despite hypo-osmolality; drinking beyond sweat and urine losses expands total body water, diluting plasma sodium <135 mmol/L and precipitating fatal hyponatremic encephalopathy.
+- **PROOF:** Hew-Butler et al. (Frontiers in Medicine, Mar 2017) report EAH deaths in charity marathoners, high school football players, a Ranger trainee, and a 19-km cyclist, plus asymptomatic EAH (<135 mmol/L) in 67% of 15 ultramarathoners, 70% of 30 junior rowers, 33% of 10 rugby players, and 11% of 1,089 Ironman triathletes; Knechtle et al. (Medicina, 2019) note cerebral edema below 120 mmol/L and fatal respiratory arrest below 110–115 mmol/L. ([source](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf))
+
+### `NUTR-149` — exercise_electrolyte_physiology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume commercial sports drinks or heavy oral sodium supplementation prevent symptomatic hyponatremia in an athlete who overdrinks fluids.
+- **WHEN:** Endurance competitor or athlete with prior exercise-associated hyponatremia relies on electrolyte sports drinks (~18 mmol/L Na+) or oral salt capsules while continuing high-volume fluid consumption.
+- **WHY:** Commercial sports drinks remain profoundly hypotonic (~18 mmol/L Na+) compared to plasma (~135–145 mmol/L), so under non-osmotic AVP-mediated water retention, excess fluid volume still dilutes serum sodium; sweat is also hypotonic and up to one-fourth of body sodium sits in dynamic non-osmotic bone/skin/cartilage stores.
+- **PROOF:** Hew-Butler et al. (Frontiers in Medicine, 2017) cite Hoffman et al.'s 161-km ultramarathon study showing EAH was unrelated to total sodium intake, plus a clinical case in which a runner with prior EAH followed a sports nutritionist's high-dose supplemental sodium regimen yet still developed symptomatic EAH when overhydrating. ([source](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf))
+
+### `NUTR-152` — endurance_hydration_electrolytes (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT follow fixed aid-station hydration schedules ("drink every mile" or ahead of thirst) during marathons and ultra-endurance events lasting over 4 hours
+- **WHEN:** Slower (>4 hour) marathoners or recreational endurance athletes consuming >3 L of water or hypotonic sports drinks across every mile marker and gaining body weight mid-race
+- **WHY:** Prolonged exercise stimulates non-osmotic vasopressin (AVP) secretion that impairs renal free-water excretion; forcing hypotonic fluids (even commercial sports drinks, which remain hypotonic to plasma) dilutes extracellular sodium below 135 mmol/L and risks fatal cerebral edema.
+- **PROOF:** Rosner (2019, Trans Am Clin Climatol Assoc, PMID 31516170) and Boston Marathon cohort data (Almond et al., 2005, NEJM, PMID 15829535, n=488) showed 13% developed EAH (<=135 mmol/L Na+; 0.6% <=120 mmol/L), driven by race weight gain (OR 4.2), >3 L intake, and >4:00h finish time (OR 7.4) regardless of sports-drink vs water composition. ([source](https://pubmed.ncbi.nlm.nih.gov/31516170/))
+
+### `NUTR-153` — redox_adaptation_supplementation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT megadose exogenous Vitamin C (1,000 mg/day) and Vitamin E (235 mg/day) antioxidants during endurance training blocks to protect muscles from oxidative stress
+- **WHEN:** Endurance training blocks where athletes take daily high-dose antioxidant supplements alongside high-intensity intervals (>90% HRmax) and steady-state runs
+- **WHY:** Exercise-generated reactive oxygen species (ROS) act as mandatory upstream redox signaling triggers for MAPK1 and PGC-1alpha transcription; scavenging them with high-dose exogenous vitamins silences cellular mitochondrial biogenesis while masking the molecular deficit behind normal short-term VO2max tests.
+- **PROOF:** Paulsen et al. (2014, J Physiol 11-wk double-blind RCT, n=54, PMID 24492839) found daily 1,000 mg Vitamin C + 235 mg Vitamin E blunted vastus lateralis mitochondrial biogenesis markers COX4 (-13% vs +59% placebo) and PGC-1alpha (-13% vs +19% placebo, p<=0.03) plus MAPK1 and CDC42 mRNA, even though short-term VO2max rose similarly (+8% vs +8%). ([source](https://pubmed.ncbi.nlm.nih.gov/24492839/))
+
 ### `NUTR-144` — food_drug_interactions (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER advise separating grapefruit juice consumption from oral CYP3A4-substrate medications by a few hours to avoid toxicity
 - **WHEN:** When patients taking felodipine, simvastatin, lovastatin, or tacrolimus consume grapefruit at breakfast and take pills later
 - **WHY:** Grapefruit furanocoumarins cause mechanism-based irreversible degradation of intestinal enterocyte CYP3A4 without triggering compensatory gene transcription, so morning juice maintains presystemic drug-exposure spikes for 24 to 72+ hours regardless of dose timing.
 - **PROOF:** Lown et al., J Clin Invest 1997 (PMID 9153299) & Bailey/PMC2147024: grapefruit juice cuts small-bowel enterocyte CYP3A4 protein by 47% within 4 hours and 62% over 6 days with zero mRNA upregulation; 30% inhibition remains at 24 hours and full recovery takes 3-7 days of de novo protein synthesis. ([source](https://pubmed.ncbi.nlm.nih.gov/9153299/))
+
+### `NUTR-151` — endurance_pharmacology_renal (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ingest prophylactic ibuprofen or other NSAIDs during ultramarathons or prolonged endurance races to preemptively manage muscle soreness
+- **WHEN:** Multi-hour endurance races or hot-weather runs where athletes experience dehydration, weight loss, and reduced splanchnic/renal perfusion while dosing NSAIDs every 4 hours
+- **WHY:** Under endurance-induced hypovolemia and sympathetic renal vasoconstriction, COX-derived prostaglandins are essential to dilate the afferent glomerular arteriole; inhibiting COX with ibuprofen collapses glomerular filtration pressure and precipitates acute kidney injury.
+- **PROOF:** Lipman et al. (2017, Emerg Med J multisite double-blind RCT, n=89 50-mile desert ultramarathon runners taking 400 mg ibuprofen q4h vs placebo, PMID 28679502) found 52% AKI incidence with ibuprofen vs 34% with placebo (18% difference, OR 2.1, NNH=5.5) and higher renal injury severity (14% vs 9% at 2x baseline creatinine). ([source](https://pubmed.ncbi.nlm.nih.gov/28679502/))
 
 ### `NUTR-047` — pgp_inhibitor_dabigatran_hemorrhage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER co-administer full-dose dabigatran (Pradaxa) with the P-gp inhibitor amiodarone (Cordarone) in octogenarians without dose reduction or alternative anticoagulation.
@@ -353,7 +395,7 @@
 - **WHY:** Preformed retinol accumulates slowly in hepatic stellate (Ito) cells over years, activating fibrogenesis and portal hypertension at chronically ingested 25,000 IU/day doses while remaining clinically unsuspected in two-thirds of patients without biopsy fluorescence.
 - **PROOF:** Geubel et al., Gastroenterology 1991 (PMID 2019375): among 41 consecutive vitamin A hepatotoxicity cases (17 cirrhosis, 5 non-cirrhotic portal hypertension, 6 liver-related deaths), cause was suspected at initial interview in only 13 (32%), and cirrhosis occurred down to 25,000 IU/day for 6 years. ([source](https://pubmed.ncbi.nlm.nih.gov/2019375/))
 
-## Tier A — Empirical Failure Modes & Postmortems (10)
+## Tier A — Empirical Failure Modes & Postmortems (11)
 
 ### `NUTR-132` — longevity_epidemiology_interpretation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT cite single-site primate caloric-restriction longevity trials as unconditional proof without accounting for site and control-diet confounders.
@@ -390,6 +432,12 @@
 - **WHEN:** When designing automated EMR refeeding-syndrome alerts or interpreting relative electrolyte-decline criteria in enterally fed adults
 - **WHY:** Relative percentage drops as small as 10% occur in 90% of routine enteral-feeding hospitalizations due to lab draw timing and regression from high-normal baselines, causing severe alert fatigue while failing to isolate organ dysfunction or mortality risk.
 - **PROOF:** Retrospective cohort of 3,854 enterally fed adults (PMC9464262): 90% (3,480/3,854) met the >=10% ASPEN mild RFS threshold and had lower 30-day mortality than non-RFS patients (18% vs 24%, p<0.01); high pre-feeding serum phosphorus paradoxically yielded >6-fold higher odds of >=50% relative drop. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9464262/))
+
+### `NUTR-150` — anticoagulation_nutrition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a warfarin patient who avoids dark green leafy vegetables has minimal or constant dietary vitamin K intake.
+- **WHEN:** Warfarin-treated patient demonstrates unexplained subtherapeutic INR or apparent dietary warfarin resistance while consistently reporting zero consumption of spinach, kale, or broccoli.
+- **WHY:** Dark green vegetables are not consumed daily in many Western diets, yet significant phylloquinone enters unnoticed through plant oils used in baking, margarines, and salad dressings—delivering erratic vitamin K loads that antagonize warfarin despite strict leafy-green avoidance.
+- **PROOF:** Booth & Centurelli (Nutr Rev, 1999; PMID 10568341) showed via food-composition analysis that phylloquinone-rich plant oils and prepared foods made with them (baked goods, margarines, salad dressings) are major unrecognized contributors to dietary warfarin resistance in U.S. diets. ([source](https://pubmed.ncbi.nlm.nih.gov/10568341/))
 
 ### `NUTR-135` — herb_drug_pharmacokinetics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER allow heavy culinary turmeric dosing in transplant recipients stabilized on CYP3A4/P-gp-cleared calcineurin inhibitors

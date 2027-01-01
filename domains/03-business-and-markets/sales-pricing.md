@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`201` walls · `12` code-provable [6.0%] · `189` informal-only · `25` Diamond S3)
+# Sales, Pricing & Negotiations (`212` walls · `12` code-provable [5.7%] · `200` informal-only · `28` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -40,6 +40,18 @@
 - **WHEN:** Closing front-end course buyers into $5,000-$50,000 backend coaching or transferring calls to a closer
 - **WHY:** Under 16 CFR § 310.2(jj) and § 310.6(b)(4)-(5), an upsell during a customer-initiated call is a separate telemarketing transaction that strips the inbound exemption, triggering mandatory upfront oral disclosures and 5-year call/script recordkeeping under § 310.5.
 - **PROOF:** 16 CFR § 310.6(b)(4)-(5), § 310.2(jj), and § 310.5 (5-year recordkeeping); FTC judgments against Lurn/Anik Singal ($14.08M) and Online Trading Academy ($362M) combined TSR counts with FTC Act claims. ([source](https://www.rosenberger.law/blog/tsr-upselling-inbound-calls/))
+
+### `SALES-296` — pricing_and_discounting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER authorize discretionary late-stage price discounts believing they accelerate deal velocity or rescue quota attainment
+- **WHEN:** AEs request 15%-20% price cuts on stalled late-quarter deals claiming price is the final barrier to signature
+- **WHY:** Predictable discounting trains buyers to delay signing to wait for steeper concessions, lengthening sales cycles and CAC payback while forcing reps to close more deals for the same ARR and attracting bargain-hunting cohorts who demand repeat cuts at renewal
+- **PROOF:** Capchase (2025) analyzed 40,000+ B2B SaaS deals across ~400 companies and found a 0.04 correlation between discounting and quota attainment, while an average 17% annual discount elongated sales cycles and CAC payback rather than pulling closes forward ([source](https://www.capchase.com/blog/why-discounting-doesnt-help-your-sales-team-achieve-quota))
+
+### `SALES-301` — retention_benchmarks_and_valuation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume moving upmarket below $250k ACV cuts churn—or ignore low-logo-churn cohorts suffering high dollar contraction
+- **WHEN:** A VC-backed vendor scales ACV from $15k toward $200k while celebrating low logo churn alongside shrinking seat counts or downgrades
+- **WHY:** Growth-at-all-costs capital pulls marginal buyers into the base (depressing retention below bootstrapped peers), gross churn stays stubbornly at 9%-10% across every tier under $250k ACV, and low logo churn with high revenue contraction signals pervasive value decay that halves exit multiples
+- **PROOF:** SaaS Capital's 2025 Retention Benchmarks (>1,000 B2B SaaS firms >$1M ARR, via Livmo 2026) found median GRR flat at 90%-91% from <$12k to $250k ACV before jumping to 95% >$250k, and equity-backed firms trailing bootstrapped peers (90%/101% vs 92%/104% GRR/NRR); Livmo documents 9x vs 4.5x ARR exits on 2% vs 8% churn at 25% growth ([source](https://livmo.com/blog/saas-churn-benchmarks-valuation/))
 
 ### `SALES-288` — value_quantification_timing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT drop a vendor-built ROI calculator or formal financial model late in the cycle to rescue a stalled deal.
@@ -269,13 +281,37 @@
 - **WHY:** Forcing bespoke architecture onto a standardized platform creates compounding technical debt, upgrade breakage, and unmaintainable complexity across every downstream module; after years of sunk cost, the buyer abandons the rollout entirely and blames vendor delivery.
 - **PROOF:** In the Lidl & SAP "eLWIS" postmortem (2011–2018), Lidl abandoned its SAP for Retail HANA rollout after 7 years and ~€500 million ($580M+) in sunk costs because SAP valued inventory at retail price while Lidl insisted on purchase-price accounting—triggering fatal over-customization before reverting to legacy systems. ([source](https://www.panorama-consulting.com/lidl-erp-failure/))
 
+### `SALES-293` — compensation_and_quotas (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT attach step-function commission accelerators or lump-sum bonuses to fixed 90-day calendar resets without trailing demand baselines
+- **WHEN:** Close volume and average discount depth surge in the final 10 days of a quarter while Week 1-3 opening pipeline collapses
+- **WHY:** Non-linear quota jumps make closing on day 89 worth far more to the rep than closing the identical deal on day 91, turning sellers into calendar arbitrageurs who slash prices to pull future demand backward, starve the next quarter, and create undisclosed channel-stuffing exposure
+- **PROOF:** Paul Oyer (1998, Quarterly Journal of Economics) established fiscal-year-end sales spikes tied to price movements; HP Inc. paid a $6M SEC civil penalty in September 2020 (File No. 3-20112) under Item 303 of Reg S-K after undisclosed quarter-end discounting pulled supplies forward and unwinding channel inventory cut Q3-Q4 2016 net revenue by ~$450M ([source](https://manishkumarsingh.com/insights/why-quotas-push-discounts-to-quarter-end/))
+
+### `SALES-294` — compensation_and_spiffs (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch per-deal or tier-crossing sales SPIFFs without explicit gross-margin floors and zero-discount eligibility gates
+- **WHEN:** Sales leadership deploys an end-of-month cash bounty to push reps over an attainment tier without price-integrity locks
+- **WHY:** A rep one deal shy of an incentive cliff rationally concedes a price discount larger than the incremental profit or shifts a Tuesday close to Thursday at 15% off, pocketing the bonus while destroying net gross profit on revenue that did not grow
+- **PROOF:** Ian Larkin (2014, Journal of Labor Economics) studied an enterprise software vendor with accelerating quotas and found timing-and-discount gaming cost 6%-8% of total revenue; Dialboard (2026) models how a $100 SPIFF plus $500 tier bonus induces a 15% ($360) concession on a $2,400 60%-margin deal ([source](https://getdialboard.com/blog/spiff-program-ideas-sales-floor))
+
+### `SALES-295` — pricing_and_deal_desk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT govern discounting solely through CRM headline quote-discount fields or VP percentage approval thresholds
+- **WHEN:** Realized margins and list-price increases erode even though nominal CRM quote discounts sit below approval-matrix limits
+- **WHY:** Reps bypass headline discount caps via off-invoice giveaways—free implementation hours, extended net terms, renewal price caps, and complimentary modules—collapsing true pocket price while escaping CRM tracking, and every 1% price leak destroys over 3x the profit of 1% volume growth
+- **PROOF:** Marn & Rosiello (1992, HBR, 2,463 companies) showed a 1% price cut destroys 11.1% of operating profit vs +3.3% per 1% volume and documented 16.3pp off-invoice leaks halving pocket price; AlixPartners (2024) notes software discounts swallow 20%-30% of gross revenue, and Simon-Kucher (2025, 2,200+ leaders) found <50% price-increase realization ([source](https://resources.rework.com/insights/sales-leadership/discounting-sales-or-pricing-problem))
+
+### `SALES-302` — enterprise_procurement_and_renewals (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on 30-day renewal calendar alerts to manage enterprise SaaS cancellations or seat-reduction notices
+- **WHEN:** Procurement or IT ops initiates vendor utilization and renewal negotiations 30 days prior to contract anniversary date
+- **WHY:** Over half of enterprise B2B SaaS vendors enforce 45-to-90+ day written cancellation windows, silently triggering automatic full-term lock-ins and losing all buyer leverage before internal renewal reviews even begin
+- **PROOF:** TrackDealSignal's 2026/2027 empirical audit of 225 B2B SaaS contracts (Zenodo DOI 10.5281/zenodo.25711518) found a 47.5-day mean advance notice cutoff, with 55.6% (125/225) locking buyers in >30 days early and 53.3% (120/225) requiring 60-90+ days written notice (Finance & Ops 51.6d avg; enterprise suites like Workday, ServiceNow, Coupa, NetSuite at 90d) ([source](https://www.trackdealsignal.com/reports/2027-saas-auto-renewal-benchmark))
+
 ### `SALES-289` — dark_funnel_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume an inbound enterprise RFP or first sales discovery call represents a blank-slate competitive evaluation.
 - **WHEN:** Entering late-funnel competitive bake-offs initiated by buyer procurement or RFP portals where the buyer already defined technical requirements.
 - **WHY:** Buying committees complete nearly two-thirds of their research anonymously before contacting sales, often locking their requirements matrix around a favored incumbent; reps treating the first call as neutral discovery unknowingly serve as "column fodder" to validate a pre-selected rival's price.
 - **PROOF:** 6sense's 2024–2025 B2B Buyer Experience Reports found buyers are 61% to 69% through their purchase journey before speaking to a seller, 81% already have a preferred vendor before first contact, and 80% to 82% of deals are ultimately won by that pre-contact favorite (with 92%–95% of winners already on the Day-One shortlist). ([source](https://6sense.com/science-of-b2b/buyer-experience-report-2025))
 
-## Tier A — Empirical Failure Modes & Postmortems (112)
+## Tier A — Empirical Failure Modes & Postmortems (117)
 
 ### `SALES-101` — llm_upgrade_budgeting (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT discard cached selection-panel scores to run a fresh half-budget audit when certifying whether a child update improves on a selected parent model.
@@ -360,6 +396,12 @@
 - **WHEN:** When a dev shop or agency integrates AI coding or asset-generation workflows into engagements billed strictly per labor hour.
 - **WHY:** Hourly T&M contracts monetize vendor time inputs rather than business outcomes; compressing delivery time with AI directly cannibalizes billable hours and top-line revenue while fixed engineer salaries and tool costs stay flat or rise.
 - **PROOF:** Dev shop postmortems document 30% AI velocity gains directly cutting T&M invoice volume by 30% under fixed payroll; S4 Capital simultaneously cut headcount from ~7,000 to ~6,200 as clients shifted tech budgets and AI compressed staffing demand. ([source](https://runwaybench.com/briefs/dev-shop-utilization-margin-2026))
+
+### `SALES-299` — saas_unit_economics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT scale upfront CAC spend before proving <12-month payback expecting lower churn to rescue near-term cash—nor panic-cut S&M when growth widens burn
+- **WHEN:** A sales-led SaaS firm accelerates rep hiring and sees monthly operating losses widen sharply right as bookings accelerate
+- **WHY:** Because CAC is paid upfront while revenue trickles in monthly, faster bookings deepen the J-curve trough even under perfect execution; conversely, halving churn cannot rescue near-term liquidity because retention savings accrue late in customer life unless annual prepay is collected upfront
+- **PROOF:** David Skok's SaaS Economics Part 2 (and SaaS Metrics 2.0 with NetSuite CFO Ron Gill) shows hiring 2 reps/month ($6k CAC vs $500/mo revenue) creates a $2.6M cash trough peaking at month 21 (32-mo payback), where halving churn doubles cumulative profit yet barely shrinks the early trough unlike 1-year advance payments ([source](https://www.forentrepreneurs.com/saas-economics-2/))
 
 ### `SALES-290` — buying_committee_alignment (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume buyer-led self-service research produces internal alignment across the customer's buying committee.
@@ -846,6 +888,30 @@
 - **WHEN:** Forecasting net revenue retention (NRR) or SaaS multiples during a host platform's multi-year on-prem sunset
 - **WHY:** Existing enterprises keep renewing legacy instances while planning migrations, masking the fact that net-new seat expansions freeze to zero immediately, starving NRR long before the final EOL date arrives.
 - **PROOF:** Empirical Marketplace transaction data from Redmoon Software (pulled Oct 16, 2026) following Atlassian's Sept 2025 Data Center EOL announcement and March 30, 2026 new-customer cutoff shows Data Center renewals fell 21% ($96,015 to $75,751 in Apr–Sep 2026 vs 2025), whereas Data Center seat-tier upgrades collapsed 98.9% ($19,169 to $206) almost immediately. ([source](https://paulclark10x.com/numbers/))
+
+### `SALES-297` — compensation_and_metrics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER compensate SaaS sales reps or rank deal value on Total Contract Bookings (TCV) instead of Committed Monthly Recurring Revenue (CMRR)
+- **WHEN:** AEs offer deep monthly rate cuts in exchange for 2-to-3-year commitments to inflate total Bookings against quota
+- **WHY:** Bookings-based comp values total contract sum over recurring run-rate, actively paying reps to trade down monthly recurring revenue for multi-year duration even though high-MRR annual accounts compound to 2x the revenue over the same horizon
+- **PROOF:** Bessemer Venture Partners' Top 10 Laws for Being "SaaS-y" (Law #1, Fall 2008) shows Bookings ranks a 3-year $5,000/mo deal ($180k) above a 1-year $10,000/mo deal ($120k), even though at >90% renewal rates the $10k/mo account generates $360k over three years, and notes failed SaaS deployments cancel unlike legacy "shelf-ware" ([source](https://www.ueinvestors.com/wp-content/uploads/2012/05/Bessemers_Top_10_Laws_for_Being_SaaS-y.pdf))
+
+### `SALES-298` — quota_timing_and_revenue_recognition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat missed Q1 or Month-1 recurring bookings as recoverable via Q4 closing heroics under flat annual quotas
+- **WHEN:** Sales leadership tolerates slow early-year ramp assuming veteran reps will close enough late-year deals to hit the annual plan
+- **WHY:** Unlike perpetual software where a late-December license deal recovers full-year revenue, a missed SaaS subscription month is permanently unrecoverable—making a dollar of new CMRR closed in Month 1 worth 12x as much in current-year GAAP revenue as a dollar closed in Month 12
+- **PROOF:** Bessemer Venture Partners (Law #3, Fall 2008) models the "Rule of 78s": closing $10k new CMRR per month yields 78 cumulative revenue months ($780k Year-1, $1.44M Year-2 "Rule of 144"), so missing just January's $10k deal permanently erases $120k (15.4%) of Year-1 recognized revenue ([source](https://www.ueinvestors.com/wp-content/uploads/2012/05/Bessemers_Top_10_Laws_for_Being_SaaS-y.pdf))
+
+### `SALES-300` — cohort_economics_and_segmentation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT trust blended company-wide LTV:CAC ratios from early cohorts or deploy one uniform retention playbook across mixed ACV segments
+- **WHEN:** Founders extrapolate high LTV:CAC from ~100 early logos or pour Customer Success headcount into high-churn micro-SMB accounts
+- **WHY:** At 100 customers, 3% monthly churn hides inside 3 easily replaced logos, but at 10,000 customers it becomes a 300-logo monthly treadmill; meanwhile blended LTV:CAC obscures low-ACV segments whose natural churn caps lifetime value, making CAC reduction—not CS spend—the only viable lever
+- **PROOF:** David Skok's SaaS Metrics 2.0 documents HubSpot's 2011-2012 cohort split (VP Brad Coffey): cutting MRR churn from 3.5% to 1.5% worked in SMB via product/price changes, whereas VSB (Very Small Business) had structurally high churn and required lowering CAC via frictionless channel sales; at 100 logos, 3% monthly churn loses just 3 customers ([source](https://www.forentrepreneurs.com/saas-metrics-2/))
+
+### `SALES-303` — enterprise_procurement_and_contracts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sign a multi-year SaaS discount without contractual annual true-down seat rights and explicit AI-tier uplift caps
+- **WHEN:** Finance approves a 2-to-3-year SaaS lock-in for a 10%-20% per-seat discount and standard 3%-5% renewal cap without mid-term reduction clauses
+- **WHY:** Standard enterprise terms allow mid-term seat additions while barring seat reductions, turning a headline discount into net overpayment when teams shrink—while vendors bypass legacy price caps by folding AI features into restructured standard tiers or pricing mid-term add-ons at steep premiums
+- **PROOF:** Optystack (Oct 2026, citing FinOps Foundation SaaS guidance) models a 12.5% 3-yr discount ($105 vs $120/seat on 100 seats) costing $31,500 vs $30,000 on annual contracts if headcount drops 25% in Years 2-3 without reduction rights; Najar (2026, €6B spend / 1,500+ deals) documents 8%-25% AI-driven annual hikes bypassing legacy 3%-5% caps and 15%-20% mid-term add-on markups ([source](https://optystack.ai/blogs/multi-year-saas-contracts-when-they-make-sense))
 
 ### `SALES-013` — B2B Positioning & Top-of-Funnel Messaging (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT lead B2B outbound posts or landing-page headlines with ambiguous industry jargon (e.g., "Robotic Process Automation") without immediately disambiguating software from physical hardware above the fold.

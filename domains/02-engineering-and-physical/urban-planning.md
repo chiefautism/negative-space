@@ -1,9 +1,9 @@
-# Urban Planning & Civic Transit (`97` walls · `13` code-provable [13.4%] · `84` informal-only · `19` Diamond S3)
+# Urban Planning & Civic Transit (`105` walls · `13` code-provable [12.4%] · `92` informal-only · `23` Diamond S3)
 
 > Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (33)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
 
 ### `URBAN-045` — thoroughfare_exaction_waiver_trap (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER condition a subdivision or building permit on developer funding for a planned thoroughfare extension across a floodplain and assume developer compliance waives exaction claims.
@@ -52,6 +52,30 @@
 - **WHEN:** When designing regional transportation investment packages that fund new rail or bus lines to decongest parallel unpriced freeways
 - **WHY:** Any road capacity vacated by riders shifting to new transit momentarily lowers driving time-cost, immediately pulling latent motorists from off-peak hours or side streets back onto the highway and leaving total regional VKT unchanged.
 - **PROOF:** Duranton & Turner (2011, American Economic Review 101(6): 2616–52) econometrically evaluated U.S. metropolitan road and transit supply and found "no evidence that the provision of public transportation affects VKT," concluding that neither added roads nor unpriced public transit alone relieves congestion. ([source](https://www.aeaweb.org/articles?id=10.1257/aer.101.6.2616))
+
+### `URBAN-140` — housing_vouchers_neighborhood_mobility (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expect residential relocation vouchers from high-poverty projects to low-poverty tracts to boost adult earnings or adolescent income without accounting for teenage disruption effects.
+- **WHEN:** Housing mobility programs relocate low-income families with teenagers (ages 13–18) out of public housing into unfamiliar low-poverty neighborhoods.
+- **WHY:** While neighborhood quality acts linearly through cumulative childhood exposure before adolescence, uprooting teenagers mid-secondary school severs established peer, school, and family support networks—producing disruption losses that outweigh remaining exposure years.
+- **PROOF:** Chetty, Hendren & Katz (2016, American Economic Review 106(4): 855–902) evaluated HUD's 1994–1998 Moving to Opportunity RCT (~4,600 families, 5 US cities): experimental vouchers (<10% poverty tracts) raised adult earnings 31% ($99k PV at age 8; ~$302k lifetime) for children moved before age 13, but yielded insignificant or slightly negative impacts for ages 13–18 (ITT income -$967) and zero adult earnings gain. ([source](https://www.aeaweb.org/articles?id=10.1257/aer.20150572))
+
+### `URBAN-141` — traffic_emissions_rationing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT impose permanent weekday license-plate driving bans to cut urban air pollution without blocking household purchases of cheap older second vehicles.
+- **WHEN:** Cities enact multi-year odd-even or digit-based weekday driving bans in markets with abundant cheap used cars and high-income vehicle ownership.
+- **WHY:** A car needed only one day a week is rational to buy used and uninspected rather than new; adding 325,000 older high-emitting vehicles kept on the road across non-banned days and weekends fully offsets the restricted 20% weekday share and raises aggregate emissions.
+- **PROOF:** Lucas W. Davis (2008, Journal of Political Economy 116(1): 38–81) studied Mexico City's Nov 1989 Hoy No Circula ban (1/5 of 2.3M vehicles barred 5 a.m.–10 p.m. one weekday/week): registered vehicles jumped ~19 log points (~21%, ~325,000 extra cars, at most 5% new), shifting the fleet toward older high-emitters (24% of fleet produced 50% of CO; +16% CO/year of age), yielding zero air-quality gain (+3.7% pooled, insignificant), +1.8% gasoline sales, and >$300M/yr ($342M/yr) cost. ([source](https://ideas.repec.org/a/ucp/jpolec/v116y2008i1p38-81.html))
+
+### `URBAN-144` — highway_capacity_induced_demand (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER widen metropolitan interstate highways or major urban roads expecting long-run congestion relief without congestion pricing.
+- **WHEN:** Metropolitan transport authorities fund multi-billion-dollar freeway lane additions to eliminate urban traffic bottlenecks.
+- **WHY:** Aggregate metropolitan demand for vehicle-kilometers is highly elastic: added lane capacity lowers marginal travel-time cost, immediately inducing more trips by existing residents, freight rerouting, and long-run household/firm relocation until peak speeds return to pre-expansion congestion.
+- **PROOF:** Duranton & Turner (2011, American Economic Review 101(6): 2616–2652), analyzing US HPMS data across 228 MSAs (1983, 1993, 2003), established the Fundamental Law of Road Congestion: interstate VKT increases one-for-one with lane-kilometers (IV elasticity ~1.0; preferred OLS 0.86), driven by extra resident driving, commercial traffic, and migration. ([source](https://matthewturner.org/papers/published/Duranton_Turner_AER_2011.pdf))
+
+### `URBAN-147` — urban_pest_public_health_incentives (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay per-unit bounties on detachable pest body parts rather than verifying net population reduction in the target area.
+- **WHEN:** Public health or municipal agencies outsource pest eradication using piece-rate bounties redeemed via tails, pelts, or proxy tokens.
+- **WHY:** When payment tracks a renewable or importable proxy rather than verified pest mortality, rational collectors maximize yield by amputating and releasing breeding adults, smuggling outside stock, and farming the pest—expanding the very hazard the bounty aimed to eliminate.
+- **PROOF:** Michael G. Vann (2003, French Colonial History 4: 191–203): after >19 km of new Hanoi sewers proliferated rats (paid crews peaked at 20,112 rats/day on June 21, 1902), French officials offered 1 cent per rat tail; hunters clipped tails and released live rats to breed, smuggled Tonkin rats, and operated rat farms, leaving more rats and >=263 plague deaths around 1906. ([source](https://www.weirdsciencehistory.com/articles/the-rat-tail-bounty-that-turned-hanoi-into-a-rat-farm))
 
 ### `URBAN-036` — eminent_domain_remainder_damages (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER base a remainder-damages claim in a partial road-easement condemnation on estimated costs of a future screening wall and landscaping.
@@ -203,7 +227,19 @@
 - **WHY:** Skip-stop elevators force residents through unmonitored interior stairwells and shared blind corridors, while eliminating ground-level sanitation and basic safety hardware degrades daily habitability; unowned transitional spaces rapidly convert into predatory choke points that drive out stable families.
 - **PROOF:** Pruitt-Igoe (St. Louis, 1954–1971): value-engineering cut Minoru Yamasaki's landscaping, ground-floor and playground public toilets (pushing children to urinate in elevators and hallways), window screens (several children fell out), and steam-pipe covers while retaining every-3rd-floor skip-stop elevators whose dark galleries became mugging and gang hubs requiring 6-ft barbed-wire fences by 1966. ([source](https://time.com/archive/6839438/environment-the-tragedy-of-pruitt-lgoe/))
 
-## Tier A — Empirical Failure Modes & Postmortems (57)
+### `URBAN-142` — mode_shift_behavioral_substitution (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume partial-day or weekday-only driving restrictions will push car commuters onto buses and rail instead of shifting trips to off-ban hours and private alternatives.
+- **WHEN:** Planners model emissions savings from weekday driving bans by multiplying banned vehicle shares by fixed pre-ban emissions inventories.
+- **WHY:** Drivers with high value of time reject slower public transit in favor of intertemporal substitution (driving more at night, on weekends, and on permitted weekdays) and second-car purchases, invalidating static 20%-reduction compliance models.
+- **PROOF:** Davis (2008, JPE 116(1)): after Mexico City introduced Hoy No Circula in Nov 1989, bus ridership showed no change, metro ridership actually fell ~8%, nights and weekends became dirtier relative to weekday 5 a.m.–10 p.m. ban hours, and days exceeding WHO guidelines did not fall (increasing for CO and SO2). ([source](https://econdse.study/research-papers/hoy-no-circula-davis-2008-the-effect-of-driving-restrictions-on-air-quality-in-mexico-city/))
+
+### `URBAN-145` — public_housing_spatial_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build high-rise public housing blocks with anonymous double-loaded corridors, skip-stop elevators, and undifferentiated superblock grounds lacking territorial boundaries.
+- **WHEN:** Architects design dense multi-family housing around interior hallways, communal elevators serving dozens of units, and open unzoned lawns.
+- **WHY:** Shared circulation zones that belong to neither private apartments nor watched public streets prevent residents from distinguishing neighbors from intruders, destroying informal social control and turning semi-public interiors into unguarded crime vectors.
+- **PROOF:** Oscar Newman's Defensible Space (1972) study of St. Louis's Pruitt-Igoe (built 1950s, 33 high-rise blocks, demolitions started 1972) showed anonymous corridors, shared elevators, and unfenced grounds eliminated territoriality and natural surveillance, diffusing maintenance responsibility and enabling unchecked crime and decay. ([source](https://soztheo.com/theories-of-crime/space-surveillance/defensible-space-theory-oscar-newman/))
+
+## Tier A — Empirical Failure Modes & Postmortems (59)
 
 ### `URBAN-060` — pedestrian_evacuation_design (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT add shortcut corridors to large public venues under the assumption that high-demand pedestrian evacuations are inherently immune to Braess' paradox.
@@ -546,6 +582,18 @@
 - **WHEN:** When state DOTs or municipalities mandate suburban freeway widenings or new interchanges to cure recurring peak-hour bottlenecks
 - **WHY:** Cheaper peak road access accelerates outer-ring sprawl and lengthens average trip distances until even 26-lane corridors become slower than before expansion, whereas raising monetary trip costs or removing central highway capacity shrinks equilibrium traffic volume.
 - **PROOF:** Strong Towns (Aug 25, 2023): widening Houston's Katy Freeway (I-10) in 2011 for $2.8B from 6 to 26 lanes saw 2014 morning commutes lengthen by 25 min (+30%) and afternoon commutes by 23 min (+55%) (with UC Berkeley finding 1% lane-mile growth yields 0.9% long-term traffic growth), whereas Seoul's Cheonggyecheon freeway removal triggered traffic evaporation and London's congestion charge cut driving. ([source](https://archive.strongtowns.org/journal/2023/8/25/induced-demand-and-the-highway-interchange))
+
+### `URBAN-143` — fleet_exemption_leakage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exempt commercial or taxi fleets from urban driving bans when those fleets consist of older, un-catalyzed, hard-driven vehicles.
+- **WHEN:** Cities carve out exemptions for taxis and commercial fleets during private-vehicle restrictions to preserve mobility.
+- **WHY:** Exempting an oversized, aging taxi fleet creates a high-emitting substitution sink where passenger shifts to older, power-tuned, un-catalyzed taxis generate equal or greater per-kilometer pollution than the banned private cars.
+- **PROOF:** Davis (2008, JPE 116(1)) documented that Mexico City's ~75,000 exempt taxis (1 per 100 residents vs. 1 per 600 in NYC) averaged 11 years old vs. 8 for private cars and were predominantly air-cooled VW Beetles without catalytic converters (banned new in the US from 1977), making even modest trip shifts toward taxis undercut private-car reductions. ([source](https://www.perc.org/2008/06/16/driving-restrictions-and-air-quality/))
+
+### `URBAN-146` — urban_renewal_demolition_policy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT reduce superblock housing failures solely to modernist architecture and demolish salvageable social housing stock while ignoring operating-budget and maintenance failures.
+- **WHEN:** Municipalities cite iconic housing-project demolitions to justify razing high-density social housing instead of funding deferred maintenance and mixed-income management.
+- **WHY:** Misattributing fiscal abandonment and municipal neglect to building typology treats demolition as a cure-all, destroying affordable housing stock and allowing cities to shed long-term social operating obligations without fixing underlying poverty concentration.
+- **PROOF:** Campkin, Mogilevich & Ross (The Guardian, Dec 2014) document that the iconic 1972 Pruitt-Igoe implosion demolished only 3 of 33 buildings as part of a redesign, and that reducing fiscal disinvestment, poor upkeep, and concentrated poverty to "architecture killed it" fueled wholesale demolition of hundreds of social housing complexes worldwide. ([source](https://www.theguardian.com/cities/2014/dec/10/pruitt-igoe-st-louis-myth-harder-demolish-social-housing-modernism))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 

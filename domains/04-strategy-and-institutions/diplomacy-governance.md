@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`69` walls · `20` code-provable [29.0%] · `49` informal-only · `18` Diamond S3)
+# Governance, Diplomacy & Institutions (`74` walls · `20` code-provable [27.0%] · `54` informal-only · `21` Diamond S3)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -94,6 +94,24 @@
 - **WHEN:** When a commercial plaintiff sues a foreign state whose diplomatic relations with the United States are interrupted at filing, and the U.S. recognizes that government before the sovereign's dismissal motion is decided.
 - **WHY:** Even though diplomatic relations were interrupted when the state-court suit and asset attachment were initiated, subsequent U.S. recognition of the foreign government and resumption of diplomatic relations prior to adjudication triggers sovereign immunity from process without consent, forcing vacatur of the attachment and dismissal.
 - **PROOF:** Oliver American Trading Co. v. Government of the United States of Mexico, 5 F.2d 659 (2d Cir. 1924) ($1,164,348.90 contract suit and Oct. 1922 attachment dismissed after U.S. recognized Mexico before dismissal motion was decided). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `GOV-122` — crisis_signaling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat public 'costly' crisis pronouncements as higher-fidelity resolve signals than private diplomatic channels or assume private warnings are cheap talk.
+- **WHEN:** During acute multi-week interstate standoffs where leaders issue parallel public speeches, press briefings, and confidential diplomatic notes.
+- **WHY:** Public threats are heavily contaminated by domestic political posturing and information bombardment, degrading their signal-to-noise ratio for adversary elites, whereas private diplomatic channels strip out audience theater and transmit cleaner intent alongside material actions.
+- **PROOF:** Katagiri & Min (American Political Science Review, Feb 2019, Vol. 113, Issue 1, pp. 156–172) digitized over 18,000 declassified documents from the 1958–1963 Berlin Crisis using statistical learning and proved public statements are noisier than private statements, with private messages exerting a larger effect on White House evaluations of Soviet resolve than public pronouncements (and material actions exceeding both). ([source](https://www.cambridge.org/core/journals/american-political-science-review/article/credibility-of-public-and-private-signals-a-documentbased-approach/76AB23437FD33B622000D0EDAAE1EFD0))
+
+### `GOV-123` — deterrence_bargaining (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT issue public verbal red-line threats without concurrent military mobilization or when facing dovish domestic audiences, expecting 'audience costs' to manufacture credibility.
+- **WHEN:** When a popular leader or dovish domestic coalition issues public ultimatums before deploying forces, or publicly demands concessions from an image-sensitive adversary.
+- **WHY:** Public threats generate no meaningful credibility premium over private threats when troops are unmobilized, domestic audiences are dovish, or a leader is popular—while simultaneously generating domestic audience costs on the target regime, foreclosing quiet face-saving concessions and forcing escalation.
+- **PROOF:** Takei (APSA preprint, Aug 2023, N=1,203 U.S. conjoint survey experiment) found public threats yield zero discernible credibility gain over private threats without troop mobilization (only +2.1 percentage points when mobilized, p=0.005), zero significant democratic advantage over dictatorships (p=0.377), and no gain with popular leaders or dovish audiences (+1.6% only with hawks, p=0.086; +2.0% only for unpopular leaders, p=0.009), alongside Kurizaki (2007) showing public demands raise target audience costs. ([source](https://preprints.apsanet.org/engage/api-gateway/apsa/assets/orp/resource/item/64dff605694bf1540c97644b/original/audience-costs-and-the-credibility-of-public-versus-private-threats-in-international-crises.pdf))
+
+### `GOV-126` — civil_military_delegation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expect rising casualties or declining domestic mission popularity to tighten national ROE caveats, nor waste diplomatic capital lobbying collective parliamentary veto bodies to lift them.
+- **WHEN:** When coalition burden-sharing fractures and alliance leaders pressure coalition-governed parliaments or assume falling domestic approval polls explain rigid national restrictions.
+- **WHY:** Delegation discretion tracks institutional veto points rather than public opinion: collective legislatures lock in risk-averse compromises across coalition changes, whereas unpopular executives under single-person delegation actually loosen caveats as public disapproval rises in order to shift operational blame onto theater generals.
+- **PROOF:** Auerswald & Saideman (APSA 2009, pp. 2, 10–11, 32–35) show Germany's collective Bundestag veto structure kept caveats rigid across ruling-coalition turnovers (and extended mandates past elections to mute debate), whereas Canada loosened caveats from 'CAN'T BAT' (24+ hour Ottawa clearances) to 99% theater discretion during Operation Medusa (2006) and France loosened geographic caveats even as domestic mission popularity declined. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
 
 ### `GOV-045` — restricted_domain_arrovian_trap (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** DO NOT assume that restricting voter preference domains away from the unrestricted domain automatically avoids Arrow's dictatorship impossibility
@@ -269,7 +287,13 @@
 - **WHY:** Co-opting the central bank into theatrical consensus neutralizes independent monetary pushback, fuses currency, tariff, and price-control errors into one irreversible package, and compromises monetary credibility for years.
 - **PROOF:** White House tape 273-20 (Aug 12, 1971) and Haldeman diaries analyzed in Abrams & Butkiewicz (2016) document Treasury Secretary Connally coaching Nixon before the Aug 13-15 Camp David summit to conceal that the New Economic Policy was already decided so Fed Chair Arthur Burns—who opposed closing the gold window—would be co-opted into supporting it. ([source](https://lerner.udel.edu/wp-content/uploads/2016/09/The-Political-Economy-of-Wage-and-Price-Controls-sep-25-16.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+### `GOV-125` — escalation_dynamics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT apply deterrence 'sticks' to an adversary without diagnosing whether it perceives its own demands as defensive, nor concede cumulative offensive assets to an aware aggressor.
+- **WHEN:** When policymakers debate between punitive sanctions/force ('sticks') and territorial or economic concessions ('carrots') against a rearming rival with historical grievances.
+- **WHY:** Attribution bias makes states underestimate their own prior aggressiveness and view the rival's reactive hostility as unprovoked malice—so sticks widen a fearful or amnesiac state's war aims, while conceding cumulative resources to a calculating aggressor expands both its offensive reach and its contempt for subsequent warnings.
+- **PROOF:** Van Evera (MIT Security Studies, Sept 1997, synthesizing Robert Jervis Perception and Misperception in International Politics 1976, pp. 58–113) shows that punishing 'neurotic Wilhelmine' states unaware of their own aggression provokes spiral widening, whereas conceding cumulative offensive resources causes aware aggressors' appetites to grow with the eating and makes them dismiss later final threats. ([source](https://web.mit.edu/17.423/www/Archive98/handouts/spiral.html))
+
+## Tier A — Empirical Failure Modes & Postmortems (23)
 
 ### `GOV-039` — sovereign_default_correlation_illusion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER infer heightened cross-sector shock contagion during a sovereign default from unadjusted equity correlations or rely on macro indicators for 30-day risk forecasts
@@ -402,6 +426,12 @@
 - **WHEN:** Holding senior regime officials accountable from Western capitals whose domestic laws authorize universal-jurisdiction prosecution.
 - **WHY:** Slow-walking or skipping criminal prosecution leaves regime officials facing only financial inconveniences rather than arrest risk, weakening accountability and forfeiting a high-leverage legal complement to targeted sanctions.
 - **PROOF:** Middle East Institute panelist Karam urging Western states to move beyond shy initial steps and expedite universal-jurisdiction legal cases alongside Syria sanctions. ([source](https://www.youtube.com/watch?v=n9qui02owjQ))
+
+### `GOV-124` — crisis_deescalation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER insist on symmetrical public linkage for reciprocal strategic withdrawals during an acute nuclear confrontation when asymmetric confidential assurances can close the deal.
+- **WHEN:** During brinkmanship crises where both sides hold vulnerable forward-deployed strategic systems and domestic or alliance audiences equate visible concessions with capitulation.
+- **WHY:** Forcing reciprocal concessions into the public settlement triggers domestic backlash and alliance abandonment fears that make compromise politically fatal for the conceding leader, whereas segregating one side's withdrawal into a confidential undertaking preserves public resolve while removing the opponent's threat.
+- **PROOF:** In the October 1962 Cuban Missile Crisis (U.S. State Department Office of the Historian, cited in Santos 2026), President Kennedy coupled the public non-invasion assurance with a confidential undertaking to withdraw U.S. Jupiter missiles from Turkey—excluded from the public settlement and withdrawn in April 1963—enabling Khrushchev to remove Soviet missiles from Cuba. ([source](https://www.diplomacyandlaw.com/post/security-dilemma-in-international-relations))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

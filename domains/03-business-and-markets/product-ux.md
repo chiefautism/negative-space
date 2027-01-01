@@ -1,9 +1,9 @@
-# Product Design, UX & Human Factors (`71` walls · `2` code-provable [2.8%] · `69` informal-only · `6` Diamond S3)
+# Product Design, UX & Human Factors (`78` walls · `2` code-provable [2.6%] · `76` informal-only · `8` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (12)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (17)
 
 ### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
@@ -16,6 +16,18 @@
 - **WHEN:** Implementing touchscreen control surfaces for coupled physical actuators (dual engines, twin shafts, synchronized valves, or paired motors) across distributed stations
 - **WHY:** Splitting a coupled control across sequential per-channel UI transfers breaks invariant symmetry without physical lever mismatch cues, producing severe uncommanded torque/yaw even though rudder or steering indicators show neutral.
 - **PROOF:** NTSB MAR-19-01 (DCA17PM024) and ProPublica investigation (Dec 20, 2019): transferring propulsion control from helm to lee helm required transferring port and starboard shafts separately via dropdowns, silently unganging the two throttles; when ordered to slow to 10 knots, the lee helmsman slowed only the port shaft while starboard stayed near 20 knots, turning the USS John S. McCain >45 degrees into tanker Alnic MC while rudders read 0 degrees. ([source](https://features.propublica.org/navy-uss-mccain-crash/navy-installed-touch-screen-steering-ten-sailors-paid-with-their-lives/))
+
+### `UX-119` — choice_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat higher browsing stop-rates or dwell time after expanding catalog options as proof of higher purchase conversion
+- **WHEN:** A/B testing an expanded SKU, pricing tier, or menu array where top-of-funnel engagement and clicks rise simultaneously
+- **WHY:** Extensive option arrays attract exploratory curiosity (raising top-of-funnel stop rates) while inducing comparison overload and anticipated regret at commitment time, driving shoppers to defer or abandon checkout rather than choose among near-substitutes.
+- **PROOF:** Iyengar & Lepper (2000) Draeger's Market field experiment (N = 502 passersby, 249 tasters): 60% (145/242) stopped at the 24-jam display vs. 40% (104/260) at the 6-jam display (p < .001), yet only 3% (4) purchased vs. nearly 30% (31) in the 6-jam condition (X2 = 32.34, p < .0001). ([source](https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20%26%20Lepper%20(2000).pdf))
+
+### `UX-120` — onboarding_and_workflows (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT maximize option breadth in self-serve workflows assuming users who convert are equally satisfied with their selection
+- **WHEN:** Designing template pickers, configuration wizards, or optional task selectors presenting 20+ comparable alternatives
+- **WHY:** Extensive arrays push choosers into hurried satisficing while inflating perceived personal responsibility for missing the hypothetical best option, degrading output quality and elevating post-decision regret even among users who complete the flow.
+- **PROOF:** Iyengar & Lepper (2000) Study 2 (N = 193 Stanford students) and Study 3: 74% (of 70) completed the optional essay with 6 topic choices vs. 60% (of 123) with 30 choices (p < .05), limited-choice students wrote higher-quality essays (F(1,124) = 4.18, p < .05), and Study 3 participants chose from 6 vs. 30 chocolates with higher subsequent satisfaction. ([source](https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20%26%20Lepper%20(2000).pdf))
 
 ### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
@@ -71,13 +83,31 @@
 - **WHY:** Moving local discovery, music queues, and daily alarms behind cloud round-trips turns reliable LAN appliances into latency-prone, outage-vulnerable hardware and breaks offline local library playback.
 - **PROOF:** Sonos May 7, 2024 app rewrite shifted speaker control toward cloud infrastructure for Sonos Ace headphones, breaking local speaker discovery, queue editing, local libraries, and morning alarms—contributing to an 8.3% FY2024 revenue drop where Sonos's SEC filing explicitly cited "challenges resulting from our recent app rollout." ([source](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm))
 
+### `UX-121` — navigation_redesign (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER reorganize core navigation layouts and chronological social feeds simultaneously in a single global rollout
+- **WHEN:** Separating personal friend interactions from algorithmic publisher or ad surfaces in a high-frequency daily consumer app
+- **WHY:** Habitual users navigate daily messaging apps via spatial and temporal muscle memory rather than reading UI labels; relocating friend tabs while replacing reverse-chronological sorting breaks automatic motor loops at once and cuts open frequency before re-learning occurs.
+- **PROOF:** Snapchat's 2018 global redesign triggered 1.2M+ Change.org petition signatures, slowed Q1 2018 user additions to 4M (just over half of forecast), missed 194.15M DAU (191M actual) and $244.5M revenue ($230.7M actual) estimates, and sent shares down 22% to $10.96. ([source](https://www.theguardian.com/technology/2018/may/02/shares-snapchat-owner-plummet-redesign-hits-results))
+
+### `UX-123` — community_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER resolve power-user vote manipulation by replacing community submissions with automated mainstream publisher feeds
+- **WHEN:** A concentrated cohort of power curators dominates front-page rankings through coordinated voting or follower cliques
+- **WHY:** Power curators sustain the platform's anti-institutional identity even while gaming it; shifting default visibility to automated publisher feeds alienates both curators and lurkers simultaneously, triggering a zero-switching-cost exodus to the closest pure-community competitor.
+- **PROOF:** After Digg's top 70 power users dominated front-page links, August 2010's Digg v4 deemphasized user submissions for publisher feeds; traffic fell 25% the next month while Reddit grew 230% in 2010, and Digg's monthly uniques fell 90% from peak before a $0.5M sale to Betaworks in July 2012 (down from ~$200M Google talks in 2008). ([source](https://aiinstitute.hbs.edu/platform-digit/submission/the-demise-of-digg-how-an-online-giant-lost-control-of-the-digital-crowd/))
+
+### `UX-124` — trust_and_billing_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT automatically lock user accounts out of previously purchased libraries when customers file payment disputes over dark-pattern charges
+- **WHEN:** Applying automated fraud-prevention account freezes whenever a player or subscriber initiates an issuer chargeback
+- **WHY:** Weaponizing account confiscation against users contesting accidental in-app purchases converts ordinary billing friction into documented retaliatory harm, accelerating collective complaints and explicit injunctive prohibitions from consumer-protection regulators.
+- **PROOF:** The FTC's March 2023 $245M Fortnite order explicitly prohibited Epic Games from blocking consumers from accessing their accounts for disputing unauthorized charges with credit card companies, alongside a separate $275M COPPA penalty. ([source](https://cdn.lawreportgroup.com/acuris/files/Cybersecurity-New/NGL%20Labs%20Epic%20Games.pdf))
+
 ### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
 - **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
 
-## Tier A — Empirical Failure Modes & Postmortems (49)
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
@@ -276,6 +306,18 @@
 - **WHEN:** When launching a paid short-form or mobile-native media platform competing for attention in social-feed ecosystems.
 - **WHY:** Modern audience acquisition depends on zero-friction user-generated memes, screenshots, and shared clips as free distribution; DRM blackouts sever the word-of-mouth loop while failing to stop determined piracy.
 - **PROOF:** Quibi launched in April 2020 ($1.75B raised) with screenshots and screen recordings disabled and no native social sharing to protect ~$100,000/minute Hollywood IP; unable to generate organic social virality or hit subscriber targets, Quibi announced its shutdown in October 2020 after 6 months. ([source](https://www.latimes.com/entertainment-arts/business/story/2020-10-22/quibi-closing-reaction))
+
+### `UX-122` — product_launch_coupling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER tie a mandatory backward-incompatible software rewrite to the fixed retail launch deadline of an unrelated hardware SKU
+- **WHEN:** Gating support for a debut peripheral behind a rewritten control app that lacks feature parity for existing multi-device owners
+- **WHY:** Immovable hardware manufacturing dates force an unready software cutover onto the entire installed base who do not own the new SKU, contaminating the debut hardware launch with a core-ecosystem reliability crisis and delaying subsequent hardware releases.
+- **PROOF:** Sonos shipped its incomplete May 7, 2024 app overhaul two weeks before announcing Ace headphones despite missing sleep timers, local music library access, playlist/queue editing, and alarms; by August 2024 Sonos cut annual guidance, delayed two product launches, and estimated $20M-$30M in direct fix costs. ([source](https://jotopr.com/anti-pr-blog/sonos-app-disaster-when-an-upgrade-takes-away-what-customers-own))
+
+### `UX-125` — notification_systems (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume high-engagement or mindful power users are more resilient to high-frequency push notification overload
+- **WHEN:** Increasing push alert cadence for highly attentive or deeply engaged daily users assuming they value every update
+- **WHY:** High-mindfulness users notice each intrusive alert more acutely rather than tuning pings out, causing notification overload to amplify attentional fatigue and emotional exhaustion steepest in the exact attentive cohort most valuable to retain.
+- **PROOF:** Two-wave, two-week time-lagged study (N = 350 smartphone users >=3h/day): notification overload strongly predicted attentional fatigue (beta = .689, R2 = .475) and emotional exhaustion (beta = .690, R2 = .476) with partial attentional mediation (B = .352, 95% CI [.269, .436]), and conditional exhaustion effects were significantly larger at high trait mindfulness. ([source](https://jssrp.org.pk/index.php/jssrp/article/view/278))
 
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.

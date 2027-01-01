@@ -1,9 +1,9 @@
-# Open Source & Platform Governance (`71` walls · `4` code-provable [5.6%] · `67` informal-only · `11` Diamond S3)
+# Open Source & Platform Governance (`79` walls · `4` code-provable [5.1%] · `75` informal-only · `12` Diamond S3)
 
 > Maintainer burnout, XZ-style social engineering, license wars & bus factor  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (33)
 
 ### `OSS-007` — supply_chain_security (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT allow dynamically linked libraries to share writable cross-boundary GOT/IFUNC tables or execute arbitrary imperative code in IFUNC resolvers.
@@ -64,6 +64,12 @@
 - **WHEN:** When a lone, burned-out volunteer maintainer of critical infrastructure receives persistent public complaints alongside offers from a helpful long-term contributor.
 - **WHY:** Patient threat actors manufacture urgency using coordinated sock-puppet personas that bully exhausted maintainers into delegating commit and release rights to an infiltrated alias whose multi-year patch history established false trust.
 - **PROOF:** XZ Utils CVE-2024-3094 postmortem (March 2024): "Jia Tan" (JiaT75) built credibility from 2021 before apparent sockpuppets ("Jigar Kumar", "Dennis Ens") pressured sole unpaid maintainer Lasse Collin over slow responses until Collin granted commit and release authority, enabling a CVSS 10.0 backdoor in 5.6.0 and 5.6.1. ([source](https://safeguard.sh/resources/blog/the-xz-utils-backdoor-a-timeline-and-technical-post-mortem))
+
+### `OSS-107` — governance_deliberation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat high commenter counts or well-connected participant engagement on a design RFC as proof that it is converging toward acceptance.
+- **WHEN:** An OSS proposal stays unresolved beyond 30 days while drawing heavy community discussion alongside elevated confusion and negative sentiment.
+- **WHY:** Proposals heading into indefinite postponement ("governance debt") mimic accepted RFCs in commenter volume and network centrality while lacking core governance-team engagement (Echo Score), burning 2.5x more review time without converging.
+- **PROOF:** Adejumo et al. (arXiv:2612.34876, 2026) analyzed 1,469 Rust RFCs (2014–2026, 57,108 comments): postponed RFCs matched accepted ones in median unique commenters (11 vs 11, p=0.994; rejected=8) and Influence Score (663.5 vs 775) yet had lower Echo Score (0.143 vs 0.190) and took 135.3 median days (IQR 560.3 vs 104.4). ([source](https://arxiv.org/html/2612.34876v1))
 
 ### `OSS-008` — supply_chain_security (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT assume a privileged daemon is insulated from a compromised library solely because it omits direct links or drops libsystemd.
@@ -173,13 +179,31 @@
 - **WHY:** Inverting a distribution from a downstream stable clone to an upstream rolling feed shatters the implicit enterprise contract around predictable ABI parity and multi-year support horizons, triggering mass migration to new foundation-backed rebuilds.
 - **PROOF:** OpenLogic Post-CentOS analysis (2023-2024): following Red Hat's shift to upstream CentOS Stream and CentOS EOL acceleration (with CentOS 7 hitting EOL in June 2024 alongside CentOS 6 and 8), enterprise infrastructure migrated to downstream RHEL rebuilds Rocky Linux (founded by CentOS co-founder Greg Kurtzer under RESF) and AlmaLinux. ([source](https://www.openlogic.com/webinars/exploring-post-centos-landscape-almalinux-and-rocky-linux))
 
+### `OSS-102` — licensing_relicensing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER adopt or build commercial tooling on a vendor-backed OSI codebase governed by an asymmetric copyright-assigning CLA without a fork-migration exit plan.
+- **WHEN:** A single commercial vendor holds unilateral relicensing rights via CLAs while distributing a permissive or weak-copyleft core threatened by cloud managed-service rivals.
+- **WHY:** Asymmetric CLAs convert an OSI license into a revocable promotional tier: once cloud rivals capture managed-service margin, the sponsor pivots to SSPL or BSL-1.1, driving hyperscalers and partners into an immediate foundation fork that fractures ecosystem gravity.
+- **PROOF:** Safeguard (2026) documents Elastic (Jan 2021 Apache-2.0 to SSPL -> AWS OpenSearch 7.10.2 fork), HashiCorp Terraform (Aug 2023 MPL-2.0 to BSL-1.1 -> Linux Foundation OpenTofu Sep 2023), and Redis (Mar 2024 BSD-3 to SSPL/RSAL -> Valkey 7.2.5 Apr 2024). ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
+
+### `OSS-104` — trademark_ip_stewardship (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept a corporate sponsor's code-license or governance-board compromise while leaving the project trademark revocable at the sponsor's discretion.
+- **WHEN:** An acquisition transfers open-source project trademarks to a corporate buyer that offers conditional binary naming rights instead of irrevocable foundation assignment.
+- **WHY:** Even with open source code and an agreed governance board, discretionary trademark ownership lets the sponsor veto infrastructure, process, or third-party license choices under threat of revoking the brand, forcing a disruptive rename fork.
+- **PROOF:** Jenkins postmortem by Andrew Bayer (Jan 11, 2011) notes Oracle held EU/US Hudson trademark filings without a perpetual naming grant despite governance agreements, triggering Kohsuke Kawaguchi's community rename to Jenkins. ([source](https://www.jenkins.io/blog/2011/01/11/hudsons-future/))
+
+### `OSS-108` — bus_factor_metrics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT estimate active project resilience or key maintainers from cumulative Git file-authorship metrics without weighting recent commit recency.
+- **WHEN:** Evaluating mature repositories whose original creators authored core files years ago and still dominate cumulative degree-of-authorship scores.
+- **WHY:** Cumulative ownership metrics mistake historical code capital for current operational capacity—producing 44% partial or full misidentification of active maintainers—and mask structural fragility where two-thirds of top repos depend on two or fewer people.
+- **PROOF:** Avelino et al. (ICPC 2016, arXiv:1604.06766) found 65% of 133 top GitHub projects had Truck Factor <= 2 (34% TF=1, 31% TF=2); surveying 106 contributors across 62 systems yielded 15% outright disagreement and 29% partial disagreement due to inactive founders outranking current maintainers. ([source](https://arxiv.org/html/1604.06766v1))
+
 ### `OSS-089` — mv3_remotely_hosted_logic_ban (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER build browser extensions that execute remote JSON command trees, rule interpreters, or eval() payloads under Chrome Manifest V3
 - **WHEN:** Designing dynamic scraper selectors, remote rule engines, or A/B feature-flag logic for Chrome extensions
 - **WHY:** Any extension architecture that ships behavior changes via remote rule interpreters bypasses store review and triggers Blue Argon takedowns, breaking rapid-iteration SaaS workflows that rely on server-pushed logic.
 - **PROOF:** Chrome Web Store violation ID Blue Argon ("Additional requirements for Manifest V3") explicitly triggers rejection or removal not only for external <script> tags and eval(), but also for "building an interpreter to run complex commands fetched from a remote source, even if those commands are fetched as data." ([source](https://developer.chrome.com/docs/webstore/troubleshooting))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+## Tier A — Empirical Failure Modes & Postmortems (41)
 
 ### `OSS-052` — relicensing_contributor_rights (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume you can relicense a copyleft codebase to a permissive license by simply deleting or rewriting contributions from non-consenting developers.
@@ -396,6 +420,30 @@
 - **WHEN:** When selecting stateful databases or search engines under Apache 2.0 or BSD whose sole primary maintainer is a venture-funded SaaS vendor.
 - **WHY:** Hyperscalers can legally repackage permissive code into managed services with zero R&D reciprocity, creating structural investor pressure on the original vendor to pull the permissive license and fracture the ecosystem.
 - **PROOF:** Security & Cloud 24/7 License Change postmortem (2021-2025): Elastic cited hyperscalers monetizing Apache 2.0 Elasticsearch (e.g., Amazon Elasticsearch Service) when shifting v7.11 to SSPL/Elastic License in Jan 2021, spurring AWS, SAP, and Uber to back the OpenSearch Software Foundation fork from v7.10 before Elastic added AGPL in v8.16.0 (Aug 2024). ([source](https://security-24-7.com/posts/turning-license-changes-into-opportunity/))
+
+### `OSS-103` — licensing_relicensing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat a Business Source License four-year Apache-2.0 conversion sunset as harmless for non-competing internal enterprise deployments.
+- **WHEN:** An upstream infrastructure dependency moves to BSL 1.1 with a multi-year sunset while downstream enterprises enforce OSI-only compliance policies.
+- **WHY:** Every active release stays non-OSI for four years, blocking legal CVE patching under enterprise OSS rules while the competing OSI fork diverges in on-disk state or wire formats long before conversion arrives.
+- **PROOF:** Safeguard (2026) details HashiCorp's Aug 10, 2023 BSL 1.1 four-year sunset creating non-OSI CVE remediation blocks for enterprises and prompting OpenTofu 1.8 to diverge with an incompatible state file format. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
+
+### `OSS-105` — trademark_ip_stewardship (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume retaining the legacy trademark and corporate committers preserves ecosystem dominance after a trademark-triggered community fork.
+- **WHEN:** A corporate steward keeps the legacy project name while core maintainers rebrand and migrate infrastructure under neutral community governance.
+- **WHY:** Plugin authors and external contributors follow active maintainer leadership and neutral governance rather than the trademark string, starving the brand-holding upstream of ecosystem extensions within two years.
+- **PROOF:** Jenkins FAQ (2013 data) records that after the Jan 29, 2011 rename vote and Oracle's Hudson continuation, by Dec 2013 Jenkins reached 567 members and ~1,100 GitHub repos versus Hudson's 32 members and 17 repos. ([source](https://www.jenkinschina.com/en/post/jenkins-faq-eight))
+
+### `OSS-106` — monetization_telemetry_trust (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship default network telemetry, crash reporting, or update-check calls immediately after acquiring a volunteer-built desktop OSS trademark.
+- **WHEN:** A commercial buyer acquires an established open-source desktop application's IP and introduces a privacy policy covering network telemetry.
+- **WHY:** Even routine crash-reporting or update-check traffic is interpreted by privacy-conscious maintainers and Linux packagers as enclosure of volunteer work, spawning telemetry-free forks that permanently fragment user trust.
+- **PROOF:** DesdeLinux (2021) documents that immediately after Muse Group acquired Audacity's IP and trademarks and issued a privacy notice regulating network telemetry and crash reporting, developers launched the Audacium fork stripping all network calls. ([source](https://blog.desdelinux.net/en/audacium-the-fork-of-audacity-without-telemetry/))
+
+### `OSS-109` — bus_factor_metrics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT calculate team bus factor solely from version-control commit logs while omitting code reviews and synchronous design-meeting participation.
+- **WHEN:** Assessing turnover risk on multi-maintainer codebases where architectural knowledge transfers through PR reviews and engineering meetings.
+- **WHY:** Senior reviewers and architecture gatekeepers who distribute critical context in meetings and reviews often produce fewer raw commits; VCS-only estimators misrank key personnel and overstate true knowledge redundancy.
+- **PROOF:** Jabrayilzade et al. (ICSE 2022, arXiv:2202.01523) surveyed 269 engineers and evaluated 13 JetBrains projects, showing a multimodal algorithm combining VCS, code reviews, and meetings outperformed VCS-only truck-factor estimation against developer ground truth. ([source](https://arxiv.org/abs/2202.01523))
 
 ### `OSS-035` — platform_governance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT cross-post media carrying visible watermarks, templates, or creation-tool signatures from a competing social platform.

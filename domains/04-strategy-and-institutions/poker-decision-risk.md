@@ -1,15 +1,33 @@
-# Poker, Betting & Tail Risk (`68` walls · `32` code-provable [47.1%] · `36` informal-only · `12` Diamond S3)
+# Poker, Betting & Tail Risk (`77` walls · `39` code-provable [50.6%] · `38` informal-only · `16` Diamond S3)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (10)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
 
 ### `RISK-066` — strict_local_martingale_bsde (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER assume uniqueness of BSDE pricing or quasi-linear PDE viscosity solutions when the driving local martingale lacks a Lyapunov function.
 - **WHEN:** Solving BSDEs with integrable terminal conditions and bounded-z-growth generators driven by a strict local martingale.
 - **WHY:** Without a Lyapunov function ensuring a true martingale, the BSDE admits at least two Lp-integrable (0<p<1) solutions—a class D solution and a strictly dominating non-class-D solution—which generate distinct viscosity solutions to the associated quasi-linear PDE.
 - **PROOF:** On backward stochastic differential equations and strict local martingales (arXiv:1105.2973v4) ([source](http://arxiv.org/abs/1105.2973v4))
+
+### `RISK-130` — non_ergodic_wealth_dynamics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER accept a repeated proportional-wealth wager solely because its single-period arithmetic expected value is positive
+- **WHEN:** Evaluating sequential bets, compounding portfolios, or survival paths where payoffs multiply current wealth rather than adding fixed dollar amounts
+- **WHY:** Multiplicative wealth dynamics are non-ergodic: the ensemble mean is propped up by an exponentially vanishing subset of lucky histories while the median individual trajectory decays at the geometric mean toward ruin despite positive arithmetic EV.
+- **PROOF:** Peters (2019, Nature Physics 15:1216-1221) and MacKinlay's analysis of Peters' fair coin game (+50% heads / -40% tails): ensemble expected wealth compounds at 1.05x/round to 130*W0 after 100 rounds, whereas the geometric time-average multiplier is sqrt(1.5*0.6)=0.9487/round, leaving the median player with 0.9^50*W0 (~0.5% of initial stake). ([source](https://danmackinlay.name/notebook/ergodicity_economics.html))
+
+### `RISK-131` — kelly_overbetting_ruin (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER size proportional wagers or portfolio leverage at or above twice the Kelly optimal fraction even with a verified positive edge
+- **WHEN:** Scaling bet fractions or portfolio leverage on positive-expectation edges in an attempt to accelerate wealth accumulation
+- **WHY:** Expected log-wealth growth is a concave parabola peaking at 1x Kelly (f*); at exactly 2*f* excess compound growth collapses to zero while volatility doubles, and beyond 2*f* long-term growth turns strictly negative, causing asymptotic ruin despite positive EV per bet.
+- **PROOF:** MacLean, Thorp & Ziemba (2010, Appendix & Table 3): in continuous time g_p = r0 + (E_M - r0)Y - 0.5*sigma_M^2*Y^2 drops to g_0 = r0 at double Kelly Y = 2*f*; in discrete 2% blackjack edge (p=0.51, q=0.49), 2.0x Kelly produces 0.00 relative growth rate and drops P[doubling before halving] to 0.50. ([source](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf))
+
+### `RISK-135` — utility_criterion_mismatch (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER assume maximizing asymptotic almost-sure wealth growth (Kelly) maximizes expected utility for non-logarithmic terminal objectives
+- **WHEN:** Optimizing bet sizing for risk-neutral agents, convex tournament payouts, or finite-horizon mandates with linear wealth utility
+- **WHY:** Even though Kelly wealth exceeds essentially different strategies with probability approaching 1 as N grows, expected terminal wealth E[X_N] is dominated by exponentially rare extreme-win paths that log-utility deliberately trades away to avoid ruin.
+- **PROOF:** MacLean, Thorp & Ziemba (2010, "Some Observations", citing Samuelson 1971 and Thorp 1971/2006): for linear utility u(x)=x on Bernoulli trials with 1/2 < p < 1, betting f=1 maximizes EU(x) for any N, whereas E[log X_N] is maximized at f = 2p - 1 < 1, disproving that asymptotic almost-sure dominance implies expected-utility optimality. ([source](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf))
 
 ### `RISK-071` — skill_contest_constitutional_safe_harbor (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a "game of skill" constitutional defense for real-money contests unless prizes are predetermined and fixed by a neutral operator.
@@ -34,6 +52,36 @@
 - **WHEN:** When operating a poker room or winning pots where state statutes grant losers recovery above a low threshold (e.g., $10 at any time or sitting under Illinois Criminal Code § 132).
 - **WHY:** Losers who pay $10 or more from a single sitting can sue in general assumpsit ("money had and received") without even pleading the gambling statute specifically, overcoming technical pleading objections and indirect-recipient variance defenses to claw back full losses.
 - **PROOF:** Zeller v. White (Appellate Court of Illinois, 1903-01-27): Saloon-upstairs poker operator Jacob Zeller suffered an $870 judgment under Illinois Criminal Code § 132 ($10 loss threshold) via general assumpsit pleading, with the appellate court rejecting his failure-to-cite-statute and indirect-loss variance objections. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-138` — auction_information_disclosure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume releasing accurate public valuation information raises auction prices across all bidder sophistication regimes
+- **WHEN:** Disclosing independent appraisals, reserve surveys, or audit reports prior to sealed-bid or open-outcry common-value auctions
+- **WHY:** Standard Milgrom-Weber linkage theory assumes equilibrium bid shading; when bidders still suffer from the winner's curse, accurate public signals compress valuation dispersion and shrink the extreme optimistic errors that previously inflated winning bids, reducing seller proceeds.
+- **PROOF:** Kagel & Levin (1986, American Economic Review 76(5):894-920; Encyclopedia summary): public information correlated with true common value raises seller revenue in first-price sealed-bid and English auctions for experienced bidders without a winner's curse, but contrary to standard theory lowers seller revenue when less experienced bidders still suffer the curse. ([source](https://www.asc.ohio-state.edu/kagel.4/Encyclopedia_SS.pdf))
+
+### `RISK-132` — fractional_kelly_sizing (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** DO NOT deploy full 1.0x Kelly sizing when intermediate 33% to 50% bankroll drawdowns would trigger margin calls, investor redemptions, or tilt
+- **WHEN:** Selecting bankroll fractions for long-term compounding under real-world liquidity, margin, or drawdown survival constraints
+- **WHY:** Because log-growth is flat near its peak while variance scales quadratically with bet fraction, full Kelly suffers severe path drawdowns (50% odds of halving at some point), whereas halving the bet sacrifices only 25% of growth while cutting halving-before-doubling risk by two-thirds.
+- **PROOF:** Thorp (2006, Handbook of Asset and Liability Management Ch. 9, Eq. 3.2 & 7.10-7.11): in continuous approximation, full Kelly f* has P[ever reduced to fraction x] = x and P[halving before doubling] = 1/3 (33.3%), whereas half-Kelly (0.5*f*) preserves 75% of optimal growth g_inf while raising P[doubling before halving] to 8/9 (88.9%). ([source](https://gwern.net/doc/statistics/decision/2006-thorp.pdf))
+
+### `RISK-134` — statistical_dominance_horizon (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** DO NOT expect a higher-growth Kelly strategy to statistically dominate a neighboring or lower-volatility strategy within short sample sizes
+- **WHEN:** Evaluating competing wagering fractions, trading models, or active managers with modest edge differences or unequal return volatility over multi-year windows
+- **WHY:** Growth-rate separation scales linearly with n while stochastic noise scales as sqrt(n), and higher volatility or independent trial paths (adding a sqrt(R) penalty) expand the variance denominator so that true dominance can take over a century to materialize.
+- **PROOF:** MacLean, Thorp & Ziemba (2010, "Some Observations") and Thorp (2006): for mu_alpha=20%, mu_beta=10% with sigma_alpha=sigma_beta=10%, alpha beats beta at 95% confidence in 5 years, but raising sigma_alpha to 20% stretches 95% dominance to 157 years; in coin tossing (1.0% vs 1.1% edge), 84% dominance requires 2 million trials. ([source](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf))
+
+### `RISK-136` — common_value_auctions (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER bid your unbiased point estimate of intrinsic value in a common-value auction without shading downward for the number of active rivals
+- **WHEN:** Bidding in M&A auctions, mineral/oil leases, spectrum sales, or syndicated assets where true value is identical across bidders but estimated with noise
+- **WHY:** Even with unbiased individual estimates, winning is conditional evidence that your error was the highest (most optimistic) in the pool; moreover, curse-avoidance learning is fragile and context-locked, failing to scale when rival count increases or auction rules shift from open-outcry to sealed-bid.
+- **PROOF:** Capen, Clapp & Campbell (1971, J. Petroleum Tech. 23:641-653) on Gulf of Mexico OCS oil leases; Kagel & Levin (1986 AER; 2002): experienced industry executives suffer the winner's curse to the same extent as students, bidders who adapt at N=4 rivals fail again when N rises to 7, and English open-outcry learning does not transfer to sealed-bid auctions. ([source](https://www.asc.ohio-state.edu/kagel.4/Encyclopedia_SS.pdf))
+
+### `RISK-133` — multiplicative_symmetry_trap (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER treat an equal count of wins and losses or a positive unweighted per-trade return average as breakeven under proportional sizing
+- **WHEN:** Auditing fixed-fraction betting records, constant-leverage strategies, or unweighted per-trade return logs where stake scales with capital
+- **WHY:** Each win expands the capital base exposed to the next loss while each loss shrinks the base for the next win, compounding a symmetric (1+f)(1-f) = 1-f^2 drag; meanwhile unweighted trade averaging ignores stake size and overstates arithmetic growth by 2x.
+- **PROOF:** MacLean, Thorp & Ziemba (2010, "The Bad Properties"): for n wins and n losses on even-money coin tosses with fixed fraction f, final wealth shrinks strictly to W_{2n} = W_0*(1 - f^2)^n, and unweighted average return converges to half the true arithmetic rate of return (citing Ethier & Tavare 1983; Griffin 1985). ([source](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf))
 
 ### `RISK-073` — gambling_credit_draft_unenforceability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT cash commercial drafts or partnership checks to supply gambling cash or chips expecting judicial collection upon dishonor.
@@ -64,6 +112,12 @@
 - **WHEN:** When equipping a private residence with card or dice tables and inviting casual acquaintances or prospective dealers to play even modest stakes ($22).
 - **WHY:** Residential privacy does not bar criminal liability: a single undercover guest asking to shoot dice in a private basement establishes multi-count "common gambler" and "possession of gambling devices" convictions for the host and gambling convictions for participating and watching players.
 - **PROOF:** State v. Coleman, 1 Wn. App. 315, 461 P.2d 351 (Wash. Ct. App. 1969): After hosting a $22 craps game in his private basement for an undercover officer recruited as a construction worker/prospective dealer, Coleman was convicted of 4 counts of being a common gambler (RCW 9.47.010) and 3 counts of possessing gambling devices (RCW 9.47.030), while guests Priest and Goree were convicted of gambling. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `RISK-137` — competitive_overbidding_bias (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on quantitative valuation training or explicit Nash equilibrium formulas to prevent overbidding when humans compete against live human rivals
+- **WHEN:** Running competitive M&A bidding, procurement, or trading contests where human decision-makers know they are bidding directly against human opponents
+- **WHY:** Humans assign intrinsic social utility to beating human opponents ("value of victory") rather than automated rivals, treating the optimal Risk Neutral Nash Equilibrium bid as a psychological floor and systematically skewing bids upward into negative-expectation territory even when cognitively capable of solving the equilibrium.
+- **PROOF:** van den Bos, Maskin, Cohen, Montague & McClure (2008, Judgment and Decision Making 3(7):483-492): even after explicit RNNE instruction and competence testing in Exp. 2, human-vs-human median overbid factor remained kappa=0.25 (vs 0 optimal), whereas facing computer opponents matching Exp. 2's bid distribution in Exp. 3 dropped kappa to 0.102 (p=0.003) and yielded net profits (p<0.001). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841440/))
 
 ## Tier A — Empirical Failure Modes & Postmortems (51)
 

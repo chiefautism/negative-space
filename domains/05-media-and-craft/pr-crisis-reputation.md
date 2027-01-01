@@ -1,9 +1,9 @@
-# PR Crises & Reputation Warfare (`70` walls · `2` code-provable [2.9%] · `68` informal-only · `9` Diamond S3)
+# PR Crises & Reputation Warfare (`82` walls · `2` code-provable [2.4%] · `80` informal-only · `15` Diamond S3)
 
 > Streisand traps, non-apologies, SLAPP backfires & fabrication scandals  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
 
 ### `PR-041` — federal_antislapp_jurisdiction (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on the District of Columbia anti-SLAPP statute to obtain dismissal or attorney's fees when defending a defamation suit in D.C. federal court.
@@ -34,6 +34,30 @@
 - **WHEN:** When corporate legal or patent agents demand an open-source registry transfer a volunteer's package name under threat of legal action.
 - **WHY:** Registry rulings that strip a maintainer's namespace can provoke retaliatory mass-unpublishing of all their unrelated utilities—including micro-dependencies deeply embedded inside the claimant's own linters and CI toolchains.
 - **PROOF:** Kik vs. Azer Koculu / npm incident (March 2016): Kik's patent agent threatened trademark lawyers over package "kik" (which Kik later admitted it decided not to use); after npm CEO Isaac Schlueter ruled for Kik on March 18, Koculu deleted all 273 modules on March 22, breaking Kik's own JSCS builds via transitive left-pad@0.0.3. ([source](https://dev.to/axrisi/left-pad-incident-explained-how-11-lines-of-javascript-broke-npm-54ol))
+
+### `PR-145` — normative_messaging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER cite the scale or frequency of unwanted behavior in public deterrence campaigns to emphasize urgency
+- **WHEN:** Drafting public compliance notices, anti-fraud warnings, policy reminders, or internal conduct memos where non-compliance is common enough to seem alarming
+- **WHY:** Highlighting prevalence establishes a descriptive norm ('everyone steals/cheats'), triggering social-proof herding that lowers moral inhibition and normalizes the exact violation the campaign tries to suppress.
+- **PROOF:** Cialdini, Martin, & Goldstein (2003/2006) Petrified Forest National Park field experiment: warning signs stating 'Many past visitors have removed petrified wood...' raised theft to 7.92% vs. 2.9% no-sign baseline, whereas an injunctive sign ('Please don't remove...') dropped theft to 1.7%. ([source](https://www.theresearchagency.com/insights/when-social-norms-backfire))
+
+### `PR-147` — fact_checking_debunking (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER withhold direct factual corrections out of blanket fear of an ideological 'backfire effect', nor issue complex ambiguous debunks against elite pushback
+- **WHEN:** Deciding whether and how to rebut viral misinformation or false claims in polarized public controversies
+- **WHY:** Over-generalizing early backfire findings leads communicators to cede false claims unchallenged; in reality, direct simple corrections reliably improve belief accuracy, while complex/ambiguous refutations or unaddressed elite counter-cues erode correction gains.
+- **PROOF:** Wood & Porter (2018, N > 10,000) and Swire, Berinsky, Lewandowsky & Ecker (N = 1,800 MTurk + 1,000 national sample) found no general backfire effect—fact-checks improved accuracy across parties—whereas Nyhan & Reifler (2012, N = 900) found backfire only among high-knowledge partisans on Palin's claim, and Nyhan et al. (N = 4,200 + 1,500) showed staffer criticism blunted debunks. ([source](https://www.rcmediafreedom.eu/Resources/Reports-and-papers/The-backfire-effect))
+
+### `PR-152` — corporate_apology_framing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT withhold a corporate apology or substitute a no-responsibility denial solely because legal counsel warns an apology increases perceived culpability.
+- **WHEN:** A company faces credible allegations of supply-chain, compliance, or operational wrongdoing and weighs silence or denial against a formal apology.
+- **WHY:** Standard liability-minimizing advice assumes culpability admissions linearly destroy brand equity; in practice, apologies transmit simultaneous culpability and future-reform signals, and consumers weight reform signals substantially more heavily than blame admissions when deciding trust and support.
+- **PROOF:** Hornsey, Chapman, La Macchia & Loakes (2024), Journal of Business Research, vol. 177 (two pre-registered experiments, N = 1,410): full apologies raised perceived culpability vs denials, but reform signals carried greater weight on consumer trust and intentions, producing a positive net effect over both denial and no-information controls. ([source](https://ideas.repec.org/a/eee/jbrese/v177y2024ics0148296324001243.html))
+
+### `PR-150` — crisis_emotion_calibration (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy emotional sadness or vulnerability from a spokesperson reactively after a third party has already broken the crisis story
+- **WHEN:** Coaching executives on emotional tone for press conferences or apology videos after investigative media or regulators expose a scandal
+- **WHY:** Timing gates sincerity attribution: once an organization missed its chance to self-disclose, public skepticism reinterprets expressed sorrow as strategic PR theater rather than genuine remorse.
+- **PROOF:** Claeys et al. (2013) and De Waele et al. (2020) cited in Claeys (UGent monograph): expressing sadness significantly minimized reputational damage via perceived sincerity only when the organization stole thunder, failing completely when responding to third-party revelations. ([source](https://backoffice.biblio.ugent.be/download/01GT1G2XM7A8HVQSPQ10587ZXM/01H3C384A3XYXPBYBN8NXKQ03M))
 
 ### `PR-042` — social_media_actual_malice_pleading (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER sue a journalist for defamation over a retweeted caption characterizing an ambiguous viral hand gesture unless your complaint pleads concrete facts showing actual malice.
@@ -269,6 +293,30 @@
 - **WHY:** Suppressing adverse pilot-response evidence inside conflicted self-certification structures invalidates the safety assumptions of the product and provokes statutory reform that permanently strips industry self-auditing privileges.
 - **PROOF:** The September 16, 2020 House Transportation Committee 238-page final report on the Boeing 737 MAX (346 deaths) documented that Boeing withheld internal simulator data showing a test pilot took >10 seconds to diagnose uncommanded MCAS activation (termed "catastrophic") against federal assumptions, and authorized Boeing representatives failed to alert the FAA, triggering legislative overhaul of FAA certification oversight. ([source](https://democrats-transportation.house.gov/committee-activity/boeing-737-max-investigation))
 
+### `PR-148` — crisis_self_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER delay crisis self-disclosure waiting for complete investigation facts or run a passive 'standby statement' strategy hoping leaks stay silent
+- **WHEN:** Discovering an internal defect, misconduct, or breach before regulators, whistleblowers, or journalists publish it
+- **WHY:** Per commodity theory (Brock 1968), withheld crisis details become scarce and high-value to reporters and stakeholders, fueling cover-up inferences and amplified publicity; late standby releases lose spontaneity and fail to steal thunder.
+- **PROOF:** Claeys (UGent monograph) synthesizing Arpan & Roskos-Ewoldsen (2005), Wigley (2011), Claeys et al. (2016), and Zhou & Shin (2017): proactive stealing thunder despite early uncertainty raised credibility, cut critical article attention, and yielded less coverage and more positive headlines than third-party or late standby disclosures. ([source](https://backoffice.biblio.ugent.be/download/01GT1G2XM7A8HVQSPQ10587ZXM/01H3C384A3XYXPBYBN8NXKQ03M))
+
+### `PR-149` — crisis_self_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on proactive self-disclosure to make a severe crisis look less serious or to substitute for an apology when culpable
+- **WHEN:** Planning post-disclosure remediation after breaking bad news first on a high-responsibility organizational failure
+- **WHY:** Self-disclosure raises credibility and lowers news value, not perceived severity; once initial goodwill fades, stakeholders still judge culpability by the adequacy of compensation and apology under Situational Crisis Communication Theory.
+- **PROOF:** Claeys & Cauberghe (2012), Arpan & Pompper (2003), and Lee (2016) reviewed in Claeys (UGent monograph): stealing thunder failed to lower perceived crisis severity (refuting the change-of-meaning hypothesis) and only temporarily buffered the lack of an accommodative response strategy. ([source](https://backoffice.biblio.ugent.be/download/01GT1G2XM7A8HVQSPQ10587ZXM/01H3C384A3XYXPBYBN8NXKQ03M))
+
+### `PR-151` — crisis_self_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat neutral- or weak-reputation organizations as able to absorb passive crisis silence the way high-halo brands can, nor escalate passive silence into cover-up
+- **WHEN:** Advising startups, challenger brands, or previously criticized institutions on whether to self-report an emerging incident or stay quiet
+- **WHY:** Without a favorable pre-crisis halo to buffer blame attribution, third-party exposure hits neutral/weak brands disproportionately hard, and any active effort to suppress reporting turns a manageable incident into a cover-up scandal.
+- **PROOF:** Fennis & Stroebe (2014) and Jansen & Martin (2015) synthesized in Claeys (UGent monograph): organizations with neutral or unfavorable pre-crisis reputations gained significantly greater post-crisis evaluation protection from stealing thunder than high-reputation firms, while active concealment amplified Streisand-effect damage. ([source](https://backoffice.biblio.ugent.be/download/01GT1G2XM7A8HVQSPQ10587ZXM/01H3C384A3XYXPBYBN8NXKQ03M))
+
+### `PR-155` — crisis_self_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT conceal a discoverable violation to 'let sleeping dogs lie' under the belief that self-disclosure draws greater press volume than external leaks.
+- **WHEN:** Management uncovers employee misconduct or regulatory violations known to insiders or third parties in an exciting/non-sincere brand or high-leak environment.
+- **WHY:** Practitioners fear volunteering bad news invites media piling-on, but third-party exposure introduces a secondary 'cover-up' scoop frame that sustains multi-day reporting; conversely, self-disclosure eliminates investigative novelty and signals via conversational norms that the problem is bounded and manageable.
+- **PROOF:** Claeys / Manifold synthesis citing Wigley (2011) (four-crisis media comparison), Arpan & Roskos-Ewoldsen (2005), Claeys, Cauberghe, Pandelaere & Leysen (2013), Fennis & Stroebe (2014), and Claeys & Opgenhaffen (2015) (25 PR practitioner interviews): self-disclosers received less news coverage, more favorable framing, lower audience interest in negative publicity, and higher purchase intent. ([source](https://manifold.eu/insights/crisis-communication-response-steal-thunder/))
+
 ### `PR-138` — internal_comms_leaks (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT issue defensive employee-only rally memos blaming a harmed customer as belligerent while an external viral crisis is unfolding.
 - **WHEN:** When briefing frontline employees internally within 24 hours of a smartphone-recorded customer incident.
@@ -287,7 +335,13 @@
 - **WHY:** Courts weigh disputed imagery against prior voluntary publicity; past interviews and home photo spreads destroy any reasonable expectation of seclusion and create a devastating judicial record of hypocrisy.
 - **PROOF:** In Judge Allan J. Goodman's December 2003 46-page anti-SLAPP ruling in Streisand v. Adelman (RCFP), the court held that helicopter overflights 2,700 feet offshore with no people visible were ordinary incidents of community life and explicitly noted that Streisand had opened her Malibu home to reporters and photographers in the past, defeating her invasion-of-privacy and Anti-Paparazzi Act counts. ([source](https://www.rcfp.org/court-throws-out-streisands-invasion-privacy-lawsuit/))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+### `PR-156` — facework_escalation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER escalate public blame into a high-severity reproach expecting it to compel an executive or counterparty into a fuller apology.
+- **WHEN:** Stakeholders, regulators, or executives enter a public confrontation where severe personal blame threatens the decision-maker's social face.
+- **WHY:** Intuition expects maximum pressure to extract maximum contrition, but severe face threat crosses a defensive threshold (especially in male perpetrators) where self-preservation overrides victim facework, causing aggravating counterattacks that lock in harsher third-party punishment in a cross-phase escalation spiral.
+- **PROOF:** Hodgins & Liebeskind (2003), Journal of Experimental Social Psychology, 39, 297–316 (Studies 1 and 2): severe reproach caused male perpetrators to shift toward defensive, aggravating accounts (and high blameworthiness prioritized own-face repair over victim repair), triggering harsher victim censure and lower relationship expectations across phases. ([source](https://selfdeterminationtheory.org/SDT/documents/2003_HodginsLeibeskind_JESP.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `PR-066` — fact_checking_misinformation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER attach a free, error-prone automated fact-checking label to articles of intermediate reliability when manual verification is costly and truthful articles are weakly informative.
@@ -306,6 +360,18 @@
 - **WHEN:** When false claims (such as COVID-19 vaccine shedding) circulate inside a polarized two-pole social-media repost network prior to mainstream media rebuttal
 - **WHY:** Empirical repost-network analysis across 109,170 posts and 478,089 reposts found no diffusion-level backfire in anti-vaccine repost activity after news coverage denied shedding; instead, overall topic volume declined and anti-vaccine repost participation fell more sharply than pro-vaccine participation
 - **PROOF:** Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1, 2024 X dataset of 109,170 posts and 478,089 reposts) ([source](http://arxiv.org/abs/2610.40677v1))
+
+### `PR-146` — normative_messaging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT broadcast undifferentiated peer-average benchmarks to stakeholders who are already outperforming the target norm
+- **WHEN:** Sending company-wide utilization, compliance, or sustainability scorecards that compare individuals or teams against an overall average
+- **WHY:** Descriptive peer feedback pulls outliers toward the mean from both sides: compliant actors discover they have slack relative to peers and relax their effort, producing a net boomerang degradation unless paired with injunctive approval.
+- **PROOF:** Household energy social-comparison study cited in The Research Agency behavioral synthesis: above-average energy consumers reduced usage after normative feedback, whereas households informed they used less than average rebounded upward toward the worse norm. ([source](https://www.theresearchagency.com/insights/when-social-norms-backfire))
+
+### `PR-153` — crisis_self_disclosure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy an unframed proactive 'stealing thunder' self-disclosure for a high-sincerity brand during a preventable internal crisis.
+- **WHEN:** A brand positioned around honesty, family values, and trustworthiness uncovers a preventable systematic failure before third parties break the story.
+- **WHY:** Stealing thunder is treated as a universal PR axiom, yet for sincere brands an unframed early confession jars against baseline moral expectations, leading audiences to infer the flaw must be severe; that elevated perceived-crisis judgment fully mediates spikes in blame, anger, and negative word-of-mouth.
+- **PROOF:** Xu (2021), Syracuse University 2x2 experiment (N = 224): brand-personality x response-timing interaction significantly drove perceived crisis (F(1,217) = 15.528, p < .001) and NWOM (F(1,217) = 12.087, p < .001); for sincere brands, stealing thunder scored worse than reactive disclosure on perceived crisis (5.199 vs 4.303), anger (4.580 vs 3.710), and NWOM (4.403 vs 3.358), opposite to exciting brands (NWOM 3.880 vs 4.317). ([source](https://surface.syr.edu/record/20332/files/XU_DONGQING.pdf))
 
 ### `PR-065` — crisis_response_counterspeech (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER deploy LLM-generated contextualized counterspeech that directly quotes or references the specific content of an offender's hateful post in public replies.
@@ -384,6 +450,12 @@
 - **WHEN:** When a high-profile dispute enters litigation while simultaneously playing out across mainstream press and social media.
 - **WHY:** Court filings lag public sentiment and omit reputational dynamics; focusing exclusively on legal strategy leaves the court of public opinion unguarded, where lasting brand and career damage occurs.
 - **PROOF:** Molly McPherson ('The Blake Lively PR Disaster No One Is Talking About [part 1]') warning that lawyers and commentators dissecting filings and depositions miss that the real Lively-Baldoni story is the PR failure. ([source](https://www.youtube.com/watch?v=nbC7FsEcaRo))
+
+### `PR-154` — crisis_self_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pitch external journalists to 'steal thunder' on a contained operational incident that reporters are not yet investigating.
+- **WHEN:** An internal breach or operational error affects a bounded customer or employee cohort with no active press inquiry or viral social-referral momentum.
+- **WHY:** With shrunken newsrooms and collapsing social-referral traffic, journalists rarely discover localized issues on their own; issuing a proactive press release supplies packaged details and quotes that create a national press cycle where none would have occurred, whereas direct owned-channel disclosure preserves framing without external amplification.
+- **PROOF:** Mitchell (2024), PRSA Strategies & Tactics (citing Similarweb data showing a 53% three-year drop in organic social referrals to top-100 news sites and Challenger, Gray & Christmas tracking 21,400 media job cuts in 2023): proactive press pitches can manufacture or extend news cycles, whereas owned-channel disclosure confines the narrative to impacted stakeholders. ([source](https://prsay.prsa.org/2024/05/15/why-the-stealing-thunder-theory-of-crisis-comms-requires-focus-and-intent/))
 
 ### `PR-126` — investigative_interview_confrontation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT let a pardoned or acquitted interview subject blame a verdict on jury bias without confronting them with their own contemporaneously recorded messages.

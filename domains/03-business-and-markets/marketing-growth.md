@@ -1,9 +1,9 @@
-# Marketing, Branding & Growth (`115` walls · `0` code-provable [0.0%] · `115` informal-only · `7` Diamond S3)
+# Marketing, Branding & Growth (`128` walls · `0` code-provable [0.0%] · `128` informal-only · `15` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
 
 ### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
@@ -16,6 +16,48 @@
 - **WHEN:** When market research uses isolated, decontextualized sensory A/B tests to justify reformulating an iconic consumer product.
 - **WHY:** Single-sip blind tests structurally favor sweeter, high-impact stimuli that cause palate fatigue over a full 12-oz serving, and blind protocols completely conceal the emotional identity and loyalty backlash triggered when the original is removed.
 - **PROOF:** Coca-Cola ran ~200,000 blind taste tests showing consumers preferred sweeter Merchandise 7X over original Coke and Pepsi, yet launching New Coke on April 23, 1985 and pulling original Coke ignited 8,000+ daily hotline complaints (up from 400) and hoarding, forcing Coca-Cola Classic's return 79 days later on July 11, 1985. ([source](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever))
+
+### `MKT-193` — causal_attribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT evaluate paid-search ROI using observational regressions or post-click attribution windows on active shoppers
+- **WHEN:** When non-experimental OLS or platform ROAS dashboards report triple- to quadruple-digit returns on broad search campaigns
+- **WHY:** Consumer purchase intent simultaneously drives both ad-click propensity and underlying buying probability; this endogeneity bias inflates observational ROI by orders of magnitude and flips a negative-return channel into appearing wildly profitable.
+- **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) computed eBay non-brand SEM ROI at >4,100% via raw OLS and >1,400% with time/DMA controls, whereas a randomized holdout across 30% of US DMAs revealed true causal ROI of -63% (95% CI [-124%, -3%]). ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
+
+### `MKT-194` — incrementality_metrics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat statistically verified incremental ad clicks as proof of incremental revenue or conversions
+- **WHEN:** When search lift tests prove that pausing ads eliminates a large share of paid clicks and platform click-lift studies look positive
+- **WHY:** Paid ads capture clicks that vanish when ads are turned off, yet informed shoppers smoothly substitute into direct URL navigation, bookmarks, or organic links without clicking an ad, leaving total traffic and purchases unchanged despite massive incremental click counts.
+- **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) showed halting eBay non-brand SEM cut paid ad clicks by 41% (confirming high click incrementality like Google's 89% benchmark), yet total clicks fell only 2% and total sales showed zero net lift. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
+
+### `MKT-195` — ad_fraud_incentives (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER trust an ad network solely because its reported Cost-Per-Acquisition beats your historical baseline by multiples
+- **WHEN:** When a programmatic mobile or display vendor suddenly delivers installs or signups far below organic or established paid CAC
+- **WHY:** Click-flooding and app-store spying hijack last-touch attribution on users already installing organically, producing artificially cheap CPAs that outperform genuine incremental acquisition and incentivize internal marketing teams and agencies not to audit the anomaly.
+- **PROOF:** In March 2017, Uber marketing head Kevin Frisch shut off $100M-$120M of a $150M mobile ad budget (after noticing networks reporting ~$5 apparent CPAs vs ~$40 real installs) and observed zero drop in total rider installs as paid signups flipped one-for-one to organic. ([source](https://indi.ca/how-uber-discovered-that-80-of-its-ads-were-useless/))
+
+### `MKT-197` — programmatic_media (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume cutting programmatic display spend or blacklisting 99% of publisher domains will shrink your human audience reach
+- **WHEN:** When programmatic display campaigns span hundreds of thousands of long-tail websites with high impression volume and suspiciously cheap clicks
+- **WHY:** Long-tail programmatic supply is heavily saturated by click farms and bot-driven impression loops that absorb budget without reaching humans; pruning fraudulent domains concentrates spend onto real human inventory and expands actual unique reach.
+- **PROOF:** Programmatic fraud audits cited by Dr. Augustine Fou (The Hustle, 2024) documented Procter & Gamble cutting $200M in digital ad spend while increasing actual reach, Chase dropping 99% of its display network (395,000 websites) with zero business change, and Uber finding networks reporting more daily clicks than active users. ([source](https://thehustle.co/01072021-uber-ad-spend))
+
+### `MKT-198` — experimental_design (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use Public Service Announcements (PSAs) as the control arm to measure lift on machine-learning-optimized ad campaigns
+- **WHEN:** When running randomized holdout experiments on CPC/CPA or conversion-optimized display and retargeting platforms
+- **WHY:** ML delivery engines optimize creatives independently: the platform steers the treatment ad toward commercial buyers and the PSA toward charity-clickers, destroying treatment-control symmetry and severely biasing baseline conversion rates.
+- **PROOF:** Johnson, Lewis & Nubbemeyer (2016 NBER / 2017 JMR) proved action-optimized platforms—representing two-thirds of online display spend (IAB 2014)—invalidate PSA controls via endogenous creative delivery, whereas Predicted Ghost Ads balanced 566,377 users (p=0.49 across 539 sites) and measured +17.2% visits and +10.8% sales. ([source](https://conference.nber.org/confer/2016/EoDs16/Johnson_Lewis_Nubbemeyer.pdf))
+
+### `MKT-201` — promotional_economics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume short-term display ad lift merely steals future baseline sales via intertemporal substitution without measuring post-campaign carryover
+- **WHEN:** When finance teams discount in-campaign display ad lift assuming conversions were merely pulled forward from subsequent weeks
+- **WHY:** Unlike temporary price discounts that trigger pantry-loading troughs afterward, informative display ads expand awareness and intent persistence, generating positive post-exposure carryover weeks after ad delivery stops so truncating measurement at campaign end undercounts ROI.
+- **PROOF:** Johnson, Lewis & Nubbemeyer's meta-study of 432 Predicted Ghost Ad experiments (Google Display Network, avg 4M users/test) found that four weeks after campaigns ended, advertisers realized an additional +6% lift in visitors and +16% lift in visits relative to in-campaign lift. ([source](https://www.remerge.io/blog-post/a-compilation-of-incrementality-resources-scientific-papers))
+
+### `MKT-202` — pricing_psychology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER abolish coupons and high-low markdowns overnight in favor of transparent Everyday Low Pricing for deal-conditioned shoppers
+- **WHEN:** When a legacy promotional retailer derives most of its revenue from coupons and markdowns and attempts to simplify into honest flat pricing
+- **WHY:** Deal-conditioned buyers evaluate products on relative rather than absolute figures; stripping the high reference price removes the quality and "good deal" signal, making the exact same net out-of-pocket price feel unappealing and collapsing store traffic.
+- **PROOF:** Under CEO Ron Johnson's 2012 "Fair and Square" pricing rollout eliminating coupons and frequent sales, JCPenney posted a Q1 2012 net loss of $163M (vs. $64M profit a year prior) as total sales fell 20% and comparable-store sales plunged 18.9% (Knowledge at Wharton, May 2012). ([source](https://knowledge.wharton.upenn.edu/article/j-c-penneys-new-strategy-consumers-arent-buying-it-yet/))
 
 ### `MKT-052` — ftc_common_enterprise_liability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT split deceptive ad marketing and backend hosting across separate corporate entities expecting corporate separateness to block FTC injunctions.
@@ -149,6 +191,36 @@
 - **WHY:** Because the FTC served Notices of Penalty Offenses on 1,100+ money-making entities and expanded ROSCA to non-subscription material term disclosures, it skips prior-order steps to demand >$50,000-per-violation civil penalties and multi-million dollar redress immediately.
 - **PROOF:** FTC v. WealthPress (Jan 2023) collected $1.7M ($1.2M+ refunds + $500k civil penalty, the FTC's first under both Notice of Penalty Offenses and ROSCA); FTC v. Lurn/Anik Singal (Sept 2023) imposed a $14,077,121 judgment ($2.5M cash) post-Notice. ([source](https://www.ftc.gov/news-events/news/press-releases/2023/01/ftc-suit-requires-investment-advice-company-wealthpress-pay-17-million-deceiving-consumers))
 
+### `MKT-192` — notification_systems (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER govern mobile push-notification volume by per-alert CTR without enforcing a global daily alert budget per user
+- **WHEN:** Independent editorial desks, growth teams, or aggregators trigger breaking pushes without cross-channel frequency capping
+- **WHY:** Each incremental alert yields positive standalone clicks in A/B tests, creating a tragedy of the commons across teams and aggregators until cumulative alert load breaches user tolerance and triggers permanent OS permission revocation or app uninstalls.
+- **PROOF:** Reuters Institute 28-country analysis (2025) found 79% of surveyed phone users received no news alerts in an average week and 43% of non-recipients had actively disabled alerts for excessive volume or low utility, as some outlets sent up to 50 alerts/day (NDTV 29.1/day, NYT 10/day, BBC 8.3/day). ([source](https://www.theguardian.com/media/2025/jun/20/increase-alert-fatigue-phone-users-disable-news-notifications-study-finds))
+
+### `MKT-196` — attribution_modeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allocate programmatic media budgets or compensate agencies using real-time last-touch postback conversions
+- **WHEN:** When DSP optimization loops and performance agencies are evaluated on last-click or view-through attributed conversions
+- **WHY:** Real-time postback optimization rewards bidding algorithms not for persuading undecided buyers, but for intercepting users with the highest baseline conversion probability right before checkout, structurally skewing spend toward attribution cannibalization rather than lift.
+- **PROOF:** Analysis of Uber's 2017-2019 ad-fraud litigation (~$100M+ cut with zero install loss) and Airbnb's 2020 spend freeze (cutting $666M-$1.14B growth spend with 95% traffic return) showed last-touch attribution worked as coded while rewarding vendors that intercepted organic conversions. ([source](https://www.incrmntal.com/resources/last-click-attribution-and-cannibalization))
+
+### `MKT-199` — experimental_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT evaluate low-incidence display ad campaigns using raw Intent-to-Treat control comparisons without counterfactual exposure logging
+- **WHEN:** When running an A/B display ad test where only a small subset of assigned treatment users actually win real-time ad auctions
+- **WHY:** Because incremental ad effects are orders of magnitude smaller than baseline purchase noise, unexposed users in both arms swamp statistical power unless counterfactual "would-have-been-exposed" control impressions are logged to restrict comparison to auction winners.
+- **PROOF:** Johnson, Lewis & Nubbemeyer (2016 NBER / 2017 JMR) demonstrated across 566,377 retargeted users that Predicted Ghost Ads reduced estimator variance by factors of 5.9x to 16.4x relative to Intent-to-Treat comparisons, achieving equal statistical precision at an order of magnitude lower experimental spend. ([source](https://conference.nber.org/confer/2016/EoDs16/Johnson_Lewis_Nubbemeyer.pdf))
+
+### `MKT-200` — display_retargeting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate incremental conversion lift linearly from incremental site-visit lift using your site's baseline conversion rate
+- **WHEN:** When forecasting incremental revenue from upper- or mid-funnel display campaigns by multiplying incremental traffic lift by historical conversion rates
+- **WHY:** Marginal site visitors attracted incrementally by display ads exhibit weaker purchase intent than baseline organic visitors, producing systematic funnel attrition where each percentage point of incremental traffic converts at roughly half the baseline rate.
+- **PROOF:** In a meta-study of 432 Predicted Ghost Ad field experiments across 431 advertisers (averaging 4M users over 20 days on the Google Display Network), Johnson, Lewis & Nubbemeyer found median lifts of 16% in site visits vs. 8% in conversions, with a 10% visit lift yielding only 5-7% converter lift. ([source](https://www.remerge.io/blog-post/a-compilation-of-incrementality-resources-scientific-papers))
+
+### `MKT-203` — packaging_brand_equity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER strip iconic visual recognition cues from high-velocity supermarket packaging in favor of minimalist "modern" aesthetics
+- **WHEN:** When redesigning a category-leading CPG/FMCG SKU whose habitual buyers scan crowded retail shelves on autopilot
+- **WHY:** Repeat grocery buyers locate trusted brands pre-attentively via distinctive visual anchors rather than reading copy; replacing unique iconography with generic category imagery makes the flagship indistinguishable from store brands and breaks shelf findability.
+- **PROOF:** On January 8, 2009, Tropicana launched Arnell's $35M redesign of Pure Premium (>$700M/yr brand) replacing the orange-with-straw with a glass of juice and vertical typography; unit sales fell 20% ($30M loss) in two months before Tropicana reverted on Feb 23, 2009 at >$50M total cost. ([source](https://www.thebrandingjournal.com/2015/05/what-to-learn-from-tropicanas-packaging-redesign-failure/))
+
 ### `MKT-178` — itp_client_cookie_truncation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT advertise 30-to-90-day B2B SaaS affiliate cookie windows using client-side JavaScript tracking scripts or third-party tracking subdomains
 - **WHEN:** When running a B2B affiliate or comparison program where buyer evaluation cycles exceed 7 days and 20-40% of traffic uses Safari or ad blockers
@@ -161,7 +233,7 @@
 - **WHY:** Lead buyers inherit the consent defects of the aggregator under federal agency and vicarious liability doctrines. High-volume autodialer or text blasts with invalid consent expose the retaining law firm—not just the vendor—to multi-million-dollar statutory class-action damages.
 - **PROOF:** Under the Telephone Consumer Protection Act (47 U.S.C. § 227) and FCC vicarious-liability rules, law firms buying leads generated via defective web-form consent or autodialers face direct class-action liability of $500 per negligent call/text and up to $1,500 per willful violation. ([source](https://www.broughtonpartners.com/what-lawyers-need-to-know-about-legal-marketing-fraud-in-2025/))
 
-## Tier A — Empirical Failure Modes & Postmortems (71)
+## Tier A — Empirical Failure Modes & Postmortems (72)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -186,6 +258,12 @@
 - **WHEN:** When authorizing company instructors or branded personas to appear in major scripted series without supplying or contracting the hero prop.
 - **WHY:** Booking talent without governing the independently sourced product lets showrunners kill a marquee character using your product in a surprise premiere, triggering an overnight investor safety-association selloff.
 - **PROOF:** In December 2021, Peloton worked with HBO Max to book instructor Jess King (playing fictional instructor Allegra) for the "And Just Like That..." premiere while HBO procured the bike independently without a formal brand-integration contract; Peloton had no warning Mr. Big would suffer a fatal heart attack 39 minutes in after riding the bike, and shares fell from $46.14 to $38.51 by Friday close (Business Insider). ([source](https://www.businessinsider.com/peloton-ad-responds-to-and-just-like-that-controversy-2021-12))
+
+### `MKT-191` — viral_distribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce OS-level DRM screenshot blackouts on a consumer media app to satisfy studio anti-piracy requirements
+- **WHEN:** Launching a mobile-first paid streaming product that relies on social media buzz to drive organic subscriber acquisition
+- **WHY:** Blocking native OS screenshots turns every user attempt at cultural sharing into a black frame, severing the zero-CAC meme, quote-card, and social-reaction loop that makes paywalled video visible to non-subscribers.
+- **PROOF:** Launched in April 2020 with nearly $2B raised ($1.75B) and $1.1B slated for year-one content, Quibi enforced studio DRM that turned every mobile screenshot into a blank black frame, preventing millennial target audiences from sharing memes or reaction stills on social media. ([source](https://www.businessinsider.com/quibi-blocks-screenshots-viral-content-memes-sharing-streaming-content-shows-2020-4))
 
 ### `MKT-162` — facebook_ad_compliance_copy (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use direct personal attributes or callouts like "you" or "you ladies" to identify the reader in Facebook ad primary text.

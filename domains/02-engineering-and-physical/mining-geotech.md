@@ -1,9 +1,9 @@
-# Mining, Tailings Dams & Geotech (`56` walls · `19` code-provable [33.9%] · `37` informal-only · `10` Diamond S3)
+# Mining, Tailings Dams & Geotech (`64` walls · `19` code-provable [29.7%] · `45` informal-only · `14` Diamond S3)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (35)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
 
 ### `GEO-086` — embankment_piping (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER compact fine-grained silt cores inside steep narrow rock key trenches without arching stress checks
@@ -40,6 +40,24 @@
 - **WHEN:** Sealing mined-out coal panels that accumulate explosive methane-air mixtures, especially during winter storms prone to positive-polarity upward lightning
 - **WHY:** Confined methane deflagrations in long sealed entries generate blast overpressures far exceeding legacy 20 psi static ratings (requiring >=120 psi if unmonitored), while winter positive-polarity upward lightning strikes can couple high-voltage transients onto abandoned pump cables or metallic conductors bridging into the sealed gob.
 - **PROOF:** WV OMSHS Sago Mine Executive Summary (Jan 2, 2006): Explosion of up to 400,000 cu ft of methane behind 10 Omega-block seals built to the 20 psi standard destroyed every seal, trapping and killing 12 miners via CO; Lake Lynn tests verified blast pressures far above 20 psi and investigators linked ignition to winter lightning transients. ([source](https://minesafety.wv.gov/PDFs/sago/Sagoreport/for%20web%201-20-07/Sago%20Report_by%20Section/Section%201_Exec%20Summary.pdf))
+
+### `GEO-107` — tailings_dam_geotechnics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat zero precursor displacement on surface radar, inclinometers, or drone surveys as proof of stability in iron-rich saturated tailings.
+- **WHEN:** When monitoring upstream-raised tailings dams with high iron content (>50% Fe, ~26 kN/m3 unit weight) via slope radar, inclinometers, or visual inspections.
+- **WHY:** Iron oxidation forms inter-particle bonding that makes loose, contractive, saturated tailings macroscopically stiff, masking slow internal creep; once creep and modest seasonal suction loss (~15 kPa) snap those brittle bonds, the tailings instantaneously transition into undrained static liquefaction with near-zero warning.
+- **PROOF:** Expert Panel on the Technical Causes of the Failure of Feijao Dam I (Dec 12, 2019): radar, inclinometers, piezometers, and a drone flight 7 days earlier showed zero distress (InSAR showed <36 mm/yr vertical and 10-30 mm horizontal creep), yet the dam collapsed in under 10 seconds on Jan 25, 2019, releasing 9.7 Mm3 (~75% of stored tailings) in under 5 minutes. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
+
+### `GEO-108` — tailings_dam_design (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER step back the crest alignment of an upstream tailings dam to flatten its overall slope angle without remapping underlying pond slimes.
+- **WHEN:** When modifying upper raises of an upstream-constructed tailings dam to straighten crest alignment or reduce average downstream slope steepness.
+- **WHY:** Flattening the geometric slope appears to raise limit-equilibrium safety factors, yet stepping upper raises inward shifts heavy structural shell loads closer to the decant pond and directly onto weaker, finer-grained saturated slimes, establishing a shallow brittle failure surface.
+- **PROOF:** Feijao Dam I Expert Panel Report (Dec 2019): a setback constructed after the Third Raising straightened the crest and reduced the overall slope angle, but moved the upper raises closer to the decant pond and over weak, interbedded fine tailings, creating the shallow crest-initiated flowslide path in Jan 2019. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
+
+### `GEO-109` — tailings_hydrogeology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume static liquefaction cannot trigger without a rising phreatic water table, blasting vibration, or seismic shaking.
+- **WHEN:** When evaluating dormant or decommissioned tailings dams during intense wet-season rainfall while internal piezometer heads remain flat or slowly declining.
+- **WHY:** In high-stress, brittle dams, rainwater infiltration destroys matric suction in the unsaturated upper shell (~15 kPa strength drop) without raising the phreatic surface; combined with ongoing creep strain, that slight loss of cap confinement sheds shear load into the saturated contractive core and triggers global undrained liquefaction.
+- **PROOF:** Feijao Dam I Expert Panel Report (Dec 2019): tailings disposal ended July 2016, piezometers showed slowly falling or constant water levels, and zero earthquakes or blasting occurred on Jan 25, 2019, yet intense wet-season rainfall since Oct 2018 caused up to 15 kPa suction loss in the unsaturated cap that combined with internal creep to trigger global collapse. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
 
 ### `GEO-090` — tailings_static_liquefaction (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER deposit upstream sand-tailings raises over soft compressible clay-like slimes or uncompacted foundations
@@ -203,6 +221,24 @@
 - **WHY:** Constant compressed air penetrates granular pores without supporting effective soil-skeleton stresses—over-pressuring and drying the crown while under-balancing the invert; meanwhile, ungrouted boreholes create open blowout conduits that trigger sudden slurry loss and face collapse, and submerged-wall blockages decouple feed and suction lines causing violent pressure surges.
 - **PROOF:** CEDD Hong Kong GEO Report No. 249 (Shirlaw, 2009, Sec 3.6-3.10): Documents compressed air's failure to support soil-skeleton effective stress (drying/raveling saprolite at the crown while admitting water at the invert), slurry blowouts along ungrouted boreholes/wells followed by ground collapse, filter-cake loss from cement/saline water, and Mixshield pressure spikes from submerged-wall blockages. ([source](https://www.cedd.gov.hk/filemanager/eng/content_458/er249links.pdf))
 
+### `GEO-111` — tailings_dam_geotechnics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER raise saturated sand tailings embankments over compressible slimes inside a setback zone that breaches minimum sand-slime separation.
+- **WHEN:** When setting back a sand-tailings dam crest for downstream structural repairs or when drain defects allow saturation to encroach on soft slime zones.
+- **WHY:** Increasing vertical overburden compresses the underlying soft slimes and squeezes them sideways ("lateral extrusion" like toothpaste); the overlying sand shell must conform to this outward movement, reducing horizontal confining stress, pulling the sand looser, and triggering undrained static liquefaction.
+- **PROOF:** Fundao Tailings Dam Review Panel Report via CIM Magazine (Nov 4, 2016, Morgenstern, Vick, Viotti, Watts): setting back the left sand-dam alignment for downstream repairs violated the 200 m sand-slime separation design and faulty drains left sands saturated; lateral extrusion of compressed slimes unloaded horizontal stress on overlying sands, causing the Nov 5, 2015 flowslide that killed 19 people. ([source](https://magazine.cim.org/en/environment/the-genesis-of-a-disaster/))
+
+### `GEO-112` — underground_mine_ventilation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER install an underground gassy coal mine's main ventilation fan inside the mine at the base of the upcast shaft instead of on the surface.
+- **WHEN:** When designing primary ventilation layouts for methane-bearing underground coal mines, particularly single-drift mines without redundant egress.
+- **WHY:** Locating the main fan underground places the primary airflow driver inside the explosive methane zone; an initial in-mine blast destroys or isolates the fan and disables post-explosion re-ventilation and gas sampling, turning rescue entry blind and impossible while secondary blasts follow.
+- **PROOF:** Royal Commission on the Pike River Coal Mine Tragedy (Vol. 1 Overview, 2012): placing the main fan underground and damage to the surface backup fan prevented rapid re-ventilation after the Nov 19, 2010 methane explosion (29 fatalities, 3 additional explosions over 9 days, zero safe entry window for Mines Rescue). ([source](https://pikeriver.royalcommission.govt.nz/Volume-One---Overview))
+
+### `GEO-113` — underground_rock_mechanics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER approve deep-cover retreat barrier-pillar mining using default numerical model inputs or analyses that omit adjacent mined-out gob abutment loads.
+- **WHEN:** When evaluating retreat mining or slabbing of coal barrier pillars under >2,000 ft overburden adjacent to existing longwall gob panels.
+- **WHY:** Adjacent mined-out longwall gobs transfer severe lateral side-abutment loads onto remnant barrier pillars; evaluating isolated pillar geometry or verifying only that complex finite-element/boundary-element inputs match program defaults conceals overstress until violent, cascading pillar bursts implode the section.
+- **PROOF:** MSHA Crandall Canyon Investigation Report (2008, p. 17-22): neither the operator's consultant nor MSHA District 9 modeled the adjacent north longwall gob side-abutment load in ARMPS, and the LAMODEL review merely compared inputs to software defaults; the Aug 6, 2007 pillar burst registered magnitude 3.9 and trapped 6 miners. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
+
 ### `GEO-093` — pillar_retreat_geomechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on freestanding steel roof jacks, wire ropes, and chain-link fencing for rib protection during bounce-zone mine rescue or rehabilitation
 - **WHEN:** Re-entering or cleaning collapsed entries in bump-prone coal pillars where high horizontal stress and lateral rib ejection remain active
@@ -215,7 +251,13 @@
 - **WHY:** Dumping uncompacted material onto a saturated, marginally stable tailings wall adds driving shear weight and undrained pore pressure without foundation keying or internal drainage, accelerating static liquefaction rather than stabilizing the slope—especially when ongoing slurry deposition keeps raising the phreatic surface.
 - **PROOF:** DWS / University of Pretoria & Wits Technical Investigation (released Nov 28, 2025 via SAnews): Jagersfontein operators knew of southern-wall structural instability since 2019 and dumped large volumes of material to buttress it while raising and depositing tailings on conceptual designs without registered engineer supervision, leading to the Sept 11, 2022 ~5.9M m3 mudflow. ([source](https://www.sanews.gov.za/south-africa/jagersfontein-tailings-dam-owner-ignored-structural-instability-warning))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+### `GEO-114` — mine_rescue_ground_support (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER terminate lateral rib-containment wire ropes in burst-prone mine rescue entries by wrapping them around the lead yielding prop without rock anchoring.
+- **WHEN:** When advancing emergency rescue headings through burst-prone coal pillars using yielding props, chain-link fencing, and horizontal tensioned wire ropes.
+- **WHY:** Wrapping wire ropes solely around the most inby prop without anchoring into solid rib/roof strata leaves the advancing face edge unrestrained in tension; a subsequent coal bounce concentrates lateral shock right at that unanchored transition just behind the miner, collapsing the support curtain onto rescuers.
+- **PROOF:** MSHA Crandall Canyon Investigation Report (2008, p. 63-64): during rescue recovery, wire ropes across Rocprops were wrapped around the most inby prop without anchoring; on Aug 16, 2007, a coal bounce struck precisely at that unanchored end just outby the continuous miner, killing 3 rescuers and injuring 6. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (21)
 
 ### `GEO-068` — seismic_soil_liquefaction_mechanisms (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
@@ -240,6 +282,12 @@
 - **WHEN:** Excavating wide-span (18 m) NATM caverns through transitional saprolite and steeply dipping foliated gneiss beneath pressurized urban water mains
 - **WHY:** A competent Class III rock core flanked by weak Class IV rock and near-vertical foliation forms an unanchored wedge/ridge whose entire 15,000-20,000-ton weight bears onto lattice-girder 'elephant feet' footings; a minor utility-pipe leak lubricating the rear discontinuity triggers instantaneous footing shear, cavern collapse, and lethal tunnel air-blast suction.
 - **PROOF:** Pinheiros Metro Line 4 Forensic Back-Analysis (Tunnels & Tunnelling, Jan 12, 2007): Geologists logged Class III rock (RMR 44-48) in the crown flanked by Class IV rock (RMR 34-36), overlooking an undetected differential-weathering ridge lubricated by a cracked 700 mm pipe; 15,000-20,000 tons collapsed (0.85 m lattice girders + 35 cm shotcrete failed), killing 7 via air-blast suction. ([source](https://www.tunnelsandtunnelling.com/analysis/a-unique-metro-accident-in-brazil/))
+
+### `GEO-110` — tailings_remedial_drainage (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER drill pressurized horizontal drains into the saturated toe of a high-stress upstream tailings dam without accounting for hydraulic fracturing and fines washout.
+- **WHEN:** When retrofitting deep horizontal drains through starter-dam toe berms into loose, fine-grained saturated tailings under high overburden stress.
+- **WHY:** Drilling water circulation across the transition from low-permeability berm fill into loose contractive tailings can lose return pressure, wash out fines, collapse the borehole around drill rods, and trigger localized mudflow piping that destabilizes the exact toe zone intended for reinforcement.
+- **PROOF:** Feijao Dam I Expert Panel Report (Dec 2019): on June 11, 2018, drilling Deep Horizontal Drain DHP 15 to 83 m through the Starter Dam toe caused borehole pressure loss across the berm-tailings interface, loss of water recirculation, borehole collapse trapping the drill rod, mudflow of fines, and seepage 15 m away near the spillway, forcing grouting and abandonment. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
 
 ### `GEO-061` — hybrid_fem_mpm_tailings_runout (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER trigger the FEM-to-MPM handoff outside the narrow window between critical liquefaction depth and excessive mesh distortion.

@@ -1,9 +1,9 @@
-# Personal Finance, Scams & Freelancing (`101` walls · `4` code-provable [4.0%] · `97` informal-only · `9` Diamond S3)
+# Personal Finance, Scams & Freelancing (`109` walls · `6` code-provable [5.5%] · `103` informal-only · `13` Diamond S3)
 
 > Predatory debt, scams, scope creep, non-payment & sequence-of-returns  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (46)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `PERS-160` — options_pin_risk (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT hold physically settled ETF options spreads into expiration near the short strike assuming the position stays capped-risk after the 4:00 PM ET equity close.
@@ -29,6 +29,18 @@
 - **WHY:** Escrow companies and third parties reject family verbal claims and require formal proof; a court-order clause forces a probate petition, physician medical examination, and judge review taking 3 to 4 months, killing buyer escrows and halting business payroll, rent, and vendor payments.
 - **PROOF:** Talai Law Offices, Inc. ("LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust") reports that 90–95% of 3,000+ reviewed trusts require a 3–4 month probate court order for incapacity, versus their private disability panel notarized in 1 hour. ([source](https://www.youtube.com/watch?v=PbPIa8In_Ts))
 
+### `PERS-163` — equity_compensation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exercise illiquid or volatile ISOs and hold shares past December 31 without cash reserves for the full AMT liability.
+- **WHEN:** An employee holds Incentive Stock Options with a large paper spread and exercises them without executing a same-year sale.
+- **WHY:** Under IRC § 56(b)(3), the bargain element at ISO exercise triggers Alternative Minimum Tax locked to the exercise calendar year, whereas a subsequent collapse to zero is an IRC § 165 capital loss that cannot be carried back to erase prior-year AMT—leaving the taxpayer owing massive cash tax on vanished phantom income.
+- **PROOF:** In Robert J. Merlo v. Commissioner, 492 F.3d 618 (5th Cir. 2007), Merlo exercised Exodus Communications ISOs in December 2000 for $9,225 when FMV exceeded $1.07 million; Exodus went bankrupt and shares became worthless in November 2001, yet the Fifth Circuit upheld the full 2000 AMT bill and barred carrying back the 2001 capital loss as an ATNOL. ([source](https://caselaw.findlaw.com/court/us-5th-circuit/1311045.html))
+
+### `PERS-167` — equity_compensation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER file an IRC § 83(b) election on unvested restricted stock with a material spread unless you have verified both attrition risk and zero-refund forfeiture terms.
+- **WHEN:** An early employee receives restricted stock or early-exercises unvested options with a nontrivial valuation spread subject to multi-year vesting.
+- **WHY:** An 83(b) election becomes irrevocable after 30 days (valuation drops do not qualify as a mistake of fact under Rev. Proc. 2006-31), and if unvested shares are forfeited on departure, the taxpayer receives zero tax refund and zero loss deduction for the previously reported compensation income.
+- **PROOF:** Next Level CPA (Dec 2026) citing IRC § 83(b) and Rev. Proc. 2006-31 illustrates an employee paying $0.10/share ($4,000) for 40,000 shares at $0.50 FMV ($16,000 income, $5,600 tax): forfeiting 30,000 unvested shares returns $3,000 cash basis while the $4,200 tax paid on forfeited income yields zero refund or deduction. ([source](https://nxtlevelcpa.com/insights/83b-election/))
+
 ### `PERS-156` — retirement_wash_sales (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT buy or dividend-reinvest substantially identical securities inside any IRA within 30 days before or after a taxable tax-loss sale.
 - **WHEN:** When harvesting capital losses in a taxable brokerage account while holding overlapping ETFs or stocks in Traditional or Roth IRAs.
@@ -47,6 +59,18 @@
 - **WHY:** Hidden order "collaring" converts market orders into limit orders that cancel unexecuted in fast moves, while un-load-tested clearing batch runners back up for hours—delaying margin calls, options deposit files, and ACATS transfers into double sellouts.
 - **PROOF:** FINRA AWC No. 2019060756501 (March 7, 2025; $26M fine + $3.75M restitution) found Robinhood silently "collared" market/stop orders into limit orders (causing $3.75M in inferior re-entry losses after cancellations), suffered 5+ hour "Sickle" clearing runner lag in 2020–Jan 2021 (incapable of >1.4x volume, causing double sellouts and near-missed 9:30 PM options-deposit files), and improperly rejected >116,000 ACATS transfers. ([source](https://www.finra.org/sites/default/files/2025-03/robinhood-AWC-030725.pdf))
 
+### `PERS-164` — equity_compensation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hold depreciated ISO shares across year-end solely to preserve long-term capital gains treatment over a disqualifying sale.
+- **WHEN:** Public or liquid shares acquired via ISO exercise earlier in the calendar year fall sharply below their exercise-date FMV before December 31.
+- **WHY:** While disqualifying sales normally carry higher ordinary income tax rates (~20 percentage points above LTCG), holding past December 31 locks in AMT on the higher exercise-date spread; selling before year-end disqualifies the option, eliminates the AMT preference item, and limits tax to the smaller actual gain realized.
+- **PROOF:** Kahn Litwin (KLR) and Kitces.com (Oct 2025) document that during tech-bubble crashes, employees who held exercised ISOs through the 1-year window owed more in AMT than the shares' gross liquidation proceeds a year later, whereas a pre-December 31 disqualifying disposition erases the AMT adjustment entirely. ([source](https://kahnlitwin.com/blogs/tax-blog/got-incentive-stock-options-beware-of-the-amt))
+
+### `PERS-168` — tax_planning (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER harvest a capital loss in a taxable brokerage account within 30 days before or after buying the same security inside an IRA or Roth IRA.
+- **WHEN:** An investor realizes a year-end tax loss in a taxable account while automatic dividend reinvestment or rebalancing buys the same ticker in an IRA within ±30 days.
+- **WHY:** Unlike a taxable-to-taxable wash sale that merely defers the loss by adding it to the replacement shares' basis, an IRA/Roth IRA cannot receive an IRC § 1091(d) basis step-up—so triggering a cross-account wash sale permanently destroys the tax loss forever.
+- **PROOF:** IRS Revenue Ruling 2008-5 (Internal Revenue Bulletin 2008-3, Jan 22, 2008) ruled that selling 100 shares for $600 ($1,000 basis) on Dec 20, 2007 and buying 100 shares in an IRA/Roth IRA on Dec 21, 2007 disallows the $400 loss under § 1091 and prohibits any § 1091(d) basis increase in the IRA. ([source](https://www.irs.gov/irb/2008-03_IRB))
+
 ### `PERS-001` — credit-card (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT treat a "0% promotional financing" offer as zero-cost credit without factoring upfront setup or administrative fees into the effective interest rate.
 - **WHEN:** When financing retail purchases (such as furniture or electronics) on a store credit card advertising 0% promotional interest despite having cash on hand.
@@ -64,6 +88,12 @@
 - **WHEN:** Low-probability, high-severity risks (e.g., cancer, serious auto accident, home fire) where an uninsured loss would cause bankruptcy or severe wealth destruction.
 - **WHY:** Insurers price premiums above expected loss to cover profit and operations, making the average financial return negative; however, expected value averages across separate outcomes, whereas a single individual experiences only one realization—either paying a bounded premium or suffering unrecoverable ruin.
 - **PROOF:** StackExchange answer (108 upvotes) explains that comparing expected loss against premiums is impractical for catastrophic events because the insured faces two separate outcomes (wasted premium vs. bankruptcy), and even high-net-worth individuals would find losing their home catastrophic unless they are billionaires with multiple $10M+ mansions. ([source](https://money.stackexchange.com/a/77570))
+
+### `PERS-169` — retirement_drawdown (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER model multi-decade retirement spending using a flat average inflation assumption without stress-testing early-decade inflation spikes.
+- **WHEN:** A household enters retirement with inflation-indexed living expenses during elevated CPI regimes or relies on long-run average CPI forecasts.
+- **WHY:** Inflation has its own sequence risk: elevated early-retirement inflation permanently ratchets up the baseline dollar withdrawal level upon which all subsequent decades of lower inflation continue to compound, draining ~37% more cumulative cash at the same 30-year average CPI.
+- **PROOF:** Michael Kitces (Oct 1, 2014) demonstrates that on $40,000/yr initial spending with an identical 4.6% 30-year compound inflation rate, 3% inflation for 20 years then 8% for 10 years costs $2.12M total, whereas 8% in Decade 1 then 3% in Decades 2–3 costs $2.90M (~37% more cumulative withdrawals). ([source](https://www.kitces.com/blog/understanding-sequence-of-return-risk-safe-withdrawal-rates-bear-market-crashes-and-bad-decades/))
 
 ### `PERS-008` — freelancing:contracts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER word solo freelance contracts to imply you have a multi-person company or omit a force majeure clause.
@@ -281,7 +311,13 @@
 - **WHY:** Exchange price improvement narrows quoted ticks without neutralizing rapid intraday gamma/theta decay and bid-ask crossing drag, turning high-frequency single-leg 0DTE trading into a structural net transfer to market makers.
 - **PROOF:** Beckmeyer, Branger, & Gayda (Dec 2023) studied Cboe SPX retail trades (Feb 2021–Sept 2023; >75% of retail SPX volume in 0DTE, 72% 1-contract orders): despite smaller effective spreads from Cboe's AIM auction, retail traders lost >$125M total ($241K/day, surging to $350K/day after May 16, 2022 daily expirations), with >$90M lost purely to transaction costs and >$100M lost in single-leg positions. ([source](https://wp.lancs.ac.uk/fofi2024/files/2024/04/FoFI-2024-146-Leander-Gayda.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+### `PERS-165` — equity_compensation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER delay an intended exercise-and-hold ISO transaction until the second half of the calendar year if you need share proceeds to pay AMT.
+- **WHEN:** An employee plans to exercise ISOs and hold 12+ months for qualified LTCG treatment while relying on the stock itself to cover tax due.
+- **WHY:** AMT from an ISO exercise is due by April 15 of the following year, while qualified disposition requires holding >1 year post-exercise; exercising after mid-April forces the tax deadline to arrive before a qualified sale can occur, creating a forced liquidity crunch or early disqualification.
+- **PROOF:** Kitces.com (Zajac, Oct 2025, Examples 3 & 4) shows a July 2025 ISO exercise triggers 2025 AMT due April 2026 before the 1-year qualified hold expires in July 2026, whereas a March 1, 2025 exercise satisfies the 1-year hold in March 2026—funding the April 2026 AMT bill directly from qualified sale proceeds. ([source](https://www.kitces.com/blog/incentive-stock-options-iso-amt-financial-plan-taxes-portfolio/))
+
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `PERS-032` — freelancing:contracts (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT demand a 50% upfront deposit on multi-month or multi-year contracts, nor weight the final milestone smaller than earlier milestones.
@@ -294,6 +330,12 @@
 - **WHEN:** When forecasting post-exercise cash recovery after an ISO AMT event followed by layoff, lower compensation, or stock collapse.
 - **WHY:** While Form 8801 Minimum Tax Credits carry forward indefinitely, they can only be claimed in years when regular income tax exceeds tentative minimum tax; low or stagnant future income traps the cash with the IRS for years.
 - **PROOF:** IRS Form 8801 Minimum Tax Credit rules (Propulsion Capital Management): MTC offsets tax only to the extent regular tax exceeds tentative minimum tax, delaying recovery indefinitely without high future ordinary income. ([source](https://www.propulsioncapitalmanagement.com/post/recovering-the-amt-credit-after-an-iso-exercise-a-multi-year-process))
+
+### `PERS-170` — retirement_drawdown (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER lock retirement spending onto a rigid inflation-adjusted 4% track without pre-committed upside ratcheting guardrails.
+- **WHEN:** A retiree adopts a static worst-case-calibrated safe withdrawal rate with no pre-defined rules to raise spending after strong early markets.
+- **WHY:** Compounding creates severe positive skewness in return sequences: calibrating purely to the bottom-decile sequence without dynamic upward guardrails forces most retirees into severe permanent under-consumption, leaving 2x–6x unspent wealth at death.
+- **PROOF:** Michael Kitces (Feb 20, 2019) shows that at a 4% initial withdrawal rate, the 10% probability of finishing with roughly starting principal equals the 10% probability of finishing with 6x starting principal (>800% growth), and at 5% early depletion odds equal tripling starting principal after 30 years of draws. ([source](https://www.kitces.com/blog/url-upside-potential-sequence-of-return-risk-in-retirement-median-final-wealth/))
 
 ### `PERS-021` — credential_vs_continuity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not leave an already well-performing applied technical career for a multi-year Ph.D. expecting academic credentials alone to put you ahead in industry.
@@ -492,6 +534,12 @@
 - **WHEN:** When employees repeatedly draw accrued wages early through Covered EWA apps charging optional expedite fees or voluntary tips.
 - **WHY:** Under the CFPB advisory opinion, Covered EWA advances (capped at accrued wages with no legal recourse or credit underwriting) are not 'credit' under Regulation Z, excluding expedite fees and tips from TILA APR disclosures.
 - **PROOF:** CFPB Earned Wage Access Advisory Opinion (Thomson Reuters): excludes employer-partnered non-recourse Covered EWA from Regulation Z 'credit', meaning expedite fees and voluntary tips are not treated as TILA finance charges. ([source](https://tax.thomsonreuters.com/news/cfpb-issues-advisory-opinion-clarifying-earned-wage-access-is-not-credit-under-tila/))
+
+### `PERS-166` — equity_compensation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume AMT paid on an ISO exercise is an automatically refundable prepayment recoverable on a predictable schedule.
+- **WHEN:** A taxpayer pays substantial ISO AMT during a peak-compensation year and subsequently faces income declines, layoffs, or low regular-tax headroom.
+- **WHY:** Excess AMT generates a nonrefundable Minimum Tax Credit that can only be claimed in years when regular tax exceeds Tentative Minimum Tax; if income drops or regular-versus-TMT spreads narrow, the credit cannot be unlocked for years or decades.
+- **PROOF:** NCEO guidance on Stock Options and AMT explains that Minimum Tax Credit (MTC) recovery in future years is strictly limited to the excess of regular tax over Tentative Minimum Tax (illustrated in Kitces Example 2: $50,000 AMT paid with $51,000 regular tax vs $43,000 TMT recovers only $8,000/yr, leaving $42,000 carried forward). ([source](https://www.nceo.org/articles/stock-options-alternative-minimum-tax-amt))
 
 ### `PERS-027` — freelancing:contracts (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT engage in social coffee meetings, emotional persuasion, or non-payment discussions with a delinquent client who happens to be a friend after contract delivery.

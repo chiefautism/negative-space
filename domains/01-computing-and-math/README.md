@@ -2,7 +2,7 @@
 
 > Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks
 
-**3,289 distilled walls** (`2,362` code-provable [71.8%] · `927` informal-only · `838` Diamond S3) across **15 domains** · [← Back to Root](../../README.md)
+**3,310 distilled walls** (`2,363` code-provable [71.4%] · `947` informal-only · `840` Diamond S3) across **15 domains** · [← Back to Root](../../README.md)
 
 | Domain | File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -12,12 +12,12 @@
 | **Cloud Infrastructure & SRE Outages** | [`cloud-sre.md`](cloud-sre.md) | **210** | 105 (50.0%) | 105 | 51 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
 | **Compilers, UB & Formal Verification** | [`compilers-ub.md`](compilers-ub.md) | **301** | 212 (70.4%) | 89 | 88 | Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes |
 | **GPU Kernels, HPC & ML Infra** | [`gpu-hpc.md`](gpu-hpc.md) | **117** | 78 (66.7%) | 39 | 22 | Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption |
-| **Cybersecurity, AppSec & OpSec** | [`security-opsec.md`](security-opsec.md) | **380** | 248 (65.3%) | 132 | 86 | OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain |
+| **Cybersecurity, AppSec & OpSec** | [`security-opsec.md`](security-opsec.md) | **390** | 249 (63.8%) | 141 | 87 | OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain |
 | **Cryptographic Protocols, ZK & MPC** | [`crypto-protocols.md`](crypto-protocols.md) | **460** | 437 (95.0%) | 23 | 130 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
-| **Social Engineering & Corporate Fraud** | [`fraud-social-eng.md`](fraud-social-eng.md) | **78** | 10 (12.8%) | 68 | 22 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
+| **Social Engineering & Corporate Fraud** | [`fraud-social-eng.md`](fraud-social-eng.md) | **81** | 10 (12.3%) | 71 | 22 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
 | **DeFi, Smart Contracts & MEV** | [`defi-smart-contracts.md`](defi-smart-contracts.md) | **225** | 195 (86.7%) | 30 | 66 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
 | **AI, Machine Learning & Data Science** | [`ai-ml-data.md`](ai-ml-data.md) | **263** | 178 (67.7%) | 85 | 39 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
 | **Networking, BGP, DNS, TCP & RF** | [`networking-bgp-rf.md`](networking-bgp-rf.md) | **100** | 57 (57.0%) | 43 | 30 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
 | **Semiconductors, VLSI & ASIC Tape-Out** | [`semiconductors-vlsi.md`](semiconductors-vlsi.md) | **99** | 68 (68.7%) | 31 | 18 | CDC metastability, hold-time violations, antenna effect, electromigration & yield |
 | **Embedded Systems, RTOS & IoT** | [`embedded-firmware.md`](embedded-firmware.md) | **94** | 52 (55.3%) | 42 | 15 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
-| **Open Source & Platform Governance** | [`open-source-governance.md`](open-source-governance.md) | **71** | 4 (5.6%) | 67 | 11 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |
+| **Open Source & Platform Governance** | [`open-source-governance.md`](open-source-governance.md) | **79** | 4 (5.1%) | 75 | 12 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |

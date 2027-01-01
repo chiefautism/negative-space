@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`93` walls · `0` code-provable [0.0%] · `93` informal-only · `18` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`99` walls · `0` code-provable [0.0%] · `99` informal-only · `20` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -64,6 +64,18 @@
 - **WHEN:** Monitoring chemical and physical stability of conformationally flexible APIs containing carbamate or amide linkages in protic or hydroalcoholic vehicles.
 - **WHY:** Even when solution conformer interconversion (99:1 ratio) is kinetically blocked, a cyclic degradant locked in a cis-like geometry acts as an epitaxial template—nucleating a kinetically inaccessible stable polymorph that bulk XRD (3% LOD) and NIR (1% LOD) miss until 1 ppm seeds collapse the batch.
 - **PROOF:** Bauer et al. (2001) found ritonavir Form II required an atypical cis-carbamate conformation (~2% in CSD) reluctant to nucleate even when seeded at <=125% supersaturation, yet a base-catalyzed cyclic carbamate degradant likely templated Form II nucleation, forcing Abbott to build a 1 ppm Seed Detection Test. ([source](https://www.cmbe.engr.uga.edu/bche4520/Other/Ch9/Bauer%202001.pdf))
+
+### `LAB-165` — automated_dispensing_cabinets (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce generic-only Automated Dispensing Cabinet (ADC) search while allowing 2-character override lookups when clinicians still order or communicate using legacy brand names.
+- **WHEN:** ADC override interface accepts 1–2 typed characters and lacks simultaneous brand-to-generic aliasing for familiar or discontinued brand names.
+- **WHY:** Restricting search to generic names was intended to prevent brand confusion, yet when a nurse types the first two letters of 'Versed' ('VE') during an override, the ADC fails to map to 'midazolam' and instead surfaces the first alphabetical match—'vecuronium'—routing an anxiolytic pull straight to a lethal paralytic.
+- **PROOF:** Vanderbilt University Medical Center / RaDonda Vaught case (Dec 26, 2017 death of 75-year-old Charlene Murphey; March 25, 2022 conviction; ISMP April 7, 2022 Special Issue Vol. 27 Issue 7): Versed was discontinued in 2003, yet typing 'VE' on ADC override placed vecuronium at the top of the selection list because the cabinet listed only generic 'midazolam'; ADC vendors did not add 5-letter minimum override search until 2020. ([source](https://www.ismp.org/sites/default/files/attachments/2022-04/20220407_0.pdf))
+
+### `LAB-168` — infusion_pump_drug_libraries (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce rigid smart-pump DERS caps or require powering down pumps to change care-area profiles when prescribed ward doses, PCA minibags, or IV fluids are missing from the drug library.
+- **WHEN:** A prescribed concentration or rate (e.g., vasopressin 0.08 units/min capped at 0.04, or a PCA minibag on a general ward) is absent from the active DERS library or requires rebooting the pump on unit transfer.
+- **WHY:** Misaligned library caps force clinicians out of DERS into 'basic mode' or 'no drug selected' just to deliver ordered therapy—stripping away all unit-of-measure and decimal guardrails and enabling fatal mg/min versus mg/h manual programming errors.
+- **PROOF:** ISMP Canada Safety Bulletin Vol. 23 Issue 1 (Jan 26, 2023) & ISMP 2017–2018 Smart Pump Surveys (>1,000 clinicians): fatal hydromorphone overdose occurred when a PCA minibag concentration missing from the library forced 'basic mode' manual programming in mg/min instead of mg/h; up to 45% of surveyed nurses programmed IV fluids outside DERS >50% of the time, and 21% bypassed DERS >10% of the time for IV drugs. ([source](https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i1-Smart-Pumps.pdf))
 
 ### `LAB-148` — preclinical_immunotoxicology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER clear an immunomodulatory antibody against human cytokine-release risk using only aqueous/soluble-phase PBMC assays without immobilized solid-phase or Fc-cross-linked presentation.
@@ -353,6 +365,18 @@
 - **WHY:** End-product release assays have finite limits of detection and cannot prove zero trace viral contamination; regulatory suitability attaches to the state of cGMP segregation during media preparation, forcing destruction of entire sister campaigns even without positive OOS hits.
 - **PROOF:** In FDA CBER's June 11, 2021 Memo, after J&J batch GMP8 failed OOS on March 5, 2021, FDA ordered discarding sister batches GMP5 (21003124), GMP6 (21003530), GMP7 (21003533), and GMP9 (21003603) solely because they shared Dec 2020–Feb 2021 media/waste practices—sparing only GMP2/GMP4 made prior to capacity overload. ([source](https://www.fda.gov/media/150081/download))
 
+### `LAB-166` — high_alert_drug_packaging (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on red cap/ferrule warning text or powder-reconstitution friction to stop accidental administration of neuromuscular blockers stored in general floor-stock bins.
+- **WHEN:** Unsequestered neuromuscular blocking agents (vecuronium, rocuronium) reside in standard ADC pockets outside locked rapid-sequence intubation (RSI) kits during supply shortages or multitasking.
+- **WHY:** Intuition assumes needing to reconstitute a powder instead of drawing a liquid will halt an unintended sedative pull; under confirmation bias and drug-shortage conditioning, clinicians rationalize the unexpected powder as an alternative shortage product, flip straight to back-label mixing directions, and bypass front-label and cap warnings.
+- **PROOF:** ISMP & The Just Culture Company May 6, 2022 analysis (2017 Charlene Murphey fatality) and ECRI Institute PSO review of 261 neuromuscular-blocker events: Vaught noticed the powder vial, attributed it to a 2017 Hurricane Maria drug-shortage formulation swap, flipped to read reconstitution directions on the back, and missed the cap warning; ECRI's 261-event analysis confirmed wrong-drug administration is the leading NMBA error. ([source](https://www.ismp.org/sites/default/files/attachments/2022-05/May%206%20handout.pdf))
+
+### `LAB-167` — infusion_pump_programming (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit smart infusion pump 'custom concentration' (wildcard) programming without hard lower-concentration limits—especially when standard concentrations exist in the drug library.
+- **WHEN:** A clinician selects a wildcard concentration entry and pairs the hourly dose or per-mL strength with total bag volume (e.g., entering '800 units/250 mL' instead of '25,000 units/250 mL').
+- **WHY:** Intuition assumes entering a smaller number produces a smaller delivered dose, but smart pumps divide ordered dose by programmed concentration to set flow rate (volume = dose / concentration); a falsely low concentration entry therefore drives a catastrophic volumetric overdose from the full-strength bag.
+- **PROOF:** ISMP Guidelines for Optimizing Safe Implementation and Use of Smart Infusion Pumps (2020, citing ISMP 2018 Alert Vol. 23 Issue 11): documented severe overdoses when heparin 800 units/hr from a 25,000 units/250 mL bag was entered as '800 units/250 mL' and milrinone 0.2 mg/mL (20 mg/100 mL bag) was entered as '0.2 mg/100 mL' in wildcard fields lacking hard-minimum concentration limits. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
+
 ### `LAB-130` — elisa_standard_reconstitution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pipette up and down when first adding reconstitution buffer to a lyophilized ELISA protein standard vial.
 - **WHEN:** When initially adding buffer to reconstitute a lyophilized protein standard vial in an Invitrogen sandwich ELISA kit.
@@ -395,7 +419,13 @@
 - **WHY:** Paper and hybrid batch records can be retroactively populated with complete operator and verifier signatures for personnel not physically inside the plant on the recorded dates; a single attendance-log mismatch invalidates the entire PAI and triggers import alerts.
 - **PROOF:** During FDA's March 2008 pre-approval inspection at Ranbaxy's Batamandi (Unit II) Paonta Sahib plant, exhibit batch records bore signatures/initials of employees absent from the facility on those dates—leading to Sept 16, 2008 Warning Letters/Import Alert, withdrawn ANDAs, and a $500M DOJ settlement (May 2013). ([source](https://www.fda.gov/media/74752/download))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+### `LAB-169` — independent_double_checks (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER perform a high-alert medication double check jointly by stating your expected dose or rate aloud, and never rely on double checks alone to intercept exogenous packaging or display errors.
+- **WHEN:** Two clinicians verify high-alert infusions (insulin, heparin, chemotherapy, PCA) or cross-check products featuring confusing labels, ambiguous screens, or generic 'verify patient' prompts.
+- **WHY:** Voicing the expected number ('check this 5-unit syringe') triggers confirmation bias and authority deference, collapsing two checks into one; meanwhile, even truly independent checks—which catch ~95% of endogenous math slips—fail on exogenous errors because both checkers misread the exact same deceptive label or screen cue.
+- **PROOF:** ECRI/ISMP Independent Double Checks analysis (2019, citing 2016 study, White et al. 2010, and Gosbee 2006) & ISMP LTC AdviseERR (June 2015): 75% of clinicians preferred checking together vs only 25% insisting on independence; generic checklists caught just 15% of wrong-patient errors vs 80% with specific prompts (+433%); and 100% of the 12% undetected errors in Gosbee's PCA pump study were drug concentration errors. ([source](https://home.ecri.org/blogs/guidance-insights-tools/independent-double-checks-worth-the-effort-if-used-judiciously-and-properly))
+
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `LAB-054` — vaccine_epitope_selection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rank annual influenza vaccine candidate strains using phylogenetic or whole-sequence distance of hemagglutinin and neuraminidase under a monotonic effectiveness assumption.
@@ -504,6 +534,12 @@
 - **WHEN:** Structuring multi-site regulatory pipelines, 180-day Paragraph IV generic exclusivities, or cross-border pharmaceutical M&A diligence.
 - **WHY:** DOJ/FDA Consent Decrees pierce individual plant boundaries—imposing enterprise-wide pre-submission data-certification offices, decade-long retroactive audits, mandatory 180-day exclusivity forfeitures, and sequential bans across sister facilities.
 - **PROOF:** The Jan 2012 Ranbaxy Consent Decree (58 pages) mandated retroactive audits back to 2003, creation of a US Office of Data Reliability, forfeiture of 180-day exclusivities, $500M criminal/civil penalties (May 2013), and cascaded into Mohali (Sept 2013) and Toansa (Jan 2014) plant bans. ([source](https://ipq.org/ranbaxy-consent-decree-provides-fda-warning-shot-for-ex-us-pharma-on-data-integrity/))
+
+### `LAB-170` — drug_packaging_and_labeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER package non-ophthalmic topical liquids in standard ophthalmic dropper squeeze bottles, or print alphanumeric lot codes adjacent to MM/YY expiration dates or embossed over corrugated foil.
+- **WHEN:** Dermatologic solutions, transdermal patches, or multi-dose liquids share dropper-bottle geometry or carry abbreviated/adjacent lot and date strings ('04/14 2D15', '15MAR14', 'MA', 'JN').
+- **WHY:** Physical container affordance (ophthalmic dropper tip) overrides printed route text, leading clinicians to instill skin antifungals directly into eyes; likewise, adjacent alphanumeric lot tokens and corrugated embossing visually masquerade as valid future expiration years, causing administration of degraded emergency nitrates.
+- **PROOF:** ISMP Long-Term Care AdviseERR Vol. 3 Issue 6 (June 2015): documented ocular administration of clotrimazole 1% topical solution packaged in an ophthalmic-style dropper bottle despite 'topical use only' warnings; expired lactulose (04/14) administered because adjacent lot '2D15' was misread as 2015; and Nitro-Dur nitroglycerin patch dates embossed over corrugated foil making '3' and '5' unreadable. ([source](https://www.ismp.org/sites/default/files/attachments/2018-04/LTC201506.pdf))
 
 ### `LAB-036` — epigenetic_cell_line_authentication (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run hypoxia-modulated epigenetic drug-response assays (e.g., decitabine-induced HLA-DR) on acute myeloid leukaemia cell lines without authenticating cell-line identity before treatment.

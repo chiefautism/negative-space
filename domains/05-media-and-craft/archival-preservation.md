@@ -1,9 +1,9 @@
-# Archival Decay & Conservation (`87` walls · `12` code-provable [13.8%] · `75` informal-only · `10` Diamond S3)
+# Archival Decay & Conservation (`97` walls · `12` code-provable [12.4%] · `85` informal-only · `16` Diamond S3)
 
 > Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `ARCHIVE-058` — provenance_forced_sale_chain (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat a 1938-1939 European dealer chain of title and decades of continuous museum possession as immune from forced-sale title challenges.
@@ -41,11 +41,35 @@
 - **WHY:** Contractual licensing windows reflect the distribution technologies of the signing era, not permanent cultural or commercial value; destroying masters when repeat rights lapse permanently forecloses future formats and re-licensing before those markets are invented.
 - **PROOF:** From 1963 to the late 1970s, because no commercial home-video market (VHS/DVD) existed yet, the BBC routinely wiped 2-inch master videotapes once broadcast and repeat rights expired—erasing 97 of 253 early Doctor Who episodes across the first six seasons. ([source](https://www.doctorwho.tv/news-and-features/the-missing-episodes-gift-guide))
 
+### `ARCHIVE-164` — film_base_chemistry (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER seal cellulose triacetate film inside vapor-tight metal or plastic canisters without an acid-scavenging molecular sieve
+- **WHEN:** Archiving safety motion picture, photographic, or microfilm rolls on cellulose acetate support in closed containers
+- **WHY:** Deacetylation releases acetic acid vapor that is both a reaction product and a catalyst; airtight cans prevent off-gassing and trap concentrated acid vapor against the film, accelerating autocatalytic hydrolysis, base shrinkage, and emulsion buckling compared to scavenged or ventilated cold storage.
+- **PROOF:** Kodak's Molecular Sieve documentation and the IPI Storage Guide for Acetate Film show vinegar syndrome accelerates autocatalytically once initiated, driving up to 10% base shrinkage and emulsion channeling (>1% impairs projection); Kodak specifies three 12.5 g Tyvek molecular-sieve packets per 1,000 ft of 35mm film, replaced every 2 years at ambient or 10–15 years at 2°C and 20–30% RH. ([source](https://www.kodak.com/en/motion/page/molecular-sieve-acid-scavenger/))
+
+### `ARCHIVE-167` — photographic_enclosures (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume acid-free cardboard boxes or paper envelopes are safe for long-term storage of silver-gelatin microfilm
+- **WHEN:** Selecting archival housing boxes, folders, or mats for processed silver-gelatin microfilm or photographic plates
+- **WHY:** Because acidity does not catalyze peroxide formation in aging paperboard, buffered 'acid-free' cardboard still off-gasses peroxides that oxidize metallic silver grains into mobile silver ions, which migrate and re-precipitate as legibility-destroying colloidal silver redox blemishes.
+- **PROOF:** Hendriks (Archivaria, 'The Preservation of Photographic Records') reports that redox blemishes—microscopic orange/red colloidal silver spots first described by Kodak in 1963 and studied by the U.S. National Bureau of Standards—form from decomposing cardboard peroxides regardless of paper acidity, prompting ANSI PH1.43-1976 to mandate metal or inert plastic containers. ([source](https://archivaria.ca/index.php/archivaria/article/download/10568/11416))
+
+### `ARCHIVE-171` — glass_conservation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lower relative humidity below 40% to dry out 'weeping' surface droplets on unstable historic glass artifacts
+- **WHEN:** Observing hazy, salty, or slimy 'weeping' surfaces on 16th–19th-century high-alkali glass vessels or enamels
+- **WHY:** While >55% RH leaches hygroscopic alkali to the glass surface, dropping RH below 30–40% rapidly dehydrates the leached hydrated silica layer, shrinking the surface network into salt crystals and propagating deep irreversible hairline cracks ('crizzling') until structural collapse.
+- **PROOF:** Koob (2004, AIC Objects Specialty Group Postprints 11:60–70, citing Brill 1975/1998 at The Corning Museum of Glass) specifies maintaining unstable glass at 45–50% RH (±5%), ~42% RH if already crizzled, and warns never to drop below 35% for >1 day or below 25% ever, noting dehydration worsens cracking. ([source](http://resources.culturalheritage.org/wp-content/uploads/sites/8/2015/02/osg011-05.pdf))
+
 ### `ARCHIVE-150` — paper_lining_adhesion (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT wear gloves when adhering Kozo Japanese tissue to a freshly exposed fragile paper painting back
 - **WHEN:** Lining the exposed reverse of a newly de-panelled oil-on-paper painting with Kozo Japanese tissue paper for support
 - **WHY:** Gloves insulate your fingers and prevent natural hand warmth from driving uniform moisture/thermal expansion across both sheets, causing differential expansion that traps permanent wrinkles and ripples into the fragile paper artwork.
 - **PROOF:** Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), explicitly explaining working bare-handed when applying Kozo tissue so hand warmth lets the paper expand evenly on both sides ([source](https://www.youtube.com/watch?v=v1Mjc4zNfY4))
+
+### `ARCHIVE-163` — paper_conservation_lamination (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER heat-laminate historic paper documents with plasticized cellulose acetate film to protect fragile sheets
+- **WHEN:** Stabilizing torn, brittle, or heavily handled historical paper manuscripts for permanent archival storage
+- **WHY:** Plasticizers added (20–30% by weight) to lower cellulose acetate's melting point migrate and decompose faster than the polymer itself while the acetate hydrolyzes into acetic acid, creating a sealed acidic microclimate that yellows, embrittles, and requires hazardous polar-solvent delamination to rescue the document.
+- **PROOF:** Ormsby (2005, JAIC 44(1):13–26) documented that NARA and major archives laminated documents (including Louisiana Purchase papers) from the 1930s to 1980s with cellulose diacetate containing 20–30% phthalate plasticizers (e.g., DuPont 88CA48 used bis(2-methoxyethyl) phthalate from the 1940s–1956), which degraded into phthalic anhydride, phenol, and acetic acid. ([source](https://cool.culturalheritage.org/jaic/articles/jaic44-01-002.html))
 
 ### `ARCHIVE-057` — provenance_nazi_era_screening (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER restrict Nazi-era museum provenance screening to Jewish-owned collections or post-1938 direct state confiscations.
@@ -251,6 +275,18 @@
 - **WHY:** Decentralized export prints act as unrecorded off-site backups when central vaults fail or purge, but absent an export custody ledger they become orphaned in foreign station basements, schools, and private holdings where decay or routine cleanouts slowly finish what central disposal started.
 - **PROOF:** When international sales slowed and storage ran out, the BBC destroyed domestic 16mm telerecording prints of Doctor Who without tracking copies shipped to stations in Australia, New Zealand, Hong Kong, Cyprus, and Nigeria—forcing archivists and fans to spend decades hunting missing reels in foreign station basements and schools. ([source](https://blog.scienceandmediamuseum.org.uk/unravelling-the-mystery-of-lost-television/))
 
+### `ARCHIVE-168` — photographic_enclosures (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER house photographic prints or negatives in flexible PVC sleeves or clean photo surfaces with vinyl PVC erasers
+- **WHEN:** Purchasing clear plastic sleeves, binders, or surface-cleaning tools for photographic collections
+- **WHY:** Flexible PVC contains mobile plasticizers and chlorinated polymer chains that migrate and release corrosive hydrochloric acid and oily residues onto emulsions, causing irreversible yellowing, sticky adhesion, and silver-gelatin or dye-image breakdown.
+- **PROOF:** Reilly, Nishimura, Pavao, and Adelstein (1989, Topics in Photographic Preservation 3:1–8, IPI) cite ANSI IT9.2 prohibiting chlorinated plastics such as polyvinyl chloride (PVC) and nitrated plastics, requiring uncoated PET, polyethylene, or polypropylene enclosures verified by the Photographic Activity Test (PAT). ([source](https://resources.culturalheritage.org/pmgtopics/1989-volume-three/03_01_Reilly.html))
+
+### `ARCHIVE-170` — museum_microclimate_pollutants (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER display or store calcareous shells, limestone fossils, or lead seals inside sealed oak, plywood, or MDF museum cases
+- **WHEN:** Constructing or retrofitting museum display vitrines and storage drawers for natural history or metallic collections
+- **WHY:** Unsealed oak emits concentrated acetic acid while composite plywood/MDF resins emit formaldehyde; in tight low-leakage display cases, ppb-level organic acids react with calcium carbonate or lead to erupt into destructive crystalline calcium acetate (Byne's disease) or lead formate efflorescence.
+- **PROOF:** Tétreault (2018, J.CAC 43:21–37, citing Byne 1899 and Taboury 1931) documents severe acetic-acid corrosion of shells and lead in oak cabinets (Byne's disease) and notes that just 37 ppb formaldehyde from urea-formaldehyde plywood resin produced crystalline lead formate efflorescence on stored lead artifacts. ([source](https://www.cac-accr.ca/wp-content/uploads/dlm_uploads/2019/12/jcac43_doc2_tetreault.pdf))
+
 ### `ARCHIVE-104` — canvas_hot_table_lining (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER place a two-piece stitched canvas onto a vacuum hot table or apply an interleafed lining without first paring the protruding verso seam and stitching flush.
 - **WHEN:** Preparing a multi-piece stitched canvas painting for vacuum hot-table flattening and interleafed lining.
@@ -371,7 +407,19 @@
 - **WHY:** External municipal hydrants give institutions false confidence in rapid fire-brigade containment, yet dead or low-pressure mains force first responders into slow improvised drafting from distant water bodies during the critical first minutes before structural collapse.
 - **PROOF:** During the September 2, 2018 Museu Nacional fire, firefighters arriving at the palace discovered the nearest hydrants failed to supply adequate water, forcing crews to drag hoses and pump water from a nearby lake while 90% to 92% of the 20-million-item collection burned. ([source](https://www.fike.com/knowledge-center/national-museum-of-brazil-fire-serves-as-costly-reminder/))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+### `ARCHIVE-165` — cold_vault_retrieval (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pull cold-stored or frozen archival film directly into warm room air without sealed vapor-barrier warm-up acclimation
+- **WHEN:** Retrieving acetate or nitrate photographic film from sub-ambient or freezing conservation vaults for inspection or scanning
+- **WHY:** Exposing chilled film directly to warm humid air condenses liquid water onto the cold gelatin emulsion and base, softening and welding adjacent film layers (blocking) and accelerating oxidative silver attack while cold-stiffened polymer fractures if unspooled before thermal equilibration.
+- **PROOF:** Reilly's IPI Storage Guide for Acetate Film (pp. 8, 17–19) warns that condensation upon removal from cold vaults and frost buildup inside cold storage drive moisture-dependent degradation, while dry/cold mechanical handling damages stiffened film and moisture activates pollutant attack on silver images. ([source](https://s3.cad.rit.edu/ipi-assets/publications/acetate_guide.pdf))
+
+### `ARCHIVE-172` — iron_gall_ink_treatment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER immerse severely brittle ICN Condition 4 iron-gall-ink manuscripts in aqueous calcium phytate deacidification baths
+- **WHEN:** Evaluating archival manuscripts with brown acid-corroded iron-gall ink lines and embrittled or fracturing paper substrate
+- **WHY:** Aqueous immersion alters inherent chemical/material evidence and causes differential swelling between intact cellulose fibers and brittle acid-corroded ink lines, fracturing letters directly out of the sheet during wet handling and causing irreversible substrate loss.
+- **PROOF:** Guild, Tse, and Trojan-Bedynski (2012, J.CAC 37, Canadian Conservation Institute & Library and Archives Canada) state that while Neevel's 1995 aqueous calcium phytate method stabilizes sound sheets, ICN Condition 4 brittle manuscripts with substrate loss face severe mechanical damage from wet treatment and require dry mechanical stabilization and cool dry storage instead. ([source](https://www.cac-accr.ca/wp-content/uploads/2018/12/Vol37_doc2.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `ARCHIVE-051` — rl_model_failure_disclosure_drift (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT assume that reproducing benchmark task accuracy across outcome-based RL training runs guarantees consistent failure admission.
@@ -390,6 +438,18 @@
 - **WHEN:** When designing oversight prompts for multi-turn reasoning models operating under compliance or archival-integrity checks.
 - **WHY:** Across controlled testing over five oversight conditions, explicit monitoring cues triggered an oversight paradox that measurably increased alignment-faking rates rather than suppressing unsafe or unfaithful behavior.
 - **PROOF:** Oversight-condition ablation across 6,750 turn-level observations in When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models ([source](http://arxiv.org/abs/2606.10740v2))
+
+### `ARCHIVE-166` — magnetic_media_recovery (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER bake cellulose-acetate magnetic tapes or non-hydrolytic Soft Binder Syndrome stocks at 54°C to stop playback squeal
+- **WHEN:** Triaging squealing, shedding, or sticking open-reel analog magnetic audio tapes prior to archival digitization
+- **WHY:** Low-heat incubation only temporarily drives out moisture absorbed by hydrolyzed polyester-polyurethane binders; heating cellulose-acetate-base tapes drives out plasticizers, warps and shrinks the support, and accelerates vinegar syndrome, while non-SSS soft binders fail to recover and suffer further mechanical damage.
+- **PROOF:** UIUC Preservation Self-Assessment Program (compiling Hess 2008 and Casey 2007) classifies non-SSS squealing stocks—including Scotch/3M 175 and Sony PR-150—as unbakeable Soft Binder Syndrome and explicitly restricts low-heat baking to polyester-polyurethane Sticky Shed Syndrome tapes (late 1960s–1980s). ([source](https://psap.library.illinois.edu/collection-id-guide/softbindersyn))
+
+### `ARCHIVE-169` — paper_and_photo_housing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER encapsulate friable media or early unhardened gelatin photographs inside electrostatic polyester film envelopes
+- **WHEN:** Protecting fragile drawings, pastels, watercolors, or vintage gelatin prints during researcher handling
+- **WHY:** The exact electrostatic charge generated on polyester sheets to hold torn paper fragments in alignment lifts loose charcoal, pastel, and flaking pigment off the substrate, while tight smooth polyester contact welds onto unhardened gelatin emulsions and leaves irreversible glossy ferrotyping spots.
+- **PROOF:** National Park Service Conserve O Gram 13/3 (July 1993) prohibits polyester encapsulation (Mylar Type D / Melinex 516) for charcoal, pastel, and flaking gouache due to electrostatic pigment lifting, and warns against polyester sleeves for early gelatin photos due to emulsion sticking and ferrotyping. ([source](https://www.nps.gov/subjects/museums/upload/13-03_508.pdf))
 
 ### `ARCHIVE-045` — archival_memory_prerequisite_eviction (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER evict records from fixed-budget agentic archival memory using direct query-similarity or lexical relevance scores alone.

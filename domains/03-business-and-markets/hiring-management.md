@@ -1,9 +1,9 @@
-# Hiring, Management & Org Design (`136` walls · `4` code-provable [2.9%] · `132` informal-only · `19` Diamond S3)
+# Hiring, Management & Org Design (`146` walls · `4` code-provable [2.7%] · `142` informal-only · `23` Diamond S3)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (33)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
 
 ### `ORG-185` — aca_variable_hour_aggregation_cliff (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
@@ -70,6 +70,30 @@
 - **WHEN:** Launching a venture inside a corporate studio or incubator where a parent conglomerate holds control over governance and internal pricing.
 - **WHY:** When the parent controls both employment termination and internal valuation events, it can oust founders or time corporate restructurings to suppress option payouts, turning paper equity into protracted nine-figure valuation-manipulation disputes.
 - **PROOF:** Tinder founders Sean Rad, Justin Mateen, and Jonathan Badeen built the app inside Hatch Labs (IAC/Xtreme Labs) with parent-governed subsidiary options; after executives were pushed out and accused IAC/Match Group of manipulating valuations to minimize option payouts, litigation culminated in a $441 million settlement in late 2021. ([source](https://bluethrone.io/blog/did-tinder-founder-get-rich-sean-rad))
+
+### `ORG-214` — sales_incentives_and_contests (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT run closed-ended winner-take-all leaderboard contests across a multi-tier sales floor to boost weekly output
+- **WHEN:** Floor managers announce a "most closes by Friday wins $250-$300" race and watch participation stall by Tuesday afternoon
+- **WHY:** Top closers coast once their lead feels safe while the middle 60% of core performers disengage as soon as the top slots look unreachable, wasting the cash pool on warm closes that would have landed anyway while depressing dial velocity across 80% of the room
+- **PROOF:** Casas-Arce & Martinez-Jerez (Management Science) proved leaders reduce effort as their lead widens while trailers quit when gaps look insurmountable; Steenburgh & Ahearne (HBR) found laggards lose ~10% revenue on annual-only bonuses, and IRF's 45-study meta-analysis ranked fixed-winner tournaments least effective vs +22% avg / +44% team-incentive lift ([source](https://getdialboard.com/blog/spiff-program-ideas-sales-floor))
+
+### `ORG-216` — screening_and_assessments (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER score pre-hire self-reports claiming "rules should never be broken" as lower misconduct risk than nuanced rule-flexibility answers
+- **WHEN:** When screening applicants with incentivized behavioral or integrity questionnaires asking whether breaking rules is ever necessary
+- **WHY:** Under high-stakes hiring incentives, rigid self-proclamations of rule-following select for Machiavellian impression-managers rather than conscientious workers, yielding ~25% higher actual termination hazard for rule-breaking and lower output quality.
+- **PROOF:** Housman & Minor (2015), HBS Working Paper 16-057 (N = 246,599 worker-period observations): candidates who state sometimes breaking rules is necessary have significantly lower toxic termination hazard (-0.2272***, z = -3.53; ~25% lower than rule-absolutists) and higher work quality (0.0143*, Table 7). ([source](https://www.hbs.edu/ris/Publication%20Files/16-057_d45c0b4f-fa19-49de-8f1b-4b12fe054fea.pdf))
+
+### `ORG-218` — promotions_and_career_ladders (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER decouple top individual performance from management promotions without first installing steep variable pay-for-performance on the IC track
+- **WHEN:** When reforming a Peter-Principle promotion pipeline by shifting management selection away from solo output onto coaching and coordination signals
+- **WHY:** Promotions double as tournament incentives for frontline contributors; stripping output-based promotion upside without replacing it with dual-track variable cash compensation undermines frontline motivation even as managerial match quality improves.
+- **PROOF:** Benson, Li, & Shue (2019), QJE 134(4) (Section VII.B, Table VII, N = 154,338–205,838 worker-months): firms with higher variable pay shares successfully cut the promotion weight on solo sales (Log(sales) × share variable pay = -0.368**), whereas removing promotion tournaments without IC cash upside risks collapsing frontline effort. ([source](http://danielle.li/assets/docs/PromotionsAndThePeterPrinciple.pdf))
+
+### `ORG-222` — executive_and_star_hiring (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT poach a star knowledge worker solo without their complementary working unit even when moving between peer-tier firms
+- **WHEN:** When recruiting an elite producer or executive out of a tightly coupled team without hiring or reconstructing their supporting cast
+- **WHY:** Tacit team-specific coordination routines and complementary specialist handoffs drive a substantial fraction of elite knowledge-worker output, so severing the figurehead from their unit degrades performance even at an equally resourced competitor.
+- **PROOF:** Groysberg, Lee, & Nanda (2008, Management Science / HBS item 30726; 1988–1996 analyst panel): stars making lateral moves between comparably resourced firms suffer a 2-year performance drop when moving solo, whereas stars moving with integrated team members avoid the decline. ([source](https://www.hbs.edu/faculty/Pages/item.aspx?num=30726))
 
 ### `ORG-056` — ma_franchise_ic_misclassification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER classify service workers in Massachusetts as independent contractors under a franchise agreement when the company bills clients and remits net payouts.
@@ -197,13 +221,43 @@
 - **WHY:** Legal supremacy on paper collapses when exercised in a vacuum against concentrated capital and talent leverage: an uncoordinated ambush triggers an immediate employee and partner walkout that threatens total enterprise destruction unless the governing board capitulates.
 - **PROOF:** On November 17, 2023, OpenAI's non-profit parent board abruptly fired CEO Sam Altman for lack of candor without notifying strategic backer Microsoft or co-founder Greg Brockman; over 700 of 770 employees signed an ultimatum threatening to resign and join Microsoft, forcing Altman's reinstatement and the dissenting board's exit within five days. ([source](https://www.theguardian.com/technology/2023/nov/25/how-crisis-openai-sam-altman-unfolded))
 
+### `ORG-217` — screening_and_assessments (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT equate pre-hire self-reported mastery and high self-confidence with higher job quality or lower compliance risk
+- **WHEN:** When candidates over-claim technical proficiency on pre-hire self-assessments or exhibit self-regarding orientation during screening
+- **WHY:** Overconfident hires work faster per unit, creating an illusion of high productivity on throughput dashboards while systematically degrading work quality and driving elevated termination risk for misconduct and peer harm.
+- **PROOF:** Housman & Minor (2015), HBS Working Paper 16-057 (Tables 2, 6, 7): a 1 SD rise in pre-hire self-reported Confidence increases toxic termination hazard by ~15% (0.5034***) and cuts quality (-0.0393***) despite faster unit speed (-12.3441**); Self-regarding orientation raises toxic hazard >22% and lowers quality (-0.0181**). ([source](https://www.hbs.edu/ris/Publication%20Files/16-057_d45c0b4f-fa19-49de-8f1b-4b12fe054fea.pdf))
+
+### `ORG-219` — screening_and_assessments (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use years of prior job experience as a primary screening gate or ranking proxy for future job performance
+- **WHEN:** When job descriptions or resume screens reject applicants for having fewer years in-role rather than testing actual job knowledge or structured competencies
+- **WHY:** Years of prior experience at point of hire explain under 0.5% of job performance variance and cross zero across contexts while introducing large subgroup disparity, filtering out high-skill candidates in favor of mere tenure.
+- **PROOF:** Sackett, Zhang, Berry, & Lievens (2022), Journal of Applied Psychology (Table 3, incorporating Van Iddekinge et al. 2019): pre-hire job experience in years has ρ = 0.07 operational validity (lower 80% credibility = -0.07; B-W d = 0.49), compared to ρ = 0.40 for job knowledge tests and ρ = 0.42 for structured interviews. ([source](https://gwern.net/doc/statistics/meta-analysis/2021-sackett.pdf))
+
+### `ORG-220` — interviewing_and_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on generic cognitive ability or decontextualized Big Five personality scores expecting legacy 0.50+ predictive validity
+- **WHEN:** When building hiring funnels around general intelligence tests or generic personality inventories rather than job-contextualized multi-predictor batteries
+- **WHY:** Legacy meta-analyses systematically overcorrected for range restriction on concurrent and assumed data; generic cognitive and Big Five screens have far weaker operational validity and sharper adverse-impact tradeoffs than job-contextualized assessments and structured interviews.
+- **PROOF:** Sackett, Zhang, Berry, & Lievens (2022), Journal of Applied Psychology (Table 3): correcting 1998 artifact inflation drops cognitive ability from 0.51 to ρ = 0.31 (B-W d = 0.79) and overall conscientiousness from 0.31 to 0.19 (with overall extraversion 0.10, agreeableness 0.10, openness 0.05), while structured interviews (0.42), job knowledge (0.40), empirically keyed biodata (0.38), work samples (0.33), and contextualized conscientiousness (0.25) lead. ([source](https://gwern.net/doc/statistics/meta-analysis/2021-sackett.pdf))
+
+### `ORG-221` — executive_and_star_hiring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hire a marquee star performer solo from a tier-1 incumbent expecting their elite output to transfer to a smaller platform
+- **WHEN:** When a startup or lower-capability firm recruits a renowned VP, researcher, or rainmaker from an industry giant to replicate their prior playbook
+- **WHY:** A major share of apparent individual stardom is actually firm-specific infrastructure—proprietary tooling, brand distribution, and deep specialist support—which fails to port, creating a multi-year performance collapse and a winner's-curse overpayment.
+- **PROOF:** Groysberg & Nanda (2004, Econometric Society) / Groysberg, Lee, & Nanda (2008, Management Science; panel of Wall Street analysts 1988–1996): star performers who switch employers experience an immediate decline in performance persisting for at least 5 years, steepest when moving downward to lower-capability firms. ([source](https://ideas.repec.org/p/ecm/nawm04/465.html))
+
+### `ORG-223` — incentive_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT flatten merit-raise differentials between average and top performers while attaching harsh forfeiture cliffs to attendance or binary rules
+- **WHEN:** When annual merit raises differ by ~1% across performance tiers while a binary incident count forfeits the whole bonus or raise
+- **WHY:** Minimal marginal upside eliminates effort incentives while steep binary cliffs induce gaming of the cliff threshold—specifically extending single absence durations to prevent a second or third counted incident from triggering forfeiture.
+- **PROOF:** Steven Kerr (1975), AMJ 18(4): 778–779 (eastern insurance firm): offering 5% ('outstanding') vs. 4% ('above average') raises while forfeiting the entire raise for 3+ absence incidents in 6 months made workers indifferent to performance and caused workers with 2 absences to stay out longer on sick benefits (90% tax-free after 20 years) until the first incident aged out. ([source](https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf))
+
 ### `ORG-212` — employee_equity_tax_traps (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT exercise Incentive Stock Options (ISOs) or file Section 83(b) early-exercise elections with illiquid private shares across year-end without cash reserved for unrecoverable phantom tax.
 - **WHEN:** Exercising startup ISOs or early-exercising restricted options during high private 409A valuations before any secondary liquidity.
 - **WHY:** The IRS taxes the exercise spread under AMT or upfront 83(b) income rules but provides zero tax refund if the company later goes bankrupt; victims remain personally liable for the tax bill while deducting worthless stock losses at just $3,000 of ordinary income per year.
 - **PROOF:** Tax postmortems of dot-com and post-ZIRP startup collapses documented by Creative Planning show employees who exercised ISOs or filed 83(b) elections at high 409A spreads owed massive phantom Alternative Minimum Tax (AMT) or upfront taxes on shares that went to $0, with capital losses capped at $3,000/year against ordinary income. ([source](https://creativeplanning.com/financial-insights/83b-election-impact/))
 
-## Tier A — Empirical Failure Modes & Postmortems (87)
+## Tier A — Empirical Failure Modes & Postmortems (88)
 
 ### `ORG-075` — hiring_fairness_metrics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT certify an automated resume ranking system as unbiased using only mean score parity across demographic groups
@@ -678,6 +732,12 @@
 - **WHEN:** Planning a board-level CEO removal when the targeted executive is also a director or holds majority/block stockholder appointment rights.
 - **WHY:** Concealing an ouster agenda to prevent a block-holder director from exercising defensive stockholder consents violates equitable notice norms in Delaware, inviting judicial invalidation under DGCL § 225 and prolonged governance paralysis.
 - **PROOF:** In OptimisCorp v. Waite (Del. Ch. / Del. Sup. Ct.), directors convened a secret ambush meeting to terminate founder-CEO Alan Morelli and amend the stockholders' agreement stripping his board-appointment rights; Morelli rapidly executed counter-consents replacing the hostile directors, plunging the firm into multi-year DGCL § 225 control litigation. ([source](https://cooleyma.com/2016/05/09/de-court-comments-on-block-holder-rights-in-ceo-firing-at-optimiscorp/))
+
+### `ORG-215` — sales_compensation_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pay 100% of AE commission on signature—nor rely on reactive post-churn clawbacks alone to prevent bad-fit closes
+- **WHEN:** Reps push unretainable out-of-ICP or cash-constrained buyers across the finish line, triggering 90-to-180-day cancellations and Sales-vs-CS disputes
+- **WHY:** Full upfront payouts reward closing regardless of customer survival, while punitive clawbacks fail as deterrents because reps hyperbolically discount future clawback risk at quarter-end, state wage laws restrict reclaiming earned commissions, and reversals trigger morale collapse—unlike milestone-staged payouts
+- **PROOF:** RatioTech (2025) reports 53% of SaaS companies rely on clawbacks despite California and New York earned-wage restrictions, recommending 30% close / 50% month-3 / 20% month-6 staged payouts; DemandFarm (2024) cites HubSpot's 4-month clawback window alongside HBR findings of up to 15% churn reduction when pay aligns with retention ([source](https://www.ratiotech.com/blog/clawback-commissions-guide-for-b2b-saas-sales-leaders))
 
 ### `ORG-014` — firing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT sacrifice interview time or work crunch hours to finish a complex project after management gives you a fixed termination date prior to feasible completion.

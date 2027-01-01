@@ -1,9 +1,9 @@
-# Public Speaking & Rhetoric (`49` walls · `7` code-provable [14.3%] · `42` informal-only · `8` Diamond S3)
+# Public Speaking & Rhetoric (`56` walls · `7` code-provable [12.5%] · `49` informal-only · `10` Diamond S3)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `SPEAK-059` — false_light_defamation_pleading (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT plead false-light invasion of privacy in Texas to bypass defamation's established procedural safeguards against media reporting.
@@ -28,6 +28,12 @@
 - **WHEN:** When seeking regulatory approval to signal global network ties in a licensed professional firm's official public name
 - **WHY:** Even though the licensed firm itself performs legitimate audit and attest work, regulators evaluate the public impression created across the entire shared brand prefix and reject the name if consumers could infer unlicensed affiliates are licensed.
 - **PROOF:** McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Despite McGladrey & Pullen, LLP being a licensed NC CPA firm and including 'Certified Public Accountants' in the proposed name, the Board, Superior Court, and Court of Appeals barred the 'RSM' prefix under N.C. Admin. Code Tit. 21, 8N.0307. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `SPEAK-128` — judicial_admonitions (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on bare post-hoc instructions to disregard inadmissible evidence without pre-exposure forewarning and substantive unreliability grounds
+- **WHEN:** Drafting motions in limine, jury instructions, or arbitration panel directives to quarantine prejudicial or unreliable evidence
+- **WHY:** Bare post-exposure commands ('disregard') trigger psychological reactance and leave the encoded memory un-quarantined, producing equal or higher conviction rates than making no objection at all unless paired with prior suspicion, rationale, and commitment.
+- **PROOF:** Joseph (2010, Psi Chi Journal, N = 92): post-hoc admonition alone doubled guilty verdicts vs. control (50% vs. 25%, matching 52.2% admissible), whereas adding pre-trial warning + unreliability reason cut convictions to 34.8%; in PMC11761953 Study 2 (N = 624), Standard Practice yielded 46.5% guilty vs. 37.2% for a 4-component package (p = 0.049). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11761953/))
 
 ### `SPEAK-056` — mission_critical_voice_protocol (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER say "Repeat" to ask a speaker to restate an unclear transmission over tactical, aviation, or operational voice radio.
@@ -119,7 +125,37 @@
 - **WHY:** Appellate review reverses a trial court's JMOL whenever the trial record contains substantial evidence that the defamatory 'sting' was false and evidence supporting lost-profits damages, reinstating the full jury verdict.
 - **PROOF:** Lundell Mfg. Company v. ABC, Inc. (8th Cir. 1996-10-15): District court set aside a >$1M libel verdict and lost-profits award via JMOL, and the Eighth Circuit reversed on both falsity of the 'sting' and lost-profits evidence. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (19)
+### `SPEAK-123` — cross_partisan_framing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER frame cross-partisan or hostile-audience persuasion around your own group's highest-priority moral values
+- **WHEN:** Pitching policy, regulatory, or organizational changes to a skeptical audience holding different moral foundations or ideological priors
+- **WHY:** Moralized arguments anchored in the speaker's values (e.g., harm/fairness vs. purity/loyalty/authority) register as out-group tribal signaling and trigger identity rejection before factual evidence is processed.
+- **PROOF:** Moral-foundations framing experiments reported in The Guardian (2017): reframing environmentalism around purity (clean drinking water, forests, skies) raised conservative support, while reframing military budgets around fairness (steady pay for disadvantaged recruits) raised liberal support. ([source](https://www.theguardian.com/science/head-quarters/2017/jul/20/the-power-of-framing-its-not-what-you-say-its-how-you-say-it))
+
+### `SPEAK-124` — metaphor_framing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat opening conceptual metaphors as decorative rhetoric while assuming audiences evaluate statistics independently
+- **WHEN:** Selecting analogy or metaphor language in executive briefs, policy memos, or persuasive narratives backed by quantitative data
+- **WHY:** A single root metaphor covertly reorganizes which causal remedies seem logical while remaining invisible to introspection, causing listeners to confabulate that neutral numbers forced the metaphor-driven conclusion.
+- **PROOF:** Addison crime-metaphor experiment cited in The Guardian (2017): changing only 'beast preying' vs. 'virus infecting' in identical statistical passages shifted policy support (punitive vs. reformative) more than party ID, yet zero participants cited the metaphor—pointing to the identical statistics instead. ([source](https://www.theguardian.com/science/head-quarters/2017/jul/20/the-power-of-framing-its-not-what-you-say-its-how-you-say-it))
+
+### `SPEAK-125` — executive_slide_decks (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place reassuring 'Executive Summary' titles atop engineering risk slides while burying boundary-violation caveats in deep nested bullets
+- **WHEN:** Escalating unresolved safety anomalies, model extrapolations outside validated envelopes, or board-level risk assessments using PowerPoint/slideware
+- **WHY:** Slideware's hierarchical bullet outline strips causal links and forces complex caveats down to tiny low-order bullets, letting senior executives anchor on the optimistic headline and skip life-threatening model invalidations at the bottom.
+- **PROOF:** CAIB Vol. 1 (2003, p. 191) & Tufte (2006) audit of Boeing's Jan 2003 STS-107 slides (28 slides, 6 hierarchy levels): slide title claimed 'Test Data Indicates Conservatism for Tile Penetration,' while the 4th-level bottom bullet admitted debris volume was 1920/3 = 640 times larger than test data; Columbia disintegrated killing all 7 crew. ([source](https://concetticontrastivi.org/wp-content/uploads/2021/10/tufte-thecognitive-styleofpowerpoint.pdf))
+
+### `SPEAK-126` — fact_checking_debunking (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT lead corrective statements by repeating complex false claims verbatim before supplying a simple causal replacement
+- **WHEN:** Drafting FAQ rebuttals, press clarifications, or live hearing answers to complex technical rumors
+- **WHY:** Dense, ambiguous refutations increase cognitive load and fail to displace the original causal mental model, leaving audiences relying on the familiar false claim even when they recall hearing a denial.
+- **PROOF:** Empirical debunking synthesis (Resource Centre on Media Freedom, 2019) reviewing Nyhan & Reifler (2010, N = 200), Wood & Porter (2018, N > 10,000), and Swire/Lewandowsky studies: simplified factual claims and clear debunks improved accuracy, whereas complex/ambiguous claims reduced correction efficacy among skeptical respondents. ([source](https://www.rcmediafreedom.eu/Resources/Reports-and-papers/The-backfire-effect))
+
+### `SPEAK-127` — judicial_admonitions (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a judge's standard 'disregard that' instruction neutralizes vivid, shouted, or semantically unusual inadmissible testimony
+- **WHEN:** Litigating trials or hearings where a witness blurts out memorable, colorful, or emotionally delivered prejudicial hearsay
+- **WHY:** Per Wegner's ironic-process theory, trying to suppress a forbidden remark keeps an unconscious monitor scanning for it; high-memorability details defeat conscious suppression and bias verdicts more when barred than when admitted.
+- **PROOF:** Pickel, Karam, & Warner (2009, Criminal Justice and Behavior): jurors ignored neutral inadmissible hearsay (p = .88 Exp 1, p = .57 Exp 2), but unusual inadmissible testimony spiked guilt scores (t(161)=4.04, p<.001, d=1.05 Exp 1; t(158)=4.59, p<.001, d=1.14 Exp 2) while having no effect if admissible (p=.31, p=.35); echoed in Poole v. Scutt (2012). ([source](https://static1.squarespace.com/static/57e96bea725e2558ab336c4a/t/57f307c76b8f5b29b42630a2/1475545031889/Pickel,+Karam,+&+Warner+(2009).pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `SPEAK-041` — self_play_persuasion_training (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER optimize an unopposed single-advisor model to persuade a judge via self-play expecting evaluator truth-finding accuracy to improve.
@@ -132,6 +168,12 @@
 - **WHEN:** When attempting to persuade entrenched users holding strong prior beliefs (such as anti-immigration sentiment on Twitter) through repeated automated or human social-network interactions.
 - **WHY:** Posting purely opposing arguments paired with social liking triggers psychological reactance rather than receptivity: in a longitudinal Twitter field experiment, arguing with contact was the least effective treatment and consistently caused a backfire effect that increased extreme anti-immigration language relative to controls, whereas pacing-and-leading (initially matching the user's stance before gradually introducing opposing content) with contact was most effective.
 - **PROOF:** Mitigating the Backfire Effect Using Pacing and Leading (longitudinal Twitter field experiment on anti-immigration sentiment) ([source](http://arxiv.org/abs/2008.00049v1))
+
+### `SPEAK-122` — cognitive_negation_framing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER repeat or negate an opponent's accusation, label, or scandal soundbite to refute it directly
+- **WHEN:** Preparing rebuttal talking points, debate counters, or defense opening statements against sticky hostile labels or false allegations
+- **WHY:** Comprehending a negated proposition ('I am not a crook / not reckless') requires activating the accused frame in working memory first, while the negation marker decays faster than the core association and reinforces the attacker's mental network.
+- **PROOF:** Lakoff's 'Don't Think of an Elephant!' analysis (The Guardian, 2017): in 2016 US election ads, the Clinton campaign spliced Trump's own words and scandals to refute him, repeatedly activating his frame; cognitive framing research shows negating a label leaves the core schema active. ([source](https://www.theguardian.com/science/head-quarters/2017/jul/20/the-power-of-framing-its-not-what-you-say-its-how-you-say-it))
 
 ### `SPEAK-036` — persuasion_propagation_evaluation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT rely on conversational persuasion-susceptibility scores to predict or bound downstream task-execution drift after persuasive dialogue.

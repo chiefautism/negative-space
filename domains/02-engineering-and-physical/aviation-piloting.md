@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`231` walls · `25` code-provable [10.8%] · `206` informal-only · `37` Diamond S3)
+# Piloting, IFR/IMC & ATC (`240` walls · `25` code-provable [10.4%] · `215` informal-only · `41` Diamond S3)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (209)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (217)
 
 ### `AVIA-327` — stabilizer_trim_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER rely on unassisted manual trim wheels to recover a mistrimmed all-moving horizontal stabilizer at high dynamic pressure when opposing elevator deflection is simultaneously required to arrest a dive.
@@ -155,6 +155,12 @@
 - **WHY:** Passive Class D containment assumes combustion depends on external cabin air; self-oxidizing materials like chemical oxygen generators supply their own oxygen while burning at extreme temperatures, turning an unmonitored sealed hold into a blast furnace that destroys flight controls before pilots get any warning.
 - **PROOF:** NTSB/AAR-97/06 (ValuJet 592, May 11, 1996; 110 killed): the NTSB faulted the FAA for not requiring smoke detection and suppression in Class D cargo holds and faulted ValuJet for poor oversight of contractor SabreTech after oxygen generators fed a catastrophic hold fire. ([source](https://www.ntsb.gov/safety/safety-recs/recletters/a97_56_77.pdf))
 
+### `AVIA-370` — stall_recovery_human_factors (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT teach generic icing tailplane-stall recovery procedures (pull aft, raise flaps) on airframes that are aerodynamically immune to tailplane stall.
+- **WHEN:** Monitoring pilot hears a stick shaker immediately after lowering flaps in icing conditions (within 1 second of selecting flaps 10°) on a turboprop regional aircraft.
+- **WHY:** Exposing crews to tailplane-stall videos on non-susceptible aircraft creates negative training that primes aft column pull and uncommanded flap retraction (reinforced by single-pilot trainer habits), dumping wing lift right at stall onset and accelerating stall entry.
+- **PROOF:** NTSB/AAR-10/01 (Colgan Air Flight 3407, 2010): Findings 14 and 38 confirmed the Q400 is not susceptible to tailplane stall, yet NASA icing video exposure and solo PA-28 CFI habits coincided with the FO retracting flaps from 10° to 0° 7 seconds after stick shaker onset. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf))
+
 ### `AVIA-163` — autothrottle_lvl_chg_alt_hold_trap (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
 - **WHEN:** Intercepting an approach early in a B737NG with Flaps 5, open speed window, and autothrottles engaged, then arresting a LVL CHG descent into ALT HOLD to honor an airspace floor.
@@ -208,6 +214,24 @@
 - **WHEN:** When flying coupled or semi-manual approaches with autothrottle engaged while changing autopilot pitch or vertical-speed modes
 - **WHY:** In automated flight decks where specific vertical-mode selections transition the autothrottle into HOLD, thrust levers remain idled without active speed-floor protection; a crew with an inaccurate mental model suffers automation surprise as energy decays silently below glidepath.
 - **PROOF:** NTSB investigation of Asiana Airlines Flight 214 (Boeing 777, San Francisco, 2013): flight crew believed autothrottle protected target airspeed with autopilot off, unaware mode transitions placed autothrottle into HOLD and idled thrust levers, allowing fatal airspeed decay on visual approach. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf))
+
+### `AVIA-362` — autoflight_mode_logic (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER override autothrottles to idle during a Flight Level Change (FLCH) descent expecting low-speed wake-up protection to catch an airspeed decay.
+- **WHEN:** Descending below the MCP target altitude on a Boeing 777 when FLCH SPD is selected and thrust levers are pulled aft to idle, annunciating HOLD on the FMA.
+- **WHY:** Selecting FLCH SPD below the MCP altitude initiates a climb, prompting pilots to pull thrust to idle and triggering HOLD mode; unlike an armed/disconnected state, Boeing 777 A/T wake-up protection is explicitly inhibited in FLCH SPD and HOLD, leaving speed control completely dead.
+- **PROOF:** NTSB/AAR-14/01 (Asiana Airlines Flight 214, 2013): at 1,550 ft with MCP altitude 3,000 ft, FLCH SPD plus manual idle thrust forced A/T into HOLD, disabling the 124-kt low-speed wake-up; speed decayed to 103 kt (Vref 132 kt) before seawall impact. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf))
+
+### `AVIA-364` — fly_by_wire_envelope_protection (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat the silencing of an Airbus stall warning during a high-pitch deceleration as evidence that the aircraft has recovered from an aerodynamic stall.
+- **WHEN:** Operating in Alternate Law after unreliable airspeed reversion when measured airspeed drops below 60 knots during sustained nose-up pitch and heavy airframe buffet.
+- **WHY:** Below 60 knots measured airspeed, the flight control computer classifies Angle-of-Attack data as invalid and mutes the stall warning; pitching nose-down accelerates speed back above 60 knots and re-triggers the alarm, conditioning startled pilots to pull back up to silence it.
+- **PROOF:** BEA AF447 Investigation Update (May 27, 2011): during the 3 min 30 sec stall, speeds fell below 60 kt and silenced the stall warning as AoA exceeded 40° at -10,000 fpm; when the PF pitched down at 02:12:17, valid speed returned and the stall warning immediately reactivated. ([source](https://bea.aero/fileadmin/documents/enquetes/vol.af.447/point.enquete.af447.27mai2011.en.pdf))
+
+### `AVIA-367` — sensor_voting_and_autothrottle (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume engaging the right-hand autopilot (CMD B) isolates the autothrottle from an unflagged erroneous left-hand radio altimeter.
+- **WHEN:** Intercepting an ILS glideslope from above (e.g., 2,000 ft at 5.5 NM) on CMD B when the left radio altimeter intermittently sends a negative height (-8 ft) marked as normal data.
+- **WHY:** On the Boeing 737-800, the autothrottle defaults exclusively to the left radio altimeter unless flagged unserviceable; triggering RETARD FLARE at 1,950 ft initially mimics the expected descent deceleration from above glideslope, masking idle thrust until the right A/P pitches into a stall.
+- **PROOF:** Dutch Safety Board Report M2009LV0225_01 (Turkish Airlines Flight 1951, May 2010): left RA transmitted -8 ft classified as 'normal' while right PFD/CMD B read true height; A/T entered RETARD FLARE at 1,950 ft (5.5 NM vs 6.2 NM norm), stalling the 737-800 at 460 ft (9 fatalities). ([source](https://catsr.vse.gmu.edu/SYST460/TA1951_AccidentReport.pdf))
 
 ### `AVIA-303` — helicopter_rotor_and_gear_airworthiness (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT operate a three-or-more-bladed articulated helicopter with defective lead-lag dampers, poorly serviced landing-gear shock absorbers, uneven tire pressures, or uncorrected blade ice, moisture, or track-and-balance anomalies.
@@ -1259,7 +1283,31 @@
 - **WHY:** Microscopic cracks around rivet holes propagate beneath overlapping skins, paint, and sealant where the human eye cannot see them—especially for mechanics working overnight in cramped postures and dim lighting—rendering manual visual checks physically incapable of catching failure until skin rupture.
 - **PROOF:** NTSB/AAR-89/03 (Aloha 243, 1988): external visual checks failed to detect hidden corrosion-induced epoxy disbonding and multiple-site fatigue cracking at lap joint stringer S-10L; the report drove mandatory Non-Destructive Testing (eddy current and ultrasonic) under the FAA Aging Aircraft Project. ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
 
-## Tier A — Empirical Failure Modes & Postmortems (19)
+### `AVIA-363` — autoflight_mode_logic (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT turn off only one pilot's Flight Director switch after autopilot disconnect during a visual approach while leaving the other Flight Director active.
+- **WHEN:** Transitioning from coupled automation to a visual approach in HOLD mode when informal crew practice cycles one Flight Director off without clearing both simultaneously.
+- **WHY:** In Boeing 777 AFCS architecture, A/T HOLD mode persists after autopilot disconnect unless both left and right F/D switches are simultaneously OFF; leaving the monitoring pilot's F/D ON traps the autothrottle in HOLD instead of reverting to SPD mode.
+- **PROOF:** NTSB/AAR-14/01 (Asiana Airlines Flight 214, 2013): Section 1.6.3.4 and Board conclusions established that the PF and PM F/D switches were never simultaneously OFF, preventing automatic A/T reversion from HOLD to SPD to hold the 137-kt target approach speed. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf))
+
+### `AVIA-365` — fly_by_wire_envelope_protection (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT hold sustained aft sidestick pressure during an Alternate Law upset, even intermittently, after pitot icing strips high-AoA protections.
+- **WHEN:** Flying an Airbus fly-by-wire aircraft after Normal Law degrades to Alternate Law upon triple pitot blockage and high-altitude turbulence induces pitch oscillations.
+- **WHY:** Without Normal Law alpha-floor and high-AoA protections, the Trimmable Horizontal Stabilizer auto-trim still follows aft sidestick inputs to its full nose-up stop, trimming the airframe into a locked deep stall that overwhelms brief nose-down corrections.
+- **PROOF:** BEA AF447 Investigation Update (May 27, 2011): sustained nose-up sidestick inputs drove the A330 THS from 3° to 13° nose-up in ~1 minute, locking AoA above 35° (reaching >40°) at -10,912 fpm vertical speed until ocean impact. ([source](https://bea.aero/fileadmin/documents/enquetes/vol.af.447/point.enquete.af447.27mai2011.en.pdf))
+
+### `AVIA-368` — sensor_voting_and_autothrottle (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT advance thrust levers manually during a stick-shaker stall recovery before explicitly disconnecting the autothrottle or pressing TO/GA.
+- **WHEN:** Recovering from an unexpected low-altitude approach stall while the autothrottle remains engaged in RETARD FLARE due to a faulty radio altimeter reading below 27 feet.
+- **WHY:** Unless A/T disconnect or TO/GA is pressed, an autothrottle latched in RETARD FLARE servo-drives the thrust levers straight back to flight idle the instant pilot hand force relaxes or transfers during a control handover.
+- **PROOF:** Dutch Safety Board Report M2009LV0225_01 (Turkish Airlines Flight 1951, 2010): at 460 ft stick shaker onset, the FO pushed throttles forward, but when the Captain interrupted to take over without disconnecting A/T, the autothrottle immediately pulled thrust back to idle, costing 9 seconds before recovery power at ~350 ft. ([source](https://catsr.vse.gmu.edu/SYST460/TA1951_AccidentReport.pdf))
+
+### `AVIA-369` — stall_protection_and_icing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pull aft against an active stick pusher or set an icing REF SPEEDS switch to INCR without matching airspeed bugs up by 15 to 25 knots.
+- **WHEN:** Flying an approach in icing conditions with REF SPEEDS set to INCR (advancing stick-shaker activation from 12° to 7.6° AoA) while ACARS landing speeds remain at clean values.
+- **WHY:** Setting REF SPEEDS to INCR lowers the stick-shaker AoA threshold without alerting on unadjusted airspeed bugs, triggering a sudden shaker that startles fatigued pilots into pulling aft with >80 lb breakout force to overpower the stick pusher into a deep stall.
+- **PROOF:** NTSB/AAR-10/01 (Colgan Air Flight 3407, 2010): crew omitted 'icing' in AeroData (receiving 118 kt Vref instead of 138 kt) while REF SPEEDS=INCR triggered shaker at 7.6° AoA; Captain pulled aft overriding the 80-lb breakout / 66-lb sustained stick pusher three times up to 22° AoA. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `AVIA-331` — pilot_induced_oscillation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER validate fly-by-wire closed-loop handling qualities solely with linear frequency-domain phase margins without computing Open-Loop Onset Point (OLOP) lag under actuator rate saturation.
@@ -1374,6 +1422,12 @@
 - **WHEN:** When driving in convoy or acting as the second pair of eyes to inspect engine cowl latches or panels fastened by a partner.
 - **WHY:** Following a partner's lead vehicle without independently matching the work order to the airframe's tail number causes both inspectors to doubly certify the wrong aircraft while leaving the target aircraft unlatched.
 - **PROOF:** Overdue Work Order breakdown of Heathrow May 2013: both technicians followed the same van route to stand 517 and meticulously cross-checked each other's front and rear cowl latches on the wrong airplane. ([source](https://www.youtube.com/watch?v=38_RXRQTOWw))
+
+### `AVIA-366` — cockpit_hmi_and_crew_coordination (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave Flight Directors engaged during an unreliable airspeed event or assume the silent non-flying pilot perceives your sidestick deflection.
+- **WHEN:** Airspeed indications diverge sharply across PFDs and ISIS (e.g., 275 kt to 60 kt) inside high-altitude convective ice-crystal clouds with no visible airframe ice accretion.
+- **WHY:** Uncoupled Airbus sidesticks lack mechanical back-drive feedback so the PM cannot feel continuous full-aft inputs, while retained Flight Directors compute spurious pitch-up commands from corrupted air data and reinforce startle-induced climbs out of the envelope.
+- **PROOF:** Flight Safety Foundation AeroSafety World (Aug 2012, summarizing BEA AF447 Final Report): ice crystals blocked pitot tubes without external frost; crew kept F/Ds active, followed erroneous pitch-up cues to 38,000 ft (16° AoA), and PF silently retook sidestick priority at 02:11:38. ([source](https://flightsafety.org/wp-content/uploads/2012/08/asw_aug12_p14-18.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

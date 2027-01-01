@@ -177,7 +177,7 @@ def main() -> None:
     if manifest_doms != set(by_dom.keys()):
         errors.append(f"Domain set mismatch: manifest={len(manifest_doms)} vs jsonl={len(by_dom)}")
 
-    for required_doc in ("SOURCES.md", "BENCHMARK.md", "EPISTEMIC_AUDIT.md", "skill/SKILL.md"):
+    for required_doc in ("THESIS.md", "SOURCES.md", "BENCHMARK.md", "EPISTEMIC_AUDIT.md", "trees/README.md", "skill/SKILL.md"):
         if not (ROOT / required_doc).exists():
             errors.append(f"Missing {required_doc}")
 

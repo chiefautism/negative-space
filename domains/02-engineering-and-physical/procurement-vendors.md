@@ -1,15 +1,27 @@
-# Procurement & Vendor Management (`70` walls · `1` code-provable [1.4%] · `69` informal-only · `13` Diamond S3)
+# Procurement & Vendor Management (`77` walls · `4` code-provable [5.2%] · `73` informal-only · `17` Diamond S3)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `PROC-005` — procurement_auction_design (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use a minimum bid-count cancellation requirement (canceling unless two or more bids are received) instead of a reserve price in procurement auctions when supplier entry costs are high or signals are informative.
 - **WHEN:** Structuring government or enterprise first-price procurement auctions with endogenous bidder entry under high bid-preparation costs or informative cost signals.
 - **WHY:** Requiring at least two bids or else canceling the contract reduces expected returns to entering bidders, causing zero-entry auction failures and raising procurement costs, whereas reserve prices sustain positive entry across broader conditions.
 - **PROOF:** arXiv:2503.03996v3 ("Managing Procurement Auction Failure: Bid Requirements or Reserve Prices") shows in a first-price procurement model with endogenous entry that bid requirements trigger zero-entry failure more often and yield higher procurement costs than reserve prices, especially under high entry costs or sufficiently informative signals. ([source](http://arxiv.org/abs/2503.03996v3))
+
+### `PROC-125` — cost_plus_adverse_selection (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT run an open lowest-fee competitive auction to award a cost-plus contract when contractor competence drives total project cost
+- **WHEN:** High-uncertainty projects where a buyer abandons fixed-price contracting for cost-plus reimbursement (cost + fee pi) but tries to preserve competitive tendering over the fee margin
+- **WHY:** Reputable, cost-efficient contractors command strong outside opportunities and refuse razor-thin management fees, whereas low-ability, inefficient firms with weak outside options bid the lowest fees—producing reverse adverse selection that awards the riskiest project to the worst contractor.
+- **PROOF:** Tadelis (2012, International Journal of Industrial Organization 30:297-302, Section 3): proves formally that competitive bidding over the 'plus' management fee selects the highest-cost, least reputable supplier, explaining why construction standards ban auctions on cost-plus work and rely on negotiated awards with vetted contractors. ([source](https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf))
+
+### `PROC-128` — design_completeness_tradeoff (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER try to eliminate change orders on highly complex builds by mandating exhaustive 100% upfront blueprint completeness before vendor engagement
+- **WHEN:** High-complexity custom engineering or IT projects where upfront design cost scales multiplicatively with technical complexity and post-award contingencies remain likely
+- **WHY:** Because complexity and design completeness are complements in engineering cost, marginal pre-bid design costs explode while unforeseen field changes still force renegotiation anyway, burning engineering capital for near-zero reduction in ex-post adaptation friction.
+- **PROOF:** Tadelis (2012, International Journal of Industrial Organization 30:297-302, Proposition 1, p. 299): proves mathematically that higher project complexity reduces the marginal 'bang-for-your-buck' of upfront specification completeness, making partial design paired with negotiated cost-plus adaptation strictly superior. ([source](https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf))
 
 ### `PROC-047` — statutory_contract_execution_formalities (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on informal or unfiled supply and freight agreements with War, Navy, or Interior bureaus governed by R.S. § 3744 written-filing mandates.
@@ -70,6 +82,12 @@
 - **WHEN:** Negotiating or revising foundry and Tier-1 electronics purchase orders during an acute macro demand dip
 - **WHY:** Foundries reallocate vacated wafer starts to higher-margin consumer electronics customers; because automotive-grade fab lines require multi-quarter cycle times and qualification, cancelling an allocation forfeits queue priority for 18 to 24 months even after demand snaps back.
 - **PROOF:** 2020–2021 Global Automotive Semiconductor Shortage (AlixPartners, Sept 23, 2021): automakers cut 2020 chip orders, consumer electronics absorbed TSMC/foundry capacity, and auto OEMs lost an estimated 7.7 million vehicles and $210 billion in 2021 revenues. ([source](https://www.alixpartners.com/newsroom/press-release-shortages-related-to-semiconductors-to-cost-the-auto-industry-210-billion-in-revenues-this-year-says-new-alixpartners-forecast/))
+
+### `PROC-126` — unbalanced_bidding_adaptation_costs (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume post-award quantity reductions or scope deductions save money proportionally in unit-price low-bid construction contracts
+- **WHEN:** Unit-price public works or civil engineering tenders where bidders inspect incomplete plans prior to award and engineers later issue quantity adjustments or scope deductions
+- **WHY:** Contractors strategically hunt blueprint flaws to bid low and extract margins via unbalanced unit prices and change orders, and cutting scope triggers crew disruption and opportunistic haggling over 4x costlier per dollar than additions—all of which bidders price back into their base bids.
+- **PROOF:** Bajari, Houghton, & Tadelis (2006 / AER 2014), structural study of 414 Caltrans highway contracts ($2.2B total, 1,938 bids, 1999-2000): every $1 of downward compensation adjustment (|A-|) generates $12.07 in adaptation cost and $1 of deduction (|D|) generates $8.71—vs. $2.66 per $1 of upward adjustment (A+)—totaling $189M (median 14.6%-18.1% of project estimate, >100% of winning profit). ([source](https://www.tse-fr.eu/sites/default/files/medias/doc/conf/ea/bajari.pdf))
 
 ### `PROC-001` — contract_supplement_qa (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not accept or distribute contract-manufactured "extreme" pre-workout blends without independent finished-lot chromatographic screening (LC-MS/GC-MS) for undeclared synthetic amines like DMAA.
@@ -263,6 +281,24 @@
 - **WHY:** Winner-take-all rebate monopsonies lock beneficiaries into one manufacturer's brand while concentrating national volume into mega-plants; when a safety recall halts that plant, statutory brand restrictions prevent families from switching even where substitutes exist.
 - **PROOF:** 2022–2025 Abbott Sturgis Infant Formula DOJ Settlement (U.S. DOJ, Nov 2025 complaint / Sept 2026 announcement): Abbott paid $384,999,040 ($348.7M federal FCA + $36.3M state Medicaid/WIC) after Sturgis contamination and shutdown choked taxpayer-funded formula supply. ([source](https://www.justice.gov/opa/pr/abbott-agrees-pay-over-384m-settle-allegations-related-contaminated-infant-formula))
 
+### `PROC-122` — outsourcing_incentive_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pool controllable delay penalties across risk-sharing Tier-1 suppliers while letting each partner pocket 100% of its direct cost savings
+- **WHEN:** Multi-tier joint development programs where suppliers self-fund upfront design and tooling and get paid only upon final integrated aircraft or system delivery
+- **WHY:** Because each supplier retains 100% of direct cost savings from understaffing, skipping QA tests, or deferring assembly ('traveled work') while spreading indirect delay penalties across Boeing and co-suppliers, intentional schedule slips become the dominant Nash equilibrium in a Prisoner's Dilemma.
+- **PROOF:** Zhao (2013, Rutgers Business School NSF-funded study of Boeing 787): at least 4 of 7 major delays (22+ of 40 delivery-delay months and >$10B overrun toward ~$40B total) stemmed from controllable partner slips (e.g., Vought using novice student inspectors, General Aeronautica skipping FAA training) that stopped only after Boeing bought out Global Aeronautica (2008) and Vought Charleston (July 2009). ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
+
+### `PROC-123` — supplier_capacity_bargaining (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER squeeze unit prices on a capacity-constrained commodity bottleneck supplier while letting Tier-1 assemblers source hardware independently
+- **WHEN:** Cyclical industry supply crunches for specialized standard hardware (such as aerospace fasteners) combined with decentralized Tier-1 ordering and aggressive launch schedules
+- **WHY:** Fragmented Tier-1 purchasing blinds raw manufacturers to aggregate program demand while unit-price squeezing incentivizes the bottleneck supplier to withhold capacity allocation as bargaining leverage, forcing assembly lines to install undocumented temporary parts that later require blind teardown and re-certification.
+- **PROOF:** Zhao (2013, Boeing 787, Exhibit 6 & Exhibit 8 citing Lee & Anupindi 2009): Alcoa quoted a 60-week fastener lead time while bargaining for better terms; Boeing pressed harder on unit pricing instead of capacity relief, prolonging the shortage, forcing undocumented temporary fasteners on LN1+ fuselages, and driving the October 2007 7-month first-flight delay until Boeing centralized fastener procurement. ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
+
+### `PROC-124` — incomplete_contract_auctions (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mandate fixed-price competitive low-bid auctions for complex custom engineering or IT projects whose blueprints remain incomplete at tender
+- **WHEN:** Custom infrastructure, defense, or enterprise software procurement where unforeseen site conditions or evolving functional requirements make post-award design modifications highly likely
+- **WHY:** High-powered fixed-price incentives bind the vendor solely to the flawed original drawings rather than cooperative adaptation, turning every mandatory post-award specification change into bilateral monopoly hold-up where renegotiation haggling destroys initial price gains.
+- **PROOF:** Tadelis (2012, International Journal of Industrial Organization 30:297-302, synthesizing Bajari & Tadelis 2001): empirical and theoretical procurement analysis showing private-sector buyers overwhelmingly bypass competitive fixed-price auctions in favor of negotiated cost-plus contracts on complex custom builds because ex-post adaptation and hold-up losses swamp static auction savings. ([source](https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf))
+
 ### `PROC-100` — unbalanced_penny_bid_rejection (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER submit front-end loaded or nominal 'penny' unit prices in public unit-price construction tenders to accelerate early cash flow or game quantity overruns
 - **WHEN:** Preparing unit-price schedules for municipal, utility, or public infrastructure competitive sealed tenders
@@ -275,7 +311,13 @@
 - **WHY:** Labeled expiration dates on sterile fluids often reflect conservative commercial stability filings rather than chemical degradation; discarding stock under automatic FIFO rules destroys usable emergency supply days before regulators grant 12-month expiry extensions.
 - **PROOF:** Oct 2024 Hurricane Helene Baxter IV Disruption (Virginia Dept. of Health Clinician Letter #3, Oct 29, 2024): Baxter obtained Oct 28, 2024 FDA authorization extending expiry by up to 12 months (24 months total) on 50+ IV and irrigation codes alongside CDC HAN conservation and compounding guidance. ([source](https://www.vdh.virginia.gov/clinicians/clinician-letters/disruption-in-production-of-intravenous-iv-fluid-due-to-impacts-from-hurricane-helene-update-3/))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+## Tier A — Empirical Failure Modes & Postmortems (24)
+
+### `PROC-127` — bidder_entry_shortlisting (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT open complex, moderately specified RFPs to unrestricted bidder entry on the assumption that maximizing bidder count lowers final cost
+- **WHEN:** Complex custom tenders where preparing an accurate cost estimate requires substantial upfront engineering expense and unqualified low-ballers are free to participate
+- **WHY:** Qualified suppliers anticipate that unqualified low-ballers will underprice flawed specs to win the award; facing negative expected returns on costly bid engineering, top-tier firms rationally refuse to bid at all, leaving the buyer with an adverse pool of opportunistic low-ballers.
+- **PROOF:** Tadelis (2012, International Journal of Industrial Organization 30:297-302, Section 3, p. 300): demonstrates why sophisticated private procurers restrict entry to 'invited bidders' shortlists rather than open tenders to preserve qualified contractors' bid-preparation ROI. ([source](https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf))
 
 ### `PROC-112` — per_core_licensing_floors (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER deploy low-core-count high-clock dual-socket servers under per-core hypervisor licensing without modeling the 16-core-per-socket billing floor.

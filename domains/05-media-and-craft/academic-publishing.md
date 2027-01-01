@@ -1,15 +1,45 @@
-# Academic Research & Peer Review (`74` walls · `7` code-provable [9.5%] · `67` informal-only · `12` Diamond S3)
+# Academic Research & Peer Review (`86` walls · `16` code-provable [18.6%] · `70` informal-only · `18` Diamond S3)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
 
 ### `ACAD-095` — statistical_inference_hypothesis_testing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER equate a p < 0.05 significance threshold with a 5% false-positive rate in published findings or rely on it for low-prior hypotheses.
 - **WHEN:** When evaluating or publishing studies in exploratory fields where true relationships represent a small fraction (e.g. 10%) of tested hypotheses.
 - **WHY:** With 1,000 hypotheses (100 true, 900 false) at 80% power and alpha = 0.05, experiments yield 80 true positives alongside 45 false positives, making over one-third of positive results false—and far worse when journals suppress null results or prior probability is near zero.
 - **PROOF:** Veritasium ("Is Most Published Research Wrong?") citing John Ioannidis's 2005 "Why Most Published Research Findings Are False" and Daryl Bem's 2011 precognition study (p = 0.01 for 53% hit rate on erotic images). ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-153` — power_analysis_replication (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT size a replication study using the observed effect size from an exploratory p<0.05 study as the true population effect
+- **WHEN:** An author or replicator plugs an initial published effect size from a small or non-preregistered study directly into a power calculator to design a confirmatory follow-up.
+- **WHY:** Conditioning publication on crossing p<0.05 in low-power or data-contingent designs selectively filters for massive upward random-error spikes (Winner's Curse / Type M exaggeration), making a "99%-powered" replication severely underpowered against the true effect (or null).
+- **PROOF:** Gelman & Loken (2013, Section 4.3) cite Nosek, Spies & Motyl (2013), who found a large statistically significant link between perceptual judgment and political attitudes, powered a large pre-registered replication at >99% based on that initial effect size, and obtained p = .59 in the replication. ([source](https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf))
+
+### `ACAD-154` — causal_inference_selection_bias (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER estimate population risk-factor associations inside hospitalized or symptom-tested clinical cohorts without modeling selection as a collider
+- **WHEN:** Researchers analyze thousands of electronic health records restricted to patients tested for or admitted with a disease, assuming large clinical sample size prevents distortion.
+- **WHY:** When both the risk factor (e.g., smoking-related illness, age, obesity) and the target infection independently cause hospitalization or testing, restricting analysis to tested/hospitalized patients conditions on a common effect (collider), opening a spurious negative backdoor path (Berkson's paradox) that can attenuate, invent, or reverse true associations.
+- **PROOF:** Herbert, Griffith, Hemani & Zuccolo (2020, Significance 17(4):6–7, PMC10016947) document that early hospitalized COVID-19 cohorts showed ~8% smokers vs 26% (China) and 19% (Italy) in the general population, and show in UK Biobank (ages 40–69) that age and obesity correlate at r = +0.02 in the general cohort (N=17,613) but flip to r = -0.12 in the COVID-tested subsample (N=5,871). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10016947/))
+
+### `ACAD-158` — scientific_competition_ppv (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT assume that hot research fields with many independent competing teams produce more reliable solitary p<0.05 findings than uncrowded fields
+- **WHEN:** Multiple independent labs race to publish first on a fashionable question and one team announces a single statistically significant p<0.05 breakthrough.
+- **WHY:** Globalized parallel testing multiplies the effective denominator of trials across teams (only requiring one team's noise to cross p<0.05) while intense publication pressure simultaneously escalates bias u and rewards rapid extreme claims followed by counter-claims rather than cumulative confirmation.
+- **PROOF:** Ioannidis (2005, PLOS Medicine 2(8):e124, Box 1 & Corollary 6) models 100,000 genetic polymorphisms (10 true, R=10^-4, 60% power, α=0.05): a solitary p<0.05 finding has PPV = 12×10^-4 in a single unbiased study, drops to 4.4×10^-4 under bias u=0.10, and collapses 8-fold to 1.5×10^-4 with zero bias when 10 independent teams test the same hypotheses—driving the Proteus phenomenon of extreme claims rapidly followed by opposite refutations. ([source](https://buster.zibmt.uni-ulm.de/static/Dokumente/DPV/DPV-Wiss-False-Research-Findings.pdf))
+
+### `ACAD-159` — meta_analysis_evidence_synthesis (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER pool small inconclusive studies in a meta-analysis expecting aggregation to rescue low pre-study odds and analytic bias into a true finding
+- **WHEN:** Reviewers synthesize numerous underpowered, exploratory, or early-phase studies via meta-analysis to "overcome" individual studies' lack of statistical power.
+- **WHY:** Unlike combining large, low-bias randomized trials with high pre-study odds, meta-analyzing inconclusive studies compounds bias u across all constituent flexible designs without raising pre-study odds R, yielding a precise-looking summary whose false-positive probability still exceeds 50%.
+- **PROOF:** Ioannidis (2005, PLOS Medicine 2(8):e124, Table 4) contrasts a confirmatory meta-analysis of good RCTs (power 0.95, R=2:1, u=0.30, PPV=0.85) against pooling small inconclusive studies with R<=1:3 (more likely false than true), adequately powered exploratory epidemiology (power 0.80, R=1:10, u=0.30, PPV=0.20), and massive discovery testing (power 0.20, R=1:1,000, u=0.80, PPV=0.0010). ([source](https://buster.zibmt.uni-ulm.de/static/Dokumente/DPV/DPV-Wiss-False-Research-Findings.pdf))
+
+### `ACAD-160` — outlier_detection_variance_compression (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER apply aggressive automated outlier deletion like Studentised Residuals before variance-sensitive F-tests for bioassay parallelism without expecting inflated test failures
+- **WHEN:** An analyst removes multiple high-residual replicates automatically to "clean" noisy dose-response curves prior to running a system-suitability F-test for parallelism.
+- **WHY:** Over-sensitive deletion preferentially strips legitimate high-variance tails alongside any true error, artificially shrinking the residual-variance denominator and tightening confidence intervals—which makes truly parallel curves appear significantly non-parallel under an F-test.
+- **PROOF:** Bryan & Segall (Quantics Biostatistics, 1,000 simulated truly parallel 6-dose × 3-replicate bioassays with one ±5σ outlier) found Studentised Residuals (|ESR|>3) deleted D>1 points in 34.1% of assays (vs 3.41% for Grubbs p<0.05), compressing Geomean(PF) from 1.81 to 1.73 and inflating F-test parallelism failures from the nominal 1% to ~6% (94.1% pass) for SR and ~12% (88.2% pass) for Grubbs. ([source](https://www.quantics.co.uk/blog/outliers-2/))
 
 ### `ACAD-070` — misconduct_investigation_disclosure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume university officials who defeat federal § 1983 due process claims in a grant-plagiarism non-renewal are insulated from state-law fraud-by-omission liability.
@@ -35,6 +65,12 @@
 - **WHY:** Book returns are billed as full wholesale-price chargebacks rather than zeroed-out reversals; because a sale nets only wholesale minus printing and access fees, a single returned copy destroys the profit of 2.7 to nearly 4 prior sales and pushes balances negative.
 - **PROOF:** IngramSpark unit economics on a $16.99 paperback at 55% discount ($7.65 wholesale, $3.15 print cost, ~$2.81 net compensation): a 'Yes-Destroy' return charges back $7.65 (wiping out ~2.7 sales), while 'Yes-Deliver' adds ~$3.00+ shipping ($10.65 total, wiping out ~3.8 sales). ([source](https://podvector.ai/articles/products-and-print-methods/paper-goods-journals-and-books/ingramspark-print-on-demand-pricing))
 
+### `ACAD-155` — epidemiological_confounding (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER infer a biological protective mechanism from replicated observational negative associations without ruling out differential symptom-triggered testing behavior
+- **WHEN:** Multiple independent observational cohorts replicate an unexpected negative correlation between a chronic exposure (e.g., smoking) and an acute diagnosis, prompting biological-protection hypotheses.
+- **WHY:** Chronic exposure itself masks acute prodromal symptoms—smokers attributing a mild cough to smoking seek fewer diagnostic tests—so repeated non-randomized cohorts faithfully reproduce the exact same ascertainment artifact unless tested against a non-symptomatic proxy (snus) or representative sampling.
+- **PROOF:** Peña / Tobrisk-CoV Consortium (2022, Springer Nature) tested nicotine's supposed protection against COVID-19 using Finnish population surveys comparing cigarettes against smokeless snus (high nicotine, no combustion): while pre-vaccination daily smokers showed lower observed COVID-19 risk, snus users had a 68% higher risk of COVID-19 than non-users, refuting nicotine protection. ([source](https://communities.springernature.com/posts/the-covid-19-smoking-paradox-an-unsolved-puzzle))
+
 ### `ACAD-133` — spreadsheet_data_forensics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER trust an .xlsx dataset's visible row sort order without unzipping the workbook and auditing xl/calcChain.xml formula evaluation order.
 - **WHEN:** Auditing published Excel datasets containing formulas that appear sorted by condition and participant ID.
@@ -52,6 +88,30 @@
 - **WHEN:** When analyzing experimental datasets that fail to reach significance under the initial primary model and exploring alternative cuts of the data.
 - **WHY:** Stacking just three common analytical flexibility choices—controlling for gender, dropping one experimental condition, and collecting/stopping flexibly—inflates the cumulative probability of a false positive from 5% to over 60% at p < 0.05.
 - **PROOF:** Veritasium ("Is Most Published Research Wrong?") reporting simulation results on combining optional stopping, gender covariate adjustment, and condition dropping. ([source](https://www.youtube.com/watch?v=42QuXLucH3Q))
+
+### `ACAD-149` — experimental_design_stopping_rules (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER peek at interim p-values to decide whether to collect more subjects or stop data collection early without a pre-registered sequential boundary
+- **WHEN:** A researcher checks significance at n=10–20 per cell and adds "just 10 more" participants when p sits near 0.06–0.10, assuming extra data can only reduce false positives.
+- **WHY:** Optional stopping creates an asymmetric random walk that freezes whenever noise briefly crosses p<=0.05; moreover, as shown in Figure 2 of Simmons et al., p-values under the null routinely wander below 0.05 at small n and bounce back above 0.05 with larger n, invalidating the belief that small-n significance persists at larger n.
+- **PROOF:** Simmons, Nelson & Simonsohn (2011, Psychological Science 22(11)) simulated starting at n=10 per cell and testing every 1 additional observation up to n=50: false positives jumped from 5% to 22.1% (17.0% starting at n=20), and adding 10 observations once to n=20 raised false positives to 7.7% (~50% relative jump), while ~70% of surveyed behavioral scientists admitted doing so (John et al., 2011). ([source](https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf))
+
+### `ACAD-150` — statistical_modeling_covariates (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER report ANCOVA or regression results with post-hoc demographic covariates without simultaneously reporting the unadjusted covariate-free analysis
+- **WHEN:** An experimenter collects multiple background items in a randomized study and selects one covariate in ANCOVA "to reduce error variance" after seeing raw group means miss p<0.05.
+- **WHY:** Although standard textbooks advise adding covariates to boost precision, choosing among collected covariates post-hoc turns error-variance reduction into degree-of-freedom shopping; combining covariate flexibility with two DVs, +10 observations, and dropping 1 of 3 conditions drives the false-positive rate to 60.7% (21.5% at p<0.01).
+- **PROOF:** In Simmons, Nelson & Simonsohn (2011, Table 1, 15,000 simulations), flexibility to include a 50%-split covariate or its treatment interaction inflated p<0.05 false positives from 5% to 11.7%; in Study 2 (N=20 reported), controlling for father's age made listeners to "When I'm Sixty-Four" appear 1.4 years younger by birth date (20.1 vs 21.5 yrs, F(1,17)=4.92, p=.040), whereas without the covariate p=.33. ([source](https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf))
+
+### `ACAD-152` — interaction_effects_power (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER interpret a statistically significant subgroup interaction in the absence of a main effect as a refined discovery in noisy small-sample data
+- **WHEN:** A small or noisy study misses p<0.05 on its primary main effect and pivots to a demographic or condition interaction (e.g., effect holds in subgroup A or reverses between A and B).
+- **WHY:** Interactions require substantially larger samples (roughly 4× the variance of main effects) and are rarely adjusted for confounder-by-moderator interactions; in low-power regimes, noise easily mimics opposite subgroup slopes while post-hoc theory readily rationalizes any sign or subgroup pattern.
+- **PROOF:** Gelman & Loken (2013) analyze Petersen et al. (2013), who found no main effect of arm circumference on redistribution but reported an arm-circumference × SES interaction without adjusting for age × SES (and dropped 2 US scale items to lift α to .72, using a 2-item α=.65 subscale in Argentina), and Durante et al. (2013), who claimed an implausible ~20-percentage-point ovulation swing in presidential vote split between single and married women. ([source](https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf))
+
+### `ACAD-156` — observational_cohort_time_bias (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER start the follow-up clock at cohort entry or admission for exposures defined by post-baseline events like prescriptions, transplants, or hospital discharge
+- **WHEN:** An observational cohort study compares patients who ever receive a treatment or surgery during follow-up against untreated patients starting from index diagnosis or admission.
+- **WHY:** Because patients cannot experience the endpoint (death, or readmission before discharge) during the waiting period before qualifying as "exposed," crediting that guaranteed event-free "immortal time" to the treated group mechanically depresses treated event rates regardless of true drug efficacy.
+- **PROOF:** Oxford CEBM ("Immortal time bias", citing Gail 1972 heart transplants; Suissa 2007 Pharmacoepidemiology & Drug Safety 16:241–249; Lucas et al. 2014 JAMA Surgery 149:875–877) documents how misclassifying pre-transplant wait time, pre-prescription intervals, or inpatient stays (where a 4-week stay leaves only ~2 days at risk for 30-day readmission) manufactures illusory survival and readmission benefits. ([source](https://ora.ox.ac.uk/objects/uuid:c468ddee-de0d-4f92-b5d1-21086f213444/files/r3r074v35p))
 
 ### `ACAD-065` — retraction_public_records_exposure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume postpublication correspondence with academic journals and university officials over retracted papers is shielded from public-records disclosure at a public institution.
@@ -131,6 +191,12 @@
 - **WHY:** Organizational separation between hypothesis design and raw data collection eliminates every natural audit trail—allowing blank questionnaires to be discarded while fictitious datasets tuned to pre-written tables of expected findings pass undetected through unsuspecting PhD students and co-authors.
 - **PROOF:** Levelt, Noort & Drenth Committees 'Flawed Science' Final Report (Nov 28, 2012): Diederik Stapel committed established fraud across 55 publications (34 at Tilburg, 13 NWO Pioneer-funded) and tainted 3 Tilburg PhD dissertations by claiming exclusive school access, dumping questionnaires, and typing synthetic datasets directly against expected-result tables. ([source](https://www.tilburguniversity.edu/sites/default/files/download/Final%20report%20Flawed%20Science_2.pdf))
 
+### `ACAD-157` — biological_reagent_provenance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on cell-line provenance names or existing literature citations without STR-profiling stocks and cross-checking ICLAC registries before publication
+- **WHEN:** A lab acquires established cell lines from peers or cites foundational cell-culture literature published years after STR authentication standards were introduced.
+- **WHY:** Fast-growing cross-contaminants like HeLa silently overgrow stocks, while unflagged primary papers remain unlabelled after unmasking—so downstream researchers unknowingly compare identical clones against themselves or import misattributed tissue findings across non-biomedical fields incapable of spotting culture errors.
+- **PROOF:** Horbach & Halffman (2017, PLOS ONE 12(10):e0186281) tracked 451 unauthenticated ICLAC cell lines across 32,755 primary papers (57% published since 2000; 58 in Feb 2017; >36% US) cited by >500,000 secondary papers (>40,000 in 2016 alone, spilling into psychiatry and engineering), finding 20/22 post-2001 ALVA-31 papers kept using it after it was proved to be PC-3 (including comparing ALVA-31 vs PC-3 as "distinct" types) and 13/15 recent papers on thymic F2-4E5/P1-1A3 lines still treated liver carcinoma as thymus. ([source](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0186281))
+
 ### `ACAD-105` — scientific_data_forensics_digit_analysis (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT vet suspect quantitative papers solely on theoretical biological plausibility while skipping terminal-digit distribution checks on decimal measurements.
 - **WHEN:** When auditing experimental datasets or high-volume publications under suspicion of manual data fabrication or sculpting.
@@ -173,7 +239,7 @@
 - **WHY:** Manual row edits in Excel leave structural fingerprints—participant IDs falling out of sequence when sorted by condition and ID, or qualitative text contradicting numeric ratings—that only become undeniable when sequestered Qualtrics platform exports are diffed line-by-line against OSF files.
 - **PROOF:** Harvard Business School Investigation Committee Report on Francesca Gino (Case RI21-001, March 7, 2023; unsealed 2024): Maidstone Consulting Group compared sequestered Qualtrics archives against OSF/hard-drive files across 4 papers (2012 PNAS, 2014/2015 Psych Science, 2020 JPSP), proving manual edits including 30 'Harvard' year-in-school anomalies and out-of-sort rows flipping a null result to significant. ([source](https://datacolada.org/wp-content/uploads/Harvard-Report-on-Gino.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (42)
+## Tier A — Empirical Failure Modes & Postmortems (43)
 
 ### `ACAD-101` — experimental_power_replication (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT trust headline effect sizes from underpowered studies with small samples or insensitive measures as representative of true physical or psychological effects.
@@ -414,6 +480,12 @@
 - **WHEN:** When one investigator exclusively controls survey deployment, RA supervision, and raw files across multi-institution collaborations spanning multiple years.
 - **WHY:** Co-authors routinely attest to papers whose Qualtrics surveys they could never access, allowing tampering to span eight years; once external forensic sleuths trigger a PHS-aligned investigation, sole custodianship becomes decisive evidence enabling unprecedented tenure revocation.
 - **PROOF:** HBS Investigation Report (2023) & Pesquisa FAPESP (July 2025): Data Colada alerted HBS in fall 2021; HBS's 1,282-page report found Gino was the sole person involved in all 4 tampered studies while co-authors lacked Qualtrics access, resulting in unpaid leave (2023), a $25M lawsuit, and Harvard revoking her tenure in 2025—the first since the 1940s. ([source](https://revistapesquisa.fapesp.br/en/historic-punishment/))
+
+### `ACAD-151` — peer_review_open_data (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume that publicly posting raw data and study materials protects readers or reviewers against undisclosed condition dropping or p-hacking
+- **WHEN:** A journal adopts open-data and open-materials mandates as its primary defense against selective reporting without requiring exhaustive pre-analysis variable and condition disclosure.
+- **WHY:** Audit costs are prohibitive—reviewers rarely load raw files to rediscover which covariate swung p from 0.33 to 0.040—and without binding provenance or exhaustive variable/condition statements, dropped arms and pilot runs vanish silently from the public repository too.
+- **PROOF:** Simmons, Nelson & Simonsohn (2011, Table 3 & p. 1365) show that in Study 2, 34 undergraduates were actually assigned across three songs ("When I'm Sixty-Four", "Kalimba", and "Hot Potato") and answered 11 survey items, yet any norm allowing authors to redact a failed condition from the paper equally allows redacting it from the posted "original" dataset and materials. ([source](https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf))
 
 ### `ACAD-136` — spreadsheet_data_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT skip inspecting cell fill colors, gray highlighting, and earlier workbook drafts in multi-version dataset audits before concluding anomalies were accidental.

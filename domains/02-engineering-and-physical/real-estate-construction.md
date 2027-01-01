@@ -1,9 +1,9 @@
-# Real Estate & Construction (`205` walls · `35` code-provable [17.1%] · `170` informal-only · `29` Diamond S3)
+# Real Estate & Construction (`211` walls · `35` code-provable [16.6%] · `176` informal-only · `33` Diamond S3)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (138)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (144)
 
 ### `REAL-233` — cantilever_retaining_wall_design (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT extend the main footing of a cantilever retaining wall outward away from the slope like a crane outrigger instead of extending it inward beneath the retained backfill.
@@ -136,6 +136,30 @@
 - **WHEN:** When specifying or substituting chemical adhesive anchors to suspend heavy overhead concrete panels, ductwork, or tunnel ceilings.
 - **WHY:** Fast-cure epoxy formulations pass immediate pull-testing during installation inspection yet undergo progressive viscoelastic creep under continuous dead-load tension, causing sudden catastrophic detachment years after commissioning.
 - **PROOF:** Boston Big Dig I-90 connector tunnel ceiling collapse (DOT OIG, 21 Nov 2008; Phillips & Cohen, 24 Jan 2008): on 10 July 2006 ceiling panels collapsed, killing one woman, after fast-setting Powers epoxy failed under sustained tensile load; Bechtel/Parsons Brinckerhoff and designers paid $458M (Jan 2008) while Modern Continental and epoxy supplier Newman Associates paid $26M (Nov 2008). ([source](https://www.oig.dot.gov/library-item/31071))
+
+### `REAL-408` — historic_masonry_retrofits (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT add interior thermal insulation to load-bearing multi-wythe solid brick walls in cold climates without frost dilatometry and capillary saturation evaluation.
+- **WHEN:** Energy retrofits of historic multi-wythe solid brick buildings in cold or wet climates exposed to wind-driven rain and winter freeze-thaw cycles.
+- **WHY:** Uninsulated mass masonry relies on continuous outward winter heat flux from the heated interior to stay warm and dry; adding interior insulation thermally decouples the outer brick wythes, keeping them colder and wetter longer so pore water exceeds critical saturation and fractures clay units via ice expansion and salt subfluorescence.
+- **PROOF:** Building Science Corporation BSD-114, BSI-047 (Thick as a Brick), and field study PA-0901 (Wilkinson, DeRose, Sullivan, & Straube, June 2009) instrumented a late-1950s three-story solid masonry school in Toronto, Ontario, documenting winter cooling/wetting shifts and critical saturation freeze-thaw spalling risks. ([source](https://buildingscience.com/documents/published-articles/pa-measuring-impact-interior-insulation-solid-masonry-walls-cold-climate/view))
+
+### `REAL-409` — historic_timber_preservation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER insulate the interior face of solid masonry walls containing embedded timber floor or roof joists without hygric isolation, air sealing, or borate preservation.
+- **WHEN:** Heavy-timber masonry buildings in cold climates where wood beam ends bear inside pockets cut directly into exterior brick wythes.
+- **WHY:** Interior insulation drops masonry pocket temperatures drastically while warm moisture-laden indoor air leaks past the insulation and condenses on the chilled brick pocket; stripped of indoor drying heat, the wood saturates and rots unseen inside the bearing pocket, risking structural floor collapse.
+- **PROOF:** U.S. DOE and Building Science field monitoring of historic brick buildings in Climate Zone 5 showed embedded wood joist ends remaining at or near 100% relative humidity through winter on north- and east-facing walls, pushing wood moisture content above the 28% decay fungi activation threshold (safe limit under 20%). ([source](https://www.energy.gov/sites/prod/files/2015/10/f27/ba-case-study-retrofit-embedded-wood-masonry-walls.pdf))
+
+### `REAL-410` — foundation_hygrothermal_design (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build code-traditional open wall-vented crawlspaces in hot-humid or mixed-humid climates under the assumption that outside airflow dries subfloors.
+- **WHEN:** Summer months in humid or mixed climates when shaded crawlspace air, earth, and air-conditioned subfloor framing sit below outdoor dew point temperatures.
+- **WHY:** Warm, moisture-laden outside air enters foundation vents, cools upon touching shaded ground and air-conditioned joists, spikes in relative humidity above 70-90%, and condenses liquid moisture directly into fiberglass floor batts and subfloor wood, accelerating mold and structural rot.
+- **PROOF:** Advanced Energy's DOE-funded Princeville, North Carolina field study (2001-2004 monitoring across 12 identical occupied homes, June 2005 report) demonstrated that wall-vented crawlspaces spiked above 70%-90% RH during humid summers while closed, encapsulated crawlspaces stayed reliably below 60% RH. ([source](https://www.osti.gov/biblio/850459))
+
+### `REAL-412` — concrete_slab_moisture_control (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER install a sand or granular "blotter" layer over a sub-slab polyethylene vapor retarder directly beneath a concrete slab-on-grade floor.
+- **WHEN:** Slabs-on-grade receiving resilient sheet vinyl, LVT, carpet tiles, or low-VOC water-based adhesives where builders add sand over poly to aid concrete finishing.
+- **WHY:** Wet-curing water, rain, or perimeter irrigation infiltrates the sand bed and cannot drain downward through the polyethylene sheet, forming a perpetual saturated reservoir that wets the slab bottom while the top dries—warping slab edges upward and driving pH 12-14 moisture that turns latex adhesives back into wet liquid.
+- **PROOF:** Building Science Corporation forensic slab investigations by Joseph Lstiburek ("Sand Layer = Never Needed It") document trapped blotter water driving upward concrete slab edge curling and pH 12-14 alkaline moisture re-emulsifying water-based latex flooring adhesives into a slippery goo. ([source](https://buildingscience.com/documents/insights/bsi-003-concrete-floor-problems))
 
 ### `REAL-394` — self_storage_statutory_caps (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run automated >10% self-storage ECRI or dynamic web-rate repricing algorithms without a geo-fenced kill switch tied to state and county emergency declarations.
@@ -568,6 +592,18 @@
 - **WHEN:** When structuring governance reporting lines between external cost/schedule controllers, delivery executives, and a political or non-executive board.
 - **WHY:** Delivery executives facing political opening dates fire or silence pessimistic controllers and selectively release only compliant memos, leaving the governing board blind to systemic schedule collapse until days before commissioning.
 - **PROOF:** Berlin Brandenburg Airport (BER) parliamentary testimony (Hertie School WP, 2014): Drees & Sommer was terminated after warning in Nov 2008 that the 2011 opening/cost was illusory; successor WSP/CBP testified on 23 Jan 2013 it never reported directly to the FBB supervisory board, only via FBB management, which withheld pg bbi's Feb 2010 impossibility letter until cancelling opening on 8 May 2012. ([source](https://www.hertie-school.org/fileadmin/2_Research/2_Research_directory/Research_projects/Large_infrastructure_projects_in_Germany_Between_ambition_and_realities/3_WP_BER_Flughafen_Berlin_Brandenburg.pdf))
+
+### `REAL-411` — unvented_roof_assemblies (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER insulate cold-climate unvented roof decks purely with vapor-permeable open-cell spray foam without exterior rigid insulation or Class II vapor control.
+- **WHEN:** Cathedralized or unvented "hot roof" attics in IECC Climate Zones 5 and higher subjected to winter indoor heating and buoyant moisture accumulation.
+- **WHY:** Open-cell spray foam is vapor-permeable, allowing warm moist indoor air to rise by thermal buoyancy to the ridge and diffuse straight through the foam onto freezing roof sheathing, where winter condensation and ping-pong water cycling rot OSB/plywood along the roof peak.
+- **PROOF:** Building Science Corporation and IRC R806.5 cold-climate unvented roof guidelines warn against pure open-cell spray foam against cold OSB/plywood decks in Climate Zones 5+, requiring at least 50% or more of total roof R-value from air-impermeable insulation (such as closed-cell foam or exterior rigid board). ([source](https://buildingscience.com/sites/default/files/migrate/pdf/BA-1312_Application%20of%20Spray%20Foam%20Insulation%20Under%20Roof%20Sheathing.pdf))
+
+### `REAL-413` — exterior_cladding_drainage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER specify face-sealed, non-drained Exterior Insulation and Finish Systems (EIFS) over moisture-sensitive wood framing or OSB/gypsum sheathing.
+- **WHEN:** Wood-framed residential or light-commercial walls in rainy climates relying exclusively on exterior caulked joints as a "perfect barrier" against water intrusion.
+- **WHY:** Field-applied caulking around windows and penetrations inevitably develops hairline breaches; face-sealed EIFS admits bulk rainwater through micro-cracks while blocking downward drainage and outward drying, trapping water inside the wall cavity to rot OSB sheathing and framing while the outer stucco appears pristine.
+- **PROOF:** A 1995 AIA task force investigation in Wilmington, North Carolina uncovered widespread hidden sheathing rot behind hundreds of EIFS homes, sparking nationwide class-action lawsuits against Dryvit, Sto, and Senergy and billions of dollars in remediation and property devaluation (BSC BSD-146). ([source](https://www.constructionrisk.com/2011/02/mold-related-construction-defect-claims-who-is-liable-for-alleged-damage-caused-by-exterior-insulation-finishing-systems-%E2%80%9Ceifs%E2%80%9D/))
 
 ### `REAL-008` — electrical_code (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT calculate conduit fill for multiconductor NM cable using standard NEC Chapter 9 single-conductor wire tables.

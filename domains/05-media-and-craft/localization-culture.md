@@ -1,9 +1,9 @@
-# Localization, Unicode & Culture (`69` walls · `43` code-provable [62.3%] · `26` informal-only · `8` Diamond S3)
+# Localization, Unicode & Culture (`72` walls · `43` code-provable [59.7%] · `29` informal-only · `8` Diamond S3)
 
 > Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `LOC-130` — unicode_case_folding (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER assume lowercasing a string preserves UTF-16 or code-point length or that Unicode NFC normalization collapses the resulting combining dot.
@@ -137,13 +137,25 @@
 - **WHY:** A strict 1-bundle-per-language loader permanently blocks loading distinct user-selectable variants such as feminine vs. masculine UI strings in Hebrew/Arabic or simplified reading-level UI for 7–9-year-old children in Japanese.
 - **PROOF:** Gilad Almosnino (Localization Academy Podcast #36) on Windows' resource loader blocking dual gender-specific Hebrew/Arabic UI bundles and blocking a child-readable Japanese UI variant. ([source](https://www.youtube.com/watch?v=K3R6W20s29M))
 
+### `LOC-143` — medical_interpreting_false_cognates (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on ad-hoc bilingual staff or surface cognate matching during emergency medical triage across dialects
+- **WHEN:** Obtaining acute symptom etiology from limited-English-proficiency patients or families in emergency or ICU intake
+- **WHY:** False cognates carry divergent clinical schemas across regional dialects ('intoxicado' denotes food/chemical poisoning in Cuban Spanish rather than substance abuse), locking clinicians onto an overdose protocol and suppressing diagnostic imaging for time-critical neurological events.
+- **PROOF:** In the January 22, 1980 Willie Ramirez case in South Florida, hospital staff interpreted the Cuban Spanish term 'intoxicado' (sickened by bad food/toxin) as English 'intoxicated' (drug overdose), delaying neurological workup for an intracerebellar hemorrhage until permanent quadriplegia and a $71 million settlement. ([source](https://accessmultilingual.com/resources/willie-ramirez-the-cost-of-mistranslation))
+
 ### `LOC-059` — interlinear_gloss_notation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use hyphens in an interlinear gloss for grammatical features fused within one source morpheme, and NEVER allow mismatched hyphen counts between source and gloss lines.
 - **WHEN:** Authoring, parsing, or validating linguistic interlinear morphemic glosses in documentation, corpora, or NLP datasets.
 - **WHY:** Under the Leipzig Glossing Rules, hyphens strictly align 1-to-1 with segmentable source morphemes while periods join multiple target gloss elements fused into a single source morpheme; violating hyphen parity or adding trailing dots on abbreviations corrupts morphological segmentation alignment.
 - **PROOF:** Leipzig Glossing Rules cited on Linguistics.SE ('Where this notation comes from and what it means'), contrasting 'am-ō' -> 'love-1P.SING.PRES' and 'çık-mak' -> 'come.out-INF' and flagging non-standard trailing periods like 'plr.'. ([source](https://linguistics.stackexchange.com/questions/28868/where-this-notation-comes-from-and-what-it-means))
 
-## Tier A — Empirical Failure Modes & Postmortems (42)
+### `LOC-144` — safety_critical_mitigated_speech (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER convey life-critical operational urgency using polite hedged phrasing or non-standard synonyms instead of binary emergency keywords
+- **WHEN:** Subordinate or non-native operators communicate escalating resource exhaustion or safety threats to external controllers
+- **WHY:** Polite deference and mitigated phrasing ('priority', 'running out') lack binding procedural trigger weight in low-context regulatory environments like US ATC, where controllers treat hedged requests as routine congestion traffic until complete system exhaustion.
+- **PROOF:** NTSB Report AAR-91-04 (DCA90MA019) on Avianca Flight 052 (January 25, 1990, Cove Neck, NY; 73 fatalities) found that after 1 hour 17 minutes of holding, the crew told JFK ATC they were 'running out of fuel' and requested 'priority' without declaring an 'emergency,' resulting in four-engine fuel exhaustion 16 miles from the airport. ([source](https://www.ntsb.gov/investigations/Pages/DCA90MA019.aspx))
+
+## Tier A — Empirical Failure Modes & Postmortems (43)
 
 ### `LOC-066` — mt_stale_preference_dpo (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER run standard DPO on legacy human post-edits from an older MT model after upgrading to a stronger base model.
@@ -396,6 +408,12 @@
 - **WHEN:** Localizing compact token sets such as apparel sizes ('S', 'M', 'L') or status codes under tight vendor turnaround schedules.
 - **WHY:** Hasty translators ignore developer context notes and expand single letters as days of the week—turning 'S / M / L' into 'Saturday / Medium / Large' or Chinese 'Sunday / Monday / Large'—which ships nonsensical UI labels.
 - **PROOF:** Luke Schwartz (Google TechTalks IMUG Meetup) on 'S, M, L' (Small, Medium, Large) being translated as 'Saturday, Medium, Large' and Chinese 'Sunday, Monday, Large' despite developer string descriptions. ([source](https://www.youtube.com/watch?v=GmGOXQSFDqQ))
+
+### `LOC-145` — non_gregorian_calendar_localization (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply manual +543 Buddhist Era year offsets inside UI state or parsers already configured for the Thai (th-TH) locale
+- **WHEN:** Localizing date pickers, birth-date KYC checks, or temporal databases for Thai (th-TH) or non-Gregorian era calendars
+- **WHY:** Modern OS/runtime Intl libraries automatically convert Gregorian years to Buddhist Era (CE + 543) under th-TH; layering a manual +543 conversion in application logic or round-trip state handlers compounds the shift (+1,086 or more) on each user interaction, corrupting stored dates centuries into the future.
+- **PROOF:** Esri Calcite Design System Issue #6636 (March 23, 2023) documented that Thailand's Buddhist Era calendar is AD + 543 (e.g., 2023 CE = 2566 BE) and that repeatedly applying the +543 offset in a th-TH DatePicker compounded the year by +543 on every date selection. ([source](https://github.com/Esri/calcite-design-system/issues/6636))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 

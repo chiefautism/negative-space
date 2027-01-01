@@ -1,4 +1,4 @@
-"""Unified CLI for negative-space: cage, loop, search, oracles, add, domains, stats, export."""
+"""Unified CLI for negative-space: cage, loop, elicit, search, oracles, add, domains, stats, export."""
 from __future__ import annotations
 
 import argparse
@@ -263,6 +263,69 @@ def cmd_loop(args) -> None:
     print(candidate)
 
 
+def _elicit_prompt(goal: str, cage_text: str, metric: str = "", no_metric: bool = False) -> str:
+    if no_metric:
+        regime_block = (
+            "REGIME B — NO SCALAR METRIC (Minimal Criterion + Free Exploration / Taste Mode):\n"
+            "Do NOT invent a fake scalar metric (Goodharting destroys taste, trust, and authenticity).\n"
+            "Target: eliminate every catastrophic misfit / cringe / trust-killer while staying authentic and novel inside the viable set."
+        )
+    else:
+        m_txt = metric or "<define the concrete primary metric / Metrics Tree node you are optimizing>"
+        regime_block = (
+            f"REGIME A — CONSTRAINED OPTIMIZATION MODE (Metrics Tree + Negative Space):\n"
+            f"Target Metric / Lever: {m_txt}\n"
+            "Goal: push the metric hard toward the SAT phase-transition boundary without violating any hard wall."
+        )
+    return (
+        "ACTIVE CONSTRAINT ACQUISITION & CONTRADICTION BREAKER PACK (QUACQ + Goldratt + TRIZ)\n"
+        f"{regime_block}\n\n"
+        f"GOAL:\n{goal}\n\n"
+        f"KNOWN NEGATIVE SPACE & LAYER-0 ORACLES ALREADY IN CORPUS:\n{cage_text or '(none matched — greenfield domain)'}\n\n"
+        "=== PHASE 1: AGGRESSIVE PROBE DRAFT (Recognition over Recall) ===\n"
+        "Experts cannot list tacit rules on a blank page, but immediately reject a concrete draft that breaks one.\n"
+        "Produce a bold, concrete, high-leverage proposal (specific numbers, clauses, architecture, or wording) that:\n"
+        "  1) Satisfies all applicable known walls above (run any Layer-0 CLI oracles or CODE-PROVABLE harnesses first).\n"
+        "  2) Pushes aggressively on the target goal so any *hidden* local constraint gets flushed into the open.\n"
+        "  3) Explicitly lists 3–5 sharp yes/no probe questions ('Can we cut X?', 'What breaks if we do Y?').\n\n"
+        "=== PHASE 2: INTERROGATE EXPERT / REALITY -> EXTRACT CUTTING PLANES ===\n"
+        "Show Phase 1 to the domain expert (or run against real market/simulator). For EVERY 'NO, you can't do that because X':\n"
+        "  - Classify HARD (physics/math/crypto/statute) vs SOFT/LEGACY (regime-dependent heuristic).\n"
+        "  - Record the exact observable WHEN trigger, causal WHY, and PROOF via:\n"
+        '    negspace add --local --domain <domain> --subdomain <sub_slug> --tier S --surprisal 3 \\\n'
+        '      --proof-mode <code_provable|informal_only> [--harness <harness>] \\\n'
+        '      --dont "NEVER ..." --when "..." --why "..." --proof "..." --source-url "local://elicit-01"\n\n'
+        "=== PHASE 3: BREAK UNSAT COLLISIONS (NO CHEAP COMPROMISE) ===\n"
+        "If optimizing the goal collides with two walls at once:\n"
+        "  1) Goldratt Evaporating Cloud / Chesterton's Fence: verify WHY each wall exists; if one is an obsolete soft assumption whose WHEN regime no longer holds, evaporate it explicitly.\n"
+        "  2) TRIZ Separation Principles: if BOTH walls are genuinely hard, separate the conflicting requirements across:\n"
+        "     - TIME (state A now, state B later)\n"
+        "     - SPACE (property A here, property B there)\n"
+        "     - SCALE (property A at system level, property B in components)\n"
+        "     - CONDITION (switch behavior dynamically on an observable threshold)"
+    )
+
+
+def cmd_elicit(args) -> None:
+    local_dir = Path(args.local_dir) if args.local_dir else Path.cwd()
+    res = query_cage(
+        goal=args.goal,
+        top_k=args.top,
+        pillars=args.pillar,
+        domains=args.domain,
+        tier=args.tier,
+        primary_only=not args.include_encyclopedia,
+        min_surprisal=args.min_surprisal,
+        scope=args.scope,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
+        local_dir=local_dir,
+        include_oracles=True,
+    )
+    cage_text = format_cage(res["walls"], res["deterministic_oracles"])
+    print(_elicit_prompt(args.goal, cage_text, metric=args.metric or "", no_metric=args.no_metric))
+
+
 def cmd_oracles(args) -> None:
     if args.query:
         hits = route_oracles(args.query, domains=args.domain, pillars=args.pillar, max_tools=args.limit)
@@ -461,6 +524,22 @@ def main(argv: list[str] | None = None) -> None:
     p_l.add_argument("--max-rounds", type=int, default=4)
     p_l.add_argument("--out", help="Save JSON trace + discovered CEGIS walls path (in --mode claude)")
     p_l.set_defaults(fn=cmd_loop)
+
+    p_el = sub.add_parser("elicit", help="Generate Active Constraint Acquisition (QUACQ) + Goldratt/TRIZ breakthrough prompt pack")
+    p_el.add_argument("goal", help="Problem, system, deal, craft, or situation to interrogate")
+    p_el.add_argument("--metric", help="Primary metric / Metrics Tree node to optimize (Regime A)")
+    p_el.add_argument("--no-metric", action="store_true", help="Use Regime B (Minimal Criterion / taste / open-ended mode without scalar metric)")
+    p_el.add_argument("--pillar", action="append")
+    p_el.add_argument("--domain", action="append")
+    p_el.add_argument("--tier", choices=["S", "A", "B"])
+    p_el.add_argument("--include-encyclopedia", action="store_true")
+    p_el.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
+    p_el.add_argument("--scope", choices=["spec", "craft"])
+    p_el.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
+    p_el.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
+    p_el.add_argument("--local-dir")
+    p_el.add_argument("--top", type=int, default=10)
+    p_el.set_defaults(fn=cmd_elicit)
 
     p_o = sub.add_parser("oracles", help="List or route deterministic CLI oracle tools (don't use prose when a verifier exists)")
     p_o.add_argument("query", nargs="?", help="Optional goal to route to deterministic CLI tools")

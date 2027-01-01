@@ -1,9 +1,9 @@
-# Learning, Academia & Cognition (`64` walls · `0` code-provable [0.0%] · `64` informal-only · `7` Diamond S3)
+# Learning, Academia & Cognition (`82` walls · `0` code-provable [0.0%] · `82` informal-only · `20` Diamond S3)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (15)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
 
 ### `PERF-063` — title_iv_fund_misapplication (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
@@ -34,6 +34,78 @@
 - **WHEN:** Selling tuition-based career, coding, or business-skill cohort programs to students residing in California
 - **WHY:** Under Cal. Ed. Code § 94800 et seq., non-exempt online postsecondary training offered to California residents requires BPPE Approval to Operate; operating unlicensed exposes the school to Orders of Abatement, fines, and voided enrollment contracts carrying 100% refund liability.
 - **PROOF:** California Private Postsecondary Education Act of 2009 (Cal. Ed. Code § 94800 et seq.) empowers the BPPE to issue Orders of Abatement, heavy administrative fines, and void tuition contracts of unlicensed online programs for full refunds. ([source](https://www.slegalinc.com/blog/bppe-compliance-california-private-postsecondary-schools))
+
+### `PERF-128` — sleep_inertia (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER require immediate high-stakes analytical, clinical, or emergency decisions within 10-30 minutes of waking, even after a full 8-hour sleep.
+- **WHEN:** Abrupt awakenings for on-call pages, emergency triage, or post-nap restarts during the first 30 minutes out of sleep regardless of prior sleep sufficiency.
+- **WHY:** Sleep inertia transiently impairs prefrontal executive function and working-memory arithmetic immediately upon waking more severely than 24 hours of total sleep deprivation, creating a silent acute failure window even in well-rested operators.
+- **PROOF:** Wertz, Ronda, Czeisler, & Wright (2006, JAMA 295(2):163-164) measured two-digit mental addition immediately after a full 8-hour sleep episode and found cognitive performance was worse than after 24 hours of total sleep deprivation, peaking in the first 3 minutes and dissipating over 10-30 minutes. ([source](https://www.colorado.edu/today/2006/01/10/grogginess-disorientation-awakening-more-debilitating-sleep-deprivation-according-new-cu))
+
+### `PERF-132` — practice_scheduling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER group practice problems of one formula or procedure into contiguous same-type blocks and judge mastery by in-session practice accuracy.
+- **WHEN:** Learners achieve near-ceiling accuracy (95%+) during same-day blocked drills on newly introduced formulas or problem types.
+- **WHY:** Blocking keeps the current solution template resident in working memory, masking the learner's inability to identify which rule applies; on delayed mixed assessments, learners execute procedures correctly but select the wrong formula (discrimination failure).
+- **PROOF:** Taylor & Rohrer (2010) in Dunlosky et al. (2013): 4th graders practicing prism formulas scored 99% vs. 68% (partial) and 98% vs. 79% (full) under blocked vs. interleaved practice, but reversed 1 day later on a criterion test to 38% (blocked) vs. 77% (interleaved) due to discrimination errors; Rohrer & Taylor (2007) found a 43% delayed-test advantage for interleaving geometric solid volumes despite worse practice scores. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
+
+### `PERF-135` — retrieval_practice (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER drop an item from future retrieval testing after a learner recalls it correctly once during an acquisition session.
+- **WHEN:** A learner or spaced-repetition algorithm retires flashcards from testing upon first correct recall or switches them to passive review only.
+- **WHY:** A single correct recall in acquisition reflects transient contextual accessibility rather than durable consolidation; eliminating subsequent retrieval attempts forfeits the testing effect that slows long-term decay, even when passive re-exposure continues.
+- **PROOF:** Karpicke & Roediger (2008) reviewed in Dunlosky et al. (2013): after undergraduates recalled Swahili-English translations correctly once, pairs moved to study-only cycles dropped to 36% recall 1 week later, whereas pairs kept in continued test-only cycles (with zero additional study) achieved 80% 1-week recall. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
+
+### `PERF-136` — pretesting_effect (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER withhold pre-lesson test questions until after reading out of concern that failing unfamiliar questions will encode errors or waste study time.
+- **WHEN:** Introducing dense technical text to novices who lack prior knowledge and will get nearly 90-100% of initial questions wrong.
+- **WHY:** Attempting to retrieve an answer before instruction triggers semantic search and curiosity priming that potentiates subsequent encoding beyond mere attention direction—even when key text is already italicized or bolded and the initial guess fails completely.
+- **PROOF:** Richland, Kornell, & Kao (2009): in Experiment 1 (N=63), undergraduates answered 95% of pretest questions wrong on a cerebral achromatopsia passage yet outperformed extended-study peers on the final test; in Experiment 2 (N=61, key text italicized), pretested items scored 71% vs. 54% for extended study (d=0.61, p<.022), and Experiment 5 showed answering pretest questions beat memorizing them. ([source](https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf))
+
+### `PERF-137` — metacognitive_calibration (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on student end-of-class ratings of perceived learning or lecture clarity as a valid indicator of actual instructional effectiveness.
+- **WHEN:** Comparing polished, fluent lectures against active-learning classrooms where students wrestle with problems and complain they learned less.
+- **WHY:** Increased cognitive load and productive struggle during active problem-solving feel slow and disfluent, causing learners to misinterpret mental friction as poor instruction while misreading an instructor's smooth delivery as their own conceptual mastery.
+- **PROOF:** Deslauriers, McCarty, Miller, & Kestin (2019), PNAS: in a randomized crossover study in large Harvard introductory physics courses, students in active-learning sections scored nearly half a standard deviation higher on objective tests (p < 0.001) than in fluent lectures by top-rated instructors, yet reported lower feelings of learning and preferred passive lectures. ([source](https://www.pnas.org/doi/10.1073/pnas.1821936116))
+
+### `PERF-140` — practice_scheduling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER compress the spacing lag between training sessions merely because longer gaps cause heavier intersession forgetting and lower session-start scores.
+- **WHEN:** Multi-week intervals between practice sessions cause visible forgetting at the start of each session compared to daily or back-to-back drills.
+- **WHY:** Back-to-back or short-lag sessions allow effortless retrieval from residual contextual cues, producing deceptive ceiling accuracy during training; long lags force effortful retrieval and contextual re-encoding upon partial forgetting, yielding superior post-training durability.
+- **PROOF:** Bahrick (1979) in Dunlosky et al. (2013): across 6 relearning sessions of Spanish translations separated by 0, 1, or 30 days, the 30-day group showed the highest intersession forgetting and never reached the 0-day/1-day training ceiling, yet achieved the highest retention 30 days after the final session. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
+
+### `PERF-142` — cognitive_load_instruction (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER continue assigning full step-by-step worked examples or guided scaffolds once learners have built foundational domain schemas.
+- **WHEN:** Learners advance from novice to intermediate/expert proficiency within a curriculum that keeps delivering the same worked-example support.
+- **WHY:** Worked examples act as a substitute executive schema for novices, but once learners hold internal schemas, forcing them to reconcile redundant external steps consumes working memory and actively degrades learning relative to unguided problem-solving.
+- **PROOF:** Kalyuga (2007), Educational Psychology Review Table 1: worked examples vs. problem-solving/exploratory tasks helped novices (Tuovinen & Sweller 1999: d=+0.91, N=17; Kalyuga & Sweller 2004: d=+1.20, N=21; Kalyuga et al. 2001a: d=+0.69, N=17) but reversed to negative effects for experts (d=-0.79, d=-0.31, d=-0.33). ([source](https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf))
+
+### `PERF-143` — cognitive_load_instruction (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave embedded explanatory text, narrated explanations, or iconic aids attached to diagrams and simulations for experienced operators.
+- **WHEN:** Technical manuals, animated tutorials, or training simulations serve both novices and experienced practitioners with identical annotated displays.
+- **WHY:** Experienced learners automatically activate schematic mental models from bare diagrams or symbols; forcing them to co-process redundant embedded text, audio narration, or concrete icons creates split-attention and redundancy cognitive load that impairs performance.
+- **PROOF:** Kalyuga (2007) Table 1: embedded diagram text helped novices (Kalyuga et al. 1998: d=+1.67 operation, d=+1.89 fault-finding, N=17) yet harmed experts (d=-0.44, d=-0.88, N=30); narrated animations flipped from d=+1.18 (novices) to d=-0.62 (experts); iconic vs. symbolic simulations flipped from d=+1.60 (N=64) to d=-1.39 (N=63), a 2.99 swing. ([source](https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf))
+
+### `PERF-144` — motor_skill_feedback (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER supply corrective post-trial Knowledge of Results (KR) on 100% of practice trials when training motor or procedural skills for unguided autonomy.
+- **WHEN:** Simulators or coaches deliver immediate error feedback after every trial because 100% feedback maximizes acquisition-phase accuracy.
+- **WHY:** Continuous external feedback induces guidance dependency that bypasses internal error-detection, proprioceptive calibration, and trial-to-trial motor stability; once external feedback is removed in real-world execution, skill accuracy drops below reduced-feedback peers.
+- **PROOF:** Winstein & Schmidt (1990), Wulf & Schmidt (1989), and PMC7205416: reducing post-trial KR to 50% or 67% degraded acquisition accuracy in humans compared to 100% KR yet produced superior skill retention and transfer without KR; extended operant autonomy testing similarly showed 67% KR outperformed both 100% KR and 0% KR. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7205416/))
+
+### `PERF-129` — goal_pursuit_motivation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER encourage students or builders to publicly announce identity-based goals before execution to manufacture social accountability.
+- **WHEN:** Early phases of identity-linked goals (career transitions, major creative projects, skill mastery) when peers or audiences praise the stated intention.
+- **WHY:** Social acknowledgment supplies premature symbolic 'social reality' that signals identity completion to the goal system; feeling recognized before doing the work drains motivational drive and widens the intention-behavior gap.
+- **PROOF:** Gollwitzer, Sheeran, Michalski, & Seifert (2009, Psychological Science 20(5):612-618), building on Wicklund & Gollwitzer (1982) self-completion theory, showed that publicly acknowledged identity intentions (e.g., becoming a lawyer, psychologist, or scientist) yielded less persistent goal-directed behavior than private or unacknowledged intentions. ([source](https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2009.02336.x))
+
+### `PERF-130` — cognitive_control_suppression (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER instruct performers under high cognitive load, time pressure, or stress to actively suppress anxious or distracting thoughts.
+- **WHEN:** High-stakes exams, performances, or fatigued execution where an individual tries to push away thoughts of error, failure, or distraction.
+- **WHY:** Suppression relies on a capacity-hungry Operating Process (seeking distractions) plus an automatic Monitoring Process (scanning for the forbidden thought). Under stress, fatigue, or load, the Operating Process collapses while the Monitoring Process keeps firing, flooding consciousness with the suppressed target.
+- **PROOF:** Wegner (1994, Psychological Review 101(1):34-52; following the 1987 JPSP 'white bear' study) formalized how mental control pairs an effortful Operating Process with an automatic Monitoring Process, causing suppressed thoughts to rebound with high frequency when cognitive capacity drops. ([source](https://pubmed.ncbi.nlm.nih.gov/8121959/))
+
+### `PERF-139` — mnemonic_decoding (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume that keyword-mnemonic imagery advantages observed on immediate vocabulary quizzes will persist without accelerating long-term forgetting.
+- **WHEN:** Learners link foreign words to acoustic English keywords via interactive mental images and outperform rote study on same-day recall tests.
+- **WHY:** Earlier delayed advantages were artifacts of retrieval practice from immediate tests; over longer delays, learners struggle to decode the interactive image back into the exact target word (e.g., confusing 'molar', 'tooth', 'pliers', and 'enamel'), causing faster forgetting than rote rehearsal once initial mastery is equated.
+- **PROOF:** Wang, Thomas, & Ouellette (1992) and Wang & Thomas (1995) reviewed in Dunlosky et al. (2013): when immediate and delayed tests were given to separate groups, the keyword-mnemonic benefit disappeared on delay; when immediate-test accuracy was equated via extra rote practice, rote repetition yielded significantly higher delayed-test recall than keyword mnemonics. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
 
 ### `PERF-065` — nonprofit_conversion_tax_exemption (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat prior proprietary status or a lease with a founder-owned land company as automatically disqualifying a reorganized college from purely public charity property-tax exemption.
@@ -89,19 +161,55 @@
 - **WHY:** Under 34 CFR Part 668 Subpart N, a single-year Cohort Default Rate exceeding 40% strips Direct Loan eligibility 30 days after notice, while a CDR >= 30% for three consecutive years terminates both Direct Loans and Pell Grants for the remainder of that fiscal year plus two subsequent fiscal years. Because default cohorts lag enrollment by years, aggressive recruiting in Year 1 silently detonates Title IV eligibility years later.
 - **PROOF:** 34 CFR Part 668 Subpart N statutory Cohort Default Rate sanctions: >40% for 1 year causes Direct Loan loss within 30 days of notice; >=30% for 3 consecutive years triggers loss of Direct Loans and Pell Grants for the notice year plus two subsequent fiscal years. ([source](https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-N))
 
+### `PERF-127` — sleep_scheduling_capacity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT design multi-week study, residency, or shift schedules at 6 hours of sleep/night assuming humans physiologically adapt to shorter sleep.
+- **WHEN:** Multi-week cramming, sprint, or rotation blocks extending waking hours beyond 18h/day under the belief that initial fatigue fades with habit.
+- **WHY:** Neural circuits governing sustained attention do not adapt to chronic wake extension; every successive night adds unrecovered wakefulness debt in a cumulative dose-response curve, causing performance to degrade steadily across weeks rather than stabilizing.
+- **PROOF:** Van Dongen et al. (2003, Sleep 26(2):117-126) tracked 14 consecutive nights of 6h and 4h sleep restriction and observed zero neurobehavioral adaptation on the Psychomotor Vigilance Test, with cumulative wakefulness deficits reaching 24h and ~48h total-sleep-deprivation equivalence by day 14. ([source](https://www.med.upenn.edu/uep/assets/user-content/documents/Van_Dongen_Dinges_Sleep_26_3_2003.pdf))
+
+### `PERF-133` — diagnostic_training (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sequence visual or diagnostic training cases one category at a time when trainees must later classify novel out-of-sample cases.
+- **WHEN:** Designing medical, perceptual, or inductive classification curricula where grouping exemplars by disease or category feels cleaner and less confusing.
+- **WHY:** Consecutive same-category exemplars highlight within-category similarities while obscuring subtle inter-category boundaries; interleaving forces side-by-side discriminative comparison in working memory and repeated retrieval of diagnostic criteria from long-term memory.
+- **PROOF:** Hatala et al. (2003) cited in Dunlosky et al. (2013): medical students trained to diagnose myocardial infarction, ventricular hypertrophy, bundle branch blocks, and ischemia scored 47% accuracy on novel criterion ECGs after interleaved practice versus 30% after blocked practice; Kornell & Bjork (2008) similarly showed interleaving improved inductive classification of unseen artist styles. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
+
+### `PERF-134` — retrieval_practice (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER evaluate study strategies using immediate post-study tests or learner confidence ratings, and DO NOT substitute extra reading passes for retrieval tests.
+- **WHEN:** Learners cram or reread passages multiple times, score high on a quiz 5 minutes later, and express high subjective confidence in retention.
+- **WHY:** Repeated restudying inflates short-term perceptual fluency and working-memory familiarity—producing high immediate recall and overconfidence—while leaving long-term retrieval pathways weak; effortful recall directly modifies memory traces via elaborative retrieval cues and slows 1-week forgetting.
+- **PROOF:** Roediger & Karpicke (2006) Experiment 2: college students who read science passages an average of 14.2 times without testing reported higher confidence than tested peers, yet recalled only 40% 1 week later versus 61% for students who read only 3.4 times and took repeated recall tests without feedback. ([source](https://www.psychologicalscience.org/observer/test-enhanced-learning))
+
 ### `PERF-001` — biomechanics_training (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
 - **WHEN:** When knees buckle as the body approaches 0° (parallel to the floor) during standard floor push-ups.
 - **WHY:** At 0° horizontal alignment, upper and lower extremity weights act perpendicular to alignment, maximizing the gravitational moment at the knee and placing peak demand on the single-joint quadriceps (vastus lateralis, vastus medialis, vastus intermedius). Dropping to the knees removes this lever arm and bypasses knee-extensor recruitment entirely, whereas adjustable incline push-ups preserve posture and recruitment while scaling load.
 - **PROOF:** Biomechanical torque analysis showing peak knee moment occurs at 0° parallel alignment and explaining why knee push-ups circumnavigate vasti weakness instead of progressively loading it. ([source](https://fitness.stackexchange.com/a/42518))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+### `PERF-131` — task_switching_cognition (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER schedule rapid back-to-back context switches out of unfinished cognitive work assuming attention resets cleanly at task boundaries.
+- **WHEN:** Interleaved work or study blocks where practitioners jump from an unresolved, unclosed problem directly into another demanding cognitive task.
+- **WHY:** Unfinished tasks leave active 'attention residue' tethered to the interrupted cognitive loop; even after physically switching to Task B, working-memory bandwidth remains partitioned on Task A, depressing analytical performance on the new task.
+- **PROOF:** Leroy (2009, Organizational Behavior and Human Decision Processes, 'Why is it so hard to do my work? The challenge of attention residue when switching between work tasks') showed that transitioning from an unfinished Task A to Task B leaves cognitive attention stuck on Task A and degrades Task B performance. ([source](https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html))
+
+### `PERF-138` — study_strategies (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on highlighting or underlining textbook passages when learners must draw cross-concept inferences rather than recall isolated facts.
+- **WHEN:** Students mark sentences throughout dense readings and later review only those highlighted spans before synthesis or inference exams.
+- **WHY:** Highlighting induces a perceptual isolation effect that locks attention onto discrete marked sentences while suppressing relational processing across paragraphs, leaving learners with fragmented factual memory and impaired ability to connect ideas across the text.
+- **PROOF:** Peterson (1992) reviewed in Dunlosky et al. (2013): education majors who underlined a 10,000-word history chapter for 90 minutes and reviewed their marked texts scored similarly on 20 factual items after 2 months, but performed worse on 20 cross-text inference items than read-only controls; Fowler & Barker (1974) also found zero overall 54-item gain with costs to unmarked material. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `PERF-053` — grant_compliance_liability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT report multi-year research grant fraud in which you were a funded participant before retaining an independent lawyer.
 - **WHEN:** When you learn during or after your PhD that your advisor falsified mandatory inter-institutional or industry exchange paperwork on the grant that funded you.
 - **WHY:** Having willingly accepted salary and participated in the fraudulent grant structure over a prolonged period exposes you personally as a party to the fraud; whistleblower protections vary widely by jurisdiction and rarely grant automatic immunity, whereas confessing unrepresented—or waiting until auditors uncover it independently—can leave you facing charges.
 - **PROOF:** Academia.SE #51305 ("Grant fraud, should I bust my PhD advisor?") ([source](https://academia.stackexchange.com/questions/51305/grant-fraud-should-i-bust-my-phd-advisor))
+
+### `PERF-141` — instructional_design (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER classify learners by sensory learning-style preferences (VARK) to tailor instructional presentation to each student's preferred modality.
+- **WHEN:** Curriculum designers administer VARK or sensory-preference quizzes and route 'visual' vs. 'auditory' students to different media tracks.
+- **WHY:** Self-reported modality preferences do not generate the disordinal interaction required for meshing; matching presentation to content structure (e.g., spatial diagrams for geometry) and prior knowledge drives learning, while modality-matching misallocates instructional resources.
+- **PROOF:** Pashler, McDaniel, Rohrer, & Bjork (2008), Psychological Science in the Public Interest (PMID 26162104): systematic review of studies testing the meshing hypothesis with crossover assignment found virtually zero supporting evidence, with multiple properly controlled experiments flatly contradicting learning-style matching. ([source](https://pubmed.ncbi.nlm.nih.gov/26162104/))
 
 ### `PERF-002` — academia:peer-review (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT report suspected referee plagiarism to a different journal editor or without dated copies of all prior submission correspondence.

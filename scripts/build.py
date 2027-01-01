@@ -16,7 +16,7 @@ DATA = ROOT / "data"
 DOMAINS_DIR = ROOT / "domains"
 
 # Cumulative purged counts tracked across mining waves
-PURGED_OBVIOUS_COUNT = 5590
+PURGED_OBVIOUS_COUNT = 5697
 PURGED_WIKIPEDIA_COUNT = 1392
 
 VALID_PROOF_MODES = ("code_provable", "informal_only")
@@ -487,12 +487,14 @@ def main() -> None:
         f"- [data/informal.jsonl](data/informal.jsonl): {len(informal_rows):,} irreducible informal-only real-world postmortem/court/SEC/FDA/NTSB/org walls (cannot be proven by code)",
         f"- [data/constraints.jsonl](data/constraints.jsonl): Complete unified 100% primary-blood corpus ({len(enriched):,} walls, `surprisal >= 2`)",
         f"- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI verifiers (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`)",
+        "- [THESIS.md](THESIS.md): Full thesis (Metrics Tree + Negative Space, Minimal Criterion for metric-free domains, AlphaEvolve Gap, Active Constraint Acquisition & TRIZ separation)",
+        "- [trees/README.md](trees/README.md): 4 flagship Domain Experience Trees (`sales`, `fundraising_vc_ma`, `cryptography_math_protocols`, `dating_social`) hanging real walls onto decision/metrics backbones + STPA tags",
         "- [EPISTEMIC_AUDIT.md](EPISTEMIC_AUDIT.md): Full 3-layer epistemic audit (13 harnesses + 85-domain code-provable vs informal-only breakdown)",
         "- [data/manifest.json](data/manifest.json): Domain taxonomy, epistemic split & Diamond S3 stats",
         "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C + Paired CRN empirical evaluation (falsifying naive Cage-First, validating Draft -> Hybrid Prosecutor -> Repair)",
         "- [SOURCES.md](SOURCES.md): Curated open registry of primary-blood failure archives & prior art",
         "- [skill/SKILL.md](skill/SKILL.md): Drop-in Agent Skill for Claude Code / Codex / Antigravity",
-        "- [src/negspace/cli.py](src/negspace/cli.py): Zero-dependency SQLite FTS5 CLI (`negspace cage | loop | oracles | search | add --local | export | stats`)",
+        "- [src/negspace/cli.py](src/negspace/cli.py): Zero-dependency SQLite FTS5 CLI (`negspace cage | loop | elicit | oracles | search | add --local | export | stats`)",
         "",
         "## Pillars, Domains & Top Failure Subdomains",
     ]
@@ -518,8 +520,8 @@ def main() -> None:
     readme = [
         "# negative-space",
         "",
-        "> **Experience = Metrics Tree (what you optimize) + Negative Space (everything you learned NOT to do).**  ",
-        "> Inspired by [*The Constraints Are the Spec*](https://chiefofautism.com/blog/constraints-are-the-spec/) · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
+        "> **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  ",
+        "> Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
         "",
         f"**`{len(enriched):,}`** distilled walls (**`100%` primary blood · `0%` Wikipedia**) strictly partitioned into **`{cp_count:,}` code-provable (`{cp_pct}%`, [`data/code_provable.jsonl`](data/code_provable.jsonl))** + **`{inf_count:,}` irreducible informal-only (`{inf_pct}%`, [`data/informal.jsonl`](data/informal.jsonl))** · **`{s3_count:,}` Diamond S3** ([`data/diamond.jsonl`](data/diamond.jsonl)) · **`{len(oracles):,}`** offloaded static CLI oracle routes (**`{oracle_tools_count}`** tools) · **`{PURGED_OBVIOUS_COUNT:,}`** obvious & **`{PURGED_WIKIPEDIA_COUNT:,}`** Wikipedia walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **zero dependencies**.",
         "",
@@ -534,6 +536,15 @@ def main() -> None:
         f"| **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **`{len(oracles):,}`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never mine or debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |",
         f"| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **`{cp_count:,}` (`{cp_pct}%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: \"code_provable\"` + exact `proof_harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |",
         f"| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **`{inf_count:,}` (`{inf_pct}%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Tagged `proof_mode: \"informal_only\"`. Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + `.negspace/local.jsonl` CEGIS memory. |",
+        "",
+        "## Flagship Domain Experience Trees ([Browse `trees/` →](trees/README.md))",
+        "",
+        "Instead of flat piles of disconnected `DON'T` rows, flagship domains are also organized into **Experience Trees** hanging every verified wall directly onto its decision/metrics backbone + STPA failure mode (`OMITTED` / `WRONG-REGIME` / `BAD-TIMING` / `OVERDONE`), covering both **Regime A (Metric Exists)** and **Regime B (No Scalar Metric / Minimal Criterion)**:",
+        "",
+        "- [**B2B Sales, Pricing & Revenue Architecture**](trees/sales.md) — 8-stage Winning-by-Design Bowtie + David Skok SaaS Unit Economics",
+        "- [**Venture Capital, Cap Tables, Governance & M&A**](trees/fundraising_vc_ma.md) — 6-stage Startup Capital & M&A Lifecycle",
+        "- [**Cryptographic Protocols, ZK Circuits, FHE & Impl**](trees/cryptography_math_protocols.md) — 7-layer Code-Provable Crypto Engineering Stack",
+        "- [**Social Dynamics, Attraction, Trust & Calibration**](trees/dating_social.md) — 6-stage Metric-Free Minimal Criterion / Gottman & Calibration Tree",
         "",
         "## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))",
         "",
@@ -564,6 +575,10 @@ def main() -> None:
         "# 2. Generate the proven 3-step Draft -> Hybrid Negative-Space Prosecutor -> Repair pack",
         "negspace loop \"Design a cloud encrypted medical ML inference API\" --scope spec --top 8 --mode prompt",
         "negspace loop \"Design a distressed hardware turnaround bridge\" --proof-mode informal_only --scope spec --top 8 --mode claude",
+        "",
+        "# 2b. Active Constraint Acquisition (QUACQ) + Goldratt/TRIZ breakthrough interrogation pack",
+        "negspace elicit \"Optimize B2B SaaS pricing from $50k to $500k ACV\" --metric \"Net New ARR & NRR\" --domain sales",
+        "negspace elicit \"First-date pacing and attraction calibration\" --no-metric --domain dating_social",
         "",
         "# 3. Query offloaded Layer 0 CLI oracle routes directly",
         "negspace oracles",
@@ -617,12 +632,15 @@ def main() -> None:
         f"│   ├── oracle_routes.jsonl  # {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI tools",
         "│   └── manifest.json        # Compact taxonomy, epistemic split & Diamond S3 stats",
         "├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 + epistemic badges)",
-        "├── src/negspace/            # Zero-dependency SQLite FTS5 engine, oracle router & CLI",
+        "├── trees/                   # Flagship Domain Experience Trees (Metrics Tree / Minimal Criterion + STPA tags)",
+        "├── src/negspace/            # Zero-dependency SQLite FTS5 engine, oracle router, Active Elicitation & CLI",
         "├── skill/SKILL.md           # Drop-in agent skill (Three-Layer Epistemic Rule + Draft -> Hybrid Prosecutor -> Repair)",
         "├── scripts/",
         "│   ├── build.py             # Rebuilds splits, domains/, EPISTEMIC_AUDIT.md, manifest.json, README.md & llms.txt",
+        "│   ├── build_trees.py       # Rebuilds flagship Domain Experience Trees from constraints.jsonl + tree_maps.json",
         "│   ├── harvest_yt.py        # Batch YouTube practitioner harvester (`yt-dlp` + proxy rotation + dedup)",
         "│   └── verify.py            # Strict CI check (schema, epistemic parity, zero obvious/wiki/oracle leaks)",
+        "├── THESIS.md                # Unified thesis: Metrics Tree + Negative Space, Minimal Criterion, AlphaEvolve Gap & QUACQ",
         "├── EPISTEMIC_AUDIT.md       # Full 3-layer epistemic breakdown across 13 harnesses & 85 domains",
         "├── BENCHMARK.md             # Honest blind A/B/C + Paired CRN empirical evaluation",
         "├── SOURCES.md               # Verified open registry of primary-blood failure archives & prior art",

@@ -1,9 +1,9 @@
-# Restaurants, Retail & Franchising (`116` walls · `1` code-provable [0.9%] · `115` informal-only · `13` Diamond S3)
+# Restaurants, Retail & Franchising (`121` walls · `1` code-provable [0.8%] · `120` informal-only · `14` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `RETAIL-030` — bankruptcy_executory_noncompete_rejection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
@@ -58,6 +58,12 @@
 - **WHEN:** When pitching retail accounts or trying to place slow-moving or seasonal alcoholic SKUs on-premise or off-premise.
 - **WHY:** Federal alcohol law outlaws consignment sales except under narrow spoilage exceptions; handshake pay-when-sold arrangements expose producers and wholesalers to TTB permit suspension or revocation.
 - **PROOF:** Under the FAA Act and 27 CFR Part 11, selling alcohol with retailer return rights or pay-when-sold payment terms is an illegal consignment sale enforceable via TTB permit suspension or Offer in Compromise settlements. ([source](https://www.ttb.gov/public-information/industry-circulars/offers-in-compromise-archives))
+
+### `RETAIL-182` — retail_market_entry_antitrust (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy Everyday Low Price (EDLP) below-cost loss leaders or hold retail prices flat through supplier cost spikes in markets with SME-protection antitrust laws
+- **WHEN:** Large-balance-sheet retailers entering European or regulated markets (e.g., Germany's GWB Section 20(IV)(2)) against entrenched discounters amid wholesale cost volatility
+- **WHY:** Unlike US antitrust focused on consumer welfare, competitor-protection statutes ban below-cost pricing by any firm with 'superior market power' relative to SMEs without requiring noticeable market impact or causal link—making even passive shelf-price holds during rival-induced supplier cost hikes illegal.
+- **PROOF:** WilmerHale International Competition Law Update (Dec 2002) on Bundeskartellamt & German Federal Supreme Court (BGH) vs. Wal-Mart: BGH reversed the Düsseldorf Court of Appeals and upheld the FCO ban under Section 20(IV)(2) GWB on selling sugar and milk below purchase cost even where wholesale costs jumped via Aldi/Lidl supplier pressure, stripping Wal-Mart's core EDLP weapon ahead of its ~$1B 2006 exit. ([source](https://www.wilmerhale.com/-/media/069fe75c775e4484af2fd44531ff365d.pdf))
 
 ### `RETAIL-004` — multi_entity_insolvency_contagion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not assume filing a single distressed subsidiary into Chapter 11 permanently quarantines the parent company and sister subsidiaries from bankruptcy.
@@ -245,6 +251,12 @@
 - **WHY:** Federal antitrust enforcers have revived the long-dormant Robinson-Patman Act specifically in alcohol distribution, exposing suppliers and wholesalers to federal injunctions and multi-year compliance monitorships.
 - **PROOF:** The FTC sued Southern Glazer's Wine and Spirits under the Robinson-Patman Act alleging illegal price discrimination via unearned volume discounts and rebates favoring national chains while freezing out independent retailers. ([source](https://www.ftc.gov/legal-library/browse/cases-proceedings/2110155-southern-glazers-wine-spirits-llc-ftc-v))
 
+### `RETAIL-185` — franchisor_discretion_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exercise open-ended franchisor contractual discretion over mandatory vendor pricing, loss-leader national promotions, or forced store remodels without an objective reasonableness record
+- **WHEN:** Franchise agreements grant broad unilateral corporate authority (especially alongside 'reasonableness' qualifiers) over approved supplier terms, national menu pricing, or facility conversions
+- **WHY:** Even when express clauses appear to grant franchisors wide discretion, courts apply the implied duty of good faith to police arbitrary or self-dealing exercises—turning unchecked supplier markups, forced below-cost promos, or ad-fund redirections into surviving system-wide class actions.
+- **PROOF:** Bonnano v. Quizno's Franchise Co., LLC, 2008 U.S. Dist. LEXIS 21678 (D. Colo. Mar. 5, 2008) & Dayan v. McDonald's Corp., 125 Ill. App. 3d 972 (1984), analyzed in Berman Fink Van Horn (2010): arbitrary exercise of reserved franchisor discretion (alongside Burger King $1 cheeseburger below-cost and KFC grilled-chicken ad-fund suits) yields jury-triable bad-faith claims when franchisees' reasonable expectations are frustrated. ([source](https://www.bfvlaw.com/the-implied-duty-of-good-faith-and-fair-dealing-in-franchise-relationships/))
+
 ### `RETAIL-098` — manual_lever_espresso_thermals (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER mistake the Flair 58 preheat controller setting (Low ~85°C, Medium ~90°C, High ~95°C) for the actual brew water temperature inside the puck.
 - **WHEN:** When dialing in light-roast or temperature-sensitive espresso recipes on an electrically preheated manual lever brew chamber.
@@ -311,7 +323,7 @@
 - **WHY:** Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
 - **PROOF:** In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law. ([source](https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+## Tier A — Empirical Failure Modes & Postmortems (63)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -540,6 +552,24 @@
 - **WHEN:** Scoping an international retail ERP replacement when legacy accounting conventions conflict with the vendor's reference data model
 - **WHY:** Valuation basis is wired into every ledger posting, margin calculation, markdown rule, and store transfer; rewriting a retail-price ERP core to operate on purchase prices triggers compounding custom-code complexity, latency regressions, and multi-year technical obsolescence.
 - **PROOF:** Lidl canceled its 7-year SAP eLWIS project in 2018 after spending ~€500M (LogiNext, Sept 3, 2018) because Lidl valued stock at purchase prices while SAP for Retail required retail prices, forcing core modifications that crippled performance and forced reversion to legacy Wawi. ([source](https://www.loginext.nl/en/artikelen/lidl-trekt-stekker-uit-sap-project-van-eu500-miljoen))
+
+### `RETAIL-181` — greenfield_demand_forecasting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER calibrate greenfield international store-opening buys with domestic historical demand models or back-solve sales forecasts to justify bulk-acquired real estate
+- **WHEN:** Deploying historical statistical replenishment software (such as JDA) on Day 1 in a new country after buying an underperforming rival's entire store lease portfolio
+- **WHY:** Without multi-year local POS baselines, statistical engines cannot forecast new-market traffic, while sunk lease commitments pressure planners into assuming mature domestic flagship volumes ('we have to assume sales will be good'), driving simultaneous warehouse gridlock and margin-destroying markdowns.
+- **PROOF:** Target Canada postmortem (2011-2015): JDA Software replenishment lacked multi-year Canadian POS history, so Minneapolis headquarters applied US operational store forecasts across 124 Zellers leases (including weak sites), causing warehouse overflow and massive markdowns contributing to a US$941M FY2013 loss before the 2015 CCAA liquidation. ([source](https://www.henricodolfing.ch/en/case-study-7-the-2-5-billion-cross-border-expansion-mistake-by-target/))
+
+### `RETAIL-183` — labor_codetermination_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER roll out headquarters-drafted employee ethics codes, internal reporting rules, or mandatory greeting scripts in co-determination countries without prior works council agreement
+- **WHEN:** Acquiring retail chains in Germany or continental Europe with statutory works councils (Betriebsrat) while imposing home-country HR manuals and service scripts unmodified
+- **WHY:** Co-determination law treats workplace conduct rules, inter-staff dating bans, and hotline reporting as legally invalid without works council approval, turning unilateral HR rollouts into labor-court defeats while scripted cheerfulness alienates privacy-valuing local shoppers.
+- **PROOF:** Walmart Germany postmortem (1997-2006, 85 stores sold to Metro AG at ~$1B pre-tax loss and 0.9% food market share): in 2005 the Wuppertal Labour Court ruled conduct provisions in Walmart's US-transplanted ethics code legally invalid for lacking works council (Betriebsrat) consent, compounding union backlash and customer alienation over forced smiling and bagging. ([source](https://expansionlab.si/insights/why-walmart-failed-in-germany/))
+
+### `RETAIL-184` — retail_ma_footprint_density (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER acquire multiple geographically scattered, sub-scale hypermarket chains solely to buy instant store count when your unit economics depend on dense DC-to-store logistics
+- **WHEN:** Entering a mature discount retail market where domestic incumbents already hold ~40% share and available M&A targets are distressed second-tier chains
+- **WHY:** Buying scattered, weak store locations across split head offices destroys distribution-center economies while trapping the entrant below 1%-5% market share—unable to match incumbent private-label purchasing power and burning capital on annual format pivots without stop criteria.
+- **PROOF:** Walmart Germany (1997-2006): acquiring 21 Wertkauf (1997) and 74 Interspar stores (1998) left Walmart with two separate headquarters (Karlsruhe and Wuppertal) and scattered weak stores facing Aldi/Lidl (~40% discounter share), producing three-figure-million EUR losses on ~EUR 3B turnover before a ~$1B loss exit at 0.9% share in July 2006. ([source](https://expansionlab.si/insights/why-walmart-failed-in-germany/))
 
 ### `RETAIL-071` — kitchen_portion_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).

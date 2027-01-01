@@ -1,15 +1,45 @@
-# Building Physics, Acoustics & HVAC (`100` walls · `15` code-provable [15.0%] · `85` informal-only · `7` Diamond S3)
+# Building Physics, Acoustics & HVAC (`110` walls · `17` code-provable [15.5%] · `93` informal-only · `12` Diamond S3)
 
 > Thermal bridging, dew-point condensation, Legionella, room modes & fire codes  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+
+### `ARCH-157` — partition_sound_transmission (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER insert a third rigid drywall or shear membrane inside the air cavity between double-stud or decoupled partition faces to boost sound isolation.
+- **WHEN:** Multi-family or commercial demising walls where designers place an interior gypsum fire or shear barrier inside a decoupled double-stud air cavity.
+- **WHY:** Adding an interior membrane splits one deep air spring into two shallow, stiff cavities, converting a mass-air-mass assembly into a triple-leaf system whose dual coupled resonances shift directly into the audible 80-125 Hz bass and speech band, drastically degrading low-frequency sound isolation despite extra mass.
+- **PROOF:** National Research Council of Canada (NRC / IRC) acoustic transmission studies on gypsum partitions found triple-leaf configurations generate dual mass-air-mass resonances around 80-125 Hz, causing 14 to 17 dB drops in low-frequency transmission loss compared to equivalent double-leaf assemblies. ([source](https://nrc-publications.canada.ca/eng/view/object/?id=768bf32f-8313-435f-ab85-8680efba61b2))
 
 ### `ARCH-150` — dwv_drain_pipe_grading (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER slope horizontal sanitary drain piping at 1/2 inch per foot or steeper on the assumption that steeper fall drains cleaner.
 - **WHEN:** When installing or re-hanging horizontal waste piping where extra vertical drop is available under a house or in a trench.
 - **WHY:** At 1/2 inch per foot, water accelerates down the pipe and washes right past heavier solids that drag along the pipe invert, stranding solids mid-run without enough water behind them and causing chronic stoppages.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): live rig test at 1/2" per foot shows water flying down the pipe and washing around dragging solids, leaving waste stranded mid-line to create stoppages. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-153` — vapor_control_and_interiors (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER install impermeable vinyl wallcoverings or interior polyethylene vapor barriers on exterior-facing or demising walls in air-conditioned humid-climate buildings.
+- **WHEN:** Hospitality, healthcare, or commercial interiors in cooling-dominated humid climates using central AC, ceiling return plenums, or reservoir claddings like brick or stucco.
+- **WHY:** Solar-driven inward vapor drive or negative interstitial plenum pressure pulls hot humid air onto the back of air-conditioned gypsum board, where moisture condenses and is trapped behind the low-permeance vinyl face with zero inward drying path, causing hidden drywall decay and mold blooms behind intact-looking walls.
+- **PROOF:** Building Science Corporation BSI-130 (Hotel Mold) and BSD-106 document how air-conditioned hotels with low-permeance Type II vinyl wallcoverings and negatively pressurized demising walls suffer systemic hidden mold outbreaks causing multi-million-dollar per-property remediation and litigation settlements across Florida and Louisiana. ([source](https://buildingscience.com/documents/building-science-insights/bsi-130-hotel-mold))
+
+### `ARCH-154` — hvac_sizing_and_latent_loads (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER oversize single-stage residential air conditioners as a safety factor in tight, low-load buildings instead of sizing strictly to ACCA Manual J cooling loads.
+- **WHEN:** Hot-humid or mixed climates where tight, well-insulated building envelopes lower sensible heat gain while occupant activity and ventilation sustain latent moisture loads.
+- **WHY:** Excess sensible cooling capacity satisfies the thermostat setpoint in minutes and shuts the unit off before the evaporator coil reaches steady-state condensation (~10-15 minutes), leaving the interior cold yet clammy above 60% RH so mold thrives on drywall, dust, and duct interiors.
+- **PROOF:** DOE Building America / NREL (Booten, Christensen, & Winkler, 2014) and FSEC Building America studies show oversized short-cycling ACs cut runtime before the ~10-15 minute coil latent lag, driving indoor RH above 60% while compressor startups draw 6-8x normal running amperage. ([source](https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/energy-impacts-residental-ac.pdf))
+
+### `ARCH-155` — combustion_safety_and_pressurization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER weatherize a building envelope or install high-CFM kitchen, bath, or dryer exhaust fans without dedicated make-up air and worst-case CAZ backdraft testing.
+- **WHEN:** Tightly sealed homes or commercial suites operating atmospheric (natural-draft) gas furnaces, boilers, or water heaters alongside powerful range hoods or dryers.
+- **WHY:** Air-tightening eliminates passive infiltration needed to replace exhausted air, shifting the neutral pressure plane and driving the Combustion Appliance Zone into negative pressure that overpowers weak thermal flue buoyancy, pulling lethal odorless carbon monoxide down the chimney into living spaces.
+- **PROOF:** U.S. CPSC In-Depth Investigation (INDP) non-fire carbon monoxide fatality files and DOE/ENERGY STAR worst-case depressurization testing guidelines document acute and fatal CO poisonings directly caused by space depressurization from exhaust appliances reversing natural-draft gas furnace and water heater flues. ([source](https://www.cpsc.gov/s3fs-public/Updated_IDI_review_CO_and_modern_furnaces_and_boilers.pdf))
+
+### `ARCH-161` — speech_privacy_and_sound_masking (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER engineer open-plan offices or confidential rooms to ultra-quiet NC-20/NC-25 HVAC noise floors with high-NRC ceilings unless calibrated sound masking is included.
+- **WHEN:** Quiet VAV mechanical designs paired with high-NRC absorptive ceiling tiles in offices, clinics, or government facilities requiring speech privacy.
+- **WHY:** Eliminating steady HVAC background hum while simultaneously damping reverberation drops the ambient noise floor and clears away acoustic smear, raising the speech signal-to-noise ratio so quiet private conversations remain clearly intelligible 30 feet away instead of fading out at 15 feet.
+- **PROOF:** ASHRAE HVAC Applications noise criteria and commercial acoustic engineering data show lowering HVAC noise below NC-25 to NC-30 without ~45-48 dBA electronic sound masking doubles speech intelligibility range (to ~30 feet vs ~15 feet masked), causing confidential buildings to fail GSA speech-privacy requirements. ([source](https://blog.priceindustries.com/optimizing-acoustic-environment))
 
 ### `ARCH-078` — hvac_static_pressure_testing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER accept a low static pressure reading as proof of healthy ductwork without first confirming the blower is delivering target airflow.
@@ -22,6 +52,12 @@
 - **WHEN:** When performing high-voltage insulation resistance testing on hermetic scroll compressors, especially when the compressor is cold.
 - **WHY:** Go/no-go light megohmmeters are built for open-winding motors, not hermetic motors submerged in oil and refrigerant whose windings sit close to the shell coated only in thin lacquer; applying 250V+ across cold oil/refrigerant and imperfect lacquer conducts enough leakage current to light "BAD" on healthy scroll compressors.
 - **PROOF:** HVAC School (Bryan Orr) in "HVAC - Isolate to Diagnose (part 3)", describing how the Supco ("Subco") light-up megohmmeter falsely flagged healthy cold scroll compressors as "BAD" and spiked system sales until he confiscated the tool from his technicians. ([source](https://www.youtube.com/watch?v=5OxnlS_i1ZI))
+
+### `ARCH-160` — thermal_bridging_and_condensation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT cantilever continuous concrete interior floor slabs outward as exterior balconies without engineered structural thermal breaks in cold-climate insulated envelopes.
+- **WHEN:** Mid- and high-rise concrete buildings in cold climates where floor slabs pass continuously through otherwise high-R exterior insulation walls.
+- **WHY:** Clear-field wall R-value averages ignore multidimensional linear heat-sink conduction; the exposed concrete balcony conducts freezing outdoor temperatures straight under sliding doors into the interior slab edge, dropping surface temperatures below indoor dew point and causing chronic perimeter condensation and mold.
+- **PROOF:** ASHRAE Research Project 1365-RP by Morrison Hershfield established 3D finite-element linear transmittance (psi) methods showing unmitigated concrete balcony thermal bridges slash effective adjacent wall thermal performance by 30% to 50% near floor intersections and cause perimeter slab condensation and mold. ([source](https://www.pacerepresentatives.com/uploads/MH_1365RP%20Thermal%20Performance%20of%20Facades.pdf))
 
 ### `ARCH-101` — exterior_tankless_freeze_protection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER mount tankless water heaters on the exterior wall of a building without dedicated backup power (such as a natural-gas standby generator) or interior freeze-protected placement.
@@ -70,6 +106,12 @@
 - **WHEN:** When setting slope on horizontal branch or building drains carrying toilet tissue and solid waste.
 - **WHY:** At 1/16 inch per foot, live flow tests show water moves too slowly to scour solids; water flows around toilet paper and solids, stranding them inside clean pipe until accumulation builds into recurring soft stoppages.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): live pipe-rig test comparing 1/16", 1/8", and 1/4" per foot fall shows 1/16" lacks carrying momentum, leaving solids behind as water bypasses them to form soft stoppages. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-156` — biological_aerosol_and_intake_siting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER site rooftop cooling towers or evaporative condensers upwind of or within aerosol drift capture distance of building HVAC outdoor fresh-air intakes.
+- **WHEN:** Commercial, hospitality, or healthcare rooftops operating recirculating warm-water cooling towers near fresh-air handling intakes or pedestrian drift zones.
+- **WHY:** Warm recirculated cooling tower water amplifies Legionella bacteria and ejects contaminated aerosol drift droplets; nearby HVAC fresh-air intakes or prevailing wind plumes draw infectious aerosols directly into mechanical ventilation streams, exposing occupants and surrounding blocks to Legionnaires' disease.
+- **PROOF:** The July-August 2015 South Bronx Opera House Hotel cooling tower outbreak caused 124 to 138 confirmed Legionnaires' disease cases and 12 to 16 deaths (verified by whole-genome sequencing matching patient and tower isolates), prompting mandatory quarterly cooling tower testing and disinfection laws in New York City. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5466019/))
 
 ### `ARCH-075` — hvac_commissioning_charging (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER add or adjust refrigerant charge on an HVAC system before verifying ductwork and confirming proper airflow.
@@ -197,7 +239,7 @@
 - **WHY:** As demonstrated on a live pipe rig, a standard level bubble just past the gradient line ("breaking the bubble") can read as flat as 1/16 inch per foot, while at 1/4 inch per foot the bubble pegs at the end—making it impossible to tell proper grade from chronic under-slope or over-slope.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): demonstrates live with a standard level and a grade level that "breaking the bubble" on a standard level still only produces 1/16" per foot of fall. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
 
-## Tier A — Empirical Failure Modes & Postmortems (67)
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `ARCH-048` — hvac_split_phase_leg_backfeed (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT dismiss half-house power outages or rely on running a 240V central AC unit to keep dead household circuits energized.
@@ -445,6 +487,18 @@
 - **WHY:** Unvented S-traps left or hidden from prior flips are a primary inspection red-tag trigger in 2026, stalling property closings and forcing buyers or sellers to pay for invasive post-remodel drain and vent rework.
 - **PROOF:** Roger Wakefield Plumbing Education ("The 2026 Plumbing Code Trap Is Here"): identifies hidden S-traps under sinks from 2024 flips and remodels as a top code violation causing red tags and failed real estate deals. ([source](https://www.youtube.com/watch?v=lx_RAHKIeKA))
 
+### `ARCH-159` — duct_leakage_and_infiltration (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route leaky forced-air ducts or use unlined framing cavities as return chases inside vented attics, garages, or crawlspaces.
+- **WHEN:** Residential or light-commercial forced-air HVAC systems with air handlers, return plenums, or supply trunks located outside the conditioned envelope.
+- **WHY:** Return leaks pull unconditioned hot attic or toxic garage air directly into the blower while supply leaks push conditioned air outdoors, creating a net mass-flow deficit inside the building that depressurizes the entire shell and sucks humid outdoor air through every envelope crack.
+- **PROOF:** Florida Solar Energy Center (FSEC) tracer-gas field studies (Cummings et al.) showed forced-air duct leakage in unconditioned spaces multiplied total building air infiltration by 3x to 4x when the air handler ran, while sealing ducts reduced cooling energy consumption by 15-20%+. ([source](http://publications.energyresearch.ucf.edu/wp-content/uploads/2018/06/FSEC-PF-217-96.pdf))
+
+### `ARCH-162` — hvac_acoustic_flanking_and_pressurization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use open transfer grilles or shared ceiling return plenums across sound-rated STC walls, nor rely on door undercuts alone for high-airflow closed rooms.
+- **WHEN:** Closed offices or bedrooms supplied by central HVAC without dedicated ducted returns, requiring pressure differentials within +/-3 to +/-5 Pascals.
+- **WHY:** Door undercuts fail to provide sufficient cross-sectional area once carpets are installed, pressurizing rooms and starving supply airflow; conversely, cutting unbaffled transfer grilles or sharing an open ceiling return plenum creates an open air highway that flanks over STC-rated walls, neutralizing acoustic isolation.
+- **PROOF:** PNNL / Building America return-air pressure guidance and ASHRAE HVAC Applications standards establish that closing doors without <=3-5 Pa relief chokes HVAC airflow (especially over carpets blocking 1/2-3/4 inch undercuts), while unbaffled transfer grilles or shared return plenums destroy speech privacy unless baffled crosstalk silencers or ducted returns are used. ([source](https://basc.pnnl.gov/resource-guides/undercut-doors))
+
 ### `ARCH-039` — hvac_compressor_hard_start_sizing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT install an oversized hard-start capacitor kit to compensate for a mechanically binding AC compressor under the myth that old capacitors 'weaken'.
 - **WHEN:** When a single-phase residential AC compressor fails to start on relay energization while supply line voltage is normal.
@@ -600,6 +654,12 @@
 - **WHEN:** When troubleshooting recurring slow drainage or repeat soft stoppages in an accessible pier-and-beam or crawlspace plumbing system.
 - **WHY:** Even completely clean, unbroken pipe with zero obstructions will repeatedly generate soft stoppages if any section sits at 1/16 inch per foot or steeper than 1/2 inch per foot, making snaking alone a temporary patch until the grade error is corrected.
 - **PROOF:** Roger Wakefield Plumbing Education ("How to properly DIY a drain line"): explains that chronic slow drains and repeat soft stoppages occur in unbroken, unobstructed pipe whenever sections sit off-grade at 1/16" or 1/2" per foot. ([source](https://www.youtube.com/watch?v=p7ZP2RVUm2Q))
+
+### `ARCH-158` — acoustic_decoupling_craft (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT fasten decoupled gypsum board, baseboards, or cabinetry using screws long enough to penetrate through resilient channels into underlying framing studs.
+- **WHEN:** Multi-family or studio partitions relying on metal resilient channels (RC) and exact 1-inch screws for 5/8-inch drywall to achieve STC 50+ ratings.
+- **WHY:** Oversized drywall or finish-carpentry screws bridge the air gap and anchor rigidly into the stud behind the resilient channel, short-circuiting the flexible spring flange so structural sound vibration transmits straight across the framing as if no decoupling existed.
+- **PROOF:** Laboratory and field acoustic data on NRC-style resilient channel partitions show screw short-circuits collapse an STC 50-55 code-compliant wall assembly by 5 to 10+ dB down into the failing STC 40-45 range, severely degrading bass and voice isolation. ([source](https://www.sdrywallpro.com/what-is-rc-channel/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

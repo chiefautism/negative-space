@@ -1,9 +1,9 @@
-# Immigration, Visas & Global Taxes (`75` walls · `0` code-provable [0.0%] · `75` informal-only · `26` Diamond S3)
+# Immigration, Visas & Global Taxes (`84` walls · `0` code-provable [0.0%] · `84` informal-only · `31` Diamond S3)
 
 > Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
 
 ### `TAX-003` — citizenship_and_expatriation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume that accepting a policy-level position in a foreign government is shielded by the State Department's automatic presumption of intent to retain US citizenship.
@@ -118,6 +118,36 @@
 - **WHEN:** When a founder or executive emigrates to a low-tax jurisdiction while retaining property, family ties, or frequent return visits in their home country.
 - **WHY:** Tax authorities and courts treat day-count thresholds as necessary rather than sufficient; unless the taxpayer executes a qualitative "distinct break" in social and economic patterns of life, ongoing family, property, and personal ties anchor tax residency retrospectively across decades.
 - **PROOF:** R (on the application of Gaines-Cooper) v HMRC [2011] UKSC 47 (UK Supreme Court, October 19, 2011, 4–1): Businessman who moved to Seychelles in 1976 and stayed below IR20's 183-day and 91-day 4-year average limits was still ruled UK resident—facing tens of millions of pounds in retrospective tax—because his English estate, wife, child, cars, and English will negated a "distinct break." ([source](https://supremecourt.uk/uploads/uksc_2010_0056_press_summary_7d5653a2c3.pdf))
+
+### `TAX-108` — qsbs_cap_table_tax (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER redeem over 5% of total corporate stock value from any holder within one year before or after issuing intended QSBS shares.
+- **WHEN:** Buying back shares from an early investor or departing founder for secondary liquidity within 12 months of a priced round or option exercise.
+- **WHY:** The significant-redemption anti-churning rule applies blindly across unrelated shareholders: a buyback from one investor inside the 2-year bracket retroactively strips 100% of Section 1202 QSBS tax-free gain eligibility from every share issued to new investors or employees in that window.
+- **PROOF:** 26 CFR § 1.1202-2(b)(1)–(2) & IRC § 1202(c)(3)(B): redemptions exceeding $10,000 and 5% of aggregate stock value measured at the start of the 2-year window (±1 year of issuance) disqualify all newly issued stock, wiping out federal tax exclusions of up to $10M or $15M / 10x basis. ([source](https://www.law.cornell.edu/cfr/text/26/1.1202-2))
+
+### `TAX-111` — corporate_permanent_establishment (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume barring a foreign remote sales hire from signing contracts prevents triggering corporate Permanent Establishment tax liability abroad.
+- **WHEN:** Hiring a remote account executive or BD rep abroad who negotiates pricing and terms while corporate headquarters countersigns the final MSA.
+- **WHY:** Post-BEPS Action 7 Article 5(5) triggers an Agency PE whenever a dependent employee "habitually plays the principal role leading to the conclusion of contracts" that headquarters routinely executes "without material modification"—treating HQ rubber-stamping as local contract conclusion.
+- **PROOF:** OECD Model Tax Convention Art. 5(5)–(6) (2017) & BEPS Action 7 Final Report (Oct. 5, 2015), implemented via MLI Art. 12: tax auditors inspect CRM and email logs with no minimum day-count threshold to assess Agency PE when HQ routinely rubber-stamps employee-negotiated contracts. ([source](https://www.teamed.global/insights/sales-hire-abroad-triggers-permanent-establishment-risk))
+
+### `TAX-113` — us_expat_pfic_tax (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hold non-US-domiciled ETFs (including UCITS index trackers) or foreign mutual funds as a US tax resident without a timely QEF or MTM election.
+- **WHEN:** A US citizen or green card holder buys local ETFs, mutual funds, or fund-wrapped savings products through a foreign bank or robo-advisor.
+- **WHY:** Non-US funds meeting the 75% passive income or 50% passive asset test fall under punitive Section 1291 rules that strip capital-gains rates and compound interest backward; worse, omitting a required Form 8621 keeps the entire tax return's audit statute open indefinitely under § 6501(c)(8).
+- **PROOF:** IRC §§ 1291, 1297, 1298(f), 6501(c)(8) & IRS Form 8621 (Dec. 2025 rev.): Section 1291 taxes prior-year gains at the highest marginal rate (37% for 2018–2025) plus compounding interest, and the $25,000 ($50,000 MFJ) Part I exception vanishes on any excess distribution, sale gain, or election. ([source](https://www.taxesforexpats.com/articles/investments/form-8621.html))
+
+### `TAX-114` — expatriation_exit_tax (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER count 8 green card years by anniversaries, abandon the card passively abroad, or sign Form I-407 / claim treaty tie-breaker status in year 8 unvetted.
+- **WHEN:** A green card holder with ≥$2M net worth, >$211k 5-yr avg tax, or uncertified 5-year compliance considers departing the US or filing Form 1040-NR/8833.
+- **WHY:** Because holding a green card for 1 day in a calendar year counts as a full tax year under § 877(e)(2) (e.g., Oct 2019–Mar 2026 = 8 years in ~6.5 years), letting a card expire leaves US worldwide taxation active, while signing I-407 or claiming treaty residence in year 8 triggers § 877A's worldwide deemed-sale exit tax.
+- **PROOF:** IRC §§ 877A, 877(e)(2), 7701(b)(6) & Rev. Proc. 2025-32 (2026: $910,000 gain exclusion, $2M net worth, $211,000 5-yr avg tax); Topsnik v. Commissioner (U.S. Tax Ct. 2014) held an expired card leaves US worldwide tax intact; Aroeste v. U.S. (S.D. Cal. 2023) confirmed treaty exit effects. ([source](https://taxule.com/guides/green-card-exit-tax))
+
+### `TAX-115` — foreign_currency_tax (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER refinance or pay off a foreign-currency home mortgage after USD appreciation assuming no house sale or Section 121 exclusion shields you.
+- **WHEN:** A US taxpayer with a EUR or GBP residential mortgage remortgages for a better rate or pays off principal after the US dollar strengthens.
+- **WHY:** US tax law decouples the loan from the house: refinancing extinguishes the old debt in a closed taxable event taxed as ordinary income that § 121 cannot exclude and foreign tax credits cannot offset, whereas currency losses on a personal residence are barred by § 988's individual carve-out and § 165(c).
+- **PROOF:** Quijano v. United States, 93 F.3d 26 (1st Cir. 1996) & IRS Rev. Rul. 90-79: a EUR 400,000 mortgage taken at $1.20/EUR ($480k) and refinanced at $1.05/EUR ($420k) triggers $60,000 taxable ordinary phantom gain while personal-mortgage currency losses remain non-deductible under § 165(c). ([source](https://janushermes.com/blog/paying-off-foreign-mortgage-currency-gain-us-tax))
 
 ### `TAX-016` — evisa_overstay_enforcement (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT appear at Russian migration offices or court for an e-visa overstay without a paid official translator, DO NOT contest the charge at the initial hearing, and DO NOT pay the fine without obtaining all three Sberbank receipts.
@@ -383,6 +413,18 @@
 - **WHY:** The CJEU established in Ouhrami that an Article 11(2) entry ban only starts running on the exact date the person physically leaves EU territory—meaning years spent remaining in-country leave 100% of the ban intact upon eventual exit—and in JZ confirmed that staying in breach of a non-running ban exposes the person to custodial prison sentences once return procedures fail.
 - **PROOF:** CJEU Case C-225/16 Mossa Ouhrami (26 July 2017) & Case C-806/18 JZ (17 September 2020): Rulings on Directive 2008/115/EC Article 11(2) holding that entry bans (up to 5 years) begin only upon actual physical departure from Member States and that remaining unlawfully in breach permits national criminal imprisonment. ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62016CJ0225))
 
+### `TAX-109` — qsbs_cap_table_tax (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER conduct serial small buybacks from an equity holder (or related party) or add post-grant vesting inside a 4-year QSBS issuance window.
+- **WHEN:** Executing multiple small share repurchases from a founder/related entity within ±2 years of issuance, or adding investor-demanded vesting after grant.
+- **WHY:** Multiple purchases are summed across the 4-year testing window so individually small buybacks breach the 2%/$10,000 safe harbor and taint the entire block, while layering vesting onto founder shares after initial grant undermines the bona-fide termination-of-services exception.
+- **PROOF:** 26 CFR § 1.1202-2(a)(2) & Galek Tax Law (Aug. 2026): three 1% redemptions within ±2 years of issuance aggregate past the 2% and $10,000 de minimis cap, disqualifying the entire issued block—not just a proportionate slice—of QSBS. ([source](https://galek.tax/insights/tax-planning/qsbs-redemption-risks))
+
+### `TAX-112` — corporate_permanent_establishment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let executives or client-facing staff work ≥50% of their time from a foreign home or holiday rental in markets with local clients or operations.
+- **WHEN:** An executive, founder, or key employee works remotely from a foreign residence or vacation property across a rolling 12-month window.
+- **WHY:** Under the OECD 2025 Commentary, crossing the 50% working-time threshold over 12 months turns a personal residence into a potential fixed-place PE whenever any commercial reason—even non-revenue strategic presence near local clients or suppliers—supports the location.
+- **PROOF:** 2025 Update to the OECD Model Tax Convention Commentary on Art. 5: <50% total working time in any 12-month period avoids fixed-place PE, while ≥50% triggers a commercial-reason inquiry (local customers, suppliers, or management) exposing profits to local corporate tax and transfer-pricing filings. ([source](https://borgentax.com/blog/oecd-updated-guidance-on-remote-working-in-cross-border-situations))
+
 ### `TAX-012` — dual_citizenship_passports (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT present your origin country's passport (Country A) at airline check-in as proof of destination admissibility for Country B, and DO NOT present Country B's passport to Country A's exit immigration.
 - **WHEN:** Flying internationally between two countries (A and B) where you hold dual citizenship recognized by both states with matching names on both passports.
@@ -395,7 +437,7 @@
 - **WHY:** Exit immigration and boarding gates in Country A verify that your ticket matches your Country A passport; booking under Country B's name creates a name mismatch at exit and boarding, whereas booking under Country A's name lets you clear A's exit/gate and show both A (ticket match) and B (entry authority) at check-in.
 - **PROOF:** Dual-citizenship mismatched-name ticketing, gate check, and exit-immigration procedure. ([source](https://travel.stackexchange.com/a/52101))
 
-## Tier A — Empirical Failure Modes & Postmortems (7)
+## Tier A — Empirical Failure Modes & Postmortems (9)
 
 ### `TAX-093` — dutch_permit_renewal_income (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT quit your salaried day job right after unlocking Dutch labor-market freedom at year 3 if a residence permit renewal falls within the next 18 months.
@@ -432,6 +474,18 @@
 - **WHEN:** When remote founders rotate across European countries under 90/180 visa-free rules or obtain a national Digital Nomad Visa (e.g., Spain or Portugal).
 - **WHY:** Under the Entry/Exit System (EES), facial and fingerprint logs automatically count both arrival and departure days against a rolling backward 180-day window (triggering SIS-logged 3–5 year Schengen-wide bans upon even brief overstays), while a DNV stops the issuing state from counting toward 90/180 yet anchors worldwide personal tax residency via permanent dwelling or center-of-vital-interests rules even below 183 days.
 - **PROOF:** EU Entry/Exit System (EES) & Schengen Information System (SIS) Return Framework (StaySchengen / Yuravia): Automated biometric entry/exit timestamps enforce 90/180 rolling windows (both entry and exit days counted) with 3-to-5-year SIS entry bans, while DNV residence triggers local worldwide tax exposure via vital interests/permanent dwelling below 183 days. ([source](https://www.stayschengen.com/guides/schengen-overstay/))
+
+### `TAX-110` — qsbs_cap_table_tax (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a founder holding pre- and post-July 4, 2025 C-corp shares can stack the old $10M and new $15M QSBS exclusion caps.
+- **WHEN:** Modeling partial secondary sales or staged exits across founder shares issued both before and after July 4, 2025 in the same corporation.
+- **WHY:** The amended statute offsets the $15M per-issuer limit dollar-for-dollar by any pre-July 2025 exclusion claimed in prior or current years and imposes a hard stop that sets future inflation-indexed exclusions for that issuer to zero once the annual limit is hit.
+- **PROOF:** One Big Beautiful Bill Act (P.L. 119-21, July 4, 2025), amending IRC § 1202: raises gross asset cap from $50M to $75M and per-issuer limit to $15M (50% at 3 yrs, 75% at 4 yrs, 100% at 5 yrs), but reduces the $15M cap by pre-July 2025 gain excluded and zeroes out future issuer limits once exceeded. ([source](https://madrasaccountancy.com/blog-posts/qsbs-and-the-qualified-small-business-stock-exclusion))
+
+### `TAX-116` — fbar_reporting_penalties (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume Bittner's $10,000 per-report cap protects delinquent foreign-account holders from per-account penalties if reckless disregard is found.
+- **WHEN:** Remediating unfiled FinCEN Form 114 FBAR reports for a US person with multiple foreign financial or signatory accounts exceeding $10,000 aggregate.
+- **WHY:** While Bittner limits non-willful penalties to $10,000 per annual FBAR regardless of account count, any finding of willfulness—including reckless blindness via Schedule B—flips exposure to 31 U.S.C. § 5321(a)(5)(C)–(D), imposing up to the greater of $100,000 or 50% of every individual account balance.
+- **PROOF:** Bittner v. United States, 598 U.S. 85 (Feb. 28, 2023): 5–4 ruling cut $2.72M in non-willful penalties across 272 unreported accounts (2007–2011) to $10,000 per annual report, while contrasting 31 U.S.C. § 5321(a)(5)(C)–(D)'s per-account $100,000 or 50%-balance willful sanction. ([source](https://www.supremecourt.gov/opinions/22pdf/21-1195_h3ci.pdf))
 
 ### `TAX-063` — consular_and_civil_documentation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER leave the Israeli Ministry of Interior (Misrad haPnim) without explicitly requesting an English translation on your newborn's Israeli birth certificate and verifying the English name spelling.

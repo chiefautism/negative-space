@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`93` walls · `16` code-provable [17.2%] · `77` informal-only · `20` Diamond S3)
+# E-Commerce & Marketplaces (`98` walls · `16` code-provable [16.3%] · `82` informal-only · `22` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -100,6 +100,18 @@
 - **WHEN:** Scaling $997-$10,000+ digital courses or coaching offers on standard merchant aggregators like Stripe
 - **WHY:** Even if you refund a transaction after a TC40 fraud notice, it stays in the VAMP numerator alongside TC15 disputes; breaching 0.9%-1.5% or spiking dollar dispute ratios triggers 10%-30% rolling reserves for 180 days and 5-year MATCH blacklisting across processors.
 - **PROOF:** Visa Acquirer Monitoring Program (VAMP) formula (TC40 + TC15) / Settled CNP hits Excessive at 1.5% ($8/event fee), while acquirers enforce 0.9%-1.0% internal triggers, 10%-30% 90-to-180-day Stripe reserves, and 5-year MATCH blacklisting. ([source](https://www.chargeflow.io/blog/vamp-visa-acquirer-monitoring-program))
+
+### `MKTPL-143` — paid_search_incrementality (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER fund paid-search ads on exact-match brand keywords when your domain already ranks first in organic search results
+- **WHEN:** When paid-search dashboards report sky-high ROAS on queries containing your brand name while organic search already holds the top link
+- **WHY:** Users typing a brand name already possess navigational intent to visit that exact site; removing the paid ad link causes near-complete substitution to the adjacent organic link at zero marginal cost, turning paid clicks into a pure tax on captive demand.
+- **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica; eBay field experiments) halted brand-keyword SEM on Yahoo! and MSN and observed 99.5% of lost paid clicks immediately shifted to natural search traffic with zero measurable short-term sales drop. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
+
+### `MKTPL-144` — paid_search_targeting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER optimize non-brand search bidding uniformly across all user segments without excluding frequent repeat buyers
+- **WHEN:** When broad product-category SEM campaigns attract heavy repeat-customer click volume and appear healthy on blended CPA
+- **WHY:** Search ads operate informatively—only updating uninformed or lapsed users—while frequent loyal customers consume the majority of ad clicks with zero causal purchase lift, dragging aggregate campaign profitability negative despite positive lift among new users.
+- **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) segmented eBay non-brand DMA experiments by prior 12-month purchases and found positive lift only for 0-purchase or >1-year lapsed users (slope -0.0038 per purchase, +0.02 pp per month absent past 90 days), while frequent buyers absorbed most spend and drove -63% average ROI. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
 
 ### `MKTPL-054` — ipo_regulatory_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT bring a Section 10(b) or Rule 10b-5 IPO omission claim solely over an undisclosed foreign agency meeting when substantive risks are disclosed.
@@ -263,7 +275,19 @@
 - **WHY:** Brand owners routinely file mass-joinder "Schedule A" lawsuits and obtain ex parte TROs with zero prior notice, compelling payment processors to immediately freeze 100% of merchant funds. Because federal defense litigation fees rapidly exceed the frozen balance, sellers are forced to forfeit frozen cash in settlement or default judgment.
 - **PROOF:** Federal "Schedule A" mass-joinder IP lawsuits utilizing ex parte Temporary Restraining Orders (TROs) served directly on Amazon, Shopify Payments, PayPal, and Stripe to freeze merchant balances. ([source](https://www.kokoip.com/knowledge-base/shopify-patent-and-design-infringement-enforcement-playbook))
 
-## Tier A — Empirical Failure Modes & Postmortems (48)
+### `MKTPL-146` — marketplace_acquisition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER copy a commoditized competitor's performance-marketing-to-revenue ratio if your marketplace controls exclusive supply
+- **WHEN:** When a multi-sided marketplace with unique non-cross-listed supply benchmarks its paid search budget against OTA or aggregator peers
+- **WHY:** Commoditized intermediaries must continuously pay search engines to defend generic category queries because rivals sell identical inventory; platforms with exclusive inventory become direct navigational destinations, turning defensive SEM into a pure margin tax.
+- **PROOF:** Airbnb's 2020 pandemic freeze cut performance marketing by $541M (total marketing down 58% from $1.14B to $482M), yet traffic recovered to 95% of 2019 levels (>90% direct/unpaid in Q4 2020; only ~23% of 2019 visitors came via paid channels), because proprietary inventory made Airbnb a direct destination. ([source](https://www.stratrix.com/moat-anatomy/why-airbnb-s-brand-became-the))
+
+### `MKTPL-147` — pricing_strategy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT eliminate promotional price discrimination if you sell third-party national brands that competitors carry and discount
+- **WHEN:** When a multi-brand retailer adopts fixed everyday pricing while competitors stock identical national-brand SKUs and run advertised promotions
+- **WHY:** Fixed everyday low pricing requires exclusive private-label assortments that cannot be price-compared; on shared national brands, competitors visibly undercut your transparent price with publicized coupons and poach your loss-leader foot traffic.
+- **PROOF:** Wharton retail analysis (May 2012) of JCPenney's "Fair and Square" shift documented rival Kohl's immediately launching new coupons and discounts on overlapping assortments, accelerating JCPenney's 20% Q1 sales drop while Kohl's captured displaced shoppers. ([source](https://knowledge.wharton.upenn.edu/article/j-c-penneys-new-strategy-consumers-arent-buying-it-yet/))
+
+## Tier A — Empirical Failure Modes & Postmortems (49)
 
 ### `MKTPL-079` — cold_start_ad_simulation (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT stuff rich, high-dimensional persona attributes into LLM user simulations when forecasting cold-start e-commerce ad performance.
@@ -516,6 +540,12 @@
 - **WHEN:** Shipping delays and unrefunded cancellations push merchant dispute ratios toward Visa VAMP or Mastercard monitoring thresholds
 - **WHY:** Breaching card-network dispute thresholds causes acquiring banks to lock 10% to 50% of daily card settlements in 90–180 day rolling reserves or terminate processing outright. Because ad platforms and overseas factories still require upfront payment, a multi-month settlement holdback starves working capital and bankrupts unit-profitable stores.
 - **PROOF:** Visa VAMP (Visa Acquirer Monitoring Program) and Mastercard Excessive Chargeback Program enforcement triggering 10%–50% daily settlement holdbacks for 90–180 days or account termination. ([source](https://www.mannypay.io/beyond-the-swipe/industries/dropshipping/dropshipping-chargebacks-winning-disputes-on-supplier-shipped-orders/))
+
+### `MKTPL-145` — paid_search_strategy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay for continuous defensive bidding on exact-match brand trademarks without testing whether competitors actually conquest them
+- **WHEN:** When agencies warn that pausing exact-match brand paid search will cause competitors to hijack high-intent trademark queries
+- **WHY:** Companies stay locked in a rent-seeking Prisoner's Dilemma paying ad platforms to defend brand names, yet when a dominant brand stops exact-match bidding, rivals rarely bid profitably on exact brand trademarks and organic listings retain user navigation.
+- **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) documented that after eBay halted brand-keyword SEM nationwide across search engines, anticipated competitor conquesting on exact brand queries was not observed and natural search captured 99.5% of lost Yahoo!/MSN brand clicks. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
 
 ### `MKTPL-099` — meta_ads_creator_outreach (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT give up on creator-led Meta ads after getting ignored on cold emails instead of recruiting through Meta Creator Marketplace.

@@ -1,9 +1,9 @@
-# Film, Photography & Data Viz (`153` walls · `9` code-provable [5.9%] · `144` informal-only · `14` Diamond S3)
+# Film, Photography & Data Viz (`157` walls · `9` code-provable [5.7%] · `148` informal-only · `15` Diamond S3)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (21)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
 
 ### `VIS-080` — copyright_claim_assignment_standing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on after-the-fact photographer assignment agreements that transfer only the right to sue on already-accrued infringement claims to cure a licensing agency's lack of copyright standing.
@@ -28,6 +28,12 @@
 - **WHEN:** When seeking both monetary damages and injunctive relief in federal copyright litigation while preserving a Rule 38 jury demand on infringement.
 - **WHY:** Per Bruckman v. Hollzer and Frazier / Tynan v. R. K. O. Radio Pictures cited in Berlin v. Club 100, Inc., the jury right on infringement survives only if damages and injunctive relief are pleaded as separate causes of action in separate paragraphs (tried to the jury first) or if injunctive relief is waived.
 - **PROOF:** Berlin v. Club 100, Inc. (D. Mass. 1951), contrasting Bruckman v. Hollzer, 152 F.2d 730 (9th Cir.) with Frazier v. New England Newspaper Publishing Co., 1 F.R.D. 734 and Tynan v. R. K. O. Radio Pictures, 77 F.Supp. 238. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
+
+### `VIS-244` — creative_direction (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grant a story review council or peer braintrust formal authority to mandate changes on a director's work.
+- **WHEN:** Structuring executive notes, studio review boards, or peer critique groups intended to rescue struggling scripts or reels.
+- **WHY:** Reviewers with power trigger defensive territoriality in creators and turn candid diagnosis into political compliance or committee averaging; stripping all authority frees peers to give brutal honesty while preserving singular creative ownership.
+- **PROOF:** Ed Catmull's September 2008 Harvard Business Review paper (Reprint R0809D) reports that Pixar's Braintrust (John Lasseter plus 8 directors in 2-hour sessions with zero mandatory notes) failed when exported to Pixar's technical departments until review-group authority was removed. ([source](https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf))
 
 ### `VIS-183` — dataviz_simpsons_paradox_aggregation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER draw comparative conclusions from a single aggregated summary chart without disaggregating the data across underlying subgroups or time periods.
@@ -125,13 +131,25 @@
 - **WHY:** Because Igor Stravinsky's 1939 license authorized distribution of The Rite of Spring "in the motion picture" Fantasia without specifying later video formats, the copyright assignee challenged Disney's foreign videocassette and laser disc distribution and won partial summary judgment in the district court declaring the release unauthorized.
 - **PROOF:** Boosey & Hawkes Music Publishers, Ltd. v. The Walt Disney Co., 145 F.3d 481 (2d Cir. 1998), detailing the district court's partial summary judgment declaring Disney's video-format release of Fantasia unauthorized under Stravinsky's 1939 license. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `VIS-245` — production_leadership (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT run a lower-cost, lower-quality "direct-to-video" tier alongside flagship creative productions.
+- **WHEN:** Spinning up sequels or secondary projects under junior leads to exploit existing IP at reduced budget and expectation.
+- **WHY:** Dual quality standards signal to teams that mediocrity is acceptable and starve troubled projects of senior story intervention until schedule collapse forces studio-wide shutdowns and emergency rewrites.
+- **PROOF:** Catmull (HBR R0809D, 2008) details how Disney's 1996 plan for Toy Story 2 as a lower-quality direct-to-video sequel led to stagnating story reels until Pixar shut down other productions and replaced leads with only 8 months left on an 18-month schedule, causing repetitive stress injuries. ([source](https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf))
+
+### `VIS-247` — information_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER present multivariate safety or risk analyses using deeply nested PowerPoint bullet-outline slides instead of prose reports.
+- **WHEN:** Briefing executives under time pressure with slideware featuring 4–6 indent levels, clipped acronyms, and headline summaries.
+- **WHY:** Low-resolution slide boxes strip causal links, units, and uncertainty caveats as notes climb organizational hierarchy, allowing reassuring Level-1 headlines to mask fatal out-of-bounds extrapolations buried in Level-4 sub-bullets.
+- **PROOF:** Edward Tufte's The Cognitive Style of PowerPoint (2006) and CAIB Report Vol. 1 (August 2003, pp. 191, 201) show Boeing's 3 reports (28 slides, 97 words/slide, 6 bullet levels) hid a 640x out-of-test-bounds debris hit (1920/3 in³) under an optimistic "Conservatism" headline before Columbia's Feb 1, 2003 breakup killed 7 crew. ([source](https://concetticontrastivi.org/wp-content/uploads/2021/10/tufte-thecognitive-styleofpowerpoint.pdf))
+
 ### `VIS-154` — cinematography_interview_lighting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT position a B-camera at the matching opposite angle of incidence to your key light (e.g., 45° key light opposite a 45° B-camera).
 - **WHEN:** When setting up a secondary camera angle on an interview subject lit by a directional key light.
 - **WHY:** Matching incident and reflection angles bounce direct specular glare straight into the B-camera lens, creating harsh reflections and clipping facial skin highlights that do not appear in the A-cam wide shot.
 - **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') detailing an on-set mistake from his documentary where placing the B-cam at 45° opposite a 45° light caused harsh reflections and clipped highlights on the subject. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
 
-## Tier A — Empirical Failure Modes & Postmortems (121)
+## Tier A — Empirical Failure Modes & Postmortems (122)
 
 ### `VIS-123` — color_management (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER execute RGB Mixer channel-remapping matrices in an unmanaged gamma space or with "Preserve Luminance" enabled when simulating protanopia.
@@ -324,6 +342,12 @@
 - **WHEN:** When mapping regional totals (e.g., total sales, population, or incident counts) across states, counties, or countries.
 - **WHY:** Choropleth polygons encode values over land area, so geographically large but low-density regions visually dominate the map by sheer square mileage, misleading viewers into mistaking physical area for high count volume.
 - **PROOF:** Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) instructing to use filled choropleths for rates and symbol maps for counts, warning: "Avoid a choropleth of raw totals because big regions look important just for being big." ([source](https://www.youtube.com/watch?v=VDbj70P3XWg))
+
+### `VIS-246` — creative_process_auditing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER reuse the exact same qualitative postmortem format across successive creative projects without neutral rework metrics.
+- **WHEN:** Wrapping multi-year film or design productions where exhausted teams prefer kudos and want to move on.
+- **WHY:** Static templates prompt teams to game the ritual and recycle comfortable praise, hiding structural bottlenecks unless varied formats, forced positive/negative symmetry, and hard rework counts challenge subjective impressions.
+- **PROOF:** Catmull (HBR R0809D, 2008) observes that after A Bug's Life, later Pixar postmortems degraded because teams gamed repeated formats to avoid unpleasant truths, prompting Pixar to vary formats, require 5-do-again / 5-don't-repeat lists, and track quantitative rework rates. ([source](https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf))
 
 ### `VIS-041` — snow_flash_background_contrast (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use on-axis camera flash to photograph falling snow when aiming downward at the ground or shooting against a close background.

@@ -1,9 +1,9 @@
-# Social Dynamics, Dating & Relations (`101` walls · `0` code-provable [0.0%] · `101` informal-only · `8` Diamond S3)
+# Social Dynamics, Dating & Relations (`107` walls · `0` code-provable [0.0%] · `107` informal-only · `12` Diamond S3)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
 
 ### `SOCIAL-118` — prenup_res_judicata (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT wait until after a final divorce decree enters to file a separate lawsuit against a spouse for breaching a prenuptial agreement's waivers.
@@ -23,6 +23,12 @@
 - **WHY:** Topic ownership dynamically rewires who demands and who withdraws; stereotyping one partner as permanently avoidant or pursuing misses the situational trigger and cross-partner reactivity driving the loop.
 - **PROOF:** In an APIM multilevel study of 63 cisgender heterosexual couples during moderate conflict (PMID: 39049455), men withdrew more specifically during the woman's issue, whereas during the man's issue preoccupied attachment in either partner predicted more demand and anxious women demanded more, with one partner's demand predicting the other's withdrawal. ([source](https://pubmed.ncbi.nlm.nih.gov/39049455/))
 
+### `SOCIAL-221` — relationship_equity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER systematically over-give rewards, favors, or sacrifice without allowing your partner balanced reciprocal inputs
+- **WHEN:** When trying to win devotion by absorbing all relationship effort and declining partner contributions
+- **WHY:** Human fairness norms penalize imbalance in both directions: the underbenefited giver accumulates anger and resentment, while the overbenefited recipient experiences guilt, awkwardness, and unearned discomfort that drives distancing or artificial equity restoration.
+- **PROOF:** Walster, Walster, & Berscheid (1970s Equity Theory) established distress in both underbenefited and overbenefited partners; Van Yperen & Buunk (1990) further confirmed that underbenefited imbalance inflicts the steepest drop in relationship satisfaction. ([source](https://clarkrelationshiplab.yale.edu/sites/default/files/files/Ellen%20Berscheid%2C%20Elaine%20Hatfield%2C%20and%20the%20emergence%20of%20relationship%20science.pdf))
+
 ### `SOCIAL-201` — marital_dissolution_physiology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER settle for a polite 1:1 ratio of positives to negatives during couple conflict assuming emotional parity equals stability
 - **WHEN:** Evaluating conflict balance or coaching partners on acceptable disagreement dynamics during a 15-minute relationship dispute
@@ -40,6 +46,24 @@
 - **WHEN:** Raising sensitive internal relationship issues or family finances that one partner has previously avoided
 - **WHY:** Because initiating an internal relational grievance structurally casts the initiator into the demander role and the reluctant listener into withdrawal regardless of gender, unbuffered topic initiation automatically triggers polarization, higher anger/threat, and lower resolution.
 - **PROOF:** Papp, Kouros & Cummings (2009), Personal Relationships 16(2):285–300 (PMC3218801), home diary study of N=116 US couples (1,284 husband / 1,638 wife conflict instances): Husband-demand/wife-withdraw and wife-demand/husband-withdraw occurred at equal frequency, with conflict initiator strongly predicting the demander role (husband-initiated γ10 = -1.532, t = -6.08, p < .001; wife-initiated γ10 = 1.043, t = 6.52, p < .001) especially on marital-relationship topics. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3218801/))
+
+### `SOCIAL-217` — attraction_dynamics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT declare unambiguous, unconditional romantic interest prematurely in early courtship
+- **WHEN:** After initial mutual contact when you want to maximize romantic interest from an uncertain prospect
+- **WHY:** Removing all ambiguity short-circuits the target's cognitive preoccupation and mental simulation about how you feel; mediated by lower thought frequency, immediate certainty produces markedly lower romantic attraction than keeping positive interest slightly ambiguous.
+- **PROOF:** Whitchurch, Wilson, & Gilbert (2011, Psychological Science, n=47) found women in the Uncertain liking condition scored 0.57 (SD=0.44) in attraction and 5.07 (SD=2.17) in thought frequency, outperforming the Certain Liked-Best condition at 0.12 (SD=0.60) attraction and 3.56 (SD=1.67) thought frequency. ([source](https://pubmed.ncbi.nlm.nih.gov/21169522/))
+
+### `SOCIAL-219` — self_presentation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT disguise achievements or status signals inside complaints or performative modesty
+- **WHEN:** When attempting to appear simultaneously competent and sympathetic on dates, social feeds, or networking
+- **WHY:** Audiences detect the dual self-presentation motive as manipulative insincerity; rather than earning both warmth and status, the insincerity penalty depresses perceived likability AND perceived competence below both straightforward bragging and plain complaining.
+- **PROOF:** Sezer, Gino, & Norton (2018, Journal of Personality and Social Psychology, 114(1), 52-74) demonstrated across multiple experiments that humblebrags are rated less likable and less competent than direct boasts or pure complaints due to perceived insincerity. ([source](https://www.hbs.edu/faculty/publications/52825))
+
+### `SOCIAL-220` — social_support (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT announce, highlight, or make your practical and emotional help overtly visible to a stressed partner
+- **WHEN:** When a romantic partner faces an acute high-stakes stressor such as a major exam or deadline
+- **WHY:** Explicitly visible support imposes hidden relational costs—signaling to the recipient that they are incompetent, creating felt indebtedness, and amplifying self-perception as a burden—whereas subtle support delivered outside conscious framing reduces distress without ego threat.
+- **PROOF:** Bolger, Zuckerman, & Kessler (2000, Journal of Personality and Social Psychology, 79(6), 953-961) showed in a daily-diary bar-exam couples study that overt received support often failed or worsened adjustment, whereas invisible support significantly reduced anxiety and depression. ([source](https://pubmed.ncbi.nlm.nih.gov/11138764/))
 
 ### `SOCIAL-113` — prenup_execution_timing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume executing a prenuptial agreement 10 days before a wedding invalidates the contract or guarantees an evidentiary hearing on duress.
@@ -155,7 +179,13 @@
 - **WHY:** Once negativity crosses the flooding threshold, repair attempts stop registering; chronic repair failure causes partners to rewrite their entire shared history negatively, destroying the baseline goodwill buffer needed to survive future disagreements.
 - **PROOF:** Gottman Love Lab analysis of 130 newlywed couples (15-minute conflict recordings plus Oral History Interviews): Whether repair attempts succeeded or failed in a single conflict predicted divorce, and chronic failed repairs degraded couples' Oral History memories of their early relationship. ([source](https://www.gottman.com/blog/the-6-things-that-predict-divorce/))
 
-## Tier A — Empirical Failure Modes & Postmortems (12)
+### `SOCIAL-218` — attraction_dynamics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat flat, lukewarm indifference as equivalent to positive uncertainty when pacing romantic interest
+- **WHEN:** When intentionally withholding over-eagerness in early dating interactions
+- **WHY:** Positive uncertainty only elevates attraction when the plausible ceiling is high liking; signaling unambiguously tepid or average regard triggers negative evaluation rather than intriguing mystery, collapsing attraction below baseline.
+- **PROOF:** In Whitchurch, Wilson, & Gilbert (2011, Psychological Science, n=47), while Uncertain high/average liking yielded +0.57 (SD=0.44) attraction, the Certain Average-Liking condition collapsed to -0.62 (SD=0.71) despite high thought frequency (4.63, SD=2.34). ([source](https://dtg.sites.fas.harvard.edu/Whitchurch%20et%20al%20%282011%29.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (13)
 
 ### `SOCIAL-205` — dyadic_conflict_escalation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT interpret a partner's sudden silence, gaze aversion, and lack of verbal nods (stonewalling) as cold indifference and push harder
@@ -180,6 +210,12 @@
 - **WHEN:** When couples feel chronically unfulfilled despite stable lives while expecting one spouse to be lover, co-parent, equal, and growth coach.
 - **WHY:** Marriage evolved from survival production to pleasure service to an identity-fulfillment peak ("top of Mount Olympus") where the air is thin and very few succeed, making everyday life feel like failure under unrealistic demands.
 - **PROOF:** Esther Perel (Greatness Clips - Lewis Howes) citing marriage researcher Eli Finkel's "top of the Olympus" analogy and tracing marriage's shift from production to service to Maslow-ladder identity fulfillment. ([source](https://www.youtube.com/watch?v=LZSGXjMnpsU))
+
+### `SOCIAL-222` — conflict_escalation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT evaluate relationship stability solely by how major crises are handled while ignoring mundane daily interaction tone
+- **WHEN:** When diagnosing long-term relationship health from observation of a couple's routine communication
+- **WHY:** Negative affect ratios and lack of positive-to-negative buffering during low-stakes, non-conflict "events of the day" conversations erode baseline trust just as fatally as overt fights, signaling structural decay years before separation.
+- **PROOF:** Carrere & Gottman (1999) and Gottman & Levenson (1999) found that affect patterns and positive-to-negative ratios during both conflict and non-conflict "events of the day" / Oral History interviews forecast divorce at ~80-83% accuracy. ([source](https://www.researchgate.net/publication/374670606_Predicting_Marital_Stability_and_Divorce_in_Newlywed_Couples))
 
 ### `SOCIAL-152` — dual_career_co_presence (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT let dual-career evening schedules drop same-room co-presence below 10% where partners run on parallel tracks.

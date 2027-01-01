@@ -1,9 +1,9 @@
-# Dentistry, Ophthalmology & Derm (`85` walls · `0` code-provable [0.0%] · `85` informal-only · `8` Diamond S3)
+# Dentistry, Ophthalmology & Derm (`101` walls · `0` code-provable [0.0%] · `101` informal-only · `16` Diamond S3)
 
 > Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `CLIN-064` — optometry_continuing_service_limitations (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume a two-year medical-malpractice statute of limitations bars a missed-glaucoma-referral claim merely because over two years passed between routine biennial eye exams
@@ -17,11 +17,47 @@
 - **WHY:** Dense Type I cortical bone has sparse vascularity and low compliance; driving an unindicated thread/macro geometry to 45 N.cm crushes osteocytes and compresses cortical capillaries, producing localized avascular necrosis and early non-osseointegration within 1 month despite strong initial mechanical lock.
 - **PROOF:** FDA MAUDE 3008261720-2020-02073 (Neodent - JJGC S.A. endosseous dental implant): installed in intraoral region #19 in a patient with Bone Type I using an implant design not recommended for that bone quality; despite achieving 45 N.cm primary stability, non-osseointegration occurred 1 month post-insertion. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002017))
 
+### `CLIN-176` — glaucoma (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat topiramate- or sulfonamide-induced bilateral acute angle-closure glaucoma with pilocarpine or laser peripheral iridotomy (LPI).
+- **WHEN:** Bilateral acute ocular pain, blurred vision, shallow anterior chamber without iris bombe, and acute myopic shift (up to -17 D) peaking ~2 weeks after starting or escalating topiramate.
+- **WHY:** Topiramate triggers an idiosyncratic ciliochoroidal effusion and ciliary body edema that pushes the entire lens-iris diaphragm forward without pupillary block; pilocarpine contracts the ciliary muscle, relaxing zonules and driving the lens-iris diaphragm even further forward to worsen angle crowding and spike IOP, while LPI fails because pupillary block is absent.
+- **PROOF:** Systematic review of 73 publications / 77 TiAAC cases (PMC9333044, 2022) found 75.3% female, mean age 34.88 ± 11.21 years, mean onset 14.1 ± 31.5 days (59.7% migraine), with 10.4% (8/77) subjected to ineffective LPI; AAO EyeNet (Oct 2020) notes myopic shifts up to -17 D; Magera et al. (Cesk Slov Oftalmol, 2022, PMID 35760585) reported a 51-year-old failing pilocarpine, osmotics, and LPI until topiramate cessation plus cycloplegics and steroids normalized IOP. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9333044/))
+
+### `CLIN-180` — cornea_external_disease (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prescribe prolonged topical ophthalmic NSAIDs (ketorolac, diclofenac, bromfenac, nepafenac) as a steroid-sparing drop on compromised or neurotrophic corneas.
+- **WHEN:** Post-ocular surgery, persistent epithelial defect, severe dry eye, or neurotrophic cornea where topical NSAIDs are chosen to avoid steroid-induced IOP elevation or cataract.
+- **WHY:** Topical NSAIDs reduce corneal sensitivity (masking early pain), inhibit epithelial repair, and promote stromal matrix degradation—compounded by elevated formulation pH and benzalkonium chloride (BAK) added for corneal penetration—culminating in silent corneal ulceration and full-thickness corneal melting.
+- **PROOF:** Dang, Riaz & Karamichos (Drugs, 2022, PMC8843898, citing Lin et al., Arch Ophthalmol, 2000;118:1129–1132 and Aragona et al., Eye, 2000) document corneal sensitivity loss, ulceration, and postoperative corneal melting associated with topical ketorolac and diclofenac on compromised ocular surfaces. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8843898/))
+
+### `CLIN-184` — preventive_dentistry (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely solely on waiting 30–60 minutes after consuming acidic foods or drinks before toothbrushing as an effective stand-alone prevention against erosive tooth wear.
+- **WHEN:** Counseling patients with frequent dietary acid intake or GERD that simply delaying brushing by 30–60 minutes neutralizes brushing abrasion without pre-acid fluoride or acid reduction.
+- **WHY:** Waiting 30–60 minutes in saliva fails to re-harden the acid-softened enamel surface enough to resist toothbrush abrasion, so standard post-acid waiting advice alone yields no statistically significant reduction in erosive tooth wear compared with immediate brushing.
+- **PROOF:** SBU Enquiry Service report ut202216 (Jun 2022), evaluating Hong et al. (Clin Oral Investig, 2020;24(12):4169–4183, 6 human enamel studies), reported waiting 30–60 minutes in saliva (5 studies) produced a non-significant SMD of −0.15 (95% CI, −0.54 to 0.24) vs immediate brushing. ([source](https://www.sbu.se/en/publications/responses-from-the-sbu-enquiry-service/toothbrushing-and-erosive-tooth-wear/))
+
+### `CLIN-186` — oral_maxillofacial_surgery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on a short 2–3 month bisphosphonate "drug holiday" to clear jaw bone before surgery, or equate denosumab's washout window with bisphosphonate persistence.
+- **WHEN:** Pre-operative dental planning in patients with >3–4 years of bisphosphonate therapy or when comparing perioperative cessation timing for bisphosphonates versus denosumab.
+- **WHY:** Although 95% of unbound bisphosphonate is excreted within hours, bone-bound bisphosphonate locks into hydroxyapatite with a skeletal half-life exceeding a decade—so brief drug holidays fail to reverse jaw suppression while risking fractures—whereas denosumab does not bind bone and clears within ~6 months.
+- **PROOF:** AlRowis et al. (Saudi Dent J, Mar 2022, PMC9346931, citing Lombard et al. 2016, Favia et al. 2018, Ruggiero et al. 2014, Yamashita & McCauley 2012) document bisphosphonate bone half-life >10 years vs ~6-month denosumab clearance and conclude clinical evidence supporting drug holidays for MRONJ prevention remains inadequate. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9346931/))
+
 ### `CLIN-134` — facial_mist_transepidermal_evaporation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT mist plain water or rosewater facial sprays onto bare skin and let them air-dry without immediately sealing them beneath a moisturizer.
 - **WHEN:** When using facial mist sprays or rosewater mists onto the face for perceived hydration or refreshment.
 - **WHY:** As sprayed water evaporates from the skin surface, it draws additional moisture out of the stratum corneum—making skin drier and more irritated—while rosewater leaves behind non-evidence-based fragrance components that frequently provoke contact irritation.
 - **PROOF:** Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) explains that sprayed water evaporates and draws water out of the skin while rosewater acts like irritating perfume, warning that even moisturizing active sprays must be locked under a moisturizer. ([source](https://www.youtube.com/watch?v=zUVMTFmAg_s))
+
+### `CLIN-183` — preventive_dentistry (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER brush teeth immediately after vomiting, gastric reflux, or acidic citrus/soda intake in an effort to scrub the acid off the teeth.
+- **WHEN:** Immediately post-emesis (hyperemesis, bulimia, GERD) or after drinking acidic citrus juice or carbonated beverages when patients feel rough or sour film on enamel.
+- **WHY:** Acid demineralizes and softens the outer 2–5 µm of enamel and dentin; immediate mechanical toothbrush abrasion strips off that softened mineral matrix before saliva can buffer and stabilize it, multiplying enamel wear ~2.8-fold and dentin wear ~3.7-fold compared to brushing prior to the acid challenge.
+- **PROOF:** Wiegand, Egert & Attin (Am J Dent, Feb 2008;21(1):13–16, PMID 18435369) 14-day crossover in-situ study (n=10) measured mean enamel wear of 6.4 ± 3.0 µm when brushed after acid erosion vs 2.3 ± 1.0 µm when brushed before, and dentin wear of 15.3 ± 6.8 µm after vs 4.1 ± 1.6 µm before. ([source](https://pubmed.ncbi.nlm.nih.gov/18435369/))
+
+### `CLIN-189` — psoriasis_therapeutics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER co-apply topical calcipotriol (calcipotriene) with salicylic acid or acidic ammonium lactate, nor apply salicylic acid before UV phototherapy.
+- **WHEN:** Thick scaly plaque psoriasis where salicylic acid is added to boost drug penetration alongside vitamin D3 analogs or prior to UVB/PUVA phototherapy sessions.
+- **WHY:** Unlike topical corticosteroids whose penetration salicylic acid enhances, calcipotriol is acid-labile and rapidly degrades upon contact with acidic keratolytics (salicylic acid, ammonium lactate); applied before phototherapy, salicylic acid acts as a UV filter that blocks therapeutic ultraviolet penetration.
+- **PROOF:** Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) and DermNet NZ CME (Topical therapy for psoriasis) specify that calcipotriene is chemically degraded by 6% salicylic acid, 12% ammonium lactate, and hydrocortisone-17-valerate ointment, and that salicylic acid blocks UV light and must be applied after phototherapy. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/))
 
 ### `CLIN-055` — strabismus_wrong_eye_hospital_liability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on a hospital's lack of an eye-marking protocol alone to hold the hospital liable when a retained surgeon operates on the contralateral eye for strabismus
@@ -112,6 +148,30 @@
 - **WHEN:** Restoring severely tilted abutments, severely attrited teeth where orthodontic intrusion is unfeasible, or grossly destructed teeth with only an outer shell remaining.
 - **WHY:** Re-aligning tilted teeth or cutting sufficient occlusal clearance on severely attrited teeth causes frank pulp exposure, while thin outer-shell teeth lack wall height for extracoronal retention and require intracoronal or intraradicular post-and-core anchorage.
 - **PROOF:** Smart Dentistry ("Intentional RCT before Crown/FPD : RIGHT OR WRONG") identifies severe attrition, tilted FPD angulation changes, and outer-shell-only teeth as mandatory indications for intentional RCT because vital prep fails retention or exposes pulp. ([source](https://www.youtube.com/watch?v=byu9fjfNyYk))
+
+### `CLIN-181` — ocular_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grade ocular alkali chemical burns by acid-like surface coagulation limits or treat clear-looking corneal islands as spared tissue safe for routine discharge.
+- **WHEN:** Ocular splash with alkaline agents (especially pH > 12 such as lime, ammonia, or lye) exhibiting multifocal normal-appearing corneal patches intermingled with epithelial defects.
+- **WHY:** Unlike acids that coagulate surface proteins into a penetration barrier, alkalis saponify epithelial cell-membrane fatty acids, dissociate membranes, and hydrolyze stromal proteoglycans immediately—penetrating deeply beneath deceptive spared-looking islands to cause delayed stromal keratomalacia and neurotrophic denervation.
+- **PROOF:** Wallig et al. (Fundamentals of Toxicologic Pathology, 3rd ed., Ch. 22a, 2018, PMC7170210) contrasts self-limiting acid protein coagulation against pH > 12 alkali saponification, proteoglycan hydrolysis, stromal collagenolysis (keratomalacia), and patchy injuries intermingling nearly normal areas with deep necrosis. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7170210/))
+
+### `CLIN-185` — oral_maxillofacial_surgery (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER perform elective dental implant placement or routine mandibular extractions without MRONJ precautions in cancer patients on IV bisphosphonates or high-dose antiresorptives.
+- **WHEN:** Oncology patients receiving IV bisphosphonates (e.g., zoledronate), subcutaneous denosumab, or VEGF inhibitors requiring tooth extraction or dental implants, especially in the mandible.
+- **WHY:** Potent IV antiresorptives and antiangiogenic drugs suppress osteoclast remodeling and mucosal/osseous neovascularization in high-turnover alveolar bone, turning socket trauma or implant osteotomy into non-healing exposed necrotic jawbone (>8 weeks), with mandibular extractions carrying >6× the MRONJ rate of maxillary extractions.
+- **PROOF:** AlRowis et al. (Saudi Dent J, Mar 2022, PMC9346931) cite McGowan et al. (2018, n=4,106 MRONJ cases: dental extraction was the #1 dental risk factor at 45%), Jeong et al. (2017, n=651 extractions: 5.24% mandibular [15/286] vs 0.82% maxillary [3/365] MRONJ), Saad et al. (2012: 73% mandible vs 22.5% maxilla), and Hwang & Wang (2006: IV antiresorptives contraindicate implants). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC9346931/))
+
+### `CLIN-190` — psoriasis_therapeutics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply topical salicylic acid over more than 20% of body surface area or use >10% concentrations across extensive or pediatric plaques.
+- **WHEN:** Widespread plaque psoriasis, fissured/excoriated skin, or pediatric patients where keratolytic ointment is spread over large body regions to debulk scale.
+- **WHY:** Enhanced percutaneous absorption across large or fissured psoriatic surfaces—and children's high body-surface-area-to-mass ratio—delivers systemic salicylate loads causing acute metabolic acidosis, tinnitus, vomiting, CNS neurotoxicity, and fatal salicylism.
+- **PROOF:** Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) warn that topical salicylic acid absorption over large BSA—especially in children—causes acute/chronic salicylism (metabolic acidosis, tinnitus, CNS toxicity, vomiting) with reported fatalities, capping single-application coverage at 20% BSA and advising <10% strength. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/))
+
+### `CLIN-191` — psoriasis_therapeutics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply potent or ultrapotent topical corticosteroids to facial or intertriginous skin, abruptly stop high-dose TCS in psoriasis, or combine coal tar with PUVA.
+- **WHEN:** Facial, flexural/intertriginous, or pediatric rashes treated with potent TCS, prolonged high-dose TCS stopped abruptly in plaque psoriasis, or coal tar paired with PUVA phototherapy.
+- **WHY:** Thin facial skin and occluded intertriginous folds absorb potent steroids rapidly, causing irreversible dermal atrophy, telangiectasia, secondary infection, and tachyphylaxis, while abrupt high-dose cessation induces pustular rebound and HPA-axis suppression; coal tar plus PUVA drives synergistic photocarcinogenesis.
+- **PROOF:** Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) document rapid facial/intertriginous skin atrophy, striae, and tachyphylaxis, pustular psoriasis rebound and pediatric HPA-axis suppression/growth retardation on prolonged high-dose TCS, and skin cancer risk (citing Stern et al.) contraindicating coal tar + PUVA. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/))
 
 ### `CLIN-072` — dense_bone_drill_protocol (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER deviate from the manufacturer-recommended drill sequence in Bone Type II, even if the altered osteotomy yields 40 N.cm primary stability.
@@ -293,13 +353,31 @@
 - **WHY:** UCLA laboratory strength testing demonstrated that omitting the ~1 mm functional-cusp shoulder in a V-prep design produces an inherently weaker ceramic margin geometry that underperforms under occlusal load.
 - **PROOF:** Dr. Richard Stevenson (Stevenson Dental Solutions, "Lithium Disilicate Ceramics, Part 2: Ceramic Onlay Preparation") cites a UCLA master's thesis laboratory strength study showing the V-prep design is inherently flawed compared to a ~1 mm functional-cusp shoulder prep. ([source](https://www.youtube.com/watch?v=xgGKxviyqIg))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+### `CLIN-178` — glaucoma (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer nebulized ipratropium plus albuterol through an unsealed face mask without eye protection in older or hyperopic patients with narrow angles.
+- **WHEN:** Acute COPD or asthma nebulizer treatment with aerosol leaking around the top of a face mask in older, hyperopic, or narrow-angle patients who subsequently develop halos or eye pain.
+- **WHY:** Escaping bronchodilator mist diffuses directly across the cornea, delivering local synergistic beta-adrenergic (albuterol) and anticholinergic (ipratropium) mydriasis that locks the pupil in mid-dilation and precipitates acute pupillary-block angle-closure glaucoma.
+- **PROOF:** AAO EyeNet (Oct 2020, citing Reuser et al., J R Soc Med, 1992) documents nebulized albuterol/ipratropium escaping poorly sealed masks to trigger pupillary-block AACG and recommends protective goggles in at-risk patients; FDA FAERS analysis (Aftab et al., 2024, cited in J. Clin. Med. 2026, n=1,629 AACG reports) recorded 142 antimuscarinic and 105 sympathomimetic cases. ([source](https://www.aao.org/eyenet/article/medication-induced-acute-angle-closure-glaucoma))
+
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `CLIN-049` — pigment_dispersion_iop_spikes (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER dismiss exercise- or dim-light-induced halos around bright lights in young myopic adults as benign refractive glare.
 - **WHEN:** Early-adulthood myopes reporting transient rainbows/halos or brief blurring during exercise or dim ambient lighting.
 - **WHY:** Acute intraocular pressure spikes in melanin-dispersion syndrome or angle-closure attacks overpower corneal endothelial drainage, forcing fluid into the stroma (intracorneal edema) so displaced matrix fibers disperse light—often serving as the sole early symptom before glaucomatous optic nerve damage.
 - **PROOF:** MedicalSciences.SE #663: melanin-dispersion syndrome (MDS) in early-adulthood myopes presents with exercise- or dim-light-triggered IOP spikes, intracorneal edema, and halos. ([source](https://medicalsciences.stackexchange.com/questions/663/when-someone-with-glaucoma-sees-rainbows-around-lights-what-exactly-is-happenin))
+
+### `CLIN-187` — pigmentary_dermatology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER continue or escalate topical hydroquinone concentration when treated facial melasma develops progressive speckled blue-black or slate-brown darkening.
+- **WHEN:** Prolonged (months to years) use of 2–5% hydroquinone on photo-exposed cheeks, forehead, or chin where hyperpigmentation Paradoxically darkens into coalescing reticulate pin-head macules.
+- **WHY:** Chronic hydroquinone inhibits dermal homogentisic acid oxidase, accumulating homogentisic acid that polymerizes into insoluble ochre deposits irreversibly bound to dermal collagen—producing permanent exogenous ochronosis that mimics worsening melasma and traps patients into applying more hydroquinone.
+- **PROOF:** Gandhi, Verma & Naik (Indian J Dermatol, Sep 2012;57(5):394–395, PMC3482806) reported biopsy-proven dermal banana-shaped ochre deposits in a 50-year-old woman after prolonged 2–5% hydroquinone use, demonstrating extended duration—even at 2% OTC strength—causes exogenous ochronosis. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482806/))
+
+### `CLIN-188` — psoriasis_therapeutics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat psoriasis flares or unbiopsied acute pustular eruptions mimicking AGEP with systemic pulse or oral corticosteroids.
+- **WHEN:** Patient with personal history of psoriasis presenting with acute generalized erythema and sterile pustules misattributed to acute generalized exanthematous pustulosis (AGEP).
+- **WHY:** Systemic corticosteroids suppress psoriatic plaques transiently while destabilizing IL-36/neutrophil inflammatory control; tapering or withdrawing prednisone triggers violent rebound into life-threatening Generalized Pustular Psoriasis (von Zumbusch) with lakes of pus and systemic toxicity, tempting clinicians to re-escalate steroids in a vicious cycle.
+- **PROOF:** Westphal et al. (An Bras Dermatol, Sep 2016;91(5):664–666, PMC5087232) documented a 70-year-old woman with prior palmoplantar psoriasis misdiagnosed with AGEP and treated with pulse steroids then oral prednisone up to 80 mg/day who suffered severe GPP rebound with lakes of pus on every taper until steroids were stopped and acitretin 30 mg/day induced complete regression. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5087232/))
 
 ### `CLIN-051` — astigmatism_lens_dispensing_verification (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER tell a patient with persistent binocular geometric distortion in new astigmatism glasses to wait days to adapt before checking the lenses.
@@ -354,6 +432,24 @@
 - **WHEN:** Checking in for an eye examination where medical eye health or diagnostic eye exam services may be billed.
 - **WHY:** Many medical insurance plans cover eye examination services that standalone vision plans exclude or limit; omitting medical coverage causes avoidable out-of-pocket charges or billing delays.
 - **PROOF:** Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' advises patients to always bring both vision benefit cards and medical insurance cards to eye exams. ([source](https://www.youtube.com/watch?v=UfG6lmMUQUg))
+
+### `CLIN-177` — glaucoma (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT instill pilocarpine immediately as first-line monotherapy in acute pupillary-block angle-closure glaucoma while intraocular pressure exceeds 40–50 mmHg.
+- **WHEN:** Acute pupillary-block angle-closure glaucoma with corneal edema, mid-dilated fixed pupil, iris bombe, and measured IOP > 40–50 mmHg before aqueous suppressants or hyperosmotics reduce pressure.
+- **WHY:** At markedly elevated IOP (>40–50 mmHg), iris sphincter ischemia paralyzes the pupil against cholinergic constriction while pilocarpine still contracts the ciliary muscle, rounding the lens and shifting the lens-iris diaphragm anteriorly to paradoxically worsen angle crowding.
+- **PROOF:** Alarfaj & Qedair (J. Clin. Med., Jul 2026, 15(15):5834) state pilocarpine must be withheld when IOP > 40–50 mmHg due to ischemic sphincter unresponsiveness and paradoxical anterior lens displacement, and AAO EyeNet (Oct 2020) notes stronger pilocarpine concentrations paradoxically induce angle closure. ([source](https://www.mdpi.com/2077-0383/15/15/5834))
+
+### `CLIN-179` — cornea_external_disease (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER start topical corticosteroids for a contact-lens-associated branching corneal lesion or refractory keratitis before ruling out Acanthamoeba and fungal keratitis.
+- **WHEN:** Contact-lens wearer with tap/pool/hot-tub water exposure, nagging or disproportionate eye pain, radial perineuritis, or an early pseudodendritic epithelial defect lacking a late ring infiltrate.
+- **WHY:** Early Acanthamoeba keratitis mimics HSV epithelial keratitis with pseudodendrites while its classic ring infiltrate emerges only late; adding steroids to calm presumed HSV or sterile infiltrates suppresses local macrophage/neutrophil amoebicidal and antifungal clearance, accelerating deep stromal invasion and perforation.
+- **PROOF:** Review of Optometry (10th Annual Cornea Report, Apr 2023) reports that 85% of Acanthamoeba keratitis cases occur in contact-lens wearers after water exposure, notes the classic ring infiltrate appears only late, and warns steroids worsen Acanthamoeba, fungal, and HSV infections. ([source](https://www.reviewofoptometry.com/article/a-game-plan-for-treating-corneal-infections))
+
+### `CLIN-182` — glaucoma (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT clear patients for high-risk systemic mydriatic drugs based on absent glaucoma history, withhold them for open-angle glaucoma, or miss triptan/AACG mimicry of migraine.
+- **WHEN:** Starting or escalating SSRIs, tricyclics, bladder antimuscarinics, OTC pseudoephedrine/antihistamines, or triptans when headache and blurred vision overlap with acute migraine.
+- **WHY:** Pupillary-block AACG risk tracks anterior-chamber angle narrowness rather than generic glaucoma status: open-angle eyes are not at added risk, whereas undiagnosed hyperopic narrow-angle patients suffer acute pupillary block from SSRIs or OTC cold remedies—and triptan-induced AACG masquerades as a worsening migraine, delaying emergency IOP lowering.
+- **PROOF:** Alarfaj & Qedair (J. Clin. Med., Jul 2026, 15(15):5834) cite Chen et al. (2016) showing SSRI AACG odds ratio OR = 5.8 (reaching OR = 8.53 at >20 mg/day), specify open-angle glaucoma without narrow angles confers no elevated AACG risk, and highlight triptan-induced AACG mimicking migraine prodrome. ([source](https://www.mdpi.com/2077-0383/15/15/5834))
 
 ### `CLIN-046` — contact_lens_solution_compatibility (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER pair silicone hydrogel contact lenses with an unapproved or brand-mismatched cleaning solution outside manufacturer compatibility.

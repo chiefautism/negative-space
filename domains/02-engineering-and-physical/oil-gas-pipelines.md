@@ -1,9 +1,9 @@
-# Oil & Gas, Offshore & Pipelines (`69` walls · `9` code-provable [13.0%] · `60` informal-only · `21` Diamond S3)
+# Oil & Gas, Offshore & Pipelines (`78` walls · `9` code-provable [11.5%] · `69` informal-only · `23` Diamond S3)
 
 > Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
 
 ### `OIL-001` — blowout_preventer_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
@@ -124,6 +124,18 @@
 - **WHEN:** When managing mechanical integrity and thickness inspection intervals on carbon-steel crude-unit or hydrotreater piping in high-temperature sulfur service.
 - **WHY:** Low-silicon carbon steels corrode an order of magnitude faster in high-temperature sulfidation service than adjacent silicon-killed piping (e.g., ASTM A106 Gr B) in the same circuit. Spot thickness measurements on neighboring high-silicon elbows completely miss rapid wall thinning in a single low-silicon spool until rupture.
 - **PROOF:** CSB/Cal-OSHA Technical Report on Chevron Richmond (Aug 6, 2012, 8-in 4-sidecut line): Anamet metallurgical testing confirmed the 1976 carbon-steel pipe spool had very low corrosion-inhibiting silicon, suffering severe localized sulfidation thinning that ruptured and engulfed 19 workers. ([source](https://www.csb.gov/in-cooperation-with-cal-osha-csb-releases-technical-report-on-chevron-2012-pipe-rupture-and-fire-extensive-sulfidation-corrosion-noted/))
+
+### `OIL-115` — refinery_process_instrumentation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on a bottom-span differential-pressure (dP) level transmitter calibrated for cold hydrocarbon density to monitor a tall distillation tower during hot startup.
+- **WHEN:** During batch startup of tall fractionators where liquid can rise above the upper dP tap while reboiler heating lowers hydrocarbon specific gravity.
+- **WHY:** A dP level transmitter measures hydrostatic head (density x height) strictly between its bottom and 9-ft upper tap; once flooded above 9 ft and heated, thermal expansion lowers fluid density below the 0.8 calibration, making the displayed percentage drop steadily while the 170-ft tower fills to its overhead vapor line and silently lifts PSVs via liquid head.
+- **PROOF:** CSB BP Texas City Final Report (March 20, 2007, Sec. 2.5.6 & Table 4): LT-5100 spanned only the bottom 9 ft at 0.8 SG; as actual liquid in the 170-ft raffinate splitter rose from 67 ft to 158 ft and reboiler return hit 307 F, LT-5100 fell steadily from 97% to 78%, blinding operators until relief valves lifted silently with liquid head. ([source](https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf))
+
+### `OIL-111` — offshore_surface_gas_handling (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER divert a high-rate riser blowout or large hydrocarbon kick through a low-pressure Mud-Gas Separator (MGS) to avoid overboard mud discharge.
+- **WHEN:** When expanding hydrocarbons enter the marine riser during an escalating kick and operators choose between the MGS and overboard diverter lines.
+- **WHY:** An MGS is a low-pressure vessel built only for small amounts of entrained drilling gas; routing high-rate expanding riser gas into it blows out its liquid seals and vents explosive gas downward out of its goosenecked derrick outlet and flow lines directly onto rig ignition sources.
+- **PROOF:** BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Key Finding 6): at 21:41 on April 20, 2010, the rig crew diverted high-rate riser flow to the MGS; its 12-inch goosenecked derrick vent and auxiliary lines discharged flammable gas straight down onto the rig, enveloping decks and engine spaces within minutes. ([source](https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm))
 
 ### `OIL-093` — bop_control_electronics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT wire Automatic Mode Function (AMF/deadman) rig-power-loss sensing circuits such that an open or disconnected sensor lead continuously mimics umbilical severance.
@@ -341,6 +353,30 @@
 - **WHY:** Grandfathered pipelines without destructive hydrotesting can harbor visible incomplete-penetration longitudinal seam defects in short fabricated "pup" sections masked by erroneous seamless-pipe records. Even a modest transient pressure excursion still below nominal MAOP drives such subcritical seam flaws to unstable rupture.
 - **PROOF:** NTSB PAR-11/01 (PG&E Line 132, San Bruno, CA, Sept 9, 2010, pp. x, 91): Line 132 ruptured at 386-386.4 psig (below its 400 psig MAOP) after Milpitas Terminal regulator loss raised pressure +11 psi above MOP, fracturing a 1956 partially welded longitudinal seam in one of six short "pup" pieces misrecorded as higher-grade seamless pipe. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/par1101.pdf))
 
+### `OIL-109` — offshore_well_control (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run a negative-pressure casing bleed-down without pre-computed theoretical fluid-compressibility bleed-volume limits as a hard abort threshold.
+- **WHEN:** When bleeding pressure from a shut-in drill pipe after closing an annular BOP preventer to establish underbalanced conditions.
+- **WHY:** Gauge pressure can temporarily bleed down to zero even while formation fluids enter across a failed shoe track; without a quantitative expected bleed-volume bound from wellbore compressibility, bleeding more than 4x the intact volume looks like routine pressure relief instead of active reservoir influx.
+- **PROOF:** BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Analysis 5B Sec. 2.3): ~15 bbls of seawater flowed during drill-pipe bleed-down when fluid-compressibility calculations predicted only ~3.5 bbls for an intact well, plus ~50 bbls of spacer had leaked past the annular preventer before closing pressure was increased. ([source](https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm))
+
+### `OIL-110` — drilling_kick_detection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route wellbore displacement returns overboard bypassing mudlogger flow-out meters and mud pits for environmental sheen checks while displacing to seawater.
+- **WHEN:** During final riser displacement when spacer arrives at surface and discharge regulations trigger pump shutdown for an overboard sheen test.
+- **WHY:** Diverting returns directly overboard physically bypasses the mudlogger's primary flow-out sensor and active pit-volume system at the exact moment hydrostatic head is lowest, blinding crew to active well flow even as shut-in drill-pipe pressure climbs hundreds of psi.
+- **PROOF:** BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Analysis 5B): during the 21:08-21:14 sheen test on April 20, 2010, overboard routing bypassed the mudlogger flow meter and pits while pumps stopped, masking continuing outflow and a 246 psi drill-pipe pressure rise; OLGA modeling showed ~300 bbls hydrocarbon influx by 21:30. ([source](https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm))
+
+### `OIL-113` — offshore_fire_protection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lock offshore platform automatic deluge and firewater pumps in manual-only mode as an ongoing precaution for periodic diving operations.
+- **WHEN:** On offshore platforms where seawater fire-pump caisson intakes pose suction hazards to divers working near submerged structure legs.
+- **WHY:** Keeping fire pumps permanently on manual mode to protect divers removes automated deluge protection during the exact scenario where it is irreplaceable: an initial hydrocarbon blast that destroys the control room, power, and communications before anyone can reach manual pump starters.
+- **PROOF:** FABIG / Lord Cullen Public Inquiry on Piper Alpha (July 6, 1988, North Sea): diesel firewater pumps had been switched to manual mode to protect divers near seawater intakes, preventing automatic deluge activation after the initial pump explosion destroyed platform control and power; 165 of 226 crew and 2 rescuers died. ([source](https://www.fabig.com/industrial-accidents/piper-alpha-uk/))
+
+### `OIL-114` — offshore_process_safety_ptw (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue unlinked maintenance permits for pump electrical isolation and PSV removal on the same process train, nor trust fire-rated walls after adding high-pressure gas risers.
+- **WHEN:** When legacy oil platforms are converted into high-pressure gas-gathering hubs and shift crews swap to backup pumps after a process trip.
+- **WHY:** Decoupling the PSV recertification permit from the pump overhaul permit lets night operators re-energize a standby pump into a loose blind flange; the resulting vapor explosion blasts straight through fire-rated (non-blast-rated) walls and exposes imported high-pressure gas risers that fuel a prolonged inferno.
+- **PROOF:** FABIG / Piper Alpha Inquiry (1990): Pump A's PSV was removed and capped with a blind flange under a separate permit; when Pump B tripped on July 6, 1988, operators cleared Pump A's electrical isolation and restarted it, blowing vapor past the blind flange through fire-only walls and rupturing 24-36 in., 2,000 psi risers from Tartan and Claymore at 22:20. ([source](https://www.fabig.com/industrial-accidents/piper-alpha-uk/))
+
 ### `OIL-005` — live_leak_intervention_hazards (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT strip insulation from, poke with pike poles or hooks, erect scaffolding underneath, or attempt a temporary clamp on a leaking, corroded high-temperature hydrocarbon pipe while the process unit remains online without an isolation valve.
 - **WHEN:** Responding to a hydrocarbon leak on an insulated, high-temperature (e.g., 640°F) refinery line that has no upstream shut-off valve and suspected wall thinning.
@@ -377,7 +413,19 @@
 - **WHY:** Decoupled permits hide an open-ended blind-flanged PSV port from control-room operators restarting a backup pump, causing instant hydrocarbon blowdown; simultaneously, placing firewater pumps in manual mode for divers disables automatic deluge when blast damage blocks physical access to the pump room.
 - **PROOF:** IChemE Loss Prevention Bulletin 261 (June 2018, Piper Alpha, pp. 25-26): Pump A overhaul and PSV removal used separate unlinked permits; operators restarted Pump A into a hand-tight blind flange when Pump B tripped, and diesel firewater pumps switched to manual for divers could not be reached after the explosion, leaving deluge inoperable amid corroded/blocked nozzles. ([source](https://www.icheme.org/media/1988/lpb261_pg25.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (6)
+### `OIL-108` — offshore_well_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pass a negative-pressure well-integrity test when a dead-string drill pipe holds positive pressure while a parallel kill line reads zero.
+- **WHEN:** During temporary abandonment negative-pressure tests after pumping viscous spacer pills across the BOP and displacing heavy mud to seawater.
+- **WHY:** Both lines connect to the same wellbore below the BOP; if viscous, solids-laden spacer migrates into or plugs a narrow kill line (or a valve is misaligned), the kill line reads 0 psi while the drill pipe transmits full reservoir influx pressure—invoking a mythical "bladder effect" turns a dead-line blockage into false proof of well integrity.
+- **PROOF:** BP Deepwater Horizon Accident Investigation Report (SEC Exhibit 99.3, 2010, Sec. 4 & 5B): drill pipe pressure rose to and held at 1,400 psi while the kill line showed 0 psi and stopped flowing after 0.2 bbl; crew and leaders rationalized the contradiction as an imaginary "bladder effect" before displacing to seawater, causing the April 20, 2010 blowout (11 killed). ([source](https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm))
+
+### `OIL-116` — process_safety_maintenance_siting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER test hollow-float critical level alarms by pushing the float upward with a rod ("rodding"), nor site occupied trailers near atmospheric blowdown stacks.
+- **WHEN:** During 6-month functional checks on displacement-float alarms and turnaround trailer siting near un-flared blowdown drums.
+- **WHY:** Pushing a float up with a metal rod verifies only the microswitch linkage while failing to detect a punctured, liquid-filled float that sinks permanently to the bottom of its chamber; when an overfill hits an un-flared atmospheric blowdown drum, flammable liquid erupts out the stack onto nearby trailers.
+- **PROOF:** CSB BP Texas City Final Report (March 20, 2007, Sec. 1.3 & S.2.5): technicians tested blowdown drum critical alarm LSH-5020 every 6 months by "rodding," masking a corroded hole that sank its float; on March 23, 2005, hydrocarbon geysering from the 119-ft blowdown stack ignited and killed 15 contractors in trailers parked 121 ft away. ([source](https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (7)
 
 ### `OIL-096` — flow_assurance_hydrates (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT apply external heat to the midsection of an unvented hydrate plug whose upstream and downstream faces remain bonded and impermeable.
@@ -414,6 +462,12 @@
 - **WHEN:** When specifying, welding, or heat-treating pressure-retaining piping and valves exposed to wet gas with H2S partial pressure >=0.3 kPa (0.05 psia).
 - **WHY:** Sulfur poisons atomic hydrogen recombination on steel surfaces, driving nascent hydrogen into the metal lattice where localized hard zones (>250 HV) in un-stress-relieved weld heat-affected zones (or martensite from >1% Ni / sulfur-doped 416 SST) suffer sudden brittle Sulfide Stress Cracking below yield stress with zero wall thinning.
 - **PROOF:** Emerson Technical Bulletin D351798X012_09 & XTD NACE MR0175/ISO 15156 Guide: aqueous H2S >=0.3 kPa (0.05 psia) drives hydrogen-lattice SSC without wall loss; NACE MR0175/ISO 15156 caps weld traverses at <=250 HV / 70.6 HR15N (22 HRC bulk misses HAZ hard zones), limits Ni <=1%, mandates >=621°C (1150°F) PWHT for low-alloy steels, and bans 416 SST. ([source](https://www.emerson.com/is/content/emerson/en/final-control/flow-controls/documents/d351798x012_09.pdf))
+
+### `OIL-112` — well_cementing_integrity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pump nitrified foam cement across high-pressure hydrocarbon zones without testing stability under actual synthetic oil-based mud and additive contamination.
+- **WHEN:** When cementing production casing in narrow pore-pressure/fracture-gradient margins using lightened nitrogen-foamed cement and last-minute LCM additives.
+- **WHY:** Contamination by synthetic oil-based mud, spacer, or un-tested lost-circulation additives destabilizes surfactant-held nitrogen bubbles, causing nitrogen breakout and gas channeling that leaves a permeable pathway from the reservoir to the casing shoe.
+- **PROOF:** BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Analysis 5A): a 14.5 ppg nitrified foam cement slurry (lightened from 16.74 ppg base with 0.11 gal/sack Zoneseal 2000 and un-tested 1 lb/bbl WellLife 734 LCM) experienced nitrogen breakout, failing to isolate Macondo pay sands before the April 20, 2010 blowout. ([source](https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

@@ -1,9 +1,9 @@
-# Military Strategy & History (`68` walls · `5` code-provable [7.4%] · `63` informal-only · `12` Diamond S3)
+# Military Strategy & History (`75` walls · `5` code-provable [6.7%] · `70` informal-only · `12` Diamond S3)
 
 > Victory disease, mission creep, overextension & historical collapses  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (14)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
 
 ### `STRAT-065` — pretrial_agreement_uci_waiver (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER initiate a pretrial agreement that waives unlawful command influence objections on the assumption that preferral or referral interference is non-waivable on public policy grounds.
@@ -89,7 +89,37 @@
 - **WHY:** Using drills to mask invasion intent precludes post-exercise depot replenishment and fleet overhaul, creating a hidden "supply debt" that leaves units mechanically brittle and out of fuel, food, and spares within days if resistance exceeds best-case assumptions.
 - **PROOF:** The Swedish Defence University's 2022 logistics study on Russia's March–April 2022 Kyiv retreat (Skoglund, Listou & Ekström, Scandinavian Journal of Military Studies) found Russian units entered Ukraine carrying pre-existing "supply debt" from post-Zapad-2021 maintenance neglect and roughly five days of supplies—triggering vehicle abandonment and soldier looting once the short-war timetable collapsed. ([source](https://www.fhs.se/en/swedish-defence-university/stories/2022-10-04-the-role-of-logistics-in-russias-setback-in-ukraine.html))
 
-## Tier A — Empirical Failure Modes & Postmortems (49)
+### `STRAT-126` — deterrence_signaling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on quiet intermediary backchannels alone to deter an advancing adversary once kinetic operations are underway without pairing them with observable force movements.
+- **WHEN:** When an advancing military approaches a strategic threshold such as an international border or demilitarized parallel and the deterring power warns solely via third-party envoys.
+- **WHY:** Decision-makers filtering high-volume battlefield reporting discount third-party diplomatic warnings that lack observable material mobilization or direct public commitment, interpreting the quiet intermediary channel as a low-cost bluff rather than an imminent intervention trigger.
+- **PROOF:** In October 1950 during the Korean War (Christensen 1992, p. 129, cited in Takei 2023), China transmitted its warning that it would militarily intervene if U.S. forces crossed the 38th parallel privately through Indian Ambassador Kavalam Madhava Panikkar, and U.S. decision-makers dismissed the warnings as bluffs. ([source](https://preprints.apsanet.org/engage/api-gateway/apsa/assets/orp/resource/item/64dff605694bf1540c97644b/original/audience-costs-and-the-credibility-of-public-versus-private-threats-in-international-crises.pdf))
+
+### `STRAT-128` — security_dilemma (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT procure or forward-deploy mobile dual-capable strike forces purely for 'defensive deterrence' when offensive and defensive postures cannot be distinguished.
+- **WHEN:** When defense planners field long-range mobile strike units, blockade-capable exercises, or counterforce systems under a doctrine that rewards striking first.
+- **WHY:** When offense holds an advantage and offensive and defensive capabilities are indistinguishable, defensive precautions emit the identical observable signature of an imminent pre-emptive attack, compelling rational neighbors into counter-arming and preventive escalation that leaves both sides less secure.
+- **PROOF:** Glaser (World Politics, Oct 1997, Vol. 50, Issue 1, pp. 171–201, building on Jervis World Politics 30, Jan 1978, p. 169) proves that even under constant anarchy, security dilemma severity varies dramatically with offense-defense balance and differentiation, turning indistinguishable offensive/defensive postures into hair-trigger competition between security-seekers. ([source](https://www.cambridge.org/core/journals/world-politics/article/security-dilemma-revisited/0174D23352D9303257AAAC18911F3AB7))
+
+### `STRAT-129` — coalition_warfare (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER count coalition contingents burdened with 'in extremis' or geographic/offensive caveats as usable combat reserve in operational theater plans.
+- **WHEN:** During multilateral alliance deployments where capitals attach national 'red-card' caveats or vague 'in extremis' emergency clauses to preserve political consensus at home.
+- **WHY:** Undefined 'in extremis' thresholds cannot be scheduled into operational maneuver plans by theater commanders, while offensive and geographic caveats convert nominal headcount into static 'rations-consumers' and create seams that insurgents exploit, forcing unrestricted allies to surge emergency troops.
+- **PROOF:** Auerswald & Saideman (APSA 2009, ~80 senior official interviews in ISAF Afghanistan) document 50–80 known formal caveats plus unstated informal caveats (exposed mid-crisis in Kosovo/Mitrovica 2008); the Nov 2006 Riga Summit 'in extremis' pledge yielded zero usable planning flexibility, and Gen. Rick Hillier warned restricted forces moving south would have 'zero effect' and risk disaster, forcing the U.S. to nearly double troop levels in 2009. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
+
+### `STRAT-130` — alliance_coordination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assign geographically restricted or counter-terrorism-prohibited coalition contingents as lead mentors for indigenous maneuver battalions or theater reconnaissance hubs.
+- **WHEN:** In multinational counterinsurgency campaigns running parallel stabilization and counter-terrorism mandates where indigenous units must redeploy across regional boundaries.
+- **WHY:** Geographic caveats sever embedded mentoring teams the moment indigenous battalions redeploy to high-intensity sectors—crippling artillery/air coordination and force development—while parallel legal mandates block sharing reconnaissance intelligence with the coalition's primary combat contributors.
+- **PROOF:** Auerswald & Saideman (APSA 2009, pp. 8–9, 21–23) document that Germany's restriction to Regional Command-North and Kunduz base prevented German Observer, Mentor, Liaison Teams (OMLTs) from deploying south or east with the Afghan National Army Kandaks they mentored, while Bundestag bans on Operation Enduring Freedom barred sharing German reconnaissance imagery with U.S. and UK ISAF/OEF partners. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
+
+### `STRAT-131` — rules_of_engagement (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT replace outcome-based mission command with behavior-monitoring ROE requiring capital clearance for any collateral-damage risk or banning fire unless directly attacked.
+- **WHEN:** After a high-profile military misconduct or civilian-casualty scandal triggers political risk aversion among defense officials overseeing peacekeeping or COIN deployments.
+- **WHY:** Behavior-monitoring caveats and multi-hour capital approval loops freeze tactical initiative, forcing deployed units either to deliberately expose themselves to incoming fire to unlock self-defense authority or to withdraw entirely when mass atrocities become imminent.
+- **PROOF:** Auerswald & Saideman (APSA 2009, pp. 15–20) document that post-1993 Somalia Affair risk aversion led Canadian NDHQ (2001–2005) to require Ottawa pre-approval taking 24+ hours for any collateral-damage risk, while comparable UN ROE in Croatia forced Canadian troops to 'deliberately place themselves in harm's way to use their weapons' and led them to re-deploy out of Srebrenica before the Dutch because they could not respond. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (51)
 
 ### `STRAT-053` — tactical_5g_authentication (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** NEVER deploy standardized commercial 5G Authentication and Key Agreement (5G AKA) unmodified in contested military networks on the assumption that identity concealment prevents tracking.
@@ -384,6 +414,18 @@
 - **WHEN:** Siting an isolated fire base or "hedgehog" bastion in mountainous terrain to lure guerrilla forces into a conventional firepower battle.
 - **WHY:** Human-porter disassembly bypasses road-network limits; once concealed enemy guns occupy the uncontested rim, direct fire closes the lone airstrip, monsoon mud turns airlifted tanks into immobile pillboxes, and enemy anti-aircraft fires choke parachute resupply.
 - **PROOF:** Military History Online's assessment of Dien Bien Phu (November 1953–May 1954) details that French Gen. Henri Navarre sited his 17x5–7 km valley base on low ground for armor and airstrip access with 28 howitzers (24x 150mm, 4x 155mm) and 10 airlifted M24 Chaffee tanks; Viet Minh porters hauled and concealed 140 field howitzers, 36 AA guns, and 12 Katyusha launchers on the rim, reducing French tanks to 2 operable by April 4 and forcing surrender after 55 days. ([source](https://www.militaryhistoryonline.com/vietnam/dienbienphu))
+
+### `STRAT-127` — arms_race_stability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume an arms race is purely an unintended security-dilemma spiral nor that escalating military competition locks both sides onto an inevitable path to war.
+- **WHEN:** During protracted peer naval or strategic modernization races where one power introduces step-change platforms while diplomatic tension periodically flares.
+- **WHY:** Treating arms races as monolithic unintended spirals misses deliberate cost-imposition strategies (where the wealthier power accelerates technology to exhaust a rival's fisc), while fatalistically assuming escalation is irreversible overlooks late-stage reciprocal restraint windows that can cap force ratios.
+- **PROOF:** Santos (2026) documents in the 1898–1914 Anglo-German naval rivalry (German Navy Laws of 1898 and 1900; Britain's HMS Dreadnought in 1906) that Britain deliberately exploited unequal financial burdens to constrain German naval ambitions (Seligmann 2016) while Britain and Germany still achieved reciprocal battleship restraint in 1912–1914 (Maurer 1992) prior to the July 1914 continental war. ([source](https://www.diplomacyandlaw.com/post/security-dilemma-in-international-relations))
+
+### `STRAT-132` — force_structure_and_logistics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume high-end precision interceptor stockpiles impose deterrent cost constraints on adversaries whose offensive munition manufacturing cost is orders of magnitude lower.
+- **WHEN:** When a precision-overmatch military deploys multi-million-dollar air and missile defense interceptors to counter mass-produced one-way attack drones or low-cost saturation salvos.
+- **WHY:** Projecting one's own high-cost acquisition culture onto low-cost adversaries conceals a fatal exchange-ratio inversion: every defensive intercept drains scarce, slow-to-replenish allied magazines far faster than the adversary's budget or industrial capacity is strained.
+- **PROOF:** Lemieux & Hershkovitz (Strategy International, May 15, 2026) cite U.S. Acquisition Undersecretary William LaPlante's May 15, 2024 Senate Appropriations testimony on the Red Sea Houthi campaign: 'If we're shooting down a $50,000 one-way drone with a $3 million missile, that's not a good cost equation'—a 60:1 cost asymmetry exposing allied magazine-depth vulnerability. ([source](https://strategyinternational.org/2026/05/15/publication267/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

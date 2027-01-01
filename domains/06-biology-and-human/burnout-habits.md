@@ -1,9 +1,9 @@
-# Burnout, Addiction & Habits (`101` walls · `0` code-provable [0.0%] · `101` informal-only · `11` Diamond S3)
+# Burnout, Addiction & Habits (`106` walls · `0` code-provable [0.0%] · `106` informal-only · `14` Diamond S3)
 
 > Allostatic load, variable-ratio loops, hyperbolic discounting & rumination  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `MIND-072` — suicide_superseding_cause_defense (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on an outpatient's suicide as a per se superseding, intervening cause to obtain summary judgment in a medical malpractice action.
@@ -46,6 +46,18 @@
 - **WHEN:** When assessing severe depression, anxiety, insomnia, or suicidality in patients actively engaging in chronic heavy substance or digital dopamine overconsumption.
 - **WHY:** Chronic dopamine overload drives compensatory 'gremlins' onto the pain side of the balance, producing a prolonged dopamine-deficit withdrawal state (dysphoria, anxiety, insomnia) clinically indistinguishable from primary depression; medicating without resetting the reward pathway treats a secondary deficit state while leaving the driver intact.
 - **PROOF:** Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites Mark Schuckit's hospital study where 80% of alcohol-addicted men meeting DSM Major Depressive Disorder criteria remitted after 30 days of abstinence with zero depression treatment, matching her Silicon Valley clinical cases recovering without antidepressants or psychotherapy. ([source](https://www.youtube.com/watch?v=LsIae8UeWGE))
+
+### `MIND-216` — chronic_sleep_restriction (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER clear personnel for cognitive or safety-critical duties based on subjective alertness after multi-day 6-hour sleep restriction.
+- **WHEN:** Multi-day schedules capping sleep at 4-6 hours/night once subjective sleepiness ratings stop climbing and workers report feeling 'only slightly sleepy'.
+- **WHY:** Chronic partial sleep restriction induces metacognitive blindness: interoceptive sleepiness perception adapts and plateaus after an initial spike, while objective sustained-attention deficits accumulate monotonically without adaptation, masking severe impairment.
+- **PROOF:** Van Dongen, Maislin, Mullington, & Dinges (2003, Sleep 26(2):117-126) restricted adults to 6h or 4h time in bed for 14 consecutive days: Psychomotor Vigilance Test (PVT) performance dropped to match 24h (6h group) and ~48h (4h group) of total sleep deprivation while Stanford Sleepiness Scale ratings plateaued early at 'only slightly sleepy'. ([source](https://pubmed.ncbi.nlm.nih.gov/12683469/))
+
+### `MIND-217` — metabolic_sleep_recovery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prescribe ad libitum weekend catch-up sleep as a metabolic offset for recurring Monday-to-Friday insufficient sleep.
+- **WHEN:** Repeating weekly cycles of 5 workdays of sleep restriction paired with unrestricted weekend sleeping-in intended to 'pay back' sleep debt.
+- **WHY:** Short-term weekend sleep extension masks symptoms by blunting weekend late-night snacking, yet fails to reset metabolic homeostasis; once weekday restriction resumes, insulin-sensitivity loss and weight gain continue to compound across cycles.
+- **PROOF:** Depner et al. (2019, Current Biology 29(6):957-967.e4) tested repeating 5-day insufficient sleep with ad libitum weekend recovery sleep in a controlled lab: despite temporary reductions in late-night snacking, weekend sleep-ins failed to prevent continued declines in insulin sensitivity and weight gain. ([source](https://pubmed.ncbi.nlm.nih.gov/30827911/))
 
 ### `MIND-067` — nonclinical_counselor_suicide_duty (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a non-licensed veterans' services counselor owes a legal duty to prevent a client's suicide merely from regular contact or military suicide-prevention training.
@@ -275,6 +287,12 @@
 - **WHY:** Because pleasure and pain share co-located circuitry regulated around a dynamic setpoint, repeated artificial spikes force compensatory downregulation of tonic baseline dopamine, steadily lowering resting mood and making ordinary life feel increasingly painful and flat.
 - **PROOF:** Dr. Anna Lembke on Huberman Lab Essentials ('Understanding & Treating Addiction'): explains that pleasure and pain are co-located and felt relative to a tonic dopamine baseline, and chronic high-dopamine exposure depresses that tonic baseline over time as the brain compensates. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
 
+### `MIND-219` — stress_habit_arbitration (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume acute stress sharpens rational consequence-weighing or that reminder prompts alone will override ingrained habits in a crisis.
+- **WHEN:** Acute high-stress events triggering cortisol and noradrenergic arousal where operators must choose novel actions over well-rehearsed routines.
+- **WHY:** Combined cortisol and noradrenergic signaling suppresses outcome-sensitive, goal-directed prefrontal control and hands behavioral arbitration to stimulus-response habit circuits, causing stressed individuals to execute obsolete habits automatically even when outcomes are visibly counterproductive.
+- **PROOF:** Schwabe & Wolf (2009, 2011) demonstrated in controlled stress experiments that acute stress, mediated by cortisol and noradrenergic activation, shifts human behavior away from flexible goal-directed action toward rigid stimulus-response habits. ([source](https://pubmed.ncbi.nlm.nih.gov/21219935/))
+
 ### `MIND-085` — suicide_timeline_deferral_trap (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER defer acute suicide-prevention interventions because a patient with an articulated suicide plan claims they will wait weeks before acting.
 - **WHEN:** When a patient with prior suicide attempts and ongoing suicidal ideation reports a concrete suicide plan paired with a future execution window (such as one month).
@@ -299,7 +317,13 @@
 - **WHY:** Your brain rapidly down-regulates dopamine receptors and transmission after a pleasure spike, tilting the scale to pain; redosing instead of waiting for re-regulation prevents return to chronic baseline and compounds the pain deficit.
 - **PROOF:** Dr. Anna Lembke and Andrew Huberman ("Essentials: Understanding & Treating Addiction", part 3), explaining how clicking "one more YouTube video" during the immediate post-reward comedown prevents dopamine re-regulation back to baseline. ([source](https://www.youtube.com/watch?v=i4gvIeA3RcI))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+### `MIND-218` — circadian_social_jetlag (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow unrestricted weekend wake-time drift after weekday sleep restriction when Monday morning cognitive alignment matters.
+- **WHEN:** Schedules where individuals sleep significantly later on weekends to recover from weekday sleep loss before an early Monday start.
+- **WHY:** Sleeping in ad libitum shifts endogenous circadian timing later (phase delay), turning a well-intentioned recovery attempt into Monday morning 'social jetlag' that compounds circadian misalignment at the start of the next workweek.
+- **PROOF:** Depner et al. (2019, Current Biology 29(6):957-967.e4) found that ad libitum weekend recovery sleep after a 5-day insufficient-sleep workweek induced a larger circadian phase delay and exacerbated Monday morning social jetlag. ([source](https://pubmed.ncbi.nlm.nih.gov/30827911/))
+
+## Tier A — Empirical Failure Modes & Postmortems (23)
 
 ### `MIND-133` — bipolar_ii_ssri_misdiagnosis (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER accept standard unipolar depression SSRIs for recurring burnout cycles without screening for Bipolar Type II hypomanic episodes first.
@@ -312,6 +336,12 @@
 - **WHEN:** When facing a high-stakes task like studying for a final exam where partial progress feels worthless unless you complete enough to succeed.
 - **WHY:** Just as digging 5 feet of a 100-foot-deep well yields zero water, your brain categorizes small starts as completely wasted effort, causing "just get started" advice to trigger resistance and worsen procrastination over time.
 - **PROOF:** HealthyGamerGG ("How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)") uses the 100-foot well analogy to show why telling people to read one textbook line fails empirically and leaves procrastination getting worse, not better. ([source](https://www.youtube.com/watch?v=VBifDZwPiI4))
+
+### `MIND-220` — self_regulation_collapse (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce rigid all-or-nothing abstinence rules without slip-recovery margins in long-term habit or dietary adherence protocols.
+- **WHEN:** Strict streak-based or binary restraint regimes right after an objectively minor, single-instance slip or boundary breach.
+- **WHY:** Binary restraint frames any minor lapse as total failure of the regime (abstinence violation), collapsing perceived efficacy and triggering counterregulatory disinhibition ('what the hell, it is already ruined') that turns a small slip into full behavioral collapse.
+- **PROOF:** Polivy & Herman identified the counterregulatory 'what-the-hell' disinhibition effect, showing that dieters governed by rigid restraint spiral into excessive consumption and rule abandonment immediately following a small perceived abstinence violation. ([source](https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2020.00030/full))
 
 ### `MIND-058` — habit_adherence_under_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on agile Test-First Development (TFD) habits to hold under acute sleep loss, or treat high IDE syntax-edit activity as productive output.

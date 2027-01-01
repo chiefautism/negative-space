@@ -1,9 +1,9 @@
-# Parenting & Child Development (`86` walls · `3` code-provable [3.5%] · `83` informal-only · `7` Diamond S3)
+# Parenting & Child Development (`93` walls · `3` code-provable [3.2%] · `90` informal-only · `12` Diamond S3)
 
 > Whole-language failures, learned helplessness, fixed-mindset praise & SIDS  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
 
 ### `PED-156` — childcare_unit_economics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER accept a 5th, 9th, or 13th infant enrollment into a 1:4 ratio room without pre-selling the remaining 2-3 seats in the next staffing block
@@ -40,6 +40,30 @@
 - **WHEN:** When parents and private coaches commit children (mean specialization age 8.1 years) to year-round single-sport travel circuits for scholarship odds.
 - **WHY:** Selective media narratives of MLB surgical comebacks trick parents and teenagers into treating UCL reconstruction as performance enhancement while chasing scarce scholarships (11.7 Division I baseball scholarships total), causing early-specialized athletes to suffer significantly higher injury rates and shorter pro longevity than multi-sport peers.
 - **PROOF:** Dr. Christopher Ahmad (Columbia/AOSSM, 2012–2018): 51% of surveyed HS athletes believed Tommy John surgery should be done without injury to enhance performance and 31% of coaches / 25% of parents denied overuse causes UCL tears; among 747 MLB draft picks (2008–2016), single-sport athletes suffered more injuries (136 vs. 55, p<0.01) and played fewer games (300.8 vs. 362.8, p<0.01). ([source](https://foreonline.org/wp-content/uploads/2018/11/46.-Ahmad-Baseball-Specialization.pdf))
+
+### `PED-166` — motivation_pedagogy (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER attach promised, expected tangible rewards (certificates, gold stars, prizes) to an activity a child already chooses freely in order to reinforce intrinsic interest.
+- **WHEN:** Child already displays high baseline spontaneous engagement in drawing, reading, or play before an adult announces a contingent reward.
+- **WHY:** Per self-perception theory, an anticipated extrinsic contingency overjustifies the behavior, causing the child to re-attribute their participation to the prize rather than enjoyment—halving voluntary engagement once the reward is removed.
+- **PROOF:** Lepper, Greene, & Nisbett (JPSP 1973;28(1):129–137, N=51 preschoolers): 7–14 days later, children promised a "Good Player Award" before drawing spent 8.59% of classroom free-choice time drawing vs 16.73% for no-award controls and 18.09% for unexpected-award peers (F(1,48)=6.19, p<.025). ([source](https://www.heartofcharacter.org/wp-content/uploads/Undermining_Childrens_Intrinsic_Interest_with_Ext-1.pdf))
+
+### `PED-169` — youth_intervention (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enroll at-risk or delinquent youths in "Scared Straight" prison-visit or inmate-confrontation deterrence programs expecting fear to curb offending.
+- **WHEN:** School, court, or family refers an at-risk or pre-delinquent adolescent to a confrontational prison-awareness tour to deter crime.
+- **WHY:** Shock confrontations with adult inmates neither build prosocial coping skills nor resolve environmental drivers; instead they induce oppositional defiance, peer-status bravado, or criminal identity reinforcement, elevating recidivism above doing nothing at all.
+- **PROOF:** Petrosino et al. (Cochrane Database Syst Rev 2013, 9 randomized/quasi-randomized trials, 7 in meta-analysis): Scared Straight significantly increased official crime vs no-treatment controls (fixed-effect OR=1.68, 95% CI 1.20–2.36; random-effects OR=1.72, 95% CI 1.13–2.62; e.g., Finckenauer 1982 NJ: 41% vs 11%; Michigan D.O.C. 1967: 43% vs 17%). ([source](https://artefacts-discovery.researcher.life/full_text/DA-2/c5/c5ca5a7afdfc387088e0933662b84219/full_text/196e6ae89a871a041da5c92cf34cb299.pdf))
+
+### `PED-164` — motivational_attribution (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER praise children for innate intelligence or natural smartness after success instead of praising their effort, process, or strategy.
+- **WHEN:** A child solves an initial task easily and an adult wants to build confidence before the child faces harder, unfamiliar challenges.
+- **WHY:** Trait praise teaches that ability is fixed and that struggling proves stupidity; when difficulty arrives, intelligence-praised children avoid challenging tasks to protect the 'smart' label, suffer post-failure performance collapse, and conceal poor scores rather than seek help.
+- **PROOF:** Mueller & Dweck (1998), JPSP (6 studies with 5th graders) and Dweck (2011) Stanford Bing lecture: intelligence-praised children prioritized looking smart over learning, lost persistence and performed worse even on subsequent easier problems after encountering failure, and roughly 40% anonymously lied to inflate their reported scores. ([source](https://bingschool.stanford.edu/news/praising-intelligence-costs-childrens-self-esteem-and-motivation))
+
+### `PED-168` — motivation_pedagogy (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER praise a child's innate intelligence or fixed ability ("You're so smart!") after success to build academic confidence and persistence.
+- **WHEN:** Student succeeds on an initial task or test before encountering harder material where mistakes or failure occur.
+- **WHY:** Ability praise teaches children that competence is a static trait and self-worth depends on looking smart; when subsequent difficulty triggers failure, they diagnose themselves as lacking fixed ability and withdraw effort rather than adapting strategies.
+- **PROOF:** Mueller & Dweck (JPSP 1998;75(1):33–52, PMID 9686450, 6 studies with fifth graders): compared with effort praise, intelligence praise shifted children toward performance goals and fixed-trait beliefs, resulting in lower persistence, less enjoyment, more low-ability attributions, and worse task performance after failure. ([source](https://pubmed.ncbi.nlm.nih.gov/9686450/))
 
 ### `PED-056` — education_research_statistics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER fit single-level linear or logistic regression models to nested student-within-course datasets expecting a post hoc statistical fix.
@@ -131,6 +155,12 @@
 - **WHY:** Children who arrive primed via home literacy, pre-K, or private tutoring succeed in almost any print-rich workshop that does not extinguish motivation, masking the curriculum's failure to teach foundational decoding and outsourcing core instruction to family socioeconomic capital while widening achievement gaps for dyslexic and low-income students.
 - **PROOF:** 2020 SAP review (Marilyn Adams, Tim Shanahan) and Mark Seidenberg/Maryellen MacDonald postmortem (2024): Calkins cited a 30-percentage-point 2019 NYC test lead in 10-year TCRWP schools without releasing the school list, while SAP found Units of Study worked only for already-primed students, triggering >40 state reading laws. ([source](https://www.seidenbergreading.net/blog/calkins-legacy))
 
+### `PED-167` — motivation_pedagogy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume expected extrinsic rewards improve immediate task craftsmanship while the reward is still active and only backfire later after rewards stop.
+- **WHEN:** Adult offers a pre-announced prize or badge contingent on completing an open-ended creative or learning task.
+- **WHY:** Anticipating a completion reward immediately converts exploratory engagement into a minimum-effort hurdle to earn the prize, causing children to rush output and degrade quality even before the reward contingency ends.
+- **PROOF:** Lepper, Greene, & Nisbett (JPSP 1973, N=51): during the rewarded session itself, drawing counts did not differ (2.61 expected vs 2.44 unexpected vs 2.33 control), but blind judges rated expected-award drawings significantly worse in quality (2.18/5) than unexpected-award (2.85, t=3.01, p<.01) or no-award drawings (2.69, t=2.08, p<.05). ([source](https://www.heartofcharacter.org/wp-content/uploads/Undermining_Childrens_Intrinsic_Interest_with_Ext-1.pdf))
+
 ### `PED-120` — infant_night_feeding_schedule (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT drop night feeds abruptly before 6 to 9 months or skip tapering volume first and frequency second.
 - **WHEN:** When feeding a newborn (who needs feeds every 2-3 hours) or weaning night bottles once an infant reaches 6-9 months.
@@ -149,13 +179,19 @@
 - **WHY:** Swaddling restricts the infant's arm movement while sharing an adult sleep surface and compounds thermal insulation from caregiver body heat, elevating overheating, entrapment, and suffocation hazards compared to an arms-out safe sleeping bag.
 - **PROOF:** Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') explicitly prohibiting wrapping or swaddling during bed sharing and instructing caregivers to use an arms-out safe sleeping bag on cold nights. ([source](https://www.youtube.com/watch?v=QapnU6Zz-48))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (28)
 
 ### `PED-101` — family_neighborhood_and_peer_selection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER prioritize micro-optimizing inside-the-home parenting tactics over selecting the neighborhood, school, peer group, and community resources available to your child.
 - **WHEN:** When making major family decisions about where to live, which schools to choose, and which community or adult networks surround your child.
 - **WHY:** Out-of-home influences—specifically peer groups, other adults, neighborhoods, schools, and broader community resources—shape a child's life course far more powerfully than inside-the-home parenting practices once basic care is met.
 - **PROOF:** Dr. Russell Barkley (Maha channel, "Russell Barkley greatest 5 mins about #Parenting") citing Judith Rich Harris's 1996 book The Nurture Assumption on why where a family chooses to live outweighs anything done inside the home. ([source](https://www.youtube.com/watch?v=TknWODlAzvo))
+
+### `PED-170` — motivation_pedagogy (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay students piece-rate cash or points for solving intrinsically engaging puzzles or curiosity reading tasks expecting extrinsic pay to stack onto internal motivation.
+- **WHEN:** Learner already engages voluntarily with spatial puzzles or curiosity-driven tasks before an instructor introduces task-contingent cash or bonus points.
+- **WHY:** According to cognitive evaluation theory, controlling task-contingent payments shift the perceived locus of causality from internal autonomy and competence to external coercion, eroding baseline voluntary engagement once incentives cease.
+- **PROOF:** Deci (1971, detailed by PsychologyNotesHQ): undergraduates paid $1 per Soma puzzle solved during Session 2 spent significantly less free-choice time working on puzzles in Session 3 after payment ended compared with unpaid controls. ([source](https://www.psychologynoteshq.com/overjustification-effect/))
 
 ### `PED-053` — educational_wellbeing_nlp_triage (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT deploy default-thresholded pretrained multilingual transformers over tuned linear lexical baselines on low-resource multi-label stress narratives.
@@ -234,6 +270,12 @@
 - **WHEN:** When youth leagues assume parents track off-team pitches and count only official live-game throws toward daily limits.
 - **WHY:** Over four-fifths of caregivers cannot identify safe throwing guidelines and over half do not track counts, while warmup, bullpen, and catcher throws vanish from official totals—resulting in >90% tournament noncompliance and worst overuse violations in the youngest (8U) age groups.
 - **PROOF:** UF Health / Reintgen et al. (2021), Zaremski (2018), & Greiner et al. (2021) via PhillyVoice (July 2021) & Bullpen Report: 83% of surveyed caregivers of youth pitchers (ages 7–18) were unaware of safe pitching guidelines, 53% did not monitor pitch counts, 27% of children needed medical evaluation for arm pain, and >90% of 100 summer tournament teams (8U–14U) violated Pitch Smart (highest in 8U). ([source](https://www.phillyvoice.com/ulnar-collateral-ligament-injuries-baseball-pitching-counts-tommy-john/))
+
+### `PED-165` — generative_comprehension (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assign unguided free-form text summarization to children or untrained students expecting automatic comprehension gains over reading alone.
+- **WHEN:** School-age students or novices are told to 'write a summary' of a chapter without explicit training in main-idea extraction.
+- **WHY:** Without training, learners copy verbatim sentences when the text is open (skipping generative synthesis) or narrow memory encoding exclusively onto the few points summarized while sacrificing comprehension of the larger unsummarized remainder.
+- **PROOF:** Dunlosky et al. (2013) rated summarization low utility: Dyer et al. (1979) found zero overall benefit from summarizing without text because gains on summarized points were offset by losses on unsummarized text; Anderson & Thiede (2008) found no test benefit, whereas 6th graders needed five 45–50 min training sessions (Rinehart et al. 1986) to benefit. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
 
 ### `PED-085` — rule_loophole_lawyering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER issue detailed step-by-step procedural commands or debate literal wording technicalities with a loophole-seeking child outside emergencies.

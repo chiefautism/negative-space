@@ -1,9 +1,9 @@
-# Philanthropy, NGOs & Foreign Aid (`64` walls · `1` code-provable [1.6%] · `63` informal-only · `14` Diamond S3)
+# Philanthropy, NGOs & Foreign Aid (`71` walls · `1` code-provable [1.4%] · `70` informal-only · `17` Diamond S3)
 
 > PlayPump, Scared Straight backfire, free-goods market crush & overhead myths  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `AID-029` — nonprofit_director_standing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on a post-filing board vote removing a dissenting director to defeat their standing in a pending fiduciary-duty lawsuit.
@@ -46,6 +46,24 @@
 - **WHEN:** When designing "gamified" human-powered infrastructure intended to convert children's play into municipal or village utility output
 - **WHY:** Once novelty wears off or torque fatigue and concrete-apron injuries deter play, essential water demand forces adult women into degrading, mechanically inefficient sideways pushing or creates coercive child labor to keep storage tanks from running dry.
 - **PROOF:** UNICEF PlayPump Evaluation (Oct 2007): short piston strokes took ~4 hours of continuous pumping in Mozambique to fill a 2,500L tank; high starting torque exhausted primary school children and fast spinning over concrete bases caused cuts, a fractured arm, dizziness, and vomiting; adult women in Mozambique felt humiliated spinning roadside carousels, and Zambian adults paid children to spin it. ([source](https://www-tc.pbs.org/frontlineworld/stories/southernafrica904/flash/pdf/unicef_pp_report.pdf))
+
+### `AID-107` — juvenile_justice_deterrence (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy confrontational prison-tour or inmate-scare deterrence programs for at-risk or adjudicated youth instead of doing nothing.
+- **WHEN:** Juvenile justice agencies or nonprofits propose prison visits, inmate rap sessions, or shock deterrence tours for teenagers ages 13–18.
+- **WHY:** Instead of inducing fear-based compliance, aggressive prison confrontation normalizes criminal identity, introduces impressionable adolescents to criminogenic peer dynamics, and provokes reactance or status-seeking defiance—raising official arrest odds by roughly 1.7:1 compared to no intervention.
+- **PROOF:** Petrosino et al. (2013/2022 Cochrane/Campbell systematic review of 9 US RCTs, 1967–1992, N=946 aged 14–20; 7 trials pooled) found fixed-effect OR=1.68 (95% CI 1.20–2.36) and random-effects OR=1.72 (95% CI 1.13–2.62) for increased post-visit offending vs. controls (NJ Finckenauer 1982: 41% vs. 11%; MI DOC 1967: 43% vs. 17%). ([source](https://www.cochrane.org/evidence/CD002796_scared-straight-and-other-juvenile-awareness-programs-preventing-juvenile-delinquency))
+
+### `AID-109` — youth_mentoring_social_work (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER aggregate labeled "pre-delinquent" boys into multi-year intensive counseling and youth-club cohorts without tracking multi-decade iatrogenic health and crime outcomes.
+- **WHEN:** Social interventions identify high-risk youths early, label them as pre-delinquent, and deliver multi-year group activities and intensive casework.
+- **WHY:** Early clinical labeling induces stigma and expectation effects while group recreation concentrates high-risk peers together (deviancy training) and breeds dependency that collapses upon program termination, producing latent harms in adulthood that short-term evaluations miss.
+- **PROOF:** Cambridge-Somerville Youth Study (Cabot, late 1930s) randomized pre-delinquent boys to ~5.5 years of counseling, tutoring, medical aid, and youth clubs vs. untreated controls; Joan McCord's 30-year follow-up found statistically significantly higher repeat crime, alcoholism, mental illness, stress-related disease, and earlier mortality among treated men. ([source](https://cssh.northeastern.edu/sccj/research/cambridge-somerville-youth-study/))
+
+### `AID-113` — humanitarian_food_aid (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT inject large-scale in-kind commodity food aid shipments into regions with active or recent civil conflict without securing distribution against armed-group capture.
+- **WHEN:** Donors surge bulk grain or in-kind food shipments into fragile states experiencing active insurgencies or recent post-conflict instability.
+- **WHY:** Bulk, easily lootable food aid acts as a contestable rent and logistical subsidy that armed factions steal, tax at checkpoints, or sell to finance fighters—prolonging ongoing civil wars rather than stabilizing civilian welfare.
+- **PROOF:** Nunn & Qian (2014, American Economic Review 104(6): 1630–1666) instrumented U.S. food aid via U.S. wheat production shocks and recipient eligibility, finding that increased U.S. food aid significantly increased the incidence and duration of civil conflicts in recipient countries (most pronounced where recent conflict existed), with no robust effect on inter-state war. ([source](https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630))
 
 ### `AID-030` — attorney_general_indispensable_party (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER litigate or seek final dismissal of a nonprofit director's charitable-trust or self-dealing action without joining the State Attorney General.
@@ -209,7 +227,25 @@
 - **WHY:** Even near-flawless hardware logistics and high device uptime yield zero curricular test gains when teachers lack training and ongoing coaching to weave devices into daily lessons—and unstructured hardware exposure can paradoxically lower students' confidence in their own academic ability.
 - **PROOF:** IDB Experimental Evaluation of OLPC Peru ("Una Laptop por Niño", Dec 2011): despite 99% student laptop delivery, 92% device functionality at 18 months, and a 5-month cognitive ability lead, Math and Language standardized tests, enrollment, and attendance showed zero significant gains after 15 months, 2/3 of schools missed planned pedagogical visits, and student homework self-perception fell (76% vs. 79% control). ([source](https://edutechdebate.org/wp-content/uploads/2012/03/OLPC_Peru_IDB_Report_Synopsis.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+### `AID-108` — program_evaluation_methodology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on participant, parent, or teacher satisfaction surveys, post-session attitude scales, or uncontrolled short follow-ups to validate youth deterrence programs.
+- **WHEN:** Evaluators measure program success using post-workshop questionnaires, attitudinal inventories, staff enthusiasm, or single-group testimonials.
+- **WHY:** Emotional intensity and dramatic storytelling create strong immediate compliance signals on self-report attitude scales and impress observers, completely decoupling subjective approval from downstream criminal behavior measured against randomized no-treatment controls.
+- **PROOF:** Petrosino, Turpin-Petrosino & Buehler (2003, ANNALS AAPSS 589: 41–62): Illinois Menard (1979) received "unanimous support" from youth, parents, and teachers despite 17% vs. 12% police recontact; CA SQUIRES (Lewis 1983) improved all 8 attitude scales while arrests hit 81% vs. 67%; NJ's 1979 film claimed 16/17 (94%) 3-month success before Finckenauer (1982) RCT showed 41% vs. 11% reoffending. ([source](http://users.soc.umn.edu/~uggen/Petrosino_Annals_03.pdf))
+
+### `AID-111` — wash_appropriate_technology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER replace functioning or community-repairable handpumps with higher-cost, mechanically complex novelty water hardware to satisfy donor aesthetics or media narratives.
+- **WHEN:** Philanthropic campaigns pitch photogenic dual-use hardware upgrades for rural boreholes without side-by-side yield, capital-cost, and user-preference audits against local standard handpumps.
+- **WHY:** Packaging a pump inside a playground roundabout forces a shorter mechanical stroke and strips leverage, cutting output 3–5x while quadrupling capital cost and displacing serviceable local handpumps—leaving communities with less water per unit effort and fewer total boreholes funded.
+- **PROOF:** SKAT Mozambique (Obiols & Erpf 2008) & UNICEF (Oct 2007): 71 of 100 PlayPumps went onto existing boreholes—43 replacing working or easily repairable handpumps (including 2-month-old Afridevs); unit cost rose from $6,500 to ~$14,000 (4x conventional boreholes), stroke shrank to 6.5 cm vs. 22 cm Afridev (625 L/h actual vs. 1,400 L/h claimed), raising fetch time from 47 to 114 min, with 63% of Zambian sites unconsulted and preferring removed handpumps. ([source](https://objectsindevelopment.net/wp-content/uploads/2011/04/10-problems-with-the-PlayPump.pdf))
+
+### `AID-112` — human_factors_aid_engineering (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT couple essential adult water or utility extraction to children's play ergonomics or unpressurized elevated storage tanks sized for surplus that never materializes.
+- **WHEN:** Designers assume children's daytime play will pre-fill overhead community tanks before early-morning and evening adult fetch peaks.
+- **WHY:** Play does not coincide with peak household water draw or rainy days, so tanks remain empty and every liter must be pumped by stooped adults fighting piston resistance plus 7 m of extra gravitational head for zero storage buffer—exhausting women and excluding elderly or pregnant users.
+- **PROOF:** SKAT (2008) & UNICEF (2007): 0% of inspected Mozambique PlayPump tanks stored excess water and 75% of Zambia/Mozambique communities pumped solely to fill containers directly—forcing women to bend over a 60 cm wheel and lift water 7 m (20 ft) vertically into empty tanks only to drop back down; 26/26 Mozambique adult communities disliked operation and 15/26 reported back pain. ([source](https://objectsindevelopment.net/wp-content/uploads/2011/04/10-problems-with-the-PlayPump.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `AID-059` — rct_usage_log_causal_inversion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER treat within-treatment observational regressions or naive mediation on post-assignment usage logs as causal proof of intervention harm in an RCT.
@@ -360,6 +396,12 @@
 - **WHEN:** When high-profile endorsements or public-private partnerships accelerate procurement of patented "silver bullet" humanitarian technologies
 - **WHY:** Photogenic donor narratives mask elementary throughput-physics shortfalls and 4x opportunity costs, crowding out proven, locally repairable infrastructure while locking ministries into opaque, uncompetitive vendor bundles.
 - **PROOF:** The Guardian (Nov 24, 2009): backed by a $60M PEPFAR partnership ($10M direct U.S. gov) and celebrity donors, PlayPump's advertised target (2,500 people/pump at Sphere's 15L/day minimum) required 27 hours/day of continuous play (realistic 2h/day serves ~200 people, mismatched with morning/evening draw), while WaterAid noted $14,000/unit (excluding drilling) cost as much as four conventional handpump wells. ([source](https://www.theguardian.com/commentisfree/2009/nov/24/africa-charity-water-pumps-roundabouts))
+
+### `AID-110` — youth_prevention_education (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT scale standardized uniformed-officer classroom drug-resistance curricula expecting measurable reductions in adolescent alcohol, tobacco, or illicit drug initiation.
+- **WHEN:** School districts or donors fund lecture-style police-led substance-abuse prevention curricula across entire grade cohorts based on intuition and institutional popularity.
+- **WHY:** Didactic lecture formats delivered by authority figures fail to alter peer social norms or refusal-skill self-efficacy under real peer pressure, consuming school instructional hours and prevention budgets with near-zero behavioral effect.
+- **PROOF:** West & O'Neal (2004, American Journal of Public Health 94(6): "Project D.A.R.E. Outcome Effectiveness Revisited") meta-analyzed longitudinal D.A.R.E. evaluations and found overall weighted effect sizes across alcohol, tobacco, and illicit drug use were extremely small and statistically nonsignificant. ([source](https://pubmed.ncbi.nlm.nih.gov/15249310/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

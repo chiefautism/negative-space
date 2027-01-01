@@ -1,9 +1,9 @@
-# Sports Science & Biomechanics (`92` walls · `2` code-provable [2.2%] · `90` informal-only · `8` Diamond S3)
+# Sports Science & Biomechanics (`103` walls · `2` code-provable [1.9%] · `101` informal-only · `13` Diamond S3)
 
 > ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (20)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `SPORT-051` — sideline_staff_liability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume ordinary-negligence claims by an assigned athletic trainer against a hockey club or player will remain dismissed under a willful-and-wanton bar.
@@ -23,11 +23,41 @@
 - **WHY:** Courts reject legally impermissible zero-FMV damages theories and unsubstantiated opinions asserting late PED-scandal publicity outweighed earlier promotional value, resulting in partial exclusion of expert testimony on motions in limine.
 - **PROOF:** Landis v. Tailwind Sports Corp. (D.D.C. 2017): Court excluded government expert opinions that USPS cycling sponsorship FMV was zero or that negative PED publicity necessarily outweighed prior sponsorship benefits. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
+### `SPORT-150` — return_to_play_load_management (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER aggressively slash chronic training volume ("cotton-wool" rest) to protect fragile or rehabilitating athletes before returning to competition
+- **WHEN:** Injured or "injury-prone" athletes held on low-load rest protocols and then cleared into full team practices or match minutes without rebuilding their 4-week rolling chronic load
+- **WHY:** De-loading shrinks the 4-week chronic workload denominator ("fitness buffer"); once the athlete re-enters normal competition demands, that previously routine match load immediately produces an acute:chronic ratio spike >=1.5x, creating a recurring breakdown loop.
+- **PROOF:** Blanch & Gabbett (2016, Br J Sports Med, PMID 26701923) demonstrated a strong polynomial relationship (R^2=0.53) between acute:chronic workload ratio spikes (>=1.5x) and subsequent injury likelihood across cricket, rugby league, and Australian rules football, driven either by sudden acute jumps or chronic load decay during rehab. ([source](https://pubmed.ncbi.nlm.nih.gov/26701923/))
+
+### `SPORT-152` — acl_rehabilitation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER clear young athletes (ages 15-30) for knee-strenuous sports before 9 months post-ACLR simply because they passed >90% muscle symmetry tests early
+- **WHEN:** Motivated adolescent or young-adult athletes hitting >90% quadriceps and hop symmetry batteries at 5 to 8 months post-ACL reconstruction and requesting early RTS clearance
+- **WHY:** Muscular torque symmetry recovers faster than biological graft incorporation, revascularization, and ligamentization; loading a biologically immature graft in pivoting sport before 9 months bypasses the protection of functional strength symmetry.
+- **PROOF:** Beischer et al. (2020, J Orthop Sports Phys Ther prospective cohort, n=159, PMID 32005095) showed returning before 9 months carried a 6.7-fold higher second ACL injury rate (HR=6.7, 95% CI 2.6-16.7, p<0.001), while symmetrical muscle function and quadriceps strength showed no protective association when returning early. ([source](https://pubmed.ncbi.nlm.nih.gov/32005095/))
+
+### `SPORT-156` — endurance_intensity_distribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT concentrate endurance training in Zone 3 threshold ("gray zone") or pure high-volume blocks when trying to raise VO2peak and lactate-threshold power in trained athletes
+- **WHEN:** Well-trained runners, cyclists, or triathletes executing most sessions at moderate-hard "sweet-spot" threshold intensity (or 9+ weeks of pure HIIT) expecting superior aerobic adaptation
+- **WHY:** Chronic Zone 3 threshold work generates high sympathetic stress and glycogen depletion that prevents true autonomic recovery between days without providing the maximal stroke-volume and mitochondrial stimulus of Zone 5 HIIT, stalling VO2peak while accumulating fatigue (and prolonged HIIT-only triggers catabolic mass loss and illness).
+- **PROOF:** Stöggl & Sperlich (2014, Front Physiol 9-wk RCT, n=48 endurance athletes with VO2peak 62.6 mL/min/kg, PMID 24550842) found Polarized training (~80% low / ~20% HIIT) boosted VO2peak +11.7% (+6.8 mL/min/kg, p<0.001), TTE +17.4%, peak power +5.1%, and velocity at 4 mmol/L +8.1%, whereas Threshold and High-Volume groups showed no significant gains in VO2peak, TTE, or peak velocity/power (p>0.05), and 9-wk HIIT-only caused -3.7% body mass loss (p<0.001). ([source](https://pubmed.ncbi.nlm.nih.gov/24550842/))
+
 ### `SPORT-138` — athlete_energy_availability_red_s (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER prescribe birth-control pills to induce artificial bleeding or "water weight loss" in an amenorrheic athlete without reversing Relative Energy Deficiency in Sport (RED-S).
 - **WHEN:** When a female endurance or aesthetic-sport athlete presents with secondary amenorrhea while training under strict weight targets.
 - **WHY:** Exogenous oral contraceptives produce artificial withdrawal bleeds that create the illusion of restored menstrual health while masking severe low energy availability, endogenous hormone suppression, and accelerated bone-mineral loss, allowing catastrophic stress fractures and osteoporosis to progress unchecked.
 - **PROOF:** Mary Cain / Nike Oregon Project postmortem (Sports Illustrated, Nov 13, 2019): Recruited at age 17 in 2013 and pressured toward an arbitrary 114 lb target, Cain lost her period for 3 years, was handed physician-sample birth-control pills in April 2015 without a full physical exam, fractured 5 bones from osteoporosis, and developed suicidal ideation. ([source](https://www.si.com/track-and-field/2019/11/13/mary-cain-nike-oregon-project-toxic-culture-alberto-salazar-abuse-investigation))
+
+### `SPORT-146` — warmup_neuromuscular_potentiation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT prescribe static stretching (>=60 s per muscle group) as the sole or final warm-up immediately before maximal strength, sprint, or explosive power output
+- **WHEN:** Pre-competition or pre-lift warm-ups for 1RM strength, vertical jump, or sprint events where athletes hold static stretches >=60 s without subsequent dynamic potentiation
+- **WHY:** Prolonged acute static stretching triggers a sigmoidal dose-dependent reduction in neural drive and musculotendinous unit stiffness, impairing peak cross-bridge force transmission and rate of force development even as passive range of motion increases.
+- **PROOF:** Simic et al. (2013, Scand J Med Sci Sports, meta-analysis of 104 studies, PMID 22316148) reported pooled acute decrements of -5.4% in maximal strength (95% CI -6.6% to -4.2%), -1.9% in power, and -2.0% in explosive performance regardless of age, sex, or fitness level. ([source](https://pubmed.ncbi.nlm.nih.gov/22316148/))
+
+### `SPORT-155` — recovery_hypertrophy_signaling (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT perform routine post-exercise cold water immersion (ice baths) after resistance training sessions during strength or hypertrophy blocks
+- **WHEN:** Strength and hypertrophy training blocks where athletes take 10-minute cold plunges immediately post-workout to reduce delayed-onset muscle soreness
+- **WHY:** Acute post-exercise vasoconstriction and tissue cooling suppress transient inflammatory and ribosomal S6 kinase (p70S6K) signaling along with satellite cell recruitment needed for myonuclear addition, trading acute soreness relief for blunted long-term myofibrillar hypertrophy and strength.
+- **PROOF:** Roberts et al. (2015, J Physiol, n=21 12-wk RCT + n=9 biopsy crossover, PMID 26174323) showed 10 min post-lift CWI blunted p70S6K phosphorylation and NCAM+/Pax7+ satellite cell expansion (p<0.05), blocking 12-week gains in Type II fiber cross-sectional area (+17% active recovery vs non-significant CWI), myonuclei (+26% ACT only), and isokinetic work (+19% ACT only). ([source](https://pubmed.ncbi.nlm.nih.gov/26174323/))
 
 ### `SPORT-052` — concussion_mdl_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT oppose multidistrict centralization of athlete concussion litigation solely on low initial filing counts or assume product claims stay separate automatically.
@@ -107,6 +137,24 @@
 - **WHY:** Outlawing specific dehydration tools while preserving dehydrated weigh-in certification simply shifts fighters to covert fluid restriction, hot baths, and unmonitored outdoor runs; effective prevention requires locking a hydrated baseline early in the season (refractometer USG <= 1.020), enforcing a body-fat floor, and capping weekly weight-descent velocity.
 - **PROOF:** 1998 CDC/NCAA Wrestling Weight Management overhaul (post-3 deaths in 33 days in Nov–Dec 1997) & Coroner Sarah Linton's 2020 Jessica Lindsay recommendations: NCAA replaced scale-only rules with supervised refractometer hydration certification (USG <= 1.020), a 5% body-fat floor, and a 1.5%/week max descent rate, while Linton urged mandatory pre-fight early weight tracking. ([source](https://note.com/dr_yutai/n/n7dda4fc15659?hl=en))
 
+### `SPORT-148` — injury_prevention_warmup (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on pre-exercise static or PNF stretching without dynamic follow-up drills to prevent all-cause or overuse athletic injuries
+- **WHEN:** Team or individual injury-prevention protocols built around passive static or PNF stretching before field or court sessions without dynamic activation
+- **WHY:** Acute static and PNF stretching produce only transient (<30 min) shifts in stretch tolerance and tendon compliance while depressing immediate muscle activation, providing no protection against overuse or all-cause tissue injury unless paired with dynamic activity.
+- **PROOF:** Behm et al. (2016, Appl Physiol Nutr Metab systematic review, PMID 26642915) found immediate performance drops after static (-3.7%; -4.6% at >=60 s vs -1.1% at <60 s) and PNF (-4.4%) stretching compared to dynamic stretching (+1.3%), with ROM gains lasting <30 min and no clear reduction in all-cause or overuse injuries. ([source](https://pubmed.ncbi.nlm.nih.gov/26642915/))
+
+### `SPORT-149` — flexibility_dosage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT escalate static stretching volume past 4 minutes per session or 10 minutes per week, or push into high stretch intensity, expecting extra flexibility gains
+- **WHEN:** Mobility blocks prescribing high-pain static holds or 20-30+ minutes per week per muscle group to break through flexibility plateaus
+- **WHY:** Range-of-motion adaptation saturates at a low cumulative time threshold independent of stretch intensity, frequency, age, or training status; excess volume and painful intensity trigger protective stretch reflexes and wasted session load for zero additional ROM gain.
+- **PROOF:** Ingram et al. (2025, Sports Med meta-analysis and multivariate meta-regression of 189 studies, n=6,654 adults, PMID 39614059) showed flexibility gains maximized at 4 min/session acute (Hedges' g=0.63) and 10 min/week chronic (g=0.96), with zero additional benefit from higher volume, intensity, or weekly frequency (p>0.05). ([source](https://pubmed.ncbi.nlm.nih.gov/39614059/))
+
+### `SPORT-153` — youth_sport_specialization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT specialize youth athletes (ages 7-18) into a single year-round sport or let weekly organized sports hours exceed their age in years
+- **WHEN:** Pre-adolescent and adolescent athletes playing one sport >8 months/year or logging >12-16 organized weekly hours at age 11-15 to chase elite club selection
+- **WHY:** Repetitive single-plane joint loading on open physes and immature apophyses concentrates cumulative microtrauma without cross-motor neuromuscular variability, elevating serious overuse injuries (spondylolysis, osteochondritis dissecans, UCL/ACL stress) independently of total training hours.
+- **PROOF:** Jayanthi et al. (2015, Am J Sports Med case-control study, n=1,190 ages 7-18, PMID 25646361) showed single-sport specialization independently increased injury odds (OR 1.27, p<0.01) and serious overuse injury odds (OR 1.36, p<0.01), while training more hours/week than age in years doubled serious overuse injury odds (OR 2.07, p<0.001). ([source](https://pubmed.ncbi.nlm.nih.gov/25646361/))
+
 ### `SPORT-054` — athlete_infection_triage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT manage worsening or reddened focal foot pain in a football player solely with conservative ingrown-toenail care for a week without physician referral.
 - **WHEN:** When a high school football player presents with persistent right foot pain initially attributed to an ingrown toenail under athletic trainer care.
@@ -125,7 +173,7 @@
 - **WHY:** Dynamic forearm and shoulder muscles shield the elbow's UCL from valgus stress; once fatigue sets in, muscular stabilization collapses and passive ligament tissue absorbs peak ballistic torque—a failure accelerated because 74%–80% of youth players normalize throwing pain and nearly half are urged to play through it.
 - **PROOF:** Olsen et al. (2006), Makhni et al. (2015), & Andrews Sports Medicine (2016): High schoolers rose from 3% of Dr. James Andrews' Tommy John surgeries in 1996 to 32% by 2008; pitchers regularly throwing with arm fatigue had ~36x higher surgery odds (OR 36.18), and 47% of 203 surveyed NJ youth players (ages 8–18) were encouraged to play through arm pain. ([source](https://www.andrewssportsmedicine.com/media/specialization-taking-a-toll-on-young-baseball-players))
 
-## Tier A — Empirical Failure Modes & Postmortems (70)
+## Tier A — Empirical Failure Modes & Postmortems (73)
 
 ### `SPORT-039` — concussion_injury_risk_modeling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use peak rotational acceleration as the primary or standalone classifier for human concussion risk ahead of peak linear acceleration.
@@ -324,6 +372,24 @@
 - **WHEN:** When school boards or state regulators draft return-to-play clearance rules across urban and rural athletic districts.
 - **WHY:** Vague "healthcare provider" clauses allow clinicians untrained in concussion management to rubber-stamp premature returns, while strict neurologist-only mandates in rural districts without accessible local athletic trainers create bottlenecks that incentivize under-reporting and informal circumvention.
 - **PROOF:** CDC National Center for Injury Prevention and Control evaluation of Washington (Lystedt Law) and Massachusetts Return-to-Play policies (via Elite Learning, 2022) & SportsMD (2026): While all 50 U.S. states enacted SRC laws by 2017 covering 44M U.S. youth athletes (1.1M–1.9M concussions/yr), NCIPC flagged ambiguous stakeholder roles, inconsistent clearance-provider rules, and rural specialist scarcity as key execution gaps. ([source](https://www.sportsmd.com/concussions-head-injuries/second-impact-syndrome/))
+
+### `SPORT-147` — warmup_neuromuscular_potentiation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a 30-to-90-minute rest window after pre-session static stretching restores maximal isometric quadriceps force output
+- **WHEN:** Scheduling prolonged static stretching 1 to 2 hours before competition or maximal isometric testing on the assumption that neuromuscular fatigue clears rapidly
+- **WHY:** Stretch-induced increases in muscle-tendon compliance and central muscle inactivation persist in lockstep with elevated joint range of motion for at least 120 minutes, keeping peak isometric torque blunted long after the warm-up ends.
+- **PROOF:** Power et al. (2004, Med Sci Sports Exerc, n=12, PMID 15292748) demonstrated overall quadriceps MVC torque drops of 9.5% and 5.4% muscle inactivation via interpolated twitch technique, with MVC force remaining depressed by 10.4% at 120 minutes post-stretch alongside a persistent 6% ROM increase. ([source](https://pubmed.ncbi.nlm.nih.gov/15292748/))
+
+### `SPORT-151` — gps_external_load_monitoring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT track total running distance alone while ignoring 3-week acceleration counts and chronic high-speed running exposure
+- **WHEN:** GPS load-monitoring dashboards capping total weekly kilometers in field sports while overlooking repeated accelerations/decelerations or chronic sprint-distance readiness
+- **WHY:** Repetitive acceleration and eccentric braking impose extreme localized neuromuscular micro-trauma invisible to total distance metrics, whereas omitting progressive chronic high-speed running leaves hamstrings unconditioned when match sprint spikes occur (and ACWR spikes of 1.76-1.77 even drive RR=4.98 contact injuries).
+- **PROOF:** Bowen et al. (2017, Br J Sports Med, n=32 elite youth footballers over 52 player-seasons) found 3-week accelerations >=9,254 yielded the highest overall (RR=3.84) and non-contact (RR=5.11) injury risk, while high acute high-speed distance with low chronic HSD raised non-contact risk (RR=2.55) vs high chronic HSD (RR=0.47). ([source](https://braceworks.ca/wp-content/uploads/2016/08/Br-J-Sports-Med-2016-Bowen-bjsports-2015-095820.pdf))
+
+### `SPORT-154` — youth_sport_specialization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT displace youth free play with structured training (>2:1 organized-to-free-play hours) or misattribute overuse injuries to adolescent growth spurts
+- **WHEN:** Youth development academies replacing self-paced unstructured free play with coach-driven drills while dismissing tendon/bone pain as unavoidable "growing pains"
+- **WHY:** Unstructured free play enables self-regulated fatigue pauses and multi-directional motor learning, whereas coach-paced drills lock athletes into sustained repetitive overload—disproportionately driving chronic overuse and reinjuries (29% of injuries) especially in young female athletes.
+- **PROOF:** Jayanthi et al. (2015, AJSM, PMID 25646361) found identical growth rates in injured vs uninjured youth (4.8 vs 4.8 cm/y, p=0.96) but elevated serious overuse odds at >2:1 organized:free-play hours (OR 1.87, p<0.01); Jayanthi et al. (2020, OJSM 3-yr longitudinal, n=579, PMID 32637428) confirmed >2:1 risk (p<0.001) and heightened female risk for all (p=0.01) and overuse injuries (p=0.02). ([source](https://pubmed.ncbi.nlm.nih.gov/32637428/))
 
 ### `SPORT-025` — deep_squat_meniscal_ligament_stress (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT default to deep squats past parallel when training for general knee health or post-injury knee stability.

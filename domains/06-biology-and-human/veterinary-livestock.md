@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`94` walls · `0` code-provable [0.0%] · `94` informal-only · `7` Diamond S3)
+# Veterinary, Pets & Livestock (`104` walls · `0` code-provable [0.0%] · `104` informal-only · `8` Diamond S3)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `VET-061` — feed_ingredient_insurance (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a Commercial General Liability (CGL) policy containing a total pollution exclusion to fund defense or indemnity for defective or contaminated livestock feed-fat deliveries.
@@ -28,6 +28,12 @@
 - **WHEN:** Enforcing species-selective feed bans against pathogens with sub-gram oral infectious doses across multi-species agricultural supply chains
 - **WHY:** When a pathogen transmits orally at gram-scale doses, trace dust, shared augers, and unpurged mixing lines from legal non-ruminant rations continuously cross-contaminate cattle feed in shared mills, sustaining an epidemic years after the nominal species ban.
 - **PROOF:** FAO Manual on BSE (Wilesmith, 1998): oral exposure studies showed 1 g wet-weight infected brain transmitted BSE; after the July 1988 UK ruminant-only feed ban left MBM legal for pigs and poultry in mixed-feed mills, cross-contamination produced thousands of Animals Born After the Ban (BABs: 11,704 in 1988/89; 6,606 in 1989/90; 1,743 in 1990/91) until mammalian protein was banned for all farm animals in April 1996. ([source](https://www.fao.org/4/w8656e/w8656e00.htm))
+
+### `VET-213` — feline_emergency_care (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT use cold or cool water to bathe or actively cool a pyrexic cat presenting with permethrin spot-on tremors or seizures
+- **WHEN:** A cat presenting with muscle fasciculations (86%), hyperesthesia (41%), seizures (33%), and fever (29%) after permethrin exposure
+- **WHY:** Bathing strips evaporative heat during sedation/muscle relaxation and drives body temperature down; hypothermia paradoxically accentuates pyrethroid prolongation of axonal sodium-channel depolarization, worsening neurotoxicity, whereas controlling tremors resolves the secondary muscle-heat pyrexia without active cooling.
+- **PROOF:** Boland & Angles (J Feline Med Surg 2010, PMC10911430) reviewed 42 feline permethrin cases where 29% presented with pyrexia, yet hypothermia became the #1 hospital complication (29% overall; 88% post-bathing in Dymond & Swift), noting hypothermia directly increases permethrin's activity at sodium channels while pyrexia resolved spontaneously once tremors were controlled. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10911430/))
 
 ### `VET-057` — livestock_interstate_transit (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume the delivering rail carrier escapes liability for initial-carrier negligence—or sue as a beneficial owner without written bill-of-lading assignment—in interstate livestock shipments.
@@ -197,6 +203,36 @@
 - **WHY:** Long-lock OOH contracts trap first-opinion clinics in high-cost, captive emergency routing with no competitive exit ramp, drawing direct antitrust intervention and rendering multi-year exit-fee clauses legally unenforceable.
 - **PROOF:** Under the UK CMA Veterinary Services Market Investigation Order 2026, third-party out-of-hours emergency care contracts for first-opinion practices are banned from enforcing notice periods longer than 12 months or imposing unreasonable termination fees, with large providers subject to formal compliance reporting. ([source](https://www.gov.uk/guidance/out-of-hours-veterinary-businesses-tell-the-cma-youre-complying-with-the-veterinary-services-market-investigation-order-2026))
 
+### `VET-215` — canine_nephrotoxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on a "safe grape count" or dismiss baking cream of tartar, homemade playdough, or tamarind ingestion in dogs while equating them with commercial grape juice/wine
+- **WHEN:** Any canine ingestion of grapes, raisins, tamarind paste, cream of tartar, or homemade salt-dough/playdough regardless of small piece count
+- **WHY:** Dogs take up tartaric acid into proximal renal tubular cells via OAT-1 but lack OAT-4 to secrete it into urine, causing intracellular tubular necrosis; tartaric acid concentration varies dramatically across grape cultivars and ripeness, invalidating fixed per-kg dose cutoffs while leaving detartrated wine/juice largely nontoxic.
+- **PROOF:** VPIS (2021) citing Wegenast et al. (JAVMA 2021;258(1):706-707) established tartaric acid as the nephrotoxin shared by grapes, raisins, cream of tartar, and tamarinds while noting commercial wine and grape juice are detartrated; Cook et al. (J Vet Intern Med 2025, PMC12398224) report 6.7% (8/120) AKI incidence and 12.5% (1/8) AKI fatality after grape ingestion. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12398224/))
+
+### `VET-216` — feline_critical_care (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat minoxidil-induced feline pleural effusion and hypotension with aggressive furosemide boluses or rapid crystalloid fluid resuscitation
+- **WHEN:** A cat with dyspnea, hypothermia (35 °C), bilateral pulmonary crackles/pleural effusion, and systolic hypotension (<90 mmHg) after topical minoxidil exposure
+- **WHY:** Minoxidil opens arteriolar ATP-sensitive K+ channels causing profound vasodilation alongside sodium/water retention; loop diuretics strip preload and deepen distributive shock into fatal hypotension, whereas volume loading leaks across dilated vasculature to exacerbate pleural effusion unless alpha/beta vasopressors (or hemodialysis) restore vascular tone.
+- **PROOF:** Song et al. (Vet Med Praha 2022, PMC11296221) reported a 4-year-old cat with minoxidil-induced pulmonary edema, pleural effusion, and SAP 80 mmHg in which two 2 mg/kg IV furosemide boluses + dobutamine crashed SAP to 58 mmHg with 6%–8% dehydration and 210 bpm tachycardia, while subsequent LRS fluid resuscitation worsened pleural effusion until 3 days of dopamine + norepinephrine CRI stabilized the cat. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11296221/))
+
+### `VET-218` — feline_pharmacology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer cimetidine as an adjunct CYP450 inhibitor in cats (or dogs) with acetaminophen toxicosis
+- **WHEN:** Emergency management of acetaminophen ingestion in cats presenting with muddy-brown mucous membranes or Heinz-body hemolysis
+- **WHY:** Although legacy protocols proposed cimetidine to block CYP450 oxidation of acetaminophen to NAPQI, it fails clinically and directly inhibits feline N-acetyltransferase (NAT1), impairing detoxification and prolonging lethal methemoglobin formation when N-acetylcysteine, ascorbic acid, or methylene blue are required instead.
+- **PROOF:** Hovda & Brutlag (Merck Veterinary Manual, reviewed Jul 2024 / updated May 2025) explicitly advise against cimetidine in feline and canine acetaminophen toxicosis, citing experimental evidence that cimetidine is therapeutically ineffective against NAPQI and inhibits N-acetyltransferase (NAT1) in cats, prolonging methemoglobinemia. ([source](https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals))
+
+### `VET-219` — feline_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT dismiss facial/paw edema as anaphylaxis or assume an empty acetaminophen bottle is harmless around cats and kittens
+- **WHEN:** A cat or kitten presenting with acute head/conjunctival/paw swelling, hypothermia, muddy-brown gums, or dark-brown urine without known pill dosing
+- **WHY:** Cats lack high-affinity acetaminophen glucuronyl transferase, saturate low-capacity sulfation, lack erythrocyte methemoglobin reductase, and possess 8 reactive hemoglobin sulfhydryl groups (vs 2–4 in other species), so trace powder residue triggers rapid methemoglobinemia, Heinz bodies, and microvascular edema that mimics allergic angioedema or trauma.
+- **PROOF:** Allen (Can Vet J 2003, PMC340185) documented fatal collapse, severe subcutaneous head/conjunctival/thoracic edema, and dark-brown methemoglobinuria (3,820 μmol/L urine acetaminophen) in a 6–8 week kitten given only an empty acetaminophen bottle as a toy; Merck Veterinary Manual (2024/2025) notes feline signs can begin at just 10 mg/kg (typically 40–50 mg/kg vs >100 mg/kg in dogs). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC340185/))
+
+### `VET-220` — canine_pharmacology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prescribe or refill human commercial oral gabapentin liquid solutions for dogs without verifying the formulation is xylitol-free
+- **WHEN:** Dispensing or refilling liquid gabapentin via human pharmacies for small dogs, puppies, or multi-dose anxiety/pain regimens
+- **WHY:** While gabapentin itself has no established lethal dose in dogs, human pediatric/adult oral solutions use 300 mg/mL xylitol as a vehicle; just 0.33 mL/kg delivers 100 mg/kg xylitol, triggering massive canine insulin release, refractory hypoglycemia, and fulminant hepatic necrosis.
+- **PROOF:** Hovda & Brutlag (Merck Veterinary Manual, reviewed Jul 2024 / updated May 2025) warn that commercial human oral gabapentin solutions can contain 300 mg/mL of xylitol, which reaches the canine toxic threshold of 100 mg/kg at very small volumes in toy/small dogs or accidental overdoses. ([source](https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals))
+
 ### `VET-059` — forage_botulism_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT feed suspect baled Sudan hay to confined dairy cattle without retaining unopened bales, and NEVER commingle tissue, forage, and water samples during post-mortem botulism investigation.
 - **WHEN:** When corralled dairy cows with no pasture access develop acute "slobbering," staggering, or overnight mortality after starting newly purchased baled Sudan hay.
@@ -293,7 +329,13 @@
 - **WHY:** Cats are highly neophobic eaters; sudden diet swaps frequently induce complete food refusal, and fasting in cats triggers hepatic lipidosis (fatty liver damage/failure), compounding any primary illness.
 - **PROOF:** Dr. Christian K. ('10 Mistakes Cat Owners Make', part 2 & part 3) warns that slamming down a new diet causes finicky cats to refuse food, risking liver failure or liver damage from hepatic lipidosis. ([source](https://www.youtube.com/watch?v=7if-l0dZVk4))
 
-## Tier A — Empirical Failure Modes & Postmortems (37)
+### `VET-217` — feline_toxicology (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow cats onto pillows, bedding, or furniture contacted by scalp/beard topical minoxidil or Aminexil/Nanoxidil/Neoxyl serums even when bottles are locked away
+- **WHEN:** Households where a person applies topical hair- or beard-regrowth solutions before sleeping or resting on shared upholstery
+- **WHY:** Minoxidil residue transfers invisibly from treated hair/skin onto fabric and transfers onto feline coat/paws; because cats self-groom and clear minoxidil poorly, sub-drop oral/dermal micro-exposures trigger delayed, prolonged K+-ATP channel vasodilation, pulmonary edema, and cardiac arrest up to 12 hours later.
+- **PROOF:** ASPCA (2026) documents fatal and severe feline poisonings from cats merely lying on minoxidil-contaminated pillowcases and grooming themselves, noting onset can be delayed up to 12 hours and warning that OTC Aminexil, Nanoxidil, and Neoxyl formulations carry similar risks; Ahn et al. (Vet Sci 2024, PMC11511512) note less than a few drops can kill a cat (vs lowest symptomatic dog dose 0.79 mg/kg). ([source](https://www.aspca.org/news/minoxidil-and-pets-what-you-need-know))
+
+## Tier A — Empirical Failure Modes & Postmortems (40)
 
 ### `VET-212` — export_regulatory_arbitrage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT enact a domestic feed ban on hazardous animal protein while leaving export channels open for surplus banned stock
@@ -348,6 +390,24 @@
 - **WHEN:** When triaging a ~1-month-old rescued puppy that fails to track motion, stares blankly, and circles while vocalizing.
 - **WHY:** Visual blindness produces blank staring and stress-induced circling in unmapped spaces even when auditory and olfactory pathways are intact and fully responsive to sound-guided training.
 - **PROOF:** StackExchange Pets Q&A ("One month old puppy pacing in circles and crying", 70-vote veterinary diagnosis) where a 1-month-old stray assumed unresponsive was diagnosed as blind with intact hearing. ([source](https://pets.stackexchange.com/questions/29900/one-month-old-puppy-pacing-in-circles-and-crying))
+
+### `VET-214` — feline_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER euthanize a permethrin-intoxicated cat solely because tremors, convulsions, or blindness persist beyond 24–48 hours of care
+- **WHEN:** Hospitalized cats showing continuous coarse tremors, refractory seizures, or transient blindness (12%) at 24–72 hours post-exposure
+- **WHY:** Because cats metabolize cis-permethrin slowly without glucuronidation, reversible sodium-channel blockade persists for 2–7 days without causing permanent structural brain injury; mistaking prolonged clearance or temporary cortical blindness for irreversible CNS damage causes preventable euthanasia.
+- **PROOF:** Sutton, Bates & Campbell (VPIS UK, J Feline Med Surg 2007, PMC10822630) analyzed 286 feline permethrin spot-on cases: 96.9% became symptomatic and 87.8% had increased muscular activity, with convulsions lasting a mean of 38.9 h (up to 5 days), tremors 32 h (up to 3 days), and recovery averaging 61.5 h (up to 7 days), yet 89.5% survived; Di Pietro et al. (Toxics 2022, PMC9029646) discharged 9/9 refractory cats within 24–54 h using 20% IV lipid emulsion. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822630/))
+
+### `VET-221` — canine_toxicology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT stop GI decontamination after a single activated charcoal dose in canine naproxen ingestion based on ibuprofen's short half-life
+- **WHEN:** Dogs ingesting human naproxen tablets/suspensions (>5–35 mg/kg) or presenting with delayed melena/GI bleeding days after exposure
+- **WHY:** Unlike species that excrete naproxen renally, dogs clear naproxen primarily via bile and continuously reabsorb it across the gut, extending its 74-hour half-life for days; without multi-day bile-acid binding (cholestyramine) or extracorporeal clearance, rebound COX inhibition causes perforating GI ulcers and AKI.
+- **PROOF:** Hovda & Brutlag (Merck Veterinary Manual, 2024/2025) report naproxen has a 74-hour elimination half-life in dogs (vs 4.6 h for ibuprofen) due to biliary excretion and extensive enterohepatic recirculation, causing melena/ulceration from 5.6 mg/kg/day x 7 d or a single 35 mg/kg dose and requiring 3 days of cholestyramine q6–8h (or plasmapheresis). ([source](https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals))
+
+### `VET-222` — canine_pharmacogenetics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT infer from safe tolerance of monthly heartworm ivermectin (6 mcg/kg) that a herding dog—or even a non-collie or MDR1 heterozygote—can safely receive extra-label 0.3–0.6 mg/kg demodex/mange dosing without incremental titration
+- **WHEN:** Prescribing high-dose macrocyclic lactones (0.3–0.6 mg/kg PO) for generalized demodicosis, Sarcoptes, or Otodectes in herding breeds or untested dogs
+- **WHY:** Heartworm prevention uses 6 mcg/kg—50–100x below dermatologic doses—staying beneath the CNS toxicity threshold even without functional P-glycoprotein efflux; jumping straight to 0.3–0.6 mg/kg floods mammalian CNS GABA receptors in MDR1 mutants and idiosyncratic responders, whereas milbemycin or isoxazolines avoid this cliff.
+- **PROOF:** Shipstone (Merck Veterinary Manual, reviewed Apr 2022 / updated Jun 2026) documents that homozygous MDR1-mutant Collies, Shetland Sheepdogs, Old English Sheepdogs, and Australian Shepherds produce truncated blood-brain-barrier P-glycoprotein causing neurotoxicity at 0.3–0.6 mg/kg demodex doses, and warns heterozygotes and any breed can react idiosyncratically unless tested via daily titration (50, 100, 150, 200, then 300 mcg/kg). ([source](https://www.merckvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-integumentary-system/antiparasitic-drugs-for-integumentary-disease-in-animals))
 
 ### `VET-044` — feline_purring_pathology_triage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume persistent feline purring indicates contentment or rule out fatal illness based solely on a playful demeanor

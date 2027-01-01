@@ -1,9 +1,9 @@
-# Logic, Epistemology & Reasoning (`50` walls · `29` code-provable [58.0%] · `21` informal-only · `12` Diamond S3)
+# Logic, Epistemology & Reasoning (`54` walls · `32` code-provable [59.3%] · `22` informal-only · `15` Diamond S3)
 
 > Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `LOGIC-048` — multi_factor_simpson_reversal (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT assume adding extra covariates to a statistical model converges monotonically toward the true causal sign of an explanatory variable.
@@ -35,11 +35,29 @@
 - **WHY:** Treating P(evidence | accident) as proof of guilt without weighing the tiny prior probability of a mother murdering both children guarantees false convictions whenever both competing hypotheses are exceedingly rare.
 - **PROOF:** Learn Fast postmortem of the Sally Clark wrongful conviction based on uncalibrated 1-in-73-million crib-death odds. ([source](https://www.youtube.com/watch?v=XwAtUhssAoI))
 
+### `LOGIC-119` — frequentist_inference_multiplicity (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER treat a single p<0.05 test as valid frequentist evidence merely because the analyst ran only one model without fishing across alternatives
+- **WHEN:** An analyst defends a p<0.05 finding on a non-preregistered dataset by truthfully insisting they only ran one theoretically motivated test and never went fishing.
+- **WHY:** A frequentist p-value measures tail probability across hypothetical datasets y' that could have occurred; when coding, exclusions, or subgroup splits φ(y) are chosen contingently after seeing y, alternative datasets y' would have triggered equally defensible choices φ(y'), creating implicit multiple comparisons across the entire garden of forking paths.
+- **PROOF:** Gelman & Loken (2013) contrast preregistered T(y; φ) against data-contingent T(y; φ(y)) in two 2013 Psychological Science studies on ovulation: Beall & Tracy compared days 6–14 to all others and pooled red+pink shirts (excluding 31% for precision while retaining 22% of sample 1 and 9/24 of sample 2 who violated the >5-day criterion), whereas Durante et al. compared days 7–14 to 17–25 (dropping days 1–6, 15–16, 26–28) and pivoted to a single-vs-married interaction. ([source](https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf))
+
+### `LOGIC-121` — metascience_predictive_value (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT treat unusually large effect sizes and tiny p-values in low-pre-study-odds exploratory fields as stronger proof of a real discovery
+- **WHEN:** An exploratory, flexible, or small-sample subfield (low pre-study odds R) reports eye-popping relative risks or highly significant p-values that surpass typical domain magnitudes.
+- **WHY:** In low-PPV regimes, true signals are scarce or weak, so the tail of published significant estimates is dominated by analytic, reporting, and design bias u; consequently, larger observed effects invert their evidentiary meaning and quantify the magnitude of systemic distortion rather than biological truth.
+- **PROOF:** Ioannidis (2005, PLOS Medicine 2(8):e124) proves analytically that in a "null field" (e.g., 60 dietary nutrients claimed to yield RR 1.2–1.4 for a tumor), claimed effect sizes equal the net prevailing bias u, and concludes that subfields claiming the strongest effects are simply those that have sustained the worst biases. ([source](https://buster.zibmt.uni-ulm.de/static/Dokumente/DPV/DPV-Wiss-False-Research-Findings.pdf))
+
 ### `LOGIC-113` — experimental_metrology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on static pre-run delay calibration or blind analysis offsets to clear a timing chain when two unmonitored subsystems can drift in opposite directions.
 - **WHEN:** When end-to-end physical pulsing is omitted during live runs and delays between GPS receivers and local timestamp oscillators are treated as fixed constants.
 - **WHY:** Two independent hardware faults—a loose optical-fiber connector delaying GPS sync and a drifting oscillator skewing inter-sync timestamps—can push time-of-flight in opposite directions, partially masking each other and surviving internal consistency checks until independent external detectors break the loop.
 - **PROOF:** OPERA official verification statement (Feb 23, 2012) & CERN Kyoto update (June 8, 2012): OPERA identified both a faulty optical-fiber GPS link and a master-clock oscillator modifying neutrino TOF in opposite directions; only independent cross-checks by ICARUS, Borexino, and LVD restored consistency with c over the 731,278.0 ± 0.2 m baseline. ([source](https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/))
+
+### `LOGIC-118` — replication_epistemology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume Bayesian reanalysis or conceptual replications neutralize researcher degrees of freedom when analytic choices remain unfixed
+- **WHEN:** Reviewers or authors propose replacing p-values with Bayes factors or confirming an exploratory finding via a modified "conceptual replication" using different measures or conditions.
+- **WHY:** Unlike exact replications, conceptual replications impose no binding constraint to keep the same exclusion rules, covariates, or dependent variables across studies, while Bayesian priors introduce additional subjective parameters that expand rather than shrink the analyst's searchable hypothesis space.
+- **PROOF:** Simmons, Nelson & Simonsohn (2011, "Nonsolutions", p. 1365) explicitly show Bayesian modeling adds prior-distribution choices and a second suite of tests alongside frequentist ones, and demonstrate via their own Studies 1 and 2 how "conceptual replication" let them switch outcomes from subjective age ("Hot Potato", p=.033) to birth date ("When I'm Sixty-Four", p=.040) while dropping measures that failed (p=.168). ([source](https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf))
 
 ### `LOGIC-112` — experimental_metrology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER validate an anomalous physics timing result by re-running with a different beam pulse profile through the exact same unbypassed clock-distribution link.
@@ -136,6 +154,12 @@
 - **WHEN:** Auditing legal sentencing, lending, or policy datasets where cases cluster within subgroups that carry different baseline penalties.
 - **WHY:** In Florida death-penalty data, aggregate rates hid anti-Black defendant disparity (making white defendants look slightly more likely to receive death sentences) because white-victim homicides drew far more death sentences and most murders were intra-racial, reversing the trend inside every victim-race stratum.
 - **PROOF:** TED-Ed (Mark Liddell) citation of Florida death-penalty sentencing data reversed by victim-race stratification. ([source](https://www.youtube.com/watch?v=sxYrzzy3cq8))
+
+### `LOGIC-120` — causal_bayesian_networks (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT adjust for or stratify on variables affected by both exposure and outcome, or analyze testing-selected cohorts with occupational confounders, without a causal DAG
+- **WHEN:** An observational dataset combines non-random selection (such as routine healthcare-worker testing plus severe-symptom testing) with risk factors correlated with the tested occupation.
+- **WHY:** Combining a selection collider with a confounder creates double sign-reversal: traits enriched in routinely tested healthy workers (stress, close patient contact) appear protective against severe outcomes even when they double true disease risk, invalidating standard regression without explicit causal structure.
+- **PROOF:** Fenton (2020, arXiv:2005.08608) simulates a realistic causal Bayesian network (5% healthcare workers, 14% vs 28% smoking) showing that conditioning on COVID-19 testing flips a true +2% relative smoking risk into apparent protection (15% vs 17% severe COVID), flips stress (higher in healthcare workers, true risk 5.52% vs 5.02%) to 10.6% vs 15.9%, and flips "close contact with COVID-19 patients" (2× true risk) into apparent protection (6.6% vs 7.9%). ([source](https://arxiv.org/abs/2005.08608))
 
 ### `LOGIC-116` — electrochemical_calorimetry (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT infer anomalous nuclear excess heat from open-cell electrolysis calorimetry where evolved deuterium and oxygen gases escape unmeasured or recombine unpredictably.
