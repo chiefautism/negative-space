@@ -1,5 +1,6 @@
 domain: forestry_wildfire_water_resources
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Wildfire, Forestry & Hydrology
 focus: Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When storm surge loads cantilevered concrete I-walls driven into marsh clays overlying buried Holocene sand channels.
+    cue: Small water-filled gap opens along the outboard toe of a leaning I-wall while clear-to-sandy boils erupt along the landside levee toe before overtopping.
     forbid: DO NOT design cantilevered I-wall floodwalls with shallow sheet-pile cutoffs over permeable sand strata, or expect safety simply because surge stays below crest.
+    unless: Geotechnical borings confirm continuous low-permeability clay extending well below any possible crack depth and sheet-pile toe with zero underlying sand lenses.
+    instead: Drive sheet-pile cutoffs deeply into impermeable clay aquicludes or reinforce I-walls with T-wall foundations, relief wells, and outboard cutoff aprons.
     why: Lateral water load deflects the I-wall inboard and opens an extensional crack at the outboard soil contact, letting full canal hydrostatic pressure drop down to the shallow sheet-pile tip, surge through underlying sand, trigger inboard sand boils/piping, and cause posthole toppling 2-3 ft below overtopping.
     proof: "UC Berkeley/ASCE/NSF Katrina Levee Report (Seed et al., Nov 2005, Sections 2.3.1-2.3.2, 8.1): At London Ave Canal (surge Elev. +11-12 ft, 2-3 ft below crest), sheet piles ending at -16 ft (North) and -26 ft (South) above -40 to -50 ft beach sand opened an 18-28 in outboard gap, leaned the east wall 5° with inboard sand boils/sinkholes, and breached both banks."
     src: https://newsarchive.berkeley.edu/news/media/releases/2005/11/leveereport_prelim.pdf
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: In confined multi-aquifer basins containing thick low-permeability clay aquitards (e.g., Corcoran Clay) after head drops exceed preconsolidation stress.
+    cue: Sand-zone monitoring wells flatten out while InSAR and extensometers keep recording steady land sinking years after pumping stops.
     forbid: DO NOT assume land subsidence ceases once groundwater pumping stops or hydraulic heads in sand aquifers stabilize above historical lows.
+    unless: Piezometers embedded directly inside the clay aquitards show internal pore pressures have fully equilibrated with adjacent sand aquifers.
+    instead: Budget long-term infrastructure protection and InSAR subsidence monitoring for decades of residual clay compaction even after basin pumping stabilizes.
     why: "Pore pressure drops instantaneously in permeable sand aquifers but drains vertically out of thick clay aquitards on a hydrodynamic lag scaling with specific storage times thickness squared over vertical hydraulic conductivity—driving irreversible \"residual compaction\" for decades or centuries after heads stabilize."
     proof: "USGS SIR 2018-5144 (Sneed, Brandt & Solt, 2018, pp. 1, 10) & USGS PP 437-H (Poland et al., 1975, p. H40): Between Los Banos and Mendota after surface imports cut pumping, >60% of 1963-66 subsidence was delayed residual compaction from earlier head drops; thick clay equilibration takes decades to centuries."
     src: https://pubs.usgs.gov/publication/sir20185144
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When deep wells draw confined artesian heads below historic preconsolidation lows while an overlying unconfined water table stays constant.
+    cue: High cumulative groundwater extraction produces surprisingly minimal water-level drawdown while well casings protrude upward and land surface sinks.
     forbid: NEVER treat slow initial lift decline in a clay-rich confined aquifer as sustainable yield, nor equate confined head drop to water-table drop.
+    unless: Measured artesian hydraulic heads remain strictly above historical preconsolidation minimums and extensometers record purely elastic rebound.
+    instead: Constrain safe-yield budgets to keep artesian heads strictly above historic preconsolidation lows and separate clay-compaction storage from renewable recharge.
     why: "Up to 60% of extracted water can originate from one-time irreversible clay pore collapse (\"water of compaction\"), masking overdraft; unlike water-table drops that unload overburden weight, confined head drops leave total stress unchanged and transfer 100% of head loss into downward seepage drag on clay grains."
     proof: "USGS PP 437-H (Poland et al., 1975, Figs. 42, 44-45, pp. H40-H43): Subsidence-to-pumpage ratios exceeded 0.6 (>60% mined from clay compaction) in Los Banos-Kettleman City; 5,200 sq mi subsided (up to 28+ ft, 15.6M acre-ft lost—half of Lake Mead's initial capacity), permanently reducing storage and vertical leakage."
     src: https://pubs.usgs.gov/pp/0437h/report.pdf
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When high-head dams repurpose horizontal construction diversion tunnels into steep (55°) flood spillway chutes without aeration ramps.
+    cue: Small 3-6 mm concrete form offsets or mineral deposits sit just upstream of a high-velocity spillway elbow without an air-entrainment slot.
     forbid: NEVER route un-aerated steep spillway tunnels into horizontal diversion bends without air slots, nor tolerate millimeter-scale invert surface offsets.
+    unless: Spillway flow velocities remain strictly below cavitation inception thresholds (e.g., <15 m/s) with verified positive boundary-layer pressure throughout.
+    instead: Install engineered aeration ramps/slots upstream of vertical bends and grind or epoxy-fair invert concrete joints to sub-millimeter tolerances.
     why: High-velocity flow over a millimeter-scale irregularity drops local pressure below vapor pressure at the tunnel elbow, generating collapsing vapor bubbles that pulverize reinforced concrete and sandstone bedrock into multi-story craters capable of undermining the dam foundation.
     proof: "ASDSO Dam Failures Case Study (Glen Canyon Dam, 1983): USBR traced the cavitation trigger to a 6.5 mm high calcite deposit on the spillway invert; 20,000+ cfs flows excavated a 32-ft-deep, 40-ft-wide, 180-ft-long crater in the left elbow (3,000+ yd³ concrete repair), forcing air-slot retrofits before 1984 floods."
     src: https://damfailures.org/case-study/glen-canyon-dam-arizona-1983
@@ -63,7 +76,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When acquiring or operating legacy dams governed by recorded indentures specifying ongoing maintenance of a dam and fixed impoundment depth (e.g., 14-20 feet).
+    cue: Historic railway or mill deed chain mentions maintaining a pond at a specified foot depth without any recorded subsequent release.
     forbid: "NEVER treat a historical dam-maintenance indenture as a personal obligation or extinguished by a prior owner's breach when acquiring dammed land."
+    unless: The recorded indenture explicitly states it is a personal covenant only or has been formally extinguished by recorded release from all benefited landowners.
+    instead: Run full chain-of-title deed searches back to original dam creation for maintenance/depth covenants and price perpetual upkeep or covenant buyouts into closing.
     why: Express depth and dam-maintenance clauses in an indenture can operate as perpetual covenants running with the land, binding successor owners over a century later and remaining enforceable by subsequent landowners despite breaches predating their purchase.
     proof: "Berthal O. Williams and Patricia Williams v. The Indiana Rail Road Company (Ind. Ct. App. 2015): a 1901 indenture requiring a dam and pond depth of 14-20 feet was held a perpetual covenant running with the land that did not cease upon a prior breach."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -74,7 +90,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When constructing or operating major upstream dams (such as Hoover and Glen Canyon) on sediment-bearing rivers above low-gradient deltas.
+    cue: Tailwater stage-discharge curves drift steadily upward at constant river flow as sandbars choke low-gradient delta channels below the dam.
     forbid: NEVER evaluate upstream storage-dam flow reductions without accounting for downstream river-delta sediment blockage and groundwater rise.
+    unless: Downstream reaches have steep armored bedrock gradients incapable of sediment trapping or regulated flow releases preserve flushing sediment-transport capacity.
+    instead: Model deltaic sediment aggradation and downstream water-table rise under reduced dam releases, and budget for dredging or flowage-easement acquisition.
     why: Substantially reducing downstream discharge allows a sediment blockage to accumulate below downstream properties, forcing direct river overflow or elevated groundwater conditions that constitute a Fifth Amendment taking of a permanent flowage easement.
     proof: "Gasser v. United States (Ct. Cl. 1988): reduced Colorado River flows from Hoover Dam and Glen Canyon Dam caused a downstream sediment blockage, river overflow, and elevated groundwater, resulting in a Fifth Amendment taking of plaintiff Jesus Mosqueda's property."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -85,7 +104,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When downstream landowners seek monetary compensation in the Court of Federal Claims for U.S. dam operations affecting treaty-governed international rivers.
+    cue: Draft Court of Federal Claims complaint invokes bilateral water-treaty delivery obligations as the primary cause of action for downstream flood damages.
     forbid: DO NOT file cross-border dam or river-flow compensation claims in the U.S. Court of Federal Claims framed as international water-treaty violations.
+    unless: Congress explicitly enacts a special statutory waiver overriding 28 U.S.C. 1502 for claims arising under the specific international treaty.
+    instead: Plead and prove independent Fifth Amendment physical-taking flowage claims rather than grounding Court of Federal Claims complaints on international water treaties.
     why: Under 28 U.S.C. § 1502, the Court of Federal Claims lacks jurisdiction over any claim based on a treaty (such as the 1944 U.S.-Mexico Water Treaty), forcing dismissal of treaty-grounded counts while only independent Fifth Amendment takings claims retain jurisdiction.
     proof: "Gasser v. United States (Ct. Cl. 1988, citing Anderson v. United States, 7 Cl. Ct. 341): court held it lacked jurisdiction under 28 U.S.C. § 1502 over claims based on the 1944 U.S.-Mexico Water Treaty, retaining jurisdiction only over alleged Fifth Amendment takings."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -96,7 +118,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a swimmer or diver strikes a submerged rock in a dam-impounded lake whose water level is lowered by a leaking dam yet remains above the natural low-water mark.
+    cue: Complaint relies solely on general dam repair covenants while bathymetry shows the reservoir still sits above its natural pre-dam low-water mark.
     forbid: DO NOT rely on statutory or common-law dam-repair duties to establish tort liability for recreational diving injuries while lake water stays above its natural low-water mark.
+    unless: A controlling state statute or dam safety order imposes an explicit enforceable minimum pool elevation specifically protecting recreational bathers.
+    instead: Anchor recreational-injury claims in specific statutory safety violations, dangerous artificial hidden hazards, or willful misconduct rather than general lake-level duties.
     why: Even where dam co-owners know the dam is leaking, know the water level is lower than normal, and know the public swims and dives from their shoreline, summary judgment dismissing statutory repair, common-law maintenance, and failure-to-warn counts can be granted and affirmed.
     proof: "Fish v. Homestead Woolen Mills, Inc. (N.H. 1991): plaintiff suffered a permanent spinal injury diving into Swanzey Lake while the leaking dam held water above the natural low-water mark, and summary judgment for the dam co-owners on all counts was affirmed."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -107,7 +132,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Pursuing tort recovery in Colorado when removal of underground kerosene or petroleum storage tanks adjacent to municipal water wells spills product into the public water supply.
+    cue: Draft state-law tort complaint alleges only tank removal, spilled petroleum, and contaminated water without specifying breach of a standard of care.
     forbid: DO NOT plead or try a Colorado municipal well-water petroleum contamination claim on the bare fact of tank-removal spillage and downstream injury without establishing negligence or another viable liability basis.
+    unless: An applicable state environmental statute establishes strict liability without requiring proof of negligence for underground storage tank releases.
+    instead: Plead and prove specific negligent acts, statutory strict-liability violations, or res ipsa loquitur elements rather than relying on the bare fact of spillage.
     why: "Under settled Colorado Supreme Court precedent, the mere happening of an accident or proof that an injury occurred does not by itself establish a defendant's negligence or liability, exposing bare spill-and-injury complaints to a motion to dismiss for failure to state a claim."
     proof: "Smillie v. Continental Oil Company, 127 F. Supp. 508 (D. Colo. Dec. 13, 1954) (Civ. A. No. 4617) — Granby Dairy sued after Continental Oil spilled kerosene into Town of Granby municipal wells during tank removal; court applied Colorado's rule that accident and injury alone do not establish negligence or liability."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -118,7 +146,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Performing Phase I Environmental Site Assessments (ESAs) for buyers seeking CERCLA innocent landowner defense status while relying on general or professional liability insurance containing a pollution exclusion.
+    cue: "Phase I ESA firm's professional liability binder includes a broad 'arising out of pollutants' absolute pollution exclusion without a carve-back."
     forbid: "DO NOT assume a CGL or professional liability policy's pollution exclusion only bars coverage when the insured physically discharges pollutants rather than negligently missing buried tanks in a site assessment."
+    unless: The operative E&O policy contains an explicit environmental-assessment endorsement carving back negligent Phase I ESA omissions from the pollution exclusion.
+    instead: "Carry dedicated Contractor's Pollution Liability (CPL) and Environmental Professional E&O policies that explicitly delete pollution exclusions for missed hazards."
     why: "Even when the underlying claim alleges negligent failure to discover construction debris and buried fuel tanks rather than active dumping, federal appellate courts apply the pollution exclusion to bar the insurer's duty to defend because the claimed harm arises out of pollutants on the assessed property."
     proof: James River Insurance v. Ground Down Engineering, Inc., 540 F.3d 1270 (11th Cir. Aug. 20, 2008) (No. 07-13207) — Eleventh Circuit vacated denial and ordered summary judgment for insurer, holding pollution exclusion relieved duty to defend engineer sued for missing fuel tanks and debris in a Phase I ESA.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -129,7 +160,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating negligent damage to rural grazing or surface land from oil-and-gas well operations or re-entry in Texas where the court may classify the resulting land injury as permanent rather than temporary.
+    cue: "Plaintiff's damages expert testifies only to soil-remediation invoices while omitting before-and-after surface tract market appraisals."
     forbid: "NEVER seek only cost-of-repair jury findings in a Texas surface-estate contamination or well-reentry damage suit without also proving diminution in the land's market value."
+    unless: Both parties stipulate on the record before trial that the surface injury is strictly temporary and fully remediable within a fixed cost.
+    instead: Present expert market-value diminution evidence alongside cost-of-repair testimony and secure jury questions for both permanent and temporary injury theories.
     why: Under Texas law, if the trial court determines the surface injury is permanent, the sole legally valid measure of damages is diminution in market value; a jury finding of zero diminution voids a large repair-cost verdict and compels a take-nothing judgment for the defendant.
     proof: "Mieth v. Ranchquest, Inc., 177 S.W.3d 296 (Tex. App.—Houston [1st Dist.] Mar. 17, 2005) (No. 01-02-00461-CV) — despite 100% negligence liability and jury findings of $200,000 repair costs, $88,000 fees, and $10,000 exemplary damages on a 973-acre tract, zero diminution in value produced a take-nothing judgment."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -140,7 +174,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An original fuel-terminal operator sells a site with alleged soil and groundwater contamination to developers who later construct and sell residential condominiums.
+    cue: Former industrial site is rezoned and sold for residential condos while legacy hydrocarbon plumes remain mapped in subsurface monitoring wells.
     forbid: DO NOT assume transferring a contaminated bulk fuel distribution terminal to subsequent developers and waiting out the 10-year construction statute of repose extinguishes nuisance liability.
+    unless: "The jurisdiction's statutory construction repose explicitly covers pre-existing soil contamination and continuing nuisance actions."
+    instead: Retain continuous environmental indemnity, insurance coverage, and remediation reserves rather than relying on construction statutes of repose after selling legacy sites.
     why: "The 10-year construction statute of repose does not apply to shield the original owner's pre-development site contamination from nuisance claims; even after plaintiffs settle with developers and negligence claims are dismissed on limitations grounds, nuisance causes of action against the original owner survive summary judgment."
     proof: "The Estuary Owners Assn. v. Shell Oil Co., No. A145516 (Cal. Ct. App. July 26, 2017): Court of Appeal held the trial court erred in applying the 10-year statute of repose to Shell Oil and reversed summary judgment as to the nuisance causes of action."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -151,7 +188,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When negative-rigging a tree top or heavy trunk section through a block mounted on the same spar while spiked into the tree.
+    cue: Ground worker takes extra wraps on the lowering bollard before the cut finishes, leaving zero slack to run the falling top through.
     forbid: NEVER lock off or snub a negative-rigged tree top or heavy trunk chunk abruptly instead of letting the lowering line run smoothly.
+    unless: The piece is small enough that peak drop momentum cannot generate shock loads exceeding rigging or climber spur-hold limits.
+    instead: Keep hands clear of sudden lock-offs and let the ground worker run the lowering line smoothly around a port-a-wrap friction device to decelerate the piece gently.
     why: "Halting the falling wood abruptly converts its momentum into an extreme shock load on the stem, whipping the spar violently, popping the climber's gaffs out of the wood, and slamming or spiking the climber into the trunk."
     proof: "Bino H ('Expert Arborist Reacts to Deadly Tree Rigging Fails') contrasting failed top/chunk drops—where locking off the line violently shakes the spar and knocks the climber's spikes out—with smooth run-off drops."
     src: https://www.youtube.com/watch?v=3Nkuv57jUBU
@@ -162,7 +202,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When prior surface fires have consumed ground litter beneath live shrub or oak canopies on steep drainage slopes.
+    cue: Ground litter is charred black while brittle, heat-desiccated oak leaves and twigs hang intact overhead on steep slopes.
     forbid: NEVER treat a previously underburned Gambel oak or dense brush stand as a valid safety zone against a wind-driven blowup.
+    unless: Both surface litter and overhead shrub crowns have been completely consumed to ash and exposed mineral soil across the entire safety radius.
+    instead: Verify zero unburned aerial canopy fuel (or locate true mineral-soil / cold-black zones sized for radiant heat) before designating a fireline safety zone.
     why: "Removing surface litter creates a false appearance of burned-out \"black,\" yet the desiccated aerial oak canopy retains ample fuel to sustain high-speed crown runs once pre-heated by a major upslope flaming front, burning even faster than unburned green brush."
     proof: "USDA Forest Service Res. Pap. RMRS-RP-9 (Butler et al., 1998, Table B-8 & Discussion Points): On the 1994 South Canyon Fire, the fire run through previously underburned Gambel oak between Middle Fatality Site and Zero Point traveled 240 ft in 30 s (8.0 ft/s)—faster than the 6.7 ft/s run through green oak."
     src: https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994
@@ -173,7 +216,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When hardening WUI buildings against wind-driven firebrand showers by upgrading roofs and siding while leaving minor vents or gaps unaddressed.
+    cue: Home displays a Class A roof and stucco siding while soffit vents lack 1/8-inch metal mesh or pine needles sit stacked against garage door gaps.
     forbid: DO NOT assume 80% to 90% completion of structural ember-hardening retrofits delivers 80% to 90% reduction in WUI structure ignition probability.
+    unless: The structure is fully isolated from ember flux by wide noncombustible fuel breaks exceeding maximum firebrand transport range.
+    instead: Complete 100% continuous ember sealing—1/8-inch metal mesh on every gable, eave, and foundation vent plus noncombustible 0-5 ft perimeter zones.
     why: "Ember ignition behaves as a nonlinear weakest-link threshold: under saturated firebrand attack, a single unscreened vent, open eave, or debris trap admits embers straight into combustible attic or subfloor cavities, bypassing the hardened envelope and collapsing overall survivability."
     proof: "NIST TN 2205 / USFA HMM Technical Presentation (Maranghides et al., Apr 2022, Slides 65 & 68): Establishes the \"80/20 Rule\" showing 80% ember hardening yields nominally 20% ember-ignition protection and 90% hardening does not translate to 90% risk reduction; 100% compliance is required under high ember flux."
     src: https://www.nist.gov/system/files/documents/2022/06/28/HMM%2004052022%20USFA.pdf
@@ -184,7 +230,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During extended regional droughts (>200 days without significant precipitation) in WUI intermix communities with ornamental landscaping.
+    cue: Ornamental junipers and arborvitae against exterior siding turn brown and brittle months into regional drought water restrictions.
     forbid: NEVER impose blanket residential irrigation bans in Very High Fire Hazard Severity Zones without mandating removal of high-hazard ornamentals like juniper.
+    unless: All flammable shrubs within 5 feet of structures are already removed and replaced with irrigated low-flammability groundcover or mineral hardscape.
+    instead: Pair municipal drought irrigation restrictions in high-hazard WUI zones with mandatory removal of resinous shrubs (juniper/cypress) within 5 feet of walls.
     why: Drought water restrictions collapse live fuel moisture in unwatered ornamental shrubs such as juniper near walls and eaves, converting suburban greenery into ultra-receptive ember wicks that ignite intense direct flame impingement on siding and subfloor vents.
     proof: "NIST TN 2135 (2021, Sections 13.1, 13.2 & 14.1, pp. 135-139, Table 35): After 200+ dry days and water limits, responders reported \"100% ember ignitions\" in desiccated ornamental fuels, and Table 35 recorded juniper directly igniting houses at 0-1.3 m (0-4 ft) on Skyway and Clark Rd."
     src: https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf
@@ -195,7 +244,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When low-intensity surface backing fire has passed under dense shrub canopies (such as Gambel oak or chaparral) leaving scorched litter beneath green crowns
+    cue: Creeping backing fire leaves brown, scorched dead leaves beneath intact green oak canopies as afternoon canyon winds start aligning upslope.
     forbid: NEVER treat previously underburned Gambel oak or shrub stands with intact green canopies as either burned-out fuel or a viable safety zone
+    unless: Live shrub foliage above the burned litter has been completely defoliated or consumed, leaving zero continuous aerial canopy fuel.
+    instead: Clear true continuous mineral-soil safety zones or exit to deep burned-out grass/timber black, never trusting underburned shrub stands with green crowns.
     why: "Intact shrub canopies shelter surface fires from ambient wind until terrain alignment or wind shifts expose the underlying litter; at that threshold, pre-dried live foliage ignites simultaneously as a high-intensity crown fire rather than acting as burned 'black.'"
     proof: "South Canyon Fire (July 6, 1994, USFS RMRS-RP-9): for three days surface fire crept downslope through leaf litter beneath pinyon-juniper and Gambel oak without consuming the live shrub canopy; once afternoon up-canyon winds stripped away canopy sheltering and hit fine grass fuels in the West Drainage, fire transitioned into the un-underburned green Gambel oak canopy in an explosive continuous wall, eliminating any safety zone on the West Bench."
     src: https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994
@@ -206,7 +258,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When rapid initial-attack air support is held on standby due to perceived environmental dipping/retardant clearances during extreme fire danger days
+    cue: Initial-attack helicopter sits idle on helibase waiting for local district environmental sign-off while smoke column builds on an extreme fire-danger day.
     forbid: NEVER delay critical initial-attack helicopter water bucket operations over unverified environmental or Endangered Species Act restrictions without immediate emergency override verification
+    unless: A verified written emergency-avoidance order explicitly prohibits water drops at that exact river site and pre-approved alternate dip sites exist nearby.
+    instead: Pre-clear emergency wildfire aviation dipping exemptions with resource agencies pre-season and empower duty officers to authorize immediate emergency drops.
     why: Bureaucratic ambiguity during the narrow morning-to-midday suppression window allows low-acreage fires to cross the transition threshold into uncontrollable afternoon canyon runs before a single bucket drop occurs.
     proof: "Thirtymile Fire (July 10, 2001, USFS Factual & Management Evaluation Reports): Helicopter 13N with a 75-gal bucket was delayed from morning dispatch until 2:00 p.m. District FMO approval (arriving after 2:35 p.m.) because local personnel believed Endangered Species Act salmon smolt rules barred dipping from the Chewuch River; during that 2+ hour delay, the fire escaped initial attack into the canyon walls."
     src: https://fs-prod-nwcg.s3.us-gov-west-1.amazonaws.com/s3fs-public/2023-06/sr-tm-management-eval-rpt.pdf
@@ -217,7 +272,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a crew is safe inside >=400 acres of cold black while an active thunderstorm outflow boundary or frontal wind shift threatens to convert a long open flank into a head fire
+    cue: NWS spot forecast warns of imminent 40+ mph thunderstorm outflows while crews inside cold black propose hiking across unburned decadent brush.
     forbid: "NEVER abandon a verified burned 'black' safety zone to hike through unburned brush toward a distant ranch or road safety zone under an active wind-shift forecast"
+    unless: Verified continuous low-fuel escape routes guarantee arrival inside a larger safety zone well ahead of earliest forecasted wind-shift arrival.
+    instead: Hold the crew inside the verified large cold-black safety zone and shelter in place rather than transiting unburned brush ahead of a forecasted outflow shift.
     why: Leaving zero-fuel burned ground trades guaranteed thermal survivability for an unverified transit window through 45-year decadent chaparral; a single thunderstorm outflow reverses spread direction faster than a foot crew can cover 1 mile.
     proof: "Yarnell Hill Fire (June 30, 2013, Serious Accident Investigation Report): after 1604, the 19-member Granite Mountain IHC left a cold >400-acre black safety zone to travel ~1 mile southeast toward Boulder Springs Ranch despite a 1526 NWS warning of 40-50 mph N/NE thunderstorm outflows; outflows arrived at 1630, driving the open flank south and overrunning the crew at 1642 ~600 yards short of the ranch."
     src: https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013
@@ -230,6 +288,7 @@ walls:
     geo: global
     role: arborist_tree_climber
     if: Climbing on a basal-anchored SRS/SRT line in a declining, hollow, or marginally rated canopy branch union
+    cue: Basal anchor rope leg stays taut right beside your climbing leg, and the upper tie-in branch flexes twice as deep as expected when weighted.
     forbid: DO NOT assume a basal-anchored Stationary Rope System (SRS/SRT) loads the upper canopy tie-in crotch with only 1x your body weight
     unless: Trunk-wrapped basal anchors routed through a thick, healthy primary main-stem union rated far above 2x dynamic climbing loads.
     instead: Account for the 2:1 pulley-effect resultant force (~2x climber + gear weight plus bounce) on the upper crotch, and switch to an isolated canopy anchor on questionable unions.
@@ -245,6 +304,7 @@ walls:
     geo: US
     role: arborist_tree_climber
     if: Finishing routine structural or crown-cleaning pruning cuts on landscape shade and ornamental trees
+    cue: Black sticky tar on non-oak maples peels and weeps trapped sap/rot behind the seal, or fresh unsealed summer oak cuts attract tiny sap beetles.
     forbid: NEVER coat routine pruning wounds with asphalt tar, shellac, or wound paint under the myth that sealing cuts stops decay
     unless: Emergency or storm-damage cuts on oaks (Quercus spp.) during active oak-wilt nitidulid beetle flight (typically spring through mid-summer in endemic regions), which require immediate sealing.
     instead: Leave routine cuts bare to dry and form natural woundwood—EXCEPT when emergency storm cuts on oaks in oak-wilt regions must happen during active spring/summer sap-beetle season, where latex/wound paint is applied immediately.
@@ -260,7 +320,9 @@ walls:
     geo: global
     role: arborist_tree_climber
     if: Chunking down a bare spar on climbing spurs with a wire-core flipline wrapped around the stem
+    cue: Climber switches on a chainsaw on spurs with only a single wire-core flipline circling the trunk.
     forbid: NEVER cut near your steel-core flipline assuming the wire cable inside makes it chainsaw-proof, or operate a saw on a single lanyard tie-in
+    unless: The climber stays tied into two completely independent attachment points—a secondary climbing line anchored below the cut plus the flipline.
     instead: Maintain a second independent climbing line choked or anchored below the cut zone while cutting aloft, and visually verify clear bar-tip travel away from the flipline before every cut.
     why: Wire-core fliplines resist minor hand-saw nicks and aid flipping up rough bark, but a running chainsaw severs the steel cable instantaneously; without a secondary climbing line below the cut, severing it causes an immediate unarrested fall.
     proof: WorkSafeBC two-point attachment rules and arborist gear evaluations (TreeClimbing.com) confirm running chainsaw teeth slice cleanly through braided jackets and steel wire cores in milliseconds.
@@ -274,7 +336,9 @@ walls:
     geo: US
     role: arborist_tree_climber
     if: "Using a wood chipper's integrated hydraulic winch line to drag heavy logs or tangled brush piles up to the chipper"
+    cue: Winch cable and choker chain lie slack on the chipper infeed table alongside brush ready to be pushed toward active feed rollers.
     forbid: NEVER run the chipper feed rollers or feed brush simultaneously while a slack hydraulic winch line or chain choker sits near the infeed tray
+    unless: The winch line is fully reeled up, secured away from the infeed chute, and disconnected from any brush pile before feed rollers engage.
     instead: Disengage the chipper feed wheels and clear the infeed chute completely before paying out or winching in the cable, and keep all personnel clear of tensioned winch lines and chokers.
     why: Any slack bight of winch cable snagged by brush entering the rotating cutter drum converts the steel cable and heavy chain choker into a high-velocity whip that strikes handlers fatally even through hard hats.
     proof: OSHA Safety and Health Information Bulletin (SHIB 04-16-08, Boise, Idaho fatality) documents a lethal skull fracture when slack chipper winch line entangled in brush entering the cutter drum and snapped the choker chain backward.
@@ -287,7 +351,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When using conformal prediction intervals from SAR-trained flood susceptibility models to quantify risk for critical infrastructure such as highways, bridges, and hydro installations.
+    cue: Global held-out conformal coverage hits ~83%-90% while stratified evaluation inside steep valleys or high-hazard corridors drops below 60%.
     forbid: DO NOT assume nominal 90% conformal prediction coverage holds uniformly inside high-risk flood zones when ground-truth labels come from Sentinel-1 SAR inventories.
+    unless: Ground-truth flood inventories inside the target high-risk valley are validated with high-resolution optical imagery or physical gauge measurements.
+    instead: Calibrate conformal intervals per terrain/hazard stratum against optical or gauge ground truth rather than relying on global SAR-label coverage.
     why: Marginal conformal guarantees do not prevent conditional under-coverage when Sentinel-1 SAR flood detection errors concentrate in complex terrain or high-hazard corridors; SAR label noise degrades empirical coverage in high-risk zones to 45-59% despite an 82.9% overall test-set coverage.
     proof: "\"Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification\" (arXiv:2603.15681v1) found that a 90% conformal predictor achieved 82.9% empirical coverage on the held-out 2023 test set but dropped to 45-59% coverage in high-risk zones due to SAR label noise."
     src: http://arxiv.org/abs/2603.15681v1
@@ -299,7 +366,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating time-dependent water age or generalized component exposure time distributions in realistic 3-D groundwater flow domains over extended periods.
+    cue: 3-D transient age grid memory and runtime explode multiplicatively when adding discrete age bins to existing spatial and temporal steps.
     forbid: DO NOT solve transient 3-D environmental water age distributions by directly discretizing the extra water-age coordinate over long time horizons.
+    unless: The domain is strictly 1-D or steady-state with small grid dimensions where solving the unreduced age coordinate remains computationally cheap.
+    instead: Apply a Laplace Transform along the water-age coordinate and solve the resulting lower-dimensional equations via time-marching followed by numerical inversion.
     why: Incorporating water age as an explicit additional coordinate yields an extended transport operator whose extra dimensionality makes direct numerical integration nearly intractable for real 3-D domains over long horizons; applying a Laplace Transform along the age coordinate paired with standard time-marching eliminates that computational wall.
     proof: "Transient Water Age Distributions in Environmental Flow Systems: The Time-Marching Laplace Transform Solution Technique (arXiv:1109.3133v2): direct solutions of the extended age operator fail in 3-D long-horizon domains unless transformed via Laplace-domain time-marching."
     src: http://arxiv.org/abs/1109.3133v2
@@ -310,7 +380,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When estimating flood disaster risk across basins where upland surface runoff converges downslope toward stream networks.
+    cue: Pixel-level risk maps show low hazard scores on valley floors directly downstream of steep, bare upland sub-watersheds.
     forbid: DO NOT aggregate runoff-converging terrain indicators (slope and distance from stream) using pixel-local values instead of sub-watershed maximum zonal statistics.
+    unless: Terrain is completely flat or engineered with isolated closed storm sewers where upland overland flow convergence does not occur.
+    instead: Delimit MFD sub-watersheds and aggregate slope and stream-distance indicators via sub-watershed maximum zonal statistics before scoring flood risk.
     why: Pixel-level indicators evaluate each cell independently and fail to capture the physical threat propagated by neighboring runoff-contributing source cells within the same drainage unit; constraining stream-distance and slope via Multiple Flow Direction (MFD) sub-watershed maximum zonal statistics captures upstream convergence and sharply increases flood-extent accuracy.
     proof: "\"An extended watershed-based zonal statistical AHP model for flood risk estimation: Constraining runoff converging related indicators by sub-watersheds\" (arXiv:2107.02043v1) showed MFD sub-watershed maximum zonal statistics improved correct ratio from 67% to 83% (validation 1) and 23% to 60% (validation 2) over pixel-based AHP in the Chaohu basin."
     src: http://arxiv.org/abs/2107.02043v1
@@ -323,6 +396,7 @@ walls:
     geo: global
     role: arborist_tree_climber
     if: Lowering heavy limb or trunk sections with synthetic braided rigging rope aloft
+    cue: Rigging rope flattens and glazes shiny from heat over a tight crotch, or pulley sheave diameter measures less than 4x the rope width.
     forbid: NEVER run heavy dynamic rigging loads over tight natural crotches or undersized pulley sheaves below a 4:1 D:d bend-radius ratio
     unless: Light tip-lowering or speed-line cuts under ~10% of rope working load limit on thick rough-barked removal limbs where cambium damage does not matter.
     instead: Hang a wide-sheave arborist rigging block sized to at least a 4:1 (ideally 8:1) sheave-to-rope diameter ratio and take all braking friction on a ground-level port-a-wrap bollard.

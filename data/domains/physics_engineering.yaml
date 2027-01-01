@@ -1,5 +1,6 @@
 domain: physics_engineering
 pillar: 02-engineering-and-physical
+env: kind
 title: Physics & Hard Engineering
 focus: Aerospace, civil, structural, nuclear, thermal & control-system disasters
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating full-lifecycle geotechnical slope failures or granular column collapses covering both small-strain initiation and large-deformation runout.
+    cue: FEM elements invert or lock up with negative Jacobians during runout, or pure MPM exhibits noisy boundary stress oscillations before slip initiates.
     forbid: Do NOT use standalone FEM to model post-failure slope runout, and do NOT use standalone MPM to model slope failure initiation.
+    unless: Slope movement remains purely small-strain pre-failure (pure FEM) or initiates directly from fluid-like collapse with negligible boundary stress sensitivity.
+    instead: "Run a sequential hybrid FEM-to-MPM solver: model elastic-plastic failure initiation in FEM, then transfer state variables to MPM for large runout."
     why: FEM captures initiation accurately but suffers severe mesh distortion under large deformations during runout, whereas MPM handles indefinite deformations via free-moving material points but suffers boundary-condition limitations and reduced stress-distribution accuracy during initiation.
     proof: "arXiv:2407.05185v1 (\"Sequential hybrid finite element and material point method to simulate slope failures\") demonstrates across two granular column failures and two slope failures that neither standalone FEM nor standalone MPM accurately models both initiation and post-failure runout without sequential hybridization."
     src: http://arxiv.org/abs/2407.05185v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Performing sequential hybrid FEM-to-MPM state transfer for slope failure or granular column collapse modeling.
+    cue: Runout kinematics change sharply with chosen handoff timestamp, or transferred MPM particles inherit skewed hourglassed element geometries.
     forbid: Do NOT execute the FEM-to-MPM handoff in a sequential hybrid slope-failure simulation before failure initiation has occurred OR after excessive FEM mesh distortion has already developed.
+    unless: Adaptive remeshing keeps FEM Jacobians strictly positive through early slip before handoff, or pure MPM validation matches triaxial boundary stresses.
+    instead: Trigger the FEM-to-MPM handoff strictly inside the window after plastic failure initiation develops and before FEM element Jacobians distort.
     why: Transferring too early pushes the initiation phase into MPM where stress accuracy and boundary conditions degrade; transferring too late carries distorted FEM mesh errors into the MPM runout simulation.
     proof: "arXiv:2407.05185v1 (\"Sequential hybrid finite element and material point method to simulate slope failures\") establishes from two granular column and two slope failure simulations that the FEM-to-MPM transfer time must fall strictly after the initiation mechanism and before excessive mesh distortion."
     src: http://arxiv.org/abs/2407.05185v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Numerically diagonalizing or time-evolving non-Hermitian Hamiltonians exhibiting the non-Hermitian skin effect (NHSE), such as Hatano-Nelson or symplectic Hatano-Nelson models, at moderate-to-large system sizes.
+    cue: Double-precision eigenvalues match analytical curves cleanly while evolved wave-packet norms blow up or oscillate wildly with small size increases.
     forbid: Do NOT assume an accurate eigenvalue spectrum guarantees accurate non-Hermitian Hamiltonian time evolution, and do NOT trust numerical diagonalization or evolution of NHSE systems without checking the eigenvector condition number.
+    unless: The Hamiltonian is normal (or exhibits zero NHSE with bounded O(1) eigenvector condition number verified at the target system size).
+    instead: Compute the eigenvector condition number kappa(V), use arbitrary-precision arithmetic, or time-evolve in real space without spectral decomposition.
     why: Strong non-normality from the NHSE causes the condition number to scale exponentially with system size; rounding errors corrupt wave functions far earlier than eigenvalues, so wave-function instability breaks Hamiltonian evolution even when the computed spectrum remains accurate.
     proof: "arXiv:2504.07812v3 (\"Numerical instability of non-Hermitian Hamiltonian evolutions\") compares high-precision calculations on Hatano-Nelson and symplectic Hatano-Nelson models against Kawabata et al. (Phys. Rev. X 13, 021007, 2023), showing exponential condition-number scaling and inaccurate evolution despite a reliable spectrum."
     src: http://arxiv.org/abs/2504.07812v3
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating a cold plasma drifting at relativistic velocities in an EM-PIC code.
+    cue: Unphysical short-wavelength electromagnetic ripples grow exponentially from thermal noise along the drift axis during cold-beam propagation.
     forbid: Do NOT run Electromagnetic Particle-in-Cell (EM-PIC) simulations of relativistically drifting cold plasmas with standard grid Maxwell solvers and unfiltered high-|k| modes.
+    unless: The plasma drift velocity is non-relativistic (v much less than c) where beam modes do not intersect high-|k| grid dispersion branches.
+    instead: Use a spectral Maxwell solver paired with a high-|k| low-pass filter (or Galilean-invariant FD scheme) to decouple beam modes from grid EM modes.
     why: "Numerical dispersion in grid Maxwell solvers couples the drifting plasma's beam modes to electromagnetic modes in Fourier space, driving an unphysical instability; a spectral solver with a |k| low-pass filter suppresses this coupling without altering modes of physical interest or lowest-Brillouin-zone EM modes."
     proof: "arXiv:1211.0953v2 (\"Numerical instability due to relativistic plasma drift in EM-PIC simulations\") derives the numerical dispersion relation and asymptotic growth rate matching 3D EM-PIC simulations, and shows that a spectral solver combined with a |k| low-pass filter eliminates the instability while preserving physical modes."
     src: http://arxiv.org/abs/1211.0953v2
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Finite, fixed relative formations of possibly mobile wireless nodes running average consensus over framed slotted ALOHA broadcast channels subject to path loss, interference, and Nakagami fading.
+    cue: Simulated consensus convergence rates deviate systematically from uncorrelated-link Markov predictions across varied node spacing or fading exponents.
     forbid: Do NOT model wireless broadcast average consensus assuming uncorrelated link outages when predicting convergence speed or jointly optimizing control and network parameters.
+    unless: Nodes are separated beyond spatial interference correlation distance with strictly independent channel fading and unshared collision domains.
+    instead: Derive and incorporate the joint outage correlation matrix under the specific fading geometry into the L2-joint spectral radius consensus optimization.
     why: Shared interference and fading geometry induce correlated packet outages across broadcast links, altering the L2-joint spectral and numerical radii that govern consensus convergence speed (making convergence faster under positive correlation than uncorrelated models predict) and miscalibrating joint control-network parameter choices.
     proof: "\"Analytical Derivation of Outage Correlation in Random Media Access with Application to Average Consensus in Wireless Networks: Extended Paper Version\" (arXiv:2007.09120v1) analytically derives outage correlation under Nakagami fading and applies it to L2-joint spectral and numerical radii, demonstrating convergence speed diverges significantly from the uncorrelated-outage model."
     src: http://arxiv.org/abs/2007.09120v1
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Diagnosing a PWR transient involving an unisolated steam-space leak (such as a stuck-open PORV) where pressurizer level climbs while primary pressure drops.
+    cue: Pressurizer level climbs toward full scale simultaneously while primary system pressure falls toward saturation and core exit thermocouples climb.
     forbid: NEVER throttle High-Pressure Injection (HPI) based solely on rising pressurizer water level while reactor coolant subcooling margin is zero or collapsing.
+    unless: Primary subcooling margin is solidly restored above technical spec limits and pressure stabilizes or rises with HPI throttled.
+    instead: Verify reactor coolant subcooling margin and reactor vessel level instrumentation before throttling HPI; sustain injection whenever saturation persists.
     why: Steam escaping from the top of the pressurizer depressurizes the primary circuit to saturation, causing water inside the hot core to flash into steam voids. Those expanding voids displace liquid upward into the pressurizer, creating a high pressurizer-level reading even as the reactor core boils dry.
     proof: NRC NUREG-0578 and NUREG-0737 post-TMI-2 evaluations showing that saturated boiling in the reactor vessel swelled liquid into the pressurizer during an unisolated PORV steam leak, deceiving operators into shutting off ECCS injection.
     src: https://www.nrc.gov/sites/default/files/ramp_files/codes/rascal/documentation/technical-documents/Technical%20Reference/NUREG-1228.pdf
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Engineering emergency shutdown (scram) absorber assemblies in graphite-moderated, light-water-cooled reactors where water provides stronger thermal neutron capture than the follower.
+    cue: Reactor physics models show positive reactivity worth over the initial centimeters of rod travel from the fully withdrawn position.
     forbid: NEVER design control rods with a low-absorption graphite follower separated by a water-filled telescope gap in an over-moderated core.
+    unless: The reactor core is strictly under-moderated such that water displacement everywhere produces a guaranteed negative reactivity insertion.
+    instead: Eliminate bottom water-filled displacer gaps so absorber insertion monotonically displaces moderator/coolant with higher-cross-section poison.
     why: When a rod is fully withdrawn, a column of neutron-absorbing water sits in the bottom of the fuel channel beneath the graphite displacer. Driving the rod downward on a scram command replaces that bottom water column with lower-absorption graphite before the boron-carbide absorber arrives, injecting prompt positive reactivity instead of shutting the core down.
     proof: "IAEA INSAG-7 investigation of the Chernobyl RBMK AZ-5 scram transient, identifying the 4.5-meter graphite displacer and 1.25-meter water-filled gap as the cause of the \"positive scram effect\" at the bottom of the core."
     src: https://www-pub.iaea.org/MTcd/publications/PDF/Pub913e_web.pdf
@@ -100,7 +122,9 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Establishing operating reactivity envelopes, core loading patterns, and low-power test limits in solid-moderated two-phase reactors.
+    cue: Low-power xenon poisoning forces withdrawal of nearly all manual control rods while positive void reactivity increases thermal output on cooling loss.
     forbid: NEVER operate a graphite-moderated, light-water-cooled reactor in a low-absorber core configuration where steam voiding yields a net positive reactivity coefficient.
+    instead: Enforce minimum excess absorber loading (operational reactivity margin) and redesign fuel enrichment/lattice so the void coefficient stays negative.
     why: Because the solid graphite matrix already thermalizes neutrons, boiling water into steam voids removes parasitic neutron absorption without sacrificing moderation. Any local power increase generates more steam, which adds positive reactivity and drives an autocatalytic thermal-neutronic power runaway.
     proof: IAEA INSAG-7 and EPJ-N thermal-neutronic analyses of the RBMK design, establishing that light water functions primarily as a neutron absorber while graphite moderates, producing a strongly positive void coefficient at low power and high burnup.
     src: https://www.epj-n.org/articles/epjn/full_html/2021/01/epjn200018/epjn200018.html
@@ -112,7 +136,9 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing chemical precipitation, mixing, and cooling hardware for enriched uranium or plutonium process streams.
+    cue: Operators bypass slender buffer columns using hand buckets or raise batch volumes in wide jacketed vessels to hit production throughput targets.
     forbid: NEVER introduce enriched fissile solutions into a large non-favorable-geometry vessel surrounded by a water cooling jacket on the assumption that heat removal stabilizes the batch.
+    instead: Mandate geometrically ever-safe slender columns or annular tanks with strict mass limits and zero external water reflection on fissile batches.
     why: A large-diameter tank lowers neutron leakage compared to a slender geometry-safe column, while its water cooling jacket simultaneously acts as an external neutron reflector and heat sink. Instead of boiling dry and self-terminating, the cooled reflected vessel sustains an intermittent chain reaction for hours.
     proof: NRC and ISIS evaluations of the September 30, 1999 Tokaimura JCO criticality accident, where pouring ~16 kg of ~18.8% U-235 uranyl nitrate (vs. ~2.4 kg safe limit) into a water-jacketed precipitation tank sustained criticality for ~20 hours.
     src: https://www.nrc.gov/docs/ML0037/ML003707067.pdf
@@ -124,7 +150,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating BWR stability protection following recirculation pump trips or feedwater heating perturbations without regional Oscillation Power Range Monitors (OPRMs).
+    cue: Individual LPRM signals swing out of phase by 180 degrees across opposite core quadrants while core-average APRM readings remain flat.
     forbid: NEVER rely solely on core-average neutron flux scrams to protect a BWR against thermal-hydraulic instability during natural-circulation transitions.
+    unless: The core operates strictly outside the natural-circulation stability exclusion boundary verified by plant-specific thermal-hydraulic limits.
+    instead: Install and arm local Oscillation Power Range Monitors (OPRMs) plus automatic exclusion-region scram trips upon recirculation pump trips.
     why: Under low-flow natural circulation and subcooled feedwater perturbations, two-phase pressure-drop delays couple with void reactivity feedback to excite out-of-phase regional density-wave oscillations. Opposite halves of the core surge and drop 180 degrees out of phase, risking local fuel dryout while core-average flux monitors see largely canceling signals.
     proof: NRC Information Notice 1988-039 and NRC/IAEA analyses of the March 9, 1988 LaSalle Unit 2 event, where a dual-recirculation pump trip and feedwater temperature perturbation triggered large regional density-wave power oscillations, driving deployment of OPRMs.
     src: https://www.nrc.gov/docs/ML0311/ML031150269.pdf
@@ -136,7 +165,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Managing PWR shutdown cooling, CVCS dilution recovery, or post-LOCA natural circulation where stagnant cold-leg loop seals exist.
+    cue: Unborated seal injection or reflux condensation runs for hours into an idle loop while cold-leg boron samples are missing prior to pump start.
     forbid: NEVER restart an idle PWR reactor coolant pump after shutdown, boron-dilution, or reflux-condensation transients without verifying loop-seal boron mixing.
+    unless: Continuous forced circulation or verified active boron equalization has prevented any unborated condensate or seal-water stratification.
+    instead: Confirm uniform boron concentration across all cold-leg loop seals via sampling or controlled jog mixing before starting an idle coolant pump.
     why: Clean demineralized water from seal injection, makeup, or steam-generator reflux condensation can accumulate as a stratified, unborated plug inside an idle cold-leg loop seal. Restarting a reactor coolant pump drives that coherent unborated slug rapidly into the core before turbulent mixing dilutes it, triggering a sharp prompt reactivity insertion.
     proof: "NRC/IAEA NUREG/CR-5819 (\"Probability and Consequences of Rapid Boron Dilution in a PWR\"), evaluating unborated slug formation, mixing mechanisms, and core-damage reactivity consequences from historical occurrences."
     src: https://inis.iaea.org/records/sabcc-qse83
@@ -148,7 +180,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating dropping, snapping, or high-speed manipulation of cloth or soft solids in Vertex Block Descent (VBD) with self-contact active.
+    cue: Dropped cloth falls at constant terminal velocity (around 3 m/s) regardless of drop height or fails to speed up when outer scene dt shrinks.
     forbid: "NEVER assume cloth or soft bodies with VBD self-contact enabled obey physical free-fall or high-speed kinematics without checking the solver's per-step reach velocity cap."
+    unless: Maximum relative contact velocity remains strictly below 0.85 * min(margin + gap, 0.75 * median_edge_length) / dt throughout the rollout.
+    instead: Subdivide physics step dt so 0.85*(margin+gap)/dt exceeds peak free-fall velocity, or disable self-contact when calibrating free kinematics.
     why: VBD self-contact limits per-step travel to 0.85*(margin + gap)/step, silently clamping motion (e.g. to 3 m/s, or even lower on fine meshes where 0.75 * median_edge_length binds), while outer control dt values above 1.25 ms leave the internal cloth physics step unchanged.
     proof: "alloy docs/known_gaps/vbd-self-contact-speed-cap.md: a 0.3 m sheet dropped from 1.6 m caps at 3.00 m/s instead of 3.68-3.92 m/s free fall across Scene dt 10/1.25/0.625 ms unless step < 0.85*h/3 m/s or self_contact=False."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-self-contact-speed-cap.md
@@ -160,7 +195,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Stepping spinning, rolling, or torque-loaded thin rigid bodies (such as cables or capsules with small axial inertia) on stock SolverVBD rather than exp-map or MuJoCo routes.
+    cue: Twisted multi-segment rods under-rotate relative to TL/(GJ) or rolling cylinders decelerate down slopes independently of contact friction.
     forbid: NEVER apply significant torques or rely on sustained rolling/spinning kinematics for rigid bodies stepped on stock SolverVBD using first-order quaternion inertial targets.
+    unless: Angular step size omega * dt stays infinitesimal (under 0.01 rad) with negligible applied external torques and zero sustained rolling requirement.
+    instead: Route torque-loaded spinning or rolling rigid bodies through exponential-map integrators or MuJoCo rather than first-order quaternion VBD.
     why: The first-order Cayley-like target normalize(q + dt/2 * omega * q) maps requested rotation x = dt^2*tau/I to 2*atan(x/2) (under-rotating and wrapping light bodies) and bleeds (omega*dt)^2 / 12 of rotational energy every step regardless of contact stiffness or friction.
     proof: "alloy docs/known_gaps/vbd-rigid-first-order-rotation.md: a 12-segment rod twisted only 0.51 and 0.21 of TL/(GJ) at 0.01/0.03 Nm, and rolling down a 20 deg incline lost 15% energy (0.830 expected accel) independently of contact stiffness or damping."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-rigid-first-order-rotation.md
@@ -172,7 +210,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When fabricating multi-layer autoclave-cured carbon-fiber composite pressure cylinders that exceed nominal design wall thickness due to interlaminar porosity.
+    cue: Ultrasonic C-scans reveal over 1% interlaminar porosity and shell wall thickness exceeds titanium end-ring slot width prior to bonding.
     forbid: NEVER grind down outer plies or machine off excess radial thickness on a thick-walled carbon-fiber pressure hull to force-fit it into rigid titanium end-ring C-channels.
+    unless: Outer sacrificial peel-ply or non-structural resin-rich fairing layers were explicitly engineered to be machined without touching load-bearing plies.
+    instead: Reject and scrap out-of-tolerance porous composite shells, or redesign end-ring joints around measured cured thickness without cutting structural fibers.
     why: Localized interlaminar porosity inflates cured layer thickness beyond design tolerances; grinding outer fibers flush severs load-bearing hoop plies at wrinkle sites while residual adhesive voids act as pre-existing disbondment nuclei that cleave a thick shell into thinner, buckling-prone sub-laminates under external hydrostatic compression.
     proof: "NTSB MIR-25-36 (2025) on the June 18, 2023 OceanGate Titan implosion at 3,363 m: v2 cylinder ends measured 5.166-5.175 in (vs 5.0 in titanium C-channel width) due to ~2.7% porosity, outer wrinkles were ground flush, and adhesive voids up to 0.6 in seeded layer 1/2 and 3/4 delaminations."
     src: https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx
@@ -184,7 +225,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When post-processing pressure-hull strain telemetry after an audible acoustic event or suspect dive on a laminated submersible.
+    cue: Strain-vs-time charts look smooth at cruise depth while acoustic emissions spike or strain-vs-depth curves bend non-linearly below 500 m.
     forbid: DO NOT evaluate pressure-vessel strain gage health by plotting strain side-by-side against time rather than directly against hydrostatic depth across sequential dives.
+    unless: Automated depth-binned baseline-subtraction alerts already compare strain-vs-pressure slopes at fixed shallow and deep depth gates.
+    instead: Plot hull hoop and axial strain directly against hydrostatic depth across sequential dives and flag shallow-depth hysteresis or slope changes.
     why: An end-intersecting interlaminar delamination causes the separated inner and outer composite layers to deflect differently at low external pressure (<500 m) before closing together into near-linear behavior at deep pressure; time-series plots obscure this shallow-depth hysteresis, hiding active hull delamination across subsequent dives.
     proof: "NTSB MIR-25-36 (2025) re-plotted OceanGate Titan strain vs depth after Dive 80's \"loud bang\" (July 15, 2022) and uncovered non-linear hoop-strain curves below 500 m on Dives 81, 82, and 83—invisible in OceanGate's strain-vs-time plots—preceding Dive 88's implosion."
     src: https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx
@@ -196,7 +240,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "When a saturation diver's umbilical (hot water and heliox supply) is severed or lost at depths around 90 msw (10 bar) in cold seawater (4-5 C)."
+    cue: Diver stops shivering in 4-5 C heliox while speaking slurred or unresponsive, and bailout pressure gauges still show 20+ bar remaining.
     forbid: NEVER size deep saturation diver bailout reserves or recovery timelines assuming air-equivalent respiratory heat loss or ignoring the ambient-pressure regulator floor in cold heliox.
+    unless: Ambient water temperature is warm enough that respiratory convective cooling cannot drop core temperature before bell recovery completes.
+    instead: Equip cold-water heliox saturation divers with active closed-circuit respiratory heat-recovery bailout rebreathers sized for ambient regulator floor.
     why: Heliox has 4-5x higher thermal capacity and 5-6x higher thermal conductivity than air, so ~70% of body heat is lost warming and humidifying cold inhaled gas inside the lungs—causing silent cooling without shivering that drops core temperature to 27-29 C (unconsciousness), while usable bailout gas degrades ~10 bar above ambient (~20 bar at 90 m).
     proof: "Dreyer et al. (2022, PMC8956028) physiological reconstruction of the 2012 Bibby Topaz 90 msw umbilical severance (33 min stranded): inhaling ~6,000 L of 5 C heliox 86/14 in the first 15 min extracted core heat to 27.2-28.8 C (Stage 2-3 hypothermia), while 2x12 L 300-bar bottles became hard to breathe below ~20 bar."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC8956028/
@@ -208,7 +255,9 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When digitizing multiple shielding blocks within a single radiotherapy field under a TPS limit on discrete block objects.
+    cue: Physicists bridge multiple blocks into one contour to bypass a software object limit, producing a doubled beam-on time for the same target dose.
     forbid: NEVER allow radiotherapy treatment-planning polygon parsers to accept multi-loop or bridged shielding-block contours silently without enforcing winding-order invariants.
+    instead: Enforce strict non-overlapping simple-polygon validation on every shielding block contour and raise a hard error on bridged or same-winding loops.
     why: Bridging separate blocks into a single polygon whose inner and outer boundary loops share the same winding direction (both clockwise) breaks scatter/attenuation integration, artificially halving calculated central-axis depth dose and doubling irradiation time while rendering an identical, visually normal block diagram.
     proof: From August 2000 to March 2001 at Instituto Oncológico Nacional (ION) in Panama, physicists bypassed the Multidata RTP/2 v2.11 External Beam 4-block limit by digitizing 4-5 blocks as one two-loop clockwise polygon; IAEA tests (Pub 1114, Aug 2001) proved same-direction double loops halved calculated 10 cm depth dose for 5% transmission blocks and doubled Co-60 treatment times, overdosing 28 patients by up to ~100% with 8 deaths by May 2001 (5 radiation-related).
     src: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf
@@ -220,7 +269,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When an embedded state machine executes multi-second magnet or actuator settling loops concurrently with keyboard/UI edit handlers sharing global mode state.
+    cue: Fast keyboard edits during magnet transition produce stale console mode indicators or skip expected interlock pauses without flagging a mismatch.
     forbid: NEVER clear a multi-cycle hardware-settling guard flag inside an inner delay subroutine while asynchronous operator-edit tasks mutate shared prescription variables.
+    unless: The state machine uses a hardware-enforced mutex or transaction lock that completely blocks UI mutations until hardware settling confirms.
+    instead: Latch prescription inputs atomically at beam-arming, disable concurrent edits during settling, and require explicit re-verification before firing.
     why: "Clearing the transition-active flag on the first pass of an inner delay loop (Ptime) blinds subsequent iterations to edits during the remaining settling window; when fast editing finishes before the loop exits, the outer routine sees stale \"entry complete\" status and fires with mismatched turntable and magnet settings."
     proof: In the March 21 and April 11, 1986 Tyler, Texas Therac-25 fatal overdoses, the operator typed X-ray mode, cursor-upped to edit to electron mode, and returned to the command line within the 8-second Magnet delay; because Ptime cleared the bending-magnet flag on its first pass, Magnet and Datent missed the edit, set Tphase=3, and fired an unscanned 25 MeV beam (16,500-25,000 rads in <1 s) (Leveson & Turner, IEEE Computer 1993).
     src: https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
@@ -232,7 +284,9 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: When a polling monitor loop updates a shared interlock-enable byte read by a concurrent housekeeping limit-check task.
+    cue: An 8-bit status counter increments inside a tight polling loop while an equality-to-zero branch bypasses a mandatory hardware check.
     forbid: NEVER encode an active safety-interlock check-required flag as an incrementing integer counter that wraps modulo 2^N back to the zero bypass state.
+    instead: Encode interlock-check requirements as explicit non-wrapping boolean or state enums, and fail safe whenever any check flag is non-verified.
     why: "During normal setup pauses, polling loops execute hundreds of cycles; an 8-bit counter overflows from 255 to 0 every 256th cycle, and if the housekeeping check interprets zero as \"consistent/skip check,\" operator confirmation during that 1-in-256 window silently disables the collimator interlock."
     proof: "In the January 17, 1987 Yakima, Washington Therac-25 fatality, Set Up Test incremented the 1-byte Class3 variable each pass while Hkeper/Lmtchk skipped Chkcol whenever Class3==0; when the operator pressed \"set\" at the exact 256th-cycle rollover, bit 9 of F$mal remained clear and the machine fired an unscanned 25 MeV beam off the stainless-steel field-light mirror (Leveson & Turner, Safeware App. A)."
     src: https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf
@@ -244,7 +298,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When a shop-drawing revision replaces a single continuous hanger rod passing through stacked floor beams with staggered upper and lower rods anchored onto the same flange.
+    cue: Fabricator shop drawings replace one long threaded rod with two offset shorter rods bearing on a thin box-beam flange without EOR recalculation.
     forbid: NEVER split a continuous multi-tier tension hanger rod into offset upper-to-lower rod segments bearing on an intermediate box beam without doubling the connection design capacity.
+    unless: Stamped structural calculations explicitly verify that the intermediate flange, seam weld, and bearing plate carry 200% tier load plus safety factors.
+    instead: Preserve continuous single-rod tension paths through stacked beams, or redesign intermediate box-beam webs, welds, and washers for 2x cumulative load.
     why: "Although each hanger rod still carries identical axial tension, splitting the rod forces the upper box beam's bottom flange and longitudinal weld seam to transfer 100% of the lower tier's dead plus live load in addition to its own tier load, doubling the shear and flange-prying demand at the upper connection."
     proof: "Hyatt Regency Kansas City collapse (July 17, 1981; 113 dead, 186 injured): NBS BSS 143 proved splitting the continuous 1.25-inch ASTM A36 hanger rods into interrupted segments doubled fourth-floor box-beam connection design load to 40.7 kips (21.4 kips actual at collapse), dropping ultimate capacity to 31% of Kansas City Building Code requirements (18.6 kips average vs. 68 kips code-required)."
     src: https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf
@@ -256,7 +313,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When an exterior podium, plaza, or pool-deck slab and embedded beams frame directly into the perimeter basement or first-story columns of a multi-story concrete tower.
+    cue: Slab pours stop at perimeter column faces using lower-strength concrete while column ties omit confinement inside the joint depth.
     forbid: NEVER cast lower-strength floor-slab concrete through a primary tower column joint without confining column ties able to resist lateral pull-out from an attached exterior deck.
+    unless: An isolated expansion joint structurally decouples the exterior podium slab from perimeter tower columns under full collapse loads.
+    instead: Continue full column-grade concrete and closed confinement hoops continuously through slab-column joints, and detail exterior decks to tear cleanly.
     why: When the exterior deck collapses and tears away, embedded slab and beam bars rip concrete out of the unconfined lower-strength joint core, stripping lateral confinement from longitudinal column bars carrying upper-story gravity loads so the bars buckle and initiate vertical collapse.
     proof: "Champlain Towers South collapse (2021): NIST NCST full-scale joint replica tests under 650,000 pounds column load proved that when pool-deck beams A at grid lines K-9.1 and L-9.1 broke away, lower-strength floor concrete and missing column ties in the joint core caused joint crushing, longitudinal column bar buckling, and collapse of the 12-story Middle and East tower sections."
     src: https://www.nist.gov/news-events/news/2026/06/nist-releases-technical-findings-what-caused-2021-partial-collapse
@@ -268,7 +328,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When progressive diagonal or horizontal cracking appears at a concrete truss-to-deck nodal cold joint after falsework removal or pier placement.
+    cue: Wide diagonal or horizontal cracks grow at a truss-to-deck cold joint after detensioning falsework while engineers propose tightening PT bars.
     forbid: NEVER re-tension an inclined post-tensioned truss diagonal to close widening cracks at its deck node when the tendon axis drives shear parallel to the failed cold joint.
+    unless: Independent shoring fully supports dead and live loads while structural analysis proves tendon vectors add net normal clamping without shear.
+    instead: Evacuate and shore the span immediately upon nodal cold-joint cracking; never tension inclined tendons that increase horizontal shear across the joint.
     why: Because of the shallow diagonal inclination, axial post-tensioning resolves into a horizontal shear driving force larger than the normal vertical clamping force across the interface, accelerating cold-joint slip along the cracked plane into sudden blowout.
     proof: "FIU Pedestrian Bridge collapse, Miami FL (March 15, 2018; 6 dead, 10 injured): NTSB HAR-19/02 Section 2.4.4 determined that re-tensioning PT rods in diagonal member 11 on March 15 imposed a detrimental horizontal driving force ~1.6x the beneficial vertical clamping force across node 11/12, triggering shear-friction blowout of the 174-foot span onto SW 8th Street."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf
@@ -280,7 +343,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When sizing interface shear reinforcement Avf across concrete cold joints at truss nodes, composite girders, or precast-to-cast-in-place deck joints under AASHTO LRFD Article 5.8.4.1.
+    cue: Interface shear calculations include transient pedestrian or traffic live loads inside Pc or apply Strength I 1.25/1.75 factors to clamping force.
     forbid: NEVER include transient live loads or apply maximum Strength I load factors when computing permanent net compressive clamping force Pc in AASHTO LRFD interface shear resistance.
+    unless: A verified finite-element and strut-and-tie check proves zero reliance on live-load friction across any construction or unloaded stage.
+    instead: Compute Pc solely from permanent unfactored dead loads reduced by minimum load factors (0.9) and size Avf dowels per AASHTO LRFD 5.8.4.1.
     why: Amplifying non-permanent clamping forces fabricates phantom frictional shear resistance that vanishes during unloaded or construction states, severely under-sizing vertical dowel reinforcement across the cold joint.
     proof: "FIU Pedestrian Bridge collapse (2018): NTSB HAR-19/02 found FIGG Bridge Engineers violated AASHTO LRFD Article 5.8.4.1 by including pedestrian live load and maximum Strength I load factors in Pc, providing only eight #7 rebars (4.8 in^2) at node 11/12 where FHWA post-collapse checks showed an additional 13 in^2 of interface shear steel was required."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf
@@ -292,7 +358,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing tall, slender, or asymmetrically supported towers using simplified static pressure tables or base-only wind-tunnel balance forces without high-frequency surface pressure data.
+    cue: Wind-tunnel reports cite only along-wind face pressures or credit a powered TMD to meet baseline storm-return structural safety criteria.
     forbid: NEVER credit an active or power-dependent tuned mass damper to rescue under-strength lateral connections, nor assume static face-wind code tables bound vortex-shedding across-wind moments.
+    unless: Structural connections already satisfy full code life-safety return-period demands passively with the active damper disabled.
+    instead: Design primary structural frames to carry full multi-directional and across-wind vortex-shedding dynamic moments passively without relying on powered dampers.
     why: Grid power outages during severe hurricanes disable powered damping mechanisms at peak wind demand, while static face-wind tables miss across-wind vortex-shedding dynamic moments that Database-Assisted Design proved can exceed along-wind overturning moments.
     proof: "Citicorp Center crisis (1978) & NIST DAD reanalysis (2019): Crediting Citicorp's powered tuned mass damper only raised collapse threshold from a 16-year to a 55-year storm (and failed if power went out during Hurricane Ella); NIST's 2019 DAD study (500 pressure sensors at 1,000 Hz) proved 1970 NYC static face-wind tables (20–35 psf) missed dominant across-wind vortex-shedding overturning moments."
     src: https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case
@@ -304,6 +373,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Evaluating a shop-drawing change on multi-tier suspended walkways where a continuous hanger rod is split into staggered rods terminating at an intermediate box beam.
+    cue: Redlined shop drawing shows two offset threaded rods with nuts side-by-side inside a box beam where one continuous rod was specified.
     forbid: NEVER approve splitting a continuous multi-tier tension hanger rod at an intermediate beam without recalculating that intermediate beam connection for the cumulative lower-tier loads.
     unless: The intermediate beam flange, web, and weld seam are explicitly sized and stiffened for the sum of all suspended tiers below it.
     instead: Keep the tension rod continuous through the upper beam so each level transfers only its own reaction, or redesign the intermediate box beam and washer seat for N times cumulative dead plus live loads.
@@ -318,6 +388,7 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Structural cracking appears and grows at a post-tensioned concrete truss-to-deck nodal connection after span placement or dead-load transfer.
+    cue: Truss-to-deck nodal joint shows widening diagonal shear cracks and fresh concrete spalling before tensioning jacks are hooked up.
     forbid: NEVER re-tension post-tensioning rods inside a cracked concrete truss diagonal to close structural cracks while the span carries dead load and traffic remains open below.
     unless: The span is fully unloaded on falsework and independent peer-reviewed calculations confirm the cracked node can resist the added horizontal PT shear component.
     instead: Immediately close the roadway underneath, install temporary shoring under the span, and complete a full nodal strut-and-tie and interface shear-friction recalculation before altering any tendon forces.
@@ -332,6 +403,7 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing fixed bottom-founded offshore platforms in deep open-ocean water (~185 ft) where slender tubular legs rely on submerged lateral X-bracing.
+    cue: Diver inspections or acoustic sensors detect clunking impact sounds and visible bolt-hole elongation at submerged brace joints.
     forbid: NEVER use un-preloaded underwater pin-connected X-bracing joints to laterally stabilize slender deep-water offshore legs exposed to continuous cyclic ocean waves.
     unless: The offshore structure sits in shallow sheltered water or uses tensioned cables/rigid welded nodes with zero reversible pin backlash.
     instead: Use rigid full-penetration welded tubular K/X-node jacket joints qualified against high-cycle saltwater corrosion-fatigue curves, eliminating slack-prone submerged pin clearances.
@@ -348,6 +420,7 @@ walls:
     geo: global
     role: civil_structural_eng
     if: Inspecting, rehabilitating, or detailing concrete chute spillways subjected to high-velocity flood releases (e.g., 20-30 m/s)
+    cue: Joint sealant strips are missing and chute slabs show 3+ mm upward step offsets facing into flow, with wet voids echoing hollow.
     forbid: NEVER allow unsealed transverse joints, wide cracks, or upward-facing concrete slab offsets to remain in high-velocity spillway chutes.
     unless: Unless velocities are subcritical and below stagnation-jacking thresholds verified against anchored slab uplift resistance with zero drain-backpressure assumptions.
     instead: Install embedded flexible waterstops, keyed/doweled slab joints with chamfered downward offsets, continuous bi-directional rebar mats, lateral cutoff walls, and grouted bedrock anchors sized for stagnation uplift.
@@ -361,7 +434,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing and testing PWR emergency core cooling containment recirculation sumps under NRC GSI-191 and GL 2004-02.
+    cue: Pump suction pressure fluctuates or strainer testing omits chemical aluminum/calcium precipitates while assuming clean-screen head-loss curves.
     forbid: NEVER qualify post-LOCA containment sump strainers using clean-water head-loss correlations or neglect fiber-particulate-chemical precipitate synergy.
+    unless: Containment has zero fibrous insulation or reactive coatings and verified deterministic chemistry proves zero precipitate formation.
+    instead: Qualify sump strainers via prototypical debris-laden head-loss testing including shredded fiber, particulates, and post-LOCA chemical precipitates.
     why: LOCA jet forces shred fibrous insulation and coatings into a compressible mat on strainer screens that acts as a depth filter for fine particulates and chemical precipitates. Even a thin fiber bed traps fines and creates an exponential pressure-drop spike that flash-boils suction water and strips safety pumps of NPSH.
     proof: NRC GSI-191 and Generic Letter 2004-02 evaluations demonstrating that post-LOCA insulation, coatings, and latent debris accumulate on PWR sump strainers and starve ECCS pumps of Net Positive Suction Head (NPSH).
     src: https://www.nrc.gov/sr0933/section-3-new-generic-issues/issue-191-assessment-debris-accumulation-pwr-sump-performance
@@ -372,7 +448,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Specifying, grouting, and inspecting bonded post-tensioned concrete bridge tendons
+    cue: Prepackaged grout bags clump in humid storage, mixing requires extra water for pumpability, or bleed pockets leave soft chalky paste.
     forbid: NEVER assume void-free low-bleed thixotropic grouting prevents post-tensioned tendon strand corrosion
+    unless: Unbonded greased-and-sheathed strands or verified pre-qualified low-bleed grouts mixed strictly within water-ratio tolerances are used.
+    instead: Test mixed grout for bleed, segregation, and chloride/sulfate chemistry per PTI M55, and inspect tendon ducts borescopically for chalky soft zones.
     why: Thixotropic grouts subjected to over-watering or mixing segregation separate inside completely filled ducts into soft, high-moisture chalky paste with depleted pH, breaking down the passive iron-oxide film on steel strands without any air-void pocket.
     proof: "FHWA/state-DOT forensic studies (Ringling Causeway & Niles Channel bridges): even without air voids, segregated prepackaged low-bleed grouts formed wet-plastic/chalky zones (50%–70% moisture) that drove active strand corrosion >0.1 µA/cm² and tendon snapping."
     src: https://www.intrans.iastate.edu/wp-content/uploads/sites/11/2018/08/LAU_ISU022616.pdf
@@ -383,7 +462,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating hyperbaric vessel failure modes, chamber blowdown valves, or emergency decompression lethality thresholds at multi-bar pressures
+    cue: Chamber transfer locks rely solely on manual communication or single-pin clamps without physical pressure-interlocked latches.
     forbid: DO NOT model multi-atmosphere explosive decompression across a chamber aperture solely as barotrauma while ignoring intravascular lipoprotein precipitation
+    unless: Operating differential pressure across the chamber trunk remains below 0.5 bar where instantaneous vapor-ebullism cannot occur.
+    instead: Install positive mechanical interlocks preventing clamp release while any differential pressure exists, and model ebullism/lipid embolism risks.
     why: Extreme pressure drops below vapor-gas equilibrium trigger rapid phase ebullition in vivo that denatures blood-borne lipid complexes and ruptures vessels violently rather than causing simple nitrogen bubble formation.
     proof: "Forensic pathology analysis (Giertsen et al.) of the 1983 Byford Dolphin 9-to-1 atm decompression through a ~24-inch (60 cm) crescent trunk gap documented instantaneous blood boiling that denatured plasma lipoproteins, dropping massive intravascular fat emboli alongside Boyle's-law gas expansion."
     src: https://dn720006.ca.archive.org/0/items/byford-dolphin/Byford%20Dolphin_text.pdf
@@ -394,7 +476,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Planning mixed-gas switches in saturation habitats, deep trimix decompression stops, or chamber atmospheres without changing depth
+    cue: Divers experience sudden vertigo, nausea, or tinnitus within minutes of switching from nitrogen-rich to helium-rich gas at constant depth.
     forbid: DO NOT execute abrupt unbuffered switches between nitrogen-rich and helium-rich breathing gases even while holding ambient saturation pressure constant
+    unless: Total inert-gas partial-pressure jump complies with validated isobaric counterdiffusion tables (light-to-heavy gas constraints).
+    instead: Limit inert-gas step changes strictly within NOAA Rule of Fifths partial-pressure limits or ramp mixtures gradually via continuous washout.
     why: Counter-current inert gas transport across inner-ear labyrinth membranes or lipid tissues causes transient local partial-pressure sum to exceed ambient pressure, nucleating debilitating gas bubbles at constant depth.
     proof: "NOAA diving standards and UHMS/USN documentation establish that helium diffuses ~2.5-2.65x faster than nitrogen while nitrogen is far more lipid-soluble; unbuffered switches spike tissue supersaturation via isobaric counterdiffusion, causing vestibular DCS unless bounded by NOAA's Rule of Fifths."
     src: https://www.omao.noaa.gov/sites/default/files/2025-06/2025%20NDSSM%20NOAA%20Diving%20Standards%20and%20Safety%20Manual%20.pdf
@@ -405,7 +490,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: discharging, storing, shipping, or servicing high-voltage filter and pulsed-power capacitor banks
+    cue: After removing a temporary discharge probe at 0 V, a high-impedance voltmeter left across terminals slowly climbs back to tens or hundreds of volts.
     forbid: NEVER remove a temporary short-circuiting strap from a high-voltage capacitor bank after reading 0 V and treat the terminals as permanently de-energized without leaving a physical shorting bar clamped
+    unless: The capacitor uses non-polar vacuum/air dielectrics with verified zero dielectric absorption and permanently wired internal bleed resistors.
+    instead: Leave an insulated, high-visibility permanent shorting bar bolted directly across capacitor terminals whenever banks are stored, shipped, or serviced.
     why: "Slow molecular dipole relaxation (dielectric absorption/\"soakage\") causes open-circuited capacitor voltage to rebound minutes or hours after an initial 0 V multimeter reading, regenerating lethal shock energy across unshorted terminals."
     proof: DOE/OSTI Electrical Safety Criteria for R&D Activities warning that brief short-circuiting leaves absorbed dielectric polarization undissipated, allowing capacitor terminals to re-establish up to 10-15% of their original high voltage once the short is removed.
     src: https://www.osti.gov/servlets/purl/5582399
@@ -416,7 +504,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing or inspecting long-span cable-stayed bridges in coastal or de-icing salt environments where tendon durability depends on barrier encapsulation
+    cue: Concrete stay casings show hairline transverse cracks, rust staining, or efflorescence streaks that block ultrasonic or magnetic flux inspection.
     forbid: NEVER encase primary high-strength steel stay cables inside mildly prestressed concrete shells exposed to cyclic traffic and marine chloride aerosols
+    unless: Stays remain fully de-coupled inside inspectable dry dehumidified enclosures protected from cyclic tensile cracking and chloride ingress.
+    instead: Use inspectable multi-layer HDPE sheathing, galvanized/waxed strands, and sacrificial replaceable stays rather than grouted concrete stay encasements.
     why: Low initial prestress cannot prevent tensile micro-cracking under live traffic and creep; cracks admit moisture and chlorides while the concrete shell traps corrosive electrolytes against high-strength steel and blinds visual and NDT inspection.
     proof: "Forensic reports on Genoa's Polcevera Viaduct / Morandi Bridge (August 14, 2018): Pier 9 stay cables encased in concrete shells with ~10 MPa initial compression micro-cracked under traffic and creep, trapping marine chlorides and reducing strand tensile strength from ~1800 MPa to ~1100 MPa before a 210 m span collapsed."
     src: https://www.movesolutions.it/post/the-morandi-bridge-collapse-and-what-it-changed
@@ -427,7 +518,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Engineering earthfill dam cutoff trenches and core materials across fractured volcanic or karstic abutment rock during initial reservoir impoundment
+    cue: Steep rock key trenches expose open ungrouted fissures while compacted core zones use silty loess without a downstream sand-gravel filter.
     forbid: NEVER backfill deep, steep-sided key trenches in jointed rock abutments with erodible compacted silt lacking downstream protective filters
+    unless: Core material is strictly non-dispersive plastic clay compacted wet of optimum against sealed non-fractured bedrock with full chimney filters.
+    instead: Grout rock abutment joints thoroughly, widen trench walls to gentle slopes preventing soil arching, and install multi-stage downstream protective filters.
     why: Differential settlement against steep rock trench walls induces soil arching that drops lateral confining stress inside the core; pressurized water entering unsealed rock joints hydraulically splits the silt core and carves a runaway piping tunnel.
     proof: "Independent Panel to Review Cause of Teton Dam Failure (June 5, 1976): steep key trenches in jointed rhyolite caused soil arching that lowered minor principal stress in the windblown loess silt core below filling reservoir pressure, triggering hydraulic fracturing, piping, and total dam breach."
     src: https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/1976failure.pdf
@@ -438,7 +532,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When processing enriched uranium (>5% 235U) or plutonium solutions in batch conversion tanks equipped with water cooling jackets.
+    cue: Workers bypass piped metering columns by hand-pouring enriched solution from stainless buckets into a wide cooling-jacketed precipitation tank.
     forbid: NEVER transfer fissile solutions by volume into an unpoisoned batch vessel surrounded by a water cooling jacket when bypassing a geometry-safe buffer column.
+    instead: Enforce geometrically ever-safe slender columns with verified mass limits, neutron poisons, and zero water-jacket reflection on enriched batches.
     why: Wide batch vessels lack favorable surface-to-volume neutron leakage, and a surrounding water cooling jacket acts as an active neutron reflector that moderates and returns escaping fast neutrons into the fissile solution, sustaining a chain reaction for hours even after pouring stops.
     proof: In the September 30, 1999 Tokaimura JCO criticality accident (18.8% 235U uranyl nitrate, 2.4 kg U licensed mass limit), workers dissolved U3O8 in stainless-steel buckets and poured ~40 L (~16 kg U) directly into a 450 mm x 610 mm precipitation tank; its external water cooling jacket acted as a neutron reflector, sustaining 5x10^17 to 5x10^18 fissions over ~20 hours until workers drained the cooling water with argon gas and fed 17 L of 25 g/L boron solution (IAEA-TOAC, Nov 1999).
     src: https://www-pub.iaea.org/MTCD/Publications/PDF/TOAC_web.pdf
@@ -449,7 +545,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating Primary Water Stress Corrosion Cracking (PWSCC) leakage through Alloy 600 CRDM penetrations on low-alloy carbon-steel PWR heads.
+    cue: Porous rust-colored boron stalactites grow on reactor head insulation while technicians assume heat above 500 F prevents wet corrosion.
     forbid: NEVER assume primary coolant leaking onto a >500 deg F carbon-steel reactor vessel head flashes cleanly to benign dry boron crystals without liquid-phase corrosion.
+    unless: All reactor head nozzles use PWSCC-resistant Alloy 690/52 weldments and bare-metal visual inspection confirms zero boric-acid deposits.
+    instead: Inspect Alloy 600 CRDM nozzles volumetrically and clear all dry boron crusts to bare metal whenever any primary-head weeping is detected.
     why: Despite bulk head temperatures above 500 deg F, porous crystalline boron deposits and thermal gradients sustain an aerated liquid/slurry boric-acid boundary layer that wastes carbon steel at rates approaching ~4 inches/year while the opaque crust hides the cavity underneath.
     proof: At the 873 MWe Babcock & Wilcox Davis-Besse PWR (March 2002), PWSCC in Alloy 600 CRDM nozzles leaked borated primary coolant onto the carbon-steel RPV head; industry assessments had assumed >500 deg F steam flashing left harmless dry boron crystals (versus ~4 in/yr liquid wastage), yet localized wet/dry boric-acid corrosion carved a cavity down to the thin stainless-steel cladding, causing a 2-year shutdown and $600M in repairs/lost revenue (MIT 22.091 Lec 21, 2008).
     src: https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf
@@ -460,7 +559,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When containment air coolers foul monthly or radiation-monitor filters clog every few days with brown-stained boron deposits.
+    cue: Containment air coolers require monthly instead of annual cleaning and radiation-monitor filters clog every few days with brown-stained dust.
     forbid: NEVER dismiss accelerated containment filter fouling or brown iron-oxide stains in boron deposits simply because total coolant leak rate meets technical specifications.
+    unless: Chemical analysis confirms filter particulates are purely non-metallic dust/lint with zero elevated iron-oxide or boron-crystal signatures.
+    instead: Chemically assay clogged containment filter deposits for iron-oxide corrosion products and trace RCS leak sources whenever filter life drops.
     why: Plant-wide volumetric RCS leak-rate limits cannot distinguish benign valve packing weepage from a tiny, chronic pressure-boundary leak concentrating corrosive acid on carbon steel; brown iron-oxide staining in airborne boron crystals is a direct chemical signature of active structural steel wastage.
     proof: Between 1998 and 2002 at Davis-Besse, containment air coolers clogged with boron crystals (requiring monthly instead of annual cleaning) and containment radiation monitor filters clogged every 2-3 days with brown iron-oxide stains and boron crystals, while total RCS leakage rose 10x yet stayed within technical specification limits—masking active RPV head dissolution until March 2002 (MIT 22.091 Lec 21, 2008).
     src: https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf
@@ -471,7 +573,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When specifying or licensing high-activity (>1 TBq) Category 1 or 2 sealed gamma sources for teletherapy, irradiators, or gauges.
+    cue: Source specifications list compressed cesium-137 chloride powder inside a thin 1 mm window for high-activity medical or industrial irradiators.
     forbid: NEVER encapsulate multi-terabecquerel teletherapy or irradiator sources as water-soluble cesium chloride (CsCl) salt powder when an insoluble ceramic or metallic matrix is viable.
+    instead: Specify insoluble ceramic, vitrified glass, or metallic alloy gamma sources (such as Co-60 pellets) rather than water-soluble CsCl salt powder.
     why: Once the thin 1 mm stainless-steel beam window is breached, compacted CsCl salt crumbles into hygroscopic powder that dissolves in sweat and rainwater, converting a localized 4.56 Gy/h external gamma point source into a dispersible airborne, dermal, and ingestion contamination catastrophe.
     proof: In September 1987 in Goiânia, Brazil, scavengers breached an abandoned Cesapan F-3000 teletherapy head containing 50.9 TBq (1,375 Ci; 93 g) of compacted soluble CsCl salt inside an international capsule with a 1 mm window; crumbling blue-glowing fragments contaminated 7 urban sites (up to 2 Sv/h at 1 m), caused internal intakes up to 1.0 GBq (6-year-old L.F.2), required monitoring 112,000 residents (249 contaminated), and killed 4 people (IAEA STI/PUB/815, 1988).
     src: https://www-pub.iaea.org/mtcd/publications/pdf/pub815_web.pdf
@@ -482,7 +586,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When porting field-proven control software or UI state machines from a hardware-interlocked predecessor onto a stripped-down computer-controlled successor.
+    cue: Hardware interlocks are deleted in a cost-reduced redesign while engineers cite years of field uptime on the interlocked legacy model as proof.
     forbid: NEVER treat years of injury-free operation of legacy control software on a hardware-interlocked machine as proof that reused code is race-free on a software-only platform.
+    unless: All legacy routines have undergone formal race-condition verification and independent diverse-hardware safety interlocks still guard energy paths.
+    instead: Retain independent electromechanical hardware interlocks in series with software controls, and perform full formal concurrency/race audits on legacy code.
     why: Independent hardware interlocks silently catch and neutralize lethal software race conditions in the legacy system—converting catastrophic failures into harmless nuisance trips—so removing hardware safeguards during modernization exposes latent software bugs directly to physical energy paths.
     proof: "Leveson & Turner (Safeware App. A) documented that Therac-20 reused software routines containing the same latent editing/race bugs found in Therac-25, yet Therac-20's independent mechanical and electrical hardware interlocks blew fuses and blocked unsafe beams harmlessly—masking the software defects across clinical use until Therac-25 removed those hardware interlocks."
     src: https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf
@@ -495,6 +602,7 @@ walls:
     geo: global
     role: civil_structural_eng
     if: Constructing or assessing earthen dams, levees, or load-bearing embankments containing saturated sandy soils subject to rising water levels or seismic loading
+    cue: Downstream embankment toe turns spongy with sand boils or rising piezometer pore pressures before reservoir reaches crest elevation.
     forbid: DO NOT build earthen embankments or structural fills from loose, uncompacted saturated cohesionless sand without lift-by-lift compaction and internal drainage.
     unless: Unless the embankment zone is proved dilative under consolidated-undrained triaxial testing at worst-case phreatic surface and drained of excess pore pressure.
     instead: Compact cohesionless fills in thin lifts above critical-state density, install filtered internal chimney/blanket drains, and test suspect legacy embankments for brittle contractive static-liquefaction behavior.
@@ -510,6 +618,7 @@ walls:
     geo: global
     role: civil_structural_eng
     if: Designing or operating steep concrete dam spillways or diversion-tunnel spillways with flow velocities exceeding ~25-30 m/s (55-100+ mph)
+    cue: "Concrete chute surface shows tiny rough calcite bumps or \"orange-peel\" pitting downstream of offsets alongside crackling noise."
     forbid: DO NOT route un-aerated high-velocity spillway flows (>30 m/s) over concrete chutes or tunnels without aeration slots and tight surface-offset tolerances.
     unless: Unless hydraulic modeling demonstrates cavitation index (sigma) remains well above incipient damage thresholds at maximum probable flood discharge.
     instead: Incorporate engineered aeration ramps/slots to entrain air bubbles along the boundary layer and grind all concrete form offsets and calcite deposits smooth.
@@ -524,7 +633,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: During shutdown of engine-driven equipment equipped with a battery isolation switch and an excited alternator charging circuit.
+    cue: Operators flip the battery master disconnect while the engine is still running at idle, causing load-dump spikes that fry diodes or ECUs.
     forbid: NEVER shut down an operating machine using the battery isolation switch while the alternator field winding remains energized.
+    unless: The system uses a dual-pole field-disconnect isolator wired to kill alternator field excitation before breaking the main battery bus.
+    instead: Shut down the engine via fuel cutoff or ignition switch first and wait until alternator rotation stops before opening the battery isolation switch.
     why: Turning off the isolation switch forces the energized alternator to run on an open circuit without battery load, generating high voltages that destroy the rectifier and prevent batteries from charging.
     proof: "fmea_dataset_filled.csv entry #30 (Electrical System / Charging and Ignition / Alternator, RPN 27): using the isolation switch to turn off the machine operates the alternator open-circuit with an energized field winding, producing high voltages and rectifier failure."
     src: https://github.com/nlp-tlp/Paper_Archive_Hybrid_RAG_FMEA/blob/main/data/dataset/fmea_dataset_filled.csv
@@ -536,7 +648,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When diagonal perimeter bracing simultaneously carries lateral wind overturning and substantial vertical gravity dead load (such as mid-side stilt-supported towers).
+    cue: Fabricator RFIs propose replacing full-penetration welds with bolted splices on diagonal gravity-carrying braces to cut erection cost.
     forbid: NEVER approve a contractor value-engineering switch from full-penetration welded joints to bolted splices in diagonal chevron braces without re-checking all multi-directional wind-plus-gravity combinations.
+    unless: The EOR runs full 3D multi-directional wind load cases and proves bolted splices satisfy code capacity under every quartering-wind direction.
+    instead: Maintain full-penetration welded splices or re-analyze bolted connections under all 45-degree quartering wind plus gravity load combinations.
     why: Because vertical dead load pre-loads the diagonals while wind-induced tension subtracts from gravity compression on the windward face, a moderate 40% increase in member wind force can more than double net tension demand on bolted splice plates, slashing storm return-period safety from 500 years to 16 years.
     proof: "Citicorp Center crisis, NYC (1978): Bethlehem Steel's unreviewed switch from full-penetration welds to bolted splices on the 59-story (280 m) tower's chevron braces—supporting half the gravity load on four mid-side stilts—caused a 40% quartering-wind brace force increase to more than double bolt tension, dropping collapse threshold to a 1-in-16-year storm until 50 mm plates were welded over >200 joints."
     src: https://robbievanleeuwen.github.io/engineering%20journalism/citicorp-center/
@@ -547,7 +662,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: architecting RF-shielded Zone IV enclosures and emergency egress paths for superconducting MRI facilities
+    cue: Architectural drawings depict an inward-swinging RF-shielded door into the magnet room with no dedicated quench pressure-relief panel.
     forbid: DO NOT install an inward-opening RF-shielded door in MRI Zone IV without a calibrated blowout pressure-relief panel venting overpressure into Zone III
+    unless: The magnet is cryogen-free (dry conduction-cooled) containing zero liquid helium capable of rapid gas-expansion overpressure.
+    instead: Mount outward-swinging Zone IV MRI doors, or install a calibrated pressure-relief blowout panel venting directly into Zone III or outdoors.
     why: A leaking or blocked quench discharge pressurizes Zone IV within seconds, pinning an inward-opening door tightly into its jamb so neither occupants nor outside rescuers can open it, trapping staff and patients in a rapidly asphyxiating cold helium atmosphere.
     proof: Monash University and MRI engineering safety documentation establishing that inward-swinging RF doors become impossible to open against positive Zone IV quench pressure (~700:1 helium expansion) unless pressure-relief blowout panels equalize room pressure.
     src: https://www.monash.edu/__data/assets/pdf_file/0012/972399/pqms3-mbi-ref-o001-magnetic-resonance-imaging-safety-guide.pdf
@@ -558,7 +676,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When transmission ion chambers or dose monitors can be driven past linear saturation by unattenuated beam currents.
+    cue: "Operators routinely hit a 'Proceed' key multiple times to clear cryptic transient console pauses that show zero delivered dose."
     forbid: "NEVER allow high-dose-rate delivery software to display \"zero dose delivered\" or permit one-key \"proceed\" retries after an uncalibrated ion-chamber fault or unrecognized malfunction."
+    instead: Lock out high-dose delivery immediately on any ion-chamber saturation or unrecognized fault, displaying actual estimated dose and requiring physics reset.
     why: Extreme instantaneous dose rates (~100x nominal current) saturate ion chambers so they under-read and trigger opaque fault pauses while displaying zero delivered dose; conditioned to frequent benign low-dose-rate pauses, operators press Proceed repeatedly, stacking multiple lethal overdoses.
     proof: "In the July 26, 1985 Hamilton, Ontario Therac-25 overdose, the console displayed \"htilt\" and zero dose after 5 seconds, prompting the operator to press \"P\" (proceed) four more times (5 exposures total); FDA cited AECL because software failed to warn when transmission ion chambers saturated beyond measurement limits and masked cryptic pauses like Malfunction 54 (Leveson & Turner, Safeware App. A)."
     src: https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf
@@ -571,6 +691,7 @@ walls:
     geo: global
     role: civil_structural_eng
     if: Proportioning the base footing of a concrete cantilever retaining wall to resist overturning moments from retained backfill
+    cue: Footing rebar cage extends entirely in front of the wall stem with no buried heel slab projecting back under the backfill zone.
     forbid: DO NOT extend a cantilever retaining wall footing solely forward at the toe like a crane outrigger while omitting an inward heel slab.
     unless: Unless property-line or existing-utility conflicts force a toe-only L-wall compensated by deep drilled-shaft anchorage or post-tensioned tiebacks.
     instead: Extend the footing inward beneath the retained earth (heel) so the dead weight of the soil column resting on top of the heel creates a stabilizing restoring moment.
@@ -586,6 +707,7 @@ walls:
     geo: global
     role: civil_structural_eng
     if: Installing rock riprap countermeasures to protect bridge piers or abutments against riverbed scour in fine-grained alluvial soils
+    cue: River water clouds with fine silt pulsing upward between boulder gaps and top stones settle below design grade after the first freshet.
     forbid: NEVER dump bare riprap boulders directly onto fine riverbed sand or silt as bridge-pier scour armor without an underlying filter layer.
     unless: Unless the natural riverbed consists of coarse cobbles/gravel already meeting Terzaghi filter-retention ratios against the armor stone gradation.
     instead: Install a properly graded granular gravel filter blanket or needle-punched geotextile fabric beneath the riprap layer before placing armor stone.

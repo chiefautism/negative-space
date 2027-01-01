@@ -1,5 +1,6 @@
 domain: economics_macro_policy
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Macroeconomics & Public Policy
 focus: Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "When defining the admissible preference-profile domain D for a social welfare function S: D -> R over |A| >= 3 alternatives."
+    cue: Impossibility proof assumes only three alternatives exhibit unrestricted preferences while leaving larger alternative subsets constrained.
     forbid: NEVER replace Universal Domain with a single free-triple domain condition when proving Arrow-style impossibility theorems.
+    unless: The alternative set contains exactly three alternatives (|A| = 3), in which case a single free triple spans the entire domain.
+    instead: Assume full Universal Domain (all weak orderings over all alternatives admitted in D) when deriving Arrow-style impossibility results.
     why: "Requiring only that one triple of alternatives exhibits all conceivable individual preference orderings leaves enough structure for non-dictatorial, complete, transitive social welfare functions to exist alongside Arrow's other four axioms."
     proof: "Blau (1957), 'The Existence of Social Welfare Functions', Econometrica Vol. 25, No. 2, pp. 302-313, refuting the 1951 first edition of Arrow's Social Choice and Individual Values (corrected to Universal Domain in the 1963 second edition)."
     src: https://economics.stackexchange.com/questions/5305/seminal-papers-that-later-were-proven-to-contain-errors
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Calibrating the allocation between Initial Margin (IM), Guarantee Fund (GF), and CCP capital in a clearinghouse waterfall
+    cue: Risk committee proposals cut Guarantee Fund target percentages 1-for-1 against Initial Margin hikes while concentrated single-member positions dominate OI.
     forbid: "NEVER shift a CCP's fixed pool of prefunded waterfall resources toward Initial Margin at the expense of its mutualized Guarantee Fund assuming equal tail-shock protection"
+    unless: Incremental Initial Margin is strictly segregated in excess of Cover-2 mutualized shortfall needs without reducing existing Guarantee Fund buffers.
+    instead: Size the mutualized Guarantee Fund using Cover-2 or stressed joint-default network simulations rather than substituting non-mutualized member Initial Margin.
     why: "Initial Margin is strictly defaulter-pays and legally ring-fenced per member, meaning surviving members' excess IM cannot absorb another member's overrun, whereas Guarantee Fund contributions are mutualized across any default. Overweighting IM within a fixed total resource budget starves the CCP of cross-subsidizing buffers and causes earlier waterfall failure under concentrated member defaults."
     proof: Paddrik & Zhang (US Treasury OFR Working Paper 20-04, June 2020), analyzing PFMI filings across 60 global CCPs and US DTCC CDS positions under the 2015 CCAR Severely Adverse Scenario, prove that CCPs with higher IM-to-mutualized-funds ratios (North America averaging 85.2% IM / 13.5% GF / 1.3% CCP capital vs Europe 74.0% / 25.3% / 0.7% and Asia 69.2% / 18.7% / 12.2%) breach their default frontier at smaller shocks.
     src: https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Applying the envelope theorem to recover indirect utility or payment equivalence in mechanism design with arbitrary choice sets.
+    cue: Proof cites a.e. differentiability from monotonicity alone to apply the Fundamental Theorem of Calculus without bounding singular or jump components.
     forbid: NEVER deduce the integral envelope formula V(t) = V(0) + integral_0^t f_t(x(s), s) ds from monotonicity or a.e. differentiability without proving absolute continuity.
+    unless: The parameter space is finite or discrete with direct telescoping differences, or f(x, t) is verified Lipschitz continuous in t uniformly over all choices x.
+    instead: Prove absolute continuity of f(x, .) and uniform integrability of f_t (or Lipschitz continuity in t) before integrating the envelope derivative to obtain V(t).
     why: The Lebesgue Fundamental Theorem of Calculus fails for singular monotone functions that are not absolutely continuous, dropping non-zero jump or Cantor-singular terms from the expected-rent integral and invalidating Myerson-style characterization proofs.
     proof: "Paul Milgrom & Ilya Segal (2002, Econometrica, Theorem 2): monotonicity implies differentiability almost everywhere, not absolute continuity—the Cantor Devil's Staircase function is continuous, monotone, and has f'(t) = 0 almost everywhere, yet f(1) - f(0) = 1 != integral_0^1 f'(s) ds = 0; uniform integrability of f_t and absolute continuity of f(x, .) are required."
     src: https://web.stanford.edu/~isegal/envelope.pdf
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Analyzing social welfare aggregation or formalizing Arrow's theorem in infinite-agent or continuum economies."
+    cue: "Infinite-agent proof invokes Arrow's finite induction step on decisive coalitions without checking whether their intersection is non-empty."
     forbid: "NEVER extend Arrow's finite-dictator conclusion directly to infinite voter populations without accounting for non-principal ultrafilters ('invisible dictators')."
+    unless: The aggregation rule is restricted to constructive or measurable social welfare functions or finite-support voter populations without Axiom of Choice ultrafilters.
+    instead: Add continuity, finite-coalition decisiveness, or countable-additivity axioms to rule out non-principal ultrafilters in infinite-voter social choice.
     why: Unlike finite sets where ultrafilters collapse to singletons, infinite voter sets allow non-constructive non-principal ultrafilters that satisfy non-dictatorship, Unanimity, and IIA simultaneously while disenfranchising cofinite subsets of voters.
     proof: "Alan Kirman & Dieter Sondermann (1972, JET; formalized in reverse mathematics on arXiv:2306.06471v2): Arrovian Unanimity and IIA force winning coalitions to form an ultrafilter; on finite sets every ultrafilter is principal (one dictator), whereas infinite sets admit non-principal ultrafilters via the Axiom of Choice with no individual dictator, concentrating power on measure-zero sets."
     src: https://arxiv.org/abs/2306.06471v2
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Modeling epistemic trading equilibria, bounded awareness, or asymmetric information under generalized possibility correspondences.
+    cue: Model uses bounded-awareness or asymmetric possibility sets P_i(w) that overlap without forming disjoint equivalence classes while citing Milgrom-Stokey.
     forbid: "NEVER invoke the Milgrom-Stokey No-Trade Theorem under a common prior without verifying that agents' information structures are partitional (S5-consistent)."
+    unless: All agents satisfy common-knowledge S5 partitional information (or equivalent finite common-prior Bayes-consistency across all states).
+    instead: "Verify S5 partition axioms (reflexivity, transitivity, and Euclidean negative introspection) on every agent's possibility correspondence before invoking no-trade."
     why: "The no-trade proof relies on the law of iterated expectations across equivalence-class partitions; non-partitional knowledge fails to transmit opponents' conditioning events cleanly across higher-order beliefs, allowing mutually incompatible expectations to sustain trade."
     proof: "Paul Milgrom & Nancy Stokey (1982) vs Ariel Rubinstein & Asher Wolinsky (1990, 'On the Logic of Agreeing to Disagree', TAU Working Paper 35): when agents' possibility correspondences P_i(omega) are non-partitional (violating reflexivity or positive introspection), the martingale property of posterior expectations breaks down and common-knowledge speculative trade occurs despite a common prior."
     src: https://arielrubinstein.tau.ac.il/papers/35.pdf
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Evaluating financial innovation, market completion, or welfare effects of new derivative contracts in multi-good economies with incomplete risk sharing.
+    cue: Welfare argument assumes expanding asset span strictly enlarges individual budget sets at fixed prices without solving for induced relative-price shifts.
     forbid: NEVER assume that introducing a new financial asset or partially completing incomplete markets is Pareto-improving in general equilibrium.
+    unless: The new asset strictly completes the market (reaching Arrow-Debreu full spanning) or preferences are identical or quasilinear with zero pecuniary spot-price externalities.
+    instead: "Test equilibrium welfare explicitly across all agents' post-innovation spot-price terms of trade using general-equilibrium counterfactuals rather than partial-equilibrium span gains."
     why: "In a second-best incomplete-markets economy, First Welfare Theorem guarantees do not hold; expanding trading opportunities changes endogenous wealth distributions and future spot prices, which can worsen every agent's equilibrium terms of trade simultaneously."
     proof: "Oliver Hart (1975, Journal of Economic Theory, 'On the Optimality of Equilibrium when the Market Structure is Incomplete', cited in HHS incomplete-markets dissertation): constructed an explicit general-equilibrium counterexample where adding a new security alters future spot-commodity prices via pecuniary externalities so severely that all agents are strictly worse off in the new equilibrium."
     src: https://ex.hhs.se/dissertations/222004-FULLTEXT01.pdf
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When players repeatedly harvest a base creature resource solely to grind crafting skill points and hoard or drip-sell the resulting finished goods.
+    cue: Player inventories fill with zero-velocity crafted items (e.g., thousands of shirts) while world creature spawn queues silently flatline.
     forbid: NEVER tie creature respawn budgets to a closed-loop world resource pool without an active item-decay drain on crafted derivatives.
+    unless: Crafted outputs either decay rapidly on a fixed timer or have high-volume mandatory consumption sinks that exceed maximum player crafting throughput.
+    instead: Decouple base creature respawn budgets from crafted-item inventory counts, or add mandatory durability decay, NPC vendor buybacks, and material-destroying sinks.
     why: "In a strict conservation-of-mass resource pool, raw materials converted into finished goods stay locked in player inventories until consumed or destroyed; skill-grinding players hoard low-velocity goods, driving the world's central resource pool to zero and halting creature spawns."
     proof: "Origin Systems Ultima Online alpha/beta (1996-1997, lead designer Raph Koster; launched Sept 26, 1997): players killed sheep en masse to tailor \"zillions of shirts\" for crafting skill advancement and hoarded them, draining the central bank of wool so no new sheep could spawn (documented in Zach Simpson's \"In-Game Economics of Ultima Online\")."
     src: https://www.raphkoster.com/games/snippets/did-players-destroy-the-uo-ecology/
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When circulating NFTs exceed the per-player onboarding threshold (>3.5 Axies per holder vs 3 required) and secondary floor prices drop below breeding cost.
+    cue: Secondary NFT floor prices drop below minting cost while active player-to-NFT ratios exceed onboarding minimums and daily mints outpace burns.
     forbid: "NEVER tie an uncapped reward token's primary burn sink exclusively to minting immortal, non-depreciating NFTs required for player onboarding."
+    unless: New-player onboarding growth permanently exceeds NFT mint capacity or NFTs carry strict hard durability expiration requiring continuous replacement.
+    instead: Implement permanent NFT destruction sinks (fusion, sacrifice, seasonal gear-burn) alongside variable token sinks independent of new-player onboarding.
     why: "Without a permanent NFT destruction (\"burn\") sink, the NFT stock grows monotonically; once secondary-market resale satisfies new entrants cheaper than breeding, breeding volume collapses—simultaneously destroying the sole reward-token burn sink and ~90% of protocol fee inflows."
     proof: "Sky Mavis Axie Infinity (Oct 31, 2021, Naavik report): total Axies reached ~8.4M (~3.5 per holder vs 3 needed to play), driving Axie USD floor prices down >75% over 3 months; secondary transfers rose while new breeding fell, starving both the SLP burn sink and the Community Treasury (~19M AXS / ~$2.5B, ~90% from breeding fees)."
     src: https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When daily minting exceeds burning (>2x) because secondary NFT floor prices fell >50% and players stop minting new NFTs.
+    cue: Daily new mints drop immediately after a burn-cost hike while reward-token net issuance accelerates rather than falling.
     forbid: DO NOT raise the utility-token burn cost of an optional crafting or breeding sink to fight token inflation after asset floor prices have fallen below mint cost.
+    unless: "The NFT's secondary market price remains strictly above total minting input cost plus risk premium so minting remains positive-EV."
+    instead: Lower minting burn costs or introduce non-inflationary gameplay sinks (cosmetics, entry fees, NFT upgrades and sacrifices) that retain positive expected value.
     why: Increasing the utility-token burn price of an optional minting action when the resulting NFT trades below cost makes minting negative-EV; rational actors abstain entirely rather than pay higher burn fees, causing total daily burns to fall further instead of absorbing excess supply.
     proof: "Sky Mavis Axie Infinity (Sept 23, 2021, Naavik / Deconstructor of Fun): to curb exponential SLP oversupply, Sky Mavis raised SLP breeding costs by an average of +66% (while lowering AXS per breed from 2 to 1); daily newly bred Axies failed to recover and the SLP mint/burn imbalance worsened."
     src: https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction
@@ -123,7 +151,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Sovereign monetary regimes where the central bank is the sole issuer of base money and lends reserves to commercial banks at positive nominal interest.
+    cue: Banking system aggregate reserves fall short of principal-plus-interest obligations at settlement windows, forcing chronic emergency rollover borrowing.
     forbid: DO NOT charge positive interest on central-bank base-money loans while keeping the monetary base fixed and withholding central-bank net interest profits from fiscal or public circulation.
+    unless: The central bank operates at a 0% policy rate on base-money loans or expands permanent unborrowed reserves at least equal to cumulative interest owed.
+    instead: Remit central-bank net interest profits regularly to the fiscal authority (or expand base money permanently) so public circulation holds enough reserves to settle interest.
     why: Borrowers cannot collectively repay more base money (principal plus interest) than the central bank created unless net interest earnings exit the central bank without a repayment obligation; retaining those profits creates an insoluble base-money squeeze and growing debt owed to the central bank.
     proof: "Monetary-circuit proof in the post: if the central bank lends $10 (the entire monetary base) at 10% interest ($11 owed) while the government spends $5, remitting the $1 central-bank interest profit to the Treasury cuts required taxes from $5 to $4, leaving $1 net in public hands to repay the $1 interest (as with the Fed's $78B Treasury remittance in 2013)."
     src: https://economics.stackexchange.com/a/5470
@@ -134,7 +165,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When challenging California municipal rent-control ceilings that were previously set so low as to be confiscatory.
+    cue: "Landlord's complaint skips administrative Kavanau future-rent adjustment petitions and pleads straight judicial inverse condemnation damages."
     forbid: DO NOT rely on inverse condemnation damages suits against a municipality to recover losses from confiscatory past rent-control ceilings where future rent adjustments are available.
+    unless: The property is permanently removed from the rental market or future lawful rent hikes demonstrably cannot ever recoup past confiscatory losses.
+    instead: Pursue administrative Kavanau upward future-rent adjustments before the rent board first, reserving inverse condemnation only if future hikes cannot compensate.
     why: Under the Kavanau rule reaffirmed in Galland v. City of Clovis, an administrative upward adjustment of future rents (a Kavanau adjustment) is generally sufficient to compensate landlords for prior confiscatory rent ceilings, thereby precluding a judicial claim for inverse condemnation damages.
     proof: Galland v. City of Clovis, 24 Cal. 4th 1003, 16 P.3d 130 (Cal. 2001), applying Kavanau v. Santa Monica Rent Control Bd., 16 Cal. 4th 761 (1997)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -145,7 +179,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a bank holding company owns multiple FDIC-insured institutions and shifts commercial banking assets and liabilities out of one subsidiary, leaving it operating only trust services while retaining FDIC insurance.
+    cue: Holding company transfers commercial loans out of a subsidiary yet keeps its FDIC certificate active while a sister bank faces regulatory PCA shortfalls.
     forbid: DO NOT assume transferring commercial banking assets to a sister bank insulates a commonly owned depository institution from sister-bank failure assessments under 12 U.S.C. § 1815(e) while it remains FDIC-insured.
+    unless: "The surviving trust subsidiary formally terminates its FDIC insurance under 12 U.S.C. 1818(a) or (p) before the sister bank's failure triggers assessment."
+    instead: Surrender FDIC deposit insurance and terminate depository-institution status before assuming sister-bank insulation, or legally ring-fence ownership outside common holding-company control.
     why: "Under the Federal Deposit Insurance Act's cross-guarantee provision (12 U.S.C. § 1815(e)), the FDIC can validly assess the surviving commonly owned institution for the full amount of losses caused by its sister bank's failure—even after commercial banking operations ceased—and that assessment is not an unconstitutional Fifth Amendment taking."
     proof: Meriden Trust and Safe Deposit Co. v. FDIC, 62 F.3d 449 (2d Cir. 1995)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -156,7 +193,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing central-bank financial stability liquidity facilities for leveraged non-bank financial intermediaries (NBFIs)
+    cue: "Repo facility drawdowns leave distressed funds' leverage ratios unchanged as forced collateral sales resume immediately after overnight funding rolls."
     forbid: NEVER deploy central-bank repo loans directly to leveraged funds trapped in a deleveraging spiral instead of lending to unleveraged parent sponsors or buying assets outright
+    unless: The NBFI faces purely temporary cash-settlement friction without binding contractual leverage covenants or capital-adequacy margin triggers.
+    instead: Lend conditionally to unleveraged parent sponsors (requiring pass-through equity injections into the fund) or execute temporary outright central-bank market-maker purchases.
     why: When forced selling is driven by contractual leverage limits and collapsing net worth rather than simple illiquidity, extending collateralized repo loans to the leveraged fund leaves its leverage ratio unchanged and fails to halt asset liquidation. Only equity injections (financed via conditional lending to parent investors) or temporary outright asset purchases break the deleveraging feedback loop.
     proof: Bandera & Stevens (Bank of England Staff Working Paper 1,070 / Bank Underground, Dec 2024) replicate the 2022 UK LDI crisis in a DSGE model and prove central-bank repo loans to LDI funds fail because they merely swap one form of debt leverage for another, whereas lending 0.23% of GDP to pension schemes conditioned on injecting equity into LDI funds matches the stabilizing effect of 0.9% of GDP in outright gilt purchases.
     src: https://bankunderground.co.uk/2024/12/05/stable-gilts-and-stable-prices-assessing-the-bank-of-englands-response-to-the-ldi-crisis/
@@ -167,7 +207,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing CCP end-of-waterfall loss-allocation rules and modeling equilibrium spillovers across clearing members and bilateral markets
+    cue: CCP recovery simulations ignore outgoing VM recipient liquidity constraints and assume haircutted winning firms absorb losses without bilateral defaults.
     forbid: NEVER assume Variation Margin Gains Haircutting (VMGH) protects surviving clearing members better than direct cash assessments or Initial Margin Haircutting (IMH) simply because VMGH avoids upfront member cash calls
+    unless: In-the-money clearing members hold sufficient unencumbered liquid cash buffers to absorb full VM haircuts without defaulting on external bilateral obligations.
+    instead: Use capped direct cash assessments, Initial Margin Haircutting (IMH), or pre-funded mutualized reserves sized to extreme shocks instead of relying on VMGH as a primary backstop.
     why: Although VMGH extends CCP survival under extreme shortfalls beyond finite assessment caps, haircutting outgoing VM gains starves liquidity-constrained winning firms of cash needed to honor external bilateral and client obligations. Those secondary defaults cascade back across the payment network onto clearing members—inflicting greater equilibrium losses on members than if they had funded direct assessments or IMH.
     proof: "Paddrik & Zhang (OFR WP 20-04, June 2020, Appendix D, Fig. D.2 & Table D.1) compute network equilibria at α = 1.35× CCAR shock (Assessments cap at α=1.36, IMH at α=1.87): VMGH generates $4.9B total systemic loss vs $4.2B under Assessments/IMH, and clearing members themselves suffer higher absolute losses ($3.2B under VMGH vs $3.1B under Assessments and $3.0B under IMH)."
     src: https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf
@@ -178,7 +221,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When municipalities expand rent stabilization to pre-existing small rental properties while leaving owner-occupied units or new construction exempt
+    cue: Condominium and Tenancy-in-Common conversion filings on 2-4 unit parcels spike right after small-building rent caps are enacted.
     forbid: NEVER extend rent-control caps to existing small multifamily buildings without accounting for legal tenure-conversion exits into owner-occupied housing
+    unless: Municipal law prohibits condo and TIC conversions and owner move-ins, or small-building exemptions are matched with replacement rental construction.
+    instead: Pair rent stabilization with conversion restrictions, purchase-assistance buyout funds, or broad supply subsidies across all housing tiers to prevent small-landlord tenure exits.
     why: Unlike institutional owners of large complexes, owners of 2-to-4-unit buildings can economically exit the regulated rental market by converting units into condominiums or Tenancies in Common (TICs), permanently shrinking aggregate rental supply.
     proof: "Diamond, McQuade & Qian (2018, NBER WP 24181 / AER 2019) studied San Francisco's 1994 ballot expansion of rent control to pre-1980 2-4 unit buildings and found treated buildings were nearly 10% more likely to convert to condos/TICs, reducing affected rental housing supply by 15% and driving city-wide market rents up 5.1%."
     src: https://www.nber.org/system/files/working_papers/w24181/w24181.pdf
@@ -189,7 +235,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When policymakers score rent-control expansions using partial-equilibrium savings to seated tenants
+    cue: Policy impact memos count only incumbent tenant savings while uncontrolled-unit asking rents climb faster than historical neighborhood trends.
     forbid: DO NOT evaluate tenant-protection mandates solely on incumbent retention gains without pricing the general-equilibrium rent inflation imposed on non-incumbent renters
+    unless: Supply is strictly inelastic with enforceable anti-conversion rules and universal price coverage across 100% of housing stock.
+    instead: Evaluate housing regulations using a dynamic general-equilibrium model capturing supply elasticity, tenure conversions, and uncontrolled-market rent spillovers.
     why: Shrinking the uncontrolled rental pool bids up market-clearing rents across the rest of the city and shifts redevelopment toward high-end exempt stock, generating aggregate welfare losses for future and unprotected renters that match or erase incumbent gains.
     proof: "Diamond, McQuade & Qian (2018, NBER WP 24181) structural estimates for 1995-2012 found San Francisco's 1994 rent-control expansion delivered $2.9 billion in benefits to covered incumbent tenants ($2,300-$6,600/person/year), but caused an identical $2.9 billion in general-equilibrium welfare losses from the 5.1% city-wide rent spike."
     src: https://www.nber.org/system/files/working_papers/w24181/w24181.pdf
@@ -200,7 +249,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When municipal housing ordinances cap rent increases on pre-cutoff buildings while exempting newly constructed replacements
+    cue: Demolition permits on rent-stabilized low-rise apartments surge alongside luxury condo starts in previously moderate-income blocks.
     forbid: NEVER combine strict caps on existing older rentals with full exemptions for demolished-and-rebuilt units if your goal is to curb neighborhood gentrification
+    unless: Strict historic-preservation or demolition-replacement rules require preserving or replacing affordable controlled units one-for-one.
+    instead: Replace rigid old-building rent caps plus new-build exemptions with broad supply-expanding zoning reform and targeted tenant housing vouchers.
     why: The sharp regulatory wedge between capped older units and exempt new construction makes tearing down moderate-income buildings and replacing them with high-end condos or luxury rentals profitable, accelerating income-stratified gentrification.
     proof: Diamond, McQuade & Qian (2018, NBER WP 24181) documented a 15% decline in renters in treated SF buildings alongside a 25% decline in renters in rent-controlled units relative to 1994 (growing to 20% and 30% in long-run specifications), with the gap driven by landlords demolishing old controlled stock to build exempt high-end housing.
     src: https://www.nber.org/system/files/working_papers/w24181/w24181.pdf
@@ -211,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When tenancy rent control allows resetting rents to market between tenants while capping increases during occupancy
+    cue: Landlord buyout offers, owner-move-in notices, and Ellis Act filings concentrate heavily on short-tenured apartments in fast-appreciating zip codes.
     forbid: DO NOT assume vacancy-decontrol rent caps protect vulnerable low-tenure residents uniformly across rapidly appreciating neighborhoods
+    unless: "Controlled-unit rents remain within 5-10% of market clearing levels so the landlord's turnover bounty falls below legal and buyout costs."
+    instead: Supplement vacancy-decontrol caps with just-cause eviction protections, relocation assistance mandates, and targeted income-based rental vouchers.
     why: Because resetting rent to market requires tenant turnover, rapid appreciation creates a large financial bounty for landlords to remove tenants via owner move-ins, Ellis Act exits, or cash buyouts—leaving newer residents less likely to remain in hot neighborhoods.
     proof: Diamond, McQuade & Qian (2018, NBER WP 24181) found that while rent control raised average address-stay probability by nearly 20% overall (strongest for older, long-tenured households), tenants in rapidly appreciating areas with short tenure by 1994 were less likely to remain at their addresses due to buyouts and evictions.
     src: https://www.nber.org/system/files/working_papers/w24181/w24181.pdf
@@ -222,7 +277,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When urban air-quality agencies ration road access by plate digit rather than pricing emissions or congestion directly
+    cue: Used-car registrations for high-mileage older models surge alongside steady weekend traffic and unchanged urban air-monitoring pollutant peaks.
     forbid: NEVER impose license-plate-digit weekday driving bans on private vehicles without anticipating multi-car household fleet arbitrage toward cheap older emitters
+    unless: Vehicle ownership taxes or import barriers make acquiring a cheap second car prohibitively expensive relative to compliance alternatives.
+    instead: Price road usage directly via congestion tolls, mileage fees, or emissions-tiered registration charges rather than rationing access by license plate digit.
     why: Households bypass single-day bans by buying an inexpensive second used vehicle with a complementary plate digit—expanding the total stock of vehicles in circulation and shifting fleet composition toward older, higher-emitting cars driven on unrestricted days.
     proof: "Lucas Davis (2008, Journal of Political Economy 116(1):38-81) analyzed high-frequency air-monitoring data from Mexico City's 1989 'Hoy No Circula' ban and found zero evidence of air-quality improvement across pollutants, alongside evidence of increased total vehicles in circulation and a shift toward high-emissions cars."
     src: https://faculty.haas.berkeley.edu/ldavis/research.html
@@ -233,7 +291,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When regulators grant looser compliance thresholds to commercial or utility vehicle classes alongside strict passenger-car averages
+    cue: Automakers discontinue mid-efficiency sedans and relaunch near-identical crossovers slightly tweaked for light-truck classification.
     forbid: NEVER set bifurcated fleet-average standards with a lower threshold for an adjacent vehicle class without locking out passenger-chassis reclassification
+    unless: Strict physical payload, clearance, or commercial-use definitions prevent passenger crossovers from qualifying as light trucks.
+    instead: Harmonize fleet fuel-economy standards across a single continuous footprint or weight curve without separate regulatory categories for passenger cars and light trucks.
     why: Moving a vehicle that falls short of the passenger-car target but exceeds the truck target from the car fleet into the light-truck fleet mathematically raises the reported average fuel economy of both fleets at once, fueling an SUV and light-truck boom.
     proof: Anderson, Fischer, Parry & Sallee (2010, NBER WP 16370, p. 3 & fn. 4) showed US CAFE rules set cars at 27.5 mpg vs. light trucks at 16-22.5 mpg, enabling automakers to raise reported averages for both fleets simultaneously by redesigning mid-efficiency passenger cars onto truck frames.
     src: https://www.nber.org/system/files/working_papers/w16370/w16370.pdf
@@ -244,7 +305,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When leveraged duration funds rely on manual trustee sign-off to transfer cash collateral from parent balance sheets while daily variation margin is due before market open
+    cue: Leveraged duration funds hold >5-day manual trustee liquidity sign-off SLAs while facing T+0 or T+1 variation margin calls.
     forbid: NEVER isolate leveraged liability-hedging vehicles in siloed legal wrappers with multi-day trustee approval lags away from parent pension assets
+    unless: Variation margin settlements occur on multi-day windows exceeding trustee sign-off latency or leverage sits below extreme tail-yield stress thresholds.
+    instead: Maintain pre-funded automated cash-sweep buffers, pre-approved collateral-pledge lines, and unified liquidity governance directly inside leveraged hedging wrappers.
     why: Even when consolidated sector solvency is sound (debt at 15–20% of total assets), balance-sheet segmentation forces the stand-alone leveraged vehicle toward technical default on repo/swap margin calls before parent cash arrives, triggering self-reinforcing gilt fire sales.
     proof: "Bank of England Bank Underground (2024) on the Sept 2022 UK LDI crisis: LDI debt was only 15–20% of the combined LDI-pension sector balance sheet (£300B LDI assets), yet siloed LDI collateral & trustee lags forced £25B in gilt sales within 5 weeks (30% in the first 5 days), causing a ~7% gilt fire-sale discount and half of the total gilt price drop."
     src: https://bankunderground.co.uk/2024/07/26/what-caused-the-ldi-crisis/
@@ -255,7 +319,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When commercial banks face balance-sheet and leverage-ratio constraints while NBFIs need urgent cash against stressed collateral during a sovereign bond selloff
+    cue: Emergency bank-intermediated repo auctions see near-zero take-up while sovereign yields continue gapping higher on forced NBFI sales.
     forbid: NEVER rely on bank-intermediated central bank repo facilities alone to resolve a non-bank financial institution (NBFI) collateral fire sale
+    unless: Commercial banks carry ample leverage-ratio headroom and explicitly commit binding credit lines to intermediate central-bank liquidity under stress.
+    instead: Establish direct central-bank market-maker-of-last-resort purchase facilities (or direct NBFI repo windows) that bypass constrained commercial-bank balance sheets.
     why: Banks hoard balance-sheet capacity during stress and decline to intermediate central-bank repo liquidity to leveraged non-banks, leaving only direct central-bank market-maker-of-last-resort asset purchases able to break the fire-sale loop.
     proof: "IMF/SUERF Policy Brief No. 790 (2024) on the Oct 10, 2022 BoE Temporary Expanded Collateral Repo Facility (TECRF): despite expanding eligible collateral through Nov 10 to help banks lend to LDI funds, bank take-up remained minimal because post-GFC capital/leverage rules constrained bank intermediation, whereas direct BoE gilt purchases totaled £19.3B."
     src: https://www.suerf.org/publications/suerf-policy-notes-and-briefs/putting-out-the-nbfire-lessons-from-the-uks-liability-driven-investment-crisis/
@@ -266,7 +333,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a bank funds rapid deposit growth with long-dated fixed-rate MBS/Treasuries while board risk limits measure only short-horizon NII rate ramps
+    cue: Quarterly ALCO packets show rising 12-month NII projections alongside rapidly widening unrealized AFS/HTM bond losses exceeding CET1.
     forbid: NEVER omit Economic Value of Equity (EVE) duration metrics from a bank board Risk Appetite Statement in favor of 12-month Net Interest Income ramps
+    unless: All long-duration fixed-rate assets are fully matched with interest-rate swaps or funded by strictly locked non-withdrawable term liabilities.
+    instead: Enforce binding Economic Value of Equity (EVE) and unrealized AFS and HTM mark-to-market duration limits directly inside board Risk Appetite Statements.
     why: "Short-horizon NII metrics make a duration-mismatched bank appear \"asset-sensitive\" and profitable during early rate hikes while hiding multi-billion-dollar present-value equity erosion captured by EVE until unrealized losses overwhelm capital."
     proof: "Federal Reserve SVB Review (April 28, 2023): SVBFG's board Risk Appetite Statement tracked only a 12-month down-100 bps NII ramp and excluded EVE, leaving the full board unaware of years of EVE limit breaches as the FOMC hiked from 0–0.25% (March 2022) to 4.75–5% (March 2023) while SVB grew from $71B to >$211B assets (2019–2021)."
     src: https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf
@@ -277,7 +347,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a bank with elevated LCR experiences rating downgrades or social-media solvency rumors alongside rising intraday payment and CCP margin postings
+    cue: Headline LCR stays above 150% while intraday central-bank daylight overdrafts, CCP add-on margin calls, and wealth-client wire queues surge simultaneously.
     forbid: NEVER treat a >150% Liquidity Coverage Ratio (LCR) as run-proof without deducting High-Quality Liquid Assets encumbered by intraday payment systems and CCP margin calls
+    unless: Funding consists primarily of retail insured deposits and all HQLA sits unencumbered at the central bank with real-time settlement capacity.
+    instead: Stress-test liquidity against 24-to-72-hour digital run velocity after deducting all HQLA encumbered by intraday payment systems, FHLB haircuts, and CCP margin calls.
     why: Traditional 30-day LCR outflow assumptions underestimate 24/7 digital wealth-management run speeds, while payment networks and CCPs simultaneously demand HQLA collateral pledges that lock up liquidity buffers mid-run.
     proof: "FSB 2023 Bank Failures Report (Oct 10, 2023): Credit Suisse held a 180% LCR and CHF 230B HQLA as of Sept 2022, yet suffered CHF 12–15B/day social-media-driven outflows in Oct 2022 and a second run starting March 15, 2023 where HQLA was rapidly depleted by payment and CCP posting requirements, forcing CHF 50B in SNB ELA/liquidity activation."
     src: https://www.fsb.org/uploads/P101023.pdf
@@ -288,7 +361,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a central bank intervenes heavily via forward FX swaps to defend a peg without disclosing encumbered forward dollar delivery obligations alongside spot reserves
+    cue: Headline gross reserves appear flat week-over-week while local implied forward FX yields diverge sharply from onshore interest parity.
     forbid: "NEVER evaluate a central bank's currency-peg defense capacity using headline gross FX reserves without netting off-balance-sheet forward and swap commitments"
+    unless: All forward FX contracts settle strictly in non-deliverable domestic currency without drawing down physical foreign-currency spot reserves.
+    instead: Publish and manage currency-peg defense capacity strictly on net unencumbered FX reserves (spot reserves minus all forward, swap, and option delivery obligations).
     why: Forward intervention hides reserve burn temporarily while creating a hard cliff of future dollar delivery obligations; once market participants discover net usable reserves are near zero, speculative runs exhaust remaining spot liquidity within days.
     proof: "Bank of Thailand Tom Yam Kung report & RiskHub 1997 crisis review: while Thailand reported $30.9B in gross reserves in June 1997 (down from $37.2B–$38.7B in 1996), BoT had committed $23.4B–$24B in 12-month forward FX obligations, leaving only $2.85B–$2.9B in usable net reserves and forcing the July 2, 1997 baht float (collapsing from 24.5 to 56.1 THB/USD by Jan 1998)."
     src: https://www.bot.or.th/en/our-roles/special-measures/Tom-Yum-Kung-lesson.html
@@ -300,7 +376,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When labor supply adjusts primarily along the extensive (participation) margin, regardless of whether minimum-wage job rationing is efficient.
+    cue: Optimal tax schedules show positive marginal tax rates on the lowest wage bracket paired simultaneously with a binding statutory minimum wage.
     forbid: NEVER pair a binding pre-tax minimum wage with a positive tax rate on low-skilled labor when participation drives labor supply.
+    unless: Labor supply responds primarily along the intensive hours margin rather than participation, or efficient rationing assumptions hold with negative low-skill tax rates.
+    instead: Replace positive low-skill labor taxes with negative earnings subsidies (EITC-style transfers) funded by higher brackets, lowering the pre-tax wage floor while maintaining post-tax income.
     why: Co-existence of a binding minimum wage and positive low-skill labor taxation is strictly second-best Pareto inefficient; lowering the pre-tax minimum wage while holding the post-tax wage constant via transfers funded by higher earners achieves a strict Pareto improvement.
     proof: "Lee and Saez (2012), 'Optimal Labor Income Taxation', Handbook of Public Economics, Chapter 7."
     src: https://economics.stackexchange.com/questions/429/what-is-the-economic-purpose-of-increasing-the-minimum-wage
@@ -312,7 +391,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When modeling occupational labor markets with endogenous wages to justify a minimum-wage price floor on efficiency grounds.
+    cue: Policy models assert minimum-wage Pareto efficiency from uniform rationing or random layoff rules without checking surplus-ordering assumptions.
     forbid: DO NOT claim a binding minimum wage increases aggregate welfare without verifying that induced unemployment hits lowest-surplus workers first.
+    unless: Job rationing is explicitly proven to be efficient (displacing strictly the lowest-surplus workers) and low-skill participation elasticity exceeds intensive hours elasticity.
+    instead: Verify empirically or structurally whether rationing eliminates lowest-surplus jobs first before claiming efficiency gains, or use targeted wage subsidies that avoid rationing.
     why: Theoretical welfare gains from a minimum wage depend strictly on the strong rationing assumption that displaced workers are those with the lowest job surplus; if higher-surplus workers are rationed out of employment instead, the welfare improvement breaks down.
     proof: Lee and Saez (2012) occupational labor model welfare conditions, Handbook of Public Economics, Chapter 7.
     src: https://economics.stackexchange.com/questions/429/what-is-the-economic-purpose-of-increasing-the-minimum-wage
@@ -324,7 +406,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When analyzing a nonlinear New Keynesian model with costly price adjustment under passive monetary policy and an active fiscal rule whose response to government liabilities is positive yet below the steady-state real interest rate.
+    cue: Nonlinear DSGE proofs linearize around the steady state, check Blanchard-Kahn eigenvalues, and claim global uniqueness without testing off-saddle paths.
     forbid: NEVER rely on local Blanchard-Kahn uniqueness to certify global equilibrium determinacy under passive monetary and positive-feedback fiscal policy.
+    unless: Policy operates strictly under pure fiscal dominance with zero debt feedback in primary surpluses so the debt-valuation equation pins down a unique initial jump.
+    instead: Verify global equilibrium determinacy across the entire nonlinear state space using global phase-plane, transversality, and debt-valuation boundary checks.
     why: "Even when local Blanchard-Kahn conditions hold, multiple off-saddle inflation trajectories still satisfy the private sector's transversality condition and converge asymptotically to the central bank's target rate, creating global indeterminacy."
     proof: "\"Fiscal Dominance and Global Determinacy\" (2026-10-23) proves local Blanchard-Kahn uniqueness fails to rule out multiple off-saddle target-converging inflation paths when the fiscal response to liabilities is positive but below the steady-state real interest rate."
     src: http://arxiv.org/abs/2610.32963v1
@@ -336,7 +421,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When ruling out self-fulfilling hyperinflations, liquidity traps, and off-saddle inflation paths in nonlinear New Keynesian monetary-fiscal models.
+    cue: Solver routines find alternative converging inflation trajectories from non-saddle initial guesses despite active-monetary Taylor coefficients > 1.
     forbid: DO NOT expect global equilibrium determinacy in nonlinear New Keynesian models outside a pure fiscal dominance regime with zero debt feedback.
+    unless: Analysis is restricted strictly to local small-shock neighborhoods around a determinate steady state where global nonlinear excursions are excluded by assumption.
+    instead: Analyze global equilibria explicitly for liquidity-trap and hyperinflationary trajectories, or enforce pure fiscal-dominance rules with liability-independent primary surpluses.
     why: Active monetary/passive fiscal regimes permit global indeterminacy with liquidity traps and self-fulfilling hyperinflations, and even weak positive fiscal feedback allows off-saddle paths; only primary surpluses set independently of real liabilities force off-saddle paths to violate transversality, no-Ponzi, or feasibility.
     proof: "\"Fiscal Dominance and Global Determinacy\" (2026-10-23) shows that only pure fiscal dominance with liability-independent primary surpluses pins down a unique initial inflation jump onto the saddle path via the government debt valuation equation."
     src: http://arxiv.org/abs/2610.32963v1
@@ -347,7 +435,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Economic downturns or negative labor-demand shocks where firms and workers resist nominal wage cuts.
+    cue: During recessions at near-zero inflation, nominal wage distributions spike sharply at 0% annual change while layoffs rise faster than wage cuts.
     forbid: DO NOT target 0% inflation in labor markets exhibiting downward nominal wage rigidity.
+    unless: Labor contracts feature flexible nominal bonuses or symmetric downward wage indexation that clears negative demand shocks without layoffs.
+    instead: Target a modest positive inflation buffer (e.g., 2-4%) so real wages can adjust smoothly during negative demand shocks without forcing nominal pay cuts.
     why: When equilibrium real wages must fall to preserve employment but nominal wages are downward-rigid, 0% inflation blocks real wage adjustment; firms instead clear labor markets via increased layoffs and job separations.
     proof: nominal wages seem to be downward rigid... in crises, once presented with the choice of more firings or reduction of wages, most firms/workers decide to not cut wages but rather respond to the slump with increased separations... the central bank can enforce a reduction in real wages through increased inflation rates, and thus preventing separations to some extent.
     src: https://economics.stackexchange.com/a/5862
@@ -358,7 +449,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When policymakers attempt to boost domestic manufacturing by keeping rates low to depreciate the exchange rate in an import-dependent economy.
+    cue: Currency depreciation immediately drives producer input costs and CPI higher while export volumes stagnate due to imported intermediate-good bottlenecks.
     forbid: "DO NOT suppress interest rates to weaken the domestic currency for \"export competitiveness\" in an economy running a large net trade deficit."
+    unless: The economy runs a structural current-account surplus with deep domestic intermediate-goods supply chains so imported cost pass-through stays muted.
+    instead: Anchor domestic rates to contain inflation and build non-price export productivity before allowing exchange-rate depreciation in import-dependent economies.
     why: Unlike major net exporters, a trade-deficit economy buys more foreign goods than it sells; weakening the currency raises the local cost of imported inputs and consumer goods, directly accelerating domestic inflation and stifling local industries.
     proof: "Economics Explained (\"How Has Turkey Been Going?\"), explaining why Turkey's attempt to emulate China's currency-driven export model backfired because Turkey is a net importer with a large trade deficit."
     src: https://www.youtube.com/watch?v=aEirB081k1A
@@ -369,7 +463,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When environmental regulations grant bonus efficiency credits to dual-fuel or flex-fuel hardware rather than metered alternative fuel consumption
+    cue: Automakers badge high-displacement SUVs as flex-fuel while >98% of local fuel stations carry zero E85 or alternative-fuel pumps.
     forbid: NEVER award statutory compliance credits for multi-fuel vehicle capability unless alternative refueling infrastructure exists to make real-world alternative fuel use credible
+    unless: Alternative refueling pumps exist at commercial parity nationwide or vehicles are physically restricted from operating on conventional gasoline.
+    instead: Tie statutory alternative-fuel compliance credits strictly to metered alternative fuel dispensed or tailpipe fleet-wide verified consumption rather than vehicle hardware.
     why: Automakers cheaply equip inefficient sedans and SUVs with flex-fuel hardware to earn artificial mpg credits (treating vehicles as running 50% on ethanol) while drivers fill up on regular gasoline at normal stations, increasing net petroleum consumption.
     proof: A 2002 joint DOT/DOE/EPA report to Congress (cited in Alliance to Save Energy Fact Sheet & NBER WP 16370) found 1.2 million dual-fuel vehicles on US roads vs. only 5,236 alternative refueling sites out of 176,000 gas stations, concluding that extending the 1988 Alternative Motor Fuels Act credit through 2008 would increase US petroleum use by 1.2 billion gallons per year.
     src: https://fbaum.unc.edu/lobby/_107th/126_CAFE_Standards_2/Organizational_Statements/ATSE/ATSE_Increasing_Automobile_Fuel_Efficiency.htm
@@ -380,7 +477,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When domestic real interest rates are already contractionary and domestic equities rally during an emergency rate-hike announcement intended to defend a currency floor
+    cue: Domestic equities rally perversely on an emergency rate-hike announcement while the currency remains pinned right on its intervention floor.
     forbid: NEVER defend an overvalued currency peg with steep emergency policy-rate hikes while the domestic economy is locked in a balance-sheet recession
+    unless: Private and sovereign balance sheets hold low short-term debt and can credibly sustain high real policy rates without triggering systemic insolvency.
+    instead: Realign or float the overvalued peg orderly with coordinated fiscal-monetary stabilization rather than attempting non-credible emergency rate hikes.
     why: Markets recognize the rate defense is time-inconsistent because punitive rates will bankrupt domestic mortgage and corporate borrowers, signaling imminent capitulation and accelerating speculative selling rather than deterring it.
     proof: "RiskHub analysis of Bank of England Nov 1992 Quarterly Bulletin on Black Wednesday (Sept 16, 1992): with the UK in recession, raising MLR from 10% to 12% at 11:00 am and announcing 15% at 2:15 pm left sterling pinned at its DM 2.7780 floor while the FTSE 100 rallied +8.3 points, forcing ERM suspension at 7:30 pm, reversal back to 10%, and a ~£3.3B UK Treasury loss."
     src: https://riskhub.org/blogs/the-1992-black-wednesday-currency-crisis

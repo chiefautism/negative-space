@@ -1,5 +1,6 @@
 domain: nutrition_metabolism_longevity
 pillar: 06-biology-and-human
+env: hybrid
 title: Nutrition & Drug Interactions
 focus: Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When treating oral candidiasis in anticoagulated patients on vitamin K antagonists (warfarin), particularly elderly patients with narrow therapeutic INR windows.
+    cue: Unexplained bruising, epistaxis, or rapid supratherapeutic INR climb within days of starting topical or oral miconazole gel.
     forbid: NEVER prescribe oromucosal or topical miconazole for oral candidiasis to patients stabilized on warfarin without discontinuing or preemptively reducing warfarin and monitoring INR closely.
+    unless: The patient has permanently discontinued all vitamin K antagonists with confirmed baseline INR normalization prior to miconazole exposure.
+    instead: Substitute a non-absorbed oral antifungal such as nystatin suspension, or hold warfarin and monitor INR every 48-72 hours if miconazole cannot be avoided.
     why: Even locally applied oromucosal miconazole is absorbed systemically in sufficient quantities to potently inhibit hepatic CYP2C9, shutting down clearance of the active S-warfarin enantiomer, triggering a rapid, massive INR spike and spontaneous fatal intracranial hemorrhage.
     proof: "FDA FAERS Fatal Interaction Report #10010302 (79-year-old patient treated with miconazole for oral candidiasis [role=1] alongside warfarin [role=3] developed markedly increased INR and fatal intracranial haemorrhage)."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10010302
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Critically ill or shocked patients receiving systemic heparin and a pure glucocorticoid such as dexamethasone lacking mineralocorticoid activity.
+    cue: Rising serum potassium trend, new muscular weakness, tachypnea, or peaked T-waves emerging 2-5 days into heparin therapy.
     forbid: NEVER administer heparin alongside dexamethasone without daily potassium surveillance in patients presenting with circulatory shock or substance abuse.
+    unless: Continuous renal replacement therapy or continuous potassium telemetry is active with normal baseline renal clearance and resolving acidosis.
+    instead: Order daily (or twice-daily) serum potassium and renal function panels whenever co-administering heparin and pure glucocorticoids in shocked patients.
     why: Heparin directly inhibits adrenal zona glomerulosa aldosterone synthesis, and dexamethasone suppresses endogenous ACTH without providing compensatory mineralocorticoid potassium clearance; superimposed circulatory shock and metabolic acidosis shift intracellular potassium outward, producing severe hyperkalaemia and hyperkalemic muscular weakness.
     proof: "FDA FAERS #10026747: patient exposed to HEPARIN and DEXAMETHASONE developed Substance abuse, Shock, Hyperkalaemia, Muscular weakness, Tachypnoea, and Heart rate increased."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10026747
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patients co-administered systemic diclofenac and heparin concurrently with analgesics or corticosteroids without classic RAAS inhibitors on the medication list.
+    cue: Subtle ascending muscle weakness, diminished deep-tendon reflexes, or rising creatinine and potassium within days of co-administration.
     forbid: NEVER combine systemic diclofenac with heparin without monitoring serum potassium and neuromuscular status, even when no ACE inhibitor, ARB, or potassium-sparing diuretic is prescribed.
+    unless: Short single-dose procedural heparin with normal baseline eGFR and verified absence of concomitant NSAIDs or aldosterone antagonists.
+    instead: Replace systemic NSAIDs with non-nephrotoxic analgesia and enforce daily serum potassium and neuromuscular exams while heparin is active.
     why: Diclofenac reduces renal prostaglandin-dependent renin release and afferent glomerular filtration while heparin directly suppresses adrenal aldosterone synthase, creating a two-hit blockade of renal potassium excretion that drives life-threatening hyperkalaemia presenting as ascending areflexia, hypokinesia, muscular weakness, and left ventricular dysfunction.
     proof: "FDA FAERS #10039161: patient receiving DICLOFENAC, HEPARIN, DEXAMETHASONE, TRAMADOL, PHENIRAMINE, and SALBUTAMOL developed Hyperkalaemia, Areflexia, Muscular weakness, Hypokinesia, Tachypnoea, and Left ventricular dysfunction."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10039161
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patients with membranous glomerulonephritis on mixed icodextrin/glucose/amino-acid peritoneal dialysis regimens (Extraneal, Physioneal, Nutrineal) who have systemic inflammation, GI disorder, or pancreatic malignancy.
+    cue: Rising serum potassium despite uninterrupted peritoneal dialysis exchanges alongside worsening inflammatory markers or GI intolerance.
     forbid: NEVER co-prescribe spironolactone (Aldactone) alongside amino-acid peritoneal dialysis solutions (Nutrineal PD4) during catabolic illness or GI dysfunction.
+    unless: Patient is clinically stable, non-catabolic, and monitored with frequent serum potassium checks demonstrating stable normokalemia.
+    instead: Hold spironolactone during catabolic illness or GI dysfunction and switch away from amino-acid dialysate while tracking serum potassium closely.
     why: Amino-acid dialysate delivers a nitrogenous and acidogenic load that shifts intracellular potassium outward in catabolic or inflamed states, while mineralocorticoid receptor blockade by spironolactone abolishes residual renal and colonic potassium excretion—triggering refractory hyperkalemia and tachycardia despite ongoing peritoneal dialysis.
     proof: "FDA FAERS Safety Report #10047945 (2014-05-08): patient receiving Extraneal, Physioneal 40 Clear-Flex 2.27%, Nutrineal PD4 1.1% amino-acid solution, Aldactone, Dialvit, and Dafalgan developed hyperkalaemia, tachycardia, increased inflammatory markers, GI disorder, anaemia, and pancreatic adenocarcinoma with fatal outcome."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10047945
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patients with compromised venous access and soft-tissue injury (blisters/sepsis) exposed to heparin, tramadol, diclofenac, pheniramine, and dexamethasone.
+    cue: New limb weakness accompanied by tachypnea in a patient whose pain regimen includes both heparin and systemic diclofenac.
     forbid: DO NOT dismiss acute muscular weakness and tachypnoea as opioid sedation or anxiety in patients with poor venous access receiving heparin, diclofenac, and dexamethasone.
+    unless: Immediate stat lab panel and ECG rule out hyperkalemia and metabolic acidosis before attributing symptoms to analgesics.
+    instead: Draw an immediate stat arterial blood gas, serum potassium, and 12-lead ECG whenever weakness or tachypnea appears in patients on heparin plus NSAIDs.
     why: Muscular weakness signals impending hyperkalemic neuromuscular depolarization block while tachypnoea reflects respiratory compensation for septic metabolic acidosis amplified by heparin-induced hypoaldosteronism and diclofenac nephrotoxicity; failing to intervene immediately on potassium and acid-base balance leads directly to ventricular fibrillation.
     proof: "FDA FAERS Safety Report #10064157 (2014-04-04): patient given heparin for poor venous access alongside tramadol, diclofenac, pheniramine, and dexamethasone developed blisters, sepsis, muscular weakness, tachypnoea, hyperkalaemia, and fatal ventricular fibrillation."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10064157
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patients taking routine multivitamins concurrently with ACE inhibitors (benazepril) who develop acute renal failure and gastrointestinal mucosal ischemia (ischemic colitis/peritonitis).
+    cue: Simultaneous upward creep in serum potassium and magnesium alongside rising creatinine or abdominal pain in an ACEi patient.
     forbid: DO NOT continue daily mineral-containing multivitamin supplements alongside ACE inhibitor therapy (benazepril) once acute kidney injury or ischemic bowel injury begins, even at standard over-the-counter doses.
+    unless: Supplement formulation is verified completely free of potassium and magnesium and renal function plus gut perfusion remain normal.
+    instead: Discontinue all over-the-counter mineral multivitamins and hold ACE inhibitors immediately upon onset of acute kidney injury or suspected bowel ischemia.
     why: Once GFR collapses and gut mucosal barrier integrity fails, exogenous mineral loads from daily multivitamins cannot be cleared renally while ACE inhibition blocks aldosterone-mediated potassium excretion, driving simultaneous fatal hyperkalemia and hypermagnesemia.
     proof: "FAERS #10071712: Concurrent multivitamin intake with benazepril HCl, hydralazine, amlodipine, aspirin, and Prolia during ischemic colitis and acute renal failure produced dual fatal electrolyte toxicity (hyperkalemia and hypermagnesemia)."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10071712
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When initiating oral, enteral, or parenteral nutrition after >5-10 days of starvation, anorexia, or severe weight loss
+    cue: Normal baseline phosphate and potassium dropping precipitously within 24-72 hours of carbohydrate reintroduction alongside fluid retention.
     forbid: NEVER clear a starved or chronically malnourished patient for full caloric refeeding based on normal baseline serum phosphate or potassium
+    unless: Caloric deprivation lasted under 48 hours in a well-nourished patient with zero weight loss and normal pre-fasting lean mass.
+    instead: Initiate low-calorie feeding (10-20 kcal/kg/day), give empiric thiamine, and proactively supplement and monitor phosphate, potassium, and magnesium twice daily.
     why: Normal baseline serum electrolytes falsely mask profound total-body intracellular depletion; carbohydrate-triggered insulin surges drive phosphate, potassium, and magnesium into cells alongside sodium/water retention, precipitating fatal arrhythmias, ATP/2,3-DPG depletion, and acute heart/respiratory failure.
     proof: "Mehanna et al., BMJ / PMC2654033 and ASPEN Consensus Recommendations (da Silva et al., Nutr Clin Pract 2020; PMID 32115791): intracellular phosphate, potassium, and magnesium are severely depleted during starvation while serum concentrations remain normal; refeeding drops electrolytes within 5 days, causing 34% ICU hypophosphatemia within mean 1.9 days and cardiac/respiratory arrest."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2654033/
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When evaluating drug-interaction risk of St. John's wort (Hypericum perforatum) with cyclosporine or tacrolimus"
+    cue: Unexplained >30% drop in tacrolimus or cyclosporine trough concentrations 10-14 days after a patient adds an OTC mood supplement.
     forbid: "NEVER extrapolate short 3-to-4-day pharmacokinetic studies or St. John's wort tea safety to standardized extracts in transplant patients"
+    unless: The patient takes zero CYP3A4 or P-glycoprotein substrate drugs with narrow therapeutic windows.
+    instead: "Prohibit all St. John's wort products in transplant recipients and monitor trough tacrolimus/cyclosporine levels for 2-3 weeks after any herbal exposure or withdrawal."
     why: Hyperforin activates nuclear PXR to transcriptionally upregulate hepatic and intestinal CYP3A4 and P-glycoprotein over a 10-to-14-day lag; short trials miss the delayed >50% immunosuppressant drop that triggers irreversible allograft rejection.
     proof: "Tacrolimus interaction review (PMC9611668) & Ruschitzka/Barone case (PMID 10981246): 3-4 days of 900 mg/day SJW showed no CYP3A4 effect, whereas 14 days at 600 mg/day cut tacrolimus AUC by 57.8%; 4-8 weeks of SJW caused subtherapeutic cyclosporine, kidney-pancreas rejection, and permanent return to dialysis."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668/
@@ -103,7 +128,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When patients taking felodipine, simvastatin, lovastatin, or tacrolimus consume grapefruit at breakfast and take pills later
+    cue: Unexpected drug toxicity (myalgia, hypotension, or supratherapeutic tacrolimus troughs) despite the patient separating breakfast juice from evening pills.
     forbid: NEVER advise separating grapefruit juice consumption from oral CYP3A4-substrate medications by a few hours to avoid toxicity
+    unless: The prescribed medication has zero intestinal CYP3A4 first-pass metabolism (e.g., rosuvastatin, pravastatin, or IV administration).
+    instead: Eliminate grapefruit and Seville orange products completely during therapy or switch to a non-CYP3A4 alternative such as pravastatin or amlodipine.
     why: Grapefruit furanocoumarins cause mechanism-based irreversible degradation of intestinal enterocyte CYP3A4 without triggering compensatory gene transcription, so morning juice maintains presystemic drug-exposure spikes for 24 to 72+ hours regardless of dose timing.
     proof: "Lown et al., J Clin Invest 1997 (PMID 9153299) & Bailey/PMC2147024: grapefruit juice cuts small-bowel enterocyte CYP3A4 protein by 47% within 4 hours and 62% over 6 days with zero mRNA upregulation; 30% inhibition remains at 24 hours and full recovery takes 3-7 days of de novo protein synthesis."
     src: https://pubmed.ncbi.nlm.nih.gov/9153299/
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Current smoker exhibits low dietary carotenoid intake or low baseline serum beta-carotene and a preventive regimen extrapolates produce-consumption correlations to isolated beta-carotene pills.
+    cue: Preventive protocol proposes >=20 mg/day isolated beta-carotene capsules citing observational produce-intake epidemiology for an active smoker.
     forbid: NEVER prescribe high-dose beta-carotene supplements for lung cancer chemoprevention in active smokers based on observational dietary epidemiology.
+    unless: Supplementation only corrects a documented deficiency at low physiological doses in a lifetime non-smoker without asbestos exposure.
+    instead: Prioritize smoking cessation and obtain carotenoids exclusively from whole fruits and vegetables rather than isolated high-dose beta-carotene pills.
     why: Although endogenous serum beta-carotene in the ATBC placebo arm correlated inversely with lung cancer, pharmacological 20 mg/day dosing raises serum beta-carotene >10-fold and inverts the direction of effect in smoker lung tissue, increasing both lung cancer incidence and ischemic heart disease mortality.
     proof: ATBC Study Group (NEJM, 1994; PMID 8127329; n=29,133 Finnish male smokers aged 50–69 followed 5–8 years, 876 lung cancers) found 20 mg/day beta-carotene caused an 18% higher lung cancer incidence (95% CI 3% to 36%) and 8% more total deaths, while alpha-tocopherol 50 mg/day gave no lung cancer reduction (-2%, 95% CI -14% to 12%).
     src: https://pubmed.ncbi.nlm.nih.gov/8127329/
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: High-risk tobacco- or asbestos-exposed patient receives combined antioxidant/retinoid capsules supported by earlier preneoplastic bronchial or buccal-smear biomarker studies.
+    cue: Chemoprevention plan cites short-term buccal or bronchial metaplasia biomarker shifts to justify supraphysiological retinoid plus beta-carotene dosing.
     forbid: NEVER combine high-dose beta-carotene with preformed vitamin A (retinyl palmitate) in current/former heavy smokers or asbestos-exposed workers expecting synergistic chemoprevention.
+    unless: Patient has zero history of smoking or asbestos exposure and is receiving physiological replacement for confirmed vitamin A deficiency.
+    instead: Discontinue combined beta-carotene/retinyl palmitate regimens immediately and focus prevention on smoking cessation and low-dose LDCT screening.
     why: Short-term preneoplastic biomarker reversals fail to predict late-stage carcinogenesis in chronically damaged airway epithelium; supraphysiological beta-carotene plus retinyl palmitate acts as a tumor-promoting detriment rather than an antioxidant shield in smokers and asbestos workers, forcing early trial termination.
     proof: "CARET trial (U.S., terminated early in Jan 1996 after ~4 years across 18,314 current [60%] and former [39%] heavy smokers plus 22% asbestos-exposed workers taking 30 mg/day beta-carotene + 25,000 IU retinyl palmitate) showed 28% more lung cancers and 17% more deaths versus placebo (Vainio, Scand J Work Environ Health, 1996)."
     src: https://www.sjweh.fi/Beta-carotene-and-cancer-risk-or-protection-,238892,0,2.html
@@ -136,7 +170,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Athlete in a marathon, ultramarathon, football practice, military march, short bike ride, or yoga class forces scheduled fluid intake at aid stations despite absent thirst.
+    cue: Athlete exhibits puffiness in hands/watches, zero weight loss or slight weight gain mid-race, nausea, or headache while forcing aid-station fluids.
     forbid: "DO NOT instruct endurance or recreational exercisers to \"drink as much as possible\" or consume fluids ahead of thirst during prolonged physical activity."
+    unless: An athlete has lost >2-3% body weight in verified heavy-sweat heat stress under medical weight-monitoring protocols.
+    instead: Instruct athletes to drink strictly according to thirst and verify zero mid-race or post-race body weight gain.
     why: Exercise stress, pain, nausea, heat, IL-6 release, NSAIDs, and SSRIs drive non-osmotic arginine vasopressin (AVP) secretion that blocks renal free-water excretion despite hypo-osmolality; drinking beyond sweat and urine losses expands total body water, diluting plasma sodium <135 mmol/L and precipitating fatal hyponatremic encephalopathy.
     proof: Hew-Butler et al. (Frontiers in Medicine, Mar 2017) report EAH deaths in charity marathoners, high school football players, a Ranger trainee, and a 19-km cyclist, plus asymptomatic EAH (<135 mmol/L) in 67% of 15 ultramarathoners, 70% of 30 junior rowers, 33% of 10 rugby players, and 11% of 1,089 Ironman triathletes; Knechtle et al. (Medicina, 2019) note cerebral edema below 120 mmol/L and fatal respiratory arrest below 110–115 mmol/L.
     src: https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf
@@ -147,7 +184,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Endurance competitor or athlete with prior exercise-associated hyponatremia relies on electrolyte sports drinks (~18 mmol/L Na+) or oral salt capsules while continuing high-volume fluid consumption.
+    cue: Runner with bloated stomach and rising body weight keeps drinking hypotonic sports drinks and popping salt capsules at every aid station.
     forbid: NEVER assume commercial sports drinks or heavy oral sodium supplementation prevent symptomatic hyponatremia in an athlete who overdrinks fluids.
+    unless: Total fluid volume stays strictly below sweat plus urine losses so net total body water does not expand.
+    instead: Cap fluid intake by thirst and body-weight tracking rather than attempting to offset overhydration with sports drinks or salt tablets.
     why: Commercial sports drinks remain profoundly hypotonic (~18 mmol/L Na+) compared to plasma (~135–145 mmol/L), so under non-osmotic AVP-mediated water retention, excess fluid volume still dilutes serum sodium; sweat is also hypotonic and up to one-fourth of body sodium sits in dynamic non-osmotic bone/skin/cartilage stores.
     proof: "Hew-Butler et al. (Frontiers in Medicine, 2017) cite Hoffman et al.'s 161-km ultramarathon study showing EAH was unrelated to total sodium intake, plus a clinical case in which a runner with prior EAH followed a sports nutritionist's high-dose supplemental sodium regimen yet still developed symptomatic EAH when overhydrating."
     src: https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf
@@ -158,7 +198,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Multi-hour endurance races or hot-weather runs where athletes experience dehydration, weight loss, and reduced splanchnic/renal perfusion while dosing NSAIDs every 4 hours
+    cue: Endurance runner pops 400 mg ibuprofen packets at aid stations while experiencing dark low-volume urine or weight loss in heat.
     forbid: NEVER ingest prophylactic ibuprofen or other NSAIDs during ultramarathons or prolonged endurance races to preemptively manage muscle soreness
+    unless: Exercise is short-duration, normovolemic, and without heat stress or volume depletion, and the athlete is not dosing repeat NSAIDs.
+    instead: Prohibit prophylactic NSAIDs during endurance races; manage race discomfort with pacing, acetaminophen only if cleared, and post-event recovery after rehydration.
     why: Under endurance-induced hypovolemia and sympathetic renal vasoconstriction, COX-derived prostaglandins are essential to dilate the afferent glomerular arteriole; inhibiting COX with ibuprofen collapses glomerular filtration pressure and precipitates acute kidney injury.
     proof: Lipman et al. (2017, Emerg Med J multisite double-blind RCT, n=89 50-mile desert ultramarathon runners taking 400 mg ibuprofen q4h vs placebo, PMID 28679502) found 52% AKI incidence with ibuprofen vs 34% with placebo (18% difference, OR 2.1, NNH=5.5) and higher renal injury severity (14% vs 9% at 2x baseline creatinine).
     src: https://pubmed.ncbi.nlm.nih.gov/28679502/
@@ -169,7 +212,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Slower (>4 hour) marathoners or recreational endurance athletes consuming >3 L of water or hypotonic sports drinks across every mile marker and gaining body weight mid-race
+    cue: Slow marathoner (>4h pace) stops at every mile water station and finishes heavier than starting weight with confusion or vomiting.
     forbid: "DO NOT follow fixed aid-station hydration schedules (\"drink every mile\" or ahead of thirst) during marathons and ultra-endurance events lasting over 4 hours"
+    unless: Measured body-weight loss confirms net fluid deficit and thirst drive is intact without nausea or bloating.
+    instead: Adopt thirst-guided drinking and weigh slower (>4 hour) athletes at checkpoints to ensure body weight trends slightly down rather than up.
     why: Prolonged exercise stimulates non-osmotic vasopressin (AVP) secretion that impairs renal free-water excretion; forcing hypotonic fluids (even commercial sports drinks, which remain hypotonic to plasma) dilutes extracellular sodium below 135 mmol/L and risks fatal cerebral edema.
     proof: Rosner (2019, Trans Am Clin Climatol Assoc, PMID 31516170) and Boston Marathon cohort data (Almond et al., 2005, NEJM, PMID 15829535, n=488) showed 13% developed EAH (<=135 mmol/L Na+; 0.6% <=120 mmol/L), driven by race weight gain (OR 4.2), >3 L intake, and >4:00h finish time (OR 7.4) regardless of sports-drink vs water composition.
     src: https://pubmed.ncbi.nlm.nih.gov/31516170/
@@ -180,7 +226,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Endurance training blocks where athletes take daily high-dose antioxidant supplements alongside high-intensity intervals (>90% HRmax) and steady-state runs
+    cue: Daily 1,000 mg Vitamin C + 235 mg Vitamin E stack masks flat muscle mitochondrial markers behind unchanged short-term VO2max gains.
     forbid: DO NOT megadose exogenous Vitamin C (1,000 mg/day) and Vitamin E (235 mg/day) antioxidants during endurance training blocks to protect muscles from oxidative stress
+    unless: An athlete has a clinically diagnosed deficiency requiring short-term targeted repletion rather than chronic high-dose training supplementation.
+    instead: Obtain antioxidants from normal whole-food diet during endurance training blocks so exercise-induced ROS signaling triggers mitochondrial adaptation.
     why: Exercise-generated reactive oxygen species (ROS) act as mandatory upstream redox signaling triggers for MAPK1 and PGC-1alpha transcription; scavenging them with high-dose exogenous vitamins silences cellular mitochondrial biogenesis while masking the molecular deficit behind normal short-term VO2max tests.
     proof: Paulsen et al. (2014, J Physiol 11-wk double-blind RCT, n=54, PMID 24492839) found daily 1,000 mg Vitamin C + 235 mg Vitamin E blunted vastus lateralis mitochondrial biogenesis markers COX4 (-13% vs +59% placebo) and PGC-1alpha (-13% vs +19% placebo, p<=0.03) plus MAPK1 and CDC42 mRNA, even though short-term VO2max rose similarly (+8% vs +8%).
     src: https://pubmed.ncbi.nlm.nih.gov/24492839/
@@ -193,6 +242,7 @@ walls:
     geo: global
     role: clinical_dietitian
     if: Managing dehydration and high stoma output (>1.5-2.0 L/day) in a patient with Short Bowel Syndrome (SBS) or an end-jejunostomy/high-output ileostomy
+    cue: Stoma output climbs past 2 L/day and serum magnesium drops faster each time the patient drinks plain water.
     forbid: NEVER tell a high-output short-bowel or end-jejunostomy patient to drink more plain water, tea, coffee, or juice to fix dehydration
     unless: Patient retains an intact colon in continuity capable of net free-water absorption and stoma/stool output is <1 L/day
     instead: "Restrict hypotonic plain fluids to <500-1000 mL/day and have the patient sip isotonic glucose-sodium Oral Rehydration Solution (WHO or St. Mark's ORS) steadily throughout the day"
@@ -208,6 +258,7 @@ walls:
     geo: US
     role: clinical_dietitian
     if: Taking a nutrition/supplement history or clearing supplements for a patient undergoing cardiac troponin or thyroid lab evaluation
+    cue: Patient reports hair-skin-nail gummies while high-sensitivity troponin or TSH clashes with clinical signs.
     forbid: NEVER ignore over-the-counter hair/skin/nail or B-complex biotin supplements (>5-10 mg/day) when reviewing labs or clearing supplements during cardiac/endocrine workups
     unless: The hospital clinical laboratory has formally confirmed its troponin and TSH immunoassays use non-biotin-streptavidin chemistry
     instead: Explicitly ask about OTC beauty/B-vitamin biotin intake during nutrition assessment, hold non-essential high-dose biotin 48-72 hours prior to elective labs, and alert the lab and medical team immediately if acute chest pain occurs on biotin
@@ -223,6 +274,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Combining off-label longevity drugs or supplements (such as metformin or resveratrol) with structured endurance or HIIT exercise in non-diabetic adults.
+    cue: VO2max and mitochondrial training gains plateau despite consistent high-intensity endurance blocks.
     forbid: DO NOT assume off-label resveratrol or metformin stacks additively onto aerobic exercise adaptations in metabolically healthy adults.
     unless: Unless managing diagnosed type 2 diabetes or severe clinical insulin resistance where physician-guided glycemic control takes priority.
     instead: Audit medication-training interactions against objective VO2max and mitochondrial/strength biomarkers and avoid blunting exercise hormesis in healthy individuals.
@@ -236,7 +288,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When interpreting decades-long non-human primate caloric restriction studies to justify human lifespan-extension protocols.
+    cue: Longevity slide deck cites Wisconsin survival curves while omitting the NIA Bethesda control-diet comparison.
     forbid: DO NOT cite single-site primate caloric-restriction longevity trials as unconditional proof without accounting for site and control-diet confounders.
+    unless: The claim explicitly controls for sucrose content, ad-libitum vs portioned control diet differences, and species-specific baseline mortality.
+    instead: Cross-compare both NIA and Wisconsin primate trial control diets, meal composition, and feeding schedules before generalizing CR lifespan claims.
     why: Even with 20+ years of caged intake control in rhesus monkeys—an experiment impossible to replicate easily—differences between the Wisconsin and Bethesda (NIA) study protocols produced seemingly contradictory answers on whether caloric restriction extends life unless the underlying study design nuances are properly dissected.
     proof: Peter Attia MD critique of the 20+ year NIA (Bethesda, Maryland) vs. Wisconsin rhesus monkey caloric restriction studies from the late 1980s.
     src: https://www.youtube.com/watch?v=lImvn5_Bzpg
@@ -249,6 +304,7 @@ walls:
     geo: global
     role: clinical_dietitian
     if: Calculating enteral or parenteral regimens for a mechanically ventilated ICU patient receiving continuous propofol sedation
+    cue: Serum triglycerides climb toward 400 mg/dL or CO2 retention stalls ventilator weaning on full feeds.
     forbid: "NEVER ignore propofol's 1.1 kcal/mL lipid calories—and DO NOT blindly slash enteral tube-feed rates to offset propofol without adding modular protein"
     unless: Propofol infusion is brief procedural sedation (<12 hours) or serum triglycerides and modular protein targets are already compensated
     instead: Count propofol at 1.1 kcal/mL (0.1 g lipid/mL) toward total energy and lipid limits, omit or reduce IV lipids, and if reducing enteral feed rate to offset propofol calories, add modular protein boluses to preserve 1.2-2.0 g/kg/day protein delivery
@@ -264,6 +320,7 @@ walls:
     geo: global
     role: clinical_dietitian
     if: Prescribing nutrition support for an ICU patient with acute kidney injury on Continuous Renal Replacement Therapy (CRRT)
+    cue: BUN rises or nitrogen balance turns deeply negative while effluent runs continuously on low-protein feeds.
     forbid: NEVER apply non-dialyzed CKD protein restriction (0.6-0.8 g/kg/day) to a critically ill patient actively undergoing Continuous Renal Replacement Therapy (CRRT)
     unless: Patient has been weaned off renal replacement therapy and is non-catabolic under conservative stage-3/4 CKD management
     instead: Increase protein targets to 1.5-2.0+ g/kg/day (up to 2.5 g/kg/day for high effluent rates) and supplement water-soluble vitamins and trace elements cleared across the hemofilter
@@ -279,6 +336,7 @@ walls:
     geo: global
     role: sports_nutritionist
     if: Prescribing oral iron supplementation or ergogenic supplements (creatine, electrolytes, pre-workouts) for a tested endurance or team-sport athlete
+    cue: Evening oral iron fails to raise ferritin after hard sessions, or supplement tub lacks third-party batch seal.
     forbid: NEVER schedule oral iron supplements 3-6 hours post-workout or in the evening—and DO NOT clear uncertified supplements lacking third-party batch testing
     unless: Intravenous iron is administered under sports-medicine supervision for severe deficiency or an alternate-day morning dosing protocol is already established
     instead: Dose oral iron in the morning (ideally within ~30 min after morning training, away from tea/coffee/calcium) before the IL-6-driven hepcidin peak, and restrict every supplement strictly to NSF Certified for Sport or Informed-Sport tested batches

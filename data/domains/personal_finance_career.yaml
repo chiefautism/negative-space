@@ -1,5 +1,6 @@
 domain: personal_finance_career
 pillar: 03-business-and-markets
+env: wicked
 title: Personal Finance, Scams & Freelancing
 focus: Predatory debt, scams, scope creep, non-payment & sequence-of-returns
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When trading 0DTE vertical credit spreads on physically settled ETFs (e.g., SPY) rather than cash-settled European index contracts (e.g., SPX).
+    cue: Underlying ETF hovers within 0.25% of the short strike at 3:50 PM ET while after-hours futures or index prints tick through the strike.
     forbid: DO NOT hold physically settled ETF options spreads into expiration near the short strike assuming the position stays capped-risk after the 4:00 PM ET equity close.
+    unless: The spread is cash-settled European-style (e.g., SPX, XSP, NDX) or both legs are deep ITM/OTM far outside plausible 4:00-5:30 PM ET exercise-window drift.
+    instead: Close ETF vertical spreads before 3:45 PM ET on expiration day—or trade cash-settled European-style SPX/XSP options—to eliminate pin-risk assignment.
     why: Post-4:00 PM price drift can push a pinned short strike in-the-money after the long leg expires worthless, silently converting a defined-risk spread into massive leveraged overnight equity exposure across illiquid extended-hours gaps.
     proof: "Option Alpha's 0DTE partial-ITM assignment analysis documents how physically settled ETF options (SPY, 100 shares/contract) held into expiration near the short strike can result in the short leg being assigned via the OCC while the long leg expires OTM, leaving traders holding unwanted overnight share exposure vulnerable to after-hours and next-open price gaps unlike cash-settled European SPX options."
     src: https://optionalpha.com/learn/0dte-partial-in-the-money-assignment
@@ -29,6 +33,7 @@ walls:
     harness: python_math_sim
     geo: global
     if: Your agency or dev shop lands a high-paying enterprise anchor account and lets it grow past 35-40% of monthly billings while halting outbound sales
+    cue: One client exceeds 30% of monthly receivables while CRM pipeline coverage drops below 2x quarterly payroll.
     forbid: DO NOT allow a single anchor client to exceed 25-35% of annual revenue or agency gross income without a diversification cap and 2-4 month cash buffer
     unless: A temporary >30% anchor client is acceptable for 6-12 months when deliberately used to fund a new niche capability or team buildout while actively prospecting into an adjacent vertical (2Bobs)
     instead: Cap long-term single-client exposure at 20-25% across an 8-15 client roster, staff excess surges with vetted 1099 contractors, and maintain 2-4 months of overhead in cash reserves
@@ -44,6 +49,7 @@ walls:
     harness: python_math_sim
     geo: global
     if: Your consulting or delivery team is working full 40-hour weeks while tracked client-billable hours drift below 68% of a 2,000-hour annual baseline
+    cue: Weekly timesheets show 40+ total hours logged per person while non-billable internal/admin tags climb past 12 hours a week.
     forbid: NEVER tolerate sub-68% billable utilization across delivery staff without diagnosing pricing, scoping, and unbilled admin leakage
     unless: Senior partners and practice directors whose explicit role is rainmaking, mentoring, and account expansion—provided junior/mid delivery staff bill above 75-85% to keep the firm-wide composite >=75%
     instead: "Track firm-wide utilization against SPI Research's 75% target (1,500 billable hrs/yr per delivery role) and compare estimated vs actual hours weekly to eliminate unbilled rework and hidden bench drag"
@@ -57,7 +63,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a borrower successfully establishes a usury defense in a jurisdiction with statutory public-fund forfeiture provisions such as Iowa Code § 535.5 (1979).
+    cue: Pleadings cite a usury statute carrying mandatory state or school-fund forfeiture language while settlement math assumes zero interest payable.
     forbid: DO NOT assume proving a loan is usurious allows the borrower to retain the principal completely free of statutory interest penalties.
+    unless: "The governing jurisdiction's usury statute voids both interest and principal outright without a statutory public-fund or county-school-fund assessment."
+    instead: "Model statutory public-fund forfeiture judgments (such as Iowa's 8% school-fund interest on unpaid principal) before litigating a usury defense."
     why: Even though the usurious lender loses all contractual interest, costs, attorney fees, and foreclosure rights, the statute enters an 8% interest judgment on the unpaid principal directly against the borrower for the county school fund.
     proof: CBS Real Estate of Cedar Rapids, Inc. v. Harper, 316 N.W.2d 170 (Iowa 1982) (8% judgment on $4,231 unpaid principal for Linn County school fund under Iowa Code § 535.5)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -68,7 +77,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Funding a $3M estate with $350,000 in trust-titled home/accounts and $2.5M in IRAs while directing $100,000 trust gifts to each of 10 grandchildren.
+    cue: Trust schedule lists mainly illiquid real estate while 80%+ of net worth sits in IRAs or life insurance naming different primary beneficiaries.
     forbid: NEVER write specific dollar bequests in a living trust without verifying that enough assets sit inside the trust rather than in IRAs, life insurance, or annuities.
+    unless: The living trust explicitly holds liquid assets exceeding all specific dollar bequests or is named as beneficiary of the non-probate accounts.
+    instead: Audit all non-probate beneficiary designations alongside the trust asset schedule and fund dollar bequests via fractional percentages or dedicated trust liquidity.
     why: Beneficiary designations on IRAs, life insurance, and annuities legally override the trust and pay directly outside it, starving the trust of liquidity so promised cash bequests shrink proportionally or fail completely.
     proof: American Estate Planning Series (attorney Paul Rabalais) citing a $3M estate where $2.5M in IRAs went to three children via beneficiary forms, leaving only $350,000 in the trust and cutting ten $100,000 grandchild bequests to $35,000 each.
     src: https://www.youtube.com/watch?v=9KSD878UHFE
@@ -79,7 +91,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting mental-incapacity succession provisions in a living trust, especially for grantors holding active businesses or real estate in escrow.
+    cue: "Trust incapacity paragraph requires 'a court of competent jurisdiction' to adjudicate disability before successor trustees can sign checks."
     forbid: DO NOT rely on a probate court order clause to establish trustee mental incapacity in a revocable living trust instead of a private notarized disability panel.
+    unless: No active business payroll, pending real estate escrow, or time-sensitive asset management exists and court-supervised guardianship is intentionally desired.
+    instead: Draft a private disability panel clause empowering named family/trusted individuals plus an attending physician to certify incapacity by notarized affidavit.
     why: Escrow companies and third parties reject family verbal claims and require formal proof; a court-order clause forces a probate petition, physician medical examination, and judge review taking 3 to 4 months, killing buyer escrows and halting business payroll, rent, and vendor payments.
     proof: "Talai Law Offices, Inc. (\"LAWYER: 5 Mistakes to AVOID When Creating a California Living Trust\") reports that 90–95% of 3,000+ reviewed trusts require a 3–4 month probate court order for incapacity, versus their private disability panel notarized in 1 hour."
     src: https://www.youtube.com/watch?v=PbPIa8In_Ts
@@ -90,7 +105,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When harvesting capital losses in a taxable brokerage account while holding overlapping ETFs or stocks in Traditional or Roth IRAs.
+    cue: IRA account still has automatic dividend reinvestment enabled on an identical index ETF scheduled to go ex-dividend within 30 days of a tax-loss sale.
     forbid: DO NOT buy or dividend-reinvest substantially identical securities inside any IRA within 30 days before or after a taxable tax-loss sale.
+    unless: The IRA purchases a genuinely different index or security outside the 61-day window (30 days before through 30 days after the taxable loss sale).
+    instead: Turn off DRIP in all IRAs for overlapping tickers and wait 31+ days—or swap into a non-substantially-identical ETF—before harvesting taxable losses.
     why: Under IRS Revenue Ruling 2008-5, a replacement purchase inside an IRA within the 61-day window triggers IRC § 1091 wash-sale disallowance, yet IRC § 1091(d) cannot step up IRA cost basis, permanently destroying the tax loss.
     proof: "IRS Revenue Ruling 2008-5 & IRC § 1091(d) (IRS.gov): taxable loss disallowed when substantially identical stock is bought in a Traditional or Roth IRA within 61 days, with zero basis adjustment permitted—permanently forfeiting the deduction."
     src: https://www.irs.gov/irb/2008-03_IRB
@@ -101,7 +119,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a short leg of an equity or ETF options spread is assigned overnight or over expiration while the long protective option has not yet been exercised or netted.
+    cue: Account shows a massive negative cash balance alongside an unexpected 100-share equity position while the long option leg still sits open.
     forbid: NEVER treat an overnight negative cash balance on a defined-risk multi-leg options spread after assignment as your true net loss without checking unexercised protective legs.
+    unless: The long protective leg already expired worthless OTM prior to assignment, leaving genuinely unhedged naked share exposure.
+    instead: "Verify net position deltas and unexercised protective legs directly in the broker's option chain and contact an options desk before reacting to overnight cash debits."
     why: Broker interfaces can immediately book the gross assigned share-purchase debit as a massive negative cash balance and margin call while hiding offsetting protective legs, triggering extreme panic when human support is unreachable.
     proof: In June 2020 (Banking Dive, Feb 9, 2021 wrongful-death suit report), 20-year-old Robinhood trader Alex Kearns believed his spread max loss was <$10,000, saw an estimated -$730,000 negative balance and a ~$178,000 deposit-demand email after one leg was assigned without clearly displaying his offsetting exercisable options or offering live phone support (sending three overnight auto-replies), and died by suicide.
     src: https://www.bankingdive.com/news/robinhood-lawsuit-wrongful-death-alex-kearns/594768/
@@ -112,7 +133,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When executing market/stop orders or transferring accounts during extreme market volatility, stock splits, or crypto-linked volume surges on high-growth retail brokerages.
+    cue: "Broker app displays order status hanging in 'pending' during a >1.4x volume surge or market orders silently cancel outside an undisclosed collar."
     forbid: "NEVER assume a brokerage's \"market\" or \"stop\" order executes unconditionally at market, or that retail clearing pipelines remain intact past 1.4x baseline volume."
+    unless: The broker publishes an uncollared market-order execution guarantee and maintains redundant, load-tested clearing capacity above peak spike volume.
+    instead: Place explicit limit orders with defined price bounds during volatile events and maintain backup brokerage accounts with verified clearing capacity.
     why: "Hidden order \"collaring\" converts market orders into limit orders that cancel unexecuted in fast moves, while un-load-tested clearing batch runners back up for hours—delaying margin calls, options deposit files, and ACATS transfers into double sellouts."
     proof: "FINRA AWC No. 2019060756501 (March 7, 2025; $26M fine + $3.75M restitution) found Robinhood silently \"collared\" market/stop orders into limit orders (causing $3.75M in inferior re-entry losses after cancellations), suffered 5+ hour \"Sickle\" clearing runner lag in 2020–Jan 2021 (incapable of >1.4x volume, causing double sellouts and near-missed 9:30 PM options-deposit files), and improperly rejected >116,000 ACATS transfers."
     src: https://www.finra.org/sites/default/files/2025-03/robinhood-AWC-030725.pdf
@@ -123,7 +147,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An employee holds Incentive Stock Options with a large paper spread and exercises them without executing a same-year sale.
+    cue: Employee borrows on margin or stretches cash in Q4 to exercise ISOs with a >5x paper spread while the stock lacks a liquid exit.
     forbid: NEVER exercise illiquid or volatile ISOs and hold shares past December 31 without cash reserves for the full AMT liability.
+    unless: "You hold dedicated liquid cash equal to the full ~28% federal plus state AMT liability independent of the exercised stock's post-exercise value."
+    instead: Execute same-year disqualifying sales for enough shares to fund the AMT bill—or stagger ISO exercises in January—so cash reserves cover worst-case tax.
     why: Under IRC § 56(b)(3), the bargain element at ISO exercise triggers Alternative Minimum Tax locked to the exercise calendar year, whereas a subsequent collapse to zero is an IRC § 165 capital loss that cannot be carried back to erase prior-year AMT—leaving the taxpayer owing massive cash tax on vanished phantom income.
     proof: In Robert J. Merlo v. Commissioner, 492 F.3d 618 (5th Cir. 2007), Merlo exercised Exodus Communications ISOs in December 2000 for $9,225 when FMV exceeded $1.07 million; Exodus went bankrupt and shares became worthless in November 2001, yet the Fifth Circuit upheld the full 2000 AMT bill and barred carrying back the 2001 capital loss as an ATNOL.
     src: https://caselaw.findlaw.com/court/us-5th-circuit/1311045.html
@@ -134,7 +161,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Public or liquid shares acquired via ISO exercise earlier in the calendar year fall sharply below their exercise-date FMV before December 31.
+    cue: Stock drops 40%+ below the exercise-date FMV in Q4 while the projected AMT bill approaches or exceeds current total share value.
     forbid: NEVER hold depreciated ISO shares across year-end solely to preserve long-term capital gains treatment over a disqualifying sale.
+    unless: The post-crash share price still exceeds exercise cost enough that projected AMT credit recovery and LTCG savings outweigh downside crash risk.
+    instead: Sell depreciated ISO shares in a disqualifying disposition before December 31 of the exercise year to erase the AMT preference and tax only actual gain.
     why: While disqualifying sales normally carry higher ordinary income tax rates (~20 percentage points above LTCG), holding past December 31 locks in AMT on the higher exercise-date spread; selling before year-end disqualifies the option, eliminates the AMT preference item, and limits tax to the smaller actual gain realized.
     proof: "Kahn Litwin (KLR) and Kitces.com (Oct 2025) document that during tech-bubble crashes, employees who held exercised ISOs through the 1-year window owed more in AMT than the shares' gross liquidation proceeds a year later, whereas a pre-December 31 disqualifying disposition erases the AMT adjustment entirely."
     src: https://kahnlitwin.com/blogs/tax-blog/got-incentive-stock-options-beware-of-the-amt
@@ -145,7 +175,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An early employee receives restricted stock or early-exercises unvested options with a nontrivial valuation spread subject to multi-year vesting.
+    cue: 409A FMV already sits several multiples above the grant strike price while vesting spans 4 years with high startup attrition risk.
     forbid: NEVER file an IRC § 83(b) election on unvested restricted stock with a material spread unless you have verified both attrition risk and zero-refund forfeiture terms.
+    unless: The spread between strike/purchase price and 409A FMV is zero or trivial (near $0) so the immediate 83(b) tax liability is negligible.
+    instead: Model the irreversible cash tax hit against expected tenure and early-exit forfeiture risk—or defer exercise until liquidity—before signing an 83(b).
     why: An 83(b) election becomes irrevocable after 30 days (valuation drops do not qualify as a mistake of fact under Rev. Proc. 2006-31), and if unvested shares are forfeited on departure, the taxpayer receives zero tax refund and zero loss deduction for the previously reported compensation income.
     proof: "Next Level CPA (Dec 2026) citing IRC § 83(b) and Rev. Proc. 2006-31 illustrates an employee paying $0.10/share ($4,000) for 40,000 shares at $0.50 FMV ($16,000 income, $5,600 tax): forfeiting 30,000 unvested shares returns $3,000 cash basis while the $4,200 tax paid on forfeited income yields zero refund or deduction."
     src: https://nxtlevelcpa.com/insights/83b-election/
@@ -156,7 +189,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: An investor realizes a year-end tax loss in a taxable account while automatic dividend reinvestment or rebalancing buys the same ticker in an IRA within ±30 days.
+    cue: Taxable loss-harvesting trade executes in December while an IRA holds the identical ETF with quarterly dividend reinvestment active.
     forbid: NEVER harvest a capital loss in a taxable brokerage account within 30 days before or after buying the same security inside an IRA or Roth IRA.
+    unless: At least 31 calendar days separate every IRA buy/DRIP and the taxable loss sale, or the IRA buys a non-substantially-identical asset.
+    instead: Disable IRA dividend reinvestment and cross-check all IRA trade schedules for 31 days before and after any taxable loss harvest, or use a distinct index.
     why: "Unlike a taxable-to-taxable wash sale that merely defers the loss by adding it to the replacement shares' basis, an IRA/Roth IRA cannot receive an IRC § 1091(d) basis step-up—so triggering a cross-account wash sale permanently destroys the tax loss forever."
     proof: IRS Revenue Ruling 2008-5 (Internal Revenue Bulletin 2008-3, Jan 22, 2008) ruled that selling 100 shares for $600 ($1,000 basis) on Dec 20, 2007 and buying 100 shares in an IRA/Roth IRA on Dec 21, 2007 disallows the $400 loss under § 1091 and prohibits any § 1091(d) basis increase in the IRA.
     src: https://www.irs.gov/irb/2008-03_IRB
@@ -167,7 +203,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Winding down a failed LLC or C-corp with an EIDL balance between $25,001 and $200,000 where remaining bank cash or equipment looks tempting to sweep to owners
+    cue: Owner writes checks from the closing corporate account to reimburse personal loans or moves shop equipment home ahead of SBA notice.
     forbid: NEVER transfer remaining corporate cash or equipment to yourself personally when shutting down an entity carrying a >$25,000 SBA UCC-lien loan
+    unless: The SBA loan balance is <=$25,000 (below the UCC blanket-lien threshold) or the secured lender releases its lien in writing prior to asset distribution.
+    instead: Freeze entity cash and equipment, notify the SBA lender of wind-down, and liquidate collateral strictly through documented lien-holder consent or bankruptcy.
     why: Even when no personal guarantee exists, a state-perfected SBA blanket lien encumbers all entity assets; distributing cash or chattels to owners ahead of the secured creditor converts a non-recourse entity debt into a direct personal fraudulent-transfer claim.
     proof: "According to Alper Law's 2026 SBA COVID EIDL analysis, loans from $25,001 to $200,000 carry no personal guarantee but are secured by a perfected state UCC blanket lien on all business cash, equipment, inventory, and receivables; draining corporate accounts or taking business assets personally after default triggers personal fraudulent-transfer liability regardless of the $200,000 guarantee cutoff (369,588 EIDLs >$25k totaling >$47B charged off through Dec. 18, 2024)."
     src: https://articles.alperlaw.com/florida-asset-protection/florida-judgment-collection-laws/eidl-loan-default/
@@ -178,7 +217,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Taking on SBA disaster or 7(a) debt above $200,000 for a volatile startup while assuming corporate status or state wage/asset exemptions protect your household
+    cue: Loan closing packet includes unconditional personal guarantee pages for 20%+ owners paired with CAIVRS federal-debt cross-default terms.
     forbid: NEVER sign an SBA or COVID EIDL loan above $200,000 as a 20%+ owner without pricing non-judicial federal wage garnishment and mortgage blocks
+    unless: Personal liquid net worth comfortably exceeds the guaranteed principal or the loan stays strictly at or below the $200,000 non-PG cap.
+    instead: Ring-fence personal balance sheets by capping SBA debt below the $200,000 personal-guarantee threshold or pricing federal AWG/CAIVRS exposure into capital structure.
     why: Federal agency administrative wage garnishment and Treasury Offset operate without a court lawsuit or judgment, bypassing state statutory exemptions that only apply in court litigation while locking the guarantor out of federally backed home mortgages.
     proof: "Alper Law's 2026 review details that COVID EIDLs above $200,000 required unconditional personal guarantees from every 20%+ owner, triggering 90-day acceleration, 120-day Treasury Offset tax-refund seizure, 180-day cross-servicing, 31 U.S.C. § 3717 interest plus up to 6%/yr penalties, non-judicial administrative wage garnishment that overrides state-court exemptions (e.g., Florida), and federal credit blocks barring FHA, VA, and USDA mortgages."
     src: https://articles.alperlaw.com/florida-asset-protection/florida-judgment-collection-laws/eidl-loan-default/
@@ -189,7 +231,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An underwater venture-backed company replaces founding leadership or enters distressed M&A negotiations with preferred-controlled drag-along provisions
+    cue: Distressed board forms a deal committee while preference stack exceeds rumoured exit price and sitting execs receive new retention bonuses.
     forbid: DO NOT assume common shareholders share M&A proceeds when preferred investors hold drag-along rights and can fund management-only carve-outs
+    unless: The charter explicitly bans non-pro-rata management carve-outs or the M&A price clears the entire liquidation preference stack with surplus for common.
+    instead: Negotiate anti-carve-out protective provisions, minimum common-floor payouts, or preferred-par conversion rights before accepting junior common equity.
     why: "When common equity is underwater, preferred investors can bypass common resistance entirely by paying cash retention bonuses exclusively to current executives to secure board approval, extinguishing former founders' and employees' stock without compensation."
     proof: "Dealroom's 2024 analysis of FanDuel's 2018 exit shows two major preferred investors used drag-along rights to force common acceptance of a $465M sale below the $559M preference stack by allocating a ~$30M retention/parachute carve-out to sitting executives ($11M+ CEO, $6M+ CLO, $13M exec team), leaving 100+ ex-employees with $0 whose 2020 lawsuit failed on appeal in 2022."
     src: https://dealroom.co/news/51625-sell-for-half-a-billion-get-almost-nothing-fanduel-exit-fiasco-explained/
@@ -201,6 +246,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Your agency bills clients for ad spend, software licenses, print/production, or 1099 contractors and budgets salaries off top-line Gross Billings
+    cue: P&L payroll line reads a healthy 50% of total revenue while checking-account cash stays flat after vendor media bills clear.
     forbid: NEVER measure team payroll, overhead, or profit targets against Gross Revenue instead of Adjusted Gross Income (AGI) when pass-through costs exist
     unless: A pure-play consultancy with zero pass-through media, software, or outside contractors where Gross Revenue equals AGI verbatim
     instead: "Subtract all external pass-throughs and COGS (ad spend, media, 1099 labor) first to compute Adjusted Gross Income (AGI), then enforce the 55-25-20 split: <=55% W2 people costs, <=25% overhead, >=20% net profit"
@@ -215,6 +261,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Your agency is busy every week and hitting revenue targets yet ends the month with less than 15-20% EBITDA after paying founders a market salary
+    cue: Top-line revenue hits record monthly highs while net operating cash rises under 5% and team timesheets show zero bench time.
     forbid: DO NOT try to fix low agency profitability by slashing office overhead before auditing Delivery Margin and Average Billable Rate (ABR) vs ACPH
     unless: Your agency already exceeds 60% agency-wide Delivery Margin and carries bloated legacy real-estate leases or redundant executive overhead exceeding 30% of AGI
     instead: Measure Delivery Margin ((AGI - Delivery Cost) / AGI) and ABR vs Average Cost Per Hour (ACPH); target >=50% agency-wide Delivery Margin (60-70%+ at the project level) by raising ABR to 2.5-3x ACPH before cutting minor G&A
@@ -230,6 +277,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Managing designer, developer, and strategist capacity on fixed-fee projects or flat monthly retainers
+    cue: Producer utilization hits 85%+ on fixed-fee work while average realized revenue per logged hour trends below 2x loaded hourly cost.
     forbid: NEVER push team utilization targets without measuring Average Billable Rate (ABR) and Delivery Margin alongside hours.
     unless: Pure time-and-materials contracts with zero write-offs where every logged hour is billed and collected at full rate.
     instead: Track ABR (AGI / Delivery Hours) against Average Cost Per Hour (ACPH) to maintain a 60-70% per-project Delivery Margin (50%+ agency-wide) and 25%+ target Operating Profit.
@@ -245,6 +293,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Your engineering team is 85%+ utilized and working overtime every sprint, yet company bank balances and net EBITDA remain flat or shrinking
+    cue: Sprint velocity looks full and overtime spikes while cash divided by total engineering hours burned falls below 2.5x hourly payroll.
     forbid: NEVER treat an 80-90% team utilization rate as proof of agency health without first verifying that Delivery Margin exceeds 50% of AGI and ABR clears 3x loaded cost per hour.
     unless: The engagement is a strategic loss-leader explicitly budgeted as customer acquisition for a multi-year enterprise retainer.
     instead: Audit Delivery Margin ((AGI minus delivery labor) / AGI) and Average Billable Rate (ABR = AGI / delivery hours) before utilization; raise prices or cut unbilled scope creep until Delivery Margin hits 50-60%+ and ABR exceeds ACPH by 70%+.
@@ -260,6 +309,7 @@ walls:
     geo: global
     role: devshop_founder
     if: You plan to sell your 7-to-8-figure dev shop within 18-36 months while you still personally close >50% of deals and rescue troubled client builds
+    cue: No salesperson has closed a $100k+ deal solo in six months and Slack escalation threads still tag the founder on delivery bugs.
     forbid: NEVER approach an M&A exit with the founder acting as lead rainmaker and technical architect over lumpy one-off fixed-bid project revenue.
     unless: You are explicitly pursuing an acqui-hire or strategic tuck-in where you intend to stay on as an executive employee for 3-5 years post-close.
     instead: Transition sales, key account relationships, and architecture sign-off to second-tier leadership, convert project clients into recurring support/product retainers, and clean normalized EBITDA to >20% at least 24 months prior to market.
@@ -275,6 +325,7 @@ walls:
     geo: global
     role: agency_owner
     if: Pricing a multi-week or multi-month fixed-fee web, branding, or software build for an agency client.
+    cue: Client delays sending final copy or UAT sign-off past week 6 while internal payroll burn crosses 75% of the project budget.
     forbid: NEVER structure medium or large project builds with 50/50 payment milestones (50% deposit upfront and 50% upon final launch or completion).
     unless: Tiny 1-day micro-projects for long-standing clients with a multi-year history of zero-delay payments.
     instead: "Use front-loaded multi-stage milestones: 50% upfront / 25% mid-delivery / 25% completion on mid-sized builds, and 5-6 granular milestones on $100K+ projects (e.g., 25% upfront, 10% design signoff, 20% templates, 15% functionality, 20% launch, 10% post-launch punchlist)."
@@ -290,6 +341,7 @@ walls:
     geo: global
     role: agency_owner
     if: Drafting milestone payment triggers inside a fixed-fee Statement of Work where client stakeholders review creative or technical phases.
+    cue: "Draft SOW links invoice dates to phrases like \"upon client satisfaction\" or \"final sign-off\" rather than delivery dates."
     forbid: "NEVER make milestone invoice triggers contingent on subjective 'client approval' instead of objective agency delivery dates or deliverable handoff."
     unless: "Contractually paired with a 'deemed-accepted' clause (e.g., deliverable is automatically deemed approved if client fails to return consolidated feedback within 5 business days)."
     instead: "Trigger milestone invoices strictly on delivery (or fixed calendar dates) and place the 'feedback-and-revisions' deliverable at the start of the subsequent milestone, capped by explicit revision rounds or a revision-hour budget."
@@ -305,6 +357,7 @@ walls:
     geo: global
     role: agency_owner
     if: "Structuring an ongoing monthly retainer where clients ask to 'bank' or roll over unused hours into future months."
+    cue: "Client requests \"use-it-later\" rollover language in the MSA and accumulates 40+ banked hours over two quiet months."
     forbid: "NEVER sell 'bucket-of-hours' retainers that allow unused monthly hours to roll over indefinitely across quarters."
     unless: High-rate abstracted T&M blocks where unused capacity is formally booked on accrual balance sheets as a liability and strictly capped to a 30-day expiration window.
     instead: "Price retainers as 'use-it-or-lose-it' reserved monthly team capacity tied to prioritized deliverables, or enforce a strict hard cap (e.g., max 15% rollover expiring within 30 days) tracked as deferred revenue until burned."
@@ -320,6 +373,7 @@ walls:
     geo: global
     role: agency_owner
     if: "Managing fixed-fee retainers or projects where account teams log 'quick calls', ad-hoc Slack requests, and unbilled revisions."
+    cue: "Project management shows 30+ hours of unbilled \"client comms\" or \"misc tweaks\" monthly that never appear on client invoices."
     forbid: NEVER evaluate flat-fee retainer or project profitability by top-line invoice size without tracking Effective Hourly Rate (EHR) weekly against delivery cost.
     unless: Strictly hourly T&M engagements where 100% of logged client hours (including calls and revisions) are billed directly on the monthly invoice.
     instead: "Track EHR weekly per client (Agency Gross Income ÷ Actual Hours Worked) and maintain an agency-wide Average Billable Rate (ABR) with a 70%+ margin spread over Average Cost Per Hour (ACPH), triggering scope resets whenever a retainer's EHR drops below target."
@@ -335,6 +389,7 @@ walls:
     geo: global
     role: agency_owner
     if: A client asks for extra scope or delays paying a mid-project invoice while you are waiting on a big open balance from prior milestones.
+    cue: "AR aging crosses 45 days on a prior milestone right as the client sends an urgent Slack message asking for \"one small addition.\""
     forbid: NEVER let a slow-paying client accumulate a large overdue Accounts Receivable balance mid-project out of fear of rocking the boat before collecting.
     unless: Zero—extending further uncompensated credit to a delinquent debtor increases your sunk-cost hostage vulnerability rather than improving recovery odds.
     instead: Cap total uncollected exposure at <=15-20% of contract value via staged milestone gates, freeze new delivery the moment AR exceeds terms, and collect past-due cash before resuming any scope conversation.
@@ -350,6 +405,7 @@ walls:
     geo: US
     role: agency_owner
     if: Scaling past $1M-$3M+ AGI with upfront retainers/deposits or preparing to sign a Letter of Intent (LOI) to sell the agency.
+    cue: Balance sheet lacks a Deferred Revenue liability line despite upfront quarterly retainers, and AR over 60 days exceeds 10% of billings.
     forbid: NEVER run an agency on cash-basis books that ignore unearned upfront retainer liabilities (deferred revenue), stale AR aging, and Net Working Capital (NWC) pegs ahead of a sale.
     unless: Lifestyle solo consultancies under ~$300K revenue with zero plans for external financing, earnout, or M&A exit.
     instead: Transition to accrual accounting that books upfront retainers as deferred revenue until earned, scrub >60-day AR and unbilled scope creep monthly, and negotiate the NWC Peg methodology before signing an LOI.
@@ -365,6 +421,7 @@ walls:
     geo: global
     role: fractional_exec_firm
     if: Assigning a fractional CFO, CMO, or RevOps partner to manage concurrent executive retainers across multiple client boards and weekly leadership cadences.
+    cue: Partner calendar shows back-to-back client standups with zero prep blocks and Slack unread counts climbing across 5+ workspaces.
     forbid: NEVER stack more than 4 active fractional executive clients per partner or quote 40 hr/wk nominal availability as billable client capacity.
     unless: Purely passive board-advisory seats (<2 hrs/mo per company) with zero weekly operational ownership or internal team management.
     instead: Cap active strategic clients at 3–4 per partner (21–28 client-facing hrs/wk), reserve 30–40% of calendar capacity for context-switch buffers and BD, and offload tactical execution to associate-led delivery pods.
@@ -380,6 +437,7 @@ walls:
     geo: global
     role: fractional_exec_firm
     if: Reviewing annual RevOps or fractional firm account profitability where a flagship retainer expanded via mid-year change orders and logged peak team utilization.
+    cue: "Account leads celebrate hitting 110% of budgeted hours while unbilled \"warranty\" or \"goodwill\" time entries exceed 15% of logged work."
     forbid: NEVER rank a retained client as healthy or profitable based on top-line change-order revenue or total billable hours without auditing unbilled absorbed hours.
     unless: True fixed-scope time-and-materials contracts with zero unbilled write-offs and 100% fee realization on every logged hour.
     instead: Track net delivery margin and Effective Bill Rate per client weekly by dividing total collected fees by all hours worked (including absorbed Slack favors, rework, and unbilled overages), and swap or re-price leaky accounts.
@@ -395,6 +453,7 @@ walls:
     geo: global
     role: fractional_exec_firm
     if: Staffing client engagements across a fractional CFO, CMO, or RevOps advisory practice where partners both sell new retainers and lead client delivery.
+    cue: Partners cancel prospective intro calls to finish client board decks, leaving qualified pipeline meetings empty two months out.
     forbid: DO NOT push partner utilization above 70% or firm-wide delivery utilization past 80–85% to squeeze short-term monthly billings.
     unless: Short-term (<6 weeks) surge sprints with a dedicated full-time sales/BD bench separate from delivery partners.
     instead: Target 55–70% billable utilization for senior partners and a 70–75% firm-wide blended average across ~48 productive weeks/year, protecting 25–45% non-billable time for pipeline generation and account governance.
@@ -410,6 +469,7 @@ walls:
     geo: US
     role: patient_advocate
     if: A Medicare patient spends two or more nights in a hospital bed or ER unit and will likely need post-hospital Skilled Nursing Facility (SNF) rehab.
+    cue: "Hospital hands the family a Medicare Outpatient Observation Notice (MOON) or chart header reads \"Outpatient in a Bed\" on night two."
     forbid: NEVER assume sleeping overnight in a hospital gown means you were formally admitted as a Medicare Part A inpatient eligible for rehab coverage.
     unless: Patient is enrolled in a Medicare Advantage plan that explicitly waives the 3-day inpatient SNF rule or requires no post-acute rehab.
     instead: "Ask immediately whether you are 'Inpatient' or 'Outpatient Observation,' demand the mandatory MOON notice at 24 hours, and push utilization review or BFCC-QIO to convert 2+ midnight stays."
@@ -425,6 +485,7 @@ walls:
     geo: global
     role: everyday_consumer
     if: Receiving a check or mobile-deposit image from an online buyer, remote job offer, or acquaintance asking you to forward excess funds
+    cue: "Sender insists you mobile-deposit an emailed check image and immediately wire or Zelle the \"extra\" balance to a third-party vendor."
     forbid: "NEVER spend, withdraw, or wire back money from a deposited check just because your banking app labels it 'available'"
     unless: "Cashier's checks verified directly inside a branch or via an independently looked-up phone number for the issuing bank"
     instead: "Reject any overpayment or 'send back the difference' check immediately; for normal checks, wait 2-3+ weeks for full clearing before spending funds"
@@ -440,6 +501,7 @@ walls:
     geo: US
     role: job_seeker_employee
     if: You have stayed at the same company for 3+ years receiving standard 2% to 4% merit raises without testing the external market
+    cue: External job postings for your exact role and level list base bands 15-25% above your current salary after three 3% raises.
     forbid: DO NOT assume loyal performance and routine 3% annual merit raises at one employer will keep your pay aligned with market rates
     unless: Unless your employer delivers large internal promotion jumps, equity refreshers, or pension accruals that measurably outpace external offers
     instead: Benchmark external roles every 18 to 24 months and switch employers when internal pay lags market rates by 10%+ to reset your compounding base
@@ -455,6 +517,7 @@ walls:
     geo: global
     role: job_seeker_employee
     if: You resign and your manager, HR rep, or teammates ask politely where you are going next during your notice period
+    cue: Manager presses repeatedly for your new company name during the exit chat or asks HR to review your non-compete file that afternoon.
     forbid: NEVER tell your current boss, HR, or chatty coworkers the name of your new employer when handing in your resignation notice
     unless: Unless an enforceable written contract or legal conflict-of-interest disclosure explicitly obligates naming your next employer
     instead: "Decline politely with a vague script like 'I am taking time to finalize next steps' and wait 2 to 3 months after starting before updating LinkedIn"
@@ -470,6 +533,7 @@ walls:
     geo: US
     role: partner_spouse
     if: You and a spouse or ex-spouse are separating finances and dividing credit cards or co-signed loans in a divorce settlement
+    cue: Joint card statements still show your name as primary or co-borrower after the decree, or creditor refuses to release your SSN.
     forbid: NEVER leave joint credit cards open or assume a divorce decree stops banks from pursuing you for co-signed auto, student, or card debt assigned to your ex
     unless: Unless the lender itself executes a formal written release of liability removing your name from the note
     instead: Pay off and formally close every joint credit card prior to finalizing, and make sole-name refinancing of any co-signed car, mortgage, or loan a hard condition of the settlement
@@ -485,6 +549,7 @@ walls:
     geo: US
     role: partner_spouse
     if: You have experienced a marriage, divorce, birth of a child, or remarriage and hold employer retirement accounts or life insurance
+    cue: "HR benefits portal still lists a former spouse or outdated percentage on the plan's Designation of Beneficiary summary page."
     forbid: NEVER assume updating your will overrides beneficiary forms on 401(k)s, IRAs, pensions, or life insurance policies after marriage, divorce, or remarriage
     unless: Unless an active court decree or QDRO specifically requires maintaining an ex-spouse as beneficiary for support security
     instead: "Log in to every plan administrator and insurer immediately after any life event or final decree to update both primary and contingent beneficiary designations directly on the institution's forms"
@@ -500,6 +565,7 @@ walls:
     geo: US
     role: partner_spouse
     if: You are negotiating a divorce settlement involving a house, cash savings, and an employer-sponsored 401(k) or pension
+    cue: Draft settlement spreadsheet sums home equity, checking cash, and pre-tax 401(k) balances 1:1 without a tax-discount column or QDRO date.
     forbid: NEVER trade $1 of home equity or cash for $1 of pre-tax 401(k) in a breakup, or delay filing a QDRO until after the divorce is finalized
     unless: Unless you are dividing purely Roth/after-tax accounts or IRA transfers handled via direct decree-backed transfer-incident-to-divorce rules
     instead: Value every asset on an after-tax, liquidity-adjusted basis with a CDFA, and have a QDRO specialist draft and file the Qualified Domestic Relations Order concurrently with the final divorce judgment
@@ -513,7 +579,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring payment schedules for long-duration (multi-month to multi-year) projects.
+    cue: Client stalls contract execution over upfront credit risk—or contractor responsiveness drops sharply once 85%+ of fees are already collected.
     forbid: DO NOT demand a 50% upfront deposit on multi-month or multi-year contracts, nor weight the final milestone smaller than earlier milestones.
+    unless: The contractor must purchase non-refundable third-party hardware or materials upfront exceeding 50% of total contract value.
+    instead: Structure multi-month contracts with a modest 10-20% mobilization deposit, periodic progress milestones, and a meaningful 20-30% final acceptance payment.
     why: "Requiring half of a large multi-year sum before work begins creates prohibitive counterparty risk for the client, while under-weighting the final milestone weakens the contractor's financial incentive to finish end-stage deliverables."
     proof: Top answer (22 upvotes) contrasts short single-deliverable jobs (50% upfront / 50% delivery) with multi-month/year projects where 50% upfront blocks client buy-in and a larger final milestone preserves completion incentive and client satisfaction.
     src: https://freelancing.stackexchange.com/a/470
@@ -524,7 +593,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When forecasting post-exercise cash recovery after an ISO AMT event followed by layoff, lower compensation, or stock collapse.
+    cue: Prior-year Form 8801 shows a large Minimum Tax Credit carryforward shrinking by less than 5% per year while regular tax barely clears TMT.
     forbid: DO NOT rely on the Form 8801 Minimum Tax Credit to quickly refund ISO AMT cash if your future income drops.
+    unless: High recurring ordinary income (far above the AMT exemption phaseout) is contractually assured to generate regular tax exceeding TMT within 1-2 years.
+    instead: Stress-test AMT credit recovery under low-income or layoff scenarios using Form 6251/8801 projections and avoid locking cash in unrecoverable AMT.
     why: While Form 8801 Minimum Tax Credits carry forward indefinitely, they can only be claimed in years when regular income tax exceeds tentative minimum tax; low or stagnant future income traps the cash with the IRS for years.
     proof: "IRS Form 8801 Minimum Tax Credit rules (Propulsion Capital Management): MTC offsets tax only to the extent regular tax exceeds tentative minimum tax, delaying recovery indefinitely without high future ordinary income."
     src: https://www.propulsioncapitalmanagement.com/post/recovering-the-amt-credit-after-an-iso-exercise-a-multi-year-process
@@ -535,7 +607,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Accepting minority founder, advisor, or early-employee common equity under a controlling stockholder without explicit charter protective provisions or vesting parity
+    cue: Controller-aligned board appoints no independent special committee before proposing an Up-C or recapitalization that dilutes minority voting power.
     forbid: DO NOT rely on post-hoc direct stockholder litigation to remedy voting dilution without contractual vetoes or Rule 23.1 demand-futility readiness
+    unless: Non-controlling stockholders constitute a majority of disinterested directors able to survive Rule 23.1 demand-futility pleading or hold contractual veto rights.
+    instead: Require charter class-vote vetoes on dilutive controller reorganizations, pre-emptive subscription rights, or binding fairness-opinion triggers upfront.
     why: Because Delaware bars direct dilution claims under Brookfield, diluted minority holders cannot sue individually in their own right and face immediate Rule 23.1 dismissal unless they overcome strict board demand-futility barriers.
     proof: "As analyzed by Harvard Law CorpGov (June 5, 2025) on the April 10, 2025 dismissal of BGC's Up-C reorganization suit under Tooley and Brookfield Asset Management v. Rosson (overruling Gentile), Delaware treats controller voting-power dilution claims as exclusively derivative rather than direct, causing failure to plead demand futility under Chancery Rule 23.1 to end in threshold dismissal."
     src: https://corpgov.law.harvard.edu/2025/06/05/court-finds-up-c-reorganization-claim-derivative/
@@ -548,6 +623,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Your operations dashboard reports 75-85% delivery utilization because you excluded vacation, public holidays, and internal meetings from available capacity hours
+    cue: Utilization dashboard shows 82% billed across staff while annual revenue per headcount sits 15-20% below budget forecasts.
     forbid: NEVER calculate engineer utilization against net capacity by subtracting PTO, holidays, and sick days from the denominator when setting pricing or staffing models.
     unless: You are tracking short-term weekly sprint load solely to prevent acute developer overwork during a 2-week release window.
     instead: Measure utilization strictly as Delivery Hours divided by Gross Paid Capacity (e.g., 2,080 hours/year per FTE), targeting 60-75% annual delivery utilization for engineers and 50-60% blended across the whole agency.
@@ -563,6 +639,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Your P&L combines AWS hosting pass-throughs, third-party API/SaaS licenses, and external 1099 contractors into gross revenue before evaluating labor and overhead percentages
+    cue: Cloud vendor or contractor bills spike in a big launch month and suddenly make your fixed payroll percentage look artificially low.
     forbid: NEVER measure payroll ratios, profit margins, or team scale off top-line Gross Billings when client cloud spend, software licenses, or pass-through subcontractors are included.
     unless: You operate a pure software reseller business where hardware or cloud reselling generates >40% recurring markup treated as a separate profit center.
     instead: "Strip all pass-through expenses and external COGS out of Gross Billings to compute true Agency Gross Income (AGI), then manage all budgets to AMI's 55% People / 25% Overhead / 20% EBITDA split on AGI."
@@ -578,6 +655,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Every new client project starts from a blank repository with custom-negotiated hourly rates where faster engineering actually lowers your billed invoice
+    cue: Senior engineers using AI templates finish sprints in half the estimated hours and finance complains monthly billings dropped.
     forbid: NEVER build your agency economics purely around hourly Time-and-Materials labor arbitrage without productizing repeatable architectures, templates, and AI-assisted delivery workflows.
     unless: You operate an elite R&D or embedded principal-architecture advisory billed on high-rate weekly retainers where ambiguity makes fixed scope impossible.
     instead: Productize core repeating solutions (standardized starter kits, reusable auth/payment/API modules, and AI-accelerated internal tooling) and price fixed-scope milestones or value-based tiers decoupled from raw hours logged.
@@ -593,6 +671,7 @@ walls:
     geo: US
     role: fractional_exec_firm
     if: Onboarding an early-stage or $2M–$20M client onto a strategic fractional CFO engagement for cash forecasting, unit economics, or board reporting.
+    cue: Trial balance has uncategorized Ask My Accountant entries, unreconciled bank feeds past 45 days, or inventory/COGS swings every month.
     forbid: NEVER sell or start a strategic Fractional CFO retainer before verifying clean month-end close, payroll-to-job-cost reconciliation, and AR/AP hygiene.
     unless: The client already employs a dedicated controller or clean full-cycle accounting team delivering reconciled accrual books by business day 10.
     instead: Gate strategic CFO work behind a mandatory 30–60 day financial plumbing diagnostic and controller/bookkeeping cleanup tier, separating historical defense (books/close) from forward-looking offense (CFO strategy).
@@ -608,6 +687,7 @@ walls:
     geo: global
     role: fractional_exec_firm
     if: Reviewing firm pricing power and partner productivity on flat-fee or value-priced fractional retainers.
+    cue: "Monthly invoices show frequent \"courtesy write-downs\" or flat-fee retainers logging 40% more partner hours than the initial quote."
     forbid: DO NOT judge pricing health by your quoted $300–$500/hr rate card while ignoring Effective Bill Rate and Realization leakage across retainers.
     unless: Purely software-enabled SaaS revenue where marginal human labor hours per account are near zero.
     instead: Compute Effective Bill Rate (`total revenue earned / total hours worked`, including absorbed non-billable hours) and Realization monthly, and adjust scope or pricing whenever EBR drops >15% below target rate.
@@ -623,6 +703,7 @@ walls:
     geo: US
     role: first_time_founder
     if: Estimating monthly founder living runway solely from your previous salaried take-home paycheck amount
+    cue: Personal burn spreadsheet excludes COBRA/ACA premiums and self-employment quarterly tax estimates of 25-30% of net profit.
     forbid: NEVER budget your post-quit personal burn rate using your old W-2 take-home pay without adding health insurance and self-employment taxes
     unless: "You are already covered under a spouse's employer health plan and expect zero net taxable profit in Year 1"
     instead: Add full ACA/private health premiums, deductibles, and 25-30% quarterly self-employment and income taxes to your burn sheet before resigning
@@ -638,6 +719,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Hitting under 3 months of personal runway with flat revenue and rising debt on a struggling first venture
+    cue: Personal credit card utilization crosses 50% to cover groceries while monthly MRR growth stays under 5% for three straight months.
     forbid: NEVER drain your last dollar or borrow from family out of pride instead of taking a steady salaried job to stop the cash bleed
     unless: Signed customer deposits already cleared in the bank strictly exceed your monthly personal and business burn
     instead: Pause full-time execution, take a salaried job immediately to rebuild your cash cushion, and keep testing leanly on nights and weekends
@@ -653,6 +735,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Structuring payment timing and choosing a bank account for jobs that require upfront cash for materials or labor
+    cue: Bank portal flags a large client deposit check with a 7-business-day hold notice or caps outgoing ACH/wire transfers at $3,000/day.
     forbid: "NEVER offer 30-day trade credit ('Net 30') to homeowners or rely on a big national bank without checking check-hold and daily transfer caps."
     unless: You are billing an established B2B enterprise accounts-payable team and hold enough cash reserve to float 60 days of operating costs.
     instead: Use deposit + staged milestone payments due on completion for retail jobs, and verify deposit hold times (avoiding 7-day holds and $3,000 caps) with a local credit union or business-friendly bank before starting.
@@ -668,6 +751,7 @@ walls:
     geo: US
     role: patient_advocate
     if: Buying generic prescriptions or scheduling shoppable MRIs, CTs, or lab panels on a high-deductible health plan before meeting your deductible.
+    cue: "Patient portal \"estimated out-of-pocket with insurance\" quote for a routine MRI or generic Rx exceeds local self-pay cash listings."
     forbid: NEVER assume running a test or prescription through your health insurance automatically gives you a lower price than paying cash directly.
     unless: "You have already met or will imminently hit your annual out-of-pocket maximum so insurance covers 100% and cash payments wouldn't count toward deductible."
     instead: "Ask upfront for the facility's flat self-pay cash rate (or check cash pharmacy tools) and compare it to your insurer's allowed deductible amount before handing over your card."
@@ -683,6 +767,7 @@ walls:
     geo: US
     role: everyday_consumer
     if: "Facing a large medical, dental, or veterinary bill where clinic staff pitch a '0% interest' specialty financing card like CareCredit"
+    cue: "Financing brochure says \"No interest if paid in full within 12 months\" in fine print instead of \"0% intro APR\" on monthly balances."
     forbid: "DO NOT sign up for a '0% promo' deferred-interest medical credit card without first requesting an itemized bill and in-house 0% plan"
     unless: If a private vet or dentist offers zero in-house payment plans and you guarantee full payoff at least 1-2 months before the promo deadline
     instead: Ask for an itemized bill, hospital financial assistance/charity care, and a true 0% provider payment plan; if forced onto deferred interest, autopay 100% 60 days early

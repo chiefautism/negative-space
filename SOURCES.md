@@ -73,12 +73,13 @@
 | **FDA MAUDE (Device Adverse Events)** | `api.fda.gov/device/event.json` | Clinical medical device deaths & malfunctions (surgical, anesthesia, implants, infusion pumps) |
 | **FDA FAERS (Drug Adverse Events)** | `api.fda.gov/drug/event.json` | Real fatal drug-drug interactions, contraindications & dosing failures |
 | **openFDA Recalls & ClinicalTrials.gov** | `api.fda.gov/*/enforcement.json` · `clinicaltrials.gov/api/v2/studies` | Drug/device/food recalls & terminated Phase 3 clinical trials |
-| **Domain Practitioner Trenches** | StackExchange (30+ vertical sites: MathOverflow, Quant, Chess, Poker, Sound, Photo, Pets, Cooking, Aviation, Law, Money, Workplace, Outdoors, Expatriates, DIY, Mechanics, Fitness, Psychology, History, Economics, Chemistry, MedicalSciences, Academia, Writing), Hacker News postmortem dissections, arXiv failure-mode literature, and long-form expert YouTube talks | Non-textbook war stories, behavioral calibration traps, and quantitative counterexamples |
+| **Domain Practitioner Trenches & Operator Channels** | StackExchange (30+ vertical sites: MathOverflow, Quant, Chess, Poker, Sound, Photo, Pets, Cooking, Aviation, Law, Money, Workplace, Outdoors, Expatriates, DIY, Mechanics, Fitness, Psychology, History, Economics, Chemistry, MedicalSciences, Academia, Writing), Hacker News postmortem dissections, arXiv failure-mode literature, and verified practitioner YouTube/podcast archives (trade/MEP masters, boring-business operators, agency CFOs, aviation/maritime/auto/EE investigators, first-time founder postmortems) | Non-textbook war stories, master-to-apprentice trade craft, regional daily-ops norms, early warning cues, and quantitative counterexamples |
 
 ---
 
-## Source Classification Policy
+## Source Verification & Hygiene Policy
 
-Every record in `data/constraints.jsonl` carries an explicit `source_kind` field:
-- **`primary_blood`**: Mined directly from primary trenches records above (formal proofs, CVEs/CWEs, court rulings, SEC/FDA/CPSC/FRA/NHTSA/OSHA/ASRS filings, Retraction Watch, audit registries, arXiv, StackExchange, HN, expert talks). The corpus is 100% `primary_blood`.
-- **`encyclopedia`**: Macro historical disasters or classic paradoxes sourced from Wikipedia summaries — completely purged from the corpus (`0%` Wikipedia).
+Every record in `data/domains/*.yaml` is strictly **100% primary-blood** and passes CI checks (`scripts/verify.py`):
+- **Primary-blood sources only:** Mined directly from formal proofs, CVEs/CWEs, court rulings, SEC/FDA/CPSC/FRA/NHTSA/OSHA/ASRS filings, Retraction Watch, audit registries, arXiv, StackExchange, HN, and verified practitioner talks/operator channels (with live HTTP-verified `src:` URLs).
+- **Zero Wikipedia / encyclopedia filler:** All encyclopedia-sourced rows (`1,392` legacy records) and obvious textbook filler (`6,074` records) were purged and are permanently rejected by CI (`verify.py` fails on any `wikipedia.org` URL).
+- **Practitioner craft over academic theory:** Simple, high-impact fundamentals (`surprisal: 1`) from real practitioners are deliberately preserved alongside `surprisal: 2` and counter-intuitive Diamond `surprisal: 3` walls, sorted `S3 -> S2 -> S1` inside every domain YAML file.

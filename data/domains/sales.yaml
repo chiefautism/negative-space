@@ -1,5 +1,6 @@
 domain: sales
 pillar: 03-business-and-markets
+env: wicked
 title: Sales, Pricing & Negotiations
 focus: Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA
 stats:
@@ -19,6 +20,7 @@ walls:
     stpa: omitted
     confirmations: 2
     if: Operating a B2B SaaS go-to-market across both SMB/downmarket (<100 employees) and enterprise segments while reporting blended Net Revenue Retention.
+    cue: Consolidated NRR stays above 100% only while sub-$10K cohorts show rising bad-debt write-offs and 10%+ contraction.
     forbid: NEVER rely on consolidated company-wide NRR above 100% when upmarket enterprise expansion masks severe downmarket cohort churn and delinquencies.
     unless: Single-segment SaaS serving a homogeneous ICP with uniform ACV and contract structure.
     instead: "Disaggregate NRR, GRR, write-offs, and CAC payback by customer-size segment and enforce explicit 'Do Not Sell' ICP exclusions or non-seat pricing where downmarket NRR collapses."
@@ -37,6 +39,7 @@ walls:
     stpa: wrong_regime
     confirmations: 2
     if: Experiencing hyper-growth (>100% YoY ARR) driven by an exogenous shock (pandemic, regulatory deadline, one-off migration) without measuring post-event recurring usage.
+    cue: Seat utilization drops steadily after the one-off catalyst fades even while new logo bookings still look hot.
     forbid: NEVER extrapolate crisis-induced or temporary single-use-case ARR spikes into permanent multi-year NRR and headcount commitments.
     unless: Usage telemetry confirms the product has embedded into permanent daily workflows independent of the initial catalyst.
     instead: Audit cohort retention and multi-use-case adoption once initial critical events pass, and gate fixed GTM cost expansion on proven Year-2 renewal rates rather than Year-1 bookings.
@@ -54,6 +57,7 @@ walls:
     geo: JP
     confirmations: 2
     if: Running a Japan B2B enterprise pipeline where a strong initial demo is followed by 4 to 8 weeks of apparent silence from your contact.
+    cue: Champion goes quiet on email for five weeks after a strong demo while asking for detailed security architecture.
     forbid: "NEVER mark a silent Japanese enterprise deal as dead after 4-8 weeks or escalate over your champion's head with 'just checking in' nudges."
     unless: You are selling a low-ACV self-serve developer tool directly to a solo technical team with discretionary credit-card spend.
     instead: Treat the quiet period as active internal nemawashi, send one value-adding Japanese asset every 2-3 weeks (such as a pre-filled security sheet or peer reference), and ask what objections IT or Finance might raise.
@@ -74,6 +78,7 @@ walls:
     role: agency_owner
     confirmations: 2
     if: You are transitioning from Paid Discovery or sales qualification into presenting a commercial proposal for an agency engagement.
+    cue: Proposal PDF ends with one take-it-or-leave-it total fee and no scope tiers for the buyer to compare.
     forbid: NEVER present a single-price, single-option proposal when quoting custom creative, strategy, or implementation work.
     unless: Unless you are selling a strictly standardized, fixed-tier productized service with published public pricing.
     instead: Present three distinct scope-and-value options on a concise format, leading with your highest-priced option first to anchor System 1/2 buyer perception.
@@ -94,6 +99,7 @@ walls:
     role: creative_agency_owner
     confirmations: 2
     if: A growing creative, video, or PR agency expands a flagship enterprise account until it generates 25-40%+ of total monthly AGI.
+    cue: "One client's monthly retainer passes 25% of agency AGI while their incoming CMO schedules a 'vendor review'."
     forbid: "NEVER let a single \"gorilla\" client exceed 20-25% of total agency AGI without an active diversification mandate and churn reserve."
     unless: Operating an intentional single-client dedicated studio where the client explicitly underwrites employee severance and wind-down liabilities in the MSA.
     instead: Cap single-client revenue concentration under 20% of AGI via parallel outbound, avoid permanent W-2 hires tied solely to one account, and maintain dedicated cash reserves until concentration normalizes.
@@ -114,6 +120,7 @@ walls:
     role: outbound_agency_owner
     confirmations: 2
     if: Structuring outbound agency pricing (pay-per-lead / performance guarantees vs fixed retainer + setup fee) to close skeptical B2B prospects
+    cue: Prospect asks for guaranteed meetings on a commoditized offer before any cold-outbound reply rate is proven.
     forbid: NEVER sell pay-per-lead or guaranteed-meeting retainers unless you own low-COGS verification/sending infra AND ruthlessly reject clients lacking proven offer-market fit.
     unless: Client has verified historical cold-outbound conversion metrics and >$25K ACV allowing asymmetric upside fees.
     instead: Gate performance pricing behind strict offer uniqueness, existing case studies, and low-cost owned infrastructure; otherwise charge a setup + base retainer covering domain/Clay COGS, or run a low-friction scoped free test campaign only for qualified >$10K LTV accounts.
@@ -134,6 +141,7 @@ walls:
     role: first_time_founder
     confirmations: 2
     if: You feel nervous about charging market rates because you are new and think cutting prices in half will make sales easier
+    cue: Early discount buyers spend days nitpicking minor deliverables and requesting free extra revisions before launch.
     forbid: NEVER slash your Day-1 prices 50% below competitors hoping cheap rates will buy you forgiving, low-maintenance customers.
     unless: You are running a strictly time-boxed intro discount for your first 3 beta clients in exchange for documented testimonials and referrals.
     instead: Price at standard market rates from Day 1, compete on speed and reliability, and raise prices whenever buyers accept without blinking.
@@ -154,6 +162,7 @@ walls:
     role: first_time_founder
     confirmations: 2
     if: Setting prices for your first 10 to 20 paid jobs as a brand-new founder or contractor
+    cue: Calendar is booked solid for weeks yet checking account stays near zero after covering basic materials and fuel.
     forbid: DO NOT underprice yourself as the cheapest option in town in Year 1 just to win initial customers and reviews.
     unless: A strictly bounded, pre-defined launch pilot where the buyer explicitly agrees to a public testimonial and the normal rate is printed on the quote.
     instead: Price at full sustainable market margin covering taxes, card fees, rework, and overhead—if you discount for an early case study, show the full retail price and label it a time-limited beta credit.
@@ -172,6 +181,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: wrong_regime
     if: When using a model estimated from historical data to evaluate counterfactual lift of a learned targeting, matching, or pricing policy against a baseline.
+    cue: Offline outcome simulator predicts 40-60% lift over baseline despite zero detectable signal in raw A/B splits.
     forbid: NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
     unless: Evaluation relies on a known randomized logging policy with verified positivity/overlap and doubly robust off-policy estimators rather than unverified outcome models.
     instead: Run randomized online A/B holdouts or switchback experiments on live traffic to certify learned targeting and pricing policies rather than relying on offline model-based simulators.
@@ -188,6 +198,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: bad_timing
     if: Scaling a recurring-revenue B2B SaaS engine (e.g., $100M toward $200M ARR) when post-sale retention and expansion conversion rates are below target.
+    cue: Marketing lead volume climbs 40% while onboarding completion or Month-6 net retention quietly trends downward.
     forbid: DO NOT increase top-of-funnel marketing or SDR acquisition spend to hit ARR growth targets while right-side Bowtie onboarding (CR5), retention (CR6), or expansion (CR7) rates are leaking.
     unless: New logos carry near-zero CAC, instant self-serve time-to-value, and >95% annual gross revenue retention.
     instead: Diagnose and repair the Bowtie right-side conversion rates (CR5 onboarding-to-impact, CR6 gross retention, CR7 expansion) and stage velocity (Delta-t in days) before scaling top-of-funnel acquisition volume.
@@ -203,7 +214,9 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: When acting as a seller, purchasing intermediary, or broker in interstate commodity transactions governed by Section 2(c) of the Robinson-Patman Act (15 U.S.C. § 13(c)).
+    cue: Purchasing cooperative invoices show seller-paid brokerage commissions credited back as buyer rebates or subscription offsets.
     forbid: "NEVER pay, accept, or pass through seller-paid brokerage fees or allowances in lieu of brokerage for a buyer's benefit."
+    unless: Unless a bona fide independent broker renders genuine services solely to the seller with zero pass-through or benefit to the buyer.
     instead: Price interstate commodity deals transparently at net invoice price or pay fees strictly to independent third-party brokers who render verifiable services wholly separate from the buyer.
     why: Section 2(c) of the Robinson-Patman Act bars sellers from paying and intermediaries from receiving or passing over brokerage fees—or any allowance in lieu thereof—intended for the use and benefit of purchasers, triggering FTC cease-and-desist orders.
     proof: Biddle Purchasing Co. v. Federal Trade Commission, 96 F.2d 687 (2d Cir. 1938)
@@ -217,6 +230,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When a manufacturer and wholesale distributor sell pharmaceuticals of like grade and quality to a hospital on more favorable price and credit terms than to nearby retail pharmacies.
+    cue: Hospital pharmacy orders far exceed inpatient bed volume while nearby retail independents complain of undercutting.
     forbid: NEVER grant discounted institutional pricing on like-grade goods to a hospital that resells them into local retail competition.
     unless: "The discounted goods are retained exclusively for the nonprofit hospital's own inpatient or outpatient institutional care under the Nonprofit Institutions Act with zero retail or third-party resale."
     instead: Require written contractual own-use certifications, separate inventory SKU tracking, and periodic resale audits before extending discounted institutional pricing to hospitals.
@@ -232,6 +246,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: When a large buyer or food-service management company induces a supplier to grant lower product prices than those charged to competing broad-line distributors.
+    cue: Large buyer emails competitor invoice rates demanding deeper rebates unavailable to broad-line distributors.
     forbid: DO NOT assume Robinson-Patman Act exposure falls only on the discounting seller when negotiating preferential institutional prices.
     unless: The buyer confirms the preferential price reflects documented seller cost-justification savings or a good-faith meeting-competition defense against an equally low rival bid.
     instead: Document verifiable supplier cost-to-serve savings (such as bulk pallet drops or private-label specs) or written competing bids before requesting preferential institutional pricing.
@@ -247,7 +262,10 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: "When selling tires or tire-equipped automobiles in jurisdictions following New Jersey's Collins v. Uniroyal precedent and a tire failure causes total vehicle loss."
+    cue: Warranty brochure highlights guaranteed-against-blowouts language alongside fine-print text capping remedies strictly at tire replacement cost.
     forbid: NEVER rely on a tire warranty clause capping liability at refund or replacement of the failed tire to shield against vehicle total-loss property claims.
+    unless: Unless the jurisdiction expressly enforces consumer-product consequential-loss disclaimers for non-personal-injury property damage.
+    instead: Underwrite product-liability exposure for consequential vehicle and property damage directly rather than relying on tire-replacement-only disclaimer caps.
     why: "Under Collins v. Uniroyal, Inc., 64 N.J. 260 (1974), New Jersey trial and appellate courts ruled a tire manufacturer's refund-or-replacement limitation of liability ineffective when a right rear tire failure caused a 1974 Cadillac to leave the roadway and suffer total property loss."
     proof: Gladden v. Cadillac Motor Car Division, 83 N.J. 320, 416 A.2d 394 (1980) (trial court and Appellate Division rulings applying Collins v. Uniroyal, Inc., 64 N.J. 260 (1974))
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -260,6 +278,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: Closing front-end course buyers into $5,000-$50,000 backend coaching or transferring calls to a closer
+    cue: Inbound support or onboarding reps pitch $5K+ coaching upgrades on the same call without oral TSR disclosures.
     forbid: DO NOT rely on the Telemarketing Sales Rule inbound-call exemption when closers upsell a higher-tier mastermind or coaching package on the same phone call.
     unless: The higher-tier offer is sold through a completely separate non-telemarketing checkout after full written disclosures or qualifies under an explicit B2B TSR exemption.
     instead: Collect separate express informed consent, deliver all mandatory TSR material disclosures and refund terms pre-payment, and comply with telemarketing registration and cooling-off rules on any phone upsell.
@@ -275,6 +294,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: bad_timing
     if: Attempting to re-engage an unresponsive enterprise prospect or defend list pricing after discovery failed to quantify pain.
+    cue: AE asks marketing for a custom ROI spreadsheet after discovery failed to quantify any executive-level pain.
     forbid: DO NOT drop a vendor-built ROI calculator or formal financial model late in the cycle to rescue a stalled deal.
     unless: "The buyer's CFO explicitly requests a jointly populated financial model built directly from discovery metrics the prospect already verified earlier in the cycle."
     instead: "Re-open executive discovery to quantify the operational cost of the status quo in the buyer's own metrics before co-building a mutually validated business case."
@@ -290,6 +310,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: overdone
     if: AEs request 15%-20% price cuts on stalled late-quarter deals claiming price is the final barrier to signature
+    cue: Prospects go dark on the 20th of the month and only reply on the 29th asking what quarter-end discount applies.
     forbid: NEVER authorize discretionary late-stage price discounts believing they accelerate deal velocity or rescue quota attainment
     unless: The discount is traded for a binding, verifiable commercial give-get such as multi-year upfront prepayment, expanded committed volume, or public reference rights.
     instead: Diagnose and resolve the missing value driver, procurement blocker, or champion alignment, and require a documented commercial give-get (such as upfront annual pay or case-study rights) for any concession.
@@ -305,6 +326,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: wrong_regime
     if: A VC-backed vendor scales ACV from $15k toward $200k while celebrating low logo churn alongside shrinking seat counts or downgrades
+    cue: Annual logo retention reads 93% while seat counts shrink at renewal and GRR stalls near 90%.
     forbid: DO NOT assume moving upmarket below $250k ACV cuts churn—or ignore low-logo-churn cohorts suffering high dollar contraction
     unless: Cohorts above $250k ACV show sustained >110% net dollar retention driven by multi-year committed usage rather than shrinking seat counts or hidden downgrades.
     instead: Track Gross Dollar Retention (GRR) and net seat/usage expansion separately from logo churn across each ACV tier before shifting GTM spend upmarket.
@@ -320,6 +342,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Pricing lightweight creator or productivity micro-tools with narrow single workflows
+    cue: Trial users solve one quick task on day one and cancel their $5/month card before the second billing cycle.
     forbid: NEVER force single-purpose micro-SaaS utilities onto low $5/month subscriptions when one-time fees fit the value
     unless: The micro-tool incurs ongoing vendor-paid LLM/API inference costs, continuous third-party host maintenance, or daily multi-workflow reliance (see SALES-332).
     instead: Charge a single upfront license or lifetime tier anchored at 3x–5x a monthly price (e.g., $29–$79 one-time) with optional paid major-version upgrades.
@@ -335,6 +358,7 @@ walls:
     stage: 04_demo_poc_product_fit
     stpa: overdone
     if: Designing an info-product or digital framework funnel across newsletters, courses, and paid communities
+    cue: Free community engagement surges on day one while checkout clicks on the paid follow-on course stay near zero.
     forbid: NEVER give away substantive course or community modules for free expecting users to upgrade into paid upsells
     unless: The free asset is a stripped-down checklist or sample template whose completion proves the problem while reserving full frameworks and implementation support behind the paywall.
     instead: Design free lead magnets as diagnostic checks or single-step quick wins that expose the exact operational gap only your paid course, tool, or community solves.
@@ -350,6 +374,7 @@ walls:
     stage: 01_icp_positioning
     stpa: wrong_regime
     if: Launching a niche training or performance utility where an institutional intermediary sits above a motivated end user
+    cue: Coaches praise the tool in meetings for weeks while zero team rosters or athlete accounts get onboarded.
     forbid: DO NOT sell a niche sports or self-improvement app through coaches or club gatekeepers when the end athlete bears the immediate penalty.
     unless: Institutional coaches or clubs hold centralized purchasing mandates, manage team-wide compliance/rosters, or bundle the tool into mandatory league dues.
     instead: Market and sell directly to the end athlete or parent via D2C app stores and performance communities, letting bottom-up user demand pull clubs in later.
@@ -365,6 +390,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When scaling prosumer or SMB SaaS products on paid traffic where rising CPAs compress first-month payback.
+    cue: Paid-ad CAC hits $150+ on a $50/mo plan while Day-45 churn wipes out gross margin before payback closes.
     forbid: NEVER try to scale a $50/month standalone SaaS plan purely on cold paid ads without a high-ticket ($300–$400/mo) creator webinar bridge.
     unless: Organic word-of-mouth or built-in product virality keeps blended CAC payback under 3 months without relying on cold paid ads.
     instead: Pair cold paid acquisition with an automated high-ticket offer ($300–$400/mo coaching, done-with-you setup, or annual bundle) via a webinar or sales call to fund front-end CPA.
@@ -380,6 +406,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When monetizing a high-traffic episodic utility like a resume builder where users leave after achieving their goal.
+    cue: First-of-the-month MRR resets near zero after heavy ad spend even as organic traffic remains steady.
     forbid: NEVER stay trapped on pure one-time purchases for an episodic utility product out of fear of natural user churn.
     unless: Buyers are B2B project/event operators who reject recurring billing (SALES-334) or low-intent niche traffic yields chargeback rates exceeding short-cycle subscription gains.
     instead: Offer a low-friction 7-to-14-day paid trial or short-cycle recurring pass (e.g., biweekly or monthly with instant self-serve cancel) alongside an annual anchor.
@@ -395,6 +422,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When setting annual and monthly subscription prices for a niche youth-sports or teen-focused consumer mobile app.
+    cue: High App Store installs stall abruptly at a $69.99/year paywall screen with under 1% trial starts.
     forbid: NEVER apply standard $60-$100/year adult SaaS pricing benchmarks to mobile apps targeting teenage or student athletes.
     unless: The app is billed directly to adult parents or club budgets for high-stakes recruiting or tournament outcomes with adult willingness to pay.
     instead: Test teen-accessible pricing ($19–$39/year or low weekly passes) or route checkout directly to a parent-approval payment link.
@@ -410,6 +438,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When monetizing live-event, broadcast, or project tools that buyers actively need for intermittent single engagements.
+    cue: Support inbox fills with cancellation and refund requests on Monday mornings right after weekend events.
     forbid: NEVER lock episodic or live-event B2B customers into recurring monthly SaaS subscriptions as your only payment model.
     unless: Customers run continuous weekly productions year-round where predictable annual billing lowers their effective per-event cost.
     instead: Offer single-event passes, weekend project licenses, or non-expiring credit packs alongside an optional annual plan for high-frequency production studios.
@@ -425,6 +454,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When pricing developer education, coding-practice, or interview-prep platforms with large free user bases.
+    cue: Free challenge signups climb into thousands while recurring MRR plateaus under $500 from post-hire cancellations.
     forbid: DO NOT rely on monthly recurring subscriptions as the primary monetization model for skill-building or daily-challenge platforms that users graduate from.
     unless: Your platform serves employed engineers for continuous year-round team workflows rather than finite job-hunt or exam sprints.
     instead: Monetize skill-prep platforms with front-loaded annual plans, 3-to-6-month interview-sprint bundles, or lifetime passes priced above expected short-term churn LTV.
@@ -440,6 +470,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When pricing a developer data-extraction API characterized by bursty batch jobs and extreme power-law usage across customers.
+    cue: New API keys pull millions of records in 48 hours and immediately trigger subscription cancellation before day 30.
     forbid: NEVER force spiky B2B scraping-API customers into rigid expiring monthly subscriptions instead of non-expiring pay-as-you-go credit packs
     unless: Enterprise accounts maintain steady daily baseline crawl volume and explicitly require committed annual spend floors for budget predictability.
     instead: Sell non-expiring pay-as-you-go credit packs with volume tier discounts and auto-top-up thresholds so bursty batch API buyers never forfeit unused quota.
@@ -455,6 +486,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When pricing a peer-network community where ongoing operational capacity is tightly capped and member value is episodic or front-loaded.
+    cue: Solo founder spends half of every week chasing annual renewal invoices instead of hosting member sessions.
     forbid: NEVER default to recurring annual or monthly subscriptions for a niche professional community run by a 1-to-2 person team.
     unless: Onboarding, matching, and content curation are automated or staffed by paid moderators so retention does not scale linearly with founder hours.
     instead: Sell fixed-duration cohort passes, high-ticket multi-year memberships, or capped-seat masterminds priced to protect 1-to-2-person founder bandwidth.
@@ -470,6 +502,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Launching a first-version AI productivity or canvas wrapper from an unknown solo brand with zero existing trust
+    cue: Landing page gets steady traffic while visitors bounce at the $20/mo subscription wall asking about token limits.
     forbid: NEVER launch an unproven solo-founder AI utility app behind a recurring monthly subscription instead of one-time BYOK pricing
     unless: You operate proprietary hosted pipelines buyers cannot self-key or already hold trusted brand distribution that overcomes recurring subscription skepticism.
     instead: Sell a one-time Bring-Your-Own-Key (BYOK) desktop or web license so buyers cover their own API inference costs while your solo brand earns initial trust.
@@ -485,6 +518,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: bad_timing
     if: When converting a pre-launch audience warmed via founder content and live webinars into initial paying SaaS subscribers
+    cue: Waitlist subscribers browse the always-open pricing page without buying because no seat cap creates urgency.
     forbid: DO NOT open unrestricted public self-serve checkout on day one when launching a creator-led SaaS with an active waitlist
     unless: You lack an actively warmed waitlist or launch event and acquire buyers via cold SEO/PLG traffic where gated checkout causes immediate bounce.
     instead: Run timed founding-member cohorts or live demo launch windows with capped seat pricing and real expiration deadlines to convert warmed waitlist subscribers.
@@ -500,6 +534,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: omitted
     if: Monetizing recurring subscriptions on Google Play alongside iOS App Store
+    cue: Android churn spikes over 2x iOS cancellation rates due to silent bank declines and expired prepaid cards.
     forbid: NEVER ship Android Google Play subscriptions without enabling billing grace periods and dunning recovery
     unless: The Android app sells only non-renewing consumables or one-time lifetime unlocks with zero recurring subscription SKUs.
     instead: Enable maximum Google Play grace periods and trigger in-app/out-of-app dunning on BILLING_ISSUE webhooks to recover failed renewals
@@ -515,6 +550,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Evaluating a weekly subscription tier whose early week-two retention outperforms monthly plans
+    cue: Week-2 retention tops 70% on weekly plans while Month-3 cohort curves plunge steeply toward single digits.
     forbid: NEVER project Year-1 LTV from Week-2 retention on weekly subscription plans
     unless: Episodic single-event apps (like travel utilities) intentionally monetize brief multi-week usage bursts rather than 12-month retention.
     instead: Benchmark weekly cohorts across at least 6 to 12 months and pair weekly entry offers with annual upsells or monthly anchors before scaling ad spend on early-week retention
@@ -530,6 +566,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Selling an AI-automated B2B SaaS platform (bookkeeping, compliance, underwriting) backed by human operators behind the scenes
+    cue: Gross margin stays flat or negative per new customer while internal ops queues grow linearly with ARR.
     forbid: NEVER sell automated SaaS pricing or raise $100M+ growth rounds when fulfillment relies on manual back-office labor—or try to rescue margins via sudden 3x price hikes
     unless: Unless manual operations are strictly a time-boxed 30-day training scaffold with a verified engineering milestone eliminating human touches
     instead: Disclose human-in-the-loop scope transparently, price from day one for true manual COGS, and gate expansion sales on verified automation rates per account
@@ -545,6 +582,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: omitted
     if: Pricing cloud infrastructure, observability, or CPaaS products on pure metered consumption where customers can throttle usage overnight.
+    cue: Customer cloud spend drops 20-30% quarter-over-quarter without a single account canceling its contract.
     forbid: NEVER transition to pure uncapped usage/consumption pricing without committed base minimums or multi-product expansion levers to buffer spend optimization.
     unless: Customer usage is legally mandated and non-throttlable (e.g., statutory transaction filings) with zero optimization elasticity.
     instead: Combine committed annual minimum spends or platform base fees with multi-product value expansion so customer efficiency tuning does not immediately erase contracted ARR.
@@ -560,6 +598,7 @@ walls:
     stage: 02_outbound_pipeline
     stpa: overdone
     if: Initiating an unsolicited permission-based cold call or soft outbound ask where psychological reactance is high.
+    cue: "Prospects cut off the opener within 10 seconds with 'just send me an email' as pitch tempo speeds up."
     forbid: "NEVER use high-pressure urgency or push past an unready prospect's resistance instead of explicitly granting them an out to say no."
     unless: "B2B buyer decision is deferred rather than immediate, where BYAF's reactance-reduction effect weakens significantly."
     instead: "Use a But-You-Are-Free (BYAF) autonomy opener ('I know this is a cold call; feel free to tell me to hang up, or give me 30 seconds') before asking a neutral gap question."
@@ -575,6 +614,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: bad_timing
     if: Advancing an enterprise opportunity toward a target quarterly or annual close date.
+    cue: "Champion agrees verbally in week 10 while InfoSec and Procurement still haven't opened the MSA or SOC 2 packet."
     forbid: NEVER withhold pricing until late-stage procurement or defer SOC 2/DPA/MSA legal packets until the final two weeks of the quarter.
     unless: Blurting out exact line-item quotes on the first call before establishing baseline business value or problem scope.
     instead: Discuss budget and pricing ranges on the first call after establishing baseline value, engage decision-makers early, submit security/legal packets 4-6 weeks pre-close, and trade discounts strictly for multi-year or early-signature terms.
@@ -590,6 +630,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: bad_timing
     if: Opening a new enterprise pursuit where you want early executive air cover and multi-threaded committee visibility.
+    cue: First calendar invite pulls in six cross-functional directors while your initial contact stays silent on goals.
     forbid: NEVER start cold with an executive or drag a multi-department group into the first meeting before activating an internal champion.
     unless: Inbound SMB deals where the C-level or founder initiates the first call directly as sole evaluator.
     instead: "Stay intentionally single-threaded for the first 1-2 calls to win conviction with a champion (\"Same Side of the Table\"), then co-author a problem-alignment brief and bring executives in around touchpoint 3."
@@ -605,6 +646,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: wrong_regime
     if: Closing or expanding an enterprise product-led or self-serve contract where Procurement executed the initial order form without executive sponsorship.
+    cue: CRM lists a Procurement buyer as Economic Buyer while organic seat spend doubles without any VP sponsor.
     forbid: NEVER log Procurement or a product-led sign-up admin as the economic buyer on high-spend or expanding accounts.
     unless: Total contract ACV falls below self-serve departmental spending limits where the signing team lead holds standalone discretionary budget authority.
     instead: Identify the single executive who holds ultimate authority to release or kill budget, co-author their business case, and multi-thread 3+ champions around the funded initiative before renewal or usage expansion.
@@ -620,6 +662,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: omitted
     if: Speaking with a functional manager or VP (e.g., Marketing or Enablement) pitching a small point-solution budget ($15K-$30K).
+    cue: "Director says 'we only have $20K left in our team budget' while never tying the problem to a CEO memo."
     forbid: "NEVER accept a mid-level contact's tactical problem framing at face value without peeling upward to the executive business driver."
     unless: Strictly single-department tools with capped enterprise pricing and zero cross-functional expansion path.
     instead: "Ask \"What's going on in the business that's driving this to be a priority?\" to link tactical pain to board- or CEO-level metrics and expand scope and access to power."
@@ -636,6 +679,7 @@ walls:
     stpa: bad_timing
     geo: JP
     if: A Japanese buyer informs you the proposal is circulating internally as a formal ringisho for multi-department approval.
+    cue: Japanese prospect responds to an end-of-quarter discount deadline with polite silence and delayed scheduling.
     forbid: DO NOT apply Western end-of-quarter urgency tactics, exploding discounts, or artificial signing deadlines to accelerate a Japanese ringi approval.
     unless: The buyer explicitly requests an aligned fiscal-year-end (March) or Q3 budget-lock invoice date to preserve already-allocated funds.
     instead: "Map the exact approval chain (tantosha, kacho, bucho, IT/security, finance), answer compliance questions within a week, and align your close forecast to the buyer's internal stamp sequence."
@@ -652,6 +696,7 @@ walls:
     stpa: bad_timing
     geo: JP
     if: Planning annual enterprise sales quotas, pilot start dates, and champion retention for traditional Japanese corporations.
+    cue: Champion stops replying in early April after a personnel rotation announcement while the deal lacks a Q4 budget slot.
     forbid: NEVER forecast Japan enterprise deals on a rolling 90-day Western calendar without anchoring to the October-December budget lock and April/October staff rotations.
     unless: You are selling exclusively to venture-backed Japanese startups that operate on non-April fiscal calendars and do not practice biannual jinji-ido rotations.
     instead: Initiate discovery in spring so your deal becomes a budget line item during the October-December planning window for the April 1 fiscal year, and re-confirm champions in May and November right after rotations.
@@ -668,6 +713,7 @@ walls:
     stpa: wrong_regime
     geo: DE
     if: Running cold email outbound campaigns to traditional German Mittelstand executives, managing directors, or IT buyers in DACH.
+    cue: "Informal 'Hi + first name' DACH cold sequences yield sub-1% reply rates or terse 'please remove me' replies."
     forbid: "DO NOT default to short 3-sentence US-style 'quick question' cold emails using informal 'Du' when outbounding German Mittelstand decision-makers."
     unless: "Targeting young developer founders at Berlin/Munich venture-backed startups or digital agencies where 'Du' is standard across company websites."
     instead: "Send longer, structured business correspondence addressed with formal 'Sie', focused strictly on one business unit, one persona, and one concrete problem, framed as a peer partner rather than a vendor."
@@ -684,6 +730,7 @@ walls:
     stpa: wrong_regime
     geo: EU
     if: Structuring B2B SaaS pricing pages, commercial proposals, and discount negotiations for Northern European, Benelux, Nordic, and DACH buyers.
+    cue: DACH or Nordic CFO pushes back on a 40% quarter-end discount asking why initial list pricing was padded.
     forbid: "DO NOT hide pricing behind 'call for pricing' enterprise gates or deploy inflated anchor prices with aggressive end-of-quarter discounts in Europe."
     unless: Negotiating bespoke multi-year enterprise infrastructure deployments where custom hardware, SLAs, or volume tiers genuinely require scoped quoting.
     instead: Publish transparent pricing tiers upfront with clear scope boundaries, anchor on predictable annual billing, and offer steady, reasonable pricing without theatrical quarter-end slashes.
@@ -700,6 +747,7 @@ walls:
     stpa: wrong_regime
     geo: DE
     if: Packaging workplace, workflow, or internal productivity SaaS for mid-to-large companies in Germany or the Netherlands with active employee committees.
+    cue: Every 10-seat expansion request triggers a 6-week works-council review instead of frictionless team rollout.
     forbid: NEVER structure B2B SaaS expansion pricing strictly around per-seat licenses when selling operational software into large German or Dutch enterprises.
     unless: Selling to small sub-5-employee startups or specialized single-role tools (e.g., 3-seat finance workbench) where headcount stays fixed.
     instead: Offer usage-based or flat company/department tiers so expanding adoption inside the customer does not trigger fresh internal committee budget reviews for every seat batch.
@@ -716,6 +764,7 @@ walls:
     stpa: wrong_regime
     geo: BR
     if: Running B2B outbound prospecting or inbound lead follow-up targeting Brazilian founders, procurement leads, or mid-market buyers.
+    cue: Brazilian email sequences stall below 2% replies while leads reply instantly when pinged by WhatsApp voice note.
     forbid: DO NOT rely on cold email sequences as your primary B2B conversion channel or wait hours to reply to inbound leads.
     unless: Formal RFP submissions or signed legal and procurement paperwork where an auditable email paper trail is explicitly required by enterprise compliance.
     instead: Transition prospects into WhatsApp within 5 minutes using native Brazilian Portuguese, sending a personalized 30-to-45-second voice note (audio) for first follow-ups while keeping email strictly as the channel of record for contracts.
@@ -732,6 +781,7 @@ walls:
     stpa: wrong_regime
     geo: BR
     if: "Receiving polite Brazilian B2B responses like 'vamos nos falando' (let's keep talking) or 'vou ver aqui' (I'll check here) after sending a proposal."
+    cue: "Prospect replies 'vamos nos falando' or 'vou ver aqui' after proposal delivery without picking a calendar date."
     forbid: "NEVER treat 'vamos nos falando' or 'vou ver e te aviso' as an active pipeline commitment or spam the prospect with 'any updates?' follow-ups."
     unless: The buyer has already scheduled a concrete procurement committee review date and named the internal budget approver.
     instead: "Classify it as a polite soft 'no' (geladeira), pause direct chasing for 2-3 days, and pivot to a low-friction WhatsApp cadence delivering bite-sized market context, a single Yes/No question, and a graceful Day-14 exit clause."
@@ -748,6 +798,7 @@ walls:
     stpa: wrong_regime
     geo: MX
     if: Negotiating delivery timelines, pilot launches, or commercial terms with Mexican B2B partners or mid-level managers.
+    cue: "Mid-level manager says 'sí, ahorita' warmly on the call while no C-level signer joins or confirms a hard date."
     forbid: "DO NOT treat a verbal 'sí', 'estamos de acuerdo', or 'ahorita' in Mexico as a binding execution commitment or fixed stopwatch deadline."
     unless: Operating inside a US-integrated Monterrey or CDMX manufacturing corridor under signed SLA penalty schedules executed directly by the Director General.
     instead: "Interpret verbal 'sí' as polite acknowledgment, map and engage the top-level Director or owner who holds true sign-off authority, send a non-confrontational written recap after every call, and add explicit schedule buffers around 'ahorita' commitments."
@@ -764,6 +815,7 @@ walls:
     stpa: wrong_regime
     geo: LATAM
     if: Expanding a US or European B2B or consumer company into Brazil and Mexico simultaneously under a regional LATAM lead.
+    cue: Regional Miami deck lands polite meetings in Mexico City and São Paulo that stall endlessly at local legal/tax.
     forbid: DO NOT run Brazil and Mexico go-to-market, pricing, and hiring centrally from a Miami headquarters or install expat loyalists as Country Managers.
     unless: Running a pure cross-border wholesale export desk selling USD-denominated containers to independent in-country master distributors with zero local end-user marketing.
     instead: Limit Miami strictly to an administrative and FX bridge while empowering autonomous native Country Managers in São Paulo and Mexico City with local networks, local pricing authority, and separate market playbooks.
@@ -780,6 +832,7 @@ walls:
     stpa: wrong_regime
     geo: IN
     if: Selling B2B SaaS into Indian domestic SMBs where Annual Contract Values sit around ₹24,000-₹1.5 lakh ($300-$1,800/year) or sub-$3k ARR.
+    cue: Prospects enthusiastically book 30-minute demos out of curiosity yet stall indefinitely at a ₹25K annual invoice.
     forbid: NEVER deploy a Western-style salaried outbound SDR-to-AE team compensated on demos booked for low-ACV Indian SMB SaaS.
     unless: Multi-location or mid-market land-and-expand accounts where a small initial ₹1L pilot reliably expands across departments to >$10k LTV.
     instead: Run a self-serve PLG/trial funnel paired with WhatsApp/async video walkthroughs and founder-tested hyper-contextual outreach, reserving live human sales calls strictly for prospects showing verified usage or urgent owner-level buying intent.
@@ -796,6 +849,7 @@ walls:
     stpa: wrong_regime
     geo: KSA
     if: Running cold outbound email or LinkedIn sequences from London or NYC into Riyadh enterprise buyers without local introductions or flights.
+    cue: Automated LinkedIn and cold emails to Riyadh directors draw zero replies despite high message open tracking.
     forbid: DO NOT expect automated cold-email sequences or Zoom demos alone to close Saudi enterprise contracts.
     unless: Low-ACV self-serve developer tools bought directly on a corporate card below department-level procurement thresholds.
     instead: Secure a warm introduction via a respected local advisor or partner (wasta), then fly to Riyadh for face-to-face meetings.
@@ -812,6 +866,7 @@ walls:
     stpa: wrong_regime
     geo: KSA
     if: Managing Saudi enterprise accounts from a Dubai Internet City office using the same pitch deck and expat sales team.
+    cue: Dubai-based reps win exploratory calls in Riyadh that lose at technical scoring to an onshore Saudi-staffed rival.
     forbid: NEVER treat Riyadh as a satellite branch of Dubai or try to close Saudi Vision 2030 buyers remotely from the UAE.
     unless: Servicing existing multinational clients whose regional procurement authority is contractually centralized in Dubai.
     instead: Put autonomous local leadership on the ground in Riyadh and anchor early institutional credibility with respected Saudi partners or regional investors.
@@ -828,6 +883,7 @@ walls:
     stpa: omitted
     geo: UAE
     if: Selling B2B products or platforms into the Gulf on remote support alone while assuming Western delivery and payment rails exist.
+    cue: Gulf procurement committee asks for your local trade license and in-country service SLA before pricing review.
     forbid: DO NOT pitch enterprise contracts in the UAE or MENA without a credible local after-sales, service, or fulfillment backbone.
     unless: Pure developer cloud APIs with zero physical fulfillment, zero on-site integration, and self-serve card billing.
     instead: Appoint a trained local service agent or build on-ground support before scaling sales, and design workflows around local delivery, maintenance, and payment realities.
@@ -844,6 +900,7 @@ walls:
     stpa: bad_timing
     geo: global
     if: Routing inbound web demo forms to human SDR queues checked intermittently across business hours or next-day shifts.
+    cue: Inbound demo prospects fail to answer next-day SDR calls because they already booked a rival within five minutes.
     forbid: DO NOT let high-intent inbound demo or pricing requests sit unanswered in a manual SDR round-robin queue for hours or overnight.
     unless: Strict public-sector or enterprise RFP processes where formal procurement rules prohibit direct outreach outside designated Q&A windows.
     instead: Respond and route inbound leads within 5 minutes using instant calendar booking, automated firmographic enrichment, and always-on routing when human reps are offline.
@@ -861,6 +918,7 @@ walls:
     geo: global
     role: agency_owner
     if: A high-potential prospect asks for your full roadmap, concepts, and detailed execution plan upfront before signing a paid engagement.
+    cue: Senior team logs 40+ unbilled pitch hours before signature and feels hesitant to push back on client fee cuts.
     forbid: NEVER invest heavy unpaid senior labor into custom pitch decks, speculative creative, or 30-page strategic proposals before being hired.
     unless: "Unless the prospect has already paid a standalone pitch fee or discovery retainer that covers your senior team's time."
     instead: Keep pre-sale proposals concise and instead sell a paid Phase 1 engagement so you never accumulate sunk-cost labor prior to commercial commitment.
@@ -878,6 +936,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Finishing an initial fit or discovery call where the prospect asks you to send over a formal proposal
+    cue: "Prospect says 'send me a proposal' before any budget range is spoken, followed by days of radio silence."
     forbid: "NEVER end a first sales call by retreating for days to \"think and put together a proposal\" without discussing price."
     unless: Multi-stakeholder enterprise engagements that explicitly pay for a standalone paid discovery phase prior to production quoting.
     instead: Give a spoken price bracket or ballpark range live on the first call to surface budget mismatches immediately before investing a single hour in writing a proposal.
@@ -895,6 +954,7 @@ walls:
     geo: global
     role: productized_agency_owner
     if: Operating a month-to-month productized service where clients experience seasonal or post-launch lulls in request volume.
+    cue: "Client's Trello/Slack request queue sits empty for two weeks ahead of their monthly renewal billing date."
     forbid: NEVER force lulling clients into an all-or-nothing binary choice between paying full price for an empty queue or canceling outright.
     unless: Capacity is dedicated full-time headcount reserved exclusively for one account that cannot be reallocated during a pause.
     instead: Provide a frictionless Pause button that banks unused billing-cycle days (e.g., pausing on day 20 of a 31-day cycle banks 11 days for future reactivation) with zero cancellation penalty.
@@ -912,6 +972,7 @@ walls:
     geo: global
     role: outbound_agency_owner
     if: Qualifying inbound prospects for a done-for-you high-volume Clay and cold email outbound retainer
+    cue: "First outbound campaign burns through 30% of the client's entire addressable contact list inside three weeks."
     forbid: DO NOT accept agency retainer clients whose addressable market is below 100,000 contacts or whose customer LTV is under $10,000 with >6-month sales cycles.
     unless: Selling a fixed-fee one-time GTM architecture handover project or high-ticket enterprise ABM ($100K+ ACV) rather than volume-outbound retainers.
     instead: Enforce strict intake floors (>=100K TAM contacts, >=$10K LTV, <6-month sales cycle, 1:3 to 1:10 CAC:LTV); refer smaller-TAM prospects (<10K accounts) to self-serve Instantly/Smartlead setups ($500-$1,000/mo) rather than selling an ongoing agency retainer.
@@ -929,6 +990,7 @@ walls:
     geo: global
     role: outbound_agency_owner
     if: Scaling an outbound/GTM agency past $50K-$100K MRR or preparing the agency P&L for an eventual M&A exit
+    cue: Staff utilization tops 85% across 30+ small accounts while net agency profit drops due to unbilled custom work.
     forbid: DO NOT allow any single client to exceed 20% of revenue/profit OR scale past 25 active clients without dedicated delivery pods and per-client delivery margin tracking.
     unless: Operating a transitional 1-2 client fractional studio with zero full-time payroll and no intention to sell.
     instead: Target 10-20 high-margin active clients (or implement self-contained delivery pods above 25 clients), cap single-client concentration under 20% of revenue/profit, and audit Delivery Margin (AGI minus delivery labor/COGS) alongside billable utilization (50-60% team target) monthly.
@@ -946,6 +1008,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: An agency treats formal Quarterly Business Reviews every 90 days as its main touchpoint to prove ROI and check client health.
+    cue: Weekly Slack chatter dries up weeks before a formal QBR where the client shows up with a scorecard.
     forbid: NEVER rely on formal 90-day QBRs as your primary feedback loop or wait for quarterly review machinery to surface account dissatisfaction.
     unless: Enterprise procurement contracts that legally mandate quarterly vendor scorecard reviews for compliance.
     instead: Replace QBR-as-primary-touchpoint with small, frequent, unprompted strategic check-ins and micro-wins every 1-2 weeks, reserving formal quarterly sessions strictly for forward-looking strategy resets.
@@ -963,6 +1026,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: "Account managers send technical channel updates celebrating agency cleverness while the client's day-to-day contact cannot translate results to their CEO or CFO."
+    cue: Champion asks for a simple one-line summary of what the campaign actually returned ahead of their CFO review.
     forbid: DO NOT report wins in agency jargon that your day-to-day client champion cannot immediately forward upward to claim internal credit.
     unless: Direct-to-founder engagements at owner-operated businesses where your day-to-day contact is also the sole P&L owner and check-signer.
     instead: "Manufacture your champion's internal authority by sending a 3-sentence forwardable executive summary framing breakthroughs around their team's decisions and bottom-line business metrics."
@@ -980,6 +1044,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: Your primary internal champion at the client company resigns or changes roles and the AM waits passively for the incoming stakeholder to reach out.
+    cue: Internal champion announces departure on LinkedIn while the incoming director skips the next weekly status call.
     forbid: "NEVER treat a client champion's departure as a routine CRM contact swap or wait for their replacement to audit your invoice."
     unless: Deeply multi-threaded enterprise retainers where 3+ active budget holders across client departments already co-own the agency roadmap.
     instead: "Treat a champion's exit as a red-alert re-pitch: request a briefing with the replacement within 48 hours, deliver a crisp historical ROI summary, and align on a 30-day quick-win plan."
@@ -997,6 +1062,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: Senior strategists or founders treat award-winning work or strong ROAS as churn insurance while letting response times, agendas, and proactive updates slip.
+    cue: "Client stops replying to creative wins in Slack and begins CC'ing procurement or asking for raw asset files."
     forbid: DO NOT assume technical or creative brilliance alone retains accounts while neglecting basic service responsiveness and proactive narrative control.
     unless: One-off stunt or standalone fixed-deliverable engagements bought strictly for a single output with zero ongoing relationship.
     instead: Separate acquisition positioning (lead with specialized expertise) from retention execution (deliver proactive meeting agendas, crisp narrative updates, and frictionless service every week).
@@ -1014,6 +1080,7 @@ walls:
     geo: global
     role: si_partner_agency
     if: Relying on a single Salesforce Partner Account Manager (PAM), HubSpot Channel Account Manager, or NetSuite rep for co-sell introductions and deal flow
+    cue: "Over half of inbound pipeline originates from one PAM right before the platform's annual February territory reset."
     forbid: "NEVER build an SI agency's pipeline capacity and hiring plan around referrals from a single platform partner rep or territory AE"
     unless: Co-sell relationship is backed by a multi-year vendor AppExchange/ISV marketplace pipeline or contracted MDF co-marketing program independent of one rep
     instead: Multi-thread across regional sales directors, solution engineers, and customer success leads while keeping partner-sourced leads as an accelerator atop an independent outbound/inbound engine
@@ -1031,6 +1098,7 @@ walls:
     geo: global
     role: event_agency_owner
     if: Pricing an experiential or corporate event engagement solely as a 10-20% fee on total third-party event spend without a non-reducible labor floor.
+    cue: Client procurement redlines a budget-reduction clause with no minimum agency fee floor while creative production ramps up weeks before load-in.
     forbid: NEVER leave your creative, strategy, and producer management fee purely variable against gross vendor pass-throughs when the client retains mid-stream budget-cut rights.
     unless: Contract includes a binding minimum fee floor locking 100% of estimated agency labor and creative hours regardless of downstream production cuts.
     instead: Separate internal labor and IP into a fixed non-reducible management fee billed on milestones, plus a distinct 15-20% procurement/risk markup solely on third-party pass-throughs.
@@ -1048,6 +1116,7 @@ walls:
     geo: global
     role: executive_search_partner
     if: Pitching a retained search for a single division of a Fortune-500 conglomerate or a single portfolio company of a large PE sponsor
+    cue: "MSA draft defines protected client as 'Company and all parents, subsidiaries, and affiliates globally' on a single-division search order."
     forbid: NEVER sign a blanket parent-company and global-affiliates off-limits clause for a single division or small-fee retained search.
     unless: Enterprise client commits to a guaranteed multi-mandate annual retainer volume whose fees exceed the foregone competitor billing opportunity.
     instead: Contractually restrict off-limits protection strictly to the hiring business unit or legal entity commissioning the mandate, or charge a multi-search enterprise retainer to justify enterprise-wide blockage.
@@ -1065,6 +1134,7 @@ walls:
     geo: global
     role: executive_search_partner
     if: Structuring fees for PE-backed, venture-backed, or scarce-talent C-suite searches where equity dominates compensation or market scarcity multiplies research hours
+    cue: Search retainer ties 33% fee solely to first-year base salary and cash bonus while candidate term sheets shift comp heavily into equity.
     forbid: NEVER rely solely on 30-33.3% variable percentage-of-cash fees without accounting for equity-heavy packages, complexity floors, or fixed-fee alignment.
     unless: Standard cash-heavy public-company search where Year-1 base plus target bonus accurately reflects market difficulty and client insists on contingent uptick alignment.
     instead: Enforce a $75k-$100k minimum fee floor or switch to a fixed retainer calibrated to search difficulty, removing the incentive to inflate candidate cash packages and protecting partner margins when hires take heavy equity.
@@ -1082,6 +1152,7 @@ walls:
     geo: global
     role: b2b_sales_ae
     if: Building urgency or framing business value during early-stage discovery and introductory B2B calls.
+    cue: Rep opens screen-share ROI calculator in call one and prospect nods politely without naming a specific broken metric or deadline.
     forbid: DO NOT pitch ROI calculators or future savings claims before the buyer has diagnosed and quantified their Cost of Inaction (COI).
     unless: Formal CFO-mandated late-stage procurement reviews or RFPs where the buyer already documented the status-quo cost baseline.
     instead: "Ask 30MPC \"Chunking Up\" questions so the prospect quantifies what leaving the current problem unfixed costs them over the next two quarters before introducing your ROI case."
@@ -1099,6 +1170,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Pricing B2B SaaS products that embed AI agents, copilots, or workflow automation capable of replacing manual operator seats inside customer organizations.
+    cue: Customer pilot metrics show AI resolving 60%+ of tickets while their active seat utilization starts dropping ahead of renewal.
     forbid: "DO NOT copy competitors' pure per-seat subscription pricing as your primary value metric when AI or automation reduces customer headcount."
     unless: Pure human-presence collaboration tools (e.g., video conferencing or employee directories) where utility strictly scales with total active employees.
     instead: "Decouple revenue from human headcount via hybrid pricing—combining a base platform fee or unlimited seats with metered AI credits (like Clay's rollover credits) or per-resolution pricing."
@@ -1116,6 +1188,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Early-stage or self-serve SaaS company tempted to close a single mega-contract representing >15%–20% of total ARR to hit near-term revenue targets.
+    cue: Sales engineers log custom single-tenant feature requests in the sprint backlog to close one prospect worth over 15% of total ARR.
     forbid: "DO NOT distort your product roadmap, custom feature backlog, or CS headcount to land or appease one or two enterprise \"whale\" accounts."
     unless: Purpose-built vertical enterprise software (e.g., defense or airline core systems) whose entire addressable market consists of fewer than 100 global buyers.
     instead: Maintain a uniform product and pricing architecture across a broad base of small-to-mid-sized customers, declining bespoke roadmap commitments that diverge from core simplicity.
@@ -1133,6 +1206,7 @@ walls:
     geo: global
     role: first_time_founder
     if: You have kept your prices flat for over a year while your calendar is packed, burnout is high, and your bank account barely grows.
+    cue: Utilization hits 95%+ with weeks-long waitlists and zero price pushback in sales calls while owner profit stays flat.
     forbid: NEVER stay stuck at starving rookie rates out of fear that raising prices by 20% to 40% will put you out of business.
     unless: Your prices are already above local premium market rates and your close rate on qualified quotes has fallen below 15%.
     instead: "Give existing clients 60 to 90 days' written notice of a 25% to 40% rate hike and immediately quote all new leads at the higher rate."
@@ -1149,7 +1223,10 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: omitted
     if: When operating under a fixed decoding or verification budget to audit a follow-up prompt or checkpoint against a parent chosen on that validation panel.
+    cue: Evaluation pipeline discards stored baseline logits on the dev set and burns half the API budget re-scoring the parent model for every PR.
     forbid: DO NOT discard cached selection-panel scores to run a fresh half-budget audit when certifying whether a child update improves on a selected parent model.
+    unless: Unless the validation panel itself leaked into training or the child evaluation requires measuring absolute out-of-distribution generalization.
+    instead: Retain cached parent validation-panel scores and evaluate the child update on the same paired panel using paired difference testing to preserve full power.
     why: "Because parent optimism from the winner's curse enters the child-minus-parent difference negatively, reusing cached parent scores naturally suppresses false upgrades; discarding them forfeits up to half the paired sample, degrading power on borderline updates and wasting budget on regressions."
     proof: "When the Winner's Curse Protects: Exact Update Audits After LLM Model Selection (panel reuse supplies up to 2x paired samples, beats calibrated fresh audits on power-limited updates, and skips >70% budget on degrading updates)."
     src: http://arxiv.org/abs/2611.41071v1
@@ -1163,7 +1240,10 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: When attempting to cure multi-party LLM bargaining deadlock by injecting external state summaries into agent prompts instead of agent-generated notes.
+    cue: Multi-agent negotiation loops repeat identical offers until max turns despite injecting clean external round-by-round JSON state summaries.
     forbid: DO NOT substitute pre-written summary notes for agent-authored running notes when trying to stabilize multi-turn LLM negotiation state.
+    unless: Unless the negotiation protocol is strictly single-turn or uses a deterministic external state-machine solver instead of LLM agents.
+    instead: Require each bargaining agent to generate and update its own concise running scratchpad note at each turn rather than injecting static external summaries.
     why: Under identical bargaining rules, forcing agents to write their own short running notes turns agreement into the norm, whereas supplying the exact same notes ready-made in context produces zero improvement over memoryless deadlock.
     proof: "Diversity Without Fidelity: A Solver-Sampler Mismatch in Multi-Agent LLM Negotiation Simulation (self-written running notes make agreement the norm, whereas supplying identical notes ready-made changes nothing)."
     src: http://arxiv.org/abs/2604.11840v3
@@ -1177,6 +1257,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: omitted
     if: Reading split-test revenue dashboards (e.g., VWO) computed over small counts of discrete, skewed plan prices ($99, $299, $499).
+    cue: A/B tool flashes 93% revenue confidence while each variant shows fewer than 25 total conversions across wide $99-$499 plan steps.
     forbid: "DO NOT blindly trust an A/B testing tool's dashboard confidence percentage on aggregate revenue-per-visitor without verifying its statistical assumptions."
     unless: Each plan variant has accumulated hundreds of conversions and the test analyzer explicitly models discrete skewed plan-price distributions without normality assumptions.
     instead: Run non-parametric bootstrap confidence intervals or hierarchical conversion-plus-ARPU models over mature cohort revenue rather than trusting built-in normal-approximation RPV dashboards.
@@ -1192,6 +1273,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: overdone
     if: When a B2B agency transitions from serving SMBs to mid-size clients while experiencing high close rates (60–70%) and low annual churn (10–20%).
+    cue: Prospects close at 60%+ with zero price negotiation while larger mid-market leads ghost after hearing your low retainer quote.
     forbid: Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
     unless: Close rates fall below 25% due to verified budget-ceiling rejections during price testing with qualified mid-market buyers.
     instead: Raise new-client agency retainers aggressively (1.5x–3x) toward mid-market value-anchored tiers while grandfathering or selectively migrating legacy SMB accounts.
@@ -1207,6 +1289,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Selling workflow or operational software to non-tech enterprises where adopting a tool requires internal staff training, workflow changes, and handing over business data.
+    cue: "Operations buyers ask 'who pays your bills if this breaks?' and stall security/data onboarding on a $0 free-tier offer."
     forbid: DO NOT offer a free plan for operational B2B software targeting traditional, non-technical businesses expecting zero-price to accelerate adoption.
     unless: The product drives external viral adoption across third-party counterparties (e.g., public portals or embeds per SALES-328) with zero internal rollout training.
     instead: Gate operational B2B software behind paid pilots or paid implementation deposits paired with structured staff onboarding.
@@ -1222,6 +1305,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Selling an innovative product to early-stage customers whose primary goal is beating their competition and gaining a performance edge.
+    cue: "Early-adopter champions squint at the low quote and ask 'why is this so cheap—what is missing or broken?' instead of signing."
     forbid: Do NOT underprice a superior new product when selling to early adopters.
     unless: An unvalidated prototype is co-built with a formal design partner committing structured feedback and reference rights in exchange for a time-boxed founding discount.
     instead: Price against the competitive edge delivered to early adopters—high enough to filter for urgent pain—and raise prices until close rates settle around 20%–40%.
@@ -1237,6 +1321,7 @@ walls:
     stage: 04_demo_poc_product_fit
     stpa: omitted
     if: Selling drop-in KYC, fraud, or identity-verification APIs into high-touch enterprise or VIP service verticals (e.g., luxury travel).
+    cue: Enterprise prospect asks during pilot where a senior manager can manually approve a VIP blocked by automated ID checks and finds no override flag.
     forbid: "DO NOT ship a strict binary pass/fail B2B identity or compliance API without an authorized human-override (\"escape hatch\") mechanism for senior-approved exceptions."
     unless: Strict statutory mandates (such as OFAC sanctions blocks) legally prohibit any human exception or manual override path.
     instead: Ship a role-gated manual override API and audit-logged supervisor approval workflow so enterprise ops teams can unblock VIP false-positives in real time.
@@ -1252,6 +1337,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: overdone
     if: When designing volume-discounted percentage-of-ad-spend agency pricing tiers across spend watermarks (e.g., $20K, $100K, $200K/month).
+    cue: Agency invoice spreadsheet shows monthly fee dropping when client ad spend crosses a higher volume tier bracket.
     forbid: Do not apply decreasing percentage-of-ad-spend fee tiers retroactively across earlier spend brackets.
     unless: The contract explicitly sets a single flat blended enterprise rate tied to a binding annual minimum spend commitment.
     instead: Structure percentage-of-ad-spend agency tiers as marginal brackets (like income tax brackets) so each lower rate applies only to incremental spend above that watermark.
@@ -1267,6 +1353,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Pricing infrastructure or operations SaaS where core commercial accounts run ~7+ units protecting high-revenue systems.
+    cue: Seven-server production accounts pay under $100/mo while paging six-figure on-call engineers during outages.
     forbid: NEVER price mission-critical B2B SaaS strictly linearly per unit (e.g., $11/server stepping down to $7) when customer value scales exponentially.
     unless: Marginal cloud/hardware costs scale linearly with identical per-unit business value across every customer size (such as pure commodity storage reselling).
     instead: Package commercial accounts into value-anchored platform tiers with high base minimums and compliance/SLA features rather than flat $11-per-unit seat or server pricing.
@@ -1282,6 +1369,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Setting the minimum price floor for a B2B SaaS product accessible to hobbyists or single-unit low-cost VPS users.
+    cue: Support inbox fills with angry tickets from $10/mo hobbyist accounts who refuse onboarding calls yet demand custom fixes.
     forbid: NEVER offer an ultra-cheap $9-$13/month B2B SaaS entry plan out of fear of competing with free alternatives.
     unless: A bottom-up PLG product has zero-touch onboarding, automated self-serve support, and proven viral upgrade conversion into $100+/mo team plans.
     instead: Set the commercial B2B entry floor at $49–$99+/month (or annual-only starter plans) to filter out high-support hobbyists and fund customer development.
@@ -1297,6 +1385,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: overdone
     if: When launching or pricing an early-stage SaaS product against established, higher-priced competitors to win initial customers.
+    cue: "Enterprise evaluators dismiss a sub-30%-of-incumbent quote as a 'toy tool' while sales cash burn forces outside fundraising."
     forbid: NEVER underprice an early-stage SaaS product drastically below incumbents to buy market share; stay within 70-80% of competitor pricing.
     unless: A 10x structural cost advantage (such as automated AI replacing manual service) is used deliberately to unlock a previously non-consuming market segment.
     instead: Anchor within 70%–80% of incumbent pricing while differentiating on faster onboarding, modern UX, or vertical fit to preserve perceived enterprise quality.
@@ -1312,6 +1401,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Observability and analytics platforms pivoting from storage/ingest metering to compute or data-scanned credit models.
+    cue: Users ship verbose debug logs freely while Grafana/NOC wallboard auto-refreshes quietly trigger continuous full-table scans.
     forbid: "NEVER market '$0 ingest' while metering on data scanned per query when customer monitoring dashboards auto-refresh continuously."
     unless: Pricing enforces hard per-query scan caps, materialized rollups, or predictable flat-tier query budgets with real-time cost throttling.
     instead: Separate predictable base platform/retention commitments from capped or pre-aggregated query tiers so auto-refreshing operational dashboards never trigger surprise overage bills.
@@ -1327,6 +1417,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Workflow B2B SaaS (helpdesk, CRM, back-office) embedding autonomous AI agents that perform tasks previously done by licensed human employees.
+    cue: Customer ops lead asks how to reduce seat licenses at QBR because the deployed AI agent now handles half the queue.
     forbid: DO NOT keep per-seat licensing as the sole primary revenue meter when shipping AI agents that automate away customer headcount.
     unless: AI features strictly augment existing staff productivity without reducing customer headcount and total licensed seats continue expanding.
     instead: Layer a hybrid outcome, resolved-ticket, or automated-workflow usage meter onto a platform base fee so revenue scales with automated work rather than shrinking seat counts.
@@ -1342,6 +1433,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: When a dev shop or agency integrates AI coding or asset-generation workflows into engagements billed strictly per labor hour.
+    cue: Engineering tickets close 30% faster via AI copilots while weekly billable-hour timesheets shrink under flat fixed payroll.
     forbid: NEVER deploy AI coding or creative acceleration tools while retaining pure Time-and-Materials hourly billing as your primary pricing model.
     unless: The client retains full delivery risk under a pure staff-augmentation contract with capped weekly hours and explicit AI-productivity rate premiums.
     instead: Transition AI-accelerated agency delivery to fixed-scope milestone pricing, value-based deliverables, or output-indexed retainers that capture execution-speed upside.
@@ -1357,6 +1449,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: wrong_regime
     if: Selling complex B2B software to organizations where 5 to 16 stakeholders across IT, finance, and operations conduct independent online and AI-assisted research.
+    cue: IT, finance, and ops stakeholders quote contradictory product assumptions from separate AI summaries on the group alignment call.
     forbid: "NEVER assume buyer-led self-service research produces internal alignment across the customer's buying committee."
     unless: A single authorized buyer purchases a sub-$5k departmental tool on a discretionary card with zero IT, security, or finance sign-off.
     instead: Equip your internal champion with role-specific executive summaries, security packets, and a mutual action plan to align IT, finance, and operations stakeholders.
@@ -1372,6 +1465,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: bad_timing
     if: A sales-led SaaS firm accelerates rep hiring and sees monthly operating losses widen sharply right as bookings accelerate
+    cue: Monthly ARR bookings jump right as operating cash burn spikes because upfront rep/CAC outflows precede monthly collections by 20+ months.
     forbid: DO NOT scale upfront CAC spend before proving <12-month payback expecting lower churn to rescue near-term cash—nor panic-cut S&M when growth widens burn
     unless: Mature cohorts already prove <12-month gross-margin CAC payback and dedicated capital reserves are ring-fenced to fund the resulting growth trough.
     instead: Verify <12-month gross-margin CAC payback on mature cohorts before scaling rep hiring, and budget the multi-quarter cash-burn trough separately from P&L margins.
@@ -1387,7 +1481,10 @@ walls:
     stage: 05_pricing_packaging
     stpa: omitted
     if: Structuring pricing and billing terms for a flat-rate monthly agency or productized service
+    cue: Solo service inbox floods with low-ticket scope creep while healthy clients churn permanently right after a single slow project month.
     forbid: NEVER underprice a productized service subscription or omit a pause-subscription valve for clients with lumpy monthly workloads
+    unless: Unless the service sells strictly capped deliverables per week with automated overage billing and zero unlimited-revision guarantees.
+    instead: Price retainers at sustainable margin filters and build a Pause Anytime day-banking clause so clients bank unused days rather than canceling during lulls.
     why: "Low monthly pricing attracts demanding clients who exhaust solo capacity with endless revisions, and rigid \"use-it-or-lose-it\" billing forces clients with slow months to cancel permanently rather than pausing and resuming when work returns."
     proof: "Starter Story founder Brett Williams raised DesignJoy to $4,995/mo specifically as an operational filter to repel high-maintenance, revision-heavy clients, while adding a \"Pause Anytime\" day-banking option (plus a 75% week-1 refund, no refunds after) to curb churn and scale past $1.5M-$1.8M ARR with ~$95/mo software costs."
     src: https://www.youtube.com/watch?v=vedkm3ZmHIE
@@ -1400,6 +1497,7 @@ walls:
     stage: 04_demo_poc_product_fit
     stpa: wrong_regime
     if: Testing product-market fit and gathering roadmap feedback in the first 6-12 months of a bootstrapped B2B SaaS.
+    cue: Free-tier users flood the feature board with bespoke requests while paid conversion rate stays stuck near zero.
     forbid: DO NOT offer permanent free accounts or zero-commitment free trials as your primary validation mechanism in a bootstrapped micro-SaaS.
     unless: You are building a VC-backed multi-sided network marketplace where free supply liquidity is a prerequisite for paid demand.
     instead: Charge early adopters from day one via paid beta commitments, discounted annual founding plans, or card-upfront trials to test true willingness to pay.
@@ -1415,6 +1513,7 @@ walls:
     stage: 08_retention_expansion_scale
     stpa: omitted
     if: "A B2B SaaS already has active, retained monthly subscribers (e.g., 60-90+ days active) who haven't switched to annual billing."
+    cue: Cohort data shows dozens of monthly accounts passing 3+ consecutive billing cycles with zero automated annual-upgrade outreach.
     forbid: NEVER leave annual upgrades buried passively on the pricing page instead of pitching seasoned monthly subscribers via automated lifecycle emails.
     unless: The founder intends to sell the SaaS within the next few months and must avoid distorting trailing cash-flow timing.
     instead: Send automated lifecycle upgrade emails to retained monthly customers offering 1-2 months free (or an end-of-year business tax write-off) in exchange for annual pre-pay.
@@ -1430,6 +1529,7 @@ walls:
     stage: 05_pricing_packaging
     stpa: wrong_regime
     if: Serving aspiring or early-stage creators whose entry tier exhibits double-digit monthly churn due to premature affordability mismatch
+    cue: "New creator cohort logs >10% monthly churn in months 1-2 with cancellation reasons citing 'not making money yet'."
     forbid: DO NOT enforce a $29/month hard paywall on early pre-revenue creators when subscriber-growth viral loops depend on wide top-of-funnel adoption
     unless: Product targets established B2B teams with existing budget and no built-in public viral embed loop (where Baremetrics-style freemium fails).
     instead: "Introduce a strategically bounded freemium tier paired with viral \"Powered by\" branding and creator-network referrals so users graduate into paid subscriber tiers"
@@ -1445,6 +1545,7 @@ walls:
     stage: 02_outbound_pipeline
     stpa: wrong_regime
     if: Opening a cold call to a B2B prospect right after stating your full name and company.
+    cue: "Cold-call recordings show immediate 'Not interested' hang-ups within 5 seconds right after 'Hi, how are you today?'."
     forbid: "NEVER default to stiff 'How are you today?' telemarketer pleasantries when a pattern-interrupt familiarity opener is appropriate."
     unless: Prospect works in high-skepticism security or procurement roles where feigned familiarity backfires if not paired immediately with transparent cold-call context.
     instead: "Deliver 'How have you been?' calmly as a pattern interrupt followed immediately by the business context for your call."
@@ -1460,6 +1561,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: wrong_regime
     if: Stepping into a first alignment call with a C-level economic buyer sponsored by your internal champion.
+    cue: "Executive interrupts early discovery questions with 'My team already told you this—what is your recommendation?' or cuts the call short."
     forbid: NEVER open an executive buyer meeting with standard open-ended discovery questions you already asked your champion.
     unless: Cold outbound executive calls where no prior champion discovery has occurred.
     instead: "Spend the first 40% of the meeting presenting a concise two-slide synthesis (\"What We've Heard\" quantified to executive metrics and \"Root Causes We've Uncovered\") and ask the EB where they agree or disagree."
@@ -1475,6 +1577,7 @@ walls:
     stage: 07_handoff_onboarding_impact
     stpa: omitted
     if: Selling and handing off consumption- or outcome-priced B2B/AI SaaS contracts where revenue depends on ongoing workflow usage rather than static seat licenses.
+    cue: Signed order form lists abstract credit blocks with zero weekly workflow volume mapped in the Sales-to-CS handoff note.
     forbid: NEVER treat contract signature as the end of the sale or omit unit-consumption math from the Sales-to-CS handoff in usage-priced SaaS.
     unless: Pure fixed-fee flat-seat contracts with zero variable usage or expansion tiers.
     instead: Model expected unit usage (credits, tokens, outcomes) with the buyer within the first 5 calls and transfer that exact workflow usage model to CS to drive post-sale activation and expansion.
@@ -1490,6 +1593,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: bad_timing
     if: Running an initial discovery call with a B2B prospect to diagnose pain and earn a follow-up evaluation meeting.
+    cue: Discovery call transcript shows rep monologue >55% talk time and fewer than 10 questions asked while sharing company slides.
     forbid: NEVER present a slide deck during a first-call discovery meeting.
     unless: "Executive alignment meetings (EB call #1) where a 2-slide synthesis of prior champion discovery is required instead of repeating discovery questions."
     instead: Keep screensharing off during first-call discovery, ask open-ended diagnostic questions to uncover business pain, and reserve slide decks strictly for mid- and late-stage alignment meetings.
@@ -1506,6 +1610,7 @@ walls:
     stpa: wrong_regime
     geo: US
     if: An inbound HVAC breakdown or maintenance call comes from a home whose system is 12-to-15+ years old
+    cue: Dispatch log assigns junior maintenance techs in mismatched-brand trucks to 12+ year old furnaces based solely on GPS proximity.
     forbid: DO NOT route breakdown or tune-up calls on aging 12+ year HVAC systems solely by nearest GPS pin without checking equipment age and tech skill tags
     unless: Routine warranty checkups on equipment under 3 years old where no replacement consultation or complex diagnostic is required
     instead: Check unit install date during CSR intake and prioritize dispatching a senior diagnostic/replacement specialist carrying matching brand truck stock
@@ -1523,6 +1628,7 @@ walls:
     geo: global
     role: agency_owner
     if: You are investing cash and management bandwidth into agency-of-the-year awards, internal methodology branding, or arbitrary rate-card hikes to boost enterprise value.
+    cue: Leadership spends non-billable hours entering award shows and branding methodology decks while qualified inbound pipeline stagnates.
     forbid: "NEVER optimize your agency for creative awards, 'proprietary process' slides, or inflated hourly rates expecting M&A buyers to pay a higher multiple."
     unless: Unless the award or IP directly generates inbound qualified pipeline or licensable recurring software/data revenue.
     instead: "Build the 8 drivers buyers actually scrutinize: sharp positioning, scalable revenue size, repeatable new-business pipeline, low client concentration, recurring revenue, and senior account-lead retention."
@@ -1540,6 +1646,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Setting upfront pricing for custom brand or creative engagements where modest client refinements naturally emerge during collaboration
+    cue: Account managers spend hours drafting $150 change orders for minor copy/layout tweaks while client check-in calls turn guarded.
     forbid: NEVER underprice at market parity and then fire off petty change orders for minor 2% creative adjustments.
     unless: Requests that alter core deliverables, add new channels/pages, or exceed defined round caps, which must trigger an estimate.
     instead: Price 20-30% above commodity competitors upfront as an explicit flexibility buffer so minor emerging tweaks can be absorbed smoothly while reserving change orders for true scope additions.
@@ -1557,6 +1664,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Preparing a proposal after verbal alignment on goals, timeline, and budget range
+    cue: Senior strategists spend 20+ unbilled hours building a 40-page proposal deck that the buyer immediately scrolls to the pricing page.
     forbid: DO NOT write 20-to-75-page custom proposals packed with unpaid strategy and detailed task lists.
     unless: Formal government or Fortune 500 RFP tenders where a multi-section compliance response is mandatory and the agency chooses to bid selectively.
     instead: Keep unpaid proposals to a crisp 1-page summary of desired outcomes, 3 priced options, and clear terms, reserving detailed execution roadmaps for after the deposit clears.
@@ -1574,6 +1682,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Structuring a 6-to-12-month monthly retainer proposal in hopes of locking in predictable recurring revenue
+    cue: Retainer agreement cuts hourly billing rate 15% for a 12-month term while internal staffing hours and overhead remain unchanged.
     forbid: NEVER offer a discount on your rates just because a client commits to a recurring monthly retainer.
     unless: Prepaid annual retainers paid 100% upfront in cash where treasury/working-capital savings explicitly offset a modest cash-flow concession.
     instead: Price retainers at full or premium margin with rigid monthly deliverable boundaries, and treat anything outside those boundaries under a separate project SOW.
@@ -1591,6 +1700,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Promising Western clients a risk-free 30-day engineering trial or free replacement guarantee to overcome sales objections on an offshore/nearshore deal
+    cue: "Draft SOW grants an unconditional 30-day 'free replacement / no-bill' trial with no client onboarding SLA or acceptance criteria."
     forbid: "DO NOT offer open-ended or unconditional 14-to-30-day \"free trial / replacement guarantee\" clauses that waive payment for hours worked."
     unless: Only if backed by a pre-paid milestone retainer and a documented client-side onboarding checklist signed at kickoff.
     instead: Time-box replacement guarantees strictly to 14 days max, stipulate that all logged hours remain 100% billable regardless of a swap request, and retain the contractual right to audit client onboarding and ticket readiness before issuing a replacement.
@@ -1608,6 +1718,7 @@ walls:
     geo: global
     role: outbound_agency_owner
     if: Managing high-volume client replies across dozens or hundreds of secondary sending mailboxes in Smartlead, Instantly, or custom platforms
+    cue: Prospects reply via forwarded threads or secondary aliases into individual mailbox spam folders that never appear in Unibox.
     forbid: "NEVER rely solely on a sequencer's unified master inbox (Unibox) without auditing individual sending mailboxes and spam folders for out-of-thread replies."
     unless: Sending from fewer than 3 primary mailboxes where every native Gmail/Outlook spam folder is checked daily.
     instead: Assign a dedicated inbox manager with direct mailbox-level auditing/forwarding rules (for <100 inboxes) or verified webhook/IMAP syncs (for >100 inboxes) to catch replies routed to individual inbox spam folders or sent outside the original email thread.
@@ -1625,6 +1736,7 @@ walls:
     geo: global
     role: seo_agency_owner
     if: Selling a cheap $500-$1,500 one-off SEO audit as a foot-in-the-door wedge to upsell monthly SEO retainers later.
+    cue: Prospects pay $500-$1,500 for the audit PDF, thank the strategist, and go dark when pitched the monthly retainer.
     forbid: NEVER sell cheap standalone SEO audits ($500-$1,500) as a low-friction wedge offer expecting prospects to convert smoothly into full retainers.
     unless: Unless the paid discovery audit is priced at full enterprise consulting margin ($5K-$15K+) and explicitly gates a pre-agreed implementation roadmap.
     instead: Keep diagnostic audits internal to qualify and scope proposals, or sell one flat-fee monthly retainer (with a 6-month term only when Month 1 includes heavy web/migration work) directly after discovery (Ryan Stewart / WEBRIS).
@@ -1642,6 +1754,7 @@ walls:
     geo: global
     role: seo_agency_owner
     if: Presenting prospects with three tiered SEO packages (e.g., Bronze $2K, Silver $4K, Gold $8K) on a sales proposal.
+    cue: "Prospect points to the Bronze tier on the three-option slide and asks 'Will this still rank us?' after seeing the full competitor gap."
     forbid: NEVER offer Good/Better/Best tiered SEO pricing menus where the prospect can self-select the cheapest package after you already audited their market gap.
     unless: Unless selling a true self-serve SaaS tool or standardized local GBP citation micro-subscription where competitive SERP difficulty is uniform.
     instead: "Audit the competitive gap first and prescribe one single, fully scoped flat monthly retainer with deliverables framed as a floor ('at least X'), not a cap (Ryan Stewart / WEBRIS)."
@@ -1659,6 +1772,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: A client signals dissatisfaction or threatens to pause, and the account manager immediately offers a 15-25% retainer discount to keep the logo.
+    cue: Client complains about missing strategy or stale updates, and the AM immediately replies with a 20% fee cut instead of a roadmap reset.
     forbid: NEVER offer an unprompted fee discount to save a wobbling account without fixing strategic leadership, communication, and value visibility first.
     unless: Pre-agreed seasonal pause-retainer tiers built into the initial MSA for heavily cyclical businesses (e.g., Q4-only retail).
     instead: Diagnose whether strategic guidance, communication cadence, or internal ROI storytelling broke down, then propose a strategic reset or formally scoped-down tier—never cheaper fees for the same scope.
@@ -1676,6 +1790,7 @@ walls:
     geo: global
     role: agency_account_manager
     if: An agency clings to abusive clients or legacy $2,000/mo accounts generating <1-2% of revenue while consuming 5-10% of team time out of fear of churn.
+    cue: Time-tracking audit shows a sub-1% revenue account absorbing 5-10% of senior AM hours and sparking burnout complaints.
     forbid: NEVER keep toxic or sub-minimum legacy clients who drain disproportionate AM bandwidth and burn out your top staff once your pipeline can replace them.
     unless: An unreplaced anchor client (>20% of revenue) during a dry pipeline—build replacement pipeline before issuing any ultimatum.
     instead: "Rank accounts quarterly by revenue tier and team drain, then execute 'strategic churn'—offering under-minimum clients a clear choice to step up to your new minimum or transition out once replacement pipeline is signed."
@@ -1693,6 +1808,7 @@ walls:
     geo: global
     role: si_partner_agency
     if: "Banking an agency's P&L on HubSpot Solutions Partner 20% rev-share and tier MDF perks without tracking shared-deal registration, 60-day managed-point expiry, and client GRR"
+    cue: CRM shows partner-assisted deals closing without Shared Deal registration or portal activity logs approaching the 60-day expiry mark.
     forbid: NEVER forecast HubSpot partner commissions or tier status on verbal client assists without formal Shared Deal registration and continuous 60-day portal activity logging
     unless: Agency treats partner rev-share strictly as unbudgeted upside bonus and funds 100% of operations from direct implementation services margin
     instead: Enforce mandatory Shared Deal attachment at deal creation, track 12-month Sold point expirations and 60-day Managed point activity windows, and keep client Gross Revenue Retention above 80%
@@ -1710,6 +1826,7 @@ walls:
     geo: US
     role: mssp_agency_owner
     if: "Adding \"$1M Breach Guarantee\" marketing hooks to managed security tiers to close skeptical SMB prospects faster"
+    cue: "Marketing brochure promises a '$1M breach guarantee' while the MSSP's E&O policy excludes third-party warranty payouts."
     forbid: "NEVER advertise or bundle self-funded \"cyber warranties\" or financial breach guarantees into MSSP packages without licensed insurance backing and explicit underwriter terms."
     unless: Third-party vendor-backed breach warranties issued directly by a licensed insurer/underwriter with explicit flow-down exclusions in the client agreement.
     instead: Rely strictly on third-party, regulator-compliant cyber warranty or insurance partners with written terms, keep contractual liability capped at 6–12 months of fees in the MSA, and never promise un-hackability in sales collateral.
@@ -1727,6 +1844,7 @@ walls:
     geo: global
     role: pr_talent_agency
     if: Negotiating representation terms with mid-to-macro creators who incur studio, editor, or travel expenses or run independent monetization lines
+    cue: "Creator representation draft applies 20% commission to 'gross receipts' without carving out shoot expenses, AdSense, or owned merch."
     forbid: DO NOT calculate 15%-20% talent commissions on gross campaign revenue before deducting creator-funded production costs or sweep independent AdSense and DTC merch under agency cuts
     unless: Full-service studio-incubation partnerships where the agency directly finances production overhead and builds the merch line at its own risk
     instead: Define the commission base explicitly as net revenue after documented third-party production/pass-through costs, and carve out pre-existing brand relationships, native platform AdSense, and unassisted DTC merch lines
@@ -1744,6 +1862,7 @@ walls:
     geo: US
     role: executive_search_partner
     if: Drafting the engagement contract for a C-suite or senior leadership retained search where the client may benchmark internal finalists or hire multiple executives from your mapped slate
+    cue: "Client VP mentions 'we also have an internal #2 we want to benchmark' while the search contract lacks internal-hire or spinoff triggers."
     forbid: "DO NOT leave internal-candidate hires or additional \"pool-spinoff\" hires unpriced in your retained search engagement agreement."
     unless: Client explicitly discloses named internal contenders prior to kickoff and negotiates a pre-agreed reduced assessment fee for evaluating them alongside external finalists.
     instead: Include explicit contract clauses triggering full/final milestone payment if 3+ viable external candidates are presented and an internal candidate is selected, plus a defined 25% additional-hire fee for any other pool member hired within 12 months.
@@ -1761,6 +1880,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Allocating digital marketing budgets across drain/tune-up leads, HVAC/sewer replacements, and Meta vs. Google Search channels
+    cue: Ad report applies one flat $300 CPA cap across $200 drain calls and $15,000 sewer replacements, starving high-ticket search bids.
     forbid: NEVER set one blended marketing CAC cap or identical pricebook offer across low-ticket service repairs, high-ticket replacements, and price-sensitive social channels.
     unless: All marketed services share a narrow average ticket band and identical conversion rate across channels.
     instead: Set service-line CAC ceilings (e.g., 10% of ticket = $1,500 allowable CAC on a $15,000 sewer/HVAC replacement vs. ~$20 on a $200 drain call) and deploy channel-specific pricebook offers for price-conscious Meta leads.
@@ -1778,6 +1898,7 @@ walls:
     geo: global
     role: b2b_sales_ae
     if: Running discovery on an initial B2B sales conversation while trying to complete BANT or MEDDIC qualification fields.
+    cue: "Buyer's answers shrink to clipped one-word replies after question 14 in a sequential BANT/MEDDIC interrogation."
     forbid: NEVER rapid-fire 15 or more sequential qualification checklist questions during an initial discovery call.
     unless: Buyer-requested technical scoping workshops or security compliance reviews requiring line-by-line questionnaire completion.
     instead: Space 11 to 14 targeted, open-ended questions naturally across 3 to 4 customer problems, using 30MPC Discovery Trees to connect tactical bottlenecks to executive business impact.
@@ -1795,6 +1916,7 @@ walls:
     geo: global
     role: b2b_sales_ae
     if: Establishing credibility or sharing customer references during cold calls and early discovery with non-Fortune-500 buyers.
+    cue: "Mid-market prospect responds to a Google/Apple logo drop with 'Sounds great for them, but we only have a 3-person ops team'."
     forbid: NEVER name-drop oversized household enterprise logos (such as Google or Apple) as generic social proof to mid-market or SMB buyers.
     unless: Selling directly to Fortune 500 enterprise accounts where that marquee customer validates comparable scale, compliance, and security requirements.
     instead: Share only vertical-, size-, and pain-matched peer references—or speak directly to common role challenges if you lack a close peer match.
@@ -1812,6 +1934,7 @@ walls:
     geo: global
     role: b2b_sales_ae
     if: Running initial discovery and alignment calls in a multi-meeting B2B sales cycle.
+    cue: SEs invest weeks of custom demos before stage 4 while discovery notes have blank budget-range fields.
     forbid: DO NOT hide ballpark pricing ranges until late-stage proposal calls out of fear of early buyer sticker shock.
     unless: Custom multi-year systems integration engagements where pricing is impossible to ballpark before a paid scoping workshop.
     instead: Anchor business pain and Cost of Inaction first, then introduce transparent ballpark pricing later in the first call—or within the first 5 calls for complex usage/AI models.
@@ -1829,6 +1952,7 @@ walls:
     geo: global
     role: first_time_founder
     if: You are scheduling multiple on-site estimates or service jobs across town in a single day
+    cue: Dispatch calendar packs 60-minute service slots end-to-end across town with zero drive-time or overrun slack.
     forbid: NEVER book field appointments back-to-back with zero drive-time or job-overrun buffer just to cram more jobs into a day.
     unless: All jobs are in the exact same building/HOA complex with predictable fixed-scope durations—even then keep a short buffer for cleanup.
     instead: Insert a mandatory 30-to-45-minute transit and overrun buffer between every scheduled arrival window.
@@ -1846,6 +1970,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Selling products or custom orders via Instagram and getting friendly followers messaging you in DMs.
+    cue: Instagram DM thread hits 10+ back-and-forth styling messages with zero website checkout link sent or deposit collected.
     forbid: NEVER act as a free personal shopper in Instagram DMs without immediately sending a direct checkout or payment link.
     unless: You are scoping a high-ticket custom project over $2,000 that genuinely requires custom specs before invoicing.
     instead: Answer once with the exact price, one clear choice, and a direct checkout link, and treat every chat as unvalidated until money lands.
@@ -1861,6 +1986,7 @@ walls:
     stage: 06_negotiation_closing
     stpa: wrong_regime
     if: Requesting an immediate, time-sensitive commitment or payment across time zones before inventory expires or a deadline closes.
+    cue: "Urgent 'Can you confirm yes before 5 PM?' email sits unread or draws 'let me check internally' past the inventory cutoff."
     forbid: "Do not phrase an urgent, deadline-bound commitment or payment request as a \"yes\" question when you can flip it into a no-oriented question (\"Are you against...\")."
     unless: The buyer has already explicitly agreed to all commercial terms and only needs a calendar invite or signature link.
     instead: "Use a calm, no-oriented framing question (e.g., 'Are you against locking this in before Friday's cutoff?') that lowers reactance while forcing a clear commitment."
@@ -1876,6 +2002,7 @@ walls:
     stage: 07_handoff_onboarding_impact
     stpa: wrong_regime
     if: When building and selling B2B SaaS tools that output willingness-to-pay data or monetization recommendations to founders and operators.
+    cue: Founders run the willingness-to-pay report once, question the recommended price spike, and cancel before changing pricing.
     forbid: DO NOT launch a pure self-serve algorithmic pricing software product without attaching human advisory support to close the buyer trust gap.
     unless: The software executes automated e-commerce SKU repricing with instant algorithmic A/B feedback loops rather than high-stakes SaaS packaging bets.
     instead: Bundle dedicated pricing-strategist advisory or managed implementation alongside algorithmic willingness-to-pay software to close the executive trust gap.
@@ -1891,6 +2018,7 @@ walls:
     stage: 03_discovery_qualification
     stpa: wrong_regime
     if: Proposing enterprise software that automates away or replaces established departments, job functions, or organizational workflows.
+    cue: Technical champion loves the POC, yet middle-management department heads block rollout meetings because automation threatens their headcount.
     forbid: NEVER try to sell an enterprise transformation that obsoletes existing internal functions through bottom-up ground champions instead of securing C-level clout.
     unless: "The software augments rather than eliminates the ground champion's team (preserving headcount and authority), or you lack C-suite access and must build proof in an adjacent non-threatened unit (see SALES-042)."
     instead: Sell directly to the CEO, COO, or CFO with a P&L transformation business case and executive sponsorship before involving threatened middle management.
@@ -1908,6 +2036,7 @@ walls:
     geo: global
     role: executive_search_partner
     if: Drafting client protection clauses or managing candidate outreach across multiple offices and practice groups in a growing search firm
+    cue: Recruiters in a sister office message candidates at an active client because off-limits rules live in partner memory or expired MSA dates.
     forbid: DO NOT anchor an off-limits restriction clock to the initial Master Services Agreement date or rely on partner memory instead of firm-wide CRM conflict checks.
     unless: Client signs a standalone single-assignment engagement letter with no master framework and only one office operates the practice.
     instead: Start the off-limits clock from completion of the most recent assignment, enforce automated firm-wide CRM blocks across every recruiter, and explicitly carve out unprompted inbound applicants with logged contact provenance.
@@ -1925,6 +2054,7 @@ walls:
     geo: global
     role: b2b_sales_ae
     if: Presenting a slide deck at the start of an introductory B2B sales or discovery call.
+    cue: Intro call hits minute 10 and the rep is still narrating company history and office-location slides before asking a pain question.
     forbid: "NEVER spend more than 9 minutes walking through corporate \"About Us\" and overview slide decks during an introductory meeting."
     unless: Formal late-stage RFP finalist committee presentations where the buyer explicitly scheduled 30+ minutes for vendor slide decks.
     instead: Compress slide context to 2–3 high-signal point-of-view slides under 9 minutes total, then transition immediately into interactive discovery or targeted problem mapping.

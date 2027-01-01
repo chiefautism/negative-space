@@ -1,5 +1,6 @@
 domain: oil_gas_offshore_pipelines
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Oil & Gas, Offshore & Pipelines
 focus: Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Shutting in an offshore oil/gas well during a kick when annular preventers/pipe rams seal the annulus while reservoir flow pressurizes a top-closed drill pipe.
+    cue: Rising trapped drill-pipe pressure against a closed annular preventer while surface axial tension appears safely within limits.
     forbid: Do NOT assume a closed-in drill pipe stays straight and centered inside a subsea Blowout Preventer (BOP) when high internal-to-external differential pressure develops, nor assume standard blind shear rams can sever pipe under those conditions.
+    unless: Differential pressure between drill pipe interior and wellbore annulus remains zero or shear rams are explicitly qualified for eccentric buckled pipe.
+    instead: Model effective compression under maximum trapped differential pressure and install dual-ram casing shear rams or centering shear blades rated for buckled off-center pipe.
     why: "Even heavy drill pipe contains minute, invisible bends whose outward side has slightly greater length and surface area; high internal-vs-external differential pressure exerts a larger force on the longer side (\"effective compression\"), buckling the pipe off-center beyond the cutting reach of blind shear ram blades."
     proof: "US CSB investigation of the April 20, 2010 Deepwater Horizon (Macondo Prospect) blowout: sealing the annular space while reservoir pressure built inside the top-closed drill pipe created differential pressure that buckled the pipe off-center via effective compression, pushing it outside the blind shear ram blades' reach and causing an 87-day, 5-million-barrel spill."
     src: https://www.youtube.com/watch?v=FCVCOWejlag
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When executing forward commodity swaps or collars to lock in E&P debt-service cash flows under margined ISDA or exchange-cleared credit support annexes.
+    cue: Forward strip rallies sharply while unhedged revolver availability shrinks fast from daily mark-to-market collateral postings.
     forbid: NEVER enter large short swap or collar derivative hedges without sizing cash/LOC revolver headroom for overnight variation-margin calls during violent upward price spikes.
+    unless: Hedge counterparties waive daily cash variation margin via first-lien collateralized right-way-risk ISDA liens with zero margin-call triggers.
+    instead: Replace margined swaps with deferred-premium put options, unsecured credit-sleeve hedges, or dedicated variation-margin LOCs stress-tested to 3x price spikes.
     why: Physical reserves in the ground are illiquid while derivative variation margin settles daily in cash; a sharp price rally triggers immediate multi-hundred-million-dollar collateral calls before wellhead revenues are collected, creating a paradoxical liquidity crisis at peak commodity prices.
     proof: During the 2022 natural gas price surge toward ~$10/mmBtu, out-of-the-money short derivative hedges forced U.S. gas producers including EQT Corporation and Chesapeake Energy to post massive overnight cash collateral and letters of credit for variation-margin calls despite holding appreciating physical gas reserves.
     src: https://www.sec.gov/Archives/edgar/data/33213/000003321323000008/eqt-20221231.htm
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When sizing, qualifying, or modeling subsea BOP shear rams under trapped high internal drill-pipe pressure differentials during a well kick or shut-in.
+    cue: Shut-in drill pipe pressure exceeds 5,000 psi across a closed annular preventer while BSR shear validation assumes centered pipe.
     forbid: NEVER assume a subsea Blind Shear Ram (BSR) will center and cleanly sever drill pipe solely because axial mechanical load is in tension or below Euler buckling limits.
+    unless: Zero internal-to-external pressure differential exists across the pipe wall and axial compression stays below buckling limits.
+    instead: Qualify BOP shear rams to API 53/BSEE off-center buckling envelopes using straight/serrated-edge blades or dual casing shear rams rather than V-blades alone.
     why: "High internal-to-external pressure differential creates bending moments (\"effective compression\") that helically buckle even axially tensioned drill pipe hard against the BOP bore wall. Angled V-shaped shearing blades cannot center a restrained off-center pipe and instead crush or puncture the pipe wall, leaving an open blowout path."
     proof: "CSB Deepwater Horizon BOP Failure Analysis Report (CSB-FINAL REPORT-BOP, June 2, 2014, pp. 6, 24, 32): axial fluid/drag forces alone would not buckle the pipe, but >6,800 psi differential pressure at the BOP (>5,850 psig surface drill-pipe pressure) yielded 104,500 lbs effective compression (Case 3D), buckling the pipe off-center so the Cameron SBR V-blade punctured rather than sealed it."
     src: https://www.csb.gov/assets/1/20/appendix_2_a__deepwater_horizon_blowout_preventer_failure_analysis1.pdf?15262
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When designing, wiring, or function-testing dual-coil redundant BOP pilot solenoids energized simultaneously by independent Subsea Electronic Modules (SEM A and SEM B).
+    cue: Single-pod function tests pass cleanly while simultaneous dual-SEM actuation produces zero hydraulic pilot movement or anomalous current draw.
     forbid: NEVER validate a dual-coil redundant AMF/deadman hydraulic solenoid using single-coil bench tests or pod-level pass/fail triggers without verifying coil polarity.
+    unless: Each pod drives an independent single-coil pilot valve with no shared magnetic core or dual-winding solenoid.
+    instead: Test dual-coil solenoids with both SEM A and SEM B energized simultaneously while verifying coil pin polarity and net plunger actuation force.
     why: Reversing pin polarity on one coil causes opposing magnetic fields to cancel to zero net plunger force whenever both redundant SEMs fire together as intended. Paradoxically, a dead battery on one SEM masks the latent defect by leaving a single coil unopposed so the valve actuates during single-fault conditions.
     proof: "CSB Macondo Investigation Report Vol. 2 (June 5, 2014, pp. 37-38): Yellow Pod high-pressure BSR solenoid Y103 had pins 1/4 wired white and 2/3 black instead of 1/3 white and 2/4 black, canceling magnetic flux when both coils fired; it only actuated on April 20, 2010 because SEM B's 9V battery died mid-sequence, and Phase I tests missed it due to mischaracterized switch logic."
     src: https://www.csb.gov/assets/1/7/vol_2_final_version.pdf
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When displacing heavy drilling mud and viscous lost-circulation-material (LCM) spacers across a closed subsea annular preventer during negative-pressure testing.
+    cue: Kill line sits dead at 0 psi while drill pipe pressure repeatedly rebounds above 1,000 psi after bleed-off attempts.
     forbid: NEVER declare a negative-pressure well-integrity test passed on zero kill-line pressure and zero flow while trapped drill-pipe pressure remains non-zero.
+    unless: Verified open communication across the wellbore shows both drill pipe and kill line reading identical zero pressure and zero bleed.
+    instead: Require zero pressure and zero flow on both drill pipe and kill line simultaneously after flushing viscous spacers, and verify open communication before testing.
     why: Under-displacing viscous spacer fluid pushes gelling material up into the narrow kill line, plugging it so formation pressure cannot reach the surface kill gauge. Operators mistake 0 psi and zero flow on the plugged kill line for a sealed barrier while 1,500 psig on the open drill pipe signals active reservoir communication.
     proof: "CSB Deepwater Horizon BOP Failure Analysis (June 2, 2014, pp. 4-5, 14): 65 bbls of dense spacer under-displaced ~1,500 ft below the BOP and ~600 ft into the kill line gelled and blocked ~800 psi surface kill-line indication while drill-pipe pressure read 1,500 psig instead of 0 psig; ignoring BOP transducers masked the live kick."
     src: https://www.csb.gov/assets/1/20/appendix_2_a__deepwater_horizon_blowout_preventer_failure_analysis1.pdf?15262
@@ -75,7 +91,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Third-party offshore producers suffering revenue or throughput interruptions after a hurricane-displaced jack-up rig sinks onto midstream subsea pipelines owned by other companies.
+    cue: "Claimant's demand asserts lost production revenue solely from a midstream carrier's damaged subsea line with zero physical damage to claimant property."
     forbid: "DO NOT expect to recover pure economic losses in maritime limitation proceedings when a sunken rig damages a third party's subsea pipeline rather than your own physical property."
+    unless: The claimant suffered direct physical damage to its own wells, platforms, or proprietary pipeline infrastructure.
+    instead: Carry business-interruption or contingent production-loss insurance and contractually allocate third-party pipeline downtime risk rather than relying on maritime tort claims.
     why: Under the maritime economic-loss rule, claimants lacking physical damage to their own property are precluded from recovering purely economic losses caused by wreckage settling atop pipelines owned by third parties (such as midstream pipeline operators), warranting summary judgment dismissal.
     proof: "In Re the Complaint of Pride Offshore, Inc. (S.D. Tex. 2011) — Court granted Pride Offshore's summary judgment motion under the economic-loss rule against Century Exploration after Hurricane Ike sank the PRIDE WYOMING onto pipelines owned by Williams Companies and Tennessee Gas Pipeline Company."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -86,7 +105,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Workers are injured in a petroleum refinery fire or explosion allegedly caused by negligent design, manufacture, and installation of process units (e.g., pre-heater/heat exchanger 6E-10 and associated valves and piping) beyond a 10-year repose window.
+    cue: Process unit commissioning date in plant engineering records predates the injury by more than 10 years.
     forbid: NEVER assume personal-injury claims against an EPC contractor for defective refinery piping and heat-exchanger installations remain viable until an explosion occurs.
+    unless: The claim falls within the statutory repose period, involves severable non-fixture equipment, or triggers an explicit fraud/concealment carve-out.
+    instead: Audit real-property improvement repose windows early and pursue claims against current plant operators, equipment manufacturers, or maintenance contractors not shielded by EPC repose.
     why: Ten-year real-property improvement statutes of repose such as Mississippi Code Annotated § 15-1-41 (1972) bar suits against the design-build contractor via summary judgment, even when plaintiffs contest legislative shortening of the period or raise Fourteenth Amendment challenges.
     proof: "Smith v. Fluor Corp., 514 So.2d 1227 (Miss. 1987): consolidated injury suits over December 26, 1983 Amerada Hess Black Creek Petroleum Refinery explosion barred at summary judgment under MCA § 15-1-41."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -97,7 +119,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When secondary recovery methods (such as CO2/miscible flooding in a unitized oil field) alter produced-gas composition routed into field residue lines.
+    cue: Rising CO2 or H2S readings in field gathering samples alongside lessor lease clauses referencing free domestic field gas.
     forbid: NEVER permit residential or lessor domestic tap-offs on oilfield residue gas return lines in fields slated for secondary-recovery operations.
+    unless: Gas passes through a dedicated commercial processing plant with continuous H2S/CO2 scrubbing and utility-grade odorization monitoring.
+    instead: Sever all residential and lessor domestic tap-offs permanently before secondary recovery begins and convert site buildings to electricity or bottled propane.
     why: Secondary recovery can sharply elevate carbon dioxide and hydrogen sulfide concentrations in field residue gas to lethal inhalation and explosion levels, and scrubbing distributed field residue lines to domestic-grade safety is technically and economically infeasible—forcing even the operator to abandon residue gas inside its own buildings.
     proof: Chevron U.S.A. Inc. v. Stoker, 666 S.W.2d 379 (Tex. App.—Eastland 1984) (secondary recovery in the SACROC Unit drove CO2 and H2S in field residue lines to undisputed unsafe levels risking explosion or death by inhalation; Chevron found no feasible method to make the residue system safe for domestic taps and converted its own buildings to electricity).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -108,7 +133,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an interstate gas transmission pipeline contracts for offshore platform maintenance (such as painting and sandblasting) on platforms unrelated to drilling wells.
+    cue: Maintenance MSA relies on boilerplate mutual indemnity in Louisiana offshore waters without documenting platform disconnection from wells.
     forbid: NEVER assume contractor indemnity clauses on unmanned Gulf of Mexico gas transmission platforms are exempt from the Louisiana Oilfield Anti-Indemnity Act.
+    unless: Undisputed platform-level evidence establishes the structure has zero functional nexus to any well and falls outside Louisiana waters/choice of law.
+    instead: Build detailed platform-by-platform factual records proving zero well connection and carry mutual additional-insured endorsements compliant with Marcel exceptions.
     why: "Even when the pipeline owns or operates zero wells and acts solely as a common-carrier transporter picking up gas at remote tailgates or offshore producers, appellate courts will reverse summary judgment exempting the contract unless detailed platform-level facts prove the work does not \"pertain to a well\" under Louisiana law."
     proof: "Transcontinental Gas Pipe Line Corp. v. Transportation Insurance (5th Cir. Feb. 20, 1992) (Fifth Circuit reversed summary judgment for Transco and remanded, holding the record was insufficient to rule as a matter of law that Louisiana's anti-indemnity statute did not bar indemnity in APS's painting/sandblasting contract for Transco's unmanned Gulf platforms)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -119,7 +147,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Conducting a negative pressure test to verify well barriers before displacing heavy drilling mud with seawater during deepwater temporary abandonment.
+    cue: "Crew invents ad-hoc explanations like \"bladder effect\" to explain away 1,400 psi on the drill pipe against a flat 0 psi kill line."
     forbid: NEVER accept a negative pressure test as a pass when drill pipe pressure builds (e.g., 1,000-1,400 psi) even if the kill line reads 0 psi with zero flow.
+    unless: A confirmed mechanical check proves the drill-pipe gauge itself is faulty while an independent wellbore transducer reads stable zero.
+    instead: Declare the negative-pressure test failed immediately whenever drill pipe pressure builds, re-spot heavy mud, and verify cement barrier integrity before displacement.
     why: Both lines communicate with the same wellbore; a viscous spacer or closed valve can plug the narrower kill line and mask live reservoir inflow, while a 1,400 psi drill pipe buildup proves hydrocarbons are leaking past the bottom cement barrier.
     proof: "Failure Point Docs & Fractograph Deepwater Horizon Macondo postmortem: drill pipe climbed to 1,400 psi while the kill line sat at 0 psi for 30 minutes; the Chemical Safety Board later proved the crew's invoked 'bladder effect' does not exist."
     src: https://www.youtube.com/watch?v=Wki1OngdIB0
@@ -130,7 +161,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Testing casing and wellhead integrity prior to underbalancing the wellbore for temporary abandonment.
+    cue: Well program waives negative inflow testing or shoe-track logging solely because the 2,500 psi positive casing test held steady.
     forbid: DO NOT treat a passing positive pressure test (e.g., holding 2,500 psi outward) as proof that production casing cement or the shoe track isolates the pay zone.
+    unless: Only casing burst integrity and surface wellhead seal tightness are being verified before an overbalanced operation.
+    instead: Run a valid negative-pressure (inflow) test plus cement evaluation logs (CBL/VDL) to confirm shoe-track cement blocks inward reservoir pressure.
     why: A positive pressure test pushes pressure outward against the steel casing and upper seals, checking casing integrity only and providing zero verification that cement below the float collar blocks inward reservoir pressure.
     proof: "Failure Point Docs Deepwater Horizon Macondo postmortem: Macondo's positive pressure test held at roughly 2,500 psi on April 20, yet failed to expose the porous, unsealed cement below the float collar."
     src: https://www.youtube.com/watch?v=IEmQOz4967U
@@ -141,7 +175,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Responding to mud erupting onto the drill floor and high-volume methane surging out of a subsea marine riser.
+    cue: Mud spurts onto the drill floor with rapid pit gain while diverter panel remains lined up to the low-pressure mud-gas separator.
     forbid: "NEVER route a high-rate blowout or surging riser gas kick into the rig's mud-gas separator instead of venting overboard downwind through the 14-inch diverter line."
+    unless: Only small, bounded entrained gas bubbles are circulating at controlled mud pump rates well within MGS liquid-seal pressure limits.
+    instead: Switch the diverter immediately to vent high-rate riser gas overboard downwind through the large-bore overboard line and shut down deck ignition sources.
     why: A mud-gas separator is sized only for minor gas pockets; blowout volumes instantly overwhelm it and dump a dense explosive methane cloud onto the main deck and into diesel generator air intakes, causing engine overspeed and explosions.
     proof: "Fractograph & Failure Point Docs Macondo postmortem: flow was routed into the mud-gas separator rather than the 14-inch overboard diverter; the separator overwhelmed within seconds and vented raw methane straight into Engine Room Three's open air intakes, detonating at 9:49 p.m."
     src: https://www.youtube.com/watch?v=Wki1OngdIB0
@@ -152,7 +189,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When pricing first-lien reserve-based loans, acquisition debt, or distressed credit over mature oil, gas, or aggregate assets with end-of-life AROs.
+    cue: "Borrower's late-life asset ratio of inactive/suspended wells to producing wells climbs while collateral valuation ignores gross ARO liabilities."
     forbid: NEVER underwrite senior secured E&P or quarry debt on the assumption that a bankruptcy receiver can disclaim dead wells and distribute profitable asset proceeds to secured lenders.
+    unless: Jurisdictional insolvency law treats decommissioning orders strictly as unsecured provable claims subordinated to perfected first-lien security.
+    instead: Deduct 100% of undiscounted asset retirement obligations (AROs) from borrowing-base collateral value and require surety bonding or escrow reserves upfront.
     why: When end-of-life abandonment obligations are classified as public regulatory duties rather than provable financial claims, receivers cannot abandon uneconomic wells under insolvency statutes, granting environmental liabilities de facto super-priority that wipes out secured creditor recoveries.
     proof: In Orphan Well Association v. Grant Thornton Ltd., 2019 SCC 5 (Redwater), the Supreme Court of Canada ruled AER abandonment and reclamation orders are non-provable public duties rather than bankruptcy claims, forcing liquidation proceeds from producing wells to pay AROs ahead of secured lenders—a rule later extended beyond oil and gas in Re Mantle Materials Group.
     src: https://www.scc-csc.ca/judgments-jugements/cb/2019/37627/
@@ -163,7 +203,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When divesting or underwriting balance-sheet liabilities for mature offshore oil and gas platforms, wells, and pipelines in federal OCS waters.
+    cue: Thinly capitalized buyer acquires mature Gulf Shelf packages relying on uncollateralized corporate ARO indemnities.
     forbid: NEVER treat a divestiture of late-life offshore Outer Continental Shelf leases with buyer ARO-assumption indemnities as a permanent release from plugging and abandonment liability.
+    unless: Regulatory agency formally releases predecessor liability upon posting of full replacement financial assurance by an investment-grade transferee.
+    instead: Require funded decommissioning trusts, irrevocable letters of credit, or third-party surety bonds sized to BOEM/BSEE P&A estimates before closing.
     why: Federal OCS decommissioning liability attaches joint-and-severally to every prior lessee in the chain of title when the obligation accrued; if a thinly capitalized buyer files Chapter 11 and returns idle blocks, BOEM/BSEE compels predecessors to fund 100% of P&A costs regardless of contractual indemnities.
     proof: "After Apache sold Gulf of Mexico Shelf assets to Fieldwood Energy for ~$3.75B in 2013, Fieldwood's August 2020 Chapter 11 (facing $9B–$12B in BOEM/BSEE decommissioning estimates) pushed ~187 leases back onto predecessors under 30 CFR § 556.604 / § 250.1701, forcing Apache to book a $1.2B contingent liability ($446M net loss) and hitting BP (~$422M) and Chevron."
     src: https://media.clarkhill.com/wp-content/uploads/2021/03/15103947/THE-FIELDWOOD-ENERGY-SAGA.pdf
@@ -174,7 +217,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When auditing full-cost upstream E&P balance sheets, net-worth loan covenants, or post-acquisition purchase price allocations during volatile commodity cycles.
+    cue: Spot prices rebound above breakeven yet trailing 12-month first-of-month averages keep dropping for another two quarters.
     forbid: NEVER ignore the 12-month trailing first-day-of-month pricing lag under SEC Regulation S-X Rule 4-10 when modeling full-cost E&P book equity and debt covenants.
+    unless: The E&P issuer reports strictly under Successful Efforts accounting (ASC 932) rather than the Full-Cost method.
+    instead: Model quarterly Rule 4-10 12-month trailing price ceilings explicitly alongside strip prices and replace book-equity covenants with proved-reserve PV-10 tests.
     why: Because the Rule 4-10 ceiling test averages 12 historical first-day-of-month prices rather than forward strips, sharp or prolonged commodity drops force cumulative non-cash write-downs that cannot be written back up when spot prices recover, permanently eroding book equity.
     proof: Under SEC Regulation S-X Rule 4-10 full-cost accounting, E&P issuers must run a quarterly ceiling test using the unweighted arithmetic average of the first-day-of-the-month commodity price for the preceding 12 months, triggering mandatory non-cash impairment write-downs whenever capitalized costs exceed the ceiling.
     src: https://www.sec.gov/Archives/edgar/data/1506932/000110465913082888/R12.htm
@@ -185,7 +231,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting upstream-midstream gathering, processing, and MVC dedication contracts tied to dedicated oil and gas acreage.
+    cue: "Dedication language covers only \"produced and saved hydrocarbons at the wellhead\" without conveying an interest in minerals in the ground."
     forbid: NEVER build dedicated midstream gathering pipelines or underwrite ship-or-pay Minimum Volume Commitments assuming acreage dedications automatically survive Chapter 11 rejection as real property covenants.
+    unless: Applicable state property law unambiguously enforces the recorded dedication as a covenant running with the mineral estate.
+    instead: Convey a real property interest in minerals in place with explicit horizontal/vertical privity under state law, or require upfront capex security/LCs.
     why: If a gathering dedication applies only to severed hydrocarbons at the wellhead or lacks strict state-law privity and real-property conveyance language, a distressed E&P debtor can reject the contract under 11 U.S.C. § 365, leaving the midstream operator with stranded pipe and a general unsecured claim.
     proof: In In re Sabine Oil & Gas Corp., the bankruptcy court authorized the debtor under 11 U.S.C. § 365 to reject midstream gathering agreements as executory contracts because under applicable Texas law they lacked horizontal/vertical privity and failed to touch and concern the mineral estate as covenants running with the land.
     src: https://www.hfblaw.com/blog/take-it-or-leave-it-gathering-agreements-in-a-post-sabine-world
@@ -196,7 +245,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring non-dilutive commodity financings via Volumetric Production Payments (VPPs), ORRIs, or mineral streaming agreements.
+    cue: Draft VPP or stream agreement includes guaranteed minimum cash payouts, make-whole default acceleration, or fixed IRR floors.
     forbid: NEVER embed lender-like default acceleration, minimum volume guarantees, or downside price floors inside a Volumetric Production Payment or metal stream intended to sit outside a bankruptcy estate.
+    unless: The agreement conveys a pure fractional mineral-in-place interest where buyer recovery depends strictly on actual reservoir output and market price.
+    instead: Transfer genuine volumetric production and commodity price risk to the buyer without minimum dollar floors or acceleration, plus file backup UCC-1/mortgage liens.
     why: "When a funder retains debt-like protections instead of bearing genuine mineral-in-place production and price risk, bankruptcy courts recharacterize the transaction as a disguised financing, pulling the revenue stream back into the debtor's estate and priming or cramming down the funder."
     proof: As analyzed in Chapter 11 litigation such as In re ATP Oil & Gas, courts evaluate risk-shifting, remedies upon default, and pricing mechanics to decide whether a purported VPP or stream conveyance is a disguised secured loan subject to the automatic stay, cramdown, DIP priming, or unsecured status if backup liens were unperfected.
     src: https://www.willkie.com/publications/2015/04/business-reorganization-and-restructuring-digest
@@ -207,7 +259,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling after-tax cash flows, gain/loss recognition, and depletion eligibility for U.S. oil, gas, and mining production-payment financings.
+    cue: Tax model excludes VPP-dedicated production volumes from operator gross income simply because closing documents are recorded as real-property deeds.
     forbid: NEVER treat a carved-out Volumetric Production Payment as an immediate asset sale for U.S. federal income tax simply because it is conveyed as a real-property interest for bankruptcy insulation.
+    unless: "The production payment is carved out strictly for mineral exploration/development under IRC 636(a) or structured as an overriding royalty lasting the property's life."
+    instead: Model carved-out VPPs under IRC 636(a) as mortgage loans for U.S. federal tax cash flows, or use a retained production payment or royalty conveyance instead.
     why: "U.S. tax law intentionally diverges from state property law: IRC § 636(a) treats a carved-out VPP as debt rather than a sale, leaving the producer taxed on future production revenues dedicated to repaying the VPP and denying the buyer cost/percentage depletion on an economic interest."
     proof: Under IRC § 636(a), a carved-out production payment is statutorily treated as a mortgage loan on the mineral property rather than an economic interest transferred out, meaning upfront cash is non-taxable loan proceeds and extracted production used to satisfy the VPP remains gross income to the operator.
     src: https://www.law.cornell.edu/cfr/text/26/1.636-1
@@ -218,7 +273,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling U.S. after-tax royalty distributions, IRC § 263(c) IDC-heavy drilling budgets, or distressed E&P tax shields.
+    cue: Aggressive upfront IDC expensing drives taxable income near zero while financial projections still book full 15% gross-revenue depletion shields.
     forbid: NEVER assume statutory oil-and-gas percentage depletion provides an unconditional tax shield during low-income or debt-restructuring years without enforcing the 65% taxable-income cap.
+    unless: "Taxpayer's net taxable income before depletion substantially exceeds 1.54x aggregate percentage depletion claims across all properties."
+    instead: Enforce the IRC 613A(d)(1) 65% taxable-income ceiling in tax models and time IDC elections or carryforwards to preserve percentage-depletion capacity.
     why: Because IRC § 613A(d)(1) caps percentage depletion at 65% of taxable income, aggressive upfront Intangible Drilling Cost expensing or commodity downturn losses shrink taxable income toward zero and strand expected percentage-depletion benefits.
     proof: "Under IRC § 613A(d)(1), an independent producer or royalty owner's aggregate oil and gas percentage depletion deduction is strictly capped at 65% of taxable income (computed before depletion and certain loss carrybacks), causing deductions to be disallowed or deferred into carryover when taxable income collapses."
     src: https://www.law.cornell.edu/uscode/text/26/613A
@@ -229,7 +287,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When managing mechanical integrity and thickness inspection intervals on carbon-steel crude-unit or hydrotreater piping in high-temperature sulfur service.
+    cue: Spot ultrasonic thickness readings look normal on elbows while historical piping logs show mixed legacy carbon-steel replacements without PMI records.
     forbid: NEVER extrapolate uniform carbon-steel sulfidation corrosion rates across high-temperature hydrocarbon piping without 100% Positive Material Identification (PMI) for silicon content.
+    unless: Operating temperature stays strictly below the sulfidation threshold (below 450 F / 230 C) or metallurgy is verified 100% Cr-Mo alloy/stainless.
+    instead: Perform 100% component-by-component Positive Material Identification (PMI) for silicon content across every high-temperature carbon-steel piping spool and weld.
     why: Low-silicon carbon steels corrode an order of magnitude faster in high-temperature sulfidation service than adjacent silicon-killed piping (e.g., ASTM A106 Gr B) in the same circuit. Spot thickness measurements on neighboring high-silicon elbows completely miss rapid wall thinning in a single low-silicon spool until rupture.
     proof: "CSB/Cal-OSHA Technical Report on Chevron Richmond (Aug 6, 2012, 8-in 4-sidecut line): Anamet metallurgical testing confirmed the 1976 carbon-steel pipe spool had very low corrosion-inhibiting silicon, suffering severe localized sulfidation thinning that ruptured and engulfed 19 workers."
     src: https://www.csb.gov/in-cooperation-with-cal-osha-csb-releases-technical-report-on-chevron-2012-pipe-rupture-and-fire-extensive-sulfidation-corrosion-noted/
@@ -240,7 +301,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When expanding hydrocarbons enter the marine riser during an escalating kick and operators choose between the MGS and overboard diverter lines.
+    cue: MGS pressure gauge spikes toward its liquid-seal blowthrough limit as mud and gas spray out of the derrick vent.
     forbid: NEVER divert a high-rate riser blowout or large hydrocarbon kick through a low-pressure Mud-Gas Separator (MGS) to avoid overboard mud discharge.
+    unless: Gas volume is a small, verified low-pressure trip/circulating bubble well within the MGS U-tube liquid seal height.
+    instead: Line up the large-bore overboard diverter away from wind and shut down all non-essential engines and ignition sources immediately upon uncontrolled riser unloading.
     why: An MGS is a low-pressure vessel built only for small amounts of entrained drilling gas; routing high-rate expanding riser gas into it blows out its liquid seals and vents explosive gas downward out of its goosenecked derrick outlet and flow lines directly onto rig ignition sources.
     proof: "BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Key Finding 6): at 21:41 on April 20, 2010, the rig crew diverted high-rate riser flow to the MGS; its 12-inch goosenecked derrick vent and auxiliary lines discharged flammable gas straight down onto the rig, enveloping decks and engine spaces within minutes."
     src: https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm
@@ -251,7 +315,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During batch startup of tall fractionators where liquid can rise above the upper dP tap while reboiler heating lowers hydrocarbon specific gravity.
+    cue: Displayed tower level climbs to 95-100% and then begins drifting smoothly downward while feed continues entering and overhead vapor remains absent.
     forbid: NEVER rely on a bottom-span differential-pressure (dP) level transmitter calibrated for cold hydrocarbon density to monitor a tall distillation tower during hot startup.
+    unless: Liquid level remains strictly between the lower and upper dP taps and transmitter calibration matches actual operating temperature density.
+    instead: Install independent high-high level switches spanning the full tower height, compensate dP transmitters for hot density, and verify mass-balance level cross-checks.
     why: A dP level transmitter measures hydrostatic head (density x height) strictly between its bottom and 9-ft upper tap; once flooded above 9 ft and heated, thermal expansion lowers fluid density below the 0.8 calibration, making the displayed percentage drop steadily while the 170-ft tower fills to its overhead vapor line and silently lifts PSVs via liquid head.
     proof: "CSB BP Texas City Final Report (March 20, 2007, Sec. 2.5.6 & Table 4): LT-5100 spanned only the bottom 9 ft at 0.8 SG; as actual liquid in the 170-ft raffinate splitter rose from 67 ft to 158 ft and reboiler return hit 307 F, LT-5100 fell steadily from 97% to 78%, blinding operators until relief valves lifted silently with liquid head."
     src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
@@ -264,6 +331,7 @@ walls:
     geo: US
     role: process_plant_operator
     if: When starting up or heating a distillation column or hydrocarbon tower equipped with a torque-tube displacer level transmitter
+    cue: Displacer level trend stays flat or dips during tower heat-up while overhead temperatures and mass input climb.
     forbid: NEVER trust a stationary or mid-span reading on a buoyancy/displacer level transmitter during unit heat-up or feed density changes without cross-checking mass balance and overhead pressure.
     unless: Unless the column uses redundant density-compensated radar or multi-point differential pressure transmitters independently verified against tank/unit mass balance.
     instead: Track feed-in versus bottoms-out flow totalizers, check differential pressure across the column height, and verify level transmitter calibration specific gravity matches actual operating temperature density.
@@ -279,6 +347,7 @@ walls:
     geo: US
     role: petroleum_driller_offshore
     if: Running a negative-pressure well-integrity inflow test and observing conflicting pressures—such as high pressure building on the drill pipe while the kill line reads zero or goes dead.
+    cue: Drill-pipe gauge stabilizes over 1,000 psi while the kill line sits flat at 0 psi after heavy spacer.
     forbid: "NEVER rationalize away an unexplained drill-pipe pressure buildup as a \"bladder effect,\" annular elastomer compression, or gauge drift just because the kill line reads zero."
     unless: Only after independent bleed-down, line flush confirmation, and mechanical isolation checks prove an upstream surface check-valve/rig pump leak rather than wellbore pressure, with a fully repeated clean zero-pressure test.
     instead: Treat any unverified positive pressure or flow anomaly on either line as a failed cement or casing barrier, bleed and flush lines to verify zero plugging by viscous spacer, and re-test until zero pressure and zero flow hold across all paths.
@@ -294,6 +363,7 @@ walls:
     geo: global
     role: petroleum_driller_offshore
     if: Encountering an unexpected, high-rate gas kick while drilling shallow top-hole marine intervals before deep surface or intermediate casing is cemented in place.
+    cue: Pit levels jump rapidly at shallow depth with low casing-shoe fracture gradient and bubbling near conductor.
     forbid: NEVER shut in the Blowout Preventer (BOP) to trap pressure on a shallow gas kick when surface casing is not yet set deep enough to withstand formation fracture pressure.
     unless: When surface/intermediate casing has been set and leak-off tested to a fracture gradient sufficient to contain full shut-in wellhead pressure safely underground without broaching.
     instead: Immediately open the large-bore overboard diverter line downwind, close the diverter packing element, pump mud at maximum rate if feasible, and prepare personnel for evacuation rather than sealing the wellbore.
@@ -309,6 +379,7 @@ walls:
     geo: global
     role: petroleum_driller_offshore
     if: Observing an anomalous trip-tank or pit-volume gain while tripping drill pipe out or back in, pausing for a flow check, and seeing zero active flow at the bell nipple.
+    cue: Cumulative trip-tank fill falls short of steel displacement even though bell-nipple flow check reads zero.
     forbid: NEVER treat a negative flow check as proof that no kick was swabbed into the wellbore and blindly resume tripping or full-rate circulating without reconciling cumulative trip-tank displacement.
     unless: When cumulative trip-tank volume matches theoretical pipe displacement within calibrated rig tolerances across multiple consecutive stands and bottoms-up returns show zero gas cut.
     instead: Reconcile stand-by-stand trip-tank fill volumes against theoretical steel displacement, treat unexplained gains as an active trapped influx, and circulate bottoms-up slowly through the choke and mud-gas separator while tracking pit totals.
@@ -324,6 +395,7 @@ walls:
     geo: global
     role: petroleum_driller_offshore
     if: Drilling deepwater wells with non-aqueous mud (OBM/SBM) where high subsea hydrostatic pressure allows formation gas to dissolve directly into the mud phase.
+    cue: Flow-show ticks up slightly or trip-gas spikes lag far behind bit depth with almost no initial pit gain.
     forbid: NEVER rely solely on large surface pit-volume gains to detect a gas kick in oil-based or synthetic-based mud (OBM/SBM) or circulate suspected gas-cut mud up an open marine riser without backpressure control.
     unless: When drilling with water-based mud (WBM) where methane has negligible solubility and expands directly as free gas bubbles, or on surface-BOP land/platform rigs without a marine riser.
     instead: Track subtle flow-out, PWD annular pressure, and compressibility trends continuously, and route suspected bottoms-up through a Riser Gas Handling (RGH) or MPD closed-loop backpressure and mud-gas separator system before gas reaches the slip joint.
@@ -339,6 +411,7 @@ walls:
     geo: global
     role: petroleum_driller_offshore
     if: Seeing unexpected return flow and pit gains immediately after shutting off mud pumps for a connection in a tight-margin hole section that showed minor losses while circulating.
+    cue: Return flow at connections fails to taper off smoothly to zero or pit gain continues climbing statically.
     forbid: "NEVER assume post-pump-off flowback or pit gain is harmless \"wellbore ballooning\" (wellbore breathing) and keep drilling ahead without shutting in to confirm pressure stabilization and fluid identity."
     unless: When real-time MPD Coriolis mass-balance metering and downhole PWD data have already fingerprinted an exact, repeatable pump-on loss / pump-off return signature with zero hydrocarbon indicators under formal well-control supervision.
     instead: Shut in the well first, track whether shut-in drill-pipe and casing pressures stabilize cleanly without rising, verify whether flowback rate decays toward zero, and check bottoms-up for gas, oil sheen, or chloride spikes before calling it ballooning.
@@ -353,7 +426,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When attempting thermal remediation (hot-oiling, trace heating, or direct electrical heating) of a trapped hydrate plug in piping or subsea jumpers.
+    cue: Local pipe wall heats rapidly at the plug midpoint while upstream and downstream pressure gauges remain stationary and unvented.
     forbid: DO NOT apply external heat to the midsection of an unvented hydrate plug whose upstream and downstream faces remain bonded and impermeable.
+    unless: Only a single end face is open to a verified low-pressure vent path with unobstructed gas escape and zero trapped downstream plug.
+    instead: Depressurize the pipeline symmetrically from both ends while keeping the plug intact, or melt strictly from an open, vented end face.
     why: Dissociating hydrate liberates massive volumes of gas per unit solid; if heating occurs internally or mid-plug while impermeable hydrate end caps remain frozen to the pipe wall, the trapped pocket of liberated gas builds extreme localized pressure and bursts the pipe wall from within.
     proof: "GATE Energy Flow Assurance Technical Analysis (\"Hydrates: Prediction, Mitigation & Remediation Techniques\"): external heating liberates large volumes of gas inside the center of a non-porous hydrate plug while both ends remain sealed, overpressurizing and bursting the pipeline locally."
     src: https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques
@@ -366,6 +442,7 @@ walls:
     geo: global
     role: process_plant_operator
     if: When breaking vacuum, pulling manways, or ventilating distillation towers, drums, or trays after shutdown in H2S-bearing process service
+    cue: Dark rust-like scale flakes dry inside the manway and give off a faint sulfur smell or hot spot on air entry.
     forbid: NEVER open a tower, vessel, or filter in sour (H2S) or sulfur-bearing hydrocarbon service to atmospheric air without first wetting down or chemically passivating internal iron sulfide (FeS) scale.
     unless: Unless the vessel is kept under positive nitrogen purge throughout opening/inspection by supplied-air specialists with zero hydrocarbon residue present.
     instead: Chemically wash or steam-strip hydrocarbons first, keep internal trays and scale continuously wet with water or oxidizing/passivating wash during air introduction, and monitor vessel skin/internal temperatures for hot spots before entry.
@@ -381,6 +458,7 @@ walls:
     geo: US
     role: petroleum_driller_offshore
     if: Milling out a bridge plug or downhole mechanical barrier during offshore workover or plug-and-abandonment (P&A) operations where trapped pressure may sit beneath the plug.
+    cue: Returns show slight gas bubbles or torque fluctuates smoothly as mill approaches the final few inches of plug.
     forbid: NEVER mill through a downhole bridge plug assuming hydrostatic mud column weight alone will contain trapped below-plug pressure, or ignore upward thrust risk when only inches of plug remain.
     unless: When a verified pressure-equalizing prong has been shifted and confirmed static at zero differential across the plug prior to milling.
     instead: Equalize or bleed pressure across the plug if ported, confirm containment and mud density for worst-case trapped below-plug pressure, keep personnel clear of the rotary ejection line, and stage final inches under snubbing/BOP control.

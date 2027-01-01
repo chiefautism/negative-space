@@ -2,7 +2,8 @@
 """
 Rebuild all derived artifacts from the pure-YAML single source of truth:
   data/domains/*.yaml + data/oracles.yaml
-    -> data/index.yaml          (compact <=170-line always-on agent map)
+    -> data/index.yaml          (compact <=170-line always-on agent map + kind/hybrid/wicked env)
+    -> data/roles.yaml          (compact lookup index of all role: & geo: tags)
     -> trees/*.yaml + README.md (flagship Experience Trees in native YAML)
     -> EPISTEMIC_AUDIT.md
     -> README.md
@@ -28,6 +29,102 @@ PURGED_WIKIPEDIA_COUNT = 1392
 
 VALID_PROOF_MODES = ("code_provable", "informal_only")
 VALID_STPA_MODES = ("omitted", "wrong_regime", "bad_timing", "overdone")
+VALID_ENVS = ("kind", "hybrid", "wicked")
+
+# Robin Hogarth learning-environment classification across all 85 domains:
+#   kind   = fast, unambiguous feedback / invariant math, physics, hardware, protocol, or safety laws
+#   hybrid = hard physical/technical/legal core wrapped in delayed operational, clinical, or human feedback
+#   wicked = delayed, noisy, survivorship-biased, or adversarial feedback (high risk of Normalization of Deviance)
+DOMAIN_ENV: dict[str, str] = {
+    # kind (27)
+    "accounting_audit_forensics_tax": "kind",
+    "automotive_mechanics_transport": "kind",
+    "aviation_piloting_atc": "kind",
+    "chemistry_lab_industrial_safety": "kind",
+    "chess_esports_competitive_strategy": "kind",
+    "compilers_pl_formal_verification": "kind",
+    "cryptography_math_protocols": "kind",
+    "databases_storage_internals": "kind",
+    "defi_web3_smart_contracts": "kind",
+    "dentistry_ophthalmology_derm": "kind",
+    "energy_hardware_ee": "kind",
+    "gpu_hpc_distributed_ml_infra": "kind",
+    "hardware_embedded_firmware": "kind",
+    "maritime_naval_shipping": "kind",
+    "math": "kind",
+    "metallurgy_welding_machining_cnc": "kind",
+    "optics_lasers_photonics": "kind",
+    "pharma_wetlab_bioprocessing": "kind",
+    "physics_engineering": "kind",
+    "rail_transit_high_speed": "kind",
+    "robotics_control_drones": "kind",
+    "security_opsec": "kind",
+    "semiconductors_vlsi_asic": "kind",
+    "space_aerospace_orbital": "kind",
+    "surgery_clinical_diagnostics": "kind",
+    "telecommunications_networking_rf": "kind",
+    "veterinary_animal_husbandry": "kind",
+    # hybrid (31)
+    "agriculture_food_ecology": "hybrid",
+    "ai_ml_data": "hybrid",
+    "antitrust_ip_patents_licensing": "hybrid",
+    "archaeology_museums_archival_preservation": "hybrid",
+    "architecture_acoustics_hvac": "hybrid",
+    "bio_medicine": "hybrid",
+    "cloud_devops_sre_incidents": "hybrid",
+    "crisis_emergency_disaster_response": "hybrid",
+    "cyber_social_engineering_fraud": "hybrid",
+    "education_performance": "hybrid",
+    "energy_grid_oil_renewables": "hybrid",
+    "forestry_wildfire_water_resources": "hybrid",
+    "immigration_global_tax_mobility": "hybrid",
+    "law_contracts": "hybrid",
+    "linguistics_translation_cross_culture": "hybrid",
+    "manufacturing": "hybrid",
+    "mining_geology_tunneling": "hybrid",
+    "music_audio_production": "hybrid",
+    "nutrition_metabolism_longevity": "hybrid",
+    "oil_gas_offshore_pipelines": "hybrid",
+    "philosophy_epistemology_reasoning": "hybrid",
+    "photography_film_visual_design": "hybrid",
+    "product_ux_design": "hybrid",
+    "programming": "hybrid",
+    "publishing_journalism_academic_research": "hybrid",
+    "real_estate_construction": "hybrid",
+    "sports_athletics_biomechanics": "hybrid",
+    "supply_chain_logistics": "hybrid",
+    "supply_procurement_vendor_mgmt": "hybrid",
+    "travel_survival_expeditions": "hybrid",
+    "urban_planning_transport": "hybrid",
+    # wicked (27)
+    "art_writing_craft_creativity": "wicked",
+    "business_bankruptcy": "wicked",
+    "dating_social": "wicked",
+    "diplomacy_governance_institutions": "wicked",
+    "ecommerce_marketplaces_networks": "wicked",
+    "economics_macro_policy": "wicked",
+    "fashion_textiles_apparel_consumer": "wicked",
+    "fundraising_vc_ma": "wicked",
+    "gamedev_media_creator": "wicked",
+    "hiring_management": "wicked",
+    "hospitality_retail_restaurants": "wicked",
+    "insurance_actuarial_underwriting": "wicked",
+    "intelligence_osint_counterintel": "wicked",
+    "investing_trading": "wicked",
+    "marketing": "wicked",
+    "mental_health_burnout_habits": "wicked",
+    "military_geopolitics": "wicked",
+    "negotiation_game_theory": "wicked",
+    "open_source_communities_governance": "wicked",
+    "parenting_pedagogy_child_dev": "wicked",
+    "personal_finance_career": "wicked",
+    "philanthropy_nonprofits_effective_aid": "wicked",
+    "poker_betting_decision_under_risk": "wicked",
+    "pr_crisis_journalism_reputation": "wicked",
+    "public_speaking_persuasion_debate": "wicked",
+    "real_world_ops_events_venues": "wicked",
+    "sales": "wicked",
+}
 
 HARNESS_META = [
     ("exploit_poc_repro", "Exploit / Security / Fuzz PoC", "Executable smart-contract fork exploit, auth/web/memory reproducer, or differential fuzz harness", "`foundry`, `pwntools`, `cargo-fuzz`, `atheris`, `pytest`"),
@@ -302,6 +399,8 @@ def _emit_wall_fields(lines: list[str], x: dict, indent: str = "    ", include_s
     if x.get("confirmations") and int(x["confirmations"]) > 1:
         lines.append(f"{indent}confirmations: {int(x['confirmations'])}")
     lines.append(f"{indent}if: {ystr(x['if'])}")
+    if x.get("cue"):
+        lines.append(f"{indent}cue: {ystr(x['cue'])}")
     lines.append(f"{indent}forbid: {ystr(x['forbid'])}")
     if x.get("unless"):
         lines.append(f"{indent}unless: {ystr(x['unless'])}")
@@ -330,9 +429,13 @@ def write_domain_yaml(path: Path, doc: dict) -> None:
     d_cp = sum(1 for x in items if x["proof_mode"] == "code_provable")
     d_inf = len(items) - d_cp
     d_s3 = sum(1 for x in items if int(x["surprisal"]) >= 3)
+    dom = doc["domain"]
+    if dom not in DOMAIN_ENV:
+        raise SystemExit(f"Missing DOMAIN_ENV entry for domain: {dom}")
     lines = [
-        f"domain: {doc['domain']}",
+        f"domain: {dom}",
         f"pillar: {doc['pillar']}",
+        f"env: {DOMAIN_ENV[dom]}",
         f"title: {ystr(doc['title'])}",
         f"focus: {ystr(doc['focus'])}",
         "stats:",
@@ -449,14 +552,20 @@ def main() -> None:
     unique_urls: set[str] = set()
     with_unless = 0
     with_instead = 0
+    with_cue = 0
     with_geo = 0
     with_role = 0
-    unique_roles: set[str] = set()
+    role_counts: Counter[str] = Counter()
+    role_domains: dict[str, Counter[str]] = defaultdict(Counter)
+    geo_counts: Counter[str] = Counter()
+    geo_domains: dict[str, Counter[str]] = defaultdict(Counter)
     multi_confirmed = 0
 
     for p in domain_files:
         doc = load_yaml(p)
         dom = doc["domain"]
+        if dom not in DOMAIN_ENV:
+            raise SystemExit(f"Missing DOMAIN_ENV classification for {dom}")
         write_domain_yaml(p, doc)
         domain_docs[dom] = doc
         for w in doc["walls"]:
@@ -478,16 +587,26 @@ def main() -> None:
                 with_unless += 1
             if w.get("instead"):
                 with_instead += 1
+            if w.get("cue"):
+                with_cue += 1
             if w.get("geo"):
+                g = str(w["geo"]).strip()
                 with_geo += 1
+                geo_counts[g] += 1
+                geo_domains[g][dom] += 1
             if w.get("role"):
+                r_slug = str(w["role"]).strip()
                 with_role += 1
-                unique_roles.add(str(w["role"]))
+                role_counts[r_slug] += 1
+                role_domains[r_slug][dom] += 1
             if int(w.get("confirmations", 1)) > 1:
                 multi_confirmed += 1
             unique_urls.add(w["src"])
             for eu in w.get("extra_src") or []:
                 unique_urls.add(eu)
+
+    unique_roles = set(role_counts.keys())
+    unique_geos = set(geo_counts.keys())
 
     oracle_doc = load_yaml(DATA / "oracles.yaml")
     oracle_tools = oracle_doc["tools"]
@@ -507,10 +626,11 @@ def main() -> None:
     for dom, doc in sorted(domain_docs.items()):
         by_pillar_doms[doc["pillar"]].append(doc)
 
+    env_counts = Counter(DOMAIN_ENV[dom] for dom in domain_docs)
     idx_lines = [
         "# negative-space — Compact Always-On Domain Index (<170 lines)",
-        "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
-        "version: 5.8.0",
+        "# Pure YAML data repo: grep data/roles.yaml, data/domains/<domain>.yaml, or trees/<domain>.yaml directly (zero CLI, zero install).",
+        "version: 6.0.0",
         "stats:",
         f"  total_walls: {total}",
         f"  code_provable: {cp_count}",
@@ -520,6 +640,7 @@ def main() -> None:
         f"  foundational_s1: {surprisals[1]}",
         f"  with_unless_boundary: {with_unless}",
         f"  with_instead_escape: {with_instead}",
+        f"  with_early_cue: {with_cue}",
         f"  with_geo_tag: {with_geo}",
         f"  with_role_tag: {with_role}",
         f"  unique_roles: {len(unique_roles)}",
@@ -527,6 +648,7 @@ def main() -> None:
         f"  layer0_oracles: {oracle_count}",
         f"  oracle_tools: {oracle_tools_count}",
         f"  domains: {len(domain_docs)}",
+        f"  domain_envs: {{kind: {env_counts['kind']}, hybrid: {env_counts['hybrid']}, wicked: {env_counts['wicked']}}}",
         f"  trees: {len(built_trees)}",
         f"  unique_urls: {len(unique_urls)}",
         f"  purged_obvious: {PURGED_OBVIOUS_COUNT}",
@@ -536,6 +658,7 @@ def main() -> None:
     for bt in built_trees:
         idx_lines.append(f"  - trees/{bt['domain']}.yaml  # {bt['total']} walls ({bt['s3']} S3)")
     idx_lines.append("oracles: data/oracles.yaml")
+    idx_lines.append("roles: data/roles.yaml")
     idx_lines.append("pillars:")
 
     manifest_pillars = []
@@ -555,7 +678,8 @@ def main() -> None:
             d_s3 = sum(1 for x in items if int(x["surprisal"]) >= 3)
             d_cp_pct = round(100.0 * d_cp / max(len(items), 1), 1)
             rel_path = f"data/domains/{dom}.yaml"
-            idx_lines.append(f"    {dom}: {{file: {rel_path}, n: {len(items)}, cp: {d_cp}, s3: {d_s3}}}")
+            dom_env = DOMAIN_ENV[dom]
+            idx_lines.append(f"    {dom}: {{file: {rel_path}, env: {dom_env}, n: {len(items)}, cp: {d_cp}, s3: {d_s3}}}")
             top_h = Counter(x["harness"] for x in items if x["proof_mode"] == "code_provable" and x.get("harness")).most_common(2)
             top_h_str = ", ".join(f"`{h}` ({c})" for h, c in top_h) if top_h else "—"
             domain_audit_rows.append({
@@ -591,6 +715,29 @@ def main() -> None:
         })
 
     (DATA / "index.yaml").write_text("\n".join(idx_lines) + "\n", encoding="utf-8")
+
+    # Generate compact data/roles.yaml (role: & geo: lookup table so agents never guess slugs)
+    role_lines = [
+        "# negative-space — Profession (role:) & Regional/Market (geo:) Tag Lookup",
+        "# Grep this file first (`rg -i <term> data/roles.yaml`), then grep exact slugs in data/domains/.",
+        "version: 6.0.0",
+        "stats:",
+        f"  total_role_walls: {with_role}",
+        f"  unique_roles: {len(unique_roles)}",
+        f"  total_geo_walls: {with_geo}",
+        f"  unique_geos: {len(unique_geos)}",
+        "geos:",
+    ]
+    for g_key, g_n in sorted(geo_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        top_doms = [d for d, _ in geo_domains[g_key].most_common(4)]
+        doms_flow = "[" + ", ".join(top_doms) + "]"
+        role_lines.append(f"  {ystr(g_key)}: {{n: {g_n}, domains: {doms_flow}}}")
+    role_lines.append("roles:")
+    for r_key, r_n in sorted(role_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        top_doms = [d for d, _ in role_domains[r_key].most_common(4)]
+        doms_flow = "[" + ", ".join(top_doms) + "]"
+        role_lines.append(f"  {ystr(r_key)}: {{n: {r_n}, domains: {doms_flow}}}")
+    (DATA / "roles.yaml").write_text("\n".join(role_lines) + "\n", encoding="utf-8")
 
     # Generate EPISTEMIC_AUDIT.md
     code_dom = sorted([d for d in domain_audit_rows if d["code_provable_pct"] >= 60.0], key=lambda x: (-x["code_provable_pct"], -x["total"]))
@@ -673,7 +820,8 @@ def main() -> None:
         f"> Pure-YAML negative-space dataset: {total:,} epistemically partitioned, 100% primary-blood failure walls (0% Wikipedia; {cp_count:,} code-provable across 13 executable harnesses + {inf_count:,} irreducible informal-only postmortems; {s3_count:,} counter-intuitive Diamond S3; {PURGED_OBVIOUS_COUNT:,} obvious filler & {PURGED_WIKIPEDIA_COUNT:,} Wikipedia rows purged) + {oracle_count:,} offloaded static CLI oracle routes across {oracle_tools_count} tools, stored as {len(domain_docs)} clean YAML files + {len(built_trees)} native YAML Experience Trees. Zero custom CLI, zero install.",
         "",
         "## Agent-First Entry Points (Pure YAML — Built for `rg`, `yq` & Direct File Reads)",
-        f"- [data/index.yaml](data/index.yaml): Compact always-on map of all {len(domain_docs)} domain YAML files & stats (<170 lines)",
+        f"- [data/index.yaml](data/index.yaml): Compact always-on map of all {len(domain_docs)} domain YAML files, `env: kind|hybrid|wicked` tags & stats (<170 lines)",
+        f"- [data/roles.yaml](data/roles.yaml): Exact lookup index of all {len(unique_roles)} `role:` profession tags & {len(unique_geos)} `geo:` market/region tags",
         f"- [data/oracles.yaml](data/oracles.yaml): {oracle_count:,} offloaded static-analyzer rules grouped by {oracle_tools_count} deterministic CLI tools",
         f"- [trees/README.md](trees/README.md): {len(built_trees)} flagship Domain Experience Trees in native nested YAML (`trees/*.yaml`)",
         "- [skill/SKILL.md](skill/SKILL.md): Drop-in pure-YAML Agent Skill for Claude Code / Codex / Cursor / Antigravity",
@@ -710,6 +858,8 @@ def main() -> None:
         extra_badges.append(f"**`{with_unless:,}`** `unless:` regime boundaries")
     if with_instead:
         extra_badges.append(f"**`{with_instead:,}`** `instead:` structural escapes")
+    if with_cue:
+        extra_badges.append(f"**`{with_cue:,}`** `cue:` early warning signs")
     if with_geo:
         extra_badges.append(f"**`{with_geo:,}`** `geo:` regional/market daily-ops tags")
     if with_role:
@@ -761,8 +911,9 @@ def main() -> None:
         "```bash",
         "git clone https://github.com/chiefautism/negative-space.git && cd negative-space",
         "",
-        "# 0. Orient in <170 lines (fits always-on agent map budget)",
+        "# 0. Orient in <170 lines (domains + env: kind|hybrid|wicked) & look up exact role:/geo: slugs",
         "cat data/index.yaml",
+        "rg -i \"founder|agency|plumber|hvac|sre|RU|US|CN\" data/roles.yaml",
         "",
         "# 1. Check Layer 0 deterministic CLI oracles FIRST",
         "rg -i -C 3 \"reentrancy|sql|migration|unsafe|shell\" data/oracles.yaml | head -n 45",
@@ -818,7 +969,8 @@ def main() -> None:
         "├── data/",
         f"│   ├── domains/*.yaml       # {len(domain_docs)} canonical domain YAML files ({total:,} primary-blood walls, Diamond S3 sorted first)",
         f"│   ├── oracles.yaml         # {oracle_count:,} offloaded static-analyzer rules grouped by {oracle_tools_count} deterministic CLI tools",
-        "│   └── index.yaml           # Compact always-on map (<170 lines) of every domain, tree & count",
+        f"│   ├── roles.yaml           # Exact lookup index of {len(unique_roles)} profession role: tags & {len(unique_geos)} geo: tags",
+        "│   └── index.yaml           # Compact always-on map (<170 lines) of every domain, env: kind|hybrid|wicked, tree & count",
         f"├── trees/                   # {len(built_trees)} flagship Experience Trees in native nested YAML (stage -> criterion -> walls[])",
         "├── skill/SKILL.md           # Drop-in pure-YAML agent skill (Three-Layer Epistemic Rule + native rg/yq recipes)",
         "├── scripts/",
@@ -837,6 +989,7 @@ def main() -> None:
         "```yaml",
         "domain: cryptography_math_protocols",
         "pillar: 01-computing-and-math",
+        "env: kind",
         "title: Cryptographic Protocols, ZK & MPC",
         "walls:",
         "  - id: CRYPTO-041",
@@ -849,6 +1002,7 @@ def main() -> None:
         "    stage: 05_zk_circuits_fiat_shamir",
         "    stpa: omitted",
         "    if: Compiling an interactive zero-knowledge proof (Bulletproofs, Plonk, Girault) into a non-interactive proof via Fiat-Shamir.",
+        "    cue: Challenge hash call only absorbs prover commitment bytes while public inputs or VK sit outside the transcript helper.",
         "    forbid: NEVER omit public inputs or initial commitment elements from the Fiat-Shamir transcript hash before deriving challenge scalars.",
         "    unless: Protocol runs interactively with a live verifier sending fresh uniform random challenges after receiving all commitments.",
         "    instead: Bind domain separator, circuit VK, all public inputs, and every round commitment sequentially into a structured transcript (e.g., Merlin/Sponge) before squeezing challenges.",
@@ -864,9 +1018,9 @@ def main() -> None:
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     print(
-        f"REBUILT PURE-YAML CORPUS: {total:,} 100% primary-blood walls across {len(domain_docs)} YAML files "
+        f"REBUILT PURE-YAML CORPUS v6.0.0: {total:,} 100% primary-blood walls across {len(domain_docs)} YAML files "
         f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3 | "
-        f"unless:{with_unless} | instead:{with_instead} | geo:{with_geo} | role:{with_role} ({len(unique_roles)} roles) | multi:{multi_confirmed}) + "
+        f"unless:{with_unless} | instead:{with_instead} | cue:{with_cue} | geo:{with_geo} ({len(unique_geos)}) | role:{with_role} ({len(unique_roles)} roles) | multi:{multi_confirmed}) + "
         f"{oracle_count:,} Layer-0 oracles across {oracle_tools_count} tools + {len(built_trees)} YAML trees ({len(unique_urls):,} unique URLs)"
     )
 

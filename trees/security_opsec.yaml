@@ -23,7 +23,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When writing or porting privilege-check or root-ownership logic in C/OpenSSL targeting HPE NonStop NSX and NSE platforms.
+        cue: C privilege check hardcodes getuid() == 0 or geteuid() == 0 in a cross-platform build targeting HPE NonStop platforms.
         forbid: Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
+        unless: Unless the codebase is strictly restricted to standard POSIX targets where UID 0 is guaranteed to be the sole superuser ID.
+        instead: Abstract root-UID checks behind platform-aware macros or helper functions (checking UID 65535 on HPE NonStop NSX/NSE alongside standard POSIX UID 0).
         why: NonStop assigns UID `65535` to the root user instead of the POSIX-standard `0`, so any guard assuming `uid == 0` is root misidentifies privileged execution or fails to recognize root.
         proof: "GitHub issue openssl/openssl#5087 (\"Assistance request: setting up for NonStop platform support\") documents that the NonStop NSX and NSE OpenSSL port (`Configurations/x-nonstop.conf`) must alter root ID handling because root on NonStop is `65535` rather than `0`."
         src: https://github.com/openssl/openssl/issues/5087
@@ -36,6 +39,7 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Choosing Argon2 variants and iteration counts for memory-hard password storage against offline cracking hardware.
+        cue: Password-hashing config specifies Argon2i with t=1 or t=2 instead of Argon2id or higher pass counts.
         forbid: DO NOT use 1-pass or 2-pass Argon2i when defending against GPU/ASIC time-memory tradeoff (TMTO) brute-force attacks.
         unless: Memory/pass budgets are fixed and Argon2id is unavailable, in which case migrate to scrypt with high cost N.
         instead: Use Argon2id with at least 3-4 passes and >=64 MiB RAM, or >=4-pass Argon2i when side-channel immunity is strictly required.
@@ -50,7 +54,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When administering or scripting changes to role-based access systems where high-level system flags implicitly auto-enable lower-level object permissions.
+        cue: Admin script flips ModifyAllData=true on existing profiles in production without backing up individual objectPermissions XML metadata first.
         forbid: NEVER toggle or patch a composite superuser permission flag on existing profiles without snapshotting per-object CRUD permissions first, as enabling and later revoking it mutates dependent object flags irreversibly.
+        unless: Unless the RBAC system natively snapshots pre-mutation per-object grants or uses additive permission sets without cascade-overwriting profiles.
+        instead: Export and version-control full per-object CRUD/FLS permission snapshots before any profile change, and modify permissions via scoped Permission Sets instead.
         why: Enabling a composite flag like Modify All Data automatically flips Read, Create, Edit, and Delete across all standard and custom objects; simply unchecking the top-level flag later cannot infer the prior per-object baseline, leaving profiles either over-privileged or stripped blank.
         proof: "Salesforce KB 000384401 & May 17, 2019 Pardot incident: Toggling Modify All Data cascades across dependent object-level CRUD permissions, so rolling back the errant DML script left customer orgs stripped of baseline object permissions requiring manual profile reconstruction."
         src: https://help.salesforce.com/s/articleView?id=000384401&language=en_US&type=1
@@ -63,6 +70,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Deploying or auditing internal Windows PKI web-enrollment endpoints alongside default domain coercion-capable RPC services
+        cue: IIS /certsrv virtual directory shows Extended Protection disabled or Off while domain RPC coercion services remain reachable.
         forbid: NEVER leave Active Directory Certificate Services HTTP web enrollment enabled without Extended Protection for Authentication
         unless: ADCS web enrollment endpoints are completely removed from the domain and unavailable on the network.
         instead: Disable legacy ADCS HTTP web enrollment or enforce Extended Protection for Authentication (EPA) over HTTPS alongside NTLM-coercion mitigations.
@@ -79,6 +87,7 @@ stages:
         geo: global
         role: redteam_ciso
         if: Installing electronic strike or maglock doors controlled by interior passive infrared Request-to-Exit sensors
+        cue: Blue/green request-to-exit PIR lens aims downward toward wide under-door or sidelight gaps visible from the exterior hallway.
         forbid: NEVER mount unshielded passive infrared Request-to-Exit (REX) sensors above doors with exterior-facing gaps.
         unless: Hermetically sealed door frames with zero gap line-of-sight and mechanical crash-bar egress switches.
         instead: Replace PIR REX triggers with mechanical push-to-exit bars or shroud sensors with angled baffles and dual-sensor logic.
@@ -94,6 +103,7 @@ stages:
         harness: proverif_tamarin
         stpa: omitted
         if: Serving post-login or utility redirect routes on the same domain registered as an authorized OAuth/OpenID redirect_uri.
+        cue: Whitelisted OAuth redirect domain exposes a /redirect?next= endpoint that preserves incoming code or access_token URL fragments.
         forbid: NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
         unless: OAuth responses use a confidential authorization-code flow bound to PKCE and exact state/redirect matching without forwarding tokens.
         instead: Restrict OAuth redirect_uri targets to exact static paths on domains without open redirects and validate destination URLs against a strict allowlist.
@@ -109,7 +119,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Implementing or configuring builder APIs wrapping Win32 CreateNamedPipe or OS IPC descriptors where default security flags like reject_remote_clients coexist with mode options.
+        cue: Builder setter assigns self.pipe_mode = mode directly instead of masking flags, silently clobbering reject_remote_clients defaults.
         forbid: NEVER overwrite an entire OS-handle bitmask or mode field inside a fluent builder setter when orthogonal security flags share that underlying parameter.
+        unless: Unless each security option lives in its own dedicated struct field and flags are only combined atomically at final OS handle creation.
+        instead: Preserve orthogonal security bits via bitwise OR/mask updates on the underlying flags field rather than overwriting the entire mode parameter on unrelated setters.
         why: Calling an unrelated mode setter later (e.g., pipe_mode) re-initializes the shared flag word and silently resets reject_remote_clients from true back to false, exposing local pipes over SMB shares.
         proof: tokio-rs/tokio GHSA-7rrj-xr53-82p7 (CVE-2023-22466)
         src: https://github.com/tokio-rs/tokio/security/advisories/GHSA-7rrj-xr53-82p7
@@ -123,6 +136,7 @@ stages:
         geo: global
         role: redteam_ciso
         if: Retrofitting electronic access control onto interior doors equipped with mechanical lever handles
+        cue: Badge-controlled inward-swinging door shows a visible daylight gap around the strike plate and an unshrouded interior lever handle.
         forbid: NEVER install electronic badge locks on inward-swinging lever doors without latch guards and tight bottom sweeps.
         unless: Fail-secure deadbolts or exit-side hardware physically shielded behind solid door-frame geometry.
         instead: Install full-length astragal latch guards, tight under-door sweeps, and shrouded lever hardware that prevents mechanical reach-through.
@@ -1088,6 +1102,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Executing privileged, sandboxed, or multi-tenant code on processors with speculative branch prediction or machine clears.
+        cue: Static audit or assembly shows secret-indexed array load immediately following a conditional branch without an LFENCE or mask barrier.
         forbid: NEVER guard secret-dependent memory accesses solely with conditional or indirect branches across trust boundaries.
         unless: All code sharing the address space and predictor domain belongs to the same trust boundary.
         instead: Apply speculative load hardening (SLH/lfence/index masking) on secret-dependent accesses or isolate untrusted code in separate address spaces.
@@ -1104,6 +1119,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Running cross-domain workloads on CPUs with fast store-forwarding predictors or microcode-assist fault paths.
+        cue: Microarchitectural audit finds cross-domain memory loads sharing cache-line offsets after store instructions without serialization or L1D flush.
         forbid: NEVER assume hardware store-to-load forwarding or fault recovery isolates stale secrets from transient dependent loads.
         unless: Hardware is confirmed unaffected by store-forwarding/assist leakage or never runs cross-domain workloads.
         instead: Flush CPU microarchitectural buffers on domain switches, disable SMT across trust boundaries, and apply vendor microcode patches.
@@ -1120,7 +1136,10 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Rendering untrusted filenames or messages in approval dialogs or invoking CLI tools like mail from privileged wrappers
+        cue: UI layer calls stripAnsi(filename) inside the confirmation modal component while passing the unmodified original string to spawn or exec.
         forbid: DO NOT strip ANSI escape sequences only for UI display while passing the raw string downstream
+        unless: Unless downstream consumers operate strictly on binary-safe non-terminal APIs that never parse escape sequences or control bytes.
+        instead: Reject or canonically sanitize control and ANSI escape bytes across the entire data pipeline before both UI rendering and downstream execution.
         why: Display-only sanitization hides control characters from the user while downstream terminals or non-interactive programs execute the retained escape sequences.
         proof: "CWE-150; CVE-2024-27936 (dialog strips ANSI escapes from filename display while preserving raw escapes in target path); CVE-2002-0542; CVE-2000-0703. | Also confirmed by: CWE-150 / CVE-2024-27936 (JS app strips ANSI sequences in permission dialog display while preserving them in the underlying filename)"
         src: https://cwe.mitre.org/data/definitions/150.html
@@ -1134,7 +1153,9 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Lifting guest-controlled lists or nested structures (e.g., WIT list<list<T>> where T is a single-case no-payload variant) across an execution-metered boundary.
+        cue: Deserializer fuel cost multiplies len * sizeof(T) without checking sizeof(T) == 0 or tracking visited pointer counts across nested lists.
         forbid: NEVER meter FFI or hostcall deserialization cost solely by multiplying element count by sizeof(host_type) when zero-sized types (ZSTs) can appear in nested lists.
+        unless: Unless fuel metering charges a non-zero minimum per-element traversal and nesting depth/alias amplification are bounded.
         instead: Charge deterministic fuel per structural element and nesting node during FFI/WIT lifting regardless of host sizeof() or ZST payload size.
         why: ZST elements charge zero fuel while still forcing per-element validation, and multiple outer elements can alias the same inner guest memory slice, amplifying 1 MiB of fuel into 2^31 validation steps that stall the host thread uninterruptibly.
         proof: "bytecodealliance/wasmtime GHSA-fc7q-w4mv-833p | Also confirmed by: RUSTSEC-2026-0648 (GHSA-fc7q-w4mv-833p) in wasmtime"
@@ -1149,7 +1170,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Auditing or fuzzing heterogeneous CPU-GPU CUDA software stacks for memory-safety bugs.
+        cue: GPU fuzzing harness transpiles __global__ kernels into host pthreads, missing out-of-bounds shared-memory and warp race bugs.
         forbid: Do NOT fuzz or test CUDA programs for exploitable memory-safety vulnerabilities by translating GPU kernels to run on CPUs.
+        unless: Unless the target vulnerability lies strictly in host-side C++ launcher logic completely independent of GPU memory spaces or warp execution.
+        instead: Run GPU-native fuzzing directly on real CUDA hardware/runtimes (tracking GPU global/shared/local memory bounds and warp divergence) rather than CPU translation.
         why: Translating CUDA code to CPU execution strips away GPU-specific architectural semantics and memory behavior, creating unfaithful test executions that miss real GPU-side vulnerabilities.
         proof: "arXiv:2603.05725v1 (\"Challenges and Design Considerations for Finding CUDA Bugs Through GPU-Native Fuzzing\") showed that current GPU bug-finding approaches relying on CPU translation perform unfaithful program execution that fails to capture CPU-GPU architectural differences, motivating GPU-native fuzzing."
         src: http://arxiv.org/abs/2603.05725v1
@@ -1162,7 +1186,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Running untrusted user-space workloads on processors with hardware-managed page-table walks and user-triggerable TLB/cache eviction.
+        cue: Unprivileged process loops on clflush/eviction patterns causing unusually high L1/L2 TLB miss rates and page-table walk DRAM traffic.
         forbid: Do NOT assume CPU caches and the Translation Lookaside Buffer (TLB) prevent user-space processes from hammering inaccessible kernel Level-1 page-table entries (L1PTEs) in DRAM.
+        unless: Unless hardware enforces unbypassable per-row activation counters or physically isolates kernel page tables from user DRAM banks.
+        instead: Deploy targeted DRAM refresh/TRR mitigations, ECC with scrubbing, and kernel page-table isolation/randomization to prevent user-driven L1PTE Rowhammer.
         why: "When the TLB and cache lines holding an L1PTE are systematically flushed, a normal user-space memory access forces the CPU's address-translation hardware to reload the inaccessible L1PTE directly from DRAM at a hammering rate sufficient to flip bits within 15 minutes."
         proof: "In 'TeleHammer: A Formal Model of Implicit Rowhammer' (arXiv:1912.03076v3), double-sided PThammer flushes relevant TLB entries and caches to force repeated implicit DRAM loads of L1PTEs from user-space memory accesses, inducing the first L1PTE bit flips within 15 minutes across three test machines."
         src: http://arxiv.org/abs/1912.03076v3
@@ -1175,6 +1202,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Protecting kernel structures or isolated memory domains against Rowhammer solely by stripping user-space access permissions to adjacent DRAM rows.
+        cue: Rowhammer mitigation only unmaps or chmods target DRAM rows from user-space while leaving PTEs/page-table walks attacker-triggerable.
         forbid: Do NOT rely on software-only permission isolation (making exploitable hammer rows inaccessible to unprivileged attackers, i.e., PeriHammer defenses) to stop Rowhammer privilege escalation.
         unless: Physical DRAM modules are certified Rowhammer-free under target refresh rates.
         instead: Mitigate Rowhammer in hardware/DRAM via TRR/PRAC/ECC refresh policies and isolate untrusted workloads from shared DRAM banks.
@@ -1190,7 +1218,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Designing hardware or software heuristics to detect EFLAGS-based transient covert channels on Intel x86 CPUs.
+        cue: Detection rules scan binaries only for explicit clc/stc/pushf/popf reset gadgets while missing transient Jcc timing probes.
         forbid: Do NOT rely on detecting explicit EFLAGS-reset instruction sequences to catch or mitigate condition-flag timing channels on Intel CPUs.
+        unless: Unless the secret-dependent computation is strictly non-speculative and isolated on dedicated physical cores without SMT siblings.
+        instead: Enforce constant-time branchless execution (cmov/masking), disable cross-hyperthread sharing on sensitive cores, and bound speculative flag leaks.
         why: Because the attacker encodes secret data directly into the transient EFLAGS state change and measures the resulting Jcc timing slowdown without issuing manual EFLAGS initialization/reset instructions, reset-pattern signatures never fire.
         proof: "In 'Timing the Transient Execution: A New Side-Channel Attack on Intel CPUs' (arXiv:2304.10877v1), the proposed transient EFLAGS-to-Jcc timing channel explicitly does not need to reset the EFLAGS register manually to an initial state prior to the attack, making it harder to detect or mitigate."
         src: http://arxiv.org/abs/2304.10877v1
@@ -1203,6 +1234,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Defending Intel x86 processors (demonstrated on Core i7-6700, i7-7700, and i9-10980XE) against transient-execution data leakage using cache-centric mitigations.
+        cue: Side-channel review verifies L1/LLC cache-set isolation yet leaves secret-dependent EFLAGS condition flags driving subsequent Jcc branches.
         forbid: Do NOT rely on cache-partitioning, cache-flushing, or cache-monitoring defenses to block Meltdown-style transient-execution exfiltration on Intel CPUs.
         unless: Workloads share a single trust domain on hardware certified immune to transient non-cache microarchitectural leakage.
         instead: Apply hardware/microcode patches (MDS/L1TF/TAA mitigations), disable SMT across trust boundaries, and clear CPU buffers on context switches.
@@ -1218,7 +1250,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Assessing the maximum secret extraction capacity of Spectre-like transient-execution windows when designing speculative execution defenses.
+        cue: Threat model caps speculative side-channel leakage at 1-3 bytes per window without testing multi-symbol channels like Stream+Reload.
         forbid: Do NOT bound transient-execution leakage threat models or speculation-window budgets at <= 3 bytes per transient window.
+        unless: Unless hardware/compiler isolation strictly prevents secret-dependent microarchitectural state changes during any transient window.
+        instead: Size transient-window defenses and leakage budgets assuming >=8 bytes per speculation window (or eliminate speculative secret access via barriers).
         why: Higher-density microarchitectural encodings such as Stream+Reload extract 7.83 bytes on average inside a single transient window, invalidating risk estimates or mitigations predicated on a ~3-byte per-window ceiling.
         proof: "In 'Osiris: Automated Discovery of Microarchitectural Side Channels' (arXiv:2106.03470v1), the Stream+Reload covert channel for transient-execution attacks leaks an average of 7.83 bytes within a single transient window, more than doubling the prior state-of-the-art limit of up to 3 bytes."
         src: http://arxiv.org/abs/2106.03470v1
@@ -1231,6 +1266,7 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: When executing untrusted scripts in engines or parsers that invoke destructors, property setters, or DOM event handlers during object mutation.
+        cue: Code path invokes a user-controlled setter, event handler, or destructor mid-mutation before releasing or re-validating raw object pointers.
         forbid: NEVER allow user-controlled callbacks, destructors, or error handlers to re-enter reference-counted or stateful objects mid-operation.
         unless: Callbacks execute in an isolated sandbox without mutable access to caller-owned reference-counted state.
         instead: Defer destructor/callback execution until object state mutations settle or hold strong references/epoch guards across reentrant boundaries.
@@ -1246,7 +1282,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Bootstrapping microcontroller SoC memory protection states from non-volatile flash registers.
+        cue: Reset sequence loads MPU/bus-protection bitmasks in a single unverified flash read leaving open-bus default values on glitch.
         forbid: NEVER initialize hardware memory-bus protection solely from unprotected flash reads without fault-injection hardening.
+        unless: Unless hardware defaults the memory bus to deny-all at power-on reset and requires authenticated, glitch-hardened unlock sequences.
+        instead: Default memory-bus protection hardware to locked-down state at reset, reload configuration redundantly with parity/ECC checks, and add voltage/clock glitch detectors.
         why: Without fault-injection protection (CWE-1319), glitching the flash-to-register initialization leaves the memory bus in an unprotected state on boot.
         proof: CWE-1419 CVE-2020-27211 (microcontroller SoC flash register memory-bus protection init bypassed via missing CWE-1319 fault-injection defense)
         src: https://cwe.mitre.org/data/definitions/1419.html
@@ -1259,7 +1298,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Loading gettext catalogs or library dependencies via implicit initialization on Windows hosts.
+        cue: "Binary strings or Procmon traces show implicit library/catalog lookups probing C:\\usr\\share or other world-writable root folders on Windows."
         forbid: NEVER implicitly initialize localization or library resources using hardcoded paths under user-writable root drives.
+        unless: Unless the target directory is protected by Administrator-only write ACLs preventing unprivileged local creation or tampering.
+        instead: Resolve localization and library paths strictly via secure system directories (e.g., %SystemRoot% or install paths with restrictive ACLs) or embedded resources.
         why: "Implicitly resolving a hardcoded path on user-writable C:\\ introduces an untrusted search path (CWE-427), enabling local actors to spoof messages or assets."
         proof: "CWE-1419 CVE-2023-25815 (gettext implicit initialization with hardcoded C:\\ path enables CWE-427 untrusted search path message spoofing)"
         src: https://cwe.mitre.org/data/definitions/1419.html
@@ -1272,7 +1314,9 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When HTML or markup passes through security inspection before rendering in a permissive browser or JS DOM parser.
+        cue: Sanitizer parses HTML with a custom regex or tokenizer while the client later assigns raw markup via innerHTML.
         forbid: NEVER rely on a separate sanitizer or validator whose tag-parsing grammar diverges from the consuming DOM parser.
+        unless: Unless the application re-serializes the AST produced by the exact consuming DOM parser with zero re-parsing.
         instead: Sanitize and serialize markup using the exact parsing grammar of the consuming browser/DOM engine or use context-aware safe templating.
         why: A permissive downstream parser can silently accept malformed closing tags that the upstream validator ignores or misclassifies, bypassing inspection.
         proof: CWE-1471 / CVE-2026-83611 (JavaScript DOM parser silently accepts malformed end tags with trailing residue due to parser differential)
@@ -1286,6 +1330,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When an archive utility or download handler extracts files from an internet-originated container on Windows NTFS.
+        cue: Extracted files from an internet-downloaded ZIP lack a Zone.Identifier alternate data stream (dir /r) even though the parent archive carries one.
         forbid: NEVER extract untrusted archives on Windows without propagating the archive Zone.Identifier ADS to every extracted file.
         unless: Extracted files are non-executable data processed exclusively inside a hardened memory-safe parser/sandbox.
         instead: Configure extractors to copy Zone.Identifier ADS metadata to every extracted child file or execute/open extracted payloads in an isolated sandbox.
@@ -1301,7 +1346,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When setuid binaries or automated scripts pipe untrusted input into mail clients in non-interactive mode.
+        cue: Privileged C/shell code pipes user-supplied feedback text straight into /bin/mail or mailx without stripping leading tilde-bang lines.
         forbid: NEVER invoke legacy mail utilities from privileged or non-interactive contexts without disabling or filtering tilde escape sequences.
+        unless: Unless the invoked mail binary guarantees non-interactive mode ignores all tilde/escape directives across all versions.
+        instead: Disable tilde escapes explicitly (e.g., mail -E or sendmail -oi -t), drop privileges before invoking mailers, or use direct SMTP/API libraries instead of CLI mailers.
         why: If the mail program interprets inline escape sequences outside interactive TTY sessions, untrusted body lines can trigger unauthorized command execution.
         proof: CWE-150 / CVE-2002-0542 (mail program processes tilde escape sequences in non-interactive mode) & CVE-2000-0703 (setuid caller fails to filter escapes)
         src: https://cwe.mitre.org/data/definitions/150.html
@@ -1314,7 +1362,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Running multi-tenant or privilege-separated workloads on speculative CPUs
+        cue: Compiler flags lack -mlvi-hardening or speculative load-fence insertion on untrusted enclave or multi-tenant VM builds.
         forbid: NEVER assume microcode assists or speculative loads leave CPU buffers clean
+        unless: Unless CPU hardware is patched in silicon against LVI and cross-domain buffer leakage across all speculative paths.
+        instead: Apply microcode LVI mitigations (lfence barriers after loads via compiler passes), disable SMT for untrusted workloads, and flush microarchitectural buffers on switch.
         why: Residual microarchitectural state from speculative load value injection persists across execution boundaries and leaks sensitive data through timing side-channels.
         proof: CWE-1342 / CVE-2020-0551 (Load Value Injection speculative execution side-channel)
         src: https://cwe.mitre.org/data/definitions/1342.html
@@ -1327,7 +1378,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When multiple components parse a shared specification like HTML/DOM or structured messages
+        cue: Upstream security gateway uses a standalone regex/parser library while the backend runs a distinct permissive browser/XML/JSON parser.
         forbid: NEVER validate security-sensitive formats with a parser whose grammar differs from the consumer
+        unless: Unless both validator and consumer execute the exact same parser implementation and version with canonicalized output.
+        instead: "Normalize and re-serialize inputs using the consumer's exact parser, or validate post-parse AST/tokens directly inside the consuming boundary."
         why: A permissive downstream parser can accept malformed tags or syntax that an upstream validator ignores or rejects, bypassing content inspection.
         proof: CWE-1471, CVE-2026-83611
         src: https://cwe.mitre.org/data/definitions/1471.html
@@ -1340,7 +1394,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When parsing HTTP multipart bodies or normalizing URLs before routing or inspection
+        cue: WAF rewrites URLs or strips malformed multipart whitespace before forwarding while origin servers re-parse raw headers differently.
         forbid: NEVER deploy WAFs or URL normalizers whose transformations alter downstream semantics
+        unless: Unless the edge proxy rejects non-canonical inputs outright and forwards only normalized canonical representations understood identically by the backend.
+        instead: Enforce strict RFC-compliant normalization, reject ambiguous/malformed requests at the edge instead of rewriting them, and route raw bytes identically to backend parsers.
         why: Non-equivalent parsing of edge cases like leading whitespace or multipart boundaries makes security filters inspect different data than backends run.
         proof: CWE-1474, CVE-2022-48279, CVE-2022-24723
         src: https://cwe.mitre.org/data/definitions/1474.html
@@ -1353,7 +1410,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When designing multi-manager shared on-chip interconnects such as AXI bus fabrics
+        cue: Interconnect fabric forwards AWVALID downstream before WDATA arrives while lacking per-manager write-data watchdog timeouts.
         forbid: NEVER speculatively propagate bus write requests without enforcing timely manager completion
+        unless: Unless every AXI manager is fully trusted hardware that guarantees bounded WVALID/WLAST assertion without deadlock capability.
+        instead: Gate write-address propagation until write data buffers are committed, or enforce hardware transaction timeouts and credit-based flow control on AXI managers.
         why: Propagating a write request before data arrives without timeout or completion enforcement lets a stalled or malicious manager lock the shared bus.
         proof: CWE-1476, REF-1586
         src: https://cwe.mitre.org/data/definitions/1476.html
@@ -1366,7 +1426,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When an upstream filter checks trailing file extensions while a web server like Apache resolves earlier extensions.
+        cue: "Upload validator checks regex /\\.(jpg|png)$/i while Apache uses AddHandler/mod_mime that matches .php anywhere in foo.php.jpg."
         forbid: DO NOT enforce security policies using end-of-string extension regexes when the server evaluates multi-extension filenames.
+        unless: Unless the web server is strictly configured to resolve handlers exclusively from the single final extension after the last dot.
+        instead: Inspect all dot-separated filename segments, normalize/strip multi-extensions, or disable handler evaluation of non-final extensions (e.g., Apache FilesMatch).
         why: "A regex anchored strictly to the final extension ignores filenames with an extra trailing suffix, allowing uploaded or requested files to bypass the filter while still being executed by the server's handler equivalence rules."
         proof: CWE-186; CVE-2005-1604 (multi-extension filename bypassing strict trailing PHP regex while still parsed as PHP by Apache).
         src: https://cwe.mitre.org/data/definitions/186.html
@@ -1379,7 +1442,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When auditing an x86 processor specifically to uncover hidden, proprietary, or unacknowledged instructions outside the published ISA.
+        cue: ISA fuzzer seeds opcode tables exclusively from vendor SDM XML/PDF tables, leaving reserved opcode ranges untouched.
         forbid: "DO NOT guide x86 hardware instruction fuzzing or search heuristics using the manufacturer's reference documentation."
+        unless: Unless testing strictly documented instruction behavior for conformance rather than discovering undocumented or hidden silicon opcodes.
+        instead: Fuzz the CPU ISA directly via blind hardware-in-the-loop byte enumeration and trap/length observation rather than masking search space to manual opcodes.
         why: "Manufacturer specifications intentionally exclude secret functionality and leave gaps in opcode tables; anchoring a fuzzer's search space to documented encodings guarantees you lose from the start by skipping the exact undocumented instructions you are trying to find."
         proof: "Christopher Domas (Black Hat, \"Breaking the x86 Instruction Set\") warns that documentation-guided fuzzing fails immediately because Intel SDM and Intel Appendix H withhold secret processor behavior."
         src: https://www.youtube.com/watch?v=KrksBdWcZgQ
@@ -1392,7 +1458,10 @@ stages:
         harness: exploit_poc_repro
         stpa: overdone
         if: When enumerating the x86 instruction set via live execution (e.g., Sandsifter) to collapse the 15-byte search space into a tractable scan.
+        cue: Fuzzer increments all 15-byte positions linearly across 256 values per byte even after prefixes stop changing decoded length or fault codes.
         forbid: "DO NOT exhaustively iterate trailing operand or immediate bytes once an x86 candidate instruction's length and exception behavior stop changing."
+        unless: Unless targeting specific operand-dependent microcode bugs within an already identified instruction encoding.
+        instead: Use depth-first byte tunneling that tracks instruction length and fault signatures, rolling over trailing bytes after 256 trials once decoding stabilizes.
         why: Bytes that do not alter instruction length or exception behavior are merely register or immediate operands rather than structural decoding bytes; failing to roll over after 256 values and backtrack via depth-first tunneling leaves you trapped in 1.3 × 10^36 combinations instead of compressing the search to ~100 million structural encodings (~1 day).
         proof: "Christopher Domas (Black Hat, \"Breaking the x86 Instruction Set\") shows Sandsifter's DFS byte-tunneling reduces 1.3 × 10^36 15-byte combinations to ~100 million instructions scannable in about a day."
         src: https://www.youtube.com/watch?v=KrksBdWcZgQ
@@ -1405,7 +1474,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: "When executing arbitrary 15-byte byte sequences on an x86 processor to observe each instruction's decoded byte length."
+        cue: "Length-measurement harness reports zero or garbage lengths whenever candidate byte sequences raise #UD, #GP, or #PF exceptions."
         forbid: DO NOT rely solely on the x86 Trap Flag (subtracting old IP from new IP in a single-step handler) to measure instruction length during CPU fuzzing.
+        unless: Unless hardware performance counters or trace buffers directly report exact decoded byte length on faulting instructions.
+        instead: "Measure decoded instruction length by stepping across an unmapped/NX page boundary (walking forward until page-fault vs #UD) alongside Trap Flag checks."
         why: The Trap Flag only delivers the post-instruction pointer after an instruction executes without faulting; any instruction that triggers a fault jumps to the fault handler without advancing IP/EIP/RIP, causing Trap-Flag-only measurement to fail on every faulting encoding.
         proof: "Christopher Domas (Black Hat, \"Breaking the x86 Instruction Set\") highlights the Trap Flag catch in Sandsifter: subtracting new vs. old instruction pointer fails whenever an executed instruction faults."
         src: https://www.youtube.com/watch?v=KrksBdWcZgQ
@@ -1418,7 +1490,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Validating or filtering ZIP entries before extraction when different pipeline stages use random-access (`ZipArchive`) vs streaming (`ZipStreamReader`) APIs.
+        cue: Pipeline calls ZipArchive to inspect entry filenames before piping raw bytes into ZipStreamReader for extraction.
         forbid: NEVER inspect an untrusted ZIP archive via its Central Directory and extract it via a streaming Local File Header reader without enforcing cross-header consistency.
+        unless: Unless pre-extraction verification proves byte-for-byte parity between every Local File Header and Central Directory entry.
+        instead: Validate and extract from a single canonical ZIP reader (e.g., ZipArchive by index) or reject archives where Local Header metadata differs from Central Directory.
         why: ZIP stores filenames, sizes, and metadata redundantly in both Local File Headers and the Central Directory; attackers craft mismatched entries so security scanners see benign Central Directory names while streaming extractors write arbitrary files under Local Header names.
         proof: RUSTSEC-2026-0548 (CVE-2026-115905 / GHSA-m665-v7pm-7grj) in zip::ZipStreamReader vs ZipArchive.
         src: https://github.com/rustsec/advisory-db/blob/main/crates/zip/RUSTSEC-2026-0548.md
@@ -1431,7 +1506,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Co-scheduling mutually untrusted processes, hyperthreads, or VM guests on AMD Zen 2 cores without microcode mitigation
+        cue: Microcode revision on Zen 2 hosts predates the ZenBleed fix while multi-tenant workloads share sibling hyperthreads.
         forbid: NEVER assume speculative rollback of register-zeroing instructions such as VZEROUPPER preserves cross-tenant register-file isolation on shared physical CPU cores.
+        unless: Unless patched AMD microcode is loaded on all hosts or untrusted tenants never share a physical core (SMT disabled).
+        instead: Apply the AMD Zen 2 microcode patch (or disable SMT / restrict cross-tenant co-scheduling via core scheduling and chicken-bit mitigations).
         why: On AMD Zen 2, rolling back a speculatively executed VZEROUPPER after an XMM/YMM merge dependency leaves the upper YMM bits in an undefined state mapped to stale physical register-file entries from other processes, threads, or guests, leaking data architecturally without a timing side channel.
         proof: ZenBleed (CVE-2023-20593) in google/security-research pocs/cpus/zenbleed/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/zenbleed/README.md
@@ -1444,7 +1522,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Architecting retpolines, RSB stuffing, or compiler indirect-branch defenses across Intel Skylake/Cascade Lake and AMD Zen 1/Zen 2 microarchitectures
+        cue: Retpoline or RSB-stuffing patch assumes uniform ret speculation behavior across Skylake, Cascade Lake, and Zen 1/2 without per-CPU validation.
         forbid: NEVER design return-address speculation mitigations assuming CPUs always consult the RSB/RAS before the BTB and ignore speculative stack-slot writes.
+        unless: Unless the target CPU microarchitecture guarantees strict RSB priority and blocks speculative store-to-load return forwarding.
+        instead: Deploy microarchitectural mitigations (e.g., IBPB, eIBRS/AutoIBRS, JMP2RET/SRSO mitigations, and compiler stack-scrubbing) matched to specific CPU errata.
         why: Certain microarchitectures deviate from strict RSB-then-BTB fallback ordering or forward speculative overwrites to the return address via the store buffer, causing ret instructions to mispredict to attacker-controlled targets despite RSB-based defenses.
         proof: google/security-research pocs/cpus/top-of-stack/README.md (Unexpected Speculation Control of RETs on Skylake, Cascade Lake, Zen 1, and Zen 2)
         src: https://github.com/google/security-research/blob/master/pocs/cpus/top-of-stack/README.md
@@ -1457,7 +1538,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Implementing Spectre-BTI mitigations across user-to-user or kernel-to-user boundaries to preserve victim ASLR
+        cue: Kernel entry paths invoke IBPB while exit-to-user paths skip predictor flushes, leaving victim return targets cached in the BTB.
         forbid: NEVER flush Branch Target Buffer (BTB) state only on untrusted-to-trusted context transitions while omitting flushes on trusted-to-untrusted switches.
+        unless: Unless separate hardware address-space tags isolate BTB entries bidirectionally across both user and kernel transitions.
+        instead: Flush branch predictor state (IBPB) on both untrusted-to-trusted and trusted-to-untrusted context switches, or enable hardware eIBRS/ASLR-isolation modes.
         why: "Flushing only attacker-to-victim prevents forward BTI injection but leaves BTB entries populated by the victim's own return instructions intact when switching back to the attacker, enabling RET2ASLR to leak victim code pointers and defeat ASLR."
         proof: RET2ASLR in google/security-research pocs/cpus/ret2aslr/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/ret2aslr/README.md
@@ -1470,7 +1554,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Relying on eBPF restrictions and user-to-kernel BHB clearing on Intel Skylake and Cascade Lake systems to prevent arbitrary kernel memory disclosure
+        cue: Hardening checklist marks BHI mitigated solely by disabling unprivileged eBPF and adding user-to-kernel entry BHB clearing.
         forbid: NEVER assume disabling unprivileged eBPF and deploying cross-mode BHB untraining fully mitigates Branch History Injection against kernel indirect branches.
+        unless: Unless the CPU supports and enables hardware BHI_DIS_S or eliminates vulnerable native indirect-branch disclosure gadgets.
+        instead: Enable hardware BHI_DIS_S controls or deploy fine-grained CFI / kCFI / retpoline-equivalent clearing inside kernel indirect-branch paths.
         why: Generic native kernel constructs such as standard loop paths leading to indirect jumps allow intra-mode branch history training inside the kernel itself, bypassing cross-mode untraining to reach native disclosure gadgets.
         proof: Intra-mode BHI in google/security-research pocs/cpus/intra-mode-bhi/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/intra-mode-bhi/README.md
@@ -1483,7 +1570,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Mitigating Inception/SRSO across KVM guests and hosts on AMD Zen 3/Zen 4 by relying on call-stack depth or dispatch-serializing barriers
+        cue: Kernel or hypervisor mitigation inserts lfence or cpuid barriers at VMEXIT without enabling AMD SRSO microcode or JMP2RET defenses.
         forbid: NEVER assume dispatch-serializing instructions such as lfence, cpuid, or rdtscp purge or block PhantomJMP/PhantomCALL RAS poisoning on AMD Zen 3 or Zen 4.
+        unless: Unless AMD SRSO microcode mitigations and safe-return instruction sequences are active across host and guest kernels.
+        instead: Apply AMD SRSO microcode updates, enable IBPB on VM/context boundaries, and deploy SafeRET/JMP2RET mitigations instead of relying on lfence/cpuid alone.
         why: Injecting a colliding PhantomJMP after a dispatch-serializing instruction (cpuid, lfence, rdtscp, wrmsr, invlpga) preserves all PhantomCALL-injected RAS entries across subsequent returns, making even shallow-stack code on Zen 3 and Zen 4 directly exploitable.
         proof: Novel Inception/SRSO exploitation method in google/security-research pocs/cpus/inception/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/inception/README.md
@@ -1496,7 +1586,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Wiping sensitive XMM/YMM state (e.g., via vpxor or vzeroall) or saving extended state across context switches on Zen 2 prior to microcode patch 0x08301055
+        cue: Cryptographic tests on unpatched Zen 2 hosts intermittently observe stale XMM/YMM register bytes surviving after vzeroupper and a syscall.
         forbid: NEVER rely on user-space vector-zeroing instructions alone to guarantee secret erasure or XMM/YMM persistence across syscalls on unpatched AMD Zen 2 CPUs.
+        unless: Unless microcode >= 0x08301055 is verified active or kernel context switching avoids affected XSAVES state-tracking optimizations.
+        instead: Enforce Zen 2 microcode update >= 0x08301055 (or disable XSAVES / clear XMM-YMM state safely inside kernel context switches) before running sensitive crypto.
         why: Specific SSE instructions such as UCOMISS xmm, m32 corrupt XSAVES state tracking during syscall context switches, causing recent vector-register modifications or zeroization to be discarded and previously saved secret values to reappear.
         proof: AMD Errata 1386 in google/security-research pocs/cpus/errata/amd/1386/README.md (Zen 2 pre-patch 0x08301055 XSAVES + UCOMISS register corruption)
         src: https://github.com/google/security-research/blob/master/pocs/cpus/errata/amd/1386/README.md
@@ -1509,7 +1602,9 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Forwarding guest-constructed HTTP HeaderMap instances from a sandboxed runtime (e.g., WASI-HTTP) into a host HTTP stack like hyper that appends its own headers.
+        cue: Request validator checks total header bytes <= 64 KB while permitting thousands of short colliding header names into an infallible HeaderMap.
         forbid: NEVER pass an untrusted-guest-populated hash map bounded only by byte size directly to a downstream library that mutates it via infallible panicking inserts.
+        unless: Unless header count and collision bounds are capped explicitly (or fallible map insertion replaces panicking insert) before forwarding.
         instead: Validate map sizes, key counts, and collision budgets before inserting untrusted entries into infallible/panicking host hash maps.
         why: "Even when total byte size is capped, an attacker can craft ~6553 header names with colliding FNV-1a hashes or contiguous runs to exhaust the map's slot headroom, causing hyper's subsequent infallible insert to panic and crash the host."
         proof: bytecodealliance/wasmtime GHSA-gwgc-gc57-mv5f
@@ -1523,6 +1618,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Enforcing path-based routing or RBAC in a reverse proxy ahead of backends like Apache Tomcat that strip `;matrix` parameters per individual path segment.
+        cue: Proxy RBAC config strips only after the first semicolon while upstream Tomcat routes /public;a/admin to /public/admin.
         forbid: NEVER approximate RFC 3986 per-segment path parameters (`;param`) by truncating everything after the first semicolon in the URL path when fronting servlet backends.
         unless: Backend servlet container is configured to reject or disable matrix parameters globally.
         instead: Normalize URL paths per-segment (stripping `;param` from each segment identically to the backend servlet container) before evaluating proxy ACLs.
@@ -1538,6 +1634,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Applying UTF-8-mode regex matchers (e.g., Envoy safe_regex) to HTTP header values where RFC 9110 permits raw `obs-text` octets (`0x80`-`0xff`), such as `If-Match` entity tags.
+        cue: Proxy DENY regex uses RE2 default UTF-8 mode over HTTP headers like If-Match where 0x80-0xff bytes cause FullMatch to return false.
         forbid: "NEVER collapse regex encoding or domain errors (such as invalid UTF-8 in RE2's default UTF-8 mode) into a boolean non-match when evaluating security DENY policies over RFC-valid binary HTTP headers."
         unless: Upstream HTTP parser strictly rejects non-UTF-8 octets in headers before policy evaluation.
         instead: Fail closed (treat regex encoding/domain errors as matches on DENY rules) or use byte-mode regexes over RFC 9110 obs-text headers.
@@ -1553,7 +1650,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Implementing ASLR-hardened runtimes or cryptographic routines that mask secret indices within a single data cache line while still dereferencing secret-derived pointers
+        cue: Constant-time crypto code masks array offsets with bitwise logic while still indexing into pointers spanning multiple 4 KB pages.
         forbid: NEVER allow secret-dependent pointer dereferences even in constant-time control flow when the pointer value itself must remain hidden from local observers.
+        unless: Unless no untrusted local observer can share CPU caches/MMU or all memory accesses resolve to the exact same page-table path.
+        instead: Use linear-scan bitmasking across fixed addresses or confine secret-indexed lookups strictly within a single 4 KB page/cache line without secret-dependent pointer variance.
         why: Even before data is returned or used, the hardware page-table walk across page-directory levels leaves address-dependent footprints in shared caches that Evict+Time and Prime+Probe recover to guess the secret pointer on x86 and ARM CPUs.
         proof: Page table side channels (Evict+Time and Prime+Probe) in google/security-research pocs/cpus/pt_side_channel/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/pt_side_channel/README.md
@@ -1566,7 +1666,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Writing L7 proxy filters (e.g., OAuth2, credential stripping, routing) that inspect request paths on listeners accepting HTTP/1.1 or HTTP/2 CONNECT requests.
+        cue: L7 filter calls headers.Path()->value() guarded only by ASSERT(headers.Path() != nullptr) on listeners allowing HTTP CONNECT.
         forbid: NEVER assume every valid HTTP request carries a `:path` pseudo-header or rely on debug-only ASSERTs to guard `:path` dereferences in HTTP filter chains.
+        unless: Unless the listener explicitly rejects authority-form CONNECT requests at the HTTP codec layer before any filter runs.
+        instead: Handle missing :path headers gracefully in release builds with explicit null/Option checks and skip or reject non-path CONNECT requests before routing.
         why: Authority-form CONNECT requests legitimately omit `:path`, and release builds strip debug ASSERTs, letting a single unauthenticated CONNECT request dereference null and segfault the entire multi-worker proxy process.
         proof: envoyproxy/envoy GHSA-8vc2-jrm4-835w
         src: https://github.com/envoyproxy/envoy/security/advisories/GHSA-8vc2-jrm4-835w
@@ -1579,7 +1682,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Canonicalizing HTTP request paths in proxies or WAFs before evaluating path-based access control or routing rules.
+        cue: "URL normalizer checks segment == \"..\" without splitting on ; while backend servlet/proxy frameworks strip matrix parameters before routing."
         forbid: NEVER match `.` and `..` traversal segments via literal string equality alone during URL path normalization without accounting for RFC 3986 `;param` suffixes.
+        unless: Unless upstream servers strictly reject semicolon path parameters or treat ..;param literally as non-traversal segments.
+        instead: Strip or parse RFC 3986 path-segment parameters (;param) before evaluating . and .. dot-segment resolution so proxy and upstream normalize identically.
         why: Paths such as `/user/..;foo=bar/admin` evade literal `..` segment collapsing at the proxy while parameter-aware upstreams resolve them to `/admin`, causing path confusion and RBAC bypass.
         proof: envoyproxy/envoy GHSA-2w8w-rfw7-8gg4 (CVE-2026-73551)
         src: https://github.com/envoyproxy/envoy/security/advisories/GHSA-2w8w-rfw7-8gg4
@@ -1592,7 +1698,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When deserializing untrusted strings or blobs in Ruby services using Oj, YAML, or Marshal.
+        cue: "Ruby service calls Oj.load(params[:data]) without specifying mode: :strict to speed up JSON parsing of user input."
         forbid: "NEVER assume Ruby's Oj.load is a safe JSON-only parser equivalent to JSON.parse or YAML.safe_load when scanning or writing untrusted-input deserializers."
+        unless: "Unless Oj.default_options or explicit call arguments pin mode: :strict (or :compat with object creation disabled) on trusted schemas."
+        instead: "Enforce Oj.load(str, mode: :strict) or Oj.safe_load, or use Ruby's standard JSON.parse when parsing untrusted JSON payloads."
         why: In its default :object mode, Oj.load instantiates arbitrary Ruby classes/objects from specially crafted JSON payloads just like Marshal.load/restore or YAML.load, enabling remote code execution despite developers treating Oj purely as a fast JSON library.
         proof: "tests/nodes/analyzers/test_static_patterns_deserialization.py (TestRuby) explicitly classifies Oj.load(input_str) under DS3 alongside YAML.load(params[:payload]), contrasting both against YAML.safe_load."
         src: https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_static_patterns_deserialization.py
@@ -2726,7 +2835,9 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Enforcing SSRF blocklists, IP allowlists, or CIDR checks across standard libraries or network filters.
+        cue: IP validator splits on dots and casts segments via int(x, 10) while the underlying HTTP client uses inet_aton or libc getaddrinfo.
         forbid: NEVER validate IPv4 addresses or numeric ACLs with decimal-only parsers when downstream stacks accept leading-zero octal notation.
+        unless: Unless both validator and downstream resolver strictly parse canonical RFC 3986 dotted-decimal IPv4 and reject leading-zero octets.
         instead: Parse and normalize IPv4/IPv6 strings with the exact canonical library used by the network stack before evaluating SSRF or ACL rules.
         why: Validator and socket library disagreement over zero-padded octets lets attackers bypass private-IP filters into internal targets.
         proof: "CWE-1389; CVE-2021-29921 (Python stdlib zero-prepended IP SSRF), CVE-2021-28918 (IP block SSRF), CVE-2021-29662 (Perl ACL bypass) | Also confirmed by: CWE-1389 / CVE-2021-29921 (Python stdlib SSRF), CVE-2021-28918, CVE-2021-29662"
@@ -2740,7 +2851,10 @@ stages:
         harness: ml_eval_repro
         stpa: wrong_regime
         if: Operating user-level differential privacy federated learning (tested on MNIST and CIFAR-10) where Sybil adversaries control fake or colluding clients and tune local DP noise budgets (ε).
+        cue: Validation loss stalls or oscillates while submitted client updates pass Euclidean-distance filters via inflated local DP noise scales.
         forbid: Do not rely on update-based Byzantine-robust aggregators such as Krum or Trimmed Mean alone to stop Sybil model poisoning in user-level Differential Privacy FL.
+        unless: Unless client identities are hardware-attested with strict one-account-per-device limits preventing Sybil cohort creation.
+        instead: Pair user-level DP with client-attestation/Sybil-resistance, clipping-norm auditing, and cosine-similarity defenses rather than Krum alone.
         why: Differential privacy perturbation masks individual client model updates, blinding update-inspection defenses like Krum and Trimmed Mean so Sybil attackers can manipulate local ε noise levels to bypass aggregation filters and slow convergence or induce divergence.
         proof: "arXiv:2010.10572v1 ('Mitigating Sybil Attacks on Differential Privacy based Federated Learning') implemented Sybil attacks manipulating local DP privacy budget ε noise levels against Krum and Trimmed Mean on MNIST and CIFAR-10, successfully slowing global model convergence or causing divergence."
         src: http://arxiv.org/abs/2010.10572v1
@@ -2753,6 +2867,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When enforcing SSRF allowlists or blocklists on user-supplied hostnames or IP strings before network requests.
+        cue: SSRF URL validator regex checks dotted-decimal digits while passing URLs to a resolver/cURL stack that accepts 0177.0.0.1 or 0x7f000001.
         forbid: NEVER validate IP addresses using partial syntax checks that accept non-canonical octal or hexadecimal notations.
         unless: Outbound connections are routed through an egress proxy enforcing canonical IP/DNS policy at the socket layer.
         instead: Parse host/IP inputs once using a strict canonical RFC/WHATWG parser, reject non-canonical forms, and pin the resolved IP at connection time.
@@ -2768,7 +2883,9 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: fetching subresources (e.g., via img or script tags) from cross-origin servers into an isolated renderer
+        cue: Network layer forwards cross-origin text/html or application/json bodies into a renderer process relying solely on JS parser errors to block access.
         forbid: DO NOT deliver unrequested cross-site HTML, XML, or JSON payloads into a renderer process memory space even if the DOM blocks script access
+        unless: Unless the subresource carries explicit CORS/CORP headers authorizing cross-origin embedding and process isolation excludes sensitive data.
         instead: Enforce Cross-Origin Read Blocking (CORB/ORB) in the browser network layer before cross-site JSON/HTML/XML payloads enter renderer memory.
         why: "Once cross-origin bytes enter the renderer's virtual memory, Spectre-class attacks leak the raw response body regardless of MIME-type parse errors or DOM-level Same-Origin Policy restrictions."
         proof: "Google's Site Isolation architecture (Reis et al., USENIX Security) pairs process isolation with Cross-Origin Read Blocking (CORB) in the browser/network process to drop cross-site data before renderer delivery."
@@ -2781,7 +2898,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Evaluating guaranteed-approval vs. score-only SaaS risk APIs for high-LTV consumer onboarding or e-commerce checkout.
+        cue: Approved-order chargebacks sit near zero while borderline legitimate customer segments see sudden conversion drops after rule updates.
         forbid: DO NOT assume an indemnified fraud or identity-guarantee API optimizes for your legitimate-user approval rate unless SLA penalties explicitly price false-positive declines.
+        unless: Contract guarantees a minimum approval-rate floor with automatic fee clawbacks verified on randomized unblocked control traffic.
+        instead: Deploy a score-only fraud API with in-house decisioning or tie indemnified vendor contracts to false-positive SLA rebates audited via A/B holdouts.
         why: "Indemnification creates asymmetric payout incentives: every false negative costs the vendor 100% of principal while each false positive only forfeits a tiny basis-point fee, driving silent conversion destruction that pushes enterprise merchants to churn or in-house."
         proof: "Riskified and Accertify analyses document the structural false-positive trade-off of the Chargeback Guarantee model: because the vendor reimburses missed fraud out of its Cost of Revenue while earning a small percentage of GMV, over-declining borderline legitimate orders protects vendor gross margin at the expense of merchant LTV."
         src: https://www.riskified.com/chargeback-guarantee/
@@ -3053,7 +3173,9 @@ stages:
         stpa: omitted
         confirmations: 2
         if: When packaging or ingesting upstream open-source C/C++ release tarballs into Linux distributions and build pipelines
+        cue: Release tarball contains generated m4/configure files or binary test fixtures absent from the tagged Git commit tree.
         forbid: NEVER restrict upstream supply-chain audits to version-controlled Git history while trusting maintainer-generated release tarballs without bit-for-bit source equivalence verification
+        unless: Unless the build system generates tarballs reproducibly from signed Git tags inside an attested hermetic CI environment with verified diff equality.
         instead: Verify bit-for-bit source equivalence against signed Git tags and regenerate autotools/build artifacts from audited source during packaging.
         why: Autotools/M4 scripts and generated configure files inside distribution tarballs often differ substantially from Git HEAD, giving attackers a stealth channel to assemble binary payloads only at tarball-build time while keeping Git diffs clean.
         proof: "Rapid7 Apr 1, 2024 CVE-2024-3094 advisory: in XZ Utils 5.6.0 and 5.6.1, the Git repository held only obfuscated second-stage test-file artifacts while the activating M4 build macro was injected exclusively into the signed release tarballs, hijacking liblzma to interfere with sshd authentication via systemd. | Also confirmed by: wal.sh (2026) documents CVE-2024-3094 in xz-5.6.0.tar.gz (Feb 24, 2024) and 5.6.1 (Mar 9, 2024), where a modified build-to-host.m4 absent from Git injected the"
@@ -3069,6 +3191,7 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Authenticating very large ciphertexts/AAD or requiring >128-bit authentication security margins with AES-GCM.
+        cue: Crypto config pairs truncated AES-GCM tags (under 96 bits) with multi-gigabyte ciphertexts or AAD streams while assuming 256-bit security.
         forbid: DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
         unless: Messages stay well within AEAD block limits and 128-bit authentication security meets threat-model requirements.
         instead: Use HMAC-SHA-256 (or a wide-tag MAC/KMAC) when authenticating huge payloads or needing >128-bit forgery resistance.
@@ -3084,7 +3207,9 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Generating IVs/nonces in stateless or high-throughput AES-GCM deployments without monotonic counters.
+        cue: Stateless encryptor calls randomBytes(12) or passes a >12-byte UUID directly as the AES-GCM IV under a long-lived static key.
         forbid: DO NOT rely on random 96-bit AES-GCM IVs for high-volume encryption or assume non-96-bit IVs provide larger collision margins.
+        unless: Unless total encryptions under a single key remain strictly below 2^32 blocks or use deterministic per-message key derivation.
         instead: Derive per-message keys via KDF (e.g., XChaCha20-Poly1305 or HKDF-based rotation) or use deterministic monotonic counters for AES-GCM IVs.
         why: Birthday collisions on 96-bit random nonces occur far sooner than 128-bit random IVs, and hashing longer nonces through GHASH introduces internal collision risk equivalent to random nonces.
         proof: Random 96-bit IVs suffer earlier collision probabilities than 128-bit CBC IVs, and non-96-bit GCM IVs undergo GHASH compression, dropping safe message limits to random-nonce bounds.
@@ -3098,7 +3223,9 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Constructing Encrypt-then-MAC or combined confidentiality/integrity schemes using block-cipher modes with a single shared secret.
+        cue: Single master key variable is passed into both AES_CBC_encrypt and AES_CBC_MAC calls in a custom Encrypt-then-MAC wrapper.
         forbid: DO NOT reuse the same secret key k for both CBC encryption and CBC-MAC authentication.
+        unless: Unless separate independent keys (derived via a cryptographic KDF) are strictly enforced for encryption and authentication.
         instead: Use distinct, domain-separated keys (derived via HKDF) for encryption and MAC, or switch to a standard AEAD cipher.
         why: Shared algebraic structure lets an attacker collect valid input-output block transformations from encryption ciphertexts and use them to forge MAC tags under the same key.
         proof: "CBC-MAC is structurally identical to CBC encryption's final block, so encrypting data under the same key gives attackers (p, c) block pairs under k that break CBC-MAC security."
@@ -3112,6 +3239,7 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Outsourced relational SQL databases (such as CryptDB-style deployments) executing queries on an untrusted server over property-preserving ciphertexts.
+        cue: Encrypted DB schema stores DET or OPE columns directly in indexes, leaking plaintext value frequencies and sort order to the server.
         forbid: Do NOT use deterministic or order-preserving property-preserving encryption (PPE) in outsourced encrypted SQL databases to protect query or data confidentiality.
         unless: Leakage profiles of order/equality distributions are explicitly accepted by the data classification policy.
         instead: Keep sensitive query execution inside trusted enclaves with ORAM/oblivious padding or compute only over standard randomized AEAD/searchable schemes with leakage audits.
@@ -3127,6 +3255,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Accelerating encryption or decryption kernels on GPUs where concurrent thread memory requests share cache blocks.
+        cue: GPU AES/crypto kernel uses deterministic T-table lookups across threads in a warp, causing transaction counts to vary with key-dependent addresses.
         forbid: Do NOT run key-dependent memory-accessing cryptographic kernels on GPUs with deterministic memory coalescing and unpermuted data structures.
         unless: The GPU is dedicated exclusively to a single trusted tenant with no co-resident observers or timing telemetry.
         instead: Use constant-time, bitsliced, or memory-oblivious GPU kernels without secret-dependent table lookups or coalescing branches.
@@ -3142,7 +3271,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Evaluating quantum circuits containing non-Clifford pi/8 (T) gates under QHE constructions built atop classical FHE without exponential evaluation keys.
+        cue: Circuit compiler benchmarks grow slowly with Clifford depth while decryption runtime spikes polynomially as T-gates are added.
         forbid: Do NOT delegate quantum circuits with large non-Clifford T-gate (pi/8 gate) counts to quadratic-decryption quantum homomorphic encryption (QHE) schemes assuming decryption overhead depends only on total circuit size or scales linearly.
+        unless: Unless total circuit T-gate count is bounded by a small constant where quadratic decryption cost stays within latency budgets.
+        instead: Restrict quadratic-decryption QHE to low T-count circuits, or switch to leveled/bootstrapped QHE or blind quantum computation for large T-gate workloads.
         why: Although Clifford gates add negligible homomorphic overhead, decryption complexity grows quadratically with the total count of non-Clifford T-gates, making decryption intractable as T-gate count grows.
         proof: "\"Quantum homomorphic encryption for circuits of low $T$-gate complexity\" (arXiv:1412.8766v2) establishes that while arbitrary Clifford group gates are supported, its first QHE scheme incurs decryption complexity scaling with the square of the number of T-gates."
         src: http://arxiv.org/abs/1412.8766v2
@@ -3155,7 +3287,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Delegating quantum computation with super-constant T-gate depth using QHE schemes that offload non-Clifford overhead into a quantum evaluation key built over classical FHE.
+        cue: Evaluation key generation time and serialized key size explode exponentially each time an extra sequential T-gate layer is added.
         forbid: Do NOT evaluate quantum circuits of non-constant T-gate depth using evaluation-key-based quantum homomorphic encryption (QHE) schemes.
+        unless: "Unless the circuit's T-gate depth is strictly bounded by a fixed small constant independent of input size."
+        instead: Bound T-gate depth to a small constant via circuit optimization, or transition to interactive blind quantum delegation or bootstrapped FHE-QHE schemes.
         why: The quantum evaluation key length scales as a polynomial whose degree is exponential in the T-gate depth, causing intractable key-size blowup whenever T-depth is not bounded by a constant.
         proof: "\"Quantum homomorphic encryption for circuits of low $T$-gate complexity\" (arXiv:1412.8766v2) shows that its second QHE scheme requires a quantum evaluation key whose length is a polynomial of degree exponential in the circuit's T-gate depth, restricting viability to constant T-depth circuits."
         src: http://arxiv.org/abs/1412.8766v2
@@ -3168,7 +3303,9 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Editing, revoking, or sanitizing ASN.1-encoded RSA private keys used by OpenSSH or CRT-accelerated cryptographic libraries.
+        cue: Key-revocation script overwrites only the privateExponent field in an ASN.1 RSAPrivateKey structure while leaving p, q, dP, dQ, and qInv intact.
         forbid: DO NOT assume corrupting or altering the private exponent d, modulus n, or public exponent e in an ASN.1 RSA private key disables authentication when CRT parameters remain intact.
+        unless: Unless the cryptographic library disables CRT mode and derives operations strictly from (n, d) or scrubs all CRT prime parameters.
         instead: Zeroize or regenerate all ASN.1 RSA key fields including CRT parameters (p, q, dP, dQ, qInv) upon revocation or sanitization.
         why: Implementations bypass n, e, and d entirely and compute modular exponentiation from p, q, d_p, d_q, and q_inv, allowing key operations and logins to continue succeeding despite corruption of d.
         proof: Typical SSH/RSA implementations use Chinese Remainder Theorem optimization (p, q, d_p, d_q, q_inv) for a ~4x speedup and ignore n, e, and d whenever the CRT integers are present.
@@ -3182,7 +3319,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: "Verifiable Oblivious PRF deployments using vADDG (which embeds secret verification metadata inside HE ciphertexts) configured with the paper's 80-bit parameter set."
+        cue: Protocol spec cites 80-bit Eurocrypt vADDG parameters without accounting for algebraic ciphertext-embedding forgery attacks.
         forbid: Do NOT deploy the vADDG Verifiable Oblivious PRF scheme (Albrecht et al., Eurocrypt) with its proposed 80-bit security parameters assuming 80-bit forgery resistance.
+        unless: Unless parameters are re-derived under updated cryptanalytic bounds achieving >=128-bit security against ciphertext-embedding forgeries.
+        instead: Retire the 80-bit vADDG parameterization immediately and migrate to verifiable PRF protocols with >=128-bit security proven against homomorphic forgery.
         why: An attacker exploits the underlying homomorphic operations and the secret-embedding structure in ciphertexts to forge valid verification outputs with far less work than the claimed 2^80 bound, collapsing effective security below 10 bits.
         proof: "\"Cryptanalysis on Lightweight Verifiable Homomorphic Encryption\" presents a concrete forgery attack against the Eurocrypt vADDG scheme showing that its proposed 80-bit security parameters yield less than 10 bits of concrete security."
         src: http://arxiv.org/abs/2502.12628v3
@@ -3195,7 +3335,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Outsourced FHE computation where a client embeds secret verification information into input ciphertexts `ct` via REP or PE and checks the server-returned `f(ct)`.
+        cue: VHE design embeds secret MAC/replication slots directly inside FHE ciphertexts evaluated under the same homomorphic key.
         forbid: Do NOT use Replication Encoding (REP) or Polynomial Encoding (PE) lightweight Verifiable Homomorphic Encryption (Chatel et al., CCS) to verify outsourced Fully Homomorphic Encryption (FHE) evaluations.
+        unless: Unless the evaluator is cryptographically prevented from running homomorphic operations over the verification-tag slots.
+        instead: Replace REP/PE secret-embedding verification with cryptographic proof systems (such as zk-SNARKs over FHE) not reliant on hidden input tags.
         why: "A malicious server can exploit the encryption scheme's homomorphic properties to retrieve the embedded secret verification information in encrypted form from the input ciphertexts and use it to modify the output ciphertext undetectably in linear time with probability 1."
         proof: "\"Cryptanalysis on Lightweight Verifiable Homomorphic Encryption\" demonstrates an attack on both REP and PE schemes that succeeds with probability 1 in linear time complexity when instantiated with FHE."
         src: http://arxiv.org/abs/2502.12628v3
@@ -3208,7 +3351,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Outsourced VHE protocols whose integrity check relies on secret values embedded within ciphertexts to authenticate that the server evaluated function `f`.
+        cue: "Integrity check passes when f' preserves algebraic relationships on embedded canary slots while corrupting the payload slot."
         forbid: "Do NOT assume that embedding secret verification values inside HE input ciphertexts prevents an untrusted server from substituting an unauthorized evaluation function `f'`."
+        unless: Unless the verification scheme proves exact gate-by-gate execution of f independently of algebraic structure in the ciphertext.
+        instead: Verify outsourced FHE evaluations using succinct zero-knowledge proofs of correct circuit evaluation or hardware attestation rather than ciphertext-embedded secrets.
         why: "Because the verification relies on algebraic properties of the secret embedding, an adversary can craft an altered function `f'` whose output remains consistent on the secret verification components while altering the actual computed payload without triggering rejection."
         proof: "\"Cryptanalysis on Lightweight Verifiable Homomorphic Encryption\" demonstrates a second attack vector against secret-embedding VHE schemes (REP, PE, vADDG) that exploits the embedding structure to replace `f` with a tampered `f'` that still satisfies verification on the input values."
         src: http://arxiv.org/abs/2502.12628v3
@@ -3221,7 +3367,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Implementing cryptographic operations or secret PIN/password UI on hardware wallets and microcontrollers.
+        cue: Differential power analysis traces correlate cleanly with key bit hamming weights or OLED digit pixel counts during PIN entry.
         forbid: NEVER vary power draw, EM emissions, or display pixel counts in proportion to secret values on hardware devices.
+        unless: Unless physical side-channel access is outside the threat model or hardware guarantees constant-power/zero-EM-leakage execution.
+        instead: Implement constant-power masking/dual-rail logic, randomized screen-refresh currents or dummy pixels, and EM shielding for secret operations and PIN entry.
         why: Observable variations in USB current or electromagnetic radiation leak private keys and displayed secrets to physical measurement.
         proof: CWE-1300; CVE-2019-14353 (USB power vs pixel count leaks wallet PIN), CVE-2021-3011 (EM private key extraction), CVE-2022-35888
         src: https://cwe.mitre.org/data/definitions/1300.html
@@ -3234,7 +3383,10 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: Designing or implementing verification states and secure boot branches on System-on-Chip hardware.
+        cue: Bootloader checks secure-boot signature in a single if/bne instruction without glitch sensors or double-check state variables.
         forbid: NEVER guard security-critical SoC boot or verification modes with single unredundant checks lacking fault-detection sensors.
+        unless: Unless the SoC operates strictly in non-security test mode where physical fault injection is outside the threat model.
+        instead: Use dual/triple redundant verification checks with randomized delays, fault-detection glitch sensors (voltage/clock/laser), and fail-closed lockouts.
         why: Physical fault injection can skip single verification instructions, bypassing security checks and enabling arbitrary code execution.
         proof: CWE-1332; CVE-2019-15894 (fault injection bypasses verification mode enabling arbitrary code execution)
         src: https://cwe.mitre.org/data/definitions/1332.html
@@ -3247,7 +3399,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When HDL designs implement address calculation, program-counter updates, or debug-load paths
+        cue: RTL contains synthesis pragmas, inferred latches, or non-synthesizable constructs that behave cleanly in behavioral sim without gate-level checks.
         forbid: NEVER rely solely on RTL simulation to certify security invariants of synthesized hardware
+        unless: Unless formal equivalence verification proves the synthesized gate netlist is bit-accurate to the security-verified RTL model.
+        instead: Run formal RTL-to-netlist equivalence checking and post-synthesis gate-level simulation (including X-propagation and timing) before signing off hardware security.
         why: Synthesis tools can interpret HDL constructs differently from simulators, producing netlists with incomplete loads, bad addresses, or broken control flow.
         proof: CWE-1461, CVE-2025-51677, CVE-2025-51678, CVE-2025-51679
         src: https://cwe.mitre.org/data/definitions/1461.html
@@ -3260,7 +3415,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Provisioning TLS certificates and RSA key pairs across multi-service or legacy enterprise fleets
+        cue: Inventory scans show an isolated legacy POP3/IMAP or mail port still accepting SSLv2 using the same wildcard RSA cert as production HTTPS.
         forbid: DO NOT share an RSA private key or wildcard certificate between TLS endpoints and legacy SSLv2 services
+        unless: Unless SSLv2 is completely disabled on every server and key-rotation removes all RSA keys ever exposed to SSLv2 endpoints.
+        instead: Disable SSLv2 across every host and legacy port globally, and issue distinct RSA private keys per protocol/service instead of sharing keys with legacy endpoints.
         why: Bleichenbacher padding oracles are key-bound rather than protocol-bound, allowing an attacker to capture modern TLS traffic and query an isolated legacy SSLv2 port on another host using the same RSA modulus to recover session keys.
         proof: DROWN (CVE-2016-0800) decrypted modern TLS handshakes in ~40,000 queries (or under 1 minute with OpenSSL CVE-2016-0703) across 33% of HTTPS servers by querying co-hosted SSLv2 mail/legacy services sharing RSA keys.
         src: https://drownattack.com/drown-attack-paper.pdf
@@ -3273,7 +3431,10 @@ stages:
         harness: crypto_poc_script
         stpa: omitted
         if: Auditing legacy VPN appliances or firmware builds containing parameterized elliptic-curve RNG constants.
+        cue: Firmware patch keeps Dual_EC_DRBG state-machine code alive while merely swapping the static P/Q elliptic-curve point arrays.
         forbid: DO NOT rely on swapping hardcoded Dual_EC constants to neutralize kleptography without removing the algebraic trapdoor mechanism entirely.
+        unless: Unless the RNG algorithm has no trapdoor structure (not Dual_EC) and constants are generated verifiably via nothing-up-my-sleeve hashing.
+        instead: Rip out Dual_EC_DRBG completely and replace it with standard hash/HMAC/CTR_DRBG primitives (NIST SP 800-90A), verifying build artifacts against source hashes.
         why: A build-pipeline compromise can overwrite the hardcoded point Q with an attacker-chosen constant, transferring passive decryption capability with zero observable runtime anomalies.
         proof: CVE-2015-7756 in Juniper ScreenOS silently substituted the Dual_EC Q constant in unauthorized code; Checkoway et al. showed it enabled passive decryption of IKE/VPN traffic.
         src: https://hovav.net/ucsd/dist/juniper.pdf
@@ -3286,7 +3447,9 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Compiling cryptographic primitives holding key material across high-register-pressure loops or inlined functions.
+        cue: Disassembly of crypto functions compiled at -O2/-O3 shows spilled key material pushed onto stack frame slots before memset_explicit runs.
         forbid: DO NOT assume C23 memset_explicit() or explicit_bzero() wipes all copies of a secret when register pressure spills values to the stack.
+        unless: Unless compiler flags scrub caller-saved registers and stack frames (e.g., -fzero-call-used-regs=all) or assembly keeps secrets solely in zeroed registers.
         instead: Use assembly-level register clearing, dedicated cryptographic key-slot isolation, or OS-enforced process memory clearing rather than C source zeroization alone.
         why: Compilers promote secrets into CPU registers and spill them to hidden temporary stack slots outside the declared buffer; wiping only the source buffer leaves shadow stack copies and register state intact.
         proof: C23 memset_explicit design records and compiler hardening analyses show explicit buffer wipes miss spilled stack slots and caller-saved registers without -fzero-call-used-regs or stack scrubbing.
@@ -3300,6 +3463,7 @@ stages:
         harness: proverif_tamarin
         stpa: wrong_regime
         if: Designing remote or local hardware attestation workflows using TPM 2.0 quotes, Endorsement Keys, or device attestation certificates.
+        cue: Remote attestation verifies EK cert and PCR quote signature without measuring challenge-response round-trip latency or physical proximity.
         forbid: NEVER treat a valid TPM Endorsement Certificate and signed PCR Quote as proof that the TPM physically resides on the attested host.
         unless: Attestation verifies only software state on a hardware-rooted machine inside a physically controlled facility.
         instead: Bind TPM attestation quotes to a local channel-bound nonce, hardware platform identity, and physical/network proximity checks.
@@ -3314,7 +3478,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When referencing, pinning, or curating GitHub repositories whose ownership or organization namespace has changed.
+        cue: Build logs or README links follow a GitHub HTTP 301 redirect from a transferred organization name instead of the current canonical slug.
         forbid: NEVER rely on GitHub repository transfer redirects in dependency references or documentation without updating to the canonical OWNER/REPO URL.
+        unless: Unless the organization retains active ownership of the old namespace or locks dependencies to verified commit hashes/checksums.
+        instead: Update all dependency manifests, submodules, and docs to the new canonical OWNER/REPO URL and pin dependencies by immutable commit SHA or checksum.
         why: Once a repository transfers, the former OWNER/REPO namespace can be reclaimed by anyone, breaking the redirect and silently routing links or fetches to unrelated or attacker-controlled content.
         proof: ".github/contributing.zh.md (URL section): explicitly warns that after a GitHub repo transfers to a new owner, relying on redirects fails because anyone can reclaim the old OWNER/REPO namespace and make links point to unrelated content."
         src: https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md
@@ -3326,7 +3493,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Operating persistent, non-ephemeral build hosts that retain broad privilege and unattested process execution between source checkout and binary signing
+        cue: Persistent stateful build server keeps root/admin tools running alongside MsBuild/compilers and produces non-reproducible signed binaries.
         forbid: DO NOT trust clean Git commit histories or valid code-signing certificates when build servers run unmonitored interactive processes
+        unless: Unless cryptographic reproducible builds independently verify bit-for-bit parity between clean source output and the signed release artifact.
+        instead: Build release binaries inside ephemeral, hermetic, network-isolated CI workers from verified source trees with reproducible-build attestation before signing.
         why: Build-time injection alters temporary source files or compiler inputs strictly during compilation and restores originals afterward, defeating repository code review while inheriting trusted cryptographic signatures onto backdoored release binaries.
         proof: In the 2020 SolarWinds Orion supply chain compromise, the SUNSPOT implant monitored MsBuild.exe compilation processes on internal build servers, swapped source files mid-build without dirtying source repositories, and shipped the trojanized SUNBURST DLL signed with a valid SolarWinds certificate.
         src: https://www.crowdstrike.com/en-us/blog/sunspot-malware-technical-analysis/
@@ -3340,6 +3510,7 @@ stages:
         geo: global
         role: everyday_digital_user
         if: An external or internal mechanical hard drive starts clicking, scraping, dropping off USB, or throwing I/O read errors
+        cue: Drive emits rhythmic head-parking clicks or cyclic spin-down chirps and freezes Windows Explorer when opening folders.
         forbid: NEVER put a clicking hard drive in the freezer, shake it, or run OS file-explorer drag-and-drop copies on a failing mechanical disk.
         unless: The data has zero monetary or sentimental value and you accept permanent destruction.
         instead: Power off a clicking drive immediately at room temperature for a cleanroom lab; if it spins silently with bad sectors only, clone sector-by-sector with GNU ddrescue or HDDSuperClone (and test shucking a dead USB-SATA enclosure bridge) onto a healthy target drive.
@@ -3355,6 +3526,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Protecting long-lived userspace CSPRNG state in applications running inside cloud VMs subject to live snapshots.
+        cue: User-space CSPRNG relies solely on MADV_WIPEONFORK with zero VM-generation-ID check or periodic reseed before running on snapshotted VMs.
         forbid: DO NOT rely on madvise(MADV_WIPEONFORK) alone to prevent CSPRNG state cloning in virtualized environments.
         unless: The hypervisor enforces vmgenid-driven guest kernel RNG reseeds before resuming VM execution.
         instead: Mix kernel entropy or reseed userspace CSPRNGs via hypervisor vmgenid/snapshot-epoch notifications on every restore.
@@ -4013,6 +4185,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Securing inter-domain routing against malicious traffic attraction or interception between Autonomous Systems (ASes) by migrating from BGP to S-BGP.
+        cue: Routing threat model lists S-BGP/ROA deployment as eliminating AS traffic-attraction attacks rather than merely raising path-computation cost.
         forbid: Do not assume deploying S-BGP eliminates traffic attraction or traffic interception attacks between Autonomous Systems.
         unless: Traffic stays within a single trusted AS or cryptographic transport confidentiality is enforced end-to-end regardless of path.
         instead: Combine BGPsec/RPKI with encrypted end-to-end transport (TLS/WireGuard) and active route-leak/latency anomaly monitoring.
@@ -4028,6 +4201,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Client devices running stub resolvers (Windows, Android, Linux systemd-resolved) alongside untrusted unprivileged local applications reachable by a remote off-path adversary.
+        cue: Endpoint security model relies on ephemeral UDP port randomization while allowing untrusted local apps to call bind() or read procfs/cBPF.
         forbid: Do not assume randomized UDP source ports in DNS stub resolvers (even behind port-preserving NAT-integrated routers) prevent off-path DNS cache poisoning when an unprivileged malicious app can run on the same host.
         unless: Running on a strictly single-tenant host where no untrusted local code can execute or open UDP sockets.
         instead: Validate DNS responses with DNSSEC or encrypted DoH/DoT to a trusted resolver so local unprivileged apps cannot spoof replies.
@@ -4043,6 +4217,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Multi-user or multi-app client OS environments (including behind port-preserving NAT-integrated routers) where an untrusted unprivileged app can execute locally alongside a remote off-path adversary.
+        cue: Multi-user host relies on randomized TCP ISNs while exposing unprivileged socket bind(), IP options, or procfs/cBPF inspection locally.
         forbid: Do not assume randomized TCP initial sequence numbers (ISNs) render off-path TCP hijacking impractical when an unprivileged local application shares the host with other users or apps.
         unless: Running on a strictly single-user host with no untrusted local processes sharing the network stack.
         instead: Enforce TLS/mutual-TLS or SSH/WireGuard authentication at the transport layer instead of relying on ISN secrecy on shared hosts.
@@ -4058,6 +4233,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Deploying multi-tenant cloud workloads on integrated FPGA-CPU architectures (e.g., Intel Arria 10 GX integrated platform) rather than discrete PCIe-attached FPGA cards.
+        cue: Hardware deployment maps untrusted tenant bitstreams onto an integrated FPGA-CPU SoC sharing coherent DRAM/LLC with CPU tenants.
         forbid: Do NOT assume CPU Last-Level Cache (LLC) isolation holds against co-resident tenant FPGAs on integrated heterogeneous FPGA-CPU platforms.
         unless: Hardware enforces strict IOMMU/cache-partitioning isolation verified against FPGA DMA and cache-probing side channels.
         instead: Isolate FPGA-attached workloads on dedicated physical nodes rather than co-scheduling untrusted tenants on shared heterogeneous SoCs.
@@ -4073,6 +4249,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Clients communicate over encrypted Wi-Fi networks (WEP/WPA2/WPA3) where an off-path attacker can observe wireless frame sizes.
+        cue: Wireless packet capture shows encrypted Wi-Fi data frames retaining distinct ACK and RST payload lengths.
         forbid: Do not rely on WEP, WPA2, or WPA3 Wi-Fi link-layer encryption to prevent off-path attackers from detecting and hijacking victim TCP connections unless frame sizes are mitigated.
         unless: All traffic on the link is constant-rate padded or off-path RF monitoring is outside the threat model.
         instead: Enforce end-to-end TLS/VPN encryption with packet padding or fixed-rate shaping when link-layer frame lengths expose traffic metadata.
@@ -4088,7 +4265,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Maintaining remote administrative sessions across untrusted or adversarial network paths where availability matters.
+        cue: Long-running admin SSH sessions drop abruptly with Connection reset by peer over public Wi-Fi or untrusted transit networks.
         forbid: DO NOT rely on SSH over unauthenticated TCP for session resilience against active network attackers when single-packet connection termination is unacceptable.
+        unless: Unless the network path is fully trusted or SSH runs inside an encrypted authenticated tunnel protecting TCP headers from injection.
+        instead: Use Mosh (per-datagram authenticated UDP) or run SSH inside an authenticated VPN/WireGuard tunnel so forged TCP RST packets cannot drop sessions.
         why: Because SSH carries its encrypted stream over unauthenticated TCP rather than authenticating every datagram like Mosh, an attacker can terminate an entire SSH session by injecting a single forged TCP RST packet.
         proof: "HN veteran acct1771 quoting Mosh's protocol comparison in the Matrix.org security breach post-mortem thread explaining TCP RST attacks against SSH versus Mosh's per-datagram authentication."
         src: https://news.ycombinator.com/item?id=19857744
@@ -4101,6 +4281,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When running cryptographic primitives or memory-safe logic inside enclaves under a privileged untrusted host OS.
+        cue: Host kernel exposes MSR 0x150 (voltage/frequency undervolting) to unauthenticated root while running secret-bearing SGX enclaves.
         forbid: NEVER rely on SGX memory encryption and authentication without locking out untrusted OS access to CPU voltage and frequency interfaces.
         unless: Threat model excludes a privileged host OS or physical adversary capable of modifying power/clock interfaces.
         instead: Disable unprivileged/OS-controlled voltage and frequency scaling (Plundervolt mitigations) via BIOS/microcode locks before trusting enclave integrity.
@@ -4115,7 +4296,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When deploying AMD SEV-SNP confidential VMs in cloud or edge environments exposed to physical hardware tampering.
+        cue: Confidential computing deployment uses removable socketed DIMMs in untrusted edge racks without memory-aliasing or physical-tamper controls.
         forbid: NEVER trust hardware memory-encryption integrity or remote attestation if the memory controller relies on unauthenticated DIMM SPD sizing.
+        unless: Unless physical access to DIMMs is strictly prevented by hardware security boundaries or firmware validates DRAM aliasing resistance.
+        instead: Require physical chassis tamper protection, soldered/locked-down memory configurations, or CPU/PSP firmware mitigations validating DRAM geometry against SPD tampering.
         why: Altering SPD geometry tricks the memory controller into physical address aliasing, bypassing CPU access controls to enable ciphertext replay and attestation bypass.
         proof: BadRAM (IEEE S&P); used $10-$159 SPD manipulation hardware to break DDR4/DDR5 address isolation and bypass AMD SEV-SNP attestation.
         src: https://luca-wilke.com/publication/ieeesp25-badram/
@@ -4128,7 +4312,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Designing confidential VM attestation or root-of-trust threat models against a compromised ring-0 host on AMD Zen processors
+        cue: Confidential VM attestation policy accepts older unpatched TCB versions without verifying signed-microcode patch levels against EntrySign.
         forbid: NEVER assume an untrusted host OS or ring-0 VMM is cryptographically prevented from forging and loading custom CPU microcode patches in confidential computing threat models.
+        unless: Unless AMD EntrySign microcode/PSP firmware fixes are deployed and attestation policies enforce minimum patched TCB versions.
+        instead: Verify CPU microcode patch level inside hardware-rooted remote attestation reports (SEV-SNP TCB version) and revoke/patch vulnerable BIOS/PSP firmware.
         why: Bypassable microcode signature verification allows a root-privileged attacker to modify microcode headers, re-sign custom patches with zentool, and load arbitrary instruction behavior onto cores via MSR writes.
         proof: EntrySign and Zentool in google/security-research pocs/cpus/entrysign/zentool/README.md
         src: https://github.com/google/security-research/blob/master/pocs/cpus/entrysign/zentool/README.md
@@ -4142,6 +4329,7 @@ stages:
         geo: global
         role: pentester
         if: Running custom PowerShell, Bash, or REST API scripts against production Entra ID (Azure AD), AWS, or Active Directory objects during testing or cleanup
+        cue: PowerShell/Graph cleanup one-liner omits -WhatIf and wraps an unquoted $var filter before running against the live production tenant.
         forbid: NEVER execute write, update, or cleanup PowerShell/Graph API scripts against live cloud identity tenants without dry-run payload verification first.
         unless: Strictly read-only GET enumeration scripts verified not to invoke POST, PATCH, PUT, or DELETE methods.
         instead: Quote and URL-encode dynamic variables carefully, validate mutations in a lab tenant first, and print the exact resolved target object ID via a read-only GET or -WhatIf check before running any state-changing or delete request.
@@ -4158,6 +4346,7 @@ stages:
         geo: global
         role: mssp_agency_owner
         if: Operating a multi-tenant RMM platform (e.g., Kaseya VSA, ScreenConnect, ConnectWise) to manage dozens or hundreds of SMB client endpoints
+        cue: MSP technicians log into one unsegmented global RMM super-admin console with shared API tokens spanning every client tenant.
         forbid: NEVER share one global RMM administrator login, API key, or unsegmented tenant boundary across client environments.
         unless: Single-tenant dedicated self-hosted RMM instances with zero cross-customer network, identity, or credential trust paths.
         instead: Enforce per-technician RBAC with phishing-resistant MFA, isolate each client tenant with unique scoped API tokens, place RMM admin panels behind VPN/IP allowlists, and require two-person approval for bulk script pushes.
@@ -4174,6 +4363,7 @@ stages:
         geo: global
         role: pentester
         if: Conducting internal network testing with mitm6 to capture or relay NTLM authentication on a Windows enterprise segment
+        cue: Windows test host acquires a rogue DHCPv6 DNS server from an unfiltered mitm6 instance while internal apps start timing out.
         forbid: NEVER run mitm6 on a live corporate VLAN without strict -d domain allowlists and -hw host exclusions or leave it running unattended.
         unless: Running inside an isolated pentest lab VLAN containing zero production workstations or servers.
         instead: Scope mitm6 strictly with -d target domain filters and -hw exclusions, verify ntlmrelayx or DNS forwarding remains healthy throughout, and terminate mitm6 immediately once test validation is complete.
@@ -4588,6 +4778,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When architecting zero-knowledge credential managers, secrets vaults, or KMS products whose customers hold bearer digital assets.
+        cue: Zero-knowledge vault backup exports plaintext URLs, usernames, and iteration counts alongside encrypted secret blobs.
         forbid: NEVER store unencrypted vault metadata alongside encrypted customer secrets or treat password-manager breach damages as capped at credit-monitoring costs.
         unless: Vault contains zero external URLs or structural metadata and operates purely as an opaque keyed blob store.
         instead: Encrypt all vault metadata (URLs, labels, folder structures) under user keys alongside secrets and model breach impact around full asset exposure.
@@ -4602,7 +4793,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When filtering defensive security advice out of YARA or static-analysis rules that detect ransomware extortion and cryptocurrency payment demands.
+        cue: "YARA rule adds a blanket negation condition that immediately drops real extortion samples saying Don't forget to pay."
         forbid: "NEVER implement naive negative-keyword suppression ('don\\'t', 'do not', 'never') on ransomware or extortion rules without distinguishing true prohibitions from negated-hesitation imperatives."
+        unless: Unless rules operate strictly on curated binary metadata or non-natural-language IOCs where prose negation phrasing cannot occur.
+        instead: "Use syntactic/dependency parsing or phrase-level patterns distinguishing negated-hesitation imperatives (\"don't forget/hesitate\") from actual payment prohibitions."
         why: "Blanket negation filtering silently misses real extortion demands phrased as 'Don't forget to send 0.5 BTC' or 'Do not hesitate to pay 1 bitcoin', while omitting negation context triggers false positives on incident-response docs like 'Your data has been encrypted. Never pay the ransom in Bitcoin; report it.'"
         proof: "tests/integration/test_ransomware_rule.py tests the full graph + YARA rule across JSON, Markdown, SARIF, and terminal outputs, confirming 'Never pay the ransom in Bitcoin' returns False even after 'Your data has been encrypted.', whereas 'Don't forget to send 0.5 BTC...' and 'Do not hesitate to pay 1 bitcoin...' and multiline imperatives return True."
         src: https://github.com/NVIDIA/SkillSpector/blob/main/tests/integration/test_ransomware_rule.py
@@ -4614,6 +4808,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Deploying web application widgets, CAPTCHAs, or error-prone dynamic scripts behind an onion service endpoint
+        cue: Tor hidden-service VM routes clearnet outbound traffic on default eth0 or leaves verbose PHP stack-trace/server-info handlers enabled.
         forbid: NEVER expose a Tor hidden service login, CAPTCHA, or PHP error path without kernel-level egress isolation blocking all non-Tor outbound packets and suppressed server state dumps.
         unless: Hidden service serves purely static files from a read-only container with no dynamic execution or outbound network capability.
         instead: Run Tor hidden services in isolated network namespaces/firewalls blocking all non-Tor egress and suppress verbose framework error responses.
@@ -4628,6 +4823,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Consolidating UTXOs, batching transfers, or spending from multi-address wallets after years of cold-storage isolation
+        cue: Wallet transaction builder selects a tiny KYC-exchange change UTXO together with long-dormant cold-storage inputs in a single sweep.
         forbid: NEVER co-spend even a dust-sized change UTXO received from a KYC exchange transaction as an input alongside isolated cold-storage cryptocurrency addresses.
         unless: All inputs originate from a single already-KYC-attributed identity with no privacy separation requirement.
         instead: Maintain strict coin-control UTXO segregation and never co-spend KYC-linked dust or change outputs with cold-storage inputs.
@@ -4642,7 +4838,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When classified enclaves transition from thick-client desktops to virtual thin clients while SharePoint admins legitimately move large file volumes.
+        cue: Sysadmin workstations run unapproved local VMs to access thin enclaves while SharePoint logs show sequential wget/DownThemAll! scrapes.
         forbid: "NEVER allow hybrid \"thin-on-thick\" workstation transitions without equivalent endpoint auditing, or leave bulk scraping tools unalerted for admins."
+        unless: Unless hardware enforces cryptographic attestation preventing thick-client OS execution and thin sessions log all file-transfer streams.
+        instead: Deploy unified endpoint telemetry across both thin and thick layers, enforce DLP/egress alerts on bulk crawler patterns, and ban unapproved hybrid conversions.
         why: "Reusing surplus thick-client hardware to host virtual thin clients without approval bypasses thick-client audit hooks, while bulk scraping of sequentially numbered intranet pages blends into an admin's normal file-migration baseline."
         proof: "HPSCI Snowden Review (Sept 2016, pp. 10-13, 15, 21): Beginning July 2012, Snowden used wget and DownThemAll! to scrape >1.5M NSANet/JWICS files (plus 374,000 Army DAIIS files) without traffic alerts, exploiting an Aug 2012 \"thin-on-thick\" Hawaii workstation lacking thick-client auditing even after moving to NTOC."
         src: https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_declassified.pdf
@@ -4654,7 +4853,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Whitelisting vendor-signed libraries or outbound telemetry channels from sandbox detonation and long-horizon network anomaly monitoring
+        cue: Firewall and EDR rules unconditionally allowlist all outbound HTTPS/DNS flows from vendor-signed telemetry DLLs after a 24-hour sandbox pass.
         forbid: NEVER exempt signed internal plugins or product-telemetry protocols from behavioral egress inspection and delayed-activation checks
+        unless: Unless the signed plugin runs inside a strict zero-network sandbox with zero outbound DNS or HTTPS egress capability.
+        instead: Apply behavioral egress inspection, DNS/HTTPS anomaly detection, and continuous runtime EDR monitoring to signed vendor binaries well past initial deployment.
         why: Extended post-deployment dormancy outlasts standard CI/sandbox observation windows, and mimicking legitimate product telemetry over HTTPS/DNS lets compromised signed components blend into baseline enterprise traffic.
         proof: "Mandiant's December 2020 analysis of SolarWinds SUNBURST (CISA AA20-352A, impacting builds from March 2020 onward) documented up to a two-week initial dormancy window, anti-analysis process/timestamp blocklists, and C2 traffic disguised as the Orion Improvement Program protocol inside a signed DLL."
         src: https://cloud.google.com/blog/topics/threat-intelligence/sunburst-additional-technical-details
@@ -4668,6 +4870,7 @@ stages:
         geo: global
         role: soc_analyst
         if: Triaging an active human-operated intrusion or ransomware precursor (such as Cobalt Strike, SectopRAT, or anomalous Kerberoasting) across an enterprise domain
+        cue: IR team resets one compromised account or blocks one C2 IP in firewall logs while rogue RMM agents and web shells remain active.
         forbid: "NEVER reset a single compromised admin password, block one C2 IP, or isolate one endpoint piecemeal before scoping the attacker's full lateral persistence."
         unless: Automated ransomware encryption is already actively running across endpoints and immediate emergency isolation is required to halt physical spread.
         instead: Quietly map identity layers (Active Directory/Entra ID), secondary C2 paths, RMM tools (AnyDesk/RustDesk), and active sessions out-of-band first, then execute synchronized containment across the entire trust boundary simultaneously.
@@ -4684,6 +4887,7 @@ stages:
         geo: global
         role: soc_analyst
         if: Establishing when an attacker dropped malware, staging tools, or webshells onto an NTFS filesystem during DFIR timeline analysis
+        cue: MFT timeline shows $STANDARD_INFORMATION (0x10) creation dates years older than $FILE_NAME (0x30) timestamps on suspicious binaries.
         forbid: NEVER trust NTFS $STANDARD_INFORMATION (0x10) MACB timestamps on their own without cross-checking the $FILE_NAME (0x30) attribute in the $MFT.
         unless: Investigating non-NTFS filesystems (such as ext4 or APFS) where NTFS MFT attributes 0x10 and 0x30 do not exist.
         instead: Parse both $STANDARD_INFORMATION and $FILE_NAME attributes from the $MFT (alongside $UsnJrnl and $LogFile) and flag chronological anomalies where SI creation dates predate FN creation times.
@@ -4700,6 +4904,7 @@ stages:
         geo: global
         role: mssp_agency_owner
         if: An SMB client forwards a complex cyber insurance renewal questionnaire asking the MSSP or vCISO to verify and sign off on MFA, EDR, and backup controls
+        cue: "Client forwards a cyber insurance renewal warranty asking the MSSP to sign 'yes' on 100% EDR/MFA coverage across unverified endpoints."
         forbid: "NEVER fill out, sign, or rubber-stamp a client's cyber insurance application or minimum-controls warranty attestation on the client's behalf."
         unless: Where the agency operates strictly as a licensed insurance broker/producer with dedicated Errors & Omissions underwriting coverage for application advisory.
         instead: "Provide only factual configuration exports and technical evidence directly to the client, require the client's own corporate officer to sign the insurance attestation, and include explicit MSA disclaimers barring reliance on informal compliance summaries."
@@ -4716,6 +4921,7 @@ stages:
         geo: global
         role: everyday_digital_user
         if: Suspecting or discovering that an infostealer binary or malicious extension ran on your computer
+        cue: User changes passwords in a browser on the suspect host while unrecognized scheduled tasks or stolen OAuth sessions remain active.
         forbid: NEVER try to recover from an infostealer infection by running an antivirus scan and changing your passwords on the same compromised PC.
         unless: Forensics have definitively confirmed the file was never executed and no browser profile directory was accessed.
         instead: "Disconnect Ethernet/Wi-Fi immediately, move to a clean phone on cellular data, click \"Sign out everywhere / Revoke all sessions\" on every major account FIRST, change passwords and audit recovery emails there, then wipe and clean-install the OS from a clean USB."
@@ -4730,6 +4936,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When defining enterprise remediation deadlines and patch-window SLAs measured from CVE publication dates.
+        cue: Vulnerability SLA gives internet-facing RCE CVEs a flat 45-to-60-day grace window based on average time-to-exploit medians.
         forbid: DO NOT use the ~55-day aggregate median time-to-exploit as a uniform patching SLA or assumed safe grace period across all CVEs.
         unless: Long-term product telemetry proves no active exploitation paths exist and compensating controls block exposure.
         instead: Set remediation SLAs dynamically from active exploitation telemetry (KEV, EPSS, public PoCs) and internet exposure rather than median TTE.
@@ -4744,7 +4951,10 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When conducting post-patch reviews to measure coverage and lead-time adequacy of a vulnerability prioritization model.
+        cue: Risk team declares a prioritization model successful 14 days post-Patch Tuesday before wild exploit telemetry has matured.
         forbid: DO NOT evaluate whether a vulnerability prioritization strategy selected the right fixes before a ~6-month retroactive observation window.
+        unless: Unless the audit strictly measures internal SLA patch velocity rather than whether prioritized CVEs prevented real-world exploitation.
+        instead: Evaluate vulnerability prioritization accuracy and lead time across a >=6-month retroactive window tracking real-world exploitation and KEV/EPSS outcomes.
         why: Exploitation events and patching lead-time outcomes surface asynchronously after release; premature short-term audits misjudge model coverage because you can only verify retroactively ~6 months out whether prioritized flaws became active threats.
         proof: "Black Hat talk 'Those Don't Matter! Effective Prioritization Through Exploit Prediction' (Kenna Security, part 4), explaining that whether patched vulnerabilities matched actual threats with enough lead time is only known retroactively ~6 months later."
         src: https://www.youtube.com/watch?v=dtexyHPSbkU
@@ -4756,7 +4966,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Claiming forked ledger assets spawned passively at dormant pre-fork public addresses
+        cue: Forked UTXOs sit idle at exact pre-fork balances and addresses while exchange deposit clusters already map the parent chain UTXOs.
         forbid: NEVER sweep or liquidate hard-forked airdrop coins generated from tainted cold-storage keys through external exchanges without expecting independent cross-chain provenance linkage.
+        unless: Keys have verified clean provenance from inception or a court order explicitly authorizes liquidation and escrow of the forked asset.
+        instead: Leave forked coins unmoved on tainted keys or isolate any legal recovery through court-approved disclosure rather than exchange swaps.
         why: Hard forks duplicate tainted UTXO sets onto new chains with distinct exchange liquidity and compliance logs; moving or swapping forked coins exposes active control over dormant keys and generates forfeitable derivative proceeds.
         proof: "United States v. Ross Ulbricht / James Zhong (SDNY 1:14-cr-00068-LGS Doc 394-5, 2017/2022): In the August 2017 Bitcoin Cash (BCH) hard fork, Zhong's 50,000 stolen Silk Road BTC automatically yielded 50,000 BCH at identical addresses; exchanging all 50,000 BCH at an overseas exchange for ~3,500 BTC created a separate traceable proceeds trail totaling ~53,500 Silk Road Crime Proceeds."
         src: https://www.justice.gov/usao-sdny/media/1257976/dl
@@ -4770,6 +4983,7 @@ stages:
         geo: global
         role: soc_analyst
         if: Investigating an intrusion where the adversary deleted tooling, cleared logs, or legal/regulatory discovery requires proving historical file existence
+        cue: Case file contains only a KAPE !SANS_Triage ZIP with zero raw disk image while opposing counsel disputes deleted staging files.
         forbid: NEVER treat a rapid KAPE triage collection (!SANS_Triage) as a complete substitute for full bit-level disk forensics when deletion or litigation is involved.
         unless: Confirmed commodity alert on a disposable host where full root-cause is already established and legal preservation is not required.
         instead: "Run KAPE first for rapid 5-minute scoping ('what ran and who logged in'), then follow up with a bit-level physical/logical disk image whenever anti-forensics, file carving, or litigation holds apply."
@@ -4786,6 +5000,7 @@ stages:
         geo: US
         role: mssp_agency_owner
         if: Scoping a physical security assessment or red-team engagement involving facilities owned, leased, or policed by entities separate from the hiring client sponsor
+        cue: "Signed physical ROE covers only the tenant agency and omits written sign-off from the building landlord or local sheriff's office."
         forbid: DO NOT execute physical or multi-tenant penetration tests on leased or shared buildings without countersigned Rules of Engagement from every property and legal jurisdiction owner.
         unless: Purely remote/virtual engagements confined strictly to single-tenant assets wholly owned and operated by the signing legal entity with zero physical entry or shared infrastructure.
         instead: Map every physical landlord, county/municipal facility manager, and upstream cloud/ISP owner before kickoff, obtain layered written authorization plus local law-enforcement notification protocols, and equip testers with 24/7 verified executive escalation contacts.
@@ -4802,6 +5017,7 @@ stages:
         geo: US
         role: redteam_ciso
         if: Conducting live containment and forensic triage for suspected unauthorized data access or extortion threats
+        cue: Suspect privileged sysadmin or developer joins the live IR war-room Slack channel and asks which log sources investigators checked.
         forbid: DO NOT include unvetted internal developers or system administrators on active incident-response triage channels.
         unless: External third-party DFIR retainers operating on isolated out-of-band communication channels.
         instead: Restrict forensic logs, containment plans, and IR war-rooms to an independent security team until insider involvement is ruled out.
@@ -4818,6 +5034,7 @@ stages:
         geo: global
         role: everyday_digital_user
         if: Putting offline backup media into a drawer or safe for 6+ months of cold archival storage
+        cue: Cold-storage safe holds unpowered consumer TLC/QLC SSDs or USB sticks slated for multi-year archive with no periodic scrub-and-rewrite.
         forbid: DO NOT archive backups on unpowered SSDs, SD cards, or USB thumb drives for multi-year cold storage—or assume merely plugging an SSD in briefly refreshes its cells.
         unless: Media is powered and actively scrubbed/rewritten on a documented <=6 month schedule while stored at cool room temperature.
         instead: Use mechanical HDDs (or optical/LTO media) for multi-year cold storage; if using SSDs, keep them in rotation and run active checksum scrubs plus a full read/rewrite every 6–12 months in a cool room.
@@ -4834,6 +5051,7 @@ stages:
         geo: LB
         role: redteam_ciso
         if: Executing authorized physical penetration tests or third-party facility audits in multi-tenant or dense urban buildings
+        cue: Team arrives on site with only a text address and cannot verify matching signage, suite numbers, or building photos before entry.
         forbid: NEVER initiate physical red-team entries or vendor work without verifying exact street address and tenant boundaries out-of-band.
         unless: Dedicated single-tenant fenced campuses with unmistakable corporate signage verified on site maps.
         instead: Require GPS-pinned site photos, suite numbers, and live client confirmation of the exact target threshold prior to entry.

@@ -1,5 +1,6 @@
 domain: sports_athletics_biomechanics
 pillar: 06-biology-and-human
+env: hybrid
 title: Sports Science & Biomechanics
 focus: ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When third-party athletic training personnel assigned to service an amateur hockey team suffer on-ice or team-related injury involving a player.
+    cue: Club relies on player contact-sport immunity defenses against an off-play or sideline injury claim brought by an assigned athletic trainer.
     forbid: DO NOT assume ordinary-negligence claims by an assigned athletic trainer against a hockey club or player will remain dismissed under a willful-and-wanton bar.
+    unless: Applicable jurisdiction explicitly extends the coparticipant willful-and-wanton contact-sport immunity to non-playing medical personnel.
+    instead: Obtain express statutory/contractual indemnification and workers-comp exclusivity coverage for assigned third-party medical staff rather than relying on assumption-of-risk.
     why: "Dismissing an assigned trainer's ordinary negligence counts against the team and player while leaving only willful-and-wanton counts fails to hold on appeal, resulting in reversal and remand that reopens ordinary-negligence liability exposure."
     proof: "Weisberg v. Chicago Steel (Ill. App. Ct. 2009): assigned Chicago Steel athletic trainer sued club and player Cody Lampl; appellate court reversed section 2-619 dismissal of negligence counts."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an experienced professional jockey suffers catastrophic injury from clipping heels with adjacent horses seconds after the starting-gate break.
+    cue: "Complaint frames a split-second thoroughbred racing collision solely as ordinary negligence based on a steward's foul-riding rule violation."
     forbid: "DO NOT assume a coparticipant's alleged violation of sport foul-riding rules automatically establishes ordinary negligence liability in professional racing."
+    unless: Jurisdiction rejects primary assumption of risk for professional sports or the injury stems from an unassumed, non-inherent hazard.
+    instead: Plead and prove reckless or intentional conduct outside the inherent risks of the sport rather than relying on ordinary-care rule infractions.
     why: Engaging in professional thoroughbred racing relieves coparticipants and horse owners of ordinary-care duties regarding known inherent racing dangers, leading trial courts to grant summary judgment despite pleaded foul-riding rule violations.
     proof: "Turcotte v. Fell (N.Y. 1986): jockey Turcotte was paralyzed after clipping heels seconds into a Belmont Park race; Special Term granted summary judgment to coparticipant Fell and horse owner Reynolds."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When experts quantify civil fraud damages arising from concealed performance-enhancing drug (PED) use by a sponsored professional cycling team.
+    cue: Damages report asserts zero fair-market value for multi-year podium exposure or claims net-negative publicity without market-study backing.
     forbid: NEVER model sponsorship-fraud or False Claims Act damages on a zero fair-market-value premise or unproven net-harm publicity claims for doped teams.
+    unless: Undisputed empirical evidence proves the sponsorship delivered zero objective media impressions or commercial value from day one.
+    instead: Anchor sponsorship-fraud damages to measurable economic valuation deltas—such as lost brand equity or contract rescission value—rather than zero-FMV claims.
     why: Courts reject legally impermissible zero-FMV damages theories and unsubstantiated opinions asserting late PED-scandal publicity outweighed earlier promotional value, resulting in partial exclusion of expert testimony on motions in limine.
     proof: "Landis v. Tailwind Sports Corp. (D.D.C. 2017): Court excluded government expert opinions that USPS cycling sponsorship FMV was zero or that negative PED publicity necessarily outweighed prior sponsorship benefits."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a female endurance or aesthetic-sport athlete presents with secondary amenorrhea while training under strict weight targets.
+    cue: Coach or staff pushes arbitrary low body-weight targets while a clinician hands out oral contraceptives to induce withdrawal bleeds without DXA/hormone workups.
     forbid: "NEVER prescribe birth-control pills to induce artificial bleeding or \"water weight loss\" in an amenorrheic athlete without reversing Relative Energy Deficiency in Sport (RED-S)."
+    unless: Complete RED-S nutritional restoration is underway and a physician prescribes contraception strictly for pregnancy prevention with full disclosure.
+    instead: Treat RED-S directly by increasing daily energy intake, cutting training volume, and monitoring bone mineral density and endogenous menstrual recovery.
     why: Exogenous oral contraceptives produce artificial withdrawal bleeds that create the illusion of restored menstrual health while masking severe low energy availability, endogenous hormone suppression, and accelerated bone-mineral loss, allowing catastrophic stress fractures and osteoporosis to progress unchecked.
     proof: "Mary Cain / Nike Oregon Project postmortem (Sports Illustrated, Nov 13, 2019): Recruited at age 17 in 2013 and pressured toward an arbitrary 114 lb target, Cain lost her period for 3 years, was handed physician-sample birth-control pills in April 2015 without a full physical exam, fractured 5 bones from osteoporosis, and developed suicidal ideation."
     src: https://www.si.com/track-and-field/2019/11/13/mary-cain-nike-oregon-project-toxic-culture-alberto-salazar-abuse-investigation
@@ -59,7 +72,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Pre-competition or pre-lift warm-ups for 1RM strength, vertical jump, or sprint events where athletes hold static stretches >=60 s without subsequent dynamic potentiation
+    cue: Athletes hold 60-second static hamstring or quad stretches right on the track or platform immediately before 1RM lifts or sprint starts.
     forbid: DO NOT prescribe static stretching (>=60 s per muscle group) as the sole or final warm-up immediately before maximal strength, sprint, or explosive power output
+    unless: Event demands extreme passive end-range flexibility (e.g., gymnastics splits) where maximal peak force loss of ~5% is an acceptable trade.
+    instead: Use dynamic mobility drills and progressive submaximal potentiation warm-ups, or follow short static stretches immediately with dynamic explosive work.
     why: Prolonged acute static stretching triggers a sigmoidal dose-dependent reduction in neural drive and musculotendinous unit stiffness, impairing peak cross-bridge force transmission and rate of force development even as passive range of motion increases.
     proof: Simic et al. (2013, Scand J Med Sci Sports, meta-analysis of 104 studies, PMID 22316148) reported pooled acute decrements of -5.4% in maximal strength (95% CI -6.6% to -4.2%), -1.9% in power, and -2.0% in explosive performance regardless of age, sex, or fitness level.
     src: https://pubmed.ncbi.nlm.nih.gov/22316148/
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Injured or \"injury-prone\" athletes held on low-load rest protocols and then cleared into full team practices or match minutes without rebuilding their 4-week rolling chronic load"
+    cue: Rehabbing athlete sits at near-zero weekly volume for weeks and then jumps straight into full-minute competition once pain subsides.
     forbid: "NEVER aggressively slash chronic training volume (\"cotton-wool\" rest) to protect fragile or rehabilitating athletes before returning to competition"
+    unless: Medical pathology (e.g., unstable fracture) mandates total immobilization, followed by a graduated multi-week chronic-load rebuild before matches.
+    instead: Maintain a safe chronic training load floor during rehab with cross-training and ramp return-to-play volume gradually to keep acute:chronic ratios under 1.5x.
     why: "De-loading shrinks the 4-week chronic workload denominator (\"fitness buffer\"); once the athlete re-enters normal competition demands, that previously routine match load immediately produces an acute:chronic ratio spike >=1.5x, creating a recurring breakdown loop."
     proof: Blanch & Gabbett (2016, Br J Sports Med, PMID 26701923) demonstrated a strong polynomial relationship (R^2=0.53) between acute:chronic workload ratio spikes (>=1.5x) and subsequent injury likelihood across cricket, rugby league, and Australian rules football, driven either by sudden acute jumps or chronic load decay during rehab.
     src: https://pubmed.ncbi.nlm.nih.gov/26701923/
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Motivated adolescent or young-adult athletes hitting >90% quadriceps and hop symmetry batteries at 5 to 8 months post-ACL reconstruction and requesting early RTS clearance
+    cue: Teen athlete hits >90% limb symmetry at month 6 and pressures staff for full game clearance ahead of a tournament or season opener.
     forbid: NEVER clear young athletes (ages 15-30) for knee-strenuous sports before 9 months post-ACLR simply because they passed >90% muscle symmetry tests early
+    unless: Athlete participates strictly in non-pivoting, low-load linear activities with explicit orthopedic clearance acknowledging graft maturity.
+    instead: Enforce a mandatory >=9-month post-ACLR biological timeline alongside >90% strength and hop symmetry batteries before clearing pivoting-sport return.
     why: Muscular torque symmetry recovers faster than biological graft incorporation, revascularization, and ligamentization; loading a biologically immature graft in pivoting sport before 9 months bypasses the protection of functional strength symmetry.
     proof: Beischer et al. (2020, J Orthop Sports Phys Ther prospective cohort, n=159, PMID 32005095) showed returning before 9 months carried a 6.7-fold higher second ACL injury rate (HR=6.7, 95% CI 2.6-16.7, p<0.001), while symmetrical muscle function and quadriceps strength showed no protective association when returning early.
     src: https://pubmed.ncbi.nlm.nih.gov/32005095/
@@ -92,7 +114,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Strength and hypertrophy training blocks where athletes take 10-minute cold plunges immediately post-workout to reduce delayed-onset muscle soreness
+    cue: Strength-block lifters routinely step straight from heavy squat racks into 10-minute ice baths expecting better long-term muscle growth.
     forbid: DO NOT perform routine post-exercise cold water immersion (ice baths) after resistance training sessions during strength or hypertrophy blocks
+    unless: Athlete is in an acute in-season competition phase prioritizing rapid next-day soreness reduction over long-term muscle hypertrophy.
+    instead: Use active low-intensity cooldowns, nutrition, and sleep after hypertrophy lifts, reserving cold plunges for congested multi-day tournament recovery.
     why: Acute post-exercise vasoconstriction and tissue cooling suppress transient inflammatory and ribosomal S6 kinase (p70S6K) signaling along with satellite cell recruitment needed for myonuclear addition, trading acute soreness relief for blunted long-term myofibrillar hypertrophy and strength.
     proof: Roberts et al. (2015, J Physiol, n=21 12-wk RCT + n=9 biopsy crossover, PMID 26174323) showed 10 min post-lift CWI blunted p70S6K phosphorylation and NCAM+/Pax7+ satellite cell expansion (p<0.05), blocking 12-week gains in Type II fiber cross-sectional area (+17% active recovery vs non-significant CWI), myonuclei (+26% ACT only), and isokinetic work (+19% ACT only).
     src: https://pubmed.ncbi.nlm.nih.gov/26174323/
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Well-trained runners, cyclists, or triathletes executing most sessions at moderate-hard \"sweet-spot\" threshold intensity (or 9+ weeks of pure HIIT) expecting superior aerobic adaptation"
+    cue: "Training logs cluster in Zone 3 moderate-hard \"sweet spot\" rides/runs every day while VO2peak plateaus and resting HRV trends downward."
     forbid: "DO NOT concentrate endurance training in Zone 3 threshold (\"gray zone\") or pure high-volume blocks when trying to raise VO2peak and lactate-threshold power in trained athletes"
+    unless: Specific race-pace taper block (<3 weeks) targets temporary event specificity atop an established polarized aerobic base.
+    instead: Structure endurance weeks using polarized ~80% low-intensity Zone 1-2 volume and ~20% high-intensity Zone 5 intervals with recovery blocks.
     why: Chronic Zone 3 threshold work generates high sympathetic stress and glycogen depletion that prevents true autonomic recovery between days without providing the maximal stroke-volume and mitochondrial stimulus of Zone 5 HIIT, stalling VO2peak while accumulating fatigue (and prolonged HIIT-only triggers catabolic mass loss and illness).
     proof: Stöggl & Sperlich (2014, Front Physiol 9-wk RCT, n=48 endurance athletes with VO2peak 62.6 mL/min/kg, PMID 24550842) found Polarized training (~80% low / ~20% HIIT) boosted VO2peak +11.7% (+6.8 mL/min/kg, p<0.001), TTE +17.4%, peak power +5.1%, and velocity at 4 mmol/L +8.1%, whereas Threshold and High-Volume groups showed no significant gains in VO2peak, TTE, or peak velocity/power (p>0.05), and 9-wk HIIT-only caused -3.7% body mass loss (p<0.001).
     src: https://pubmed.ncbi.nlm.nih.gov/24550842/
@@ -114,7 +142,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When pitch-design software rewards extra inches of horizontal cutter or sweeper break during bullpen or offseason sessions
+    cue: Pitch-design sessions celebrate +2 inches of cutter sweep while the pitcher reports late-outing medial elbow tightness or grip fatigue.
     forbid: DO NOT incentivize horizontal cutter break expansion without capping cumulative medial elbow valgus load
+    unless: Biomechanical lab analysis confirms added horizontal break comes from grip/seam shift without elevating medial elbow valgus torque.
+    instead: Track pitch-level forearm pronation torque and cumulative high-stress break volume via wearable IMU/biomechanics sensors rather than chasing raw horizontal sweep.
     why: Altering release pronation and late forearm torque to gain extra horizontal inch-break spikes shear stress across the ulnar collateral ligament far faster than vertical or changeup shape tweaks.
     proof: Momaya et al. (UAB / Arthroscopy, July 28, 2025; n=6,133 MLB pitchers 2017-2024) measured a 36% increase in UCLR odds for every +1 inch of arm-side cutter movement above league average versus 9% per inch on changeups.
     src: https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When Statcast-driven scouting models or private pitching labs grade pitchers purely on high-spin four-seam \"stuff\" thresholds"
+    cue: Drafting and dev models rank arms strictly by high-spin fastball thresholds while bullpen velocity/spin spikes accompany rising forearm soreness.
     forbid: NEVER optimize pitcher acquisition or development models solely on four-seam fastball spin-rate gains
+    unless: High spin arises naturally from clean finger mechanics with verified low normalized elbow valgus torque and ample workload recovery.
+    instead: Evaluate pitchers on command, movement efficiency, and biomechanical joint-load sustainability rather than rewarding raw four-seam spin rate alone.
     why: Generating elite backspin requires maximal finger-to-forearm flexor tension and rapid pronation-supination torque that exceeds the tensile threshold of the UCL over repeated high-effort outings.
     proof: Momaya et al. (Arthroscopy, 2025) found +100 rpm four-seam spin above league average increased UCLR odds by 20%, as MLB pitcher UCLR history rose from ~25% in 2015 to 35% in recent seasons.
     src: https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers
@@ -136,7 +170,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When compressed inter-pitch recovery windows show flat UCL surgery rates in Year 1 despite elevated forearm tightness complaints
+    cue: Year-1 UCL surgeries remain flat under a new pitch clock while forearm tightness IL stints and flexor-tendon strains climb steadily.
     forbid: DO NOT clear rule-driven rest compression as ligament-safe based solely on Year-1 UCL surgery counts
+    unless: Multi-season longitudinal tracking (>=3 years) proves zero upward trend in both flexor-pronator tears and UCL reconstructions.
+    instead: Monitor flexor-pronator tendon complaints, isometric grip/forearm strength drops, and multi-year elbow-injury lag before declaring rest compression safe.
     why: Shortened inter-pitch rest cumulatively fatigues the flexor-pronator mass that actively stabilizes medial elbow rotation, surfacing first in Year 2 as flexor tendon/forearm tears before full UCL rupture occurs.
     proof: "Puga et al. (Arthrosc Sports Med Rehabil, May 21, 2025; PMC12447164) showed 2 years after MLB's 2023 pitch clock (15s/20s), overall injuries fell (366 in 2024 vs 467 in 2021, P<.001) and UCL ops stayed flat (34 vs 20/30/27), but flexor tendon/forearm injuries jumped to 62 in 2024 vs 37 (2021, P=.01), 33 (2022, P=.005), and 36 (2023, P=.02)."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12447164/
@@ -149,6 +186,7 @@ walls:
     geo: global
     role: coach_physical_therapist
     if: Evaluating late-stage ACLR return-to-sport readiness using single-leg horizontal hop distance tests.
+    cue: Horizontal hop LSI clears 90% while single-leg vertical jump height LSI lags under 75-80% and the athlete hinges forward at the hip on takeoff.
     forbid: NEVER clear an ACL-reconstructed athlete solely because their single-leg horizontal hop distance reaches >=90% limb symmetry index (LSI).
     unless: Dual force plates or isokinetic dynamometry are unavailable, in which case combine triple-crossover/vertical hop height testing with handheld dynamometry knee-extension peak force.
     instead: Test unilateral and bilateral vertical jumps and drop jumps on dual force plates (or measure concentric/eccentric impulse, RSI, and knee-extension torque) to confirm true knee contribution.
@@ -164,6 +202,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Programming direct working sets for a single muscle group (such as quads, chest, or deltoids) within a single hypertrophy workout.
+    cue: Bar velocity drops sharply from earlier sets and a dull ache creeps into the patellar or pec tendon while pumps turn flat after set eight.
     forbid: DO NOT accumulate more than 10-12 hard working sets (0-4 RIR) for a single muscle group inside one hypertrophy training session.
     unless: Unless performing low-effort technical warm-ups or light blood-flow rehab sets stopped well shy of failure (>5 RIR).
     instead: Cap direct single-session muscle volume around 5-10 hard sets and split higher weekly volume (10-20+ sets/week) across 2-3 weekly sessions.
@@ -179,6 +218,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Performing hypertrophy resistance exercises (such as curls, leg extensions, presses, or squats) where resistance peaks near full muscle stretch.
+    cue: Rep cadence accelerates out of the bottom, the athlete bounces or reverses an inch short of full stretch, and load jumps suspiciously fast.
     forbid: DO NOT cut off the deep stretched bottom range of motion to load heavier weights in the easier top half of a hypertrophy lift.
     unless: Unless working around an acute end-range joint impingement or tendon injury under supervised load-range modification.
     instead: Use a full range of motion—or lengthened partials biased toward the stretched initial phase—with a load controlled cleanly at maximum muscle length.
@@ -194,6 +234,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Building a preventive longevity and healthspan regimen aimed at minimizing long-term all-cause mortality risk.
+    cue: Resting heart rate stays elevated, breathing turns ragged on mild stairs (unable to speak full sentences), and supplement stacks keep expanding.
     forbid: DO NOT chase unvalidated longevity supplements while neglecting structured Zone 2 aerobic base training and VO2max intervals.
     unless: Unless acute orthopedic or cardiopulmonary instability requires medically supervised cardiac rehabilitation prior to high-intensity interval exertion.
     instead: Anchor weekly training around ~3 hours of Zone 2 steady work (<2.0 mmol/L lactate) plus dedicated Zone 5 VO2max intervals (such as 4x4 minutes) before adding minor supplements.
@@ -209,6 +250,7 @@ walls:
     geo: global
     role: everyday_athlete
     if: You feel a nagging tendon ache or under-recovered low back tightness and reach for double-scoop pre-workout to force the session
+    cue: Warmup reps feel unusually creaky and asymmetric, bar speed drags, and you find yourself reaching for a double scoop just to feel normal.
     forbid: NEVER slam 200–400 mg of pre-workout caffeine to push through localized joint tweaks, sharp back pain, or 48-hour under-recovery.
     unless: Fatigue purely from normal workday mental tiredness where joints and tendons are completely pain-free and rested, taken early enough to protect sleep.
     instead: Skip the heavy stimulants, drop load by 50% or switch to a pain-free neutral-spine variation (like high-handle trap bar or light cardio), and assess joint recovery first.
@@ -222,7 +264,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When training or applying logistic-regression concussion injury risk functions on 6-DOF instrumented mouthguard impact datasets across male and female athletes.
+    cue: Mouthguard telemetry models rank head-impact severity solely by peak rotational acceleration while missing linear-dominant concussive blows.
     forbid: NEVER use peak rotational acceleration as the primary or standalone classifier for human concussion risk ahead of peak linear acceleration.
+    unless: Specific impact scenario involves pure rotational shear with verified negligible linear acceleration where linear channels saturate or drop out.
+    instead: Use peak linear acceleration as the primary concussion risk predictor and combine it with peak rotational velocity rather than rotational acceleration.
     why: Across 3,852 human impacts in seven sports, peak rotational acceleration had far lower classification precision than linear acceleration (AUPRC 0.35 vs. 0.65; F1 0.31 vs. 0.50) and ceased to be an independent predictor when linear acceleration was included (ORrot=1.3, 95% CI 0.81-1.9 vs. ORlin=2.3, 95% CI 1.5-3.6).
     proof: "Limitations of Rotational Acceleration for Predicting Concussion: A New Injury Risk Function (47 concussive vs. 3,805 non-concussive 6-DOF mouthguard impacts across 7 sports: rotational acceleration AUPRC=0.35, F1=0.31 vs. linear acceleration AUPRC=0.65, F1=0.50; ORrot=1.3, 95% CI 0.81-1.9)."
     src: http://arxiv.org/abs/2507.09098v6
@@ -233,7 +278,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When specifying multi-variable kinematic concussion predictors from 6-DOF head-impact telemetry that already includes peak linear acceleration.
+    cue: Logistic-regression coefficients for rotational acceleration show wide confidence intervals crossing 1.0 when linear acceleration is in the model.
     forbid: DO NOT add peak rotational acceleration instead of peak rotational velocity as the rotational covariate alongside peak linear acceleration in concussion risk models.
+    unless: Sensor hardware cannot measure or integrate angular velocity reliably and requires fallback surrogates until upgraded.
+    instead: Pair peak linear acceleration with peak rotational velocity in multi-variable 6-DOF concussion injury risk functions instead of rotational acceleration.
     why: Rotational acceleration loses statistical independence when paired with linear acceleration (95% CI of OR spans 0.81-1.9), whereas peak rotational velocity supplies genuine incremental predictive value on top of linear acceleration, so substituting rotational acceleration discards true rotational injury signal.
     proof: "Limitations of Rotational Acceleration for Predicting Concussion: A New Injury Risk Function (ORrot=1.3, 95% CI 0.81-1.9 became non-significant alongside linear acceleration ORlin=2.3, 95% CI 1.5-3.6, whereas peak rotational velocity added predictive value)."
     src: http://arxiv.org/abs/2507.09098v6
@@ -244,7 +292,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an explosive athlete decelerates from a high-speed drive into a two-foot jump stop to pass or shoot.
+    cue: Athlete slams into stiff-kneed two-foot jump stops on drives with one knee visibly caving inward into valgus at peak ground contact.
     forbid: NEVER treat a double-leg (two-foot) jump-stop landing as biomechanically protective against non-contact ACL rupture.
+    unless: Deceleration forces occur at low sub-maximal speeds with deep knee flexion and verified neutral frontal-plane knee alignment.
+    instead: Train soft, flexed-knee, hip-dominant deceleration mechanics with symmetric valgus control on both two-foot jump stops and single-leg landings.
     why: Even when landing on two feet, high downward ground reaction force combined with a stiff-knee posture and tertiary dynamic valgus on one knee still generates enough stress to tear the ACL.
     proof: "Derrick Rose's non-contact left ACL tear occurring off a double-leg jump-stop landing rather than a single-leg deceleration or cut."
     src: https://www.youtube.com/watch?v=Gwuu16Oxqf8
@@ -255,7 +306,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When rehabilitating painful Achilles tendinopathy that limits running or sport performance.
+    cue: Runner spends weeks foam rolling calves and stretching against walls while morning heel stiffness and first-step tendon pain worsen.
     forbid: NEVER try to fix Achilles tendinopathy by spending hours foam rolling your calves or jamming your foot against a wall to stretch them out.
+    unless: Acute insertional flare-up requires temporary compression avoidance while transitioning toward progressive sub-pain-threshold loading.
+    instead: Treat Achilles tendinopathy with progressive heavy slow resistance loading (eccentric and isometric calf raises) to rebuild tendon load capacity.
     why: Achilles tendinopathy is a load-capacity strength deficit rather than simple muscle tightness, so passive foam rolling and aggressive wall stretching fail to build tendon capacity and leave the underlying weakness unresolved.
     proof: "Squat University and Graham Tuttle ('How to Fix Achilles Tendonitis') explicitly calling out endless foam rolling and wall calf stretching as ineffective because tendinopathy is a load-related strength issue."
     src: https://www.youtube.com/watch?v=zw43enZOyc8
@@ -266,7 +320,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When front-office pitch-quality dashboards evaluate pitchers per-pitch without adjusting for effort modulation or outing depth
+    cue: Starters throw pitch one at reliever max-effort velocity to satisfy pitch-grade dashboards and fatigue before reaching the fifth inning.
     forbid: NEVER grade starting pitchers solely with binary per-pitch stuff models that penalize sub-maximal pacing
+    unless: Pitcher operates strictly as a short-inning single-frame reliever managed with strict pitch-count and multi-day rest caps.
+    instead: Incorporate outing-depth durability, effort modulation, and workload-adjusted velocity preservation into starter grades instead of single-pitch stuff scores.
     why: Binary stuff models punish pitchers for pacing at 92-94 mph to survive six innings, forcing every starter to throw at reliever max-effort intensity on pitch one and exhausting elbow ligament fatigue life.
     proof: "MLB's Report on Pitcher Injuries (Dec 17, 2024, advised by ASMI's Dr. Glenn Fleisig) found consensus among 200+ industry experts that chasing max-effort velocity and pitch-shape stuff grades every pitch since 2008 tracking drove UCL tears in aces including deGrom, Strider, Bieber, McClanahan, and Ohtani."
     src: https://www.mlb.com/news/mlb-releases-report-on-pitcher-injuries-2024
@@ -279,6 +336,7 @@ walls:
     geo: global
     role: coach_physical_therapist
     if: Calculating Limb Symmetry Index (LSI) at 6+ months post-ACL reconstruction for an athlete whose contralateral leg also deconditioned during rehab.
+    cue: Both limbs test far below pre-injury or bodyweight norms (under 2.0 Nm/kg quad torque) even though the surgical-to-nonsurgical ratio nears 90%.
     forbid: "NEVER use the uninjured leg's detrained 6-month post-op strength or hop score as the sole 100% benchmark for >=90% limb symmetry clearance."
     unless: Contralateral limb strength was tracked continuously and maintained or improved above pre-injury normative values throughout rehabilitation.
     instead: Anchor clearance targets to pre-injury baseline measurements (Estimated Preinjury Capacity, EPIC) or sport-specific normative bodyweight-normalized torque thresholds alongside LSI.
@@ -294,6 +352,7 @@ walls:
     geo: global
     role: coach_physical_therapist
     if: Managing weekly sprint exposures for field-sport athletes (soccer, rugby, Gaelic football, track) during in-season maintenance or late hamstring return-to-play.
+    cue: GPS logs show zero >95% max-velocity exposures for 2+ consecutive weeks while coaches cap drills at sub-85% pace and players feel tight on acceleration.
     forbid: NEVER shelter field-sport athletes from maximal-velocity sprinting (>95% max speed) for consecutive weeks in an effort to protect their hamstrings.
     unless: The athlete is in the acute stage (<7-10 days) of a hamstring strain or lacks baseline isometric/eccentric tolerance for high-speed mechanics.
     instead: Dose 1-2 controlled maximal-velocity exposures (>95% max speed) per week within a progressive chronic high-speed running base before unrestricted match play.
@@ -309,6 +368,7 @@ walls:
     geo: global
     role: coach_physical_therapist
     if: Reviewing return-to-sport readiness for young competitive ACLR athletes who report high confidence and eagerness to return on the ACL-RSI scale.
+    cue: Athlete logs ACL-RSI >=70 and pushes for full scrimmage while single-leg quad torque or hop impulse asymmetry still exceeds 15-20%.
     forbid: NEVER treat a high psychological readiness score (ACL-RSI >=65-70) as a substitute for objective strength and hop symmetry when clearing young pivoting athletes.
     unless: All objective neuromuscular, hop, and time-based criteria (>=9 months) are already satisfied, in which case low ACL-RSI separately flags fear-avoidance needing graded exposure.
     instead: Pair psychological readiness screening with mandatory >=90% objective strength, jump-impulse, and agility benchmarks before clearing unrestricted contact/pivoting exposure.
@@ -324,6 +384,7 @@ walls:
     geo: global
     role: everyday_athlete
     if: You are warming up right before heavy lower-body compound lifts or sprint/power work
+    cue: Athlete lingers in static hamstring or quad holds for 30+ seconds before heavy sets, then first working warmup reps feel sluggish and unstable.
     forbid: NEVER hold prolonged 30–60 second static stretches right before heavy squats, deadlifts, or explosive lifts.
     unless: Brief, targeted mobilization of an extremely tight antagonist muscle immediately followed by dynamic activation drills.
     instead: Perform 5–8 minutes of active dynamic mobility (leg swings, bodyweight pause squats, glute bridges, inchworms) pre-lift, and save long static holds for after your workout.
@@ -339,6 +400,7 @@ walls:
     geo: global
     role: coach_physical_therapist
     if: Rehabilitating a grade I-II acute hamstring strain during the subacute strengthening phase when the athlete reports mild discomfort (<=4/10) during lengthening exercises.
+    cue: Athlete clears 0/10 pain on slow short-range curls weeks into rehab while Nordic break-angle or end-range hip-hinge strength remains asymmetric.
     forbid: NEVER force acute hamstring strain rehabilitation to remain strictly 0/10 pain-free when progressive eccentric loading is tolerated within mild pain limits.
     unless: Pain escalates above 4-5/10 during sets, alters gait/sprint mechanics, or worsens progressively across 24-hour check-ins.
     instead: Progress eccentric knee-flexor loading (such as Askling L-protocol or Nordic progressions) up to an acceptable pain threshold (<=4/10 that settles post-session) while monitoring next-day soreness.

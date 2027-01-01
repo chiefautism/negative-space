@@ -1,5 +1,6 @@
 domain: agriculture_food_ecology
 pillar: 06-biology-and-human
+env: hybrid
 title: Food Safety, Agriculture & Ecology
 focus: Monoculture collapse, FDA food recalls, botulism & invasive species
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Commercial trawl CPUE stays stable or rises while survey spatial occupancy shrinks, catch age-structure truncates, or fishing effort concentrates into shrinking inshore or shelf pockets.
+    cue: Commercial catch-per-tow remains flat or climbs while vessels travel to one shrinking offshore pocket and survey nets capture few older age classes.
     forbid: NEVER use commercial fleet catch-per-unit-effort (CPUE) as a linear proxy for total stock biomass in schooling or range-contracting fisheries.
+    unless: The target species exhibits uniform spatial distribution without schooling aggregation and survey telemetry confirms constant geographic range across stock sizes.
+    instead: Base stock assessments on fishery-independent stratified random trawl/acoustic surveys, spatial occupancy indices, and catch age-structure truncation metrics rather than fleet CPUE.
     why: Hyperstability occurs because schooling fish aggregate into dense remaining patches as geographic range contracts; fleets with modern fish-finding gear maintain high catch rates per tow right up to total stock collapse, masking plummeting biomass until spawning stock is exhausted.
     proof: 1992 Northern Atlantic cod collapse (NAFO Divisions 2J3KL, Newfoundland, Canada); DFO reliance on commercial CPUE masked severe biomass decline until the July 1992 emergency moratorium displaced tens of thousands of fishers and processing workers (Hutchings & Myers 1994).
     src: http://depts.washington.edu/fish437/resources/Week%202/Hutchings%20&%20Myers%201994.pdf
@@ -27,7 +31,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Siting a residential or commercial freezer in an unheated outbuilding, basement, or garage exposed to ambient air below 10°C (50°F).
+    cue: Freezer compressor hums abnormally, short-cycles in winter mornings, or internal cabinet temperature drifts above -18°C whenever garage air falls below 10°C.
     forbid: DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
+    unless: "The appliance is explicitly rated 'garage-ready' by the manufacturer for sub-10°C ambient operation with cold-weather compressor oil and heater controls."
+    instead: "Verify the manufacturer's minimum ambient temperature rating (e.g., garage-ready kit) in the manual or install a thermostatically controlled space/cabinet heater above 10°C."
     why: Cold ambient air thickens compressor oil, increasing viscosity until the compressor lubricates poorly, loses cooling capacity, or suffers mechanical damage—threatening internal freezer temperatures.
     proof: "\"How long can I store a food in the pantry, refrigerator, or freezer?\" warns: 'if the environmental temperature drops below 10°C (50°F), oil might be too viscous and work less well or damage the compressor [7], so please refer to the operating manual before deciding on an unheated garage.'"
     src: https://cooking.stackexchange.com/a/21069
@@ -38,7 +45,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Producing or releasing unpasteurized-milk cheddar cheese relying on salt, starter cultures, enzymes, and ≥3 months of aging as the microbial control barrier.
+    cue: Aging-room floor drains, wooden boards, or raw milk bulk tanks show sporadic Listeria spp. positives dismissed because the cheddar will age past 60 days.
     forbid: Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
+    unless: Every lot passes validated pasteurization or equivalent thermal kill processing plus post-process environmental Listeria control prior to aging.
+    instead: Implement raw-milk pathogen testing, strict bulk-tank hygiene, pasteurization or validated thermal kill steps, and environmental Listeria monitoring across aging rooms.
     why: Listeria monocytogenes is halotolerant, acid-tolerant, and psychrotrophic; it can survive cheddar curd salting, lactic acidification, and multi-month cave/cold maturation when present in raw milk or the aging environment, persisting into finished retail blocks.
     proof: "FDA Food Recall H-0262-2027 (Class II): Family Farmstead Dairy, LLC recalled FAMILY FARMSTEAD brand Raw Cheddar (Mild, Aged 3+ Months, A2/A2, 100% Grass Fed, 8 oz, made from unpasteurized milk, salt, cultures, and enzymes) due to potential Listeria monocytogenes contamination."
     src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0262-2027
@@ -49,7 +59,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Assessing product-liability exposure for EPA-registered seed-treatment pesticides whose physical formulation creates non-label safety hazards
+    cue: Pesticide seed-treatment formulation uses an earthy dye matching soil color while internal safety notes cite label PPE instructions as full legal insulation.
     forbid: "NEVER assume FIFRA labeling approval, EPA coloration-rule compliance, or an applicator's failure to wear label-mandated PPE preempts state-law defective-design pesticide claims"
+    unless: The claim solely challenges warning adequacy or label wording regulated exclusively by FIFRA without alleging physical formulation or design defects.
+    instead: Engineer intrinsic formulation safety—distinct non-soil-colored warning dyes, odorants, and closed-system packaging—rather than relying solely on EPA label compliance and PPE warnings.
     why: Federal preemption under FIFRA and 40 C.F.R. § 153.155(b) shields compliant labeling requirements rather than physical product-design defects such as soil-matching dye choice, leaving manufacturers exposed to state-law design-defect, implied-warranty, and recklessness suits even when users omit mandated PPE.
     proof: "Wuebker v. Wilbur-Ellis Co., 418 F.3d 883 (8th Cir. 2005): Eighth Circuit reversed summary judgment for the manufacturer, holding that FIFRA (7 U.S.C. §§ 136-136y) and EPA regulation 40 C.F.R. § 153.155(b) did not preempt state-law defective-design, implied-warranty, and recklessness claims despite the plaintiff's failure to wear label-instructed protective gear."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -60,7 +73,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When commercial fish processors smoke or distribute Great Lakes chubs containing environmental residues of DDT and dieldrin.
+    cue: Processors source wild fish from industrial-legacy freshwater basins without lot-level organochlorine screening because no pesticide was added during smoking.
     forbid: DO NOT assume persistent environmental DDT and dieldrin residues in wild-caught smoked fish fall outside FDCA section 201(s) food-additive enforcement.
+    unless: Batch analytical residue testing confirms DDT, dieldrin, and metabolite concentrations fall strictly below established FDA action tolerances.
+    instead: Test wild-caught commercial fish lots for legacy organochlorines (DDT, dieldrin) against FDA action levels before processing and reject harvests from contaminated basins.
     why: "Federal enforcement under the Federal Food, Drug, and Cosmetic Act treats DDT and dieldrin residues in smoked chubs as raising statutory \"food additive\" liability under section 201(s), placing Great Lakes fish harvests under statutory adulteration exposure and potential elimination from the food supply."
     proof: United States v. Ewig Bros. Co., Inc. and United States v. Vita Food Products of Illinois, Inc., 502 F.2d 715 (7th Cir. Aug. 28, 1974)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -71,7 +87,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating an on-farm sawmill in an agricultural zone and looking to add value by turning farm-harvested hardwood lumber into finished goods.
+    cue: Farm shop installs joinery equipment and retail pricing tags for finished chairs on an agricultural-zoned parcel without a commercial manufacturing permit.
     forbid: NEVER manufacture and sell finished wood products like chairs on agricultural-zoned farmland, even from timber milled on that farm.
+    unless: Local county zoning explicitly authorizes secondary wood-product manufacturing as a permitted value-added agricultural or home-occupation enterprise.
+    instead: Restrict on-farm operations strictly to harvesting and rough-milling raw lumber, or secure a commercial/industrial zoning variance or off-site workshop before building furniture.
     why: While cutting timber and milling boards fall under permitted agricultural/forestry use, assembling boards into finished furniture for sale is classified as commercial manufacturing, which agricultural zoning prohibits and penalizes.
     proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) noting they can legally cut and mill oak and black walnut from their 700-acre forest into boards but cannot legally build and sell chairs."
     src: https://www.youtube.com/watch?v=kruxrHuQcGE
@@ -82,7 +101,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When forecasting working capital and federal income taxes for a distillery laying down 4-to-8-year aged spirits.
+    cue: "Startup distillery's financial model shows zero income tax during barrel-laying years by expensing oak barrels and rickhouse lease costs immediately."
     forbid: NEVER model craft-whiskey cash taxes as if grain, oak barrels, rickhouse storage, utilities, and depreciation are deductible in the year paid.
+    unless: The distillery qualifies for the IRC § 263A(i) small-business gross-receipts exemption (under the statutory inflation-adjusted threshold) and elects cash/simplified expensing.
+    instead: Capitalize mash grain, barrels, rickhouse storage, utilities, and depreciation into inventory under § 263A in financial models, reserving working capital for upfront cash taxes.
     why: IRC § 263A UNICAP locks overhead and production cash outflows inside balance-sheet inventory for years, creating taxable phantom income on current unaged-spirits sales while deferring deductions until matured barrels sell.
     proof: Under IRS IRC § 263A Uniform Capitalization (UNICAP) rules, producers must capitalize direct production costs plus allocable indirect overhead (storage, insurance, utilities, depreciation) into aging inventory basis until sale.
     src: https://www.irs.gov/pub/irs-lbi/producer-263A-computation.pdf
@@ -93,7 +115,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting rickhouse locations and projecting carrying costs for multi-year bourbon or whiskey maturation.
+    cue: Rickhouse site-selection pro forma excludes local property tax growth on barreled inventory as barrel count and aged-whiskey valuation double each year.
     forbid: NEVER site multi-year aging rickhouses in jurisdictions taxing stored barrels ad valorem without modeling compounding annual property taxes on illiquid appreciation.
+    unless: The chosen state or county exempts aging spirits or business inventory entirely from annual ad valorem property taxation (or provides a binding full rebate).
+    instead: Model compounding annual ad valorem property tax schedules on appreciating barrel values when siting rickhouses, or locate aging warehouses in barrel-tax-exempt jurisdictions.
     why: Unlike point-of-sale excise taxes, ad valorem barrel taxes hit the exact same maturing inventory every year as its appraised value increases, draining cash for 4 to 10 years before the liquid generates revenue.
     proof: Kentucky historically levied an annual state property tax of $0.05 per $100 of fair market value plus local rates on maturing spirits in bonded rickhouses before enacting phase-out legislation as barrel counts surged.
     src: https://www.kentuckylawjournal.org/blog/aging-peacefully-kentuckys-bourbon-barrel-tax-phaseout
@@ -104,7 +129,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring multi-entity beverage holdings or scaling distilled-spirits removals beyond 100,000 proof gallons per calendar year.
+    cue: "Beverage holding company creates multiple sister LLCs to keep each SKU's modeled federal excise tax locked at $2.70/proof gallon above 100,000 total gallons."
     forbid: NEVER split brands across affiliated LLCs to multiply CBMA reduced excise tax tiers or price unit margins at $2.70 per proof gallon past 100,000 proof gallons.
+    unless: Separate entities have genuinely independent non-overlapping ownership failing TTB/IRC controlled-group attribution tests, or total group removals stay under 100,000 proof gallons.
+    instead: Aggregate all controlled-group brands under a single 100,000-proof-gallon cap in unit economics and step up price/margin models to $13.34/proof gallon past the threshold.
     why: TTB controlled-group rules aggregate affiliated producers onto a single tier cap, and crossing 100,000 proof gallons abruptly increases federal excise tax by $10.64 per proof gallon, erasing gross margin on value-priced bottles.
     proof: Under permanent Craft Beverage Modernization Act rates on TTB.gov, spirits federal excise tax jumps nearly 5x from $2.70/proof gallon on the first 100,000 proof gallons to $13.34 up to 22.13M ($13.50 standard), subject to controlled-group aggregation.
     src: https://www.ttb.gov/regulated-commodities/beverage-alcohol/cbma/craft-beverage-modernization-and-tax-reform-cbmtra
@@ -115,7 +143,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting food-chain tissue exclusions for an emerging zoonotic pathogen before experimental organ-infectivity bioassays are complete
+    cue: "Food-safety committee debates exclude specific offal cuts because 'abattoirs can trim them cheaply' or 'calves are too small to split' before bioassay data arrive."
     forbid: DO NOT select banned-offal exclusions by abattoir trimming ease and low commercial value while leaving higher-infectivity tissues in food
+    unless: Validated experimental bioassays across incubation stages conclusively demonstrate zero detectable infectivity in the retained tissues and age cohorts.
+    instead: Exclude all tissues linked to potential pathogen replication or neural/lymphatic pathways immediately under precautionary criteria until experimental bioassays prove absence of infectivity.
     why: Letting abattoir cost and commercial tissue value dictate which organs stay in the human food supply leaves infectious lymph nodes, peripheral nerves, and unsplit calf tissues circulating while giving consumers and ministers false confidence that risk has been engineered out.
     proof: "EEA Environmental Issue Report No. 22, Part 15 (\"Mad cow disease 1980s–2000\", citing BSE Inquiry 1999e para. 85): the Nov 1989 Specified Bovine Offal (SBO) ban chose tissues easiest to remove with lowest commercial value and exempted calves under 6 months to avoid carcass-splitting costs, after ~30,000 mid-incubation infected cattle had already been eaten; public BSE expenditure hit £4.2B (1996–2001)."
     src: https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22/issue-22-part-15.pdf/@@download/file
@@ -126,7 +157,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Enforcing biosecurity reporting and eradication rules for soil-borne pathogens that permanently devalue infected farmland
+    cue: Sudden farm abandonments, unharvested yellowing fields without official lab reports, or suspicious night-time movement of equipment from border regions.
     forbid: DO NOT mandate total crop destruction and permanent land quarantine without pairing them with grower indemnity and transition support
+    unless: Growers hold binding third-party crop-insurance indemnity covering full eradication losses and land-value transition without uncompensated ruin.
+    instead: Pair mandatory quarantine and eradication orders with immediate government indemnity payouts and funded crop-transition support so growers report early detections instead of hiding them.
     why: When positive detection triggers uncompensated crop destruction and multi-decade land obsolescence, growers face existential incentives to conceal outbreaks or walk away from unquarantined fields—allowing floodwater, tools, and migrating labor to spread spores far faster than regulators can trace.
     proof: "FAO Food Outlook (Nov 2019, pp. 13–14): because Fusarium TR4 lacks any fungicide cure and ruins banana land for decades, \"farms are abandoned without reporting and without being adequately quarantined,\" driving unreported spread across 17 countries including Colombia (Aug 2019), affecting 70% of plantations in Guangdong/Hainan and wiping out a 1,500-ha Mozambique farm within 4 years."
     src: https://openknowledge.fao.org/server/api/core/bitstreams/8c53fac1-1ecc-4014-b675-7773ab2dbd0c/content
@@ -137,7 +171,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Cattle within 2–48 hours of acute grain/apple/bread-dough engorgement showing fluid-splashing left flank, ruminal pH <=5, sluggish palpebral reflex, and heart rate >120 bpm
+    cue: Severe grain-engorged cow shows a sloshing left flank alongside sunken eyes, dry mucous membranes, cold extremities, packed cell volume spike, and HR >120 bpm.
     forbid: DO NOT withhold aggressive IV fluid resuscitation because a grain-overloaded cow has a distended, fluid-splashing rumen, and DO NOT combine oral antacids with IV sodium bicarbonate or attempt lavage in standing severe cases
+    unless: Clinical signs and ruminal pH confirm mild-to-moderate grain engorgement without hemoconcentration, tachycardia >120 bpm, or recumbency risk.
+    instead: Administer aggressive IV electrolyte/1.3% sodium bicarbonate resuscitation (up to 60 L/450 kg) immediately, omit oral antacids, and perform emergency rumenotomy instead of standing lavage.
     why: L- and D-lactate accumulation creates a steep osmotic gradient that pulls intravascular water into the rumen, mimicking fluid fullness locally while causing lethal hemoconcentration and shock systemically; meanwhile, standing tube lavage risks fatal aspiration pneumonia and leaves compacted grain fermenting in the ventral sac.
     proof: Constable (Merck Veterinary Manual, reviewed Jun 2022 / updated Sept 2026) documents that hyperosmolar ruminal lactate draws fluid into the rumen causing 10%–12% systemic dehydration and anuria (requiring up to 60 L/450 kg IV electrolytes/1.3% NaHCO3), warns oral/intraruminal antacids are undesirable alongside IV NaHCO3, and specifies rumenotomy over tube lavage in standing severe cattle to avoid aspiration and incomplete grain removal.
     src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants
@@ -148,7 +185,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Introduced forage invertebrates migrate to surface waters only at night to graze zooplankton while hiding in deep dark bottom layers during the day where juvenile target salmonids cannot feed.
+    cue: Introduced forage shrimp flourish in deep-water nighttime nets while juvenile target salmon fail to feed on them and benthic lake-trout survival surges.
     forbid: DO NOT introduce pelagic-grazing macroinvertebrates like opossum shrimp (Mysis) to boost salmonid fisheries without modeling diel vertical migration overlap and benthic recruitment bottlenecks of non-target piscivores.
+    unless: The target salmonid actively feeds in the benthic daytime refuge occupied by the invertebrate and no suppressed benthic piscivores coexist in the basin.
+    instead: Model full diel vertical migration, depth-overlap windows, and benthic piscivore recruitment bottlenecks across all food-web trophic levels before introducing any forage species.
     why: Instead of feeding pelagic salmon, nocturnal mysids outcompete them for large zooplankton while sinking to the lakebed by day—eliminating a deep-water recruitment bottleneck for previously suppressed non-native piscivores (like lake trout), which then explode, extirpate the target salmon, starve terrestrial predators, and shift primary productivity.
     proof: "Ellis, Stanford, Goodman et al. (2011, PNAS, PMID 21199944) documented Flathead Lake, Montana: invasive Mysis diluviana unlocked a deep-water food bottleneck for lake trout (present at low density for 80 years prior), extirpating kokanee salmon, imperiling native bull and westslope cutthroat trout, starving bald eagles, and triggering a 21% step rise (+55 mg C m^-2 d^-1) in primary productivity over a 27-year time series."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3024674/
@@ -159,7 +199,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A vector-transmitted biocontrol virus kills hosts so rapidly that transmission windows shrink, while surviving hosts exhibit heritable resistance traits.
+    cue: Following an initial >99% kill wave, surviving pest cohorts show higher recovery rates from infection and field samples isolate slower-killing viral variants.
     forbid: DO NOT design single-agent viral biocontrol programs assuming initial >99% lethality will remain evolutionarily stable without continuous multi-agent or genetic follow-up.
+    unless: The target host population is small, strictly isolated on an island, and eradicated completely before any host-resistance alleles or attenuated viral strains can spread.
+    instead: Integrate viral biocontrol into a multi-tactic sequential management plan combining orthogonal viral agents, fertility control, and mechanical/habitat suppression from inception.
     why: Rapid host mortality penalizes hyper-virulent viral strains in vector-borne transmission; natural selection simultaneously favors attenuated viral variants that keep hosts infectious longer and selects for host genetic resistance, eroding control efficacy and forcing sequential introductions of new agents.
     proof: "1950 CSIRO release of myxoma virus against European rabbits (Oryctolagus cuniculus) in Australia: initial ~99.8% mortality eroded rapidly via co-evolution of rabbit genetic resistance and attenuated field virus strains that prolonged host survival for vector spread, forcing later releases of Rabbit Haemorrhagic Disease Virus (RHDV) (CSIRO / PestSmart)."
     src: https://www.csiro.au/en/research/animals/pests/biological-control-of-rabbits
@@ -172,6 +215,7 @@ walls:
     geo: global
     role: farmer
     if: Spraying herbicides or volatile growth-regulator formulations near dawn, dusk, or clear calm nights when surface wind is dead calm (0-3 mph)
+    cue: Smoke, dust, or tractor exhaust hangs in a flat horizontal ribbon just above the ground instead of rising vertically.
     forbid: NEVER spray when wind is dead calm (0-3 mph) under the rookie assumption that zero wind means zero spray drift
     unless: Verified vertical atmospheric mixing (confirmed by smoke/dust rising and dispersing upward with steady >=3 mph wind) or non-volatile soil-incorporated granules
     instead: Wait until morning thermal mixing breaks the surface inversion (smoke rises vertically rather than hanging flat) and spray in a steady 3-10 mph crosswind blowing away from sensitive crops
@@ -187,6 +231,7 @@ walls:
     geo: global
     role: winemaker
     if: Stabilizing an off-dry or back-sweetened wine for bottling that previously underwent malolactic fermentation (MLF) or lacks sterile filtration
+    cue: Cellar log shows completed MLF or positive lactic bacteria plating alongside a work order adding potassium sorbate.
     forbid: NEVER add potassium sorbate to any wine that has undergone malolactic fermentation or still contains viable lactic acid bacteria
     unless: Never in MLF-positive wines; sorbate is restricted strictly to non-MLF wines maintained with sufficient molecular SO2 to keep all lactic bacteria completely dormant
     instead: Verify MLF status and use sterile membrane filtration (<=0.45 micron), Velcorin, or lysozyme + adequate molecular SO2 to stabilize residual sugar without sorbate
@@ -202,6 +247,7 @@ walls:
     geo: global
     role: farmer
     if: Running overhead sprinklers to coat orchard blossoms or vineyard buds in protective ice during a spring radiation frost as the sun rises and air reaches 32 F (0 C)
+    cue: Clear ice coats shoots with liquid water dripping off tips while wet-bulb thermometer still reads below 32 F at dawn.
     forbid: NEVER turn off overhead frost sprinklers as soon as sunrise pushes air temperature above 32 F while solid ice still encases the buds
     unless: Wet-bulb temperature has risen safely above the critical bud-kill threshold AND ice is already actively sloughing off in liquid meltwater
     instead: Keep sprinklers running continuously until clear water is dripping freely and all structural ice on the buds and trellis wires has visibly melted naturally
@@ -217,6 +263,7 @@ walls:
     geo: global
     role: farmer
     if: Agitating or pumping an enclosed or under-barn livestock manure pit, or seeing a coworker collapse near a pit opening
+    cue: Strong rotten-egg odor during initial pit agitation suddenly vanishes completely while a gas monitor is absent or muted.
     forbid: NEVER rely on the rotten-egg smell to judge H2S safety during manure agitation, and NEVER climb into a pit unprotected to rescue a fallen coworker
     unless: Open outdoor lagoons with zero enclosed headspaces and personnel staying strictly upwind with continuous gas monitoring
     instead: Run full mechanical barn ventilation and evacuate livestock/workers during agitation, wear a calibrated 4-gas monitor, and call emergency services or use SCBA + winch retrieval from outside for any rescue
@@ -232,6 +279,7 @@ walls:
     geo: global
     role: greenhouse_grower
     if: Managing sunset-to-sunrise greenhouse climate transitions in dense vegetable, ornamental, or cannabis canopies
+    cue: Climate graph holds RH flat as evening air temp drops, driving VPD below 0.3 kPa and beading mist on lower leaf margins.
     forbid: NEVER control overnight greenhouse humidity by tracking Relative Humidity (RH) percent alone without calculating Vapor Pressure Deficit (VPD) and leaf dew point
     unless: Unless growing strictly arid succulents/cacti in an unheated open-ridge structure during dry desert nights where ambient dew point remains >10°C below leaf temperature
     instead: Run perimeter/under-bench heat while cracking ridge vents (heat-and-vent cycle) at dusk and pre-dawn alongside continuous HAF fan mixing to maintain nighttime VPD >0.2–0.4 kPa and keep leaf temperatures safely above dew point
@@ -247,6 +295,7 @@ walls:
     geo: global
     role: butcher
     if: Chilling freshly dressed, unstimulated beef or lamb sides immediately after slaughter in a high-capacity blast cooler
+    cue: Deep round muscle probe drops under 10 C while carcass pH meter still reads above 6.0 within the first 8-10 hours.
     forbid: NEVER plunge freshly slaughtered beef or lamb carcasses below 10°C (50°F) deep muscle temperature during the first 10 hours before rigor mortis sets in (pH above 6.0–6.2).
     unless: Carcasses that have undergone effective electrical stimulation immediately post-slaughter to exhaust ATP and drive pH below 6.0 within 1–3 hours, or pork carcasses whose faster post-mortem glycolysis resists cold shortening.
     instead: Stage carcasses in an initial conditioning chill keeping deep muscle above 10°C for the first 10 hours until glycolysis drops muscle pH below 6.0 (or apply low-voltage electrical stimulation post-bleeding to deplete ATP early), then pull down to 0–4°C.
@@ -260,7 +309,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Managing high-density millipede populations in vegetable beds or enclosed greenhouse seedling trays.
+    cue: Emergent seedlings collapse overnight with cleanly chewed stem collars at soil level while dozens of curled millipedes shelter right under damp mulch.
     forbid: DO NOT spare dense millipede populations in greenhouse or emergent seedling beds on the assumption that detritivores only eat dead matter.
+    unless: Populations are sparse in mature woody perennials or confined strictly to enclosed compost bins isolated from emergent vegetable beds.
+    instead: Reduce excess surface mulch moisture, trap and remove excess millipedes manually, and protect tender seedling stems with physical collars or inorganic grit barriers.
     why: Although millipedes aid decomposition in compost piles, high-density populations switch to live plant tissue, stripping outer stem layers and damaging leaves and plant apices of emergent seedlings far outweighing any soil-detritus benefit.
     proof: "Gardening.SE #1776 (\"Are millipedes good or bad for the garden?\"): practitioner synthesis noting millipedes strip outer young stem layers, leaves, and plant apices in greenhouses and vegetable patches when numbers are high."
     src: https://gardening.stackexchange.com/questions/1776/are-millipedes-good-or-bad-for-the-garden
@@ -271,7 +323,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Scouting pumpkin or cucurbit leaves where glossy orange, black-eyed hemispherical beetles coincide with leaf chewing.
+    cue: Glossy solid-orange beetles with beady black eyes congregate on young pumpkin leaves showing fresh circular or ragged feeding holes with zero aphids nearby.
     forbid: DO NOT spare shiny bright-orange, ladybug-shaped beetles on cucurbit vines under the assumption they are beneficial aphid predators.
+    unless: Close inspection confirms black spots on the wing covers (true coccinellid ladybugs) and active predation on aphids with zero cucurbit leaf chewing.
+    instead: Inspect dorsal elytra for black spots before sparing beetles; hand-pick or net solid glossy-orange black-eyed beetles (Aulacophora foveicollis) immediately upon spotting leaf damage.
     why: "The red pumpkin beetle (Aulacophora foveicollis) mimics a ladybug's rounded silhouette while lacking black-spotted red elytra, so misidentifying and tolerating it as a biocontrol ally leaves an aggressive herbivorous pest free to devour foliage."
     proof: "Gardening.SE #38156 (\"Are these bright orange bugs with beady black eyes ladybugs?\"): bright-orange beetles initially spared on pumpkin leaves for aphid control were identified as destructive red pumpkin beetles (Aulacophora foveicollis)."
     src: https://gardening.stackexchange.com/questions/38156/are-these-bright-orange-bugs-with-beady-black-eyes-ladybugs
@@ -282,7 +337,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Applying organic or biological pest control to potted or garden plants with visible ant trails running to aphid colonies.
+    cue: Aphid colonies rebound within 48 hours of insecticidal soap sprays while steady lines of ants march up and down the main stem tending the tips.
     forbid: DO NOT treat an aphid outbreak solely on the foliage while an active ant column is tending the infested plant.
+    unless: Sticky trunk barriers or outdoor ant baits have completely halted ant traffic up the plant stems for several days prior to aphid treatment.
+    instead: Disrupt and eliminate the ant trails and nest first (using barriers, borax baits, or targeted nest control) before washing or treating foliage for aphids.
     why: Mutualistic ants actively farm aphids for honeydew and replenish colonies wiped off stems or leaves, rendering foliar-only aphid eradication futile until the ant nest itself is destroyed.
     proof: "Gardening.SE #4166 (\"Ants and aphids - which should I fight first\"): distinct ant trails up an aphid-infested pot plant indicate ant farming, where tackling aphids first fails because ants immediately replace the lost aphids."
     src: https://gardening.stackexchange.com/questions/4166/ants-and-aphids-which-should-i-fight-first
@@ -293,7 +351,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Qualifying multi-site ingredient suppliers, peanut roasters, or co-manufacturers operating across multiple state jurisdictions
+    cue: Bills of lading show origin zip codes or lot formats inconsistent with the audited plant address, or supplier resists unannounced plant walk-throughs.
     forbid: "NEVER rely on state inspection registries or single-facility audits as proof of oversight across a supplier's full processing footprint"
+    unless: Every lot arrives directly from a single verified facility with serialized chain-of-custody records and independent finished-lot pathogen Certificates of Analysis.
+    instead: Require unannounced third-party audits covering every supplier manufacturing address, cross-check FDA facility registrations, and establish direct whistleblower channels.
     why: Margin-stressed suppliers can run unregistered satellite plants completely invisible to state and federal inspection schedules while state regulators and corporate executives ignore internal whistleblower warnings until an interstate outbreak forces external intervention.
     proof: "PCA 10-Year Sentencing Retrospective (Food Safety News, Sept 22, 2025; 2008–2009 outbreak): whistleblower Kenneth Kendrick reported rat infestations and water leaks at PCA's Plainview, TX facility in 2006, revealing a second unregistered PCA plant operating outside regulatory oversight until STOP Foodborne Illness routed him to FDA investigators in 2009 after 714 confirmed illnesses and 9 deaths."
     src: https://www.foodsafetynews.com/2025/09/ten-years-later-how-the-pca-sentencing-changed-food-safety-justice-or-didnt/
@@ -306,6 +367,7 @@ walls:
     geo: global
     role: winemaker
     if: Managing antimicrobial sulfite protection in aging or pre-bottling wine across lots with different pH values (e.g., pH 3.2 vs. pH 3.8)
+    cue: Cellar lab sheet shows Free SO2 at 30 ppm across barrels while individual lot pH measurements climb past 3.7-3.9.
     forbid: "NEVER dose or trust a fixed blanket Free SO2 target (like '30 ppm Free SO2 across all reds') without adjusting for wine pH"
     unless: Active malolactic fermentation in progress where high molecular SO2 is deliberately withheld until MLF completes
     instead: Measure exact pH alongside Free SO2 and calculate target additions using the Henderson-Hasselbalch equilibrium (pKa 1.81) to hit ~0.5 mg/L molecular SO2 for reds and ~0.8 mg/L for whites
@@ -321,6 +383,7 @@ walls:
     geo: global
     role: winemaker
     if: A wine shows reductive onion, garlic, rubber, or cabbage aromas rather than pure rotten-egg H2S
+    cue: A small bench sample aerated in a glass turns from skunky rubber toward persistent cooked cabbage or burnt garlic.
     forbid: "DO NOT blindly splash-rack to 'air out' reductive thiols or dump copper sulfate into the tank without first running a diagnostic trial"
     unless: Verified pure H2S early in active fermentation where timely aeration or nitrogen feeding strips volatile H2S before mercaptans or disulfides form
     instead: Run a Cu/Cd sensory bench diagnostic first; if disulfides are present, treat with ascorbic acid plus SO2 to reduce disulfides back to reactive mercaptans before running minimal bench trials of copper sulfate
@@ -336,6 +399,7 @@ walls:
     geo: global
     role: beekeeper
     if: Planning an oxalic acid (OA) Varroa knockdown in colonies that still hold sealed worker or drone brood
+    cue: Brood frames still show patches of capped pupae during mite drop count, meaning most Varroa sit under wax caps.
     forbid: NEVER rely on a single flash oxalic acid dribble or vaporization to knock down Varroa while the colony is actively rearing capped brood
     unless: Unless executing a deliberate multi-round vaporization protocol spaced every 5–7 days across 3 weeks specifically designed to catch newly emerging phoretic mites
     instead: Reserve single-pass OA dribble or vaporization for natural winter broodless breaks or caged-queen/swarm brood breaks, or run repeated applications across a full 21-day brood cycle (or extended-release OA-glycerin pads) paired with post-treatment alcohol washes
@@ -351,6 +415,7 @@ walls:
     geo: global
     role: greenhouse_grower
     if: Fertigating greenhouse crops through proportioning injectors (Dosatron, Anderson, etc.) using dyed water-soluble concentrates
+    cue: Dripline water looks deep blue from fertilizer dye while a handheld EC meter reads flat or half of target minus source EC.
     forbid: NEVER assume a fertilizer injector is delivering target nutrient ppm just because the irrigation water looks strongly colored with blue fertilizer dye
     unless: Unless running an inline automated EC/pH feedback controller with dual-sensor verification and daily alarm logs
     instead: Measure raw source-water EC first, verify delivered hose-end EC with a calibrated meter weekly (Target EC = Source EC + Fertilizer EC), and inspect/rebuild injector piston seals and check valves on schedule
@@ -366,6 +431,7 @@ walls:
     geo: global
     role: cheesemaker
     if: Preparing or maintaining a reusable saturated salt brine tank for salting semi-hard, alpine, or pasta filata cheeses
+    cue: Brine pH meter drifts above 5.6 or tank thermometer sits outside 10-12 C before fresh pressed curds enter the bath.
     forbid: "NEVER submerge freshly pressed cheese wheels into a brine bath whose pH deviates sharply from the cheese's 5.2–5.4 pH or whose temperature drifts outside 10–12°C (50–54°F)."
     unless: Dry-salted milled-curd cheddars or soft lactic cheeses salted directly on the curd or by dry surface application without brine immersion.
     instead: Measure and adjust brine pH to match the target cheese (~5.2–5.4) with food-grade lactic/citric acid, maintain calcium concentration (~0.1–0.2% CaCl2 in fresh brine), and hold brine temperature strictly at 10–12°C.
@@ -381,6 +447,7 @@ walls:
     geo: global
     role: coffee_roaster
     if: Approaching First Crack (around 193–198°C bean temp) while monitoring a live Rate of Rise (RoR) telemetry curve in Cropster or Artisan
+    cue: RoR curve begins flattening or diving sharply 30-45 seconds before First Crack audible pops while gas remains unchanged.
     forbid: NEVER wait until First Crack to slash gas sharply, and DO NOT panic-crank gas back upward when the Rate of Rise (RoR) drops into a mid-crack crash.
     unless: Automated fluid-bed convective machines running PID-regulated outlet air curves where the controller modulates burner output continuously to track a target bean-temperature trajectory.
     instead: Execute smooth, proactive small gas reductions 30–60 seconds ahead of First Crack based on declining RoR momentum so energy eases cleanly through the exothermic crack release without stalling or rebounding.
@@ -396,6 +463,7 @@ walls:
     geo: global
     role: aquaculture_farmer
     if: Managing geosmin and 2-methylisoborneol (MIB) earthy off-flavor risk in market-ready RAS salmonids, tilapia, or percids
+    cue: ORP or biofilter ammonia spikes right after aggressive media backwashing, signaling biofilm disruption weeks before harvest.
     forbid: NEVER sanitize or aggressively strip mature RAS biofilter media right before harvest assuming cleaner media yields better-tasting fish
     unless: Unless a biofilter has suffered catastrophic pathogen contamination or chemical poisoning requiring full media sterilization and a fresh 4–6 week fishless cycle
     instead: Preserve established mature biofilter microbial communities, remove solid waste rapidly via mechanical drum filters, and finish fish in a clean-water depuration/purging loop (with ozonation or AOP) rather than resetting the biofilter
@@ -411,6 +479,7 @@ walls:
     geo: global
     role: butcher
     if: Receiving or breaking down pork loins that appear pale and weep excessive purge, or beef primals that stay dark purple-black and sticky without blooming cherry-red
+    cue: Freshly cut beef primal stays dark purple-black and sticky after 30 minutes of air exposure with muscle pH above 6.0.
     forbid: DO NOT put Pale, Soft, Exudative (PSE) pork or high-pH (>6.0) Dark, Firm, and Dry (DFD) beef cuts straight into the fresh retail display case as standard chops or steaks.
     unless: Dry-aged or vacuum-packaged dark cutters explicitly sold as value-added marinated or foodservice items with accelerated turn-over tracking and microbiological validation.
     instead: Sort PSE pork directly into salt/phosphate-bound sausages or cooked hams to compensate for denatured water-binding proteins, and divert high-pH DFD dark-cutter beef (which spoils fast due to pH >6.0) into ground beef, marinades, or cooked jerky/stews with shortened shelf life.
@@ -426,6 +495,7 @@ walls:
     geo: global
     role: coffee_roaster
     if: Transitioning a drum roaster between consecutive production batches over a multi-hour roasting shift
+    cue: Batch 3+ hits its turning point 10-20 seconds earlier than Batch 1 at identical bean-probe charge temperatures.
     forbid: NEVER start Batch 2+ solely when the bean-temperature probe hits your target charge number without running a timed, standardized Between-Batch Protocol (BBP).
     unless: Single-batch sample runs separated by >20 minutes of full ambient cooldown, though a uniform pre-heat soak before Batch 1 remains essential.
     instead: Execute a fixed-duration, fixed-gas, fixed-airflow Between-Batch Protocol (typically 3–5 minutes resetting drum thermal mass to an identical baseline curve) so both the cast-iron metal and the air—not just the laggy BT probe tip—start identically on every batch.

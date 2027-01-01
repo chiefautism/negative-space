@@ -1,5 +1,6 @@
 domain: military_geopolitics
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Military Strategy & History
 focus: Victory disease, mission creep, overextension & historical collapses
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defense counsel negotiates an appellant-initiated pretrial agreement in a general court-martial after command interference in the preferral or referral of charges.
+    cue: Trial counsel eagerly accepts a defense-drafted PTA offer that drops pending motions before the military judge rules on preferral-interference evidence.
     forbid: NEVER initiate a pretrial agreement that waives unlawful command influence objections on the assumption that preferral or referral interference is non-waivable on public policy grounds.
+    unless: The pretrial agreement explicitly reserves the unlawful command influence issue in writing with convening-authority and judge approval.
+    instead: Litigate unlawful command influence motions to an explicit ruling and preserve appellate issues unconditionally or via a conditional plea under R.C.M. 910(a)(2).
     why: The Court of Appeals for the Armed Forces held that an appellant-initiated pretrial agreement validly waives objections to improper interference with the preferral and referral of charges without violating public policy, foreclosing appellate relief even where the military judge failed to rule on the motion to dismiss.
     proof: "United States v. Weasler (C.A.A.F., 1995-09-26): appellant convicted of 28 bad checks ($8,920) under Article 134 UCMJ; CAAF held his initiated pretrial agreement validly waived any objection to improper interference with preferral and referral of charges."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When challenging a drug-possession prosecution tried before a special court-martial where charges were laid under Article 134 UCMJ rather than Article 92 UCMJ.
+    cue: Appellate brief leads with an Article 134 vs. Article 92 equal-protection disparity argument on a special court-martial conviction capped by statutory limits.
     forbid: DO NOT rely on an Article 134 versus Article 92 charging-disparity claim under United States v. Courtney to obtain relief from a special court-martial conviction or sentence.
+    unless: Case is referred to a General Court-Martial where the Article 134 vs. Article 92 maximum punishment cap actually alters sentencing exposure.
+    instead: Challenge special court-martial drug charges on jurisdictional, evidentiary, or multi-specification multiplicity grounds rather than Article 134/92 Courtney disparity.
     why: Because a special court-martial has limited statutory sentencing jurisdiction, its ceiling on permissible punishment caps exposure regardless of the higher maximum authorized under Article 134, rendering any Courtney equal-protection or sentencing-disparity objection legally moot.
     proof: "United States v. Cross (U.S. Army C.M.R., 1976-12-07): court held that any prejudice issue from charging marijuana possession under Article 134 rather than Article 92 UCMJ was moot in view of the special court-martial's limited sentencing power, citing United States v. Zorn, 2 M.J. 102."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a convening authority's subordinate packs the prospective panel nomination pool for severity and the accused subsequently pleads guilty before a military judge alone."
+    cue: "SJA or subordinate commander circulates a memo requesting \"hard-charging\" or \"strict\" panel nominees just before the accused elects judge-alone trial."
     forbid: "DO NOT assume that an accused's guilty plea and election of trial by military judge alone immunize or moot deliberate Article 37 stacking of the prospective panel pool."
+    unless: Pretrial discovery confirms panel nominees were selected strictly under Article 25(d)(2) criteria without subordinate severity filtering.
+    instead: Audit panel nomination memos and convening-authority selection logs under Article 37 before trial, and challenge tainted pools prior to entering any plea.
     why: Unlawful manipulation of the potential panel pool violates Articles 16, 25, and 37 UCMJ at the referral and detailing stage, so neither a guilty plea nor waiving members in favor of a military judge alone forecloses appellate finding of an Article 37 violation.
     proof: "United States v. Hilow (U.S.C.M.A., 1991-07-11): appellant pleaded guilty to two Article 112a marijuana-use specifications before a military judge sitting alone in Bremerhaven, yet USCMA still granted review and held the subordinate's stacking of the potential member pool violated Article 37 UCMJ."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an enlisted accused submits a statutory request for enlisted members on a court-martial panel and the SPCMCA/SJA supply nominations to the GCMCA.
+    cue: SPCMCA/SJA nomination slate for an enlisted panel request contains exclusively E-7 through E-9 senior NCOs with zero junior enlisted representation.
     forbid: DO NOT let a subordinate convening authority and SJA pre-filter an enlisted panel request to a narrow slate of senior NCOs from which the GCMCA picks only senior enlisted members.
+    unless: Enlisted nominees span diverse grades under documented Article 25 criteria and no senior-only pre-screening gate exists.
+    instead: Compile an unbiased, wide-rank enlisted nomination roster across pay grades and require the GCMCA to apply Article 25 criteria directly without SJA pre-filtering.
     why: Restricting the nomination pool to a small list of senior noncommissioned officers (here nine NCOs) and selecting only senior enlisted servicemembers taints panel composition; denying a defense motion for a new court-martial panel under this selection pipeline is reversible error.
     proof: "United States v. Kirkland (No. 99-0651, CAAF, 1 May 2000): CAAF reversed the Air Force CCA where the SPCMCA and SJA nominated nine NCOs, the GCMCA selected senior enlisted members, and the military judge denied a defense motion for a new panel."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Briefing or approving a limited or deniable military operation under strict political caps on overt force commitment.
+    cue: "Operational brief describes a tiny landing force surviving via vague \"melt into the hills\" fallback language while planners ask for nearby carrier air cover."
     forbid: DO NOT authorize an expeditionary or proxy intervention whose survival depends on a fallback option on which political leaders and operational commanders hold mutually exclusive unspoken beliefs.
+    unless: Forces possess independent organic extraction capacity and pre-authorized Rules of Engagement approved transparently by both political and military leaders.
+    instead: Require signed joint feasibility audits and explicit written agreement between political principals and commanders on the exact abort/extraction plan before launch.
     why: "To secure political sign-off, planners verbally endorse the constrained fallback (\"going guerrilla\" or limited strikes) while privately counting on executive escalation once troops are in peril; the executive signs off only because they believe the fallback prevents escalation—leaving forces stranded when the beachhead collapses."
     proof: "Declassified Bay of Pigs postmortems (1961 Taylor Board and CIA IG Survey, reviewed in CIA Studies in Intelligence 1998–1999) found that Kennedy's White House believed the 1,500-man Brigade could melt into the Escambray Mountains to wage guerrilla war if pinned down, whereas DCI Allen Dulles and DDP Richard Bissell tacitly assumed Kennedy would commit U.S. Marines rather than let Castro's 13,500+ regular troops overrun the beachhead on April 19, 1961."
     src: https://www.cia.gov/resources/csi/static/Internal-Probe-Bay-Pigs.pdf
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an adversary places forward air or nuclear units on unprecedented combat readiness without an active diplomatic or military crisis.
+    cue: Adversary air/missile units jump to 30-minute readiness mid-way through a routine friendly command-post exercise with zero political crisis.
     forbid: "DO NOT reciprocate an adversary's unexplained peacetime alert elevation with matching readiness increases under automatic force-protection protocols."
+    unless: Verified multi-source intelligence confirms imminent offensive mobilization (logistic stockpiling, blood banks, forward artillery) beyond defensive alerts.
+    instead: Hold current alert posture, initiate diplomatic/intelligence backchannels to diagnose adversary intent, and scrub friendly exercises for unintended provocation.
     why: "If the adversary's alert is a defensive reaction to misperceived exercises (such as radio-silent airlifts or simulated DEFCON-1 alerts), matching their alert confirms their worst-case surprise-attack hypothesis and locks both sides into a preemptive spiral."
     proof: "Nov 1983 Able Archer 83 (1990 PFIAB report, NSArchive EBB 533): U.S. Air Forces Europe intelligence chief Lt. Gen. Leonard Perroots refused to raise NATO alert status despite Warsaw Pact 30-minute nuclear readiness; PFIAB credited his \"fortuitous, if ill-informed\" inaction with halting escalation."
     src: https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a single intelligence agency holds a monopoly on national estimates while an adversary executes anomalous multi-echelon deployments.
+    cue: "Lead intelligence shop dismisses bridging gear, blood reserves, and canceled leaves as mere training maneuvers because \"they can't beat us militarily.\""
     forbid: NEVER dismiss large-scale adversary mobilization as defensive posturing solely because the adversary lacks the capability to win an outright military victory.
+    unless: "Adversary's logistical and mobilization indicators are verifiably absent and independent multi-agency red teams corroborate the defensive assessment."
+    instead: "Mandate competitive red-team intelligence cells (Team B / Devil's Advocate) across separate agencies and score adversary intent against limited political-shock aims."
     why: Analysts project their own purely military definition of victory onto an adversary who plans a limited strike to shatter diplomatic stalemate and force superpower intervention, causing every contradictory tactical indicator to be explained away until attack begins.
     proof: "Oct 6, 1973 Yom Kippur War / Agranat Commission (Brookings analysis): Israeli intelligence (\"The Concept\") held Egypt/Syria would not attack because they could not defeat the IDF/IAF, ignoring indicators for Anwar Sadat's limited-war diplomatic calculus until the 2 p.m. two-front assault, forcing IDF Chief Elazar, PM Meir, and Dayan out and adding Mossad/MFA analytic pluralism."
     src: https://www.brookings.edu/articles/the-fog-of-certainty-learning-from-the-intelligence-failures-of-the-1973-war/
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When strategic forces conduct high-tempo missile readiness drills or fly sealed-pit thermonuclear weapons on continuous airborne alert.
+    cue: Launch checklists step live-warhead consoles down to T-minus-1 second, or flight telemetry relies on a single mechanical toggle to prevent yield on impact.
     forbid: NEVER terminate computerized nuclear launch drills at T-minus-one-second or rely on a single cockpit switch as the sole barrier against crash-induced arming.
+    unless: Dedicated inert training rounds/simulators with physical warhead disconnects and verified hardware safing locks are used for drill validation.
+    instead: Enforce multi-barrier coded Safe/Arm locks (PALs), environmental sensing switches, and halt launch exercises well before final firing-circuit arming steps.
     why: Breakup forces in an aircraft crash extract safing pins, deploy parachutes, and fire thermal batteries just like an intentional drop—leaving one switch between survival and megaton yield—while T-minus-1 automated countdowns create a hair-trigger vector for deliberate unauthorized launch.
     proof: "1961 Goldsboro & 1980s Pershing II (NSArchive Briefing Book 816, Sandia SAND99-1308 & SCDR 8-81): In the Jan 24, 1961 Goldsboro B-52 breakup, one 4 MT MK 39 bomb completed safing-pin extraction, 100-ft parachute deployment, and thermal-battery activation, stopped only by a T-249 \"Safe\" switch; Sandia's William Stevens dissented on Pershing II T-minus-1 drills until a coded first-stage Safe/Arm lock was added."
     src: https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2022-11-18/new-declassifications-nuclear-weapons-safety-and-security
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a warship operates in an active sea-skimming missile threat zone while simultaneously transmitting on SHF satellite links clustered on the same mast.
+    cue: ESM operator reports blanked radar-warning bearings or intermittent receiver lockouts whenever the ship initiates a masthead SHF satellite uplink.
     forbid: NEVER permit active satellite communications uplinks on a warship mast without bandpass filtering or co-site isolation against co-located ESM radar warning receivers
+    unless: Co-site RF compatibility testing proves zero ESM receiver desensitization or blanking across all active satcom uplink frequencies and elevation angles.
+    instead: Install sharp-cutoff bandpass/notch RF filters on ESM receivers, enforce EMCON scheduling during threat windows, and physically separate masthead TX/RX antennas.
     why: Out-of-band and spurious RF energy from high-power masthead satcom uplinks couples across shared metal structures into adjacent sensitive ESM antenna ports, saturating receivers or forcing crews to silence radar warning suites during the exact seconds an attacking aircraft locks on.
     proof: "In the May 4, 1982 AM39 Exocet strike on Type 42 destroyer HMS Sheffield (20 killed, 26 injured), the UK MOD Board of Inquiry (22 July 1982; CINCFLEET 520/237.L) confirmed Sheffield's UAA-1 ESM sensor was blocked by a SCOT satellite transmission at the critical moment, prompting CINCFLEET on 13 September 1982 to fit filters into UAA-1 fleetwide."
     src: https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When setting Damage Control State 1 or Defence Watches against anti-ship missiles where a single hull penetration can sever 2-Deck mains.
+    cue: Damage control log shows all cross-connect firemain valves left cracked open at Action Stations to avoid starting secondary zone fire pumps.
     forbid: "NEVER keep a warship's firemain valves open (de-isolated) at Action Stations to maximize peacetime magazine-spray redundancy"
+    unless: Ship is in peacetime port/transit with zero missile threat and watchstanders can manually isolate damaged sections within seconds.
+    instead: "Segregate the ship's firemain into isolated damage-control zones at Action Stations with remotely actuated section valves and local pressure monitoring."
     why: A single missile breach on a de-isolated firemain vents pressure across the entire ship directly overboard through the hull rupture; shock-tripped pumps fail to restart or pump into the sea, reducing interior firefighting to portable electric pumps and buckets while fires consume adjacent sections.
     proof: The UK MOD Board of Inquiry into HMS Sheffield (May 4, 1982) documented that the firemain was de-isolated prior to the AM39 Exocet impact at J Section 2 Deck Starboard, causing instant total pressure loss—fixed pumps C, K, L, and N failed or discharged overboard, and 4 of 5 Rover gas-turbine pumps failed—forcing CINCFLEET on 13 September 1982 to rescind the policy.
     src: https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf
@@ -126,7 +157,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: When fielding 5G cellular infrastructure for defense communications in environments where adversaries can observe, replay, or inject authentication signaling over the air.
+    cue: Fielded tactical 5G handsets leak distinct MAC failure vs. Synchronization Failure error codes when probed with replayed authentication challenges.
     forbid: NEVER deploy standardized commercial 5G Authentication and Key Agreement (5G AKA) unmodified in contested military networks on the assumption that identity concealment prevents tracking.
+    unless: Network operates strictly inside physically shielded, air-gapped facilities where active RF eavesdropping and message injection are impossible.
+    instead: Augment 5G AKA with a UE-generated fresh nonce bound into the authentication exchange and run protocol-level formal verification against linkability.
     why: Although 5G AKA encrypts long-term subscriber identities, protocol-level synchronization behavior lets an active adversary replay authentication challenges and exploit distinct error or sequence responses to link sessions and track tactical user equipment across locations.
     proof: "Paper \"Privacy-preserving authentication for military 5G networks\" (2025-09-01): unified analysis and prototype testing showed standardized 5G AKA remains vulnerable to replay-based synchronization and linkability attacks under realistic adversary models unless extended with mitigations such as a UE-generated nonce."
     src: http://arxiv.org/abs/2509.01470v1
@@ -137,7 +171,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When firing flat-trajectory rifled muskets with multi-range rear sights (100, 300, and 500 yards) at close-range targets under 100 yards.
+    cue: Volley smoke clears at 60 yards showing enemy front ranks unscathed while tree branches and banners behind them are shredded by high shots.
     forbid: DO NOT allow infantry raised on low-powder hunting loads to engage inside 100 yards with full-power military rifles without explicit low-aim fire commands.
+    unless: Optics or fixed battle-zero sights are calibrated strictly for point-blank engagement (<100 yards) with verified troop zeroing on that exact load.
+    instead: "Drill troops to level rear sights at the 100-yard leaf and issue explicit \"aim low\" (belt-buckle/knee) fire commands before engagements under 100 yards."
     why: Shooters accustomed to high-arc civilian hunting charges aim too high for flatter military trajectories, and any sight accidentally left set at 300 or 500 yards drives rounds harmlessly over enemy heads instead of into center mass.
     proof: "General John Gibbon's July 3 Gettysburg order to 2nd Division infantry to \"aim low\" with Springfield Model 1861 rifles, and Paddy Griffith's Battle Tactics of the Civil War."
     src: https://history.stackexchange.com/questions/2014/why-did-civil-war-officers-tell-their-men-to-aim-low
@@ -148,7 +185,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a defeated adversary's specific cipher network stops broadcasting while future geopolitical rivals still operate cryptographic systems."
+    cue: Proposals circulate to mothball specialized target-specific decryption rigs in reserve warehouses where personnel turnover creates disclosure risk.
     forbid: NEVER preserve or expose single-purpose cryptanalytic hardware after its target cipher regime falls, even as a deterrent or dormant reserve.
+    unless: Target cipher system remains active in combat or hardware is formally declassified decades later after all successor cipher risks have expired.
+    instead: Physically destroy single-purpose cryptanalytic hardware once its target cipher retires while retaining human cryptanalysts and general-purpose research talent.
     why: Dedicated electromechanical machines like the Bombe are single-target ASICs useless once Enigma traffic ends, yet keeping them intact risks leaking the extent of code-breaking breakthroughs and triggering adversary cipher countermeasures, whereas retaining human cryptanalysts preserves future capability.
     proof: "Winston Churchill's post-WWII order to destroy Bletchley Park's Enigma Bombe machines while retaining British cryptanalytic minds."
     src: https://history.stackexchange.com/questions/37420/why-did-churchill-order-the-destruction-of-the-bombes
@@ -159,7 +199,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Auditing military justice archives to determine the true severity of sanctions imposed on soldiers who refused illegal orders.
+    cue: "Archival table reports \"0 executions\" among refusers while administrative disposition codes show transfers to penal camps or SS custody."
     forbid: DO NOT treat zero formal death sentences in refusal records as proof that refusing unlawful orders carried non-lethal risk.
+    unless: "Comprehensive archival tracking accounts for every refuser's post-trial custody, penal assignment, and survival outcome beyond formal court dockets."
+    instead: Cross-reference formal court-martial execution dockets against penal-battalion transfers, concentration-camp detentions, and extrajudicial custody logs.
     why: Formal execution tallies miss de facto death sentences administered outside court-martial execution rosters, such as incarcerating a refuser in a concentration camp, masking lethal institutional coercion behind administrative statistics.
     proof: Kitterman (1988) documenting zero formal executions among studied Wehrmacht refusers while recording one refuser incarcerated in Buchenwald concentration camp.
     src: https://history.stackexchange.com/questions/46455/why-didnt-wehrmacht-soldiers-refuse-to-kill-civilians
@@ -170,7 +213,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When estimating real-world military output from a nation's defense spending and domestic cost structure."
+    cue: Headline PPP troop and vehicle counts look massive on paper while satellite imagery shows unmaintained tires rotting and minimal field exercise activity.
     forbid: DO NOT assume Purchasing Power Parity (PPP) advantages—cheap domestic inputs and low troop pay—will automatically yield a capable military in a high-corruption state.
+    unless: Independent physical readiness inspections verify spare-parts stocks, live-fire exercises, and operational vehicle ratios match budget claims.
+    instead: Discount PPP defense budgets by corruption-perception, ghost-soldier, and readiness-audit metrics (fuel burn, live-fire hours, tire/maintenance logs).
     why: Even when labor and hardware are domestically cheap and budgets appear ample on a PPP basis, entrenched theft and misallocation siphon funds out of maintenance, fuel, and training before capability reaches field units.
     proof: "Perun ('How Corruption Destroys Armies - Theft, Graft, and Russian failure in Ukraine [part 1]') analyzing why Russia's PPP advantages and low troop pay failed to produce the capable force its budget should have bought in late February."
     src: https://www.youtube.com/watch?v=i9i47sgi-V4
@@ -181,7 +227,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Comparing defense spending power across states where domestic wages and manufacturing costs are significantly lower than Western benchmarks.
+    cue: Budget models multiply cheap domestic wages into high projected combat power despite widespread reports of fuel theft and expired ration/parts stocks.
     forbid: DO NOT rely on Purchasing Power Parity (PPP) multipliers and low troop pay to project superior combat power for kleptocratic militaries.
+    unless: Transparent procurement audits and third-party readiness inspections confirm budgeted maintenance, training, and fuel reach frontline units intact.
+    instead: Adjust PPP military capability projections using verified maintenance-readiness audits, corruption discounts, and observed logistics throughput rather than raw spend.
     why: Even when PPP adjustments suggest a defense budget buys more hardware and manpower, pervasive procurement graft siphons away funds before they reach operational units, yielding far less combat capability than economic math predicts.
     proof: "Perun ('How Corruption Destroys Armies [part 1]') noting Russia's PPP cost advantages and low soldier pay should have produced a far more capable military than the force that rolled into Ukraine in late February 2022."
     src: https://www.youtube.com/watch?v=i9i47sgi-V4
@@ -192,7 +241,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating deterrence stability and mobilization warnings from a weaker regional adversary after a decisive past victory.
+    cue: "Intelligence memos acknowledge bridging equipment at the frontier yet conclude \"no war\" solely because the neighbor lacks total air superiority."
     forbid: NEVER assume a militarily inferior adversary will refrain from initiating war simply because they cannot achieve a decisive battlefield victory against your armed forces.
+    unless: "Adversary's political survival strictly prohibits limited territorial gambits and diplomatic channels yield full concessions without force."
+    instead: Model adversary war initiation against political-leverage thresholds (48-72 hour limited lodgment) rather than total-defeat military capability ratios.
     why: Analysts mirror-image their own military definition of victory onto the adversary, overlooking political-shock strategies where holding minimal territory for 48–72 hours suffices to shatter diplomatic paralysis and trigger external intervention at the negotiating table.
     proof: "Brookings Institution's postmortem of the October 6, 1973 Yom Kippur surprise and the Agranat Commission showed Israeli AMAN's \"Conception\" assumed Egypt would not attack without air superiority to defeat the IDF militarily as Israel did in 1967—missing Anwar Sadat's strategy of accepting battlefield losses after a brief Suez crossing to force superpower diplomatic intervention."
     src: https://www.brookings.edu/articles/the-fog-of-certainty-learning-from-the-intelligence-failures-of-the-1973-war/

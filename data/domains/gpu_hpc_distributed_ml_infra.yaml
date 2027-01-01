@@ -1,5 +1,6 @@
 domain: gpu_hpc_distributed_ml_infra
 pillar: 01-computing-and-math
+env: kind
 title: GPU Kernels, HPC & ML Infra
 focus: Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Protecting integer GPU matrix multiplications against silent tensor-core faults.
+    cue: Zero-sum error patterns injected along opposing row/column offsets pass unweighted ABFT checksums cleanly while failing exact FP/int reference diffs.
     forbid: Do NOT use unweighted row-and-column checksum ABFT (such as TR-ABFT) to guarantee SDC detection in quantized integer GPU GEMMs.
+    unless: Error patterns are strictly single-element or non-canceling faults verified by architectural fault injection rather than arbitrary multi-cell corruptions.
+    instead: Replace unweighted row/column ABFT with a randomized Freivalds matrix-product verification check over a 61-bit prime field across 3 independent points.
     why: Zero-sum error patterns arranged along row and column axes cancel identically in unweighted row/column checksums, passing ABFT verification undetected despite corrupting the output matrix.
     proof: "arXiv:2609.19743v1 (\"Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic\") proved on an NVIDIA H100 that unweighted row/column checksums are blind by construction to error patterns that cancel on both axes (including constructed patterns TR-ABFT never detects), whereas a randomized Freivalds gate over 3 points in a 61-bit prime field bounds miss probability to <= 2^-141."
     src: http://arxiv.org/abs/2609.19743v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Handling a detected SDC in a trailing-verification GEMM pipeline on data-center GPUs (N=16384 to N=65536).
+    cue: Recovery profiling traces show syndrome-decoding kernels consuming more wall-clock milliseconds than the original cuBLASLt GEMM execution.
     forbid: Do NOT choose in-place syndrome repair over full GEMM recomputation to reduce recovery latency after an SDC gate fires on GPU GEMMs.
+    unless: Matrix dimensions are tiny enough or fault density is so high that vendor GEMM recomputation exceeds the measured multi-prime diagnosis latency.
+    instead: Re-execute the optimized vendor cuBLASLt GEMM kernel immediately upon SDC gate failure instead of running multi-prime syndrome diagnosis and in-place patching.
     why: Decoding multi-prime syndromes (diagnosis) takes longer than re-executing the highly optimized vendor cuBLASLt GEMM kernel, so in-place patching increases recovery latency rather than saving time.
     proof: "arXiv:2609.19743v1 (\"Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic\") measured recovery across four matrix sizes and seven fault classes on an NVIDIA H100 and found that recomputing the cuBLASLt GEMM was faster than in-place recovery in every configuration tested because diagnosis dominates recovery cost."
     src: http://arxiv.org/abs/2609.19743v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When a storage array using standard RAID 6 double-parity coding is operating in degraded mode (known erasures Z >= 1).
+    cue: A RAID 6 array enters degraded rebuild mode after one disk failure while SMART logs show rising unrecovered read errors or silent sector mismatches.
     forbid: NEVER deploy RAID 6 expecting protection against silent random bit errors once the array enters degraded mode with one or more known disk failures.
+    unless: Every read sector is protected by an independent cryptographic or CRC-64 end-to-end checksum verified above the RAID layer before delivery.
+    instead: Deploy triple- or quintuple-parity erasure coding (such as Z+2E at most 4) paired with end-to-end sector checksums and background scrubbing.
     why: "RAID 6's minimum code distance limits error handling to (E,Z)=(1,0), (0,1), or (0,2); once Z >= 1 known erasure consumes parity capacity, the array loses all capability to detect or correct unknown random errors (E >= 1), turning them directly into silent data corruption."
     proof: "Beyond RAID 6 --- an Efficient Systematic Code Protecting Against Multiple Errors, Erasures, and Silent Data Corruption — RAID 6 only detects and corrects (E,Z) in {(1,0),(0,1),(0,2)}, whereas a Z+2E <= 4 quintuple-parity code prevents SDC until Z >= 3."
     src: http://arxiv.org/abs/1806.08266v2
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When interpreting the magnitude and decay rate of Linux 1/5/15-minute load averages during transient workload spikes or benchmarks.
+    cue: A single-threaded 100% CPU loop running for 60 seconds reads ~0.62 on loadavg_1m while mpstat already shows one core fully pegged.
     forbid: DO NOT treat the 1-, 5-, and 15-minute Linux load average numbers as true arithmetic averages over 1, 5, and 15 minutes or expect a 1-thread saturation run to hit 1.0 at 60 seconds.
+    unless: Workload has remained strictly steady for more than 15 minutes so the exponential moving decay has converged to the true mean.
+    instead: Monitor per-CPU saturation, run-queue length (vmstat r), and PSI cpu/io metrics directly instead of treating damped load averages as linear utilization.
     why: Kernel constants EXP_1, EXP_5, and EXP_15 in include/linux/sched/loadavg.h compute exponentially-damped moving sums of 5-second samples, so historical load lingers well beyond 1, 5, and 15 minutes and a single-threaded CPU-bound loop starting from idle reaches only ~0.62 at the 1-minute mark.
     proof: "Brendan Gregg's \"Linux Load Averages: Solving the Mystery\", citing include/linux/sched/loadavg.h (EXP_1=1884, EXP_5=2014, EXP_15=2037) and an empirical idle-to-1-thread experiment reaching ~0.62 after 60 seconds."
     src: https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html
@@ -66,6 +79,7 @@ walls:
     geo: global
     role: ml_data_scientist
     if: Training causal LLMs with gradient accumulation (>1 step) or multi-GPU DDP on variable-length sequences masked with pad_token / -100 ignore_index labels
+    cue: Eval/train loss plateaus higher than single-GPU batch-size-1 runs whenever gradient_accumulation_steps > 1.
     forbid: NEVER average per-micro-batch mean cross-entropy losses across gradient accumulation steps or DDP ranks when sequences have variable padding or ignored (-100) tokens.
     unless: Fixed-length batches with zero padding/ignored tokens (e.g., dense pretraining packing where every single micro-batch has identical active token count).
     instead: Sum raw un-averaged token cross-entropy losses across all accumulation steps and DDP ranks, count total active non-ignored tokens globally, and divide by that global active token sum before optimizer step (or enable packed sequences).
@@ -79,7 +93,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing GPU microarchitectural defenses against coalescing timing attacks without degrading crypto kernel latency.
+    cue: Timing traces of constant-time crypto kernels show transaction-count variance correlating with key-dependent shared memory bank or cache-line hits.
     forbid: Do NOT assume obfuscating GPU memory coalescing to stop timing side channels requires sacrificing cryptographic throughput or keeping Miss Status Holding Registers (MSHRs) isolated per warp.
+    unless: The GPU workload handles exclusively public non-secret data with zero cryptographic keys or tenant-sensitive memory access patterns.
+    instead: Combine randomized coalescing-unit widths and permuted data layouts with a hierarchical MSHR that merges memory transactions across warps.
     why: "Avoiding coalescing randomization out of performance fears leaves the key-dependent transaction signal intact, whereas cross-warp merging in a hierarchical MSHR recoups and exceeds the obfuscation overhead (+7% throughput) while lowering the attacker's signal-to-noise ratio."
     proof: "In 'Hardware/Software Obfuscation against Timing Side-channel Attack on a GPU' (arXiv:2007.16175v1), randomizing coalescing-unit width, permuting data structures, and introducing a hierarchical MSHR that merges transactions across different warps increased attack effort up to 1433x / 178x while simultaneously improving encryption/decryption performance by up to 7%."
     src: http://arxiv.org/abs/2007.16175v1
@@ -90,7 +107,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When diagnosing high Linux load averages or configuring cloud instance autoscaling rules based on load average thresholds.
+    cue: Load average spikes past core count while top/mpstat show over 80% idle/iowait and ps lists numerous processes stuck in D state.
     forbid: NEVER interpret Linux load averages (uptime, top, /proc/loadavg) as pure CPU demand or drive CPU autoscaling from them alone without checking runnable vs D-state task metrics.
+    unless: Profiler metrics confirm zero D-state tasks (nr_uninterruptible = 0) and high user/kernel CPU utilization across all cores.
+    instead: Inspect vmstat/pidstat runnable vs uninterruptible D-state counts and Pressure Stall Information (PSI) before scaling CPU capacity on load averages.
     why: "Unlike TENEX and other OSes, Linux since 0.99 patchlevel 14 (Nov 1993) counts TASK_UNINTERRUPTIBLE (\"D\" state in ps/top) threads blocked on disk I/O, swap, or kernel locks via nr_uninterruptible, so slow storage or lock contention spikes load averages even when CPUs are idle."
     proof: "Brendan Gregg's \"Linux Load Averages: Solving the Mystery\", recovering Matthias Urlichs's Oct 29, 1993 kernel/sched.c patch from oldlinux.org archives showing uninterruptible swap/I/O tasks were intentionally folded into Linux load averages."
     src: https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html
@@ -102,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When programming multi-GPU collectives combining NCCL command groups, multiple CUDA streams, host threads, or communicators.
+    cue: Multi-stream training runs hang intermittently at ncclGroupEnd or exhibit silent tensor corruption only under high-concurrency rank scheduling.
     forbid: DO NOT assume NCCL command group submission order determines collective execution order or share aliased buffers across concurrent CUDA streams without distinguishing matching from execution semantics.
+    unless: All collectives run sequentially on a single CUDA stream per rank with non-overlapping buffers and identical communicator call order.
+    instead: Enforce distinct buffer ownership per stream, submit NCCL collectives in identical rank order inside explicit ncclGroupStart/End blocks, and synchronize streams.
     why: NCCL collective matching across ranks, execution ordering, and implicit synchronization provided by command groups follow distinct rules; conflating matching order with execution order or improperly aliasing buffers triggers deadlocks and undefined behavior.
     proof: "Making Sense of NCCL: An Operational Semantics for NVIDIA's Collective Communications Library — 147 litmus tests run up to 1M iterations exposed ambiguities in collective matching and grouped-call ordering, prompting three proposed NCCL User Guide revisions."
     src: http://arxiv.org/abs/2612.12035v1
@@ -114,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Serving Qwen3MoE FP8 checkpoints in vLLM at high tensor parallelism (e.g., --tensor-parallel-size 8) without --enable-expert-parallel.
+    cue: Model initialization throws ValueError in fp8.py reporting per-shard output_size not divisible by block_n=128 at high TP degrees.
     forbid: DO NOT run FP8-quantized MoE models with a tensor parallel degree that shrinks per-shard gate/up output_size below divisibility by block_n=128.
+    unless: "The MoE layer's per-rank intermediate dimension after TP division is an exact multiple of the quantization block size (block_n=128)."
+    instead: Pass --enable-expert-parallel when using TP=8 or reduce tensor-parallel size (e.g., TP=4) so per-shard gate/up output_size remains divisible by block_n=128.
     why: Tensor-parallel sharding divides the MoE gate and up projection dimensions across ranks; at TP=8, the per-rank output_size drops to 192, which fails the FP8 weight quantization block alignment check (192 % 128 != 0) in create_weights (fp8.py:477) and raises a ValueError.
     proof: "vllm-project/vllm#17327 ValueError in vllm/model_executor/layers/quantization/fp8.py:477 (\"The output_size of gate's and up's weight = 192 is not divisible by weight quantization block_n = 128\"), resolved by TP=4 or TP=8 with --enable-expert-parallel."
     src: https://github.com/vllm-project/vllm/issues/17327
@@ -126,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Running evaluation or production workloads requesting many logprobs (e.g., lm-eval-harness MMLU or ARC benchmarks) near KV-cache capacity.
+    cue: vLLM runs standard chat prompts stably near 0.90 GPU utilization and then abruptly crashes with CUDA OOM or AsyncEngineDeadError on eval batches.
     forbid: "DO NOT assume vLLM's startup KV-cache memory profiling prevents CUDA OOM when serving requests with large logprobs counts."
+    unless: Request parameters cap logprobs to a small constant (5 or fewer) already included in startup peak-memory profiling.
+    instead: Reserve explicit VRAM headroom via lower --gpu-memory-utilization (e.g., 0.75-0.85) or cap max_logprobs when serving logprob-heavy evaluation requests.
     why: vLLM computes available KV-cache blocks by measuring peak activation memory during a warmup long prefill without logprobs; at runtime, large logprobs allocations add unbudgeted VRAM pressure outside scheduler control, triggering CUDA OOM and AsyncEngineDeadError.
     proof: "vllm-project/vllm#5907 ([Bug]: TRACKING ISSUE: CUDA OOM with Logprobs) linking #5890, #5060 (AsyncEngineDeadError), and lm-eval-harness MMLU/ARC OOM failures."
     src: https://github.com/vllm-project/vllm/issues/5907
@@ -138,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When deploying prebuilt PyTorch CUDA wheels (e.g., PyTorch 1.3.1 built with CUDA 10.1) onto older NVIDIA GPUs (e.g., GeForce GTX 780).
+    cue: "torch.cuda.is_available() returns True on startup, followed immediately by 'no kernel image is available for execution on the device' on the first tensor op."
     forbid: NEVER treat torch.cuda.is_available() == True as proof that the installed PyTorch binary contains executable CUDA kernels for the target GPU.
+    unless: "The installed PyTorch wheel's compiled PTX/SASS arch list explicitly includes the target GPU's compute capability or a forward-compatible PTX target."
+    instead: "Query torch.cuda.get_device_capability() and match torch.cuda.get_arch_list() against the GPU's compute capability, rebuilding or picking a matching CUDA wheel."
     why: "torch.cuda.is_available() only verifies CUDA driver/device visibility rather than SASS/PTX kernel image compatibility; execution immediately crashes on the first GPU kernel dispatch with 'RuntimeError: CUDA error: no kernel image is available for execution on the device'."
     proof: "pytorch/pytorch#31285: On Windows 10 with GeForce GTX 780 and driver 441.22, PyTorch 1.3.1 (CUDA 10.1) returned True from torch.cuda.is_available() and then crashed on torch.tensor([1.0, 2.0]).cuda() with 'no kernel image is available for execution on the device'."
     src: https://github.com/pytorch/pytorch/issues/31285
@@ -150,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When iterating a multi-worker DataLoader (e.g., num_workers=2) with pin_memory=True across multiple epochs on Linux (e.g., Ubuntu 18.04, PyTorch 1.9.0.dev).
+    cue: "Epoch 2 onward prints repeated 'Warning: Leaking Caffe2 thread-pool after fork' messages per worker process while epoch 1 runs clean."
     forbid: NEVER combine DataLoader with both num_workers > 0 and pin_memory=True across multi-epoch fork-based runs without guarding Caffe2 pthreadpool state.
+    unless: The DataLoader runs single-process (num_workers=0) or with pin_memory=False so Caffe2 pthreadpool is not initialized pre-fork.
+    instead: "Set persistent_workers=True or multiprocessing_context='spawn', or call torch.set_num_threads() before spawning workers to avoid leaking pthreadpool across fork."
     why: "Initializing pin_memory/tensor execution in the parent process activates Caffe2's pthreadpool; when subsequent epochs fork new DataLoader workers, each child inherits an already-initialized pthreadpool across fork(), emitting '[W pthreadpool-cpp.cc:88] Warning: Leaking Caffe2 thread-pool after fork' in every worker."
     proof: "pytorch/pytorch#57273: DataLoader(FakeData(transform=ToTensor()), num_workers=2, pin_memory=True) emitted two 'Leaking Caffe2 thread-pool after fork' warnings per epoch from epoch 2 through epoch 5, while num_workers=0 or pin_memory=False produced zero warnings."
     src: https://github.com/pytorch/pytorch/issues/57273
@@ -162,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: In Triton attention kernels (such as FlashAttention forward) when using a transposed second operand in tl.dot before a downstream comparison.
+    cue: "Kernel compilation aborts in MLIR verification with \"'triton_gpu.cmpf' op requires the same encoding for all operands\" after changing dot inputs."
     forbid: DO NOT replace tl.dot(q, k, trans_b=True) with tl.dot(q, tl.trans(k)) in Triton kernels that feed the result into floating-point comparisons.
+    unless: No downstream elementwise op requires matching TritonGPU operand encodings, or the compiler version explicitly unifies layouts after tl.dot.
+    instead: Pass trans_b=True directly to tl.dot(q, k, trans_b=True) (or transpose in memory before loading) instead of feeding tl.trans(k) into tl.dot.
     why: Passing an explicit tl.trans(k) into tl.dot alters the TritonGPU layout encoding relative to trans_b=True, causing downstream triton_gpu.cmpf ops to fail MLIR verification because cmpf requires identical layout encodings across all operands.
     proof: "triton-lang/triton#1956 (\"error: 'triton_gpu.cmpf' op requires the same encoding for all operands\")"
     src: https://github.com/triton-lang/triton/issues/1956
@@ -174,7 +212,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When placing tl.multiple_of compiler hints on multi-dimensional pointer/offset tensors in Triton kernels or relying on Triton matmul docs.
+    cue: Kernel produces subtle misaligned load faults or compiler vectorization skips on 2D offsets despite tl.multiple_of hints passing compilation.
     forbid: NEVER assume tl.multiple_of or Triton AxisInfo divisibility guarantees every element in a tensor is a multiple of that value.
+    unless: Every tensor row/column stride is independently proven to be a multiple of the same constant power of two across all dimensions.
+    instead: Use tl.max_contiguous for vector contiguity hints and verify elementwise modular alignment explicitly in kernel bounds rather than assuming per-element tl.multiple_of.
     why: "Per AxisInfo.h, Triton's divisibility metadata maps dimension d to the largest power-of-two dividing only the first element of all values along dimension d (e.g., [10..13, 18..21] / [20..23, 28..31] has divisibility [1, 2]), so treating it as per-element divisibility leads to unsound alignment reasoning."
     proof: "triton-lang/triton#1324 (\"Fix multiple_of documentation and document max_contiguous\", AxisInfo.h divisibility comment)"
     src: https://github.com/triton-lang/triton/issues/1324
@@ -186,7 +227,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When loading a 2D tile with tl.load(tl.make_block_ptr(..., order=(1, 0))) and storing tl.trans(x) back to an output block pointer.
+    cue: Transpose kernel passes shape assertions and runs cleanly without errors while torch.allclose fails silently against x.transpose(-2, -1).
     forbid: NEVER apply tl.trans directly to a 2D tile loaded via tl.make_block_ptr and store it back through a block pointer.
+    unless: Differential testing against PyTorch reference transpose confirms exact match on the target Triton compiler build after the fix.
+    instead: Load the transposed tile directly via flipped block_ptr shape/strides/order or store via explicit index pointers instead of tl.trans on a block_ptr load.
     why: Calling tl.trans on a tensor loaded from a Triton block pointer silently produces corrupted output values that fail torch.allclose against x.transpose(-2, -1) without triggering any compile-time or runtime error.
     proof: "triton-lang/triton#2150 (\"tl.trans of block pointer returns a wrong result\", 64x64 block pointer reproducer)"
     src: https://github.com/triton-lang/triton/issues/2150
@@ -198,7 +242,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: "On NVIDIA Hopper (sm_90) when Triton's WGMMAPipeline lowers a pipelined loop with an empty dot prologue (e.g., ldmatrix feeding wgmma.mma_async directly via if/concat)."
+    cue: Hopper wgmma kernel passes small K or num_stages=1 tests but produces intermittent silent numeric corruption under multi-stage pipelining.
     forbid: NEVER pass wgmma.mma_async LHS matrix-A fragments directly from ldmatrix in registers across pipelined loop iterations without waiting for all prior wgmma groups.
+    unless: The loop has zero pipelined overlap (num_stages=1) or LHS A operands come exclusively from shared-memory descriptors rather than ldmatrix registers.
+    instead: Wait for all prior in-flight wgmma groups (warp_group_dot_wait 0) or stage LHS matrix-A operands in shared memory instead of registers across pipelined iterations.
     why: WGMMAPipeline.cpp sets warp_group_dot_wait pendings to properlyAsyncDots.size() - 1, which only guarantees the first wgmma.mma_async finished before the next iteration; prologue writes can overwrite input registers of later in-flight wgmma.mma_async instructions, causing a silent PTX RAW hazard.
     proof: "triton-lang/triton#9433 (\"RAW hazard with pipelined wgmma and LHS in register\", WGMMAPipeline.cpp#L657-L666)"
     src: https://github.com/triton-lang/triton/issues/9433
@@ -210,7 +257,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When compiling Triton kernels for H100 (sm_90a, PTX 8.8) with ptxas 12.9.86 containing explicit tl.int16 arithmetic under tl.where or non-power-of-two remainders narrowed to packed 16-bit ops.
+    cue: Kernel matches TRITON_INTERPRET=1 identically in interpreter mode while corrupting a deterministic fraction of outputs (e.g. 16/256) on H100 hardware.
     forbid: NEVER ship Hopper sm_90a kernels using non-power-of-two integer modulos or masked tl.int16 arithmetic compiled with bundled ptxas 12.9.86 without differential device validation.
+    unless: Kernels avoid 16-bit packed integer arithmetic or compile exclusively with a fixed ptxas toolchain (13.3.33 or newer) verified by differential fuzzing.
+    instead: Run differential validation against TRITON_INTERPRET=1 or upgrade to ptxas 13.3.33 or newer, and cast intermediate masked arithmetic to 32-bit integers.
     why: LLVM emits two add.s16x2 ops sharing the same immediate-loaded register (%r35 = 65537), and ptxas 12.9.86 miscompiles the second instruction into VIADD.16x2 R4, R4, 0x0, silently dropping the low-half addition (corrupting 16/256 or 256/1024 outputs) while TRITON_INTERPRET=1 and ptxas 13.3.33 remain exact.
     proof: "triton-lang/triton#11581 (\"ptxas 12.9.86 drops the immediate of a second add.s16x2: wrong results on H100\", differential fuzzer)"
     src: https://github.com/triton-lang/triton/issues/11581
@@ -222,7 +272,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: On NVIDIA H100 (sm_90) executing tightly packed shared-memory kernels (such as PyTorch Inductor GEMM/XLA fusions) with N=8 TF32 tile dimensions.
+    cue: Standalone N=8 TF32 microbenchmarks pass on H100 while dense fused Inductor/XLA graphs fail with CUDA_ERROR_ILLEGAL_ADDRESS.
     forbid: "NEVER enable Hopper WGMMA (MMAv3) for N=8 TF32 tiles unless Triton's shared-memory allocator pads those tensors to 16 elements."
+    unless: Shared-memory allocation size and stride for the N=8 tile are explicitly padded to 16 elements by the compiler allocator.
+    instead: Pad shared-memory allocations for N=8 TF32 WGMMA tiles to 16 elements or route N=8 tiles to a non-WGMMA MMA path on Hopper.
     why: Although the PTX ISA supports N=8 WGMMA, it requires 16-element SMEM padding. Without SMEM padding, the WGMMA descriptor reads out of bounds; isolated unit tests silently read zeroed slack SMEM, whereas dense Inductor fusions read garbage or exceed physical SMEM and crash with CUDA_ERROR_ILLEGAL_ADDRESS.
     proof: "triton-lang/triton#10629 (\"CUDA_ERROR_ILLEGAL_ADDRESS on H100 for N=8 TF32 (regression from #10234)\")"
     src: https://github.com/triton-lang/triton/issues/10629
@@ -234,7 +287,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When implementing tiled GEMM kernels in Triton (including patterns copied from the official matmul tutorial) accumulating FP16/FP32 dot products across large K dimensions.
+    cue: FP16 matmul accuracy degrades linearly as K grows (e.g., reaching ~0.125 error at K=8192) on unaligned non-multiple M/N shapes.
     forbid: NEVER compute Triton matmul tile row/column pointers using modular wrapping (% M or % N) instead of explicit boundary masks with other=0.0.
+    unless: Matrix dimensions M and N are exact multiples of BLOCK_M and BLOCK_N so out-of-bounds tile lanes never occur.
+    instead: Compute boundary masks explicitly for row and column pointers and pass other=0.0 to tl.load instead of wrapping indices with modulo M or N.
     why: Modular wrapping (pid_m * BLOCK_M + arange) % M causes out-of-tile threads to load valid-but-wrong rows/columns instead of zeros; even though tl.store masks out-of-bounds writes, tl.dot accumulates and rounds wrapped partial products into the accumulator, causing FP16 error to scale linearly with K (0.125 at K=8192).
     proof: "triton-lang/triton#9839 (\"Tutorial matmul: modular index wrapping causes FP16 error scaling with K (0.125 at K=8192)\")"
     src: https://github.com/triton-lang/triton/issues/9839
@@ -246,7 +302,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: "When running tl.max() or tl.sum() reductions over tensors with rank > 1 (e.g., shape [16, 1] reduced to [1]) in Triton 2.2.0."
+    cue: "1D reduction tests match PyTorch exactly while multi-dimensional shapes with a singleton axis (like [16, 1]) return slightly wrong floats silently."
     forbid: "NEVER assume tl.max or tl.sum on >1D singleton-axis tensors (such as [16, 1] reduced to [1]) matches 1D reduction behavior across Triton 2.2.0."
+    unless: The tensor being reduced is strictly 1D or differential tests confirm the specific Triton build fixes multi-dimensional singleton reductions.
+    instead: Flatten singleton axes with tl.reshape before calling tl.max/tl.sum, or upgrade past the affected Triton 2.2.0 reduction pass and verify with unit tests.
     why: "In Triton 2.2.0, reductions on >1D tensors silently produce wrong values (such as tl.max returning 1.004396 instead of the true max 1.745240 on a [16, 1] tensor) while 1D tensors and Triton 2.1.0 compute accurately, causing silent numerical corruption."
     proof: "triton-lang/triton#3013 (\"Incorrect result of tl.max() in Triton2.2.0\")"
     src: https://github.com/triton-lang/triton/issues/3013
@@ -258,7 +317,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When implementing non-commutative associative scans in Triton (e.g., cumulative EMA (x_a, gamma_a) (+) (x_b, gamma_b) packed in int64) on sequences of length >= 128.
+    cue: Non-commutative scan outputs match reference for seq_len up to 64 and the first 64 elements of longer sequences, then corrupt elements from index 64 onward.
     forbid: NEVER use tl.associative_scan with a non-commutative operator (such as packed cumulative EMA) without verifying operand ordering for sequence lengths >= 128.
+    unless: The combine operator is strictly associative AND commutative (e.g., sum, max, prod) or sequence length is strictly at most 64.
+    instead: Test non-commutative tl.associative_scan operators at sequence lengths of at least 256 across chunk boundaries or implement an explicit two-pass block scan.
     why: tl.associative_scan applies reversed operand order combine_fn(b, a) during intra-chunk accumulation but combine_fn(a, b) during inter-chunk merging; flipping operands fixes sequence_length <= 64, whereas at length >= 128 the first 64 values pass while the second 64 are always wrong.
     proof: "triton-lang/triton#2359 (\"associative_scan gives incorrect result for non-commutative operator\")"
     src: https://github.com/triton-lang/triton/issues/2359
@@ -270,7 +332,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When lowering fused Triton kernels that load tl.int64 values, negate them (-tmp0), convert via .to(tl.float32), and apply tl.abs().
+    cue: Fused Inductor/Triton kernel outputs negative magnitudes (e.g., -1.0 instead of 1.0) on positive int64 inputs without raising errors.
     forbid: NEVER chain int64 negation, .to(tl.float32), and tl.abs() in affected Triton/Inductor kernels without validating sign-bit handling.
+    unless: Input values are guaranteed non-negative or the Triton/Inductor build is verified against a regression test for fused int64-neg-cast-abs.
+    instead: Apply tl.abs in int64 before casting to float32, or force an explicit intermediate store/barrier and validate sign-bit outputs on negative inputs.
     why: "The fused sequence -tmp0 -> tmp1.to(tl.float32) -> tl.abs(tmp2) miscompiles so that tl.abs fails to clear the negative sign on x=1 (int64), silently storing [-1.0, -1.0, -1.0, -1.0] instead of [1.0, 1.0, 1.0, 1.0]."
     proof: "triton-lang/triton#1337 (\"Type conversion and tl.abs produces wrong result\", TorchInductor triton_fused__to_copy_abs_neg_0 repro)"
     src: https://github.com/triton-lang/triton/issues/1337
@@ -281,7 +346,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Architecting distributed storage, consensus, or large-scale compute systems across fleets of commodity server CPUs.
+    cue: Identical stateless deterministic jobs produce rare non-reproducible output mismatches on a single host with zero ECC or MCE log entries.
     forbid: NEVER assume hardware ECC, parity, and Machine Check Architecture catch silicon datapath defects or enforce fail-stop CPU execution.
+    unless: The workload runs on lockstep dual-modular redundant silicon or tolerates silent single-machine numeric corruption.
+    instead: Deploy fleet-wide periodic CPU/SIMD arithmetic self-tests, application-level end-to-end checksums (CRC/Freivalds), and deterministic re-execution on anomalies.
     why: Memory arrays and caches have ECC/parity, but ALU, SIMD, and control datapaths lack comprehensive error detection; localized silicon or aging defects silently corrupt register results without triggering machine check exceptions or crashes.
     proof: "Meta's 'Silent Data Corruptions at Scale' (Dixit et al., arXiv:2102.11245) tested hundreds of thousands of machines over >18 months and isolated hundreds of CPUs with real SDCs at rates orders of magnitude above soft-error 50,000 FIT models."
     src: https://arxiv.org/abs/2102.11245

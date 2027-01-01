@@ -1,5 +1,6 @@
 domain: immigration_global_tax_mobility
 pillar: 03-business-and-markets
+env: hybrid
 title: Immigration, Visas & Global Taxes
 focus: Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: US citizens accepting employment with a foreign government at a policy-making level rather than a non-policy administrative role.
+    cue: Foreign offer letter confers ministerial, diplomatic, or statutory policy-making authority requiring an oath or host-country civil-service tier.
     forbid: "DO NOT assume that accepting a policy-level position in a foreign government is shielded by the State Department's automatic presumption of intent to retain US citizenship."
+    unless: "The foreign government role is strictly non-policy administrative work covered by the State Department's automatic retention presumption."
+    instead: Obtain formal State Department citizenship-retention guidance and document explicit written intent to retain US nationality before taking a foreign policy role.
     why: While the State Department automatically presumes intent to retain US nationality for non-policy foreign government roles or naturalization in a foreign state, policy-level roles fall outside that administrative presumption, leaving the citizen exposed to loss of nationality if the government establishes voluntary intent to relinquish by a preponderance of evidence under Vance v. Terrazas.
     proof: "Afroyim v. Rusk, Vance v. Terrazas, and US Department of State uniform administrative standard of evidence (US Passport \"Can I lose my US citizenship for accepting employment with a foreign government?\")"
     src: https://expatriates.stackexchange.com/a/763
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Planning travel to Pheasant Island under either France's or Spain's alternating six-month administrative sovereignty."
+    cue: Trip itinerary relies on a French or Spanish Schengen tourist visa to visit the Bidasoa river island without official military access authorization.
     forbid: DO NOT plan to visit or land on Pheasant Island (Île des Faisans / Isla de los Faisanes) assuming a Spanish visa (Feb 1–Jul 31) or a French visa (Aug 1–Jan 31) grants access.
+    unless: You are accredited bilateral French/Spanish naval or ceremonial personnel attending the semi-annual handover.
+    instead: Exclude Pheasant Island from public travel itineraries regardless of Schengen visa type unless holding official bilateral military/diplomatic entry clearance.
     why: Even though both administering states are Schengen members and sovereignty alternates semi-annually, public access to Pheasant Island is strictly prohibited regardless of holding French, Spanish, or multiple Schengen visas.
     proof: 2012 New York Times report on the Franco-Spanish condominium prohibition on public visits to Pheasant Island.
     src: https://travel.stackexchange.com/a/108909
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Expats in the Netherlands who hold the 30% ruling and elect partial non-residency status on their annual income tax return.
+    cue: Expat tax projection zeroes out all Box 2 and Box 3 liabilities under the 30% ruling despite holding a Dutch residence/rental property or at least 5% BV equity.
     forbid: "DO NOT assume the Netherlands 30% ruling's partial non-residency election exempts Dutch-situated real estate or substantial shareholdings in a Dutch resident BV from Box 2 or Box 3 tax."
+    unless: The asset is strictly non-Dutch real estate or a portfolio stake below the Dutch substantial-interest threshold (5%) in a foreign entity.
+    instead: Model and report Dutch-situs real estate in Box 3 and substantial Dutch-resident BV shareholdings in Box 2 separately even under the 30% ruling election.
     why: While partial non-residency shields foreign bank savings and investments in Boxes 2 and 3, Dutch tax law explicitly carves out real estate located in the Netherlands and substantial shareholdings in a Dutch-resident BV, keeping both taxable.
     proof: Netherlands 30% ruling partial non-residency Box 2/Box 3 statutory carve-outs (Expatax / Iamsterdam)
     src: https://expatriates.stackexchange.com/a/490
@@ -48,7 +58,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Resolving an overstayed Saint Petersburg e-visa as a non-fluent Russian speaker before leaving the Russian Federation.
+    cue: Migration officers refuse English forms at the counter and hand over blank Cyrillic biographical sheets with an upcoming court summons date.
     forbid: DO NOT appear at Russian migration offices or court for an e-visa overstay without a paid official translator, DO NOT contest the charge at the initial hearing, and DO NOT pay the fine without obtaining all three Sberbank receipts.
+    unless: You are a fluent Russian speaker waived from translation requirements by the migration court AND obtain all three stamped payment receipts.
+    instead: Hire a paid certified translator, file the protocol without contesting the administrative violation initially, pay the fine, and collect all three Sberbank receipts.
     why: Russian visa/passport offices operate exclusively in Russian and mandate an official translator to file Cyrillic biographical/employment forms and receive court dates; pleading not guilty risks provoking a 5-year entry ban alongside the 5,000-ruble fine (which is better appealed separately later), and you must bring three Sberbank receipts (one for court, one for the migration office, and one for the border with the court order) to exit within the 15-day deadline.
     proof: Documented German traveler Saint Petersburg e-visa overstay court hearing (5,000 RUB fine, optional 5-year RF entry ban, 15-day exit window, and 3-receipt Sberbank procedure).
     src: https://travel.stackexchange.com/a/152419
@@ -59,7 +72,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Exiting Russia after entering Saint Petersburg/Leningrad Oblast on its region-restricted e-visa.
+    cue: Airline booking confirmation shows an LED-SVO/DME-international layover on a ticket purchased under a regional Saint Petersburg e-visa.
     forbid: DO NOT book a departure flight out of Saint Petersburg or Leningrad Oblast that stops or transits in Moscow while traveling on a regional Saint Petersburg/Leningrad Oblast e-visa.
+    unless: You hold a standard full-territory Russian visa rather than a region-restricted Saint Petersburg/Leningrad Oblast e-visa.
+    instead: Book only direct international departures out of Saint Petersburg (LED) or valid regional land exits that never enter Moscow airports or transit zones.
     why: The Saint Petersburg/Leningrad Oblast e-visa prohibits routing through Moscow, so an itinerary stopping in Moscow cannot legally be boarded or cleared, causing the traveler to miss exit deadlines and fall into an illegal overstay.
     proof: Saint Petersburg/Leningrad Oblast regional e-visa territorial restriction and exit-denial case.
     src: https://travel.stackexchange.com/a/152419
@@ -70,7 +86,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Traveling overland between two visa-requiring jurisdictions (e.g., exiting Russia at Ivangorod–Narva toward Estonia/Schengen) while holding only a single-entry visa for the exited country.
+    cue: Traveler approaches a land exit checkpoint with a single-entry visa while holding uncertain or unverified entry paperwork for the next country.
     forbid: DO NOT cross an exit land-border checkpoint using a single-entry visa unless your entry admissibility into the neighboring country is verified and certain.
+    unless: You hold a valid multi-entry visa for the exiting country allowing immediate readmission if the neighboring border refuses entry.
+    instead: Verify destination entry eligibility, visa validity, and border-crossing authorization before stepping up to the exit booth on a single-entry visa.
     why: Receiving an exit stamp exhausts your single-entry visa, making you simultaneously inadmissible to return backward and refused forward, which triggers detention (e.g., Viru or Sheremetyevo 2), magistrate/EEA proceedings, a multi-year (5-year) entry ban, financial billing for detention/removal expenses, and forced civil-flight deportation to your country of citizenship.
     proof: Ivangorod–Narva (Russia–Estonia) land-border double-inadmissibility detention and deportation pipeline (Viru, Tallinn Airport, Sheremetyevo 2, and Russian Мировой суд 5-year ban).
     src: https://travel.stackexchange.com/a/55765
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Employees in Germany working at religious institutions such as Catholic hospitals or retirement homes who seek to stop paying Kirchensteuer.
+    cue: Employment contract references Kirchliche Grundordnung or diocesan loyalty rules while the employee considers filing Kirchenaustritt at the Standesamt.
     forbid: "DO NOT declare yourself 'Konfessionslos' or execute a formal 'Kirchenaustritt' in Germany to avoid church tax if you work for a Catholic or church-affiliated institution."
+    unless: Your employer is a purely secular organization or a church institution whose governing denomination/contract explicitly waives loyalty termination rules.
+    instead: Evaluate employment contract loyalty clauses and consult German church-labor counsel before filing a formal Kirchenaustritt while employed by a church institution.
     why: While German civil authorities must accept a formal church exit under negative freedom of religion, the Catholic Church treats exit as automatic excommunication and retains employment-law authority—upheld by German courts—to terminate staff for leaving the Church.
     proof: German Kirchenaustritt employment termination rulings (Catholic hospital/retirement home nurses)
     src: https://expatriates.stackexchange.com/a/2578
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A US expat living in a high-tax foreign country triggers the 3.8% NIIT or holds substantial US-sourced retirement/investment income.
+    cue: Expat tax projection assumes zero US balance due solely because foreign income tax rates exceed US marginal brackets on high investment income.
     forbid: Do not assume paying higher European income tax rates automatically eliminates your US tax liability or offsets the 3.8% Net Investment Income Tax (NIIT).
+    unless: Modified Adjusted Gross Income stays below the statutory NIIT threshold ($200k single / $250k MFJ) with zero US-sourced income.
+    instead: Calculate the 3.8% NIIT and treaty-sourced US investment/retirement income separately from Foreign Tax Credit offsets before estimating zero US tax owed.
     why: Foreign Tax Credits cannot reduce the 3.8% Net Investment Income Tax at all, and US-sourced income (common among retirees) remains taxable by the US depending on treaty sourcing rules regardless of higher local foreign tax rates.
     proof: "\"US Expat Taxes in 12 Minutes (Part 3)\" caveat on NIIT and US-sourced retiree income under Foreign Tax Credits."
     src: https://www.youtube.com/watch?v=pRbGQxJArzM
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Opening a local investment account abroad (e.g., at a European bank) as a US tax person and purchasing local pooled funds or ETFs.
+    cue: "Local European private banker recommends an 'easy UCITS index fund or local wealth wrapper' to a US citizen without asking for a W-9."
     forbid: Do not buy ordinary European or foreign-domiciled mutual funds or ETFs as a US citizen or green card holder abroad without first confirming they are not Passive Foreign Investment Companies (PFICs).
+    unless: The security is a direct individual stock/bond, a US-domiciled fund, or covered by an explicit US tax-treaty pension exemption.
+    instead: Verify US-domiciled ETF/fund status (or direct individual stocks/bonds) before buying pooled foreign funds, and check for Form 8621 PFIC exposure.
     why: Standard non-US mutual funds and ETFs are typically classified by the IRS as PFICs, subjecting the investor to Form 8621 reporting and one of the most punitive tax regimes in the US Internal Revenue Code.
     proof: "\"US Expat Taxes in 12 Minutes (Part 2)\" Marbella retiree local-bank fund PFIC / Form 8621 case study."
     src: https://www.youtube.com/watch?v=pRbGQxJArzM
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Stateless US lawful permanent resident (Green Card holder) applying via USCIS Form I-131 for a travel booklet to visit Denmark.
+    cue: Applicant selects Re-entry Permit on Form I-131 assuming the physical booklet guarantees universal Schengen entry without checking destination country tables.
     forbid: "DO NOT check the \"Re-entry Permit\" box on USCIS Form I-131 for travel to Denmark, or assume a US Permit to Re-enter is accepted across Schengen as a 1954 Convention travel document equivalent."
+    unless: "The destination country's current Schengen travel-document recognition table explicitly accepts the US Permit to Re-enter (Form I-327)."
+    instead: Check the Refugee Travel Document box on Form I-131 when eligible rather than Re-entry Permit, and verify destination Schengen state acceptance lists.
     why: "The US is not party to the 1954 Convention, and although a US Re-entry Permit and a US Refugee Travel Document use the same booklet, Form I-131 checkboxes change the heading above the photo; as of 2017-04-09, official Schengen lists show Denmark rejects US \"permits to re-enter\" while accepting US \"refugee travel documents\"."
     proof: Official Schengen member-state travel document lists (as of 2017-04-09), USCIS Form I-131 heading rules, and US non-party status to the 1954 Convention relating to the Status of Stateless Persons.
     src: https://travel.stackexchange.com/a/66848
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Completing \"Country of Birth\" on US Visa Waiver/ESTA, visa, or passport records for someone born in a city whose territory later changed sovereignty."
+    cue: Applicant copies a historical colonial nation name (e.g., French Algeria, USSR, Yugoslavia) from an old birth certificate directly into ESTA.
     forbid: "DO NOT list a former colonial power or historical sovereign state (e.g., \"France\" for pre-1962 French Algeria) as your \"Country of Birth\" on US ESTA or US visa applications."
+    unless: The US Department of State Foreign Affairs Manual explicitly authorizes a territory-specific or historical designation for that place of birth.
+    instead: Enter the country holding current US-recognized sovereignty over the birthplace per 7 FAM 1330 Appendix D (or verify INR/GGI city guidance) on ESTA and visa forms.
     why: Under 7 FAM 1330 Appendix D, US policy records place of birth strictly according to the country currently holding US-recognized sovereignty over that location (as determined by INR/GGI) regardless of the date of birth; entering the historical sovereign contradicts US geographic classification rules.
     proof: US Department of State Foreign Affairs Manual 7 FAM 1330 Appendix D (CT:CON-254; 04-29-2008) Current Sovereignty Rule and Office of the Geographer (INR/GGI) guidance.
     src: https://travel.stackexchange.com/a/87972
@@ -136,7 +170,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: US citizens living abroad who do not satisfy the bona fide foreign residence test for an entire taxable year under IRC Section 911.
+    cue: Expat calendar shows cumulative US trips approaching 30-35 days inside a rolling 12-month window while carrying only non-ACA travel insurance.
     forbid: DO NOT spend 36 or more days inside the United States within a 12-month period while relying on non-ACA expat insurance unless you qualify as a bona fide foreign resident for the entire tax year.
+    unless: You already qualify as a bona fide foreign resident for the entire tax year or hold qualifying overseas employer group health coverage.
+    instead: Track US physical presence days strictly below 35 days per 12-month window or maintain qualifying employer-sponsored overseas group/ACA coverage.
     why: Deemed minimum essential coverage under the PPACA requires either full-year bona fide foreign residence or physical absence from the US for at least 330 full days in a 12-month period; crossing into the US for more than ~35 days breaks the 330-day rule and triggers monthly shared responsibility penalties unless covered by an overseas employer group plan or separate exemption.
     proof: "IRC Section 911, IRS Publication 54, and IRS Individual Shared Responsibility Provision Q&A #12"
     src: https://expatriates.stackexchange.com/a/106
@@ -147,7 +184,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a taxpayer pleads guilty and pays large Title 31 FBAR penalties alongside a smaller amount of federal income tax restitution from undisclosed foreign accounts.
+    cue: Whistleblower award valuation relies on multi-million-dollar Title 31 FBAR forfeitures to push total government proceeds over $2M.
     forbid: NEVER include FBAR civil penalties under 31 U.S.C. § 5321 when calculating whether an IRS whistleblower claim meets the $2,000,000 threshold in I.R.C. § 7623(b)(5)(B).
+    unless: Non-FBAR Title 26 tax, penalties, interest, and Chapter 68 additions independently exceed the $2,000,000 statutory threshold.
+    instead: Compute the I.R.C. § 7623(b)(5)(B) $2M threshold strictly from Chapter 68 taxes, penalties, and interest, excluding Title 31 FBAR penalties.
     why: "I.R.C. § 7623(b)(5)(B) limits mandatory whistleblower awards to cases where tax, penalties, interest, additions to tax, and 'additional amounts' exceed $2,000,000. The Tax Court held that 'additional amounts' refers strictly to IRC Chapter 68, Subchapter A civil penalties and that Title 31 FBAR penalties are not assessed, collected, or paid like taxes under I.R.C. § 6665(a)(1), excluding them and defeating mandatory award jurisdiction."
     proof: "Whistleblower 22716-13W v. Comm'r, 146 T.C. 84 (U.S. Tax Ct. 2016)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -158,7 +198,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When noncitizens in removal proceedings obtained invalid immigrant visas unknowingly—such as via a parent's participation in a corrupt official's conspiracy—and have no other inadmissibility ground."
+    cue: "Government or BIA brief argues that lacking a valid visa at entry automatically bars § 212(k) relief under the 'otherwise admissible' clause."
     forbid: "DO NOT treat the lack of a valid immigrant visa at entry as rendering an unaware entrant not 'otherwise admissible' and therefore barred from an INA § 212(k) waiver."
+    unless: The entrant knew or with reasonable diligence should have discovered the visa defect, or faces an independent inadmissibility ground.
+    instead: Plead and brief INA § 212(k) waiver eligibility when the sole inadmissibility ground is an unknowingly invalid immigrant visa with no fraud.
     why: "BIA denials treating an invalid immigrant visa as a failure of 'otherwise admissible' status misread 8 U.S.C. § 1182(k); the Ninth Circuit held § 212(k) expressly provides waiver relief to immigrants inadmissible solely for lacking a valid immigrant visa at entry when they were unaware of the defect and could not have discovered it with reasonable diligence."
     proof: Kyong Ho Shin v. Holder, 607 F.3d 1213 (9th Cir. 2010)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -169,7 +212,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a noncitizen admitted as a lawful permanent resident through fraud or misrepresentation is later convicted of an aggravated felony and seeks a § 212(h) waiver of inadmissibility.
+    cue: "Removal defense strategy rests on claiming a fraudulent port-of-entry LPR admission wasn't 'lawful' to unlock a § 212(h) waiver."
     forbid: "DO NOT argue that an LPR who obtained permanent residence by fraud avoids INA § 212(h)'s aggravated-felony waiver bar on the theory that the admission was not 'lawful'."
+    unless: The client adjusted to LPR status post-entry rather than entering at the border as an LPR, under circuits distinguishing post-entry adjustment.
+    instead: Evaluate alternative relief (e.g., post-conviction vacatur or withholding/CAT) rather than asserting a fraud-tainted LPR admission escapes the § 212(h) bar.
     why: "Under 8 U.S.C. § 1182(h), the phrase 'previously been admitted to the United States as an alien lawfully admitted for permanent residence' turns on procedurally regular inspection and authorization as an LPR at the port of entry—not substantive compliance with immigration laws—so an LPR admitted by fraud remains barred from a § 212(h) waiver after an aggravated felony conviction."
     proof: Hing Sum v. Holder (9th Cir. 2010)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -180,7 +226,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Deportable visa overstay who receives five years' probation and a sentencing judge's statutory recommendation after pleading guilty to mail fraud (18 U.S.C. § 1341) and false citizenship claim (18 U.S.C. § 1001)."
+    cue: Defense counsel assumes a 5-year probation sentence and judicial recommendation against deportation guarantees reopening of an overstay case.
     forbid: "NEVER rely on a probation-only sentence and a criminal sentencing judge's recommendation under 8 U.S.C. § 1251 to force reopening of deportation proceedings for adjustment of status."
+    unless: The underlying criminal offense is not independently coupled with a separate unwaived deportability ground such as visa overstay.
+    instead: Seek timely vacatur, direct relief from deportation grounds, or statutory waivers that erase deportability rather than relying on probation plus JRAD alone.
     why: "Neither avoiding prison via a five-year probation sentence nor obtaining the criminal sentencing judge's recommendation under 8 U.S.C. § 1251 prevented the BIA from denying a motion to reopen deportation proceedings to consider adjustment of status, and the Seventh Circuit denied the petition for review and affirmed."
     proof: "Abel Osarentine Oviawe v. INS, 853 F.2d 1428 (7th Cir. 1988): Petitioner received five years' probation and a sentencing judge's recommendation under 8 U.S.C. § 1251, yet the Seventh Circuit affirmed the BIA's denial of his motion to reopen."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -191,7 +240,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a US citizen works remotely from a foreign country (e.g., as a Mexican temporary resident) for a US company and claims the Foreign Earned Income Exclusion (FEIE).
+    cue: Payroll issues a standard W-2 with zero foreign-tax withholding while passport stamps show over 183 days spent working inside the foreign country.
     forbid: DO NOT treat wages paid by a US employer into a US bank account as US-sourced when working remotely abroad, nor assume FEIE covers payments received two tax years later.
+    unless: You are physically performing the services inside the United States or receiving excluded US government wages where FEIE does not apply anyway.
+    instead: Source remote wages to the foreign work country for Form 1116 or Form 2555, claim FEIE only on pay received by year-end following service, and apply treaty credits.
     why: Under IRS rules, earned income is sourced to the physical country where personal services are performed rather than where the employer or bank account is located, triggering dual-country reporting and treaty credit rules; furthermore, FEIE explicitly excludes payments received after the end of the tax year following the year services were performed, pensions/Social Security, and US government pay.
     proof: "Expatriates.SE Q&A \"As a US Citizen with Mexican residency status, where must I pay income tax?\" (IRS International Tax FAQ & US-Mexico Tax Treaty)"
     src: https://expatriates.stackexchange.com/questions/6/as-a-us-citizen-with-mexican-residency-status-where-must-i-pay-income-tax
@@ -202,7 +254,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a US citizen emigrates permanently abroad and attempts to end all ongoing US federal income, estate, and gift tax obligations.
+    cue: Advisor proposes dropping US voter registration or filing state non-residency while you still hold US citizenship or US-situs real estate and stocks.
     forbid: DO NOT assume filing a non-residence statement—or merely renouncing US citizenship—terminates US income, estate, and gift tax exposure without shifting legal domicile and US-situs assets.
+    unless: You remain a US citizen or green card holder planning only temporary expatriation and are relying solely on FEIE and foreign tax credits within the US tax net.
+    instead: Secure second citizenship and a foreign home, renounce US citizenship, sever legal domicile, shift income non-US, and retitle US-situs assets into compliant blockers.
     why: "No form allows a US citizen to opt out of worldwide taxation; fully exiting US income and estate/gift taxes requires obtaining alternative citizenship and a foreign home, formally renouncing US citizenship, changing legal \"domicile\" (not just residence), shifting income to non-US sources, and retitling remaining US assets to be exempt from US estate and gift taxes."
     proof: "Expatriates.SE Q&A \"American citizens living abroad still have to pay tax to US - legal ways to avoid?\""
     src: https://expatriates.stackexchange.com/questions/129/american-citizens-living-abroad-still-have-to-pay-tax-to-us-legal-ways-to-avoi
@@ -213,7 +268,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Employing German-based workers through a global EOR entity where the foreign client directs day-to-day tasks and work output.
+    cue: EOR master agreement omits an AÜG license number or HR tracking shows a German worker nearing month 15 of continuous client-directed assignment.
     forbid: DO NOT operate an Employer of Record (EOR) in Germany without an official AÜG license or beyond 18 continuous months for the same worker.
+    unless: The German-based worker is a genuine independent contractor bearing commercial risk without client integration, fixed schedules, or day-to-day task direction.
+    instead: Engage an AÜG-licensed German EOR strictly within the 18-month cap, incorporate a German GmbH/branch, or register as a foreign employer with local payroll before Day 1.
     why: "German law classifies third-party EOR arrangements as temporary employee leasing (Arbeitnehmerüberlassung) under the AÜG; operating without an AÜG license from Day 1 or exceeding Section 1(1b)'s 18-month cap voids the EOR agreement and creates a fictitious statutory employment relationship directly between the worker and the client, alongside fines and license revocation."
     proof: German Arbeitnehmerüberlassungsgesetz (AÜG) Section 1(1b) mandates an AÜG employee-leasing license and a strict 18-month maximum continuous deployment limit, triggering a fictitious statutory employment contract directly with the end-client upon violation.
     src: https://topsourceworldwide.com/insights/the-18-month-rule-and-aug-compliance-how-long-can-you-use-an-eor-in-germany/
@@ -224,7 +282,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Using an Employer of Record entity in Spain to hire workers whose schedules, tools, and daily work are directed by a foreign client.
+    cue: Spanish EOR contract gives the foreign client direct control over work hours, laptops, and performance reviews without any Spanish ETT registration number.
     forbid: NEVER deploy standard EOR contracts in Spain for permanent client-directed roles outside licensed Temporary Employment Agency (ETT) boundaries.
+    unless: The worker is employed through a duly licensed Spanish ETT strictly within statutory temporary-placement reasons and durations permitted by Article 15.
+    instead: Incorporate a Spanish S.L., register the foreign employer for Spanish social security and payroll, or restrict third-party staffing strictly to licensed ETT agencies.
     why: Spain has no statutory EOR designation and restricts labor supply under Article 43 of the Estatuto de los Trabajadores to licensed ETTs; non-ETT EOR employment constitutes illegal labor transfer (cesión ilegal), letting workers elect permanent employment with the client at full seniority while imposing joint and several wage/tax liability, €7,501–€225,018 LISOS fines, and Criminal Code Art. 312 director liability.
     proof: "Spanish Workers' Statute Article 43, LISOS administrative sanctions (€7,501 to €225,018 for very serious infringements), and Spanish Criminal Code Article 312 penalize unauthorized EOR-style labor transfer with joint/several liability and potential director criminal prosecution."
     src: https://www.bakertilly.es/en/insights/challenges-of-using-employer-of-record-in-global-employee-mobility
@@ -235,7 +296,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Using an EOR to employ foreign sales executives, country managers, or contract-concluding personnel in OECD-aligned jurisdictions.
+    cue: EOR-hired country manager sends pricing quotes or redlined MSAs to local prospects while finance books zero foreign corporate tax or ASC 740 UTB reserves.
     forbid: DO NOT market an EOR as a corporate-tax shield against foreign Permanent Establishment (PE) when EOR hires negotiate or conclude revenue contracts.
+    unless: EOR hires perform strictly preparatory or auxiliary back-office work (such as engineering or support) with zero authority or role in customer contracting.
+    instead: Incorporate a local subsidiary for revenue-generating roles, execute an intercompany cost-plus agreement, and file local corporate tax returns for attributable profits.
     why: Tax authorities ignore which entity runs payroll and evaluate functional substance; if an EOR worker habitually negotiates or concludes contracts or acts as a dependent agent for the client, local tax authorities assess retroactive Permanent Establishment corporate taxes on attributable profits plus penalties, forcing ASC 740 UTB reserves in public filings.
     proof: OECD PE analyses and SEC ASC 740 accounting guidance confirm that EOR-employed personnel who habitually negotiate/conclude contracts or act as dependent agents trigger retroactive PE corporate income tax on attributable profits and mandatory Unrecognized Tax Benefit (UTB) financial reserves.
     src: https://alcor.com/employer-of-record-permanent-establishment-risk-mitigation/
@@ -246,7 +310,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a founder or executive emigrates to a low-tax jurisdiction while retaining property, family ties, or frequent return visits in their home country.
+    cue: Taxpayer tracks sub-91-day spreadsheets while keeping an available family home, local school enrollments, and an unrevised home-country will.
     forbid: NEVER rely strictly on staying under statutory day-count averages (such as 91 days/year) to sever tax residency while keeping a family home, spouse, or center of gravity behind.
+    unless: Statutory bright-line split-year non-residency tests explicitly override common-law domicile ties and every statutory tie-breaker requirement is documented and satisfied.
+    instead: Sever residential anchors by selling or leasing out the home-country residence long-term, moving immediate family and personal chattels, and updating wills to the new domicile.
     why: "Tax authorities and courts treat day-count thresholds as necessary rather than sufficient; unless the taxpayer executes a qualitative \"distinct break\" in social and economic patterns of life, ongoing family, property, and personal ties anchor tax residency retrospectively across decades."
     proof: "R (on the application of Gaines-Cooper) v HMRC [2011] UKSC 47 (UK Supreme Court, October 19, 2011, 4–1): Businessman who moved to Seychelles in 1976 and stayed below IR20's 183-day and 91-day 4-year average limits was still ruled UK resident—facing tens of millions of pounds in retrospective tax—because his English estate, wife, child, cars, and English will negated a \"distinct break.\""
     src: https://supremecourt.uk/uploads/uksc_2010_0056_press_summary_7d5653a2c3.pdf
@@ -257,7 +324,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Buying back shares from an early investor or departing founder for secondary liquidity within 12 months of a priced round or option exercise.
+    cue: Cap-table secondary tender offer or departing-founder buyback is scheduled within 12 months of a priced equity round or major employee option exercise batch.
     forbid: NEVER redeem over 5% of total corporate stock value from any holder within one year before or after issuing intended QSBS shares.
+    unless: Total redemptions in the 2-year window stay at or below both $10,000 and 5% of aggregate stock value, or qualify under Reg. 1.1202-2(d) disregarded redemptions.
+    instead: Defer redemptions outside the +/-1-year window around QSBS issuances, or structure them strictly under disregarded transfer exceptions (termination, death, disability, divorce).
     why: "The significant-redemption anti-churning rule applies blindly across unrelated shareholders: a buyback from one investor inside the 2-year bracket retroactively strips 100% of Section 1202 QSBS tax-free gain eligibility from every share issued to new investors or employees in that window."
     proof: "26 CFR § 1.1202-2(b)(1)–(2) & IRC § 1202(c)(3)(B): redemptions exceeding $10,000 and 5% of aggregate stock value measured at the start of the 2-year window (±1 year of issuance) disqualify all newly issued stock, wiping out federal tax exclusions of up to $10M or $15M / 10x basis."
     src: https://www.law.cornell.edu/cfr/text/26/1.1202-2
@@ -268,7 +338,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Hiring a remote account executive or BD rep abroad who negotiates pricing and terms while corporate headquarters countersigns the final MSA.
+    cue: CRM and email trails show a foreign AE sending final price schedules that headquarters legal countersigns verbatim without substantive modification.
     forbid: NEVER assume barring a foreign remote sales hire from signing contracts prevents triggering corporate Permanent Establishment tax liability abroad.
+    unless: The applicable bilateral treaty retains pre-BEPS Article 5(5) text without MLI Art. 12 and the rep genuinely lacks authority to bind or settle material contract terms.
+    instead: "House foreign commercial reps in a local subsidiary on arm's-length commission, or ensure HQ independently negotiates, alters, and approves final contract terms directly."
     why: "Post-BEPS Action 7 Article 5(5) triggers an Agency PE whenever a dependent employee \"habitually plays the principal role leading to the conclusion of contracts\" that headquarters routinely executes \"without material modification\"—treating HQ rubber-stamping as local contract conclusion."
     proof: "OECD Model Tax Convention Art. 5(5)–(6) (2017) & BEPS Action 7 Final Report (Oct. 5, 2015), implemented via MLI Art. 12: tax auditors inspect CRM and email logs with no minimum day-count threshold to assess Agency PE when HQ routinely rubber-stamps employee-negotiated contracts."
     src: https://www.teamed.global/insights/sales-hire-abroad-triggers-permanent-establishment-risk
@@ -279,7 +352,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A US citizen or green card holder buys local ETFs, mutual funds, or fund-wrapped savings products through a foreign bank or robo-advisor.
+    cue: Foreign brokerage statement lists ISINs starting with IE, LU, or CA containing ETF, UCITS, or SICAV in the fund name for a US citizen or green card client.
     forbid: NEVER hold non-US-domiciled ETFs (including UCITS index trackers) or foreign mutual funds as a US tax resident without a timely QEF or MTM election.
+    unless: The foreign vehicle is a direct single-company stock, sovereign bond, or pension wrapper explicitly exempted from PFIC status by an applicable US tax treaty.
+    instead: Hold US-domiciled ETFs via a US brokerage or elect timely Section 1295 QEF (with PFIC Annual Information Statement) or Section 1296 Mark-to-Market on Form 8621.
     why: "Non-US funds meeting the 75% passive income or 50% passive asset test fall under punitive Section 1291 rules that strip capital-gains rates and compound interest backward; worse, omitting a required Form 8621 keeps the entire tax return's audit statute open indefinitely under § 6501(c)(8)."
     proof: "IRC §§ 1291, 1297, 1298(f), 6501(c)(8) & IRS Form 8621 (Dec. 2025 rev.): Section 1291 taxes prior-year gains at the highest marginal rate (37% for 2018–2025) plus compounding interest, and the $25,000 ($50,000 MFJ) Part I exception vanishes on any excess distribution, sale gain, or election."
     src: https://www.taxesforexpats.com/articles/investments/form-8621.html
@@ -290,7 +366,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A green card holder with ≥$2M net worth, >$211k 5-yr avg tax, or uncertified 5-year compliance considers departing the US or filing Form 1040-NR/8833.
+    cue: Green card issued in late Q4 of year 1 leads immigration counsel to count 7 years elapsed while tax counsel counts 8 calendar years of LPR status.
     forbid: NEVER count 8 green card years by anniversaries, abandon the card passively abroad, or sign Form I-407 / claim treaty tie-breaker status in year 8 unvetted.
+    unless: You held LPR status in fewer than 8 of the last 15 calendar years, stay under the $2M net worth and $211k tax thresholds, and certify 5-year tax compliance.
+    instead: Count every calendar year with even 1 day of LPR status, file Form I-407 plus Form 8854 before year 8, or cure 5-year compliance and reduce net worth below $2M.
     why: "Because holding a green card for 1 day in a calendar year counts as a full tax year under § 877(e)(2) (e.g., Oct 2019–Mar 2026 = 8 years in ~6.5 years), letting a card expire leaves US worldwide taxation active, while signing I-407 or claiming treaty residence in year 8 triggers § 877A's worldwide deemed-sale exit tax."
     proof: "IRC §§ 877A, 877(e)(2), 7701(b)(6) & Rev. Proc. 2025-32 (2026: $910,000 gain exclusion, $2M net worth, $211,000 5-yr avg tax); Topsnik v. Commissioner (U.S. Tax Ct. 2014) held an expired card leaves US worldwide tax intact; Aroeste v. U.S. (S.D. Cal. 2023) confirmed treaty exit effects."
     src: https://taxule.com/guides/green-card-exit-tax
@@ -301,7 +380,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A US taxpayer with a EUR or GBP residential mortgage remortgages for a better rate or pays off principal after the US dollar strengthens.
+    cue: Homeowner requests a foreign-mortgage payoff quote after significant USD appreciation against EUR or GBP, expecting a pure rate-savings refi with zero US tax impact.
     forbid: NEVER refinance or pay off a foreign-currency home mortgage after USD appreciation assuming no house sale or Section 121 exclusion shields you.
+    unless: "The foreign currency depreciated against the borrower's functional currency since origination or the borrower's functional tax currency equals the loan currency."
+    instead: Model USD-denominated FX gain on principal payoff before refinancing, hold the original loan to maturity, or match mortgage currency to functional tax currency.
     why: "US tax law decouples the loan from the house: refinancing extinguishes the old debt in a closed taxable event taxed as ordinary income that § 121 cannot exclude and foreign tax credits cannot offset, whereas currency losses on a personal residence are barred by § 988's individual carve-out and § 165(c)."
     proof: "Quijano v. United States, 93 F.3d 26 (1st Cir. 1996) & IRS Rev. Rul. 90-79: a EUR 400,000 mortgage taken at $1.20/EUR ($480k) and refinanced at $1.05/EUR ($420k) triggers $60,000 taxable ordinary phantom gain while personal-mortgage currency losses remain non-deductible under § 165(c)."
     src: https://janushermes.com/blog/paying-off-foreign-mortgage-currency-gain-us-tax
@@ -312,7 +394,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When appealing or seeking remand of an IRS willful FBAR assessment based on an IRS methodological error in selecting account valuation dates.
+    cue: "Appellate brief attacks the IRS's use of highest annual balances without a spreadsheet checking June 30 snapshot balances across every open tax year."
     forbid: "NEVER challenge an IRS willful FBAR balance-calculation methodology on appeal without first modeling whether the statutory violation-date balance exceeds the IRS's original figure."
+    unless: "Independent bank statements prove total violation-date balances on every contested year's FBAR deadline were strictly lower than the IRS's original assessment base."
+    instead: Compute exact historical balances on every June 30 / FBAR filing deadline across all accounts first, and appeal methodology only if violation-date exposure is lower.
     why: "Under 31 U.S.C. §5321(a)(5)(C)-(D), the statutory base is 50% of the balance 'at the time of the violation' (the FBAR filing deadline); forcing a remand to correct an IRS error of using highest annual balances can yield a higher recalculated penalty if account balances peaked around the June 30 / filing-date snapshot, while Eighth Amendment relief only trims extreme outlier small accounts."
     proof: Per the DOJ Solicitor General 28 U.S.C. 530D letter in United States v. Schwarzbaum, 127 F.4th 259 (11th Cir. 2025) (Apr. 22, 2025), when the Eleventh Circuit remanded to recalculate 2007–2009 penalties using violation-date balances rather than highest annual balances, the IRS recalculation jumped 7.7% from $12,555,813 to $13,521,328, and the court cut only $300,000 ($100k × 3 yrs) on one small Swiss account.
     src: https://www.justice.gov/oip/media/1397701/dl?inline
@@ -323,7 +408,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a US person transfers assets to, receives distributions from, or holds grantor/beneficiary interests in a foreign trust or non-US pension wrapper.
+    cue: Tax litigation counsel cites Farhy or Mukhi Form 5471 precedent in a protest letter contesting an IRS Notice CP15 assessment for late Form 3520 or 3520-A.
     forbid: NEVER extrapolate Farhy or Mukhi Form 5471 assessment defenses to Form 3520 or Form 3520-A foreign trust, pension, or foreign gift penalties under IRC §6677.
+    unless: The foreign arrangement qualifies strictly as an employer-sponsored treaty-exempt pension or falls under Rev. Proc. 2020-17 Form 3520 exemption criteria.
+    instead: File protective Form 3520/3520-A disclosures or pursue administrative penalty abatement and Collection Due Process appeals rather than relying on Tax Court deficiency bars.
     why: Unlike IRC §6038(b), IRC §6677 explicitly authorizes the IRS to assess and collect Form 3520/3520-A penalties directly as an assessable tax without deficiency procedures, enabling immediate multi-million-dollar administrative collection even where Form 5471 penalties were temporarily stayed in the same Tax Court proceeding.
     proof: "In Mukhi v. Commissioner (U.S. Tax Court, Apr. & Nov. 2024), even as the Tax Court blocked administrative assessment of $120,000 in §6038(b) Form 5471 penalties pending Eighth Circuit appeal, it simultaneously upheld multi-million-dollar Form 3520/3520-A foreign-trust penalties under IRC §6677's explicit assessment grant."
     src: https://hntaxlaw.com/court-upholds-form-3520-and-form-3520-a-penalties/
@@ -334,6 +422,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An international startup incorporates a Delaware C-Corp TopCo early for US VC or accelerator access while 100% of operations, users, and domestic IPO eligibility remain in the home country.
+    cue: Series B deck still shows a Delaware TopCo while 100% of users, revenue, and IPO bankers sit onshore
     forbid: NEVER delay a reverse flip out of a Delaware C-Corp until late-stage unicorn valuations when all revenue, users, and future IPO plans sit in your home country.
     unless: The startup genuinely intends a US commercial footprint, US customer base, and US M&A or Nasdaq/NYSE IPO rather than a home-country public listing.
     instead: Audit domicile alignment before Series B and execute any required reverse flip at low pre-profit valuations, or structure dual-market expansion before equity FMV compounds into nine-figure §367 exit tax.
@@ -347,6 +436,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Founders with 10+ years of aggregate German tax residency hold ≥1% shares (directly or via a German UG/GmbH) and relocate to the US or swap shares in an inbound US inversion.
+    cue: Founders with 10+ years of German residency draft US flip docs assuming EU deferral covers US moves
     forbid: NEVER execute a Delaware flip or relocate German-resident founders to the US after 10+ years of German tax residency without modeling §6 AStG exit tax first.
     unless: The founder moves only within the EU/EEA under qualifying deferral rules or has not met the 10-year aggregate German residency and substantial participation thresholds.
     instead: Obtain cross-border German and US tax counsel structuring prior to crossing threshold valuations or moving personal tax residency out of Germany to the US, and verify whether personal holding structures or pre-growth flips mitigate deemed realization.
@@ -360,6 +450,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A UK-incorporated startup with SEIS/EIS angel investors or meaningful equity value flips its parent entity to a Delaware C-Corp via a share-for-share exchange.
+    cue: Flip SPA closes on DocuSign before HMRC s 138 clearance letter arrives or share ratios match s 77
     forbid: DO NOT sign or close a UK-to-Delaware share-for-share flip before obtaining advance HMRC §138 clearance and mapping FA 1986 §77 stamp duty relief.
     unless: The UK entity has zero SEIS/EIS shareholders, negligible fair market value, and no non-mirroring share classes that forfeit FA 1986 s 77 relief.
     instead: Submit an advance TCGA 1992 s 138 and ITA 2007 s 701 clearance application to HMRC (allowing 30 days for response) with full SEIS/EIS disclosure before closing the exchange, and separately claim FA 1986 s 77 acquisition relief within 30 days of execution.
@@ -373,6 +464,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Founders residing in India (>182 days in the prior financial year under FEMA) incorporate a Delaware C-Corp intending to raise US VC while operating or owning an Indian subsidiary.
+    cue: Indian-resident founders click through Stripe Atlas for a Delaware C-Corp before AD Bank UIN
     forbid: NEVER incorporate a Delaware C-Corp directly as an Indian FEMA resident to own an Indian subsidiary without pre-clearing RBI ODI rules and AD Bank UIN.
     unless: The founder is a non-resident Indian (NRI) / non-FEMA resident or is setting up a US LLC strictly for non-VC small business with under $250,000 annual LRS remittances and no Indian subsidiary.
     instead: Consult cross-border Indian FEMA counsel before purchasing US shares; use a compliant Indian entity (such as an LLP) to obtain an Authorized Dealer (AD) Bank Unique Identification Number (UIN) in advance and file annual APR (Dec 31) and RBI Form FLA (July 15) returns.
@@ -386,6 +478,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A foreign investor or strategic acquirer buys into or acquires a US startup that collects or stores sensitive personal data (health, financial, geolocation, or user profiles) without submitting a voluntary CFIUS filing.
+    cue: Term sheet gives foreign acquirer board seat or raw US user-data access with no CFIUS condition
     forbid: NEVER close a foreign acquisition or data-access investment in a US startup handling sensitive personal data without CFIUS clearance screening just because no mandatory filing triggered.
     unless: The US startup holds zero sensitive personal data, critical technology, or critical infrastructure and the investor is an excepted foreign state / passive LP with zero governance or non-public technical access rights.
     instead: Run pre-closing CFIUS jurisdiction screening under 31 CFR Part 800 and file a joint voluntary notice or declaration for safe-harbor clearance whenever sensitive US user data or foreign state-linked capital is involved.
@@ -399,6 +492,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A startup or US venture fund raises from foreign family offices, offshore Delaware/Cayman trusts, or multi-investor SPVs whose underlying LPs include nationals from high-risk or sanctioned jurisdictions.
+    cue: Subscription packet lists a Cayman trust or layered SPV omitting natural-person UBOs >10%
     forbid: "NEVER accept capital from foreign SPVs, offshore trusts, or multi-LP funds without tracing ultimate beneficial owners (UBOs) against OFAC's 50 Percent Rule and proxy nominees."
     unless: Every direct and indirect UBO and controlling person has been verified clear of OFAC SDN lists and aggregate ≥50% blocked-person ownership thresholds.
     instead: Perform full UBO KYC/KYB verification tracing ownership chains past trusts and holding entities, monitor aggregate SDN ownership (<50%), and reject capital controlled via relatives or proxy intermediaries of designated persons.
@@ -412,7 +506,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "US citizen parents applying for a child's US birth documentation, passport, or SSN in Israel."
+    cue: Appointment confirmation shows Tel Aviv or Haifa ACS despite a Jerusalem or West Bank residential address, or applicant plans to carry a phone to security screening.
     forbid: DO NOT book a US consular birth/passport appointment at Tel Aviv or Haifa if you live in Jerusalem or Judea/Samaria, and do not bring a mobile phone into the compound.
+    unless: An applicant meets official emergency diplomatic transfer criteria approved in advance by the post; phone bans inside compounds have no casual exception.
+    instead: Verify residential district before scheduling to book Jerusalem for Jerusalem/Judea/Samaria or Tel Aviv/Haifa otherwise, and leave phones outside the compound.
     why: Consular jurisdiction in Israel is strictly partitioned by residence (Jerusalem and Judea/Samaria residents must use Jerusalem; others use Tel Aviv or Haifa), so booking at the wrong post results in being turned away, and phones are prohibited inside the facilities.
     proof: US Embassy Tel Aviv and US Consulates in Jerusalem & Haifa jurisdictional partition and security rules
     src: https://expatriates.stackexchange.com/a/75
@@ -423,7 +520,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When renewing a Dutch residence permit shortly after transitioning from Kennismigrant status (post-3-year rule) to full-time self-employment.
+    cue: Expats-turned-freelancers resign their salaried role immediately on the 3-year Kennismigrant anniversary with an IND residence-permit renewal window inside 18 months.
     forbid: DO NOT quit your salaried day job right after unlocking Dutch labor-market freedom at year 3 if a residence permit renewal falls within the next 18 months.
+    unless: You already hold permanent residency (onbepaalde tijd) or EU/EEA citizenship, or possess at least 18 months of audited profitable Dutch freelance tax filings meeting IND norms.
+    instead: Maintain a qualifying salaried employment contract valid at least one year past the permit renewal date until post-renewal freelance income history satisfies IND norms.
     why: Permit renewal requires proving sustainable net monthly norm income for yourself and dependents; during the first ~18 months after gaining labor-market freedom, proving sufficient support from self-employment earnings is tricky, whereas an employment contract valid at least one year into the future meeting the norm income cleanly satisfies renewal.
     proof: "Expatriates.SE Q&A \"Combining freelance work with Kennismigrant work permit in Netherlands\" (Dutch immigration attorney Jeremy Bierbach, LLM renewal guidance)"
     src: https://expatriates.stackexchange.com/questions/160/combining-freelance-work-with-kennismigrant-work-permit-in-netherlands
@@ -434,7 +534,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Filing customs entry summaries for imports in product categories or origin countries covered by active Commerce AD/CVD orders
+    cue: Customs broker switches a Chinese-origin SKU to a duty-free HTS code with minor wording differences from an active AD/CVD order without a CBP scope ruling.
     forbid: NEVER treat Harmonized Tariff Schedule (HTS) classification or AD/CVD omission as bounded administrative exposure under 19 U.S.C. § 1592
+    unless: The imported SKU is unambiguously outside every active Commerce AD/CVD scope order and backed by an explicit, unrevoked CBP binding ruling matching exact product specs.
+    instead: Obtain a binding CBP classification/scope ruling under 19 CFR Part 177, screen all BOM origins against active Commerce AD/CVD orders, and file prior disclosures before entry.
     why: Each misclassified entry summary constitutes a separate reverse false claim actionable by domestic competitors or insiders, multiplying unpaid duties by 3x plus per-entry civil penalties far exceeding the underlying tariff value without Tariff Act preemption.
     proof: "In United States ex rel. Island Industries, Inc. v. Sigma Corp. (9th Cir., June 2025, No. 22-55063), a competitor whistleblower brought a False Claims Act suit over 205 entry summaries misclassifying Chinese butt-weld pipe fittings as \"steel couplings\" to avoid 182.9% antidumping duties; the Ninth Circuit affirmed $24.2M trebled damages (on ~$8.4M/$8M unpaid duties) plus $1.8M civil penalties (>$26M total), holding § 1592 and § 1582 do not bar qui tam FCA suits."
     src: https://www.millerchevalier.com/publication/ninth-circuit-upholds-false-claims-act-judgment-against-importer-customs-violations
@@ -445,7 +548,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Maintaining legacy duty-saving HTS codes after intervening CBP rulings, Commerce scope notices, or internal doubts arise across liquidated entries
+    cue: Broker memo or internal email questions a legacy HTS code after a competitor scope ruling, yet entries continue relying on prior CBP liquidations.
     forbid: "DO NOT rely on post-hoc \"objectively reasonable\" HTS interpretations or CBP entry liquidation to defeat False Claims Act tariff-fraud liability"
+    unless: No adverse CBP rulings, Commerce scope notices, or internal compliance doubts exist and an independent customs counsel opinion predates all challenged entries.
+    instead: Audit legacy HTS codes against recent CBP rulings and Commerce scope notices immediately, halt suspect entries, and submit a formal 19 U.S.C. 1592 prior disclosure.
     why: Under SuperValu, private doubts or conscious failure to check longstanding AD/CVD orders satisfy FCA knowledge regardless of after-the-fact legal defenses, CBP liquidation does not extinguish past-due duty fraud, and post-import resale of savings can trigger money-laundering or RICO charges.
     proof: "Applying Schutte v. SuperValu Inc. (598 U.S. 739, 2023), the Ninth Circuit in Island Industries (2025) held FCA scienter turns on subjective belief and deliberate ignorance (Sigma's import VP never checked the 1992 China Order or Sprink Ruling), rejected liquidation as a defense, and Legal 500 notes customs false-entry statutes are predicate offenses for criminal smuggling, money laundering, and RICO."
     src: https://www.legal500.com/intelligence/united-states/criminal-law/how-a-customs-error-becomes-a-fraud-case
@@ -456,6 +562,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: UK-tax-resident founders or employees receive restricted Delaware TopCo shares (with reverse vesting or leaver provisions) or hold UK EMI options during a Delaware flip.
+    cue: Post-flip closing binder omits signed s 431 elections by Day 10 while unvested US shares issue
     forbid: NEVER miss the 14-day UK ITEPA §431 joint election or the 6-month EMI option replacement window when swapping UK founder and employee equity into Delaware TopCo.
     unless: Founders and employees are neither UK tax-resident nor holding UK employment-related securities or EMI options.
     instead: Execute joint ITEPA 2003 s 431 elections within 14 days of acquiring restricted Delaware shares and grant qualifying replacement options under ITEPA 2003 Schedule 5 within 6 months of Delaware TopCo acquiring control.
@@ -469,6 +576,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A US-taxpayer founder, angel, or VC holding ≥5% post-transfer voting power or value participates in an outbound stock transfer into a foreign acquiring corporation (such as a reverse flip or foreign holdco insertion).
+    cue: Cap table shows a 6% US angel rolling shares into a foreign HoldCo with no GRA tax-return rider
     forbid: NEVER allow a ≥5% US-taxpayer shareholder to transfer stock outbound to a foreign parent corporation without filing a 60-month IRC §367(a) Gain Recognition Agreement.
     unless: The US transferor owns <5% of total voting power and value of the foreign transferee immediately after the exchange (applying attribution rules), or the transaction qualifies under another §367(a) exception.
     instead: Model §367(a)(1) exposure before signing and timely file a Gain Recognition Agreement (GRA) under Regs. Sec. 1.367(a)-3(b)(1) and -8 (60-month monitoring term with Form 8838 statute extension and annual certifications) where eligible.
@@ -482,6 +590,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A high-growth startup operates as a foreign corporation or LLC for years before flipping into a Delaware C-Corp while aiming for IRC §1202 Qualified Small Business Stock tax exclusion.
+    cue: Foreign HoldCo balance sheet crosses $45M gross assets while US investors still model QSBS exclusion
     forbid: NEVER delay incorporating or flipping into a domestic US C-Corp until aggregate gross assets exceed $50M ($75M post-July 4, 2025) if US founders or investors rely on §1202 QSBS.
     unless: All founders and investors are permanently non-US taxpayers with zero US capital-gains tax exposure and zero need for US VC QSBS eligibility.
     instead: Form the Delaware C-Corp early (or flip well below the $50M/$75M gross-asset threshold) and issue original-issue C-Corp stock early so the mandatory 5-year QSBS holding clock starts immediately.
@@ -495,7 +604,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Entering the US on a multiple-entry visitor visa under family coercion, especially with a prior extended stay and an undocumented/overstaying spouse already inside the US.
+    cue: Traveler under family coercion plans to tell US border officers at arrival that they intend to overstay instead of contacting local police or consular aid pre-flight.
     forbid: DO NOT fly to a US port of entry intending to trigger a harmless airport denial of entry (such as telling CBP you are likely to overstay) as an escape from coerced family travel.
+    unless: You are already isolated in primary inspection at a US port of entry where discreetly requesting CBP protective assistance for coercion or trafficking is the only remaining exit.
+    instead: Seek safe exit before boarding by contacting your embassy, local police, or an anti-trafficking/domestic-abuse hotline from a safe location away from the family group.
     why: "Telling a border officer you are likely to overstay immediately places you into secondary interrogation in a nervous, high-stress state at the US border instead of resolving the coercion safely before departure via a women's rights group, embassy, or local police."
     proof: US port-of-entry inspection risk analysis for a B-1/B-2 visa holder with prior 6-month extension and an overstaying spouse in the US.
     src: https://travel.stackexchange.com/a/24562
@@ -506,7 +618,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Crossing borders with language barriers while conserving blank passport pages needed for full-page visa stickers (e.g., Armenia, India, Vietnam).
+    cue: Passport has fewer than four clean blank pages left while upcoming travel includes visa-sticker countries and border booths show heavy queues or language barriers.
     forbid: "DO NOT hand an unprotected passport with scattered blank pages to border control when preserving full pages for full-page visas, and DO NOT place a Post-it note's sticky edge on the spine side of a blank page."
+    unless: Your passport already contains abundant consecutive blank two-page spreads far exceeding all upcoming multi-year visa sticker requirements before renewal.
+    instead: Anchor a Reserved-for-Visa Post-it note to the outer fore-edge of blank passport pages or wrap unused pages together with an elastic band before handing over the book.
     why: "Immigration officers under language or time pressure default to stamping clean blank pages instead of partially used pages, permanently consuming scarce full pages; a Post-it anchored on the inner spine edge is easily flipped aside and stamped underneath, whereas an outer-edge-anchored \"Reserved for Visa\" Post-it or elastic band over unused pages blocks casual mis-stamping."
     proof: Traveler passport-page preservation methods tested across Turkey, Taiwan, and Russian/English-speaking borders for Armenia/India/Vietnam visa space.
     src: https://travel.stackexchange.com/a/5394

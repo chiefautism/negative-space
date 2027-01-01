@@ -1,5 +1,6 @@
 domain: parenting_pedagogy_child_dev
 pillar: 06-biology-and-human
+env: wicked
 title: Parenting & Child Development
 focus: Whole-language failures, learned helplessness, fixed-mindset praise & SIDS
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Setting tuition tiers, waitlist release rules, and classroom capacity models for infant and toddler childcare rooms
+    cue: Classroom labor-to-tuition ratio jumps above 75% immediately after enrolling a single off-cycle infant while three cribs sit empty.
     forbid: NEVER accept a 5th, 9th, or 13th infant enrollment into a 1:4 ratio room without pre-selling the remaining 2-3 seats in the next staffing block
+    unless: An existing float teacher or director is already salaried in-building and legally permitted to cover the extra infant without hiring a dedicated FTE.
+    instead: Gate 5th/9th/13th infant admissions behind a waitlist bundle or bridge fee that requires pre-selling at least 2-3 seats in the next 4-child staffing block before onboarding.
     why: Labor consumes 60%-80% of childcare operating budgets and cannot be bought fractionally; crossing a 1:4 statutory ratio on the 5th infant triggers a 100% step-function jump in classroom teacher payroll (+1 full FTE) for only +25% marginal tuition, dropping the effective ratio to 1:2.5 and flipping room contribution negative until seats 7-8 fill.
     proof: U.S. Treasury 2021 childcare supply report documents 1:4 infant statutory ratios, 60%-80% labor share, and sub-1% independent center margins, while Bright Horizons 2024 Form 10-K reports Full Service Center-Based operating margin of just 2.7% ($53.7M; 0.5% in 2023).
     src: https://home.treasury.gov/system/files/136/The-Economics-of-Childcare-Supply-09-14-final.pdf
@@ -27,7 +31,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When parents appeal an administrative special-education board and district court ruling challenging a prior school year's IEP to a federal court of appeals."
+    cue: Opposing district counsel stops contesting merits and files a suggestion of mootness citing the new district enrollment or signed IEP consent.
     forbid: "DO NOT transfer a disabled child to a new school district and agree to a new IEP while an appeal over the prior district's IEP is pending if you require a live appellate ruling on that IEP."
+    unless: The complaint asserts live claims for past compensatory education or private-tuition reimbursement that survive prospective injunctive mootness.
+    instead: "Keep the student's unilateral placement or pend-stay status preserved and seek compensatory-education or tuition-reimbursement damages rather than accepting a new district's IEP."
     why: "Enrolling the student in a different school district and consenting to a new IEP for the upcoming year extinguishes any live controversy over the former district's prospective program, rendering the appeal moot and forcing the appellate court to vacate the lower order."
     proof: Brown v. Bartholomew Consolidated School Corp., 442 F.3d 588 (7th Cir. 2006)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -38,7 +45,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When two adults share a bed with a sleeping infant during the first 12 months of life.
+    cue: "Both caregivers assume the other is tracking the baby's position, leaving adult duvets or pillows overlapping the center of the mattress."
     forbid: NEVER position a bed-sharing infant in the middle between two caregivers instead of to the outer side of one informed caregiver.
+    instead: Place the infant in a firm, clear crib or bassinet beside the bed—or if bed-sharing, on the outer edge of one aware caregiver on a firm uncluttered mattress.
     why: "Sleeping an infant between two adults increases the likelihood of the baby's head becoming covered, the infant slipping beneath adult bedding, and excess heat accumulation—driving both accidental suffocation and overheating-linked SIDS."
     proof: "Emma Hubbard ('7 Essential Tips to Make Co-Sleeping Safer') detailing head-covering, bedding-slip, and overheating hazards when an infant sleeps between two adults and requiring explicit partner awareness when placing the baby in bed."
     src: https://www.youtube.com/watch?v=QapnU6Zz-48
@@ -49,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing age-band capacity allocation and pricing when public pre-K programs or competitors target preschool rooms
+    cue: Preschool 3-to-5 enrollment drops 15-20% to public pre-K while infant rooms stay 100% waitlisted and total center EBITDA turns negative.
     forbid: DO NOT underwrite a standalone infant-toddler center or cede 3-to-5-year-old enrollment without re-pricing infant tuition to standalone break-even
+    unless: Dedicated public infant-toddler grants, employer sponsorships, or corporate subsidies explicitly cover the structural 1:4 labor deficit.
+    instead: Bundle infant slots with multi-year preschool retention agreements, state subsidies, or standalone cost-plus infant tuition priced to cover 1:4 FTE payroll.
     why: 1:4 infant classrooms systematically lose money under market-clearing tuition and stay solvent only by cross-subsidizing from 1:10 or 1:12 preschool rooms; losing high-ratio preschool capacity leaves the center stranded with structurally unprofitable infant and toddler labor overhead.
     proof: NAEYC and U.S. Treasury analyses confirm 1:4 infant classrooms operate at a loss subsidized by 1:10-1:12 preschool rooms; KinderCare Learning Companies FY2025 Form 10-K posted a $(20.1)M operating loss (-0.7% operating margin) on $2.73B revenue with 72%-83% cost of services.
     src: https://analytics.stackrader.com/news/4155
@@ -60,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing, adopting, or revising K-2 core reading curricula or leveled-book diagnostic assessments.
+    cue: First-graders read leveled picture books smoothly but stall or substitute unrelated synonyms on isolated nonsense words or unillustrated passages.
     forbid: "DO NOT teach beginning readers to guess unfamiliar words from picture, context, or first-letter \"three-cueing\" prompts alongside nominal phonics."
+    unless: The student has already mastered fluent alphabetic decoding and uses semantic context solely to resolve homographs or vocabulary meaning.
+    instead: Adopt explicit, systematic phonemic awareness and phonics instruction paired with decodable texts so beginners map graphemes to phonemes before guessing from pictures.
     why: "Embedding three-cueing alongside token phonics creates an internal instructional contradiction: novice readers bypass letter-sound phonological decoding and habituate the slow, error-prone guessing strategies of struggling readers, leaving decoding deficits masked by picture clues until upper-elementary texts drop visual scaffolding."
     proof: "2020 Student Achievement Partners (SAP) review of Lucy Calkins' Units of Study (used in ~25% of U.S. elementary schools) and APM Reports Sold a Story (2022–2025): 65% of U.S. fourth graders were not proficient readers, Heinemann sales dropped 75% in 2023, and 26+ states passed reading reform laws after 2022."
     src: https://www.apmreports.org/episode/2020/01/27/lucy-calkins-reading-materials-review
@@ -71,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When parents and private coaches commit children (mean specialization age 8.1 years) to year-round single-sport travel circuits for scholarship odds.
+    cue: Pre-teen pitchers log year-round travel-ball innings across multiple teams while reporting persistent medial elbow soreness between starts.
     forbid: DO NOT push pre-pubertal single-sport specialization or view Tommy John reconstruction as a durability or velocity upgrade to chase college scholarships.
+    unless: An athlete is post-pubertal, skeletally mature, and undergoing medically indicated UCL reconstruction after a confirmed ligament tear rather than elective enhancement.
+    instead: Enforce multi-sport rotation through puberty, cap annual pitching innings/throws per age guidelines, and schedule >=3 months/year off overhead throwing.
     why: Selective media narratives of MLB surgical comebacks trick parents and teenagers into treating UCL reconstruction as performance enhancement while chasing scarce scholarships (11.7 Division I baseball scholarships total), causing early-specialized athletes to suffer significantly higher injury rates and shorter pro longevity than multi-sport peers.
     proof: "Dr. Christopher Ahmad (Columbia/AOSSM, 2012–2018): 51% of surveyed HS athletes believed Tommy John surgery should be done without injury to enhance performance and 31% of coaches / 25% of parents denied overuse causes UCL tears; among 747 MLB draft picks (2008–2016), single-sport athletes suffered more injuries (136 vs. 55, p<0.01) and played fewer games (300.8 vs. 362.8, p<0.01)."
     src: https://foreonline.org/wp-content/uploads/2018/11/46.-Ahmad-Baseball-Specialization.pdf
@@ -82,7 +100,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: A child solves an initial task easily and an adult wants to build confidence before the child faces harder, unfamiliar challenges.
+    cue: Child hesitates on slightly harder tasks, asks for easier repeat problems to guarantee an A, or hides graded papers after a single mistake.
     forbid: NEVER praise children for innate intelligence or natural smartness after success instead of praising their effort, process, or strategy.
+    unless: The remark is an objective clinical or diagnostic evaluation debrief paired with explicit growth-oriented next steps rather than motivational praise.
+    instead: "Give specific process praise targeting strategy, focus, and revision ('You tried three different ways until it clicked') rather than innate ability labels."
     why: "Trait praise teaches that ability is fixed and that struggling proves stupidity; when difficulty arrives, intelligence-praised children avoid challenging tasks to protect the 'smart' label, suffer post-failure performance collapse, and conceal poor scores rather than seek help."
     proof: "Mueller & Dweck (1998), JPSP (6 studies with 5th graders) and Dweck (2011) Stanford Bing lecture: intelligence-praised children prioritized looking smart over learning, lost persistence and performed worse even on subsequent easier problems after encountering failure, and roughly 40% anonymously lied to inflate their reported scores."
     src: https://bingschool.stanford.edu/news/praising-intelligence-costs-childrens-self-esteem-and-motivation
@@ -93,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Child already displays high baseline spontaneous engagement in drawing, reading, or play before an adult announces a contingent reward.
+    cue: "Child stops drawing or reading immediately once the sticker chart fills up and asks 'What do I get if I do another one?'"
     forbid: NEVER attach promised, expected tangible rewards (certificates, gold stars, prizes) to an activity a child already chooses freely in order to reinforce intrinsic interest.
+    unless: Baseline intrinsic interest is near zero (e.g., rote chores or initial skill initiation) and the reward is faded into competence feedback.
+    instead: Acknowledge intrinsic play with unannounced informational feedback or occasional surprise celebrations after completion rather than pre-announced contingent prizes.
     why: Per self-perception theory, an anticipated extrinsic contingency overjustifies the behavior, causing the child to re-attribute their participation to the prize rather than enjoyment—halving voluntary engagement once the reward is removed.
     proof: "Lepper, Greene, & Nisbett (JPSP 1973;28(1):129–137, N=51 preschoolers): 7–14 days later, children promised a \"Good Player Award\" before drawing spent 8.59% of classroom free-choice time drawing vs 16.73% for no-award controls and 18.09% for unexpected-award peers (F(1,48)=6.19, p<.025)."
     src: https://www.heartofcharacter.org/wp-content/uploads/Undermining_Childrens_Intrinsic_Interest_with_Ext-1.pdf
@@ -104,7 +128,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Student succeeds on an initial task or test before encountering harder material where mistakes or failure occur.
+    cue: "Student attributes an unexpected low score to 'I'm just bad at math' and disengages instead of reviewing worked mistakes."
     forbid: "NEVER praise a child's innate intelligence or fixed ability (\"You're so smart!\") after success to build academic confidence and persistence."
+    unless: The student already attributes mastery to malleable strategy and the comment strictly affirms specific task completion with no upcoming difficulty jump.
+    instead: "Praise the student's concrete strategy, deliberate practice, and persistence through errors so effort remains the controllable lever under difficulty."
     why: Ability praise teaches children that competence is a static trait and self-worth depends on looking smart; when subsequent difficulty triggers failure, they diagnose themselves as lacking fixed ability and withdraw effort rather than adapting strategies.
     proof: "Mueller & Dweck (JPSP 1998;75(1):33–52, PMID 9686450, 6 studies with fifth graders): compared with effort praise, intelligence praise shifted children toward performance goals and fixed-trait beliefs, resulting in lower persistence, less enjoyment, more low-ability attributions, and worse task performance after failure."
     src: https://pubmed.ncbi.nlm.nih.gov/9686450/
@@ -115,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: School, court, or family refers an at-risk or pre-delinquent adolescent to a confrontational prison-awareness tour to deter crime.
+    cue: Youth returns from the prison tour bragging about standing up to inmates or mimicking prison slang and defiance toward staff.
     forbid: "NEVER enroll at-risk or delinquent youths in \"Scared Straight\" prison-visit or inmate-confrontation deterrence programs expecting fear to curb offending."
+    unless: There is no verified regime where confrontational Scared Straight tours lower recidivism; non-confrontational voluntary restitution differs completely.
+    instead: Refer at-risk youth to evidence-based cognitive-behavioral therapy, functional family therapy, or mentored vocational and restorative-justice programs.
     why: Shock confrontations with adult inmates neither build prosocial coping skills nor resolve environmental drivers; instead they induce oppositional defiance, peer-status bravado, or criminal identity reinforcement, elevating recidivism above doing nothing at all.
     proof: "Petrosino et al. (Cochrane Database Syst Rev 2013, 9 randomized/quasi-randomized trials, 7 in meta-analysis): Scared Straight significantly increased official crime vs no-treatment controls (fixed-effect OR=1.68, 95% CI 1.20–2.36; random-effects OR=1.72, 95% CI 1.13–2.62; e.g., Finckenauer 1982 NJ: 41% vs 11%; Michigan D.O.C. 1967: 43% vs 17%)."
     src: https://artefacts-discovery.researcher.life/full_text/DA-2/c5/c5ca5a7afdfc387088e0933662b84219/full_text/196e6ae89a871a041da5c92cf34cb299.pdf
@@ -128,6 +158,7 @@ walls:
     geo: US
     role: parent_caregiver
     if: Driving an infant or toddler in a quiet rear-facing seat when sleep-deprived or when the usual drop-off parent changes
+    cue: Usual drop-off parent hands over keys unexpectedly while the driver is sleep-deprived, rushed, or taking a phone call on the normal work route.
     forbid: "NEVER rely on 'I would never forget my baby' or memory alone when driving a sleeping child during a changed morning routine"
     instead: Put your phone, purse, work badge, or left shoe in the back seat next to the car seat every trip, and always lock parked cars so kids cannot climb in
     why: Under stress and routine shifts, brain autopilot runs the habitual commute to work and overwrites working memory while a parked car heats 20°F in 10 minutes
@@ -140,7 +171,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When making major family decisions about where to live, which schools to choose, and which community or adult networks surround your child.
+    cue: Parents spend hours micromanaging home enrichment schedules while ignoring severe peer bullying, chronic absenteeism, or gang pressure at the zoned school.
     forbid: NEVER prioritize micro-optimizing inside-the-home parenting tactics over selecting the neighborhood, school, peer group, and community resources available to your child.
+    unless: Extreme home deprivation, abuse, or medical neglect is present, where stabilizing basic household safety and care overrides neighborhood selection.
+    instead: Audit housing, school catchment, and neighborhood peer/adult networks first when making family location moves, then layer home routines onto that environment.
     why: "Out-of-home influences—specifically peer groups, other adults, neighborhoods, schools, and broader community resources—shape a child's life course far more powerfully than inside-the-home parenting practices once basic care is met."
     proof: "Dr. Russell Barkley (Maha channel, \"Russell Barkley greatest 5 mins about #Parenting\") citing Judith Rich Harris's 1996 book The Nurture Assumption on why where a family chooses to live outweighs anything done inside the home."
     src: https://www.youtube.com/watch?v=TknWODlAzvo
@@ -151,7 +185,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Learner already engages voluntarily with spatial puzzles or curiosity-driven tasks before an instructor introduces task-contingent cash or bonus points.
+    cue: Students rush through only the easiest point-earning puzzles and immediately quit when bonus points or cash payouts stop.
     forbid: NEVER pay students piece-rate cash or points for solving intrinsically engaging puzzles or curiosity reading tasks expecting extrinsic pay to stack onto internal motivation.
+    unless: The payment is non-contingent participation compensation or unexpected post-task recognition unrelated to per-unit output.
+    instead: Provide non-controlling autonomy support, curiosity prompts, and competence feedback rather than piece-rate cash or bonus points for engaging tasks.
     why: According to cognitive evaluation theory, controlling task-contingent payments shift the perceived locus of causality from internal autonomy and competence to external coercion, eroding baseline voluntary engagement once incentives cease.
     proof: "Deci (1971, detailed by PsychologyNotesHQ): undergraduates paid $1 per Soma puzzle solved during Session 2 spent significantly less free-choice time working on puzzles in Session 3 after payment ended compared with unpaid controls."
     src: https://www.psychologynoteshq.com/overjustification-effect/
@@ -164,7 +201,9 @@ walls:
     geo: global
     role: parent_caregiver
     if: Your child solves a tough puzzle, brings home an easy high grade, or completes a drawing quickly and looks to you for validation
+    cue: "Child stalls on unfamiliar problems, insists 'I'm just not good at this anymore,' and refuses optional bonus challenges."
     forbid: "NEVER praise a child with fixed-trait labels like 'You're so smart/gifted/a natural!' when they solve a problem or finish work easily"
+    unless: The comment strictly validates a concrete diagnostic profile with an explicit mastery plan rather than reacting to effortless success.
     instead: "Praise specific effort, strategy, and persistence—like 'You kept testing different ways until that puzzle clicked!'—rather than innate intelligence"
     why: "Labeling kids 'smart' turns every future mistake into terrifying proof they lost their gift, causing them to avoid hard challenges and quit fast to protect the label"
     proof: "Mueller & Dweck (1998, JPSP): 67% of intelligence-praised kids chose easy look-smart tasks next, whereas 92% of effort-praised kids chose harder learning puzzles"
@@ -178,6 +217,7 @@ walls:
     geo: global
     role: parent_caregiver
     if: Dosing liquid fever reducer, antibiotics, or allergy medicine for an infant or toddler at home or while traveling
+    cue: "Caregiver pulls a dinner teaspoon from the cutlery drawer or converts '5 mL' mentally to 'one spoonful' without checking the bottle syringe."
     forbid: "NEVER measure children's liquid medicine with a household silverware teaspoon or tablespoon, or eyeball between 'tsp' and 'mL'"
     instead: "Use only a metric oral syringe marked in milliliters (mL) and double-check the child's current weight-based mL dose before every single administration"
     why: Kitchen spoons vary 2x to 3x in actual volume and confusing teaspoons with tablespoons or mL can triple a dose, turning routine acetaminophen or antihistamines toxic

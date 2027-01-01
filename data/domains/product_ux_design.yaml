@@ -1,5 +1,6 @@
 domain: product_ux_design
 pillar: 03-business-and-markets
+env: hybrid
 title: Product Design, UX & Human Factors
 focus: Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps
 stats:
@@ -18,6 +19,7 @@ walls:
     stpa: bad_timing
     confirmations: 2
     if: When configuring onboarding and Superwall or RevenueCat paywall triggers for consumer AI and beauty/utility mobile apps.
+    cue: Mixpanel funnel shows 70%+ completing onboarding yet fewer than 10% ever tap the Upgrade banner during open free browsing.
     forbid: NEVER drop new consumer mobile app users into an open explore-first free browse mode before showing the paywall after personalized onboarding.
     unless: the product relies on an organic multiplayer sharing loop (e.g., social habit streaks or collaborative workspaces) or a PLG sandbox where unauthenticated first-run output drives peer referrals
     instead: Route new installers through a personalized multi-screen diagnostic onboarding flow directly into an initial paywall before unlocking open app navigation.
@@ -37,6 +39,7 @@ walls:
     geo: JP
     confirmations: 2
     if: Designing or localizing B2B SaaS landing pages, product comparison pages, or enterprise portals for Japanese buyers.
+    cue: Japanese prospect bounce rates exceed 80% on the hero page while sales emails flood in asking for full spec tables and pricing PDFs.
     forbid: "DO NOT deploy sparse, minimalist Silicon Valley landing pages with a single headline and 'Start Free Trial' button as your primary Japanese market interface."
     unless: Your product is a consumer visual brand or design-forward mobile app targeting Gen-Z aesthetics where minimalist brand storytelling is the product identity.
     instead: Build high-information-density Japanese pages featuring explicit technical specs, security badges, full pricing tables, company history, and customer logos upfront as visual trust signals.
@@ -56,6 +59,7 @@ walls:
     geo: JP
     confirmations: 2
     if: Managing QC acceptance criteria and pre-shipment inspection for cosmetic bottles, cartons, or luxury retail packaging bound for Japan.
+    cue: Pre-shipment photos pass AQL 2.5 sampling yet show micro-scuffs, specks under shrink wrap, or 0.5 mm foil-stamp shifts on cartons.
     forbid: NEVER rely on standard ISO 2859-1 AQL cosmetic defect tolerances (such as Major 2.5 or Minor 4.0) when shipping cosmetic or premium retail packaging to Japanese distributors.
     unless: The shipment consists of internal industrial B2B bulk components hidden inside machinery where retail unboxing appearance is explicitly waived in writing.
     instead: Enforce zero-defect (Ac=0) visual criteria on primary display surfaces backed by 100% automated optical or multi-stage manual sorting plus 100% vacuum-seal and torque checks against an agreed Visual Defect Catalog.
@@ -74,7 +78,9 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: Coupling interactive operator text/form editors with multi-second concurrent hardware actuation loops in medical or industrial equipment
+    cue: Fast keyboard edits during an 8-second actuator settling window show updated screen fields while hardware fires using stale pre-edit values.
     forbid: NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
+    unless: A synchronous UI commit gate locks all operator edits completely until hardware actuation settles and explicitly verifies final state.
     instead: Snapshot edited prescription or control parameters into an immutable command buffer upon explicit Commit, locking interactive form fields until hardware actuation acknowledges completion or aborts.
     why: "Expert operators type faster than electro-mechanical settling windows (8s); an edge-triggered 'visited command line' boolean races with concurrent edits, silently leaving hardware actuators configured for the stale pre-edit state."
     proof: "Leveson & Turner, 'An Investigation of the Therac-25 Accidents -- Part III' (IEEE Computer 1993 / MIT 6.033): when an operator edited mode/energy and returned to the command line within the 8-second magnet-setting window, the shared data-entry completion variable only indicated the cursor had visited the command line—not that it remained unedited—causing Datent to skip re-reading edits and deliver lethal unattenuated radiation overdoses."
@@ -89,7 +95,9 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: When fast typists can use terminal cursor-up or field-backtrack keys to correct parameters while slow physical actuators (magnets, valves, motors) are still initializing.
+    cue: Setup routines reset edit-detection flags inside a multi-pass delay loop while keyboard handlers still mutate shared mode globals.
     forbid: NEVER allow cursor-backtracking UI edits to mutate shared mode/energy variables asynchronously during a multi-second hardware setup loop without re-indexing all calibration tables.
+    unless: Input fields are locked upon submission or hardware interlocks independently verify turntable position and beam calibration before energizing.
     instead: Buffer cursor edits in an isolated draft state and require any mid-setup modification to halt actuation, recompute all calibration tables, and re-arm the sequence from scratch.
     why: If the setup routine clears its edit-detection flag after an initial delay pass, rapid cursor edits completed within the multi-second actuator window update the screen and turntable byte while leaving beam-current calibration tables stuck at un-attenuated 25 MeV X-ray power with the flattening filter rotated out.
     proof: "Leveson & Turner, Safeware Appendix A (March 21, 1986, East Texas Cancer Center, Tyler, TX): an experienced Therac-25 operator typed \"x\", hit up-arrow to edit to \"e\", and returned to the command line within the 8-second bending-magnet setup window; `Ptime` cleared `bending magnet flag` on pass one and missed the edit, delivering 16,500-25,000 rads instead of 180 rads and killing the patient on May 1, 1986."
@@ -106,6 +114,7 @@ walls:
     geo: global
     role: product_manager
     if: "Reviewing experiment readouts showing p < 0.05 (or \"99% confidence\") on one secondary metric among multiple tracked funnel KPIs."
+    cue: PM highlights a single p=0.04 secondary metric in green while primary conversion is flat and 4 other unadjusted KPIs moved randomly.
     forbid: DO NOT interpret (1 - p-value) as the probability a feature lift is real, and DO NOT declare victory on one significant metric out of several unadjusted KPIs.
     unless: Unless running explicitly labeled exploratory telemetry solely to generate hypotheses for a dedicated confirmatory follow-up test.
     instead: Pre-register a single Overall Evaluation Criterion (OEC) before launch, apply multiple-comparisons corrections if several primary metrics are required, and estimate False Positive Risk using historical win rates.
@@ -121,6 +130,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: Implementing touchscreen control surfaces for coupled physical actuators (dual engines, twin shafts, synchronized valves, or paired motors) across distributed stations
+    cue: Port and starboard throttle sliders sit at staggered positions on screen after transfer while rudder angle still reads zero degrees.
     forbid: "NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen"
     unless: the operator explicitly toggles a guarded Split/Independent-Channel mode switch that displays a persistent asymmetric-control warning across both stations
     instead: Transfer coupled multi-actuator groups atomically as a unified ganged unit across control stations, requiring an explicit second action with differential lock indicators to ungang individual channels.
@@ -136,6 +146,7 @@ walls:
     stage: 03_core_workflow_mental_models
     stpa: wrong_regime
     if: A/B testing an expanded SKU, pricing tier, or menu array where top-of-funnel engagement and clicks rise simultaneously
+    cue: Category page clicks and dwell time jump 35% after adding 20 new tiers while add-to-cart completion rate drops silently.
     forbid: NEVER treat higher browsing stop-rates or dwell time after expanding catalog options as proof of higher purchase conversion
     unless: the surface is strictly an ad-supported discovery feed whose unit revenue scales directly with impression dwell time rather than downstream purchase conversion
     instead: Evaluate expanded SKU, tier, or menu tests on net checkout conversion, refund rate, and repeat-purchase retention rather than top-of-funnel click-through or page dwell time.
@@ -151,6 +162,7 @@ walls:
     stage: 03_core_workflow_mental_models
     stpa: overdone
     if: Designing template pickers, configuration wizards, or optional task selectors presenting 20+ comparable alternatives
+    cue: Users spend twice as long scrolling the 25-template picker, then pick the top default option or abandon post-setup customization.
     forbid: DO NOT maximize option breadth in self-serve workflows assuming users who convert are equally satisfied with their selection
     unless: users are expert operators executing deterministic attribute filtering with saved presets where hiding catalog variants causes repeated search dead-ends
     instead: "Curate 3 to 6 opinionated starter options segmented by user goal with a progressive 'Browse all' escape hatch, tracking post-selection completion and churn alongside initial conversion."
@@ -166,6 +178,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: When designing multi-station helm, crane, or industrial control consoles that support both coordinated handoffs and a single-press backup manual override.
+    cue: Primary console cursor or active-station LED drops off silently without an audible alarm while a secondary station taps backup mode.
     forbid: NEVER allow a secondary operator station to unilaterally seize safety-critical steering or control authority without explicit two-way confirmation at the currently active station, even in backup manual mode.
     unless: a physical, guarded casualty-override switch is actuated under documented active-station incapacitation procedures with unmistakable takeover alarms on all stations
     instead: Enforce a two-way Request-at-Receiver and Acknowledge-at-Active-Station handshake for all steering or control handoffs while displaying the currently authoritative station ID on every console.
@@ -181,6 +194,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: When operators confirm both simulated drills and live emergency transmissions using an identical single-user confirmation dialog.
+    cue: "Drill logs show operators dismissing the exact same \"Are you sure?\" modal in under 500 ms with zero second-person sign-off."
     forbid: DO NOT rely on a generic single-operator yes/no confirmation modal as the final safety gate for irreversible or mass-panic dispatch actions.
     unless: automated physical-sensor interlocks (such as verified fire or toxic-gas detectors) trigger pre-authorized life-safety evacuation where human confirmation delay is lethal
     instead: "Gate irreversible or mass-panic dispatch actions behind two-person ('four-eyes') authorization or a distinct contextual challenge displaying live recipient scope and drill-vs-live status."
@@ -196,6 +210,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: "When safety-critical clinical or industrial consoles experience frequent nuisance pauses and expose a single-key \"Proceed\" override after developer error codes."
+    cue: "Console error log fills with undocumented numeric halts that operators clear in <2 seconds by tapping \"P\" without reading dose units."
     forbid: DO NOT surface cryptic internal numeric fault codes alongside a low-priority pause state that allows one-key resumption of hazardous output.
     unless: the console is locked in a physically interlocked zero-energy diagnostic calibration mode incapable of emitting hazardous radiation, pressure, or motion
     instead: Translate internal fault codes into plain-language hazard diagnostics and require explicit fault clearance and interlock verification before enabling a guarded Reset/Resume sequence.
@@ -211,6 +226,7 @@ walls:
     stage: 03_core_workflow_mental_models
     stpa: wrong_regime
     if: Building an AI image or rendering SaaS for non-engineer vertical practitioners who want fast client deliverables
+    cue: Trial users open the node canvas, stall for 10 minutes without wiring a single sampler node, and close the tab permanently.
     forbid: DO NOT ship a ComfyUI-style node-graph editor as the primary interface for domain professionals like architects and designers
     unless: the target persona is a technical pipeline TD or AI workflow engineer explicitly authoring reusable multi-model node pipelines for a studio
     instead: Expose a goal-oriented canvas with domain presets, intuitive sliders, and live before/after previews while hiding underlying node graphs inside an optional Advanced Workflow drawer.
@@ -226,6 +242,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Monetizing consumer habit, wellness, or gamified mobile apps that rely on organic peer sharing.
+    cue: Paid conversion holds flat while organic install referrals drop near zero because non-paying friends cannot preview or join a streak.
     forbid: NEVER gate a consumer habit-tracker or gamified mobile app behind an immediate hard paywall before users can experience or share the core loop.
     unless: acquisition relies on paid short-form social ads into a single-session diagnostic or curiosity AI utility whose unit economics require Day-0 paywall recovery over viral sharing
     instead: Let new users complete one guided core-loop action or shareable milestone first, or pair a reverse trial with a frictionless invite trigger before gating streaks and deep analytics.
@@ -241,6 +258,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: When converting cold TikTok or Instagram ad traffic on consumer AI self-improvement or utility apps.
+    cue: Ad click-to-install looks cheap, yet 95%+ of cold installs bounce within 15 seconds on screen one without starting a trial.
     forbid: NEVER show a cold subscription paywall on first app open before walking the user through a multi-step diagnostic onboarding flow.
     unless: installers arrive from high-intent branded search, deep-linked promotional checkouts, or returning-subscriber restore flows with explicit purchase readiness
     instead: Walk cold ad traffic through a 6 to 12 screen goal-and-diagnostic onboarding sequence that demonstrates tailored value before presenting the first subscription paywall.
@@ -256,6 +274,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Monetizing consumer mobile AI apps (face rating, texting help, quick diagnostics) acquired via viral short-form video trends
+    cue: Users finish their first scan or score in 90 seconds, screenshot the result, and Day-1 retention collapses below 8%.
     forbid: NEVER expose the core AI output for free before a hard paywall on single-session curiosity mobile apps
     unless: the product monetizes recurring multi-session workflows where one unwatermarked free sample demonstrably lifts long-term subscription LTV above lost Day-0 impulse revenue
     instead: "Capture the user's input or scan during onboarding, render a blurred or locked teaser preview of the personalized result, and require a hard paywall or trial opt-in to unlock the full output."
@@ -271,6 +290,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: When acquiring cold mobile app users via paid TikTok ads rather than free organic search.
+    cue: Day-1 trial starts look healthy while Day-7 ad spend drains cash because trial-to-paid settlement lags 72+ hours behind spend.
     forbid: NEVER launch a paid-TikTok-acquired consumer mobile AI app with a soft paywall or multi-day free trial.
     unless: the app is a multi-day recurring habit or tracking utility whose paid-UA cohort LTV empirically outperforms direct-purchase paywalls on a 7-day trial in holdout tests
     instead: Monetize paid-TikTok consumer AI novelty apps with a hard direct-purchase paywall (e.g., weekly or annual upfront charge) and introduce multi-day free trials only after holdouts confirm positive payback.
@@ -286,6 +306,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: When designing the first-run onboarding and monetization funnel for a subscription consumer mobile app.
+    cue: "Funnel analytics show a sharp 40%+ drop-off at the \"Create Account\" step right between the quiz results and the paywall screen."
     forbid: DO NOT place a mandatory account-registration or login screen ahead of the hard paywall after an interactive mobile-app onboarding quiz.
     unless: regulatory compliance (e.g., HIPAA or KYC), cross-platform web-to-app entitlement provisioning, or private user OAuth credentials are required prior to billing
     instead: Bind anonymous StoreKit or Google Play purchase receipts to a local guest profile at the paywall and defer account creation until after purchase confirmation to sync across devices.
@@ -301,6 +322,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: omitted
     if: When designing the first-session paywall dismissal path and trial mechanics for a freemium subscription mobile app.
+    cue: Over 90% of users dismiss the initial paywall on session one and churn before ever touching a locked Pro button inside the app.
     forbid: DO NOT drop users directly into a restricted free tier when they close your initial mobile onboarding paywall without triggering a reverse trial.
     unless: marginal AI inference costs cannot support non-paying trialists or direct-to-paid holdout tests demonstrate higher net LTV without reverse trials
     instead: Trigger a time-boxed 3 to 7 day reverse trial (no card required) with a visible feature-expiry countdown when a user dismisses the initial onboarding paywall, rather than dropping straight to a crippled free tier.
@@ -316,6 +338,7 @@ walls:
     stage: 05_dark_patterns_trust_retention
     stpa: wrong_regime
     if: When designing monetization and retention mechanics for a paired-user consumer app such as couples, roommate, or co-parenting tools.
+    cue: One partner subscribes and sends the invite, but Day-7 active pairs drop below 15% because the unsubscribed partner stops replying.
     forbid: DO NOT price a two-player or couples consumer app on an individual per-seat subscription without a synchronized daily two-way habit loop.
     unless: the app delivers standalone single-player utility (such as private journaling or individual budgeting) that retains full value even if the second person never activates
     instead: Bundle both partners under a single shared household or couples subscription and anchor daily retention around an asymmetric two-way prompt, widget, or shared-check-in loop.
@@ -331,6 +354,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: When monetizing sporadic-use utilities like browser-based international calling or pay-per-use telecom tools
+    cue: Checkout funnel shows buyers reaching the billing screen, seeing a monthly per-seat toggle, and abandoning before entering card info.
     forbid: DO NOT lock intermittent utility or B2B calling tools behind mandatory recurring monthly per-seat subscriptions
     unless: the service provisions dedicated recurring infrastructure per user (such as leased phone numbers/DIDs or continuous compliance archiving) with fixed monthly carrying costs
     instead: Offer pay-as-you-go credit packs, prepaid usage wallets, or metered per-minute/per-job billing with zero mandatory monthly per-seat commitments for sporadic-use utilities.
@@ -346,6 +370,7 @@ walls:
     stage: 01_problem_scope_validation
     stpa: wrong_regime
     if: When a tech-community launch spike generates ~$10K MRR in month one followed immediately by a ~50% wave of cancellations
+    cue: Cohort breakdown shows almost all month-1 cancellations came from @gmail.com hobbyist domains rather than paid business accounts.
     forbid: DO NOT pivot your B2B SaaS positioning or slash $100/month pricing in panic when 50% of Product Hunt or Hacker News signups churn in month one
     unless: churned accounts are confirmed ICP buyers citing missing core functionality or negative ROI in exit interviews rather than launch-day curiosity tourists
     instead: Segment month-1 churn by acquisition channel and ICP match before altering pricing or positioning, optimizing onboarding and retention exclusively around verified target buyers.
@@ -361,6 +386,7 @@ walls:
     stage: 05_dark_patterns_trust_retention
     stpa: overdone
     if: Running onboarding paywall experiments aimed at maximizing initial trial starts
+    cue: App Store Connect reports a surge in Day-0 trial starts matched 48 hours later by an equal or larger spike in customer refund claims.
     forbid: NEVER remove the paywall close button or optimize paywall tests on trial-start rate alone
     unless: Only omit an immediate close path inside a soft-gated pre-feature step where users explicitly opted into an evaluation and face zero accidental-charge coercion.
     instead: Keep a clear paywall exit path, offer a narrow free taste or reverse trial before prompting, and declare winners only on net revenue after refunds across a matured cohort
@@ -376,7 +402,9 @@ walls:
     stage: 05_dark_patterns_trust_retention
     stpa: omitted
     if: Designing onboarding paywalls and 7-day free-trial messaging for consumer subscription apps
+    cue: Checkout funnel shows sharp drop-off specifically on the credit-card entry step despite high prior paywall click-through.
     forbid: NEVER hide trial renewal dates or cancellation instructions to reduce trial churn
+    unless: The flow is a single flat one-time purchase or zero-auto-renew trial that terminates automatically without billing.
     instead: State exact conversion timing and explicit cancellation steps transparently during onboarding and trial reminders to eliminate fear of accidental billing
     why: Users hesitate to enter payment details when they fear forgetting a hidden auto-renewal; explicit cancellation clarity lowers perceived commitment risk and expands trial starts more than reminder-driven cancels shrink conversions.
     proof: "Blinkist (growth lead Jaycee Day, Sub Club): redesigning 7-day trial onboarding and reminder copy to transparently explain how and when to cancel increased trial starts by 23%."
@@ -390,6 +418,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: Stacking sequential funnel experiments across a multi-step onboarding and paywall flow
+    cue: Six sequential onboarding tests each declare +8% winner lifts while quarterly net ARR per install remains completely flat.
     forbid: NEVER assume local 5% to 10% paywall and onboarding A/B test wins compound into equivalent top-line revenue growth
     unless: upstream flow edits are strictly orthogonal to downstream paywall intent and net ARPU/LTV is verified end-to-end across a combined holdout cohort
     instead: Run periodic cumulative holdouts or measure matured downstream LTV and retention alongside each local step lift to detect cannibalization
@@ -405,6 +434,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Offering 3-day or 7-day free trials immediately after onboarding paywall conversion
+    cue: Subscription analytics show over half of all new 3-day trials cancel within the first 24 hours before completing a second session.
     forbid: NEVER treat a 3-day free trial as an engagement window that waits until Day 2 to deliver core product value
     unless: core product value physically depends on multi-day external hardware shipping, bank micro-deposits, or manual KYC verification before the first session can run
     instead: Deliver a concrete premium win in the very first session immediately after trial start to close the Day 0-1 post-subscription onboarding gap
@@ -420,6 +450,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: omitted
     if: Evaluating a mobile paywall A/B test that changes visual framing, plan mix, or price tiers based on tap-to-subscribe or view-to-payment conversion rate
+    cue: Variant lifts view-to-payment by 20% while weekly plan share jumps, annual share drops, and net Day-30 revenue per viewer declines.
     forbid: NEVER declare a paywall A/B test winner using trial-start or view-to-payment conversion rate alone when testing pricing, plan mixes, or rich media designs.
     unless: Unless the test is strictly a zero-price UX/onboarding-funnel step with identical downstream SKU mix, refund rate, and renewal curves across cohorts.
     instead: Pre-register ARPU or net revenue per viewer (plus D30 retained revenue, refund rate, and churn guardrails) as the primary decision metric and treat conversion rate strictly as a diagnostic.
@@ -435,6 +466,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Designing an onboarding-to-paywall funnel for a goal-driven consumer subscription app (wellness, fitness, astrology, study, or nutrition)
+    cue: Users breeze through 6 generic screens in 20 seconds and dismiss the paywall at >97% because nothing felt tailored to them.
     forbid: DO NOT artificially cap onboarding at 8 or fewer screens out of fear of drop-off before users build personal investment and understand the value proposition.
     unless: Unless the app is a single-action instant utility where users already have full context from search/ad intent and extra screens delay immediate utility without personalization.
     instead: "Test a longer 20–32 screen interactive diagnostic flow (quiz questions, personalized stat/gap cards, and a \"building your plan\" loader with social proof) feeding user attributes straight into the paywall."
@@ -450,6 +482,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Designing the primary acquisition paywall for an AI or usage-metered app that supports both recurring subscriptions and consumable credits
+    cue: New users disproportionately tap the $4.99 credit pack instead of the recurring tier, dragging blended 90-day LTV down.
     forbid: NEVER place consumable credit packs or low-ticket one-off purchases alongside recurring subscriptions on the initial acquisition paywall.
     unless: Unless an A/B test proves that consumable buyers have equal or higher 12-month LTV than subscribers and do not cannibalize recurring plan share.
     instead: Show subscription plans alone on the initial paywall and restrict consumable credit top-up packs strictly to existing subscribers who exhaust their quota.
@@ -465,6 +498,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: Designing an onboarding paywall when the primary business objective is maximizing high-LTV annual trial starts rather than monthly trials
+    cue: Multi-page paywall funnel logs rising step-2/3 drop-offs and a higher monthly-to-annual trial ratio than single-screen baseline.
     forbid: NEVER assume multi-page paywalls always outperform single-page paywalls for high-commitment annual plans just because aggregate benchmarks favor multi-page flows.
     unless: "Unless the product's features are complex or unfamiliar to cold traffic (e.g., Speak4Me text-to-speech), where extra screens are required to demonstrate value before showing price."
     instead: A/B test a concise single-screen paywall against a multi-page flow segmented by plan mix (annual vs. monthly share) and D30 ARPU.
@@ -480,6 +514,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: Structuring trial vs. direct-pay offers for Productivity, Lifestyle, or Graphics & Design subscription apps
+    cue: Trial cohorts log high day-0 task exports followed by immediate Settings cancellation clicks before hour 24.
     forbid: "NEVER apply a blanket \"always offer a free trial\" rule across Productivity, Lifestyle, or Graphics & Design apps without testing direct-purchase paywalls."
     unless: Unless operating in Health & Fitness, Education, or Utilities, where users need multi-day usage to experience value and trial cohorts retain better at first renewal.
     instead: A/B test a direct-purchase (no-trial) option against free-trial variants on 12-month LTV and category benchmarks rather than defaulting to trials.
@@ -495,6 +530,7 @@ walls:
     stage: 01_problem_scope_validation
     stpa: wrong_regime
     if: Designing a SaaS challenger against a deeply embedded workplace platform (like Slack) where individual contributors feel the pain more than executives.
+    cue: Individual signups praise the demo enthusiastically in chats, yet zero workspaces add >2 seats or invite a billing manager.
     forbid: NEVER build a bootstrapped challenger to an entrenched team collaboration incumbent that requires company-wide buy-in before delivering value.
     unless: The founder has enterprise outbound sales motion and multi-year venture runway to sell directly to executive budget holders.
     instead: Architect a single-player mode so one individual user can adopt, pay for, and get immediate ROI without manager approval or org-wide migration.
@@ -510,6 +546,7 @@ walls:
     stage: 01_problem_scope_validation
     stpa: wrong_regime
     if: "Evaluating classic consumer tarpit ideas such as niche social networks, 'Yelp for X' discovery, hyper-specific dating, or group bill-splitting"
+    cue: Friend-group cohorts spike to 50-100 active users in week one, then weekly organic invites flatline near zero.
     forbid: "DO NOT mistake 50 to 100 enthusiastic early adopters for product-market fit when no structural 'why now?' shift solves prior failures"
     unless: A quantifiable platform, regulatory, or cost discontinuity specifically removes the historical acquisition or retention bottleneck
     instead: Audit why past YC cohorts failed on cold-start liquidity or off-platform leakage, and require a concrete tech or distribution shift before building
@@ -525,6 +562,7 @@ walls:
     stage: 01_problem_scope_validation
     stpa: wrong_regime
     if: Building an open-source database or developer tool over multiple years with strong individual developer enthusiasm and weak paid conversion
+    cue: GitHub stars and hobbyist Discord traffic climb steadily while enterprise procurement calls stall on security and SLA gaps.
     forbid: NEVER optimize a venture-backed open-source developer tool for technical purity while ignoring what enterprise budget-holders pay for
     unless: The project is intentionally bootstrapped without VC scale expectations or already converts developer adoption into six-figure enterprise contracts
     instead: Identify and ship the compliance, security, clustering, or managed-cloud capabilities that enterprise buyers purchase at high ACV within 18 months
@@ -542,6 +580,7 @@ walls:
     geo: global
     role: ux_designer
     if: Presenting mid-to-late-stage product concepts or layout explorations to cross-functional executives, PMs, and engineering leads for alignment or sign-off.
+    cue: "Reviewers start cherry-picking widgets across slides ('A's header with C's table') instead of debating user flow goals."
     forbid: "NEVER walk into a stakeholder design review with 4 or 5 unranked visual directions and ask 'which parts do you like?', inviting executives to stitch together a hybrid."
     unless: Divergent early-discovery sketching workshops explicitly scoped to explore multiple problem hypotheses before locking a single UX architecture.
     instead: Present one clear primary recommendation anchored to user/metric constraints, and if showing alternatives (max 2–3), frame them strictly as strategic scope/engineering trade-offs—not aesthetic buffets.
@@ -559,6 +598,7 @@ walls:
     geo: global
     role: industrial_designer
     if: Specifying cosmetic Mold-Tech or VDI surface textures on Class-A vertical or near-vertical sidewalls of an injection-molded plastic part.
+    cue: DFM review flags <2° sidewall draft alongside VDI/Mold-Tech texture callout, or first-article parts show drag marks.
     forbid: NEVER apply bead-blasted, VDI, or leather-grain mold textures to vertical injection-molded walls using standard 1-degree draft without adding texture-depth draft compensation.
     unless: Polished SPI-A/B optical or smooth surfaces where micro-undercut texture depth is effectively zero, or collapsible/side-action core pulls perpendicular to the textured face.
     instead: Add +1° of extra draft angle for every 0.001 in (0.025 mm) of texture depth on top of baseline draft—reaching 3° to 10°+ on deep leather grains—or verify texture-vs-draft release with the toolmaker before cutting steel.
@@ -576,6 +616,7 @@ walls:
     geo: global
     role: product_manager
     if: "Customer discovery interviews return enthusiastic verbal \"yeses\" for a new B2B product line, or a newly launched v1 product sees flat organic adoption."
+    cue: "Interviewees say 'we'd definitely use this' without naming a budget owner, current workaround cost, or top-3 priority."
     forbid: DO NOT treat customers verbally confirming they like or would use a concept in isolation as validation to fund a multi-quarter build or a v2 feature-expansion loop.
     unless: Unless target buyers back verbal enthusiasm with non-refundable pilot deposits, workflow migration commitments, or measurable concierge-MVP usage.
     instead: "Run Customer Problem Stack Ranking (CPSR) against customers' top competing priorities before building, and halt expansion if v1 lacks pull instead of blaming MVP polish or go-to-market execution."
@@ -593,6 +634,7 @@ walls:
     geo: global
     role: product_manager
     if: Reviewing monthly or quarterly business dashboards where aggregate revenue, total MAU, or overall conversion is green and trending upward.
+    cue: Headline MRR and total MAU stay green while new-user trial starts and D1 activation silently drop week over week.
     forbid: DO NOT report or trust an aggregate top-line growth metric as proof of product health without decomposing it into new-acquisition versus renewal/expansion streams.
     unless: Unless tracking a brand-new product in its first 30 days with only a single initial user cohort.
     instead: Split every headline KPI into at least three underlying cohort streams (e.g., new sales, renewals, and expansion; or new vs. tenured cohorts) on every recurring review.
@@ -610,6 +652,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Adding a freemium self-serve tier to a complex B2B product whose Time-to-Value requires connecting live data sources or configuring multi-step workflows.
+    cue: Signup volume jumps 2-4x after removing setup gates, while workspaces connecting live data or hitting D7 retention plunge.
     forbid: DO NOT strip away mandatory setup friction (such as live data-source connection or credit-card qualification) just to inflate top-of-funnel freemium signup volume.
     unless: Product delivers standalone value in under 2 minutes with zero external data integration or pre-populated sample templates suffice for real work.
     instead: Preserve high-intent setup gates (mandatory data-source connection or a 14-day credit-card-required trial) or deploy a Reverse Trial so users hit core value before any downgrade.
@@ -627,6 +670,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Designing PLG onboarding for a B2B product where different personas (such as an implementing engineer vs daily business operator) follow different setup paths.
+    cue: Different job roles land on identical empty-state templates and bounce before completing the first workflow step.
     forbid: DO NOT strip all intent and role profiling questions from signup onboarding out of fear that extra screens will reduce downstream activation.
     unless: Consumer or single-persona viral utility where anonymous instant creation before account creation is the primary acquisition loop.
     instead: Use a 3-screen, ~9-question onboarding profiling flow (validated with enrichment) to branch each user into the exact persona workflow and trigger human touchpoints for high-value segments.
@@ -644,6 +688,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Running a bottom-up B2B PLG motion intended to graduate self-serve signups into six-figure enterprise contracts.
+    cue: Hundreds of company-domain single-player accounts exist with zero shared files, admin requests, or multi-seat invites.
     forbid: DO NOT treat high counts of isolated single-player accounts inside an enterprise email domain as an activated Product-Qualified Account ready for enterprise sales.
     unless: Strictly single-player prosumer software (e.g., solo local utilities) with no enterprise team-governance upsell thesis.
     instead: "Build a team-activation escalator: prompt same-domain signups to join existing org teams, require multi-user collaboration in the Aha! definition, and design multi-role Creator/Viewer/Approver flows."
@@ -660,6 +705,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: Shipping new routing behavior behind recycled boolean flags across multi-server clusters and writing incident rollback runbooks
+    cue: Pre-open deploy logs show a node-count mismatch or canary error emails referencing deprecated flag names before traffic starts.
     forbid: NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
     unless: a stateless blue/green router swap atomically drains and cuts over the entire fleet so mixed-version nodes never concurrently evaluate shared mutable flag keys
     instead: Allocate immutable, monotonically versioned feature-flag keys per release with explicit compatibility checks, and roll back the entire fleet synchronously to the prior known-good artifact during incidents.
@@ -678,6 +724,7 @@ walls:
     geo: global
     role: product_manager
     if: Designing or analyzing an A/B test on a downstream checkout modal, onboarding step, or feature that only a subset of site visitors ever reaches.
+    cue: Variant allocation ratio drifts past 50.5/49.5 (SRM p < 0.01) or triggered sample count is a tiny fraction of total traffic.
     forbid: NEVER compute experiment power using total site traffic instead of triggered users, and NEVER ship any experiment with an unresolved Sample Ratio Mismatch (SRM).
     unless: Unless the change genuinely executes on entry for 100% of bucketed users and passes SRM verification cleanly at p >= 0.001.
     instead: Calculate MDE (<=5% relative) strictly on the triggered population that actually sees the change, and run a chi-square SRM test (threshold p < 0.001) before trusting any conversion metric.
@@ -693,6 +740,7 @@ walls:
     stage: 03_core_workflow_mental_models
     stpa: omitted
     if: Hover-activated top-bar navigation menus and cascading mega-menus where submenu links extend diagonally or laterally from the parent trigger.
+    cue: Mouse-tracking heatmaps or QA clicks show submenu flicker and repeated re-hover attempts along diagonal pointer paths.
     forbid: DO NOT immediately collapse a hover-triggered dropdown or mega-menu the instant the cursor leaves the parent trigger area without a directional aiming corridor.
     unless: menus open and collapse strictly on explicit click or tap events rather than pointer hover
     instead: Implement a directional hover-safe aiming corridor (pointer-trajectory polygon or brief exit-intent delay) between the parent trigger and submenu box before collapsing hover menus.
@@ -708,6 +756,7 @@ walls:
     stage: 03_core_workflow_mental_models
     stpa: wrong_regime
     if: Multi-field forms using inline validation where untouched required fields do not yet display error messages.
+    cue: Session replays show users rage-clicking a greyed-out Submit button and scrolling up repeatedly looking for red borders.
     forbid: "NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types."
     unless: the form contains only 1–2 fields protecting an irreversible action and displays live per-rule validation checkmarks as the user types
     instead: Keep the Submit button enabled, validate all fields on submission, move focus to the first error or error summary, and display clear inline messages next to invalid inputs.
@@ -723,6 +772,7 @@ walls:
     stage: 05_dark_patterns_trust_retention
     stpa: overdone
     if: Auto-renewing B2C media, utility, or app subscriptions operating on habitual passive retention rather than high-touch B2B invoicing
+    cue: Voluntary cancellation clicks spike within hours of each monthly renewal email send window.
     forbid: "DO NOT send automated \"payment successful\" receipts on every low-ticket consumer subscription renewal cycle unless legally mandated"
     unless: auto-renewal statutes (e.g., California ARL, EU/UK rules, or card-network annual reminders), B2B expense invoicing, or trial-to-paid transitions legally mandate itemized renewal notices
     instead: Omit optional monthly renewal-success emails on low-ticket consumer subscriptions while keeping upcoming billing dates, invoices, and one-click cancellation accessible in account settings.
@@ -738,6 +788,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: When migrating twin-propeller, dual-engine, or multi-axis mechanical throttles onto a graphical touchscreen interface with per-channel station transfer.
+    cue: Station transfer prompt leaves one shaft un-ganged while heading rate ticks slightly off-axis without an alarm.
     forbid: DO NOT decouple coupled multi-actuator thrust or drive controls across a flat touchscreen without persistent asymmetric-delta indicators and tactile unison locks.
     unless: physical detented mechanical levers remain installed as the primary control interface and the touchscreen serves strictly as a read-only telemetry display
     instead: Provide a dedicated hardware or guarded unison-lock toggle and render high-contrast differential indicators showing asymmetric left-vs-right thrust delta whenever channels are unganged.
@@ -753,6 +804,7 @@ walls:
     stage: 04_safety_mode_errors_alarms
     stpa: omitted
     if: When designing control-room annunciators or SCADA/PLC HMIs for relief valves, breakers, latches, or safety interlocks whose mechanical jamming could go undetected.
+    cue: Control light flips to closed upon de-energizing while downstream pipe temperature or relief pressure stays elevated.
     forbid: NEVER wire a safety-critical valve or actuator status indicator to the electrical command sent to its solenoid instead of direct physical position or flow feedback.
     unless: "legacy retrofit hardware physically lacks position sensors, in which case the HMI must display 'Commanded (Unverified)' rather than 'Open/Closed'"
     instead: Drive safety-critical valve and interlock annunciators strictly from direct physical limit switches, encoders, or flow sensors, flagging unverified states explicitly when physical sensors are absent.
@@ -768,6 +820,7 @@ walls:
     stage: 01_problem_scope_validation
     stpa: overdone
     if: Operating a high-velocity portfolio of single-feature App Store subscription utilities
+    cue: App Store impressions and keyword ranks stay flat near zero after day 10-14 despite clean metadata and initial launch boost.
     forbid: NEVER keep investing months of engineering into a single-feature iOS utility that shows no organic traction in its first 1-2 weeks.
     unless: the product is a high-ACV B2B tool, hardware companion, or network-effect wedge whose sales cycle or supply density requires months to validate
     instead: Time-box single-feature utility MVPs to a 1–2 week organic traction check after launch, sunsetting flat performers quickly to concentrate engineering on breakout winners.
@@ -783,6 +836,7 @@ walls:
     stage: 06_platform_mobile_ecosystem
     stpa: wrong_regime
     if: Selecting target mobile operating systems for a gamified consumer habit or productivity app.
+    cue: Social comments and landing-page waitlist clicks show heavy Android user requests while only an iOS App Store link exists.
     forbid: DO NOT automatically skip Android to build iOS-only based on generic indie-hacker mobile dogma.
     unless: the app depends on iOS-exclusive system frameworks (e.g., HealthKit, StoreKit Family Sharing, or VisionOS) or validated audience telemetry shows negligible Android willingness to pay
     instead: Evaluate cross-platform stacks (such as React Native or Flutter) and category-specific Android ARPU benchmarks before ruling out Google Play for global habit or utility apps.
@@ -798,6 +852,7 @@ walls:
     stage: 06_platform_mobile_ecosystem
     stpa: wrong_regime
     if: When analyzing platform engagement metrics (such as Google Play session duration) for daily logging or productivity tools.
+    cue: Average session time drops below 30 seconds while D30 retention and daily completion streaks climb simultaneously.
     forbid: NEVER mistake shorter daily session duration for poor engagement or add friction to inflate screen time in a utility-tracking app.
     unless: the product is an ad-monetized media or entertainment feed whose revenue scales directly with session dwell time
     instead: Measure daily logging completion rate, D1/D7/D30 cohort return frequency, and time-to-log speed as north-star metrics, streamlining workflows so daily entries complete in under 15 seconds.
@@ -813,6 +868,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: When monetizing a simple, visually viral consumer mobile app driven by TikTok and Reels traffic.
+    cue: Short-form ad clicks bounce at the paywall within 5 seconds as lookalike apps start bidding on the exact same keywords.
     forbid: DO NOT route cold short-form social traffic straight onto a minimal 1-screen paywall when your core app mechanic can be cloned in a weekend.
     unless: the product relies on proprietary data, hardware lock-in, or an established brand audience that converts directly on a single-screen price sheet
     instead: Build a high-trust multi-screen emotional and diagnostic onboarding flow with tailored identity framing and social proof before presenting the paywall to cold short-form video traffic.
@@ -828,6 +884,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: omitted
     if: When monetizing a hyper-niche AI diagnostic and coaching iOS app via RevenueCat.
+    cue: Users complete the AI scan, view or screenshot their score, and exit the app within 60 seconds without tapping upgrade.
     forbid: NEVER give away personalized AI scan scores, tailored routines, and ongoing AI coaching outside a paywall on a single-pain-point utility app.
     unless: growth relies on viral user-generated score screenshots whose organic K-factor offsets lower per-install paywall conversion
     instead: Gate the full personalized AI scan breakdown, custom routine builder, and ongoing coaching behind a trial-backed or upfront onboarding paywall, showing only a high-level teaser score beforehand.
@@ -843,6 +900,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: When onboarding new members into a trust-dependent professional community where member quality drives retention.
+    cue: Trial cohorts download templates or lurk silently in week one, then churn en masse without posting a single reply.
     forbid: NEVER offer free trials on a paid peer community instead of upfront payment backed by a time-boxed money-back guarantee.
     unless: the community is a massive self-serve content library where automated moderation replaces peer curation and free lurkers do not degrade member trust
     instead: Require upfront paid enrollment paired with a clear 14- or 30-day money-back guarantee and a brief application check to preserve peer quality and commitment in paid communities.
@@ -858,6 +916,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: overdone
     if: Experiencing high free-trial start volume paired with weak trial-to-paid conversion in a prosumer or creative tool app
+    cue: Paywall telemetry shows >50% immediate trial starts paired with near-zero day-1 feature activation and quick cancel taps.
     forbid: DO NOT auto-enroll every paywall visitor into a default pre-selected free trial when low-intent trial starters are depressing trial-to-paid conversion.
     unless: Unless onboarding qualification is already tight and an A/B test shows default trial selection yields higher D30 retained ARPU despite lower trial-to-paid percentage.
     instead: A/B test an explicit opt-in trial flow (requiring deliberate user action to activate the trial) and evaluate net paid subscribers and D30 ARPU rather than trial starts.
@@ -873,6 +932,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: bad_timing
     if: Selecting free trial duration (3-day vs 7-day vs 14+ day) for a habit-forming or multi-session subscription app
+    cue: Users cancel on day 0 or day 1 right after trial start, before logging their second or third core habit session.
     forbid: NEVER blindly shorten free trials to <=4 days without testing whether users reach core activation inside that window
     unless: App delivers single-session immediate utility where users decide within 24 hours and longer trials induce forgetting-to-cancel chargebacks
     instead: Benchmark trial-to-paid conversion and retained D30/D90 ARPU across trial lengths, matching duration to time-to-aha-moment
@@ -888,6 +948,7 @@ walls:
     stage: 05_dark_patterns_trust_retention
     stpa: omitted
     if: Monthly user or revenue churn climbs into high single or double digits without clear visibility into why active customers are leaving.
+    cue: "Monthly logo churn stays above 5% while support tickets are quiet and exit-survey rows contain mostly blank or 'other' tags."
     forbid: NEVER ship an unmonitored one-click self-serve cancellation button without capturing qualitative exit conversations when monthly churn exceeds 5%.
     unless: Jurisdictions or payment-card mandates (e.g., California ARL or FTC Click-to-Cancel rules) legally requiring frictionless online cancellation, in which case use an optional post-cancel exit survey and follow-up email.
     instead: Route cancellation requests through human chat/email or structured exit triage so the team speaks with canceling users, resolves saveable friction, and fixes root onboarding causes.
@@ -905,6 +966,7 @@ walls:
     geo: global
     role: ux_designer
     if: Adapting an icon library, audio/video player, or time-tracking interface for Right-to-Left (RTL) languages such as Arabic, Hebrew, Persian, or Urdu.
+    cue: RTL visual QA shows Play triangles pointing left and circular clock hands rotating counter-clockwise.
     forbid: DO NOT apply blanket horizontal mirroring (scaleX(-1) or global RTL flip) to media playback controls, timeline scrubbers, or circular clock/timer icons when localizing for Arabic or Hebrew.
     unless: Linear reading-order navigation arrows, pagination chevrons, and text-aligned progress bars, which must flip to match RTL spatial progression.
     instead: "Mirror directional UI flow icons (back/forward chevrons, progress sliders, send arrows) while explicitly locking media transport (Play, FF, Rewind) and clockwise timer icons in LTR via dir='ltr'."
@@ -922,6 +984,7 @@ walls:
     geo: global
     role: product_manager
     if: Presenting quarterly roadmap trade-offs to enterprise sales or executive stakeholders who challenge why an account-specific enhancement was excluded.
+    cue: "Sales reps start asking for the exact spreadsheet weights and re-labeling single-account asks as 'platform blockers'."
     forbid: NEVER walk B2B sales stakeholders through weighted RICE or scoring spreadsheet formulas to justify why their strategic deal lost prioritization.
     unless: Unless running an internal product-engineering calibration where every participant shares market-wide accountability rather than single-account quota incentives.
     instead: "Present fixed capacity allocation buckets (\"portfolio pie\" across features, UX/tech debt, and reliability) and ask stakeholders to propose explicit one-for-one swaps against the top unscheduled items."
@@ -939,6 +1002,7 @@ walls:
     geo: global
     role: product_manager
     if: A fully powered A/B test on a major feature or UI overhaul finishes with statistically flat movement on the Overall Evaluation Criterion (OEC).
+    cue: "Post-readout deck shifts from OEC p-value to cherry-picked sub-metrics or frames 'no harm' as a green light to ship."
     forbid: "DO NOT roll out a flat, non-significant A/B test result to 100% of users under excuses like \"team morale,\" \"not hurting anyone,\" \"strategic bet,\" or \"future enabler.\""
     unless: Unless shipping is legally, security-, or accessibility-mandated regardless of conversion or engagement lift.
     instead: Hold a blameless learning review, keep the variant dark or remove the code, and test a sharper hypothesis in smaller increments if conviction remains.
@@ -956,6 +1020,7 @@ walls:
     geo: global
     role: product_manager
     if: A mature product accumulates dozens of banners, modals, tooltips, and niche features that clutter navigation and slow down engineering refactors.
+    cue: Engineers flag dead UI branches during routine refactors, and >3 modals or banners compete for attention on the same screen.
     forbid: NEVER treat legacy conversion placements or low-usage features as untouchable permanent fixtures just because an old A/B test or stakeholder once justified them.
     unless: Unless a low-frequency capability (e.g., quarterly compliance or audit export) demonstrably anchors high-value enterprise contract renewals.
     instead: Evaluate conversion and engagement at the end-to-end customer journey level, run periodic sunset audits, and actively remove low-impact features to protect core product focus.
@@ -973,6 +1038,7 @@ walls:
     geo: global
     role: product_manager
     if: Remote engineers or executives ask the PM to write a comprehensive requirements document first so developers can start coding immediately without discovery overhead.
+    cue: "Engineers receive a 20-page ticket spec cold and immediately ask 'why are we building this instead of X?' in grooming."
     forbid: NEVER author a detailed implementation PRD upfront as a substitute for collaborative discovery between product, design, and engineering.
     unless: Unless implementing a fixed statutory/regulatory rule or exact API parity task with zero UX, value, or technical uncertainty.
     instead: De-risk value, usability, feasibility, and viability together with the designer and tech lead using prototypes and spikes first, then write a concise PRD only to record validated decisions.
@@ -990,6 +1056,7 @@ walls:
     geo: global
     role: cro_analytics_agency
     if: Installing client-side experimentation tags (Optimizely, VWO, Convert, Adobe Target) on ecommerce or SEO-dependent landing pages to prevent Flash of Original Content (FOOC)
+    cue: Waterfall traces show critical CSS/images finishing at 2-3s while First Contentful Paint stalls flat until the snippet timeout.
     forbid: NEVER deploy sitewide synchronous opacity-0 anti-flicker body-hiding snippets with multi-second fallback timeouts to run client-side A/B tests over LCP hero elements
     unless: Unless a test targets exclusively below-the-fold components where targeted element-hiding replaces whole-body hiding without blocking initial LCP paint
     instead: "Use Chrome's native `<script blocking=\"render\">` for sub-50ms edge/head scripts, avoid altering the primary LCP element client-side, or move structural above-the-fold experiments to edge/server-side rendering"
@@ -1005,6 +1072,7 @@ walls:
     stage: 02_onboarding_paywall_activation
     stpa: wrong_regime
     if: Structuring SaaS pricing page tiers and annual discounts for a product whose users cluster into distinct identities (e.g., freelancers vs. agencies).
+    cue: Visitors toggle back and forth across pricing tiers and spend >60s hovering on feature-matrix tooltips before abandoning.
     forbid: "NEVER replace persona-anchored tier names with generic corporate labels (\"Solo,\" \"Team,\" \"Business\") or apply flat uniform discounts across all pricing tiers."
     unless: Strict horizontal enterprise procurement environments where legal/procurement teams demand standardized seat-based nomenclature.
     instead: Name tiers after customer identities (e.g., Freelancer, Agency, Studio) and calibrate tier/annual discounts via testing rather than uniform percentages.

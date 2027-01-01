@@ -1,5 +1,6 @@
 domain: music_audio_production
 pillar: 05-media-and-craft
+env: hybrid
 title: Music Production & Audio Mastering
 focus: Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Rolling off low- or high-frequency extremes on a parallel bus or on individual close, overhead, and room mics in a multi-mic drum kit.
+    cue: Engaging a minimum-phase high-pass filter on a parallel drum crush or close mic suddenly hollows out the low-mid punch when unmuted against the kit.
     forbid: NEVER substitute minimum-phase high-pass or low-pass filters for shelving cuts on a parallel path or apply them carelessly across correlated multi-mic drum tracks.
+    unless: Using linear-phase filters (with pre-ringing checked) or cutting strictly in non-overlapping bands with >=18 dB separation at the crossover.
+    instead: Use gentle shelving EQs on parallel paths, or apply identical matched-phase filtering across all correlated drum mics (or after summing to the drum bus).
     why: Unlike bells or shelves, a minimum-phase pass filter rotates phase rapidly near and past cutoff until it reaches 180 degrees of complete polarity reversal; summing that inverted region with the dry or correlated bleed signal at matching level causes destructive cancellation and creates a deep notch filter.
     proof: "Dan Worrall (\"F**k Tha Phase Police: Use Parallel EQ\", parts 1 and 3) demonstrating in PluginDoctor that a Pro-Q 3 minimum-phase high-pass filter hits 180 degrees of phase wrap and carves a deep cancellation notch when summed with the dry signal."
     src: https://www.youtube.com/watch?v=RL4KDVFlkUg
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Tone-shaping with bell or shelf filters on an existing parallel compression return or across correlated multi-mic drum channels.
+    cue: Engineers insert heavy latency-inducing linear-phase EQs on snare/overhead tracks for mild 3 dB bell tweaks and notice transient pre-ringing smear.
     forbid: DO NOT switch multi-mic drum tracks or parallel compression buses to linear-phase EQ—or avoid EQing parallel compressors—solely out of fear of bell or shelf phase cancellation.
+    unless: Extreme steep high-pass/low-pass crossovers (>18 dB/oct) are inserted on one path only and induce >90-degree phase rotation near the sum.
+    instead: Apply minimum-phase bells and shelves freely on parallel compression buses and individual drum mics to shape tone without latency overhead.
     why: Bell and shelf phase shifts depend on slope gradient, never approach 180 degrees at any gain, and bells have zero phase shift at their target frequency; forcing linear phase or refusing parallel-bus EQ adds latency-recalculation overhead and forfeits subtle dynamic EQ behavior on parallel compressors to avoid a cancellation notch that cannot occur.
     proof: "Dan Worrall (\"F**k Tha Phase Police: Use Parallel EQ\", parts 1-2) proving in PluginDoctor that an +18 dB minimum-phase bell has 0 degrees of phase shift at its center frequency and shelves never reach 180 degrees, so summing them in parallel yields clean curves without notches."
     src: https://www.youtube.com/watch?v=RL4KDVFlkUg
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Inserting all-pass filters on parallel buses or phase-rotation chains where the unprocessed dry signal remains summed at the output.
+    cue: "Inserting a \"flat\" all-pass phase-rotator plugin on a parallel bus unexpectedly carves out deep high-end or low-end roll-offs in the master sum."
     forbid: DO NOT sum or polarity-subtract an all-pass-filtered copy against the dry signal assuming its flat standalone frequency response stays flat in parallel.
+    unless: Intentional parallel phase-summing is deliberately used to synthesize a custom crossover, shelf, or comb-filter notch effect.
+    instead: Audition all-pass phase rotation strictly at 100% wet in series, or verify parallel sums in an analyzer like PluginDoctor before committing.
     why: An all-pass filter only measures flat in isolation; because it rotates phase toward 180 degrees past cutoff, summing it with the dry path yields a low-pass filter, subtracting it yields a high-pass filter, scaling it yields shelves, and cascading two all-pass stages (360-degree shift) creates bells, bandpasses, or notches.
     proof: "Dan Worrall (\"EQ Doesn't Cause Phase Shift...\", part 1) building low-pass, high-pass, high/low shelf, and bell/notch filters in Reaktor and PluginDoctor purely by summing, subtracting, and scaling all-pass filter outputs with the dry input."
     src: https://www.youtube.com/watch?v=1ormfTMYfv0
@@ -51,7 +61,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a music publisher has copyrighted a composition under the 1909 Copyright Act (17 U.S.C. §§ 1(e), 101(e)) and licenses a first record label to manufacture and distribute phonograph records.
+    cue: Music publisher prepares to sue an unlicensed second label over an older catalog hit and discovers no notice of use was ever recorded after the first license.
     forbid: "DO NOT delay filing a Copyright Office 'notice of use' after granting an initial phonorecord license on a 1909-Act musical composition."
+    unless: Composition is governed exclusively by post-1978 Copyright Act Section 115 compulsory-license rules where the 1909 notice-of-use forfeiture no longer applies.
+    instead: File the statutory Copyright Office notice of use immediately upon granting any first mechanical license under pre-1978/1909-Act compositions.
     why: "Under 17 U.S.C. §§ 1(e) and 101(e), a publisher's delay in filing the statutory 'notice of use' in the Copyright Office after its initial license (such as Norbay's 13-month lag after licensing Mercury Records) led the district court to enter summary judgment barring all infringement relief—forfeiting both the two-cent statutory per-record royalty and treble damages against an unlicensed second label."
     proof: "Norbay Music, Inc. v. King Records, Inc., 290 F.2d 617 (2d Cir. 1961) (citing district court summary judgment at 185 F. Supp. 253, 255, barring all statutory royalty and treble-damage relief for 'Slow Walk' due to delayed Copyright Office notice of use)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -62,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a recording artist or producer signs a recording or publishing deal transferring copyright ownership to a record company that later enters Chapter 11 bankruptcy as a debtor-in-possession.
+    cue: "Label agreement demands permanent \"worldwide in perpetuity\" copyright assignment in exchange for a small advance and unsecured percentage royalties."
     forbid: NEVER assign outright copyright ownership in your masters or compositions to a record label in exchange solely for an unsecured contractual promise of future royalties.
+    unless: Assignment is structured as an outright sale for full upfront cash buyout where zero ongoing royalty performance is expected.
+    instead: Retain copyright ownership via time-limited exclusive licenses with automatic reversion clauses upon label insolvency or unpaid-royalty default.
     why: In Chapter 11 reorganization, the bankrupt label as debtor-in-possession can use the Bankruptcy Code to reject its executory recording and royalty contracts with the artist while still transferring and selling the previously acquired copyrights to a rival record company—stripping the creator of both ongoing contract royalties and ownership.
     proof: "Jeffrey J. Thompkins v. Lil' Joe Records, Inc., 476 F.3d 1294 (11th Cir. 2007) (bankruptcy court confirmed reorganization rejecting all artist royalty contracts while selling the transferred copyrights to Lil' Joe Records)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -73,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a track incorporating a co-authored song has already been commercially released without clearance from all co-authors and the label or producers seek a post-hoc fix from one collaborator.
+    cue: Label legal tries to cure an uncleared sample or co-written hook after release by buying a back-dated assignment from just one co-writer.
     forbid: NEVER rely on a retroactive copyright ownership transfer from one co-author after release to cure an unauthorized use or sample against another co-author.
+    unless: A co-author executes a valid prospective non-exclusive license covering future exploitations (without wiping out accrued co-owner infringement claims).
+    instead: Obtain written license clearances from every known co-author (or confirm non-exclusive prospective license boundaries) prior to commercial distribution.
     why: "Obtaining a retroactive transfer from a single co-author after infringement has accrued does not automatically extinguish the non-consenting co-author's claim—exposing the performing artist, co-producers, and major publishing and distribution entities to federal appellate infringement litigation."
     proof: "Davis v. Blige, 505 F.3d 90 (2d Cir. 2007) (appellate question of first impression whether one song co-author's infringement action against Mary J. Blige, producers, Universal, and Warner-Tamerlane can be defeated by a retroactive ownership transfer from another co-author)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -84,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a music copyright holder licenses a commercial partner to press physical phonorecords solely for distribution as a bundled promotional premium with another retail product.
+    cue: Promotional LPs licensed only as product giveaways appear unbundled in retail discount bins while counsel drafts a copyright claim.
     forbid: DO NOT rely on federal copyright infringement claims against downstream resellers to enforce bundling or promotional-channel restrictions on physical records.
+    unless: Downstream copies were unlawfully manufactured or imported in violation of copyright rather than lawfully sold by an authorized licensee.
+    instead: Bind the direct commercial licensee with explicit liquidated-damages and channel-restriction covenants and sue that licensee for breach of contract.
     why: "Under the Copyright Act's first-sale principle (17 U.S.C. § 1), once the copyright owner authorizes the sale or disposition of physical records, copyright law gives zero further control over how purchasers unbundle or resell those individual copies; failing to sue the direct licensee for breach of contract leaves no viable copyright claim against downstream retailers."
     proof: Burke & Van Heusen, Inc. v. Arrow Drug, Inc., 233 F. Supp. 881 (E.D. Pa. 1964) (summary judgment for drug retailer that unbundled and resold LP records licensed to Beecham Products solely as a shampoo premium, because plaintiff pleaded copyright infringement rather than breach of contract).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -95,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a commercial music service or venue operator negotiates direct public-performance licenses from individual composers or publishers under a BMI Consent Decree Adjustable-Fee Blanket License.
+    cue: Venue budget spreadsheet projects zero annual BMI blanket dues after signing direct performance deals with indie BMI publishers.
     forbid: DO NOT model 100% direct-licensing deals with BMI songwriters or publishers as reducing your BMI adjustable-fee blanket license (AFBL) obligation to zero.
+    unless: Business abandons the AFBL blanket entirely and executes a pure per-program or 100% direct-source-licensed music catalog outside BMI coverage.
+    instead: Model BMI direct-licensing economics strictly against the reducible spread above the non-waivable AFBL Floor Fee per location.
     why: Under the AFBL fee structure, the Direct License Ratio discount applies only to the spread between the maximum Blanket Fee and the minimum Floor Fee (Blanket Fee minus Floor Fee); the non-reducible Floor Fee per location remains payable to BMI even if you directly license 100% of the BMI repertoire you perform.
     proof: Broadcast Music, Inc. v. DMX, Inc., 726 F. Supp. 2d 355 (S.D.N.Y. 2010) (BMI Consent Decree rate proceeding establishing that the AFBL Floor Fee is owed per location even if DMX directly licensed all BMI music it performed).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -106,7 +131,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When distributing, broadcasting, or defending unlicensed exploitation of remastered pre-1972 master recordings against original rightsholders.
+    cue: Broadcaster airs pre-1972 hits without master clearance assuming minor EQ, denoising, and tape transfer created a brand-new federal copyright.
     forbid: NEVER treat remastered editions of pre-1972 sound recordings as categorically eligible for new copyright protection that defeats underlying state-law claims as a matter of law.
+    unless: Remastering engineer introduces demonstrable, independently copyrightable original creative authorship approved under governing statutory/case law.
+    instead: Secure licenses from original pre-1972 master rightsholders (and comply with Classics Protection and Access Act rules) before exploiting remasters.
     why: In reversing summary judgment for CBS, the Ninth Circuit held that the district court erred in finding no genuine issue of material fact regarding the copyright eligibility of remastered sound recordings distributed by CBS, preserving potential liability under state-law copyrights for recordings originally fixed before 1972.
     proof: "ABS Entm't, Inc. v. CBS Corp., 900 F.3d 1113 (9th Cir. 2018) (reversing Central District of California summary judgment on remastered pre-1972 sound recordings)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -117,7 +145,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Attempting to cure stereo-to-mono balance shifts in an LCR mix by changing the DAW pan law from 0 dB to -6 dB center.
+    cue: Flipping pan law from 0 dB to -6 dB boosts hard-panned guitars in stereo while collapsing the mix to mono still drops them 6 dB relative to center vocals.
     forbid: NEVER switch to a -6 dB center pan law expecting it to fix LCR mono compatibility or prevent hard-panned tracks from dropping in mono.
+    unless: Mixing strictly for stereo-only playback where keeping perceived loudness constant across center-to-hard-pan sweeps is the only goal.
+    instead: Check LCR balance directly in mono via a utility sum plugin and adjust center-element levels or side-chain width rather than altering pan law.
     why: A -6 dB center pan law attenuates centered signals in stereo, not in the mono sum math; hard-panned signals still drop 6 dB when summed via (L + R) / 2 while center signals retain 0 dB change.
     proof: Dan Worrall proves in Reaper using a -14 dB sine wave that switching from 0 dB to a -6 dB center pan law stabilizes stereo pan sweeps but still leaves a hard-left tone dropping 6 dB in mono while center stays unchanged.
     src: https://www.youtube.com/watch?v=-fofVE9Q3fI
@@ -128,7 +159,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Positioning floor monitor wedges on a live stage for singers or musicians who need to hear themselves next to open microphones.
+    cue: Soundcheck feedback squeals get worse as the stagehand drags the wedge farther back from the singer and pushes the monitor fader higher to compensate.
     forbid: "DO NOT push stage monitor wedges farther away from a vocalist's microphone to stop feedback; place monitors as close to and on-axis with the performer as possible."
+    unless: Stage setup uses omni microphones where wedge proximity fails, requiring IEMs or radical acoustic isolation.
+    instead: "Position monitor wedges close and directly on-axis to the performer's mic null (e.g., 180 deg behind a cardioid capsule) or switch to in-ear monitors."
     why: Moving a monitor wedge away from the vocalist forces you to turn the speaker up much louder so the performer can hear it, which raises overall acoustic energy on stage and lowers maximum gain before feedback.
     proof: "Audio University (Kyle), 'How To Eliminate Microphone Feedback | 5 Must-Know Tips' — calls moving stage monitors far from the microphone 'counterproductive' and recommends placing wedges as close and on-axis to the vocalist as possible (or using IEMs)."
     src: https://www.youtube.com/watch?v=z2ceO8D_MUw
@@ -139,7 +173,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring record label advances, 360 deal recoupment projections, or master-catalog acquisition cash flows
+    cue: Acquisition model projects 100% of SiriusXM and Pandora digital performance royalties flowing to recoup an unrecouped artist advance balance.
     forbid: "NEVER include SoundExchange's 45% featured-artist statutory royalty stream in label recoupment waterfalls or advance collateral calculations"
+    unless: Modeling non-US neighboring-rights collections in territories where statutory splits legally flow through the master owner under local contract.
+    instead: "Exclude SoundExchange's 45% featured-artist and 5% fund shares entirely from label recoupment waterfalls, modeling only the 50% owner share."
     why: Unlike interactive streaming or physical sales routed through the label, the 45% featured-artist share under § 114 is paid directly by SoundExchange and is legally non-recoupable against unrecouped artist advances, overstating recoverable master collateral if modeled at 100%.
     proof: "17 U.S.C. § 114 / SoundExchange Licensing 101: federal statute mandates non-interactive digital performance royalties (SiriusXM, Pandora, webcasters) split 50% to the Sound Recording Copyright Owner, 45% paid directly to Featured Artists, and 5% to AFM/SAG-AFTRA funds—bypassing label accounting entirely."
     src: https://www.soundexchange.com/service-provider/licensing-101/
@@ -150,7 +187,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting recording, bailment, or archival custody agreements governing physical master ownership and casualty insurance
+    cue: Vault custody contract grants the label sole discretion over casualty insurance claims with zero obligation to report physical master losses.
     forbid: DO NOT permit custodial rights-holders to collect third-party casualty insurance or settlement payouts on destroyed master archives without mandatory creator disclosure and loss accounting.
+    unless: Master transfers are outright no-royalty buyouts with zero ongoing artist accounting or reversion interest in physical tape preservation.
+    instead: Include mandatory creator notification, asset-inventory audit rights, and pro-rata insurance/settlement pass-through clauses in custodial master agreements.
     why: "Confidential insurance payouts create a perverse financial buffer: custodians monetarily recover from physical destruction while concealing the loss for over a decade, delaying artist-led searches for surviving safety copies, session reels, or third-party stems before remaining secondary copies degrade or vanish."
     proof: "Following the June 2008 Building 6197 fire, Universal Music Group kept the destruction of ~500,000 song titles largely secret from the public and affected artists for 11 years until Jody Rosen's June 11, 2019 New York Times Magazine exposé, while recovering roughly $150 million via insurance claims and legal settlements."
     src: https://www.khpslaw.com/recent-news/artists-sue-over-recordings-ruined-in-fire/
@@ -161,7 +201,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating legal deterrence and collective remedies for creators entrusting irreplaceable physical masters to major labels or aggregators
+    cue: Counsel banks on collective class-action leverage for vault safety despite hundreds of bespoke, non-uniform legacy artist recording contracts.
     forbid: NEVER rely on post-loss class-action litigation to deter custodial archival negligence when underlying creator-custodian contracts use heterogeneous individual terms.
+    unless: Affected creators share strictly standardized, identical form agreements meeting Rule 23 commonality and predominance requirements.
+    instead: Enforce individual physical inspection rights, digital-backup escrow mandates, and uniform bailment/arbitration remedies directly in recording contracts.
     why: Even catastrophic destruction of 100k+ master tapes fails class certification when bailment duties, royalty triggers, and ownership clauses differ across thousands of bespoke contracts—forcing each artist or estate into prohibitive individual suits while leaving systemic custodial negligence unpunished.
     proof: In Soundgarden et al. v. UMG Recordings, Inc. (Case No. 2:19-cv-05449-JAK-JPR, filed June 21, 2019 for >$100 million after the 2008 UMG vault fire), U.S. District Judge John Kronstadt dismissed the class action in April 2020 because vastly different individual recording contracts prevented generalized collective claims.
     src: https://www.courthousenews.com/wp-content/uploads/2020/04/UMGsuit.pdf
@@ -174,6 +217,7 @@ walls:
     geo: global
     role: luthier
     if: Fitting or resetting a friction-wedged spruce soundpost inside an arched bowed string instrument
+    cue: Soundpost requires heavy mallet taps to wedge upright during humid summer bench setup.
     forbid: NEVER cut or wedge a violin, viola, or cello soundpost tightly during peak summer humidity without leaving seasonal winter clearance.
     unless: Unless the instrument is kept year-round in a strictly climate-controlled 45%–50% RH studio or museum case.
     instead: Fit the soundpost in controlled 45% RH conditions with light vertical slip tension so it stays upright under string load without distorting the arch, and keep separate slightly shorter winter vs. summer posts for players in extreme seasonal climates.
@@ -188,7 +232,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When inspecting mastered commercial or self-produced waveforms exhibiting tilted flat-top peaks across CD rips and YouTube streams.
+    cue: Zooming into a finished master waveform reveals razor-straight flat tops tilted at a 30-degree angle riding up and down the low-frequency bass wave.
     forbid: "NEVER assume 'diagonal clipping' (sloped flat-tops) on a finished master waveform is a master-bus limiter bug or lossy platform encoding artifact."
+    unless: Identical sloped flat-tops are absent in uncompressed master stems and appear exclusively after a faulty hardware/software output clipper.
+    instead: Trace clipped transients back to individual mix stems (horns, drums, synths) using stem metering before blaming the mastering limiter or DSP codec.
     why: Linearly summing an already clipped or hard-limited high-frequency instrument onto an unclipped low-frequency bass waveform forces the clipped flat-tops to follow the slope of the bass curve, proving the clipping occurred upstream on an individual stem rather than at the master output or transcoder.
     proof: "Waveform forensic check comparing a 2002 pop CD rip against its YouTube Vevo stream: identical diagonal flat-tops occurred because a clipped high-frequency brass waveform was summed onto an unclipped triangular low-frequency bass waveform during mixing."
     src: https://sound.stackexchange.com/questions/39465/diagonal-clipping-in-recent-pop-music-productions
@@ -200,7 +247,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When finalizing a mix/master destined for vinyl pressing or maximizing headroom inside a fixed digital 0 dBFS ceiling.
+    cue: Correlation meter dips negative on sub-60 Hz bass notes or lathe preview flags excessive vertical groove excursion on loud kick-bass passages.
     forbid: NEVER leave un-attenuated sub-30 Hz or uncentered/out-of-phase extreme bass energy in a final mix bound for vinyl lacquer cutting or tight digital peak ceilings.
+    unless: Special audiophile digital-only release targets calibrated subwoofers with ample 0 dBFS headroom and will never be pressed to vinyl.
+    instead: High-pass extreme inaudible sub-bass below ~30 Hz (and mono-sum bass below ~100-150 Hz) before lacquer cutting or final limiting.
     why: Extreme low frequencies carry far more energy than treble and generate large groove excursions—especially when uncentered or out of phase—throwing the playback stylus out of the vinyl groove, shrinking lacquer cut volume and side playback duration, and burning digital headroom on inaudible sub-30 Hz energy.
     proof: "Vinyl cutting and digital ceiling physics: extreme/out-of-phase sub-bass throws turntable needles out of the groove, cuts lacquer volume and record-side length, and wastes digital 0 dBFS headroom below ~30 Hz."
     src: https://sound.stackexchange.com/questions/34710/why-some-people-high-pass-and-low-pass-in-final-mixing-and-why-some-dont
@@ -212,7 +262,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Deciding whether to insert an EQ directly on a channel or split dry and EQ-only paths in parallel during mixing.
+    cue: Mixer builds an extra parallel aux bus holding only a static -6 dB compensated EQ plugin with zero dynamics or saturation processing.
     forbid: DO NOT bus a track to a standalone parallel EQ channel with no dynamics processing expecting unique tone-shaping behavior unavailable from an inline channel EQ.
+    unless: The parallel path is specifically driven through nonlinear saturation, compression, or stereo widening alongside the EQ.
+    instead: "Insert EQ directly inline on the channel strip or inside the parallel compressor's return chain rather than running a standalone parallel EQ bus."
     why: Unlike parallel compression, parallel EQ does not fundamentally alter dynamic transfer behavior—it only scales down boost/cut magnitude while slightly narrowing bell Q or nudging shelf corners, adding -6 dB gain compensation and routing clutter for zero sonic benefit over inline EQ.
     proof: "Dan Worrall (\"F**k Tha Phase Police: Use Parallel EQ\", part 2) comparing parallel summed bell and shelf curves (-6 dB compensated) against inline channel EQ and advising against standalone parallel-only EQ buses."
     src: https://www.youtube.com/watch?v=RL4KDVFlkUg
@@ -226,6 +279,7 @@ walls:
     geo: global
     role: audio_sound_engineer
     if: Exporting 16-bit or 24-bit WAV masters destined for AAC, Ogg Vorbis, MP3 transcoding, or consumer smartphone DAC playback.
+    cue: DAW sample meter peaks at -0.1 dBFS while an oversampled True Peak meter flashes +1.5 dBTP reds.
     forbid: NEVER set the mastering brickwall limiter ceiling to 0.0 dBFS sample peak without oversampled True Peak limiting.
     unless: Intermediate 32-bit floating-point stems staying strictly inside a DAW before final D/A conversion or lossy distribution encoding.
     instead: Engage 4x oversampled True Peak limiting and lock the output ceiling at -1.0 dBTP (or -2.0 dBTP for masters louder than -14 LUFS).
@@ -242,6 +296,7 @@ walls:
     geo: global
     role: audio_sound_engineer
     if: Deploying subwoofers at a live club, outdoor festival, or theater venue with wide stage frontage.
+    cue: Walking laterally across the front row reveals booming bass center-aisle and dead low-end pockets off-axis.
     forbid: NEVER stack mono subwoofers strictly in far-left and far-right clusters without center-coupling, arc delay, or cardioid/gradient arraying.
     unless: Narrow club stages under 2.5 meters wide where L/R subwoofer spacing stays well under half a wavelength across the crossover band.
     instead: Center-cluster subwoofers into a coupled mono block (or deploy a time-delayed horizontal arc or cardioid array) and verify off-axis coverage with measurement mics.
@@ -255,7 +310,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When valuing deep indie catalogs, production libraries, or aggregator portfolios with thousands of low-velocity tracks
+    cue: "Catalog valuation aggregates pennies from 50,000 tracks averaging 300 annual plays each without applying Spotify's 1,000-stream threshold filter."
     forbid: DO NOT underwrite long-tail catalog acquisitions using historical micro-royalty tail tracks that fall below DSP minimum annual stream thresholds
+    unless: Acquisition focuses on platforms or sync/PRO performance pools with zero minimum annual stream thresholds per track.
+    instead: Filter out tracks below DSP annual monetization cliffs (e.g., <1,000 streams/12 months) and deduct fixed distribution overhead before valuing tail cash flows.
     why: Aggregate streaming models that sum sub-1,000-stream tracks assume continuous micro-monetization, but DSP demonetization cliffs zero out 100% of revenue on tracks below the annual play threshold while keeping distribution and metadata admin costs fixed.
     proof: "Spotify Royalty Modernization Policy (effective early 2024): tracks must achieve at least 1,000 streams in the previous 12 months to generate recorded music royalties on Spotify, reallocating tens of millions of dollars from sub-threshold long-tail tracks back into the general pro-rata pool."
     src: https://artists.spotify.com/en/blog/modernizing-our-royalty-system
@@ -268,6 +326,7 @@ walls:
     geo: global
     role: audio_sound_engineer
     if: Surgically notch-filtering boxy resonances or room modes on percussive drum channels or transient-heavy tracks during mixing.
+    cue: "Kick and snare hits develop a soft 'whoosh' or pre-chirp smear just ahead of the transient attack."
     forbid: DO NOT apply narrow, high-Q cuts using a linear-phase EQ on sharp percussive transients like kick, snare, or acoustic plucks.
     unless: Parallel-processed sub-mixes (e.g., parallel drum compression or frequency-split crossovers) where relative phase coherence across summed dry/wet paths outweighs transient pre-ringing.
     instead: Use a standard minimum-phase digital or analog EQ for drum and transient corrective cuts, reserving linear-phase EQ strictly for gentle broad mastering or parallel-bus splits.
@@ -283,6 +342,7 @@ walls:
     geo: global
     role: audio_sound_engineer
     if: Preparing and exporting final stereo audio masters specifically for 12-inch or 7-inch vinyl lacquer cutting and pressing.
+    cue: Correlation meter dips negative below 200 Hz or Lissajous scope shows wide vertical side energy.
     forbid: NEVER deliver a vinyl cutting master containing wide stereo or out-of-phase sub-bass frequencies below 150-300 Hz.
     unless: Digital-only streaming/CD masters where mechanical vinyl lathe excursion and turntable stylus tracking limits do not apply.
     instead: Engage an elliptical filter (mid-side high-pass on the Side channel) to sum frequencies below 150-250 Hz to mono and control sharp 6-12 kHz sibilance before sending files to the cutting engineer.
@@ -298,6 +358,7 @@ walls:
     geo: global
     role: luthier
     if: Fretting or refretting a guitar or mandolin fingerboard, especially on dense ebony or unreinforced vintage necks
+    cue: Fret tangs require excessive hammering into tight ebony slots and neck relief flattens toward backbow.
     forbid: DO NOT hammer standard barbed fretwire into tight or dense ebony/maple fret slots without gauging slot kerf and tang compression.
     unless: Unless deliberately applying controlled tang compression to pull a forward-bowed, truss-rod-less vintage neck straight.
     instead: Test-fit a sample fret tang in the saw kerf, open overly tight slots to match the tang width, or shave/trim fret tang barbs with a fret barber tool before seating so each fret drops in without wedging the fingerboard lengthwise.
@@ -313,6 +374,7 @@ walls:
     geo: global
     role: luthier
     if: Installing or re-attaching a pickguard onto a steel-string acoustic guitar top
+    cue: Celluloid pickguard edges curl upward slightly or finish puckers along the perimeter seam.
     forbid: DO NOT glue celluloid or shrink-prone plastic pickguards directly onto a bare or freshly finished acoustic spruce soundboard.
     unless: Unless building a period-authentic museum replica where historical celluloid is specifically commissioned and isolated with removable barrier tape.
     instead: Use dimensionally stable acrylic, polycarbonate, or Mylar-backed self-adhesive pickguards applied over cured top finish (not bare spruce), or replace curling vintage celluloid guards before they deform the soundboard.
@@ -328,6 +390,7 @@ walls:
     geo: global
     role: audio_sound_engineer
     if: Applying steep 24 to 48 dB/octave high-pass filters on already-mixed buses or dense masters at 30-50 Hz to reclaim headroom before limiting.
+    cue: Master peak meter jumps 1-3 dB higher right after engaging a steep 30-50 Hz high-pass filter.
     forbid: NEVER slam steep-slope high-pass filters onto square-ish bass synths or full masters expecting peak dBFS levels to drop automatically.
     unless: Purely removing sub-20 Hz DC-like mic-stand rumble on sparse vocal or acoustic tracks using linear-phase or gentle 6-12 dB/oct filters.
     instead: Apply gentle 6 to 12 dB/octave high-pass filters or subtle low shelves early on individual tracks (20-30 Hz) and inspect True Peak meters afterward instead of assuming peak reduction.

@@ -1,5 +1,6 @@
 domain: public_speaking_persuasion_debate
 pillar: 05-media-and-craft
+env: wicked
 title: Public Speaking & Rhetoric
 focus: Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When operating over military, emergency, or disciplined voice-procedure radio nets where prowords carry binding operational semantics.
+    cue: Operators mix casual conversational phrasing into tactical voice checks or hesitate when artillery fire-control nets are active.
     forbid: "NEVER say \"Repeat\" to ask a speaker to restate an unclear transmission over tactical, aviation, or operational voice radio."
+    unless: Operating on an internal civilian intercom or non-tactical channel with zero fire-support or ordnance integration.
+    instead: "Use the standard proword 'Say again' when asking a station to retransmit an unclear or missed voice message."
     why: "In formal voice procedure, \"Say again\" requests retransmission of the last message, whereas \"Repeat\" is a reserved command meaning repeat the previous artillery fire mission; using conversational \"repeat\" on a live net risks triggering an unintended fire command or halting operations."
     proof: "Standard military and radio voice procedure prowords (\"Say again\" vs. \"Repeat\" artillery fire command) documented in English.SE \"Why use the word 'copy' in 'do you copy that'?\"."
     src: https://english.stackexchange.com/questions/24061/why-use-the-word-copy-in-do-you-copy-that
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When challenging unflattering newspaper or media accounts of criminal history or public-record conduct under Texas tort law.
+    cue: Draft complaint counts rely on false-light embarrassment allegations because the challenged news story is substantially true.
     forbid: "DO NOT plead false-light invasion of privacy in Texas to bypass defamation's established procedural safeguards against media reporting."
+    unless: Litigating in a jurisdiction whose state courts or statutes explicitly recognize the false-light invasion-of-privacy tort.
+    instead: Plead defamation (libel or slander) directly with actual-malice or negligence proof meeting Texas statutory notice and privilege limits.
     why: "The Texas Supreme Court refuses to recognize the tort of false-light invasion of privacy because it substantially duplicates defamation while stripping away defamation's procedural limitations and defenses."
     proof: Cain v. Hearst Corp., 878 S.W.2d 577 (Tex. 1994) (answering Fifth Circuit certified question in the negative)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a business manager directs racial slurs at a minority patron alongside ad hoc rules, longer waits, or higher fees
+    cue: Customer complaints mention racial epithets alongside sudden dress-code enforcement, selective wait times, or unexplained upcharges.
     forbid: "NEVER treat a manager's racial slurs toward a patron as legally insulated just because slander and emotional-distress claims fail"
+    unless: The remark is an isolated, unverified off-site statement by a non-supervisory peer with zero differential fees, rules, or service disparity.
+    instead: Escalate reported manager slurs immediately, preserve service-log parity audits, and settle or remediate discrimination and supervision claims.
     why: Even if slander, false light, and IIED/NIED claims are dismissed under Rule 12(b)(6), explicit slurs reported to management paired with unequal service sustain racial discrimination and negligent hiring, training, and supervision claims into discovery.
     proof: "Warren v. Warrior Golf Capital, LLC (E.D. Tenn. 2015-08-25): GM John Stallings directed racial slurs at patron Edward Warren alongside higher fees and ad hoc dress rules; slander, false light, and IIED were dismissed, but racial discrimination and negligent hiring/training/supervision survived to discovery."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When branding or renaming a licensed CPA firm that operates in an Alternative Business Structure with consulting or finance affiliates
+    cue: Marketing mockups prepend a holding-company or consulting acronym ahead of Certified Public Accountants on attest letterhead.
     forbid: "NEVER prepend a non-licensed affiliate's or network's acronym before a licensed firm's title when non-licensed entities share that prefix"
+    unless: Every entity sharing that acronym prefix holds an active CPA firm license in the regulating jurisdiction.
+    instead: "Keep the licensed CPA firm's legal name free of shared affiliate prefixes and disclose network affiliation only via compliant footer taglines."
     why: "Professional licensing boards enforce strict anti-deception rules (N.C. Admin. Code Tit. 21, 8N.0307) and ban shared prefixes like 'RSM' because they can mislead the public into believing every affiliate using that prefix is a lawful CPA firm."
     proof: "McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Court of Appeals affirmed the NC CPA Board's declaratory ruling rejecting a rename to 'RSM McGladrey & Pullen, LLP, Certified Public Accountants' under N.C. Admin. Code Tit. 21, 8N.0307 because 'RSM' was shared with non-CPA affiliate RSM McGladrey, Inc."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When seeking regulatory approval to signal global network ties in a licensed professional firm's official public name"
+    cue: Brand guidelines reuse identical logo prefixes and domain names across both licensed attest LLPs and unlicensed advisory LLCs.
     forbid: "DO NOT assume appending 'Certified Public Accountants' to a co-branded firm name cures public deception caused by an affiliated non-CPA prefix"
+    unless: Applicable state accountancy board rules explicitly permit shared network prefixes with prominent non-CPA disclaimers.
+    instead: Obtain a formal state-board declaratory ruling on proposed naming and keep unlicensed consulting affiliates under separate non-CPA brands.
     why: Even though the licensed firm itself performs legitimate audit and attest work, regulators evaluate the public impression created across the entire shared brand prefix and reject the name if consumers could infer unlicensed affiliates are licensed.
     proof: "McGladrey & Pullen v. Bd. of Certified (N.C. Ct. App. 2005-07-19): Despite McGladrey & Pullen, LLP being a licensed NC CPA firm and including 'Certified Public Accountants' in the proposed name, the Board, Superior Court, and Court of Appeals barred the 'RSM' prefix under N.C. Admin. Code Tit. 21, 8N.0307."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting motions in limine, jury instructions, or arbitration panel directives to quarantine prejudicial or unreliable evidence
+    cue: Trial strategy relies on objecting after damaging testimony lands and asking the judge for a generic strike-that instruction.
     forbid: NEVER rely on bare post-hoc instructions to disregard inadmissible evidence without pre-exposure forewarning and substantive unreliability grounds
+    unless: The dispute is a bench trial where the judge is trained to exclude inadmissible exhibits purely on the legal record.
+    instead: Pair motions in limine to exclude before exposure with a pre-warning, concrete unreliability grounds, and explicit juror commitment.
     why: "Bare post-exposure commands ('disregard') trigger psychological reactance and leave the encoded memory un-quarantined, producing equal or higher conviction rates than making no objection at all unless paired with prior suspicion, rationale, and commitment."
     proof: "Joseph (2010, Psi Chi Journal, N = 92): post-hoc admonition alone doubled guilty verdicts vs. control (50% vs. 25%, matching 52.2% admissible), whereas adding pre-trial warning + unreliability reason cut convictions to 34.8%; in PMC11761953 Study 2 (N = 624), Standard Practice yielded 46.5% guilty vs. 37.2% for a 4-component package (p = 0.049)."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11761953/
@@ -81,7 +100,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When calibrating conversational strategy in panels, interviews, sales calls, or debates where both a direct partner and an audience observe
+    cue: "Speakers pivot away from the interviewer's thread to deliver rehearsed soundbites aimed at the room or transcript readers."
     forbid: DO NOT optimize a 1-on-1 persuasion or Q&A exchange using criteria that impress passive third-party spectators rather than your direct interlocutor
+    unless: The format is a broadcast debate or panel solely scored by silent audience votes with zero follow-up stake from the questioner.
+    instead: Ask genuine follow-up questions that invite your direct partner to elaborate rather than delivering polished monologues for onlookers.
     why: Third-party observers judge conversations by extracting interesting answers—liking high question-responders more—while remaining blind to the personal validation felt by the person being asked; modeling 1-on-1 behavior on spectator impressions makes you under-ask and lose direct-partner liking.
     proof: In Huang et al. (2017, JPSP Study 2A N=338 & Study 2B N=612 observers), direct partners liked high question-askers more (M=6.02 vs. 5.79, p=.001, d=.27), whereas third-party transcript readers showed zero liking gain for high askers (B=-.04, p=.240; interaction t(1669)=3.25, p=.001) and instead liked high question-responders more (B=.08, p=.041; interaction t(1670)=4.02, p<.001).
     src: https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf
@@ -93,7 +115,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When training language models as scalable-oversight assistants on long-context reading comprehension or complex tasks that judges cannot directly verify.
+    cue: Evaluation logs show single-advisor persuasiveness scores rising while ground-truth accuracy on hard questions stays flat.
     forbid: NEVER optimize an unopposed single-advisor model to persuade a judge via self-play expecting evaluator truth-finding accuracy to improve.
+    unless: The human or automated judge can independently inspect and verify the full ground-truth evidence in real time.
+    instead: Train oversight models via two-sided zero-sum debate self-play where an opposing debater challenges every unverified claim.
     why: Training models to win two-sided self-play debates induces stronger, more informative arguments that raise LLM judge accuracy, whereas training single-sided consultancy models to persuade a judge without an opposing debater shows no relationship between persuasion optimization and improved judge accuracy because persuasive polish goes unchecked by counter-evidence.
     proof: Training Language Models to Win Debates with Self-Play Improves Judge Accuracy (long-context reading comprehension self-play vs. consultancy baselines)
     src: http://arxiv.org/abs/2409.16636v1
@@ -104,7 +129,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When attempting to persuade entrenched users holding strong prior beliefs (such as anti-immigration sentiment on Twitter) through repeated automated or human social-network interactions.
+    cue: "Account replies draw sharper tribal slurs or defensive doubling-down immediately after liking and rebutting a user's post."
     forbid: "NEVER combine direct counter-attitudinal arguing with social contact endorsements such as liking a target's posts inside polarized echo chambers."
+    unless: The target user is actively seeking counter-arguments in an open deliberation forum rather than an echo chamber.
+    instead: "Use pacing-and-leading: acknowledge shared ground or initially match stance before gradually introducing counter-perspectives."
     why: "Posting purely opposing arguments paired with social liking triggers psychological reactance rather than receptivity: in a longitudinal Twitter field experiment, arguing with contact was the least effective treatment and consistently caused a backfire effect that increased extreme anti-immigration language relative to controls, whereas pacing-and-leading (initially matching the user's stance before gradually introducing opposing content) with contact was most effective."
     proof: Mitigating the Backfire Effect Using Pacing and Leading (longitudinal Twitter field experiment on anti-immigration sentiment)
     src: http://arxiv.org/abs/2008.00049v1
@@ -115,7 +143,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Preparing rebuttal talking points, debate counters, or defense opening statements against sticky hostile labels or false allegations
+    cue: "Draft rebuttal scripts open with 'Contrary to my opponent's claim that I am...' or splice the rival's attack clips."
     forbid: "NEVER repeat or negate an opponent's accusation, label, or scandal soundbite to refute it directly"
+    unless: A court or formal audit requires a line-by-line factual denial of a specific sworn allegation in the record.
+    instead: "Reframe immediately around your own affirmative values and evidence without quoting or echoing the opponent's attack label."
     why: "Comprehending a negated proposition ('I am not a crook / not reckless') requires activating the accused frame in working memory first, while the negation marker decays faster than the core association and reinforces the attacker's mental network."
     proof: "Lakoff's 'Don't Think of an Elephant!' analysis (The Guardian, 2017): in 2016 US election ads, the Clinton campaign spliced Trump's own words and scandals to refute him, repeatedly activating his frame; cognitive framing research shows negating a label leaves the core schema active."
     src: https://www.theguardian.com/science/head-quarters/2017/jul/20/the-power-of-framing-its-not-what-you-say-its-how-you-say-it
@@ -126,7 +157,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When countering a rival in public debate or campaigning who makes audacious, sweeping falsehoods to time-constrained audiences.
+    cue: "Briefing memos dismiss a rival's wild talking point as too absurd to dignify with a response while media clips amplify it."
     forbid: "NEVER assume an opponent's claim will self-destruct in the public's mind simply because the fabrication is colossal and obviously false."
+    unless: The audience consists of domain specialists with dedicated time and direct access to verify primary source records.
+    instead: Pre-bunk and actively dismantle big falsehoods using crisp, memorable counter-proofs and concrete everyday analogies.
     why: "Busy listeners lack time to verify detailed programs and suffer an incredulity bias—\"it's impossible that person is lying so colossally, I wouldn't do it\"—causing massive falsehoods to pass unpunished unless actively dismantled."
     proof: "IE Insights (\"Public Speaking Tricks Politicians Use\", part 2) identifying the \"size of the lie\" and voter time scarcity as core reasons politicians get away with twisting reality."
     src: https://www.youtube.com/watch?v=jtgV7QhPrIA

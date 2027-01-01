@@ -1,5 +1,6 @@
 domain: gamedev_media_creator
 pillar: 05-media-and-craft
+env: wicked
 title: Game Dev, Film & Virtual Economies
 focus: Netcode cheats, virtual hyperinflation, development hell & box-office flops
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Lockstep RTS multiplayer simulations or input-log replay systems targeting heterogeneous hardware, compilers, or build settings.
+    cue: Replay or lockstep checksum hashes diverge across PC and console builds after a few minutes of identical input playback despite matching frame counts.
     forbid: NEVER assume IEEE-754 compliance alone enables cross-platform deterministic lockstep networking or input-only replay sharing across differing CPUs, compilers, or optimization flags.
+    unless: All clients run identically compiled binaries on identical CPU instruction sets with strict IEEE-754 rounding and deterministic math libraries.
+    instead: Use fixed-point integer math or deterministic software-emulated math, pin identical compiler flags and builds, or switch to server-authoritative state sync.
     why: Floating-point determinism holds only across identically compiled binaries executing on matching instruction sets and IEEE-754-compliant architectures; differing CPUs, compilers, or optimization settings cause floating-point divergence that desynchronizes lockstep state and breaks cross-platform input replays.
     proof: Gas Powered Games (Demigod, Supreme Commander 1 & 2 homogeneous PC/360 lockstep) vs MotoGP failing to share input-only replays between Xbox and PC.
     src: https://gamedev.stackexchange.com/a/14779
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Simulating or monitoring economies under adaptive inflationary expectations where rising realized inflation accelerates expected inflation.
+    cue: Log-price plots bend upward faster than straight exponential lines while velocity of money accelerates alongside widening bid-ask spreads.
     forbid: NEVER model expectation-driven hyperinflation as smooth exponential growth once realized price growth positively feeds back into expected growth.
+    unless: Expectations remain anchored to an exogenous credibly backed peg or inflation stays low enough that adaptive feedback stays sub-linear.
+    instead: Fit inflation trajectories using a power-law finite-time singularity model with critical crash time t_c and feedback exponent rather than exponential curves.
     why: Positive feedback between realized and expected growth rates converts generalized Cagan dynamics into a nonlinear ODE exhibiting a power-law finite-time singularity at critical time t_c, terminating in an abrupt unsustainable crash rather than smooth exponential growth.
     proof: Finite-Time Singularity Signature of Hyperinflation (Germany 1920-1923, Hungary 1945-1946, Peru, Bolivia)
     src: http://arxiv.org/abs/physics/0301007v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Monetizing short-form video or creator content through a platform revenue program capped by a static dollar pool rather than ad-auction share.
+    cue: Platform-wide view counts hit record highs while per-1,000-view creator payouts steadily drop week over week without any drop in viewer retention.
     forbid: DO NOT underwrite creator studio overhead or content production budgets on platform Creator Funds that distribute a fixed monetary pool across all views.
+    unless: The platform contracts a guaranteed minimum RPM floor or caps total eligible creator impressions inside the payout pool.
+    instead: Tie creator monetization to dynamic ad-revenue share, direct sponsorships, or fixed-CPM brand contracts rather than an uncapped-denominator pool.
     why: "Fixed-pool payouts create negative economies of scale: because the dollar numerator is capped while total creator supply and views compound, aggregate platform growth mathematically dilutes every individual creator's RPM regardless of viewership gains."
     proof: "TikTok's original fixed-pool Creator Fund suffered plunging per-1,000-view RPMs down to pennies as total platform views scaled exponentially against a static payout pot, forcing TikTok to phase out the fund for the dynamic Creator Rewards Program (Brandeal)."
     src: https://brandeal.ai/en/blog/tiktok-creator-rewards-program-explained
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When running the client in windowed mode and dragging the title bar pauses client frame processing and state packets without server-side hit validation.
+    cue: Combat logs show players taking zero damage during active melee or AoE hits right before their client heartbeat resumes with zero packet loss.
     forbid: DO NOT let client render-loop stalls, OS window-drag modal loops, or client-gated heartbeat timeouts suspend server-side damage resolution.
+    unless: The session is single-player offline or a cooperative host-paused lobby where no adversarial PvP or competitive state exists.
+    instead: Advance server simulation ticks independently of client ACKs and drop or timeout stale client movement packets instead of pausing damage resolution.
     why: Dragging a windowed OS title bar enters a synchronous modal UI loop that freezes the client main thread; if the server waits on client state acknowledgments or trusts client-side collision updates, players freeze their window to gain on-demand PvP/PvE invulnerability.
     proof: "Amazon Game Studios New World (Oct-Nov 2021 post-launch): players discovered that playing in windowed mode and dragging or holding the game window frame rendered their characters invulnerable during PvP and PvE encounters, requiring emergency patching alongside chat HTML crash exploits."
     src: https://www.ibtimes.com/new-worlds-auction-house-disabled-over-gold-duplication-exploit-3329264
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When a global transfer-disable flag rejects debit calls in company/town-upgrade or escrow flows without aborting the associated reconnect-reimbursement path.
+    cue: Economy telemetry shows currency sink failures alongside rising reconnect-credit log entries or identical refund timestamps across guild wallets.
     forbid: DO NOT deploy an emergency kill-switch on currency transfers without auditing rollback and refund handlers on every adjacent gold-spending state machine.
+    unless: Every spending, escrow, and rollback handler verifies a signed debit receipt before issuing any refund or credit.
+    instead: Gate the entire transaction lifecycle at the entry point and freeze pending escrow, cancellation, and reconnect-refund handlers before toggling transfer kill-switches.
     why: Blocking currency transfers mid-transaction causes the initial gold debit to fail silently while still leaving the state machine eligible for a cancellation or reconnect refund, instantly turning the anti-dupe kill-switch into a zero-cost gold-printing exploit.
     proof: "Amazon Game Studios New World (Nov 2, 2021): immediately after Community Manager \"Luxendra\" disabled all wealth transfers (\"Coin transferal disabled\"), players discovered initiating a company town upgrade (e.g., kitchen) took no gold and failed to start, yet reconnecting credited the upgrade cost straight into the company wallet."
     src: https://www.dexerto.com/new-world/new-world-disables-trading-post-gold-duplication-exploit-1689147/
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A primary GPS-locked PTP Grandmaster loses satellite lock, drifts on its local oscillator during holdover, and subsequently regains GNSS lock during a live show.
+    cue: Grandmaster lock telemetry shows GNSS holdover drift exceeding microseconds while PLL step-mode or fast-lock is enabled ahead of satellite re-acquisition.
     forbid: "DO NOT allow a PTP Grandmaster's phase-locked loop (PLL) to snap immediately to GNSS phase upon re-acquiring GPS lock after free-running holdover drift."
+    unless: The facility is offline for maintenance with zero synchronous downstream video switchers or live SDI/IP feeds locked to the Grandmaster.
+    instead: Enable slow PLL phase slewing (Stay Genlock mode) on dual-constellation GPS/GLONASS Grandmasters with Priority 2 BMCA failover between Main and Backup units.
     why: "Immediately stepping the drifted local oscillator back to GPS phase creates a sudden frequency jump (\"Sync Shock\") across all downstream Followers, breaking frame-accurate live switching and genlock throughout the broadcast plant."
     proof: "Telestream's live IP broadcast PTP whitepaper (Nov 2020) warns that sudden oscillator frequency steps on GPS re-acquisition induce facility-wide \"Sync Shock\" in synchronous video switchers unless damped by slow PLL slewing (\"Stay Genlock\") and dual-constellation GPS/GLONASS Grandmasters with Priority 2 BMCA failover (e.g., Main P2=10, Backup P2=11) (Telestream, 2020)."
     src: https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A broadcast facility or OB truck operates hybrid SDI-to-IP gateways mixing analog black-burst/tri-level sync with SMPTE ST 2059 PTP timing.
+    cue: SDI-to-IP gateway cards log periodic frame drops, lip-sync offset jumps, or PTP-to-black-burst phase drift alarms on hybrid feeds.
     forbid: DO NOT bridge legacy baseband SDI Sync Pulse Generators with SMPTE ST 2110 PTP Grandmasters without locking both to a common GPS clock aligned for the 1970 TAI vs 1958 Epoch offset.
+    unless: All baseband SDI inputs pass through full frame-synchronizing gateways with asynchronous audio sample-rate converters decoupled from house genlock.
+    instead: Lock hybrid dual-epoch Sync Pulse Generators and ST 2110 PTP Grandmasters to the same GPS receiver with explicit 1970 TAI vs 1958 Epoch alignment.
     why: Separate free-running references or unaligned 1970-vs-1958 Epoch phase offsets between SDI SPGs and PTP Grandmasters desynchronize SDI-to-IP gateway cards, causing dropped frames and non-aligned audio/video timecodes across the hybrid chain.
     proof: "Telestream's ST 2059/ST 2110 guide (Nov 2020) specifies that PTP Grandmasters always reference the 1970-01-01 TAI Epoch whereas legacy SDI gear may reference the 1958 Epoch, requiring dual-epoch-capable hybrid SPGs locked to the same GPS clock to prevent hybrid SDI/IP network inoperability (Telestream, 2020)."
     src: https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf
@@ -99,7 +121,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Writing video capture, display drivers, or uncompressed signal processors targeting CRT-era or legacy broadcast video protocols.
+    cue: Captured retro or broadcast streams show crisp active video alongside missing closed captions, dead embedded audio, or drifting VITC timecode.
     forbid: DO NOT strip horizontal or vertical blanking intervals when implementing or bridging uncompressed video pipelines for retro hardware.
+    unless: The pipeline targets pure active-pixel digital display output after upstream decoders have already extracted all ancillary audio, captions, and timecode.
+    instead: Preserve full horizontal and vertical blanking intervals (HBI/VBI) or explicitly demux embedded ancillary audio, timecode, and caption packets before scaling.
     why: Over decades of protocol evolution, engineers packed essential non-pixel payloads—audio, subtitles, timecode, remote-control signals, and metadata—into the blanking intervals; dropping blanking breaks downstream audio, sync, and metadata decoding.
     proof: "HN veteran simias in \"Making a Game Boy game in 2017\" thread warns that uncompressed video protocols still depend on CRT horizontal and vertical blanking periods to carry embedded audio, subtitles, timecode, and metadata."
     src: https://news.ycombinator.com/item?id=15884051
@@ -110,7 +135,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Building and commercially manufacturing physical homebrew cartridges intended to boot on unmodified original Game Boy consoles.
+    cue: Homebrew ROM boots cleanly in software emulators while stalling indefinitely with a blank or garbled logo bar on unmodified Game Boy hardware.
     forbid: DO NOT ship a Game Boy ROM for real hardware without the Nintendo boot-logo bytes, and NEVER sell physical carts without clearing that trademark risk.
+    unless: The cartridge uses a hardware glitcher or clone console that skips the internal boot-ROM logo byte comparison, or has an explicit trademark license.
+    instead: Obtain trademark clearance or use a custom boot-ROM bypass/licensing arrangement for physical carts, or ship the ROM digitally for emulators with placeholder bytes.
     why: "The Game Boy's internal boot ROM reads the cartridge header's Nintendo logo and compares it byte-for-byte against its stored logo, halting execution completely on mismatch—forcing physical releases to embed and distribute Nintendo's trademarked logo."
     proof: "HN veteran Lyrkan in \"Making a Game Boy Game in 2017\" thread details how real Game Boy hardware halts boot unless the cartridge provides an exact matching Nintendo logo, creating trademark/legal risk for commercial cart sales."
     src: https://news.ycombinator.com/item?id=20001151
@@ -121,7 +149,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When monetizing social casino, sweepstakes, or chance-based virtual currency loops distributed through Apple, Google, or Meta storefronts.
+    cue: App store legal teams request supplemental state compliance attestations or regional store visibility silently drops in specific jurisdictions.
     forbid: NEVER treat Apple App Store or Google Play distribution approval as legal clearance shielding chance-based virtual-currency games from gambling liability.
+    unless: The game uses purely non-monetized progression with zero purchasable chance-based currency loops and zero redeemable prizes or secondary markets.
+    instead: Obtain state-by-state gambling counsel opinions, remove real-world cash-out/sweepstakes links, and price platform indemnity and geoblock tail risk into reserves.
     why: Platform terms include broad developer indemnity clauses; when plaintiffs sue app stores under state illegal-gambling statutes, gatekeepers can both geoblock titles overnight and seek to pass litigation defense costs and damages back onto the game studio.
     proof: "Playtika's FY2024 Form 10-K cites ongoing state gambling suits against Apple, Google, and Meta with platform indemnity pass-through risk, a $24.9M Sept 2024 Washington judgment against High Five Games, and Google blocking Slotomania in 13 countries in Dec 2023."
     src: https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm
@@ -132,7 +163,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When acquiring growth-stage casual F2P studios to offset declining high-ARPU legacy titles while underwriting 3-4% D2C payment fees.
+    cue: Target studio shows high gross bookings growth alongside falling consolidated EBITDA margins and under-5% D2C webstore checkout adoption.
     forbid: NEVER project social-casino Direct-to-Consumer webstore margin uplift onto casual F2P acquisitions without proving casual payer web-checkout migration.
+    unless: Historical cohort telemetry on the target casual title already proves sustained over 15% D2C webstore revenue share with stable net retention.
+    instead: Underwrite casual F2P M&A at standard 30% app-store fee economics and require validated cohort web-checkout conversion tests before crediting D2C margin synergies.
     why: While D2C webstores slash payment fees from 30% to 3-4%, casual players rarely adopt off-app web checkout at the same rate as habitual social-casino VIPs; shifting revenue mix toward casual titles structurally degrades consolidated EBITDA and net margins.
     proof: "Playtika's FY2024 Form 10-K reports 3-4% D2C payment fees vs. 30% third-party store fees ($694.2M D2C of $2,549.3M revenue), yet casual mix shift and SuperPlay Ltd. compressed Credit Adjusted EBITDA margin from 32.4% (2023) to 29.7% (2024) and net margin from 9.2% to 6.4%."
     src: https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm
@@ -143,7 +177,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When over 50% of daily/monthly active players rely on an in-game marketplace and drop rates are tuned downward to prevent global market saturation.
+    cue: Playtesters spend more session time sniping undervalued listings on the market UI than running combat encounters because drop rates feel unrewarding.
     forbid: NEVER attach a frictionless global gold or real-money auction house to a gear-progression ARPG without binding best-in-slot drops to the player.
+    unless: Items suffer permanent destruction or durability exhaustion sinks (full-loot PvP or crafting consumption) that continuously clear market supply.
+    instead: Bind best-in-slot items on pickup or equip, or tune personal drop rates for solo self-found progression while restricting trade to consumables and mid-tier gear.
     why: "Global marketplace liquidity aggregates millions of players' drops simultaneously, forcing designers to nerf personal drop probabilities; buying upgrades with currency becomes strictly faster than slaying monsters, converting the core gameplay loop into spreadsheet arbitrage."
     proof: "Blizzard Diablo III (launched May 2012; GDC March 2013 panel by Jay Wilson and Travis Day): out of ~1M daily and ~3M monthly players, over 50% used the Gold/Real-Money Auction Houses regularly; Wilson admitted it \"really hurt the game\" and Day worked to \"refocus players away from farming the auction house and onto farming monsters.\""
     src: https://www.pcgamer.com/diablo-3-auction-house-jay-wilson/
@@ -154,7 +191,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Pivoting from ad/sponsorship-driven general content to selling high-ticket digital products like $129–$149 Notion systems
+    cue: Niche software tutorials posted to the broad channel pull sub-2% CTR and tank 24-hour browse impressions while comments ask unrelated lifestyle questions.
     forbid: NEVER force narrow, high-intent software tutorials onto a massive, broad lifestyle YouTube channel just to leverage existing subscriber count
+    unless: Your existing channel audience already consists predominantly of buyers actively searching for that exact software workflow and tool stack.
+    instead: Launch a dedicated search-intent YouTube channel tailored to the paid software niche and route viewers into an evergreen email sequence for the digital product.
     why: Chasing broad browse-algorithm views causes severe creator burnout while diluting click-through rates and commercial intent, whereas a fresh search-intent channel attracts buyers actively hunting for a paid system.
     proof: Thomas Frank burned out chasing views and sponsorships on his ~3M-subscriber main channel and launched a separate niche channel (Thomas Frank Explains) focused solely on Notion tutorials, doubling his income past $100K/mo ($2.5M+ total) via evergreen email funnels.
     src: https://www.youtube.com/watch?v=OKl0C3zg0LU
@@ -166,6 +206,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Forecasting launch-week unit sales from cumulative Steam wishlists collected over 3+ years of development
+    cue: Over half your Steam wishlists predate the last 24 months while daily follower growth sits in single digits.
     forbid: "NEVER count multi-year Kickstarter or \"target gameplay\" wishlists at a 15-20% conversion rate when projecting launch revenue"
     unless: Older wishlists of 1-2 years still convert near median if the game maintained continuous playable updates and strong recent velocity.
     instead: Weight recent 12-month wishlist velocity separately and validate live buyer demand with a playable demo 1 to 3 months before launch
@@ -180,6 +221,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: "Selecting which Steam Next Fest edition to enter with your game's single allowed lifetime participation slot"
+    cue: Steam Next Fest registration locks in while total wishlists sit under 1,000 and demo median playtime is under 10m.
     forbid: NEVER enter Steam Next Fest early with fewer than 1,000 wishlists expecting the festival to bootstrap discovery from zero
     unless: Entering below 2,000 total wishlists can still break out if a viral creator video spikes 2-week pre-fest velocity immediately before opening day.
     instead: Reserve your one Steam Next Fest slot for the final festival before release after banking 2,000 to 10,000+ wishlists via smaller festivals and creator outreach
@@ -194,6 +236,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Orchestrating launch-day community activation on Steam for a newly released commercial indie title
+    cue: Store page shows 15 positive reviews on launch afternoon, yet the public rating badge stays blank due to free keys.
     forbid: NEVER rely on free Steam activation keys for your first 10 reviews or let your launch page sit under 10 paid reviews past launch day
     unless: The 10-review count triggers with any mix of Positive or Negative paid reviews, though dropping below 40% positive (Mostly Negative) causes algorithmic suppression.
     instead: Mobilize your pre-launch email list, Discord fans, and day-one buyers to purchase and leave honest reviews within hours so you clear 10 paid reviews immediately
@@ -208,6 +251,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Deciding post-launch roadmap after a properly marketed Steam launch (demo, streamers, 7k+ wishlists) stalls in Month 1
+    cue: With 10k+ launch wishlists and streamer coverage, Month-1 sales flatline below 500 units and refund rate tops 15%.
     forbid: "NEVER spend years patching a well-marketed Month-1 flop expecting an \"Among Us\" comeback once launch widgets have fired"
     unless: A genuine post-launch turnaround is viable only when the initial release was functionally unmarketed (e.g., single non-English language, ~100 wishlists, zero creator seeding).
     instead: Accept that the market tested and rejected the core loop, ship critical bug fixes, and move immediately to prototyping a new game design
@@ -222,6 +266,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Scaling YouTube Shorts alongside a flagship long-form or podcast channel
+    cue: Shorts-driven subs spike 30% while long-form Home-feed CTR drops and AVD plunges in the first 30 seconds.
     forbid: DO NOT publish viral, untargeted YouTube Shorts onto your main long-form channel assuming Shorts subscribers automatically convert into long-form viewers.
     unless: Short-first comedy/meme channels whose primary business model is brand-integrated Shorts rather than long-form AdSense or deep-dive B2B funnels.
     instead: House experimental or clipped Shorts on a separate secondary Clips channel, or strictly publish Shorts on the main channel only when thematically tied via the Related Video link to a matching long-form asset.
@@ -236,6 +281,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Scheduling sponsor ad breaks and total ad load inside a podcast episode
+    cue: Sponsor promo-code conversions fall 25%+ across episodes even while overall episode completion holds steady.
     forbid: DO NOT pack extra pre-roll and mid-roll ad reads past 10% of total podcast episode runtime to squeeze short-term inventory revenue.
     unless: Short 5-10 minute daily news briefings where a single 30-second sponsor read mathematically exceeds 10% runtime but remains the sole interruption.
     instead: Cap total ad load strictly at or under 10% of episode duration, keep pre-rolls crisp (15-30s) for awareness, and reserve 60s host-read narrative spots for mid-roll peak attention.
@@ -251,6 +297,7 @@ walls:
     geo: global
     role: gamedev_agency_owner
     if: Scaling studio headcount to 100% peak billable capacity off active milestone receipts while holding zero unencumbered liquid cash buffer for 60-to-90-day publisher greenlight gaps.
+    cue: Utilization sits at 98% with zero cash reserve while two major publisher milestone renewals slip 30 days.
     forbid: NEVER run payroll-heavy co-development teams off milestone-to-milestone cash flow without a ring-fenced non-recoupable bench reserve.
     unless: Micro-collectives operating strictly on pass-through independent contractors with zero fixed salaried payroll.
     instead: Maintain a dedicated multi-month cash war chest separate from project accounts, blend core full-time leads with an elastic contractor pool, and charge idle-capacity holding fees if a client pauses production past 14 days.
@@ -265,7 +312,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When a passive background mode awards uncapped utility tokens from mobile health-data step counts without deducting sneaker endurance/HP.
+    cue: Daily token minting spikes among zero-session accounts logging passive OS health steps while in-game repair burn volume stagnates.
     forbid: NEVER create an automated or background earning mode that pulls OS sensor counters to mint inflationary utility tokens while bypassing the asset durability repair sink.
+    unless: Background rewards distribute only non-transferable cosmetic points or capped non-tradable progression XP with zero secondary market liquidity.
+    instead: Deduct proportional asset durability/HP or apply strict daily mint caps and stake-gated burns to every passive background earning path.
     why: Wear-and-tear repair is the primary mandatory recurring sink binding active earners; exempting passive health-data steps from durability loss creates a pure zero-burn token faucet that leaks unbacked inflationary supply onto secondary markets.
     proof: "STEPN M2E economy (Gemini Cryptopedia Feb 26, 2025): while Solo Mode GST rewards require burning unlimited-supply GST for sneaker repairs and HP restoration, Background Mode pulls step counts from mobile device health data when the app is off and explicitly states \"Steps achieved in background mode will not reduce sneaker endurance.\""
     src: https://www.gemini.com/es/cryptopedia/stepn-nft-sneakers-gmt-token-gst-crypto-move-to-earn-m2e
@@ -276,7 +326,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Multiplayer games where third parties or players monetize working automation scripts.
+    cue: After shipping harder client obfuscation, underground forum prices for working bots jump while legitimate player false-positive tickets rise.
     forbid: DO NOT escalate technical anti-bot obfuscation and challenge difficulty when a commercial black market exists for bots.
+    unless: Hardening closes a trivial protocol flaw (like unauthenticated endpoints or client-trusted state) before an organized commercial market forms.
+    instead: Target the underlying economic incentives via account-bound progression, behavioral server-side anomaly detection, and swift ban waves that erase bot ROI.
     why: Raising the engineering cost of building a bot increases the scarcity value and commercial profit margin of working bots—and simultaneously attracts hobbyists motivated by breaking difficult protections—creating a losing arms race.
     proof: Online multiplayer API anti-botting incentive analysis (commercial bot black-market pricing under escalating safeguard complexity).
     src: https://gamedev.stackexchange.com/a/99115
@@ -287,7 +340,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing competitive multiplayer mechanics, loadouts, or build trees exposed to crowd-sourced optimization.
+    cue: High-MMR ladder telemetry shows over 60% pick-rate convergence onto one loadout within days of a numerical balance patch with no counter-build emerging.
     forbid: DO NOT attempt to sustain multiple viable strategies in competitive multiplayer solely through independent numerical balancing without asymmetric counter-play.
+    unless: The game is intentionally single-player or casual PvE where strict competitive parity and meta diversity are unnecessary.
+    instead: Design asymmetric, intransitive counter-play loops (A beats B, B beats C, C beats A) with situational map, draft, or timing trade-offs.
     why: Any transitive numerical system can be solved to a single optimal strategy; only intransitive rock-paper-scissors loops (Strategy A beats B, B beats C, C beats A) create mind games rooted in human psychology, which cannot be statically optimized into one dominant build.
     proof: "Competitive multiplayer meta-collapse analysis contrasting Riot Games' LoL Rune tuning with intransitive rock-paper-scissors strategy loops."
     src: https://gamedev.stackexchange.com/a/162761
@@ -298,7 +354,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Fixed-cap MMO economies (e.g., 100 players sharing 1,000,000 gold) once early earners reach steady-state gear or abandon characters.
+    cue: Top 10% richest dormant or capped-gear accounts hold an ever-rising share of total server gold while active auction listings experience deflation.
     forbid: DO NOT operate a fixed-supply virtual currency economy without continuous, offline-ticking holding costs or depreciation sinks.
+    unless: The economy uses an elastic minting faucet matched to active player population and transaction velocity rather than a hard fixed cap.
+    instead: Add continuous offline-ticking currency sinks—such as property upkeep, banking/vault storage fees, or passive durability decay—to recycle hoarded currency.
     why: "In a zero-minting economy, every unit of currency held by non-spending steady-state hoarders (\"Scrooge McDucks\") or dormant accounts is permanently locked out of circulation; without periodic gear wear/repairs, property/mount upkeep, or wealth taxes that trickle even while offline, active liquidity starves."
     proof: Fixed-currency small-scale MMO economy model (1M gold / 100-player server cap and 9k gold / 9-player playtest; gear wear/repair, luxury/property taxes, and offline banking/wealth fees).
     src: https://gamedev.stackexchange.com/a/162403
@@ -309,7 +368,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Implementing or adjusting a transaction tax in a large-scale MMO player marketplace (e.g., Grand Exchange).
+    cue: Pre-patch market volume around tax-threshold prices shows zero sensitivity to historical spread shifts or fee-equivalent price fluctuations.
     forbid: NEVER assume an in-game marketplace transaction tax will reduce trading volume for items priced at tax boundaries.
+    unless: Empirical A/B or difference-in-differences telemetry across matched item tiers confirms elasticity exceeds the tax threshold.
+    instead: Model item-specific demand elasticity across price tiers and combine transaction taxes with targeted item sinks or direct drop-rate adjustments.
     why: "Causal inference on Old School RuneScape's market intervention found that introducing a transaction tax did not meaningfully affect the trading volume of items situated at the tax boundaries."
     proof: Market Interventions in a Large-Scale Virtual Economy (Old School RuneScape transaction tax study)
     src: http://arxiv.org/abs/2210.07970v1
@@ -320,7 +382,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing a 3+ player free-for-all brawler where players are promised both deep combat mastery and a competitive winner-take-all outcome.
+    cue: Playtests end with weaker players colluding to focus-fire the top-scoring fighter before splitting at the final circle rather than engaging cleanly.
     forbid: "DO NOT combine fighting-game mechanical execution and competitive 'play-to-win' integrity inside a multiplayer free-for-all brawler."
+    unless: All players agree to informal house rules banning alliances, or the mode explicitly markets itself as a social diplomacy/betrayal game.
+    instead: Split the design into 1v1/team brackets for pure mechanical mastery, or add hidden scoring, bounties, or randomness to break FFA kingmaking.
     why: In a free-for-all, politics—identifying the best fighter, ganging up via temporary alliances, playing down your strength, and betraying allies late—is the game-theoretically optimal strategy, causing social manipulation rather than combat skill to decide the winner.
     proof: "Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design' (citing Elias, Garfield & Gutschera's 'Characteristics of Games'), analyzing why a competitive free-for-all martial arts brawler breaks combat mastery."
     src: https://www.youtube.com/watch?v=8uE6-vIi1rQ
@@ -331,7 +396,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When adapting a chaotic multiplayer brawler (like 4-player Super Smash Bros. party mode rather than 1v1 no-items Final Destination) to keep play fun.
+    cue: Playtesters in 4-player free-for-alls repeatedly camp corners, refuse to engage first, and verbally gang up on whichever player holds the lead.
     forbid: "DO NOT enforce strict deterministic 'best-skill-always-wins' rules in a 4-player brawler when you need to defuse free-for-all politics."
+    unless: The mode is played strictly 1v1 or in symmetric team matches where multi-party targeting politics cannot arise.
+    instead: Inject controlled variance—such as random items, stage hazards, or comeback power-ups—alongside optional 1v1 no-item rulesets for competitive purists.
     why: Guaranteeing that pure combat skill decides a 4-player brawl invites anti-leader ganging up and unfulfillable promises; weakening both combat-control and win-guarantee promises by injecting random items, stage hazards, and Smash Balls creates a fulfillable box of constraints.
     proof: "Alex Jaffe (Riot Games R&D), GDC talk 'Cursed Problems in Game Design', contrasting 4-player Super Smash Bros. party mode with random items, stage hazards, and Smash Balls against 1v1 no-items Final Destination."
     src: https://www.youtube.com/watch?v=8uE6-vIi1rQ
@@ -342,7 +410,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When scaling a whale-monetized mobile F2P game using lookalike and ROAS optimization on shared ad networks such as Meta.
+    cue: Android CPI holds steady while day-7 and day-30 ROAS on shared ad-network campaigns quietly drops in lockstep with iOS ATT rollout.
     forbid: NEVER assume Apple ATT and IDFA deprecation only breaks iOS user acquisition while leaving Android ROAS models intact.
+    unless: User acquisition runs on strictly isolated single-OS campaigns using deterministic SKAdNetwork or Android Install Referrer attribution without cross-OS pooling.
+    instead: Instrument platform-independent server-side conversion modeling, first-party cohort LTV tracking, and isolated geo/OS holdout lift tests.
     why: Ad networks train bidder models across pooled cross-platform conversion signals; stripping iOS IDFA telemetry degrades predictive targeting accuracy on Android too, lowering revenue efficiency per acquired user across both OS ecosystems.
     proof: "Naavik's 2023 Strategy & Card F2P report shows mobile F2P IAP revenue declining across both iOS and Android immediately after April 2021 IDFA deprecation even as downloads stayed flat or rose."
     src: https://naavik.co/deep-dives/mobile-f2p-strategy-card-genre-report-2023/
@@ -353,7 +424,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Acquired third-party documentary, news-magazine, or storm-chasing audio feeds retain embedded NOAA or EAS alert tones outside an actual emergency, authorized test, or qualifying PSA.
+    cue: Program audio waveforms from storm-chasing or archival news clips show raw dual-tone 853/960 Hz bursts or FSK header chirps prior to master ingest.
     forbid: NEVER distribute or broadcast syndicated documentaries or weather features containing unstripped real or simulated Emergency Alert System (EAS) attention tones.
+    unless: The broadcast is an actual live emergency, an authorized FCC weekly/monthly EAS test, or a legally compliant public service announcement.
+    instead: Run automated audio-ingest scanners for 853/960 Hz EAS attention tones and Same-Area-Message-Encoding (SAME) headers, stripping or bleeping matches pre-air.
     why: Live EAS encoders/decoders monitor program audio for attention tones; airing unstripped tones triggers false automated alert relays, desensitizes audiences, and multiplies strict-liability violations of 47 C.F.R. §§ 11.31 and 11.45 across every downstream affiliate.
     proof: On May 24, 2023, a U.S. public media distributor aired a BBC tornado-chasing program containing NOAA EAS tones across 46 owned radio stations and ~500 affiliated stations, drawing three FCC LOIs and an $86,400 Consent Decree penalty plus a 2-year compliance plan in late 2025 (Pillsbury FCC Enforcement Monitor, Dec 2025).
     src: https://www.pillsburylaw.com/en/news-and-insights/fcc-enforcement-monitor-dec-2025.html
@@ -364,7 +438,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Venue utilities install new protective relay equipment inside incoming switchgear vaults specifically to guard against prior stadium outage vulnerabilities ahead of a flagship live broadcast.
+    cue: Newly commissioned switchgear relays passed only light off-season load events and lack documented coordination test logs at full mega-event ampacity.
     forbid: DO NOT deploy newly installed protective switchgear relays on live stadium broadcast feeds without peak-load fault-curve validation across split incoming substation cables.
+    unless: Independent uninterruptible power supplies (UPS) and automatic N+1 broadcast generators carry the full production load isolated from utility switchgear.
+    instead: Perform full peak-load fault-curve injection testing and coordination studies across split incoming switchgear feeds before live broadcast events.
     why: A defective or miscalibrated protective relay installed to prevent cable faults can nuisance-trip under mega-event broadcast and stadium load profiles despite passing earlier events, instantaneously severing venue power and live feeds.
     proof: "During Super Bowl XLVII on Feb 3, 2013, a newly installed Entergy New Orleans protective relay in the Superdome switchgear \"vault\"—added after the 2011 Candlestick Park MNF outage and trouble-free during Jan 2013's Sugar Bowl—failed and tripped the split incoming substation feed, cutting half the stadium lights and halting the live CBS telecast for 34 minutes (The Guardian / NBC Sports, Feb 8, 2013)."
     src: https://www.theguardian.com/sport/2013/feb/08/super-bowl-blackout-power-device
@@ -375,7 +452,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Monetizing a high-volume, short-session browser game built for daily social sharing
+    cue: Putting the daily puzzle behind a sign-up or paywall crashes link-share rates and group-chat referrals within 48 hours of deployment.
     forbid: DO NOT lock the core daily loop of a viral casual web game behind a hard subscription paywall before capturing ad-monetized scale
+    unless: The game targets an ultra-high-LTV specialized B2B or enthusiast niche that grows via closed referrals rather than daily social sharing.
+    instead: Keep the core daily loop free and frictionless to maximize viral sharing, monetize scale with programmatic display ads, and upsell an optional Pro tier.
     why: Gating the core daily challenge behind a paywall kills the group-chat FOMO and social sharing loop (53% share rate) required to hit hundreds of thousands of MAU, forfeiting high-margin programmatic display ad revenue for negligible subscription volume.
     proof: "Frank Michael Smith kept GeoSports' core daily trivia game free—scaling to 700K MAU and $40K+/month with $30K-$35K/month coming from programmatic web ads and the remainder from optional GeoGames Pro subscriptions."
     src: https://www.youtube.com/watch?v=s9aLA4IOSZE
@@ -386,7 +466,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When managing an active TikTok/Instagram creator network after your initial viral app-install templates start fatiguing
+    cue: View-to-install rates across the creator roster slide steadily for three consecutive weeks while creators ask why old scripts stopped hitting FYP.
     forbid: DO NOT stop filming short-form videos yourself or keep UGC creators repeating formats that worked several months ago
+    unless: A dedicated internal creative director actively tests new hooks daily in the feed and maintains over 2x winning-template refresh velocity.
+    instead: Keep filming experimental short-form hooks yourself every week to spot format decay early and feed proven fresh templates to your UGC roster.
     why: Short-form platform algorithms expire winning formats within months, and creators disregard direction from founders who no longer test hooks in the feed themselves.
     proof: "Jay Raavi (NomadTable) remained one of his app's top-performing creators alongside ~60 contracted creators specifically to detect dying formats early and retain credibility when directing creative pivots."
     src: https://www.youtube.com/watch?v=0sO2OSN3jZw
@@ -398,6 +481,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Structuring minutes 1 to 4 of a 10+ minute YouTube narrative video
+    cue: YouTube Studio retention graph shows a secondary cliff around 2:45-3:15 after a strong 30-second hook.
     forbid: NEVER front-load all your pacing energy into the 30-second hook and let minutes 1 through 3 unfold at a slow chronological crawl.
     unless: Single-take lecture recordings or live unedited Q&A streams where narrative escalation is structurally absent.
     instead: Compress early chronological setup aggressively in minutes 1-3 and engineer a major escalation or re-hook spectacle right around the 180-second (Minute 3) mark plus micro re-hooks every 20-40 seconds.
@@ -412,6 +496,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Setting a monthly publishing cadence for a monetized YouTube channel
+    cue: Per-video 48-hour views and channel RPM both tick downward in the month upload frequency doubles.
     forbid: NEVER force a high-frequency upload quota (e.g., 15+ long-form videos per month) under the assumption that total views and RPM scale linearly with output.
     unless: Daily news commentary or stock/sports recap channels whose audience explicitly expects same-day coverage of discrete external events.
     instead: Cap publishing frequency to the cadence where each video receives full packaging and retention craft, prioritizing views-per-unique-viewer and session duration over raw upload count.
@@ -427,6 +512,7 @@ walls:
     geo: global
     role: gamedev_agency_owner
     if: "Starting a 30-to-100-asset production batch with an external art team using only the client's internal concept deck without explicit texel density, shader packing, and engine naming specs."
+    cue: External art kickoff starts 30 assets off a mood board with no texel-density spec or signed single-asset pilot.
     forbid: DO NOT launch mass asset production on an external team using informal internal mood boards instead of an external-grade Art Bible and signed benchmark pilot.
     unless: Repeat follow-on batches for the exact same client engine pipeline where the team already shipped approved assets in the current milestone.
     instead: "Require 40% higher specification density in the external Art Bible (Do's/Don'ts, texel density, PBR channel maps, Unreal .uasset/Unity .prefab rules) and deliver one paid hero benchmark pilot asset for Art Director sign-off before scaling seats."
@@ -442,6 +528,7 @@ walls:
     geo: global
     role: gamedev_agency_owner
     if: "Allowing technical artists or engineers to copy intermediate source files, procedural Houdini tools, or base rigs created on Client A's WFH project into Client B's repository to speed up delivery."
+    cue: Tech artists copy Houdini HDAs or base rigs from a prior WFH client repo that lacks a Background IP carve-out.
     forbid: NEVER reuse custom shaders, rigs, kitbash meshes, or pipeline scripts built under a Work-for-Hire contract across subsequent client builds without written Background IP carve-outs.
     unless: Explicitly open-sourced utilities or clean-room rewrites verified to share zero code or intermediate geometry with prior WFH deliverables.
     instead: List all pre-existing studio tools, base rigs, and shader libraries in a Background IP exhibit before signing any MSA, store them in a segregated internal repo, and grant clients a non-exclusive license rather than full assignment.
@@ -455,7 +542,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Designing RPG dialogue choices or companion prompts where declining (\"No\") is intended to be the prudent decision."
+    cue: Over 90% of playtesters click Yes on an obviously reckless companion request and then report feeling tricked when the trap triggers.
     forbid: "DO NOT assume RPG players will choose \"No\" to a reckless or harmful companion quest prompt if you have not explicitly broken prior RPG quest conditioning."
+    unless: The game is a linear narrative where refusing a prompt immediately hard-locks progression or serves merely as decorative dialogue.
+    instead: Explicitly teach players early with a low-stakes reversible consequence that declining risky quest prompts yields real rewards or avoids traps.
     why: Players transfer a deeply ingrained cross-game heuristic—that quest dialogue warnings are non-binding flavor text and refusing forfeits rewards—causing them to reflexively accept bad proposals unless explicitly taught that not all quests should be taken.
     proof: "In RPG playtesting where an overconfident companion asks permission to do something harmful, testers overwhelmingly choose \"Yes\" because standard RPGs train players that \"Yes = content/XP\" and \"No = missed content.\""
     src: https://gamedev.stackexchange.com/a/149032

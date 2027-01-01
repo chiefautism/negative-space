@@ -1,5 +1,6 @@
 domain: architecture_acoustics_hvac
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Building Physics, Acoustics & HVAC
 focus: Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Multi-family or commercial demising walls where designers place an interior gypsum fire or shear barrier inside a decoupled double-stud air cavity.
+    cue: Wall section detail shows a center-stud OSB shear panel or fire-rated gypsum board sandwiched between two outer drywall faces.
     forbid: NEVER insert a third rigid drywall or shear membrane inside the air cavity between double-stud or decoupled partition faces to boost sound isolation.
+    unless: The interior partition layer is air-permeable acoustic batt or the wall uses sufficiently wide (>12 inch) decoupled cavities tuned below 40 Hz.
+    instead: Keep all mass on the two outer decoupled faces (double drywall on resilient channels or staggered/double studs) enclosing a single deep cavity filled with mineral wool.
     why: Adding an interior membrane splits one deep air spring into two shallow, stiff cavities, converting a mass-air-mass assembly into a triple-leaf system whose dual coupled resonances shift directly into the audible 80-125 Hz bass and speech band, drastically degrading low-frequency sound isolation despite extra mass.
     proof: National Research Council of Canada (NRC / IRC) acoustic transmission studies on gypsum partitions found triple-leaf configurations generate dual mass-air-mass resonances around 80-125 Hz, causing 14 to 17 dB drops in low-frequency transmission loss compared to equivalent double-leaf assemblies.
     src: https://nrc-publications.canada.ca/eng/view/object/?id=768bf32f-8313-435f-ab85-8680efba61b2
@@ -27,7 +31,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Measuring total external static pressure on an air handler or furnace whose blower tap, airflow setting, or thermostat wiring has not been verified.
+    cue: Total external static pressure reads an unusually low 0.15 in. w.c. alongside low temperature split or sluggish register airflow.
     forbid: NEVER accept a low static pressure reading as proof of healthy ductwork without first confirming the blower is delivering target airflow.
+    unless: Measured CFM has already been verified at design 350–450 CFM/ton via traverse or flow plate on the active blower speed tap.
+    instead: Measure total airflow CFM directly via flow hood, Pitot traverse, or temperature-rise formula before interpreting static pressure readings.
     why: Static pressure scales with airflow volume, so a blower stuck at half speed or wrong tonnage tap yields deceptively low static readings even on severely restricted ducts.
     proof: "HVAC School ('Airflow Before Charging', part 2): Speaker explains that if a system is producing only half its intended airflow, static pressure will look great or low, making static readings meaningless unless target airflow is confirmed first."
     src: https://www.youtube.com/watch?v=FFYvSwCIYho
@@ -38,7 +45,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When performing high-voltage insulation resistance testing on hermetic scroll compressors, especially when the compressor is cold.
+    cue: "Go/no-go light-up tester blinks 'BAD' on a cold scroll compressor that shows clean winding-to-winding resistance and never tripped a breaker."
     forbid: "DO NOT condemn an oil-and-refrigerant-immersed scroll compressor using a pass/fail indicator megohmmeter (like the Supco light-up tester) that only outputs \"BAD\"."
+    unless: A calibrated digital megohmmeter reading at normal coil temperature measures below the OEM minimum threshold (typically <2–20 MΩ depending on spec).
+    instead: Test hermetic compressor windings with a calibrated digital megohmmeter displaying exact numeric megohms at warm operating temperature per OEM thresholds.
     why: "Go/no-go light megohmmeters are built for open-winding motors, not hermetic motors submerged in oil and refrigerant whose windings sit close to the shell coated only in thin lacquer; applying 250V+ across cold oil/refrigerant and imperfect lacquer conducts enough leakage current to light \"BAD\" on healthy scroll compressors."
     proof: "HVAC School (Bryan Orr) in \"HVAC - Isolate to Diagnose (part 3)\", describing how the Supco (\"Subco\") light-up megohmmeter falsely flagged healthy cold scroll compressors as \"BAD\" and spiked system sales until he confiscated the tool from his technicians."
     src: https://www.youtube.com/watch?v=5OxnlS_i1ZI
@@ -49,7 +59,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When installing or re-hanging horizontal waste piping where extra vertical drop is available under a house or in a trench.
+    cue: Repeated dry-solids clogs form mid-run in a newly sloped branch line shortly after water-only flushes clear rapidly.
     forbid: NEVER slope horizontal sanitary drain piping at 1/2 inch per foot or steeper on the assumption that steeper fall drains cleaner.
+    unless: The pipe segment is a short vertical drop, wet-vented fixture riser, or explicitly engineered high-flow sewer line designed to carry solids.
+    instead: Grade horizontal sanitary drains consistently at 1/4 inch per foot (or 1/8 inch per foot for >=4-inch pipe) per IPC/UPC tables.
     why: At 1/2 inch per foot, water accelerates down the pipe and washes right past heavier solids that drag along the pipe invert, stranding solids mid-run without enough water behind them and causing chronic stoppages.
     proof: "Roger Wakefield Plumbing Education (\"How to properly DIY a drain line\"): live rig test at 1/2\" per foot shows water flying down the pipe and washing around dragging solids, leaving waste stranded mid-line to create stoppages."
     src: https://www.youtube.com/watch?v=p7ZP2RVUm2Q
@@ -60,7 +73,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Hospitality, healthcare, or commercial interiors in cooling-dominated humid climates using central AC, ceiling return plenums, or reservoir claddings like brick or stucco.
+    cue: Musty odor behind intact vinyl wallpaper, dark spotting along base cove seams, or negative ceiling-plenum pressure across exterior walls.
     forbid: NEVER install impermeable vinyl wallcoverings or interior polyethylene vapor barriers on exterior-facing or demising walls in air-conditioned humid-climate buildings.
+    unless: The wall assembly sits in a cold heating-dominated climate where inward solar vapor drive and cooling-season condensation do not occur.
+    instead: Specify high-permeance (>10 perm) micro-perforated wallcoverings or breathable latex paint and maintain slight positive building pressurization.
     why: Solar-driven inward vapor drive or negative interstitial plenum pressure pulls hot humid air onto the back of air-conditioned gypsum board, where moisture condenses and is trapped behind the low-permeance vinyl face with zero inward drying path, causing hidden drywall decay and mold blooms behind intact-looking walls.
     proof: Building Science Corporation BSI-130 (Hotel Mold) and BSD-106 document how air-conditioned hotels with low-permeance Type II vinyl wallcoverings and negatively pressurized demising walls suffer systemic hidden mold outbreaks causing multi-million-dollar per-property remediation and litigation settlements across Florida and Louisiana.
     src: https://buildingscience.com/documents/building-science-insights/bsi-130-hotel-mold
@@ -71,7 +87,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Hot-humid or mixed climates where tight, well-insulated building envelopes lower sensible heat gain while occupant activity and ventilation sustain latent moisture loads.
+    cue: Thermostat logs show short 5-minute cooling cycles while indoor hygrometers climb past 60% RH despite cold indoor air temperatures.
     forbid: NEVER oversize single-stage residential air conditioners as a safety factor in tight, low-load buildings instead of sizing strictly to ACCA Manual J cooling loads.
+    unless: The unit is a true variable-speed inverter system capable of modulating down to ~25–30% capacity for extended low-sensible runtime.
+    instead: Size cooling equipment strictly via room-by-room ACCA Manual J/S calculations and specify variable-capacity inverter units or dedicated dehumidifiers.
     why: Excess sensible cooling capacity satisfies the thermostat setpoint in minutes and shuts the unit off before the evaporator coil reaches steady-state condensation (~10-15 minutes), leaving the interior cold yet clammy above 60% RH so mold thrives on drywall, dust, and duct interiors.
     proof: DOE Building America / NREL (Booten, Christensen, & Winkler, 2014) and FSEC Building America studies show oversized short-cycling ACs cut runtime before the ~10-15 minute coil latent lag, driving indoor RH above 60% while compressor startups draw 6-8x normal running amperage.
     src: https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/energy-impacts-residental-ac.pdf
@@ -82,7 +101,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Tightly sealed homes or commercial suites operating atmospheric (natural-draft) gas furnaces, boilers, or water heaters alongside powerful range hoods or dryers.
+    cue: Flue spillage smoke test drifts back into the mechanical room when the kitchen range hood, bath fans, and clothes dryer run simultaneously.
     forbid: NEVER weatherize a building envelope or install high-CFM kitchen, bath, or dryer exhaust fans without dedicated make-up air and worst-case CAZ backdraft testing.
+    unless: Every combustion appliance in the conditioned envelope is sealed-combustion direct-vent or heat-pump electric with zero atmospheric flues.
+    instead: Install interlocked mechanical make-up air or sealed-combustion direct-vent appliances and pass worst-case CAZ depressurization testing before sign-off.
     why: Air-tightening eliminates passive infiltration needed to replace exhausted air, shifting the neutral pressure plane and driving the Combustion Appliance Zone into negative pressure that overpowers weak thermal flue buoyancy, pulling lethal odorless carbon monoxide down the chimney into living spaces.
     proof: U.S. CPSC In-Depth Investigation (INDP) non-fire carbon monoxide fatality files and DOE/ENERGY STAR worst-case depressurization testing guidelines document acute and fatal CO poisonings directly caused by space depressurization from exhaust appliances reversing natural-draft gas furnace and water heater flues.
     src: https://www.cpsc.gov/s3fs-public/Updated_IDI_review_CO_and_modern_furnaces_and_boilers.pdf
@@ -93,7 +115,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Quiet VAV mechanical designs paired with high-NRC absorptive ceiling tiles in offices, clinics, or government facilities requiring speech privacy.
+    cue: Acoustic spec pairs NC-20 mechanical targets and NRC-0.90 ceiling tiles in an open office or clinic with no sound-masking line item.
     forbid: NEVER engineer open-plan offices or confidential rooms to ultra-quiet NC-20/NC-25 HVAC noise floors with high-NRC ceilings unless calibrated sound masking is included.
+    unless: The spaces are completely isolated by full-height STC-50+ slab-to-slab partitions with gasketed doors requiring zero ambient masking.
+    instead: Pair low-NC HVAC layouts and high-NRC ceilings with calibrated 45–48 dBA electronic sound masking or target NC-30/35 ambient sound levels.
     why: Eliminating steady HVAC background hum while simultaneously damping reverberation drops the ambient noise floor and clears away acoustic smear, raising the speech signal-to-noise ratio so quiet private conversations remain clearly intelligible 30 feet away instead of fading out at 15 feet.
     proof: ASHRAE HVAC Applications noise criteria and commercial acoustic engineering data show lowering HVAC noise below NC-25 to NC-30 without ~45-48 dBA electronic sound masking doubles speech intelligibility range (to ~30 feet vs ~15 feet masked), causing confidential buildings to fail GSA speech-privacy requirements.
     src: https://blog.priceindustries.com/optimizing-acoustic-environment
@@ -106,6 +131,7 @@ walls:
     geo: US
     role: architect_structural_eng
     if: Detailing a concrete slab-on-grade assembly scheduled to receive resilient flooring, wood, or epoxy coatings
+    cue: Section drawing places 2-3 inches of dampable blotter sand directly above the poly vapor barrier and below the concrete.
     forbid: DO NOT place a 2-to-3-inch sand blotter layer on top of a polyethylene vapor retarder beneath an interior slab-on-grade.
     unless: Exterior unconditioned slabs or slabs with no moisture-sensitive floor coverings or adhesive coatings.
     instead: Place a >=10-mil ASTM E1745 vapor retarder in direct contact with the underside of the concrete slab and control curling via a low water-to-cement ratio (<0.45-0.50) and top-surface wet curing.
@@ -121,6 +147,7 @@ walls:
     geo: global
     role: architect_structural_eng
     if: Designing a compact low-slope roof assembly in cold or mixed climates where roof insulation sits above or below the deck
+    cue: Drawing detail stacks 6-mil poly under the deck beneath a TPO/EPDM spec, or dark moisture halos form around deck screws during first heating season.
     forbid: DO NOT install an interior Class I polyethylene vapor retarder beneath the structural deck of a low-slope roof topped with an impermeable TPO or EPDM membrane.
     unless: High-humidity natatoriums or cold-storage roofs specifically engineered with outboard-dominant R-value ratios per BSI-092 hygrothermal analysis.
     instead: "Shift the primary rigid thermal insulation outboard above the structural deck (\"Perfect Roof\" / Protected Membrane Roof) to keep the deck warm above dew point, and detail a continuous air barrier without creating an interior vapor trap."
@@ -136,6 +163,7 @@ walls:
     geo: US
     role: architect_structural_eng
     if: Sizing open-plan steel floor framing where structural members easily satisfy static AISC/IBC deflection limits
+    cue: Floor feels noticeably springy when a single person walks across mid-bay, or AISC DG11 modal check shows first natural frequency below 5 Hz.
     forbid: NEVER rely on passing a static code deflection check like L/360 alone to sign off on long-span steel or composite floor bays in offices or residences.
     unless: Heavy-industrial, mechanical-only, or short-span bays with dense full-height partitions that inherently provide high structural damping and stiffness.
     instead: Run a dynamic AISC Design Guide 11 floor vibration check for natural frequency (>=3 Hz combined beam-girder mode) and peak walking acceleration (<=0.5% g for offices/residences) before locking in slab thickness and girder depth.
@@ -151,6 +179,7 @@ walls:
     geo: US
     role: architect_structural_eng
     if: Detailing low-slope roof framing or tapered insulation plans over wide-span steel joists, beams, or concrete slabs with perimeter parapets
+    cue: Flat-roof laser shots after rain show puddles lingering over mid-span girders 48 hours post-storm, or camber specs fall under 1/4 inch.
     forbid: NEVER assume a nominal 1/4-inch-per-foot roof slope on drawings guarantees positive drainage without subtracting framing dead-load deflection, camber loss, and erection tolerances.
     unless: Steep-slope roofs (>2:12) or open-eave roofs draining freely over perimeter edges without parapets.
     instead: Verify net post-deflection slope under dead load plus long-term creep, specify structural camber >1/4 inch where needed, and run ponding-instability checks per ASCE 7 / FM Global criteria across every susceptible mid-span bay.
@@ -166,6 +195,7 @@ walls:
     geo: global
     role: hvac_refrigeration_tech
     if: Commissioning or troubleshooting a commercial refrigeration, rack, or chiller compressor suspected of silent oil dilution or intermittent floodback.
+    cue: Oil sight glass foams on startup or crankcase shell feels cool (<50°F above suction line) even while suction superheat reads 15°F–20°F.
     forbid: NEVER declare a compressor safe from liquid floodback based solely on suction superheat without checking crankcase-to-suction temperature differential.
     unless: During brief transient events such as hot-gas defrost or ice-harvest cycles the differential may dip momentarily, provided it recovers above 50°F in steady continuous operation.
     instead: Insulate a thermocouple on the bottom center of the compressor oil sump shell and verify a minimum 50°F (27°C) differential above the suction line temperature alongside >=20°F suction superheat 6 inches from the suction valve.
@@ -181,6 +211,7 @@ walls:
     geo: global
     role: hvac_refrigeration_tech
     if: Designing or piping split refrigeration linesets or supermarket parallel compressor racks where compressors sit above evaporators or modulate to low part-load capacity.
+    cue: Compressor oil sight glass drops slowly during low-load night hours then slugs foam on full-load restart, or horizontal suction runs lack pitch.
     forbid: "NEVER oversize horizontal suction lines or omit vertical riser P-traps and horizontal pipe slope to \"reduce pressure drop\" on variable-load refrigeration systems."
     unless: Zero-oil magnetic-bearing centrifugal chillers have no circulating lubricant in the refrigerant loop; all oil-lubricated DX and rack systems depend on vapor velocity and piping geometry to return oil.
     instead: Size suction risers for minimum oil-entrainment gas velocity at minimum load (using double risers if turn-down exceeds single-pipe velocity limits), slope horizontal runs 1/2 inch per 10 ft toward the compressor, and install P-traps at riser bases.
@@ -196,6 +227,7 @@ walls:
     geo: global
     role: hvac_refrigeration_tech
     if: Charging, topping off, or maintaining closed-loop process chillers, outdoor air-cooled chillers, or secondary supermarket glycol refrigeration loops.
+    cue: "Chiller pump amps climb and delta-T narrows despite clean strainers, or a refractometer check fails to match the loop's target freeze-point curve."
     forbid: "NEVER dump excess glycol above 40–50% concentration \"for extra freeze margin\" or top off chiller loops with raw water without refractometer testing."
     unless: Sub-zero industrial brine/glycol process chillers engineered specifically for -20°F to -40°F fluid setpoints require >50% glycol with oversized pumps and heat exchangers explicitly rated for the higher viscosity.
     instead: Test fluid freeze point and inhibitor health annually with a calibrated refractometer and pH strip, holding ethylene or propylene glycol strictly at the engineered target concentration (typically 25–40%) rather than guessing.
@@ -211,6 +243,7 @@ walls:
     geo: global
     role: ae_firm_principal
     if: "Your A/E firm's monthly P&L shows an achieved direct labor multiplier above 3.0x while net operating profit hovers near single digits."
+    cue: Net multiplier tops 3.0x on reports while weekly timesheets show principals and PMs logging rising unbilled admin/BD hours and cash stays tight.
     forbid: "NEVER celebrate an achieved net labor multiplier above 3.0x as healthy without computing your firm's current indirect overhead rate and breakeven multiplier first."
     unless: Your firm is temporarily carrying intentional strategic R&D or M&A integration payroll funded out of dedicated capital reserves rather than operating cash flow.
     instead: Track your true breakeven multiplier (1.0 + Indirect Overhead Rate) monthly alongside net multiplier, targeting a 130%-155% overhead rate and pruning excess non-billable senior/admin salaries when chargeability dips below 59%.
@@ -226,6 +259,7 @@ walls:
     geo: global
     role: ae_firm_principal
     if: Principals push team-wide utilization targets (e.g., 80%-90% chargeability) across fixed-fee or capped-fee design studios to boost quarterly revenue.
+    cue: Staff hit 85%+ chargeability on fixed-fee jobs while write-offs climb each Friday and earned-margin reports quietly slip below target.
     forbid: DO NOT incentivize project managers or technical staff on raw billable utilization percentage alone without pairing it with realized project labor multiplier.
     unless: The studio operates 100% on uncapped time-and-materials contracts with zero write-downs or fee ceilings.
     instead: Manage studio units and principals by Revenue Factor (Utilization Rate x Net Direct Labor Multiplier) so time dumped onto fixed-fee jobs without raising fee yield is exposed immediately.
@@ -241,6 +275,7 @@ walls:
     geo: US
     role: ae_firm_principal
     if: A structural or MEP subconsultant pushes back on your prime-subconsultant agreement and requests a fee-capped or low fixed-dollar Limitation of Liability clause.
+    cue: Subconsultant redlines insert a fee-cap or fixed-dollar LoL into the sub-agreement while the prime owner contract carries uncapped indemnity.
     forbid: NEVER grant a Limitation of Liability (LoL) cap to your structural, MEP, or specialty subconsultants if your prime agreement with the owner does not contain a matching LoL cap.
     unless: The client has expressly agreed in writing to contract directly with the specialty subconsultant or granted the prime an enforceable flow-through LoL cap of equal or lower dollar amount.
     instead: Require subconsultants to carry matching Professional Liability limits, align flow-down standard-of-care and dispute-resolution terms with the prime contract, and refuse subconsultant LoL caps unless the owner has already granted you an equal or tighter upstream cap.
@@ -256,6 +291,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Designing or insulating an exterior framed wall assembly that uses low-permeance continuous exterior foam or foil-faced sheathing
+    cue: Wall section pairs 6-mil interior poly with foil-faced or XPS exterior sheathing, or faint musty odor and dark edge staining appear behind baseboard.
     forbid: NEVER install a Class I interior vapor barrier (6-mil polyethylene, <=0.1 perm) inside an exterior wall that already has low-permeance exterior rigid foam (<1.0 perm) or foil-faced sheathing.
     unless: Extreme cold-storage or natatorium enclosures engineered specifically as dual-side vapor-tight cold boxes with zero liquid intrusion paths
     instead: Omit interior polyethylene sheeting and allow inward drying through drywall painted with Class III latex paint (1.0–10 perms) or a smart vapor retarder matched to the climate zone.
@@ -271,6 +307,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Building an air-conditioned home in mixed or hot-humid climates using absorbent reservoir claddings (brick veneer, manufactured stone, or 3-coat stucco)
+    cue: Sunlight hits rain-soaked brick or stucco and indoor AC drywall feels clammy behind vinyl wallcovering, with blistering paint along exterior studs.
     forbid: NEVER place 6-mil polyethylene sheeting (<=0.1 perm) or vinyl wallpaper on the interior side of air-conditioned walls clad with reservoir materials like brick, stone, or stucco.
     unless: Un-air-conditioned structures in severe sub-arctic climates (IECC Zone 7–8) with vapor-open non-reservoir claddings where outward winter vapor diffusion dominates
     instead: Use vapor-open interior finishes (standard gypsum + latex paint at 1–10 perms) paired with a ventilated rainscreen drainage gap behind the reservoir cladding to exhaust solar-heated vapor outward.
@@ -286,6 +323,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Constructing a crawlspace foundation under a conditioned residence in regions with humid summers or elevated outdoor dew points
+    cue: Subfloor insulation sags damply in July, metal duct boots sweat inside the vented crawlspace, and wood moisture meter readings top 16% on joists.
     forbid: NEVER build a vented crawlspace with exterior foundation vents beneath an air-conditioned first-floor deck in humid or mixed climates.
     unless: Arid desert climates or coastal flood-zone buildings where the crawlspace is elevated on open piers and completely decoupled thermally and mechanically from the conditioned floor above
     instead: Seal all foundation vents, cover the earth floor with a continuous taped heavy ground vapor barrier, insulate the perimeter foundation walls, and condition or dehumidify the crawlspace as part of the interior envelope.
@@ -301,6 +339,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Specifying central air conditioning or heat pumps for homes built with tight envelopes (<=3.0 ACH50 down to 0.60 ACH50) and continuous exterior insulation
+    cue: Airtight home hits thermostat setpoint in 5-minute bursts while indoor hygrometer stays stuck above 60% RH and basement smells faintly damp.
     forbid: NEVER size residential HVAC cooling equipment by square-footage rules of thumb (such as 1 ton per 500 sq ft) in airtight high-performance homes.
     unless: Temporary construction conditioning or legacy uninsulated pre-1970 structures undergoing emergency like-for-like swap prior to envelope retrofits
     instead: Perform a room-by-room ACCA Manual J load calculation using verified blower-door and glazing specs, then install right-sized variable-capacity (inverter) equipment.
@@ -315,7 +354,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: In US 240V split-phase residential panels when half the panel loses power with no tripped breakers and re-energizes whenever the 240V AC runs.
+    cue: "Half of the house's 120V outlets die simultaneously with zero tripped breakers, then flicker back alive when the A/C compressor kicks on."
     forbid: DO NOT dismiss half-house power outages or rely on running a 240V central AC unit to keep dead household circuits energized.
+    unless: A tripped single-pole breaker or GFCI has been verified with normal 120V/240V readings across both incoming utility main lugs.
+    instead: Turn off all 240V two-pole breakers immediately, verify leg-to-neutral voltages at the main lugs, and call the utility or licensed electrician to repair the open leg.
     why: One incoming 120V split-phase leg (180° out of phase with the other) has opened at the utility feed or panel; energizing the 240V central AC bridges the intact leg through the compressor/motor windings to backfeed power onto the dead leg, creating a hazardous voltage/fire/equipment-damage fault requiring immediate utility or electrician intervention.
     proof: "13-year-old US home losing half the breaker panel (kitchen, living room, kids' rooms) with no tripped breakers, where turning on the 240V central AC temporarily powers the dead circuits by backfeeding across the two 120V split-phase legs."
     src: https://diy.stackexchange.com/questions/153916/half-my-house-losing-power-hvac-the-key-factor
@@ -327,7 +369,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When automating chilled-water supply temperature reset schedules for HVAC plants connected to wet cooling coils under varying cooling loads.
+    cue: Supply chilled-water temp resets upward during humid weather while chilled-water pump VFD speed and AHU fan power spike to hold coil leaving air.
     forbid: DO NOT deploy heuristic chilled-water supply temperature reset rules on plants serving wet cooling coils without verifying energy use against a fixed setpoint.
+    unless: The chilled-water plant serves exclusively dry sensible coils or verified simulation shows net chiller+pump+fan kW reduction across loads.
+    instead: Benchmark any proposed chilled-water reset curve in a coupled plant+coil simulation (e.g., Modelica/FMU) against fixed setpoint before field deployment.
     why: Resetting chilled-water supply temperature upward alters wet cooling coil operating points and downstream plant heat-transfer balances such that common rule-based reset schedules consume strictly more energy than maintaining a simple fixed supply temperature setpoint.
     proof: "Paper 'When does deep reinforcement learning pay off in HVAC supervisory control? Four small Modelica case studies trained directly on FMUs' (found that two common chilled-water supply temperature reset rules consumed more energy than a fixed setpoint on a wet cooling coil plant)."
     src: http://arxiv.org/abs/2611.22144v1
@@ -339,7 +384,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: "Insulating above-grade framed walls in mixed or cooling-dominated US climates where builders or inspectors still apply \"warm side in winter\" polyethylene rules."
+    cue: Framing inspection checklist calls for 6-mil poly sheeting stapled over unfaced mineral wool batts in an air-conditioned mixed or southern climate.
     forbid: NEVER staple 6-mil polyethylene sheeting over unfaced mineral wool (Rockwool) batts on interior above-grade walls using legacy 1990s cold-climate rules of thumb.
+    unless: The building sits in IECC Climate Zone 6–8 extreme cold where interior vapor retarders are code-mandated and summer cooling drive is minimal.
+    instead: Omit interior 6-mil poly in mixed/cooling climates and use smart vapor retarders (e.g., MemBrain/Intello) or latex paint with exterior continuous insulation.
     why: Polyethylene forms a nearly zero-perm vapor barrier that prevents wall cavities from drying inward during warm, air-conditioned months; any exterior moisture entering via bulk leaks or humid air infiltration condenses against the cold inner surface and remains trapped behind the plastic.
     proof: "Matt Risinger documented builders and inspectors mistakenly covering unfaced Rockwool wall batts with 6-mil polyethylene based on 1990s \"warm side in winter\" training, creating moisture-trapping assemblies in modern US homes."
     src: https://www.youtube.com/watch?v=q8fOMBlfh3A
@@ -350,7 +398,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When quoting or starting a minor valve repair or kitchen remodel on an older home under EPA Lead and Copper Rule inventory mandates.
+    cue: "Property built pre-1986 shows 'Unknown' or 'Galvanized Requiring Replacement' on the city water utility's public LCR inventory portal."
     forbid: NEVER pull a plumbing or kitchen remodel permit in an older neighborhood without first checking the municipal service-line inventory map for unknown or galvanized piping.
+    unless: Municipal LCR inventory records already document verified copper or PEX service line all the way from the water main to the meter.
+    instead: Check the municipal EPA Lead and Copper Rule service-line inventory map and pothole/verify pipe material before pulling permits or quoting fixed-price remodels.
     why: Pulling the permit triggers a municipal map check; if the water service line is flagged as unknown or galvanized, the city can refuse to sign off on the remodel until the entire service line is excavated and replaced, turning a $500 valve fix into an unplanned $5,000 excavation job.
     proof: "Roger Wakefield Plumbing Education (\"The 2026 Plumbing Code Trap Is Here\"): warns that under EPA Lead and Copper Rule service-line inventories, pulling a kitchen remodel permit in an older neighborhood triggers forced full-line replacement when records show unknown or galvanized pipe."
     src: https://www.youtube.com/watch?v=lx_RAHKIeKA
@@ -363,6 +414,7 @@ walls:
     geo: global
     role: architect_structural_eng
     if: Terminating conference-room, hotel, medical, or multi-tenant demising walls against an exterior unitized or stick-built glass curtain wall
+    cue: Detail shows drywall stopping at a hollow aluminum mullion face, or hallway voices bleed clearly across a closed conference room near the window.
     forbid: DO NOT butt an STC-50+ interior demising partition straight into a continuous hollow aluminum curtain-wall mullion without an internal acoustic baffle and split-mullion isolation detail.
     unless: Open-plan office zones or demountable glass fronts with no speech-privacy or STC separation requirement.
     instead: Detail a custom mullion adapter with mineral-wool/heavy-mass internal acoustic packing, a split or thermally/acoustically decoupled extrusion profile, and dual continuous acoustic sealant beads at the partition jamb.
@@ -378,6 +430,7 @@ walls:
     geo: global
     role: hvac_refrigeration_tech
     if: Brazing long commercial or split-system copper refrigerant linesets where the nitrogen tank was just hooked up to the service port.
+    cue: Technician lights the torch seconds after cracking a 2-5 SCFH nitrogen regulator on a long run, without feeling brisk flow exiting the far open end.
     forbid: NEVER start brazing immediately on a 2–5 SCFH nitrogen trickle without first running a high-velocity purge to displace air from the lineset.
     unless: Short bench manifolds or single-fitting stubs under ~2 ft clear almost instantaneously; long commercial risers and rack headers require calculated purge volume time before heating.
     instead: Push a higher-velocity burst of dry nitrogen through the open circuit long enough to flush trapped ambient air pockets out of the far end, then dial the regulator down to a 2–5 SCFH trickle before lighting the torch.
@@ -393,6 +446,7 @@ walls:
     geo: global
     role: hvac_refrigeration_tech
     if: Interpreting manifold gauge pressures and line temperatures on high-glide blends (such as R-407C, R-448A, or R-449A) to diagnose TXV superheat or condenser subcooling.
+    cue: "Tech's digital manifold flashes erratic or near-zero superheat/subcooling on R-448A/R-407C while the P/T chart shows Bubble and Dew columns reversed."
     forbid: NEVER calculate superheat from Bubble Point or subcooling from Dew Point on high-glide zeotropic 400-series blends.
     unless: Single-component refrigerants and near-azeotropes like R-410A have negligible temperature glide (<0.3°F), so bubble and dew point temperatures effectively coincide.
     instead: Use the Dew Point saturation temperature column to calculate evaporator/suction superheat, and use the Bubble Point saturation temperature column to calculate liquid-line subcooling.
@@ -408,6 +462,7 @@ walls:
     geo: global
     role: ae_firm_principal
     if: A project manager estimates monthly WIP and phase completion by looking at labor burn (% spent) rather than auditing actual sheets, models, and deliverables completed.
+    cue: PM reports 80% complete because 80% of hours are burned, yet sheet index shows half the CDs remain blank redlines two weeks before deadline.
     forbid: "NEVER recognize earned revenue or report project % complete on WIP schedules using 'hours or budget spent divided by total fee' instead of verified physical drawing completion."
     unless: The contract is strictly pure time-and-materials with no cap or fixed milestone deliverables where every logged hour is unconditionally billable.
     instead: Audit physical % completion independently at the task/sheet level before each billing cycle, decoupling Percent Spent from Percent Complete so burn-ahead overruns show up immediately as negative margin rather than fake earned revenue.
@@ -423,6 +478,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Designing a hybrid wall assembly with both cavity fiberglass/cellulose and continuous exterior rigid foam insulation in IECC Climate Zones 4 through 8
+    cue: Winter inspection reveals frost lines on interior stud-bay nails or damp dark sheathing behind thin 1-inch exterior foam over fiberglass batts.
     forbid: NEVER add thin exterior rigid foam (<20% of total assembly R-value in Zones 4–5 or <50% in Zones 6–8) over cavity-insulated walls in cold climates.
     unless: IECC Climate Zones 1–3 where prolonged winter freezing temperatures do not depress sheathing temperatures below interior dew points
     instead: Size exterior continuous insulation to meet climate-specific R-value ratios (20%–35% of total R-value in Zones 4–5, and >=50% in Zones 6–8) so structural sheathing stays above the indoor dew point.
@@ -438,6 +494,7 @@ walls:
     geo: US
     role: building_science_builder
     if: Converting a vented attic beneath dark asphalt shingles into an unvented conditioned attic in hot-humid IECC Zones 1–3
+    cue: Moisture meter checks at the unvented ridge sheathing climb above 18% MC in summer, or damp roof nails stain the open-cell foam peak beneath shingles.
     forbid: NEVER build an unvented asphalt-shingle roof assembly in hot-humid climates using only vapor-open open-cell foam without a vapor diffusion strategy at the roof deck or ridge.
     unless: Cold dry climates where roof decks use >=50% exterior rigid foam above the structural sheathing keeping the deck continuously above interior dew point
     instead: Apply air-impermeable closed-cell spray foam directly to the underside of the roof sheathing (or exterior rigid foam above the deck) or incorporate a vapor-open diffusion vent at the roof ridge per BSC guidance.

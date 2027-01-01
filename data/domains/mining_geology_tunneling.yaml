@@ -1,5 +1,6 @@
 domain: mining_geology_tunneling
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Mining, Tailings Dams & Geotech
 focus: Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing earthfill dam cutoff key trenches and low-permeability embankment cores in steep canyon abutments
+    cue: Key trench cross-section shows steep (>1.5V:1H) narrow rock walls filled with stiff compacted silt alongside early first-filling seepage turbidity.
     forbid: NEVER compact fine-grained silt cores inside steep narrow rock key trenches without arching stress checks
+    unless: Cutoffs use flexible plastic-concrete diaphragm walls or flat-sloped wide trenches verified by FEA to maintain sigma_3 > u_res everywhere.
+    instead: Widen key trench side slopes (<=1H:1V) and run coupled finite-element arching stress checks verifying minimum total normal stress exceeds reservoir pore pressure.
     why: Differential settlement between compressible core fill and rigid steep trench walls transfers overburden weight onto the rock walls via soil arching; total normal stress in the core can fall below reservoir hydrostatic pressure, splitting the soil via hydraulic fracturing.
     proof: "USBR & Independent Panel Report (Casagrande, Seed et al.) on the June 5, 1976 Teton Dam failure: differential settlement in the steep, narrow right-abutment key trench caused soil arching that lowered normal stresses in Zone 1 silt below reservoir pressure, triggering hydraulic fracturing on first filling."
     src: https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/1976failure.pdf
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating stability of loose, saturated, contractive tailings storage facilities raised via upstream construction
+    cue: CPTu soundings register high excess pore pressures (u2) and state parameter psi > 0 while design reports boast high drained FoS > 1.5.
     forbid: NEVER certify upstream saturated tailings dams using drained limit-equilibrium Factor of Safety alone
+    unless: Tailings are verified strictly dilative (psi < -0.05 across all CPTu soundings) or fully drained/dewatered to unsaturated filter-cake dry stacks.
+    instead: Model contractive saturated tailings with critical-state constitutive models (NorSand/CASM) incorporating state parameter psi and undrained post-peak softening.
     why: Drained limit-equilibrium analysis evaluates peak frictional resistance and ignores rapid pore-pressure generation during undrained shear; loose contractive tailings lose nearly all shear strength once perturbed, causing catastrophic strain-softening despite high nominal FoS.
     proof: "Brumadinho Dam I Expert Panel (Robertson et al., 2019) & Fundão Review Panel (Morgenstern et al.): both facilities were deemed safe by traditional static Factor of Safety methods, which missed state-parameter (ψ) undrained brittleness and strain-softening requiring NorSand/CASM modeling."
     src: https://eu-opensci.org/index.php/ejeng/article/view/63170/13104
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Raising tailings dams or heavy rockfill embankments over stiff, overconsolidated glaciolacustrine silt or clay foundation strata
+    cue: "Embankment raise height pushes vertical effective stress past lab oedometer sigma'_p while stability models still assume dilative drained strength."
     forbid: NEVER assume drained effective-stress shear strength is conservative over undrained strength in preconsolidated clay foundations subjected to embankment raises
+    unless: Total overburden stress at full raise height remains safely below measured clay preconsolidation pressure across every foundation bore.
+    instead: "Map preconsolidation pressure (sigma'_p) vs. planned embankment overburden and evaluate undrained shear strength (Su) across normally consolidated transition zones."
     why: "Designers often assume overconsolidated clays dilate under shear (generating negative pore pressure so undrained > drained strength), but once embankment overburden exceeds the clay's geological preconsolidation pressure, it transitions to a normally consolidated contractive state where undrained shear generates positive pore pressure and collapses far below drained strength."
     proof: "Mount Polley Independent Expert Panel Report (Jan 30, 2015): The Upper GLU layer was preconsolidated before dam construction but became normally consolidated under the ~40 m Perimeter Embankment; engineers disregarded undrained strength assuming dilative behavior, causing sudden undrained shear failure."
     src: https://www.mountpolleyreviewpanel.ca/sites/default/files/report/ReportonMountPolleyTailingsStorageFacilityBreach.pdf
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Accelerating floor-to-ceiling convergence forces abandonment of a yielding-pillar room and subtle pavement bumps appear over the footprint days prior to collapse.
+    cue: Yielding-pillar rooms show accelerating roof-to-floor convergence and surface road bumps appear directly above a buried glacial bedrock valley.
     forbid: DO NOT deploy yielding-pillar salt extraction beneath a glacially scoured buried bedrock valley containing a pressurized basal aquifer without modeling upward rubble-chimney collapse.
+    unless: Geomechanical modeling proves competent thick caprock exceeds maximum rubble-chimney propagation height with verified safety margin under valley troughs.
+    instead: Model multi-strata overburden arching and chimney-collapse height vs. bedrock thickness, keeping barrier pillars intact beneath pressurized glacial valleys.
     why: Yielding pillars shift overburden stress onto brittle shale and carbonate caprock; once a room fails, a 300-ft-wide rubble chimney breaches upward through limestone into glacial sand and gravel, draining the basal aquifer and dissolving surrounding salt pillars.
     proof: "Retsof Salt Mine, March 12 - May 25, 1994 (USGS Circular 1182 & OFR 2013-1174): four months after abandoning yielding-pillar room 2-Yard South, a M3.6 roof collapse initiated 5,000-7,000 gpm inflow, jumping to 18,000 gpm / 22M gpd after limestone caprock and room 11-Yard West failed (April 6-8), creating 600-800 ft sinkholes, dropping Route 20A bridge 11 ft, and flooding 6,000+ acres (42,000 acre-ft) in 21 months."
     src: https://pubs.usgs.gov/circ/circ1182/pdf/14Retsof.pdf
@@ -63,7 +76,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When committing project finance, stream deposits, or construction CapEx to greenfield or renewed mining concessions in politically contested jurisdictions.
+    cue: Executive concession renewal fast-tracked without competitive bidding triggers street protests or constitutional court admissibility challenges.
     forbid: NEVER sink multi-billion-dollar mine CapEx or underwrite a mineral stream on an executive concession renewal without verifying domestic constitutional procurement and legislative ratification validity.
+    unless: Concession passed transparent competitive tender, holds final non-appealable judicial clearance, and carries binding bilateral investment treaty guarantees.
+    instead: Obtain independent local constitutional counsel opinions verifying competitive-bidding compliance, legislative ratification, and political-risk insurance before CapEx.
     why: A host-country Supreme Court can retroactively invalidate a duly passed concession law on constitutional or procedural bidding grounds, instantaneously zeroing out revenue while keeping massive sunk CapEx trapped under care-and-maintenance and years-long ISDS arbitration.
     proof: "In November 2023, Panama's Supreme Court unanimously ruled Law 406 unconstitutional following protests over lack of competitive bidding, shutting down First Quantum Minerals' ~$10B Cobre Panamá mine (~5% of Panama GDP), triggering ~$20B ISDS claims and forcing streamer Franco-Nevada to write down >$1B (~$1.17B) to near zero in SEC disclosures."
     src: https://www.mining.com/franco-nevadas-panama-arbitration-set-for-2026-hearing/
@@ -74,7 +90,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing monitoring and emergency evacuation triggers for brittle contractive tailings dams
+    cue: Emergency action plan relies exclusively on millimeter radar/inclinometer thresholds for evacuation above saturated, bonded contractive tailings.
     forbid: DO NOT treat surface radar, inclinometers, or survey monuments as reliable early warnings for static liquefaction
+    unless: Tailings mass is proven purely ductile/dilative by comprehensive CPTu state-parameter mapping so strain-softening flowslides cannot occur.
+    instead: Replace deformation alarms with preemptive structural remediation (buttressing, dewatering, or downstream relocation) whenever contractive saturated zones exist.
     why: Brittle static liquefaction initiates deep within saturated contractive zones and transitions almost instantaneously into a domino-effect flowslide without ductile pre-failure creep, rendering deformation-based evacuation alarms fatally late.
     proof: "Brumadinho Expert Panel (Robertson, de Melo, Williams, Wilson): main slope collapse occurred in under 10 seconds releasing ~9.7 million m³ of mud with virtually zero advance warning, as deep-seated brittle static liquefaction bypassed plastic yielding phases logged by surface instruments."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
@@ -85,7 +104,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Sealing mined-out coal panels that accumulate explosive methane-air mixtures, especially during winter storms prone to positive-polarity upward lightning
+    cue: Unmonitored 20-psi foam-block seals have abandoned pump power cables, metal rails, or ungrounded water pipes passing straight into the gob.
     forbid: NEVER seal unmonitored, non-inerted abandoned coal panels with 20 psi low-density block walls or leave conductive cables and metal spanning the seal
+    unless: Continuous automated atmospheric monitoring confirms the sealed gob remains stably inerted (<1% O2 or non-explosive CH4) with zero metallic bridge paths.
+    instead: Construct >=120 psi explosion-resistant seals in unmonitored gobs (or continuously inert/monitor gas behind 50 psi seals) and remove all conductive cables across seals.
     why: Confined methane deflagrations in long sealed entries generate blast overpressures far exceeding legacy 20 psi static ratings (requiring >=120 psi if unmonitored), while winter positive-polarity upward lightning strikes can couple high-voltage transients onto abandoned pump cables or metallic conductors bridging into the sealed gob.
     proof: "WV OMSHS Sago Mine Executive Summary (Jan 2, 2006): Explosion of up to 400,000 cu ft of methane behind 10 Omega-block seals built to the 20 psi standard destroyed every seal, trapping and killing 12 miners via CO; Lake Lynn tests verified blast pressures far above 20 psi and investigators linked ignition to winter lightning transients."
     src: https://minesafety.wv.gov/PDFs/sago/Sagoreport/for%20web%201-20-07/Sago%20Report_by%20Section/Section%201_Exec%20Summary.pdf
@@ -96,7 +118,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When monitoring upstream-raised tailings dams with high iron content (>50% Fe, ~26 kN/m3 unit weight) via slope radar, inclinometers, or visual inspections.
+    cue: Iron-rich tailings slopes look rigid with <30 mm/yr InSAR creep despite steepening geometry and saturated contractive layers beneath a stiff crust.
     forbid: NEVER treat zero precursor displacement on surface radar, inclinometers, or drone surveys as proof of stability in iron-rich saturated tailings.
+    unless: In-situ CPTu testing and laboratory triaxial tests confirm strictly dilative non-brittle behavior throughout the entire tailings deposit.
+    instead: Assess stability via CPTu state-parameter profiling, undrained brittleness testing, and piezometric pore-pressure tracking rather than surface displacement alone.
     why: Iron oxidation forms inter-particle bonding that makes loose, contractive, saturated tailings macroscopically stiff, masking slow internal creep; once creep and modest seasonal suction loss (~15 kPa) snap those brittle bonds, the tailings instantaneously transition into undrained static liquefaction with near-zero warning.
     proof: "Expert Panel on the Technical Causes of the Failure of Feijao Dam I (Dec 12, 2019): radar, inclinometers, piezometers, and a drone flight 7 days earlier showed zero distress (InSAR showed <36 mm/yr vertical and 10-30 mm horizontal creep), yet the dam collapsed in under 10 seconds on Jan 25, 2019, releasing 9.7 Mm3 (~75% of stored tailings) in under 5 minutes."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
@@ -107,7 +132,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modifying upper raises of an upstream-constructed tailings dam to straighten crest alignment or reduce average downstream slope steepness.
+    cue: Crest setback shifts upper raises inward toward the decant pond shoreline so heavy shell material sits directly atop soft saturated slimes.
     forbid: NEVER step back the crest alignment of an upstream tailings dam to flatten its overall slope angle without remapping underlying pond slimes.
+    unless: CPTu mapping proves zero weak fine-slime layers underlie the stepped-back footprint and undrained stability improves across all slip surfaces.
+    instead: Map fine slime/pond zones via dense CPTu grids before crest realignment and verify undrained failure surfaces against relocated upper-raise loads.
     why: Flattening the geometric slope appears to raise limit-equilibrium safety factors, yet stepping upper raises inward shifts heavy structural shell loads closer to the decant pond and directly onto weaker, finer-grained saturated slimes, establishing a shallow brittle failure surface.
     proof: "Feijao Dam I Expert Panel Report (Dec 2019): a setback constructed after the Third Raising straightened the crest and reduced the overall slope angle, but moved the upper raises closer to the decant pond and over weak, interbedded fine tailings, creating the shallow crest-initiated flowslide path in Jan 2019."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
@@ -118,7 +146,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating dormant or decommissioned tailings dams during intense wet-season rainfall while internal piezometer heads remain flat or slowly declining.
+    cue: Dormant iron-rich dam shows flat piezometer heads during months of heavy tropical rain while surface crust loses matric suction.
     forbid: NEVER assume static liquefaction cannot trigger without a rising phreatic water table, blasting vibration, or seismic shaking.
+    unless: Unsaturated cap suction is strictly excluded from static stability credit and undrained FoS remains >1.3 at zero matric suction.
+    instead: Model coupled unsaturated-saturated seepage and suction loss under extreme wet-season rainfall, including creep-driven shear transfer to contractive zones.
     why: In high-stress, brittle dams, rainwater infiltration destroys matric suction in the unsaturated upper shell (~15 kPa strength drop) without raising the phreatic surface; combined with ongoing creep strain, that slight loss of cap confinement sheds shear load into the saturated contractive core and triggers global undrained liquefaction.
     proof: "Feijao Dam I Expert Panel Report (Dec 2019): tailings disposal ended July 2016, piezometers showed slowly falling or constant water levels, and zero earthquakes or blasting occurred on Jan 25, 2019, yet intense wet-season rainfall since Oct 2018 caused up to 15 kPa suction loss in the unsaturated cap that combined with internal creep to trigger global collapse."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
@@ -129,7 +160,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Deep confined-aquifer heads drop 50-400 ft near a mine inundation while distant uncollapsed domestic wells begin venting flammable methane or hydrogen sulfide.
+    cue: Distant uncollapsed water wells start surging cloudy, salty, or effervescent with rotten-egg/methane odors as mine inflow lowers deep aquifer heads.
     forbid: DO NOT rely solely on drawdown radius maps around a flooded mine without tracking hydraulic-gradient reversals across adjacent saline subcrops and dissolved-gas exsolution in wells.
+    unless: Hydraulic barrier grouting or isolation confirms zero head propagation to adjacent saline bedrock subcrops and gas-bearing strata.
+    instead: Monitor regional potentiometric surfaces across saline subcrops and test distant domestic wells for salinity spikes and dissolved methane exsolution during dewatering.
     why: Steep drawdown cones reverse regional hydraulic gradients, pulling brackish bedrock subcrop water miles into previously potable aquifers while depressurization exsolves microbial methane from groundwater, channeling explosive gas through dewatered well casings into dwellings.
     proof: "Retsof Salt Mine, 1994-1996 (USGS OFR 2013-1174): aquifer drawdowns of 400 ft at the collapse, 110 ft at Sonyea, and 50 ft at Fowlerville (8 miles north) reversed the gradient across the Bertie Limestone subcrop, salinizing 5 Fowlerville wells (2,600-13,000 uS/cm vs 1,300 uS/cm background) and venting microbial methane into homes while thermogenic gas burned 20-ft flames until Jan 1996."
     src: https://pubs.usgs.gov/of/2013/1174/pdf/ofr2013-1174.pdf
@@ -142,6 +176,7 @@ walls:
     geo: global
     role: land_surveyor
     if: Setting GNSS base stations or shooting rover check points adjacent to steel-clad mine buildings, heavy equipment, or urban glass canyons
+    cue: Rover holds a green FIXED status while check-shot residuals jump 5+ cm between shots 10 minutes apart.
     forbid: "NEVER trust an RTK GNSS \"FIXED\" indicator near reflective metal roofs, chain-link fences, glass facades, water, or haul trucks without re-observing after satellite geometry shifts."
     unless: Open-sky static occupation post-processed with multi-hour carrier-phase baselines and inspected loop closures.
     instead: Keep base and rover antennas clear of reflective planes, inspect PDOP and repeatability across two independent observations separated by 20–30 minutes (or reset ambiguities between shots), and verify against an optical total-station control tie.
@@ -157,6 +192,7 @@ walls:
     geo: global
     role: surveyor_mining_driller
     if: Tremie-grouting deep instrumentation boreholes or attempting to kill flowing artesian water pressure through weak confining clays or fractured rock
+    cue: Pump pressure spikes abruptly then drops sharply while grout returns disappear downhole without rising.
     forbid: NEVER pump dense cement-bentonite tremie grout at excessive head or pressure when sealing piezometers or controlling artesian boreholes without checking formation overburden gradient.
     unless: Shallow boreholes in competent unfractured rock where full-column grout hydrostatic pressure sits safely below minimum principal rock stress.
     instead: Stage-grout in controlled lifts, limit grout slurry density and pump pressure below minimum overburden/fracture stress, and use inflatable packers or polymer-weighted kill fluids before cementing artesian zones.
@@ -172,6 +208,7 @@ walls:
     geo: global
     role: mining_engineer
     if: Installing resin-grouted rebar bolts in wet, oversized, or fractured roof strata, or using cold/aged resin cartridges
+    cue: Nut torques cleanly against the plate while unshredded plastic cartridge film peeks at the collar.
     forbid: NEVER assume a spun resin roof bolt is properly anchored solely because the nut torqued up cleanly without verifying spin/hold times, cartridge condition, annulus size, and pull-test capacity.
     unless: Mechanical expansion-shell or frictional split-set bolts that do not use plastic-encapsulated resin cartridges (still subject to pull-test verification).
     instead: Enforce exact manufacturer spin-and-hold timing, match bit-to-bolt annulus tolerance, discard stiff/expired cartridges, and run systematic hydraulic pull tests (plus overcore/borescope checks where gloving is suspected) to confirm rated anchorage.
@@ -187,6 +224,7 @@ walls:
     geo: global
     role: mining_engineer
     if: Drilling advance probe holes or relief holes to drain flooded shafts, old goaf workings, or blocked raisebores prior to mining breakthrough
+    cue: Steady high-pressure collar discharge abruptly drops to a dry trickle before expected void volume drained.
     forbid: NEVER assume a drainage or relief borehole into flooded workings has emptied the hazard merely because water flow at the collar suddenly stops.
     unless: Direct physical survey or verified pressure-zero measurement from multiple spaced probe holes confirming the entire void is dry and open to atmosphere.
     instead: Track cumulative drained water volume against surveyed void volume, verify pressure via calibrated collar gauges/borehole cameras, and maintain strict down-gradient exclusion zones until physical void verification confirms full drainage.
@@ -201,7 +239,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating liquefaction susceptibility of saturated soils, foundations, or earth structures under seismic shaking in drained or dense states.
+    cue: Dense, well-drained saturated sand beds settle heavy footings uniformly during cyclic shaking even when piezometers record negligible excess pore pressure.
     forbid: NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
+    unless: Embedded structures have lower bulk density than the saturated soil matrix or are founded below liquefiable granular strata onto bedrock.
+    instead: "Perform coupled DEM/fluid-particle or shake-table liquefaction checks for buoyancy-driven 'shake and sink' hazards even in dense or drained saturated granular layers."
     why: "Conventional shear-compaction pore-pressure criteria miss a second buoyancy-controlled liquefaction mechanism ('shake and sink') that operates without elevated pore fluid pressure, enabling liquefaction and sinking in well-compacted soils, under drained conditions, and in repeated events."
     proof: "Theory, simulations, and experiments in 'Shake and sink: liquefaction without pressurization' demonstrated seismically triggered buoyancy-driven liquefaction without high pore fluid pressure in well-compacted and drained saturated soils."
     src: http://arxiv.org/abs/1802.04391v1
@@ -213,7 +254,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating dormant or marginally stable bonded iron-ore upstream tailings dams (low OCR) or planning intrusive CPTu/drilling near critical slip bands
+    cue: Marginal bonded dam (SSRM FS ~1.06) shows flat surface radar right before wet-season rainfall or drilling into a high-shear fine-tailings band.
     forbid: NEVER certify inactive upstream fine-tailings dams using drained stability analyses or surface-displacement alarms, nor drill boreholes into critical contractive zones without stability checks
+    unless: Undrained SSRM factor of safety exceeds conservative regulatory thresholds (>1.3) without suction credit and non-intrusive geophysics replaces drilling.
+    instead: Run undrained viscoplastic/strain-softening numerical models (e.g., PM4SiltR) and evaluate borehole-disturbance stability before intrusive drilling on marginal slopes.
     why: Bonded, loose saturated tailings exhibit brittle strain-softening under consolidated-undrained loading while showing virtually zero precursory surface creep; both wet-season matric suction loss and localized drilling-induced disturbance along a high-static-shear fine-tailings band can initiate progressive undrained rupture missed by standard drained limit-equilibrium manuals.
     proof: "Oathes & Boulanger (Geotechnics 2025, 5(2):41): FLAC PM4SiltR/PM4Sand viscoplastic modeling of the 86 m Feijao Dam 1 showed marginal undrained stability (SSRM FS = 1.06) with negligible pre-failure deformation before the Jan 25, 2019 collapse, demonstrating that wetting creep or localized borehole B1-SM-13/B1-SM-3 strength loss along the critical band triggers progressive failure."
     src: https://www.mdpi.com/2673-7094/5/2/41
@@ -225,7 +269,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing multi-level strutted diaphragm-wall excavations (>30 m deep) through thick soft marine clays with curved waling beams
+    cue: "Wall inclinometers cross 100-200 mm deflection far above predicted 'Method A' bounds while curved waling beams lack radial splays or full plate stiffeners."
     forbid: "NEVER model undrained excavation in soft marine clay with effective-stress Mohr-Coulomb parameters ('Method A'), and DO NOT swap plate stiffeners for C-channels or omit strut splays without BS 5950 buckling checks"
+    unless: Excavation is shallow in stiff/drained soil where excess pore pressures dissipate instantaneously and full BS 5950 buckling checks pass with splays.
+    instead: Model soft marine clay undrained behavior using total-stress or undrained effective-stress NGI-ADP/Hardening Soil models and enforce BS 5950 plate stiffeners and splays.
     why: Effective-stress Mohr-Coulomb modeling in undrained mode suppresses excess pore-pressure generation, inflating modeled shear strength and halving predicted wall bending moments; concurrently, replacing plate stiffeners with C-channels and omitting splays induces asymmetrical waler-web sag and catastrophic connection buckling once wall deflections escalate.
     proof: "Nicoll Highway Collapse COI Analysis (Tunnels & Tunnelling): Method A overestimated marine clay undrained shear strength by ~50% and underestimated wall bending moments by 2x; omitting curved-wall strut splays raised loads by ~30%, and C-channel stiffeners yielded ~50% of required BS 5950 capacity, buckling strut S338 at level 9 (April 20, 2004; 4 killed, >400 mm deflection)."
     src: https://www.tunnelsandtunnelling.com/analysis/factors-in-the-nicoll-highway-collapse/
@@ -237,7 +284,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Slope monuments or inclinometers record accelerating creep from 0.5-1.2 in/day toward 8 in/day across reservoir elevation cycles and autumn rainfall.
+    cue: Slope creep rate doubles across successive reservoir drawdowns from 1 in/day toward 8 in/day while basal-clay piezometers stay stubbornly elevated.
     forbid: NEVER rely on partial reservoir drawdown or bypass tunnels to arrest an accelerating dip-slope landslide whose basal clay aquiclude retains pore pressure.
+    unless: Continuous piezometers confirm basal slip-plane pore pressure dissipates rapidly in phase with reservoir drawdown without tractive toe loss.
+    instead: Evacuate downstream zones early and stabilize via deep basal drainage/dewatering or permanent toe buttressing rather than rapid reservoir fluctuations.
     why: Low-permeability basal clay traps high pore pressure during drawdown while removing water from the submerged toe strips passive buttressing weight; extrapolating linearly from small precursor slides masks abrupt 3D lateral-boundary yield thresholds.
     proof: "Vajont Dam, 1960-1963 (Boon, Houlsby & Utili DEM study; ASDSO): after a 700,000 m3 precursor slide at elev. 645 m (Nov 4, 1960), drawing the reservoir down to 700.4 m (82 ft below crest) did not halt the Oct 9, 1963 collapse—over 400x larger—after slope creep accelerated to ~8 in/day by Oct 4."
     src: https://warwick.ac.uk/fac/sci/eng/research/grouplist/ground/geo/publications/geotechnique_vajoint_pre-print.pdf
@@ -248,7 +298,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Excavating wide-span (18 m) NATM caverns through transitional saprolite and steeply dipping foliated gneiss beneath pressurized urban water mains
+    cue: Crown suddenly transitions from weathered Class IV soil into a sharp rib of hard Class III rock alongside damp shotcrete seams near city water mains.
     forbid: NEVER interpret encountering stiffer Class III rock in a cavern crown surrounded by Class IV weathered rock as a benign safety margin without checking for steep-sided differential-weathering ridges
+    unless: Probe drilling maps full 3D rock-class geometry around the crown and verifies zero pressurized wet utilities or unanchored wedges exist overhead.
+    instead: Probe ahead of NATM headings for steep differential-weathering ridges, pressure-test adjacent utility mains, and reinforce elephant-foot footings with rock bolts.
     why: "A competent Class III rock core flanked by weak Class IV rock and near-vertical foliation forms an unanchored wedge/ridge whose entire 15,000-20,000-ton weight bears onto lattice-girder 'elephant feet' footings; a minor utility-pipe leak lubricating the rear discontinuity triggers instantaneous footing shear, cavern collapse, and lethal tunnel air-blast suction."
     proof: "Pinheiros Metro Line 4 Forensic Back-Analysis (Tunnels & Tunnelling, Jan 12, 2007): Geologists logged Class III rock (RMR 44-48) in the crown flanked by Class IV rock (RMR 34-36), overlooking an undetected differential-weathering ridge lubricated by a cracked 700 mm pipe; 15,000-20,000 tons collapsed (0.85 m lattice girders + 35 cm shotcrete failed), killing 7 via air-blast suction."
     src: https://www.tunnelsandtunnelling.com/analysis/a-unique-metro-accident-in-brazil/
@@ -259,7 +312,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When retrofitting deep horizontal drains through starter-dam toe berms into loose, fine-grained saturated tailings under high overburden stress.
+    cue: Drill rig loses water-return circulation abruptly upon crossing the starter-dam berm interface while turbid mud seepage appears near the toe.
     forbid: NEVER drill pressurized horizontal drains into the saturated toe of a high-stress upstream tailings dam without accounting for hydraulic fracturing and fines washout.
+    unless: Tailings behind the starter berm are verified non-contractive and overconsolidated with engineered filter-pack casings preventing fines migration.
+    instead: Drill drain holes using casing-advancement/dry-auger or low-pressure controlled return systems with blowout preventers and real-time return-flow monitoring.
     why: Drilling water circulation across the transition from low-permeability berm fill into loose contractive tailings can lose return pressure, wash out fines, collapse the borehole around drill rods, and trigger localized mudflow piping that destabilizes the exact toe zone intended for reinforcement.
     proof: "Feijao Dam I Expert Panel Report (Dec 2019): on June 11, 2018, drilling Deep Horizontal Drain DHP 15 to 83 m through the Starter Dam toe caused borehole pressure loss across the berm-tailings interface, loss of water recirculation, borehole collapse trapping the drill rod, mudflow of fines, and seepage 15 m away near the spillway, forcing grouting and abandonment."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
@@ -272,6 +328,7 @@ walls:
     geo: global
     role: surveyor_mining_driller
     if: Preparing vibrating wire piezometers for installation in low-permeability clay, dam cores, or slope-stability boreholes
+    cue: Bench readout drifts noticeably with room temperature swings or lags behind a brief bucket pressure test.
     forbid: NEVER lower a vibrating wire piezometer (VWP) downhole with a dry or hand-wetted porous filter stone or allow air pockets inside the diaphragm cavity.
     unless: High-air-entry ceramic tips specifically installed dry by manufacturer protocol to measure negative matric suction in unsaturated vadose soils.
     instead: Submerge and de-air the filter tip and sensor cavity in boiled or vacuum-chambered de-aired water, keep the tip submerged in a water-filled bag until borehole insertion, and verify rapid pressure response before grouting.
@@ -287,6 +344,7 @@ walls:
     geo: global
     role: surveyor_mining_driller
     if: Measuring downhole borehole trajectory (dip and azimuth) for ore-reserve modeling, raisebore pilot holes, or freeze-pipe alignment in magnetic geology or steel-supported mines
+    cue: Total magnetic field strength reading deviates sharply from local geomagnetic reference on the survey log.
     forbid: NEVER accept compass-based magnetic downhole borehole survey azimuths inside steel drill rods, near underground steel mesh/rails, or inside magnetite-bearing ore.
     unless: Open uncased hole in verified non-magnetic host rock surveyed at least 15–20 m away from steel rods and infrastructure with magnetometer total-field QC passing.
     instead: Run a True North-seeking gyroscopic survey tool (or pull magnetic cameras well into certified non-magnetic rods outside magnetic anomalies) and cross-check collar azimuth against surface/underground optical control.

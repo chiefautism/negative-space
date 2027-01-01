@@ -1,5 +1,6 @@
 domain: philosophy_epistemology_reasoning
 pillar: 04-strategy-and-institutions
+env: hybrid
 title: Logic, Epistemology & Reasoning
 focus: "Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy"
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Running sequential covariate adjustment or observational regression with multiple potential confounders B_1,...,B_n without an identified causal graph.
+    cue: Regression coefficient on the treatment variable flips sign back and forth as successive control variables are added step by step.
     forbid: DO NOT assume adding extra covariates to a statistical model converges monotonically toward the true causal sign of an explanatory variable.
+    unless: A verified causal DAG proves the added variables satisfy the back-door criterion and introduce no collider or M-bias.
+    instead: Construct an explicit causal DAG (or Pearl back-door adjustment set) from domain knowledge before selecting which confounders to condition on.
     why: "Because n-factor Simpson's Paradox distributions exist for arbitrarily large n, every newly included conditioning factor can flip the sign of the estimated A-to-X effect relative to the previous specification, making robustness checks by adding covariates inconclusive without causal structure."
     proof: "\"Simpson's Paradox with Any Given Number of Factors\": geometric construction proving that for any positive integer n, a probability distribution exists in which the inferred effect of A on X reverses every single time an additional factor B_i (i=1,...,n) is introduced."
     src: http://arxiv.org/abs/2502.12864v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing contingency tables or subgroup splits between two binary variables X and Y with non-extreme dependence.
+    cue: An exploratory subgroup split reverses the headline correlation while the chosen stratifier is a post-treatment outcome or arbitrary cutpoint.
     forbid: NEVER treat the existence of a binary stratifying variable Z that reverses a binary X-Y association as empirical evidence of a causal confounder by itself.
+    unless: Subject-domain knowledge and temporal ordering independently establish Z as a true pre-treatment common cause rather than a post-treatment collider.
+    instead: Verify that stratifying variable Z is temporally pre-treatment and causally upstream via a causal DAG before accepting a subgroup sign reversal.
     why: Because a reversing binary partition Z is always mathematically guaranteed to exist for non-extreme binary dependence, discovering a sign-flipping split proves nothing beyond arithmetic possibility unless subject-domain causal structure justifies Z as a real pre-treatment or mechanistic variable.
     proof: "\"Viewing Simpson's Paradox\": algebraic and geometric proof that for any non-extreme statistical dependence between binary variables X and Y, a third binary variable Z reversing their association can always be algebraically constructed."
     src: http://arxiv.org/abs/1804.07940v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Working with elementary or smooth toposes as foundations for intuitionistic higher-order logic or synthetic differential geometry.
+    cue: Proof invokes proof by contradiction or arbitrary choice function inside a smooth or sheaf topos where double-negation elimination fails.
     forbid: NEVER assume the Law of Excluded Middle or the Axiom of Choice can be freely added to a topos without collapsing its constructive or geometric structure.
+    unless: The topos is specifically proven Boolean and well-pointed (Set-like) and constructive/infinitesimal structure is not required.
+    instead: Work strictly within internal intuitionistic higher-order logic (for general toposes) or smooth infinitesimal axioms (Kock-Lawvere) without global LEM/AC.
     why: An elementary topos natively models higher-order intuitionistic logic (without Choice), and enforcing the Axiom of Choice forces its internal logic to collapse into classical logic; conversely, smooth toposes modeling synthetic differential geometry strictly require the Law of Excluded Middle to fail in order to define the infinitesimal line.
     proof: "Categorical logic results on elementary toposes, Cohen forcing/sheaves, Lawvere's foundations, and smooth toposes for synthetic differential geometry."
     src: https://philosophy.stackexchange.com/questions/1238/what-are-the-major-research-programmes-in-contemporary-logic
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Assessing prior-abuse evidence in a homicide trial where the victim has already been killed.
+    cue: Argument cites the low annual percentage of abused spouses who are killed to dismiss prior battery evidence after a homicide has already occurred.
     forbid: DO NOT evaluate domestic-abuse motive using the rate at which abused partners are murdered instead of conditioning on the murder having occurred.
+    unless: The inference genuinely asks for the unconditional lifetime risk of homicide among living abuse survivors rather than guilt given a completed murder.
+    instead: "Compute the posterior conditional probability P(partner guilty | victim murdered & prior abuse) via Bayes' theorem using the murdered-victim denominator."
     why: Using the broad denominator of all abused women makes prior abuse look weakly predictive, whereas conditioning on the actual event—battered women who were murdered—flips the probability of partner culpability to around 90%.
     proof: "Learn Fast critique of the OJ Simpson defense's base-rate framing (~90% of murdered battered women are killed by their partners)."
     src: https://www.youtube.com/watch?v=XwAtUhssAoI
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Weighing expert witness rarity claims (such as 1-in-73-million accidental odds) against an equally rare criminal explanation.
+    cue: Expert testimony quotes a 1-in-millions probability of innocent coincidence while omitting the base rate of double infanticide or crime.
     forbid: NEVER convict or conclude foul play solely from an astronomically small accidental odds figure without comparing the base rate of the alternative.
+    unless: "Both competing hypotheses' exact conditional likelihoods AND independently validated prior base rates are explicitly entered into Bayes' rule."
+    instead: Calculate the Bayesian likelihood ratio P(E | H1) / P(E | H2) weighted by prior odds P(H1)/P(H2) rather than equating P(E | innocence) with P(innocence | E).
     why: Treating P(evidence | accident) as proof of guilt without weighing the tiny prior probability of a mother murdering both children guarantees false convictions whenever both competing hypotheses are exceedingly rare.
     proof: Learn Fast postmortem of the Sally Clark wrongful conviction based on uncalibrated 1-in-73-million crib-death odds.
     src: https://www.youtube.com/watch?v=XwAtUhssAoI
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: An analyst defends a p<0.05 finding on a non-preregistered dataset by truthfully insisting they only ran one theoretically motivated test and never went fishing.
+    cue: Methods section cites bespoke day-window cutoffs, ad-hoc participant exclusions, or sudden subgroup interactions absent from prior protocol.
     forbid: NEVER treat a single p<0.05 test as valid frequentist evidence merely because the analyst ran only one model without fishing across alternatives
+    unless: The exact analysis pipeline phi—exclusions, covariates, subgroup bins, and test statistic—was locked prior to inspecting any outcome data.
+    instead: Preregister exact coding rules, exclusion criteria, and primary model T(y; phi) before seeing data—or run multiverse sensitivity analysis across all plausible paths.
     why: "A frequentist p-value measures tail probability across hypothetical datasets y' that could have occurred; when coding, exclusions, or subgroup splits φ(y) are chosen contingently after seeing y, alternative datasets y' would have triggered equally defensible choices φ(y'), creating implicit multiple comparisons across the entire garden of forking paths."
     proof: "Gelman & Loken (2013) contrast preregistered T(y; φ) against data-contingent T(y; φ(y)) in two 2013 Psychological Science studies on ovulation: Beall & Tracy compared days 6–14 to all others and pooled red+pink shirts (excluding 31% for precision while retaining 22% of sample 1 and 9/24 of sample 2 who violated the >5-day criterion), whereas Durante et al. compared days 7–14 to 17–25 (dropping days 1–6, 15–16, 26–28) and pivoted to a single-vs-married interaction."
     src: https://sites.stat.columbia.edu/gelman/research/unpublished/p_hacking.pdf
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: An exploratory, flexible, or small-sample subfield (low pre-study odds R) reports eye-popping relative risks or highly significant p-values that surpass typical domain magnitudes.
+    cue: Small exploratory study (N<50) in a contested literature reports an implausibly huge relative risk (RR>3) just inside p<0.05.
     forbid: DO NOT treat unusually large effect sizes and tiny p-values in low-pre-study-odds exploratory fields as stronger proof of a real discovery
+    unless: The finding originates from a pre-registered, high-power, low-bias design in a domain with high prior probability of true effects.
+    instead: Discount eye-popping exploratory effects using prior-odds PPV shrinkage, demand large-N pre-registered replications, and model publication/analytic bias.
     why: In low-PPV regimes, true signals are scarce or weak, so the tail of published significant estimates is dominated by analytic, reporting, and design bias u; consequently, larger observed effects invert their evidentiary meaning and quantify the magnitude of systemic distortion rather than biological truth.
     proof: "Ioannidis (2005, PLOS Medicine 2(8):e124) proves analytically that in a \"null field\" (e.g., 60 dietary nutrients claimed to yield RR 1.2–1.4 for a tumor), claimed effect sizes equal the net prevailing bias u, and concludes that subfields claiming the strongest effects are simply those that have sustained the worst biases."
     src: https://buster.zibmt.uni-ulm.de/static/Dokumente/DPV/DPV-Wiss-False-Research-Findings.pdf
@@ -99,7 +121,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a precision time-of-flight or synchronization experiment yields a multi-sigma anomaly and the team tests an alternative upstream waveform profile.
+    cue: Switching upstream beam structure shrinks statistical error bars while the systematic offset stays locked at the exact same nanosecond value.
     forbid: NEVER validate an anomalous physics timing result by re-running with a different beam pulse profile through the exact same unbypassed clock-distribution link.
+    unless: Every component of the downstream clock-distribution chain has been independently calibrated end-to-end against an external reference link.
+    instead: Bypass and independently measure every downstream timing link—GPS receiver, optical fiber, and local clock—using physical pulse-injection and independent detectors.
     why: Changing only the upstream signal structure (such as switching from 10.5 microsecond extractions to short bunched beams) leaves downstream common-mode hardware paths untouched, so an identical timing offset reappears with tighter statistical error bars and creates false independent confirmation.
     proof: "OPERA Collaboration & CERN (2011–2012): initial 60.7 ± 6.9 (stat.) ± 7.4 (sys.) ns superluminal neutrino claim across >15,000 events persisted in the late-2011 bunched-beam test at 62.1 ± 3.7 (stat.) +8.3/-5.9 (sys.) ns because both runs shared the same faulty optical fiber link to the Gran Sasso master clock."
     src: https://www.physik.uni-hamburg.de/iexp/gruppe-hagner/pdf/torben-ferber-opera-velocity.pdf
@@ -110,7 +135,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When end-to-end physical pulsing is omitted during live runs and delays between GPS receivers and local timestamp oscillators are treated as fixed constants.
+    cue: Two separate calibration logs are treated as fixed constants across months despite physical fiber re-plugging or oscillator frequency drift.
     forbid: DO NOT rely on static pre-run delay calibration or blind analysis offsets to clear a timing chain when two unmonitored subsystems can drift in opposite directions.
+    unless: Active closed-loop round-trip delay monitoring continuously verifies every fiber, receiver, and oscillator offset in real time during data taking.
+    instead: Continuously monitor every link in the timing chain with live end-to-end pulse calibration and cross-check anomalies on independent external detectors.
     why: Two independent hardware faults—a loose optical-fiber connector delaying GPS sync and a drifting oscillator skewing inter-sync timestamps—can push time-of-flight in opposite directions, partially masking each other and surviving internal consistency checks until independent external detectors break the loop.
     proof: "OPERA official verification statement (Feb 23, 2012) & CERN Kyoto update (June 8, 2012): OPERA identified both a faulty optical-fiber GPS link and a master-clock oscillator modifying neutrino TOF in opposite directions; only independent cross-checks by ICARUS, Borexino, and LVD restored consistency with c over the 731,278.0 ± 0.2 m baseline."
     src: https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/
@@ -121,7 +149,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Reviewers or authors propose replacing p-values with Bayes factors or confirming an exploratory finding via a modified \"conceptual replication\" using different measures or conditions."
+    cue: Replication paper switches dependent variables or drops failed measures from Study 1 while still claiming conceptual confirmation.
     forbid: DO NOT assume Bayesian reanalysis or conceptual replications neutralize researcher degrees of freedom when analytic choices remain unfixed
+    unless: All analytic choices, priors, exclusions, and dependent measures are strictly pre-registered and held invariant across replications.
+    instead: Require pre-registered direct replications with locked exclusion rules, sample sizes, and exact dependent measures rather than post-hoc Bayes or tweaked studies.
     why: "Unlike exact replications, conceptual replications impose no binding constraint to keep the same exclusion rules, covariates, or dependent variables across studies, while Bayesian priors introduce additional subjective parameters that expand rather than shrink the analyst's searchable hypothesis space."
     proof: "Simmons, Nelson & Simonsohn (2011, \"Nonsolutions\", p. 1365) explicitly show Bayesian modeling adds prior-distribution choices and a second suite of tests alongside frequentist ones, and demonstrate via their own Studies 1 and 2 how \"conceptual replication\" let them switch outcomes from subjective age (\"Hot Potato\", p=.033) to birth date (\"When I'm Sixty-Four\", p=.040) while dropping measures that failed (p=.168)."
     src: https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf
@@ -132,7 +163,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an investigator implies that pending lab tests, audit logs, or camera footage will objectively resolve guilt if the suspect confesses now
+    cue: Innocent suspect stops protesting and asks whether the upcoming lab test or video audit will clear them once they sign.
     forbid: "NEVER use \"bluff\" claims about unanalyzed physical, video, or log evidence expecting only guilty targets to capitulate"
+    unless: The setting is an IRB-approved laboratory psychology study with post-session debriefing rather than a real criminal or disciplinary interrogation.
+    instead: Restrict interrogation to non-deceptive information-gathering (PEACE/cognitive interviewing) and present only genuine, verified forensic evidence.
     why: Unlike guilty actors, innocent targets treat future objective review as a guaranteed rescue mechanism; the bluff removes perceived long-term risk and makes immediate false compliance appear to be the fastest escape from acute interrogation stress.
     proof: In three experiments by Perillo & Kassin (2011) cited in Kassin (2012), innocent participants falsely confessed at substantially higher rates when told keystrokes or surveillance video had been recorded for later review, explaining that the bluff implied eventual exoneration.
     src: https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf
@@ -143,7 +177,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an interviewer shifts from confronting a suspect to offering sympathetic excuses or face-saving motives for an alleged offense
+    cue: "Interrogator shifts from accusation to sympathetic excuses ('Anyone in your shoes would snap') right before the suspect asks about going home."
     forbid: "NEVER deploy moral minimization themes—framing an act as accidental, provoked, or impulsive—as a \"non-coercive\" alternative to leniency bargains"
+    unless: The interaction is an IRB-approved experimental study rather than an actual custodial, workplace, or criminal investigation.
+    instead: Use neutral, open-ended fact-finding questions that neither suggest face-saving motives nor imply sentencing leniency for admissions.
     why: "Minimization operates via pragmatic implication: targets reliably infer reduced sentencing or immunity in exchange for admission, replicating the false-confession yield of explicit promises while remaining legally disguised as rapport-building."
     proof: Kassin & McNall (1991) and Russano, Meissner, Narchet & Kassin (2005) cited in Kassin (2008) showed that minimization remarks lowered expected punishment to the same degree as explicit offers of leniency and sharply increased false confessions from innocent subjects.
     src: https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2008-APS-CD.pdf
@@ -154,7 +191,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating a retracted confession whose vivid narrative, sketches, or nonpublic crime-scene facts match physical evidence
+    cue: Confession contains uncanny crime-scene phrases matching police photos while earlier unrecorded hours of interrogation are missing.
     forbid: "DO NOT treat accurate nonpublic crime details inside a confession as independent proof of the suspect's guilty knowledge"
+    unless: Full continuous video recording proves the suspect volunteered verifiable physical evidence (e.g., hidden weapon location) unknown to investigators.
+    instead: "Record interrogations start-to-finish on video and audit every 'holdback' fact in the confession against transcript timestamps to detect contamination."
     why: "Without start-to-finish uncontaminated transcripts, leading questions, crime-scene photos, and coached rehearsals leak inside facts to innocent suspects, producing \"Hollywood production\" narratives that masquerade as dependent corroboration."
     proof: Garrett (2010) found 36 of 38 Innocence Project DNA-exonerated false confessions contained accurate nonpublic crime facts leaked during questioning (e.g., Barry Laughman, imprisoned 16 years), and Appleby, Hasel & Kassin (2011) showed 100% of 20 false confessions contained rich visual/spatial/victim details and 80% stated motives.
     src: https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf
@@ -165,7 +205,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When sequencing forensic pattern analysis (prints, DNA mixtures, handwriting, polygraphs), witness lineups, or alibi interviews after an interrogation admission
+    cue: "Lab submission sheet notes 'suspect confessed' in the case summary—or eyewitnesses switch from 'unsure' to '100% certain' after arrest news."
     forbid: "NEVER disclose a suspect's confession or accusation status to forensic lab examiners, eyewitnesses, or alibi witnesses before independent testing and recall"
+    unless: Independent forensic examination and witness/alibi interviews were completed and locked in writing before any confession occurred or was disclosed.
+    instead: Enforce strict linear sequential unmasking (context-blind forensic review) and isolate witnesses/alibis from confession status prior to testing and recall.
     why: "Knowledge of a confession induces top-down forensic confirmation bias in ambiguous judgments and flips lay witnesses and alibis—manufacturing \"corroboration inflation\" that destroys the evidentiary independence assumed by pretrial corroboration and appellate harmless-error rules."
     proof: Kassin, Bogart & Kerner (2012) analyzed 241 DNA exonerations and found 78% of false-confession cases had additional errors (63% invalid forensics, 29% mistaken eyewitnesses, 19% informants; confession obtained first in 65% of multi-error cases); Hasel & Kassin (2009) showed 61% of witnesses altered lineup IDs when told another person confessed, and Dror & Charlton (2006) documented 17% fingerprint judgment reversals.
     src: https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf
@@ -176,7 +219,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When assessing whether an improperly obtained or coerced confession can be weighed neutrally by fact-finders or deemed \"harmless error\" on appeal"
+    cue: Briefs or rulings argue a weak-case confession is harmless error, or prosecutors invent post-hoc theories reconciling it with excluding DNA.
     forbid: DO NOT rely on judicial limiting instructions, juror skepticism, or even post-hoc DNA exclusions to neutralize an admitted coerced confession
+    unless: The statement contained independently verified, non-public crime-scene details withheld from the suspect during interrogation and confirmed physically.
+    instead: Suppress coerced confessions entirely via pre-trial exclusion hearings and reverse convictions whenever an involuntary statement reached the fact-finder.
     why: Human cognition treats statements against self-interest as Spinozan default truth and commits correspondence bias, making confessions functionally un-discountable even by trained judges and prompting prosecutors to fabricate ad-hoc narratives around exculpatory DNA.
     proof: "Wallace & Kassin (2012) tested 132 judges across three states: despite ruling a 15-hour screamed/gun-waved confession involuntary (only 29% admissible vs. 84% low-pressure), weak-evidence conviction votes jumped from 17% (no confession) to 69% (high-pressure); Appleby & Kassin (2011) showed community conviction votes rose from 14% to 45% when prosecutors invented theories reconciling confessions with excluding DNA (as in the 1989 Central Park Five and Bruce Godschalk cases)."
     src: https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf
@@ -188,7 +234,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "When invoking Gödel's First Incompleteness Theorem for any effectively axiomatized formal theory T extending Robinson Arithmetic Q."
+    cue: "An exposition defines truth inside a purely formal axiom system without naming a model or shifts from 'T cannot prove G' straight to 'G is true'."
     forbid: "NEVER conflate Gödel's syntactic unprovability with semantic \"unprovable truth\" without separately specifying an intended interpretation and omega-consistency."
+    unless: "The argument explicitly fixes the standard natural-number interpretation N alongside T's soundness and proves G holds in N by external metatheory."
+    instead: State the theorem strictly as syntactic unprovability under consistency and omega-consistency, then separately invoke a standard model to claim semantic truth.
     why: "Gödel's original syntactic theorem establishes only symbol-manipulation limits—consistency blocks proving G, and omega-consistency blocks proving ¬G—containing zero semantic notion of \"truth\"; calling G an \"unprovable truth\" requires an external semantic commitment to an intended model of T."
     proof: "Syntactic Gödel First Incompleteness Theorem over Robinson Arithmetic Q (consistency vs. omega-consistency) vs. Kleene (1967) semantic formulation on Philosophy SE #305"
     src: https://philosophy.stackexchange.com/questions/305/what-are-the-philosophical-implications-of-g%c3%b6dels-first-incompleteness-theorem
@@ -200,7 +249,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "Investigating potential Simpson's paradox reversals by slicing datasets across candidate demographic or operational dimensions."
+    cue: Analysts test dozens of demographic cuts until a metric flips sign, or split on post-treatment variables and noisy arbitrary bucket edges.
     forbid: NEVER blindly trust disaggregated subgroup metrics over overall totals when the grouping categories are arbitrary or causally irrelevant.
+    unless: Domain theory and a verified causal graph establish that the stratification variable is a genuine common cause of both treatment and outcome.
+    instead: Draw the causal DAG first to identify true confounders and stratify strictly on pre-treatment causal parents rather than arbitrary post-hoc splits.
     why: Data can be partitioned in endless ways; splitting on spurious or misleading categories manufactures artificial reversals, making unstratified overall numbers more faithful than an arbitrary breakdown.
     proof: "TED-Ed (Mark Liddell) warning that arbitrary category splits can mislead worse than aggregate totals when avoiding Simpson's paradox."
     src: https://www.youtube.com/watch?v=sxYrzzy3cq8
@@ -211,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When countering radical Cartesian dreaming, demon, or brain-in-a-vat skepticism about present-moment sensory experience.
+    cue: "An interlocutor cites Putnam's Twin Earth or Wittgenstein's beetle box to dismiss a specific present-tense hallucination or dream scenario."
     forbid: "NEVER invoke Wittgenstein's Private Language Argument or Semantic Externalism to prove you are not currently dreaming or hallucinating."
+    unless: The skeptic defends total lifelong solipsism claiming no external world or public linguistic community ever existed at any time.
+    instead: Treat Private Language and Externalism strictly as refutations of global lifelong solipsism, and counter local dreaming with coherence and cross-modal checks.
     why: Both arguments prove only that a language user cannot have always been deceived—because word correctness and shared reference require a common external world during language acquisition—leaving present-tense localized dreaming or hallucination completely unrefuted.
     proof: "Wittgenstein's Private Language Argument (Philosophical Investigations) and Semantic Externalism (Davidson, Putnam, Burge, Kripke) scope limit on Philosophy SE #24"
     src: https://philosophy.stackexchange.com/questions/24/how-does-one-know-one-is-not-dreaming
@@ -222,7 +277,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing custodial interview recording protocols or auditing recorded admissions for voluntariness and contamination
+    cue: "Case files contain only a polished 10-minute recap video framed tightly over the suspect's shoulder after hours of unrecorded questioning."
     forbid: NEVER record only the final confession recap or frame the camera solely on the suspect instead of an equal-focus full-session recording
+    unless: A brief spontaneous utterance occurs outside any custodial interrogation room before questioning begins and is immediately logged verbatim.
+    instead: Mandate continuous equal-focus video recording of both interrogator and suspect from Miranda advisement through final statement without gaps.
     why: Suspect-focused framing creates an illusory dispositional attribution bias while omitting pre-confession minimization and fact-leakage—locking innocent confessors into hopeless trials or coerced guilty pleas that forfeit appellate review.
     proof: Lassiter et al. (2002, 2007) cited in Kassin (2014) demonstrated that suspect-only camera angles obscure coercion and bias verdicts regardless of viewer expertise; Innocence Project data on 289 DNA exonerations in Kassin (2012) showed false confessors pled guilty at 25.97% vs. 3.78% for non-confessing exonerees, while Drizin & Leo (2004) found 81% of innocent confessors who went to trial were convicted.
     src: https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf
@@ -233,7 +291,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling belief-perseverance interventions or citing single-case field studies to predict how real-world cults or communities react to failed forecasts
+    cue: Ethnographic notes show covert researchers outnumbering core subjects, voicing agreement, or lacking quantitative outreach counts prior to failure.
     forbid: "DO NOT cite Festinger's 1956 Seekers case as clean proof of universal post-disconfirmation proselytizing without auditing observer contamination and baseline behavior"
+    unless: Multi-site cohorts with recorded pre-event outreach baselines and zero researcher participation independently exhibit the same post-failure surge.
+    instead: Replicate across multiple independent groups using unobtrusive passive observation, pre-disconfirmation baselines, and falsifiable behavioral counts.
     why: Covert participant-observers who validate group norms and omit pre-event baselines can co-produce the very proselytizing spike they claim to discover, inflating confidence in an N=1 observational claim.
     proof: "Atticus Li's archival audit of Festinger, Riecken & Schachter (1956) and Stone (2000) notes the Lake City study observed <12 core members (Oct 1954–Jan 1955) with covert researchers who voiced agreement, were treated as receiving confirmatory messages, and lacked baseline comparison against pre-Dec 21 press outreach."
     src: https://atticusli.com/replication-crisis/festinger-when-prophecy-fails/
@@ -244,7 +305,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling systemic risk or diagnosing fragility using academic models or recent post-crisis market windows.
+    cue: Risk decks truncate sample windows after the last crash, dismiss pre-war analogies as irrelevant, or claim new math eliminated tail risk.
     forbid: Do NOT reduce systemic risk analysis solely to formal compressible equations (episteme) while discarding uncompressible historical outlier stories and practical heuristics (techne), or treat a recent milder shock as unprecedented.
+    unless: The system operates strictly inside a bounded, ergodic physical domain with hard physical energy caps and verified stationary distributions.
+    instead: Pair tail-risk stress models with explicit historical failure catalogs, redundancy buffers, and domain-specific heuristics for unmodeled extreme events.
     why: Academic incentives reward formal equations (episteme) over non-compressible historical stories and tricks (techne), causing institutional amnesia that repeats fragile architectures and misjudges tail severity when underlying system robustness declines.
     proof: "Nassim Nicholas Taleb, EconTalk '03-May-2010 Taleb on Black Swans, Fragility, and Mistakes (Part 1)'—explains that 1987 was a more severe outlier than 2008 and that academic incentives toward episteme erase techne and historical memory of fragility known since the Babylonians."
     src: https://www.youtube.com/watch?v=J2g0atBzmW0
@@ -255,7 +319,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing decision-support interfaces or interpreting cognitive-bias research on the frequency-format hypothesis.
+    cue: "An interface replaces percentages with 'X out of 100' phrasing while still forcing users to multiply conditional rates mentally to get joint counts."
     forbid: "DO NOT assume merely swapping \"90%\" for \"90 out of 100\" cures base-rate neglect unless the joint subgroup counts are explicitly computed."
+    unless: Users are trained quantitative analysts provided with full base-rate, sensitivity, and false-positive tables and verified computational tooling.
+    instead: Present natural frequencies across a fixed reference cohort with explicit joint subgroup counts computed (true positives and false positives side by side).
     why: Many studies crediting frequency wording actually pre-computed the conditional counts (turning 80% into 72/90 and 8/10), so raw frequency phrasing alone still leaves users doing the conditional multiplication step wrong.
     proof: Deciderata critique of frequency-format hypothesis studies showing pre-computed joint counts (72/90, 8/10) drove the observed accuracy gains.
     src: https://www.youtube.com/watch?v=YuURK_q2NR8

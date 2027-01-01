@@ -1,5 +1,6 @@
 domain: pr_crisis_journalism_reputation
 pillar: 05-media-and-craft
+env: wicked
 title: PR Crises & Reputation Warfare
 focus: Streisand traps, non-apologies, SLAPP backfires & fabrication scandals
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defending a defamation claim removed to or filed in the U.S. District Court for the District of Columbia while planning an early anti-SLAPP fee-shifting strategy.
+    cue: Defense litigation budgets in D.C. diversity defamation suits assume automatic statutory fee shifting under D.C. anti-SLAPP motions.
     forbid: "NEVER rely on the District of Columbia anti-SLAPP statute to obtain dismissal or attorney's fees when defending a defamation suit in D.C. federal court."
+    unless: The case remains in D.C. Superior Court without federal diversity/question removal, where the D.C. anti-SLAPP statute applies.
+    instead: Plead FRCP Rule 12(b)(6) failure to state actual malice or Rule 56 summary judgment in D.C. federal court, rather than budgeting on anti-SLAPP fees.
     why: "The D.C. federal district court holds that the District of Columbia's anti-SLAPP statute does not apply in federal court, causing both an anti-SLAPP motion to dismiss and any accompanying request for statutory attorney's fees to be denied outright even when the underlying claim fails under the Federal Rules of Civil Procedure."
     proof: "Fairbanks v. Roller (D.D.C., June 6, 2018): court granted defendant journalist Emma Roller's FRCP motion to dismiss for failure to plead actual malice, but denied her D.C. anti-SLAPP motion to dismiss and request for attorney's fees because D.C.'s anti-SLAPP statute does not apply in federal court."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating a public-figure libel claim where the trial court found a genuine issue of material fact on actual malice and the media defendants cross-appeal.
+    cue: Plaintiffs inflate settlement demands immediately after surviving defense summary judgment on actual malice despite thin record proof.
     forbid: "DO NOT treat a trial judge's denial of defense summary judgment on \"actual malice\" as a durable trial ticket or settlement leverage against a newspaper and reporter."
+    unless: Undisputed documentary evidence shows the reporter openly fabricated quotes or deliberately avoided obvious contradictory sources.
+    instead: Preserve a clean appellate record on independent constitutional actual-malice review and file immediate cross-appeals when summary judgment is denied.
     why: "Because appellate courts independently review whether the record creates a jury question on actual malice, a cross-appeal by the publisher and reporter can reverse the trial court's denial of summary judgment and eliminate the libel claim as a matter of law after discovery is complete."
     proof: "Jones v. Albany Herald Pub. Co., Inc. (Ga. Ct. App., Mar. 7, 2008): although the trial court denied summary judgment in part after finding a genuine issue of material fact on actual malice, the Georgia Court of Appeals reversed on the defendants' cross-appeal, holding no jury question existed as to malice."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a defeated candidate or incumbent sues political opponents or newspapers for defamation following a contested election loss.
+    cue: Defeated political candidates itemize projected multi-year government salary and pension benefits inside special-damages prayer schedules.
     forbid: NEVER claim lost future salary or financial benefits of an elected office as special damages in a defamation suit.
+    unless: The claimant holds a binding private employment contract directly terminated due to the defamation with verifiable non-electoral lost wages.
+    instead: Plead reputational, emotional, or verifiable private-business economic losses rather than speculative lost future salary of an elected office.
     why: Courts hold that the causes determining why a candidate failed to prevail in an election are too uncertain to establish legal causation for special damages reflecting lost future position benefits, barring recovery of those damages.
     proof: "Fisher v. Larsen, 138 Cal.App.3d 627 (Cal. Ct. App. 1982) (holding causes of Julie Fisher's school board election defeat were too uncertain to allow special damages for lost future and financial benefits of the office)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a public figure sues an investigative journalist or media outlet over stories summarizing pleadings and documents filed in existing lawsuits, and seeks discovery before dismissal.
+    cue: Plaintiff subpoenas reporter notes and newsroom emails to prove actual malice on a broadcast solely summarizing public court complaints.
     forbid: "NEVER concede discovery of internal newsroom investigative files to test \"actual malice\" when moving to dismiss under the fair report privilege."
+    unless: The report materially alters the sting of the official filing or mixes unprivileged outside accusations not contained in public pleadings.
+    instead: Anchor motions to dismiss strictly on side-by-side comparison between the published report and official court filings, moving to stay discovery.
     why: "Actual malice is not an element of the fair report privilege; the privilege turns on whether the broadcast is a fair and accurate report of official court filings rather than the reporter's subjective state of mind, so compelling or surrendering investigative files to hunt for actual malice is legal error."
     proof: "Glenn R. Funk v. Scripps Media, Inc., No. M2017-00256-COA-R3-CV (Tenn. Ct. App. Nov. 30, 2017): Tennessee Court of Appeals reversed an order compelling production of the defendants' investigative files, holding that actual malice is not an element of the Tennessee fair report privilege and compelling discovery on that theory was error."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When corporate legal or patent agents demand an open-source registry transfer a volunteer's package name under threat of legal action."
+    cue: Legal sends registry takedown demands over an unused package name without engineering checking whether CI pipelines depend on that author.
     forbid: "NEVER escalate a package-namespace trademark threat through a registry operator without auditing your own build tree's transitive dependence on that author's unrelated packages."
+    unless: Internal builds contain zero transitive dependencies authored by the target maintainer or all packages are mirrored in private registries.
+    instead: Run a full transitive dependency tree audit (lockfiles and indirect packages) on all builds before initiating any trademark dispute against an author.
     why: "Registry rulings that strip a maintainer's namespace can provoke retaliatory mass-unpublishing of all their unrelated utilities—including micro-dependencies deeply embedded inside the claimant's own linters and CI toolchains."
     proof: "Kik vs. Azer Koculu / npm incident (March 2016): Kik's patent agent threatened trademark lawyers over package \"kik\" (which Kik later admitted it decided not to use); after npm CEO Isaac Schlueter ruled for Kik on March 18, Koculu deleted all 273 modules on March 22, breaking Kik's own JSCS builds via transitive left-pad@0.0.3."
     src: https://dev.to/axrisi/left-pad-incident-explained-how-11-lines-of-javascript-broke-npm-54ol
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting public compliance notices, anti-fraud warnings, policy reminders, or internal conduct memos where non-compliance is common enough to seem alarming
+    cue: "Compliance posters open with 'Thousands of employees/visitors violate this policy every year' to try to shock readers into obeying."
     forbid: NEVER cite the scale or frequency of unwanted behavior in public deterrence campaigns to emphasize urgency
+    unless: Actual noncompliance is extraordinarily rare (under 5%) so citing prevalence establishes a strong positive descriptive norm of compliance.
+    instead: "Frame deterrence notices using injunctive norms ('Please do not...', 'Our standard protects...') without citing how frequently violations occur."
     why: "Highlighting prevalence establishes a descriptive norm ('everyone steals/cheats'), triggering social-proof herding that lowers moral inhibition and normalizes the exact violation the campaign tries to suppress."
     proof: "Cialdini, Martin, & Goldstein (2003/2006) Petrified Forest National Park field experiment: warning signs stating 'Many past visitors have removed petrified wood...' raised theft to 7.92% vs. 2.9% no-sign baseline, whereas an injunctive sign ('Please don't remove...') dropped theft to 1.7%."
     src: https://www.theresearchagency.com/insights/when-social-norms-backfire
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Deciding whether and how to rebut viral misinformation or false claims in polarized public controversies
+    cue: Comms teams withhold simple factual corrections indefinitely out of blanket fear that any debunk will automatically backfire.
     forbid: "NEVER withhold direct factual corrections out of blanket fear of an ideological 'backfire effect', nor issue complex ambiguous debunks against elite pushback"
+    unless: Engagement occurs strictly inside high-identity partisan battles where elite counter-cues actively amplify complex ambiguous rebuttals.
+    instead: Issue prompt, clear, plain-language factual debunks backed by trusted credible sources rather than staying silent or publishing hedged complexity.
     why: Over-generalizing early backfire findings leads communicators to cede false claims unchallenged; in reality, direct simple corrections reliably improve belief accuracy, while complex/ambiguous refutations or unaddressed elite counter-cues erode correction gains.
     proof: "Wood & Porter (2018, N > 10,000) and Swire, Berinsky, Lewandowsky & Ecker (N = 1,800 MTurk + 1,000 national sample) found no general backfire effect—fact-checks improved accuracy across parties—whereas Nyhan & Reifler (2012, N = 900) found backfire only among high-knowledge partisans on Palin's claim, and Nyhan et al. (N = 4,200 + 1,500) showed staffer criticism blunted debunks."
     src: https://www.rcmediafreedom.eu/Resources/Reports-and-papers/The-backfire-effect
@@ -92,7 +114,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Coaching executives on emotional tone for press conferences or apology videos after investigative media or regulators expose a scandal
+    cue: Spokespersons rehearse tearful apology videos days after investigative reporters already leaked the scandal on front pages.
     forbid: NEVER deploy emotional sadness or vulnerability from a spokesperson reactively after a third party has already broken the crisis story
+    unless: "The organization proactively broke the news first ('stealing thunder') before third-party journalists or regulators revealed it."
+    instead: Adopt a calm, accountable, action-focused demeanor after third-party exposure, reserving emotional sadness strictly for proactive self-disclosures.
     why: "Timing gates sincerity attribution: once an organization missed its chance to self-disclose, public skepticism reinterprets expressed sorrow as strategic PR theater rather than genuine remorse."
     proof: "Claeys et al. (2013) and De Waele et al. (2020) cited in Claeys (UGent monograph): expressing sadness significantly minimized reputational damage via perceived sincerity only when the organization stole thunder, failing completely when responding to third-party revelations."
     src: https://backoffice.biblio.ugent.be/download/01GT1G2XM7A8HVQSPQ10587ZXM/01H3C384A3XYXPBYBN8NXKQ03M
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A company faces credible allegations of supply-chain, compliance, or operational wrongdoing and weighs silence or denial against a formal apology.
+    cue: Legal drafts blanket no-responsibility denials during obvious operational failures solely to avoid admitting culpability.
     forbid: DO NOT withhold a corporate apology or substitute a no-responsibility denial solely because legal counsel warns an apology increases perceived culpability.
+    unless: Credible factual evidence completely exonerates the company of any operational involvement and proves the allegations false.
+    instead: Issue a direct apology paired with concrete, verifiable operational reform commitments rather than hiding behind silent no-comment or denial.
     why: Standard liability-minimizing advice assumes culpability admissions linearly destroy brand equity; in practice, apologies transmit simultaneous culpability and future-reform signals, and consumers weight reform signals substantially more heavily than blame admissions when deciding trust and support.
     proof: "Hornsey, Chapman, La Macchia & Loakes (2024), Journal of Business Research, vol. 177 (two pre-registered experiments, N = 1,410): full apologies raised perceived culpability vs denials, but reform signals carried greater weight on consumer trust and intentions, producing a positive net effect over both denial and no-information controls."
     src: https://ideas.repec.org/a/eee/jbrese/v177y2024ics0148296324001243.html
@@ -116,6 +144,7 @@ walls:
     geo: global
     role: journalist
     if: Handling or authenticating a physical printout or digital file leaked by an anonymous insider or government whistleblower.
+    cue: High-res scan under blue-channel contrast reveals faint repeating yellow tracking dots, and sheet shows distinct mailing folds.
     forbid: NEVER forward raw scans, photos, or unstripped PDFs of leaked documents to the originating agency for authentication, and NEVER publish physical document images showing creases or microdots.
     unless: Unless the source explicitly waives confidentiality on the record and authorizes publishing unredacted original artifacts.
     instead: Transcribe non-visual text cleanly, inspect for yellow laser-printer Machine Identification Codes, strip EXIF/PDF metadata on an air-gapped machine, and verify authenticity via narrow verbal questions that reveal zero physical handling clues.
@@ -131,6 +160,7 @@ walls:
     geo: global
     role: pr_crisis_lead
     if: Communicating internally with employees, union crews, or frontline staff during an emerging public scandal while trying to defend staff morale.
+    cue: "Draft internal all-hands note calls an aggrieved customer \"belligerent\" or defends harsh policy while external PR drafts an apology."
     forbid: NEVER send an internal staff email or Slack note during a crisis that blames customers, minimizes harm, or contradicts the contrite tone of your public statement.
     unless: Unless writing strictly factual, access-restricted root-cause engineering logs inside an incident-response channel containing zero victim-blaming or spin.
     instead: Write every internal memo assuming it will appear verbatim on front pages within 60 minutes, align internal and external facts around the same human accountability, and equip frontline staff with accurate scripts before publishing externally.
@@ -146,6 +176,7 @@ walls:
     geo: global
     role: pr_talent_agency
     if: Scaling a talent management roster with micro-influencers earning $500 to $2,000 per sponsored integration
+    cue: Account managers spend 6+ hours negotiating and invoicing a $1,000 sponsorship that yields only $150-$200 in agency commission.
     forbid: DO NOT build a high-touch human-managed roster of 10k-100k micro-influencers on a pure 15%-20% brand-deal commission model
     unless: High-margin automated software marketplace models where coordinator hours per deal approach zero
     instead: Restrict bespoke 15%-20% human management to mid/macro talent above a minimum annual deal-value floor, or serve micro-creators only via automated self-serve marketplaces or brand-paid campaign management retainers
@@ -161,6 +192,7 @@ walls:
     geo: US
     role: pr_talent_agency
     if: Operating multi-month fixed PR retainers where clients steadily request uncontracted decks, social copy, and extra stakeholder briefings
+    cue: Account staff hit 85%+ utilization on legacy retainers while agency labor climbs above 60% of fee revenue and margins dip under 15%.
     forbid: DO NOT manage PR retainers by staff utilization targets (80%-90%) alone without tracking effective fee realization and enforcing annual salary-indexed scope resets
     unless: Short-term strategic loss-leader engagements explicitly approved by partners with a capped 60-day conversion sunset
     instead: Cap total labor costs at <=55% of net revenue, log all unbilled hours against retainer caps weekly, and trigger formal change-orders or annual fee escalators whenever realization drops below target 20% operating profit
@@ -176,6 +208,7 @@ walls:
     geo: UK
     role: pr_talent_agency
     if: Evaluating a lucrative (£50K-£100K+/month) crisis or reputation-management engagement for a politically exposed or scandal-plagued principal
+    cue: "Prospective client's brief asks for covert narrative seeding or third-party proxy campaigns while existing blue-chip clients ask questions."
     forbid: NEVER accept high-fee crisis or political-influence retainers involving covert disinformation, astroturfing, or socially toxic narratives under a client-advocacy excuse
     unless: Standard legal-defense communications conducted transparently on the record under strict professional-body ethics codes
     instead: Run an independent ethics and reputational-contagion review with partner veto power before signing, and refuse any mandate involving pseudonymous amplification, fake blogs, or divisive disinformation campaigns
@@ -190,7 +223,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "Operating a sequential social-learning feed where users observe predecessors' likes/dislikes and decide whether to pay the cost of accurate manual fact-checking."
+    cue: Error-prone automated labels trigger false-confidence cascades on borderline posts while user-driven manual verification collapses.
     forbid: NEVER attach a free, error-prone automated fact-checking label to articles of intermediate reliability when manual verification is costly and truthful articles are weakly informative.
+    unless: Automated fact-checker accuracy is strictly near-perfect or manual verification is effectively impossible/prohibitively expensive.
+    instead: Withhold noisy automated veracity badges on intermediate-reliability items so users invest in accurate manual verification or improve precision first.
     why: Errors from the automated tool mislead agents who would otherwise have paid for perfectly accurate manual verification; the paper formally proves that adding the imperfect tool strictly lowers social welfare (correct cascade probability) for intermediate-reliability articles when truthful articles are not sufficiently informative and manual checking is costly.
     proof: "When Imperfect Automated Fact-Checking Backfires: Social Learning in the Presence of Misinformation (arXiv:2611.08053v1)"
     src: http://arxiv.org/abs/2611.08053v1
@@ -201,7 +237,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running automated or outreach persuasion campaigns targeting polarized social-media echo chambers (e.g., anti-immigration Twitter users).
+    cue: "Outreach bots like hostile users' posts while replying exclusively with opposing arguments, causing extreme-language rates to climb."
     forbid: "NEVER pair affiliative engagement (\"contact\", such as liking a user's posts) with exclusively opposing counter-messaging (\"arguing\") when engaging entrenched online critics."
+    unless: Engagement is purely non-confrontational curiosity/dialogue without pairing affiliative likes with exclusively opposing counter-arguments.
+    instead: Use pacing-and-leading (acknowledging shared values before introducing moderate framing) or keep purely neutral rather than liking-while-arguing.
     why: "In a longitudinal Twitter field experiment, accounts that liked subjects' posts while posting only opposing (\"arguing\") content performed worst of all treatments and consistently triggered a backfire effect relative to the control group, increasing extreme-language usage rather than moderating views."
     proof: Mitigating the Backfire Effect Using Pacing and Leading (arXiv:2008.00049v1, longitudinal Twitter field experiment)
     src: http://arxiv.org/abs/2008.00049v1
@@ -212,7 +251,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Running automated or AI-assisted public counterspeech interventions on X/Twitter against users who posted hateful or abusive content.
+    cue: "Automated AI replies quote or paraphrase the user's abusive tweet verbatim, provoking defensive double-downs and escalated hostility."
     forbid: "NEVER deploy LLM-generated contextualized counterspeech that directly quotes or references the specific content of an offender's hateful post in public replies."
+    unless: Moderation involves private human restorative mediation rather than public automated replies quoting offensive phrases.
+    instead: "Deploy concise, non-contextualized consequence warnings or normative community reminders rather than quoting the offender's hostile post."
     why: "Directly referencing the content of a user's hostile post triggers psychological reactance; in a pre-registered Twitter/X field experiment (N=2,664), LLM-generated contextualized counterspeech failed to improve effectiveness over generic messages and risked backfiring, whereas non-contextualized warning-of-consequences replies significantly reduced hate speech."
     proof: Contextualized counterspeech generated by Generative AI may backfire (arXiv:2411.14986v3, N=2,664 pre-registered Twitter/X field experiment)
     src: http://arxiv.org/abs/2411.14986v3
@@ -223,7 +265,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When false claims (such as COVID-19 vaccine shedding) circulate inside a polarized two-pole social-media repost network prior to mainstream media rebuttal
+    cue: Comms stalls authoritative denials on viral misinformation assuming any news coverage will amplify anti-fact repost cascades.
     forbid: NEVER withhold authoritative news denials of viral misinformation solely on the assumption that debunking triggers diffusion-level backfire
+    unless: The false claim has zero organic reach (under 100 views) such that public rebuttal would be the sole mechanism introducing it to wide audiences.
+    instead: Publish clear, authoritative mainstream rebuttals promptly to suppress false-claim repost volume rather than letting misinformation sit unchallenged.
     why: Empirical repost-network analysis across 109,170 posts and 478,089 reposts found no diffusion-level backfire in anti-vaccine repost activity after news coverage denied shedding; instead, overall topic volume declined and anti-vaccine repost participation fell more sharply than pro-vaccine participation
     proof: "Asymmetric Decline Rather Than Backfire: A Repost-Network Analysis of Japanese Vaccine-Shedding Misinformation on X (arXiv:2610.40677v1, 2024 X dataset of 109,170 posts and 478,089 reposts)"
     src: http://arxiv.org/abs/2610.40677v1
@@ -234,7 +279,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Sending company-wide utilization, compliance, or sustainability scorecards that compare individuals or teams against an overall average
+    cue: Top-quartile energy/compliance performers regress upward toward the average immediately after receiving unannotated peer benchmark reports.
     forbid: DO NOT broadcast undifferentiated peer-average benchmarks to stakeholders who are already outperforming the target norm
+    unless: Feedback is delivered strictly against an absolute target standard rather than displaying a lower-performing peer average.
+    instead: Pair comparative peer metrics with explicit injunctive approval (e.g., smiley/badge for outperformers) so top performers stay above the mean.
     why: "Descriptive peer feedback pulls outliers toward the mean from both sides: compliant actors discover they have slack relative to peers and relax their effort, producing a net boomerang degradation unless paired with injunctive approval."
     proof: "Household energy social-comparison study cited in The Research Agency behavioral synthesis: above-average energy consumers reduced usage after normative feedback, whereas households informed they used less than average rebounded upward toward the worse norm."
     src: https://www.theresearchagency.com/insights/when-social-norms-backfire
@@ -245,7 +293,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A brand positioned around honesty, family values, and trustworthiness uncovers a preventable systematic failure before third parties break the story.
+    cue: A trust-centered family brand rushes out an unframed early mea culpa, triggering sharper outrage and negative word-of-mouth than peer crises.
     forbid: "NEVER deploy an unframed proactive 'stealing thunder' self-disclosure for a high-sincerity brand during a preventable internal crisis."
+    unless: The brand identity is built around excitement/disruption rather than sincerity, or an external actor is hours away from breaking an unverified leak.
+    instead: For high-sincerity brands facing preventable internal crises, frame disclosures carefully around values repair and third-party fixes first.
     why: Stealing thunder is treated as a universal PR axiom, yet for sincere brands an unframed early confession jars against baseline moral expectations, leading audiences to infer the flaw must be severe; that elevated perceived-crisis judgment fully mediates spikes in blame, anger, and negative word-of-mouth.
     proof: "Xu (2021), Syracuse University 2x2 experiment (N = 224): brand-personality x response-timing interaction significantly drove perceived crisis (F(1,217) = 15.528, p < .001) and NWOM (F(1,217) = 12.087, p < .001); for sincere brands, stealing thunder scored worse than reactive disclosure on perceived crisis (5.199 vs 4.303), anger (4.580 vs 3.710), and NWOM (4.403 vs 3.358), opposite to exciting brands (NWOM 3.880 vs 4.317)."
     src: https://surface.syr.edu/record/20332/files/XU_DONGQING.pdf
@@ -258,6 +309,7 @@ walls:
     geo: global
     role: pr_crisis_lead
     if: Drafting a golden-hour holding statement during an active cyber breach, industrial leak, or outage while forensics remain incomplete and executives push for low placeholder numbers.
+    cue: "Executives push to insert a rounded reassuring figure (\"under 5,000 records\") before log forensics finish scanning all shards."
     forbid: NEVER guess, low-ball, or publish unverified affected-user counts, flow rates, or root-cause assurances in an early holding statement just to sound reassuring.
     unless: Unless engineering telemetry establishes a 100% deterministic blast-radius ceiling (such as an isolated single-tenant unit) signed off by the incident commander.
     instead: State only verified facts (confirming whether an event is under investigation, not a guessed scope), explicitly label what forensics are still measuring, name containment actions taken, and commit to an exact next-update timestamp.

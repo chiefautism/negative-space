@@ -1,5 +1,6 @@
 domain: space_aerospace_orbital
 pillar: 02-engineering-and-physical
+env: kind
 title: Orbital Mechanics & Spacecraft
 focus: Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Benchmarking or selecting anomaly detection models for operational aerospace software telemetry monitoring.
+    cue: Anomaly models score high point-wise F1 in offline benchmarks while triggering fragmented single-tick alarms or lagging real faults in ops.
     forbid: Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
+    unless: Ground operations trigger purely automated single-sample reflexes where contiguous operator alarm windows are irrelevant.
+    instead: Benchmark aerospace anomaly detectors using window-level operational metrics such as Alarm Accuracy, Alarm Latency, and Alarm Contiguity.
     why: Misaligned non-window metrics fail to capture operator-critical alarm correctness, detection timeliness, and contiguous alarm credibility across telemetry windows.
     proof: "In \"Evaluating Large Language Models for Time Series Anomaly Detection in Aerospace Software\", the authors reformulated evaluation at the window level on ATSADBench using Alarm Accuracy (AA), Alarm Latency (AL), and Alarm Contiguity (AC) specifically to align with operational needs."
     src: http://arxiv.org/abs/2601.12448v2
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Assessing radiation exposure and shield geometry for relativistic interstellar spacecraft.
+    cue: Relativistic probe shield models distribute uniform spherical mass budgets equally across aft, side, and forward faces.
     forbid: Do NOT model the interstellar medium (ISM) radiation environment on a relativistic spacecraft as a broad-spectrum isotropic flux as in conventional spacecraft design.
+    unless: Cruise velocity stays non-relativistic (beta << 0.01) so Lorentz-boosted ISM kinetic energy sits well below structural stopping thresholds.
+    instead: Transform stationary ISM proton and electron spectra into the spacecraft frame as a directional, nearly mono-energetic forward beam hitting the leading edge.
     why: Relativistic frame transformation concentrates stationary interstellar protons and electrons into a directional, nearly mono-energetic charged-particle beam striking the leading edge rather than uniform omnidirectional exposure.
     proof: "In \"Radiation Effects from ISM and Cosmic Ray Particle Impacts on Relativistic Spacecraft\", the authors show that in a relativistic interstellar spacecraft's reference frame (e.g., NASA Starlight or Breakthrough Starshot), the ISM manifests as a nearly mono-energetic beam of charged particles impinging on the leading edge."
     src: http://arxiv.org/abs/2201.02721v3
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Sizing leading-edge shielding and qualifying on-board device radiation tolerance against relativistic ISM particle impacts.
+    cue: Radiation budgets check only primary proton/electron CSDA range vs. shield thickness while omitting photon transport inside the stack.
     forbid: "Do NOT assume that stopping primary ISM protons and electrons within a relativistic spacecraft's shield eliminates radiation dose to downstream on-board electronics."
+    unless: Incident particle energy in the spacecraft frame is below the threshold for measurable bremsstrahlung production in the shield material.
+    instead: Run coupled Monte Carlo transport modeling secondary bremsstrahlung generation in the primary shield and add high-Z/low-Z layered backing to attenuate photons.
     why: Electronic and nuclear deceleration of incident charged ISM particles converts kinetic energy into penetrating secondary bremsstrahlung photons generated within the shield itself, contributing directly to internal device radiation doses.
     proof: "In \"Radiation Effects from ISM and Cosmic Ray Particle Impacts on Relativistic Spacecraft\", ISM protons and electrons stopping over characteristic shield depths via electronic and nuclear stopping mechanisms are shown to produce bremsstrahlung photons inside the spacecraft shield."
     src: http://arxiv.org/abs/2201.02721v3
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When spinning an object in a low-friction orbital environment equipped with flexible whip antennas or similar structural appendages.
+    cue: Long flexible whip antennas or unbaffled fluid tanks are mounted on a prolate spinner whose intended spin axis has minimum inertia.
     forbid: DO NOT spin-stabilize a spacecraft with flexible energy-dissipating appendages around an unverified minimum-inertia axis.
+    unless: Spacecraft is strictly rigid with zero internal energy dissipation (no propellant slosh, flexible booms, or flexing antennas).
+    instead: Spin-stabilize spacecraft strictly around the maximum moment-of-inertia axis or install active nutation dampers to reject energy-dissipation flips.
     why: Nutation excited in an ultra-low-friction space environment is damped by flexing of the antenna whips, dissipating rotational kinetic energy and driving the spacecraft to flip and spin around an axis perpendicular to the intended spin axis.
     proof: Explorer 1 unexpected perpendicular spin-axis transition from nutation damping by whip antennas
     src: https://space.stackexchange.com/questions/67977/has-a-space-mission-ever-failed-due-to-an-incorrect-understanding-of-physics
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When operating orbital particle or radiation detectors through regions of unknown or potentially extreme ambient flux.
+    cue: Geiger or pulse-counting telemetry jumps rapidly to full scale and then drops abruptly to zero counts along known belt latitudes.
     forbid: NEVER interpret a radiation detector dropping to zero counts in orbit as a benign low-radiation environment.
+    unless: Secondary dead-time counters and independent saturation-immune sensors verify true ambient flux is near background.
+    instead: Cross-check zero detector counts against dead-time saturation diagnostics, high-voltage supply telemetry, and wide-dynamic-range backup dosimeters.
     why: Intense trapped radiation (such as the Van Allen belts) can overwhelm the detector until it stops registering counts altogether, causing sensor saturation to masquerade as an absence of radiation.
     proof: Explorer 1 Van Allen radiation belts discovery when the onboard detector stopped registering radiation
     src: https://space.stackexchange.com/questions/67977/has-a-space-mission-ever-failed-due-to-an-incorrect-understanding-of-physics
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing solid rocket propellant geometry for heavy launch vehicles that cannot actively throttle solid motors during ascent through maximum aerodynamic pressure.
+    cue: Thrust-vs-time curve remains flat or progressive right through the Max-Q altitude window where structural load margins tighten.
     forbid: DO NOT use a constant-area internal bore along the entire solid rocket booster when aerodynamic loads peak at Max-Q without tailoring a fast-burning forward grain (such as an 11-pointed star) to throttle thrust down.
+    unless: Vehicle structural margins and payload envelope tolerate full constant-bore thrust directly through peak dynamic pressure at Max-Q.
+    instead: Cast a regressive forward star-shaped propellant grain (e.g., 11-pointed star) so initial high thrust decays naturally before reaching Max-Q.
     why: Solid motors cannot shut down or throttle electrically after ignition; without forward star-shaped vanes that boost liftoff thrust and then burn away to reduce surface area, peak thrust coincides with Max-Q and overstresses the ascending vehicle structure.
     proof: "Scott Manley, \"The Amazing Engineering Behind Solid Rocket Boosters\", explaining the 11-pointed star grain cast into the forward Space Shuttle SRB segment."
     src: https://www.youtube.com/watch?v=Eis3A2Ll9_E
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When mechanical deployments (landing-leg unfolding, pyro shocks) generate contact-bounce transients prior to terminal descent arming thresholds
+    cue: Flight software initializes touchdown-debounce counters before reaching arming altitude and only masks the final cutoff command flag.
     forbid: NEVER gate a phase-transition sensor solely by an enable-altitude flag without flushing pre-arm transient latches upon entry to the active window
+    unless: Sensors are physically locked out or electrically isolated until after all pyrotechnic and leg-deployment transients have settled.
+    instead: Flush touchdown switch persistence latches upon entering the terminal-descent arming window and require consecutive post-arm samples to confirm contact.
     why: Hall Effect or contact switches routinely chatter for >=2 consecutive sample frames during deployment; if flight software samples pre-arm states and fails to reset its persistence latch when crossing the arming altitude (40 m), the very first valid frame commands engine cutoff mid-air.
     proof: "Mars Polar Lander (Dec 3, 1999, NASA/JPL & LMA): JPL Special Review Board (Flag E) found landing-leg deployment induced >=2-sample spurious transients in Hall Effect touchdown sensors that were retained when touchdown sensing armed at 40 m, terminating descent thrust and accelerating the lander from 13 m/s to ~22 m/s impact (vs. 2.4 m/s nominal)."
     src: https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When reusing inertial reference system (SRI) alignment code sized for rapid countdown holds on a new launch vehicle with steeper ascent kinematics
+    cue: Legacy flight software keeps a countdown alignment loop running for tens of seconds post-liftoff with unguarded float-to-int16 casts.
     forbid: NEVER leave ground-hold alignment software tasks executing post-liftoff when porting inertial subsystems to a launcher with higher horizontal acceleration
+    unless: "Alignment routines are formally proven bounded across the new vehicle's worst-case 6-DOF ascent dispersion envelope and overflow-protected."
+    instead: "Terminate ground-hold alignment tasks immediately upon liftoff and verify reused guidance code against the new launcher's full ascent acceleration profile."
     why: Code that serves zero function after liftoff continues ingesting real-time velocity integrals; a ~5x increase in horizontal acceleration drives the legacy Horizontal Bias (BH) variable past its 16-bit signed integer bound at ~37 s post-ignition, turning dead legacy code into a fatal Ada Operand Error trigger.
     proof: "Ariane 5 Flight 501 (June 4, 1996, ESA/CNES): Ariane 501 Inquiry Board Report (ESA-X-1819, July 19, 1996) & INRIA RR-3079 proved the Ariane 4 post-liftoff alignment routine (active 50 s from H0-3 s, ~40 s into flight) overflowed a 64-bit float to 16-bit signed integer Horizontal Bias (BH) conversion at H0+36.7 s because horizontal velocity built ~5x faster."
     src: https://docenti.ing.unipi.it/~a009435/issw/extra/esa-x-1819eng.pdf
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When an inertial navigation unit transitions to fail-stop exception handling on a shared flight-control bus without hardware/protocol validity framing
+    cue: Inertial unit exception handlers write raw debug memory dumps onto the same MIL-STD-1553 or serial bus words read by steering control laws.
     forbid: NEVER transmit fail-stop processor diagnostic dumps onto the primary guidance data bus in the same word framing as valid inertial attitude telemetry
+    unless: Bus protocol uses hardware-enforced error-flag bits that cause the OBC to reject any non-operational frame before guidance ingestion.
+    instead: Isolate processor diagnostic dumps onto a dedicated maintenance channel or tag every flight-bus frame with explicit validity status and CRC headers.
     why: If the flight control computer cannot distinguish an exception diagnostic memory dump from valid attitude/velocity words, it treats arbitrary diagnostic bit patterns as huge attitude errors and drives thrust-vectoring nozzles to full mechanical stops, tearing the launcher apart aerodynamically within ~2 seconds.
     proof: "Ariane 5 Flight 501 (June 4, 1996, ESA/CNES): ESA Inquiry Board Report (ESA-X-1819) confirmed that upon Operand Error shutdown at H0+36.7 s, SRI 2 placed failure-diagnostic bit patterns on the data bus that the On-Board Computer decoded as valid flight data, commanding extreme booster/Vulcain nozzle deflections (>20 deg AoA) and breakup/self-destruct at ~H0+39 s (~3,700-4,000 m)."
     src: https://docenti.ing.unipi.it/~a009435/issw/extra/esa-x-1819eng.pdf
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: "When a descent module's primary parachute container sits inside a sea-level-pressurized hull and vents to thin atmosphere at ~9.5 km deployment altitude"
+    cue: Pressurized-hull parachute cylinder uses thin-wall unribbed construction qualified only with open-bay drop rigs lacking cabin pressure.
     forbid: NEVER house a tightly packed cylindrical parachute container inside a 1-atm pressurized crew cabin without equalizing shell differential pressure upon lid jettison
+    unless: Rigid container structure is tested to hold full extraction clearance under worst-case 1-atm external cabin differential pressure.
+    instead: House the parachute container in an unpressurized bay or include equalization vents so cabin pressure never compresses the container walls during extraction.
     why: Jettisoning the container lid drops internal bay pressure to high-altitude ambient while 1-atm cabin pressure presses inward across the outer shell, elastically squeezing the cylinder and jamming the tightly packed canopy.
     proof: "Soyuz 1 (April 24, 1967, TsKBEM / Utkin State Commission): Upon lid release at ~9.5 km, 1-atm cabin pressure compressed the cylindrical container walls around the 1,000 m² primary parachute, raising extraction friction above drogue pull force and killing Vladimir Komarov on 40 m/s (144 km/h) impact."
     src: https://www.thespacereview.com/article/3229/2
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When an attitude control system slews between targets, rejects tracker data over false rotation estimates, and falls back to thruster-driven Safe-Hold Mode
+    cue: Parameter table updates change thruster mapping signs without closed-loop 3-axis sign verification while tracker dropouts trigger wheel saturation.
     forbid: NEVER deploy Safe-Hold Mode RCS thruster control parameter updates without verifying sign polarity against spacecraft inertia axes and cross-checking tracker-vs-gyro arbitration
+    unless: Safe-Hold thruster polarity and tracker-gyro arbitration have passed end-to-end closed-loop dynamics sign-check verification post-patch.
+    instead: Verify RCS thruster sign polarities across all axes in hardware-in-the-loop tests and cross-check star-tracker estimates against gyro rates before Safe-Hold.
     why: Countering phantom rotation spins reaction wheels up and imparts real angular momentum to the spacecraft; entering Safe-Hold Mode with inverted thruster control signs turns momentum dumping into runaway spin-up and structural breakup.
     proof: "JAXA Hitomi / ASTRO-H (launched Feb 17, 2016, lost contact Mar 26, 2016, SLAC/KIPAC Hitomi team): Position-tracker estimation error reported phantom rotation while stationary, causing reaction wheels to spin up the satellite and enter Safe-Hold Mode; misconfigured RCS thrusters fired in the wrong direction, accelerating spin past structural limits until solar paddles sheared off."
     src: https://www6.slac.stanford.edu/news/2016-05-16-qa-hitomi-researchers-talk-about-x-ray-satellites-tragic-end-and-data-it-sent-home
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When an autonomous planetary lander decelerating from ~1.68 km/s horizontal speed enters a ~10 s attitude-hold maneuver at ~7.4 km altitude to flip 90° vertical
+    cue: Simulations show attitude errors accumulating near the 10 deg/s slew limit while thrust commands drop sharply at fine-braking entry.
     forbid: NEVER step propulsion thrust sharply downward into a brief attitude-hold phase paired with a tight angular-rate cap when pitching a lander from horizontal braking to vertical descent
+    unless: Monte Carlo dispersion sims prove the lander enters attitude hold with low enough rate/attitude error for the restricted slew rate to recover.
+    instead: Use second-order closed-loop guidance with continuous thrust throttling and sufficient attitude-rate authority across the pitch-over transition.
     why: First-order guidance without continuous thrust regulation leaves velocity/attitude dispersions at attitude-hold entry, and a discontinuous thrust drop paired with an overly restrictive slew cap starves attitude recovery until the lander tumbles and exhausts altitude.
     proof: "ISRO Chandrayaan-2 Vikram crash (Sep 7, 2019, Indian Express citing ISRO Chairman S. Somanath): First-order rough-braking guidance without instantaneous thrust regulation plus dropping thrust demand to 400×4 N in the 10 s attitude-hold phase at 7.42 km with a 10°/s slew limit caused Vikram to spin >410° (vs 55° calibrated) before terminal descent; Chandrayaan-3 used 740×4 N, second-order guidance, and a 25°/s rate cap."
     src: https://indianexpress.com/article/explained/explained-sci-tech/chandrayaan-3-lander-descent-phases-8902275/
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "When supersonic parachute opening induces high rotational oscillations that exceed an Inertial Measurement Unit's angular-rate measurement range"
+    cue: GNC software accepts radar-projected negative altitudes without sanity bounds and lacks attitude-freeze logic when IMU rate-saturation flags assert.
     forbid: NEVER fuse raw or saturated IMU rotation-rate outputs into an attitude-dependent radar altimeter height estimator without saturation gating and physical altitude bounds
+    unless: Selected IMU dynamic range exceeds worst-case parachute-opening angular rates with large margin and saturation bits inhibit GNC mode transitions.
+    instead: Gate IMU rate-saturation flags out of attitude integration and validate radar-derived altitude against physical trajectory bounds before chute release.
     why: Even a 1-second IMU saturation clips angular rates and corrupts integrated attitude orientation; projecting valid Doppler radar slant range through the erroneous attitude yields negative ground-level altitude, triggering premature chute jettison and engine cutoff miles above the surface.
     proof: "ESA ExoMars Schiaparelli crash (Oct 19, 2016, ESA Schiaparelli investigation): After parachute deployment at 12 km (1,730 km/h) and heatshield release at 7.8 km, ~1 s IMU saturation corrupted the GNC attitude estimate; combined with valid Doppler radar measurements, the computer calculated a negative altitude, prematurely releasing parachute/backshell, firing thrusters briefly, and activating ground systems at ~3.7 km altitude."
     src: https://exploration.esa.int/web/mars/-/58590-schiaparelli-landing-investigation-makes-progress
@@ -171,7 +211,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During powered ascent when lightning strikes or power-bus transients knock primary fuel cells offline onto batteries and drop an AC inverter or instrumentation conditioning unit.
+    cue: Nearly every panel caution light trips simultaneously with garbled sensor voltages right after a lightning flash or bus voltage dip.
     forbid: NEVER initiate an immediate ascent abort solely because nearly every panel warning light illuminates and telemetry scrambles after an electrical transient.
+    unless: Independent physical flight-dynamics sensors and structural integrity indicators confirm an unrecoverable booster or guidance failure.
+    instead: Diagnose instrument bus power first—such as switching Signal Conditioning Equipment to AUX—and verify independent propulsion/structural telemetry before aborting.
     why: Under-voltage on the 28-volt DC bus under launch loads and AC inverter loss can starve the Signal Conditioning Equipment (SCE) that translates raw sensor signals into display and telemetry voltages, creating a deceptive cockpit-wide failure signature even when the primary vehicle hardware remains undamaged and fuel cells can be restored once SCE is switched to auxiliary power.
     proof: Apollo 12 launch lightning strikes (EECOM John Aaron and LMP Alan Bean switching SCE to AUX to restore CSM telemetry and bring all three fuel cells back online)
     src: https://space.stackexchange.com/questions/17808/what-does-switch-sce-to-aux-mean
@@ -182,7 +225,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a commercial telecommunications satellite operator contracts with NASA under a multi-year Launch Services Agreement for shared Space Shuttle flights without \"Shuttle unique\" or national-security/foreign-policy status."
+    cue: Launch Services Agreement preserves broad government termination discretion and lacks sovereign-priority or commercial-ban indemnification clauses.
     forbid: "DO NOT treat a scheduled \"Firm Launch Date\" under a NASA Launch Services Agreement for a shared government vehicle as immunity against executive-branch commercial manifest bans."
+    unless: Payload formally qualifies for and holds written statutory Shuttle-unique or national-security/foreign-policy manifest priority.
+    instead: Contract with multiple commercial launch providers and include explicit sovereign-manifest-cancellation termination fees and refund/re-flight clauses.
     why: Following a catastrophic launch failure (Challenger 51-L), a Presidential directive can order NASA to discontinue commercial satellite Shuttle launches except for Shuttle-unique or national-security/foreign-policy payloads, stranding scheduled commercial payloads like ASC-2 ($26,838,000 launch fee) and leaving Count I subject to dismissal for failure to state a claim.
     proof: "American Satellite Co. v. United States (Ct. Cl. June 26, 1990): after NASA scheduled a Jan. 27, 1987 Firm Launch Date for ASC-2 under LSA No. 1306-002, the Sept. 25, 1986 Presidential directive ended commercial Shuttle launches and the Court of Claims dismissed Count I under RUSCC 12(b)(4)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -193,7 +239,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a copyright holder challenges an FCC-licensed communications common carrier that converts broadcast television signals to microwave and relays them via satellite outside the stations' local service areas."
+    cue: Target carrier operates strictly under FCC common-carrier tariffs retransmitting unaltered broadcast signals passively to cable headends.
     forbid: DO NOT sue an FCC-licensed satellite and microwave common carrier for copyright public performance on partial summary judgment on the premise that out-of-market TV retransmission strips its statutory carrier exemption.
+    unless: Evidence proves the relay carrier exercises direct content selection, edits signals, or sells programming directly to end-user subscribers.
+    instead: Verify statutory common-carrier retransmission exemptions under 17 U.S.C. 111(a)(3) before filing copyright public-performance claims against licensed relays.
     why: Treating satellite/microwave common-carrier signal retransmission as an unexempt public performance under copyright law failed at the appellate level, where the Second Circuit reversed partial summary judgment that had denied the carrier exemption.
     proof: "Eastern Microwave, Inc. v. Doubleday Sports, Inc., 691 F.2d 125 (2d Cir. Oct. 13, 1982): Second Circuit reversed partial summary judgment holding that an FCC-licensed common carrier retransmitting TV signals via microwave and satellite was not an exempt carrier."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -204,7 +253,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When procuring solid upper-stage motors (such as Star 48 motors for a Shuttle Payload Assist Module) to propel satellites to ~22,000 nmi geosynchronous orbit without an express mission-performance warranty.
+    cue: Propulsion contract limits remedies strictly to material, labor, and manufacturing defects matching build drawings while disclaiming fitness.
     forbid: "NEVER rely on an express warranty limited to \"defects in material, labor, and manufacture\" and drawing/spec compliance to recover from an upper-stage motor vendor when satellites fail to reach geostationary orbit."
+    unless: Buyer explicitly prices and self-insures mission failure risk through launch insurance rather than relying on vendor warranty recovery.
+    instead: Negotiate explicit orbital-insertion mission-performance warranties and flight-proven reliability guarantees rather than bare defect-free-workmanship terms.
     why: Two satellites failing to reach their intended geosynchronous orbit does not by itself prove breach of a warranty restricted to manufacturing/material/labor defects and contract drawing compliance; if the vendor complied with specifications and no manufacturing defect is proven at trial, warranty recovery fails completely.
     proof: "McDonnell Douglas Corp. v. Thiokol Corp., 124 F.3d 1173 (9th Cir. Sept. 15, 1997): after two satellites launched with Star 48 PAM motors failed to reach geosynchronous orbit, McDonnell Douglas lost an 11-day bench trial and the Ninth Circuit affirmed judgment for Thiokol."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -215,7 +267,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a satellite operator leasing geostationary orbital slots from an external slot-holder (such as Tongasat) enters involuntary Chapter 11 and subsequently converts to Chapter 7 liquidation.
+    cue: Chapter 11 slot-lessor negotiations stall unsigned near a conversion hearing while unpaid lease claims and preference disputes mount.
     forbid: NEVER treat leased geostationary orbital slots or late-stage Chapter 11 slot-lessor settlements as secure once a satellite communications operator faces involuntary bankruptcy and Chapter 7 conversion.
+    unless: Slot lease agreements explicitly survive Chapter 7 conversion and are assigned to a solvent successor with lessor consent already entered.
+    instead: Close and court-approve orbital-slot lease settlements early under Chapter 11 with escrow protections before conversion to Chapter 7 liquidation can occur.
     why: Conversion to Chapter 7 replaces the Chapter 11 trustee and can derail an unexecuted settlement with the slot lessor, leaving the estate entangled in >$2.4M claims, declaratory actions alleging pre-petition slot-lease termination, automatic-stay violation counterclaims, and ~$425,000 preference litigation.
     proof: "In the Matter of Rimsat, Ltd., 224 B.R. 685 (Bankr. N.D. Ind. Sept. 11, 1997): on the date Rimsat converted from Chapter 11 to Chapter 7, a near-settlement with slot lessor Tongasat (>$2.4M claim, pre-petition termination suit, stay counterclaim, ~$425k preference claim) had not closed."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -226,7 +281,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a launch vehicle contractor sells rockets and launch services (such as Delta II) to NASA and later challenges a FOIA disclosure decision via a reverse-FOIA APA suit.
+    cue: Agency sends pre-disclosure notice requesting line-by-line competitive-injury proof for unit CLIN prices already awarded on a public contract.
     forbid: NEVER assume Contract Line Item Prices (CLINs) in a NASA commercial launch vehicle procurement contract are automatically protected from public release under FOIA Exemption 4.
+    unless: Binding statutory exemption or sealed procurement authority prohibits public release of unit CLIN pricing under FOIA.
+    instead: Document specific competitive-harm evidence for every CLIN in real time and negotiate explicit contractual trade-secret protections beyond standard FOIA notices.
     why: "Even when a contractor argues that CLIN pricing constitutes privileged commercial or financial information or trade secrets under FOIA Exemption 4, NASA's administrative decision to release those CLINs can survive arbitrary-and-capricious APA review on summary judgment, exposing unit launch pricing to competitors."
     proof: "McDonnell Douglas Corp. v. NASA, 895 F. Supp. 319 (D.D.C. June 30, 1995): court denied McDonnell Douglas Aerospace's summary judgment motion and granted summary judgment to NASA permitting FOIA release of Delta II Contract Line Item Prices (CLINs)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -237,7 +295,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a patent holder asserts U.S. spacecraft-control patents against a foreign contractor building scientific satellites for a foreign government for launch from Cape Canaveral under a bilateral U.S. agreement.
+    cue: "Bilateral government-to-government space treaty or NASA launch services agreement governs the foreign satellite's Cape Canaveral launch."
     forbid: DO NOT file patent infringement claims against a foreign spacecraft builder in federal district court when the spacecraft is launched from a U.S. spaceport under an intergovernmental agreement.
+    unless: Launch occurs entirely outside U.S. government authorization, funding, or written intergovernmental spaceflight agreements.
+    instead: File patent infringement claims arising from U.S.-launched bilateral spacecraft programs in the U.S. Court of Federal Claims under 28 U.S.C. 1498(a).
     why: "Under 28 U.S.C. § 1498(a), U.S. involvement in launching the foreign spacecraft pursuant to a written intergovernmental agreement causes the patented system to be \"used by or for the United States,\" divesting federal district courts of subject-matter jurisdiction in favor of the exclusive jurisdiction of the Court of Claims."
     proof: "Hughes Aircraft Co. v. Messerschmitt-Boelkow-Blohm, GmbH, 625 F.2d 580 (5th Cir. Sept. 8, 1980): Fifth Circuit affirmed summary judgment that spin-stabilized control patents on German-built Helios solar-orbiting spacecraft launched from Cape Canaveral fell under 28 U.S.C. § 1498(a) exclusive Court of Claims jurisdiction."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -248,7 +309,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting orbital altitude, propulsion hardware, and RF licensing jurisdiction for commercial LEO smallsat constellations.
+    cue: Constellation mission plan assumes legacy 25-year passive decay above 600 km via a non-US ITU filing while targeting US ground gateways.
     forbid: NEVER design a propellantless smallsat constellation above ~550 km or assume foreign ITU filings exempt the system from the FCC 5-year deorbit rule.
+    unless: Constellation operates exclusively below ~400-550 km (verified passive decay <=5 years) and seeks zero U.S. RF market access.
+    instead: Include active deorbit propulsion (or drag sails verified below 550 km) sized for <=5-year disposal from mission end regardless of filing administration.
     why: Because the FCC binds foreign-licensed operators seeking U.S. RF market access to the 5-year limit, skipping propulsion forces deployment below ~550 km where severe atmospheric drag shortens satellite life and inflates constellation replenishment CapEx.
     proof: Under the FCC 5-Year Deorbit Rule (replacing the 25-year voluntary guideline), all LEO satellites under 2,000 km—including foreign-licensed operators seeking U.S. market access—must deorbit within 5 years of mission completion, confining unpropelled passive-drag sats to roughly <400-550 km.
     src: https://www.fcc.gov/document/fcc-adopts-new-5-year-rule-deorbiting-satellites-0
@@ -259,7 +323,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing redundant dual-initiator pyrotechnic valve firing circuits and primer chamber assemblies for spacecraft propulsion.
+    cue: Pyro firing circuit triggers both redundant bridgewires from one capacitive bus within microseconds into a symmetric Y-manifold.
     forbid: NEVER command simultaneous dual-initiator firing (< 10 microseconds skew) into a shared Y-shaped Primer Chamber Assembly (Y-PCA) pyrovalve expecting higher ignition reliability.
+    unless: "Manifold geometry physically isolates each initiator's gas channel until downstream of the booster charge ignition zone."
+    instead: Command single-initiator firing or stagger dual initiators by more than single-fire flow duration (>2 ms skew) inside shared Y-PCA pyrovalves.
     why: Counter-intuitively, firing two redundant initiators within 10 µs creates colliding shock/combustion gas fronts inside a common Y-shaped manifold that choke or misdirect thermal energy transfer to the booster charge, turning a redundancy feature into a common-cause no-fire failure unless skew exceeds single-fire flow duration (> 2 ms).
     proof: "NASA NESC LLIS Entry 2045 (May 10, 2009): Investigation of four spacecraft propulsion pyrovalve no-fire test failures showed simultaneous dual firing (< 10 µs skew) in CONAX aluminum Y-PCAs disrupted combustion gas flow and failed to ignite the booster charge; NESC found simultaneous dual firing is less robust than single fire and mandated single fire or dual skew > 2 ms."
     src: https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=2045
@@ -270,7 +337,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Formulating gas-generator restart sequences for LOX/RP-1 or LOX/LH2 rocket engines using helium-pressurized TEA-TEB ignition.
+    cue: Restart sequences reuse initial pre-launch helium purge durations without testing how trapped helium shifts two-phase TEA-TEB ignition delay.
     forbid: DO NOT assume residual inert helium in pyrophoric TEA-TEB rocket igniter lines softens engine restarts without testing diluent-concentration overpressure dynamics.
+    unless: Verified hot-fire testing across worst-case residual helium and O2 ratios proves ignition overpressure stays within structural margins.
+    instead: Purge residual helium from igniter lines or characterize TEA-TEB/O2 peak pressure curves across the full helium-diluent concentration range in hot-fire tests.
     why: Residual helium left in igniter lines after initial start alters two-phase mixing and ignition delay in the gas generator, counter-intuitively driving higher peak reaction pressures rather than gentler ignition and causing structural hard-start failures.
     proof: "NASA NESC 2021 Technical Update (NASA/TM-20210018852, WSTF Parr-vessel testing): Experiments injecting TEA-TEB into O2 with varying helium diluent proved that increasing helium (and excess O2) diluent *decreased* combustion efficiency while *increasing* TEA-TEB/O2 reaction pressure, explaining launch-vehicle gas-generator hard-start restart anomalies."
     src: https://www.nasa.gov/wp-content/uploads/2015/04/techup2021_web_120621_2page.pdf
@@ -281,7 +351,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing orbital reaction wheels or momentum wheels operating above EHL lift-off (>500 rpm) in space plasma
+    cue: All-steel reaction wheel telemetry shows erratic motor current/friction spikes correlated with geomagnetic storms or solar CME arrivals.
     forbid: NEVER leave all-steel reaction-wheel rotors ungrounded assuming 1-2 V rotor potentials are electrically benign
+    unless: All-steel bearings incorporate qualified shaft-grounding slip rings verified to hold rotor-to-housing potential well below 0.5 V during CMEs.
+    instead: Use hybrid silicon-nitride ceramic balls to electrically isolate rotors or fit reliable conductive grounding brushes across all-steel reaction-wheel bearings.
     why: Above ~500 rpm, the elastohydrodynamic (EHD) oil film acts as a 5-60 MOhm insulator isolating the rotor. During CME shock fronts (4.7 m spacecraft enveloped in ~7 us), chassis charging and 1-6 V differentials exceed the ~45-60 kV/mm oil breakdown threshold across a 0.02-0.11 um gap, causing EDM craters with Rockwell C65 martensite rims, ball speed variation, retainer windup, and cage fracture.
     proof: "Bialke & Hansell (ESMATS 2017, UTC/ITHACO 4-year RRCA on FUSE & Kepler): FUSE RW-X/RW-Y failed during top-20 geomagnetic storms (Ap = 104, random p = 0.00015%, 1 in 688,000), Kepler RW2 friction jumped with the July 12, 2012 CME arrival, and +-6 V in lab Trial 9B caused a 20 mN-m friction spike in 28 min (72 hybrid ceramic-ball RWAs had zero events)."
     src: https://www.esmats.eu/esmatspapers/pastpapers/pdfs/2017/bialke.pdf
@@ -292,7 +365,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting ball-to-race conformity and operating speed regimes for boundary-lubricated R4 space bearings
+    cue: Boundary-lubricated 52%-conformity steel bearings exhibit torque hash and sub-synchronous cage squeal around 1000 rpm during vacuum run-in.
     forbid: DO NOT specify tight 52% raceway curvature in reaction-wheel bearings purely to increase static load capacity
+    unless: Accelerated vacuum life testing at exact flight speeds and temperatures demonstrates multi-billion-rev survival without cage wear.
+    instead: Specify 54% raceway conformity with hybrid Si3N4 ceramic balls and validate cage stability across the full operational rpm and temperature envelope.
     why: Tighter 52% curvature improves theoretical Hertzian load capacity over 54% curvature but amplifies ball-speed variation and torque irregularities that shear and deplete scant lubricant faster. Likewise, higher speeds (1000 rpm) can fail in fewer total revolutions than 500 rpm despite thicker EHD films, precipitating dry cage instability and retainer fracture.
     proof: "NASA NESC 40-motor vacuum test (Dube et al., 45th Aerospace Mechanisms Symp. 2020, R4 bearings, 2.9 kg preload = 855 MPa): 5 of 6 failures had 52% curvature (440C steel failed at 436M revs vs 5.30-5.37B revs for Si3N4 hybrid at 3000 rpm / 60 C), and 3 of 4 steel failures occurred at 1000 rpm at lower revs than 14 surviving 500 rpm motors."
     src: https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf
@@ -303,7 +379,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Qualifying or investigating hypergolic NTO RCS thrusters with soft Teflon valve poppets exposed to high thermal soakback and tight orifice clearances.
+    cue: Oxidizer thruster chamber pressure degrades during pulsed hot-fire soakback yet flow geometry appears nominal after post-test decon.
     forbid: NEVER rely on post-decontamination teardown measurements or ambient qualification alone for Teflon-seated NTO oxidizer thruster poppets.
+    unless: Valve seats use rigid NTO-impervious sealing materials qualified under full flight thermal soakback cycles without dimensional creep.
+    instead: Replace soft Teflon poppets with NTO-resistant perfluoroelastomer or metal seats, constrain poppet extrusion paths, and inspect with CT before decon.
     why: NTO seeping behind an inadequately retained Teflon poppet combines with thermal soakback to extrude the polymer into the flow path, shrinking the orifice and lowering the temperature at which NTO vaporizes and cavitates into two-phase flow—choking chamber pressure and tripping fail-off FDIR—while post-test decontamination retracts the swollen Teflon and erases the geometric failure signature.
     proof: "NASA Starliner CFT Program Investigation Report (Feb 5, 2026, Sec. 4.5.6): 5 SM RCS thrusters triggered fail-off FDIR during ISS rendezvous on June 6, 2024, causing temporary loss of 6DOF control; Summer 2024 WSTF testing reproduced persistent thrust degradation and CT/borescope inspection confirmed NTO-side Teflon poppet extrusion that partially retracted after decontamination."
     src: https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561
@@ -314,7 +393,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Analyzing field failure telemetry against environmental variables prior to launch or release approval
+    cue: Engineering slides plot temperature or stress only for damaged missions while excluding clean flights from the scatter chart.
     forbid: DO NOT evaluate environmental risk correlations by plotting only missions that suffered anomalies while omitting zero-incident baseline flights.
+    unless: Zero baseline flights exist in the regime or full population denominator counts are verified constant across every bin.
+    instead: Plot both incident and zero-incident baseline flights across the full environmental variable range to compute conditional failure rates.
     why: Conditioning plots on failure-only flights strips out the denominator of normal operations, making a sharp step-function collapse below an environmental threshold look like uniform random noise across the observed range.
     proof: "Rogers Commission Report Vol. 1 Ch. 6 (1986): On Jan. 27, 1986 before STS-51-L Challenger, NASA and Morton Thiokol plotted O-ring thermal distress solely across damaged flights (53°F–75°F), hiding that only 3 of 20 flights ≥66°F had distress versus 4 of 4 flights ≤63°F."
     src: https://www.nasa.gov/history/rogersrep/v1ch6.htm
@@ -325,7 +407,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modifying ground acceptance or leak-check pressures to clear marginal hardware through checkout
+    cue: Raising ground leak-check pressure correlates with higher post-flight soot blow-by or pinhole defects in thermal putty joints.
     forbid: NEVER raise pre-flight leak-check or proof-test pressure to force a seal pass without testing whether the test medium damages adjacent barriers.
+    unless: Dedicated coupon testing proves the increased check pressure cannot pierce, delaminate, or channel adjacent putty or sealant barriers.
+    instead: Conduct leak checks at or below validated non-destructive stabilization pressures and inspect protective thermal barriers directly after any high-pressure test.
     why: Aggressive verification pressures physically punch blow-holes through thermal putty or protective barriers, manufacturing the exact focused hot-gas impingement paths they were meant to detect while reporting a passing seal check.
     proof: "Rogers Commission Report Vol. 1 Ch. 6 (1986): Raising SRB nozzle leak-check stabilization pressure from 50 psi to 100 psi (STS-9) and 200 psi (STS-51-D/51-G) drove nozzle O-ring erosion/blow-by from 12% to 56% to 88% of flights by blowing holes in zinc chromate putty; Lawrence Mulloy admitted the test caused blow holes."
     src: https://www.nasa.gov/history/rogersrep/v1ch6.htm
@@ -336,7 +421,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Triaging long-lived safety action items in closed-loop anomaly and problem-assessment systems
+    cue: Problem-tracking metrics show sudden batch closures of >6-month safety constraints right before Flight Readiness Reviews without new hardware fixes.
     forbid: DO NOT close unresolved safety constraints in anomaly tracking databases solely because they stayed open past an administrative age limit.
+    unless: Formal engineering change board verifies the underlying hazard is physically eliminated or bounded by tested operational limits.
+    instead: Keep safety items open with active launch-constraint holds until hardware fixes or verified mitigations are closed by technical sign-off, regardless of age.
     why: Administrative closure while redesigns remain unfinished strips automated hold flags from readiness reviews, silently removing active launch constraints from senior review boards right before failure.
     proof: "Rogers Commission Report Vol. 1 Ch. 6 (1986): After STS-51-B nozzle primary O-ring erosion hit .171 in. (Apr. 1985), Mulloy imposed a July 1985 launch constraint and waived it 6 times; after a Dec. 1985 Marshall request to close items open >6 months, Thiokol sought closure Dec. 10 and the Problem Assessment System marked it closed Jan. 23, 1986, dropping it from the STS-51-L FRR."
     src: https://www.nasa.gov/history/rogersrep/v1ch6.htm
@@ -347,7 +435,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating in-flight or pre-launch anomalies that fall outside certified design expectations and empirical test data
+    cue: Review boards ask dissenting engineers to prove an unprecedented anomaly will definitely fail rather than demanding proof that flight is safe.
     forbid: "DO NOT enforce a 'hard numbers required to stop' standard that forces engineers to prove an unprecedented anomaly is fatal before halting operations."
+    unless: Independent physical testing and validated modeling conclusively bound the anomaly mechanism well inside certified safety factors.
+    instead: Require engineers to prove flight safety within validated design margins before proceeding, treating out-of-family anomalies as stop-work triggers until analyzed.
     why: Treating every survived anomaly as positive proof of safety shifts the burden onto dissenting engineers to prove certain catastrophe with nonexistent data, systematically defeating precautionary stops.
     proof: "CAIB Report Vol. 6 (Oct. 2003, pp. 262–267): Diane Vaughan and Dr. Sheila Widnall testified that NASA's 'must have the numbers' norm converted every survived foam strike or O-ring erosion into data proving safety, leaving 37 engineers without hard impact numbers powerless when Columbia's Coke-cooler-sized foam strike hit."
     src: https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv6.pdf
@@ -358,7 +449,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Certifying custom high-precision optical or sensor hardware whose end-to-end system test is deferred or omitted
+    cue: Secondary refractive or independent interferometric tests diverge from the primary null corrector and get dismissed as test-setup artifacts.
     forbid: NEVER trust a single specialized metrology jig to figure precision hardware while dismissing discordant independent tests under schedule pressure without a full-up test.
+    unless: Dual independent metrology rigs agree within budget and full-up system-level end-to-end verification is physically impossible on Earth.
+    instead: Cross-validate critical precision hardware with an independent metrology method and perform an end-to-end system optical test prior to launch.
     why: An undetected setup defect in the sole trusted metrology rig drives automated fabrication cleanly to the wrong specification, while confirmation bias dismisses contradictory secondary measurements until post-launch failure.
     proof: "NASA SP-4219 Ch. 16 & HIORP Final Report (1990–1991): Perkin-Elmer trusted a misassembled Reflective Null Corrector to polish Hubble's 2.4 m primary mirror to conic constant -1.0139 instead of -1.0023 (~2 µm too flat at edges), dismissed discordant interferometric checks with no full-up optical test, and Hughes Danbury later settled out of court with DOJ."
     src: https://www.nasa.gov/history/SP-4219/Chapter16.html
@@ -369,7 +463,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When flowing system-level entry-sequencing requirements down to PCB-mounted directional mechanical G-switches across modified vehicle frames
+    cue: "Requirements specify deceleration axes solely in prose (\"descending X axial\") without a board-level coordinate-frame drawing or spin-table check."
     forbid: "NEVER specify directional acceleration sensors using prose alone (\"descending X axial deceleration\") without an avionics-level coordinate vector diagram"
+    unless: Sensor is omnidirectional or software/hardware orientation verification tests apply real acceleration along the flight axis prior to launch.
+    instead: Include explicit 3D vehicle-to-PCB coordinate axis diagrams on every directional sensor ICD and verify physical actuation polarity during pad testing.
     why: Mechanical spring-mass G-switches close only along one signed deceleration axis; prose descriptions without explicit system-to-board vector diagrams allow PCB designers to flip switch footprints 180 degrees relative to entry drag, making spring compression physically impossible during atmospheric braking.
     proof: "Genesis Sample Return Capsule (Sept 8, 2004, NASA/JPL/LMSS): Genesis MIB Section 4.0 & Root Cause 2.1 found the \"descending X axial deceleration\" requirement lacked an AU coordinate figure, inverting four G-switches on the AU relay cards and causing a 193 mph (311 kph) UTTR impact."
     src: https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf
@@ -380,7 +477,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When ground-handling procedures intentionally leave half of a flange's threaded bolt holes empty right next to a structural adapter-plate joint requiring all bolts"
+    cue: Technicians routinely see and step past empty threaded bolt holes on adjacent rings while verbal handoffs describe missing fasteners casually.
     forbid: "NEVER normalize \"every-other-hole\" partial bolting on ground-handling flanges adjacent to full-complement structural plates without physical blanking caps on unused holes"
+    unless: Ground-handling flanges use an incompatible bolt pattern or diameter so partial-bolt habits cannot visually mask missing structural bolts.
+    instead: Install unmistakable physical blanking plugs or bright flags on intentionally unused holes and enforce distinct visual inspection gates for full-bolt structural joints.
     why: "Normalizing empty threaded holes habituates engineers to visually and verbally discount missing-fastener callouts: an engineer told \"there are empty holes with threads\" naturally assumes the speaker means the intentional 44-of-88 handling skips rather than 24 missing structural adapter bolts."
     proof: "NOAA-N Prime (Sept 6, 2003, NASA/LMSS Sunnyvale): NASA MIB Figure 5-20 & Section 5.5 documented that installing only 44 of 88 bolts on the TIROS-to-adapter ring was normal handling practice, causing the Responsible Test Engineer to dismiss a Technician Supervisor's warning about empty threaded holes before the 24-bolt failure."
     src: https://www.nasa.gov/wp-content/uploads/2015/01/65776main_noaa_np_mishap.pdf?emrc=8ee322
@@ -391,7 +491,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a recovery system couples primary braking-drogue release to main-canopy inflation and activates a reserve chute via descent-rate sensors
+    cue: Recovery sequencer fires the reserve mortar solely on descent-rate sensors without checking a positive drogue-release separation switch.
     forbid: NEVER trigger backup parachute deployment solely on excess descent velocity without independently severing the primary drogue chute first
+    unless: Reserve canopy deploys radially or on an offset mortar trajectory proven incapable of intersecting an unsevered trailing drogue wake.
+    instead: Fire pyrotechnic risers to sever the primary drogue chute completely before deploying the reserve parachute under all excess-descent-rate triggers.
     why: If the main canopy jams inside its container, the primary drogue never detaches and flails directly above the capsule, snaring and collapsing the reserve parachute as it deploys underneath.
     proof: "Soyuz 1 (April 24, 1967, Utkin sub-commission): After a 17 s drogue phase slowed the capsule to 40 m/s, main chute jam prevented drogue jettison; the 570 m² backup chute unfurled into the flailing drogue, tangled, and failed to inflate."
     src: https://www.thespacereview.com/article/3229/2
@@ -402,7 +505,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When explosive bolts fire to separate spacecraft service/orbital modules from an unsuited crewed descent capsule above the atmosphere
+    cue: Mechanical pressure-equalization valves sit rigidly coupled to pyro-separation frames while crew fly unsuited inside single-barrier cabins.
     forbid: NEVER mount a mechanically latched cabin pressure-equalization valve on a pyrotechnic module-separation shock path without shock isolation and crew pressure-suit redundancy
+    unless: Pyrotechnic separation shock loads are isolated well below valve unlatching thresholds with redundant positive-sealing check valves and suited crew.
+    instead: Shock-isolate cabin vent valves with positive mechanical locks and require astronauts to wear pressurized suits during all module separation and reentry phases.
     why: Pyrotechnic separation shock impulses can unlatch valves designed to open only post-parachute inside the atmosphere, venting cabin air to vacuum faster than human crews can manually crank the valve closed.
     proof: "Soyuz 11 (June 30, 1971, NASA History): Nine minutes after the 187-second retro-burn at ~80 miles altitude, explosive separation bolts jarred open the pressure-equalization valve, venting cabin air in <1 minute and killing Georgi Dobrovolski, Vladislav Volkov, and Viktor Patsayev within 2 minutes before manual closure (taking several minutes) could succeed."
     src: https://www.nasa.gov/history/50-years-ago-remembering-the-crew-of-soyuz-11/
@@ -413,7 +519,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When non-diversified dual inertial reference units share unvalidated bus framing with an On-Board Computer (OBC) while running a vestigial post-liftoff task
+    cue: Identical redundant guidance computers run unguarded legacy ground tasks into flight while sharing unframed bus words for both data and fault dumps.
     forbid: NEVER emit diagnostic error dumps onto the same unframed telemetry channel as flight-control data, nor keep legacy pre-launch alignment tasks active post-liftoff across identical redundant computers
+    unless: Redundant IMUs use proven diverse codebases and hardware-enforced frame-validity tags prevent diagnostic data from entering control laws.
+    instead: Separate fault-diagnostic channels from guidance telemetry words, terminate pre-launch alignment at liftoff, and run dissimilar software in redundant IMUs.
     why: A systematic physical excursion crashes both identical units milliseconds apart on common-mode software failure, and if the OBC lacks separated exception-handling channels, it interprets raw diagnostic bus patterns as steering commands and slams engine nozzles hard over.
     proof: "Ariane 5 Flight 501 (June 4, 1996, INRIA RR-3079 / Inquiry Board): An unneeded Ariane-4 alignment task kept running ~40 s post-liftoff crashed backup SRI 1, followed 72 ms later by primary SRI 2; SRI 2's diagnostic bit pattern was parsed by the OBC as regular flight data, commanding full booster and Vulcain nozzle deflections (>20° angle of attack) and disintegrating the vehicle at T+39 s."
     src: https://www-roc.inria.fr/novaltis/research_reports/RR-3079.pdf
@@ -425,7 +534,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When projecting multi-shell LEO debris populations under fragmentation shocks, falling launch costs, or new disposal mandates.
+    cue: Multi-decade debris projections hold launch rates per altitude shell fixed despite dramatic shifts in launch pricing or shell congestion.
     forbid: NEVER model LEO debris evolution or 25-year PMD policies assuming static launch allocations without endogenous orbital-shell substitution.
+    unless: Analysis covers strictly short-term (<1 year) fixed-manifest launches where operator orbital-shell reallocation cannot occur.
+    instead: Couple physical debris propagators with endogenous economic shell-choice models capturing how operators shift launches across altitudes as costs and congestion change.
     why: Commercial, civil government, and defense operators reallocate new launches across orbital shells as relative shell characteristics, launch prices, and peer congestion shift, inducing materially different debris distributions than models without behavioral substitution channels.
     proof: An integrated debris environment assessment model (arXiv:2205.05205v1), combining 2007-2020 launch and environment data with a Particle-in-a-Box model and two-stage budgeting shell-choice model
     src: http://arxiv.org/abs/2205.05205v1
@@ -437,7 +549,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When siting optical or radio astronomy facilities, planetary defense surveys, or space-based telescopes operating in low Earth orbit.
+    cue: Ground-based wide-field optical surveys and LEO telescopes report diagonal satellite trail saturation and out-of-band RFI spikes across remote sites.
     forbid: NEVER rely on geographically remote observatory sites or LEO space-telescope placement to escape satellite constellation optical and radio interference.
+    unless: Observations target bright objects in short exposures at wavelengths outside constellation emission bands with verified streak masking.
+    instead: Enforce regulatory constellation brightness/RF-quiet coordination, shuttering/pointing avoidance, and non-LEO orbital placements such as L2 for sensitive astronomy.
     why: LEO constellations have global coverage that leaves no location on Earth uncontaminated, reflecting sunlight onto optical instruments and radiating into radio observatory bands across both ground-based facilities and LEO-hosted space telescopes.
     proof: Call to Protect the Dark and Quiet Sky from Harmful Interference by Satellite Constellations (arXiv:2412.08244v2)
     src: http://arxiv.org/abs/2412.08244v2
@@ -449,7 +564,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing market-based orbital congestion pricing or regulatory internalization mechanisms under endogenous satellite launch incentives.
+    cue: Debris density continues climbing in high-value shells despite Pigouvian launch fees because existing fragment-on-fragment collisions self-sustain.
     forbid: NEVER assume internalizing external collision costs via launch fees or slot pricing alone prevents runaway Kessler syndrome in Earth orbit.
+    unless: Coupled physico-economic modeling confirms total shell object density stays strictly below the autocatalytic Kessler instability threshold.
+    instead: Combine economic launch/slot pricing with binding post-mission disposal mandates, active debris removal, and hard per-shell object caps.
     why: Dynamic physico-economic modeling demonstrates that even when operators internalize the marginal collision risk each launch imposes on all other satellites, autocatalytic debris generation can still drive the orbital environment into runaway Kessler collapse.
     proof: "The Economics of Orbit Use: Open Access, External Costs, and Runaway Debris Growth (arXiv:2202.07442v2)"
     src: http://arxiv.org/abs/2202.07442v2
@@ -461,7 +579,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When analyzing Space-Track Two-Line Element (TLE) catalogs and historical collision records to rank orbital debris threats by altitude regime.
+    cue: Risk rankings flag fast, large-RCS satellites in low orbits ahead of high-apogee, long-period objects that persist for centuries.
     forbid: NEVER prioritize radar cross-section size or instantaneous orbital velocity over apogee and orbital period when triaging systemic Kessler risk.
+    unless: Target regime is ultra-low LEO (<350 km) where rapid atmospheric drag clears fragments within months regardless of apogee.
+    instead: Weight Kessler systemic-risk triage heavily toward high-apogee, long-orbital-period regimes where drag decay stalls and maneuvering constraints concentrate risk.
     why: Correlation mining of 2004-2023 Space-Track TLE and collision data shows apogee and orbital period correlate most strongly with Kessler risk due to high-orbit navigational constraints, whereas velocity and RCS size show negligible direct correlation with collision incidence.
     proof: "Chain Reactions in Space: Analyzing the Impact of Satellite Collisions and Debris Accumulation (arXiv:2512.22429v1)"
     src: http://arxiv.org/abs/2512.22429v1
@@ -473,7 +594,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When operating a pulsed space-debris tracking radar (e.g., 10 ns amplitude-modulated pulse synthesis) against high-velocity orbital targets producing strong Doppler shifts and requiring fine range separation.
+    cue: High-velocity orbital debris tracks suffer matched-filter SNR drop-off and target masking behind elevated range sidelobes under Barker coding.
     forbid: DO NOT deploy nested Barker-coded pulsed waveforms instead of amplitude-modulated chirps for orbital space debris radar detection with digital matched filtering.
+    unless: Target radial Doppler shifts are zero or strictly compensated prior to correlation and coarse range sidelobes are acceptable.
+    instead: Transmit amplitude-modulated chirp waveforms with digital matched filtering to preserve Doppler tolerance, fine range resolution, and low sidelobes.
     why: Under digital matched filtering, nested Barker codes exhibit worse Doppler-shift resilience, coarser range resolution, and a higher peak-to-sidelobe ratio than amplitude-modulated chirps, causing Doppler-induced correlation loss and high range sidelobes that degrade or mask weak debris returns.
     proof: "Design of pulsed waveforms for space debris detection with ATLAS (arXiv:2107.02311v1): experimental receiver tests and simulations at 10 ns pulse resolution confirmed amplitude-modulated chirps outperform nested Barker codes in Doppler resilience, range resolution, and peak-to-sidelobe ratio."
     src: http://arxiv.org/abs/2107.02311v1
@@ -485,7 +609,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Designing entry-descent-landing (EDL) software that transitions from pyrotechnic leg deployment on parachute to powered terminal descent.
+    cue: Touchdown-flag buffers are polled or latched prior to landing-leg unlock without an explicit software clear at terminal arming altitude.
     forbid: NEVER sample or latch binary touchdown-switch states prior to terminal-descent arming altitude without clearing pre-arming buffers and debouncing transients.
+    unless: Hardware disconnects touchdown switches until after leg deployment vibrations have fully damped out and altitude is verified low.
+    instead: Clear pre-arming touchdown registers upon entering terminal descent, require multi-sample persistence debouncing, and gate on radar altitude bounds.
     why: Pyrotechnic leg unfolding induces mechanical shock and contact bounce in Hall-effect touchdown switches; if software reads un-cleared pre-arming registers or lacks transient immunity when touchdown logic activates at terminal radar cutoff (~40 m), it interprets the stale deployment spike as ground contact and shuts down descent engines midair.
     proof: "NASA Mars Program Independent Assessment Team (Young Report, March 28, 2000, on the Dec 3, 1999 loss of the $165M Mars Polar Lander): Hall-effect leg-deployment transients on parachute were most likely latched as a false touchdown signal, shutting off descent engines ~40 m above Mars for a ~22 m/s (50 mph) impact."
     src: https://astronautix.com/mars-polar-lander-false-touchdown/
@@ -496,7 +623,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When precision deployable antennas or articulated mechanisms undergo cross-country truck shipment to a launch site, particularly across repeated round-trips caused by launch delays.
+    cue: Repeated cross-country truck moves log shock/vibration hours on stowed dry-lubricated pins without post-transport functional deployment checks.
     forbid: DO NOT transport lubricated deployable spacecraft mechanisms across long distances by road without re-verifying or re-applying dry lubricants prior to launch.
+    unless: Mechanism uses sealed, vibration-qualified dry-lubricated bearings tested across the full cumulative road-shock PSD before launch.
+    instead: Inspect, clean, and re-lubricate deployable mechanisms at the launch site after overland transport and mount vibration loggers during every road move.
     why: Sustained road vibration during cross-country trucking wears away or displaces lubricant on stowed deployment joints and actuators; once in space, unlubricated friction causes the mechanism to bind and fail to unfurl, permanently degrading high-rate communications.
     proof: NASA JPL Galileo High-Gain Antenna (HGA) deployment failure following 1985-1989 cross-country truck shipments between JPL and Kennedy Space Center after the Challenger delay
     src: https://space.stackexchange.com/questions/44058/have-any-satellites-been-lost-or-damaged-on-their-way-to-the-launch-site-ground
@@ -507,7 +637,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing or qualifying CMOS semiconductor memory exposed to 1-14 MeV neutron radiation environments in aerospace electronics.
+    cue: Radiation tests using >14 MeV or proton beams pass while lower-energy <4 MeV neutron spectra trigger unexpected memory upset bursts near W plugs.
     forbid: NEVER substitute tungsten (W) for copper (Cu) in CMOS local interconnects when assuming neutrons below 4 MeV are below the SEU threshold.
+    unless: Radiation environment has zero neutron flux below 4 MeV or ECC/TMR architecture absorbs the elevated alpha-induced SEU rate.
+    instead: Use copper (Cu) rather than tungsten (W) in radiation-hardened CMOS local interconnects or shield/screen for sub-4 MeV neutron-induced alpha SEUs.
     why: Geant4 rectangular parallelepiped simulations show that tungsten local metallization reacts with neutrons below 4 MeV to generate secondary alpha particles that trigger SEUs, whereas copper structures do not exhibit this sub-4 MeV secondary-alpha upset mechanism.
     proof: The effect of heavy metal in CMOS on neutron induced single event upset simulated with Geant4 (arXiv:1505.00852v1)
     src: http://arxiv.org/abs/1505.00852v1
@@ -518,7 +651,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When qualifying a spacecraft parachute container via drop-test articles or uncrewed precursor vehicles whose cabin-pressure integrity differs from crewed flight
+    cue: Drop-test rigs use open-air frames or breached precursor hulls that equalize bay pressure while engineers cite those passes as flight qualification.
     forbid: DO NOT accept unpressurized atmospheric drop tests or hull-compromised precursor flights as qualification for a pressurized-cabin parachute bay
+    unless: Container structure is infinitely stiff or pressure-equalized so 1-atm cabin differential induces zero inward radial wall deflection.
+    instead: Qualify pressurized-bay parachute containers inside a full-scale pressure chamber or flight article replicating the exact 1-atm hull differential at altitude.
     why: Open test rigs or hull-breached precursors equalize pressure across the container shell, completely masking elastic wall compression and extraction friction that only manifest under a full 1-atm cabin pressure differential.
     proof: "Soyuz 1 (1967, Utkin State Commission): At least four drop tests passed without jamming, and three precursor flights hid the flaw because one exploded before reentry, one never lifted off, and one had a bottom hull hole equalizing pressure."
     src: https://www.thespacereview.com/article/3229/2

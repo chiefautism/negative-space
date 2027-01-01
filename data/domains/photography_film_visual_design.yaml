@@ -1,5 +1,6 @@
 domain: photography_film_visual_design
 pillar: 05-media-and-craft
+env: hybrid
 title: Film, Photography & Data Viz
 focus: 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a photo agency, studio, or visual-asset aggregator discovers past unauthorized use and seeks retroactive assignments from creators before filing suit.
+    cue: "Pre-suit chain-of-title packets feature last-minute photographer addenda conveying 'all claims and causes of action' while leaving copyright ownership behind."
     forbid: "NEVER rely on after-the-fact photographer assignment agreements that transfer only the right to sue on already-accrued infringement claims to cure a licensing agency's lack of copyright standing."
+    unless: The assignment transfers full legal title or an exclusive Section 106 right plus an explicit express grant of the right to sue for past claims.
+    instead: Obtain exclusive statutory rights (or join the copyright owner as co-plaintiff) before infringement occurs, rather than bare accrued-claim assignments.
     why: Under Silvers v. Sony Pictures (en banc) applied in DRK Photo, the bare right to sue for accrued copyright infringement is not an exclusive statutory right under the Copyright Act and cannot be assigned separately from underlying ownership, leaving the assignee without standing to sue.
     proof: "DRK Photo v. McGraw-Hill Global Education Holdings, LLC, No. 15-15106 (9th Cir. Sept. 12, 2017) — held under Silvers v. Sony Pictures Entm't, Inc., 402 F.3d 881, that photographer assignments transferring only the right to sue on accrued claims conferred zero standing."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When operating a secondary-market physical film dealership or defending a 17 U.S.C. § 1(a) vending-right infringement lawsuit over studio catalog prints.
+    cue: Inventory logs list vintage 16mm prints acquired through unreceipted estate lots or studio junkers without written title transfer records.
     forbid: NEVER assume mere physical possession of secondary-market 16mm film prints carries a presumption of lawful first-sale acquisition that defeats infringement claims.
+    unless: The dealer holds documented provenance tracing each print back to an authorized unrestricted sale by the copyright proprietor.
+    instead: Maintain complete written chains of title, studio sales receipts, and authorized distribution contracts for every physical print before resale or rental.
     why: "In consolidated suits by seven major distributors over 120 motion pictures against 16 MM Film-land, the Fifth Circuit reversed the district judge who had ruled for the dealer by relying on weak plaintiff evidence and a presumption that defendant's possession was lawful to find no proof of non-first-sale."
     proof: American International Pictures, Inc. v. Foreman (5th Cir. 1978), reversing the district court judgment for 16 MM Film-land across consolidated infringement claims covering 120 motion pictures.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting federal copyright infringement complaints where Seventh Amendment and Rule 38 jury trial rights may be challenged by a motion to strike.
+    cue: A single-count complaint demands statutory damages, disgorgement accounting, and a permanent injunction under one undifferentiated prayer for relief.
     forbid: DO NOT combine prayers for injunctive relief, an accounting of profits, and damages in an undifferentiated copyright complaint if you seek a jury trial.
+    unless: The plaintiff intentionally waives a jury trial in favor of a bench trial to pursue combined equitable accounting and injunctive relief.
+    instead: Separate legal damages claims from equitable injunctive or accounting counts, or omit equitable prayers when preserving a Seventh Amendment jury right.
     why: Under Arnstein v. Twentieth Century Fox Film Corp. as summarized in Berlin v. Club 100, Inc., a complaint praying jointly for injunctive relief, accounting of profits, and damages is treated as primarily invoking equitable jurisdiction, eliminating the jury trial right reserved for actions at law.
     proof: Berlin v. Club 100, Inc. (D. Mass. 1951), applying Arnstein v. Twentieth Century Fox Film Corporation, 3 F.R.D. 58.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When seeking both monetary damages and injunctive relief in federal copyright litigation while preserving a Rule 38 jury demand on infringement.
+    cue: A complaint mixes prayer for a permanent injunction and statutory money damages inside the same numbered paragraph or unified count.
     forbid: NEVER plead infringement damages and injunctive relief inside the same unified paragraph or count when preserving a Seventh Amendment jury trial right.
+    unless: The plaintiff elects a bench trial or formally waives injunctive relief so only legal damages remain in the complaint.
+    instead: Plead copyright damages in a distinct legal cause of action and injunctive relief in a separate equitable count so jury issues are tried first.
     why: Per Bruckman v. Hollzer and Frazier / Tynan v. R. K. O. Radio Pictures cited in Berlin v. Club 100, Inc., the jury right on infringement survives only if damages and injunctive relief are pleaded as separate causes of action in separate paragraphs (tried to the jury first) or if injunctive relief is waived.
     proof: Berlin v. Club 100, Inc. (D. Mass. 1951), contrasting Bruckman v. Hollzer, 152 F.2d 730 (9th Cir.) with Frazier v. New England Newspaper Publishing Co., 1 F.R.D. 734 and Tynan v. R. K. O. Radio Pictures, 77 F.Supp. 238.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring executive notes, studio review boards, or peer critique groups intended to rescue struggling scripts or reels.
+    cue: Directors arrive at review meetings with defensive slide decks, lobby reviewers beforehand, or implement notes mechanically without conviction.
     forbid: "NEVER grant a story review council or peer braintrust formal authority to mandate changes on a director's work."
+    unless: A project has crossed a final production lock where legal compliance, broadcast standards, or safety constraints require mandatory executive sign-off.
+    instead: Grant the peer braintrust zero decision power to mandate edits, keeping notes purely diagnostic while the director retains full creative authority.
     why: Reviewers with power trigger defensive territoriality in creators and turn candid diagnosis into political compliance or committee averaging; stripping all authority frees peers to give brutal honesty while preserving singular creative ownership.
     proof: "Ed Catmull's September 2008 Harvard Business Review paper (Reprint R0809D) reports that Pixar's Braintrust (John Lasseter plus 8 directors in 2-hour sessions with zero mandatory notes) failed when exported to Pixar's technical departments until review-group authority was removed."
     src: https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf
@@ -72,6 +88,7 @@ walls:
     geo: global
     role: photographer_cinematographer
     if: Cutting 3+ stops of bright outdoor sunlight (ND 0.9, 1.2, 1.5, or heavy variable ND) to shoot at wide apertures and 180-degree shutter angles
+    cue: Black polyester jackets, dark hair, or shadow foliage take on a muddy maroon/purple cast on the monitor while skin tones stay neutral.
     forbid: NEVER stack standard non-IR Neutral Density filters of 0.9 (3 stops) or heavier in bright daylight on digital cinema or mirrorless sensors without adding IR-cut filtration.
     unless: "The camera's built-in internal motorized ND system or OLPF already incorporates calibrated IR-cut attenuation verified on dark synthetic fabrics at high ND."
     instead: Use true Full-Spectrum IRND filters (e.g., Firecrest, Tiffen Full Spectrum IRND, NiSi) or pair standard NDs with a dedicated Hot Mirror / IR-cut filter in front of the lens or behind the internal OLPF.
@@ -87,6 +104,7 @@ walls:
     geo: global
     role: designer
     if: Inverting dark typography, icons, or vector marks to white on top of a colored CMYK or spot-ink background for commercial offset or packaging print.
+    cue: Turning on Overprint Preview in InDesign or Simulate Overprinting in Acrobat Output Preview makes the white logo or text disappear.
     forbid: NEVER recolor an existing black vector logo or body text block to white in InDesign or Illustrator without verifying that Overprint Fill and Overprint Stroke are unchecked.
     unless: Packaging jobs explicitly using a dedicated Spot White ink plate over clear film or metallic substrate where white overprint/knockout is engineered with the press house.
     instead: "Enable View > Overprint Preview, inspect Attributes to uncheck Overprint Fill/Stroke on all white elements, enable 'Discard White Overprint' in Document Setup, and preflight for white overprints."
@@ -102,6 +120,7 @@ walls:
     geo: global
     role: designer
     if: Setting typography, thin borders, and large dark background floods in a four-color CMYK offset print document.
+    cue: Acrobat Output Preview Total Ink Coverage alarm lights up at 400% or zoomed-in 10pt text shows C/M/Y plates underneath black type.
     forbid: "DO NOT apply multi-channel Rich Black to small body text (<=12 pt) or hairline rules, and NEVER assign the [Registration] swatch (400% ink) to any design artwork."
     unless: Single-color black-only press runs or knocked-out white type on dark rich-black floods where pure 100K is absent from the type itself.
     instead: Set all small text and thin rules to pure 100% K (C0 M0 Y0 K100) with Overprint enabled, and use a press-safe Rich Black (such as C60 M40 Y40 K100) strictly for large solid fills.
@@ -117,6 +136,7 @@ walls:
     geo: global
     role: av_archivist
     if: Housing 1930s-1980s cellulose acetate motion picture film or sheet negatives in warm ambient rooms (~20°C / 50% RH) or sealing early vinegar-smelling reels airtight to contain the odor
+    cue: Opening the film can releases a faint vinegar odor or an A-D test strip shifts from blue toward green-yellow inside 24 hours.
     forbid: NEVER store mildly degrading cellulose acetate film sealed tightly inside airtight cans or Ziploc bags at room temperature without acid scavengers.
     unless: Hermetic vapor-barrier bagging is required ONLY when transferring reels into sub-freezing vaults to control moisture condensation, paired with molecular sieves and cold temperatures that arrest hydrolysis.
     instead: Screen collections with IPI A-D Strips, segregate actively off-gassing reels (A-D >=1.5), house in vented polypropylene/metal cans (or add molecular sieve acid scavengers only inside cold storage), and move immediately to cold/frozen vaults (<4°C / 20-30% RH).
@@ -132,6 +152,7 @@ walls:
     geo: US
     role: stunt_coordinator
     if: Rigging lighting and power distribution for a night-exterior high fall onto a pneumatic stunt airbag or box catch system
+    cue: Looking up from the airbag target spots raw HMI glare inside the fall corridor, or the blower plugs into the main stage distro box.
     forbid: "DO NOT aim high-output night set lights into a falling stunt performer's sightline or power airbag inflation blowers from shared house or main-set circuits"
     unless: Controlled daytime studio falls onto passive dry cardboard box catchers with zero powered blowers
     instead: "Illuminate the airbag target from the side or perimeter without glare into the jumper's eyes, and run inflation fans from an independent dedicated generator with secured cables"
@@ -147,6 +168,7 @@ walls:
     geo: US
     role: stunt_coordinator
     if: Setting up cardboard stunt box catchers or outdoor high-fall airbags in humid, rainy, or breezy conditions
+    cue: Carton corners feel soft or bow inward under light hand pressure, or wind anemometer gusts exceed 10-15 mph near the drop zone.
     forbid: DO NOT build high-fall catchers from damp, crushed, or stuffed cardboard boxes, and never release an outdoor fall without ground spotters reading wind drift
     unless: Low-height tumble mats under 6 feet inside an enclosed climate-controlled soundstage with zero wind load
     instead: Use only dry, empty, structurally intact cartons oriented by the stunt coordinator, and station wind-watching spotters around airbags with explicit abort signals to hold jumps during gusts
@@ -162,6 +184,7 @@ walls:
     geo: US
     role: stunt_coordinator
     if: Shooting precision driving stunts where SFX wets asphalt for night sheen or mounts rain, camera, or light rigs near the windshield
+    cue: Water truck wets only the apex of the turn after dry marks were taped, leaving patchy dry-to-wet grip transitions mid-slide.
     forbid: DO NOT add street wet-downs, water/mud spray, blinding set lights, or windshield obstructions after dry-pavement rehearsals without re-running speed-matched test passes
     unless: "Picture vehicle is bolted onto a towed process trailer per CSATF SB #8A with zero self-propelled steering or braking"
     instead: "Re-measure braking and cornering thresholds on the exact wet surface, clear windshield sightlines per CSATF SB #4 Addendum A, and lock speed limits to measured wet grip before positioning cameras or crew"
@@ -177,6 +200,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Running a video, production, or media-heavy creative shop where client invoices bundle crew rentals, studio stages, travel, paid media, or third-party production pass-throughs.
+    cue: Shoot pass-throughs inflate Q3 gross revenue by 40% while checking-account cash stays tight before the next payroll run.
     forbid: NEVER calculate agency payroll ratios, gross margins, or staffing capacity against total top-line gross billings instead of Agency Gross Income (AGI).
     unless: Computing statutory gross receipts for local sales-tax filings or bank revenue covenants where pass-throughs are legally included.
     instead: "Strip all pass-through expenses out of top-line revenue first to track AGI, then manage to AMI's 55-25-20 benchmark (55% W-2 people, 25% overhead, 20% EBITDA) and Parakeeto's 50-60% blended agency delivery margin."
@@ -192,6 +216,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Creative agency leadership sees net margins shrinking and responds by pushing video editors, motion designers, and strategists to hit 85-90%+ utilization targets.
+    cue: Utilization dashboard hits 88% across editors while write-offs on fixed-bid videos grow and senior staff log weekend render fixes.
     forbid: DO NOT treat high billable utilization as proof of profitability or push creative delivery staff above 80% sustained weekly utilization.
     unless: Executing a bounded 1-to-2-week launch sprint with pre-scheduled recovery buffer and client-paid rush/overtime fees.
     instead: Target 50-60% annualized shop-wide utilization (65-80% weekly for makers, 50-60% for AM/PMs) and manage Delivery Margin alongside Average Billable Rate (ABR = AGI / Delivery Hours).
@@ -207,6 +232,7 @@ walls:
     geo: global
     role: print_packaging_prod
     if: Placing white vector marks, knockouts, or reversed text over colored backgrounds in Illustrator or InDesign before plate output
+    cue: Enabling Simulate Overprinting in Acrobat Output Preview causes white knockouts over colored boxes to vanish from the page view.
     forbid: NEVER export print PDFs with white vector logos or text set to Overprint instead of Knockout
     unless: White channel is a named Spot White ink plate (e.g., opaque white ink underprint on clear BOPP/metallic film) intentionally set to overprint CMYK or substrate
     instead: "Strip any accidental Overprint Fill/Stroke flags from all white objects and inspect every final PDF in Acrobat Output Preview with \"Simulate Overprinting\" toggled on before sending to press"
@@ -221,7 +247,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Applying linear channel-mixing matrices in DaVinci Resolve to simulate red-green color blindness across stills or video sources.
+    cue: Simulated protanopia reds stay disproportionately bright or shift hue inconsistently across clips when Preserve Luminance remains ticked.
     forbid: "NEVER execute RGB Mixer channel-remapping matrices in an unmanaged gamma space or with \"Preserve Luminance\" enabled when simulating protanopia."
+    unless: The project pipeline operates strictly in a verified linear scene-referred working space with custom matrix nodes that omit luminance scaling.
+    instead: Switch timeline color management to DaVinci YRGB Color Managed with explicit input/output spaces and uncheck Preserve Luminance in the RGB Mixer.
     why: "Without DaVinci YRGB Color Managed and an accurate source input color space, the RGB Mixer matrix operates in a non-linear encoding rather than linear light, while leaving \"Preserve Luminance\" checked distorts the simulated dichromat output."
     proof: "DaVinci Resolve protanopia simulation (`R=0.5,G=0.5,B=0.0` for R and G outputs) required DaVinci YRGB Color Managed (Rec.709 output, sRGB input for JPEG) and unchecking \"Preserve Luminance\" to match reference protanopia images."
     src: https://video.stackexchange.com/questions/33793/change-color-to-look-as-how-a-color-blind-person-sees
@@ -235,6 +264,7 @@ walls:
     geo: US
     role: photographer_cinematographer
     if: Powering an 1800W electronic-ballast HMI (e.g., ARRI M18) on a North American 120V location circuit over extension stingers
+    cue: Inline ammeter at the ballast reads 15.5-16.5A despite a 120V rating, and the 14 AWG stinger plug feels warm to the touch.
     forbid: NEVER plug an 1800W HMI into a 15A household circuit or feed it through a 100-ft 14 AWG stinger expecting voltage drop to lower amperage draw like tungsten.
     unless: Operating on a 230V–240V European/international circuit where an 1800W ballast draws ~7.8–8.5A well within 13A–16A branch limits.
     instead: Run a dedicated 20A circuit (16A continuous NEC 80% limit) or generator/distro tie-in using short 12 AWG or 10 AWG stingers, keeping runs under 50–75 ft to avoid ballast under-voltage shutdown and overheating.
@@ -248,7 +278,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When photographing the moon at telephoto focal lengths (e.g., 400mm) or balancing lunar exposure with clouds and earthshine.
+    cue: Live view shows a featureless white disc surrounded by faint sky glow, or shutter speeds exceed 1/2s on a static tripod at 400mm.
     forbid: NEVER use long night-landscape exposures (>= 0.8-1 second at 400mm) or dark-sky metering to photograph the moon.
+    unless: The camera rides an accurately polar-aligned equatorial tracking mount matched to lunar rate while compositing separate short exposures for bright highlights.
+    instead: Spot-meter the lunar surface using sunny-16 rules (around 1/125s to 1/500s at f/8-f/11, ISO 100-200) to freeze sky motion and preserve crater detail.
     why: The moon is vastly brighter than the surrounding night sky, so dark-sky long exposures blow it into an overexposed white disc; meanwhile its sky motion is magnified by telephoto lenses so exposures past 0.8-1 second at 400mm visibly blur lunar surface detail (and even 1/2s at ISO 800 f/7.1 clipped a crescent).
     proof: "photo.SE #459 (\"How do I set the proper exposure for nighttime moon photos?\") Canon EOS 450D + EF 100-400mm @ 400mm f/7.1 ISO 800 1/2s crescent overexposure and 0.8-1s motion-blur limit."
     src: https://photo.stackexchange.com/questions/459/how-do-i-set-the-proper-exposure-for-nighttime-moon-photos
@@ -259,7 +292,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "When using simulated low ISO modes (e.g., ISO 100 / \"Low 100 Expansion\" on a sensor with native ISO 200 sensitivity)."
+    cue: Raw histograms show a hard left-shifted ceiling with abrupt highlight clipping in skies despite using an ISO setting labeled Low or L50.
     forbid: "DO NOT select expanded \"Low\" ISO settings below a sensor's native silicon ISO expecting cleaner tonal gradation or extra detail."
+    unless: The scene needs minor motion-blur lengthening and clipping headroom is intentionally sacrificed because highlight recovery is unneeded.
+    instead: "Shoot at the sensor's lowest native base ISO and reduce incoming light with a neutral density filter or faster shutter speed instead of pulled ISO."
     why: Sensor silicon has a fixed native sensitivity (typically ISO 100-200); to simulate a lower ISO, the camera reads the native 12-bit photosite values (0-4095) and digitally divides by 2 (0-2047), throwing away 1 full bit of tonal gradation and highlight nuance.
     proof: "photo.SE #93280 (\"Is it true that the best images from all digital cameras can be obtained at ISO 200?\") 12-bit 0-4095 readout division and Olympus \"Low 100 Expansion\" analysis."
     src: https://photo.stackexchange.com/questions/93280/is-it-true-that-the-best-images-from-all-digital-cameras-can-be-obtained-at-iso
@@ -270,7 +306,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When augmenting regression scatterplots with standard uncertainty overlays to help users validate linear trendlines visually.
+    cue: Analysts approve steep mis-fitted trendlines by eye simply because confidence ribbons or error bars appear visually symmetric around the line.
     forbid: DO NOT assume that adding confidence intervals, bounding boxes, or residual error lines makes visual validation of scatterplot slopes accurate.
+    unless: Visual inspection serves only as a rough outlier screen paired with printed numerical slope estimates and formal fit diagnostics.
+    instead: Validate fitted regression slopes numerically using R-squared, residual plots, and t-statistics rather than relying on visual overlay inspection.
     why: In controlled experiments testing error lines, bounding boxes, and confidence intervals, error lines reduced directional validation bias but none of the visual overlays produced the expected improvement in overall slope-validation accuracy.
     proof: "Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 2 testing error lines, bounding boxes, and confidence intervals)"
     src: http://arxiv.org/abs/2407.11625v2
@@ -281,7 +320,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing interactive analytics workflows or evaluations that conflate visual slope estimation with visual slope verification.
+    cue: UX tests ask participants to draw a trendline accurately and extrapolate from that performance that they can spot bad pre-drawn lines.
     forbid: "DO NOT treat a user's ability to visually sketch a trendline as proof they can accurately validate a pre-drawn regression line on the same scatterplot."
+    unless: Users are trained strictly on numerical residual diagnostics and never rely on unassisted visual acceptance of pre-drawn trendlines.
+    instead: Evaluate visual validation and visual estimation separately, and supply numerical slope/fit metrics whenever users must verify an existing line.
     why: Empirical testing demonstrates that human accuracy for visually validating a displayed regression slope (accepting a shown line) is lower than accuracy for visually estimating a slope (fitting a line to points), even though both suffer from steep-slope bias.
     proof: "Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 1 comparing visual estimation vs visual validation accuracy)"
     src: http://arxiv.org/abs/2407.11625v2
@@ -292,7 +334,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Soft-proofing CMYK print layouts containing mixed 100% K objects and built rich-black backgrounds on a monitor.
+    cue: Adjacent 100% K and rich-black shapes appear seamlessly uniform on screen while the Separations Preview panel reveals sharp CMY plate drop-offs.
     forbid: "DO NOT leave InDesign or Illustrator \"Appearance of Black\" preferences set to display all blacks identically as rich black during print prepress."
+    unless: The deliverable targets exclusively RGB screen viewing where 0/0/0/100 K-only ink separations do not exist.
+    instead: Set Appearance of Black preferences to Display All Blacks Accurately and Printing/Exporting Accurately before soft-proofing any CMYK print file.
     why: "Displaying all blacks \"as black\" masks the visual difference between 0/0/0/100 K-only gray and multi-plate rich black on screen, hiding tonal seams between adjacent black elements until the job is printed on paper."
     proof: "GraphicDesign StackExchange Q#2984 (\"What kind of black should I use when designing for CMYK print?\"): practitioners must configure \"Appearance of Black\" to display and print blacks \"accurately\" to avoid costly press errors."
     src: https://graphicdesign.stackexchange.com/questions/2984/what-kind-of-black-should-i-use-when-designing-for-cmyk-print
@@ -303,7 +348,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Preparing photographs or illustrations for high-speed printing on uncoated, porous newsprint stock (or screen printing > 300 PPI).
+    cue: Press proofs on uncoated stock show plugged shadow midtones and muddy blurred text edges despite sharp 300 PPI digital files.
     forbid: NEVER supply 300+ PPI high-resolution raster artwork to newsprint presses expecting sharper reproduction.
+    unless: The printer specifies coated clay-calendered stock and provides an ICC press profile explicitly calibrated for 300+ PPI screening.
+    instead: "Downsample newsprint images to 150-200 PPI with press-specific dot-gain curves and screen angles matched to the press's 85-100 LPI halftone."
     why: Cheaper, porous newsprint paper exhibits severe ink-bleed as fibers absorb ink, physically spreading dots and obliterating fine detail above roughly 200 PPI/DPI (and ~85 LPI), turning excess image density into muddy ink buildup.
     proof: "GraphicDesign StackExchange Q#26354 & Q#487: newsprint ink-bleed caps effective resolution at 200 DPI maximum, with presses running halftone screens as coarse as 85 LPI."
     src: https://graphicdesign.stackexchange.com/questions/26354/i-need-to-print-an-image-at-a-certain-size-what-dimensions-and-resolution-shoul
@@ -314,7 +362,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "Evaluating graded footage in Premiere Pro's Lumetri Scopes overlay across waveform and histogram panels."
+    cue: Horizontal white and colored layers appear in the composite Waveform while the image monitor and individual Parade traces look completely smooth.
     forbid: "DO NOT diagnose separated horizontal bands in Premiere Pro's Lumetri waveform or histogram scopes as 8-bit quantization banding."
+    unless: Individual RGB Parade channels themselves exhibit discrete horizontal stair-stepped gaps with zero intermediate pixel values.
+    instead: Inspect the RGB Parade or single-channel Y waveform scope to verify smooth tonal ramps instead of reading combined multi-channel Lumetri traces.
     why: Combined Lumetri scope views plot the white/grey luminance channel alongside separate color-difference and RGB channel traces, which visually separate into layered bands even when the video signal has smooth tonal gradation and no 8-bit banding.
     proof: "Premiere Pro Lumetri Scopes diagnostic showing apparent waveform \"banding\" is the distinct white/grey luminance trace and color-difference/RGB channel traces, not an 8-bit artifact."
     src: https://video.stackexchange.com/questions/23072/banding-in-waveform-monitor
@@ -325,7 +376,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When shooting low-key dark scenes or dim interiors, even on high-native-ISO cinema cameras such as the Sony FX3.
+    cue: Shadow waveforms hug the 0-10 IRE floor on set while colorists struggle with muddy chroma noise and crushed posterized blacks in post.
     forbid: NEVER crank camera ISO as a first resort or intentionally underexpose on set to capture a dark, moody scene.
+    unless: Available-light documentary constraints forbid adding fixtures and the camera is locked to its calibrated second native dual-ISO circuit.
+    instead: Light low-key scenes cleanly to expose the sensor near native ISO (ETTR or proper key levels), then pull exposure down to moody shadows in grading.
     why: Starving the sensor of physical photon flux degrades signal-to-noise ratio and compresses shadow tonal steps; shooting dark scenes bright on set with added light yields a clean, noise-free signal that holds intact when pulled down in post-production.
     proof: "Full Time Filmmaker (\"Top 10 Lighting Mistakes Beginners Make\", Brady Bessette): cautions against defaulting to 12,800 ISO on an FX3, noting dark moody films are actually lit brightly on set for a clean sensor exposure and darkened in post."
     src: https://www.youtube.com/watch?v=yu_pjAyW-xM
@@ -336,7 +390,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Stagehands on both wings hold complete duplicate backup stacks of winner envelopes during rapid sequential live broadcast category handoffs.
+    cue: Stage-left and stage-right stewards hold open identical backup stacks during rapid presenter transitions while distracted by backstage activity.
     forbid: DO NOT stage full duplicate sets of live-broadcast award envelopes on opposite stage wings without immediate post-presentation extraction of the unused counterpart envelope.
+    unless: Only one single master set of envelopes exists on site and each category envelope is handed directly from a locked sequence box.
+    instead: Maintain a single active envelope per category at stage center, or require cross-wing radio/verbal confirmation and immediate extraction of duplicates.
     why: "When a category envelope is opened from one wing, its identical duplicate remains physically indistinguishable in the opposite wing's active pile; any distraction during back-to-back handoffs causes presenters to receive the already-awarded category's backup envelope on live television."
     proof: At the 89th Academy Awards on Feb 26, 2017, PwC stationed two accountants (Martha Ruiz and Brian Cullinan) on opposite stage wings with duplicate envelope sets; after Ruiz handed out Best Actress (Emma Stone, La La Land) from stage right, Cullinan drew the unretired Best Actress backup envelope from his stage-left pile for Best Picture, causing La La Land to be announced live before Moonlight was corrected on air (Time, Feb 27, 2017).
     src: https://time.com/4684973/oscars-wrong-best-picture-explanation/
@@ -349,6 +406,7 @@ walls:
     geo: global
     role: photographer_cinematographer
     if: Dialing ISO/EI on Log or Dual Native ISO cinema cameras (Sony S-Log3, ARRI LogC, RED Log3G10) in high-contrast scenes
+    cue: Waveform monitor shows shadow tones bunched below 15 IRE while raising ISO merely drops middle gray without saving clipped whites.
     forbid: NEVER raise single-gain EI/ISO expecting lower highlight clipping headroom without checking middle-gray remapping, and DO NOT underexpose compressed 10-bit Log curves like S-Log3 expecting clean shadow lift.
     unless: The camera uses a true hardware Dual Native ISO / dual conversion gain step where switching to the second native base physically reconfigures the readout capacitor circuit.
     instead: Anchor exposure to physical base circuits (Dual Native ISO low/high base), protect highlights physically with lighting/ND rather than EI tweaks, and expose S-Log3 +1 to +1.7 stops over nominal gray (ETTR without clipping) when shadow cleanliness is critical.
@@ -364,6 +422,7 @@ walls:
     geo: global
     role: photographer_cinematographer
     if: Shooting portraits, products, or close-focus shots at f/2.8–f/5.6 using classic or high-speed f/1.2–f/1.4 prime lenses whose aperture stops down only at shutter release or via manual iris
+    cue: Eye looks razor-sharp in live-view wide open at f/1.4, yet playback zoomed 100% at f/2.8 shows focus landed behind the ear.
     forbid: NEVER focus a fast wide-aperture prime lens (f/1.2–f/1.4) wide open and then stop down to f/2.8–f/5.6 for the capture without re-focusing at the shooting aperture.
     unless: Using a modern apochromatic/aspherical prime verified free of residual spherical aberration focus shift, or focusing with the iris physically stopped down to the capture aperture.
     instead: Enable live-view / EVF focus-at-taking-aperture (depth-of-field preview during AF/MF) or run an empirical focus-shift test chart at f/2.0, f/2.8, and f/4.0 so you focus at the exact working stop.
@@ -379,6 +438,7 @@ walls:
     geo: global
     role: photographer_cinematographer
     if: Mounting a cinema zoom lens on a digital cinema body (PL, EF, E, or RF mount) at camera prep or after temperature/mount swaps on location
+    cue: Focus dialed crisp at 24mm drifts off-target when punching in to 100mm without touching the focus ring during camera prep.
     forbid: NEVER assume a cinema zoom is parfocal across its focal range after swapping camera bodies or mounts without checking and shimming backfocus at the telephoto end.
     unless: Using a non-parfocal electronic photo zoom where the camera re-focuses after every focal-length change rather than holding a pre-marked witness mark during a zoom shot.
     instead: "Check backfocus at prep using a Siemens star chart: zoom all the way in (telephoto) to nail focus, zoom all the way wide, and adjust the lens backfocus ring or mount shims until wide and telephoto focus distances match identically."
@@ -394,6 +454,7 @@ walls:
     geo: global
     role: designer
     if: Designing or imposing a thick saddle-stitched (stapled) catalog, zine, or manual of 24+ pages or heavy text stock.
+    cue: Dummy fold of 24+ blank sheets shows center pages jutting 1-2 mm farther out at the fore-edge than the outer cover wrap.
     forbid: NEVER lay out a multi-signature saddle-stitched booklet with identical outer margins on every spread without applying imposition creep (push-out) compensation.
     unless: Perfect-bound (PUR/EVA glue) or spiral-bound books where signatures are milled flat at the spine rather than nested inside one another.
     instead: Calculate total creep via ((Total Pages / 4) - 1) × paper caliper (e.g., 11 × 0.005 in = 0.055 in on a 48-page booklet) and enable progressive inward Creep compensation in Print Booklet or imposition RIP.
@@ -409,6 +470,7 @@ walls:
     geo: global
     role: stunt_coordinator
     if: Swapping between wide lenses (24-35mm) and telephoto lenses (85-200mm) while covering close-quarters fight choreography
+    cue: "Switching from 28mm to 100mm makes the fist visibly clear the actor's jaw by an obvious daylight gap on the video village monitor."
     forbid: "DO NOT change lens focal length or camera axis on a staged fight without re-blocking performer marks and sightline 'stacking' planes to the new lens"
     unless: Purely non-contact reaction inserts or wide silhouettes framed well outside any contact-illusion miss plane
     instead: Lock focal lengths in fight previs, inspect every rehearsal through the camera finder on the actual shooting lens, and adjust performer miss-plane marks whenever the DP switches focal length
@@ -424,6 +486,7 @@ walls:
     geo: US
     role: stunt_coordinator
     if: Executing extended continuous takes or rapid-fire resets where operators bear heavy handheld cameras, Steadicams, or overhead booms
+    cue: Operator shakes out cramped fingers between resets, shifts weight awkwardly, or horizon tilt starts drifting late in long takes.
     forbid: "DO NOT demand back-to-back multi-minute 'oners' or 10-plus successive handheld takes without scheduled recovery rests, support rigs, or operator rotation"
     unless: Camera is locked on a static tripod, remote head, or dolly crane requiring zero body-borne weight from operators
     instead: Plan heavy-load coverage in prep with camera and sound heads, deploy body-weight transfer rigs (Easyrig/Steadicam), build mandatory 3-to-5-minute rest resets between takes, or rotate A/B operators
@@ -439,6 +502,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Scaling video shoots, 3D motion, or brand design overflow using freelance directors, DPs, colorists, or senior contractors billed under fixed-fee or retainer projects.
+    cue: Freelancer quote exceeds 55% of the line-item budget before accounting for internal producer calls, reviews, and billing edits.
     forbid: NEVER pay freelance or subcontractor delivery talent more than 50% of the client-billed rate on agency-managed creative engagements.
     unless: Contracting a named third-party specialist as a transparent zero-margin pass-through explicitly approved by leadership to unlock a flagship account.
     instead: Enforce at least a 2x markup (100%+ markup, paying freelancers <=50% of the client rate) or treat specialized external production crews as explicitly disclosed pass-through expenses outside AGI with a management fee.
@@ -454,6 +518,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Delivering a brand video or social spot licensed with standard library music or shoot-day talent, and the client plans to boost it with paid media, CTV, or TV spend.
+    cue: "Client marketing team asks for raw 9:16 exports or ad-manager specs after signing an \"organic social only\" production SOW."
     forbid: NEVER bundle indefinite paid-ad, broadcast, or global music and talent usage rights into a base organic-social video production fee.
     unless: Producing 100% custom work-for-hire original music and salaried internal talent explicitly cleared and budgeted for global commercial buyouts.
     instead: Bind usage term, territory, and media channel (organic web/social vs. paid digital ads vs. broadcast) explicitly in the SOW, billing commercial sync and talent buyout upgrades as client-funded pass-through tiers.
@@ -469,6 +534,7 @@ walls:
     geo: global
     role: creative_agency_owner
     if: Launching a flat-fee monthly productized design, motion, or video-editing subscription to eliminate custom SOWs and proposals.
+    cue: A single subscriber drops 5 separate Loom briefs into the queue on Monday morning expecting parallel Friday deliveries.
     forbid: "NEVER sell flat-fee \"unlimited creative or video\" subscriptions that allow parallel concurrent requests or bypass a strict single-active-task queue."
     unless: Selling multi-stream enterprise tiers priced at 2x-3x the base subscription per parallel active request with dedicated pod capacity.
     instead: Enforce a strict one-active-request-at-a-time queue per subscription tier (next request begins only after current deliverable sign-off), async Loom/Trello intake, and zero recurring status meetings.
@@ -484,6 +550,7 @@ walls:
     geo: US
     role: print_packaging_prod
     if: Printing heavy coverage of Pantone Reflex Blue on coated or matte offset sheets scheduled for tight-turnaround bindery finishing
+    cue: Press sheet feels dry to a light fingertip tap yet leaves a faint blue smear on a paper tissue rubbed lightly across the solid.
     forbid: DO NOT run heavy Pantone Reflex Blue solids into immediate cutting, folding, or saddle-stitching without ink substitution or extended cure rest
     unless: Press is running UV-cured or LED-UV ink systems that cross-link Pigment Blue 61 instantly under UV lamps rather than relying on slow oxidation
     instead: "Substitute an \"Imitation Reflex Blue\" mix (carbazole violet + process blue) when client approval allows, or lift small stack heights, rest sheets over a weekend, and seal with compatible aqueous coating"
@@ -497,7 +564,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Color-grading dimly lit interior scenes where metallic gold surfaces render as greenish-brown.
+    cue: Pushing yellow/orange saturation on a warm-lit metallic prop only turns it muddy olive or mustard brown across the frame.
     forbid: NEVER try to make low-light gold surfaces look golden by shifting the target RGB values in isolation without contrasting surrounding colors.
+    unless: The shot already contains strong cool ambient fill or calibrated studio specular reflections that establish warm-cool color contrast.
+    instead: Introduce cool teal, blue, or neutral shadows around the metallic surface while grading warm specular highlights so relative contrast reads as gold.
     why: "Gold is not a standalone RGB color; human vision perceives color and metallic sheen on a relative basis, so shifting the object's hue alone without complementary contrasting colors around it fails to read as gold."
     proof: Low-light church/temple gold grading analysis and Archimedes Lab relative color perception optical illusion reference showing isolated RGB shifts fail without complementary contrasting surroundings.
     src: https://video.stackexchange.com/questions/16631/how-to-color-grade-gold

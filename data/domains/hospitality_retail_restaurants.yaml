@@ -1,5 +1,6 @@
 domain: hospitality_retail_restaurants
 pillar: 03-business-and-markets
+env: wicked
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a restaurant franchisee files Chapter 11 bankruptcy, operates as debtor-in-possession, and the franchisor seeks to enforce a post-termination radius covenant not to compete.
+    cue: Debtor-franchisee files Chapter 11 and signals rejection of the franchise agreement while keeping the store lease, kitchen gear, and local customer base.
     forbid: DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
+    unless: Controlling circuit precedent holds that post-termination non-competes survive § 365 contract rejection as non-executory equitable obligations.
+    instead: Do not force early § 365 assumption/rejection blindly; negotiate assumption incentives or seek relief grounded in independent non-executory property/trademark rights.
     why: Once the debtor-in-possession rejects the franchise agreement as an executory contract under § 365, an embedded post-termination covenant not to compete (such as an 18-month, 5-mile restriction) is itself deemed executory, is rejected alongside the contract, and relieves the debtor and its estate of the non-compete obligation—defeating injunctive relief.
     proof: Burger King Corp. v. Rovine Corp. (In re Rovine Corp.), 6 B.R. 661 (W.D. Tenn., 1980-10-22)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a franchisor operating under Florida law (or jurisdictions enforcing an implied covenant of good faith and fair dealing) sites a new unit near an existing non-exclusive franchisee.
+    cue: "Franchisee sales drop sharply after corporate approves a new nearby store citing boilerplate 'no exclusive territory' language without impact analysis."
     forbid: "DO NOT treat a franchise contract's express denial of \"any area, market or territorial rights\" as an unrestricted license for the franchisor to open proximate competing restaurants at will."
+    unless: "Governing state law strictly rejects implied good-faith limits when the franchise agreement explicitly reserves the franchisor's right to place nearby stores."
+    instead: Include explicit proximity radius covenants or documented site-impact studies and good-faith cannibalization compensation before opening near existing franchisees.
     why: "Under Florida law, the implied covenant of good faith and fair dealing binds contracting parties alongside written terms; denying an exclusive territorial interest to a franchisee does not affirmatively grant the franchisor an unlimited right to cannibalize the franchisee's operations, defeating the franchisor's summary-judgment defense."
     proof: Scheck v. Burger King Corp., 798 F.Supp. 692 (S.D. Florida, 1992-07-06)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a reorganized restaurant franchisor and asset buyer dispute post-confirmation whether Schedule B equipment was sold or franchise agreements were assumed under the plan confirmation order.
+    cue: Buyer or debtor files a post-confirmation motion disputing whether Schedule B equipment or franchise rights transferred under the confirmation order.
     forbid: "DO NOT assume post-confirmation disputes over restaurant franchise assumption or Schedule B equipment sales fall outside a bankruptcy judge's core final-judgment authority under Stern v. Marshall."
+    unless: The claim arises purely under state tort/contract law completely independent of the bankruptcy estate, confirmation order, and asset schedules.
+    instead: Litigate post-confirmation asset-sale and contract-assumption disputes expecting core bankruptcy court final-judgment jurisdiction under 28 U.S.C. § 157.
     why: Determining whether Schedule B estate property was sold and whether Bankruptcy Code contract-assumption provisions were satisfied under a plan-confirmation order constitutes a core proceeding concerning plan confirmation, estate-asset liquidation, and debtor-creditor adjustment under 28 U.S.C. § 157(b)(2)(L) and (O), empowering the bankruptcy judge to enter final judgment.
     proof: "Brown's Chicken & Pasta, Inc. v. Brown's Chicken & Pasta, Inc. (Bankr. N.D. Ill. Dec. 16, 2013) (holding Schedule B equipment sale and franchise-agreement assumption interpretation under the March 15, 2011 confirmation order are core proceedings under 28 U.S.C. § 157(b)(2)(L) and (O), distinguishing Stern v. Marshall)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a terminated fast-food restaurant manager sues a franchisor and franchisee over a franchise-agreement clause barring other system locations from hiring the manager for six months.
+    cue: "Plaintiff's complaint rests solely on federal Sherman Act §§ 1-2 or legacy blacklisting claims against an intra-brand 6-month manager restriction."
     forbid: DO NOT expect Sherman Act §§ 1–2, state blacklisting, or tortious-interference claims to invalidate a 6-month intra-brand manager no-switching clause on summary judgment.
+    unless: Relevant circuit precedent or state franchise/labor statutes expressly classify intra-brand franchise no-hire clauses as per se unlawful or void.
+    instead: Challenge intra-brand franchise no-switching clauses under modern state statutory bans on no-poach/non-compete agreements or state AG enforcement rather than federal antitrust.
     why: In federal district precedent addressing intra-brand franchise restrictions, Sherman Act §§ 1–2, statutory blacklisting (NRS § 613.210), and tortious-interference claims failed against both franchisor and franchisee on summary judgment.
     proof: "Williams v. I.B. Fischer Nevada, 794 F.Supp. 1026 (D. Nev. Feb. 14, 1992), denying a Jack-in-the-Box manager's partial summary judgment motion and granting summary judgment to franchisor Foodmaker, Inc. and franchisee Fischer on Sherman Act §§ 1–2, NRS § 613.210 blacklisting, and tortious-interference claims challenging a 6-month manager no-switching clause."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "A restaurant chain is controlled by a major food supplier that sells core menu commodities wholesale to the chain's restaurants."
+    cue: Controlling food supplier pushes permanent unlimited-protein promos while unit food-cost percentages climb past 35% and table turns slow.
     forbid: NEVER allow a vertically integrated commodity supplier with controlling equity governance to mandate below-cost all-you-can-eat promotions across restaurant units.
+    unless: The supplier-owner holds non-controlling minority equity and menu pricing is governed strictly by independent store-level P&L gates.
+    instead: Mandate independent board approval and unit-level contribution-margin sign-off on any below-cost promo when a controlling equity holder is also a major supplier.
     why: The supplier-owner captures wholesale volume spread regardless of unit-level profitability, creating a structural agency conflict where high-volume loss-leader promos boost upstream supplier shipments while generating food-cost overruns and table-camping bottlenecks that bleed restaurant cash.
     proof: Under controlling owner and seafood supplier Thai Union, Red Lobster made its $20 Ultimate Endless Shrimp promotion permanent in mid-2023, driving >$11M in single-quarter operating losses (scaling past $23M) and a creditor-trust lawsuit alleging inventory offloading.
     src: https://www.insurancebusinessmag.com/us/news/breaking-news/the-295-million-shrimp-lawsuit-580478.aspx
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A restaurant enters a NNN lease coupling base rent with 6-10% percentage rent above a negotiated gross-sales breakpoint.
+    cue: Lease draft defines gross sales broadly without deducting DoorDash/Uber Eats commissions or sets a flat breakpoint below base-rent/rate.
     forbid: NEVER sign a percentage-rent retail lease with an artificial sales breakpoint or a gross-sales definition that fails to exclude delivery commissions and comps.
+    unless: Base rent is deeply below market and projected total occupancy (base + NNN + percentage rent) stays strictly under 8-10% of net collected sales.
+    instead: Set a natural percentage-rent breakpoint (base rent divided by percentage rate) and explicitly exclude third-party delivery fees, comps, and taxes from gross sales.
     why: Landlords set artificial breakpoints below the natural base-rent/rate threshold to claw back low base rent prematurely, while broad gross-sales clauses charge 6-10% rent on the 30% DoorDash/Uber Eats commission and employee comps the restaurant never pocketed, blowing past a 10% occupancy cap.
     proof: Commercial restaurant lease audits show NNN escalations plus 6-10% percentage rent over artificial breakpoints push occupancy past the 8-10% safety ceiling and tax uncollected delivery-app commissions when prime costs sit at 65%.
     src: https://www.useforcs.com/blog/restaurant-percentage-rent-explained/
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a craft brewery enters a U.S. state using a third-party beer distributor protected by state franchise statutes.
+    cue: Distributor sends a 3-page standard agreement omitting sales minimums and cure benchmarks in a strict franchise-law state.
     forbid: NEVER sign a wholesaler-drafted distribution contract in a franchise-law state without objective volume quotas, cure timelines, and small-brewer exit carve-outs.
+    unless: The state has no beer franchise law or the brewer falls cleanly under a statutory small-brewer exemption preserving termination flexibility.
+    instead: Negotiate explicit performance quotas, objective cure timelines, quality-control standards, and small-brewer statutory exit carve-outs before signing.
     why: State alcohol franchise statutes override at-will contract termination and lock brands into underperforming distributors permanently unless statutory good cause is proven, forcing 1x to 6x+ gross-profit or DCF fair-market-value buyouts to exit.
     proof: State beer franchise acts (e.g., NY § 55-C small-brewer exception under 300,000 bbl and Tri County Wholesale Distributors v. Labatt USA) trigger buyouts valued at 1x to 6x+ historical gross profit or full DCF lifecycle cash flows.
     src: https://royer-cpa.com/key-ruling-on-loss-of-beer-franchise-contracts/
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a local beer wholesaler sells its distribution assets to a regional or national consolidator in a strict franchise state.
+    cue: Independent local distributor enters M&A talks with a regional mega-wholesaler carrying conflicting flagship brands in the same territory.
     forbid: NEVER launch in a strict franchise-law state assuming you can block an existing wholesaler from assigning your brand rights to an unchosen consolidator.
+    unless: The state franchise statute grants the supplier an enforceable right to disapprove distributor transfers or invoke a small-brewer carve-out.
+    instead: Verify whether state franchise law restricts wholesaler assignments or requires consent, and include change-of-control/brand-exit remedies where permitted.
     why: "Franchise laws routinely protect a distributor's right to transfer brand equity in an asset sale, leaving the brewer legally bound to an undesired mega-wholesaler unless it forfeits the entire state market."
     proof: "When Loveland Distributing Co. agreed to sell its Richmond assets to Reyes Holdings subsidiary Premium Distributors of Virginia in 2018-2019, the Virginia Beer Franchise Act blocked termination and forced Bell's Brewery to pull Two Hearted Ale out of Virginia."
     src: https://www.brewbound.com/news/bells-brewery-to-cease-beer-shipments-to-virginia/
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When pitching retail accounts or trying to place slow-moving or seasonal alcoholic SKUs on-premise or off-premise.
+    cue: "Sales reps offer retailers 'risk-free' seasonal taps or pay-when-sold invoices to hit monthly distribution quotas."
     forbid: NEVER offer bars, restaurants, or retailers pay-when-sold terms or open-ended rights to return unsold seasonal beer or wine.
+    unless: The transaction qualifies for a narrow federal/state statutory return exception (e.g., documented quality spoilage or distributor discontinuation).
+    instead: Sell strictly on standard invoiced credit/COD terms under state payment rules and limit returns exclusively to documented spoiled or damaged product.
     why: Federal alcohol law outlaws consignment sales except under narrow spoilage exceptions; handshake pay-when-sold arrangements expose producers and wholesalers to TTB permit suspension or revocation.
     proof: Under the FAA Act and 27 CFR Part 11, selling alcohol with retailer return rights or pay-when-sold payment terms is an illegal consignment sale enforceable via TTB permit suspension or Offer in Compromise settlements.
     src: https://www.ttb.gov/public-information/industry-circulars/offers-in-compromise-archives
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Large-balance-sheet retailers entering European or regulated markets (e.g., Germany's GWB Section 20(IV)(2)) against entrenched discounters amid wholesale cost volatility"
+    cue: Rival discounters hike wholesale prices on staple goods (milk/sugar) while your fixed-price EDLP system keeps shelf tags below updated invoice cost.
     forbid: NEVER deploy Everyday Low Price (EDLP) below-cost loss leaders or hold retail prices flat through supplier cost spikes in markets with SME-protection antitrust laws
+    unless: The jurisdiction enforces consumer-welfare antitrust standards without SME below-cost prohibitions, or the retailer holds negligible local market power.
+    instead: Maintain automated cost-floor price alerts above purchase cost (including supplier rebates/invoices) and raise shelf prices immediately on wholesale hikes.
     why: "Unlike US antitrust focused on consumer welfare, competitor-protection statutes ban below-cost pricing by any firm with 'superior market power' relative to SMEs without requiring noticeable market impact or causal link—making even passive shelf-price holds during rival-induced supplier cost hikes illegal."
     proof: "WilmerHale International Competition Law Update (Dec 2002) on Bundeskartellamt & German Federal Supreme Court (BGH) vs. Wal-Mart: BGH reversed the Düsseldorf Court of Appeals and upheld the FCO ban under Section 20(IV)(2) GWB on selling sugar and milk below purchase cost even where wholesale costs jumped via Aldi/Lidl supplier pressure, stripping Wal-Mart's core EDLP weapon ahead of its ~$1B 2006 exit."
     src: https://www.wilmerhale.com/-/media/069fe75c775e4484af2fd44531ff365d.pdf
@@ -125,6 +156,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Entering regional or national grocery chains that demand upfront slotting allowances and opening free-fill inventory per store per SKU.
+    cue: Distributor deduction memo shows free-fill credits priced at $48 retail list instead of $24 wholesale
     forbid: NEVER sign an unnegotiated 1-case-per-store free fill or $50/store/SKU slotting contract without capping free-fill billbacks at net wholesale cost rather than list price.
     unless: Unless the retailer waives upfront cash slotting in exchange for a self-liquidating TPR scan promo funded strictly from realized unit pull.
     instead: Negotiate slotting down toward $30/store/SKU, cut free fills to 1/2 case per item or 2 of 3 SKUs, and contractually anchor free-fill deductions to net wholesale cost.
@@ -138,6 +170,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Pivoting a venture-backed DTC brand into traditional grocery, natural, or alcohol wholesale to escape rising digital acquisition costs.
+    cue: Landed case margin prints 36% before 20% distributor take, 35% retail cut, and 15% promo scanbacks
     forbid: NEVER enter traditional three-tier brokered wholesale distribution if raw ex-factory gross margin sits below 40%-45% (or <20% without a 12-month scale bridge).
     unless: Unless selling exclusively direct-to-retail on full pallets with zero distributor markup, zero broker commission, and zero slotting allowances.
     instead: Re-engineer COGS, packaging format, or MSRP to reach 50%+ raw gross margin first, or remain self-distributed until contracted volume bridges unit economics within 12 months.
@@ -152,6 +185,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Reviewing kitchen profitability when overall food cost percentage looks stable around 28-32%
+    cue: Blended COGS holds at 29.5% while high-margin soda sales surge and prime steak count misses par
     forbid: DO NOT rely on overall food cost percentage alone without measuring weekly Actual-vs-Theoretical (AvT) variance by ingredient category.
     unless: Single-item street-food or mono-product kiosks with fewer than five ingredients where raw unit counts reconcile directly to daily register sales.
     instead: "Run weekly Actual-vs-Theoretical (AvT) variance comparing POS recipe-depletion cost against physical count usage, keeping variance under 2 percentage points and auditing gaps in order: recipe mapping, receiving, then portioning."
@@ -166,6 +200,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Evaluating third-party delivery app partnerships (DoorDash, Uber Eats, Grubhub) or launching a delivery-only ghost kitchen
+    cue: Delivery payouts net below ingredient+packaging cost once sponsored-listing bids and promo fees hit
     forbid: NEVER treat 30% delivery-app commissions as a variable marketing cost on dine-in menu pricing or launch storefront-less virtual brands dependent on aggregator feeds.
     unless: Enterprise QSR chains (e.g., pizza or wing franchises) with national brand pull, <22% food cost, negotiated sub-15% enterprise aggregator fees, and dense multi-channel volume.
     instead: Price delivery menus with a dedicated markup or streamlined high-margin travel items, treat aggregators strictly as one-time top-of-funnel acquisition, and aggressively convert repeat buyers to owned direct-ordering pickup/delivery channels.
@@ -180,6 +215,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Designing, retrofitting, or troubleshooting a commercial kitchen layout for dine-in or high-volume takeout
+    cue: Cooks wait 30+ seconds for clean saute pans at 7 pm while dish-pit racks overflow into prep aisle
     forbid: DO NOT build a kitchen line around existing plumbing/gas hookups or cram the dish pit into leftover corners with clean/dirty cross-traffic.
     unless: Micro-kiosks (<150 sq ft) using single-use compostable packaging and zero reusable cookware/warewashing cycles.
     instead: Sequence the six zones linearly (Receiving -> Prep -> Line -> Pass -> Warewashing return loop), place under-counter low-boy fridges directly under each station, and give the dish pit dedicated dirty-in and clean-out lanes.
@@ -194,6 +230,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Setting menu prices or launching loyalty promos at an independent coffee shop, bakery-cafe, or specialty drink bar
+    cue: Trash bin holds 15% wasted steamed milk and 20g purge pucks per hour while latte price mirrors street
     forbid: NEVER price cafe drinks by copying neighboring coffee shops without costing espresso dial-in waste, purge shots, milk poured away, remakes, and cups.
     unless: Established high-volume chains that have already verified unit contribution margin on exact local supplier pricing and use loss-leader drip coffee strictly to attach high-margin pastries.
     instead: Cost every beverage line-by-line from your actual supplier contracts—explicitly adding grinder dial-in loss, purge shots, steamed milk waste, remake rate, and disposable cups/lids—before setting prices or discounts.
@@ -208,6 +245,7 @@ walls:
     proof_mode: informal_only
     geo: EU
     if: Evaluating whether to invest management time in daily shrinkage/breakage tracking versus top-line guest marketing
+    cue: Bar pour cost climbs 3 points in a flat-sales month while broken bottles go unlogged in wastage
     forbid: NEVER treat shrinkage and breakage as small pocket change compared to winning more covers, or leave broken bottles and spilled stock unlogged.
     unless: Zero-inventory commissary drop-off kiosks operating strictly on pre-sealed individual retail units counted end-of-shift.
     instead: Maintain a mandatory daily breakage, spoilage, and comp log at every bar and pass, separating documented accidents from unexplained stock disappearance on weekly counts.
@@ -222,6 +260,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Front desk pushes aggressive checkout rebooking for first-time medspa or salon guests without securing a card-on-file deposit
+    cue: Front desk logs 40% rebook rate with blank card-on-file fields and week-3 calendar gaps open up
     forbid: NEVER measure or bonus front-desk rebooking volume on first-time medspa or salon visits without pairing every booking with a vaulted card or deposit
     unless: Guests are established recurring members past their second completed visit whose cancellation risk has settled to ~4%
     instead: "Pair checkout rebooking with a tokenized card-on-file deposit and a 72h/24h two-way SMS confirmation sequence focused on getting guests through visit #2"
@@ -236,6 +275,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: A capacity-constrained boutique Pilates, yoga, or cycling studio lists classes on ClassPass or Groupon to fill open spots
+    cue: Prime 6 pm waitlist fills with aggregator credits while direct auto-pay member downgrades tick up
     forbid: NEVER expose peak-hour studio capacity or unlimited trial inventory to third-party discount aggregators at ~40-50% payout floors without off-peak caps
     unless: A newly launched studio under 30% utilization temporarily caps aggregator inventory strictly to off-peak mid-day classes with a firm exit date
     instead: Gate aggregator inventory strictly to dead off-peak hours with hard spot caps (or exit aggregators), acquire direct trials via owned funnels, and retain 100% of direct member billing
@@ -251,6 +291,7 @@ walls:
     geo: global
     role: baker
     if: Mixing yeasted or sourdough batches across shifting seasonal kitchen or flour temperatures
+    cue: Dough exits mixer at 82F in July vs 68F in January while bakers still set the same 4-hour timer
     forbid: NEVER run bulk bread fermentation purely by wall-clock hours without controlling Desired Dough Temperature (DDT).
     unless: Operating inside a fully climate-controlled dough room with jacketed temperature-regulated spiral mixers
     instead: Measure room and flour temperatures before mixing and adjust water temperature using Water Temp = (DDT × 3) - (Room Temp + Flour Temp + Friction Factor) to hit a 75°F–78°F (24°C–26°C) dough target.
@@ -266,6 +307,7 @@ walls:
     geo: US
     role: restaurant_operator
     if: You are engineering a menu or deciding which entrees servers should upsell and highlight
+    cue: Server contest pushes $11 pasta at 22% food cost while $38 steak sits unpromoted at 36% food cost
     forbid: NEVER rank or promote menu items solely by low food cost percentage while ignoring contribution margin dollars
     unless: Loss-leader traffic builders deliberately priced near cost with verified high-margin beverage attachment
     instead: Rank items on a 2x2 popularity-vs-dollar contribution margin matrix (Menu Price minus Ingredient Cost) using 30-90 days of POS sales mix data
@@ -281,6 +323,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Dialing in dense specialty light-roast espresso on an espresso machine targeting traditional 9-bar pressure and 25-30 second shot times.
+    cue: Shot timer hits 32s with pale blonding streaks and patchy wet/dry puck holes after knocking out
     forbid: DO NOT keep grinding finer to force puck resistance up to 9 bar once flow chokes or clumps, chasing textbook 25-30 second extraction times.
     unless: Unless pulling porous, brittle dark-roast traditional blends that maintain uniform flow without puck fracturing at 9 bar.
     instead: Grind coarser and reduce peak brew pressure toward 6 bar (or pull a 15-20 second coarser turbo shot) for uniform bed permeability and higher, cleaner extraction.
@@ -296,6 +339,7 @@ walls:
     geo: global
     role: craft_science_practitioner
     if: Pulling a thin steak or a crisp-seared thick cut off a hot skillet or grill immediately prior to slicing and serving.
+    cue: Pool of lukewarm gray juice collects under the crust on a flat cold plate within 90 seconds
     forbid: DO NOT rest thin steaks for 10 minutes or place any freshly seared steak flat onto a cold, wet plate while resting.
     unless: Unless resting a thick (>1.5 inch) high-heat-seared steak or roast on a warm wire rack for 5-10 minutes to finish gentle core carryover equilibration.
     instead: Serve and slice thin steaks promptly without prolonged resting, and rest thicker steaks on an elevated wire rack so air circulates beneath the crust.
@@ -311,6 +355,7 @@ walls:
     geo: global
     role: home_cook
     if: Cooling or storing leftover steamed rice, fried rice, or cooked pasta after a meal
+    cue: Hotel pan of steamed rice sits unchilled on the prep counter past two hours at 75F ambient
     forbid: NEVER eat or re-fry cooked rice or pasta left sitting at room temperature for over two hours.
     unless: Rice is acidified with sushi vinegar to pH <4.1 under verified commercial HACCP protocols or held continuously above 140F.
     instead: Spread warm rice shallowly so it cools fast and refrigerate within 2 hours (1 hour if kitchen exceeds 90F); if left out longer, discard it completely.
@@ -326,6 +371,7 @@ walls:
     geo: US
     role: home_cook
     if: Unpacking raw chicken, turkey, or duck breasts before seasoning and roasting
+    cue: Fine tap-water mist splashes off raw chicken skin onto adjacent dish rack and salad greens
     forbid: NEVER wash or rinse raw chicken or poultry under the kitchen sink faucet before cooking.
     unless: None — thermal cooking to 165F kills surface bacteria cleanly, whereas tap water cannot detach tightly bound poultry flora.
     instead: Remove straight from packaging onto a dedicated raw-prep board, pat dry with disposable paper towels if searing, wash hands/boards with hot soap, and cook to 165F internal temperature.
@@ -341,6 +387,7 @@ walls:
     geo: US
     role: home_cook
     if: Pulling a piping-hot glass casserole dish from the oven or transferring chilled glass into heat
+    cue: Bottom of 400F soda-lime baking dish touches a damp granite ring instead of a dry trivet
     forbid: NEVER move modern US Pyrex glass baking dishes directly from fridge/freezer to hot oven, or set hot glass onto cold/wet stone or metal.
     unless: Verified borosilicate bakeware (such as European-made PYREX or laboratory borosilicate) explicitly rated for freezer-to-oven thermal shock.
     instead: Set hot glass dishes only onto a bone-dry wooden board, cork trivet, or folded dry potholder, and let refrigerated glass dishes warm toward room temperature before baking.
@@ -356,6 +403,7 @@ walls:
     geo: global
     role: hotel_general_manager
     if: Settling an OTA reservation paid via a Booking.com Virtual Credit Card (VCC) at your POS terminal or PMS payment gateway
+    cue: POS attempts pre-auth hold on a Booking.com VCC or totals include unallocated local city tax
     forbid: NEVER run a pre-authorization on a Booking.com Virtual Credit Card (VCC), NEVER charge one cent above its loaded balance, and DO NOT leave VCCs uncharged past 12 months
     unless: Guest-owned personal physical credit cards, where pre-authorizations for incidentals remain standard practice
     instead: "Wait until the VCC activation date, check the exact loaded balance in Payments Clarity, capture that exact amount in one direct sale transaction, and collect local city taxes/incidentals on the guest's own card"
@@ -371,7 +419,9 @@ walls:
     geo: global
     role: hotel_general_manager
     if: A guest reports bedbugs or housekeeping spots shed skins or dark fecal spots on mattress seams in a hotel room or hostel dorm
+    cue: Housekeeping finds dark rust-colored spots or shed exoskeletons along mattress piping and starts grabbing OTC spray or stripping sheets.
     forbid: "NEVER spray over-the-counter bug spray, strip and drag the mattress down the hallway, or move a complaining guest's luggage straight into a fresh room unchecked"
+    unless: A licensed pest control operator has inspected and cleared adjacent rooms and wrapped the infested mattress in a sealed encasement prior to removal.
     instead: Quarantine the room in-place (move nothing), bag and heat-treat guest belongings before relocation, inspect all four adjacent rooms (left, right, above, below), and call certified heat/targeted pest pros immediately
     why: OTC sprays scatter bedbugs through electrical conduits and baseboards into neighboring rooms, while dragging infested mattresses or uninspected luggage turns a single-room problem into a multi-floor shutdown
     proof: 514 Extermination hotel bedbug protocol instructing staff to move nothing upon discovery and inspect all four adjacent rooms because bedbugs disperse through electrical conduits and baseboards
@@ -384,7 +434,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Managing perishable retail inventory where freshness sensitivity and demand uncertainty create unsold-stock waste risk
+    cue: End-of-day shrink logs show high spoilage alongside flat full-price sell-through until the final two hours before closing.
     forbid: DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
+    unless: Customer price elasticity is zero until expiration or fixed menu/POS re-tagging costs exceed expected waste-recovery margins.
+    instead: Apply inventory-conditioned successive early markdowns calibrated to remaining shelf life and stock levels rather than a single late clearance cut.
     why: Waiting for a late single markdown forfeits both high-freshness revenue and waste reduction; stochastic dynamic programming experiments show multiple early, inventory-conditioned successive price reductions simultaneously increase revenue and cut waste across quality-seeking and price-sensitive buyers.
     proof: "Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (numerical experiments comparing single vs. multiple early successive markdown policies)"
     src: http://arxiv.org/abs/2608.23046v1
@@ -397,6 +450,7 @@ walls:
     harness: python_math_sim
     geo: global
     if: Enforcing a static 3-night or longer minimum stay alongside dynamic pricing software like PriceLabs
+    cue: Calendar shows isolated 2-night Tue-Wed gaps getting zero views despite automated 30% rate drops
     forbid: DO NOT keep rigid 3-to-7-night minimum stay restrictions locked across trapped gaps between existing bookings or throughout slow shoulder seasons
     unless: High-end destination estates where local HOA rules cap turnover frequency or single-night party risk outweighs $14k/year in shoulder-gap revenue.
     instead: Enable automated Orphan Gap Management rules in PriceLabs to drop minimum stays to 1 or 2 nights exclusively for gaps trapped between confirmed bookings, and relax far-out 4-night minimums to 1-2 nights inside a 14-day booking window.
@@ -410,7 +464,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Determining company-owned versus franchised outlet mix in a growing franchise network as brand equity strengthens
+    cue: Executive teams propose buying back profitable franchised stores purely because rising brand recognition makes corporate ownership feel safer.
     forbid: NEVER increase company-owned outlet vertical integration on the assumption that rising brand equity demands tighter corporate ownership
+    unless: Local unit execution requires heavy proprietary capex or direct corporate R&D control that franchisees cannot replicate.
+    instead: Leverage growing brand equity to expand capital-efficient franchised units paired with brand-standard audits rather than buying out stores into corporate ownership.
     why: Contrary to transaction cost theory, the resource-based view, and the ownership redirection hypothesis, Bayesian Panel VAR estimates show higher brand equity exerts a powerful lagging inverse effect that reduces downstream vertical integration by mitigating channel governance problems.
     proof: The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR analysis challenging ownership redirection and transaction cost predictions)
     src: http://arxiv.org/abs/2508.06824v1
@@ -421,7 +478,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling unfilled reformer, cycling, or boutique studio seats at wholesale aggregator rate floors below variable marginal servicing cost.
+    cue: Class utilization climbs above 85% via wholesale bookings while net studio cash flow drops and instructor tiered payroll + maintenance expenses spike.
     forbid: DO NOT evaluate aggregator class-fill programs using gross seat occupancy without deducting incremental per-head instructor pay and equipment wear.
+    unless: Instructors receive purely flat per-class pay regardless of headcount and equipment wear/laundry per extra rider is provably below the payout floor.
+    instead: Cap aggregator spot releases to strictly non-peak off-hours and price floor payouts above variable per-head instructor pay plus equipment wear.
     why: Studios treat empty spots as zero-marginal-cost perishable inventory, but high-frequency wholesale bookings trigger tiered instructor payroll bonuses and accelerate hardware wear-and-tear while compressing RPV by 50%-70%, pushing studio margins negative.
     proof: Public studio postmortems from The Pad (San Francisco) and Yoga Vida (New York) documented 50%-70% lower revenue per visit on ClassPass and failing net margins as doubled attendance accelerated wear-and-tear and payroll.
     src: https://www.vice.com/en/article/classpass-is-squeezing-studios-to-the-point-of-death/
@@ -433,6 +493,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Monitoring KDS ticket performance and diagnosing guest complaints about slow food during peak service
+    cue: KDS dashboard glows green at 10.2m mean while the grill station P90 crosses 18m at 8 pm rush
     forbid: NEVER judge kitchen speed by overall average ticket time instead of per-station P90 and P95 tail latency.
     unless: Single-station fast-casual assembly lines (e.g., chipotle-style make lines) where every customer order traverses the identical sequential queue in under 3 minutes.
     instead: Track hourly P90 and P95 ticket times broken down by individual station (grill, fryer, pizza, cold) and rebalance menu items off whichever single station breaches target P90.
@@ -447,6 +508,7 @@ walls:
     proof_mode: informal_only
     geo: UK
     if: Diagnosing elevated kitchen food cost or enforcing prep par levels and walk-in FIFO rotation
+    cue: Wall wastage clipboard fills up daily yet morning prep sheets stay locked at static 4kg pars
     forbid: DO NOT treat food waste as an unavoidable customer-plate problem or hang a paper wastage log on the wall without daily prep root-cause reviews.
     unless: All-you-can-eat buffets where post-service chafing-dish discards dominate and must be controlled via smaller late-service batch pans.
     instead: Track pre-consumer waste daily by cause (over-prep, spoilage, burn/drop) and use that log to recalibrate daily prep par sheets against POS day-of-week sales and weather forecasts.
@@ -462,6 +524,7 @@ walls:
     geo: global
     role: chef
     if: Executing monter au beurre to finish a reduced pan sauce or wine reduction with glossy, velvety body
+    cue: Glossy sauce turns translucent with tiny clear oil beads pooling along the pan rim over heat
     forbid: NEVER whisk butter into a pan sauce while the pan remains over an active burner or at a rolling boil.
     unless: Using a stabilized hydrocolloid or high-lecithin reduction maintained strictly below 160°F in a controlled water bath
     instead: Pull the pan completely off the heat (below ~160°F–170°F / 71°C–77°C) and swirl in ice-cold cubed butter incrementally; if the emulsion breaks from over-reduction, whisk in 1 tbsp warm water off-heat to rebuild the aqueous phase.
@@ -477,6 +540,7 @@ walls:
     geo: global
     role: baker
     if: Pulling baked loaves off the deck or sheet pan before service, bread-basket plating, or retail bagging
+    cue: Bread knife comes away coated in gummy starch paste as steam pours out of the fresh-cut heel
     forbid: NEVER slice fresh artisan bread or sandwich loaves straight out of the oven while the core is steaming hot.
     unless: Serving thin flatbreads or focaccia meant to be torn immediately at table service without clean structural slicing
     instead: Rest loaves on elevated wire racks for 45 minutes to 2 hours until internal moisture redistributes and starch retrogradation sets the crumb structure before cutting.
@@ -492,6 +556,7 @@ walls:
     geo: global
     role: pastry_chef
     if: Tempering butter ahead of creaming with granulated sugar for cakes, pound cakes, or drop cookies
+    cue: Finger presses effortlessly through butter stick leaving a shiny, slick grease smear at 74F
     forbid: NEVER cream butter that has softened past 70°F (21°C) to a shiny, greasy paste when making cakes or cookies.
     unless: Preparing melted-butter batters, browned-butter financiers, or reverse-creaming formulas where fat coats flour directly
     instead: Pull butter from the walk-in only until it reaches 65°F–68°F (18°C–20°C)—still cool to the touch and yielding like soft clay without gloss—so sugar crystals punch and hold stable air pockets.
@@ -507,6 +572,7 @@ walls:
     geo: global
     role: chef_baker
     if: Breaking down dense root vegetables, winter squash, slick tomatoes, or boneless proteins on a high-volume prep shift
+    cue: Blade skates sideways across glossy tomato skin before biting under heavy downward arm pressure
     forbid: DO NOT force prep work through a dull knife edge instead of pausing to hone or sharpen the blade.
     unless: Scraping dough or icing with a dedicated blunt bench scraper or offset spatula designed without a cutting bevel
     instead: Hone the edge lightly on a steel before and mid-shift, rotate to a sharp backup blade, and whetstone-sharpen regularly so the blade bites skin cleanly under minimal downward pressure.
@@ -522,6 +588,7 @@ walls:
     geo: US
     role: bartender
     if: Troubleshooting foamy or slow pours on a long-draw glycol-chilled draught beer system
+    cue: Trunk-line thermometer reads 41F while bartender turns CO2 gauge past 18 PSI to clear foam
     forbid: NEVER crank up CO2 regulator pressure to fix slow pours without checking glycol trunk-line temperature and system resistance balance
     unless: Direct-draw kegerator where walk-in cooler temperature directly controls line temperature
     instead: Verify glycol bath sits at 27-32F (-2.8 to 0C) delivering 38F beer at the faucet, then balance applied gas pressure against exact line elevation and tubing resistance
@@ -537,6 +604,7 @@ walls:
     geo: global
     role: barista
     if: Brewing espresso on a heat-exchanger machine that has sat idle for several minutes between orders
+    cue: Group head hisses with sputtering steam and dancing droplets before portafilter lock-in
     forbid: DO NOT lock a freshly prepped portafilter into an idle Heat-Exchanger (HX) espresso group and pull a shot without a cooling flush
     unless: Machine is a PID-regulated dual-boiler or saturated-group espresso machine without an idle HX thermosiphon overheat loop
     instead: Run a cooling flush through the group head until superheated flash-steam sputtering stops and water flows cleanly at stable brew temperature before locking in the portafilter
@@ -552,6 +620,7 @@ walls:
     geo: global
     role: sommelier
     if: Preparing still red wines for tableside or by-the-glass wine service in a climate-controlled dining room
+    cue: Wine glass hits 73F ambient and first swirl releases sharp nail-polish ethanol sting over fruit
     forbid: "NEVER serve red wines at modern 20-24C (68-75F) dining-room temperature under the mistaken 'room temperature' rule"
     unless: Guest explicitly insists on ambient dining-room temperature after being informed
     instead: Serve light reds (Pinot Noir, Gamay) at 12-14C, medium reds at 14-16C, and full-bodied reds (Cabernet, Barolo) at 16-18C—chilling warm bottles 15-30 min before opening
@@ -567,6 +636,7 @@ walls:
     geo: US
     role: restaurant_operator
     if: You are costing menu recipes and building plate cost spreadsheets to price dishes
+    cue: Recipe costing sheet shows burger COGS jumping 6 points solely when monthly gas rates tick up
     forbid: NEVER fold kitchen labor or gas/electric utility overhead into individual dish plate cost calculations
     unless: Central commissary manufacturing packaged CPG SKUs with metered machine runtime per batch
     instead: Put strictly edible plate ingredients in food cost, keep labor and utilities separate, and combine COGS + total labor only at the Prime Cost level (<=60% target)
@@ -582,6 +652,7 @@ walls:
     geo: US
     role: restaurant_operator
     if: You are closing weekly or monthly food inventory to compute Beginning Inventory + Purchases - Ending Inventory
+    cue: Food cost swings +/-8 points week-over-week despite unchanged menu mix and steady portion counts
     forbid: DO NOT calculate period COGS using mismatched invoice cutoff dates or stale count-sheet unit prices
     unless: Automated EDI invoice-to-inventory platforms that auto-update weighted average costs in real time upon receiving scan
     instead: Lock vendor invoice entry to the exact physical count cutoff timestamp and update count-sheet unit costs to latest invoice prices before running COGS
@@ -597,6 +668,7 @@ walls:
     geo: US
     role: restaurant_operator
     if: Vendors pitch volume discounts on perishables or bar stock beyond your 3-to-7-day usage cycle
+    cue: Walk-in top shelves stack three deep with expiring case deals while checking account cash tightens
     forbid: DO NOT bulk-buy slow-moving inventory just to chase vendor case discounts and leave excess stock sitting on shelves
     unless: Non-perishable dry goods or allocated vintage wines with verified locked storage and discount ROI exceeding cost of capital
     instead: Maintain lean par levels matched to sales velocity and buy trackable pack formats (e.g., 6-packs over loose cases for high-shrink bottled drinks) so cash stays in the bank
@@ -612,6 +684,7 @@ walls:
     geo: US
     role: restaurant_operator
     if: Front-of-house staff or bartenders handle cash payments and operate POS terminals across shifts
+    cue: Same bartender drawer swings +$10 Tuesday and -$14 Thursday while post-close cash voids spike
     forbid: DO NOT allow shared cash drawers, untracked bank handoffs, or post-payment POS cash voids without unique manager credentials
     unless: 100% cashless operations where zero physical currency is accepted at any register or bar terminal
     instead: Assign one person per fixed-amount drawer (e.g., $300 signed at handoff), require distinct two-factor manager approval + reason code on voids, and audit weekly shift-aggregate over/short patterns per employee
@@ -627,6 +700,7 @@ walls:
     geo: global
     role: hotel_general_manager
     if: Managing room turnover and laundry logistics during high-occupancy weekends or with an outsourced commercial laundry vendor
+    cue: Housekeepers wait in hallways at 2 pm for warm sheets pulled straight from dryers onto carts
     forbid: DO NOT operate an independent hotel on a 3-par linen baseline under peak surges, and DO NOT put hot sheets straight from the dryer onto beds without resting
     unless: Ultra-low-occupancy properties under 30% occupancy with gentle air/low-heat finishing and 24-hour shelf dwell
     instead: Maintain at least a 4-par linen baseline (1 on bed, 1 in laundry, 1 resting, 1 shelf buffer) so laundered cotton rests 24 hours to regain ~8% ambient moisture before bedding, and enforce stayover reuse during spikes
@@ -640,7 +714,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When trying to lift check averages and net margins among budget-conscious guests without hurting repeat visits.
+    cue: Owners propose charging for complimentary chips/bread to save food cost while high-margin entrees sit buried in unhighlighted menu columns.
     forbid: "NEVER eliminate customary visible freebies (such as complimentary chips and salsa) to cut costs; steer orders via the menu's four visual focal points instead."
+    unless: The item is a high-cost non-customary add-on whose removal is bundled into a visibly upgraded value proposition.
+    instead: Preserve iconic low-cost table freebies and re-engineer menu layout to place high-margin dishes in the four primary visual focal zones with clean pricing.
     why: "Removing expected free table items makes diners feel shortchanged and erodes goodwill, whereas placing high-margin items in the menu's four primary eye-scan zones boosts profit invisibly."
     proof: TheRestaurantConsult turnaround audit by Kevin Maul at La Estrellita, showing how guest eyes track menu zones 1–4 while warning against cutting chips and salsa.
     src: https://www.youtube.com/watch?v=7ma2myDMgFs
@@ -653,6 +730,7 @@ walls:
     geo: global
     role: baker
     if: Performing a 30-to-60-minute autolyse rest to develop extensibility and hydration in lean artisan bread dough
+    cue: Hydrated flour-salt ball tears short and snaps back tightly when pulled during windowpane check
     forbid: NEVER add salt together with flour and water when attempting a true enzymatic autolyse rest.
     unless: Deliberately running a fermentolyse (flour + water + levain without salt) on a compressed bakery production schedule
     instead: Mix only flour and water for the autolyse rest, then sprinkle in salt (and yeast/levain if excluded) afterward so protease and amylase enzymes work unimpeded before gluten tightens.
@@ -668,6 +746,7 @@ walls:
     geo: global
     role: bartender
     if: Building egg-white cocktails (Whiskey Sour, Pisco Sour, Clover Club) where a tall, silky foam cap is required
+    cue: Cocktail pours out with thin, large-bubble froth that collapses flat inside two minutes
     forbid: NEVER shake an egg-white sour with wet melting ice first and expect maximum, stable meringue foam without a dry-shake phase
     unless: Using aquafaba or commercial foaming bitters formulated to foam without mechanical dry aeration
     instead: Use a Reverse Dry Shake (12s shake with solid ice first, strain out ice, then re-shake without ice) or traditional dry shake before icing
@@ -683,6 +762,7 @@ walls:
     geo: global
     role: sommelier
     if: Preparing mature vintage red wines with heavy bottle sediment for dining-room service
+    cue: Pouring aged Bordeaux hard into wide decanter fades cedar bouquet into dull stewed fruit in 20m
     forbid: DO NOT splash-decant fragile aged vintage reds (15+ years) hours before service as if aerating a young tannic Cabernet
     unless: Bottle shows heavy reductive sulfur funk at opening that requires brief controlled aeration
     instead: Stand the bottle upright 24 hours to settle sediment, then pour slowly over a light source right before serving and stop when sediment reaches the neck shoulder

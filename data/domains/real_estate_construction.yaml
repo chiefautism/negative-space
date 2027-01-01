@@ -1,5 +1,6 @@
 domain: real_estate_construction
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Troubleshooting intermittent half-house power loss or flickering lights in a North American 120/240V split-phase residential electrical panel.
+    cue: Lights dim or brighten abnormally when a 240V water heater or dryer cycles while both legs read 115-122V to neutral.
     forbid: DO NOT declare a residential 120/240V split-phase electrical service healthy based on near-120V leg-to-neutral readings without first switching off all 240V and multi-wire branch circuit (MWBC) breakers and measuring leg-to-leg voltage.
+    unless: All 240V and multi-wire branch circuit breakers are already physically disconnected or switched off before taking meter readings.
+    instead: Shut off all 240V and MWBC breakers before testing, then measure leg-to-leg (L1-L2) voltage directly alongside each leg-to-neutral.
     why: When one incoming hot pole breaks upstream, any active 240V resistive load (such as an electric water heater) bridges the live leg to the dead leg in series; with modest 120V loads, the dead leg still measures near 120V to neutral, masking the open pole while the voltage across the two hot legs collapses far below 240V.
     proof: Answer explains that when a 240V water heater cycles on during an open incoming hot pole, technicians read 122V and 115V leg-to-neutral and declare everything normal because they failed to shut off 240V/MWBC breakers and measure across the two hot legs (which would read ~7V instead of 240V).
     src: https://diy.stackexchange.com/a/184022
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing or pouring the horizontal base footing of a cantilever retaining wall resisting sideways lateral earth pressure.
+    cue: Footing drawings place the entire concrete slab in front of the wall stem with little or no heel extending under the slope.
     forbid: DO NOT extend the main footing of a cantilever retaining wall outward away from the slope like a crane outrigger instead of extending it inward beneath the retained backfill.
+    unless: Bedrock anchors, deep tension piles, or heavy external toe buttresses carry the full overturning moment independently.
+    instead: "Extend the cantilever wall's horizontal heel footing inward beneath the retained backfill so soil dead weight stabilizes against overturning."
     why: "Extending the footing inward lets the weight of the retained soil sit directly on top of the footing as a stabilizing counterweight lever; omitting that inward heel sacrifices the backfill's dead weight against overturning."
     proof: "Grady Hillhouse (Practical Engineering) garage dowel-model demonstration in \"Why Retaining Walls Collapse\" on gravity and cantilever retaining wall mechanics."
     src: https://www.youtube.com/watch?v=--DKkzWVh-E
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Value-engineering the deck stiffening system of a flexible, long-span suspension bridge across a wind-exposed crossing.
+    cue: Value-engineering revisions replace deep open deck trusses with shallow solid I-girders or H-sections to trim steel tonnage.
     forbid: NEVER substitute narrow solid plate girders for open stiffening trusses on a long-span suspension bridge just to reduce construction cost or create a slender ribbon profile.
+    unless: Wind-tunnel dynamic testing verifies the solid girder cross-section remains flutter-free well above site maximum design wind speeds.
+    instead: Use aerodynamically streamlined box sections or deep open trusses with wind-tunnel aeroelastic flutter testing on long-span bridges.
     why: Removing the open truss cuts torsional stiffness while solid vertical side plates block airflow, generating asymmetric low-pressure vortices whenever the deck twists that amplify oscillations until the suspension cables fail.
     proof: "Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', parts 1 & 2) documents how financing constraints led designers to swap open trusses for two narrow plate girders on the 1940 Tacoma Narrows Bridge, triggering fatal torsional flutter four months after opening."
     src: https://www.youtube.com/watch?v=mXTSnZgrfxM
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Analyzing aerodynamic stability of lightweight, slender suspension bridges exposed to steady crosswinds.
+    cue: Design wind reports check only Strouhal vortex-shedding frequency while omitting coupled torsional damping and flutter speed checks.
     forbid: DO NOT verify long-span bridge wind safety solely against periodic vortex-shedding resonance while overlooking self-induced aeroelastic torsional flutter.
+    unless: Span stiffness and mass ratios place critical aeroelastic flutter velocity orders of magnitude above maximum site wind speeds.
+    instead: Perform aeroelastic wind-tunnel section-model testing across pitch/heave coupling regimes to verify critical flutter speed margins.
     why: "Unlike external vortex-shedding resonance, aeroelastic flutter is self-induced by an aerodynamically unstable deck cross-section: every slight twist shifts low-pressure vortices to drive an even larger opposite twist until structural failure occurs."
     proof: "Practical Engineering ('Why the Tacoma Narrows Bridge Collapsed', part 2) shows that although Tacoma Narrows first exhibited vertical vortex-shedding undulations, its collapse 45 minutes later was driven by self-induced torsional aeroelastic flutter that overstressed the cables."
     src: https://www.youtube.com/watch?v=mXTSnZgrfxM
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When investing in non-bank mortgage REITs or debt funds that retain the subordinate 15%–20% first-loss tranche in their own CLO securitization trusts.
+    cue: Quarterly CLO trustee reports show pool overcollateralization cushions narrowing toward trigger bands as modified loans accumulate.
     forbid: DO NOT rely on uninterrupted interest distributions from a CRE CLO issuer holding the bottom 15%-20% first-loss slice once pool defaults trigger overcollateralization tests.
+    unless: The CLO retains substantial excess overcollateralization cushion above trigger thresholds with confirmed sponsor buyout liquidity.
+    instead: Model loan-level delinquency triggers against CLO overcollateralization/IC test waterfalls and stress-test parent cash flow without trust equity.
     why: "The issuer absorbs initial credit shocks before senior bondholders, and rising defaults trigger internal overcollateralization tests inside the CLO trust that mechanically redirect interest cash flows away from the issuer, starving the parent lender's cash earnings."
     proof: "The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') explanation of CLO trust mechanics showing issuers holding the 15%–20% first-loss slice lose interest cash flow when overcollateralization tests trip."
     src: https://www.youtube.com/watch?v=OrzjEGuHsjY
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Operating an algorithmic instant-cash-offer residential purchasing platform (iBuyer) competing against open-market MLS listings
+    cue: Acquired inventory wins a disproportionate share of bids above recent neighborhood comps while rejected offers sell quickly on MLS.
     forbid: NEVER assume symmetric Automated Valuation Model (AVM) pricing errors average to zero across an iBuyer purchase portfolio
+    unless: Sellers accept offers via blind binding commitments made prior to seeing competing MLS valuations or disclosing property condition.
+    instead: Incorporate asymmetric acceptance-option adjustments, physical inspection haircuts, and asset-light marketplace matching into AVM bids.
     why: "Homeowners hold an asymmetric free option plus private defect knowledge: they reject undervalued AVM bids to list on the MLS, while disproportionately accepting overvalued bids and offloading homes with uncaptured flaws, skewing acquired inventory toward overpriced lemons."
     proof: Zillow Offers suffered systematic AVM over-acquisition and adverse selection before absorbing $1B+ in cumulative losses and shutting down in late 2021.
     src: https://www.mikedp.com/articles/2021/11/3/zillow-exits-ibuying-five-key-takeaways
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing a high-rise or heavy mat foundation (>200,000 kips) over stratified bay deposits where competent bearing rock lies below deep compressible clays
+    cue: Geotechnical borings show thick overconsolidated clay beneath dense sand while foundation plans stop friction piles short of bedrock.
     forbid: NEVER terminate friction piles in a dense sand stratum overlying thick compressible marine clay without modeling long-term effective-stress consolidation of the deeper clay layer
+    unless: Three-dimensional effective-stress consolidation modeling confirms total and differential clay settlement meets structural drift limits.
+    instead: Socket structural piles directly into competent bedrock below compressible marine clays or verify 100-year deep-clay consolidation.
     why: Friction piles transfer the building dead load into the intermediate sand layer, which distributes elevated effective vertical stress across and beyond the footprint into the underlying overconsolidated clay, driving years-long slow pore-water drainage and uneven consolidation tilt.
     proof: "Millennium Tower (San Francisco, completed 2009): 58-story, 605-ft concrete tower supported by ~950 precast friction piles (~80 ft long) driven into Marine Sands (40-90 ft) above Old Bay Clay (90-220 ft) instead of bedrock (>200 ft) settled ~17 inches vertically by July 2017 vs. 6 inches total expected (1 inch by completion plus 5 inches long-term), per the July 28, 2017 City & County of San Francisco Structural Safety Review Report."
     src: https://media.api.sf.gov/documents/MillenniumTowerSafetyReviewReport_EyBYQaD.pdf
@@ -101,6 +123,7 @@ walls:
     harness: python_math_sim
     geo: US
     if: Pricing a competitive subcontract at a 4% to 6% net profit margin under a prime contract that withholds 10% retainage on every monthly progress draw until project closeout.
+    cue: Monthly progress billing shows net profit earned on paper while operating line-of-credit draw climbs every pay app.
     forbid: "NEVER treat 5%–10% contractual retainage as \"guaranteed late profit\" without financing its cash-flow gap or pricing the cost of working capital into your base bid."
     unless: Zero-retainage contracts, rapid 30-day closeouts, or public jobs where retainage sits in an interest-bearing escrow account payable to the contractor.
     instead: Price working-capital financing costs directly inside bids and change orders, negotiate retainage step-downs at 50% completion, and secure credit capacity before peak negative cash troughs hit.
@@ -114,7 +137,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Framing structural connections such as attaching joists to deck framing (as opposed to fastening surface decking boards against uplift).
+    cue: Carpenters drive brittle drywall, deck, or standard wood screws into joist hangers or ledger framing connections.
     forbid: DO NOT substitute standard screws for nails when attaching structural joists or other shear-loaded framing connections, even if the screws are at least as thick and long as the specified nails.
+    unless: The fasteners are manufacturer-certified structural shear screws explicitly load-rated by code for joist-hanger framing.
+    instead: Fasten shear-loaded framing joints with code-specified ductile common nails or structural shear-rated ledger/connector screws.
     why: Hardened screws possess high tensile pull-out strength but are brittle under lateral/vertical shear stress and will snap, whereas ductile nails absorb shear forces without brittle fracture.
     proof: "Answer specifies that while screws have superior tensile strength for holding down decking, attaching joists requires nails because \"screws are brittle and will fail when subjected to the forces of a shear loaded application.\""
     src: https://diy.stackexchange.com/a/929
@@ -125,7 +151,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When moving lumber or heavy materials near the peak or eaves of low-height commercial roofs (e.g., 14-ft eave height) using vertical lifelines.
+    cue: Long vertical lifelines trail coiled slack behind roofers working near 1-story 14-foot eaves without travel-restraint stops.
     forbid: NEVER rely on a vertical lifeline arrest system on low-elevation roofs without verifying total deployment, slack, and elongation distance is less than eave height.
+    unless: Engineered total fall-clearance calculations (slack + deceleration + stretch + D-ring shift) verify arrest strictly above ground level.
+    instead: Install guardrails, passive restraint lanyards preventing edge reach, or rigid overhead anchor points eliminating total fall clearance slack.
     why: On a 14-ft roof, excess lifeline slack, rope stretch, deceleration-pack deployment, and harness D-ring shift can exceed the total vertical drop distance, causing the worker to hit the ground before the lifeline locks and arrests the fall.
     proof: "OSHA ConstructCIE #106532.015: reroofing worker moving forklift-delivered lumber lost grip, slipped down a one-story commercial roof, and fell 14 feet to the ground despite wearing a harness connected to a vertical lifeline that failed to arrest the fall."
     src: https://huggingface.co/datasets/lab-flair/constructcie
@@ -136,7 +165,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When securing an idle tower crane before severe thunderstorms or high-wind events.
+    cue: Idle tower cranes remain pointed in fixed work orientations as storm fronts approach while neighboring cranes rotate with gusts.
     forbid: NEVER leave a tower crane locked or unable to weathervane freely into the wind when storms approach.
+    unless: Boom swing would strike adjacent structures and an engineered tie-down/storm-guy system is certified for broadside wind loads.
+    instead: Release slew brakes completely per manufacturer weathervane protocol, verify unobstructed 360-degree swing clearance, and raise hook.
     why: Tower cranes are engineered to withstand high design wind speeds only when free to weathervane with the wind; locking or failing to release slew brakes exposes the boom broadside to storm gusts—as in the 2019 Dallas collapse where a non-weathervaning crane fell while an adjacent weathervaning crane survived.
     proof: "Practical Engineering ('Why Cranes Collapse', Grady) analyzing the 2019 Dallas thunderstorm collapse where two cranes pointed differently and only the non-weathervaning crane failed, killing one."
     src: https://www.youtube.com/watch?v=LxdjSG5IFds
@@ -147,7 +179,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing or modeling floating-rate CRE bridge loans with mandatory third-party interest rate caps and lender-controlled reserve escrows.
+    cue: Servicer statements introduce sudden monthly rate-cap reserve escrow hikes well before the initial loan maturity date.
     forbid: NEVER underwrite a 2-to-3-year floating-rate bridge loan without modeling quarterly rate-cap escrow recalculations and full cap-replacement cash drains at expiration.
+    unless: Debt is fixed-rate or carries a fully funded, non-recalculated rate cap spanning the entire maximum maturity including extensions.
+    instead: Underwrite forward SOFR cap-replacement escrow spikes quarterly and size upfront working-capital reserves for full extension costs.
     why: Pre-funded interest reserves mask early occupancy lag while servicers automatically sweep operating cash for rising replacement cap escrows every quarter, creating an acute liquidity crunch right before the initial balloon term matures.
     proof: The REIT Files documents how 2022 bridge borrowers who bought 2-to-3-year rate caps upfront saw loan servicers recalculate future cap pricing quarterly and automatically debit fresh escrow charges, draining deal cash just as pre-funded interest reserves ran dry in 2024–2025.
     src: https://www.youtube.com/watch?v=OrzjEGuHsjY
@@ -158,7 +193,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a borrower defaults on senior bridge debt secured by multifamily collateral in states with rapid statutory foreclosure timelines (e.g., Texas first-Tuesday-of-the-month courthouse auctions).
+    cue: Lender sends formal default acceleration notices in a non-judicial state where county foreclosure auctions run on fixed monthly dates.
     forbid: NEVER assume a distressed syndication in a fast non-judicial foreclosure jurisdiction like Texas has long workout runway or that subordinated LP equity will recover residual value at auction.
+    unless: Properties sit in judicial foreclosure states with statutory multi-month redemption periods or enforceable standstill agreements.
+    instead: Structure preferred equity/mezzanine cure rights or reserve rescue capital early before notice of default triggers non-judicial foreclosure.
     why: Lenders can issue foreclosure notices in mid-March and auction the properties on the courthouse steps by the first Tuesday of April—roughly three weeks later—and because equity stands strictly behind senior debt, even a 10% to 14% lender haircut ($196M–$204M recovered on $229M owed) guarantees LP equity receives zero.
     proof: "Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') timeline of Arbor Realty Trust's March 13, 2023 foreclosure notices and April 4, 2023 Houston courthouse auction recovering ~$200M of $229M."
     src: https://www.youtube.com/watch?v=yRr9z1RVWr0
@@ -169,7 +207,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing multi-project construction cash flow through a centralized treasury account in statutory trust-fund jurisdictions
+    cue: Accounting sweeps project draw deposits into one general operating account to cover payroll shortfalls on unrelated active jobs.
     forbid: NEVER commingle progress-payment draws from one construction project to fund payroll or vendor payables on another project in trust-fund statute states
+    unless: Operating strictly in non-trust-fund jurisdictions where contract terms permit cross-project cash sweeping without statutory trusts.
+    instead: "Maintain strictly segregated job-cost bank accounts or sub-ledgers per project so draw funds pay only that specific project's subs and bills."
     why: "Routine corporate cash-pooling ('robbing Peter to pay Paul' across jobs) violates statutory fiduciary trusts attached to each project's draw, piercing the corporate veil to impose personal, bankruptcy-non-dischargeable liability and felony charges on officers who signed the checks."
     proof: Under Texas Property Code Chapter 162, misapplying $500+ of project trust funds with intent to defraud is a third-degree felony with personal officer liability; under NY Lien Law Article 3-A, diverting project draws is prosecutable as larceny with civil liability requiring zero fraudulent intent.
     src: https://www.redlineconstructionsolutions.com/insights/construction-trust-fund-statutes-personal-liability
@@ -180,7 +221,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring CMBS or portfolio mortgage debt through a bankruptcy-remote SPE backed by a sponsor non-recourse carve-out guaranty.
+    cue: CMBS loan SPE schedules bundle pay-debts-as-due obligations inside recourse-triggering separateness covenants without market carve-outs.
     forbid: "NEVER sign a non-recourse CMBS loan agreement that embeds a \"maintain solvency\" or \"pay debts as they come due\" covenant inside the Single Purpose Entity (SPE) separateness representations without expressly excluding market-driven cash-flow insolvency."
+    unless: Governing state law has enacted retroactive anti-Cherryland statutes voiding solvency-based non-recourse carve-out triggers.
+    instead: Carve out ordinary property-level cash-flow shortfalls and non-fraudulent insolvency expressly from SPE separateness default triggers.
     why: When property NOI collapses in a downturn and the SPE cannot pay debts as they come due, lenders in states without anti-Cherryland statutes can characterize ordinary operating insolvency as an SPE separateness breach, flipping non-recourse debt into full personal recourse against the sponsor.
     proof: "In Wells Fargo Bank, N.A. v. Cherryland Mall Limited Partnership (remanded 300 Mich. App. 361, 2013), an $8.7 million CMBS mall loan defaulted leaving a ~$2.1 million deficiency; the court initially held guarantor David Schostak personally liable because insolvency breached the SPE covenant, prompting Michigan's retroactive Nonrecourse Mortgage Loan Act (2012 PA 67) to nullify the judgment."
     src: https://law.justia.com/cases/michigan/court-of-appeals/2013/300-mich-app-361.html
@@ -191,7 +235,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defaulting on a New York commercial mortgage and using a last-minute borrower bankruptcy petition to stay a scheduled foreclosure auction.
+    cue: Borrower counsel plans a last-hour Chapter 11 filing assuming NY RPAPL 1301 automatically stays suits against personal guarantors.
     forbid: "NEVER rely on New York's RPAPL § 1301 \"one action rule\" during a stayed mortgage foreclosure to shield a bad-boy carve-out guarantor from an immediate concurrent personal money judgment."
+    unless: "The guaranty itself contains an explicit non-severable standstill barring suit while the borrower's foreclosure action is stayed."
+    instead: Negotiate explicit guarantor standstill protections or avoid triggering bad-boy bankruptcy carve-outs without secured workout funding.
     why: While RPAPL § 1301 bars a lender from simultaneously foreclosing and suing the borrower on the note without leave of court, New York courts treat a bad-boy guarantor as a separate obligor, enabling instant personal collection while the asset foreclosure is stayed.
     proof: In 172 Madison (NY) LLC v. NMP-Group LLC (N.Y. Sup. Ct. 2013), the borrower on a $29 million non-recourse Manhattan loan filed Chapter 11 one hour before the foreclosure sale, and the court allowed the lender to pursue an immediate money judgment against the guarantor notwithstanding RPAPL § 1301.
     src: https://www.alston.com/-/media/files/insights/publications/2013/10/ifinance-advisoryi-bad-boy-guaranties-and-bankrupt/files/click-to-view-finance-advisory-pdf/fileattachment/13778madison172.pdf
@@ -202,7 +249,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Underwriting subordinate CMBS tranches or negotiating special-servicing workouts once a loan passes 60+ days delinquency or triggers a Control Appraisal Event.
+    cue: Special servicer orders a fresh collateral appraisal after 60-day delinquency on an asset whose market value has dropped over 15%.
     forbid: NEVER treat an Appraisal Reduction Amount (ARA) in a CMBS trust as mere paper accounting without modeling the immediate Appraisal Subordination Entitlement Reduction (ASER) P&I advance cutoff.
+    unless: Updated independent collateral appraisals remain well above 111% of total loan balance plus advances and expenses.
+    instead: Model 90%-appraisal ARA math and ASER servicer advance reductions explicitly when pricing subordinate B-pieces or timing workouts.
     why: Once an ARA exceeds 90% appraisal thresholds, the ASER mechanism immediately halts servicer P&I advances and shifts controlling-class voting power away from junior B-piece holders, cutting off cash flow and stripping negotiation leverage simultaneously.
     proof: "Academy Securities' CMBS PSA analysis details that an ARA equals loan balance plus advances and expenses minus 90% of updated appraised value, triggering an ASER that prohibits the Master Servicer from advancing P&I to the extent of the reduction, causing immediate interest shortfalls to subordinate bondholders."
     src: https://academysecurities.com/wp-content/uploads/CMBS_Credit_Focus_Negative_ASER.pdf
@@ -213,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting or litigating shopping-center co-tenancy rent-reduction clauses conditioned on anchor operations or occupancy thresholds.
+    cue: Retail tenant lease redlines strip out words like default or penalty and insert a two-tier Alternative Rent schedule.
     forbid: "NEVER assume courts will strike down a retail tenant's 50%+ co-tenancy rent cut as an illegal \"liquidated damages penalty\" when the lease frames the reduction as conditional \"alternative performance\" rent."
+    unless: Binding state precedent explicitly voids that specific alternative-rent tiering structure as an unenforceable penalty.
+    instead: Draft co-tenancy clauses with tight landlord cure windows, tenant sales-drop proof, and fixed termination rights instead of perpetual alternative rent.
     why: "Avoiding words like \"breach\" or \"default\" and framing reduced rent as an \"if X, then Y\" pricing tier shields the tenant's rent cut from penalty invalidation, locking the landlord into permanently depressed cash flow until co-tenancy is cured."
     proof: "In JJD-HOV Elk Grove, LLC v. Jo-Ann Stores, LLC, 80 Cal. App. 5th 409 (2022), the California Court of Appeal broke from Grand Prospect Partners v. Ross Dress for Less, 232 Cal. App. 4th 1332 (2015), enforcing conditional lower co-tenancy rent (\"if 3 anchors or 60% occupied, Fixed Minimum Rent; if not, Alternative Rent\") as valid alternative performance rather than a penalty."
     src: https://www.crowell.com/en/insights/client-alerts/california-contract-law-update-conditional-payment-clauses
@@ -224,7 +277,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Operating automated ECRI and dynamic street-rate pricing engines across self-storage portfolios in emergency-regulated states like California.
+    cue: Automated ECRI batches push over-10% street-rate resets in counties recently placed under state or county wildfire emergency orders.
     forbid: NEVER run automated >10% self-storage ECRI or dynamic web-rate repricing algorithms without a geo-fenced kill switch tied to state and county emergency declarations.
+    unless: All portfolio facilities operate exclusively in jurisdictions without emergency price-gouging caps covering storage services.
+    instead: Wire dynamic pricing and ECRI engines to a real-time disaster-declaration feed that locks rate increases at or below 10% in affected counties.
     why: Because statutory price-gouging laws like California Penal Code § 396 cover storage services for 30+ days post-wildfire or disaster proclamation, automated double-digit ECRI cycles or post-discount rate resets trigger misdemeanor liability, DA enforcement, mandatory refunds, and permanent injunctions.
     proof: "Under California Penal Code § 396—which explicitly caps \"storage services\" price hikes at 10% during declared emergencies—Napa, Sonoma, and Solano County District Attorneys obtained a stipulated judgment against Public Storage (PS Orangeco, Inc.) requiring $140,000 in civil penalties/costs, full refunds, courtesy credits, and a permanent injunction."
     src: https://www.napacounty.gov/Archive.aspx?ADID=867
@@ -235,7 +291,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting commercial real estate or budgeting tenant improvements for a childcare facility serving infants and toddlers
+    cue: Tenant-improvement budgets for a strip-mall daycare omit fire-sprinkler risers while planning infant cribs in interior rooms.
     forbid: DO NOT sign a commercial lease for infant or young-toddler care in an unsprinklered or upper-floor retail shell assuming Group E educational code applies
+    unless: Daycare licensing is strictly limited to five or fewer children aged 2.5 years or younger under Group E rules.
+    instead: Lease a fully sprinklered ground-floor space or ensure every infant/toddler room sits at exit-discharge level with a direct exterior exit door.
     why: Serving more than five children under 2.5 years old reclassifies a daycare from Group E to Institutional Group I-4 under IBC Section 903.2.6, triggering mandatory full automatic fire sprinkler retrofits unless every care room sits strictly on the level of exit discharge and features its own direct exterior exit door.
     proof: International Building Code (IBC) Section 903.2.6 mandates automatic fire sprinkler systems throughout Group I-4 day care facilities (required when serving more than 5 children <= 2.5 years old) unless every care room is at the level of exit discharge with a direct exterior exit door.
     src: https://codes.iccsafe.org/s/IFC2021P2/chapter-9-fire-protection-and-life-safety-systems/IFC2021P2-Pt03-Ch09-Sec903.2.6
@@ -246,7 +305,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Closing residential roof replacements or major HVAC retrofits on owner-occupied homesteads where mechanic's lien security backs non-payment collection"
+    cue: "Field sales reps collect a single spouse's e-signature on an iPad in the kitchen and start roof tear-off the same afternoon."
     forbid: DO NOT start labor or materials on a homestead repair before securing a written contract signed by both spouses and complying with waiting-period rules
+    unless: The property is non-homestead commercial/investment real estate or work is performed strictly on a cash-in-advance basis without lien reliance.
+    instead: Execute a written contract signed by both spouses at a title, attorney, or lender office and clear the statutory waiting/rescission periods first.
     why: "Under Texas Property Code § 53.254 and Texas Constitution Art. XVI § 50, getting only one spouse's signature on a tablet in the kitchen—or executing the contract after emergency tarping or work begins—renders any subsequent mechanic's lien legally unenforceable. Homeowners can invoke Property Code § 53.160 for expedited summary removal, stripping the contractor of collateral and leaving only unsecured breach-of-contract claims."
     proof: "Texas Property Code § 53.254 and § 41.007 void homestead mechanic's liens absent a prior written contract signed by both spouses, a 5-day credit waiting period, a 3-day rescission right, and execution at a lender, attorney, or title office; § 53.160 allows summary expungement."
     src: https://txlien.com/2025/11/19/texas-homestead-lien-requirements-for-contractors/
@@ -257,7 +319,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Offering Property Assessed Clean Energy (PACE) financing for residential HVAC, roofing, or solar retrofits through door-to-door sales teams
+    cue: "Sales scripts reassure homeowners that PACE stays with the house and won't complicate future mortgage refinancing."
     forbid: NEVER pitch PACE energy-efficiency financing as non-intrusive to home sales or refinancing when it records a super-priority property tax lien
+    unless: The program is an unsecured personal loan or subordinate junior lien that never primes existing mortgages on tax rolls.
+    instead: Disclose explicitly in writing and scripts that PACE attaches a super-priority property tax lien ahead of mortgages that may block sale or refi.
     why: Because PACE assessments attach as super-priority property tax liens taking precedence over existing mortgages, telling homeowners the financing will not impede a future sale or refinance invites joint FTC and State AG enforcement, mandatory restitution funds, and lender-network deplatforming.
     proof: The FTC and California AG reached a $3M consumer relief settlement with Ygrene Energy Fund over door-to-door contractors misrepresenting PACE financing that recorded first-priority tax liens ahead of mortgages and blocked sales or refinances.
     src: https://www.ftc.gov/news-events/news/press-releases/2025/07/ftc-sends-more-29-million-consumers-harmed-home-improvement-financing-firm
@@ -268,7 +333,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When municipal, state, or national sponsors guarantee commercial or development-bank loans to lower borrowing costs on complex capital works.
+    cue: Project sponsors waive lender contest rights under 100% public guarantees while replacing bank technical monitors with financial auditors.
     forbid: NEVER issue an unconditional 100% sovereign debt guarantee on a public infrastructure project without embedding bank-grade technical draw-stop covenants.
+    unless: Independent technical auditors hold binding statutory authority to freeze drawdowns and override political schedule pressure.
+    instead: Cap sovereign debt guarantees below 100% or bind disbursements to independent technical engineer sign-off and design-freeze draw-stops.
     why: "Full sovereign guarantees render loans risk-free and exempt from bank equity capital rules, removing lenders' economic incentive to deploy independent technical advisors, freeze designs, or halt drawdowns—while replacement accounting audits merely relay management's own figures."
     proof: "Berlin Brandenburg Airport (BER) audit findings (Hertie School WP, 2014, citing Bundesrechnungshof Sept 2011 & Landesrechnungshof Brandenburg 2011): on 24 June 2009 shareholders guaranteed 100% of €2.4B debt (including €1.0B EIB), waiving rights to contest; both audit courts ruled PwC's replacement guarantor controlling failed to replicate commercial bank risk scrutiny."
     src: https://www.hertie-school.org/fileadmin/2_Research/2_Research_directory/Research_projects/Large_infrastructure_projects_in_Germany_Between_ambition_and_realities/3_WP_BER_Flughafen_Berlin_Brandenburg.pdf
@@ -279,7 +347,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When political or board pressure demands firing the lead design/supervision firm immediately after a major pre-opening inspection failure.
+    cue: Board members demand firing the lead architect/integrator overnight without naming an onboarded successor or capturing interface logs.
     forbid: NEVER terminate the incumbent general planner or lead systems integrator mid-crisis before a qualified successor has shadowed and absorbed active interface baselines.
+    unless: Complete as-built BIM models, cable schedules, and verified commissioning baselines are already independently audited and archived.
+    instead: Mandate a structured overlap handover where the incoming integrator maps all interfaces and signs off before terminating the incumbent.
     why: Decapitating the technical integrator before extracting undocumented cross-vendor interfaces turns complex incomplete installations into unmapped forensic puzzles, halting site work for months and adding years of room-by-room reverse engineering.
     proof: "Berlin Brandenburg Airport (BER) internal status report (Hertie School WP, 2014, citing COO Horst Amann 4 Jan 2013 report): firing general planner pg bbi and Technical MD Körtgen on 17 May 2012 without an operational replacement \"destroyed the core of the project\" and caused a several-month construction stop, requiring years under Siemens veteran Jörg Marks to restore 3,600 km of cable channels room-by-room."
     src: https://www.hertie-school.org/fileadmin/2_Research/2_Research_directory/Research_projects/Large_infrastructure_projects_in_Germany_Between_ambition_and_realities/3_WP_BER_Flughafen_Berlin_Brandenburg.pdf
@@ -290,7 +361,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When specifying or substituting chemical adhesive anchors to suspend heavy overhead concrete panels, ductwork, or tunnel ceilings.
+    cue: Field submittals swap slow-cure structural epoxy for fast-set cartridge resin backed only by short-term pullout test sheets.
     forbid: NEVER approve fast-setting polymer or epoxy adhesive anchors for sustained overhead dead-load tension based solely on short-term proof-load tests without long-term creep qualification.
+    unless: The epoxy formulation passes long-term sustained-load creep qualification testing (such as ASTM E1512 / ICC-ES AC308) at design temperatures.
+    instead: Specify mechanical expansion/undercut anchors or ICC-ES sustained-load creep-qualified adhesives for all permanent overhead tension loads.
     why: Fast-cure epoxy formulations pass immediate pull-testing during installation inspection yet undergo progressive viscoelastic creep under continuous dead-load tension, causing sudden catastrophic detachment years after commissioning.
     proof: "Boston Big Dig I-90 connector tunnel ceiling collapse (DOT OIG, 21 Nov 2008; Phillips & Cohen, 24 Jan 2008): on 10 July 2006 ceiling panels collapsed, killing one woman, after fast-setting Powers epoxy failed under sustained tensile load; Bechtel/Parsons Brinckerhoff and designers paid $458M (Jan 2008) while Modern Continental and epoxy supplier Newman Associates paid $26M (Nov 2008)."
     src: https://www.oig.dot.gov/library-item/31071
@@ -301,7 +375,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Energy retrofits of historic multi-wythe solid brick buildings in cold or wet climates exposed to wind-driven rain and winter freeze-thaw cycles.
+    cue: Winter inspections on interior-insulated brick facades show damp dark mortar joints, efflorescence blooms, or face spalling.
     forbid: DO NOT add interior thermal insulation to load-bearing multi-wythe solid brick walls in cold climates without frost dilatometry and capillary saturation evaluation.
+    unless: Laboratory freeze-thaw dilatometry and hygrothermal modeling verify brick stays safely below critical saturation in that climate.
+    instead: Test brick frost dilatometry and capillary moisture first, or use exterior insulation, capillary-active renders, and strict rain-shedding flashing.
     why: Uninsulated mass masonry relies on continuous outward winter heat flux from the heated interior to stay warm and dry; adding interior insulation thermally decouples the outer brick wythes, keeping them colder and wetter longer so pore water exceeds critical saturation and fractures clay units via ice expansion and salt subfluorescence.
     proof: Building Science Corporation BSD-114, BSI-047 (Thick as a Brick), and field study PA-0901 (Wilkinson, DeRose, Sullivan, & Straube, June 2009) instrumented a late-1950s three-story solid masonry school in Toronto, Ontario, documenting winter cooling/wetting shifts and critical saturation freeze-thaw spalling risks.
     src: https://buildingscience.com/documents/published-articles/pa-measuring-impact-interior-insulation-solid-masonry-walls-cold-climate/view
@@ -312,7 +389,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Heavy-timber masonry buildings in cold climates where wood beam ends bear inside pockets cut directly into exterior brick wythes.
+    cue: Beam-pocket moisture probes exceed 20% wood moisture content or show dark condensation staining on cold north/east brick interiors.
     forbid: NEVER insulate the interior face of solid masonry walls containing embedded timber floor or roof joists without hygric isolation, air sealing, or borate preservation.
+    unless: Exterior continuous insulation keeps the entire brick wall and beam pocket above interior dew-point temperatures year-round.
+    instead: Isolate timber beam pockets with airtight vapor-controlled membranes, capillary drainage gaps, borate rods, or exterior insulation.
     why: Interior insulation drops masonry pocket temperatures drastically while warm moisture-laden indoor air leaks past the insulation and condenses on the chilled brick pocket; stripped of indoor drying heat, the wood saturates and rots unseen inside the bearing pocket, risking structural floor collapse.
     proof: U.S. DOE and Building Science field monitoring of historic brick buildings in Climate Zone 5 showed embedded wood joist ends remaining at or near 100% relative humidity through winter on north- and east-facing walls, pushing wood moisture content above the 28% decay fungi activation threshold (safe limit under 20%).
     src: https://www.energy.gov/sites/prod/files/2015/10/f27/ba-case-study-retrofit-embedded-wood-masonry-walls.pdf
@@ -323,7 +403,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Summer months in humid or mixed climates when shaded crawlspace air, earth, and air-conditioned subfloor framing sit below outdoor dew point temperatures.
+    cue: Humid summer crawlspace inspections reveal sagging damp fiberglass batts, condensation beads on ductwork, and over 70% RH readings.
     forbid: NEVER build code-traditional open wall-vented crawlspaces in hot-humid or mixed-humid climates under the assumption that outside airflow dries subfloors.
+    unless: The structure sits in an arid climate where outdoor dew points consistently remain well below subfloor wood temperatures.
+    instead: Build sealed, conditioned crawlspaces with continuous ground vapor barriers, perimeter foam insulation, and controlled dehumidification.
     why: Warm, moisture-laden outside air enters foundation vents, cools upon touching shaded ground and air-conditioned joists, spikes in relative humidity above 70-90%, and condenses liquid moisture directly into fiberglass floor batts and subfloor wood, accelerating mold and structural rot.
     proof: "Advanced Energy's DOE-funded Princeville, North Carolina field study (2001-2004 monitoring across 12 identical occupied homes, June 2005 report) demonstrated that wall-vented crawlspaces spiked above 70%-90% RH during humid summers while closed, encapsulated crawlspaces stayed reliably below 60% RH."
     src: https://www.osti.gov/biblio/850459
@@ -334,7 +417,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Slabs-on-grade receiving resilient sheet vinyl, LVT, carpet tiles, or low-VOC water-based adhesives where builders add sand over poly to aid concrete finishing.
+    cue: Specs call for a 2-inch dampened sand layer on top of 6-mil poly beneath a concrete slab slated for glued vinyl or carpet tile.
     forbid: "NEVER install a sand or granular \"blotter\" layer over a sub-slab polyethylene vapor retarder directly beneath a concrete slab-on-grade floor."
+    unless: The slab receives no moisture-sensitive flooring or adhesives and operates in an unconditioned outdoor/industrial setting.
+    instead: Pour low-water-cement concrete directly onto a heavy-duty low-permeance vapor barrier (ASTM E1745 Class A) with zero intermediate sand layer.
     why: Wet-curing water, rain, or perimeter irrigation infiltrates the sand bed and cannot drain downward through the polyethylene sheet, forming a perpetual saturated reservoir that wets the slab bottom while the top dries—warping slab edges upward and driving pH 12-14 moisture that turns latex adhesives back into wet liquid.
     proof: "Building Science Corporation forensic slab investigations by Joseph Lstiburek (\"Sand Layer = Never Needed It\") document trapped blotter water driving upward concrete slab edge curling and pH 12-14 alkaline moisture re-emulsifying water-based latex flooring adhesives into a slippery goo."
     src: https://buildingscience.com/documents/insights/bsi-003-concrete-floor-problems
@@ -345,7 +431,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting or pricing a design-build or public-works bid package containing owner-supplied geotechnical logs alongside exculpatory disclaimers
+    cue: Bid packages attach incomplete soil logs alongside broad boilerplate for-information-only disclaimers on fixed-price jobs.
     forbid: "NEVER rely on boilerplate soil-boring disclaimers (\"for preliminary information only\") or design-build inspection clauses to shift differing-site-conditions risk onto the contractor when a DSC clause applies"
+    unless: The contract omits a Differing Site Conditions clause and supplies zero affirmative subsurface boring logs to bidders.
+    instead: Conduct thorough pre-bid geotechnical campaigns and price explicit differing-site-conditions contingencies rather than relying on disclaimers.
     why: Courts treat FAR 52.236-2 and Spearin implied warranties as overriding general exculpatory disclaimers and post-award site-investigation duties, leaving the owner liable for massive redesign claims when actual expansive or unstable soils contradict bid-package logs.
     proof: "Metcalf Constr. Co. v. United States, 742 F.3d 984 (Fed. Cir. 2014) & Foster Construction v. United States, 435 F.2d 873 (Ct. Cl. 1970): the Federal Circuit reversed the CFC and upheld Metcalf's $25M differing-site-conditions claim despite a \"preliminary information only\" soil-report disclaimer and mandatory independent investigation clause in a design-build contract, holding under FAR 52.236-2 and Spearin that bidders may rely on affirmative owner soil data without adding massive contingencies."
     src: https://www.excellconsulting.net/metcalf-part-ii-who-bears-the-risk-of-differing-site-conditions-in-a-design-build-context/
@@ -356,7 +445,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When redeveloping or demolishing structures on a brownfield parcel with pre-existing subsurface sumps, debris piles, or engineered caps after closing
+    cue: Site demolition plans begin breaking concrete slabs or disturbing sumps immediately after closing without a continuing-obligations plan.
     forbid: NEVER treat a compliant pre-closing Phase I ESA as a permanent CERCLA liability shield without executing all six post-closing continuing obligations
+    unless: No hazardous substances remain above regulatory action levels and the site obtains a formal state/EPA no-further-action closure.
+    instead: "Maintain all post-closing CERCLA continuing obligations: clean/cap sumps, preserve engineered covers, obey land-use controls, and prevent releases."
     why: Even when pre-acquisition All Appropriate Inquiries under 40 CFR Part 312 are adjudicated compliant, failing post-closing to exercise appropriate care and take reasonable steps retroactively forfeits BFPP immunity and exposes the owner to strict joint-and-several CERCLA liability.
     proof: "In PCS Nitrogen Inc. v. Ashley II of Charleston LLC (4th Cir. 2013), the Fourth Circuit ruled the buyer's pre-purchase environmental inquiry was adequate, yet stripped its Bona Fide Prospective Purchaser defense solely for post-closing demolition over uncleaned subsurface sumps and unmonitored debris and limestone crusher-run cover, allocating 5% of Superfund response costs in contribution."
     src: https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/
@@ -367,7 +459,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When negotiating a discounted purchase price or possessing internal knowledge of adjacent industrial or dry-cleaner operations before commissioning a Phase I ESA
+    cue: Phase I reports arrive with blank or not-provided entries in the User Questionnaire section prior to a discounted closing.
     forbid: DO NOT delegate 40 CFR 312.22 buyer-side All Appropriate Inquiries entirely to an environmental consultant or omit written specialized knowledge from the Phase I record
+    unless: The buyer formally retains and documents the consultant or legal counsel to fulfill and record all five 40 CFR 312.22 elements.
+    instead: Complete a formal buyer-side 40 CFR 312.22 questionnaire covering liens, purchase-price gaps, and specialized knowledge before closing.
     why: "40 CFR 312.22 legally assigns five AAI elements—environmental cleanup lien searches (312.25), specialized knowledge (312.28), purchase price vs. uncontaminated FMV (312.29), commonly known facts (312.30), and obviousness (312.31)—to the prospective landowner; leaving them unassigned voids AAI even when the consultant's report looks complete."
     proof: "Per 40 CFR Part 312 (referenced in iSi Environmental's 40 CFR 312 regulatory breakdown and EPA's ASTM E1527-21 rule at 87 FR 76578, effective Feb. 13, 2023), a Phase I consultant's report omits the five 40 CFR 312.22 buyer inquiries unless assigned and documented, while an unrecorded discounted purchase price under 312.29 or undisclosed data gap under 312.20(g) voids BFPP and innocent landowner defenses."
     src: https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/
@@ -379,6 +474,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Selecting a hard-money or private construction lender for a fix-and-flip project
+    cue: Lender quotes a 1-2% lower note rate while refusing to commit in writing to a 48-72 hour draw inspection SLA.
     forbid: NEVER pick a hard-money lender solely on a 1-2% lower interest rate without vetting their construction draw inspection and disbursement turnaround time
     unless: Financing a light cosmetic flip entirely with internal cash reserves where lender draws are not needed until completion.
     instead: Vet lenders specifically for 48-hour draw turnaround after inspection and maintain an internal liquid cash buffer so subcontractors are paid immediately at milestone completion regardless of lender back-office lag.
@@ -393,6 +489,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Calling rental references while screening prospective long-term residential tenants
+    cue: Current landlord praises a problem applicant eagerly in one minute while county parcel records show a different owner.
     forbid: "NEVER stop landlord verification at the applicant's current landlord or call unverified cell phone numbers typed onto the application"
     unless: Applicant is relocating from long-term family homeownership with verified deed history and zero prior rental history.
     instead: Always call the prior-to-last landlord (two residences back) and cross-check property ownership via public tax assessor records before dialing.
@@ -408,6 +505,7 @@ walls:
     geo: global
     role: plumber
     if: Installing or replacing a storage tank water heater on a closed domestic system downstream of a pressure reducing valve (PRV) or dual-check meter backflow preventer
+    cue: T&P relief valve weeps intermittently after hot-water recovery, or house pressure gauge pegs past 100 psi overnight.
     forbid: NEVER omit a thermal expansion tank on a PRV/backflow-isolated water heater or bolt a factory 40-psi tank onto a 65-psi house line without adjusting air pre-charge
     unless: True open municipal distribution mains with zero check valve, PRV, or backflow device where thermal expansion volume freely pushes back into the street main
     instead: Mount a potable thermal expansion tank on the cold supply and pump or bleed its air-side Schrader valve to match measured static house pressure (e.g., 60 psi) before opening the cold isolation valve.
@@ -423,6 +521,7 @@ walls:
     geo: global
     role: plumber
     if: Sweating brass quarter-turn ball valves or thermostatic/pressure-balance shower mixing bodies onto copper risers
+    cue: Closed valve pops or whistles faintly as trapped steam/air heats, or solder torch discolors plastic stem bushings.
     forbid: NEVER solder a brass ball valve in the closed position or sweat a rough-in shower valve body with its plastic/rubber cartridge left inside
     unless: Dedicated extended-tail press or threaded brass valves isolated from any torch heat source
     instead: Strip cartridges, check stops, and rubber O-rings out of shower bodies completely; position ball valves fully open (or 1/4 cracked), wrap the body in a damp heat-sink rag, aim the torch onto the pipe away from the valve, and let cool naturally without quenching.
@@ -438,6 +537,7 @@ walls:
     geo: global
     role: concrete_mason
     if: Finishing an exterior concrete slab, driveway, or walkway specified with 5%–7% air entrainment for freeze-thaw durability
+    cue: Surface crusts over dry enough to walk on in sun/wind while tapping the slab produces a rubbery hollow bounce.
     forbid: NEVER steel-trowel or hard-burnish exterior air-entrained concrete flatwork with a power or hand steel trowel
     unless: Interior slabs protected from freeze-thaw with <3% total air content specifically engineered for a hard-troweled warehouse finish
     instead: Float with a wood or magnesium float only after bleed water vanishes, edge, joint, and apply a broom or textured finish while keeping the surface open
@@ -453,6 +553,7 @@ walls:
     geo: global
     role: mason
     if: Preparing concrete blocks (CMU) on the scaffold prior to buttering joints and laying a block wall, even in warm dry weather
+    cue: Dark damp blocks feel noticeably heavier off the hose while freshly struck mortar beds float and squeeze out.
     forbid: DO NOT wet concrete masonry units (CMU / concrete block) before laying them in mortar
     unless: Clay bricks with high Initial Rate of Absorption (IRA > 30 g/min/30 sq in), which DO require pre-wetting to saturated surface-dry (SSD)
     instead: Keep CMU pallets dry and covered until laid, adjust mortar workability at the board within limits, and rely on properly spaced control joints (20–25 ft) and joint reinforcement
@@ -468,6 +569,7 @@ walls:
     geo: global
     role: concrete_mason
     if: Pouring an interior concrete slab-on-grade over an ASTM E1745 vapor retarder (<= 0.1 perms) beneath future wood, vinyl, epoxy, or glued carpet
+    cue: Sand layer over poly holds dark moisture puddles from morning dew or concrete bleed water right before the pour.
     forbid: NEVER place a 2-inch sand blotter layer directly on top of a sub-slab vapor retarder before pouring an interior slab that will receive moisture-sensitive flooring
     unless: Special local code mandates or unconditioned industrial slabs with no moisture-sensitive floor coverings where surface finish tolerance overrides drying time
     instead: Cast concrete directly onto the vapor retarder using a lower-slump, well-graded mix with water-reducing admixtures and strict bleed-water timing before troweling
@@ -483,6 +585,7 @@ walls:
     geo: US
     role: real_estate_broker
     if: "A seller asks to market a residential home quietly off-MLS to \"test demand\" without accumulating public Days on Market."
+    cue: "Listing agent pitches an 'internal exclusive test' at a discounted commission before any open MLS syndicate launch."
     forbid: NEVER steer a typical residential seller into an off-MLS pocket listing or internal brokerage exclusive under the pitch that exclusivity nets a higher price.
     unless: High-profile sellers with documented personal security risks or divorce/probate confidentiality mandates who explicitly prioritize privacy over top net proceeds.
     instead: Launch on the full open MLS on Day 1 with complete syndication, unless the seller signs a written privacy directive acknowledging the expected price discount.
@@ -498,6 +601,7 @@ walls:
     geo: US
     role: real_estate_broker
     if: A commercial buyer orders a Phase I Environmental Site Assessment under an individual or parent name and forms a single-purpose LLC days before closing.
+    cue: Closing checklist pairs a newly filed LLC deed with a Phase I ESA PDF addressed solely to the sponsor or >5 months old.
     forbid: NEVER let a newly formed closing SPE or LLC take title using a Phase I ESA addressed only to the parent sponsor or older than 180 days.
     unless: Purely advisory pre-LOI desktop screenings where no property transfer occurs and a fresh entity-specific Phase I will precede closing.
     instead: Ensure the environmental consultant issues or formally recertifies/relies the Phase I ESA directly to the exact deed-taking SPE entity within the 180-day ASTM E1527-21 validity window.
@@ -513,6 +617,7 @@ walls:
     geo: US
     role: real_estate_broker
     if: Representing a buyer or listing a condominium unit whose low monthly HOA assessment looks unusually affordable or whose building has pending concrete/roof projects.
+    cue: HOA budget allocates <10-15% to reserves while board minutes mention deferred concrete, roof, or siding assessments.
     forbid: "NEVER treat a condo purchase like a single-family home or pitch unusually low HOA dues as a bargain without first auditing the association's reserve funding and repair backlog."
     unless: All-cash condo buyers explicitly waiving resale warrantability, though underfunded reserves still expose them to sudden five-figure special assessments.
     instead: Pre-flight the HOA budget, recent reserve study, balance sheet, delinquency rate, and engineering/special-assessment disclosures on Day 1 before waiving financing contingencies.
@@ -528,6 +633,7 @@ walls:
     geo: global
     role: cabinetmaker
     if: Laying up wood veneer onto cabinet doors, tabletop cores, or architectural millwork panels using water-based or rigid adhesives
+    cue: Panel exits clamps flat, then develops a measurable slight bow toward the veneered face within hours of acclimation.
     forbid: NEVER veneer only the show face of an MDF, particleboard, or plywood panel without applying a balancing backer veneer on the reverse side.
     unless: Unless the single-sided veneered panel is permanently glued or mechanically screwed flat across its entire back surface onto a rigid structural torsion box or frame.
     instead: Always press a matching balance veneer (same thickness and comparable species/stiffness, or a dedicated phenolic/kraft backer sheet) onto the back face simultaneously with the show face.
@@ -543,6 +649,7 @@ walls:
     geo: global
     role: cabinetmaker
     if: Gluing multiple thin wood plies over a curved form to make arched chair rails, curved cabinet aprons, or instrument rims
+    cue: Curved lamination springs open slightly right after un-clamping and creeps wider week by week in warm ambient storage.
     forbid: NEVER assemble spring-loaded bent laminations with standard thermoplastic PVA (yellow or white wood glue).
     unless: Unless steam-bending solid wood first so internal spring-back stress is relaxed before minimal-load secondary gluing, or laminating negligible-radius veneers over a rigid core.
     instead: Use a rigid thermosetting adhesive—such as urea-formaldehyde resin glue (e.g., Unibond 850) or slow-cure structural epoxy—that cross-links into a non-creeping glass-hard bondline.
@@ -558,6 +665,7 @@ walls:
     geo: global
     role: crane_operator
     if: Working in tight quarters where one or more outrigger beams are short-jacked at intermediate extension while configured with heavy counterweight
+    cue: Front/opposite outrigger pad unloads visibly or LMI rear-stability bar climbs while swinging empty over a pinned beam.
     forbid: NEVER swing a high-angle, unloaded boom with heavy counterweight over a short-jacked outrigger quadrant or run on full-outrigger charts when beams are pinned partway.
     unless: Crane is explicitly engineered and charted for asymmetric single-side short-jacking with electronic outrigger position interlocks verified active.
     instead: Select the exact intermediate/short-jack LMI chart for the worst-case beam, calculate corner outrigger reactions across every slew quadrant, and confirm backward stability before slewing unloaded.
@@ -573,6 +681,7 @@ walls:
     geo: global
     role: crane_operator
     if: Planning or initiating a heavy lift near the upper edge of the crane load chart at a long boom length or wide radius
+    cue: Boom tip visibly dips and LMI climbs toward 95-99% capacity while taking up slack before the load clears cribbing.
     forbid: DO NOT assume unloaded tape-measured radius equals loaded radius when picking near chart capacity—never snatch a max-chart pick straight into the air.
     unless: Working on short, stiff boom configurations with >25% chart margin where boom deflection changes radius negligibly.
     instead: "Calculate capacity against the expected loaded radius, take slack gently, pause just inches off cribbing to \"weigh\" the load and read boom-deflection radius creep before committing."
@@ -588,6 +697,7 @@ walls:
     geo: US
     role: crane_operator
     if: An Anti-Two-Block alarm sounds or the A2B sensor weight drops onto the headache ball during lifting or inspection maneuvers
+    cue: A2B alarm chirps intermittently or weight hangs skewed against outer hoist wraps before the operator reaches for bypass.
     forbid: NEVER switch the Anti-Two-Block (A2B) system into bypass to finish a pick or reposition a boom after an A2B alarm or sensor-weight drop.
     unless: Authorized rigging/maintenance troubleshooting under a documented lockout procedure with a dedicated boom-tip spotter watching the block directly.
     instead: Lower the load immediately, lock out lifting operations, inspect both the A2B lanyard/sensor and the full length of hoist wire for broken strands, and repair the system before moving the hook.
@@ -603,6 +713,7 @@ walls:
     geo: global
     role: rigger
     if: Sizing a 3-leg or 4-leg wire rope, chain, or synthetic bridle sling for a rigid steel fabrication, chiller, or precast concrete panel
+    cue: Before full liftoff, two diagonal bridle legs snap taut under tension while the opposing pair still hangs noticeably slack.
     forbid: "NEVER divide a rigid load's weight across four legs when sizing a 4-leg bridle sling—do not assume four legs double the capacity of a 2-leg bridle."
     unless: Lifting truly flexible bundles that conform under load or rigging through verified load-equalizing sheaves/turnbuckles with measured leg tensions.
     instead: Size every leg so that just two diagonally opposite legs (at the actual horizontal sling angle) can safely support the entire load weight, using the other legs strictly for balance, or add calibrated load-sharing equalizers.
@@ -618,6 +729,7 @@ walls:
     geo: US
     role: property_manager
     if: "Onboarding a new residential or commercial tenant paying security deposit and first month's rent shortly before the lease start date."
+    cue: "Property portal shows 'Paid' timestamp same-day while bank ledger still lists the ACH batch as pending settlement."
     forbid: NEVER hand over physical keys, smart-lock PINs, or move-in access when an ACH or check payment merely shows pending or recently settled in portal software.
     unless: "Tenant has paid initial move-in funds via irrevocable bank wire verified as final credit by the property's depository bank."
     instead: "Require certified funds (wire or verified cashier's check confirmed with issuing bank) for initial move-in monies, or enforce a settlement hold exceeding both the 1-2 business day ACH settlement and 2-business-day bank-level return window before releasing keys."
@@ -633,6 +745,7 @@ walls:
     geo: US
     role: property_manager
     if: Onboarding or dispatching a contractor for roofing, plumbing, excavation, facade, or major mechanical work on managed premises.
+    cue: COI certificate lists owner as Additional Insured without attached CG 20 10/20 37 endorsements or direct contract privity.
     forbid: NEVER accept an ACORD Certificate of Insurance (COI) PDF on its face as proof that the property owner and manager are protected as Additional Insureds.
     unless: Emergency life-safety mitigation where an already-vetted MSA vendor with pre-verified endorsements on file is dispatched.
     instead: "Collect and read the actual Additional Insured endorsement pages (e.g., CG 20 10 / CG 20 26), verify Primary & Non-Contributory, Waiver of Subrogation, active Workers' Comp, and trade exclusions, and hard-block work orders in software the instant coverage expires."
@@ -648,6 +761,7 @@ walls:
     geo: global
     role: property_manager
     if: Managing parking garages, loading docks, unconditioned attics, or canopies protected by dry-pipe sprinkler zones heading into autumn/winter.
+    cue: Frosty condensation beads on low-point drum drips or compressor runtime spikes before overnight temps drop below 32°F.
     forbid: NEVER treat a dry-pipe fire sprinkler system as freeze-proof or let technicians bleed low-point drum drips without following the strict two-valve isolation sequence before freezing weather.
     unless: Space is fully converted to a monitored heated wet-pipe zone or an approved listed antifreeze loop tested for specific gravity.
     instead: Map and label every auxiliary low-point drain, verify pipe pitch toward drains, drain condensation by closing the upper valve before opening the lower drain valve (and never opening both simultaneously), and verify compressor air-dryer moisture traps before first frost.
@@ -663,6 +777,7 @@ walls:
     geo: global
     role: property_manager
     if: Operating emergency standby diesel generators for high-rise life-safety systems, elevators, fire pumps, or healthcare/commercial facilities where normal building transfer load stays low.
+    cue: Black oily soot weeping from exhaust manifold joints or blue-white haze at startup after weekly no-load runs.
     forbid: "DO NOT rely solely on weekly unloaded or light-load (<30% nameplate) run tests to assume a building's standby diesel generator will hold critical loads during a grid blackout."
     unless: Real building emergency transfer load reliably exceeds 30-40% of generator nameplate kW for the full monthly exercise duration.
     instead: Log actual kW load during every exercise test and schedule periodic resistive load-bank testing (stepping 50%/75%/100% nameplate load under NFPA 110) alongside fuel polishing to burn off unburned hydrocarbons and verify governor stability.
@@ -678,6 +793,7 @@ walls:
     geo: global
     role: property_manager
     if: Coordinating planned power shutdowns, re-energization, or routine electrical room maintenance on aging 480V/277V switchboards and bolted-pressure disconnects.
+    cue: Switch handle feels stiff or spongy mid-throw, or old grease looks chalky and caked around the latch linkage.
     forbid: NEVER assume a clean infrared thermography scan means main switchgear breakers are safe to switch or re-close live without prior mechanical exercising and arc-rated PPE.
     unless: Equipment is racked out to an electrically safe work condition verified zero-energy under NFPA 70E LOTO before any mechanical actuation.
     instead: Pair annual NFPA 70B infrared thermography (ideally via IR viewports) with de-energized mechanical cleaning, lubrication, and breaker/switch exercising every 1-3 years, and mandate updated arc-flash studies plus arc-rated PPE for every switching operation.
@@ -693,6 +809,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Evaluating a US self-storage acquisition or ground-up build where the 3-mile or 5-mile radius exceeds 8-10 sq ft per capita or looks healthy below 6 sq ft per capita
+    cue: Municipal planning logs show new multi-story climate permits while existing drive-ups run 15-20% empty.
     forbid: NEVER treat raw 3-mile square-feet-per-capita as a binary green/red light or ignore physical barriers, aging un-climate-controlled stock, and unbuilt permitted pipeline
     unless: Submarket has a physical monopoly constraint (island or mountain valley) with zero buildable zoned land and 93%+ physical occupancy across every competitor.
     instead: Disaggregate competitors inside the true drive-time trade area by physical barriers (highways, rivers), facility age and climate-control quality, live web street rates, and pulled municipal building permits
@@ -708,6 +825,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Evaluating a coin-operated or hybrid laundromat where the seller reports cash/quarter income without verifiable card/POS telemetry
+    cue: Reported quarter gross implies far more wash cycles than municipal water meter gallon totals support.
     forbid: "NEVER accept a seller's claimed quarter bags, tax returns, or hand-written coin logs at face value without running a physical water-meter gallon-to-revenue audit"
     unless: Store runs 100% cashless card/app payments with immutable merchant-processor deposits matching bank statements over 24+ months.
     instead: "Pull 24 months of municipal water bills, log physical water meter readings concurrently with multi-week coin counts, multiply each washer model's rated gallons-per-cycle by implied turns, and cross-check dryer revenue at ~35% of wash income"
@@ -723,6 +841,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Selecting a parcel for a $3.5M-$6M+ express tunnel car wash based on low land cost or raw AADT traffic counts alone
+    cue: Pay-station queue room holds under 12 cars, or posted speed limit forces drivers to brake hard past the sign.
     forbid: NEVER choose an express car wash site on a 55+ mph highway, on the morning-commute side, or with <300 ft tunnel visibility and <15-car stack just for cheap land
     unless: Site sits inside a captive master-planned retail power center anchored by a top-decile grocer with signalized dual-access ingress.
     instead: Underwrite to PM going-home traffic capture, posted ~35 mph speed (3-5 second decision window), 300-ft tunnel visibility, 15-20+ car stack depth, and 3-mile median HHI >=$65K with >=35% renters
@@ -738,6 +857,7 @@ walls:
     geo: US
     role: cre_developer_builder
     if: Structuring a 3-year bridge loan (or 2+1+1 extension bridge loan) initially hedged with only a 1-to-2-year interest rate cap.
+    cue: Forward SOFR curve climbs while the interest-cap escrow balance sits below six figures before renewal.
     forbid: NEVER price future interest rate cap renewals using historical low-volatility premiums or treat cap extension reserves as a minor operating line item.
     unless: Underlying loan converts automatically to a pre-negotiated fixed-rate takeout with zero DSCR or LTV re-sizing test prior to initial cap expiration.
     instead: Model live forward SOFR volatility quotes for extension cap renewals upfront and escrow the stressed replacement cost at closing before distributing operating cash flow.
@@ -753,6 +873,7 @@ walls:
     geo: US
     role: home_buyer_renovator
     if: Paying a general contractor for multi-trade renovation work involving subcontractors or major supply-house deliveries
+    cue: GC delays handing over material supplier receipts or asks for full draw checks without sub waivers.
     forbid: NEVER issue a progress or final payment to a general contractor without collecting signed lien waivers from both the GC and downstream subs or suppliers
     unless: It is a tiny one-person repair with zero subcontractors and all materials are purchased directly on your own credit card
     instead: Demand a signed conditional lien waiver matching each progress check upon delivery (plus unconditional waivers only after checks clear) covering the GC, subcontractors, and major material suppliers
@@ -768,6 +889,7 @@ walls:
     geo: US
     role: home_buyer_renovator
     if: Buying a renovated flip or older home (30+ years) with cosmetic upgrades and a 15-to-20-year-old roof or original mechanicals
+    cue: Brand-new drywall and quartz sit above gray plastic supply lines or a red-labeled breaker box.
     forbid: NEVER assume a freshly remodeled flip with quartz counters and new drywall is insurable without verifying the electrical panel, piping material, and roof age
     unless: All electrical, supply plumbing, and roofing have documented permits and licensed full replacements verified by an independent inspector and bound by your chosen insurer before closing
     instead: Inspect the breaker box label, exposed plumbing, and roof age immediately, get binding insurance quotes during your inspection period, and demand full replacement if Federal Pacific Stab-Lok, knob-and-tube, polybutylene, or worn shingles appear
@@ -783,6 +905,7 @@ walls:
     geo: US
     role: renter_mover
     if: "Signing the valuation section on an interstate mover's Bill of Lading or digital pickup tablet"
+    cue: Driver hands over a tablet highlighting a free $0.60/lb coverage box to initial before loading starts.
     forbid: NEVER sign the free Released Value Protection waiver on a moving contract assuming standard carrier liability covers the replacement cost of broken or lost items
     unless: You are moving exclusively low-value bulky items whose replacement value is under $0.60 per pound or you hold full-replacement third-party transit coverage
     instead: Keep the federal default Full Value Protection ($6.00/lb minimum shipment valuation or declared lump sum) or purchase separate third-party transit insurance, and verify the valuation selection in writing before loading begins
@@ -798,6 +921,7 @@ walls:
     geo: US
     role: homeowner_driver
     if: You own or are inspecting a home built from the 1950s through the 1980s with a Federal Pacific Electric (Stab-Lok) breaker panel
+    cue: Warm breaker faceplates, faint scorch odor, or dimming lights when high-draw appliances run without tripping.
     forbid: NEVER assume an older Federal Pacific Electric (FPE) Stab-Lok electrical panel is safe just because the breakers never trip.
     unless: If an FPE enclosure has already been professionally retrofitted with a UL-listed modern interior kit or replaced outright, confirm the interior labeling and breaker brand directly.
     instead: Have a licensed electrician inspect the main panelboard and budget immediately to replace an FPE Stab-Lok panel with a modern listed breaker panel.
@@ -812,7 +936,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Prioritizing downside risk mitigation and stress-testing cost versus revenue assumptions on a long-term multifamily hold.
+    cue: Underwriting models cap renovation contingencies tightly while assuming aggressive $150+ monthly post-renovation rent bumps.
     forbid: NEVER treat a projected monthly rent shortfall as equivalent in risk to a one-time renovation cost overrun in value-add sensitivity underwriting.
+    unless: Units are already leased under creditworthy long-term triple-net contracts with zero rollover exposure during the hold.
+    instead: Weight rent-growth sensitivity heavily in hold-period DCF models and stress-test flat or negative rent scenarios against debt coverage.
     why: While a one-time construction cost overrun is absorbed once at completion, even a $100/month rent miss persists across every unit for every month of the entire hold period, permanently eroding NOI and exit valuation.
     proof: "Deko Capital Insights ('Why Value-Add Budgets Fails') contrasts a survivable one-time 10% renovation overrun ($2,200) against a $100/month rent miss, which compounds year after year over the hold and is frequently fatal to the deal."
     src: https://www.youtube.com/watch?v=8ndp5yGEI7A
@@ -824,7 +951,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When locking in a Fannie Mae or Freddie Mac fixed-rate apartment loan carrying yield maintenance during an elevated-rate environment.
+    cue: Borrowers lock 10-year yield-maintenance agency loans at cycle-peak interest rates assuming a 2-year rate-drop refinance exit.
     forbid: DO NOT underwrite an agency fixed-rate commercial loan assuming you can refinance cheaply if market interest rates fall.
+    unless: You plan to hold the asset strictly through maturity or secure an assumable loan buyer in a rising-rate environment.
+    instead: Negotiate shorter prepay lockouts, declining step-down prepayment schedules, or floating-rate debt if expecting an early refi on rate drops.
     why: Unlike residential mortgages, yield maintenance computes your exit penalty from the gap between your note rate, current market rates, and remaining loan years—so when rates drop and you try to refinance, the prepayment penalty actually gets larger to make bondholders whole.
     proof: Elisa Zhang (EZ Financial Independence University) explaining the daily yield-maintenance formula on Fannie/Freddie loans, where falling interest rates trigger larger prepayment penalties upon early exit.
     src: https://www.youtube.com/watch?v=DVr9rbNdenQ
@@ -836,7 +966,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Pricing instant-offer convenience spreads to cover inventory carry risk and AVM variance against MLS alternatives
+    cue: Fee hikes above 7% reduce overall offer acceptance volume while the average repair overrun per closed home climbs steadily.
     forbid: NEVER attempt to cure iBuyer adverse selection solely by raising seller service fees well above traditional brokerage commissions
+    unless: High-fee sellers are strictly bound by verified pre-offer home condition warranties and clawbacks on undisclosed defects.
+    instead: Pair automated offers with mandatory physical pre-purchase inspections, defect deductions, or risk-free marketplace agency routing.
     why: Higher service fees drive sellers with clean, fairly priced homes back to traditional agents, intensifying adverse selection among remaining sellers who accept only when the AVM overbids or hidden defects justify the fee.
     proof: "Mike DelPrete's empirical iBuyer tracking shows service fees hitting 6%–12% (averaging ~8%–9%) failed to prevent losses and forced survivors toward asset-light marketplace pivots after RedfinNow exited."
     src: https://www.mikedp.com/opendoor-ibuyer-business-model-old
@@ -848,7 +981,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When underpinning or jacking a settling mat foundation supported by friction piles in saturated sands above soft or overconsolidated clay
+    cue: Optical survey prisms on the mat register accelerating downward movement within days of opening unballasted perimeter pile casings.
     forbid: DO NOT install deep perimeter retrofit piles near existing friction-pile mats using open-casing drilling or heavy percussion without real-time casing-head ballast and soil-volume-loss controls
+    unless: Temporary casing-head pressure and non-displacement drilling prevent any soil volume loss or pore-pressure drop around existing piles.
+    instead: Use ballasted closed-end drilling, low-vibration methods, and real-time piezometer and settlement interlocks during perimeter piling.
     why: Over-excavation of soil inside casings, clay heave into unballasted open shafts, and drilling vibration densify the loose-to-medium sand bearing stratum directly beneath adjacent friction piles, accelerating the exact settlement the retrofit was built to arrest.
     proof: "Millennium Tower $100M perimeter retrofit (2021): installing 33 of 52 36-in.-diameter steel casings and six 24-in. rock-socketed piles by Shimmick/Legacy Foundations caused ~1 inch of accelerated settlement (~0.5 in. at Mission/Fremont plus another 0.5 in.) from over-excavation volume loss, Old Bay Clay heave into open casings, and vibration-induced sand densification, forcing engineer-of-record SGH to halt work on Aug. 20, 2021 (ENR, Sept. 29, 2021)."
     src: https://www.enr.com/articles/52532-pile-test-likely-for-settling-millennium-tower
@@ -860,7 +996,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing partial-footprint underpinning to arrest tilt on a settled tower where un-retrofitted zones continue consolidating
+    cue: Structural collar designs weld or bolt new rock-socketed piles directly to the old mat without slip sleeves or overload fuses.
     forbid: NEVER jack retrofit piles rigidly onto an existing settling mat foundation without friction-reducing double casings and structural load-limiting fuses
+    unless: The entire building footprint is uniformly underpinned onto bedrock with zero remaining differential consolidation zones.
+    instead: Incorporate slip-coated double casings to decouple upper soil drag and structural load-limiting fuses in the jacking transfer collar.
     why: As un-retrofitted soils continue settling while rock-socketed perimeter piles stay rigid, progressive differential displacement concentrates extreme shear and bending forces into the foundation mat and collar connection unless load-limiting fuses and slip-coated double casings decouple upper soil drag.
     proof: "Millennium Tower retrofit (SGH): to transfer ~18% of the building's 200,000-kip weight onto 52 new 24-in. piles drilled >200 ft to bedrock while resisting future differential settlement across the un-retrofitted footprint, SGH engineered double-cased piles with friction-reducing coatings above rock (preventing load drag into upper soils) and structural fuses in the load-transfer path to prevent overloading the existing 10-ft mat after 14 in. settlement and 14 in. NW tilt by 2016."
     src: https://www.sgh.com/project-story/millennium-tower/
@@ -871,7 +1010,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Budgeting capital requirements and contingency liquidity on a 60% to 70% LTC commercial construction loan.
+    cue: Construction draw logs show contingency reserves depleting faster than percentage-of-completion milestones mid-build.
     forbid: NEVER assume a construction lender will finance mid-project cost overruns at the original loan-to-cost ratio; 100% of any budget overrun must be funded out of pocket by borrower equity.
+    unless: A binding lender modification or committed mezzanine/preferred-equity facility explicitly underwrites cost-overrun debt upsizing.
+    instead: Maintain an unencumbered borrower completion-reserve escrow (10%-20% hard-cost contingency) or GMP contract before closing construction debt.
     why: Construction loans are capped upfront against a fixed-budget LTC constraint, so lenders refuse to upsize debt for mid-build inflation or change orders, squeezing the capital stack and triggering an immediate out-of-pocket cash call on the sponsor.
     proof: "Bill Rapp, CCIM (Medallion Funds) illustrates a $2.0M project at 65% LTC ($1.3M loan / $700k equity) where a 10% ($200k) cost overrun pushes total cost to $2.2M and forces the borrower's required equity up dollar-for-dollar to $900k."
     src: https://www.youtube.com/watch?v=7WqLYvJJ70A
@@ -882,7 +1024,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating market-wide multifamily credit health or pitching syndication safety to LPs using headline bank-book default statistics.
+    cue: Syndication pitch decks cite overall commercial-bank delinquency figures (~1.4%) while borrowing on high-leverage CRE CLO bridge debt.
     forbid: DO NOT use insured-bank multifamily delinquency rates (~1.41%) to gauge distress risk in securitized CMBS or private CRE CLO syndication bridge pools.
+    unless: The specific property carries traditional low-leverage (up to 55% LTV) insured-bank balance-sheet debt rather than securitized debt.
+    instead: Benchmark credit risk directly against debt-bucket peers—tracking CMBS special-servicing rates and CRE CLO distress alongside loan terms.
     why: Traditional banks underwrote lower initial leverage and grant quiet bilateral workout extensions, hiding the severe structural maturity defaults occurring inside non-bank CRE CLO bridge pools and securitized CMBS trusts governed by rigid bond-holder hurdles.
     proof: "The REIT Files contrasts three distinct debt buckets: $667.6B in insured-bank apartment loans had 1.41% delinquency (down from 1.47% in Q1), whereas Trepp securitized multifamily CMBS hit 8.04% delinquency (11.49% special servicing; 81% matured balloons) and 2021–2022 CRE CLO bridge pools hit 28% distress in Credit IQ data—nearly 20x the bank rate."
     src: https://www.youtube.com/watch?v=OrzjEGuHsjY
@@ -893,7 +1038,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When analyzing non-bank bridge loan securitization (CRE CLO) pools for signs of deteriorating multifamily credit quality.
+    cue: Headline CLO delinquency stays flat only because the issuer repeatedly buys troubled loans out of the trust before 60-day triggers.
     forbid: DO NOT treat low early-stage CRE CLO pool distress rates as proof of collateral health while the 2-year reinvestment window is open or while issuers are buying troubled loans out of trusts.
+    unless: The CRE CLO trust has already passed its reinvestment period with zero issuer buyouts and documented healthy organic payoffs.
+    instead: Inspect loan-level CRE CLO servicer tapes for modifications, watchlisted loans, and issuer buyout activity alongside reinvestment end dates.
     why: Once the 2-year reinvestment window closes, healthy loans pay off and leave troubled mortgages concentrated inside the pool, and the moment issuers prioritize conserving liquidity over buying stalled loans out of the trust, headline distress spikes sharply (jumping from 19% to 28%).
     proof: "The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') breakdown of non-bank CRE CLO pool dynamics showing distress jumping from 19% to 28% once reinvestment closes and issuer buyouts stop."
     src: https://www.youtube.com/watch?v=OrzjEGuHsjY
@@ -904,7 +1052,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a contractor encounters rock or unstable strata at post-grading cut-and-fill elevations after bidding against trench-footing plans and disclaimed owner borings
+    cue: Bid drawings label trench footings on deep cut-and-fill sections while geotech logs stop above final subgrade elevation.
     forbid: NEVER waive differing-site-conditions recovery on cut-and-fill projects solely because the contractor skipped pre-bid borings when final subgrade elevations did not exist at bid time
+    unless: Unless pre-bid borings extended to final cut elevations and contract plans expressly required rock excavation at those depths.
+    instead: Preserve differing-site-conditions and Spearin claims by documenting plan footing specs, boring disclaimers, and post-grading rock strata via prompt written notice and RFI logs.
     why: "Where plan details (such as \"trench footing\" sections) affirmatively imply cohesive soil and cut-and-fill grading means the working elevation literally does not exist at bid time, pre-bid inspection cannot discover the rock/shale obstruction and Spearin liability attaches to the owner despite soil disclaimers."
     proof: "Sherman R. Smoot Co. v. State of Ohio, 2000 Ohio App. LEXIS 180: the appellate court reversed judgment against Smoot after rock, coal, and shale forced costly form footings instead of plan-labeled \"trench footings,\" holding that even with a soil-report disclaimer (\"totally at the risk of the Contractor\"), the owner impliedly warranted affirmative plan indications under Spearin and pre-bid site inspection could not reveal conditions at cut-and-fill elevations that did not exist until post-award excavation."
     src: https://www.constructionrisk.com/2011/02/differing-site-conditions-and-lost-productivity-entitle-contractor-to-additional-compensation/
@@ -915,7 +1066,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When acquiring or financing a brownfield parcel where EPA has incurred or is incurring unrecovered Superfund response costs that increase property fair market value
+    cue: Phase I ESA or EPA Superfund docket lists past or ongoing federal removal actions without a recorded 107(r)(2) settlement or comfort letter.
     forbid: "NEVER assume Bona Fide Prospective Purchaser status shields a redeveloped brownfield's appreciated value from an unrecorded EPA Superfund windfall lien"
+    unless: Unless EPA has incurred zero unrecovered response costs at the parcel or all cleanup costs were already recovered prior to closing.
+    instead: Obtain a CERCLA Section 107(r)(2) windfall-lien settlement agreement or EPA waiver before closing and record lien-release terms with title and lenders.
     why: "Even a fully compliant BFPP exempt from personal CERCLA Section 107(a) liability faces a statutory Section 107(r) windfall lien up to the value increase attributable to EPA's cleanup, persisting without statute-of-limitations expiration until satisfied or all response costs are recovered."
     proof: "EPA's Bona Fide Prospective Purchasers and New Amendments to CERCLA memorandum (CERCLA Sections 101(40), 107(r), 107(r)(2), Brownfields Amendments enacted Jan. 11, 2002) confirms a Section 107(r) windfall lien attaches automatically when U.S. response costs are incurred—notwithstanding Section 113 limitations—up to the FMV increase at sale or disposition, requiring a pre-closing Section 107(r)(2) settlement to secure financing."
     src: https://www.epa.gov/sites/default/files/documents/bonf-pp-cercla-mem.pdf
@@ -927,6 +1081,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Awarding trade packages under bid-day deadline pressure by picking the lowest lump-sum subcontractor quote without reading every exclusion, qualification, and Division 01 interface.
+    cue: Lowest bid carries a page of exclusions covering firestopping, backing, or cutting-and-patching at interfaces.
     forbid: NEVER award the lowest subcontractor bid on total price alone without a line-by-line scope-gap audit across adjacent trade boundaries and exclusions.
     unless: Pure unit-price contracts with explicit owner-verified quantities where excluded scope items are separately bid or self-performed under a dedicated allowance.
     instead: "Build a trade-interface scope checklist from the drawings and Division 01 requirements, level every bidder's exclusions side-by-side, and insert explicit plug allowances or pre-award scope addenda for boundary items before signing subcontracts."
@@ -941,6 +1096,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Verifying applicant income during tenant onboarding for residential rentals
+    cue: Paystub net-to-gross math uses round numbers, mismatched fonts, or an HR callback line going to VoIP.
     forbid: NEVER approve a tenant solely on uploaded PDF paystubs or automatically reject small-business employees flagged by static PDF fraud-detection software
     unless: Government housing-voucher tenants whose guaranteed subsidy portion is verified directly via the issuing housing authority portal.
     instead: Verify income at the source via direct bank-account ACH deposit streams or login-based payroll APIs (e.g., The Work Number), and look up employer HR phone numbers independently on corporate registries or LinkedIn instead of dialing numbers on the application.
@@ -956,6 +1112,7 @@ walls:
     geo: US
     role: plumber
     if: Grading long horizontal 3-inch or 4-inch branch drains and building sewers serving 1.28 gpf low-flow water closets
+    cue: Cleanout inspection shows dry toilet paper wads stranded mid-run while water trickles clear past them.
     forbid: DO NOT pitch long horizontal 3-inch or 4-inch DWV building drains steeper than 1/2 inch per foot assuming faster slope prevents clogs
     unless: True vertical stacks (90 degrees) or short 45-degree drop offsets where full-bore gravity momentum carries waste straight down into a swept wye
     instead: Hold a uniform 1/4 inch per foot (2% grade) on 3-inch drains (1/8 inch per foot minimum on 4-inch+ mains), and take elevation changes cleanly via vertical risers or 45-degree offsets.
@@ -971,6 +1128,7 @@ walls:
     geo: global
     role: plumber
     if: Fluxing and sweating Type L or Type M copper domestic water piping, particularly cold-water risers and low-velocity branch lines
+    cue: Green crusty flux drips around cold-water joints and tiny weeping pinholes appear along pipe bottoms.
     forbid: "NEVER swab soldering flux inside the female fitting cup or skip wiping cooled joints and flushing cold-water lines because the flux label reads 'water-soluble'"
     unless: Lead-free brazing on copper-to-copper ACR/medical lines using phosphorus-copper self-fluxing filler rod with nitrogen purge instead of liquid flux
     instead: Brush a thin film of ASTM B813 water-flushable flux onto the outside male pipe end only, wipe cooled joints clean with a damp rag, and thoroughly flush every cold and hot branch immediately after pressure testing.
@@ -986,6 +1144,7 @@ walls:
     geo: global
     role: plumber
     if: Storing or roughing in PEX-A or PEX-B potable water tubing in open-framed new construction, greenhouses, or sunlit mechanical rooms
+    cue: PEX markings look faded or chalky on unshaded framing beside south-facing windows weeks before drywall.
     forbid: NEVER leave PEX tubing stacked outdoors in sunlight or exposed under bright jobsite windows/fluorescent lights past manufacturer UV limits before closing walls
     unless: UV-stabilized oxygen-barrier PEX-AL-PEX composite or HDPE piping explicitly rated and jacketed by the manufacturer for continuous exterior UV exposure
     instead: Keep PEX coils inside opaque UV-blocking black bags until rough-in, sleeve or insulate any exposed mechanical-room runs permanently, and replace any sun-faded or chalky tubing that exceeded the 30-to-60-day UV exposure limit.
@@ -1001,6 +1160,7 @@ walls:
     geo: global
     role: roofer
     if: Installing individual L-shaped metal step flashings where a sloped asphalt shingle roof meets a sidewall, dormer, or chimney chase
+    cue: Fastener heads dimple the vertical leg of step flashing or caulk smears bridge the roof-to-siding joint.
     forbid: DO NOT nail the vertical leg of roof-to-wall step flashing into the vertical wall studs or sheathing
     unless: Separate counterflashing reglets embedded into masonry mortar joints, which attach only to the masonry wall and lap over—without fastening to—the deck-mounted step flashing
     instead: Fasten each interlaced step flashing piece solely to the roof deck at its upper corner (with >=4-inch vertical leg tucked cleanly behind the wall WRB/siding)
@@ -1016,6 +1176,7 @@ walls:
     geo: US
     role: real_estate_broker
     if: "Brokering a Triple Net (NNN) commercial investment sale in a reassessment-on-sale jurisdiction where the purchase price far exceeds the seller's historical tax basis."
+    cue: "Seller's T-12 tax line reflects an old assessment far below the sale price times current county millage."
     forbid: NEVER underwrite NNN tenant rent coverage or close a mid-year commercial sale without modeling post-sale property tax reassessment spikes and PSA CAM true-ups.
     unless: Jurisdictions without sale-triggered reassessment or absolute gross leases with explicit landlord tax-increase absorption.
     instead: "Project the post-sale reassessed tax bill into each tenant's total occupancy cost, audit leases for reassessment-cap clauses, and escrow mid-year CAM/tax reconciliation credits in the PSA."
@@ -1031,6 +1192,7 @@ walls:
     geo: global
     role: real_estate_broker
     if: Touring a listed home or commercial space equipped with Ring doorbells, interior security cameras, baby monitors, or smart speakers.
+    cue: Blue status LEDs glow on porch doorbells, baby monitors, or kitchen counter speakers as buyers walk in.
     forbid: NEVER allow buyers to discuss offer price, walk-away limits, or negotiation strategy inside or on the porch of a listed property during showings.
     unless: Vacant shell buildings with disconnected power and zero seller-owned IoT hardware, though stepping off-site remains free and safer.
     instead: Brief buyers at the curb before entering to keep a strict poker face inside and save all pricing, defect, and strategy debriefs for the car or off-property sidewalk.
@@ -1046,6 +1208,7 @@ walls:
     geo: US
     role: real_estate_broker
     if: Exchanging commercial lease or acquisition LOIs and email counter-terms before formal Purchase and Sale Agreement or lease drafting.
+    cue: "Broker email chains omit 'subject to formal PSA' while asking the seller to pull the listing off market."
     forbid: "NEVER draft or transmit a commercial Letter of Intent (LOI) or \"agreed\" email term thread using definitive binding phrasing without conspicuous non-binding disclaimers."
     unless: Explicitly attorney-drafted binding option agreements or term sheets intended by the principals to be immediately enforceable upon signature.
     instead: "Header every LOI page as a non-binding expression of intent, segregate binding confidentiality/exclusivity clauses explicitly, and avoid \"we have a deal / agreed\" email confirmations prior to counsel review."
@@ -1061,6 +1224,7 @@ walls:
     geo: US
     role: crane_operator
     if: Extending telescopic boom sections on a hydraulic mobile crane while a hook block or overhaul ball hangs near the boom nose
+    cue: Hook block creeps steadily closer to the boom nose sheaves as telescoping sections extend outward.
     forbid: NEVER telescope a hydraulic boom outward or boom down toward minimum clearance without simultaneously paying out hoist line to maintain block-to-tip distance.
     unless: Hoist drum is mechanically slaved or electronically synchronized with boom extension by OEM auto-payout interlocks.
     instead: Pay out load hoist line synchronously as you extend boom sections, keeping at least several feet of vertical clearance below the Anti-Two-Block weight and boom-tip sheaves.
@@ -1076,6 +1240,7 @@ walls:
     geo: US
     role: property_manager
     if: Operating master-metered multifamily properties where monthly municipal water/sewer bills climb unpredictably or eat into NOI.
+    cue: Master water meter spins steadily at 3 AM or monthly sewer bills jump 20% while occupancy stays flat.
     forbid: NEVER swallow master-meter water spikes or rely on RUBS formula splits to mask running toilets and slab leaks across multifamily units.
     unless: Local rent-control or utility regulations explicitly prohibit submetering or third-party water billing, in which case install non-billing flow telemetry solely for leak detection.
     instead: Install daily-reporting smart submeters on unit or cluster risers and set automated 24-hour continuous-flow alerts so maintenance dispatches to fix leaking flappers and supply lines within days rather than months.
@@ -1091,6 +1256,7 @@ walls:
     geo: US
     role: property_manager
     if: Closing annual Common Area Maintenance (CAM) operating expense books for multi-tenant retail, office, or industrial NNN/modified-gross leases.
+    cue: Year-end GL close slips past day 75 while fixed taxes sit inside a 95% variable-expense gross-up.
     forbid: "DO NOT blow past commercial lease CAM reconciliation delivery deadlines or apply uniform gross-up percentages without checking each tenant's specific base-year and audit clauses."
     unless: All leases in the asset are strictly single-tenant absolute NNN with tenant-direct payment of all operating, tax, and insurance bills.
     instead: "Maintain a lease-abstract calendar tracking every tenant's exact reconciliation window (often 90-120 days post-year-end), cap rules, exclusions, and occupancy gross-up formulas, and issue audited true-up statements with backup invoices ahead of cutoff."
@@ -1106,6 +1272,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Experiencing stalled self-storage move-in velocity or rising promotional online move-ins while property taxes and insurance expenses climb
+    cue: In-place rent per square foot drops below street rates as discounted web move-ins stay flat past month nine.
     forbid: NEVER slash in-place rents across the board or leave month-to-month tenants on static annual increase schedules while street rates lag inflation
     unless: Submarket physical occupancy has collapsed below 75% amid an active local price war where churned ECRI tenants cannot be backfilled.
     instead: Separate customer acquisition pricing (promotional online street rates) from systematic Existing Customer Rate Increases (ECRIs) every 6-9 months calibrated to tenant tenure and unit occupancy
@@ -1121,6 +1288,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Acquiring or turning around a neglected zombie laundromat where fewer than 20% of machines are functional or floors/plumbing are severely deteriorated
+    cue: Out-of-order tape covers four out of five washers while floor drains smell sour and lint cakes the ducts.
     forbid: NEVER attempt a piecemeal rolling remodel swapping a few washers at a time while keeping a broken store open if fewer than 20% of machines work
     unless: Store is already generating positive cash flow with >70% operational machines and only needs a targeted bank of oversized 60-80 lb extractors.
     instead: Execute a planned 1-3 month full shutdown and complete retool (upgrading machines, bulkheads, floors, and lighting at once) and relaunch cleanly targeting $1,000/month per washer
@@ -1136,6 +1304,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Operating an express tunnel Unlimited Wash Club targeting 60-75% recurring revenue while variable chemical, water, and power costs run $2-$5 per car
+    cue: Chemical drums empty faster per car than titration logs predict while failed-card declines top 5% monthly.
     forbid: NEVER incentivize gross membership sign-ups with flat sales commissions or run tunnel chemical injectors without weekly titration and Cost-Per-Car audits
     unless: Wash operates strictly as a high-ticket pay-per-wash ($20-$30+) full-service model with zero unlimited monthly subscriptions.
     instead: "Track wash-frequency cohorts against your site's per-car variable cost ($2-$5/car), tune injector tips and seasonal chemistry (salt vs bug formulas), and tie manager incentives to net retention plus automated failed-card dunning"
@@ -1151,6 +1320,7 @@ walls:
     geo: US
     role: cre_developer_builder
     if: Building a commercial (office, retail, or industrial) DCF pro forma to project NOI, Net Effective Rent, and terminal reversion value.
+    cue: Pro forma NOI drops sharply in rollover years because TI and leasing commissions sit inside OpEx lines.
     forbid: NEVER bury Tenant Improvements (TI) and Leasing Commissions (LC) inside above-the-line operating expenses or omit multi-generation renewal TI/LCs from DCF cash flows.
     unless: Pure NNN single-tenant ground lease where zero landlord TI/LC obligations exist through the reversion horizon.
     instead: Model TIs and LCs explicitly below the NOI line as capital leasing costs across new and renewal lease generations while tracking Net Effective Rent (NER) separately.
@@ -1166,6 +1336,7 @@ walls:
     geo: global
     role: first_time_founder
     if: You are choosing a walk-in retail, coffee, or restaurant storefront and comparing rent across opposite sides of the same street.
+    cue: One sidewalk stays shaded and empty at 8 AM or 5 PM while pedestrians crowd the sunny curb across the street.
     forbid: DO NOT pick a cheaper storefront across the street without counting foot traffic on both sidewalks at your actual operating hours.
     unless: Unless your business is strictly appointment-only or delivery-driven with zero reliance on walk-in impulse traffic.
     instead: Stand outside and count pedestrian passersby on both sides during morning, lunch, and evening windows—picking the side anchored by sun/shade patterns, transit stops, and easy parking.
@@ -1181,6 +1352,7 @@ walls:
     geo: US
     role: first_time_founder
     if: You run a daily-route trades, hauling, or mobile service business where one vehicle is your entire revenue engine.
+    cue: Marketplace truck shows fresh undercoating over frame rust, weeping transmission seals, or patchy service logs.
     forbid: "DO NOT buy a beat-up $5,000 marketplace clunker work truck if a single breakdown cancels your week's billed jobs."
     unless: Unless you are mechanically skilled enough to do same-night repairs yourself and keep a cheap backup vehicle ready.
     instead: Skip both $80k brand-new trucks and worn-out clunkers; target clean, pre-electronic or fleet-liquidated used trucks (such as Penske or Enterprise liquidations) or lightly used warranted models, and inspect them with a mechanic.
@@ -1196,6 +1368,7 @@ walls:
     geo: US
     role: first_time_founder
     if: You are signing a commercial sublease or taking over a previously built-out retail or restaurant unit.
+    cue: Sublease omits landlord consent, ADA grandfathering verification, or end-of-term demolition carve-outs.
     forbid: DO NOT assume a second-generation space or sublease protects you from surprise code upgrades, demolition bills, or sudden lockouts.
     unless: "Unless you negotiate an explicit Non-Disturbance Agreement (NDA) with the landlord, cap code-compliance work on the landlord, and confirm surrender in \"broom-clean\" current condition."
     instead: "Strike \"compliance with laws\" and \"return to original condition\" demolition clauses, verify master-tenant rent payment status, and obtain direct written landlord consent before moving in."
@@ -1211,6 +1384,7 @@ walls:
     geo: US
     role: home_buyer_renovator
     if: Under contract on an existing home and scheduling due diligence before the inspection contingency expires
+    cue: Seller disclosure lists prior plumbing repairs or roof patches while insurance quotes wait until final week.
     forbid: "NEVER wait until the week of closing to shop homeowners insurance or skip pulling the property's 7-year C.L.U.E. claims report"
     unless: The property is brand-new construction on newly subdivided land with zero prior residential insurance policies or claim history
     instead: Request the 7-year LexisNexis C.L.U.E. loss-history report from the seller on day one and bind full replacement-cost insurance quotes early—demanding proof of repair or concessions if prior water claims appear
@@ -1226,6 +1400,7 @@ walls:
     geo: US
     role: renter_mover
     if: Shopping apartment buildings where water, gas, or trash are not billed directly by the municipal utility to an individual unit meter
+    cue: Lease addendum calculates water and trash by unit square footage or occupant count instead of meter ID.
     forbid: DO NOT compare base rents without checking whether utilities are sub-metered or billed via a Ratio Utility Billing System (RUBS)
     unless: All utilities are either individually sub-metered to your unit or flat-rate included in the base rent with a written cap
     instead: Ask in writing whether the building uses RUBS (Ratio Utility Billing System), request the past 12 months of unit utility statements, and budget shared building spikes into your true monthly housing cost
@@ -1241,6 +1416,7 @@ walls:
     geo: global
     role: plumber
     if: Winterizing hose bibb isolation ball valves, irrigation backflow assemblies, or unheated crawlspace/garage branch shutoffs ahead of hard freezes
+    cue: Outdoor brass ball valve handle sits perpendicular at 90 degrees after fall blow-out with caps still threaded.
     forbid: NEVER leave outdoor or unconditioned brass ball valves fully closed over winter after blowing down or draining seasonal water lines
     unless: Upstream main shutoff valves holding active domestic house pressure behind the seat that must remain sealed tight against frost-free sillcocks or open drains
     instead: Drain and blow down the line, then cycle every brass ball valve to a 45-degree half-open position so residual water trapped behind the ball cavity can drain and expand safely without dead-heading the body.
@@ -1256,6 +1432,7 @@ walls:
     geo: US
     role: renter_mover
     if: Applying for competitive apartments that charge non-refundable application or admin fees per adult applicant
+    cue: Listing agent pushes an instant $75 non-refundable portal fee without stating your queue position in writing.
     forbid: NEVER pay a non-refundable $40-$100 apartment application fee blindly without confirming in writing that you are first in line or refunded if denied before screening
     unless: The jurisdiction enforces strict reusable screening reports or prohibits non-refundable fees when prior applications are pending
     instead: Ask management in writing how many pending applications sit ahead of yours, confirm whether fees are refunded if the unit leases before your credit report is pulled, and verify local statutory fee caps first

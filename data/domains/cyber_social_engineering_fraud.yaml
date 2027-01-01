@@ -1,5 +1,6 @@
 domain: cyber_social_engineering_fraud
 pillar: 01-computing-and-math
+env: hybrid
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When designing antitrust class-action damage allocations or economic incidence models for ascending English auctions charging both buyer premiums and seller commissions.
+    cue: "Damage report multiplies fixed buyer's-premium percentage times winning hammer price without testing whether hammer bids fell proportionally."
     forbid: "DO NOT model buyer's-premium increases in ascending-bid English auctions as direct unshifted overcharges borne by winning buyers when estimating antitrust damages."
+    unless: The market uses posted-price retail or sealed-bid rules with inelastic supply where buyer premiums cannot be shaded out of bids.
+    instead: Measure buyer-premium incidence empirically via hedonic/hammer-price regressions against commission schedules and allocate settlement shares by true price incidence.
     why: "In standard private-value English auctions, rational bidders shade maximum bids downward by the full buyer's premium (bidding v/1.1 for a 10% premium), shifting nearly the entire fee incidence onto sellers' hammer prices—meaning settlements paying buyers 5% overcharges misallocate seller losses."
     proof: "Ashenfelter & Graddy (NBER w10795, 2004): in In Re Auction Houses Antitrust Litigation ($512M total settlement; $256M each), buyers were allocated 5% overcharges vs. 1% for sellers despite empirical wine-auction data showing a 10% buyer's premium lowered hammer prices by ~10%, shifting incidence to sellers."
     src: https://www.nber.org/system/files/working_papers/w10795/w10795.pdf
@@ -30,6 +34,7 @@ walls:
     geo: US
     role: futures_options_trader
     if: Evaluating an external fund or managed account claiming steady 10%-12% annual returns with ultra-low volatility via equity collars or options arbitrage.
+    cue: Monthly return sheet shows zero or near-zero negative months and a Sharpe ratio >3 while claiming an equity collar options strategy.
     forbid: NEVER allocate capital to a fund whose reported Sharpe ratio and drawdown smoothness exceed theoretical bounds of its stated options strategy.
     unless: Returns are verified by an independent PCAOB-inspected custodian directly connected to regulated clearinghouse settlement logs.
     instead: Replicate the stated strategy (e.g., split-strike conversion) via independent Monte Carlo bounds and require verifiable clearinghouse trade confirms.
@@ -43,7 +48,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When charging a defendant under Washington RCW 9.35.020(1) who unlawfully obtained one victim's credit card and made four separate purchases with it at a retail store."
+    cue: Charging sheet lists multiple RCW 9.35.020(1) counts sharing the exact same victim card number and date range of possession.
     forbid: NEVER split repeated fraudulent uses of a single stolen payment card obtained in one course of conduct into multiple RCW 9.35.020(1) identity theft counts.
+    unless: "Each count involves distinct victims' financial information or separate independent acquisitions separated in time and purpose."
+    instead: Charge a single identity theft count under RCW 9.35.020(1) for the course of conduct with one card and charge separate substantive theft counts per purchase.
     why: "The statutory unit of prosecution under RCW 9.35.020(1) is a single course of proscribed conduct—obtaining, possessing, using, or transferring the victim's financial information with criminal intent—not each discrete transaction; multiplying identity theft counts per card use violates constitutional double jeopardy and forces appellate reversal."
     proof: State v. Leyda (Wash. Sup. Ct., Alexander, C.J., reversing 3 of 4 second-degree identity theft counts under RCW 9.35.020 while affirming third-degree theft counts)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -54,7 +62,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When charging check-and-refund fraud where the defendant fabricated a driver's license and counterfeit checks under a real-sounding common name without accurate SSN, DOB, or address data."
+    cue: Indictment relies solely on a common first/last name on a fake check with fabricated license numbers and no matching DOB or SSN.
     forbid: NEVER prosecute 18 U.S.C. § 1028A(a)(1) aggravated identity theft solely on a fake ID and counterfeit checks bearing a common name shared by real people.
+    unless: The counterfeit document pairs the name with a genuine DOB, SSN, license number, or address belonging to that specific real person.
+    instead: "Corroborate the fake ID against specific unique identifiers (real SSN, DOB, driver's license number, or address) tied to an identifiable victim before charging § 1028A."
     why: "Section 1028A(a)(1) requires using a means of identification of a specific real person; merely using a common name like \"Marcus Jackson\" that happens to belong to real individuals without coupling it to sufficient correct distinguishing information fails the statutory element and causes reversal on appeal."
     proof: "United States v. Mitchell, 518 F.3d 230 (4th Cir. 2008) (reversing § 1028A(a)(1) conviction where defendant used false ID and counterfeit checks in the name \"Marcus Jackson\")"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -65,7 +76,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When assessing federal criminal liability under 18 U.S.C. § 1028A for bank fraud executed using a deceased person's SSN and state identification card."
+    cue: Defense memo argues § 1028A cannot apply because the named SSN holder died years prior to the fraudulent bank account opening.
     forbid: NEVER assume that impersonating a deceased individual shields a fraudster from federal aggravated identity theft liability under 18 U.S.C. § 1028A.
+    unless: The defendant had no knowledge that the SSN or identification number belonged to an actual person (living or deceased).
+    instead: Treat impersonation of deceased victims using real SSNs/IDs as full aggravated identity theft exposure under § 1028A when screening or charging cases.
     why: "Opening fraudulent checking accounts and passing counterfeit checks in the name of a deceased person still constitutes both bank fraud and aggravated identity theft under § 1028A, as confirmed by the Seventh Circuit's affirmance of both the § 1028A conviction and sentence."
     proof: United States v. LaFaive, 618 F.3d 613 (7th Cir. 2010) (affirming § 1028A conviction and sentence where defendant assumed identity of sister Phyllis Click, who died in 1990)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -76,7 +90,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When prosecuting § 1028A(a)(1) cases where a defendant submitted counterfeit Social Security or alien registration cards combining their own name with another person's ID number."
+    cue: Case file proves a counterfeit SSN card was used for work but contains zero evidence showing the defendant knew the digits were non-fictitious.
     forbid: NEVER treat 18 U.S.C. § 1028A(a)(1) aggravated identity theft as strict-liability when a defendant uses counterfeit ID numbers without proof they knew a real person owned them.
+    unless: Evidence proves the defendant bought, stole, or verified the number from real-person records or used it after learning it belonged to someone.
+    instead: Prove mens rea—via admissions, stolen-record sourcing, or repeated victim-matched PII—that the defendant knew the ID number belonged to a real person.
     why: "As a matter of ordinary English grammar, the statutory mens rea \"knowingly\" modifies \"of another person,\" so proving only that the fabricated ID numbers happened to belong to real individuals without proving the defendant actually knew they belonged to another person defeats the mandatory 2-year consecutive sentence."
     proof: "Flores-Figueroa v. United States, No. 08-108 (U.S. Supreme Court, May 4, 2009) (reversing Eighth Circuit where defendant used own name with others' SSN/alien registration numbers)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -87,7 +104,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Charging or modeling federal criminal liability across identity theft (§ 1028(a)(7)), access device fraud (§ 1029(a)(3)), and aggravated identity theft (§ 1028A).
+    cue: Indictment pairs § 1028(a)(7) and § 1028A over identical victim PII and transaction dates, inviting a Blockburger double-jeopardy motion.
     forbid: NEVER expect convictions under both 18 U.S.C. § 1028(a)(7) and 18 U.S.C. § 1028A to both survive to judgment for the same identity-theft conduct.
+    unless: The § 1028(a)(7) count rests on a separate predicate offense or distinct identity-theft episode independent of the § 1028A predicate.
+    instead: Structure charging and sentencing expectations around § 1029 access-device fraud plus § 1028A without double-counting § 1028(a)(7) for the same conduct.
     why: Even after a jury convicts on all three counts, entering judgment on both general identity theft (§ 1028(a)(7)) and aggravated identity theft (§ 1028A) triggers double-jeopardy dismissal of the § 1028(a)(7) count, leaving judgment only on access device fraud (§ 1029(a)(3)) and § 1028A.
     proof: United States v. Jai Devon Lee, No. 16-11007 (11th Cir. July 18, 2018) (post-conviction dismissal of 18 U.S.C. § 1028(a)(7) count on double-jeopardy grounds while entering judgment on § 1029(a)(3) and § 1028A for 101 months imprisonment).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -98,7 +118,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defending or assessing criminal liability for wire fraud or mortgage fraud where the defrauded lender failed to perform basic due diligence.
+    cue: "Defense discovery requests target the victim underwriter's personal checklists to argue the victim was careless in approving the loan."
     forbid: NEVER rely on victim or counterparty negligence in verifying false representations as a defense to federal wire fraud or mortgage fraud.
+    unless: Evidence shows the victim explicitly authorized or knew the true facts beforehand, negating any scheme to deceive rather than mere negligence.
+    instead: "Contest intent to defraud or objective materiality using industry-wide standards rather than attacking the individual victim's lack of due diligence."
     why: "Under Ninth Circuit precedent, victim negligence is legally not a defense to wire fraud, rendering evidence of an individual lender's negligent verification or underwriting inadmissible at trial to excuse fraudulent misrepresentations."
     proof: United States v. Nicholas Lindsey, No. 14-10004 (9th Cir. Feb. 27, 2017) (holding negligence is not a defense to wire fraud and evidence of lender negligence is inadmissible as a defense to mortgage fraud).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -109,7 +132,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating or litigating wire fraud charges where the target institution deliberately ignored red-flag information during transaction approval.
+    cue: Trial strategy centers on proving a loan officer ignored obvious red flags in borrower tax forms to defeat wire fraud charges.
     forbid: "DO NOT assume a counterparty's intentional disregard of contradictory information negates criminal liability for wire fraud or mortgage fraud."
+    unless: The evidence establishes the counterparty knowingly colluded in creating the false statement, shifting focus to lack of intent to deceive that counterparty.
+    instead: Exclude victim-specific willful blindness arguments and evaluate materiality strictly by whether statements could objectively influence a reasonable lender.
     why: Even when a defrauded lender goes beyond negligence and intentionally disregards relevant information, that intentional disregard is not a defense to wire fraud, and courts exclude evidence of individual lender intentional disregard as inadmissible.
     proof: United States v. Nicholas Lindsey, No. 14-10004 (9th Cir. Feb. 27, 2017) (holding intentional disregard of relevant information is not a defense to wire fraud and evidence of intentional disregard by lenders is inadmissible).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -120,7 +146,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Contesting the materiality element in a federal wire fraud or mortgage fraud prosecution based on how the specific recipient handled the misrepresentation.
+    cue: Motion in limine seeks to admit specific lender approval logs solely to show the misrepresentation failed to matter to that lender.
     forbid: "NEVER use an individual victim's or specific lender's actual verification behavior to try to disprove the materiality of a fraudulent statement."
+    unless: The prosecution opens the door by arguing actual subjective reliance by that specific individual witness at trial.
+    instead: "Anchor materiality defenses on objective market-wide underwriting rules (whether a reasonable decision-maker would care) instead of one recipient's behavior."
     why: "Because wire fraud materiality is judged objectively rather than by a particular victim's actual reliance or laxity, evidence of individual lender behavior is legally inadmissible to disprove that a false representation was material."
     proof: United States v. Nicholas Lindsey, No. 14-10004 (9th Cir. Feb. 27, 2017) (holding evidence of individual lender behavior is not admissible to disprove materiality).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -131,7 +160,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Assessing or litigating materiality in wire fraud or mortgage fraud where industry-wide underwriting or verification norms bear on objective influence.
+    cue: Opposition brief cites victim-negligence exclusion precedent to blanket-bar expert testimony on standard mortgage underwriting criteria.
     forbid: DO NOT equate inadmissible individual-victim behavior with general industry standards when evaluating or excluding materiality evidence in wire fraud.
+    unless: "Both parties stipulate to exclude materiality disputes or the evidence strictly addresses general market norms rather than one lender's acts."
+    instead: Separate admissible objective industry underwriting standards (e.g., Fannie Mae/industry guidelines) from barred individual lender conduct in motions and briefs.
     why: While individual lender behavior is inadmissible to disprove materiality, general lending standards across the industry are admissible to disprove materiality, so conflating the two improperly bars valid objective materiality evidence or admits barred victim-specific conduct.
     proof: United States v. Nicholas Lindsey, No. 14-10004 (9th Cir. Feb. 27, 2017) (distinguishing inadmissible individual lender behavior from admissible evidence of general lending standards in the mortgage industry on materiality).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -142,7 +174,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Receiving distributions from an investment advisor or broker-dealer scheme that exceed the original cash principal invested.
+    cue: Account statements show steady double-digit returns regardless of market volatility while redemptions come from commingled bank wires.
     forbid: NEVER assume that good-faith lack of knowledge of a Ponzi scheme shields excess payouts from regulatory or receiver clawback.
+    unless: Withdrawn funds strictly do not exceed verified original cash principal and the relevant jurisdiction recognizes a good-faith value defense for principal.
+    instead: Perform independent third-party custody/audit verification before investing, and reserve net-winner clawback exposure whenever withdrawals exceed principal.
     why: State securities regulators and court-appointed receivers can maintain actions against even innocent Ponzi victims under uniform securities statutes to disgorge unreasonable profits above principal, leaving recipients liable to repay withdrawn gains subject only to equitable setoffs.
     proof: "Oklahoma Department of Securities ex rel. Faught v. Blair (Okla. Sup. Ct.) — holding the Oklahoma Department of Securities and court-appointed receivers may sue innocent victims of Marsha Schubert's $200M+ Ponzi scheme to recover unreasonable profits above principal"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -153,7 +188,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A school, nonprofit, or third-party donee accepts monetary gifts from an individual or limited partnership later placed into SEC/CFTC receivership.
+    cue: Unsolicited major gift arrives from an opaque limited partnership or fund manager under SEC investigation without verified underlying assets.
     forbid: NEVER assume charitable donations or gifts from a donor are immune from receivership recovery if funded by Ponzi proceeds.
+    unless: The donor transferred genuine earned income or verified non-Ponzi assets outside applicable fraudulent-transfer lookback periods.
+    instead: "Screen large non-arm's-length donor gifts via AML/source-of-wealth checks and segregate restricted reserves until statutory clawback windows expire."
     why: "Because Ponzi operators fund distributions and personal gifts using later investors' capital rather than genuine investment earnings, equity receivers can pursue clawback actions against donees for gift transfers and survive motions to dismiss."
     proof: "Hecht v. Malvern Preparatory School, 716 F. Supp. 2d 395 (E.D. Pa. 2010) — denying Malvern Preparatory School's motion to dismiss the Receiver's suit seeking Ponzi proceeds donated as gifts from Joseph Forte, L.P."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -164,7 +202,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Receiving sales commissions from cold-calling or marketing private placements whose issuer lacks legitimate operating cash flow.
+    cue: Private placement memoranda promise high fixed yields while marketing staff are paid high commissions directly out of incoming investor escrow.
     forbid: "NEVER assume sales commissions earned as an employee are safe from receiver recovery when the employer's sole cash flow is Ponzi fundraising."
+    unless: The issuer demonstrates genuine revenue-generating operations independent of investor inflows and the commissions reflect fair market value.
+    instead: Verify independent audited operating revenues and FINRA/SEC broker-dealer registration before accepting placement-fee or commission compensation.
     why: "When an issuer's only cash flow comes from defrauded investors solicited via misleading private placement memoranda and brochures, a court-appointed receiver can sue sales employees to recover paid commissions and defeat Rule 12(c) dismissal on the pleadings."
     proof: "Cobalt Multifamily Investors I, LLC v. Arden (S.D.N.Y.) — denying in part sales employee Brett Stone's Rule 12(c) motion for judgment on the pleadings against Receiver's commission clawback suit (related to SEC v. Cobalt Multifamily Investors I, Inc., 06-CV-2360, and United States v. Shapiro, 06-CR-357)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -175,7 +216,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Serving as prime broker or margin counterparty to a fund concealing large trading losses while raising new investor capital.
+    cue: Hedge fund posts massive margin wire deposits funded directly from new subscription accounts while hiding drawdowns in off-platform reports.
     forbid: "NEVER treat margin payments into a hedge fund's prime-brokerage account as insulated from bankruptcy fraudulent-transfer avoidance."
+    unless: "The prime broker establishes statutory good-faith without inquiry notice under 11 U.S.C. § 548(c) / § 550(b) and trades at arm's length."
+    instead: Enforce real-time NAV/prime-brokerage position reconciliation and halt margin acceptance if fund investor inflows contradict reported trading losses.
     why: "A bankruptcy trustee can target margin deposits from a loss-hiding fund as transfers made with actual intent to hinder, delay, or defraud creditors under 11 U.S.C. § 548(a)(1)(A) and pursue the prime broker as an \"initial transferee\" under § 550(a) if good faith is not established."
     proof: "Gredd v. Bear, Stearns Securities Corp. (In re Manhattan Investment Fund Ltd.), 310 B.R. 500 (Bankr. S.D.N.Y. 2002) & Bear, Stearns Securities Corp. v. Gredd, No. 07 Civ. 2511 (S.D.N.Y. Dec. 17, 2007) — $141.4M margin transfers survived dismissal and drew summary judgment in 359 B.R. 510 (aff'd in part, rev'd in part)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -186,7 +230,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A Chapter 11 or bankruptcy trustee moves for summary judgment under 11 U.S.C. § 548(a) and state fraudulent-transfer law against Ponzi transfer recipients.
+    cue: Defense strategy banks on jury sympathy over personal good faith despite an established criminal or civil Ponzi presumption.
     forbid: "DO NOT expect to defeat a Ponzi trustee's fraudulent-transfer clawback at trial when transfers occurred during an established Ponzi scheme."
+    unless: Genuine factual disputes exist over whether the enterprise operated as a Ponzi scheme or whether the transferee gave reasonably equivalent value.
+    instead: Evaluate settlement early using net-equity principal-minus-withdrawals math rather than counting on a jury trial to preserve Ponzi fictitious profits.
     why: Courts resolve fraudulent-transfer avoidance of Ponzi-era transfers on summary judgment without reaching a jury trial, enabling bankruptcy estates to enforce parallel federal and state clawback statutes directly against transferees.
     proof: "Johnson v. Neilson (In re Reed E. Slatkin), No. 06-56334 (9th Cir. May 6, 2008) — affirming summary judgment avoiding transfers made during Slatkin's Ponzi scheme under 11 U.S.C. § 548(a) and Cal. Civ. Code § 3439.04(a)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -197,7 +244,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Unpaid tax obligations are unlawfully disguised and retained through false tax returns filed via U.S. mail and moved across borders.
+    cue: Offshore wire transfers move cash equivalent to unreported gross receipts immediately after mailing falsified corporate tax returns.
     forbid: NEVER assume retained unpaid tax liabilities fall outside federal international money-laundering statutes simply because no external cash was newly stolen.
+    unless: The tax position is non-fraudulent and no false returns or mail/wire fraud scheme was used to conceal or retain the tax liability.
+    instead: Remediate and disclose unpaid tax liabilities through voluntary tax counsel before moving retained funds internationally across borders.
     why: "Unpaid taxes disguised and retained by mailing false tax returns legally qualify as \"proceeds\" of mail fraud under 18 U.S.C. § 1956(a)(2), exposing cross-border transfers of retained revenue to federal international money-laundering prosecution."
     proof: "United States v. Yusuf, 536 F.3d 178 (3d Cir. 2008) — vacating District Court pretrial dismissal and holding unpaid taxes unlawfully disguised and retained via mailed false returns are \"proceeds\" of mail fraud under 18 U.S.C. § 1956(a)(2)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -208,7 +258,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When collecting commercial vendor invoices from a business division of an entity that enters Chapter 11 amidst Ponzi allegations.
+    cue: "Small routine invoice payments arrive late or from an affiliate treasury account within 90 days of the parent entity's Chapter 11 filing."
     forbid: DO NOT assume small ordinary-course trade payments from an operating division are shielded from Chapter 11 preference suits if the parent ran a Ponzi scheme.
+    unless: Payments occurred outside the 90-day preference period (1 year for insiders) or fall squarely within contemporaneous exchange / new-value defenses.
+    instead: Track 90-day preference-window receipts from financially troubled counterparties, document strict ordinary-course terms, and hold reserves for § 547 demands.
     why: Even routine small-dollar disbursements ($1,595 from Aloha Leasing) attract 11 U.S.C. § 547(b) preference clawback actions by the Chapter 11 trustee, forcing trade creditors and suppliers into contested summary judgment litigation over whether § 547(c)(2) ordinary-course defenses apply in a Ponzi scheme.
     proof: Breeden v. Northeast Binding Systems (In re The Bennett Funding Group, Inc.), 253 B.R. 316 (Bankr. N.D.N.Y. 2000) ($1,595 Aloha Leasing vendor payment litigated under §§ 547(b) and 547(c)(2) with Matsushita and Danka supporting).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -219,7 +272,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating a feeder fund or sub-advised strategy whose underlying manager foregoes 2-and-20 fees and uses a captive or obscure audit firm.
+    cue: Fund waives 2-and-20 fees, lists a tiny unknown accounting firm with no PCAOB inspection, and bars direct prime-broker custody checks.
     forbid: "NEVER treat a manager's waiver of standard performance fees or a brand-name feeder-fund wrapper as investor alignment when the broker and auditor lack independence."
+    unless: Assets are custodied at an independent regulated prime broker and audited by a PCAOB-inspected firm with direct trade-confirm verification.
+    instead: "Independently verify trade execution against prime-broker/exchange clearing records and audit the auditor's PCAOB registration and peer-review history."
     why: Waiving lucrative performance fees psychologically disarms sophisticated allocators while letting the operator avoid prime-broker custody checks and route billions through feeder wrappers backed by empty audit files.
     proof: "SEC OIG Report Case No. OIG-509 (2009) detailed how billion-dollar feeder funds (such as Fairfield Sentry) funneled capital to Madoff while Madoff waived hedge-fund fees (claiming he was \"not greedy\" and lived on commissions), relied on tiny related-party auditor Friehling & Horowitz whose workpapers contained zero GAAS audit work, and showed the secretive hedge fund improbably subsidizing his market-making desk."
     src: https://www.sec.gov/files/oig-509-exec-summary.pdf
@@ -230,7 +286,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a finance or treasury employee initially suspects an executive email is phishing and is invited onto a video call with multiple familiar leaders to reassure them.
+    cue: Urgent confidential M&A wire request jumps from suspicious email to an unscheduled multi-exec video call where participants avoid off-script small talk.
     forbid: NEVER treat a multi-participant live video conference showing familiar executives and colleagues as independent verification for out-of-policy wire transfers.
+    unless: Dual-authorization uses cryptographic out-of-band approval workflows bound to pre-enrolled hardware keys rather than live video/voice presence.
+    instead: Require out-of-band cryptographic hardware MFA approvals or callbacks to a pre-registered corporate directory number before releasing any wire transfer.
     why: Simultaneous synthetic video and voice clones of multiple colleagues exploit human social-proof instincts to override valid initial phishing skepticism, even though every other face on the call is fabricated.
     proof: MIT AI Risk Database Incident 634 (2024) documented that in January 2024 a Hong Kong finance worker at Arup suspected a phishing email from the UK CFO, joined a group video call where every other participant (the CFO and colleagues) was an AI deepfake synthesized from public footage, and executed 15 wire transfers totaling HK$200M (~$25.6M USD) across five bank accounts with zero corporate IT breach.
     src: https://airisk.mit.edu/ai-incidents/634-alleged-deepfake-cfo-scam-reportedly-costs-multinational
@@ -241,7 +300,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When major trophy estates hit an overheating auction market after a prolonged period of rigid, cartel-enforced commission schedules.
+    cue: Competitors abruptly converge on identical published commission tiers during a downturn while secretly granting foundation gifts to trophy estates in booms.
     forbid: DO NOT assume price-fixing cartels collapse during recessions and survive booms when evaluating antitrust risk in consignment-driven auction markets.
+    unless: Commission schedules are genuinely set independently with zero competitor coordination and zero side-deal collusion audits.
+    instead: Monitor both recessionary price-floor agreements and boom-time covert rebates, charity offsets, or side-letter fee waivers in antitrust compliance audits.
     why: "Contrary to textbook predictions, severe downturns drove Sotheby's and Christie's into collusion in 1993-1995, whereas the 1997 upturn created high-margin estate prizes too lucrative not to cheat on via covert charity donations and fee waivers, blowing open the cartel."
     proof: "Ashenfelter & Graddy (NBER Working Paper w10795, 2004): documented that the 1993-1995 downturn birthed the Sotheby's-Christie's cartel, which unraveled in early 1997 during the art boom when Sotheby's waived fees on the Loeb estate and Christie's retaliated with a foundation donation."
     src: https://www.nber.org/system/files/working_papers/w10795/w10795.pdf
@@ -254,6 +316,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Authenticating cast or minted gold bullion bars thicker than foil using a handheld XRF gun at the counter or estate intake.
+    cue: "XRF gun reads 99.99% Au instantaneously on a 1 oz or 1 kg bar, while the bar's thickness or acoustic ring sounds duller than pure gold."
     forbid: NEVER clear a thick gold bullion bar as pure 999.9 Au solely from a handheld XRF analyzer reading without deep-body testing.
     unless: Testing thin bullion foils, rolled sheet, or surface plating thickness under 50 micrometers where XRF penetration spans the full cross-section.
     instead: Pair XRF surface screening with bulk electromagnetic resistivity testing (such as a Sigma Metalytics PMV PRO External Bridge up to 45 mm) or full-depth ultrasonic testing.
@@ -269,6 +332,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Verifying high-value 1 oz to 1 kg gold bars where visual dimensions and weight appear consistent with mint specifications.
+    cue: Water-displacement test lands near 19.3 g/cm3, yet an ultrasonic gauge reads ~5,180 m/s sound velocity or shows a mid-bar echo reflection.
     forbid: NEVER rely on Archimedes water-displacement specific gravity alone to rule out a tungsten-cored gold bar.
     unless: Checking cast jewelry or irregular hollow pieces lacking parallel flat faces needed for ultrasonic transducer coupling, where destructive drill/melt assay is required.
     instead: Measure full-thickness acoustic transit velocity and internal boundary echoes using an ultrasonic flaw/thickness gauge coupled with acoustic gel.
@@ -284,6 +348,7 @@ walls:
     geo: global
     role: frequent_traveler
     if: Using an overseas ATM or card reader that displays two prompts or color-coded buttons after you select a cash amount
+    cue: ATM displays a bright green Guaranteed Rate button next to a muted or red Decline Conversion option, followed by a second confirmation popup.
     forbid: "NEVER tap green 'Yes/Continue/Guarantee Rate' prompts on a foreign ATM without reading every conversion screen word-for-word"
     unless: Home-country ATMs displaying no foreign exchange rate or dual-currency choice
     instead: "Press the red/Decline/Without Conversion button on both the initial screen and any 'Are you sure?' follow-up prompt so the terminal bills in local currency"
@@ -299,7 +364,9 @@ walls:
     geo: global
     role: everyday_consumer
     if: "Receiving an inbound phone call whose caller ID displays your exact bank's name, 800-number, or local police precinct"
+    cue: "Inbound caller displaying your bank's 800-number creates urgent fraud-freeze pressure and asks you to read back an SMS one-time passcode."
     forbid: DO NOT trust inbound caller ID as proof of identity or read back one-time passcodes during an incoming call
+    unless: You independently initiated the outbound call by dialing the verified official number printed on the back of your card or statement.
     instead: Treat any incoming security call as untrusted, hang up without confirming details, and place a fresh outbound call to the number on the back of your card
     why: Fraudsters trivially spoof caller ID metadata to display the exact fraud-line number printed on your debit card while coaching you to read SMS login codes that authorize account takeover
     proof: FCC caller ID spoofing advisories and FTC Consumer Sentinel data document bank impersonators spoofing real card-back numbers in nearly $1B of 2025 business impersonation losses
@@ -312,7 +379,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When training supervised detectors on targeted enterprise emails alongside victim LinkedIn metadata
+    cue: Validation F1 drops slightly whenever LinkedIn profile embeddings or job-title metadata are concatenated to email stylometry features.
     forbid: DO NOT assume adding LinkedIn social-profile features improves ML spear-phishing classifiers over pure email stylometry
+    unless: Controlled out-of-time ablation tests empirically demonstrate lower false-positive and false-negative rates with social features included.
+    instead: Prioritize high-signal email header, link-graph, and pure stylometric features, and run ablation checks before shipping social-profile enrichment features.
     why: "On Symantec's dataset of 4,742 targeted and 9,353 non-targeted emails across 14 organizations, combining LinkedIn social features with email stylometry yielded 97.76% accuracy, whereas dropping social features raised accuracy to 98.28%, proving profile features degraded classifier signal."
     proof: Analyzing Social and Stylometric Features to Identify Spear phishing Emails (arXiv:1406.3692v1)
     src: http://arxiv.org/abs/1406.3692v1
@@ -323,7 +393,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When budgeting defensive controls against phishing in operational enterprise environments
+    cue: Annual phishing simulation click rates plateau or fluctuate randomly across cohorts regardless of how recently employees completed training modules.
     forbid: NEVER rely on compliance-mandated anti-phishing training to measurably lower employee click rates or raise reporting rates
+    unless: Training is strictly treated as a regulatory checkbox with technical controls (FIDO2 MFA, mail filtering) carrying actual risk reduction.
+    instead: Invest budget in technical phishing defenses—hardware FIDO2/WebAuthn MFA, DMARC/DKIM enforcement, and browser link isolation—over compliance training.
     why: In a large-scale operational reproduction (N = 12,511 at a US fintech firm), training interventions produced no statistically significant effect on click rates (p=0.450) or reporting rates (p=0.417), yielding negligible effect sizes.
     proof: "Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale (arXiv:2506.19899v3)"
     src: http://arxiv.org/abs/2506.19899v3
@@ -334,7 +407,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating organizational temporal resilience where employee reports precede clicks in live campaigns
+    cue: Dashboard attributes sharp drops in late-stage phishing clicks to training completion even though SOC analysts quarantined the campaign after the first report.
     forbid: "DO NOT attribute early-report \"inoculation\" patterns during phishing campaigns to prior employee training programs"
+    unless: Randomized controlled trials isolate the training cohort from automated IOC quarantine and natural peer-warning effects.
+    instead: Deploy one-click email report buttons wired to automated SOAR inbox-purge and domain-block pipelines to amplify fast peer reporting directly.
     why: While 36–55% of campaigns exhibited inoculation patterns where reports preceded clicks, operational trials across N = 12,511 employees demonstrated that training did not significantly improve organizational-level temporal protection.
     proof: "Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale (arXiv:2506.19899v3)"
     src: http://arxiv.org/abs/2506.19899v3
@@ -345,7 +421,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When triaging external emails sent to guessed corporate address permutations derived from public employee OSINT (e.g., LinkedIn).
+    cue: Mail logs show rapid bursts of 550 User Unknown bounces across First.Last / FLast permutations from an external consumer webmail IP, stopping on one hit.
     forbid: NEVER dismiss targeted, linkless, attachment-free corporate emails containing meaningless text as harmless typos or broken spam.
+    unless: The mail gateway uses catch-all / uniform bounce handling or the message is confirmed from an internal automated health-check monitor.
+    instead: Configure SMTP gateways to suppress distinguishing user-enumeration cues and alert SOC when external senders probe multiple corporate email permutations.
     why: "Senders testing address permutations observe SMTP 510 or 550 invalid-address bouncebacks; the single non-bouncing message silently confirms a valid corporate mailbox and reveals the employee's internal username/handle, which often maps directly to other enterprise systems for follow-on targeting."
     proof: "Targeted single-word corporate-name email sent from external Gmail across LinkedIn-derived recipient guesses to isolate non-bouncing mailbox handle in Security.SE #245438."
     src: https://security.stackexchange.com/questions/245438/what-is-the-purpose-of-a-targeted-email-without-any-meaningful-content
@@ -358,6 +437,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Evaluating whether to pay a restoration house to laser-weld metal back onto worn lugs of a vintage watch acquired for resale.
+    cue: Lug chamfers look razor-sharp while spring-bar holes sit abnormally close to the lug tip or show a faint heat halo under a 10x loupe.
     forbid: NEVER send an over-polished vintage watch out for laser welding right before listing it without factoring the purist discount and mandatory disclosure.
     unless: Heirloom or historically important damaged cases restored transparently for a private client who intends to wear and keep the watch rather than flip it.
     instead: Sell the over-polished watch honestly in raw condition or, if laser-welded for structural salvage, disclose the added non-factory metal explicitly in writing.
@@ -373,6 +453,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Screening Chinese export porcelain, European ceramics, or fine pottery for invisible rim chips, hairline fills, and oversprayed repairs.
+    cue: Porcelain shows zero UV fluorescence, yet raking side-light reveals slight orange-peel gloss sheen or cold-glaze seam edges over a rim curve.
     forbid: NEVER certify antique porcelain or pottery as 100% unrestored solely because nothing glows under a 365 nm UV blacklight.
     unless: Gross amateur epoxy mends where bright UV fluorescence already confirms the presence of non-original resin filler.
     instead: Combine 365 nm UV screening with raking bright-white illumination, tactile sheen checks, and safe non-destructive hardness/glaze continuity inspection along rims and handles.
@@ -388,6 +469,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Evaluating 18th- or 19th-century case furniture, desks, or chests for original surface integrity, spot repairs, or married elements.
+    cue: French-polished casework gleams uniformly in daylight, yet 365 nm UV shows cool bluish-white or dead patches instead of warm orange shellac glow.
     forbid: NEVER assume an antique wood furniture finish is original period French polish without checking fluorescence uniformity under 365 nm UV light.
     unless: "Pieces finished solely in linseed oil or beeswax without shellac, which will not exhibit shellac's characteristic orange UV fluorescence."
     instead: Sweep all panels, aprons, and drawer fronts under UV light to confirm continuous warm orange-to-peach natural shellac glow versus dull brown, milky, or blue-green synthetic patches.
@@ -403,6 +485,7 @@ walls:
     geo: global
     role: frequent_traveler
     if: Selecting the cheapest connecting itinerary on an online travel agency or flight meta-search site mixing carriers
+    cue: Booking summary mixes unrelated airlines with a footnote like self-transfer or separate tickets and lacks a single alliance PNR.
     forbid: NEVER book a multi-leg itinerary on a cheap flight aggregator without checking whether it secretly spliced two separate tickets
     unless: "Booking directly on an airline's own website where all segments share a single ticket number and protected connection"
     instead: "Filter out 'self-transfer' / 'virtual interline' results, check baggage-recheck disclaimers before paying, and verify single-ticket pricing directly with the airline"

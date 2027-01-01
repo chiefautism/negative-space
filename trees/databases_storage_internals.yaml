@@ -24,6 +24,7 @@ stages:
         harness: sql_db_repro
         stpa: bad_timing
         if: When executing ALTER TABLE ... DROP CONSTRAINT or marking a constraint NOT ENFORCED while clients execute INSERT ... ON CONFLICT ON CONSTRAINT or infer unique constraints.
+        cue: Migration drops a unique constraint or alters it NOT ENFORCED while application logs or query stats still show INSERT ... ON CONFLICT queries.
         forbid: NEVER drop a unique/table constraint or set it to NOT ENFORCED while any active or previous application revision uses ON CONFLICT arbitration on it.
         unless: Every running and rollback-eligible application revision has stopped issuing INSERT ... ON CONFLICT targeting that constraint.
         instead: Deploy application code removing ON CONFLICT references to the constraint across all active and rollback-eligible instances first, then drop or disable the constraint.
@@ -39,6 +40,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: "When adding a new value to a PostgreSQL ENUM type whose members have semantic order used in inequality queries (such as status < 'approved')."
+        cue: Migration runs ALTER TYPE ... ADD VALUE without BEFORE or AFTER while codebase queries filter that enum with <, >, or BETWEEN.
         forbid: NEVER run ALTER TYPE ... ADD VALUE without an explicit BEFORE or AFTER placement clause on an ordered PostgreSQL enum.
         unless: The new enum variant is strictly intended to sort after all existing values and is never compared with inequality operators against later-added members.
         instead: "Always specify BEFORE '<existing>' or AFTER '<existing>' in ALTER TYPE ... ADD VALUE, or model ordered statuses using an explicit integer or lookup-table rank column."
@@ -54,6 +56,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When executing Squawk-approved two-phase constraint additions (e.g., ADD CONSTRAINT ... NOT VALID) on a table with concurrent long-running queries or open transactions.
+        cue: DDL migration executes ADD CONSTRAINT ... NOT VALID with lock_timeout = 0 while pg_stat_activity shows multi-minute idle-in-transaction sessions.
         forbid: DO NOT assume a migration passing Squawk lint—such as ADD CONSTRAINT ... CHECK (...) NOT VALID—is safe to run without lock_timeout.
         unless: The table is newly created or has zero concurrent traffic and no long-running queries capable of holding conflicting locks.
         instead: "Wrap every ALTER TABLE ... ADD CONSTRAINT ... NOT VALID in a short SET LOCAL lock_timeout (e.g., '2s') with a bounded retry loop so an AccessExclusiveLock waiter never queues traffic behind long queries."
@@ -69,6 +72,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Defining non-INTEGER PRIMARY KEY columns in standard SQLite tables without WITHOUT ROWID or STRICT modifiers.
+        cue: SQLite CREATE TABLE declares a TEXT or composite PRIMARY KEY without NOT NULL, WITHOUT ROWID, or STRICT table modifiers.
         forbid: DO NOT omit NOT NULL on PRIMARY KEY columns in standard SQLite rowid tables expecting NULLs to be rejected.
         unless: The table is defined with WITHOUT ROWID or STRICT, or the PRIMARY KEY column explicitly includes NOT NULL.
         instead: Explicitly declare NOT NULL on every non-INTEGER PRIMARY KEY column in SQLite tables, or define the table with STRICT or WITHOUT ROWID.
@@ -84,6 +88,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Authoring SECURITY DEFINER functions in PostgreSQL clusters where untrusted roles can define operators in a schema included in search_path.
+        cue: CREATE FUNCTION ... SECURITY DEFINER omits SET search_path = pg_catalog while evaluating +, =, or || without OPERATOR(pg_catalog.+).
         forbid: NEVER rely on unqualified operators such as + inside SECURITY DEFINER functions without pinning search_path or using OPERATOR(pg_catalog.+).
         unless: Every operator and object reference in the body is explicitly schema-qualified (e.g., OPERATOR(pg_catalog.+)) and untrusted roles have zero CREATE privileges on search_path schemas.
         instead: Pin SET search_path = pg_catalog, pg_temp (or trusted schemas with pg_temp last) directly in the CREATE FUNCTION ... SECURITY DEFINER header and schema-qualify operators.
@@ -99,7 +104,10 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: When executing automated schema DDL followed immediately by inserts shortly after bootstrapping TiDB 2.1.7 through 3.0.0-beta.1.
+        cue: "Automated integration setup scripts fail sporadically with \"table doesn't exist\" on the very first INSERT immediately after CREATE TABLE."
         forbid: DO NOT assume a successful CREATE TABLE statement in a newly bootstrapped TiDB cluster guarantees immediate table existence for subsequent inserts.
+        unless: "The cluster runs a patched TiDB release past bug #10410 or waits for schema lease synchronization after cluster bootstrap."
+        instead: "Poll information_schema.tables or retry transient \"table doesn't exist\" errors with backoff after DDL on newly bootstrapped TiDB 2.1.x/3.0.0-beta clusters."
         why: "A bootstrap race condition (bug #10410) allows CREATE TABLE to return success while immediate INSERT queries fail with \"table ... doesn't exist\" before schema metadata finishes propagating."
         proof: "Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 3.2 (\"Created Tables May Not Exist\", bug #10410 on `create table cats`)."
         src: https://jepsen.io/analyses/tidb-2.1.7
@@ -112,7 +120,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Tightening or expanding database schema/catalog RBAC permissions when downstream pipelines query system metadata views to build edge configs
+        cue: A catalog query returns duplicate rows for the same column name across replica schemas before a config push rolls out.
         forbid: NEVER query database catalog metadata tables like ClickHouse system.columns without an explicit database predicate or feed unchecked query rows into fixed-capacity proxy parsers
+        unless: The querying DB role has read grants scoped strictly to a single schema and the downstream parser safely rejects oversized payloads.
+        instead: Filter system.columns queries with an explicit database predicate and enforce explicit bounds checks instead of unwrap() in downstream config parsers.
         why: Unqualified system-catalog queries silently multiply output cardinality the moment permission grants expose shadow/replica schemas, blowing past downstream preallocation limits and creating intermittent global oscillation during rolling database permission deployments.
         proof: "Cloudflare postmortem analysis (November 18, 2025; 11:05–17:06 UTC): granting ClickHouse read permissions on underlying r0 tables caused `SELECT name, type FROM system.columns WHERE table = 'http_requests_features'` (missing a database filter) to emit duplicate rows, exceeding a hardcoded 200-feature limit in Rust fl2_worker_thread (`Result::unwrap()` panic, 5xx across ~20% of web traffic) while 5-minute staggered node rollouts caused global oscillation mistaken for a DDoS."
         src: https://roundz.ai/blog/postmortem-deep-dive-cloudflare-november-2025-outage
@@ -125,6 +136,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Migrating an eventually consistent CRDT or gossip-replicated state engine (such as SQLite/cr-sqlite) between wire or storage schema versions via transitional dual-write mode.
+        cue: Dual-write migration logs show delete tombstones for unseen keys emitted only in v2 frames while v1 readers still serve stale local entries.
         forbid: NEVER roll out a dual-write distributed state format migration that records tombstones for previously unseen keys exclusively in the new schema format.
         unless: Both legacy and new schema writers emit symmetric tombstones and dual-read merges reconcile tombstones across both formats until migration finishes.
         instead: Emit symmetric tombstones in both legacy and new CRDT schema formats throughout the dual-write migration window until all peers drain legacy state.
@@ -140,6 +152,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Embedding local SQLite state caches inside node daemons whose binary also serves health-check, status, or diagnostic subcommands.
+        cue: Daemon entrypoint executes CREATE/ALTER TABLE migrations on DB open unconditionally, including inside --health or CLI status subcommands.
         forbid: NEVER run automatic schema migrations on database connection-open inside a daemon binary that is also invoked by out-of-band health checks or CLI probes.
         unless: Read-only health checks and diagnostic subcommands open SQLite strictly in read-only mode (?mode=ro) and bypass all migration hooks.
         instead: Run schema migrations exclusively from a dedicated startup/migration entrypoint under an exclusive lock and open SQLite with SQLITE_OPEN_READONLY (?mode=ro) in health checks and CLI probes.
@@ -156,6 +169,7 @@ stages:
         geo: global
         role: sre_dba_sysadmin
         if: Deploying schema migrations against live, high-traffic PostgreSQL tables
+        cue: Migration script executes ALTER TABLE without SET lock_timeout while pg_stat_activity contains long-running reporting queries.
         forbid: NEVER execute production PostgreSQL DDL (even metadata-only ALTER TABLE ADD COLUMN) without an explicit short lock_timeout.
         unless: Scheduled offline maintenance windows where all application and analytics traffic to the cluster has been drained.
         instead: "Wrap DDL in SET LOCAL lock_timeout = '2s' and SET LOCAL statement_timeout = '30s', catching SQLSTATE 55P03 in the migration runner to back off and retry cleanly."
@@ -171,7 +185,10 @@ stages:
         harness: sql_db_repro
         stpa: bad_timing
         if: When altering an existing PostgreSQL view with ALTER VIEW ... SET (security_invoker = true) in environments with live or rollback-eligible app revisions.
+        cue: Migration SQL runs ALTER VIEW SET (security_invoker = true) without matching GRANTs or a rollback script for older app roles.
         forbid: DO NOT enable security_invoker = true via ALTER VIEW ... SET while older application revisions lacking direct table privileges or RLS access still query the view.
+        unless: All live and rollback-eligible application roles already possess identical underlying table grants and RLS policies as the view owner.
+        instead: Grant direct SELECT and RLS privileges to all active roles first, or deploy a parallel v2 view with security_invoker = true and switch traffic via blue-green rollout.
         why: Setting security_invoker = true switches underlying table privilege checks and row-level security evaluation from the view owner to the caller, causing permission errors or altered row sets, and rolling back the application code does not restore the previous view options.
         proof: "Squawk rule ban-alter-view-options: ALTER VIEW v SET (security_invoker = true) and rollback persistence asymmetry"
         src: https://github.com/sbdchd/squawk/blob/master/docs/docs/ban-alter-view-options.md
@@ -184,7 +201,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When running ALTER VIEW ... SET or RESET on security_barrier or check_option for a view queried or written to by existing client revisions.
+        cue: View DDL alters security_barrier or check_option in-place while old app containers stay live or writable view paths exist.
         forbid: NEVER reset security_barrier or alter check_option on an active PostgreSQL view without verifying caller-supplied function predicates and view write paths.
+        unless: No rollback-eligible application version queries or writes through the view and all caller-supplied functions are verified leakproof.
+        instead: Create a new versioned view with updated security_barrier or check_option settings and migrate callers atomically, keeping the legacy view intact for rollbacks.
         why: Changing security_barrier shifts when view conditions execute relative to caller-supplied functions—affecting information exposure and query performance—while changing check_option can reject writes through the view that previously succeeded, even after an application rollback.
         proof: "Squawk rule ban-alter-view-options: ALTER VIEW v RESET (security_barrier) and check_option write rejection"
         src: https://github.com/sbdchd/squawk/blob/master/docs/docs/ban-alter-view-options.md
@@ -197,7 +217,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Executing queries on SQLite 3.23.0 or newer that reference TRUE or FALSE in expressions against tables containing columns named TRUE or FALSE.
+        cue: Queries filtering WHERE col = TRUE return rows where col is 0 or match rows where a column named true equals col.
         forbid: NEVER name a SQLite table column TRUE or FALSE in schemas queried with boolean literals.
+        unless: No table in the query FROM or JOIN scope defines any column named TRUE or FALSE.
+        instead: Rename boolean columns away from reserved keywords (e.g., is_true, flag_false) or use integer literals 1 and 0 instead of TRUE and FALSE.
         why: Although SQLite 3.23.0 introduced TRUE and FALSE as keyword aliases for integers 1 and 0, backwards compatibility forces SQLite to resolve TRUE and FALSE as column identifiers whenever columns with those names exist, silently evaluating the column values instead of boolean constants.
         proof: "SQLite Quirks §3.1 (SQLite 3.23.0, 2018-04-02 backwards-compatibility rule: columns named TRUE or FALSE override keyword literals)"
         src: https://www.sqlite.org/quirks.html
@@ -210,7 +233,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When designing relational schemas or migrating MySQL applications with parent-child foreign key constraints to TiDB.
+        cue: DELETE on a parent row succeeds with zero constraint errors despite matching child rows remaining in child tables.
         forbid: DO NOT rely on declared SQL FOREIGN KEY constraints in TiDB to enforce referential integrity at runtime.
+        unless: Running TiDB v6.6.0+ with tidb_enable_foreign_key = ON and foreign_key_checks = ON verified in cluster config.
+        instead: Enforce referential integrity in application transactions, scheduled audit jobs, or upgrade to a TiDB version with active foreign key enforcement.
         why: Although TiDB accepts foreign key syntax in table definitions without failing, the database does not enforce foreign key constraints on writes or deletes, silently allowing orphaned or inconsistent child rows.
         proof: "Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1.1 (\"Consistency\": \"although TiDB supports foreign key constraints, the database does not actually enforce them\")."
         src: https://jepsen.io/analyses/tidb-2.1.7
@@ -824,6 +850,7 @@ stages:
         stpa: wrong_regime
         confirmations: 3
         if: Executing DuckDB queries combining partitioned window functions (`row_number() OVER (PARTITION BY ... ORDER BY ...)`), `QUALIFY`, and a final `ORDER BY` on high-memory multi-core Linux VMs, even with `temp_directory` enabled and `threads` reduced per `duckdb/duckdb#8135`.
+        cue: EXPLAIN ANALYZE shows nested WINDOW and ORDER_BY operators holding huge intermediate buffers while temp_directory sees minimal spill I/O.
         forbid: Do not assume setting `memory_limit` below 50% of host RAM (`200GB` on 500GB), configuring `temp_directory` for disk spilling, and capping `threads` to 16 prevents DuckDB OOM errors on `QUALIFY` + partitioned `row_number()` + `ORDER BY` queries.
         unless: Inputs are processed in bounded partition batches whose per-thread sort and window state fits comfortably inside memory_limit.
         instead: Chunk inputs by partition key or replace global row_number() OVER (...) + QUALIFY with a two-stage external sort or ARG_MAX aggregation so intermediate buffers stay within memory_limit.
@@ -840,6 +867,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Writing queries with lateral column alias references in the SELECT list over joins or wide/evolving Parquet schemas where a joined relation may define a column with the same identifier.
+        cue: SELECT projection defines expr AS col and immediately reuses col in a later expression while joining an upstream table that also has col.
         forbid: NEVER reuse an upstream or joined table column name as a lateral SELECT alias referenced by subsequent expressions in the same SELECT projection list.
         unless: The SQL dialect forbids lateral SELECT alias references or every table column is explicitly table-qualified and aliases use distinct prefixes.
         instead: Compute derived columns in a preceding CTE/subquery (or use globally unique alias names never colliding with upstream columns) before referencing them in sibling SELECT expressions.
@@ -855,6 +883,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Promoting a cardinality-tested DuckDB window/sort workload from an Apple Silicon workstation (10 CPUs, 64GB RAM) to a high-vCPU cloud instance (`n2-highmem-64`, `threads=16`).
+        cue: Query passes cleanly on a 10-core macOS laptop with low concurrency, then spikes resident memory erratically as threads scales to 16+ on Linux.
         forbid: Do not treat successful execution of a partitioned `row_number()` + `QUALIFY` + `ORDER BY` DuckDB query on a smaller workstation (10-CPU, 64GB macOS M1 Max) as proof it will not OOM when scaled to a 64-CPU, 500GB Linux cloud VM.
         unless: Production deployments cap DuckDB SET threads to match the tested workstation core count and scale memory_limit proportionally.
         instead: Benchmark DuckDB window/sort queries at the target production vCPU count (or explicitly cap SET threads) because per-thread operator buffers scale with thread count.
@@ -870,7 +899,10 @@ stages:
         harness: crypto_poc_script
         stpa: wrong_regime
         if: Evaluating outsourced encrypted databases supporting arbitrary range queries under honest-but-curious server threat models.
+        cue: Design doc relies on order-preserving encryption or unpadded searchable range indexes assuming an honest-but-curious server lacks auxiliary data.
         forbid: DO NOT assume encrypted range-query indexes resist reconstruction simply because the server lacks an auxiliary dataset.
+        unless: Both access patterns and exact response volumes are hidden via oblivious padding, or the threat model fully trusts the storage server.
+        instead: Pad query volumes, obfuscate range boundaries via ORAM + differentially private dummy records, or compute range predicates inside client-side/TEE enclaves.
         why: Overlapping range-query access patterns constrain element orderings mathematically, allowing full numerical domain reconstruction without prior distributions.
         proof: "Kellaris, Kollios, Nissim, and O'Neill established generic reconstruction attacks against range-query outsourced databases from access-pattern observations."
         src: https://simonoya.com/files/oya-2021-08-usenix.pdf
@@ -883,6 +915,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Operating multi-terabyte partitioned PostgreSQL clusters at thousands of TPS with parameterized queries or major-version upgrades
+        cue: pg_stat_statements shows mean_plan_time exceeding mean_exec_time across heavily partitioned tables while backend CPU hits 100%.
         forbid: NEVER let PostgreSQL prepared statements default to custom-plan re-planning on high-TPS multi-partition tables or rebuild parent indexes serially on multi-TB partitions
         unless: Tables have very few uniform partitions (< 8) and child indexes are pre-built concurrently prior to partition attachment.
         instead: Configure plan_cache_mode = force_generic_plan where partition pruning is static (or avoid excessive custom re-planning) and build partition indexes CONCURRENTLY per child before ATTACH PARTITION.
@@ -898,6 +931,7 @@ stages:
         harness: sql_db_repro
         stpa: overdone
         if: Designing high-update transactional schemas and cross-datacenter physical replication topologies on PostgreSQL heap storage
+        cue: pg_stat_user_tables shows n_tup_hot_upd near zero relative to n_tup_upd, alongside surging WAL generation bytes per logical row update.
         forbid: NEVER add secondary indexes to write-heavy PostgreSQL tables without accounting for physical ctid index-rewrite amplification and physical WAL replication volume
         unless: Updates never modify indexed columns and PostgreSQL consistently executes Heap-Only Tuple (HOT) updates on the same heap page.
         instead: Drop unnecessary secondary indexes on high-churn tables, set fillfactor < 100 to preserve Heap-Only Tuple (HOT) updates, and use BRIN or partial indexes where selective.
@@ -912,6 +946,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Operating large PostgreSQL tables with background pruning or orphan-cleanup daemons on long-lived indexes without periodic structural checks.
+        cue: Cleanup cron deletes records based on index-only absence checks on a large table that has never been verified with bt_index_check.
         forbid: DO NOT run automated garbage-collection jobs that delete rows inferred as unreferenced from index lookups without verifying heap-to-index consistency via amcheck.
         unless: Periodic amcheck (bt_index_parent_check with heapallindexed => true) continuously verifies zero heap-index corruption prior to GC runs.
         instead: Run pg_amcheck (bt_index_check / bt_index_parent_check) continuously on critical indexes and cross-check heap tuples via sequential or primary-key confirmation before executing automated cleanup deletes.
@@ -929,6 +964,7 @@ stages:
         geo: global
         role: backend_db_engineer
         if: running high-volume INSERT workloads on a PostgreSQL table with a random UUIDv4 primary key and full_page_writes enabled
+        cue: WAL bytes per inserted row jump ~3x immediately after each checkpoint while B-tree index size bloats far faster than table heap pages.
         forbid: DO NOT assume PostgreSQL heap tables protect random UUIDv4 primary keys from severe B-tree WAL and index bloat
         unless: the entire B-tree index fits within shared_buffers between checkpoints or total insert volume is negligible
         instead: use sequential BIGINT IDENTITY keys or time-ordered UUIDv7 so B-tree inserts remain localized on the hot rightmost leaf page
@@ -946,6 +982,7 @@ stages:
         geo: global
         role: backend_db_engineer
         if: running high-throughput UPDATE workloads on PostgreSQL tables with multiple secondary indexes
+        cue: n_tup_hot_upd / n_tup_upd sits near 0% and every single-row UPDATE generates multiple 8 KB index page full-page writes in WAL.
         forbid: NEVER index frequently mutated columns on update-heavy PostgreSQL tables without accounting for non-HOT secondary index write amplification
         unless: updates never touch any indexed column and heap pages maintain sufficient free space (fillfactor < 100) for HOT updates
         instead: avoid indexing volatile columns, lower table fillfactor to preserve Heap-Only Tuple (HOT) headroom on heap pages, or split hot mutable attributes into a separate narrow table
@@ -960,6 +997,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When operating latency-sensitive production PostgreSQL clusters (such as trading systems) with HA failover timers.
+        cue: pg_stat_statements_info.dealloc climbs rapidly alongside periodic sub-second LWLock query-latency spikes on high-cardinality dynamic SQL.
         forbid: Do not leave `pg_stat_statements` tracking enabled for all queries by default in production PostgreSQL clusters when you are not actively investigating an issue.
         unless: "Queries are strictly parameterized (preventing unique-query-text hash explosions) and pg_stat_statements.track / max are benchmarked within the workload's tail-latency budget."
         instead: Set pg_stat_statements.track = top (or none outside active investigation windows on ultra-low-latency primaries) and enforce parameterized queries to prevent hash-table LWLock contention.
@@ -975,7 +1013,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When a MergeTree table contains JSON columns (enabling canHaveDynamicColumns) and a query references any column absent from the static schema.
+        cue: Query profile logs show metadata reads across every JSON column path-and-type stream on a query naming an absent column.
         forbid: NEVER query non-static column names on tables with JSON columns expecting untouched JSON columns to be skipped during query analysis.
+        unless: All queried columns exist in the static table schema or the table contains zero JSON columns.
+        instead: Query explicit static columns or typed JSON subcolumn paths (e.g., json_col.key) and reject queries referencing non-existent top-level column names.
         why: Because JSON columns act as opaque placeholders for dynamic subcolumns, querying any column not in the static schema triggers reading the path-and-type index stream of every JSON column in the table during query analysis.
         proof: "ClickHouse/ClickHouse#54864 (RFC: Semistructured Columns, Section 3)"
         src: https://github.com/ClickHouse/ClickHouse/issues/54864
@@ -988,7 +1029,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Writing DuckDB SQL queries that combine USING SAMPLE with a WHERE filter, with or without a JOIN clause
+        cue: Queries combining USING SAMPLE with a selective WHERE filter intermittently return zero rows on non-empty filtered sets.
         forbid: NEVER assume DuckDB USING SAMPLE executes after WHERE like LIMIT, nor expect consistent WHERE ordering across JOIN and non-JOIN queries
+        unless: The query intentionally samples the unfiltered population first or includes a JOIN where WHERE already precedes USING SAMPLE.
+        instead: Wrap the filtered query inside a subquery or CTE before applying USING SAMPLE, e.g., SELECT * FROM (SELECT ... WHERE ...) USING SAMPLE 1.
         why: Without a JOIN, DuckDB evaluates USING SAMPLE immediately after FROM and before WHERE even though syntax forces it after WHERE/GROUP BY; selective filters then drop the sampled rows and yield empty results, whereas adding a JOIN flips precedence to FROM -> JOIN -> WHERE -> USING SAMPLE.
         proof: "duckdb/duckdb#10988 (reproduced): FROM df SELECT df.i WHERE df.i > 8 USING SAMPLE 1 on range(10) returns no rows most of the time, unlike LIMIT 1 which always returns 1 row."
         src: https://github.com/duckdb/duckdb/issues/10988
@@ -1001,7 +1045,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Querying semi-structured PostgreSQL `json` fields in multi-table joins where `ANALYZE` runs after table growth or data skew
+        cue: EXPLAIN ANALYZE estimates exactly 0.1% of table rows on json filters despite actual selectivity differing by orders of magnitude.
         forbid: NEVER filter high-frequency PostgreSQL queries on unindexed json column expressions assuming ANALYZE statistics prevent nested-loop plan flips
+        unless: The table uses jsonb with functional B-tree indexes or extended statistics on the queried path, preventing 0.1% default estimates.
+        instead: Extract high-frequency filter keys into typed generated columns or jsonb with B-tree/GIN expression indexes so ANALYZE collects real histograms.
         why: Because `ANALYZE` skips `json` key/value distributions, the planner anchors cost estimates on a static 0.1% selectivity guess—driving join cardinality errors of orders of magnitude that trigger sudden nested-loop join collapses as outer tables grow.
         proof: "Heap / Malisper PostgreSQL engineering autopsy: PostgreSQL does not collect histograms or MCVs for `json` columns and instead assumes any `json` filter matches a hardcoded `0.1%` magic selectivity regardless of whether real selectivity is `80%` or `0.0001%`; at Heap, this forced catastrophic nested-loop join flips (10 ms to 10 min) until nested loops were globally disabled."
         src: https://malisper.me/the-four-horsemen-behind-thousands-of-postgres-outages/
@@ -1015,6 +1062,7 @@ stages:
         geo: global
         role: sre_dba_sysadmin
         if: Creating or rebuilding indexes concurrently on live PostgreSQL production tables
+        cue: After a cancelled or timed-out CREATE INDEX CONCURRENTLY, pg_index still lists the index with indisvalid = false and idx_scan = 0.
         forbid: NEVER assume a failed or timed-out CREATE INDEX CONCURRENTLY rolled back cleanly without checking pg_index.indisvalid.
         unless: Offline tables created in a fresh migration before traffic hits them, where standard transactional CREATE INDEX rolls back atomically.
         instead: Run CREATE INDEX CONCURRENTLY outside transaction blocks on an un-pooled connection with timeout exemptions, and query pg_index WHERE NOT indisvalid afterward to DROP INDEX CONCURRENTLY any failed ghost index before retrying.
@@ -1346,6 +1394,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: When running PostgreSQL 12.3 at SERIALIZABLE isolation expecting Serializable Snapshot Isolation (SSI) to enforce total transaction order.
+        cue: SHOW server_version reports PostgreSQL 12.3 (or unpatched <12.4) running SERIALIZABLE workloads with concurrent read-then-insert predicates.
         forbid: NEVER assume PostgreSQL 12.3 SERIALIZABLE guarantees true serializability or prevents G2-item anti-dependency cycles without empirical cycle testing.
         unless: The PostgreSQL cluster is patched to >= 9.5.23 / 10.14 / 11.9 / 12.4 / 13.0 and verified against multi-transaction wr+rw dependency-cycle tests.
         instead: Upgrade PostgreSQL past the August 2020 SSI patch (12.4+) before relying on SERIALIZABLE for write-skew safety, and validate workloads with indirect wr+rw cycle tests.
@@ -1363,6 +1412,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: A PostgreSQL stored function written in LANGUAGE sql begins with LOCK TABLE ... IN EXCLUSIVE MODE followed by an INSERT/DML statement and is called concurrently
+        cue: Stored function declared LANGUAGE sql begins with LOCK TABLE ... IN EXCLUSIVE MODE followed immediately by INSERT or UPDATE on that table.
         forbid: NEVER put LOCK TABLE ... IN EXCLUSIVE MODE before an INSERT inside a PostgreSQL LANGUAGE sql function to serialize concurrent upserts
         unless: The function is authored in LANGUAGE plpgsql (so statements plan sequentially rather than in a single SQL-function parse batch) and an AccessExclusive/Exclusive table lock is intended.
         instead: Replace LOCK TABLE + INSERT in LANGUAGE sql functions with atomic INSERT ... ON CONFLICT upserts, or use LANGUAGE plpgsql when explicit table locking is required.
@@ -1378,6 +1428,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: "Querying MongoDB documents without explicitly setting `readConcern` to `\"majority\"` or `\"linearizable\"`."
+        cue: MongoDB client queries omit readConcern on a replica set, leaving local/read-uncommitted reads exposed whenever a primary steps down.
         forbid: "DO NOT assume MongoDB's default read concern prevents applications from reading uncommitted or later-aborted state."
         unless: The application explicitly tolerates dirty or later-rolled-back reads (such as approximate telemetry or non-critical UI counters).
         instead: "Set readConcern: \"majority\" on reads that must never observe rolled-back writes (or \"linearizable\" for single-document real-time reads against the primary)."
@@ -1393,6 +1444,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: "Wrapping operations in MongoDB's session/transaction API on a database or collection handle that already specifies `readConcern: \"linearizable\"` or `\"majority\"`."
+        cue: Code sets readConcern linearizable on the collection handle, then opens session.withTransaction() without passing transaction readConcern.
         forbid: NEVER assume database-level or collection-level `readConcern` settings carry over into MongoDB multi-document transactions.
         unless: "readConcern is already configured on the ClientSession's defaultTransactionOptions or passed explicitly to startTransaction()."
         instead: "Specify readConcern and writeConcern explicitly in session.startTransaction({...}) or the session's defaultTransactionOptions rather than relying on database or collection handles."
@@ -1408,6 +1460,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: "Running MongoDB multi-document transactions where transaction-level and session-level write concerns are left unset (defaulting to client `w: 1`)."
+        cue: "Transaction starts with readConcern snapshot while commitTransaction() inherits a client default w: 1 write concern."
         forbid: "NEVER configure `readConcern: \"snapshot\"` on a MongoDB transaction without also setting `writeConcern: \"majority\"` at commit."
         unless: The workload tolerates rolling back an acknowledged transaction commit after a primary stepdown.
         instead: "Pair readConcern: \"snapshot\" with writeConcern: { w: \"majority\" } on every MongoDB multi-document transaction so committed snapshots cannot be rolled back on primary failover."
@@ -1423,7 +1476,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: "Executing read-only multi-operation transactions or consistent reporting queries in MongoDB with `readConcern: \"snapshot\"`."
+        cue: "Read-only reporting transaction sets readConcern: snapshot but leaves commitTransaction using default writeConcern: 1 during failover."
         forbid: "DO NOT omit `writeConcern: \"majority\"` on read-only MongoDB transactions that specify `readConcern: \"snapshot\"`."
+        unless: Reads are executed as single-document majority reads outside a transaction on a non-partitioned single-primary topology.
+        instead: "Specify writeConcern: majority on every MongoDB transaction commit—including strictly read-only snapshot transactions—so reads reflect majority state."
         why: "MongoDB's `readConcern: \"snapshot\"` only guarantees reading a majority-committed snapshot if the transaction commits with `writeConcern: \"majority\"`—even when the transaction performs zero writes; omitting it exposes reads to aborted writes and divergent timelines under partitions."
         proof: "Jepsen analysis of MongoDB 4.2.6 (Section 4.1) by Kyle Kingsbury: single-operation read transactions using only `readConcern: \"snapshot\"` observed divergent timelines (`[1 5 6]` followed by `[]` then `[3 7]`) and aborted reads on document 77 during a network partition."
         src: https://jepsen.io/analyses/mongodb-4.2.6
@@ -1436,7 +1492,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Verifying transactional correctness or designing concurrency tests for OLTP read-write queries running alongside reporting or batch read-only transactions.
+        cue: OLTP transactions run at SERIALIZABLE while overnight analytics or audit queries run at REPEATABLE READ to avoid serialization aborts.
         forbid: DO NOT exclude read-only transactions when analyzing or testing whether a workload is serializable under Snapshot Isolation or SSI.
+        unless: The database enforces strict serializability (e.g. Spanner-style TrueTime or Postgres SERIALIZABLE READ ONLY DEFERRABLE) across all sessions.
+        instead: Run all transactions—including read-only batch/reporting queries—under true SERIALIZABLE isolation (or SSI with DEFERRABLE READ ONLY) and test mixed workloads.
         why: Even when all read-write transactions are serializable on their own, a concurrent read-only transaction can observe the effects of some logically prior transactions while missing others across two adjacent `rw` anti-dependencies, completing a non-serializable `G2-item` cycle.
         proof: "Jepsen analysis of PostgreSQL 12.3 (Section 3.2, \"Batch Processing\" cycle) by Kyle Kingsbury, where read-write transactions were serializable alone and a concurrent read-only transaction was required to form the `G2-item` cycle."
         src: https://jepsen.io/analyses/postgresql-12.3
@@ -1449,7 +1508,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When running multi-row account transfers concurrently with full-table read transactions that require conservation of aggregate sums.
+        cue: Multi-node Galera cluster passes single-row queries while total-balance audit checks intermittently show missing or double-counted transfers.
         forbid: DO NOT deploy MariaDB with Galera or Percona XtraDB Cluster assuming it enforces snapshot isolation on concurrent read/write balance transfers.
+        unless: Multi-row writes are routed strictly to a single Galera writer node with synchronous certification and zero stale-read balancing.
+        instead: Execute multi-row invariant updates on a single primary writer node or migrate to a distributed transactional database verified against SI/serializability tests.
         why: "Jepsen's bank test (random transfers paired with concurrent full-table balance reads) proved that neither MariaDB with Galera nor Percona XtraDB Cluster actually provides snapshot isolation, breaking total balance invariants."
         proof: "Kyle Kingsbury (Jepsen) analysis of CockroachDB beta-20160829, Section 2.2 (\"Bank\"), referencing the Galera and Percona XtraDB Cluster snapshot isolation test failures."
         src: https://jepsen.io/analyses/cockroachdb-beta-20160829
@@ -1462,7 +1524,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When running concurrent read-write transactions expecting snapshot isolation in TiDB clusters prior to 3.0.0-rc.2.
+        cue: Legacy TiDB 2.1.x config leaves tidb_disable_txn_auto_retry=OFF while transactions experience high write-conflict rates and silent read skew.
         forbid: "NEVER leave TiDB's transaction auto-retry mechanisms enabled in versions 2.1.7 through 3.0.0-beta.1-40."
+        unless: The cluster runs TiDB >= 2.1.8 / 3.0.0-rc.2 with tidb_disable_txn_auto_retry enabled or executes strictly single-statement autocommit transactions.
+        instead: Set tidb_disable_txn_auto_retry = ON (or upgrade to TiDB >= 3.0.0-rc.2 / 2.1.8) and implement explicit application-level idempotent transaction retries.
         why: "When a transaction conflicts, TiDB's two auto-retry mechanisms blindly re-apply updates against newer state without re-evaluating prior reads, breaking snapshot isolation and causing read skew and lost updates by default."
         proof: Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Summary (auto-retry caused read skew and lost updates by default until disabled in 2.1.8 and 3.0.0-rc.2).
         src: https://jepsen.io/analyses/tidb-2.1.7
@@ -1475,7 +1540,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "When enforcing multi-row invariants via explicit row locking under TiDB's snapshot isolation model."
+        cue: Application uses SELECT ... FOR UPDATE in TiDB optimistic transaction mode assuming classic InnoDB row locks prevent concurrent invariant violations.
         forbid: "DO NOT rely on TiDB's SELECT ... FOR UPDATE statement alone to completely eliminate all write skew anomalies."
+        unless: Transactions execute in pessimistic locking mode on TiDB >= 3.0.8+ where SELECT ... FOR UPDATE acquires distributed locks before commit.
+        instead: Upgrade to TiDB versions with pessimistic locking enabled (set tidb_txn_mode = pessimistic) or enforce uniqueness via explicit secondary unique indexes.
         why: "Jepsen analysis showed that TiDB's SELECT ... FOR UPDATE only mostly, not entirely, prevents write skew, leaving concurrent transactions still able to violate multi-key invariants under certain interleavings."
         proof: "Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Summary (\"TiDB also supports a select ... for update statement which mostly, but not entirely, prevents write skew\")."
         src: https://jepsen.io/analyses/tidb-2.1.7
@@ -1488,7 +1556,10 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: When building black-box consistency workloads to infer write-write, write-read, and read-write dependency cycles across concurrent transactions.
+        cue: Jepsen or concurrency test harness overwrites integer counters with plain values and struggles to reconstruct ww/rw dependency cycles or times out.
         forbid: DO NOT use opaque scalar overwrites (such as plain numbers) as the test data model when verifying transactional isolation via dependency graphs.
+        unless: Every write assigns a globally unique traceable value and reads return full causal version histories without overwriting prior writes.
+        instead: Model test values as append-only lists or monotonically ordered element histories (Elle list-append) so every read recovers total version order in polynomial time.
         why: Reading back scalar values like 5 and then 3 gives no way to determine which version came first, hiding the total version order needed to infer ww and rw edges and forcing checkers back into combinatorial O(n!) search.
         proof: "Kyle Kingsbury (aphyr) in GOTO Conferences 'Jepsen 13 • YOW! 2020' demonstrates that plain numbers (observing 5 then 3) hide version order, whereas Elle's append-only lists let a single read recover the entire version order and all ww/wr/rw edges up to that read."
         src: https://www.youtube.com/watch?v=_TD31etxb_w
@@ -1501,6 +1572,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When verifying whether an SSI dangerous-structure detector properly aborts non-serializable transaction schedules.
+        cue: Isolation test suite covers 2-transaction rw write skew exclusively, omitting 3-transaction schedules that chain a wr edge into two rw edges.
         forbid: DO NOT test Serializable Snapshot Isolation (SSI) engines exclusively with direct two-transaction rw-rw write-skew pairs; include indirect cycles mixing wr and adjacent rw edges.
         unless: The concurrency control engine uses strict 2PL or global serialization rather than SSI dangerous-structure detection.
         instead: Include three-or-more-transaction schedules mixing wr dependencies with adjacent rw anti-dependencies in SSI verification suites.
@@ -1516,6 +1588,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When embedding file-locked databases like SQLite inside multi-threaded services, backup hooks, or pre-fork worker pools.
+        cue: Multi-threaded process opens a second fd to the SQLite file (or calls fork()), and an unrelated close() silently releases the fcntl lock.
         forbid: DO NOT open and close duplicate descriptors to a locked database file—or carry open fds across fork()—when using POSIX fcntl locks.
         unless: The process exclusively uses Open File Description locks (F_OFD_SETLK) with FD_CLOEXEC and single-FD ownership per path.
         instead: Use Linux Open File Description locks (F_OFD_SETLK) or flock() with a singleton FD manager per database path and never fork() while holding database descriptors.
@@ -1531,7 +1604,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When constructing post_pending_transfer or void_pending_transfer payloads in client code that normally treats zero as a null or omitted optional field.
+        cue: Post-resolution ledger queries filtering by user_data_128 or user_data_64 unexpectedly return double rows matching both pending and posted transfers.
         forbid: DO NOT pass zero in user_data_128, user_data_64, or user_data_32 on a post_pending_transfer or void_pending_transfer expecting the resolution transfer to have empty metadata.
+        unless: Downstream queries filter by transfer flags/codes rather than user_data_*, or inheriting pending user_data onto the resolution transfer is intended.
+        instead: Explicitly set nonzero overwrite metadata or a distinct sentinel value on post_pending_transfer/void_pending_transfer when clearing or separating resolution tags.
         why: "In two-phase resolution transfers, zero acts as an inherit-from-pending sentinel rather than a literal empty value: setting debit_account_id, credit_account_id, or any user_data_* field to 0 automatically copies the pending transfer's value onto the new resolution transfer (whereas non-zero account IDs must match the pending transfer and non-zero user_data_* sets new metadata on the resolution transfer while leaving the pending transfer immutable). Downstream queries filtering by user_data_* will unexpectedly match the resolution transfer too."
         proof: "docs/reference/transfer.md (sections \"Fields by Mode\", \"debit_account_id\", \"user_data_128\", and \"user_data_64\")"
         src: https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md
@@ -1544,7 +1620,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When building point-in-time balance audits or time-series projections from AccountBalance records on accounts with flags.history enabled.
+        cue: AccountBalance pending totals drop sharply on an unrelated transfer without any matching void_pending_transfer record.
         forbid: DO NOT reconstruct historical pending/available balance timelines solely from get_account_balances when accounts use timed pending transfers.
+        unless: No pending transfers on the account use a nonzero timeout, or an explicit void_pending_transfer is always submitted on expiry.
+        instead: Query get_account_transfers for pending transfers with timeout > 0 and compute expiration timestamps alongside get_account_balances, or read live lookup_accounts.
         why: get_account_balances only records balance snapshots at Transfer execution timestamps. When a pending transfer automatically expires via its timeout, TigerBeetle removes the reserved funds from debits_pending/credits_pending without creating a transfer record and without writing a historical AccountBalance entry—leaving stale pending totals in the balance history until the next unrelated transfer executes.
         proof: "docs/reference/requests/get_account_balances.md (\"Pending balances automatically removed due to timeout expiration don't change historical balances.\")"
         src: https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/requests/get_account_balances.md
@@ -1557,6 +1636,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Designing high-write PostgreSQL tables with large or frequently updated JSONB/TEXT/BYTEA payloads
+        cue: pg_toast relation size and INSERT/UPDATE duration jitter spike steeply on high-churn JSONB rows as 32-bit TOAST OIDs near 4 billion wraparound.
         forbid: NEVER store high-churn large JSONB columns in an unpartitioned PostgreSQL table without monitoring TOAST OID exhaustion
         unless: Payloads remain below the inline TOAST threshold (~2 KB) or updates avoid TOASTed columns allowing HOT updates without allocating new TOAST OIDs.
         instead: Partition high-churn JSONB tables (creating isolated TOAST tables per partition), offload large immutable blobs to object storage, or keep hot mutable fields in inline columns.
@@ -1572,6 +1652,7 @@ stages:
         harness: sql_db_repro
         stpa: overdone
         if: Provisioning high-RAM failover nodes or tuning maintenance_work_mem to speed up autovacuum or single-user VACUUM during an XID wraparound crisis
+        cue: Operator bumps maintenance_work_mem to tens of gigabytes for wraparound VACUUM, yet process RSS stays pinned near 1 GB during index cleanup.
         forbid: NEVER assume raising maintenance_work_mem above 1 GB accelerates emergency PostgreSQL XID wraparound VACUUM passes
         unless: The cluster runs PostgreSQL 17+ with the radix-tree TidStore dead-tuple structure, which removes the 1 GB array cap.
         instead: Save RAM above 1 GB on PostgreSQL <= 16 and accelerate emergency wraparound VACUUM with VACUUM (FREEZE, INDEX_CLEANUP FALSE) (PG 12+) and partitioned tables.
@@ -1587,7 +1668,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "SQL Server throws a deadlock error on \"lock | communication buffer resources\" and the XML deadlock graph shows multiple SPIDs executing the same code with e_waitPipeGetRow consumer waiters"
+        cue: Deadlock XML lists identical procedure stacks on all SPIDs with exchangeEvent Pipe waits and e_waitPipeGetRow.
         forbid: "NEVER diagnose SQL Server \"communication buffer resources\" deadlocks as memory exhaustion or multi-session lock contention"
+        unless: The deadlock graph waitresource shows KEY, PAGE, or OBJECT locks across distinct SPIDs rather than communication buffer resources.
+        instead: Inspect the XML deadlock graph for e_waitPipeGetRow and parallel exchange operators, then fix the plan via OPTION (MAXDOP 1) or indexing to eliminate exchange-pipe cycles.
         why: "The deadlock occurs inside a single query's parallel execution exchange pipes (intra-query parallelism) rather than from low buffer memory or competing user transactions, so adding RAM or reordering table locks cannot resolve it; only tuning the parallel execution plan or capping MAXDOP eliminates the exchange-pipe cycle."
         proof: "dba.SE thread \"SQL Server: deadlocked on lock communication buffer resources\" showing XML deadlock graph consumer waiters with event=\"e_waitPipeGetRow\" across identical execution stacks"
         src: https://dba.stackexchange.com/questions/49538/sql-server-deadlocked-on-lock-communication-buffer-resources
@@ -1600,7 +1684,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Two or more concurrent sessions execute MERGE ... WITH (HOLDLOCK) against the same target table using a table variable TYPE that lacks a clustered PRIMARY KEY
+        cue: Estimated plan for the MERGE shows an Eager Table Spool in tempdb directly above a Table-Valued Parameter Scan.
         forbid: NEVER pass an unordered heap table-valued parameter into a concurrent multi-row SQL Server MERGE WITH (HOLDLOCK) statement
+        unless: The MERGE procedure is serialized by an exclusive sp_getapplock or every TVP call passes at most one row.
+        instead: Add a clustered PRIMARY KEY or UNIQUE constraint on the join keys in the table-valued parameter TYPE and sort input rows deterministically before MERGE.
         why: A heap table variable guarantees no deterministic row processing order, so concurrent calls carrying reversed key pairs like (1,2) and (2,1) acquire exclusive locks in opposite order and deadlock against each other; furthermore, lacking a key uniqueness guarantee forces an eager Table Spool in tempdb for Halloween Protection.
         proof: "dba.SE thread \"Merge statement deadlocking itself\" on usp_SaveCompanyUserData where @dataTable as a heap caused reversed-key deadlocks and an eager tempdb Table Spool"
         src: https://dba.stackexchange.com/questions/23467/merge-statement-deadlocking-itself
@@ -1613,7 +1700,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "Running SELECT ... FOR UPDATE under InnoDB's default REPEATABLE-READ isolation level without a selective composite index covering the WHERE predicates"
+        cue: SHOW ENGINE INNODB STATUS reports hundreds of locked records (locks rec but not gap waiting) for a query returning few rows.
         forbid: NEVER assume MySQL InnoDB SELECT ... FOR UPDATE only locks rows that match all WHERE predicates and are returned to the caller
+        unless: A selective unique or composite index already restricts the InnoDB scan strictly to the exact matching target rows.
+        instead: Add a selective composite index covering the WHERE predicates so InnoDB locks only target rows, or use READ-COMMITTED if gap locking is unneeded.
         why: "Under REPEATABLE-READ, InnoDB places exclusive locks (clustered index record locks, reported as \"locks rec but not gap waiting\") on every row examined during the scan rather than only the final matching rows, massively inflating lock counts and causing deadlocks across unrelated records."
         proof: "dba.SE thread \"Meaning of 'locks rec but not gap waiting' in deadlock report\" analyzing an InnoDB deadlock with 548 row locks on push_notifications"
         src: https://dba.stackexchange.com/questions/116113/meaning-of-locks-rec-but-not-gap-waiting-in-deadlock-report
@@ -1626,7 +1716,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Workloads execute concurrent writes against tables with foreign-key constraints under READ_COMMITTED_SNAPSHOT ON or SNAPSHOT isolation
+        cue: sys.dm_tran_locks shows LCK_M_S waits on parent PK indexes during child writes under READ_COMMITTED_SNAPSHOT.
         forbid: NEVER assume enabling READ_COMMITTED_SNAPSHOT or SNAPSHOT isolation eliminates shared locks during foreign-key checks
+        unless: Parent key columns experience zero concurrent updates or deletes while child writes execute.
+        instead: Index all foreign-key columns to shorten S-lock holds, keep write transactions brief, or replace enforced FKs with async/application checks under high write contention.
         why: Even when a transaction operates under row-versioning isolation, SQL Server falls back to read-committed locking semantics and acquires shared (S) locks to validate foreign keys on writes, allowing concurrent writes or write-side-effecting reports to still block and deadlock.
         proof: "dba.SE thread \"Can foreign keys cause deadlocks and hinder READ COMMITTED SNAPSHOT?\" citing SQLCAT guidance on FK validation under row-versioning isolation"
         src: https://dba.stackexchange.com/questions/6905/can-foreign-keys-cause-deadlocks-and-hinder-read-committed-snapshot
@@ -1639,7 +1732,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: "Translating a waitresource=\"KEY: dbid:hobtid (hash)\" value from a SQL Server deadlock graph back to the conflicting row on a table with nonclustered indexes"
+        cue: Querying %%lockres%% on the base table returns zero rows despite the hash coming from an active locked record.
         forbid: "NEVER query %%lockres%% to resolve a SQL Server KEY deadlock hash without forcing the exact index tied to the deadlock's HOBT_ID"
+        unless: sys.partitions maps the deadlock hobtid directly to the table clustered index or heap (index_id <= 1).
+        instead: Join sys.partitions and sys.indexes on the deadlock hobtid first, then resolve %%lockres%% using WITH (NOLOCK, INDEX(exact_index_name)) against that exact index.
         why: The %%lockres%% hash is computed per-HOBT (heap or B-tree partition) rather than globally per row, so omitting an INDEX(...) hint matching the index returned by sys.partitions for that hobtid lets SQL Server scan the clustered PK or wrong index and fail to find or misidentify the locked key.
         proof: "dba.SE thread \"How can I convert a key in a SQL Server deadlock report to the value?\" demonstrating %%lockres%% mismatch unless WITH(NOLOCK INDEX([IX_MyTable_NonClustered_index])) is specified"
         src: https://dba.stackexchange.com/questions/106762/how-can-i-convert-a-key-in-a-sql-server-deadlock-report-to-the-value
@@ -1652,7 +1748,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Concurrent PostgreSQL transactions bulk-insert multi-row batches into a table with a unique/primary-key constraint using ON CONFLICT DO NOTHING
+        cue: PostgreSQL logs report 40P01 deadlocks between concurrent INSERT ... ON CONFLICT batches on the same unique index.
         forbid: NEVER rely on PostgreSQL INSERT ... ON CONFLICT DO NOTHING without deterministic row ordering to prevent multi-row insert deadlocks
+        unless: Only one writer session inserts into the target table concurrently, or each transaction inserts a single row.
+        instead: Sort all batch rows by the unique/primary key columns via ORDER BY inside a CTE or application code before executing INSERT ... ON CONFLICT DO NOTHING.
         why: ON CONFLICT DO NOTHING only suppresses unique-violation errors and does not coordinate lock acquisition order across batch rows; concurrent transactions inserting identical key tuples in differing orders mutually entangle on unique-index tuple locks and deadlock unless input rows are sorted via ORDER BY before insertion.
         proof: "dba.SE thread \"Deadlock with multi-row INSERTs despite ON CONFLICT DO NOTHING\" showing bulk json_array_elements inserts deadlocking until sorted via ORDER BY in a CTE"
         src: https://dba.stackexchange.com/questions/194756/deadlock-with-multi-row-inserts-despite-on-conflict-do-nothing
@@ -1665,7 +1764,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Concurrent stored procedures modify different base tables that are joined inside a materialized Indexed View (with a clustered index)
+        cue: Deadlock graphs implicate an index belonging to an Indexed View rather than the base tables in the stored procedures.
         forbid: NEVER assume DML on two tables with no direct query overlap or foreign-key link is deadlock-free if both feed a SQL Server Indexed View
+        unless: Only one base table referenced by the Indexed View is modified concurrently, or DML executes under an exclusive app lock.
+        instead: Replace the materialized Indexed View with a regular view or async summary table, or enforce uniform lock order across procedures with sp_getapplock.
         why: "SQL Server synchronously maintains the Indexed View during every base-table DML operation, internally acquiring locks on the view's covering nonclustered indexes and clustered view index in different orders depending on which base table is updated first, creating hidden cross-table deadlocks."
         proof: "dba.SE thread \"Resolving deadlock from 2 tables only related through indexed view\" where DML on separate base tables collided on IX_follow_member_id_includes maintaining network_activity"
         src: https://dba.stackexchange.com/questions/69699/resolving-deadlock-from-2-tables-only-related-through-indexed-view
@@ -1678,7 +1780,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Multiple threads perform single-row MERGE ... WITH (HOLDLOCK) upserts alongside deletes on a volatile heap table (no clustered index)
+        cue: sys.dm_tran_locks displays object-level IX and X locks on a heap table (index_id = 0) during single-row MERGEs.
         forbid: NEVER run concurrent single-row MERGE WITH (HOLDLOCK) upserts against a heap table with multiple unique nonclustered indexes
+        unless: Concurrent writers are serialized via an exclusive sp_getapplock or the table already has a clustered index.
+        instead: Add a clustered primary key to eliminate heap scans and replace MERGE WITH (HOLDLOCK) with an explicit UPDLOCK/SERIALIZABLE check-then-insert pattern.
         why: Serializable key-range locks do not exist for heap tables, so when a heap scan occurs SQL Server takes an IX lock followed by an object-level X lock across the entire heap, forcing heavy serialization and deadlocks even when each transaction touches only one row.
         proof: "dba.SE thread \"MERGE deadlocking prevention\" on heap table [Cache] with two unique nonclustered indexes where single-row MERGE deadlocked via IX followed by object-level X locks"
         src: https://dba.stackexchange.com/questions/187776/merge-deadlocking-prevention
@@ -1691,7 +1796,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When running concurrent transactional INSERTs under part-level MVCC Snapshot Isolation on special *MergeTree table engines.
+        cue: ReplacingMergeTree reads with FINAL reveal duplicate or uncollapsed rows across overlapping transactional batches.
         forbid: NEVER assume concurrent INSERT transactions are automatically conflict-free in ReplacingMergeTree or CollapsingMergeTree tables.
+        unless: Concurrent INSERT transactions write strictly disjoint deduplication and sorting keys with zero logical row overlap.
+        instead: Use plain MergeTree for strictly append-only transactional writes, or serialize overlapping key batches and deduplicate after ingest.
         why: While plain MergeTree INSERTs append disjoint new data parts without modifying existing objects, ReplacingMergeTree, CollapsingMergeTree, and related special engines introduce write-write semantics nuances across logically overlapping rows in separate parts.
         proof: "ClickHouse/ClickHouse#22086 ([RFC] Limited support for transactions in MergeTree tables)"
         src: https://github.com/ClickHouse/ClickHouse/issues/22086
@@ -1704,7 +1812,10 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When inserting more than one block, spanning multiple partitions, writing to tables with dependent Materialized Views, or inserting via Distributed tables without transaction support.
+        cue: Downstream Materialized Views or Distributed tables expose partial batch counts while an upstream multi-block INSERT runs.
         forbid: DO NOT treat multi-block, multi-partition, Materialized View-cascading, or Distributed INSERTs as atomic without explicit transaction support.
+        unless: ClickHouse experimental transaction support is enabled and verified for all target local MergeTree tables without Distributed engines.
+        instead: Keep atomic expectations strictly to single-block local MergeTree inserts, or stage multi-part/MV pipelines behind versioned swap tables.
         why: Without transactional support, multi-block, multi-partition, dependent Materialized View, multi-table, and Distributed INSERTs are not atomic as a single unit, and consecutive SELECT queries are not guaranteed to read from one consistent snapshot.
         proof: "ClickHouse/ClickHouse#32513 (Roadmap 2022: Support for Transactions)"
         src: https://github.com/ClickHouse/ClickHouse/issues/32513
@@ -1717,7 +1828,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When deduplicating or auditing capped balancing transfers or two-phase postings by relying on idempotency error codes to detect payload drift.
+        cue: Retry handlers receive exists instead of exists_with_different_amount despite changing amounts on balancing transfers.
         forbid: DO NOT assume retrying a flags.balancing_debit or post_pending_transfer with a different amount will always reject the duplicate with exists_with_different_amount.
+        unless: The submitted transfer is strictly non-balancing and never uses balancing_debit, balancing_credit, or partial pending posts.
+        instead: Call lookup_transfers by transfer ID after receiving exists to verify the actual stored amount rather than inferring payload match from error codes.
         why: "A balancing transfer stores the actual capped amount transferred rather than the requested maximum. On retry, create_transfers returns exists_with_different_amount only if the retry's maximum amount is strictly insufficient to cover the amount actually transferred; any retry with a larger or equal cap returns exists even though the amount differs from the original submission (similarly, retrying a full post_pending_transfer returns exists for any amount >= the pending amount)."
         proof: "docs/reference/transfer.md (section \"flags.balancing_debit\") and docs/reference/requests/create_transfers.md (section \"exists\")"
         src: https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md
@@ -2119,7 +2233,10 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Embedding an analytical database that locks files per-PID while multiple in-process handles open a database with secondary indexes and uncheckpointed WALs.
+        cue: Index equality query returns 0 rows while full-table scan or disabling optimizer returns non-zero rows right after a second in-process open.
         forbid: NEVER open two independent database engine instances on the same file in one process when a pending WAL and secondary indexes exist.
+        unless: All in-process database instances open the file strictly in read-only mode with zero uncheckpointed WAL file present.
+        instead: Share a single Database instance/connection pool across threads within the same process, or isolate separate engines into distinct OS processes.
         why: "Because file locks are per-PID rather than per-engine handle, a second in-process engine can open the database and checkpoint the writer's pending WAL, serializing secondary ART indexes corruptly to disk so later index equality scans silently return 0 rows even in single-process read-only opens."
         proof: "https://github.com/duckdb/duckdb/issues/23788 — A second in-process DuckDB engine (>= 1.4.0) checkpointing a pending WAL corrupts secondary CREATE INDEX (ART) on disk; SELECT count(*) WHERE a=1 returns 0 via Index Scan while SELECT count(*) returns 2 and PRAGMA disable_optimizer returns 1. | Also confirmed by: duckdb/duckdb#23788: On DuckDB >= 1.4.0 (tested on 1.4.1, 1.5.1, and 1.5.4), checkpointing a pending WAL from a second in-process engine corrupts the persisted"
         src: https://github.com/duckdb/duckdb/issues/23788
@@ -2131,6 +2248,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When designing crash-consistent POSIX file systems targeting fsync-bound SSD workloads where write batching and deferral are needed for throughput.
+        cue: Storage benchmark hits an IOPS wall with queue depth stuck at 1 because every metadata/data write triggers an immediate blocking fsync.
         forbid: Do not enforce storage crash consistency by forcing synchronous durability on every write instead of enforcing write ordering with asynchronous durability.
         unless: Application semantics require immediate durability of each individual write before acknowledging the client (such as WAL group-commit boundaries or single-operation sync calls).
         instead: Preserve crash consistency via explicit write-ordering barriers (journal/WAL checksums and ordered page flushes) while batching asynchronous fsync() durability at commit or epoch boundaries.
@@ -2146,6 +2264,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Persisting updates to KV-stores or applications backed by persistent memory (e.g., Intel Optane) or CXL memory-semantic SSDs.
+        cue: "Persistence engine flushes updates via bare msync(MS_SYNC) over mmap'd PMEM/CXL regions without write-ahead logging or undo/redo checksums."
         forbid: Do not rely on standard POSIX msync() calls to provide crash consistency for byte-addressable persistent memory or CXL memory-semantic SSD storage.
         unless: The storage device is accessed strictly through a block-layer filesystem with standard page-cache writeback rather than direct-access (DAX) memory mapping.
         instead: Use transactional persistent-memory libraries (such as PMDK libpmemobj) or explicit cache-line flush (CLWB/SFENCE) and undo/redo logging protocols for DAX/CXL byte-addressable writes.
@@ -2161,6 +2280,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Compacting/defragmenting bbolt via backend.finishDefrag (both blocking and non-blocking defrag) or opening snapshot backends on crash-prone filesystems.
+        cue: Defragmentation code calls tmpdb.Sync() then os.Rename(tdbp, dbp) without opening and calling Sync() on the parent directory descriptor.
         forbid: NEVER mark an online or offline backend defragmentation rename durable after syncing only the temporary database file without fsyncing its parent directory.
         unless: The underlying storage runs on synchronous-directory hardware or a dirsync mount that guarantees directory entry durability on rename() return.
         instead: Call fsync() on the parent directory file descriptor immediately after rename() of the defragmented temporary database file before marking defragmentation durable.
@@ -2176,6 +2296,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Recovering a crashed follower where an immediate bbolt commit (such as a delete) advanced the backend consistent index past the last entry saved to the WAL.
+        cue: Crashed member logs show bbolt consistent_index higher than the last WAL entry index right before an operator prepares --force-new-cluster.
         forbid: "NEVER run etcd --force-new-cluster directly on a surviving member's data directory if its bbolt consistent index may be ahead of its WAL."
         unless: "The surviving member's WAL is verified to contain all committed entries up to and beyond its bbolt consistent_index."
         instead: Restore from a verified snapshot with etcdutl snapshot restore, or verify WAL-to-consistent_index alignment across survivors before running --force-new-cluster.
@@ -2191,6 +2312,7 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: A lagging or newly rejoined follower receives a database snapshot over Raft on filesystems without ordered metadata journaling (e.g., ext2 or LazyFS).
+        cue: Snapshot receiver writes the WAL snapshot entry immediately after renaming the .snap.db file without calling fsync() on the member/snap directory.
         forbid: NEVER record or process a Raft snapshot in the WAL before fsyncing the member/snap directory after renaming the synced *.snap.db file into it.
         unless: The filesystem mount guarantees synchronous directory-metadata ordering across rename() calls (such as dirsync).
         instead: Fsync the *.snap.db file, rename() it into member/snap, and fsync() the member/snap directory descriptor before recording the snapshot entry in the Raft WAL.
@@ -2206,6 +2328,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: A 5-node etcd v3.5.3 cluster subjected to simultaneous node kills under a filesystem that drops un-fsynced data on crash (LazyFS).
+        cue: Cluster runs etcd 3.5.3 with bbolt on buffered page cache where fdatasync latency metrics sit suspiciously near zero under heavy write load.
         forbid: NEVER assume a committed, client-acknowledged CAS transaction in etcd 3.5.3 remains durable and linearizable if all nodes crash and lose un-fsynced page-cache writes.
         unless: All cluster members run patched etcd >= 3.5.4 with full directory fsyncs on storage that honors flush barriers with hardware Power Loss Protection.
         instead: Upgrade etcd past 3.5.3 (to 3.5.4+ with directory-fsync fixes), run WAL volumes on hardware with Power Loss Protection, and treat simultaneous un-fsynced host power loss as a snapshot-restore scenario.
@@ -2221,6 +2344,7 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: When designing multi-process storage engines (e.g., PostgreSQL checkpointer/bgwriter) on Linux 4.13+ kernels using errseq_t error tracking.
+        cue: Background checkpointer opens a fresh fd right before fsync() on Linux 4.13+ kernels while dmesg logs asynchronous writeback I/O error events.
         forbid: NEVER open file descriptors lazily in a separate checkpointer process solely to call fsync() on files written earlier by other processes.
         unless: The storage engine uses direct I/O bypassing page-cache writeback or halts immediately on any write/sync error reported by long-lived writer FDs.
         instead: Keep file descriptors open from before the first write until after fsync() completes (or route writes and fsync() through the same long-lived FD) so errseq_t cannot miss prior writeback errors.
@@ -2236,6 +2360,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When storage engines using O_DIRECT asynchronous I/O spawn child processes concurrently with live disk DMA transfers.
+        cue: Process spawns child workers via fork() while io_submit or O_DIRECT DMA transfers are actively in flight on user-space page buffers.
         forbid: DO NOT call fork() in a process with active O_DIRECT DMA I/O buffers without first quiescing or detaching pinned user-space pages.
         unless: DMA buffers are explicitly marked MADV_DONTFORK before pinning or subprocesses are created via posix_spawn without CoW page sharing.
         instead: Mark O_DIRECT DMA user-space buffers with madvise(..., MADV_DONTFORK) and launch subprocesses via posix_spawn or a dedicated pre-forked spawner daemon.
@@ -2251,6 +2376,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Operating Raft-replicated databases atop LSM-tree engines (e.g., RocksDB) on standard filesystems without end-to-end metadata verification.
+        cue: Storage engine enables block checksums only on SSTable data blocks while leaving WAL headers, manifest edits, or index metadata unverified.
         forbid: NEVER assume SSTable data checksums and RPC-level CRCs prevent silent data loss or corrupted-state replication under single-block disk faults
         unless: The underlying storage stack enforces end-to-end checksums across filesystem metadata, manifests, WAL, and SSTable blocks with automatic scrubbing.
         instead: Enable end-to-end block and metadata checksumming across WAL, manifests, and SSTables and immediately quarantine/rebuild any replica reporting a checksum mismatch.
@@ -2266,6 +2392,7 @@ stages:
         harness: sql_db_repro
         stpa: overdone
         if: Designing schemas, bulk-deletion flows, or cross-cluster migrations on LSM-tree datastores (Cassandra, ScyllaDB, RocksDB)
+        cue: Tracing or nodetool tablestats shows tombstone-to-live-cell read ratios climbing past 100:1 and JVM young/old GC pauses lengthening.
         forbid: NEVER model high-churn deletes or write explicit NULLs to sparse columns in LSM-tree stores like Cassandra without bounding gc_grace_seconds to your repair cadence
         unless: Deletions occur strictly via whole-partition drops or time-windowed TWCS TTL expiry without explicit row-level tombstones.
         instead: Omit unset sparse columns rather than writing explicit NULLs, use TimeWindowCompactionStrategy (TWCS) with TTLs for expiring data, and run nodetool repair well within gc_grace_seconds.
@@ -2282,6 +2409,7 @@ stages:
         geo: global
         role: sre_dba_sysadmin
         if: Operating write-heavy Redis/Valkey instances with RDB BGSAVE, AOF rewrites, or replica PSYNC enabled
+        cue: "INFO memory used_memory crosses 50% of host RAM with vm.overcommit_memory=0, or /sys/kernel/mm/transparent_hugepage/enabled is [always]."
         forbid: NEVER run Redis with persistence/replication near 100% RAM, vm.overcommit_memory=0, or Transparent Huge Pages enabled.
         unless: Pure ephemeral cache clusters with RDB/AOF disabled and no replica syncs where fork() is never invoked.
         instead: Set vm.overcommit_memory = 1, disable Transparent Huge Pages (echo never > .../transparent_hugepage/enabled), cap maxmemory with 30-50% CoW RAM headroom (or use repl-diskless-sync yes / dedicated persistence replicas).
@@ -2297,7 +2425,10 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Running a 5-node etcd 3.5.3 cluster under concurrent revision-guarded writes, node kills, and loss of un-fsynced writes (e.g. Jepsen lazyfs).
+        cue: Client read histories show revision numbers or list entries regressing immediately after a node crash and restart.
         forbid: NEVER assume default non-serializable etcd reads remain linearizable when storage can drop un-fsynced writes across node kills.
+        unless: Clients tolerate stale reads and underlying storage guarantees atomic fsync persistence across sudden node kills.
+        instead: Use default linearizable quorum reads rather than serializable reads, and run etcd on storage configured with strict fsync durability across crashes.
         why: Losing un-fsynced writes when nodes are killed allows committed state observed by a prior linearizable read to vanish on recovery, causing a subsequent non-serializable read nearly five seconds later to return a pre-write value.
         proof: "etcd-io/etcd#14140: Under Jepsen --lazyfs --nemesis kill on etcd 3.5.3, tx T3 appended 16 (guarded by revision equality) and T4 read [... 15 16], yet T2 starting ~5s after T4 completed read stale [... 15] without using serializable reads."
         src: https://github.com/etcd-io/etcd/issues/14140
@@ -2311,6 +2442,7 @@ stages:
         geo: global
         role: backend_db_engineer
         if: storing delete-heavy or TTL-expiring message/event timelines in Apache Cassandra or similar JVM LSM-tree databases
+        cue: system.log emits Read ... live rows and ... tombstone cells warnings alongside climbing p99 read latency and JVM GC pause spikes.
         forbid: DO NOT issue bulk row-level deletes across wide partitions in Cassandra or JVM LSM-tree stores without bounding tombstone scan depth
         unless: workloads are strictly append-only or expire entire SSTables atomically via TimeWindowCompactionStrategy with zero range scans over tombstones
         instead: bucket partitions into bounded time windows so expired SSTables drop whole via TWCS without tombstones, or run thread-per-core C++ engines like ScyllaDB to eliminate JVM GC pauses
@@ -2792,6 +2924,7 @@ stages:
         stpa: omitted
         confirmations: 3
         if: When guarding critical state mutations or concurrent updates behind an etcd lock in a distributed cluster.
+        cue: Worker acquires an etcd lease lock and writes directly to downstream storage without passing a monotonic mod_revision fencing token.
         forbid: NEVER rely on etcd distributed locks (or any consensus-backed lock) alone to guarantee strict mutual exclusion across concurrent workers.
         unless: The lock is purely advisory for efficiency and every protected state transition is already idempotent or guarded by an atomic compare-and-set at the storage layer.
         instead: "Attach the consensus lease's monotonic fencing token (such as etcd mod_revision) to every protected mutation and enforce token monotonicity inside the storage engine."
@@ -2811,6 +2944,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Protecting financial balances or correctness-critical state transitions where clients can experience GC pauses or host wall-clock jumps.
+        cue: Code coordinates money-moving writes via 5-node Redis SET NX PX locks and never sends a monotonic fencing token to the backing database.
         forbid: Do not use Redlock (locking 3 of 5 independent Redis nodes) to protect money or enforce strict safety invariants; restrict Redis locks strictly to efficiency (avoiding duplicate work).
         unless: The lock is used strictly as an efficiency optimization (avoiding duplicate work) where occasional dual-ownership cannot corrupt financial balances or safety invariants.
         instead: Use a linearizable consensus coordinator (etcd, ZooKeeper, or Consul) paired with monotonic fencing tokens validated atomically by the target database or storage layer.
@@ -2829,6 +2963,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Handling linearizable read requests on a Raft leader that could be isolated behind a network partition.
+        cue: "Leader's GET handler reads local state-machine memory immediately on role == Leader without issuing a ReadIndex quorum heartbeat round."
         forbid: Do not serve linearizable reads from a Raft leader from local state alone without first executing a read-index heartbeat quorum check.
         unless: The Raft engine enforces hardware-bounded clock-skew leader leases with automatic leader self-termination prior to lease expiry and commits a term no-op upon election.
         instead: Execute a Raft ReadIndex quorum heartbeat check (and wait for the local apply index to reach readIndex) before serving any linearizable read.
@@ -2847,6 +2982,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Multi-node etcd3 clusters running with authentication enabled (observed in v3.4.3 and reported across all etcd3 versions).
+        cue: All etcd members report identical raftIndex and raftAppliedIndex in endpoint status, yet one node reports a lower revision and smaller dbSize.
         forbid: NEVER rely on matching raftIndex and raftAppliedIndex across etcd3 members as proof of KV state parity when authentication is enabled, or silently drop applied commands on auth-revision lag.
         unless: Authentication is disabled or the cluster runs a patched etcd version where auth preconditions are evaluated deterministically against replicated state prior to Raft commit.
         instead: Verify KV parity via snapshot/hash comparison rather than raftAppliedIndex alone, and upgrade past etcd3 auth-apply-loop bugs or enforce auth validation strictly before Raft proposal.
@@ -2863,6 +2999,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Designing multi-node Redis Cluster architectures that rely on PUBLISH/SUBSCRIBE for inter-service messaging or high-volume fanout.
+        cue: Inter-node cluster bus TCP traffic climbs proportionally to PUBLISH_rate x N_nodes even when only one shard holds active subscribers.
         forbid: DO NOT use standard Redis Cluster Pub/Sub for high-throughput or large-cluster fanout assuming cluster sharding scales capacity.
         unless: "Cluster node count is tiny (<= 3 primaries) and total cluster-wide publish fanout easily fits within a single node's network and CPU capacity."
         instead: Use Redis 7.0+ Sharded Pub/Sub (SPUBLISH/SSUBSCRIBE) routed by hash slot, or move high-throughput fanout messaging to Kafka, NATS, or Redis Streams.
@@ -2879,7 +3016,10 @@ stages:
         stpa: bad_timing
         confirmations: 2
         if: Expanding a 1-node etcd cluster to 2 members via etcdctl member add --peer-urls when the second member is offline or misconfigured.
+        cue: Running etcdctl member add against a 1-node cluster immediately stalls subsequent etcdctl member list or update commands with deadline exceeded.
         forbid: NEVER add a voting member with an unverified or unreachable peer URL to a single-node Raft cluster before the new peer is ready to join.
+        unless: The cluster already has >= 3 healthy voting members so adding one unreachable peer cannot drop active quorum below majority.
+        instead: Validate network reachability, TLS certs, and peer port (2380) of the new node first, or add it as a non-voting learner before promoting to voter.
         why: Adding a second voting member immediately raises Raft quorum from 1 to 2; if the peer URL is wrong (e.g. client port 22379 or wrong scheme) or unreachable, the cluster loses quorum instantaneously and blocks all subsequent Raft proposals, including etcdctl member update to fix the URL.
         proof: "etcd-io/etcd#6420 (adding member 6cba1075ac9d26b5 with typoed --peer-urls=https://localhost:22379 to a 1-node cluster immediately caused subsequent etcdctl member update to fail with context deadline exceeded). | Also confirmed by: etcd-io/etcd#6420: Adding a second voting member with a wrong peer URL (--peer-urls=https://localhost:22379 instead of 22380) to a 1-node cluster raises quorum"
         src: https://github.com/etcd-io/etcd/issues/6420
@@ -2892,6 +3032,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: During network partitions, asymmetric link drops, or delayed heartbeats when a follower bumps the term and wins an election.
+        cue: Partitioned old leader keeps serving lease reads or firing side effects until its own heartbeat timeout expires, unaware a higher term was elected.
         forbid: NEVER design Raft-backed leader workflows assuming an old leader stops executing the instant a new leader wins a majority vote.
         unless: Every leader action executes through a Raft quorum check at the instant of execution without relying on cached leadership state.
         instead: Gate every leader-only side effect behind a Raft log commit or ReadIndex quorum check (plus fencing tokens for external targets) rather than trusting an in-memory leadership flag.
@@ -2907,7 +3048,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Using MongoDB client sessions to enforce causal ordering across sequences of reads and writes.
+        cue: "Client enables causalConsistency: true on MongoClient while leaving default w: 1 or readConcern: local on the connection string."
         forbid: "DO NOT enable MongoDB causal client sessions and expect causal consistency without setting both `readConcern: \"majority\"` and `writeConcern: \"majority\"`."
+        unless: Deployment runs a single-node replica set or explicitly accepts stale reads and non-durable acknowledged writes under failover.
+        instead: "Explicitly configure both readConcern: majority and writeConcern: majority (j: true) on every collection/client alongside causalConsistency: true."
         why: "Because MongoDB defaults to single-node writes (`w: 1`) and read-uncommitted reads, causal sessions fail to preserve causal consistency by default unless users explicitly configure `majority` (or higher) for both read and write concern."
         proof: "Jepsen analysis of MongoDB 4.2.6 (referencing the 3.6.4 evaluation and MongoDB's updated isolation documentation) by Kyle Kingsbury."
         src: https://jepsen.io/analyses/mongodb-4.2.6
@@ -2920,6 +3064,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Initiating an etcd key watch intended to observe every historical update to a key starting from cluster initialization.
+        cue: Client opens an etcd Watch request with start_revision 0 expecting historical replay from key creation instead of start_revision 1.
         forbid: "NEVER pass start_revision=0 to an etcd 3.x watch expecting to stream a key's history from the very first revision."
         unless: "The caller explicitly intends to watch only future mutations starting from the server's current revision."
         instead: Pass start_revision=1 (or read_revision + 1 after an initial range Get) when opening an etcd3 watch intended to stream historical updates.
@@ -2935,6 +3080,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Implementing online dynamic cluster membership changes (adding or removing nodes) via joint consensus in a Raft consensus library.
+        cue: Raft state-machine switch block routes REMOVE_NODE logs like normal commands instead of through joint-consensus configuration change rules.
         forbid: NEVER exclude any membership-change log type (such as RAFT_LOGTYPE_REMOVE_NODE) from the set of Raft voting configuration changes.
         unless: Membership changes are strictly serialized one server at a time using single-server configuration transitions.
         instead: Treat every membership-mutating Raft log entry (ADD_NODE, REMOVE_NODE, PROMOTE, DEMOTE) uniformly as a configuration change in joint-consensus quorum tracking.
@@ -2950,6 +3096,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Implementing or integrating a Raft consensus library to back a linearizable state machine like Redis-Raft.
+        cue: Newly elected Raft leader transitions straight to serving client GET/APPEND requests without committing a current-term no-op log entry first.
         forbid: DO NOT allow a newly elected Raft leader to serve operations without first appending and committing a leader no-op log entry.
         unless: The leader defers all ReadIndex and linearizable queries until at least one client entry from its current term has committed.
         instead: Immediately append and commit a Raft no-op log entry upon winning an election before advancing commitIndex for prior terms or serving linearizable reads.
@@ -2965,6 +3112,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Handling leadership transitions, network partitions, or node crashes while client writes are in flight in a Raft datastore.
+        cue: "Write handler returns a deterministic failure error (NOLEADER) after already appending the client's proposal to the local Raft log."
         forbid: NEVER return a definite-failure error code like NOLEADER for a write that may already be replicated or pending in the Raft log.
         unless: The write was rejected locally before ever entering the Raft log or being forwarded to any peer.
         instead: Return an ambiguous/indeterminate outcome error (such as ErrLeaderChanged or UNKNOWN) for any in-flight Raft write after log append so clients retry with idempotency keys.
@@ -2980,6 +3128,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: When executing causally unrelated transactions across disjoint keys or multiple Raft consensus groups in an HLC-based distributed SQL database like CockroachDB.
+        cue: Application issues dependent writes across two disjoint rows or ranges expecting concurrent readers to never observe the second without the first.
         forbid: "DO NOT assume single-key Raft linearizability or \"no stale reads\" marketing claims guarantee global strict serializability across multi-key transactions."
         unless: All transactions touch a single consensus group or synchronize via a global atomic-clock timestamp oracle with commit-wait.
         instead: Use explicit multi-key serializable transactions with bounded HLC/TSO causal tracking (and commit-wait or closed timestamps where required) instead of assuming per-range Raft linearizability composes globally.
@@ -2995,6 +3144,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: When an application relies on sequential consistency in an HLC-based database where sequential ordering across tables holds only for sticky client connections.
+        cue: Client posts causally ordered writes across separate keys through a round-robin load balancer instead of pinning one sticky SQL connection.
         forbid: "DO NOT route a single client's sequential multi-key writes through stateless load balancers to different nodes if readers expect real-time causal visibility."
         unless: Clients propagate their latest observed causal timestamp token across requests and gateways enforce causal read/write waits.
         instead: Pin sequential causal client sessions to a single coordinator node or propagate client-side causal HLC/revision tokens across load-balanced requests.
@@ -3010,7 +3160,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: When batching Timestamp Oracle (TSO) allocations in Raft to avoid per-transaction Raft round-trips in Percolator-style distributed databases.
+        cue: Timestamp oracle falls back to wall-clock time.Now() instead of monotonic raw clock deltas or omits lease verification on TSO RPCs.
         forbid: DO NOT allow Placement Driver (PD) nodes to allocate pre-reserved TSO timestamp batches without CLOCK_MONOTONIC_RAW leader leases.
+        unless: Every timestamp allocation round-trips through Raft consensus rather than relying on local pre-reserved leader batches.
+        instead: Guard PD timestamp batch issuance with CLOCK_MONOTONIC_RAW leader leases and ensure PD checks lease expiry strictly prior to serving TSO requests.
         why: Because a PD node reserves a batch of timestamps in one Raft operation and allocates them locally, a network partition producing two concurrent leaders would issue non-monotonic timestamps unless bounded by CLOCK_MONOTONIC_RAW leader leases.
         proof: "Kyle Kingsbury (Jepsen) analysis of TiDB 2.1.7, Section 1 (\"Background\": PD timestamp batch reservation and CLOCK_MONOTONIC_RAW leader leases)."
         src: https://jepsen.io/analyses/tidb-2.1.7
@@ -3023,6 +3176,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: When recording concurrent client histories or building verification models for distributed database operations over unreliable networks.
+        cue: Verification harness treats TimeoutException or EOF as aborted in the concurrency history instead of marking the operation indeterminate.
         forbid: NEVER treat a timed-out or indeterminate database response as a failed operation or close its invocation window in concurrency history recording.
         unless: Out-of-band storage inspection or deterministic idempotency guarantees prove the timed-out operation was never applied and can never take effect later.
         instead: Keep timed-out or indeterminate invocations open until the end of the history (type :info) so consistency checkers account for their possible execution at any point after invocation.
@@ -3038,7 +3192,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Designing lease-based Raft KV stores where lease expiration relies on a separate node liveness record rather than local range log progress.
+        cue: Range requests bounce in a redirect loop between two nodes while node liveness heartbeats show every broker healthy and green.
         forbid: NEVER couple range-lease renewal to node-level liveness heartbeats without requiring the leaseholder replica to have locally applied the lease entry
+        unless: Leaseholder state is derived strictly from the locally applied Raft state machine rather than a sideband node-liveness heartbeat.
+        instead: Gate range-lease validity on the replica having locally applied the lease-acquisition Raft log index (and snapshot) before serving or retaining the lease.
         why: A replica that holds a lease in the replicated state machine but lags behind a Raft snapshot cannot see its own lease locally and bounces callers back to the old leaseholder, while its healthy liveness heartbeat prevents lease expiry and locks the range in prolonged unavailability.
         proof: "cockroachdb/cockroach#81561: A range leaseholder needing a Raft snapshot does not recognize locally that it holds the lease and redirects KV requests to the prior leaseholder in a loop, while its healthy node liveness record keeps extending the lease indefinitely."
         src: https://github.com/cockroachdb/cockroach/issues/81561
@@ -3051,7 +3208,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Adding circuit breakers to stop repeated RPC connection flapping over multiplexed HTTP/2-over-TCP links under partial packet loss.
+        cue: Partial packet loss triggers 6-second heartbeat timeouts and circuit-breaker open states, immediately dropping Raft ranges into unavailable quorum loss.
         forbid: NEVER trip an RPC circuit breaker to hard-fail flapping peer connections without verifying that the cluster retains Raft quorum without them
+        unless: The cluster has sufficient healthy redundant replicas so shedding the degraded node leaves a strict Raft quorum reachable.
+        instead: Isolate Raft heartbeat traffic from bulky multiplexed HTTP/2 streams or use hysteresis/degraded-routing weights rather than hard-tripping quorum links.
         why: Multiplexed TCP streams suffer head-of-line blocking under packet loss and flap on heartbeat timeouts, yet hard-failing those unstable links in small clusters severs required quorum paths and converts degraded connectivity into total cluster unavailability.
         proof: "cockroachdb/cockroach#110099: Under ~30% packet loss, RPC connections flap every 6s heartbeat timeout and re-dial; hard-failing flapping connections in small clusters needing those links for quorum takes the entire cluster offline."
         src: https://github.com/cockroachdb/cockroach/issues/110099
@@ -3064,7 +3224,10 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Using a cluster-wide liveness service to govern range lease ownership in multi-datacenter or full-replication topologies.
+        cue: "Asymmetric cross-DC packet drops leave a node's liveness status healthy in DC A while KV queries routed to its leases hang indefinitely."
         forbid: NEVER assume node-level liveness heartbeats guarantee the pairwise reachability a range leaseholder needs to reach Raft quorum
+        unless: All replicas sit inside a single failure domain where liveness-service reachability implies pairwise Raft peer reachability.
+        instead: Tie lease renewal to direct range-peer quorum heartbeats or Raft ReadIndex checks rather than a centralized cluster-wide node-liveness table.
         why: During an asymmetric or partial partition that leaves liveness peers reachable, a partitioned leaseholder continues renewing its liveness and retaining leases while being unable to reach enough peers for range quorum, causing client queries to hang indefinitely.
         proof: "cockroachdb/cockroach#49220: Dropping outbound traffic from one node to a remote datacenter (DC B) in a 6-node, num_replicas=6 cluster lets the isolated node keep its liveness record via DC A peers without revoking its leases, hanging queries forever."
         src: https://github.com/cockroachdb/cockroach/issues/49220
@@ -3077,6 +3240,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Applying write admission backpressure to ranges exceeding their split size threshold in MVCC key-value engines.
+        cue: Range split attempts repeatedly log could not find valid split key while range byte size keeps growing from updates to one primary key.
         forbid: NEVER enforce write backpressure on oversized ranges waiting for a split without exempting ranges composed of a single unsplittable MVCC key
         unless: "The storage engine supports splitting a single key's MVCC version history across multiple consensus ranges."
         instead: Exempt ranges containing only a single unsplittable MVCC user key from split-pending write backpressure and bound MVCC history via aggressive GC or per-key version caps.
@@ -3092,6 +3256,7 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: Decoupling Raft commit-index propagation from per-follower Match indices to speed up follower commit advancement in rolling-upgraded clusters.
+        cue: "Follower advances commitIndex immediately on a higher-term heartbeat before receiving an AppendEntries from the new leader's term."
         forbid: "NEVER let a Raft follower advance its commit index to min(leaderCommit, lastIndex) before accepting an append from the current leader's term, nor send uncapped commit indices to older peers"
         unless: "The leader strictly caps leaderCommit per peer at that follower's confirmed matchIndex for the current term."
         instead: "Require Raft followers to clamp commitIndex updates to entries from the current leader's term (or cap leaderCommit by the leader's confirmed matchIndex[follower])."
@@ -3107,7 +3272,10 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: Implementing TTL leases and ephemeral distributed locks atop Raft where leaders propose lease-expiry revocations through the replicated log.
+        cue: Clients holding renewed etcd leases observe sudden lease-not-found deletions milliseconds after a leader failover and successful keepalive acks.
         forbid: NEVER allow lease-revocation entries proposed by a deposed Raft leader to execute unconditionally after a new leader has promoted and renewed those leases
+        unless: Lease expiry is evaluated deterministically from committed Raft log time/indices by the current leader only, with no stale-term revoke proposals.
+        instead: "Include the leader's Raft term and lease keepalive revision/generation in every revoke log entry and ignore stale-term revokes at apply time."
         why: "In-flight revoke entries from an old leader's term can commit after leadership changes and lease promotion, deleting active leases milliseconds after successful client keepalive responses and silently breaking mutual exclusion without clock skew."
         proof: "etcd-io/etcd#22714: Partitioning a leader during an expiry pass caused 168-184 of 200 leases to be deleted seconds later by the new leader even though clients had renewed them 0.05-0.47s earlier, breaking concurrency.Mutex and Election mutual exclusion."
         src: https://github.com/etcd-io/etcd/issues/22714
@@ -3120,6 +3288,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: When operating Kafka clusters prior to KIP-890 under network partitions and partition-leader failovers with transactional producers.
+        cue: Kafka cluster runs pre-KIP-890 brokers with transactional producers during rolling restarts or noisy-neighbor broker election flaps.
         forbid: DO NOT assume KIP-98 transactional producers without server-side epoch verification (KIP-890) prevent partitioned zombie writes across broker failovers.
         unless: The Kafka cluster runs KIP-890+ with server-side epoch verification enforced on every Produce request.
         instead: Upgrade Kafka clusters to KIP-890+ (Kafka 4.0+ or patched brokers) for server-side producer epoch verification, and add consumer-side idempotent deduplication on older brokers.
@@ -3135,7 +3304,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: When implementing or debugging VSR/VRR view-change log reconciliation (JoinView/View/ExitView) after leader failover or storage corruption.
+        cue: View-change logs show identical op numbers carrying differing client request checksums across views before a JoinView completes.
         forbid: "NEVER truncate conflicting or uncommitted tail entries from a replica's VSR log during view change without explicit negative acknowledgements (nacks)."
+        unless: Replication factor is 1, or an out-of-band quorum audit verifies no uncommitted op in the truncated tail ever reached commit quorum.
+        instead: Collect explicit nack proofs from a quorum of replicas for each uncommitted op before truncating conflicting tail entries during view change, per Protocol Aware Recovery.
         why: Because different views can assign conflicting messages to the same monotonic op number, blindly discarding or keeping uncommitted tail entries during view change can drop committed operations or diverge replicas. Following Protocol Aware Recovery, view change requires explicit nacks to prove which entries could not have been committed before truncating them from the log.
         proof: "docs/internals/vsr.md (section \"Glossary\" -> \"nack\", \"op\", \"view\", and VRR mapping)"
         src: https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vsr.md
@@ -3147,6 +3319,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Operating cross-continent MySQL/Postgres HA orchestrators (e.g., Orchestrator/Raft) across WAN links where transient optical flaps can trigger split-quorum elections.
+        cue: Orchestrator logs show cross-region failover timers shorter than routine WAN optical-flap durations (<60s) with no replication-lag veto.
         forbid: DO NOT configure automated cross-region database failover to promote a distant asynchronous replica over a brief network partition without strict lag thresholds and fencing.
         unless: Synchronous cross-region consensus has already fenced the old primary and verified replica lag is strictly within the zero-RPO bound.
         instead: Require semi-synchronous acknowledgment or strict replication-lag ceilings before automated cross-region promotion, and fence isolated primaries before shifting write traffic to avoid diverged timelines.
@@ -3163,6 +3336,7 @@ stages:
         geo: global
         role: sre_dba_sysadmin
         if: Operating multi-datacenter replicated databases with automated failover orchestrators (such as Orchestrator or Patroni)
+        cue: Replication lag alert and brief inter-DC packet loss precede an immediate automated promotion with no hold-down window or STONITH fencing.
         forbid: NEVER allow automated database failover to promote cross-DC replicas on brief partitions without hold-down timers, or blindly fail back after split-brain.
         unless: Synchronous consensus-backed single-writer engines (e.g., Paxos/Raft) where dual-primary writes are mathematically impossible without majority quorum.
         instead: Configure quorum/witness fencing and partition hold-down timers exceeding routine optical/link flaps, and when split-brain occurs, freeze writes and reconcile diverging transactions via binlog/WAL diffs rather than overwriting a promoted primary.
@@ -3177,7 +3351,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Running Redis Sentinel (e.g., Redis 6.0.7 in Kubernetes redis-ha deployments) connected to a ClusterIP announce endpoint on port 6379.
+        cue: Sentinel pins one CPU core at 100% while strace shows repeating epoll_pwait EPOLLERR and recvfrom EAGAIN on port 6379.
         forbid: NEVER point Redis Sentinel at a Kubernetes ClusterIP service endpoint that can surface socket EPOLLERR without resetting errored connections.
+        unless: Redis version includes the EPOLLERR socket-reset patch and Sentinel connects only to direct pod endpoints.
+        instead: Configure Sentinel to announce direct Pod IPs or headless DNS names instead of a ClusterIP VIP, and upgrade past affected Redis 6.0.x builds.
         why: When ClusterIP-backed sockets enter an error state, epoll_pwait immediately emits EPOLLERR on those file descriptors and Sentinel retries recvfrom() returning -1 EAGAIN over 100 times per second in a tight non-blocking loop, saturating CPU at 100% even across Redis restarts.
         proof: "redis/redis#9956: strace showed repeating epoll_pwait returning EPOLLERR on sockets 10 and 11 (pointing to redis-cluster-announce ClusterIP:6379) followed by recvfrom() = -1 EAGAIN >100x/sec, pinning Sentinel at 100% CPU."
         src: https://github.com/redis/redis/issues/9956
@@ -3190,7 +3367,9 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Using PostgreSQL serial/sequence generators for customer-facing monotonic IDs across primary-to-standby promotions or HA maintenance failovers.
+        cue: Generated IDs jump ahead by up to 32 immediately after a standby promotion or unclean primary restart.
         forbid: DO NOT rely on PostgreSQL SEQUENCE (nextval) values remaining gap-free or monotonically tight across streaming-replication failovers and HA upgrades.
+        unless: Consumers tolerate sequence gaps up to 32 (or larger) across restarts and only require monotonicity, or an explicit counter table is used.
         instead: Treat PostgreSQL sequences strictly as uniqueness generators, or maintain explicit application-level transactional counter tables with row locks when gap-free customer-visible numbering is required.
         why: To avoid writing a WAL record on every nextval() call, PostgreSQL logs SEQ_LOG_VALS = 32 cached sequence values ahead into WAL, so any failover or crash recovery advances the promoted standby to the pre-allocated upper bound.
         proof: "incident.io Postgres HA upgrade postmortem: customer-visible incident IDs jumped by up to 32 (e.g., #INC-7 straight to #INC-39) on standby promotion because Postgres pre-logs SEQ_LOG_VALS = 32 sequence values per WAL write."
@@ -4033,6 +4212,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Disaster recovery using etcdutl snapshot restore after cluster failure where clients hold cached MVCC revisions and active watches.
+        cue: "Snapshot restore command omits --bump-revision and --mark-compacted, leaving restored cluster revision lower than clients' cached resourceVersion."
         forbid: NEVER restore an etcd snapshot into a live client ecosystem like Kubernetes without bumping the MVCC revision and marking pre-restore history compacted.
         unless: All clients, controllers, and active watch streams are completely wiped and cold-booted simultaneously from an empty revision cache.
         instead: Pass --bump-revision and --mark-compacted to etcdutl snapshot restore so watch clients observe a monotonic revision jump and cleanly re-list instead of silently stalling.
@@ -4049,6 +4229,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Running scheduled logical pg_dump backups across a major PostgreSQL server upgrade while relying on cron emails to report failures.
+        cue: Backup cron runs on an app worker without checking PG_VERSION or exit-code/byte-size alerts, writing 0-byte dumps while mail logs show DMARC rejects.
         forbid: NEVER run pg_dump backup cron jobs from worker nodes with unpinned PostgreSQL client binaries or email-only failure alerts filtered by DMARC.
         unless: "Backup workers run an immutable container image pinned to the server's major version and failures alert via an authenticated webhook (PagerDuty/Prometheus)."
         instead: Pin pg_dump client versions to match the target server major version, fail loudly via non-email webhook/Prometheus metrics on empty or non-zero outputs, and automate nightly sandbox restore verification.
@@ -4064,6 +4245,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: When storing MergeTree table parts on object storage while keeping local metadata files on disk in open-source ClickHouse.
+        cue: Object-storage backup job snapshots only the S3/GCS bucket prefix while skipping /var/lib/clickhouse/metadata and /store local disk metadata.
         forbid: NEVER assume MergeTree data in S3, GCS, or Azure object storage is self-contained or recoverable via bucket-only backups and ATTACH.
         unless: Both the object-storage data parts and the corresponding local metadata and Keeper/ZooKeeper state are backed up atomically via ClickHouse BACKUP.
         instead: "Use ClickHouse's native BACKUP / RESTORE commands (snapshotting schemas, ZooKeeper metadata, and S3 part references atomically) instead of raw bucket-only backups."
@@ -4078,6 +4260,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Restoring a multi-terabyte PostgreSQL cluster from cold object storage (S3) and replaying archived WAL segments after losing both primary and secondary nodes.
+        cue: Disaster-recovery runbook relies solely on S3 basebackup plus WAL replay for a >10 TB database while S3 egress caps restore under 1 GB/s.
         forbid: NEVER assume zero-RPO S3 base backups plus continuous WAL archiving deliver acceptable RTO on multi-terabyte Postgres clusters without warm standby capacity.
         unless: Unless the business can tolerate multi-hour or multi-day full-service downtime proportional to terabyte restore bandwidth.
         instead: Maintain an isolated warm standby or third streaming replica outside the maintenance blast radius, and benchmark S3 parallel download plus WAL replay throughput against actual database size.
@@ -4093,6 +4276,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "Restoring a physical pg_basebackup or snapshot where PostgreSQL aborts with FATAL: could not locate required checkpoint record and prints HINT: try removing backup_label."
+        cue: "Postgres startup aborts on restore with could not locate required checkpoint record and logs HINT: You may try removing backup_label."
         forbid: "NEVER delete $PGDATA/backup_label when PostgreSQL fails to start during a backup restore despite PostgreSQL's own error HINT suggesting removal."
         unless: If you are certain the server is NOT a restored backup and suffered an unclean local crash while an orphaned backup_label remained on disk.
         instead: "Keep backup_label intact, verify recovery.signal/standby.signal presence, and fix restore_command or missing archived WAL segments so PostgreSQL replays from the backup's true start LSN."
@@ -4108,6 +4292,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: Running PgBouncer with max_prepared_statements > 0 in transaction pooling mode when an application retries a failed Parse (e.g., transient missing table or bad SQL).
+        cue: Application logs show a transient SQL error on Parse followed shortly by prepared statement name is already in use (08P01) drops.
         forbid: "NEVER leave a named prepared statement registered in a transaction-mode pooler's client map when the PostgreSQL backend rejects the Parse message."
         unless: Unless prepared statements are disabled on the client driver or PgBouncer runs in session pooling mode.
         instead: "Upgrade past PgBouncer #1630 fix or ensure the pooler evicts failed Parse names from client tracking on ErrorResponse; otherwise disable driver statement caching."
@@ -4124,6 +4309,7 @@ stages:
         geo: global
         role: backend_db_engineer
         if: enabling PgBouncer in transaction pooling mode for an existing ORM or PostgreSQL application driver
+        cue: Switching PgBouncer to pool_mode = transaction leaves server_reset_query empty or ORM prepared statements enabled.
         forbid: DO NOT enable PgBouncer transaction pooling without disabling legacy named prepared statements or auditing session-scoped SQL state
         unless: PgBouncer >=1.21 handles protocol-level prepared statements and application queries are strictly stateless within each transaction
         instead: upgrade to PgBouncer >=1.21 with protocol-level prepared statement tracking (or set ?pgbouncer=true / prepareThreshold=0 on legacy drivers) and eliminate session-pinned advisory locks, TEMP tables, LISTEN/NOTIFY, and bare SET commands
@@ -4139,7 +4325,10 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: Auditing timezone currency inside Nix-built/Alpine-packaged Postgres images such as public.ecr.aws/supabase/postgres:17.6.1.136-17.6.1.173.
+        cue: pg_config --configure outputs a /nix/store/...-tzdata-... path whose version lags behind apk list -I tzdata.
         forbid: "NEVER verify a containerized Postgres server's active timezone rules by querying pg_timezone_names or inspecting OS /usr/share/zoneinfo and apk list -I tzdata."
+        unless: Postgres was compiled against the shared OS /usr/share/zoneinfo directory rather than an isolated Nix store tzdata path.
+        instead: Run pg_config --configure to locate the compiled --with-system-tzdata path and inspect the tzdata version inside that exact Nix store directory.
         why: "pg_timezone_names is a view over the compiled --with-system-tzdata directory (Nix tzdata-2025b) and therefore cannot expose its own staleness, whereas apk list -I tzdata and /usr/share/zoneinfo report Alpine's newer tzdata-2026d that Postgres ignores; only inspecting pg_config --configure reveals the compiled Nix tzdata path."
         proof: supabase/postgres#2465 (pg_config --configure shows tzdata-2025b while apk list -I tzdata reports tzdata-2026d-r0 in 17.6.1.173)
         src: https://github.com/supabase/postgres/issues/2465
@@ -4152,6 +4341,7 @@ stages:
         harness: sql_db_repro
         stpa: overdone
         if: Triaging PgBouncer `cl_waiting > 0` / `avg_wait_time` saturation spikes or sizing PostgreSQL `max_connections` behind autoscaling app workers
+        cue: Increasing max_connections causes pg_stat_activity idle/active count to climb while LWLock:ProcArray wait events surge and TPS drops.
         forbid: NEVER raise PostgreSQL max_connections as a remediation when PgBouncer client wait queues saturate under load
         unless: PostgreSQL CPU and I/O are idle and max_connections was artificially configured below the hardware-optimal pool size.
         instead: Keep PgBouncer default_pool_size aligned to 2-4x primary vCPUs and resolve cl_waiting spikes by tuning slow queries, shortening transactions, or scaling read/shard capacity.
@@ -4167,7 +4357,9 @@ stages:
         harness: sql_db_repro
         stpa: bad_timing
         if: Using drivers that pipeline DEALLOCATE ALL / DISCARD ALL alongside subsequent named prepared statements on PgBouncer with max_prepared_statements > 0.
+        cue: Pipelined drivers throw prepared statement does not exist errors immediately following DEALLOCATE ALL or DISCARD ALL.
         forbid: DO NOT pipeline DEALLOCATE ALL or DISCARD ALL in the same batch before new named Parse messages through PgBouncer transaction-mode prepared-statement tracking.
+        unless: PgBouncer runs in session pooling mode, max_prepared_statements is 0, or clients await Sync before pipelining new Parse calls.
         instead: "Flush/sync reset commands before issuing new Parse calls, or apply the PgBouncer #1535 fix so reset-induced mapping clears are sequenced strictly ahead of subsequent Parse registrations."
         why: "When pipelined reset commands execute asynchronously against the server connection, the proxy's cleanup callback can wipe mappings registered by newer Parse messages already buffered in the pipeline."
         proof: "PgBouncer GitHub Issue #1535: pipelined DEALLOCATE ALL erased a later named prepared-statement mapping created in the same pipeline stream, breaking subsequent Execute calls."
@@ -4183,6 +4375,7 @@ stages:
         geo: global
         role: backend_db_engineer
         if: sizing PostgreSQL global work_mem on a high-concurrency OLTP instance with complex queries or parallel execution
+        cue: Config sets work_mem above 64-128 MB globally on a host with hundreds of max_connections running multi-join or parallel EXPLAIN plans.
         forbid: NEVER size PostgreSQL global work_mem as if it were a per-connection memory cap (Total RAM / max_connections)
         unless: concurrency is strictly bounded by a pooler and queries execute single-sort plans with max_parallel_workers_per_gather = 0
         instead: keep global work_mem conservative (e.g., 4-16 MB) bounded against max_connections * operations_per_query * parallel_workers and raise it per-role via ALTER ROLE only for heavy batch or reporting users

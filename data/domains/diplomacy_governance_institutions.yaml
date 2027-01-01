@@ -1,5 +1,6 @@
 domain: diplomacy_governance_institutions
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Governance, Diplomacy & Institutions
 focus: Emergency-power capture, kleptocracy, sovereign defaults & voting traps
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Designing ranked-choice aggregation rules allowing weak preferences (ties) that enforce Unanimity, Independence of Irrelevant Alternatives, and non-dictatorship without enforcing transitivity
+    cue: Voting spec requires IIA, Pareto unanimity, weak preferences, and non-dictatorship while treating intransitivity as minor.
     forbid: "NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact"
+    unless: IIA, Pareto unanimity, or non-dictatorship is explicitly relaxed, or preferences are restricted to single-peaked domains.
+    instead: Relax IIA or Unanimity (using Condorcet completion, Kemeny, or cardinal scoring) rather than dropping transitivity while preserving all other Arrovian axioms.
     why: "Joint satisfaction of Arrow's axioms other than transitivity under weak preferences forces an aggregation containing an intransitive preference cycle that spans every single available alternative, completely precluding any global ranking information."
     proof: "\"Arrow's Impossibility Theorem as a Generalisation of Condorcet's Paradox\" — generalization of D'Antoni's construction to weak preferences proving non-transitive Arrovian aggregations contain an all-alternative preference cycle"
     src: http://arxiv.org/abs/2510.09076v3
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Aggregating m >= 2 agents' chamber positions over any indecomposable real central arrangement A with |A| >= 3 hyperplanes (including standard braid arrangements)"
+    cue: Social-choice model enforces half-space sign compatibility over chambers of an indecomposable arrangement with >= 3 hyperplanes.
     forbid: NEVER attempt to construct a non-dictatorial, half-space-sign-compatible aggregation rule over chambers of an indecomposable real central hyperplane arrangement
+    unless: The hyperplane arrangement A is decomposable into independent sub-arrangements or half-space sign compatibility is dropped.
+    instead: Drop half-space sign compatibility (IIA) across hyperplanes or aggregate over decomposable arrangements/cardinal utilities instead of chamber-wise IIA maps.
     why: Geometric indecomposability of the hyperplane arrangement constrains every map compatible with the half-space sign maps epsilon_H^+/- to collapse identically into a projection onto one component, mathematically forcing dictatorship.
     proof: "\"Chambers of Arrangements of Hyperplanes and Arrow's Impossibility Theorem\" — Theorem proving that for |A| >= 3 and m >= 2, a real central hyperplane arrangement A is indecomposable if and only if every admissible map Ch^m -> Ch is a projection to a single component"
     src: http://arxiv.org/abs/math/0608591v2
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Building software or formal algorithmic voting mechanisms that invoke infinite-voter sets to bypass Arrow's finite-voter dictatorship result"
+    cue: Algorithmic voting proposal cites infinite-voter possibility theorems to justify an IIA-preserving social welfare program.
     forbid: NEVER rely on infinite-electorate Possibility Theorem constructions to implement algorithmic or automated non-dictatorial social welfare functions
+    unless: The electorate is finite with an explicitly relaxed axiom (IIA or non-dictatorship), or cardinal utility aggregation is used.
+    instead: Relax Arrovian axioms (such as dropping IIA for cardinal or tournament rules) in computable voting software rather than relying on non-constructive ultrafilters.
     why: Even though non-dictatorial Arrovian social welfare functions exist set-theoretically for infinite electorates, Mihara proved that every voting system satisfying computability—even extended pairwise computability—is necessarily dictatorial, rendering non-dictatorial constructions uncomputable.
     proof: "\"Arrow's Impossibility Theorem: Computability in Social Choice Theory\" — Mihara's computability results demonstrating that all computable and pairwise-computable social welfare functions satisfying Arrow's axioms remain dictatorial even over infinite voter sets"
     src: http://arxiv.org/abs/2311.09789v1
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Running multi-round ranked-choice elections under Single Transferable Vote (STV) in multi-member or single-winner political contests
+    cue: Three or more candidates cluster near elimination thresholds where small turnout shifts invert transfer elimination order.
     forbid: NEVER assume Single Transferable Vote (STV) guarantees participation monotonicity where higher supporter turnout helps a winner or non-supporter turnout hurts a loser
+    unless: Only two candidates compete (reducing STV to majority rule) or single-peaked preferences prevent elimination-order reversals.
+    instead: Adopt Condorcet-consistent or approval/score voting where participation monotonicity is required, or explicitly disclose STV involvement-paradox risk.
     why: "Under STV elimination and vote-transfer mechanics, additional ballots from a winner's own supporters can shift elimination order and turn that winner into a loser (positive involvement paradox), while extra ballots from a loser's non-supporters can make that loser win (negative involvement paradox), as observed in Scottish elections."
     proof: "\"Single Transferable Vote and Paradoxes of Negative and Positive Involvement\" — worst-case STV involvement paradox analysis with documented real-world instances from political elections in Scotland"
     src: http://arxiv.org/abs/2406.20045v2
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Aggregating public preference rankings across distributed nodes subject to crash faults in synchronous or asynchronous systems when IIA is dropped and consensus is relaxed to k-set agreement.
+    cue: Distributed consensus spec attempts to bypass Arrovian impossibility under crash faults simply by dropping IIA for k-set agreement.
     forbid: NEVER expect dropping IIA and relaxing consensus to k-set agreement to make distributed preference aggregation solvable under crash faults.
+    unless: The distributed system guarantees zero crash faults or restricts voter profiles to single-peaked or cardinal domains.
+    instead: Gather ballots centrally before ranking under crash-free assumptions, or weaken Pareto/anonymity axioms instead of relying on k-set agreement without IIA.
     why: Even after discarding Independence of Irrelevant Alternatives (IIA) and weakening single-preference consensus to k-set agreement, crash faults still prevent distributed processes from coordinating compatible preference rankings, reproducing Arrovian impossibility in both synchronous and asynchronous models.
     proof: "Distributed Agreement in the Arrovian Framework (2024): impossibility theorems for distributed k-set preference agreement without IIA under crash faults in synchronous and asynchronous systems."
     src: http://arxiv.org/abs/2409.04685v2
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Distributed preference aggregation with crash faults (synchronous or asynchronous) where IIA is omitted and consensus is relaxed to epsilon-approximate agreement under Kendall tau, Spearman footrule, or any preference metric.
+    cue: Crash-fault voting spec replaces exact ranking consensus with epsilon-approximate Kendall tau or Spearman footrule bounds.
     forbid: NEVER assume epsilon-approximate preference agreement under Kendall tau or Spearman footrule metrics circumvents Arrovian impossibility in crash-prone distributed voting.
+    unless: Executions are crash-free or ballots are atomically broadcast before computing distance-minimizing rankings.
+    instead: Complete atomic ballot collection before ranking or weaken validity/anonymity constraints instead of relying on Kendall tau or Spearman approximate agreement.
     why: Replacing exact preference consensus with metric proximity (even under extremely weak assumptions on Kendall tau or Spearman footrule distances) leaves nodes unable to guarantee bounded pairwise disagreement across crash-fault executions, triggering formal impossibility.
     proof: "Distributed Agreement in the Arrovian Framework (2024): impossibility results for epsilon-approximate preference agreement under Kendall tau and Spearman footrule metrics under extremely weak assumptions."
     src: http://arxiv.org/abs/2409.04685v2
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Designing a Generalized Social Welfare Function (GSWF) over k >= 3 alternatives that enforces IIA while allowing a small probability delta of non-transitive (cyclic) outcomes.
+    cue: Mechanism design permits rare non-transitive cycles (small delta) while retaining IIA over >= 3 alternatives.
     forbid: NEVER deploy an IIA-preserving Generalized Social Welfare Function on 3 or more alternatives hoping rare non-transitivity avoids near-dictatorship or unanimity failure.
+    unless: Only two alternatives exist (k = 2 majority rule) or preferences are restricted to single-peaked domains.
+    instead: Drop Independence of Irrelevant Alternatives (using scoring, Kemeny, or Condorcet completion) rather than tolerating rare cycles under IIA.
     why: "By the tight quantitative Arrow theorem (combining Bonami-Beckner hypercontractivity and Borell's reverse hypercontractive inequality on the discrete cube), keeping non-transitivity probability at or below delta(epsilon) = C * epsilon^3 forces the GSWF to lie within epsilon distance of either a dictatorship or a Unanimity violation, collapsing egalitarian aggregation at cubic scaling."
     proof: "A tight quantitative version of Arrow's impossibility theorem (2010): tight delta(epsilon) = C * epsilon^3 bound up to log factors via Bonami-Beckner and Borell reverse hypercontractivity on the discrete cube."
     src: http://arxiv.org/abs/1003.3956v1
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Designing multi-candidate public elections where voters may cast +1, 0, or -1 ballots in place of positive cardinal scores.
+    cue: "Ballot reform switches [1, 3] scores to [-1, +1] claiming negative votes eliminate spoilers or satisfy Condorcet."
     forbid: NEVER adopt negative voting (-1/0/+1) expecting different mathematical outcomes or Condorcet compliance compared to positive range voting (1-to-3).
+    unless: Negative ballots serve purely as expressive signaling with zero expectation of altered margins or Condorcet compliance.
+    instead: Use Condorcet-consistent ranked voting or approval/range voting with explicit abstention denominators instead of shifting scores to negative -1/0/+1.
     why: Adding a constant offset maps (-1, 0, +1) identically to (1, 2, 3), leaving all candidate rankings and exact vote-total margins unchanged while still failing both the Condorcet and Majority criteria and biasing abstaining voters toward the middle score (0) as inaction.
     proof: "3,500-voter affine-shift counterexample across four parties (Gaullists 500 vs 7,500; Socialists 1,000 vs 8,000; Communists 25 vs 7,025; National Front -100 vs 6,900) demonstrating identical margins under [-1,1] and [1,3] range voting."
     src: https://politics.stackexchange.com/questions/40672/has-negative-voting-ever-been-officially-implemented-in-elections-or-seriously
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: Designing digital, cryptographic, or blockchain-based voting systems for high-stakes political elections subject to bribery or voter coercion.
+    cue: E-voting design issues voters a transaction hash, GUID, or portal proof revealing their individual candidate selection.
     forbid: NEVER issue verifiable vote-tracking receipts, GUIDs, or public-ledger proofs allowing individual voters to confirm how their specific ballot was cast in a public election.
+    unless: Ballots are legally public roll-call votes where individual attribution is an explicit institutional requirement.
+    instead: Use receipt-free end-to-end verifiable zero-knowledge tallying (e.g., Benaloh challenges) allowing ballot inclusion checks without proving vote choice.
     why: "Any credential or transaction ID enabling a voter to trace their cast vote becomes a coercion and vote-buying oracle that attackers can steal, extort, or pay to inspect, destroying ballot secrecy; conversely, issuing multiple plausible-deniability decoy IDs destroys the voter's ability to verify which vote was actually counted."
     proof: Cryptographic secret-ballot vs. individual-traceability impossibility in public-ledger/GUID e-voting designs and the self-verification breakdown of decoy plausible-deniability IDs.
     src: https://politics.stackexchange.com/questions/13519/is-it-possible-to-use-blockchain-or-public-ledgers-for-voting
@@ -123,7 +151,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Enforcing or opposing an ICSID arbitral award in U.S. federal court under 22 U.S.C. § 1650a(a) full-faith-and-credit mandates.
+    cue: Enforcement defense brief files a Rule 12 motion asking a U.S. federal court to re-interpret BIT arbitrability de novo.
     forbid: DO NOT petition a U.S. federal court to dismiss an ICSID arbitral award enforcement action by re-litigating whether the ICSID tribunal had jurisdiction under the underlying bilateral investment treaty.
+    unless: The respondent asserts statutory non-jurisdictional defenses compatible with full faith and credit, such as lack of authenticity.
+    instead: Challenge tribunal jurisdiction inside ICSID Article 52 annulment proceedings prior to award finality rather than relitigating jurisdiction in U.S. court.
     why: "Congress mandated full faith and credit for ICSID awards under 22 U.S.C. § 1650a(a), and binding D.C. Circuit precedent requires federal courts to defer to ICSID's own arbitrability determinations, foreclosing collateral jurisdictional dismissal motions by the sovereign respondent."
     proof: "Tethyan Copper Company Pty Limited v. Islamic Republic of Pakistan, Case No. 1:19-cv-02424 (TNM) (D.D.C. Mar. 10, 2022): Pakistan's motion to dismiss enforcement of a $6 billion ICSID award under the 1998 Pakistan-Australia BIT for lack of ICSID jurisdiction was denied due to D.C. Circuit deference to ICSID arbitrability determinations."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -134,7 +165,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Competing private claimants file cross-claims against a foreign state in a U.S. interpleader action over funds deposited in the court's possession."
+    cue: Interpleader claimants file affirmative cross-complaints against a foreign state solely based on court custody of the disputed stake.
     forbid: "DO NOT assume that a foreign sovereign's participation as a claimant to court-held interpleader funds allows competing claimants to maintain cross-complaints against the sovereign."
+    unless: The foreign sovereign expressly waived immunity against cross-claims or an independent FSIA exception covers the claim.
+    instead: Plead and prove an independent FSIA exception (such as explicit waiver or commercial-activity nexus) before asserting affirmative cross-claims against a foreign state.
     why: "Presence of the disputed res in the U.S. court's custody and the sovereign's claim to those interpleader funds do not automatically confer subject-matter or personal jurisdiction over affirmative cross-complaints against the foreign state, exposing the cross-complaint to complete dismissal under Fed.R.Civ.P. 12(b)(1), 12(b)(2), and 12(c)."
     proof: "Lord Day & Lord v. Socialist Republic of Vietnam, 134 F.Supp.2d 549 (S.D.N.Y. Mar. 27, 2001): Reinsurers (Swiss Re, AGF, GMA) filed a cross-complaint against Vietnam over court-held interpleader funds from a 1970 rice cargo loss, and Vietnam's Rule 12(b)(1), (b)(2), and (c) motion to dismiss was granted in its entirety."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -145,7 +179,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A civilian injured in the United States by foreign military personnel of a NATO sending state seeks tort damages in U.S. federal court.
+    cue: Tort complaint names a NATO member state directly under the FSIA for conduct by visiting military personnel in the U.S.
     forbid: DO NOT sue a NATO ally directly under the FSIA for noncommercial torts committed by its visiting military servicemen on U.S. soil.
+    unless: The incident falls outside NATO-SOFA official duty or status coverage and satisfies an independent FSIA commercial exception.
+    instead: Bring the tort claim exclusively against the United States under the Federal Tort Claims Act (28 U.S.C. § 2671 et seq.) and NATO-SOFA Article VIII.
     why: "The North Atlantic Treaty Organization Status of Forces Agreement (NATO-SOFA, 4 U.S.T. 1792, TIAS No. 2846) supersedes FSIA jurisdiction for such torts and makes a suit against the United States under the Federal Tort Claims Act (28 U.S.C. § 2671 et seq.) the plaintiff's exclusive tort remedy, requiring jurisdictional dismissal of the foreign sovereign."
     proof: "Moore v. The United Kingdom, 384 F.3d 1079 (9th Cir. Sept. 23, 2004): Following a Tacoma, Washington bar fight involving British military personnel, the Ninth Circuit affirmed dismissal of Moore's FSIA claim against the UK for lack of jurisdiction because NATO-SOFA makes an FTCA suit against the U.S. exclusive."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -156,7 +193,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Bringing an FTCA wrongful-death or negligence action against the United States based on acts or omissions occurring in Antarctica.
+    cue: FTCA complaint pleads jurisdiction over an Antarctic injury on the theory that Antarctica has no sovereign government.
     forbid: "NEVER assume Federal Tort Claims Act suits arising from U.S. government negligence in Antarctica avoid the FTCA's \"foreign country\" exception simply because Antarctica has no sovereign government."
+    unless: Congress enacts an explicit statutory waiver extending tort jurisdiction to Antarctica, or a separate non-FTCA federal statute governs.
+    instead: Pursue agency administrative remedies, contractor worker-compensation, or admiralty statutes rather than filing an FTCA tort suit for Antarctica.
     why: "Because the United States is immune from suit absent unequivocal statutory consent, federal courts construe the FTCA's \"foreign country\" exception to bar claims arising in Antarctica despite its stateless status, triggering Rule 12 dismissal."
     proof: "Smith v. United States, 953 F.2d 1116 (9th Cir. Dec. 24, 1991): Affirming Rule 12 dismissal (702 F. Supp. 1480), the Ninth Circuit held that a wrongful death FTCA claim alleging U.S. negligent acts or omissions in Antarctica is barred by the statute's \"foreign country\" exception."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -167,7 +207,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When pursuing wrongful-death or personal-injury tort claims against the United States under 28 U.S.C. §§ 1346(b), 2671-2680 arising from acts or omissions in Antarctica.
+    cue: "Tort brief argues Antarctica's lack of a foreign government or civil tort law bypasses 28 U.S.C. § 2680(k)."
     forbid: "DO NOT bring a Federal Tort Claims Act suit against the United States for negligent acts or omissions occurring in Antarctica on the premise that a sovereignless region is not a \"foreign country.\""
+    unless: Congress amends 28 U.S.C. § 2680(k) to exclude Antarctica or an independent federal compensation statute applies.
+    instead: Seek relief through applicable statutory worker-compensation, admiralty, or agency administrative claims instead of an FTCA suit for Antarctica.
     why: "The FTCA's foreign-country exception, 28 U.S.C. § 2680(k), bars jurisdiction over \"[a]ny claim arising in a foreign country,\" and the Supreme Court held that the FTCA does not apply to Antarctica—a sovereignless region without civil tort law of its own—requiring dismissal for lack of subject-matter jurisdiction."
     proof: Smith v. United States, Supreme Court (March 8, 1993) (affirming dismissal under 28 U.S.C. § 2680(k) of wrongful-death suit for carpenter who fell into an Antarctic crevasse).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -178,7 +221,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a commercial plaintiff sues a foreign state whose diplomatic relations with the United States are interrupted at filing, and the U.S. recognizes that government before the sovereign's dismissal motion is decided."
+    cue: Enforcement plan relies on pre-judgment asset attachments obtained solely during a temporary break in diplomatic recognition.
     forbid: NEVER assume that filing a breach-of-contract suit and attaching U.S. assets of an unrecognized foreign government while diplomatic relations are severed prevents subsequent sovereign-immunity dismissal if recognition resumes.
+    unless: The contract satisfies an active FSIA commercial-activity exception or an explicit waiver of immunity survives recognition.
+    instead: Obtain an explicit sovereign-immunity waiver or hold commercial escrow outside sovereign attachment before contracting with an unrecognized regime.
     why: Even though diplomatic relations were interrupted when the state-court suit and asset attachment were initiated, subsequent U.S. recognition of the foreign government and resumption of diplomatic relations prior to adjudication triggers sovereign immunity from process without consent, forcing vacatur of the attachment and dismissal.
     proof: Oliver American Trading Co. v. Government of the United States of Mexico, 5 F.2d 659 (2d Cir. 1924) ($1,164,348.90 contract suit and Oct. 1922 attachment dismissed after U.S. recognized Mexico before dismissal motion was decided).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -189,7 +235,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During acute multi-week interstate standoffs where leaders issue parallel public speeches, press briefings, and confidential diplomatic notes.
+    cue: Intelligence assessments show adversary elites discounting press speeches while reacting immediately to private notes and force shifts.
     forbid: "NEVER treat public 'costly' crisis pronouncements as higher-fidelity resolve signals than private diplomatic channels or assume private warnings are cheap talk."
+    unless: Public statements serve solely internal mobilization and run alongside unambiguous private messages and material deployments.
+    instead: Transmit clear private diplomatic demarches paired with verifiable material force adjustments rather than relying on public ultimatums for resolve signaling.
     why: Public threats are heavily contaminated by domestic political posturing and information bombardment, degrading their signal-to-noise ratio for adversary elites, whereas private diplomatic channels strip out audience theater and transmit cleaner intent alongside material actions.
     proof: Katagiri & Min (American Political Science Review, Feb 2019, Vol. 113, Issue 1, pp. 156–172) digitized over 18,000 declassified documents from the 1958–1963 Berlin Crisis using statistical learning and proved public statements are noisier than private statements, with private messages exerting a larger effect on White House evaluations of Soviet resolve than public pronouncements (and material actions exceeding both).
     src: https://www.cambridge.org/core/journals/american-political-science-review/article/credibility-of-public-and-private-signals-a-documentbased-approach/76AB23437FD33B622000D0EDAAE1EFD0
@@ -200,7 +249,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a popular leader or dovish domestic coalition issues public ultimatums before deploying forces, or publicly demands concessions from an image-sensitive adversary.
+    cue: Popular or dovish leadership delivers a televised red-line ultimatum without accompanying troop movements or readiness shifts.
     forbid: "DO NOT issue public verbal red-line threats without concurrent military mobilization or when facing dovish domestic audiences, expecting 'audience costs' to manufacture credibility."
+    unless: Troops are actively mobilized in theater and a hawkish domestic audience can punish an unpopular leader for backing down.
+    instead: Pair visible force mobilization with discreet private diplomacy offering face-saving concessions before issuing any public red-line ultimatum.
     why: Public threats generate no meaningful credibility premium over private threats when troops are unmobilized, domestic audiences are dovish, or a leader is popular—while simultaneously generating domestic audience costs on the target regime, foreclosing quiet face-saving concessions and forcing escalation.
     proof: Takei (APSA preprint, Aug 2023, N=1,203 U.S. conjoint survey experiment) found public threats yield zero discernible credibility gain over private threats without troop mobilization (only +2.1 percentage points when mobilized, p=0.005), zero significant democratic advantage over dictatorships (p=0.377), and no gain with popular leaders or dovish audiences (+1.6% only with hawks, p=0.086; +2.0% only for unpopular leaders, p=0.009), alongside Kurizaki (2007) showing public demands raise target audience costs.
     src: https://preprints.apsanet.org/engage/api-gateway/apsa/assets/orp/resource/item/64dff605694bf1540c97644b/original/audience-costs-and-the-credibility-of-public-versus-private-threats-in-international-crises.pdf
@@ -211,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When coalition burden-sharing fractures and alliance leaders pressure coalition-governed parliaments or assume falling domestic approval polls explain rigid national restrictions.
+    cue: Allied diplomats lobby defense ministers to lift ROE caveats while coalition parliament committees control mandate extensions.
     forbid: NEVER expect rising casualties or declining domestic mission popularity to tighten national ROE caveats, nor waste diplomatic capital lobbying collective parliamentary veto bodies to lift them.
+    unless: Operational ROE authority sits with a single executive unbound by collective parliamentary coalition vetoes.
+    instead: Focus diplomatic bargaining on coalition parliamentary mandate committees and cabinet veto players rather than assuming casualty or poll shifts ease caveats.
     why: "Delegation discretion tracks institutional veto points rather than public opinion: collective legislatures lock in risk-averse compromises across coalition changes, whereas unpopular executives under single-person delegation actually loosen caveats as public disapproval rises in order to shift operational blame onto theater generals."
     proof: "Auerswald & Saideman (APSA 2009, pp. 2, 10–11, 32–35) show Germany's collective Bundestag veto structure kept caveats rigid across ruling-coalition turnovers (and extended mandates past elections to mute debate), whereas Canada loosened caveats from 'CAN'T BAT' (24+ hour Ottawa clearances) to 99% theater discretion during Operation Medusa (2006) and France loosened geographic caveats even as domestic mission popularity declined."
     src: https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf
@@ -222,7 +277,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a reserve-currency issuer with thin gold/dollar buffers initiates unilateral armed intervention opposed by its principal creditor and IMF voting bloc.
+    cue: Weekly reserve data show accelerating gold/dollar outflows and commercial leads-and-lags pressure ahead of military action.
     forbid: "NEVER launch an expeditionary military campaign that disrupts trade chokepoints without pre-securing sovereign FX liquidity independent of a dissenting hegemon's veto."
+    unless: Sovereign FX reserves comfortably cover short-term external liabilities without relying on dissenting IMF or creditor liquidity.
+    instead: Secure unconditional FX swap lines, ample reserve buffers, and creditor/IMF alignment before launching military action near trade chokepoints.
     why: Oil-supply disruption and war risk trigger immediate capital flight and leads-and-lags pressure on the currency; when the dissenting hegemon blocks IMF drawing rights and dollar liquidity, reserves breach psychological floors within weeks and force military capitulation.
     proof: "Nov–Dec 1956 Suez Crisis (UK Hansard, Dec 4, 1956): Chancellor Harold Macmillan reported UK gold and dollar reserves fell $279M in Nov 1956 (after $84M in Oct) below $2B to $1,965M with a £24M EPU deficit, forcing emergency 1s/gal petrol duty, approach to the $1,300M IMF quota, pledging $750M–$1,000M in U.S. securities, and requesting U.S. loan interest waivers."
     src: https://api.parliament.uk/historic-hansard/commons/1956/dec/04/gold-and-dollar-reserves-and-economic
@@ -234,7 +292,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Analyzing market volatility regimes and systemic contagion across industry sectors during a sovereign default crisis over short 30-day horizons
+    cue: Unadjusted sector equity correlations surge toward 1.0 simultaneously with a sharp spike in aggregate market variance.
     forbid: NEVER infer heightened cross-sector shock contagion during a sovereign default from unadjusted equity correlations or rely on macro indicators for 30-day risk forecasts
+    unless: Cross-sector correlations remain elevated after heteroskedasticity adjustment over longer (>90-day) structural horizons.
+    instead: Evaluate variance-adjusted (volatility-standardized) cross-sector correlations and model negative-shock persistence separately from macro variables at 30-day horizons.
     why: Cross-sector correlations appear to spike during default only because overall variance inflates—after variance adjustment, apparent propagation largely disappears—while negative-shock asymmetry hits 9 of 14 series and macroeconomic variables explain under 4% of 30-day ASPI forecast-error variance.
     proof: "\"Data-Driven Detection of Volatility Regimes and Sector-Level Asymmetry During Sovereign Default\" — 1,559 trading days of Sri Lanka's ASPI and 13 sector indices showing variance-adjusted correlation collapse, <4% macro FEVD at 30 days, and negative-shock asymmetry in 9 of 14 series (0.647 persistence vs. 0.936 in COVID-19)"
     src: http://arxiv.org/abs/2611.26967v1
@@ -246,7 +307,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Multi-candidate elections using sequential lowest-first elimination (IRV) where a rising third-party challenger wins enough first-choice votes to rival a major coalition partner.
+    cue: Polling shows a rising third-party challenger nearing second place and threatening early elimination of the moderate ally.
     forbid: NEVER assume Instant-Runoff Voting (IRV) eliminates the spoiler effect or prevents two-party convergence once third-party candidates become competitive.
+    unless: Third-party candidates remain non-competitive with minimal first-preference support, or only two viable candidates run.
+    instead: Adopt Condorcet-consistent ranked methods (e.g., Ranked Pairs or Schulze) or score/approval voting when competitive third parties must not flip winners.
     why: "While IRV protects sincere votes for fringe candidates who are eliminated first, a competitive third-party candidate siphons first-preference votes from the voter's second-choice mainstream candidate, causing that mainstream candidate to be eliminated early and handing the final round to the voter's most-disliked opponent."
     proof: Instant-Runoff Voting (IRV) competitive-third-party elimination reversal and persistent two-party domination observed across countries that have adopted IRV.
     src: https://politics.stackexchange.com/questions/14582/what-arguments-are-there-against-ranked-choice-voting
@@ -258,7 +322,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: MMP electoral systems where parties can win more geographic constituencies than their proportional list share and compensatory seats are calculated separately per state.
+    cue: District projections show one party winning more single-member seats than its proportional share across multiple separate states.
     forbid: NEVER combine un-reclaimed single-member district overhang seats with sub-national leveling seats in Mixed-Member Proportional (MMP) parliaments without a hard seat cap or overhang offset.
+    unless: Overhang seats are deducted from the winning party list allocation or total parliamentary seats are constitutionally capped.
+    instead: Cap parliament size constitutionally, deduct overhang seats from party lists nationwide, or calculate leveling seats nationally instead of per state.
     why: When a party wins more direct district seats than its proportional entitlement (overhang seats) and retains them, compensatory seats must be added to all other parties to restore proportionality; performing this allocation independently across 16 states compounds overhang creation and triggers runaway legislative expansion.
     proof: 2017 German Bundestag expansion from its 598-seat baseline (299 districts + 299 list) to 631 seats and then 709 seats (+12%) driven by overhang and state-level leveling seats.
     src: https://politics.stackexchange.com/questions/25493/why-is-the-new-german-parliament-12-bigger

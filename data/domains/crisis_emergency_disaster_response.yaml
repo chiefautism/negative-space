@@ -1,5 +1,6 @@
 domain: crisis_emergency_disaster_response
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Emergency Response & Crowd Physics
 focus: Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: High non-synchronous generation penetration coincides with heavy interconnector imports into a potentially islandable region
+    cue: Regional RoCoF projections following N-1 interconnector trip exceed 3 Hz/s while non-synchronous wind/solar penetration climbs past 70 percent.
     forbid: NEVER rely on standard Under-Frequency Load Shedding (UFLS) relays alone when post-separation Rate of Change of Frequency exceeds 3 Hz/s in low-inertia grids
+    unless: Only when fast grid-forming reserves or verified sub-cycle wide-area Special Protection Schemes trip non-essential loads faster than frequency collapse.
+    instead: Enforce operational interconnector import caps to bound post-contingency RoCoF, add synchronous inertia/grid-forming BESS, or deploy fast-acting under-frequency protection schemes.
     why: With low rotational inertia, a sudden import loss drives frequency through UFLS trip bands faster than relay measurement windows and circuit-breaker opening times, reaching generator under-frequency trip points before load is shed.
     proof: AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; 900 MW Heywood loss collapsed SA frequency faster than UFLS could act; SA Regulation 88A on Oct 12, 2016 forced ElectraNet/AEMO to cap interconnector flows to keep RoCoF <= 3 Hz/s)
     src: http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf
@@ -27,7 +31,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a firefighter suffers an injurious fall or structural accident on commercial premises while responding to a fire alarm.
+    cue: "Case valuation assumes a standard commercial premises-liability jury payout for an active fire-alarm response without checking state fireman's rule immunity."
     forbid: DO NOT rely on third-party premises-liability tort recovery to compensate firefighters injured by property hazards encountered while fighting an active fire.
+    unless: "Only when an express statutory repeal, intentional/willful misconduct, or an independent post-arrival negligence exception overrides the fireman's rule."
+    instead: Structure responder injury financial protection around workers compensation, line-of-duty statutory disability benefits, and state statutory exceptions rather than tort suits.
     why: "Under the common-law fireman's rule, professional emergency responders are barred as a matter of law from recovering civil tort damages from property owners for hazards inherent to emergency response, leading appellate courts to overturn even substantial plaintiff jury verdicts."
     proof: "Hart v. Shastri Narayan Swaroop, Inc. (Md. 2005), quoting Shastri Narayan Swaroop, Inc. v. Hart, 158 Md.App. 63, 854 A.2d 269 (2004) — intermediate appellate court reversed a $454,396.43 jury verdict for injured firefighter Jonathan D. Hart under the fireman's rule."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -38,7 +45,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When auditorium lights are extinguished and bright projector lamps illuminate an enclosed booth containing combustible film or strip media.
+    cue: Beetles or moths cluster around unscreened projection booth louvers or lens ports as house lights dim and high-wattage arc lamps ignite.
     forbid: NEVER operate high-heat projection or optical equipment carrying combustible media inside a darkened booth without physical screening against phototactic insects.
+    unless: Only when projection uses non-combustible digital or safety-base media inside cold LED/laser optical paths incapable of igniting film stock.
+    instead: Install fine-mesh insect screens over booth vents, seal projector housing openings, and enforce closed-aperture interlocks or non-combustible media in darkened projection rooms.
     why: Light-attracted hard-shelled insects drawn into the booth can enter the aperture plate, knock moving combustible film off its drive sprocket, and force the film directly against projection heat, consuming hundreds of feet of film in flames within two minutes even with new film and competent operators.
     proof: West v. Seigle Theatre (La. Ct. App. 1940) — a hard-shelled bug entered the dark Monroe theatre booth and aperture plate, derailing new film off the sprocket into projector heat and burning 200 feet of film in under two minutes.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -49,7 +59,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an employer or emergency assistance vendor (such as International SOS) provides medical care under an ERISA plan.
+    cue: "Legal risk memos classify an international medical evacuation contractor's clinical triage errors as shielded solely because an employer sponsors the ERISA plan."
     forbid: NEVER assume ERISA preemption shields employers or global medical assistance contractors from malpractice liability during evacuations.
+    unless: Only for claims strictly disputing administrative benefit denial or plan coverage interpretation with zero underlying clinical treatment negligence.
+    instead: Maintain full medical malpractice insurance, clinical credentialing, and clear medical-control separation for evacuation vendors regardless of ERISA plan coverage.
     why: ERISA preempts only claims based on administrative benefit decisions or requiring ERISA plan interpretation; state-law medical malpractice claims against the employer and assistance contractor survive summary judgment.
     proof: Nga Bui v. American Telephone & Telegraph Co., Lucent Technologies, Inc., and International SOS Assistance, Inc., 310 F.3d 1143 (9th Cir. 2002) (reversing summary judgment on malpractice claims against Lucent and SOS).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -60,7 +73,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When remediation crews stabilize a derailed toxic tank car later in the day while a responder acts as site liaison.
+    cue: Post-evacuation rigging crews lift or reposition a loaded hazmat tank car while emergency liaisons remain on site without separate rigging safety protocols.
     forbid: "DO NOT treat dropping a derailed hazmat tank car during post-evacuation stabilization as immunized by the firefighter's duty-of-care bar."
+    unless: Only for hazards directly inherent to the original emergency derailment itself, before distinct post-arrival stabilization negligence occurs.
+    instead: Enforce strict lifting/rigging stabilization plans, exclusion zones, and dedicated hazmat liability insurance during post-derailment car recovery rather than relying on responder immunity.
     why: "Dropping a derailed tank car and releasing methyl chloride is subsequent operational negligence distinct from causing the initial derailment, making the Fireman's Rule inapplicable as a legal defense."
     proof: "Guadagno v. Baltimore & Ohio Railroad (N.Y. App. Div. Nov. 15, 1989) (holding Fireman's Rule inapplicable to hazard caused when derailed tank car fell to the ground during stabilization, releasing methyl chloride)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -71,7 +87,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an emergency assistance provider (such as International SOS) or employer renders or directs clinical medical care or evacuation decisions for an employee covered under an ERISA benefit plan.
+    cue: Vendor contracts or defense pleadings invoke ERISA preemption to dismiss clinical misdiagnosis or delayed-evacuation malpractice allegations.
     forbid: DO NOT rely on ERISA preemption to insulate emergency medical assistance contractors or employers from state-law medical malpractice claims.
+    unless: "Only when the plaintiff's sole claim challenges benefit eligibility or plan interpretation rather than clinical diagnosis or evacuation care quality."
+    instead: Carry dedicated clinical malpractice coverage and enforce independent medical-direction protocols for emergency evacuation contractors rather than counting on ERISA preemption defenses.
     why: ERISA preempts only claims challenging administrative benefit decisions or requiring interpretation of the ERISA plan; claims asserting medical malpractice that do not require plan interpretation survive preemption and proceed on the merits.
     proof: Nga Bui v. American Telephone & Telegraph Co., 310 F.3d 1143 (9th Cir. Nov. 15, 2002), reversing summary judgment on medical malpractice claims against Lucent Technologies and International SOS Assistance, Inc.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -82,7 +101,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an emergency room treats a severe trauma arrival (such as a patient with multiple gunshot wounds) and faces concurrent 42 U.S.C. § 1395dd screening, stabilization, and state-law malpractice claims.
+    cue: Hospital counsel treats dismissal of an EMTALA stabilization count as ending federal exposure even while ER triage records show incomplete screening.
     forbid: DO NOT assume that dismissal of an EMTALA stabilization claim defeats a parallel EMTALA medical screening claim or removes supplemental state tort claims from federal court.
+    unless: Only when both the EMTALA screening and stabilization claims are dismissed on summary judgment and the court declines supplemental state jurisdiction.
+    instead: Audit and defend EMTALA medical screening logs independently from stabilization records, and prepare for parallel federal-court adjudication of attached state malpractice claims.
     why: EMTALA screening and stabilization duties are legally independent; even after a court dismisses the stabilization claim, factual disputes over the adequacy of ER screening defeat summary judgment on the screening claim and sustain federal supplemental jurisdiction over territorial/state tort claims.
     proof: "Adams-Erazo v. Hospital San Gerardo (D.P.R. July 24, 2015), denying summary judgment on plaintiffs' EMTALA screening claim and retaining Puerto Rico Civil Code arts. 1802-1803 tort claims despite prior dismissal of the EMTALA stabilization claim (Docket No. 47)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -93,7 +115,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Federal Tort Claims Act wrongful-death suits alleging cancer (leukemia four years post-exposure) from low measured fallout doses after an adjudicated negligent evacuation.
+    cue: Pleadings emphasize negligent evacuation and decontamination procedures while reconstructed personal dosimetry totals remain below 1 rem.
     forbid: NEVER assume proof of government negligence in radiological evacuation and decontamination establishes FTCA wrongful-death liability without sufficient individual dose-causation proof.
+    unless: Only when statutory radiation-exposure compensation acts establish a legal presumption of causation without individualized dose-response proof.
+    instead: Build individualized dosimetry reconstructions and epidemiological dose-response proof connecting measured exposure to the claimed cancer before litigating FTCA wrongful-death causation.
     why: "Despite finding the Government negligent in Area 12 evacuation and worker decontamination, the district court entered judgment for the United States on January 20, 1983 because estimated maximum doses of 0.42 rem (Roberts) and 0.08 rem (Nunamaker) did not prove causation of their leukemias, and plaintiffs' subsequent 1984 motion to reopen the 1979 trial record for additional evidence was denied."
     proof: Dorothy Roberts, et al. v. United States; Louise Nunamaker v. United States, 887 F.2d 899 (9th Cir. Oct. 18, 1989) (0.42 rem and 0.08 rem causation ruling)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -104,7 +129,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Post-hurricane disaster relief operations (Hurricane Gustav aftermath) where state social services direct assistance applications at a designated third-party building and parking lot.
+    cue: Premises-injury pleadings name state emergency agencies for falls at temporary disaster-aid intake centers operated under statutory disaster declarations.
     forbid: DO NOT expect premises-injury tort recovery against the State for injuries sustained at a state-designated post-hurricane disaster assistance application center.
+    unless: Only when the statute excludes willful misconduct or the injury occurs outside a declared emergency preparedness activity on non-state premises.
+    instead: Pursue relief through administrative disaster-assistance funds or claims against non-immune private property owners rather than suing the State for emergency center premises injuries.
     why: "Under the Louisiana Homeland Security and Emergency Assistance and Disaster Act (La. R.S. 29:735 A(1)), directing the public disaster-assistance application process in a designated former commercial building and parking lot constitutes immunized \"emergency preparedness activities,\" requiring dismissal with prejudice of personal-injury claims against the State on an exception of no cause of action."
     proof: Lyons v. Terrebonne Parish Consolidated Government, 68 So.3d 1180 (La. Ct. App. June 10, 2011) (affirming dismissal with prejudice under La. R.S. 29:735 A(1))
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -115,7 +143,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Shipboard medical emergencies requiring infirmary care, stretcher immobilization by onboard nurses on physician orders, and medical helicopter evacuation to shore.
+    cue: Passenger ticket fine print contains a Relationship with Service Providers clause designating uniformed shipboard doctors and nurses as independent contractors.
     forbid: NEVER assume shipboard medical personnel wearing crew uniforms during a helicopter medical evacuation are legally treated as carrier employees rather than independent contractors.
+    unless: Only where governing maritime precedent rejects ticket-contract medical contractor disclaimers or proves actual carrier operational control over clinical care.
+    instead: "Inspect the passenger ticket contract's independent-contractor medical clauses early, and plead direct medical negligence against the clinicians alongside any negligent-hiring theories."
     why: "Even when an onboard physician and two nurses wear crew uniforms while preparing an 84-year-old passenger with right-leg numbness on a stretcher for helicopter evacuation to the Dominican Republic, maritime passenger ticket contracts include \"Relationship with Service Providers\" terms (Clause 4(b)) classifying onboard medical personnel as independent contractors to block carrier vicarious liability."
     proof: Peterson v. Celebrity Cruises, Inc., 753 F. Supp. 2d 1245 (S.D. Fla. Nov. 30, 2010) (MS Celebrity Solstice Clause 4(b))
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -126,7 +157,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a California city or county drafts or amends local building standards for fire and panic safety under State Housing Law §§ 17922, 17958.5, and 17958.7.
+    cue: A municipal draft ordinance adds fire-safety building rules stricter than California State Fire Marshal standards without statutory state findings.
     forbid: NEVER adopt or enforce city or county building standards for fire and panic safety that are more stringent than California State Fire Marshal standards.
+    unless: Only where express state statutory authority allows narrow local amendments backed by formal climatic, geological, or topographical findings filed with the state.
+    instead: Adopt State Fire Marshal standards uniformly or petition the State Building Standards Commission with statutory local climatic, geological, or topographical findings where permitted.
     why: California statutory preemption reserves statewide uniformity for fire and panic safety building standards; local ordinances imposing stricter construction rules exceed municipal authority under §§ 17922, 17958.5, and 17958.7 and are legally unenforceable.
     proof: California Attorney General Opinion No. 88-904 (Sept. 14, 1989), advising State Fire Marshal James F. McMullen that cities and counties may not adopt fire and panic safety building standards stricter than State Fire Marshal standards.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -137,7 +171,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a special fire protection district attempts to tighten building-level fire or panic safety standards through a local fire prevention code.
+    cue: A local fire protection district drafts structural construction rules inside its fire prevention code exceeding State Building Standards Code limits.
     forbid: DO NOT promulgate fire protection district prevention codes or regulations setting building standards for fire and panic safety stricter than the State Building Standards Code.
+    unless: Only for non-building operational fire-prevention rules (such as weed abatement or storage practices) outside State Building Standards Code preemption.
+    instead: Enforce the State Building Standards Code as written and route any desired stricter building-level requirements through state-level code adoption or valid local findings mechanisms.
     why: Even dedicated fire protection districts lack authority to supersede the State Building Standards Code with stricter building standards for fire and panic safety, invalidating district-level code mandates during enforcement or permitting.
     proof: California Attorney General Opinion No. 88-904 (Sept. 14, 1989), concluding that a fire protection district may not adopt a fire prevention code or regulations with fire and panic safety building standards stricter than the State Building Standards Code.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -148,7 +185,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When high-rise occupants on upper floors detect exterior fire apparatus and light-to-medium non-obscuring smoke ~180 feet down a corridor without checking with building management.
+    cue: Upper-floor occupants rush toward stairwells solely after hearing exterior sirens while corridor air remains clear and fire command orders defend-in-place.
     forbid: NEVER initiate an unverified high-rise stairwell evacuation from upper floors solely upon hearing sirens and seeing fire engines outside when corridor smoke is distant and non-obscuring.
+    unless: Only when heavy obscuring smoke, rising heat, or direct flame threatens the floor corridor or immediate exit path, making stay-in-place unsafe.
+    instead: Verify fire-department or building-management defend-in-place instructions via PA, stairwell intercom, or floor warden before committing upper-floor occupants to multi-flight stair descents.
     why: Sprinting down dozens of stairwell flights during a localized, fire-department-contained incident where defend-in-place is confirmed exposes occupants to severe exertion and vascular injuries such as phlebitis while remaining in place would cause zero harm.
     proof: "Taieb v. Hilton Hotels Corp. (N.Y. App. Term, reversing Apr. 4, 1985 judgment): 38th-floor guests evacuated without checking with management despite non-obscuring smoke 180 feet away; fire department confirmed evacuation was unnecessary and no other guests were injured."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -159,7 +199,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Arriving at a tightly sealed, well-insulated, or renovated structure where an interior fire has burned undetected and depleted oxygen.
+    cue: Smoke pulses inward and outward in rhythmic breaths around window frames or eaves while glass turns dark with soot and zero exterior flame is visible.
     forbid: NEVER assume a sealed building with minimal smoke, no visible window flames, and no audible roar contains a small or dying fire.
+    unless: Only in open, well-ventilated structures where continuous air supply prevents oxygen-starved pyrolysis buildup.
+    instead: Read building pressurization, puffing smoke pulses at cracks, darkened heat-crazed windows, and thermal imaging heat signatures behind closed compartments before forcing entry.
     why: In an airtight compartment, flames shrink or vanish as oxygen runs out while furnishings continue pyrolyzing into >10% unburned fuel gas; the building can stop pushing smoke almost completely while holding an explosive heat-and-fuel load waiting for air.
     proof: "The Fire Code ('How Flashover and Backdraft Actually Work') cites the March 28, 1994 Lower Manhattan (62 West/Watt Street) apartment fire, which showed only chimney sparks and light smoke for over an hour before erupting when forced."
     src: https://www.youtube.com/watch?v=z2SsPucJ4D4
@@ -170,7 +213,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating tactical ventilation and entry options on a compartment fire before forcing doors or breaking windows.
+    cue: Heavy, greasy yellow-gray smoke exits tight seams under pressure without visible flame, indicating unburned pyrolysis fuel awaiting oxygen.
     forbid: NEVER apply flashover ventilation assumptions to a quiet, oxygen-starved compartment; determine whether the room is missing heat or missing air.
+    unless: Only when thermal imaging and smoke flow confirm a well-ventilated, fuel-limited or early growth fire rather than an oxygen-starved compartment.
+    instead: Apply controlled cooling (such as fog/piercing nozzle or indirect interior cooling) and coordinated vertical ventilation before making horizontal entry into an air-starved compartment.
     why: "Flashover and backdraft are physical opposites: flashover already has fuel and air and waits for heat, whereas backdraft already has fuel and heat and waits solely for air—so ventilating a backdraft-primed room supplies the exact missing piece for a blast."
     proof: "The Fire Code ('How Flashover and Backdraft Actually Work') contrasts US compartment burn physics and the 1994 Lower Manhattan fire to show flashover waits on heat while backdraft waits exclusively on air."
     src: https://www.youtube.com/watch?v=z2SsPucJ4D4
@@ -181,7 +227,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Standing in or advancing through a newly opened doorway into a dark, smoke-charged, oxygen-starved room when nothing immediately ignites.
+    cue: Upon cracking the door, cold outside air visibly draws inward along the floor under a dark, churning smoke layer before any flame appears.
     forbid: NEVER treat a breached compartment as safe just because no explosion occurs in the first 10 to 50 seconds after opening the door.
+    unless: Only after high-volume cooling has dropped upper-layer gas temperatures below ignition thresholds and exhaust ventilation confirms zero pulsing draw.
+    instead: Stay clear of the flow path outside the doorway behind protective cover and apply water fog into the upper gas layer for at least a full minute while watching gravity-current mixing.
     why: Cold incoming air travels across the floor as a dense gravity current beneath hot smoke, mixing at the boundary; in real-furniture tests, that air river can take most of a minute to reach an ignition source hot enough to detonate a delayed backdraft.
     proof: "The Fire Code ('How Flashover and Backdraft Actually Work') cites Berkeley's 28 backdraft chamber tests (4x8 ft) and full-furniture lab burns where delayed ignition took from a few seconds up to most of a minute after door opening."
     src: https://www.youtube.com/watch?v=z2SsPucJ4D4
@@ -192,7 +241,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Emergency responders or technicians approach an enclosed BESS container following smoke, thermal alarm, or clean-agent activation
+    cue: Clean-agent discharge alarms sound and visible smoke stops while exterior thermal imaging still shows rising wall hotspots or puffing door gaskets.
     forbid: DO NOT open sealed BESS container doors after a clean-agent discharge or thermal alarm without exterior gas monitoring and thermal imaging
+    unless: Only after continuous remote gas sampling and thermal imaging confirm ambient-level cell temperatures and zero explosive off-gas concentrations inside the unit.
+    instead: Establish a blast standoff perimeter, monitor enclosure gas concentrations (H2, CO, LEL) and exterior thermal trends remotely, and vent or inert via engineered ports before opening doors.
     why: Without visible external flame, an airtight sealed enclosure can hold a stagnant, fuel-rich cloud of pyrolysis gases (H2, CO, CH4); opening the door introduces ambient oxygen that sweeps the cloud through the flammable envelope and ignites immediately.
     proof: NFPA and APS post-incident findings from the April 19, 2019 McMicken BESS disaster showed emergency responders opening the sealed container door hours after Novec 1230 discharge admitted fresh oxygen into accumulated flammable gases, causing an instantaneous deflagration injuring four firefighters (nfpa.org).
     src: https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess
@@ -203,7 +255,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Relieving severe ingress congestion outside compartmentalized, fenced stadium terraces or event pens.
+    cue: Turnstile crush builds outside while central pens behind the stand are visibly packed shoulder-to-shoulder and inner tunnel gates stand wide open.
     forbid: NEVER open a perimeter bypass gate to relieve an external turnstile crush without first sealing or redirecting the interior corridor feeding already-full central pens.
+    unless: Only when inner concourses are actively marshaled and central pen tunnels are physically closed or confirmed well below capacity.
+    instead: Close or divert tunnels feeding full central pens and deploy marshals to route incoming crowds into empty side pens before opening any perimeter relief gate.
     why: Dumping an unthrottled external crowd onto an unmarshaled inner concourse channels thousands down the most direct straight-line tunnel into center pens already at saturation, converting an external queue problem into an inescapable internal crush.
     proof: "1989 Hillsborough Disaster IOPC/Operation Resolve Report Ch. 4: at 2:52 p.m., Gate C opened for more than four minutes without orders to close the central West Stand tunnel, admitting 2,000+ Liverpool supporters onto an unstaffed inner concourse straight into overcrowded Pens 3 and 4."
     src: https://www.policeconduct.gov.uk/hillsborough-report/chapter-4/second-opening-gate-c
@@ -214,7 +269,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Performing forensic post-mortem examinations and equipment/computer reconstructions on deceased compressed-gas or rebreather divers.
+    cue: Pathologist notes intravascular bubbles during a standard dry autopsy hours after death without neck ligation or ventricular O2 gas analysis.
     forbid: DO NOT diagnose arterial gas embolism or DCS solely from intravascular autopsy bubbles without ligating neck vessels, opening chest cavities underwater, and testing ventricular gas O2 composition.
+    unless: Only when pre-autopsy full-body CT scan plus verified dive-telemetry records already exclude post-mortem off-gassing and gas-chemistry errors.
+    instead: "Follow the Caruso diving-autopsy protocol: tie neck vessels pre-craniotomy, open chest cavities underwater, sample and analyze ventricular gas O2 ratios, and audit dive computer/CCR logs."
     why: Dissolved inert gas coming out of solution post-mortem plus decomposition produces widespread N2/CO2 bubbles indistinguishable visually from AGE/DCS, while fatal cardiac dysrhythmias and CCR gas-chemistry errors (hypoxia/hyperoxia/hypercapnia) leave no anatomical signature on standard drowning autopsies.
     proof: The June 18, 2014 DAN/UHMS Medical Examination of Diving Fatalities Symposium (Denoble 2015 / Caruso Autopsy Protocol) documents experienced pathologists repeatedly misattributing post-mortem off-gassing bubbles (low O2, mostly N2/CO2) to AGE/DCS unless neck vessels are tied pre-craniotomy and left-vs-right ventricular gas O2 ratios are measured, while SCD arrhythmias (CAD + LVH) leave zero visible autopsy trace and get misclassified as drowning.
     src: https://dan.org/health-medicine/health-resource/health-safety-guidelines/medical-examination-of-diving-fatalities/
@@ -225,7 +283,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Grid balancing authorities execute manual firm load shedding or Energy Emergency Alert rolling blackouts in regions reliant on gas-fired generation
+    cue: Gas pipeline header pressure drops sharply during successive rolling-blackout rotations, followed by sudden derates at remaining gas power plants.
     forbid: NEVER include natural gas wellheads, gathering facilities, or electric-driven midstream compressor stations on firm load-shedding circuits
+    unless: Only for facilities proven to have full on-site backup power or zero upstream impact on gas supply to active power-generation plants.
+    instead: Audit and tag all natural gas wellheads, gathering lines, and electric compressor stations as critical infrastructure exempt from manual and UFLS rolling-blackout circuits.
     why: De-energizing gas extraction and pipeline compression triggers a self-reinforcing death spiral that depressurizes fuel headers and starves remaining gas-fired power plants, turning controlled load shed into uncontrolled generation loss.
     proof: FERC-NERC-Regional Entity Final Report on February 2021 Cold Weather Outages (Winter Storm Uri, ERCOT 20,000 MW rolling blackouts affecting >4.5M people; 21.5% of gas production declines caused by power losses at midstream/wellhead/gathering facilities; 58% of affected generators were gas-fired)
     src: https://www.spp.org/documents/66475/ferc%20nerc%20memo%20freeze%20release%20final%20111621.pdf
@@ -238,6 +299,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Advancing onto the first floor above a suspected basement or crawlspace fire in a structure built with lightweight engineered wood I-joists or metal-plate-connected trusses
+    cue: Smoke pushes from baseboard seams or floor registers and floor feels spongy or unusually hot despite sounding solid at the door.
     forbid: NEVER rely on sounding the floor with a halligan or axe from the doorway as proof that a ground floor over a basement fire will support interior crews.
     unless: Confirmed Type I fire-resistive poured concrete slab-on-deck floor assembly with zero combustible joists below.
     instead: Inspect the grade-level rim joist and basement walkout or windows with a thermal imaging camera first, knock down and vent the basement fire from the exterior or cellar stairs, and stay off the floor above until joist integrity is verified.
@@ -253,6 +315,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Fighting a commercial strip-mall, warehouse, or bowling-alley fire where heat and flame have entered an unprotected steel bar-joist or bowstring-truss cockloft
+    cue: High-heat cockloft fire shows cracking mortar joints, outward wall lean, or sudden popping/pinging sounds from steel roof members.
     forbid: NEVER keep interior crews operating under heated unprotected steel bar joists or bowstring trusses once fire impinges on the roof assembly, or stage apparatus inside a collapse zone narrower than wall height.
     unless: Incipient floor-level contents fire knocked down within initial minutes before upper-layer temperatures impinge on exposed roof framing.
     instead: Pull interior crews immediately, establish a collapse zone extending at least the full exterior wall height on all sides, and transition to defensive master streams while watching masonry walls for outward push or inward pull.
@@ -268,6 +331,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Setting up a PPV blower at an exterior entry door during an active residential or multi-family structure fire before suppression crews report knockdown
+    cue: Blower turns on at entry door without a verified fire-room exhaust, and wisps of dark smoke push out of soffit vents or eaves.
     forbid: NEVER start Positive Pressure Ventilation (PPV) fans during initial fire attack before locating the fire seat, confirming a dedicated fire-room exhaust, and closing attic scuttles or ceiling voids.
     unless: Post-knockdown overhaul smoke removal after thermal imaging confirms zero fire extension in wall or attic voids.
     instead: Hold the PPV fan outside on idle until water is on the seat of the fire, confirm an unobstructed exhaust directly out of the fire compartment, and verify eaves and attic hatches are isolated before pressurizing.
@@ -283,6 +347,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Connecting an attack hoseline to a lower- or mid-floor high-rise standpipe outlet fitted with a PRV, or attempting emergency reverse supply when the Fire Department Connection (FDC) fails
+    cue: Valve handwheel feels seized or encrusted with white mineral scale, and the inline gauge stays rock-steady instead of dipping during a brief test bleed.
     forbid: NEVER trust an inline gauge static reading on a standpipe Pressure-Reducing Valve (PRV) outlet as proof of attack flow, and NEVER try to back-pump a standpipe system through a PRV-equipped outlet.
     unless: Verified non-PRV 2.5-inch manual wheel-gate standpipe outlet where internal valve seats are directly observable.
     instead: Open the nozzle fully and flow-test dynamic residual pressure in the stairwell before advancing onto the fire floor; if back-pumping is required, bypass PRVs by pumping into a non-PRV roof manifold or standard 2.5-inch gate valve outlet.
@@ -298,6 +363,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Rescuing a worker buried waist- or chest-deep in corn, soybeans, or wheat inside an agricultural grain bin or silo
+    cue: "Every exhale lets kernels settle tighter around the victim's ribs, and faint grain movement or crust bridging shows hollow space beneath the surface."
     forbid: NEVER attempt to winch or yank an entrapped grain-bin victim straight upward with a rope or harness, and NEVER step onto bridged grain without locking out augers and tying off.
     unless: Victim is strictly ankle-deep on level grain with all augers verified locked out and zero chest/hip compaction.
     instead: Lock-out/tag-out all unloading augers immediately, drive an interlocking grain-rescue cofferdam (rescue tube) around the victim, and use grain vacuums or buckets inside the tube to remove grain below chest level before lifting.
@@ -313,6 +379,7 @@ walls:
     geo: global
     role: firefighter_sar
     if: Conducting a swiftwater rescue near a low-head dam (weir) where uniform water overflow creates a churning whitewater hydraulic boil downstream
+    cue: A clean horizontal foam-and-boil line spans bank-to-bank downstream of a smooth concrete drop, with logs or debris endlessly tumbling in place.
     forbid: NEVER drive a rescue boat from downstream into the boil line of a low-head dam, and NEVER tie a throw-bag or shore tether directly onto a swiftwater rescuer without a quick-release harness.
     unless: Weir is fully dewatered or upstream flood volume has completely washed out and submerged the hydraulic boil (confirmed by swiftwater tech lead).
     instead: Operate strictly outside the boil line via shore-based high-lines, aerial reach, or throw-bags; equip any live-bait swimmer with a quick-release PFD tether; and if trapped in the keeper hydraulic, dive deep to catch the downstream riverbed outflow rather than swimming at the surface.
@@ -328,6 +395,7 @@ walls:
     geo: global
     role: event_stage_manager
     if: Hanging PA scrims, sponsor backdrops, solid walls, or unvented LED walls on an outdoor temporary truss roof structure
+    cue: Scrim grommets hum or snap tight against truss chords and anemometer gusts climb past 25 mph with approaching dark outflow cloud lines.
     forbid: DO NOT write an emergency action plan that relies on climbing or untying stage scrims, banners, and side walls after wind gusts exceed warning thresholds
     unless: System uses certified automated roll-up/drop-out mesh panels rated to release remotely below 25 mph without crew entering the truss zone
     instead: Calculate wind load with full skinning intact or install quick-release blow-out hardware triggered at low pre-alert thresholds, and evacuate the stage footprint completely if gusts approach trigger limits
@@ -343,6 +411,7 @@ walls:
     geo: global
     role: outdoor_everyday_safety
     if: Your vehicle enters deep water such as a river, canal, retention pond, or submerged underpass
+    cue: Vehicle floats briefly on the surface with dashboard power still active while water begins seeping into the footwell.
     forbid: NEVER wait inside a sinking car for water to fill the cabin before trying to open the door
     instead: "Execute SWOC in the first 60 seconds: Seatbelts off, Windows down or shattered, Out immediately, Children first"
     why: Waiting wastes the 30-180 second floating window when power windows still roll down; once submerged, exterior pressure pins doors shut in pitch darkness with zero air pocket
@@ -357,6 +426,7 @@ walls:
     geo: global
     role: outdoor_everyday_safety
     if: Stranded inside a vehicle during a blizzard, heavy drifting snow, or prolonged winter highway standstill
+    cue: Drifting snow banks up past the rear bumper while occupants feel sudden drowsiness, headache, or nausea inside an idling heated cabin.
     forbid: NEVER run the engine to heat a snowbound car without clearing snow away from the exhaust tailpipe
     instead: Stay with the vehicle, dig out the tailpipe after every snow drift, crack a downwind window, and idle 10 min/hour
     why: A snow-blocked exhaust forces lethal, odorless carbon monoxide straight into the cabin while occupants mistake poisoning for sleepiness, whereas walking away risks whiteout freezing
@@ -370,7 +440,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Updating fire arrival times at a satellite overpass time inside a two-way coupled atmosphere-fire simulation.
+    cue: Instantaneous fire perimeter updates at overpass time create sharp discontinuities between surface heat flux zones and surrounding atmospheric updraft plumes.
     forbid: DO NOT continue a coupled atmosphere-fire forecast directly from a newly assimilated fire arrival state without re-running past atmospheric spin-up.
+    unless: Only when an independent data-assimilation step simultaneously updates the 3D atmospheric wind, temperature, and updraft fields in dynamical balance with the fire heat flux.
+    instead: Roll the coupled WRF-SFIRE state back to an earlier timestamp, apply the assimilated fire arrival time, and re-run atmospheric spin-up up to the satellite overpass time.
     why: Modifying the fire perimeter instantaneously leaves the coupled atmospheric wind and updraft fields unconditioned on the revised combustion history; re-running from a past timestamp using the updated fire arrival time is required to generate realistic surface heat fluxes and spin up the atmosphere to the overpass state.
     proof: "Data Assimilation of Satellite Fire Detection in Coupled Atmosphere-Fire Simulation by WRF-SFIRE (arXiv:1410.6948v1): after solving for the new fire arrival time across the domain, WRF-SFIRE must re-run from a past time to generate heat fluxes and spin up the atmospheric model until the satellite overpass time."
     src: http://arxiv.org/abs/1410.6948v1
@@ -382,7 +455,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Designing disaster evacuation transportation plans for mixed car-owning and carless urban populations under road congestion.
+    cue: Simulation sensitivity sweeps show average evacuation distance rising and completion rates stalling as additional rescue vehicles enter key arterial corridors.
     forbid: NEVER assume increasing the number of vehicles dispatched to assist carless evacuees monotonically improves evacuation completion or travel efficiency.
+    unless: Only on uncongested road networks operating well below link saturation capacity where extra rescue vehicles add zero queuing delay.
+    instead: Solve a joint ridesharing-and-routing optimization (such as MIP dispatch) that consolidates carless evacuees into shared vehicles rather than maximizing raw rescue vehicle count.
     why: Adding extra dedicated vehicles onto disaster-strained road networks without ridesharing consolidation and scale-adapted dispatch strategies can saturate capacity and degrade average travel distance and evacuation percentage relative to optimized ridesharing.
     proof: "Ridesharing Evacuation Model of Disaster Response (arXiv:2103.15156v6): mixed-integer programming validation on a Houston disaster case study revealed that increasing vehicles to help carless individuals is not necessarily the most efficient strategy."
     src: http://arxiv.org/abs/2103.15156v6
@@ -394,7 +470,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Recovering combustion source geometry and fire solver parameters from a single-view fire video for resimulation.
+    cue: Resimulated fire plumes ignite meters downwind or above the actual fuel bed while drifting away from the observed video anchor points.
     forbid: NEVER treat the instantaneous visible flame envelope in monocular video reconstruction as the combustion source region without inverse velocity advection.
+    unless: Only in zero-flow or strictly quiescent combustion scenes where flame geometry stays physically co-located with the burner surface.
+    instead: Run an inverse velocity advection pass that pulls the reconstructed visible flame backward along predicted flow velocity to recover the true ignition source before parameter fitting.
     why: Buoyant and turbulent velocity advects flames away from their origin; estimating the source solely from instantaneous flame appearance misplaces the ignition zone unless an inverse simulation step drags the flame back along predicted velocity into the source region.
     proof: "Fire-Bust3r: Learning to Reconstruct and Resimulate Fire from a Single Video (arXiv:2612.01843v1): requires an inverse simulation step that drags the reconstructed flame back along predicted velocity into the source region before estimating solver parameters from motion and shape."
     src: http://arxiv.org/abs/2612.01843v1
@@ -405,7 +484,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When assimilating polar-orbiting satellite active-fire detections (VIIRS/MODIS) into high-resolution coupled fire-atmosphere simulations (WRF-SFIRE).
+    cue: Coupled fire forecasts abruptly extinguish or jump hundreds of meters whenever cloudy satellite passes drop active-fire pixels.
     forbid: NEVER ingest VIIRS or MODIS polar-orbiting active fire detection squares as direct deterministic fire-perimeter or binary fire/no-fire state inputs into coupled atmosphere-fire models like WRF-SFIRE.
+    unless: Only for coarse regional smoke overlays that do not feed deterministic surface heat fluxes back into high-resolution fire-spread dynamics.
+    instead: Assimilate VIIRS/MODIS detections probabilistically via Bayesian or Tikhonov fire-arrival-time estimation and spin up the coupled atmosphere from a prior timestamp.
     why: Polar-orbiting active-fire products emit coarse detection squares in arbitrary locations, lack a global fire/no-fire map, go blind under cloud cover, and exhibit frequent false negatives at resolutions far coarser than fire-behavior grids; treating them as hard state inputs corrupts coupled heat-flux and wind coupling unless assimilated statistically via fire arrival time and spun up from a prior state.
     proof: Data Assimilation of Satellite Fire Detection in Coupled Atmosphere-Fire Simulation by WRF-SFIRE (arXiv:1410.6948v1) notes VIIRS/MODIS lack global fire/no-fire maps, miss fires under clouds, suffer frequent false negatives, and require Bayesian/Tikhonov fire-arrival-time assimilation with historical atmospheric spin-up.
     src: http://arxiv.org/abs/1410.6948v1
@@ -416,7 +498,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling or regulating pedestrian throughput through a narrow bottleneck exit as the fraction of vying/selfish evacuees (c_s) becomes large and density approaches close-packing.
+    cue: Crowd density at the exit approaches close-packing and discharge switches from steady single-file flow into erratic stop-start bursts of simultaneous escapes.
     forbid: DO NOT assume steady continuous egress flow rates—or universal faster-is-slower degradation—during high-competitiveness crowd evacuations through a narrow exit near close-packing.
+    unless: Only at low pedestrian densities or low competitiveness fractions where contact forces stay below jamming and arch-formation thresholds.
+    instead: Model high-competitiveness bottlenecks as intermittent bursty discharge with fluctuating peak loads and deploy physical funneling/buffer obstacles to break close-packing arches.
     why: "In controlled narrow-exit experiments (~80 participants), average flow rate increased monotonically with the selfish fraction c_s (\"faster-is-faster\") and door-front density up to near close-packing, yet large c_s triggered severe flow intermittency characterized by sudden bursts of quasi-simultaneous escapes rather than smooth discharge, a mechanical regime reproduced by repulsive magnetic granular flow."
     proof: "Influence of selfish and polite behaviours on a pedestrian evacuation through a narrow exit: A quantitative characterisation (arXiv:1608.04863v2), based on ~80-participant narrow-exit experiments and 2D magnetic granular surrogates."
     src: http://arxiv.org/abs/1608.04863v2
@@ -427,7 +512,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing control-room HMI indicators for safety-critical relief valves, isolation actuators, or flare-routing hardware.
+    cue: Control screens show closed or open instantly upon clicking the command button while downstream temperature, pressure, or level trends contradict valve motion.
     forbid: NEVER wire control-room valve or relief indicators to electrical command signals instead of independent physical stem limit switches.
+    unless: Only for non-safety-critical auxiliary valves where a jammed state cannot cause pressure excursion, release, or equipment damage.
+    instead: Wire safety-critical valve and relief displays to independent physical stem-position limit switches (plus downstream flow or acoustic telemetry) separate from actuator command relays.
     why: "Commanded-state telemetry reports what the controller asked for rather than physical reality; operators trust a \"sealed\" or \"open\" screen indicator while a mechanically jammed relief valve drains reactor coolant or a failed-shut valve overflows vessels."
     proof: Three Mile Island Unit 2 (March 28, 1979, stuck-open PORV indicator stayed dark because it monitored only the solenoid command) and UK HSE Texaco Milford Haven (July 24, 1994, control valve failed shut while DCS displayed open, causing a 20-tonne hydrocarbon release).
     src: https://www.icheme.org/media/14216/milford-haven-incident-summary-24-jul-94.pdf

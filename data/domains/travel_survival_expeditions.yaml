@@ -1,5 +1,6 @@
 domain: travel_survival_expeditions
 pillar: 06-biology-and-human
+env: hybrid
 title: Survival & Extreme Environments
 focus: Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Choosing longer personal anchor lengths while working near or above an anchor under the belief that extra rope length softens a Factor 2 fall.
+    cue: Anchor tether hangs in a deep U-shaped slack loop below the harness tie-in while standing level with or above the anchor bolt.
     forbid: "DO NOT assume lengthening a dynamic cow's tail reduces or neutralizes peak force in a Fall Factor 2 drop just because the fall factor remains 2."
+    unless: Fall factor stays strictly below 1 with minimal freefall distance or a tear-webbing energy absorber caps peak load below 6 kN.
+    instead: Keep personal tethers short enough to avoid slack belly, stay below or level with the anchor, and insert an inline energy absorber rated for Factor 2 drops.
     why: A longer tether hangs with more slack belly and lets a fallen body drop straight down without lateral swing damping, increasing acceleration and producing higher straight-line shock loads (9.44–9.54 kN) than a short swinging tether.
     proof: "HowNOT2 drop tests at 300 lb measured higher forces on a fresh long dynamic cow's tail (9.44–9.54 kN) than on a fresh short dynamic cow's tail (6.59 kN), and still recorded 8.3 kN on an extra-long tail even after reducing the drop weight to 200 lb."
     src: https://www.youtube.com/watch?v=ZWaDh6-roMI
@@ -27,7 +31,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Ascending steep, hard-packed ice or firm snow above fatal runouts (narrows or boulder fields) where self-arrest is impossible
+    cue: Crampon front-points squeak or skate on boilerplate ice above a lethal runout while climbers stay tied together with zero placed protection.
     forbid: NEVER rope climbers together without intermediate snow pickets or ice screws on steep, hard-packed solid ice
+    unless: Snow surface is soft enough for instant ice-axe self-arrest by every team member or intermediate anchors are clipped between climbers.
+    instead: Move unroped only if competent to solo without falling, or pitch out the slope on running belays with placed ice screws or snow pickets.
     why: "Without intermediate anchors or self-arrest purchase, a single climber's slip transfers full fall momentum down the rope and drags every roped teammate into an unsurvivable collective fall."
     proof: "Qualified mountain guide critique of a four-person unanchored roped ascent on hard-packed ice above a boulder field ('misguided Alpine thinking')"
     src: https://outdoors.stackexchange.com/a/15064
@@ -38,7 +45,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Crossing between distant magnetic-inclination zones without a global/world-needle compass
+    cue: Compass needle visibly tilts downward against the baseplate capsule and drags or locks during gentle wrist rotation.
     forbid: NEVER navigate in Australia or New Zealand (Zone 5) using a standard magnetic compass bought in the US or Europe (Zone 1)
+    unless: Compass uses a gimballed global-needle suspension rated across all magnetic dip zones from +85 to -85 degrees inclination.
+    instead: Carry a global-needle compass with universal inclination suspension or a compass balanced specifically for Magnetic Dip Zone 5.
     why: Compass needles are weighted at manufacture for one of five magnetic dip zones; taking a Northern Hemisphere Zone 1 compass to Zone 5 causes excessive vertical needle dip, dragging or sticking the needle or card against the housing and producing false bearings (especially on fast needles).
     proof: MapWorld 5-zone compass balancing standard and Wikipedia magnetic-inclination documentation confirming US/European Zone 1 compasses fail in Zone 5 Australia/New Zealand
     src: https://outdoors.stackexchange.com/a/15217
@@ -49,7 +59,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating guided diving or adventure instruction in New Jersey (or under N.J.S.A. 2A:31-1 to -6) using pre-activity exculpatory agreements.
+    cue: Draft liability waiver omits separate heirs/next-of-kin claim language or assumes standard recreational release bars all statutory death suits.
     forbid: "DO NOT count on a participant's signed scuba exculpatory release to bar statutory wrongful death claims by heirs under New Jersey law."
+    unless: "Jurisdiction statutory or appellate precedent explicitly enforces decedent-signed waivers against heirs' independent wrongful death claims."
+    instead: Carry adequate third-party liability and wrongful-death insurance limits and confirm enforceability under state death statutes rather than relying on waivers.
     why: "While an exculpatory release signed by a diver can legally extinguish the decedent's own survivorship claim, New Jersey courts hold it void as against public policy to the extent it purports to waive potential heirs' independent statutory right to prosecute a wrongful death action."
     proof: "Gershon v. Regency Diving Center, Inc., 368 N.J. Super. 237, 845 A.2d 720 (N.J. Super. Ct. App. Div. 2004): court dismissed decedent Eugene Pietroluongo's survivorship claim under his scuba release but held the release void as against public policy against his heirs' N.J.S.A. 2A:31-1 wrongful death claim."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -60,7 +73,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a stateless US lawful permanent resident needs an international passport-equivalent booklet to apply for a Danish Schengen visa
+    cue: Consulate visa checklist accepts Form I-571 Refugee Travel Documents while marking Form I-327 Re-entry Permits as unrecognized.
     forbid: NEVER apply for a US Re-entry Permit on Form I-131 instead of a US Refugee Travel Document when traveling as a stateless US green card holder to Denmark
+    unless: "Destination state's published Schengen Annex explicitly lists the US Permit to Re-enter (Form I-327) as an accepted visa-affixable document."
+    instead: "Check the destination country's Schengen travel-document recognition table and select the Refugee Travel Document checkbox on Form I-131 if eligible."
     why: Because the US is not party to the 1954 Statelessness Convention, USCIS issues two visually similar booklets with different headings via different Form I-131 checkboxes; official Schengen travel-document lists show Denmark recognizes US Refugee Travel Documents but rejects US Permits to Re-enter.
     proof: "Travel.SE Q&A \"I don't know my nationality. How can I visit Denmark?\" citing official Schengen member-state travel document acceptance lists as of 2017-04-09 and USCIS Form I-131 booklet distinctions."
     src: https://travel.stackexchange.com/questions/66845/i-dont-know-my-nationality-how-can-i-visit-denmark
@@ -71,7 +87,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an individual who accrued no unlawful presence as a child under age 18 turns 18 and hopes to remain eligible for future US tourist or EB-5 visas
+    cue: Calendar count approaches 150 days post-18th birthday with no pending status adjustment or confirmed outbound travel itinerary.
     forbid: DO NOT delay departing the US past 180 days after your 18th birthday if you entered or remained without lawful status as a minor
+    unless: Individual holds an approved non-accrual status (such as DACA/TPS granted before turning 18 or pending bona fide asylum/adjustment) covering every day.
+    instead: Depart the US strictly before 180 days elapse after turning 18 (preserving proof of departure) or secure an approved immigration status/waiver before accrual.
     why: Under INA Section 212(a)(9)(B)(iii)(I), unlawful presence does not accrue before age 18, but the clock starts the day after the 18th birthday; leaving before 180 days avoids any automatic bar, whereas 180 days–1 year triggers a 3-year ban and over 1 year triggers a 10-year ban.
     proof: "INA Section 212(a)(9)(B)(iii)(I) statutory unlawful-presence analysis in Travel.SE Q&A \"Can I return to the United States as a tourist after being there illegally for most of my life, as a minor?\""
     src: https://travel.stackexchange.com/questions/111621/can-i-return-to-the-united-states-as-a-tourist-after-being-there-illegally-for-m
@@ -82,7 +101,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Driving ice screws into vertical or horizontal glacier/waterfall ice where climbers are tempted to tilt screws back like tent stakes in case surface threads melt.
+    cue: Screw hanger sticks out away from the ice surface on the load side, leaving an unsupported thin wedge of ice under the shaft entrance.
     forbid: "DO NOT angle an ice screw 10–20 degrees backward against the direction of pull (\"tent-stake\" leverage) in glacier or waterfall ice."
+    instead: Drive ice screws perpendicular (90 degrees) or slightly downward (10-15 degrees negative) relative to the direction of pull, seating the hanger flush against clean ice.
     why: Tilting the screw backward against the pull concentrates lateral bearing stress on the thin front ice lip; once that small lip fractures, the screw rotates and levers straight out of the hole while its threads contribute zero holding strength.
     proof: "HowNOT2 (\"How did this happen?!?\"): A full-depth ice screw placed 20 degrees in the \"wrong direction\" for extra leverage broke at just 4.65 kN in clean glacier ice because the shaft crushed the front lip and levered straight out."
     src: https://www.youtube.com/watch?v=Hy_W10xMrCM
@@ -93,7 +114,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During the final ascent back to the surface at the end of a deep breath-hold freedive.
+    cue: Diver slows finning cadence, loses trim, or releases stray air bubbles within the final 10 meters below the surface.
     forbid: DO NOT treat reaching the final ascent or nearing the surface as safe from hypoxic blackout after a deep breath-hold dive.
+    instead: Dive strictly with a trained surface safety buddy watching the last 10-15 meters and 30 seconds post-surfacing, and complete recovery breaths immediately.
     why: "Under Henry's Law working in reverse during ascent, compressed lung gas rapidly expands as hydrostatic pressure drops, drawing dissolved oxygen out of the blood back into the lungs; the brain loses its oxygen supply and shuts down right at surfacing (latent hypoxia)."
     proof: "Still Watching Netflix (\"The Science of Freediving | The Deepest Breath\") explaining Henry's Law reversal causing latent hypoxia blackouts just as freedivers surface in The Deepest Breath."
     src: https://www.youtube.com/watch?v=re4HLHSIwW8
@@ -104,7 +127,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling flights to, from, or within the United States as a merchant-of-record OTA, consolidator, or travel agency
+    cue: Airline settlement cycles require immediate cash remittance while card acquirer chargeback windows remain open past departure dates.
     forbid: NEVER act as merchant of record on US airfare bookings without an automated carrier-settlement escrow or clawback mechanism matching 14 CFR § 260.6 refund mandates
+    unless: Ticket agent acts strictly as disclosed billing agent while the airline itself processes the card as merchant of record.
+    instead: Process airfare via ARC/BSP airline merchant-of-record pass-through or hold remitted carrier settlement funds in escrow until flight completion.
     why: If the ticket agent has already remitted airfare to an airline (especially a distressed or slow-settling carrier) and the flight is cancelled or significantly delayed, consumers demand immediate refunds or trigger card chargebacks against the merchant of record while the agent lacks possession of the cash and has zero leverage if the airline stalls or goes bust.
     proof: Under 14 CFR § 260.6(d)–(e) (89 FR 65537, Aug. 12, 2024), when a ticket agent is merchant of record, it faces direct refund obligations under 14 CFR § 399.80(l) for cancelled or significantly changed flights and must wait for the carrier to confirm eligibility and promptly transfer funds back if the carrier holds them.
     src: https://www.law.cornell.edu/cfr/text/14/260.6
@@ -115,7 +141,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When rescuing or extricating any victim after prolonged cold-water immersion or suspected hypothermia
+    cue: Victim appears alert in water yet complains of dizziness, lightheadedness, or fades rapidly the moment legs clear the waterline.
     forbid: NEVER vertically hoist or allow a cold-water immersion victim to stand or climb a ladder during extrication
+    instead: "Extricate cold-water immersion victims horizontally using a dual-strop basket, Paraguard stretcher, or Jason's cradle while keeping them supine."
     why: Water exerts an external hydrostatic squeeze greatest around the legs that artificially sustains central venous return; vertical hoisting immediately strips this pressure, causing sudden dependent venous pooling, profound orthostatic hypotension, and fatal ventricular fibrillation in an irritable cold heart.
     proof: National Center for Cold Water Safety (coldwatersafety.org/circumrescue-collapse) and WMS Accidental Hypothermia CPG 2019 (Dow et al., p. S55, Evidence 1B) mandate horizontal extraction via basket/sling and strictly prohibit vertical strops or patient climbing.
     src: https://www.coldwatersafety.org/circumrescue-collapse
@@ -126,7 +154,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: During initial field or out-of-hospital rewarming of a cold-water or terrestrial hypothermia victim
+    cue: Victim exhibits uncoordinated stumbling, slurred speech, or abrupt shivering stoppages while core remains cold.
     forbid: DO NOT place a mildly hypothermic victim in a warm shower/bath or allow immediate walking to generate heat
+    unless: Victim is merely chilly with intact core temperature (>35 C), full motor coordination, and zero shivering impairment.
+    instead: Insulate the victim horizontally in a vapor barrier, allow ~30 minutes of shivering rest before ambulation, and apply heat packs only to chest, axillae, and back.
     why: Peripheral tissues are colder than the heart; warm-water immersion or immediate limb exertion triggers peripheral vasodilation and skeletal muscle pumping, causing a convective core temperature afterdrop of 5–6 °C as cold, acidotic blood flushes into the myocardium and triggers ventricular fibrillation.
     proof: WMS Accidental Hypothermia CPG 2019 Update (Dow et al., pp. S54–S58, Evidence 1C) documents up to 5–6 °C core afterdrop and mandates delaying exercise ~30 min of insulated shivering while applying heat solely to axillae, chest, and upper back.
     src: https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf
@@ -137,7 +168,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When diving a closed-circuit rebreather with a functioning scrubber and inline loop CO2 monitoring under workload or depth
+    cue: Diver experiences sudden air hunger, subtle headache, increased breathing resistance, or tunnel-vision task loading despite normal ppO2 readings.
     forbid: NEVER rely on an inspired-CO2 loop sensor, normal ppO2, or consistent symptoms to rule out hypercapnia during CCR dives
+    unless: Arterial or transcutaneous end-tidal PCO2 is directly measured, which standard recreational CCR mouthpieces do not provide.
+    instead: Strictly cap scrubber duration inside cold-water limits, minimize swim effort and gas density, and bail out to open circuit at any unexplained air hunger.
     why: Loop CO2 sensors only measure gas exiting the scrubber and are completely blind to arterial CO2 retention caused by dense-gas respiratory loading or hydrostatic counterlung imbalance; simultaneously, hypercapnia impairs cognition and varies wildly in symptoms from dive to dive.
     proof: Lagona Divers Technical Hypercapnia Review (lagona-divers-technical.com, citing 2026 RCT on diver hypercapnia recognition) shows loop CO2 sensors (e.g., XCCR) miss arterial CO2 retention and only ~50% of divers show correlated symptoms across repeated hypercapnic exposures.
     src: https://lagona-divers-technical.com/hypercapnia-in-ccr-diving/
@@ -148,7 +182,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a vessel carrying low sump lube-oil margins turns to heel opposite the engine pump intake side while taking on cargo-hold water.
+    cue: Engine-room low lube-oil sump level alarms flicker during vessel rolling or turn initiation prior to steady list.
     forbid: DO NOT execute a deliberate rudder turn to induce an opposite-side heel during flooding without verifying main-engine lube-oil sump levels against asymmetric pump bellmouth offsets.
+    unless: Propulsion lubrication uses dry-sump pressurized tanks or dual symmetric port/starboard suction intakes immune to list-induced air ingestion.
+    instead: Verify lube-oil sump soundings against maximum heel-angle bellmouth charts before altering helm or ballast, and transfer reserve oil to raise sump head.
     why: A ship that maintains suction at an 18-degree list toward the bellmouth side uncovers the intake at the exact same 18-degree list to the opposite side; air ingestion trips the low lube-oil pressure switch, cutting main propulsion steam permanently and leaving the flooded ship broached.
     proof: "NTSB El Faro Report SPC-18-01 (2015): El Faro's lube-oil pump bellmouth was offset toward starboard while sump levels were kept at 25–26 inches (needing 32 inches for port-list tolerance); turning port at 05:54 to inspect Hold 3 flooding created a port list that uncovered the bellmouth, triggering propulsion loss (\"We just lost the plant\" at 06:13) and sinking."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/spc1801.pdf
@@ -159,7 +196,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Opening back-mounted single or dual-manifold tank valves prior to entering an underwater cave or deep technical dive.
+    cue: Submersible pressure gauge needle visibly dips by >100-200 psi on each inhalation at the surface or at shallow check depth.
     forbid: DO NOT open scuba cylinder valves fully and turn them back half a turn during overhead or technical dive gear checks.
+    instead: Open scuba cylinder valves all the way to the physical stop and verify full needle stability on the SPG during three hard breaths at surface.
     why: Divers routinely mistake an already-open valve for closed, cranking it fully off and back half a turn; the constricted orifice passes normal surface breaths yet chokes gas flow at depth below ~1,500 psig, mimicking sudden out-of-air failure.
     proof: "Sheck Exley's Blueprint for Survival (NSS-CDS, p. 22) documents multiple near-drownings—including his own—where experienced cave divers forgot valves were already open, turned them completely shut and half a turn back, and suffered acute breathing-gas starvation once cylinder pressure dropped to ~1,500 psig."
     src: https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf
@@ -170,7 +209,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Resuming a CCR entry after a brief surface delay (such as re-siting a shot line) or discovering unpowered electronics at 10–15 msw where loop gas still feels breathable.
+    cue: HUD displays blank LEDs, handset stays dark on surface pre-breathe, or manual O2 solenoid clicks fail to trigger during descent check.
     forbid: DO NOT enter the water on a closed-circuit rebreather with electronics turned off—or ascend directly to the surface upon discovering an unpowered loop at depth.
+    unless: Diver is actively breathing from a dedicated open-circuit bailout regulator with the loop mouthpiece closed and stowed.
+    instead: Complete a mandatory pre-splash electronics and solenoid breath-down check, and if unpowered at depth, switch to open-circuit bailout before ascending.
     why: "Descent hydrostatic compression temporarily elevates loop pO2 to a survivable ~0.2 atm even as O2 is consumed; an immediate open-circuit-instinct ascent without O2 flush or bailout causes Boyle's-Law pO2 collapse, triggering unconsciousness just below the surface in under 150 seconds."
     proof: Fock (Diving and Hyperbaric Medicine 43(2):78–85, 2013, Fig. 4) documents an experienced open-circuit diver who entered with CCR electronics off after brief pre-breathing, noticed the error at 14 msw (loop PiO2 ~0.2 atm), and instinctively ascended without bailing out or flushing O2, losing consciousness from ascent hypoxia at 130 s and drowning (<150 s total dive); BSAC data similarly recorded 11 of 27 CCR deaths from units not turned on correctly.
     src: https://www.dhmjournal.com/images/IndividArticles/43June/Fock_dhm.43.2.78-85.pdf
@@ -181,7 +223,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating any CCR under physical workload or cognitive task-loading where silent O2-addition failure or stuck-high O2 cells allow loop pO2 to fall gradually.
+    cue: Diver misses routine handset checks, fumbles basic buoyancy adjustments, or exhibits slowed reaction to buddy light signals.
     forbid: "DO NOT rely on detecting personal physiological \"hypoxia signature\" symptoms as your trigger to execute open-circuit bailout on a closed-circuit rebreather."
+    unless: Buddy-verified ppO2 redundancy confirms healthy gas while automated solenoid/controller injection actively maintains setpoint.
+    instead: Check handset and HUD ppO2 displays on a strict 1-2 minute scan rhythm and configure audible/vibratory low-ppO2 alarms as mandatory OC bailout triggers.
     why: Progressive hypoxia degrades executive inhibition and motor initiation before conscious alarm registers; divers who subjectively feel reproducible symptoms still fail to initiate physical bailout valve actuation prior to incapacitation.
     proof: In a controlled UCSD/DAN study of 20 divers pedaling on a CCR with O2 injection disabled while performing a Go/No-Go cognitive test down to 75% SpO2 (Popa et al., DHM 52(4):237–244, 2022), 95% showed reproducible hypoxia symptoms and 85% later identified the hypoxic trial, yet only 25% performed unprompted bailout in unblinded trials (45% blinded) and 15% failed to bail out even when explicitly prompted.
     src: https://dan.org/research-reports/research-studies/hypoxia-signatures-in-closed-circuit-rebreather-divers-2/
@@ -192,7 +237,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Swimming hard against current, breathing against elevated loop/regulator resistance, or pushing CCR soda-lime scrubbers toward canister endurance limits.
+    cue: Increased work of breathing, unexplained warmth, rising scrubber canister outlet cooling, or slight dizziness appears at moderate ppO2.
     forbid: DO NOT assume an inspired pO2 at or below 1.2–1.6 bar precludes CNS oxygen convulsions during exertion or near CO2 scrubber breakthrough.
+    unless: Rested diver breathes clean, CO2-free gas under zero scrubber breakthrough and minimal respiratory work.
+    instead: Limit working CCR ppO2 setpoints to <=1.2-1.3 bar, replace soda-lime strictly within cold/work tables, and bail out immediately on any suspicion of CO2 buildup.
     why: CO2 retention from canister breakthrough or hypoventilation under breathing resistance induces cerebral vasodilation, surging brain blood flow and O2 delivery so brain tissue sees effective hyperoxia far above inspired pO2, triggering seizures at 1.2–1.3 bar.
     proof: Shykoff (NEDU/Shearwater, 2017) cites Arieli et al. (2006) documenting 150 CNS O2 toxicity episodes (6% incidence, 10 losses of consciousness) across 2,527 shallow (<7 m) O2 rebreather dives—including 3% at 1.2 bar after 240 min—where 11 of 18 tested post-incident loops exceeded 25 mbar CO2 (peaking at 80 mbar / 8% SEV) because breakthrough occurred faster than dive duration at 1.12 L/min CO2 flow; French Navy data (Gempp et al., 2011) similarly traced 26 of 153 rebreather injuries to scrubber failure.
     src: https://shearwater.com/en-ca/blogs/community/oxygen-seizures-at-po2
@@ -203,7 +251,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When regional forecasts post Considerable (Level 3/5) danger with a persistent weak layer (facets) on steep treed terrain.
+    cue: Recent whumpfing, shooting cracks, or collapsing facets occur on low-angle skin tracks approaching treed 35-degree slopes.
     forbid: NEVER rely on dense or mature trees on a 35-40 degree slope as structural anchors against persistent weak layer slab propagation.
+    unless: Verified snowpack stability tests (ECTN) across aspect and elevation prove the persistent weak layer has bridged or is absent.
+    instead: Restrict ski and travel lines to <30-degree slopes unconnected to steeper avalanche paths above whenever Persistent Weak Layers are active.
     why: Trees do not halt fracture propagation in weak faceted layers and act as blunt-force trauma hazards; furthermore, Considerable danger creates false comfort compared to High/Extreme, accounting for the plurality of all backcountry deaths.
     proof: In the Feb 21, 2026 Butler Basin UAC accident (9,200 ft, 38-degree treed north slope), 2 skiers deviated from a <30-degree plan thinking trees added safety, triggering a 2-ft x 275-ft facet slab (1 dead, 1 leg-injured); UAC notes ~45% of fatalities occur on Considerable days and ~70% involve PWLs.
     src: https://utahavalanchecenter.org/avalanche/102308
@@ -214,7 +265,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When extracting a cold-immersion or severely hypothermic patient from water or snow during rescue or initial rewarming.
+    cue: Victim displays slow pulse, mental confusion, or stiff extremities while still suspended or supported by water or snow.
     forbid: NEVER lift a severely hypothermic or cold-water immersion victim upright, force them to walk, or vigorously massage limbs during rescue.
+    instead: Maintain strict horizontal/supine posture during extraction using a litter or horizontal sling, handle gently, and insulate core without rubbing extremities.
     why: Hydrostatic pressure and vasoconstriction mask cold-diuresis hypovolemia; pulling a victim vertical or inducing rapid peripheral vasodilation causes sudden gravitational blood pooling, acute orthostatic hypotension, and fatal ventricular fibrillation in an irritable myocardium.
     proof: Golden, Hervey & Tipton (J R Nav Med Serv 1991, PMID 1815081) formalized fatal circum-rescue collapse just before, during, or after rescuing cold-water immersion victims due to sudden loss of hydrostatic squeeze, peripheral vasodilation, orthostatic hypotension, and cold-sensitized cardiac arrest.
     src: https://pubmed.ncbi.nlm.nih.gov/1815081/
@@ -225,7 +278,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an incapacitated, elderly, or immobile person is exposed to wind, damp ground, or 15-20 degrees C ambient air.
+    cue: Immobile, wet, or elderly patient found exposed to wind or damp ground with scattered outer garments and cool trunk skin.
     forbid: NEVER rule out fatal hypothermia or paradoxical undressing simply because ambient temperatures are 15-20 degrees C or clothing is scattered.
+    unless: Measured core temperature exceeds 35 C with verified reliable low-reading instrumentation and clear alternative trauma cause.
+    instead: Measure core esophageal or rectal temperature with a low-reading thermometer and evaluate gastric Wischnewsky spots before excluding hypothermia.
     why: Core cooling still reaches fatal levels at 15-20 degrees C when thermoregulation or mobility is impaired, and end-stage paradoxical undressing plus post-fall bruises mimic smothering or sexual assault unless autopsy confirms gastric Wischnewsky spot hemorrhages.
     proof: Krispin, Zaitsev & Hiss (Harefuah 2011, PMID 21574352) reported an elderly man found naked in a field with a shirt over his head and blunt injuries initially raising suspicion of smothering/sexual violence; autopsy confirmed lethal hypothermia (noting 15-20 degrees C can be lethal) via gastric mucosal spot hemorrhages.
     src: https://pubmed.ncbi.nlm.nih.gov/21574352/
@@ -238,6 +294,7 @@ walls:
     geo: global
     role: outdoor_everyday_safety
     if: Falling unexpectedly into water colder than 15 C (59 F), even as a strong swimmer near shore
+    cue: Cold-water victim gasps uncontrollably, hyperventilates in the first 30 seconds, and immediately tries head-down freestyle strokes toward shore.
     forbid: NEVER try to sprint-swim to shore during the first 60 seconds after falling into cold water
     unless: "Wearing a sealed drysuit or immediately grasping a dock or boat hull within arm's reach"
     instead: Float on your back with airway clear for 1 minute to ride out the gasp reflex, then self-rescue within 10 minutes
@@ -251,7 +308,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Navigating by map and compass toward a single point (e.g., junction or bridge) on a well-defined linear feature such as a trail or stream where drift is possible.
+    cue: Reaching the trail or stream junction without seeing the expected bridge, cairn, or fork within visual sightline.
     forbid: DO NOT navigate on a direct straight-line compass bearing straight to a point target sitting on a linear catching feature.
+    unless: Target sits on a prominent bend, high-visibility landmark, or GPS-verified track where arrival side is unambiguous.
+    instead: Intentionally aim off 5-10 degrees to one predetermined side of the target so hitting the trail or stream guarantees the correct turn direction.
     why: Compass errors scatter arrival unpredictably to either side of the target along the line; upon reaching the trail or stream, you know you are close but cannot tell whether to turn left or right, whereas deliberately aiming off to one side guarantees turn direction and widens the usable error margin.
     proof: "Geometric map-and-compass 'aiming off' error analysis (Outdoors StackExchange #14917)."
     src: https://outdoors.stackexchange.com/a/14917
@@ -262,7 +322,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When immersed in cold water beyond immediate reach of a dry exit or boat, particularly while wearing a life jacket.
+    cue: Initial cold-shock gasp fades into heavy forearm stiffness, clumsy hand grip, and rapid shivering escalation while swimming.
     forbid: DO NOT swim vigorously to stay warm after falling into cold water unless a shore, raft, or overturned boat is immediately reachable.
+    unless: Safe dry exit, shore, or upright boat is clearly reachable within short swim distance (~50-100m) before cold incapacitation sets in.
+    instead: Keep PFD buckled, pull knees to chest and arms tight to sides in HELP (or huddle with teammates), and await rescue without swimming.
     why: Swimming diverts metabolic energy to locomotion and rapidly accelerates heat loss from arm and leg muscles into surrounding water despite creating a false sensation of warmth; once limb muscles cool and stiffen, swimming becomes impossible and survival time shrinks compared to remaining still in the Heat Escape Lessening Position.
     proof: Marine cold-water immersion survival guidance and Heat Escape Lessening Position (HELP) physiology cited in Outdoors SE Q21529
     src: https://outdoors.stackexchange.com/questions/21529/why-is-traditional-marine-advice-to-stay-still-rather-than-swim-vigorously-if
@@ -273,7 +336,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When packaging a wet hypothermic casualty in the field with access to a tarp, sleeping pads, multiple sleeping bags, and hot water bottles or heat pads.
+    cue: Victim cannot shiver actively or clothes remain soaked while rescuers have spare pads, bags, and stove-heated bottles available.
     forbid: DO NOT default to stripping a victim and sharing one sleeping bag for body-to-body warming when insulation and heat packs are available.
+    unless: Extra dry insulation layers and external heat sources are completely unavailable and victim is only mildly chilled.
+    instead: Build a 1-person hypothermia wrap using a waterproof tarp, 1-2 insulated pads, stacked sleeping bags, and warm water bottles at axillae, groin, and chest.
     why: Modern wilderness medicine replaced shared-bag body warming with a 1-person thermal burrito / hyper-wrap (tarp, 1–2 ground pads, 3 stacked sleeping bags, and non-scalding heat bottles at armpits, crotch, and feet), which blocks conductive ground heat loss and delivers sustained external heat without exposing a rescuer.
     proof: Alpine Institute 1-person thermal burrito / hyper-wrap protocol cited in Outdoors SE Q1957
     src: https://outdoors.stackexchange.com/questions/1957/preferred-way-to-wrap-someone-with-hypothermia
@@ -284,7 +350,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When entering outdoor lakes, streams, or cold pools at high altitude or cool temperatures without sustained vigorous activity.
+    cue: Fingers fumble simple knots or zippers and speech begins slurring far earlier than expected during cool water immersion.
     forbid: NEVER equate moderately cool or 87°F (30°C) water exposure with safe 70°F (20°C) air thermal equilibrium during passive outdoor immersion.
+    unless: Subject performs sustained high-wattage swimming or wears full-coverage insulated drysuit maintaining skin warmth.
+    instead: Wear thermal wetsuit or drysuit protection matching water temperature rather than air temperature and limit passive immersion duration strictly.
     why: "Water conducts heat several hundred times faster than air, so even 87°F water cools a passive body faster than 70°F air (where heat loss roughly equals ~75 W generation); colder immersion rapidly induces peripheral vasoconstriction, loss of fine motor knot-tying (\"fumbles\"), and drunk-like cognitive failure (\"mumbles\")."
     proof: "Water-vs-air thermal conductivity comparison (87°F pool water vs 70°F / 75 W air balance) and \"stumbles, fumbles, mumbles\" progression in Outdoors SE Q21366"
     src: https://outdoors.stackexchange.com/questions/21366/bathing-outdoors-in-low-temperature-high-altitude-environment
@@ -295,7 +364,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling working capital, payment processing fees, and collateral requirements alongside statutory travel-insolvency bonds
+    cue: Acquirer underwriting asks for audited ATOL/ABTA certificates yet still inserts a 50-100% delayed-settlement reserve clause.
     forbid: DO NOT assume ATOL, ABTA, or statutory travel-bonding schemes shield your merchant acquirer from cardholder chargeback exposure on credit-card bookings
+    unless: Merchant acquirer explicitly waives rolling reserves via bank-backed indemnity or bookings settle via non-reversible bank transfer/ACH.
+    instead: Model both statutory bond costs and merchant acquirer rolling reserves or escrow holdbacks as dual capital requirements when pricing card-paid forward bookings.
     why: Statutory travel protection administrators direct credit-card purchasers to claim through their card issuer first (e.g., UK Consumer Credit Act Section 75 and Visa/Mastercard chargeback rules). Consequently, buying a statutory bond does not eliminate acquirer collateral demands, forcing operators to double-collateralize the same unearned revenue through both bonding fees and frozen card-settlement reserves.
     proof: Travel Trade Consultancy documents that despite ATOL and ABTA financial protection schemes, credit-card travel customers are routed back to card issuers under Section 75 / card-scheme chargebacks when a tour operator fails, causing acquirer risk committees to levy collateral holdbacks atop 0.5%–3% processing fees.
     src: https://traveltradeconsultancy.co.uk/news-insights/managing-your-merchant-acquirer/
@@ -306,7 +378,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Negotiating narrow cave or wreck restrictions where clearance around shoulders, back-mounted cylinders, or hips approaches body thickness.
+    cue: Tank bands or pelvis scrape roof rock before the chest fully clears the narrowest choke point of the constriction.
     forbid: DO NOT exhale to squeeze your chest forward through a tight cave restriction head-first when body-to-rock clearance is marginal.
+    unless: Diver is strictly backing out feet-first or pushing tanks ahead in zero-profile sidemount configuration where chest/hips remain unobstructed.
+    instead: Test restriction clearance using a full inhale on the widest gear profile (hips/tanks) or remove sidemount cylinders ahead before committing.
     why: The widest cross-section of an equipped diver is the pelvis and cylinder base rather than the chest; dumping lung volume to advance the chest traps the wider hips ahead and prevents lung re-expansion to draw the next breath.
     proof: "Sheck Exley's Blueprint for Survival (NSS-CDS, p. 35) warns that because a diver's profile widens like a wedge from head to pelvis and tank base, exhaling to slip the ribcage through can wedge the hips and leave the diver unable to inhale, while pulling a stuck diver forward risks tearing loose life-support gear or worsening entrapment."
     src: https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf
@@ -317,7 +392,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a mixed-gender recreational party lacking formal avalanche training debates entering a steep or posted-hazard line.
+    cue: Subtle teasing, unvoiced discomfort, or unilateral dropping-in happens without verbal confirmation from quieter group members.
     forbid: NEVER dismiss subtle status signaling or bravado when a mixed-gender party with basic awareness evaluates an exposed slope.
+    unless: Group adheres to formal professional guiding protocols with objective go/no-go terrain rules decided strictly off-slope.
+    instead: Establish an explicit pre-tour terrain ceiling (<30 degrees) and empower any single party member to veto slope entry unconditionally.
     why: The gender-acceptance heuristic pushes marginally aware male travelers to accept significantly higher objective hazard to win respect, even while female group members statistically avoid the highest-exposure groupings.
     proof: McCammon (Avalanche News No. 68, 2004) compared 109 mixed-gender vs 371 all-male US avalanche accidents (1,355 individuals), finding significantly higher hazard exposure in mixed-gender aware parties despite women having a slightly lower overall catch rate.
     src: https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf
@@ -328,7 +406,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When cold temperatures follow a >24-inch storm with strengthening winds over previously unreactive crust-capped surface hoar.
+    cue: Clean sudden planar shear fractures appear at the buried hoar depth in Extended Column Tests despite prior quiet weeks.
     forbid: NEVER treat a buried surface hoar layer as permanently healed simply because it failed to react under earlier thin crusts.
+    unless: Season-long temperature warming or sustained melt-freeze metamorphosis has visibly destroyed the feathery surface-hoar crystal structure.
+    instead: Track buried surface hoar layers across the season via deep snowpack profiles and avoid avalanche terrain whenever storm load and wind thicken the overlying slab.
     why: Increasing cohesive storm-slab thickness and cold temperatures slow stabilization while supplying enough dynamic skier load to punch through thin crusts and propagate fractures across brittle buried surface hoar over hundreds of feet.
     proof: "NWAC's Feb 18-19, 2012 Stevens Pass snowpack analysis documented buried surface hoar (82-86 cm deep) previously unreactive due to burial by several thin crusts stepping down into a 32-inch x 200-ft fatal Tunnel Creek slide after 26 inches of new snow at 21-26 degrees F."
     src: http://media.nwac.us.s3.amazonaws.com/media/filer_public/7c/cb/7ccb60b3-2ef9-4251-b7ac-fe770085a68b/preliminary_tunnel_creek_avalanche_accident_2-19-2012.pdf
@@ -341,6 +422,7 @@ walls:
     geo: US
     role: frequent_traveler
     if: Booking separate self-transfer flights on a premium travel card (e.g., Chase Sapphire or Amex Platinum) expecting delay insurance to protect the connection
+    cue: Two separate PNRs sit on an itinerary with a 90-120 minute self-transfer gap while the traveler assumes credit-card 6-12h delay insurance applies.
     forbid: "NEVER assume your premium travel credit card's trip-delay insurance will cover a forfeited separate-ticket flight"
     unless: "Separate comprehensive travel insurance carrying an explicit 'missed connection on separate tickets' coverage clause"
     instead: "Verify your card's Benefit Guide delay window (often 6-12+ hours on single common-carrier itineraries) and book one through-ticket when relying on card protection"

@@ -1,5 +1,6 @@
 domain: veterinary_animal_husbandry
 pillar: 06-biology-and-human
+env: kind
 title: Veterinary, Pets & Livestock
 focus: Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a renderer or recycled-fat supplier delivers defective fat as a swine-feed ingredient and is sued by a pork producer for resulting property damage.
+    cue: CGL certificate lists standard ISO CG 21 49 Total Pollution Exclusion without a bespoke contaminated-products or feed-liability endorsement.
     forbid: DO NOT rely on a Commercial General Liability (CGL) policy containing a total pollution exclusion to fund defense or indemnity for defective or contaminated livestock feed-fat deliveries.
+    unless: Policy includes an explicit feed-ingredient or products-completed-operations carve-back overriding the total pollution exclusion.
+    instead: Procure specialized Product Recall and Contamination Insurance or explicit Pollution Liability endorsements naming feed-ingredient defects as covered perils.
     why: "Courts treat the delivery and incorporation of defective or contaminated recycled feed fat as property damage arising from the dispersal of pollutants, triggering the CGL policy's total pollution exclusion and relieving the insurer of both the duty to defend and the duty to indemnify on judgment on the pleadings."
     proof: Restaurant Recycling, LLC v. Employer Mutual Casualty Co. (8th Cir. 2019) — After New Fashion Pork sued over defective recycled fat delivered for swine feed, the Eighth Circuit affirmed judgment on the pleadings for EMC because the total pollution exclusion barred defense and indemnity coverage.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When supplying or procuring recycled fat or rendered byproducts blended into commercial swine feed rations.
+    cue: Supplier contract requires standard CGL coverage without specifying non-excluded product-contamination or recall endorsements.
     forbid: NEVER rely on a standard commercial general liability policy with a total pollution exclusion to cover property damage from defective or contaminated recycled swine feed ingredients.
+    unless: Insurer issues a written endorsement explicitly carving agricultural feed-ingredient defects out of the pollution exclusion.
+    instead: Audit commercial insurance binders before shipping rendered byproducts and purchase dedicated Environmental Impairment or Product Contamination policies.
     why: "Courts enforce total pollution exclusions broadly against feed-ingredient suppliers, classifying property damage from defective recycled fat in swine feed as arising from the dispersal of pollutants and defeating both the insurer's duty to defend and duty to indemnify."
     proof: Restaurant Recycling, LLC v. Employer Mutual Casualty Co., No. 17-2792 (8th Cir. Apr. 29, 2019) (affirming judgment on the pleadings for insurer against supplier sued by New Fashion Pork over defective recycled fat in swine feed).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modifying industrial rendering temperature, lipid-extraction, or steam-stripping parameters in meat-and-bone meal (MBM) plants
+    cue: Plant logs show higher residual tallow (>10-14% lipid) in finished meat-and-bone meal alongside lowered process steam temperature or time.
     forbid: DO NOT eliminate hydrocarbon solvent extraction or wet-steam defatting steps in animal-protein rendering purely to save energy when tallow prices fall
+    unless: Rendered material is sourced exclusively from certified TSE-free non-ruminant species and never enters ruminant rations.
+    instead: Maintain validated wet-steam hyperbaric pressure-cooking (>=133 C, 3 bar, 20 min) or solvent defatting and ban ruminant MBM from ruminant feed.
     why: Residual dietary fat shields unconventional prion agents against thermal destruction, and dropping solvent tallow extraction simultaneously removes the prolonged chemical step and the superheated wet-steam stripping phase—converting sub-lethal dry rendering into a herd-wide prion amplification loop.
     proof: "FAO Manual on Bovine Spongiform Encephalopathy (Wilesmith, 1998; citing 1988 UK rendering survey): the abrupt 1981–1982 abandonment of hydrocarbon solvent extraction across England and Wales (while Scotland kept it for ~80% of meat-and-bone meal) removed both an 8-hour 70°C solvent step and 15–30 minutes of superheated wet steam on 1%-lipid meal, coinciding with the start of UK cattle BSE exposure."
     src: https://www.fao.org/4/w8656e/w8656e00.htm
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Enforcing species-selective feed bans against pathogens with sub-gram oral infectious doses across multi-species agricultural supply chains
+    cue: ELISA or PCR feed-microscopy audits detect trace mammalian bone fragments inside flush batches or finished cattle rations.
     forbid: DO NOT allow restricted ruminant meat-and-bone meal to be processed for pigs or poultry inside shared feed mills making cattle rations
+    unless: All mammalian protein is banned from every livestock ration or mills operate completely isolated, non-communicating production facilities.
+    instead: Enforce physically dedicated single-species feed mills, transport trucks, and storage bins, or prohibit all mammalian MBM across all farm-animal feeds.
     why: When a pathogen transmits orally at gram-scale doses, trace dust, shared augers, and unpurged mixing lines from legal non-ruminant rations continuously cross-contaminate cattle feed in shared mills, sustaining an epidemic years after the nominal species ban.
     proof: "FAO Manual on BSE (Wilesmith, 1998): oral exposure studies showed 1 g wet-weight infected brain transmitted BSE; after the July 1988 UK ruminant-only feed ban left MBM legal for pigs and poultry in mixed-feed mills, cross-contamination produced thousands of Animals Born After the Ban (BABs: 11,704 in 1988/89; 6,606 in 1989/90; 1,743 in 1990/91) until mammalian protein was banned for all farm animals in April 1996."
     src: https://www.fao.org/4/w8656e/w8656e00.htm
@@ -59,7 +72,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: A cat presenting with muscle fasciculations (86%), hyperesthesia (41%), seizures (33%), and fever (29%) after permethrin exposure
+    cue: Rectal temperature drops below 37.5 C rapidly after wet decontamination while muscle fasciculations visibly intensify.
     forbid: DO NOT use cold or cool water to bathe or actively cool a pyrexic cat presenting with permethrin spot-on tremors or seizures
+    unless: Cat is severely hyperthermic (>41 C) refractory to tremor control and cooling is stopped strictly at 39.5 C under active thermometry.
+    instead: Control tremors first with methocarbamol, benzodiazepines, or propofol plus intralipid, then wash gently in warm water and dry actively with warm air.
     why: Bathing strips evaporative heat during sedation/muscle relaxation and drives body temperature down; hypothermia paradoxically accentuates pyrethroid prolongation of axonal sodium-channel depolarization, worsening neurotoxicity, whereas controlling tremors resolves the secondary muscle-heat pyrexia without active cooling.
     proof: "Boland & Angles (J Feline Med Surg 2010, PMC10911430) reviewed 42 feline permethrin cases where 29% presented with pyrexia, yet hypothermia became the #1 hospital complication (29% overall; 88% post-bathing in Dymond & Swift), noting hypothermia directly increases permethrin's activity at sodium channels while pyrexia resolved spontaneously once tremors were controlled."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10911430/
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Vesicular lesions appear at a distant abattoir in pigs shipped from a region with neighbouring sheep holdings, and FMD's 2-to-14-day incubation window overlaps active regional livestock auctions."
+    cue: Neighboring sheep flocks near a vesicular pig premise show subtle transient lameness just prior to scheduled multi-county auction sales.
     forbid: DO NOT delay national standstill movement bans or rely solely on index-farm tracing when vesicular disease is confirmed in pigs without immediately freezing connected sheep-market networks.
+    unless: Confirmed vesicular lesion is strictly proven non-FMD (e.g., swine vesicular disease) via immediate PCR/ELISA exclusion before market dispersal.
+    instead: Impose an immediate national livestock movement standstill upon first FMD confirmation and quarantine all auction markets linked to downwind sheep flocks.
     why: Pigs excrete massive airborne viral plumes that infect nearby sheep—which often show subtle or transient clinical signs—while a 2-to-14-day incubation window lets asymptomatic sheep pass through multi-county auction hubs and seed dozens of counties before the index case is even identified.
     proof: "2001 Great Britain FMD epidemic (DEFRA Economic Report): before FMD was confirmed at an Essex abattoir on 20 Feb 2001 and traced to Burnside Farm (infected late Jan/early Feb 2001), airborne spillover infected sheep at Prestwick Hall Farm (FMD/06), whose sales through Hexham and Longtown markets disseminated 2,026 confirmed cases (75.5% in 7 counties, Cumbria alone 893)."
     src: https://assets.publishing.service.gov.uk/media/5a7898ef40f0b62b22cbb426/EconomicandBusinessRecoveryIncidentFootandMouthDiseaseOutbreak2001.pdf
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Abortion storms occur on intensive dairy goat farms located inside or upwind of densely populated residential areas, even when occupational abattoir or farm-worker cases appear negligible.
+    cue: Abortion rate exceeds 2% in pregnant dairy goats while local clinics notice spring clusters of atypical community pneumonia.
     forbid: DO NOT site high-density commercial dairy goat or sheep operations near populated towns without mandatory Coxiella burnetii surveillance, abortion-wave reporting, and pregnant-herd culling protocols.
+    unless: Herd maintains certified Q-fever-free status via routine bulk-milk PCR and strict indoor HEPA-filtered kidding containment.
+    instead: Enforce mandatory Coxiella burnetii bulk-milk PCR monitoring, compulsory reporting of >=2% abortion waves, Phase I vaccination, and windward buffer zoning.
     why: Parturition and abortion products from Coxiella burnetii-infected goats shed massive bacterial loads that desiccate into windborne dust aerosols; unlike classic occupational zoonoses, airborne plumes infect the surrounding general public across kilometers, causing community pneumonia epidemics and chronic Q fever.
     proof: "2007-2010 Netherlands Q fever epidemic: 3,264 notified acute human Q fever cases in 2007-2009 (62% presenting with pneumonia in 2007-2008), of whom only 3.2% worked in agriculture and 0.5% in meat-processing/abattoirs; notifications fell sharply only in 2010 after dairy goat/sheep vaccination, hygiene controls, and culling of pregnant animals on infected farms."
     src: https://pubmed.ncbi.nlm.nih.gov/22066649/
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Industrial rendering plants discontinue hydrocarbon solvent extraction or lower processing severity to cut operating costs while returning rendered MBM protein into animal feed chains.
+    cue: Process engineers propose dropping solvent-extraction steps or lowering rendering temperature to cut energy bills during low tallow prices.
     forbid: DO NOT eliminate solvent-extraction adjuncts or relax rendering parameters for ruminant-derived meat-and-bone meal (MBM) fed to livestock on the assumption that standard cooking sterilizes prions.
+    unless: Rendered meal is permanently diverted to incineration, fuel, or non-feed industrial use outside the animal food chain.
+    instead: Apply hyperbaric steam sterilization (133 C, 3 bar, 20 min) or solvent extraction and completely prohibit ruminant MBM from entering ruminant feed.
     why: Transmissible spongiform encephalopathy (TSE) agents like BSE and scrapie survive customary thermal rendering temperatures; removing solvent extraction leaves residual infectivity intact in MBM protein concentrate, turning intraspecies recycling into an exponential prion amplifier that jumps into humans as vCJD.
     proof: Taylor & Woodgate (2003, OIE Rev. Sci. Tech., PMID 12793787) documented that customary rendering failed to substantially inactivate BSE/scrapie agents and that abandoning hydrocarbon solvent extraction in UK rendering plants amplified BSE infectivity in MBM, propagating the UK BSE epidemic and human vCJD.
     src: https://pubmed.ncbi.nlm.nih.gov/12793787/
@@ -103,7 +128,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When treating Cryptocaryon or Amyloodinium in marine tanks containing calcium-carbonate substrates, rockwork, or fluctuating pH
+    cue: Measured Cu2+ drops inexplicably right after dosing despite zero water changes, or pH fluctuates downward toward 7.6-7.8.
     forbid: NEVER dose copper sulfate into marine tanks containing dolomite, crushed coral, or oyster-shell substrates, or end monitoring immediately after carbon purging
+    unless: Treatment uses ionic copper solely inside an inert, substrate-free glass or plastic hospital tank with daily colorimetric testing.
+    instead: Treat fish in a bare-bottom quarantine tank free of carbonate rock/sand and test free Cu2+ daily for weeks post-carbon until stable <=0.01 mg/L.
     why: Carbonate substrates precipitate copper as insoluble copper carbonate at alkaline pH, masking dose depletion during treatment and then dumping lethal free Cu2+ spikes back into solution weeks later if pH drops
     proof: "UF/IFAS Extension Pub FA165 (Yanong, rev. 2013): CuSO4·5H2O (25.5% Cu2+) targets 0.15–0.20 mg/L Cu2+ for 10–28 days, yet carbonate substrates bind Cu2+ at pH >7.0 and release lethal spikes on pH drops; invertebrates cannot be returned until Cu2+ is <=0.01 mg/L (ideally 0) with weeks of post-carbon monitoring."
     src: https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Use-of-Copper-in-Marine-Aquaculture-and-Aquarium-Systems.pdf
@@ -114,7 +142,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When applying a copper bath dosage validated in hard/high-alkalinity culture water to soft, poorly buffered holding tanks
+    cue: Fish flare opercula, gasp at water surface, or shed excess gill mucus within hours of a standard copper bath in soft water.
     forbid: NEVER transfer freshwater or estuarine copper sulfate dosing rates across systems without first measuring total alkalinity (CaCO3) and water hardness
+    unless: Target water matches the exact validated CaCO3 alkalinity, pH, and hardness profile of the published dosing protocol.
+    instead: Titrate total alkalinity (mg/L CaCO3) and hardness immediately pre-treatment and scale CuSO4 dose conservatively (<=1 mg/L per 100 mg/L alkalinity).
     why: Low alkalinity and low calcium leave copper ions uncomplexed and unblocked at gill binding sites, collapsing the 96-hour lethal threshold by over 200-fold and causing rapid branchial Na+/K+-ATPase and respiratory failure
     proof: "Tavares-Dias (Embrapa, Aquaculture 535, 2021): in Oreochromis aureus, CuSO4 96h-LD50 plunged from 43.06 mg/L at 225 mg/L CaCO3 alkalinity to 6.61 mg/L at 112 mg/L, 0.69 mg/L at 57 mg/L, and 0.18 mg/L at 16 mg/L CaCO3 (a 239x toxicity increase); safe dosing scales as 1 mg/L CuSO4 per 100 mg/L total alkalinity."
     src: https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1132855/1/CPAF-AP-2021-Toxic-physiological-histomorphological.pdf
@@ -127,6 +158,7 @@ walls:
     geo: global
     role: veterinarian
     if: Stabilizing a cat presenting with hyperesthesia, muscle tremors, pyrexia, and seizures after topical canine permethrin exposure
+    cue: Cat arrives with ear twitches, hyperesthesia, and 104F+ temp after canine spot-on exposure while staff prep a sink bath before giving methocarbamol.
     forbid: NEVER bathe a tremoring permethrin-toxic cat before achieving tremor control or rely solely on diazepam to stop pyrethroid fasciculations
     unless: If the cat is asymptomatic immediately after witnessed dermal application with zero tremors or hyperesthesia, prompt lukewarm dish-soap decontamination is safe
     instead: Place an IV catheter first, administer IV methocarbamol (55-220 mg/kg slow IV to effect) plus intravenous lipid emulsion (IVLE) if refractory, and only then bathe in lukewarm water with mild liquid dish detergent while monitoring core temperature
@@ -142,6 +174,7 @@ walls:
     geo: global
     role: veterinarian
     if: Performing equine jugular venipuncture for IV xylazine, detomidine, acepromazine, flunixin, or procaine penicillin administration
+    cue: Needle tip in the lower third of the equine neck flashes bright crimson blood pulsing back into the hub before the syringe plunger is pressed.
     forbid: NEVER inject equine sedatives, phenylbutazone, or suspensions into the jugular groove without confirming dark non-pulsatile venous return or before seating the needle cleanly in the cranial third of the vein
     unless: None—if arterial blood or pulsatile flashback is ever seen, withdraw the needle, apply firm manual pressure for several minutes, and switch sides before injecting anything
     instead: Occlude the jugular in the cranial-to-mid neck where the omohyoideus muscle separates vein from carotid artery, insert a 18-20G needle detached or attached at a shallow angle, aspirate to verify dark non-pulsatile venous blood (and re-aspirate mid-injection if the horse moves), and abort immediately if bright red pulsatile blood appears
@@ -157,6 +190,7 @@ walls:
     geo: global
     role: veterinarian
     if: Supplementing crystalloid IV bags with potassium chloride for anorexic, vomiting, DKA, or post-obstructive patients
+    cue: KCl concentrate is injected straight into a hanging fluid bag on the IV pole, leaving faint refractive swirls pooling just above the drip chamber.
     forbid: NEVER add potassium chloride (KCl) to a hanging IV fluid bag in situ or infuse potassium-supplemented fluids faster than 0.5 mEq/kg/hr
     unless: Life-threatening refractory hypokalemia (<2.0 mEq/L) with paralysis/arrhythmia in ICU may reach 0.75-1.0 mEq/kg/hr only under continuous ECG monitoring and dedicated syringe-pump control
     instead: Take the fluid bag down from the pole, inject the calculated KCl, thoroughly invert and agitate the bag at least 10 times to disperse the dense solution, label the bag clearly with total mEq/L, and run it strictly on an infusion pump below 0.5 mEq/kg/hr (never bolus through that line)
@@ -172,6 +206,7 @@ walls:
     geo: global
     role: veterinarian
     if: Receiving an open-mouth-breathing, orthopneic, or tachypneic cat in acute respiratory distress
+    cue: Cat sits crouched with abducted elbows and open-mouth breathing without a heart murmur while staff walk it toward X-ray or draw an IV shock bolus.
     forbid: NEVER force a dyspneic cat onto an X-ray table for full thoracic radiographs or push an empiric IV shock fluid bolus before bedside POCUS/TFAST triage
     unless: Traumatic pneumothorax/hemothorax cats in hypovolemic shock with a normal left atrium on POCUS still require cautious volume resuscitation concurrent with thoracocentesis
     instead: Place the cat immediately in a quiet oxygen cage (or flow-by oxygen in its carrier), administer low-dose butorphanol (0.2-0.4 mg/kg IM) for anxiolysis, perform minimal-restraint standing/sternal thoracic POCUS (checking pleural space for effusion, B-lines, and LA:Ao >1.6-1.7), and give furosemide or perform thoracocentesis before radiographs
@@ -187,6 +222,7 @@ walls:
     geo: global
     role: dog_trainer
     if: A dog growls when approached near food, resting spots, veterinary handling, or unfamiliar dogs/strangers.
+    cue: Dog freezes, hardens its stare, or emits a low rumble on approach while the handler jerks the collar or yells no to stop the sound.
     forbid: NEVER punish, scold, leash-jerk, or apply aversive collar corrections to stop a dog from growling.
     unless: Never exempt — only emergency physical separation to prevent imminent bite contact takes precedence over calm retreat, without punishing the vocalization itself.
     instead: Freeze, immediately increase distance to drop the dog below threshold, honor the warning, and run structured desensitization and counter-conditioning (DS/CC) at sub-threshold distance.
@@ -202,6 +238,7 @@ walls:
     geo: global
     role: pet_groomer
     if: A long-coated or double-coated dog arrives with tight tangles, mats, or pelted fur close to the skin.
+    cue: Coat has tight felt-like mats pinned against the dermis while the bather wets the dog down or fires up a high-velocity forced-air dryer.
     forbid: NEVER wet, shampoo, or blast a high-velocity forced-air dryer onto a matted coat before the mats are removed or brushed out.
     unless: Only exception is an emergency veterinary decontamination bath for a topical toxin, after which the wet matted coat must be clipped rather than forced-air packed.
     instead: "Perform pre-bath line brushing with detangler for minor tangles or execute a dry pre-clip shave-down beneath the mats using a clean #10 blade before the dog ever enters the tub."
@@ -217,6 +254,7 @@ walls:
     geo: global
     role: dog_trainer
     if: A dog stiffens, hovers, freezes, or growls over a food bowl, chew, toy, or stolen household item.
+    cue: "Dog's body goes rigid over a chew, ears pin back, and eyes show whale-eye whites as a hand reaches straight down to pry the item away."
     forbid: "NEVER reach straight in to pry a guarded item out of a dog's mouth or corner and scold the dog to assert dominance."
     unless: Emergency rapid extraction using a barrier or distraction toss is warranted only if the dog has an immediately lethal toxin, sharp object, or active choking hazard.
     instead: Toss a handful of higher-value treats several feet away to move the dog voluntarily off the object, retrieve it only after the dog clears the space, and build a reliable Trade/Drop cue.
@@ -232,6 +270,7 @@ walls:
     geo: global
     role: aquaculture_farmer
     if: Observing fish surfacing, flared opercula, or chronic nephrocalcinosis in high-recirculation aquaculture tanks despite normal-to-high DO readings
+    cue: Tank dissolved oxygen reads 110-120% saturation yet fish gasp at the surface with flared opercula and dropping tank pH/alkalinity.
     forbid: NEVER attempt to fix fish gasping or respiratory distress in a RAS tank solely by cranking up pure oxygen injection without verifying dissolved CO2 stripping efficiency
     unless: Unless dissolved CO2 has been verified <10 mg/L and the hypoxia is strictly due to clogged oxygen cone lines or low DO saturation
     instead: Measure dissolved CO2 directly, inspect packed-column/forced-draft degassing air-to-water ratios and media fouling, and restore dedicated CO2 stripping independent of the oxygen cone
@@ -247,6 +286,7 @@ walls:
     geo: global
     role: pet_owner
     if: "Discovering thread, ribbon, yarn, or holiday tinsel protruding from a cat's or dog's mouth or anus"
+    cue: Short length of taut thread wraps tightly under the tongue frenulum or resists gentle release while the pet gags or hunches.
     forbid: "NEVER pull on string, yarn, ribbon, dental floss, or tinsel hanging out of a cat's or dog's mouth or rectum."
     instead: Leave the strand untouched, trim only dangerous trailing excess if instructed by a vet so they cannot swallow more, and take the pet to an ER immediately for imaging and surgical removal.
     why: Intestinal contractions gather the bowel like an accordion along a taut string; tugging from either end turns the thread into a wire saw that slices multiple perforations through the gut wall.
@@ -261,6 +301,7 @@ walls:
     geo: global
     role: pet_owner
     if: Raising an 8-to-16-week-old puppy in an apartment or city before its final parvo/distemper booster series is complete
+    cue: 10-to-14-week puppy stays locked indoors awaiting final boosters and freezes or barks defensively at hallway footsteps or distant street sounds.
     forbid: DO NOT lock a puppy indoors until 16 weeks of age awaiting final vaccines while skipping safe early socialization.
     unless: Unless an active, vet-confirmed parvo outbreak requires avoiding high-traffic dog lawns—in which case still conduct carried, off-ground, and clean-surface exposures.
     instead: Carry the puppy in your arms or a stroller past urban sights, use clean elevated benches, and enroll in vaccine-checked puppy classes starting at 7-8 weeks per AVSAB guidelines.
@@ -274,7 +315,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When operating a shock-based perimeter fence in environments with passersby, neighboring dogs, or triggers near the boundary line.
+    cue: Dog stiffens, barks aggressively, or freezes inside the yard whenever walkers or dogs pass by near the buried wire line.
     forbid: "DO NOT assume an invisible fence's shock stimulus will only suppress boundary-crossing without altering other behaviors."
+    unless: Property perimeter has zero external human/animal triggers and the dog undergoes calm, non-aversive boundary flag conditioning without shock escalation.
+    instead: Install physical barrier fencing or supervise on-leash rather than using shock boundaries near passersby, mail carriers, or neighboring dogs.
     why: Shocks delivered at the boundary frequently pair with unrelated stimuli or actions occurring at the moment of correction, inadvertently conditioning fear or aversive responses to things other than leaving the yard.
     proof: "American Society of Veterinary Behavior Punishment Position Statement and \"Trainer Experiences with Invisible Fences\" cited in StackExchange Pets Q&A (\"Do invisible fences pose long term health risks to dogs?\")."
     src: https://pets.stackexchange.com/questions/749/do-invisible-fences-pose-long-term-health-risks-to-dogs
@@ -285,7 +329,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Prohibiting domestic agricultural use of contaminated or suspect rendered feed ingredients without parallel export controls
+    cue: Customs manifests show exports of banned MBM to non-regulated third countries surging right as domestic prices collapse.
     forbid: DO NOT enact a domestic feed ban on hazardous animal protein while leaving export channels open for surplus banned stock
+    unless: Surplus material is terminally denatured and verified for non-feed industrial or energy incineration rather than export trade.
+    instead: Enact simultaneous domestic use bans and immediate export prohibitions backed by mandatory destruction/incineration of existing infectious stockpiles.
     why: Domestic prohibition collapses local demand and pricing for existing stockpiles, incentivizing renderers and traders to dump the banned infectious material onto less-regulated foreign markets—exporting the incubation epidemic globally for years before international bans close the loophole.
     proof: "The Guardian / Phillips BSE Inquiry Analysis (Oct 29, 2000, citing HM Customs & Excise figures): after the UK banned MBM in domestic cattle feed in July 1988, UK MBM exports to EU states fell from ~25,000 tonnes (1989) to zero (1991), while UK MBM exports to non-EU developing countries surged from ~7,000 tonnes (1989) to 30,000 tonnes (1991) until the March 1996 worldwide export ban."
     src: https://www.theguardian.com/uk/2000/oct/29/bse.focus
@@ -296,7 +343,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When management cites \">98% predictability\" from guessed session counts while male cetaceans approach adolescence and exhibit rising behavioral inconsistency"
+    cue: Training logs show rising inconsistency notes, missed gate recalls, or unlogged close calls while management quotes >98% safety.
     forbid: NEVER dilute close-contact waterwork risk metrics by pooling brief gate separations with 20-minute shows or excluding near-misses and overseas animal injuries
+    unless: All interactions occur behind physical protective-contact barriers with zero shared-water free-swimming exposure.
+    instead: Track incident rate per full waterwork interaction hour, log every non-injury close call and global facility incident, and move adolescent males to barriers.
     why: Inflating the denominator to millions of undifferentiated interactions masks lethal tail risk and delays moving maturing males to protective-contact barriers before fatal aggression erupts
     proof: "OSHRC Docket No. 10-1705 (2012): ALJ rejected SeaWorld curator Chuck Tompkins's \"98%+ predictability\" claim (12 injuries / 1.6M guessed sessions over 22 years, omitting non-injury close calls, 2007 Loro Parque injury, 2009 A.M. death, and 2010 Brancheau death) and cited Dec 24, 2009 memo noting male killer whales show \"onset of inconsistency\" approaching adolescence."
     src: https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf
@@ -309,6 +359,7 @@ walls:
     geo: global
     role: veterinarian
     if: Radiographing a stabilized large-breed dog to distinguish simple gastric dilatation (food/gas bloat) from surgical volvulus
+    cue: Tech positions a bloated large-breed dog on its left side only, producing a single fluid-obscured film that hides the displaced pylorus.
     forbid: NEVER shoot a left lateral abdominal radiograph as the sole screening view when trying to rule out canine Gastric Dilatation-Volvulus (GDV)
     unless: A dorsoventral or left lateral view may be added only as a secondary confirmation after a right lateral view if clinical suspicion remains equivocal
     instead: "Position the dog in right lateral recumbency first so gas rises into the craniodorsally displaced pyloric antrum, exposing the classic soft-tissue compartmentalizing band ('double bubble' or 'Popeye arm' sign)"
@@ -324,6 +375,7 @@ walls:
     geo: global
     role: veterinarian
     if: Working up a waxing-waning vomiting/diarrhea dog, a collapsed shock patient lacking a stress leukogram, or a suspected Addisonian crisis
+    cue: Dog with waxing-waning GI signs presents in shock with a normal Na:K ratio and missing stress leukogram (normal/high lymphocytes) before steroids.
     forbid: "NEVER rule out canine Addison's disease based on a normal Na:K ratio or administer prednisolone/hydrocortisone before drawing a pre-ACTH baseline cortisol sample"
     unless: If a client cannot afford immediate ACTH stimulation and the dog is in non-shock outpatient workup, a resting cortisol >2 mcg/dL (>55 nmol/L) reliably excludes hypoadrenocorticism
     instead: "Check a resting baseline serum cortisol (where >2 mcg/dL rules out Addison's) and collect a pre-ACTH sample, and if emergency glucocorticoid resuscitation is required immediately, give dexamethasone sodium phosphate (which does not cross-react with cortisol assays) rather than prednisolone"
@@ -339,6 +391,7 @@ walls:
     geo: global
     role: pet_groomer
     if: An owner requests a close summer shave-down on an intact, unpelted double-coated breed such as a Husky, Pomeranian, Malamute, or Golden Retriever.
+    cue: "Groomer reaches for a #7 or #10 blade on an intact, unmatted Husky or Golden Retriever whose undercoat simply needs blowing out."
     forbid: NEVER shave a healthy double-coated breed down to the skin with a short blade on the theory that removing fur cools the dog.
     unless: Only clip a double-coated breed to the skin when veterinary surgery or ultrasound requires a sterile window, or when severe skin-tight pelting prevents humane dematting without tearing skin.
     instead: Deshed and thin out dead, impacted undercoat using a warm conditioning soak, high-velocity blowout, and undercoat rakes while leaving protective outer guard hairs intact.
@@ -354,6 +407,7 @@ walls:
     geo: global
     role: dog_trainer
     if: Walking a reactive, fearful, or overly aroused dog on leash when another dog, stranger, or trigger approaches within visual range.
+    cue: Dog leans hard into a tight leash with wide eyes, closed mouth, and stiff tail while owner keeps tension locked and walks straight at another dog.
     forbid: NEVER hold taut, continuous backward tension on the leash or force a nose-to-nose greeting while trying to keep control.
     unless: Brief physical check on a secondary handle is justified only as an emergency stop to prevent an imminent bite or traffic collision when escape distance was already lost.
     instead: Create lateral distance immediately with a wide arc or U-turn, keep the leash in a loose J-curve via a front-clip harness, and reinforce calm disengagement below threshold.
@@ -369,6 +423,7 @@ walls:
     geo: global
     role: dog_trainer_groomer
     if: A dog has already endured multiple consecutive mild stressors in the same day (car ride, vet check, nail trim, barking lobby) without recovery time.
+    cue: After a car ride and barking lobby, a calm dog shows subtle lip licks, tight commissures, and slow stiff movements right before an ear or paw touch.
     forbid: NEVER push forward into demanding training drills, full grooming, or close-quarters handling simply because the dog seemed calm after each isolated stressor.
     unless: Urgent medical stabilization cannot be deferred; when urgent care is unavoidable, transition immediately to Fear Free minimal-restraint handling or veterinary sedation.
     instead: Track the cumulative stress bucket, split non-urgent grooming or training into short multi-day sessions, and insert decompression rest periods before asking for emotional control.
@@ -384,6 +439,7 @@ walls:
     geo: global
     role: pet_owner
     if: Exposing an 8-to-16-week puppy to new dogs, noisy streets, or crowded public spaces during its socialization window
+    cue: "Puppy tucks its tail, hides behind its owner's legs, or frantic-licks lips in a crowded dog park while onlookers insist let them work it out."
     forbid: "DO NOT confuse \"socialization\" with flooding a puppy inside chaotic dog parks or forced greetings with every stranger and dog."
     unless: Unless pairing one-on-one with a known, calm, vaccinated adult dog or supervised puppy class playgroup where both dogs show loose body language.
     instead: "Keep distance below the puppy's fear threshold, reward calm disengagement and handler check-ins, and let the puppy observe quietly without forced physical greetings."
@@ -397,7 +453,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a newly settled indoor cat habitually rubs against and tips over bedside lamps (~35-40 cm tall) while the owner is asleep.
+    cue: Cat nudges the lamp base experimentally each night and shows zero flinch when the padded object softly tips onto carpet.
     forbid: DO NOT cushion, muffle, or minimize the falling impact and noise when a cat repeatedly knocks over bedside lamps at night.
+    unless: Cat is already startled by the natural crash or lamp is physically bolted or removed from nighttime access.
+    instead: Anchor lamps securely with museum putty or place loud harmless startle deterrents (marbles on a tin tray) on the lamp base so tipping delivers an immediate startle.
     why: Removing the acoustic and physical drawback of a toppling lamp leaves the cat with zero aversive consequence, reinforcing the nighttime rubbing habit; amplifying the startle response (such as glass marbles on a metal plate) creates an immediate unpleasant consequence that extinguishes the behavior.
     proof: "Pets.SE Q23833 (\"Cat is tipping over bed-side lamps during the night\"): minimizing inconvenience allowed persistent nocturnal lamp tipping by a 1.5-year-old DSH rescue, whereas placing glass marbles on a metallic plate atop the lamp stopped the behavior after two incidents."
     src: https://pets.stackexchange.com/questions/23833/cat-is-tipping-over-bed-side-lamps-during-the-night

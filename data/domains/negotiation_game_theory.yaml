@@ -1,5 +1,6 @@
 domain: negotiation_game_theory
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Game Theory & Mechanism Design
 focus: Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Game-theoretic rational uniform consensus with n > 2t + 1 agents under general omission failures using link-state fault detection and message-chain validation.
+    cue: Consensus protocol leaks failure masks or peer preference vectors in cleartext prior to round commitment, letting rational nodes drop messages profitably.
     forbid: "Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures."
+    unless: Adversary deviations are strictly non-strategic (purely benign crash/omission faults) rather than utility-maximizing rational agents.
+    instead: Enforce cryptographic blinding/secret-sharing of initial preferences and failure schedules until omission rounds commit, ensuring n > 2t + 1.
     why: The proof that rational agents have no incentive to deviate from consensus depends on blindness (randomness) of failure patterns and initial preferences; leaking them allows strategic agents to condition omissions on known state and profit from deviating out of equilibrium.
     proof: "\"Rational Uniform Consensus with General Omission Failures\" (arXiv:2208.07740v1) proves its rational uniform consensus protocol is a Nash equilibrium only under the condition that failure patterns and initial preferences are blind (randomized) alongside n > 2t + 1."
     src: http://arxiv.org/abs/2208.07740v1
@@ -28,7 +32,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Designing combinatorial auctions over m items for submodular bidders queried solely through a value-query oracle under universal truthfulness.
+    cue: Codebase wraps a greedy submodular welfare algorithm in random coin flips expecting O(1) welfare via value queries alone.
     forbid: Do not expect any universally truthful randomized combinatorial auction with submodular valuations and value-query access to achieve an m^(1/2 - epsilon) approximation to social welfare in polynomial queries.
+    instead: Replace universal truthfulness with truthfulness-in-expectation or upgrade the bidder interface from value queries to demand queries.
     why: Although incentive-free algorithms achieve constant-factor welfare approximations, enforcing universal truthfulness over value queries forces an exponential query lower bound at m^(1/2 - epsilon) approximation.
     proof: "arXiv:1011.1830v1 (\"An Impossibility Result for Truthful Combinatorial Auctions with Submodular Valuations\") proves via direct hardness that every such universally truthful value-query mechanism requires exponentially many value queries in the number of items m."
     src: http://arxiv.org/abs/1011.1830v1
@@ -40,7 +46,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Adapting polynomial-time approximation algorithms into strategic combinatorial public project mechanisms under universal truthfulness or truthfulness-in-expectation.
+    cue: Team tries to plug a published LP/greedy public-project approximation routine directly into a payment-rule wrapper assuming incentive compatibility follows.
     forbid: Do not assume incentive-free constant-factor approximation algorithms can be converted into polynomial-time truthful-in-expectation or universally-truthful mechanisms for combinatorial public projects.
+    instead: Prove truthfulness directly via maximal-in-distributional-range (MIDR) or restricted domain structure rather than black-box wrapping approximation algorithms.
     why: Strategic incentive constraints create strict computational impossibility barriers even for truthful-in-expectation mechanisms in exact combinatorial public projects, separating them from non-strategic optimization.
     proof: "arXiv:1011.1830v1 (\"An Impossibility Result for Truthful Combinatorial Auctions with Submodular Valuations\") establishes polynomial-time impossibility results both for universally-truthful flexible combinatorial public projects and—for the first time—for truthful-in-expectation exact combinatorial public projects."
     src: http://arxiv.org/abs/1011.1830v1
@@ -52,7 +60,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Trying to steer rival bidding intensity in an all-pay auction with participation failures by boosting or highlighting the single most reliable participant.
+    cue: Auction operator spends budget subsidizing attendance reliability of the already top-attending bidder while overall bid volume stays flat.
     forbid: Do not expect adjusting or leveraging the participation probability of the most-likely-to-participate player to alter the equilibrium bidding behavior of the other players in an all-pay auction with agent failures.
+    unless: Participation failures are correlated across agents or player interventions shift which participant holds the maximum reliability.
+    instead: Target participation-reliability incentives at lower-probability rival bidders rather than the most reliable incumbent participant.
     why: "Under the equilibrium structure of all-pay auctions with participation failures, other players' equilibrium strategies are invariant to the participation likelihood of the most-likely-to-participate player, rendering such targeting ineffective."
     proof: "arXiv:1702.04138v1 (\"Agent Failures in All-Pay Auctions\") establishes in its equilibrium characterization that the most-likely-to-participate player exhibits a lack of influence on the equilibrium behavior of the remaining players."
     src: http://arxiv.org/abs/1702.04138v1
@@ -64,7 +75,9 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: Designing auctions for complementary goods where you want both truthful bidding and immunity to seller-buyer coalition defection.
+    cue: Combinatorial auction tests pass individual rationality checks until two-buyer+seller coalitions defect to clear bundles off-platform at lower core prices.
     forbid: Do not require an auction to simultaneously achieve strict incentive-compatibility and exact core (competitive) pricing under complementarities.
+    instead: Target alpha-core-competitive incentive-compatible auctions guaranteeing >= 1/alpha of minimum core revenue rather than exact core pricing.
     why: An impossibility theorem proves no mechanism can be simultaneously incentive-compatible and produce core prices, forcing designers to relax exact core membership to an alpha-core-competitive revenue approximation.
     proof: "arXiv:1505.07911v2 (\"Core-competitive Auctions\") cites the impossibility result barring simultaneous incentive-compatibility and core outcomes, instead introducing alpha-core-competitive incentive-compatible auctions that guarantee at least 1/alpha of minimum core revenue."
     src: http://arxiv.org/abs/1505.07911v2
@@ -76,7 +89,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Evaluating auctioneer returns and agent equilibrium bids in crowdsourcing contests (winner-only utility) versus revenue-aggregating all-pay auctions with participation uncertainty.
+    cue: Contest simulator calibrates prize-pool ROI using total-effort equations from sum-profit all-pay models while paying only on best submission.
     forbid: Do not extrapolate equilibrium behavior or auctioneer revenue predictions interchangeably between sum-profit all-pay auctions and max-profit crowdsourcing contests under agent failures.
+    unless: All rival bids are zero so the top submission identically equals the sum of all submitted bids.
+    instead: Derive equilibrium effort and auctioneer payoff directly under the max-order-statistic objective rather than importing sum-profit all-pay formulas.
     why: In max-profit contests the auctioneer captures only the top submission rather than the sum of all submitted bids, altering how participation failures and bid distributions translate into auctioneer payoff and strategic incentives.
     proof: "arXiv:1702.04138v1 (\"Agent Failures in All-Pay Auctions\") separates the sum-profit model (auctioneer collects the sum of all bids) from the max-profit crowdsourcing contest model (auctioneer only obtains the winning/best submission) when deriving equilibrium properties under participation failures."
     src: http://arxiv.org/abs/1702.04138v1
@@ -88,7 +104,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Designing clearing mechanisms for two-sided or multilateral exchanges where agents have private valuations.
+    cue: Two-sided market clears 100% of mutually beneficial trades in unit tests only because agents report true valuations before strategic shading begins.
     forbid: Do not attempt to design a two-sided or multi-sided auction that simultaneously maximizes gain-from-trade, guarantees truthfulness, satisfies individual rationality, and runs with no deficit.
+    instead: "Deploy trade-reduction mechanisms (such as McAfee's or multilateral generalizations) that sacrifice tiny GFT efficiency to preserve truthfulness and no deficit."
     why: "Myerson and Satterthwaite's impossibility theorem proves these four properties are mutually incompatible; exact gain-from-trade maximization must be relaxed (via trade reduction) to keep truthfulness, individual rationality, and no deficit."
     proof: "arXiv:1911.08094v2 (\"Strongly Budget Balanced Auctions for Multi-Sided Markets\") cites Myerson and Satterthwaite's impossibility theorem and circumvents it via trade-reduction mechanisms that achieve only approximate gain-from-trade while preserving truthfulness and budget balance."
     src: http://arxiv.org/abs/1911.08094v2
@@ -100,7 +118,9 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Operating a clearinghouse or market platform prohibited from retaining net fees or budget surplus across matched trades.
+    cue: Clearinghouse ledger accumulates an unallocated bid-ask spread balance after executing McAfee trade-reduction matches.
     forbid: "Do not use McAfee's (1992) double-sided auction mechanism when strict zero surplus (strong budget balance) is required alongside no deficit."
+    instead: Replace McAfee (1992) with a strongly budget-balanced trade-reduction mechanism (Segal-Halevi et al. 2016 or multilateral extension) that leaves zero surplus.
     why: "McAfee's (1992) mechanism enforces weak budget balance (no deficit) by discarding/retaining a positive spread as surplus, violating strong budget balance."
     proof: "arXiv:1911.08094v2 (\"Strongly Budget Balanced Auctions for Multi-Sided Markets\") notes that McAfee (1992) is truthful with no deficit, whereas Segal-Halevi et al. (2016) and the authors' multilateral generalization are required to eliminate surplus and achieve strong budget balance."
     src: http://arxiv.org/abs/1911.08094v2
@@ -112,7 +132,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Formalizing multi-agent games where players hold higher-order beliefs about other players' beliefs and assumptions over time."
+    cue: Epistemic solver enters infinite mutual-belief recursion or fails consistency checks when encoding multi-round assumptions about rival assumptions.
     forbid: "Do not attempt to build a complete formal model of players' interactive temporal epistemic beliefs and assumptions in strategic games."
+    instead: Bound epistemic belief hierarchies at finite depth or restrict temporal assumption modalities to incomplete, decidable fragments.
     why: Even without invoking self-reference, higher-order mutual beliefs about assumptions generate a paradox in interactive temporal assumption logic that makes completeness mathematically impossible.
     proof: "arXiv:1601.06661v1 (\"A Non-Self-Referential Paradox in Epistemic Game Theory\") formalizes a non-self-referential paradox in interactive temporal assumption logic, proving that no complete interactive temporal assumption model exists."
     src: http://arxiv.org/abs/1601.06661v1
@@ -124,7 +146,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "Evaluating rational play in the chain store paradox, trust game, ultimatum game, public goods game, centipede game, or iterated prisoner's dilemma."
+    cue: Behavioral model labels steady human cooperation in centipede/trust lab trials as irrational noise while relying on weak strategy mappings.
     forbid: Do not treat classical non-isomorphic rational outcomes in canonical paradox games as the unique rational baseline or dismiss observed human play as irrational without checking probability-space isomorphic strategy mappings.
+    unless: Pure-strategy deterministic games where mixed-strategy probability space geometry plays no role.
+    instead: Parameterize strategy spaces with strong probability-space isomorphic mappings before computing rational equilibria in canonical paradox games.
     why: Using weaker non-isomorphic strategy-space mappings distorts the underlying probability distribution structure and locks predictions into classical game-theory paradoxes that contradict rational outcomes under structure-preserving isomorphic mappings.
     proof: "arXiv:1304.5620v1 (\"Isomorphic Strategy Spaces in Game Theory\") demonstrates that defining strategy spaces with strong probability-space isomorphic mappings alters rational outcomes in the chain store paradox, trust game, ultimatum game, public goods game, centipede game, and iterated prisoner's dilemma, yielding rational outcomes consistent with observed human play."
     src: http://arxiv.org/abs/1304.5620v1
@@ -136,7 +161,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing mixed strategies or transforming strategy variables while evaluating Fisher information, log-likelihood functions, entropy gradients, variable-transform rank/Jacobians, or parameter-space dimensionality and volume.
+    cue: Statistical game-theory code reports differing Fisher information matrices or Jacobian ranks after an equivalent reparameterization of mixed strategies.
     forbid: Do not construct mixed-strategy spaces using weak (non-isomorphic) mappings when computing statistical or information-theoretic properties of a game.
+    unless: All strategy spaces are strictly finite pure actions with no continuous probability-space parameterization or transforms.
+    instead: Enforce strong probability-space isomorphic mappings on mixed-strategy spaces so Fisher information, likelihoods, and Jacobians stay consistent.
     why: Weak mappings alter structural properties of the underlying probability distributions inside the mixed strategy space, causing game-theoretic calculations to diverge from probability theory on Fisher information, likelihoods, entropy gradients, Jacobians, and space dimensionality/volume.
     proof: "arXiv:1304.5620v1 (\"Isomorphic Strategy Spaces in Game Theory\") documents that probability theory and classical game theory disagree on Fisher information, log-likelihoods, entropy gradients, transform rank/Jacobians, and parameter-space dimensionality/volume because game theory uses weak mappings rather than structure-preserving isomorphic mappings."
     src: http://arxiv.org/abs/1304.5620v1
@@ -148,7 +176,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Scaling single-unit or k-unit first-price auctions with n i.i.d. buyers and relying on market size to drive strategic payment manipulation to zero.
+    cue: Bid-shading spread stays wide near clearing thresholds or top-k bid gaps fail to tighten as buyer count n scales.
     forbid: Do not assume large n-buyer multi-unit (k-unit) or single-unit first-price auctions automatically converge to truthfulness in the large as buyer count n grows.
+    unless: The bidder value distribution and k/n supply ratio lie strictly inside a proven asymptotic truthfulness-in-the-large regime with bounded distribution density.
+    instead: Switch to a VCG or ascending clock mechanism, or bound strategic payment manipulation explicitly via reserve prices and asymptotic concentration proofs for your supply-demand ratio.
     why: The percentage change in payment achievable through strategic bidding only tends to zero as n grows large inside specific structural regimes; across boundary conditions, large multi-unit first-price auctions remain manipulable.
     proof: "arXiv:2203.12042v2 (\"Price Manipulability in First-Price Auctions\") analyzes strategic percentage payment change across single-unit and k-unit environments with n i.i.d. buyers and identifies surprising boundary conditions where truthfulness in the large fails to hold as n grows large."
     src: http://arxiv.org/abs/2203.12042v2
@@ -160,7 +191,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When designing repeated auctions where payments use an endogenous, externally tradable protocol token versus fiat currency plus securities.
+    cue: Token burn schedules calm early revenue variance while protocol operators quietly cut unobservable maintenance effort.
     forbid: NEVER assume a blockchain token auction and a dollar auction with a dollar-denominated security yield equivalent outcomes under moral hazard.
+    unless: Both the auctioneer and participants can write complete, zero-friction state-contingent contracts with zero post-auction moral hazard.
+    instead: Model principal-agent moral hazard and contracting friction severity first, then choose dollar-plus-security auctions for mild frictions and burn-token auctions for severe frictions.
     why: "Expected present-discounted revenue equivalence (where token auctions burn payment tokens for earlier, less volatile revenue) breaks down under moral hazard and contracting frictions: with mild contracting frictions, a dollar auction paired with a dollar-denominated security outperforms, whereas with severe contracting frictions, the token auction dominates."
     proof: "Paper: \"Auctions with Tokens: Monetary Policy as a Mechanism Design Choice\" (arXiv:2301.13794v4), proving equivalence breaks under moral hazard and contracting frictions."
     src: http://arxiv.org/abs/2301.13794v4
@@ -172,7 +206,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When both principal and agent lack precise knowledge of the production technology (drift ambiguity) and seek worst-case robust contract performance.
+    cue: Agents demand rising risk premia or hedge performance metrics with low-variance tasks while output variance stays unresponsive to bonus hikes.
     forbid: NEVER deploy steep high-powered dynamic incentives in continuous-time contracts when the action-to-output drift is ambiguous.
+    unless: Both principal and agent share a verified, ambiguity-free production drift distribution verified over stationary historical output.
+    instead: Compress dynamic performance slopes toward fixed base compensation or smooth convex payouts calibrated to the overlapping worst-case drift sets.
     why: Under drift ambiguity, principal and agent evaluate contracts against their respective worst-case drift sets; high-powered incentives become less effective under pessimistic expectations, requiring incentive compression in optimal long-run contracts to align worst-case expectations.
     proof: "Paper: \"Moral Hazard, Dynamic Incentives, and Ambiguous Perceptions\" (arXiv:2110.15229v1)."
     src: http://arxiv.org/abs/2110.15229v1
@@ -184,7 +221,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: When allocating a divisible good among n budget-constrained agents (with public or private budgets) via any truthful mechanism.
+    cue: Simulated welfare efficiency degrades roughly inversely with participant count n while high-value bidders repeatedly hit hard budget ceilings.
     forbid: NEVER optimize a truthful auction for unconstrained social welfare when bidders are subject to hard budget constraints.
+    unless: All bidders have non-binding budgets exceeding their maximum possible valuation across every feasible bundle allocation.
+    instead: "Optimize mechanism allocation and payment rules for liquid welfare, capping each agent's welfare contribution by their declared or verified budget."
     why: "Under budget constraints, no truthful mechanism can approximate unconstrained social welfare within a factor better than n (the number of agents), forcing linear degradation with market size; truthful mechanisms must instead target liquid welfare (welfare capped by each agent's budget) for constant-factor guarantees."
     proof: "Paper: \"Improved Efficiency Guarantees in Auctions with Budgets\" (arXiv:1407.8325v3), citing the n-factor impossibility bound vs. 1.618 public-budget and 34 private-budget liquid welfare approximations."
     src: http://arxiv.org/abs/1407.8325v3
@@ -196,7 +236,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving backward-induction uniqueness or modeling belief updating at off-equilibrium nodes in multi-stage perfect-information games like Centipede.
+    cue: Proofs invoke Bayesian conditioning on zero-probability nodes or experimental players pass multiple Centipede stages past backward-induction cutoff.
     forbid: NEVER assume backward induction in finite perfect-information games remains coherent at off-equilibrium nodes under naive Common Knowledge of Rationality.
+    unless: The game has a single stage or only unique equilibrium-path moves with zero off-equilibrium information sets reachable under bounded noise.
+    instead: Model off-equilibrium belief revision explicitly using lexicographic probability systems, trembling-hand perturbations, or substantive versus material rationality.
     why: At any node ruled out by backward induction, conditioning on reaching that node contradicts the assumption that prior movers were rational, leaving continuation beliefs undefined and generating paradoxes between deductive equilibrium and observed play.
     proof: "Robert Aumann (1995, 'Backward Induction and Common Knowledge of Rationality') vs Ken Binmore / Robert Rosenthal's (1981) Centipede Game: if a player reaches a late decision node that backward induction forbids, the antecedent 'common knowledge of rationality' is falsified at that node, collapsing material Bayesian conditioning unless counterfactual belief revision or substantive rationality is explicitly modeled."
     src: http://ma.huji.ac.il/raumann/pdf/36.pdf
@@ -208,7 +251,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Designing or proving revenue and monotonicity properties for multi-item combinatorial VCG auctions where bidders value bundles as complements.
+    cue: Losing complementary package bids cluster near the winning total while clearing prices drop below standalone item bids in test runs.
     forbid: NEVER assume Vickrey-Clarke-Groves (VCG) auction revenue increases monotonically with bidder entry or higher bids in combinatorial package auctions.
+    unless: All bidder valuations strictly satisfy the gross substitutes condition across every item in the combinatorial package.
+    instead: Replace pure VCG with a combinatorial clock-proxy auction or bidder-optimal core-selecting pricing rule, or enforce item-level reserve prices.
     why: "Because VCG charges each winner only the externality imposed on others' next-best allocation, complementary package bids by losing competitors can cancel out marginal externalities and drive equilibrium payments below the core to zero."
     proof: "Lawrence Ausubel & Paul Milgrom (2004/2006, 'The Lovely but Lonely Vickrey Auction'): when goods are complements (violating the gross substitutes condition), adding a third competing bidder or increasing losing bids can alter opportunity-cost externalities such that VCG seller revenue collapses all the way to zero."
     src: https://milgrom.people.stanford.edu/wp-content/uploads/2005/12/Lovely-but-Lonely-Vickrey-Auction-072404a.pdf
@@ -220,7 +266,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Bounding information rents or proving revenue equivalence in Bayesian mechanism design whenever types are not statistically independent.
+    cue: "Mechanism design proofs rely on conditioning an agent's transfer lottery on an opponent's report to drive interim information rent to zero."
     forbid: "NEVER assume private information rents remain strictly positive or independent of mechanism design when agents' valuation distributions are correlated."
+    unless: Agent valuations are strictly statistically independent or side-bet transfers are legally and structurally capped at zero variance.
+    instead: Enforce ex-post incentive compatibility, limited-liability caps on transfers, or regret-free robust mechanisms that disallow unbounded side-bet lotteries.
     why: Even arbitrarily weak correlation allows the mechanism designer to construct truth-inducing conditional side bets that punish misreporting in expectation while keeping truthful expected transfers equal to zero, wiping out all buyer information rent.
     proof: "Jacques Cremer & Richard McLean (1985, 1988, reviewed in Klemperer 1999, Nuffield College): proved that whenever bidders' joint belief matrix satisfies a full-rank correlation condition, a designer can attach zero-expectation side-bet lotteries conditioned on opponents' reports to achieve full (100%) surplus extraction under Bayesian IC and interim IR."
     src: https://www.nuffield.ox.ac.uk/economics/papers/1999/w12/ectheorya.pdf
@@ -231,7 +280,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When contesting a bankruptcy court-approved sale of estate property under 11 U.S.C. § 363 to a good-faith purchaser.
+    cue: Notice of closing or sale-order entry without an automatic 14-day Rule 6004(h) stay or after the court waived the stay period.
     forbid: NEVER appeal a Chapter 11 bankruptcy court asset sale order without first obtaining a stay pending appeal.
+    unless: The appellate challenge proves the purchaser lacked statutory good faith under Section 363(m) or the sale transaction has not yet consummated.
+    instead: File an emergency motion for stay pending appeal in the bankruptcy court and seek expedited appellate stay relief before the 363 sale closes.
     why: Under 11 U.S.C. § 363(m), appellate review of a court-approved estate sale is statutorily barred whenever the purchaser acted in good faith and no party obtained a stay pending appeal, causing the appeal to be dismissed as statutorily moot regardless of underlying merits.
     proof: Pradeep Rai v. Derek Henderson (In re VCR I, L.L.C.), No. 19-60163 (5th Cir. Dec. 19, 2019), citing In re Sneed Shipbuilding, Inc., 916 F.3d 405, 409-10 (5th Cir. 2019).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -242,7 +294,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a creditor obtains relief from the 11 U.S.C. § 362(a) automatic stay and receives disbursement of all remaining estate assets before an appeal is resolved.
+    cue: Prevailing creditor sweeps remaining estate cash immediately after stay relief while opponent files a timely notice of appeal.
     forbid: "NEVER assume disbursing all remaining bankruptcy estate assets to a creditor automatically moots an opponent's appeal of a stay-relief order."
+    unless: Effective appellate relief is demonstrably impossible because third-party good-faith transfers extinguished all recoverable remedies or funds.
+    instead: Obtain a stay pending appeal or escrow a disputed reserve from sale proceeds rather than relying on full estate disbursement to moot appellate review.
     why: "Full disbursement of remaining estate assets to the prevailing creditor does not automatically render an opponent's appeal of the underlying § 362(a) stay-relief order moot, leaving the disbursement recipient exposed to ongoing appellate review."
     proof: "Mission Product Holdings, Inc. v. Schleicher & Stebbins Hotels, L.L.C. (In re Old Cold, LLC), No. 19-9004 (1st Cir. Oct. 1, 2020) (rejecting S & S's argument that debtor's disbursement of all remaining estate assets mooted Mission's challenge to the stay-relief order)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -253,7 +308,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an auctioneer awards high-value spectrum or regulatory licenses on deferred credit terms to special-purpose subsidiary bidders.
+    cue: Special-purpose bidding shell holds minimal equity compared to multi-hundred-million deferred license notes with no parent credit support.
     forbid: NEVER structure multi-license auction credit settlements using promissory notes signed solely by bidding subsidiaries without constructive-fraudulent-transfer safeguards.
+    unless: The bidding subsidiary received reasonably equivalent value at closing and remained solvent with adequate capitalization post-issuance.
+    instead: Require parent-level guarantees, ring-fenced escrow collateral, or direct license-linked default remedies that survive subsidiary Chapter 11 avoidance.
     why: In Chapter 11 reorganization, the subsidiary debtors can challenge the subsidiary-signed promissory notes as constructive fraudulent transfers under 11 U.S.C. § 548, avoiding nearly the entire auction debt ($894 million of a $954 million obligation) while retaining the auctioned licenses.
     proof: "In re GWI PCS 1 Inc., 230 F.3d 788 (5th Cir. 2000), affirming a reorganization plan that avoided ~$894M of GWI PCS subsidiaries' $954M FCC spectrum-auction notes under 11 U.S.C. § 548 while debtors retained the 14 licenses."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -264,7 +322,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling shareholder vote probabilities in contested M&A transactions or activist proxy fights.
+    cue: Share borrow demand and total-return swap volume spike sharply just ahead of the record date and unwind immediately afterward.
     forbid: NEVER assume record-date voting power implies positive economic exposure or aligned incentives toward maximizing target share value.
+    unless: Corporate charter provisions strip voting rights from hedged shares or ownership is locked in non-marginable registered shares without swaps.
+    instead: Track net economic exposure via 13D/13F derivative disclosures, short-interest spikes around record dates, and securities-lending recall patterns.
     why: "Investors can borrow shares solely across the record date or hedge with short sales and swaps, creating \"empty voters\" with zero or even negative net economic ownership who can sway corporate elections without bearing losses from a value-destructive vote."
     proof: "Henry T. C. Hu & Bernard S. Black, \"The New Vote Buying: Empty Voting and Hidden (Morphable) Ownership,\" 79 S. Cal. L. Rev. 811 (2006) & 61 Bus. Law. 1011 (2006)."
     src: https://www.ecgi.global/publications/working-papers/empty-voting-and-hidden-morphable-ownership-taxonomy-implications-and
@@ -275,7 +336,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Designing a coercive sovereign debt exchange on New York-law bonds containing \"at least equally\" pari passu language."
+    cue: Holdout funds accumulate blocking positions in NY-law series lacking Collective Action Clauses while litigating for ratable-payment injunctions.
     forbid: "NEVER treat a sovereign bond's pari passu clause as mere legal ranking protection that permits paying restructured creditors while stiffing NY-law holdouts."
+    unless: All outstanding bonds carry supermajority aggregated Collective Action Clauses binding holdouts or clear outside New York-law jurisdiction.
+    instead: Insert explicit Collective Action Clauses and narrow payment-ranking-only pari passu wording before restructuring, or settle holdouts outside US clearing rails.
     why: "Courts can enforce \"at least equally\" pari passu clauses via equitable injunctions prohibiting payments to consenting exchange bondholders unless holdout vulture funds are simultaneously paid 100% of principal and interest."
     proof: "NML Capital, Ltd. v. Republic of Argentina (SDNY / 2d Cir.): courts read \"at least equally\" pari passu language in Argentina's 1994 FAA to bar paying 93% exchange holders unless ~7% holdouts were paid 100% concurrently."
     src: https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf
@@ -286,7 +350,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring creditor sweeteners to achieve >90% participation in a distressed sovereign bond swap.
+    cue: Exchange prospectus grants multi-year most-favored-creditor repricing with no carve-out for litigating holdouts.
     forbid: NEVER include an uncapped Rights Upon Future Offers (RUFO) parity clause in a sovereign debt exchange when holdout litigation remains unresolved.
+    unless: Every bond series has binding Collective Action Clauses leaving zero holdout tranche capable of forcing a later preferential settlement.
+    instead: Cap or time-limit any Rights Upon Future Offers clause tightly to exclude court-ordered or litigated settlements, and pair it with exit consents.
     why: "An active RUFO clause turns into a self-imposed settlement trap: offering holdouts better terms triggers mandatory multi-billion-dollar repricing across the entire restructured pool, paralyzing negotiated resolution until the clause expires."
     proof: "Argentina 2005 & 2010 Exchange Prospectuses (RUFO expiring Dec 31, 2014): obligated Argentina to match any better holdout terms for the 93% who took ~30 cents on the dollar, deadlocking NML Capital settlement until RUFO expired for the 2016 deal."
     src: https://restructuring.weil.com/case-overviews/second-circuit-construes-pari-passu-clause-in-argentine-bond-issuance-but-the-saga-continues/
@@ -297,7 +364,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Late-stage deals stalling despite validated pain, where buyers repeatedly ask for extra demos, edge-case data, or more time.
+    cue: Prospect repeatedly requests extra demos, edge-case benchmarks, or another stakeholder review instead of confirming next procurement steps.
     forbid: NEVER escalate FOMO urgency, extra ROI claims, or feature options once an enterprise buyer exhibits moderate-to-high indecision.
+    unless: The buyer has already signed off on technical selection and is solely negotiating procurement or legal redlines against a fixed go-live date.
+    instead: "De-risk the buyer's decision using the JOLT approach: limit choices to a single clear recommendation, surface unspoken fears, and define a small safe pilot."
     why: Indecisive buyers are paralyzed by Fear of Messing Up (FOMU) and commission bias—they bear asymmetric career downside for choosing wrong versus doing nothing; piling on urgency or more capabilities expands cognitive surface area and triggers total freeze.
     proof: "Matthew Dixon and Ted McKenna's JOLT Effect study analyzing over 2.5 million recorded sales conversations found 40% to 60% of qualified pipeline ends in no decision, 56% of inaction losses occur when buyers wanted to change but froze from indecision (present in 87% of calls), and high indecision collapses win rates from 45–55% down to under 6%."
     src: https://challengerinc.com/losing-to-customer-indecision/
@@ -308,7 +378,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Following partial compliance, hostage releases, or rapport breakthroughs during a tense standoff
+    cue: Tactical elements tighten physical pressure or deploy noisy demonstrations right after negotiators secure an initial release.
     forbid: DO NOT deploy coercive tactical harassment or armored demonstrations immediately after a negotiated concession or partial release
+    unless: An imminent lethal threat inside the perimeter requires immediate tactical intervention to prevent ongoing loss of life.
+    instead: Reinforce every voluntary release or concession with visible de-escalation, stable perimeter discipline, and a clear reciprocal safety guarantee.
     why: "Coercive punishment immediately following cooperation teaches the trapped counterparty that concessions are rewarded with escalation rather than safety; it destroys the negotiator's personal credibility, locks remaining subjects into apocalyptic or zero-sum paranoia, and makes further voluntary surrenders irrational from inside the perimeter."
     proof: "DOJ Report to the Deputy Attorney General on the Events at Waco, Texas, Executive Summary (Oct 8, 1993): After FBI negotiators secured exits of children and adults from David Koresh and Steve Schneider, HRT deployed night spotlights, loud music, and armored vehicles crushing cars and building berms, eroding negotiator credibility before the fatal April 19, 1993 tear gas assault."
     src: https://www.justice.gov/archives/publications/waco/report-deputy-attorney-general-events-waco-texas-executive-summary
@@ -319,7 +392,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When bidding or making take-it-or-leave-it offers where counterparty acceptance reveals their private valuation does not exceed your offer
+    cue: Negotiator rules out mid-range bids as dominated and jumps straight to an all-in corner bid without conditioning on why the seller accepts.
     forbid: NEVER prune dominated intermediate bids in adverse-selection negotiations unless you also complete the conditional expectation update on acceptance
+    unless: "The counterparty's valuation is independent of their acceptance decision and carries zero private adverse-selection information."
+    instead: Compute the full conditional expected value given acceptance at every candidate bid price before dropping intermediate bids or choosing a boundary offer.
     why: "Partial sophistication hurts: eliminating dominated intermediate bids pushes a bidder to an all-in corner bid (e.g., 99 instead of 0), inflicting strictly larger expected losses than naive mid-range heuristic bids when conditional adverse selection is ignored."
     proof: Charness and Levin (2005, 12,360 lab bidding observations across 100VT/4VT/2VT) found 63%-80% positive overbidding even in an individual-choice takeover task; in 2VT, partially sophisticated bidders who ruled out intermediate bids and bid 99 instead of 0 lost 24.75 on average vs 17 for naive bidders in 100VT, and starting with 100VT yielded a negative zero-bid learning trend.
     src: http://www.johncbutler.com/Curses/origin_012405.pdf
@@ -330,7 +406,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a sovereign issuer restructures New York-law bonds via a partial exchange offer while leaving non-tendering holdouts unpaid through U.S. clearing agents.
+    cue: Holdout creditors seek discovery on New York paying-agent and clearing-bank payment pipes ahead of coupon dates.
     forbid: NEVER treat boilerplate pari passu clauses in foreign-law sovereign bonds as symbolic ranking language during partial debt restructurings.
+    unless: 100% of old bonds tender into the restructuring or binding Collective Action Clauses cram down every non-consenting series.
+    instead: Amend pari passu clauses via exit consents to clarify legal ranking only, or route exchange payments through non-US clearing systems outside injunction reach.
     why: New York courts can construe pari passu as a ratable-payment covenant and bind third-party trustees and paying agents under active-concert contempt liability, blocking payments to the 90%+ cooperative creditors and forcing a technical default.
     proof: In NML Capital Ltd. v. Argentina (Second Circuit Aug 2013; U.S. Supreme Court cert. denied June 2014), U.S. courts enjoined Argentina from paying coupon interest due June 30, 2014 on its 2005/2010 restructured bonds (93% of $80B+ defaulted debt) unless holdout NML Capital received 100% ratable payment.
     src: https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf
@@ -341,7 +420,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a sovereign debt exchange achieves under 100% participation and uses a future-offer sweetener clause to persuade creditors to accept a haircut.
+    cue: Offering circular couples a multi-year RUFO parity covenant with statutory lock laws barring any better settlement with holdouts.
     forbid: DO NOT grant multi-year Rights Upon Future Offers (RUFO) parity clauses to consenting bondholders while an unrestrained holdout tranche remains outstanding.
+    unless: No holdout tranche remains outside aggregated Collective Action Clauses or local-law statutory cramdown.
+    instead: Exclude court-mandated settlements and post-exchange holdout compromises from RUFO triggers, or shorten the RUFO window below expected litigation timelines.
     why: "A RUFO clause converts any voluntary holdout settlement into a mandatory retroactive payout across the entire restructured debt stock, erasing the debtor's settlement zone and paralyzing negotiations until the RUFO sunset date."
     proof: "Argentina's 2005 and 2010 exchange bonds (93% participation) included a RUFO clause through end-2014 alongside its Lock Law; settling up to $15B in holdout claims after the June 2014 U.S. Supreme Court denial threatened tens of billions in matching liabilities, forcing Argentina into default."
     src: https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf
@@ -354,7 +436,9 @@ walls:
     geo: global
     role: everyday_communicator
     if: "Pitching or negotiating with a client or colleague who responds to your argument or summary with \"You're right\""
+    cue: "Counterpart drops a flat \"You're right\" right after a long monologue while checking the clock or closing their notebook."
     forbid: "NEVER celebrate hearing \"You're right\" from a client or counterpart as a sign of agreement or deal progress"
+    unless: "The counterpart follows up immediately with concrete next-step scheduling, specific contract redlines, or \"That's right\" agreement."
     instead: "Treat \"You're right\" as an impasse alarm, stop pushing your point, and label their perspective until they genuinely say \"That's right\""
     why: "People say \"You're right\" out of exhaustion to end an annoying conversation without confronting you, whereas \"That's right\" signals they actually feel understood and are ready to collaborate."
     proof: "Chris Voss (\"The Seduction of 'You're Right' in Negotiations\") warns that \"You're right\" is a classic brush-off people use to get an insistent talker away from their desk—and directly precedes prospects going dead silent on emails."
@@ -367,7 +451,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Deploying public congestion advisories or shared state broadcasts across large-scale routing networks that retain excess capacity.
+    cue: Shortly after broadcasting a clear-link advisory, travel times on the previously uncongested route spike past the original bottleneck.
     forbid: NEVER assume broadcasting public real-time road or congestion reports reduces expected travel time in large networks with excess capacity.
+    unless: Network links have zero excess capacity or user routing updates occur sequentially with negligible correlated herding.
+    instead: Use randomized or personalized route advisories, dynamic congestion pricing, or capacity-aware split recommendations instead of uniform public broadcasts.
     why: "Public state signals correlate decentralized agents' routing decisions and drive excessive crowding onto reported uncongested links; as proven in Wiseman and Wiseman (2019) Theorem 3, scaling up any excess-capacity network makes public traffic reports strictly increase average expected travel time."
     proof: "Wiseman and Wiseman (2019), Theorem 3: in a scaled-up version of any traffic environment with excess capacity, public traffic reports increase expected travel time."
     src: https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve
@@ -379,7 +466,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Evaluating monitoring architectures in repeated oligopoly competition, procurement rings, or multi-party coordination mechanisms.
+    cue: Competitors stop undercutting posted prices immediately after an industry trade group publishes standardized average price/volume reports.
     forbid: DO NOT assume increasing monitoring transparency weakens or harms cartel participants in repeated-game settings.
+    unless: Firms compete in one-shot spot markets with zero repeated interaction or verifiable barriers to coordinated retaliation.
+    instead: Disrupt collusion using asymmetric audit triggers, leniency programs, or randomized private price verification rather than uniform market-wide price transparency.
     why: Under imperfect monitoring, reduced transparency obscures individual deviation signals and dampens private incentives to undercut, allowing cartel participants to sustain collusion more easily and achieve higher payoffs than under sharper monitoring.
     proof: Sugaya and Wolitzky (2018), Journal of Political Economy analysis of imperfect monitoring in cartels showing less transparency facilitates collusion and raises participant payoffs.
     src: https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve
@@ -391,7 +481,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Structuring long-horizon cartel agreements or repeated cooperation mechanisms with imperfect observability of partner actions.
+    cue: A single noisy price or output dip permanently locks participants into a multi-period price war with no recovery path.
     forbid: DO NOT enforce permanent grim-trigger memory of ancient deviations when attempting to sustain cooperation under noisy monitoring.
+    unless: Actions are perfectly observable with zero monitoring noise so any deviation is an unambiguous intentional defection.
+    instead: Use finite-window punishment phases and bounded memory that forgets distant deviations so noisy observations revert cleanly to cooperative equilibrium.
     why: Holding indefinite memory of distant-past deviations locks participants into fragile or permanent punishment regimes under noisy observations; Green and Porter (1984) show cartel stability requires forgetting deviations once they fall sufficiently far in the past.
     proof: Green and Porter (1984) showing cartel members must forget deviations in a sufficiently distant past to sustain cartel cooperation.
     src: https://economics.stackexchange.com/questions/5284/economics-of-forgetting
@@ -402,7 +495,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Introducing public quality scorecards or outcome disclosures in healthcare or advisory markets where providers can select which clients to treat.
+    cue: High-severity patients face sudden referral delays or out-of-state transfers right after public mortality report cards launch.
     forbid: DO NOT mandate public provider performance report cards in heterogeneous-risk services without shielding high-severity cases from selection.
+    unless: Providers have zero discretion to refuse high-risk patients or all treated cases share homogeneous baseline mortality risk.
+    instead: Apply validated patient-level risk adjustment and stratify or exclude high-severity salvage cases before publishing provider outcome scorecards.
     why: Providers maximize visible scorecard metrics by refusing very old or severely ill patients whose baseline mortality risk drags down scores, causing aggregate welfare to fall and severely harming vulnerable patients despite universal information availability.
     proof: Danove et al. (2003) study of 1990s mandatory bypass-surgery report cards in New York and Pennsylvania reducing welfare by pushing doctors to avoid very old or sick patients.
     src: https://economics.stackexchange.com/questions/34141/what-are-examples-for-the-phenomenon-that-more-or-better-information-makes-eve
@@ -413,7 +509,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing marketplace reputation, credit, or peer-rating mechanisms intended to sustain high-effort compliance over time.
+    cue: Agents with one early penalty permanently stop investing in quality and exit or shift into short-term extractive behavior.
     forbid: "DO NOT publicize an agent's misconduct indefinitely in a reputation or rating system that must incentivize ongoing good behavior."
+    unless: The misconduct signals permanent safety disqualification (such as fraud or structural incompetence) where rehabilitation cannot restore trust.
+    instead: Implement a rolling decay window or finite lookback horizon that expires old misconduct records once agents complete sustained compliant intervals.
     why: "Indefinite publication of old misconduct permanently degrades tarnished agents' future returns from effort, destroying forward-looking incentives; stopping disclosure of sufficiently old misconduct restores recovery incentives and improves overall rating-system performance."
     proof: Ekmekciy (2011) demonstrating that a rating system works better when it stops publicizing misconducts once they are old enough.
     src: https://economics.stackexchange.com/questions/5284/economics-of-forgetting
@@ -424,7 +523,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When two negotiating parties hold divergent demands and feel social or intuitive pressure to 'meet in the middle' to appear fair."
+    cue: "Either party proposes \"Let's just meet in the middle\" before surfacing operational constraints or non-monetary trade-offs."
     forbid: "NEVER split the difference or pursue a 50/50 'fair' middle-ground compromise between competing positions or specifications."
+    unless: The disputed variable is purely fungible cash on a trivial transaction where preserving relationship speed outweighs margin.
+    instead: "Map each side's underlying functional requirements and construct asymmetric value-creating trades across issues instead of halving single-dimension terms."
     why: Compromising 50/50 instead of finding the proper asymmetric blend destroys functional viability—just as a 50/50 iron-carbon mix cannot form steel—producing an unworkable deal that fails both sides.
     proof: "Chris Voss on International Spy Museum's SpyCast using the steel metallurgy analogy: steel requires 98% iron and 2% carbon, whereas a 'fair' 50/50 split between an iron union and carbon union yields an unusable, unworkable product."
     src: https://www.youtube.com/watch?v=8YiZlXVStsw
@@ -435,7 +537,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Negotiating capital raises, executive hires, stock/equity deals, enterprise contracts, or co-CEO strategic disagreements under pressure.
+    cue: Negotiators trade reciprocal 10% concessions early just to ease tension while core operational blockers remain unaddressed.
     forbid: "NEVER pursue a business-school \"win-win\" compromise or split the difference in high-stakes commercial, founder, equity, or crisis negotiations."
+    unless: Both parties have nearly identical valuation bands on a standardized commodity term and only need a quick mechanical split.
+    instead: "Use calibrated \"How\" and \"What\" questions plus tactical empathy to uncover hidden non-price constraints and build a tailored agreement neither side resents."
     why: Splitting the difference forces both sides to forfeit something essential just to preserve superficial emotional comfort and avoid loss, locking in a guaranteed lose-lose outcome and destroying leverage instead of solving for true collaboration.
     proof: "Chris Voss on Foundr (\"FBI Negotiator Explains How to Win Any Deal (Without Compromise) [part 1]\"): explains that \"compromise is guaranteed lose-lose. I have to lose something and you have to lose something,\" comparing it to compromising integrity or values and warning it destroys leverage while costing millions."
     src: https://www.youtube.com/watch?v=awJUQ-ucNP8
@@ -446,7 +551,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When negotiating price with an agent or salesperson whose personal bonus or KPI (such as a quarterly sales target) diverges from their employer's unit profit."
+    cue: Salesperson pushes aggressively to close before month-end or quarter-end and hints at internal manager sign-off flexibility.
     forbid: "NEVER anchor your bid or counteroffer solely on estimated average market value without checking whether the counterparty's private quota incentives let them accept a loss."
+    unless: The negotiator is the direct principal owner capturing 100% of unit profit with zero agency KPI distortion.
+    instead: "Probe the counterparty's internal bonus deadlines, quota thresholds, and inventory aging first, then time lowball offers right before their cutoff."
     why: "Because an agent may happily take a loss for the business to hit a quarterly number their boss rewards, anchoring on expected average market value risks setting your offer higher than the agent's true reservation price at that moment."
     proof: "HN veteran vidarh in patio11's Salary Negotiation thread: notes that a car salesman chasing a quarterly quota reward from his boss may take a loss to the business, so bidding at average market value sets the price higher than what he would accept."
     src: https://news.ycombinator.com/item?id=3501366
@@ -457,7 +565,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When working with multiple recruiting agencies simultaneously and nearing an offer at one company while a second recruiter pitches another startup.
+    cue: "Second recruiter pressures you to take a \"quick exploratory chat\" at a portfolio company sharing the same VC lead as your finalist."
     forbid: NEVER let a second third-party recruiter submit you to another company (Company Y) while you are near offer stage at Company X through a first recruiter without checking investor overlap.
+    unless: Company X and Company Y operate in unrelated sectors with zero shared venture backers, board members, or founder networks.
+    instead: Disclose active late-stage processes privately, verify shared investors or founders before any new submission, and hold off on competing intros until offers finalize.
     why: "If Company X and Company Y share founders or funders with a no-compete agreement on candidates—even a potentially illegal one—simply interviewing with Company Y at the second recruiter's urging can cause Company X to drop you right at the offer stage."
     proof: "HN veteran metageek in Salary negotiations for techies: was near offer stage at Company X via recruiter A when recruiter B pushed him to talk to Company Y; X and Y shared founders/funders with a non-compete agreement, and X dropped him."
     src: https://news.ycombinator.com/item?id=2309317
@@ -468,7 +579,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Mediating a chronic deadlock between a party pushing for structural change and a party refusing to engage
+    cue: "One party repeatedly tables decisions for \"later alignment\" while continuing to capture all default operational benefits."
     forbid: DO NOT treat a demand-withdraw stalemate as a symmetric communication mismatch when one party benefits from the status quo
+    unless: Both parties share symmetric exit costs and mutual dependence on resolving the shared operational deadlock.
+    instead: "Diagnose status-quo payoff asymmetry first and change the withdrawing party's default cost or BATNA before attempting communication coaching."
     why: "Withdrawal is not passive neutrality—when one side controls resources, alternatives, or the default arrangement, refusing to engage preserves the status quo at zero concession cost; telling both sides to \"communicate nicer\" leaves the power asymmetry untouched and escalates the disadvantaged party's desperation."
     proof: "Empathi analysis of 58,221 completed relationship assessments (6,159 dual-partner couples) grounded in Christensen & Heavey's demand-withdraw research: 74.1% of dual-partner couples exhibited pursue-withdraw dynamics, with both partners typically claiming the other withdraws, while structural power and status-quo advantage incentivized non-engagement."
     src: https://empathi.com/blog/what-is-the-demand-withdraw-pattern/
@@ -481,6 +595,7 @@ walls:
     geo: global
     role: everyday_communicator
     if: Uncertain why a negotiation counterpart is stalling on price, terms, or commitment
+    cue: "Counterpart gives vague polite delays like 'let us circle back next week' without naming any blocker."
     forbid: NEVER withhold a verbal label out of fear that guessing the wrong emotion or bottleneck will offend your counterpart
     unless: Unless delivered in an accusatory or sarcastic tone rather than calm, downward-inflected curiosity.
     instead: "Deliver a best-guess neutral label (even a deliberate mislabel like \"It seems like budget is blocking this\") and stay silent for their correction"
@@ -495,7 +610,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Using a single-punishment threat with penalty p exceeding compliance cost r (p > r) to compel N agents to comply simultaneously, especially when common knowledge of rationality is fragile.
+    cue: "Compliance drops to near zero when enforcement rules specify \"a randomly selected violator will be penalized.\""
     forbid: DO NOT rely on randomized or undisclosed single-target punishment to coerce universal compliance across a group of N agents.
+    unless: "The individual penalty divided by group size N still strictly exceeds every agent's compliance cost r (p/N > r)."
+    instead: Pre-announce an unambiguous deterministic punishment ordering (e.g., alphabetical or seniority rank) so each sequential holdout faces certainty of penalty.
     why: When target selection is random or unannounced, every agent perceives only a 1/N chance of being punished; if p/N < r, expected punishment falls below compliance cost and everyone defects, whereas a pre-announced deterministic ranking (e.g., alphabetical or birthdate) plus common knowledge of rationality concentrates probability 1 onto each sequential holdout.
     proof: Dixit and Nalebuff (Thinking Strategically) military-registration coercion mechanism and Gotham/Batman crime deterrence breakdown when punishment order is unknown.
     src: https://economics.stackexchange.com/questions/52424/why-is-pre-specification-of-punishment-order-necessary-to-manipulate-compliance
@@ -506,7 +624,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "Persuading a team, negotiation counterparty, or partner who responds with \"You're right\" rather than \"That's right\"."
+    cue: "Counterparty utters \"You're right\" in a clipped tone without asking follow-up implementation questions."
     forbid: "Do not treat \"You're right\" from a counterparty, executive, or partner as agreement and walk away satisfied instead of stopping to find where you are off track."
+    unless: "The speaker immediately backs up \"You're right\" with concrete operational commitments, budget sign-off, or scheduling action."
+    instead: "Halt your pitch immediately upon hearing \"You're right,\" mirror or label their hesitation, and ask calibrated questions until you earn a genuine \"That's right.\""
     why: "\"You're right\" is typically a polite brush-off used to make the speaker stop talking when they are off track; celebrating it and exiting the conversation leaves fundamental misalignment unresolved and destroys buy-in."
     proof: "Chris Voss in \"The 6 Deadly Negotiation Mistakes You’re Probably Making (Former FBI Expert Explains) Ft. Chris Voss (Part 3)\": describes an executive telling Tim \"Tim, you're right\" during a rant, which Tim recognized meant \"they're trying to politely get me to shut up, I need to stop the meeting right now. I need to back up. I need to find out where I'm off track,\" contrasting it with \"That's right,\" which signals 100% agreement and felt empathy."
     src: https://www.youtube.com/watch?v=zDyTHye3Y0c
@@ -517,7 +638,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Seeking commitment or trying to advance dialogue in high-stakes business or sales negotiations.
+    cue: "Counterparty says \"Yes, sounds great, I'll call you next week\" while dodging any specific calendar date or next milestone."
     forbid: "Do not chase \"yes\" or settle for ambiguous \"maybe\" responses (\"I'll call you back\") in an important negotiation instead of inviting a clear \"no\"."
+    unless: You are reading back final agreed contract terms strictly for formal signature verification after all objections are resolved.
+    instead: "Frame proposals with no-oriented questions (\"Is it ridiculous to...\", \"Have you given up on...\") to elicit a safe \"No\" that reveals real boundaries."
     why: "Pushing for \"yes\" triggers defensive anxiety and produces unreliable \"false yes\" compliance or stalling \"maybes\" that leave you with zero leverage, whereas being afraid of \"no\" blocks the clearest signal of the counterparty's real boundaries."
     proof: "Chris Voss in \"The 6 Deadly Negotiation Mistakes You’re Probably Making (Former FBI Expert Explains) Ft. Chris Voss (Part 1 & 2)\": states \"yes is a useless word... in any important negotiation, I don't bother with yes at all\" and \"yes is commitment. Yes is hesitation. Yes is concern. That's why people are really good at the false yes,\" while noting \"maybe's are what kill you\" and \"no\" establishes where someone actually stands as a starting point."
     src: https://www.youtube.com/watch?v=zDyTHye3Y0c
@@ -528,7 +652,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Signaling commitment or valuation in bilateral matching markets where counterparties can exploit unconditional availability or extract transfers without genuine match intent.
+    cue: Counterparty enthusiastically accepts expensive perks or immediate exclusivity concessions while staying vague on reciprocal commitment.
     forbid: DO NOT use valuable, recipient-desirable gifts as costly signals when trying to screen out opportunistic counterparties in matching negotiations.
+    unless: Matching counterparties are already pre-verified for long-term alignment with zero asymmetric exit or resale gain from the gift.
+    instead: Use signals that impose real cost on you while holding zero transfer value to opportunists (e.g., verified time investment or domain-specific effort) and keep exit options clear.
     why: "Valuable gifts attract opportunistic types (\"gold-diggers\") who feign interest solely for the transfer, while conveying unconditional availability lets the counterparty bank you as a guaranteed fallback and safely search for higher-value matches; screening opportunists requires signals that are costly to the sender yet worthless to the recipient."
     proof: Paul Oyer (Everything I Ever Needed to Know About Economics I Learned from Online Dating) and costly-signaling theory on worthless costly signals screening out gold-diggers vs. unconditional availability enabling upward search.
     src: https://economics.stackexchange.com/questions/6176/game-theory-for-showing-interest-and-availability-when-dating
@@ -539,7 +666,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When initiating a deal or persuasion conversation with a decision maker (such as a CEO) to overcome inertia and trigger a buy decision.
+    cue: "Executive nods politely at your 20% upside slide deck and then stalls with \"We're happy with how things run today.\""
     forbid: NEVER open a negotiation or deal conversation by pitching positive value or upside gains such as a 20% profitability increase.
+    unless: The buyer already has an active mandated growth budget with zero incumbent downside or status-quo cost.
+    instead: Open by labeling the specific operational or financial losses the decision-maker risks every quarter they delay action, then anchor solutions to stopping that bleed.
     why: 70% of buy decisions are made to avoid losses rather than capture upside; opening with a value pitch fails to activate the 5–7x loss-aversion bias that keeps decision makers up at night and skips diagnosing their real fear.
     proof: "Chris Voss on Genius Network Highlights contrasting a '20% increase in profitability' pitch against 'lose 20% year over year each day you don't change,' noting that 70% of buy decisions are made to avoid losses."
     src: https://www.youtube.com/watch?v=P6ZXv8ES4SE
@@ -550,7 +680,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Uncovering hidden constraints, internal decision-makers, or motives while a counterpart is withholding information or stalling.
+    cue: Counterpart crosses their arms and gives shorter one-word answers immediately after you rebut their factual claim.
     forbid: "NEVER try to correct your counterpart's misconceptions during discovery or pushback; always set up the exchange so they correct you instead."
+    unless: You are testifying in a formal legal record or safety compliance audit where factual misstatement creates binding liability.
+    instead: "Use tentative labels (\"It seems like X is the constraint...\") that invite the counterpart to correct your framing and volunteer hidden decision mechanics."
     why: Correcting the counterpart triggers adversarial ego defense and hardens their resistance, whereas letting them correct you triggers a rewarding feeling of mentoring and helping, shifting them from across the table onto your side.
     proof: "Chris Voss & The Black Swan Group (\"How to Get The Truth Without Asking for it Directly! [part 1]\"): emphasizes \"getting corrected, not correcting them, getting corrected\" and explains that when a car salesperson corrects a label (\"Well, it's actually the manager that sets the floor price\"), they step onto your side of the table as a mentor rather than an adversary."
     src: https://www.youtube.com/watch?v=ZG0S-4oNNuI
@@ -561,7 +694,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Dealing with aggressive or guarded counterparts in high-stakes business deals or crises where you appear to have little leverage.
+    cue: "Aggressive counterpart snaps \"Yeah, yeah, send it over\" to end the call while withholding real budget or authority details."
     forbid: "DO NOT rely on rational business-school bargaining models that chase premature \"yes\" agreements instead of inviting the counterpart to say \"no\"."
+    unless: You are dealing with a purely automated procurement portal or fixed-price auction where verbal framing cannot alter terms.
+    instead: "Use tactical empathy and no-oriented questions that let aggressive counterparts say \"No\" safely while surfacing non-negotiable constraints."
     why: "Rational bargaining and \"getting to yes\" push counterparts into cornered defensiveness and conceal true deal-breakers, destroying your leverage when a counterpart feels pressured rather than safe to voice \"no\" and reveal real constraints."
     proof: "Chris Voss & Foundr (\"FBI Negotiator Explains How to Win Any Deal (Without Compromise) [part 1]\"): contrasts FBI hostage-tested tactical empathy against rational bargaining models taught in business schools, explaining that chasing \"yes\" destroys leverage and costs millions while forcing or allowing \"no\" unlocks real control and hidden information."
     src: https://www.youtube.com/watch?v=awJUQ-ucNP8
@@ -572,7 +708,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When facing a routine inspection, review, or adversarial negotiation where the counterparty feels obligated to find and ding at least one issue.
+    cue: Reviewer finds zero issues on the primary checklist and begins pulling deeper historical logs and secondary records to hunt for something.
     forbid: DO NOT present a completely spotless, zero-concession setup to an aggressive auditor, boss, or negotiator who expects to find and extract a flaw.
+    unless: Regulatory safety or cryptographic compliance audits impose zero-defect pass/fail thresholds where any minor flaw triggers automatic failure.
+    instead: Include one visible, low-cost concession or harmless sacrificial flaw that lets the reviewer claim an easy win and close inspection without touching core terms.
     why: If everything appears spotless, an aggressive reviewer will keep digging until they find genuine vulnerabilities or extract costly concessions; deliberately leaving one minor, low-cost flaw visible lets them score their expected win and move on without scrutinizing core items.
     proof: "HN veteran thejteam in Salary Negotiations: What is Possible When There's no More Money: shares how 7-Eleven store managers deliberately left one display slightly wrong on regional inspections so the boss could ding them on it and move on without scrutinizing the rest of the store."
     src: https://news.ycombinator.com/item?id=5337641
@@ -585,6 +724,7 @@ walls:
     geo: global
     role: everyday_communicator
     if: Hearing an opening offer from the other side that already meets or beats your target terms
+    cue: Counterpart drops a generous opening number on the first call and watches closely for instant eagerness.
     forbid: "NEVER jump to accept a counterpart's opening offer immediately on the spot, even when the number beats your target"
     unless: Unless buying a fixed-price retail item or accepting a standardized tariff with no post-agreement execution dependency.
     instead: Pause, probe with a label or calibrated question to uncover terms and expectations, and let the counterpart feel they earned the agreement

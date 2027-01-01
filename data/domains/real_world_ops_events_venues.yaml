@@ -1,5 +1,6 @@
 domain: real_world_ops_events_venues
 pillar: 02-engineering-and-physical
+env: wicked
 title: Live Events, Festivals & Venues
 focus: "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
 stats:
@@ -18,6 +19,7 @@ walls:
     geo: global
     role: event_stage_manager
     if: Erecting an outdoor temporary truss stage, PA tower, or tent anchored by water totes, concrete blocks, or Jersey barriers on site
+    cue: Forklift tire tracks lead from ballast blocks tucked closer to stage legs, or rain softens dirt under baseplates.
     forbid: NEVER shift ballast blocks inward to clear backstage walkways or leave soil-borne baseplates un-cribbed after rain without re-running overturning-moment calculations
     unless: Structure is permanently bolted to an engineered reinforced concrete slab with stamped uplift capacity exceeding site gust criteria
     instead: Lock exact ballast offset coordinates on the stamped engineering plot, use rigid cribbing plates over soil/turf, and prohibit site ops from nudging blocks inward even 1-2 m without engineer sign-off
@@ -31,7 +33,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a venue or auction operator holds sold property or livestock for deferred delivery under a liability policy excluding property in the insured's \"care, custody, or control\""
+    cue: Sales terms transfer title at auction while holding stock on-site overnight under a standard CGL policy with an unendorsed CCC exclusion.
     forbid: NEVER assume commercial liability insurance covers sold third-party property or livestock held on-site for deferred delivery simply because title passed or a stampede broke physical control
+    unless: Unless the policy includes an explicit bailee or livestock care-custody-control endorsement covering post-sale held property.
+    instead: "Purchase bailee's customers or care-custody-control endorsement coverage for sold property held on-site, or require buyer risk-of-loss pickup at hammer fall."
     why: "Courts enforce the \"care, custody, or control\" exclusion even after legal title transfers to the buyer, and a sudden stampede during on-site transit that puts the property \"completely out of the control of anyone\" and destroys it against a closed venue gate remains excluded from coverage."
     proof: Howard Associates, Inc. v. Home Indemnity Company, 528 P.2d 980 (Colo. Ct. App. Sept. 24, 1974) — Reversed $3,299.98 judgment for an auction yard after sold cattle awaiting deferred delivery stampeded in a tunnel against a closed gate and 19 head were trampled to death.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -42,7 +47,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defending a bar, tavern, or off-sale liquor vendor against a Dram Shop suit brought by an injured passenger who drank with the intoxicated driver.
+    cue: Witness statements mention shared pitchers, split bar tabs, or off-sale beer stops between bars involving both passenger and driver.
     forbid: "NEVER treat a co-drinking passenger's Dram Shop claim as a mere comparative-fault percentage split without auditing bar tabs and off-sale receipts for claimant complicity."
+    unless: Unless the passenger neither bought drinks for the driver nor participated in procuring alcohol during the drinking episode.
+    instead: Issue immediate litigation holds for POS bar tabs, itemized receipts, server logs, and off-sale purchase records to establish passenger complicity under Dram Shop law.
     why: "Under Minnesota's Civil Damage Act (Minn. Stat. § 340.95), even after the 1977 comparative-fault amendment, active complicity—such as buying rounds of drinks for the driver across bars or purchasing off-sale beer consumed between stops—remains an absolute bar to recovery rather than a comparative-fault reduction, so failing to preserve POS tab and receipt evidence forfeits complete summary-judgment dismissal."
     proof: Herrly v. Muzik, 374 N.W.2d 275 (Minn. 1985) (reversing 355 N.W.2d 452 and reinstating summary judgment for Forada Liquor Store and Reno Inn under Minn. Stat. § 340.95)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -53,7 +61,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When operating a riverboat casino or floating hospitality venue serving cocktails over multi-hour gaming sessions within state waters.
+    cue: Cocktail servers deliver comped drinks to a stationary slot patron over multiple hours without logging refusals or checking speech and motor cues.
     forbid: NEVER assume operating a riverboat casino or gaming vessel on navigable waters triggers federal admiralty preemption against state Dram Shop statutes.
+    unless: Unless the governing state statute has no civil dram shop cause of action or the vessel operates strictly outside state territorial waters.
+    instead: Enforce state statutory Dram Shop server training, drink-count caps, and intoxication cutoff protocols across all gaming floor cocktail service.
     why: Because no federal maritime dram shop law exists, federal admiralty preemption does not displace state statutory Dram Shop liability; state law (such as Iowa Code § 123.92) governs civil liability in full when floor staff continue serving cocktails over three to four hours to a slot-machine patron who becomes visibly intoxicated.
     proof: Horak v. Argosy Gaming Co. d/b/a Belle Casino of Sioux City, 648 N.W.2d 137 (Iowa 2002) (affirming jury verdict under Iowa Code § 123.92)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -64,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a dram shop repeatedly sells or gives intoxicating liquors to a patron in a jurisdiction with property and means-of-support Dram Shop provisions.
+    cue: Regular patrons run escalating tabs, borrow cash at the bar, or prompt family complaints about household wages lost to daily drinking.
     forbid: NEVER restrict Dram Shop compliance monitoring to acute crashes or bar fights while ignoring repeated alcohol sales to an already habitual drinker.
+    unless: Unless the jurisdiction limits dram shop recovery solely to acute bodily injury or motor-vehicle collisions without means-of-support claims.
+    instead: Maintain patron refusal logs and bar-ban lists targeting repeat habitual drinkers alongside acute intoxication checks under state Dram Shop compliance audits.
     why: "Under § 9 of the Illinois Dram-shop Act, liability does not require a sudden crash or assault; selling or giving liquor that causes, \"in whole or in part,\" a patron's habitual intoxication exposes the keeper to damages if the habitual drinker squanders a spouse's money or property, injuring property and means of support."
     proof: Earp v. Lilly (Ill. Sup. Ct. Oct. 24, 1905) ($2,500 verdict under § 9 of the Illinois Dram-shop Act affirmed by Appellate Court for Third District)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -75,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a corporate employer hosts a holiday party for employees at an external resort complex and an employee leaves legally drunk and causes a motor-vehicle collision nearby.
+    cue: Open-bar company parties run late with managers buying rounds and no rideshare dispatch or cut-off protocol for driving employees.
     forbid: "NEVER assume that dismissal of direct negligence claims against an employer hosting an off-site holiday party eliminates vicarious tort liability for an intoxicated employee's post-party crash."
+    unless: Unless attendance is strictly voluntary with no business purpose, employer control, or company-provided alcohol service.
+    instead: Require third-party licensed bartenders, drink-ticket caps, prepaid rideshare vouchers, and formal off-duty end-of-event notices at company-sponsored parties.
     why: Direct fault claims (such as Puerto Rico Civil Code Art. 1802 under López v. Porrata Doria) can fail on motion to dismiss while vicarious employer liability (Art. 1803 scope-of-employment claims) survives appellate review and is remanded, keeping the employer exposed to injury and economic damages.
     proof: "Vernet v. Serrano-Torres, 566 F.3d 254 (1st Cir. 2009): First Circuit affirmed dismissal of the Article 1802 claim against ICN Pharmaceuticals after its Christmas party at Palmas del Mar, but reversed and remanded the Article 1803 scope-of-employment claim."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -86,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When an injured party's estate recovers both the tortfeasor driver's auto liability limit and a venue's dram shop policy limit and seeks remaining UIM benefits."
+    cue: UIM defense counsel relies on auto-reparation setoff clauses to value exposure without checking whether dram shop payouts are non-auto collateral.
     forbid: "DO NOT assume a victim's underinsured motorist (UIM) carrier can offset a venue's Conn. Gen. Stat. § 30-102 dram shop settlement against its UIM policy limits."
+    unless: Unless the governing state UIM statute and policy language expressly permit offsetting third-party dram shop recoveries.
+    instead: "Model dram shop settlement exposure independently of the claimant's UIM coverage limits and audit statutory setoff exclusions before reserving or settling."
     why: "While the estate conceded setoffs for the driver's $20,000 auto payout and $2,335.80 in basic reparations, the arbitration panel and trial court rejected American Universal's demand to credit David's Restaurant's $20,000 dram shop payout against the $40,000 UIM limit, leaving dram shop liability isolated from auto UIM offsets."
     proof: "American Universal Insurance v. DelGreco (Conn. Sept. 1, 1987): Trial court confirmed an arbitration award in favor of DelGreco's estate on the remaining $17,664.20 UIM claim after rejecting American Universal's attempted setoff of David's Restaurant's $20,000 dram shop payment."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -97,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When an intoxicated guest returns from off-site taverns, injures other guests on venue property, and the venue's liability insurer settles guest suits and sues the taverns."
+    cue: Subrogation recovery projections include Dram Shop reimbursement against outside bars for bodily-injury or property payouts made to hotel guests.
     forbid: "NEVER rely on a hotel or venue's public liability insurer recouping guest-injury settlements from outside taverns via Dram Shop Act subrogation."
+    unless: "Unless the venue itself holds a direct statutory claim as a named injured party under that state's Dram Shop Act."
+    instead: Price venue liability reserves assuming zero Dram Shop subrogation recovery for third-party guest settlements, and pursue common-law contribution only where permitted.
     why: "Under Illinois appellate precedent, a hotel's public liability carrier is outside the statutory class protected by the Dram Shop Act, and the hotel itself holds no Dram Shop cause of action for third-party guest settlements to which the insurer can subrogate, resulting in dismissal of both direct and subrogated claims."
     proof: "New Amsterdam Casualty Co. v. Gerin, 9 Ill. App. 2d 545, 133 N.E.2d 723 (Ill. App. Ct. 1956): Affirmed dismissal of both direct and hotel-subrogated Dram Shop Act claims brought by Norwood Hotel's insurer against tavern operators after intoxicated guest Lambert Gerin set fire to the hotel."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -108,7 +131,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a ticketed amusement venue or theatre engages an external owner-operator of wild or vicious animals to perform before a paying audience.
+    cue: "Rider contracts rely solely on an animal trainer's independent-contractor indemnity clause while stage barriers lack redundant latching gates."
     forbid: NEVER assume hiring an independent contractor to own and care for wild-animal performers shields a ticketed venue from strict harboring liability.
+    unless: Unless the venue is only leasing raw land with zero control, promotion, ticketing, or harboring nexus to the animal act.
+    instead: Require double-gated physical containment, independent engineering inspection of enclosures, and primary-insured strict-liability umbrella coverage before booking.
     why: Under absolute animal-keeper and harboring doctrines, negligence is presumed juris et de jure and the duty to keep a wild animal secure is non-delegable; lacking direct ownership or day-to-day handling does not insulate the venue when the animal escapes.
     proof: Stamp v. Eighty-Sixth Street Amusement Co. — after trial dismissal because the theatre neither owned nor directly cared for the escaped lions, Lehman, J. cited absolute keeper liability and noted that one who harbors a vicious animal is subject to the same liability.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -119,7 +145,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a live-event venue books a \"trained\" wild animal performance for paying spectators and relies on its rehearsed stage behavior as a safety baseline."
+    cue: Act advance sheets cite years of incident-free stage shows to justify omitting cage barriers or physical audience separation.
     forbid: NEVER treat prior stage training of a wild species as proof of docility that removes the legal presumption of vicious propensity.
+    unless: Unless the animal belongs to a legally recognized domesticated species with zero statutory or common-law wild-animal classification.
+    instead: Apply wild-animal strict-containment protocols—physical separation, redundant locks, and containment teams—regardless of prior obedience history.
     why: Courts irrebuttably presume wild animals are vicious and impute knowledge of their dangerous propensities to everyone regardless of training, eliminating any requirement for an injured patron to prove prior vicious incidents or ordinary negligence.
     proof: Stamp v. Eighty-Sixth Street Amusement Co. — despite the act featuring trained vaudeville lions, the court held a lion is a wild animal presumed vicious with universal imputed knowledge of its propensities.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -130,7 +159,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing dense urban street gatherings near narrow side streets or nightlife alleyways.
+    cue: Sidewalk overflow spills onto roadways while bidirectional streams stall and people begin turning sideways to squeeze into an unmonitored side alley.
     forbid: NEVER divert overflow sidewalk crowds into adjacent vehicle lanes to clear local congestion without gating inflows into narrower downstream alleys.
+    unless: Unless the downstream corridor equals or exceeds the expanded feeder cross-section and maintains unidirectional flow without cross-intersections.
+    instead: Deploy upstream metering cordons, one-way pedestrian routing, and physical inflow gates before narrow alleys reach 4 ped/m^2 capacity thresholds.
     why: Expanding upstream throughput on the feeder street accelerates arrival rates into downstream choke points, causing opposing bidirectional streams to collide at supercritical densities (>7 ped/m^2) where hydrodynamic crowd turbulence prevents individual movement.
     proof: "2022 Itaewon Halloween crowd-crush forensic study (PLoS One, PMC11244771): rerouting pedestrians from the sidewalk onto the driveway amplified south-street flow into the narrow Hamilton Hotel alley, driving average density to 7.57 ped/m^2 (peak 9.95 ped/m^2) and peak crowd pressure to 1,961 N/m."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11244771/
@@ -141,7 +173,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Configuring multi-pen standing terraces or fenced viewing corrals with uneven entrance visibility.
+    cue: Center pens bulge against front perimeter fencing while adjacent wing pens show open concrete through visible gaps from aerial or camera feeds.
     forbid: "NEVER rely on \"find your own level\" spectator self-distribution across fenced terrace pens when the central tunnel is prominent and wing-pen entrances are hidden."
+    unless: Unless each pen is fed by an isolated ticketed turnstile with calibrated capacity counters and physically sealed inter-pen bypasses.
+    instead: Install pre-entry pen turnstiles, clear directional signage, and real-time steward headcount gates that close center tunnels once pen capacity hits limit.
     why: "Arriving crowds follow the obvious central path until center pens pack to lethal density while outer pens stay half-empty—producing a false \"plenty of space left\" visual cue to distant observers even as central compression becomes fatal."
     proof: "1989 Hillsborough IOPC Report Ch. 4 (\"The situation in the pens\"): South Yorkshire Police relied on \"find your own level\" distribution despite Pens 3 and 4 sitting straight off the West Stand tunnel while wing Pens 1, 2, 5, 6, and 7 had corner entrances; at 2:45 p.m. BBC commentator John Motson observed wing pens only just over half full while center pens were a solid heaving mass."
     src: https://www.policeconduct.gov.uk/hillsborough-report/chapter-4/situation-pens
@@ -152,7 +187,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Calculating exit capacity and vestibule layouts for nightclubs, bars, and indoor performance spaces.
+    cue: Main entry narrows into a single inward-swinging vestibule door while rear fire exits sit behind curtains, unmarked hallways, or storage racks.
     forbid: NEVER size main-entrance egress assuming fleeing club patrons will distribute across side, kitchen, or stage-area exits during a rapid fire.
+    unless: Unless fire-code occupancy and hydraulic-flow modeling confirm main-entrance capacity alone handles total building load inside egress time limits.
+    instead: Size primary entrance doors and vestibules for 70%+ occupant surge, eliminate pinch-point inner doors, and place illuminated exit stewards at side doors.
     why: Under sudden smoke and radiant heat, ~2/3 of occupants reflexively retrace their entry route; merging traffic into a single interior vestibule door induces an irreversible crowd crush inside 90 seconds even when side doors exist.
     proof: "2003 Station Nightclub Fire NIST NCSTAR 2 (nist.gov): patrons recognized danger at 24 s and began evacuating at 30 s, with ~2/3 attempting to exit via the main entrance; before 90 s a crowd crush at the single interior vestibule door halted front egress as conditions turned unsurvivable, killing 100."
     src: https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003
@@ -163,7 +201,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting severe-weather action plans for multi-ton suspended entertainment grids or approving manufacturer catalog truss systems
+    cue: Wind action plan lists a 20-minute truss-lowering sequence while structural drawings omit finite-element checks on truss fin-plate shear bolts.
     forbid: DO NOT rely on lowering a loaded stage roof grid as a severe-weather wind mitigation plan or ignore fin-plate connection strength
+    unless: Unless automated hydraulic lowering completes in under two minutes with pre-cleared rigging loads and PE-certified fin-plate wind capacity.
+    instead: Design stage roof trusses and fin-plate connections for full code lateral wind loads, and mandate stage evacuation at a verified wind-speed trigger.
     why: "Removing or lowering dense touring rigging requires far more time than a thunderstorm outflow gust front's ~7-minute warning window, and even if ballast and guy lines hold, undersized structural fin-plate connections yield under sub-code lateral wind forces."
     proof: "Thornton Tomasetti found James Thomas Engineering's 2010 Indiana State Fair analysis relied on an unrealistic grid-lowering contingency while fin-plate connections lacked capacity for North, West, and Northwest winds at 59 mph; on August 13, 2011, the NWS warning arrived at 8:39 p.m. and collapse occurred at ~8:46 p.m."
     src: http://s3.amazonaws.com/tt_assets/pdf/TT_ISFC_ReportPresentation.pdf
@@ -174,7 +215,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When attempting to contain ride-path ejection or airtime on a high-speed flume instead of eliminating lift-off physics
+    cue: Test runs show rafts cresting humps with visible air gaps underneath while maintenance fabricates netting arches over the trough.
     forbid: NEVER mount overhead containment hoops or netting across a waterslide flight path where rafts are known to go airborne
+    unless: Unless ASTM F2291/F2376 dynamic clearance envelopes show zero possibility of patron or raft contact under worst-case speed and load.
+    instead: Re-profile flume crest geometry, reduce entry water velocity, or install brake runout features so rafts stay below liftoff threshold without overhead obstructions.
     why: ASTM F2291/F2376 requires keeping the patron clearance envelope free of obstructions; spanning rigid steel support hoops across an unrestrained airborne trajectory converts an ejection hazard into a lethal high-velocity impact barrier.
     proof: Per the 2018 Kansas Grand Jury Indictment, even after the 2014 redesign, test rafts went airborne on 06/25/2014 (40 mph), 07/06/2014 (43 mph), and 07/07/2014; placing rigid metal hoops and netting over the second-hill crest directly caused the Aug 7, 2016 decapitation of 10-year-old C.S. and jaw/orbital fractures to Hannah Barnes and Matraca Baetz.
     src: https://htv-prod-media.s3.amazonaws.com/files/miles-indictment-1521837307.pdf
@@ -185,7 +229,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When trainers lie or kneel at the waterline within rostrum reach of a captive cetacean during unprotected shows or mimicry behaviors
+    cue: Show scripts schedule trainers to lie prone on submerged slideout ledges while large cetaceans free-swim unpartitioned within body-length reach.
     forbid: "NEVER classify trainer interactions on submerged ankle-deep pool ledges (\"slideouts\") without physical barriers or a 5-to-8-ft standoff as safe \"drywork\""
+    unless: Unless the animal is physically gated behind an engineered structural barrier verified to block rostrum reach and lunge trajectory.
+    instead: Mandate a minimum 5-to-8-foot physical barrier or elevated stage separation whenever cetaceans are present, prohibiting any unguarded waterline contact.
     why: "A 12,000-lb, 22-ft killer whale can lunge out of the water and seize an arm or hair from a submerged ledge in one predatory strike, instantly converting \"drywork\" into an inescapable 45-minute drowning"
     proof: "OSHRC Docket No. 10-1705 (June 11, 2012) & SeaWorld of Florida, LLC v. Perez, 748 F.3d 1202 (D.C. Cir. 2014): Feb 24, 2010 fatality of Dawn Brancheau lying on an ankle-deep G Pool slideout during \"Dine with Shamu\" with 12,000-lb, 22-ft Tilikum (who killed K.B. in Feb 1991), affirming § 5(a)(1) violation."
     src: https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf
@@ -198,6 +245,7 @@ walls:
     geo: global
     role: event_stage_manager
     if: Securing lateral stability or wind-guy lines on outdoor temporary stage structures, truss towers, or festival bleachers
+    cue: Webbing ratchet straps hum in crosswinds, feel slack hours after tensioning, or show sun-faded fuzzy edges.
     forbid: NEVER guy-wire or anchor temporary outdoor stage roofs, speaker wings, or lighting towers with synthetic webbing ratchet straps
     unless: Non-overhead ground-level decor banners under 2 m height with zero structural load path
     instead: Use rated steel wire-rope guy cables with turnbuckles, shackles, and 45-degree steel back-bracing matched to stamped ANSI E1.21 / structural engineer load tables
@@ -213,6 +261,7 @@ walls:
     geo: global
     role: event_agency_owner
     if: "Contracting hotels, AV houses, and custom fabricators on agency paper while the client's MSA contains termination-for-convenience or delayed kill-fee terms."
+    cue: "Hotel attrition or AV deposit dates go non-refundable two weeks before the client's MSA kill-fee locks in."
     forbid: "NEVER sign non-refundable vendor deposit schedules or escalating cancellation penalties whose lock-in dates precede your client's binding non-refundable payment milestones."
     unless: The corporate client contracts and pays venues, hotels, and major AV suppliers directly on client paper as obligor.
     instead: Mirror every downstream vendor cancellation tier back-to-back in the client SOW with client funding deadlines set 5-10 business days earlier and a dated exposure schedule defining the exact point-of-no-return.
@@ -228,6 +277,7 @@ walls:
     geo: global
     role: wedding_event_planner
     if: Operating a frame or pole event tent outdoors when thunderstorm squalls, microbursts, or 35+ mph gusts are forecasted or approaching
+    cue: Tent canopy billows upward like a sail and perimeter guy-ropes snap taut as crews lace the last sidewalls shut.
     forbid: NEVER lace all tent sidewalls tightly shut when high winds hit, and NEVER rely on unengineered water jugs or keep guests inside a tent during 35+ mph winds or lightning
     unless: Engineered permanent steel-and-glass pavilions rated as permanent shelter by local building code
     instead: Drop leeward/strategic sidewalls to vent wind rather than trapping uplift, verify engineered concrete/ballast weights with friction mats when staking is impossible, and evacuate all guests into a permanent sturdy building at 35+ mph winds or lightning threats
@@ -243,6 +293,7 @@ walls:
     geo: global
     role: event_stage_manager
     if: Coordinating UHF or 2.4 GHz wireless microphones, in-ear monitors, and wireless intercoms for a concert, festival, or large ballroom keynote
+    cue: 9 AM RF scan shows a pristine noise floor before the LED wall powers to full brightness or freight lifts run.
     forbid: DO NOT lock wireless microphone and IEM frequencies from an empty-room 9 AM load-in RF scan alone
     unless: Show uses exclusively hardwired microphones, wired IEM packs, and hardwired beltpack comms
     instead: Run baseline dark scan plus staged load-test scans with LED walls at show brightness and freight elevators cycling, then re-scan at T-30 with doors open and elevate directional antennas above crowd head height
@@ -258,6 +309,7 @@ walls:
     geo: global
     role: event_stage_manager
     if: Transporting concentrated heavy AV carts, subwoofer stacks, or rolling machinery across multi-story hotel or convention freight elevators
+    cue: Four-inch steel casters groan and flex the elevator wood deck, or an 8-foot cart blocks the inner drop-gate.
     forbid: "NEVER approve heavy LED-wall road cases, genie lifts, or ballasted carts for a freight elevator based solely on the cab's gross capacity plate"
     unless: Single-level dock-to-stage roll-in with zero vertical lift or elevated slab crossings
     instead: Verify the ASME A17.1 loading class and wheel point-load limit, lay down 3/4-inch plywood/masonite load-distribution sheets on the cab floor, and measure diagonal door-gate clearance with safety gates shut
@@ -273,6 +325,7 @@ walls:
     geo: global
     role: wedding_event_planner
     if: Timing the cake cutting and catering dessert plating flow at a wedding reception
+    cue: Buttercream leans slightly under tent uplights by hour three, or the DJ cuts music while the floor is packed.
     forbid: NEVER schedule tiered cake cutting after peak open dancing begins or leave buttercream/fondant cakes sitting in warm lights or sun for 4 hours before cutting
     unless: Display-only faux cake tiers paired with pre-sliced sheet cakes held inside a chilled kitchen walk-in
     instead: Cut the cake during the transition into dinner (right after the grand entrance) so the photographer shoots it pristine, then whisk it straight to the kitchen to be sliced and plated quietly during dinner service
@@ -288,6 +341,7 @@ walls:
     geo: global
     role: wedding_event_planner
     if: Handling wedding-day gown stains or overnight floral storage before the ceremony
+    cue: Someone uncaps a liquid stain pen over silk, or florals share a walk-in cooler shelf with apples and melons.
     forbid: NEVER rub a liquid stain pen (like Tide-to-Go) onto a silk, satin, or lace wedding gown, and NEVER store hydrangea or boutonniere florals inside a kitchen fridge holding fruit or vegetables
     unless: Machine-washable polyester casual wear or artificial silk/dried floral installations
     instead: Blot gown spills dry with a clean white cloth, lift oil spots with cornstarch/baby powder (mask dry scuffs with white chalk, apply perfume/hairspray strictly before dressing), and store flowers only in a dedicated 34-38°F ethylene-free floral cooler while submerging wilted hydrangeas underwater

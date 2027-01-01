@@ -1,5 +1,6 @@
 domain: poker_betting_decision_under_risk
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Poker, Betting & Tail Risk
 focus: Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Solving BSDEs with integrable terminal conditions and bounded-z-growth generators driven by a strict local martingale.
+    cue: BSDE solvers converge to distinct value functions depending on truncation boundary conditions or grid refinement on unbounded local-martingale drivers.
     forbid: NEVER assume uniqueness of BSDE pricing or quasi-linear PDE viscosity solutions when the driving local martingale lacks a Lyapunov function.
+    unless: A proven Lyapunov function guarantees the driving local martingale is a true uniformly integrable martingale.
+    instead: Construct a verified Lyapunov function confirming true martingale behavior or explicitly restrict the solution space to Class D BSDE solutions.
     why: Without a Lyapunov function ensuring a true martingale, the BSDE admits at least two Lp-integrable (0<p<1) solutions—a class D solution and a strictly dominating non-class-D solution—which generate distinct viscosity solutions to the associated quasi-linear PDE.
     proof: On backward stochastic differential equations and strict local martingales (arXiv:1105.2973v4)
     src: http://arxiv.org/abs/1105.2973v4
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Evaluating sequential bets, compounding portfolios, or survival paths where payoffs multiply current wealth rather than adding fixed dollar amounts
+    cue: Pitch decks showcase dazzling arithmetic average returns per round while simulated median wealth trajectories steadily decay toward zero.
     forbid: NEVER accept a repeated proportional-wealth wager solely because its single-period arithmetic expected value is positive
+    unless: Bet sizes are fixed tiny additive amounts independent of bankroll or outcomes are pooled across an infinite ensemble with risk sharing.
+    instead: "Evaluate repeated multiplicative bets by geometric mean growth rate E[log(1 + r)] rather than single-period arithmetic expected value."
     why: "Multiplicative wealth dynamics are non-ergodic: the ensemble mean is propped up by an exponentially vanishing subset of lucky histories while the median individual trajectory decays at the geometric mean toward ruin despite positive arithmetic EV."
     proof: "Peters (2019, Nature Physics 15:1216-1221) and MacKinlay's analysis of Peters' fair coin game (+50% heads / -40% tails): ensemble expected wealth compounds at 1.05x/round to 130*W0 after 100 rounds, whereas the geometric time-average multiplier is sqrt(1.5*0.6)=0.9487/round, leaving the median player with 0.9^50*W0 (~0.5% of initial stake)."
     src: https://danmackinlay.name/notebook/ergodicity_economics.html
@@ -40,7 +47,9 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Scaling bet fractions or portfolio leverage on positive-expectation edges in an attempt to accelerate wealth accumulation
+    cue: Simulated equity curves display huge violent spikes followed by deep prolonged drawdowns despite a verified positive expected edge per trade.
     forbid: NEVER size proportional wagers or portfolio leverage at or above twice the Kelly optimal fraction even with a verified positive edge
+    instead: Cap proportional sizing at or below half-Kelly (0.5*f*) to preserve over 75% of maximum geometric growth while cutting drawdown variance by half.
     why: Expected log-wealth growth is a concave parabola peaking at 1x Kelly (f*); at exactly 2*f* excess compound growth collapses to zero while volatility doubles, and beyond 2*f* long-term growth turns strictly negative, causing asymptotic ruin despite positive EV per bet.
     proof: "MacLean, Thorp & Ziemba (2010, Appendix & Table 3): in continuous time g_p = r0 + (E_M - r0)Y - 0.5*sigma_M^2*Y^2 drops to g_0 = r0 at double Kelly Y = 2*f*; in discrete 2% blackjack edge (p=0.51, q=0.49), 2.0x Kelly produces 0.00 relative growth rate and drops P[doubling before halving] to 0.50."
     src: https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf
@@ -52,7 +61,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Optimizing bet sizing for risk-neutral agents, convex tournament payouts, or finite-horizon mandates with linear wealth utility
+    cue: A solver recommends timid fractional sizing in a winner-take-all tournament where survival without chips yields zero payout.
     forbid: NEVER assume maximizing asymptotic almost-sure wealth growth (Kelly) maximizes expected utility for non-logarithmic terminal objectives
+    unless: "The decision-maker's true objective is strictly logarithmic utility over infinite horizon compounding with zero survival-threshold discontinuities."
+    instead: Optimize bet sizing directly against the true domain utility function (e.g., tournament ICM or finite-horizon linear EV) rather than defaulting to Kelly.
     why: "Even though Kelly wealth exceeds essentially different strategies with probability approaching 1 as N grows, expected terminal wealth E[X_N] is dominated by exponentially rare extreme-win paths that log-utility deliberately trades away to avoid ruin."
     proof: "MacLean, Thorp & Ziemba (2010, \"Some Observations\", citing Samuelson 1971 and Thorp 1971/2006): for linear utility u(x)=x on Bernoulli trials with 1/2 < p < 1, betting f=1 maximizes EU(x) for any N, whereas E[log X_N] is maximized at f = 2p - 1 < 1, disproving that asymptotic almost-sure dominance implies expected-utility optimality."
     src: https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf
@@ -63,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring or defending skill-influenced wagering formats (such as fantasy sports or tournament pools) against state constitutional gambling bans like NY Const. art. I, § 9.
+    cue: Contest terms let the operator act as counterparty against entrants or vary payout multipliers dynamically based on game margin.
     forbid: "DO NOT rely on a \"game of skill\" constitutional defense for real-money contests unless prizes are predetermined and fixed by a neutral operator."
+    unless: Applicable state law explicitly defines and licenses the specific variable-payout or house-banked contest under a statutory carve-out.
+    instead: Structure skill contests with predetermined fixed prize pools funded solely by entry fees where the operator remains a strictly neutral host.
     why: Under the White v. Cuomo demarcation, participant skill alone does not exempt a contest from constitutional gambling prohibitions if the operator acts as an interested counterparty rather than a neutral operator or pays variable, non-predetermined prizes.
     proof: "Jennifer White v. Andrew Cuomo (New York Court of Appeals, 2022-03-22): The court held NY Const. art. I, § 9's gambling ban did not cover Article 14 Interactive Fantasy Sports specifically because contestants exercise substantial skill influence over outcomes and receive predetermined fixed prizes from a neutral operator."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -74,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When hosting or profiting from unlicensed poker, drawpoker, or card games in jurisdictions with double-damages gaming statutes (e.g., Laws of Oregon 1876 / O.C.L.A. §§ 23-928, 64-102).
+    cue: House rules collect a percentage cut from winning pots in a jurisdiction carrying statutory double-damages loser-recovery laws.
     forbid: NEVER collect a percentage rake from poker or card-game winners as a venue proprietor in jurisdictions with statutory loser-recovery clawbacks.
+    unless: The venue holds an active state gaming license expressly authorizing percentage rakes under applicable statutory exemptions.
+    instead: Charge flat hourly seat/table rentals or non-gaming hospitality fees strictly decoupled from pot size or player win/loss outcomes.
     why: "Collecting a percentage of winners' pots establishes that the game was played for the proprietor's benefit, exposing the venue owner—alongside the dealer and winning players—to statutory civil liability for double (2x) every losing player's total losses across all sessions."
     proof: "Lairmore v. Drake and Borough (Oregon Supreme Court, 1948-12-09): Tiny's Cafe proprietors who took a percentage of card-game winnings faced 38 causes of action under Oregon O.C.L.A. § 64-102 for twice the plaintiff's losses, and the Oregon Supreme Court reversed a directed verdict for defendants."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -85,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a locally legal poker or card club derives revenue from table rentals and food while employing house shills to start or sustain games.
+    cue: Cardroom ledgers net house-chip shill payouts against ordinary table-rental and food revenue as general business expenses.
     forbid: NEVER fund cardroom shills by absorbing their losses and splitting their winnings assuming net shill losses are deductible business expenses under 26 U.S.C. § 162(a).
+    unless: The club treats shill activity explicitly as wagering under 26 U.S.C. 165(d) and deducts losses strictly against wagering gains.
+    instead: Prohibit house-funded shills from sharing wins/losses; pay fixed hourly wages or maintain independent player-funded bankrolls for tax separation.
     why: Even though shills keep tables active for table-rental revenue and must vacate seats for paying patrons, funding their chips, absorbing their losses, and splitting their wins exposes the club to IRS reclassification under 26 U.S.C. § 165(d), capping wagering loss deductions strictly at wagering gains rather than offsetting ordinary rental income.
     proof: "Irving Nitzberg and Sid Miller v. Commissioner of Internal Revenue, 580 F.2d 357 (9th Cir. 1978): Operators of the locally legal Avalon Club (lo-ball draw poker and pan) funded shills with chips, absorbed losses, and split winnings, prompting IRS litigation to reclassify the net losses from § 162(a) business expenses to § 165(d) wagering losses deductible only to the extent of gains."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -96,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When operating a poker room or winning pots where state statutes grant losers recovery above a low threshold (e.g., $10 at any time or sitting under Illinois Criminal Code § 132).
+    cue: Players lose sums exceeding $10 in an unlicensed backroom cash game while proprietors assume settled tabs carry no legal recourse.
     forbid: DO NOT run or win cash poker sessions at or above low statutory thresholds ($10 per sitting) assuming settled losses are immune from loser lawsuits.
+    unless: Games operate inside a fully licensed gaming jurisdiction where statutory loser-clawback provisions are expressly preempted.
+    instead: Restrict unlicensed games strictly below statutory recovery thresholds or operate exclusively under explicit licensed casino/cardroom statutes.
     why: "Losers who pay $10 or more from a single sitting can sue in general assumpsit (\"money had and received\") without even pleading the gambling statute specifically, overcoming technical pleading objections and indirect-recipient variance defenses to claw back full losses."
     proof: "Zeller v. White (Appellate Court of Illinois, 1903-01-27): Saloon-upstairs poker operator Jacob Zeller suffered an $870 judgment under Illinois Criminal Code § 132 ($10 loss threshold) via general assumpsit pleading, with the appellate court rejecting his failure-to-cite-statute and indirect-loss variance objections."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -107,7 +131,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Disclosing independent appraisals, reserve surveys, or audit reports prior to sealed-bid or open-outcry common-value auctions
+    cue: Sealed-bid trials show novice bidders routinely overbidding common value and losing money whenever public appraisal signals are withheld.
     forbid: NEVER assume releasing accurate public valuation information raises auction prices across all bidder sophistication regimes
+    unless: "Empirical bid logs confirm bidders are experienced and systematically apply equilibrium winner's-curse shading."
+    instead: "Gauge bidder sophistication and winner's-curse severity before releasing public appraisals, and use English/ascending formats to aid price discovery."
     why: "Standard Milgrom-Weber linkage theory assumes equilibrium bid shading; when bidders still suffer from the winner's curse, accurate public signals compress valuation dispersion and shrink the extreme optimistic errors that previously inflated winning bids, reducing seller proceeds."
     proof: "Kagel & Levin (1986, American Economic Review 76(5):894-920; Encyclopedia summary): public information correlated with true common value raises seller revenue in first-price sealed-bid and English auctions for experienced bidders without a winner's curse, but contrary to standard theory lowers seller revenue when less experienced bidders still suffer the curse."
     src: https://www.asc.ohio-state.edu/kagel.4/Encyclopedia_SS.pdf
@@ -118,7 +145,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a front office cites Jimmy Johnson-style exponential trade charts to justify trading up in Round 1 for a targeted prospect
+    cue: Front-office trade proposals surrender multiple Day-2 picks to jump a few spots in Round 1 based solely on a 1990s exponential point table.
     forbid: NEVER price NFL draft-pick trades using steep legacy trade charts that assume near-certain scout discrimination
+    unless: An extreme outlier positional scarcity or verified structural market mispricing makes moving up strictly net-positive in cap-adjusted surplus.
+    instead: Replace exponential legacy draft charts with empirically calibrated surplus-value curves reflecting flat marginal talent slope and rookie pay.
     why: "Scouts exhibit extreme forecasting overconfidence: because actual discrimination between adjacent picks at a position is 52%, steep exponential trade curves grossly overprice early picks relative to marginal talent separation."
     proof: "Massey & Thaler (Management Science 59(7), July 2013) proved across NFL drafts that adjacent same-position pick accuracy is only 52% (barely a coin flip), yet teams priced trades to within 1/50th of #1 pick deviation from the Jimmy Johnson Chart by 2008, valuing pick #32 at ~25% of #1 despite flat performance slopes."
     src: https://faculty.wharton.upenn.edu/wp-content/uploads/2013/08/massey---thaler---losers-curse---management-science-july-2013.pdf
@@ -129,7 +159,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When comparing the expected on-field surplus of a top-10 pick against a late-Round-1 or Pick-33+ second-round asset
+    cue: "Draft value models rank Pick #1 well above Pick #33 in expected net surplus by using raw draft-order weights without subtracting rookie pay."
     forbid: NEVER ignore the rookie-wage cliff after Pick 32 when calculating surplus value on early first-round selections
+    unless: "A quarterback or generational outlier's positional surplus delta exceeds the guaranteed cap penalty across rookie contract years."
+    instead: Discount early first-round picks for guaranteed rookie salary caps and dead-cap risk, valuing late-Round-1 and early-Round-2 picks for cap surplus.
     why: "Fixed rookie-cap guarantees compress top-pick upside while creating massive downside dead-cap exposure on busts; Pick #32/#33 captures nearly identical starter probability at a fraction of the salary-cap hit."
     proof: "Massey & Thaler (Management Science, July 2013) demonstrated that rookie compensation drops sharply after Pick #32 without any matching cliff in on-field performance, leaving the #1 overall pick with lower expected surplus (~1.0 baseline) and higher downside variance than late-Round-1/early-Round-2 picks (~1.2x surplus peak)."
     src: https://faculty.wharton.upenn.edu/wp-content/uploads/2013/08/massey---thaler---losers-curse---management-science-july-2013.pdf
@@ -141,7 +174,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Competing in a multi-way tournament pot where one player is already all-in and you hold a draw or marginal hand against remaining active players
+    cue: Players semi-bluff weak draws into dry side pots on multi-way boards, folding out live opponents and helping the short stack survive.
     forbid: NEVER bet or semi-bluff to fold out live third-party callers in a dry side pot when a short stack is already all-in in a tournament
+    unless: You hold a vulnerable made hand needing protection to win the large side pot, or ICM payouts incentivize isolating for side-pot equity.
+    instead: Check down dry side pots with marginal draws when a short stack is all-in, betting only pure value hands strong enough to want callers.
     why: "Forcing active opponents out of a side pot removes independent live outs that could beat the all-in hand, increasing the short stack's equity to scoop the main pot and survive (e.g., raising survival from ~14% multi-way toward 23%+ heads-up) instead of checking down to maximize elimination probability."
     proof: "Poker.SE equity calculation on Kd 7d 2c with Td9d vs all-in SB (8s8c) and a TAG third player (18% range): 3-way equities are 43%/23%/34%, whereas adding two random hands drops the all-in's survival equity from 23% to 14%, showing that folding out the 34%-equity third player helps the all-in player survive."
     src: https://poker.stackexchange.com/questions/4200/bluffing-when-somebody-is-all-in
@@ -153,7 +189,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Controlling surplus under mean-variance-priced risk transfer where ruin occurs if a below-zero excursion outlasts an exponential clock.
+    cue: Standard PDE comparison proofs stall at jump discontinuities in the Hamiltonian around the zero-surplus Parisian excursion boundary.
     forbid: DO NOT assume classical smooth HJB verification or standard comparison principles hold when minimizing discounted exponential Parisian ruin.
+    unless: The problem reduces to classical instantaneous ruin where the Hamiltonian remains continuous and smooth HJB verification applies.
+    instead: "Construct the unique viscosity solution via stochastic Perron's method rather than applying classical smooth HJB verification theorems."
     why: "The Hamilton-Jacobi-Bellman equation for discounted exponential Parisian ruin exhibits a discontinuous Hamiltonian, which breaks classical comparison-principle proofs and requires constructing the unique viscosity solution via stochastic Perron's method."
     proof: Minimizing the Discounted Probability of Exponential Parisian Ruin via Reinsurance (arXiv:2001.08344v2)
     src: http://arxiv.org/abs/2001.08344v2
@@ -165,7 +204,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Wagering on a sequential stream of quantum spin-1/2 or state-dependent trials where measurement directions are updated from prior outcomes.
+    cue: Static-basis Kelly allocations leave predictable conditional correlation on the table when intermediate outcomes shift optimal probe angles.
     forbid: DO NOT lock into the classical static-basis Kelly betting strategy when the bettor can adaptively steer observation settings across sequential trials.
+    unless: Measurement bases are physically locked and cannot be steered or adjusted between sequential trials.
+    instead: Solve the adaptive Bellman/dynamic-programming Kelly optimization that updates measurement bases sequentially as trial outcomes arrive.
     why: Progressively adjusting measurement directions as information accrues changes the achievable outcome probabilities and raises the portfolio growth rate, causing the true optimal adaptive strategy to diverge from and outperform the classical Kelly strategy.
     proof: "A quantum double-or-nothing game: The Kelly Criterion for Spins (arXiv:2308.01305v1)"
     src: http://arxiv.org/abs/2308.01305v1
@@ -177,7 +219,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Sizing repeated positive-edge bets whose return multiple or payoff is stochastic rather than fixed.
+    cue: Backtests using mean-payoff Kelly suffer steeper drawdowns and lower geometric CAGR than numerically solved full-distribution Kelly fractions.
     forbid: NEVER plug the constant average payoff of a variable-payoff bet into the classical Kelly formula to size your wager.
+    unless: Payoff variance around the mean is zero (strictly fixed deterministic odds across all winning states).
+    instead: "Solve the exact integral/convex equation E[R*f / (1 + f*R)] = 0 over the full payoff distribution rather than substituting mean payoff."
     why: Under variable payoffs, the true growth-optimal Kelly fraction solves an integral equation and is strictly smaller than the classical Kelly fraction for the same constant average payoff, so using the mean payoff systematically overbets and degrades log-wealth growth.
     proof: Kelly criterion for variable pay-off (arXiv:1411.3615v1)
     src: http://arxiv.org/abs/1411.3615v1
@@ -189,7 +234,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Playing OOP as the preflop caller on the turn in a shallow-SPR 3-bet or 4-bet pot after the in-position aggressor checked back the flop.
+    cue: OOP caller routinely checks OESDs on the turn at low SPR (under 2) after a checked flop, letting IP check back free equity or fold out weak pairs.
     forbid: DO NOT default to checking open-ended straight draws out of position to check-raise after a checked flop in a shallow-SPR 3-bet or 4-bet pot.
+    unless: Stacks are deep (100-300bb or deeper SRP) where implied odds justify trapping with nut draws for a multi-street check-raise.
+    instead: Lead turn OESDs and strong nut draws out of position at low SPR rather than trapping for a check-raise, reserving check-raises for top-pair hands.
     why: At shallow stack-to-pot ratios, draws to the nuts lose implied-odds leverage because too little money remains behind; bloating the pot via check-raise hurts nut draws that prefer a single bet or keeping chips behind, while weaker top-pair draws like AJ take the check-raise slots because top pair suffices at low SPR.
     proof: "GTOWizard / Uri Peleg (\"How to Study Poker Like a Pro With Uri Peleg\"): On T93r -> turn Th in a 3-bet pot OOP after flop checks through, QJs (OESD) leads almost pure rather than check-raising, whereas a 300bb deep SRP sim actually checks QJs."
     src: https://www.youtube.com/watch?v=Nf1u7z6FpKo
@@ -201,7 +249,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When considering an extreme non-GTO adjustment—such as folding very strong hands or over-bluffing heavily—against an opponent.
+    cue: Players hero-fold nutted hands or over-bluff polarized spots based on a 10-hand hunch, immediately getting picked off by balanced ranges.
     forbid: DO NOT make massive exploitative deviations far off the GTO game tree based on low-confidence (~10%) reads.
+    unless: "Multi-hundred-hand databases or overt physical/timing tells establish the opponent's frequency imbalance at high statistical confidence."
+    instead: Keep baseline strategy anchored near GTO frequencies and reserve massive off-tree exploitative deviations only for high-sample confirmed leaks.
     why: Unlike close neutral bluff-catchers where a wrong read costs little, huge off-GTO deviations carry severe EV penalties if your early hypothesis is wrong, exposing your stack to massive counter-exploitation.
     proof: "Phil Galfond (\"Why Comfort is Your Biggest Poker Enemy\") distinguishing close bluff-catchers from big adjustments way off the GTO game tree, which require high confidence before execution."
     src: https://www.youtube.com/watch?v=QmxPBfKWrvU
@@ -212,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When facing a bet with a marginal bluff catcher whose baseline EV between calling and folding is close to neutral.
+    cue: Players talk themselves into folding borderline bluff catchers while waiting for 100% certainty, sacrificing small edges and showdown reads.
     forbid: "DO NOT wait for a \"stone cold read\" before calling with a near-neutral bluff catcher when you have even 10% confidence they are weaker than normal."
+    unless: Facing a player with high-sample confirmed under-bluffing where even a small bluff-catching call carries steep negative EV.
+    instead: Call immediately with near-zero-EV bluff catchers whenever a 10% read tilts expectation positive, capturing immediate EV and showdown information.
     why: "Holding out for complete certainty before acting on small reads forfeits an immediate ~10% edge in close spots and starves you of showdown data needed to confirm or refute your hypothesis about that opponent's tendencies."
     proof: "Phil Galfond (\"Why Comfort is Your Biggest Poker Enemy\") advising that on close bluff-catcher decisions, a 10% confidence read that an opponent is weaker warrants calling both to push the edge and gather data."
     src: https://www.youtube.com/watch?v=QmxPBfKWrvU

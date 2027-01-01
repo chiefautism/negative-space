@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DOMAINS_DIR = DATA / "domains"
 ORACLES_YAML = DATA / "oracles.yaml"
+ROLES_YAML = DATA / "roles.yaml"
 INDEX_YAML = DATA / "index.yaml"
 TREES_DIR = ROOT / "trees"
 README = ROOT / "README.md"
@@ -50,6 +51,7 @@ VALID_HARNESSES = {
 }
 
 VALID_STPA = {"omitted", "wrong_regime", "bad_timing", "overdone"}
+VALID_ENVS = {"kind", "hybrid", "wicked"}
 
 # Anti-AI-Hulud security gate: reject hidden Unicode tags, BiDi overrides, zero-width smuggling, and HTML comments
 FORBIDDEN_INJECTION_RE = re.compile(
@@ -73,7 +75,7 @@ def main() -> None:
     if stray_jsonl:
         errors.append(f"Legacy JSONL files still in data/: {stray_jsonl}")
 
-    for req in (DOMAINS_DIR, ORACLES_YAML, INDEX_YAML, TREES_DIR / "README.md", ROOT / "skill" / "SKILL.md"):
+    for req in (DOMAINS_DIR, ORACLES_YAML, ROLES_YAML, INDEX_YAML, TREES_DIR / "README.md", ROOT / "skill" / "SKILL.md"):
         if not req.exists():
             sys.exit(f"Missing required artifact: {req}")
 
@@ -83,9 +85,13 @@ def main() -> None:
 
     seen_ids: set[str] = set()
     by_dom: Counter[str] = Counter()
+    dom_envs: dict[str, str] = {}
+    role_counts: Counter[str] = Counter()
+    geo_counts: Counter[str] = Counter()
     total_cp = 0
     total_inf = 0
     total_s3 = 0
+    total_cue = 0
 
     for p in domain_files:
         raw_txt = p.read_text(encoding="utf-8")
@@ -100,6 +106,11 @@ def main() -> None:
         dom = doc.get("domain")
         if dom != p.stem:
             errors.append(f"{p.name}: domain header `{dom}` != filename stem `{p.stem}`")
+        env_val = doc.get("env")
+        if env_val not in VALID_ENVS:
+            errors.append(f"{p.name}: invalid or missing env {env_val!r}")
+        else:
+            dom_envs[dom] = env_val
         walls = doc.get("walls")
         if not isinstance(walls, list) or not walls:
             errors.append(f"{p.name}: empty or non-list walls")
@@ -134,10 +145,21 @@ def main() -> None:
                 errors.append(f"{cid}: invalid proof_mode {pm}")
             if "stpa" in w and w["stpa"] not in VALID_STPA:
                 errors.append(f"{cid}: invalid stpa {w['stpa']}")
-            if "geo" in w and (not isinstance(w["geo"], str) or not w["geo"].strip()):
-                errors.append(f"{cid}: invalid geo {w['geo']!r}")
-            if "role" in w and (not isinstance(w["role"], str) or not w["role"].strip()):
-                errors.append(f"{cid}: invalid role {w['role']!r}")
+            if "geo" in w:
+                if not isinstance(w["geo"], str) or not w["geo"].strip():
+                    errors.append(f"{cid}: invalid geo {w['geo']!r}")
+                else:
+                    geo_counts[w["geo"].strip()] += 1
+            if "role" in w:
+                if not isinstance(w["role"], str) or not w["role"].strip():
+                    errors.append(f"{cid}: invalid role {w['role']!r}")
+                else:
+                    role_counts[w["role"].strip()] += 1
+            if "cue" in w:
+                if not isinstance(w["cue"], str) or len(w["cue"].strip()) < 15:
+                    errors.append(f"{cid}: invalid or shallow cue {w['cue']!r}")
+                else:
+                    total_cue += 1
             if int(w["surprisal"]) == 3:
                 d_s3 += 1
             src = str(w["src"])
@@ -184,6 +206,27 @@ def main() -> None:
     total_walls = total_cp + total_inf
     if idx_doc.get("stats", {}).get("total_walls") != total_walls:
         errors.append(f"index.yaml total_walls ({idx_doc.get('stats', {}).get('total_walls')}) != actual ({total_walls})")
+    if idx_doc.get("roles") != "data/roles.yaml":
+        errors.append("index.yaml missing `roles: data/roles.yaml` pointer")
+    for p_slug, p_doms in (idx_doc.get("pillars") or {}).items():
+        for d_slug, d_meta in (p_doms or {}).items():
+            d_env = (d_meta or {}).get("env")
+            if d_env not in VALID_ENVS or d_env != dom_envs.get(d_slug):
+                errors.append(f"index.yaml env mismatch on {d_slug}: {d_env!r} vs {dom_envs.get(d_slug)!r}")
+
+    roles_raw = ROLES_YAML.read_text(encoding="utf-8")
+    if FORBIDDEN_INJECTION_RE.search(roles_raw):
+        errors.append("data/roles.yaml contains forbidden hidden Unicode/HTML token")
+    roles_doc = load_yaml(ROLES_YAML)
+    r_stats = roles_doc.get("stats", {})
+    if r_stats.get("total_role_walls") != sum(role_counts.values()) or r_stats.get("unique_roles") != len(role_counts):
+        errors.append("data/roles.yaml role stats mismatch")
+    if r_stats.get("total_geo_walls") != sum(geo_counts.values()) or r_stats.get("unique_geos") != len(geo_counts):
+        errors.append("data/roles.yaml geo stats mismatch")
+    if set((roles_doc.get("roles") or {}).keys()) != set(role_counts.keys()):
+        errors.append("data/roles.yaml role keys mismatch")
+    if set((roles_doc.get("geos") or {}).keys()) != set(geo_counts.keys()):
+        errors.append("data/roles.yaml geo keys mismatch")
 
     tree_files = sorted(TREES_DIR.glob("*.yaml"))
     if len(tree_files) < 4:
@@ -214,8 +257,13 @@ def main() -> None:
             errors.append(f"EPISTEMIC_AUDIT.md missing link to {rel}")
 
     for required_doc in ("THESIS.md", "SOURCES.md", "BENCHMARK.md", "EPISTEMIC_AUDIT.md", "trees/README.md", "skill/SKILL.md"):
-        if not (ROOT / required_doc).exists():
+        doc_path = ROOT / required_doc
+        if not doc_path.exists():
             errors.append(f"Missing {required_doc}")
+        else:
+            dtxt = doc_path.read_text(encoding="utf-8")
+            if ".jsonl" in dtxt:
+                errors.append(f"{required_doc}: stale .jsonl reference found")
 
     stray_root_py = sorted(p.name for p in ROOT.glob("*.py"))
     if stray_root_py:
@@ -229,9 +277,9 @@ def main() -> None:
 
     print(
         f"ALL CHECKS PASSED (PURE YAML): {total_walls:,} 100% primary-blood walls across {len(domain_files)} YAML files "
-        f"({total_cp:,} code_provable + {total_inf:,} informal_only | {total_s3:,} Diamond S3) + "
-        f"{oracle_total:,} Layer-0 oracles in data/oracles.yaml + {len(tree_files)} native YAML trees + "
-        f"data/index.yaml ({idx_lines} lines) + zero JSONL/CLI bloat + anti-injection verified."
+        f"({total_cp:,} code_provable + {total_inf:,} informal_only | {total_s3:,} Diamond S3 | cue:{total_cue:,}) + "
+        f"{oracle_total:,} Layer-0 oracles in data/oracles.yaml + {len(role_counts)} roles/{len(geo_counts)} geos in data/roles.yaml + "
+        f"{len(tree_files)} native YAML trees + data/index.yaml ({idx_lines} lines) + zero JSONL/CLI bloat + anti-injection verified."
     )
 
 

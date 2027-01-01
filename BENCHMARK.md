@@ -3,7 +3,7 @@
 > **TL;DR (Brutally Honest Results):**
 > - **Naive "Cage-First" prompting FAILS (`0 / 10` wins, `16.5 / 40` — worse than Vanilla `21.3 / 40`)** because dumping 10 narrow walls *before* drafting induces **Cage Tunnel Vision** (the solver spends its token budget chasing niche walls and drops core architecture) and **Bounded Prosecutor Blindness** (the prosecutor checks only the 10 boxes and exits early with `0 violations` in 9/10 tasks).
 > - **Fixing the workflow to `Draft → Hybrid Negative-Space Prosecutor → Repair` (Experiment 2, Paired CRN)** recovers **`+9.7 points` (`16.5 → 26.2`)**, **crushes Vanilla (`26.2` vs `21.3`)**, ties full open Adversarial Self-Critique **`5–5`** at strict equal compute & word count (`26.2` vs `26.4`), **beats Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and wins by **`+5` to `+10` points** in high-scar regulatory/financial/bio domains (Distressed Turnaround/SEC, Pharma GMP, Cross-Border Tax/Equity).
-> - **Why `negative-space` enforces `Draft → Hybrid Prosecutor → Repair`** in `skill/SKILL.md` — and separates machine-checkable rules into `data/oracle_routes.jsonl` (Layer 0: run deterministic CLI tools instead of prose).
+> - **Why `negative-space` enforces `Draft → Hybrid Prosecutor → Repair`** in [`skill/SKILL.md`](skill/SKILL.md) — and separates machine-checkable rules into [`data/oracles.yaml`](data/oracles.yaml) (Layer 0: run deterministic CLI tools instead of prose). *(Note: Experiments 1–2 below were executed on the v1 corpus snapshot with automated FTS5 retrieval and established the execution architecture now carried forward in pure-YAML `v6.0.0`.)*
 
 ---
 
@@ -77,11 +77,11 @@ To test the architectural fix with **zero confounds**, we ran a strict **Paired 
 
 ---
 
-## Key Takeaways Built Directly Into `negative-space v1.0`
+## Key Takeaways Built Directly Into `negative-space` (`skill/SKILL.md`)
 
 1. **Never replace broad drafting with a narrow pre-generation wall dump.** Naive Cage-First drops `-4.8` points *below* 1-turn Vanilla. Always run **Draft → Hybrid Negative-Space Prosecutor → Structural Repair**.
 2. **Where `negative-space` shines brightest:**
    - **High-scar regulatory, legal, financial, tax, and physical/bio regimes** (`T04 +10`, `T06 +5`, `T07 +5`) where pretraining smooths over statutory and operational traps.
-   - **Private / project-local CEGIS scars (`.negspace/local.jsonl`)** — production outages, customer deal killers, and internal failure modes that **no** frontier model ever saw in pretraining, so pure Self-Critique has `0%` recall on them.
+   - **Private / project-local CEGIS scars (`.negspace/local.yaml`)** — production outages, customer deal killers, and internal failure modes that **no** frontier model ever saw in pretraining, so pure Self-Critique has `0%` recall on them.
    - **Complementarity:** Across nearly every task, the blind judge noted that Open Critique and Hybrid NS caught *distinct, complementary* pockets of catastrophic traps.
-3. **Where prose walls do NOT belong (Rule 0):** Machine-checkable code/math/security/SQL invariants (`slither`, `semgrep`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `lean4`, `stockfish`) are now **removed from `data/constraints.jsonl`** and routed via `data/oracle_routes.jsonl` so agents execute real deterministic verifiers instead of reading prose.
+3. **Where prose walls do NOT belong (Rule 0 / Shingo *Poka-Yoke*):** Machine-checkable code/math/security/SQL invariants (`slither`, `semgrep`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `lean4`, `stockfish`) are **offloaded out of `data/domains/*.yaml`** and routed via [`data/oracles.yaml`](data/oracles.yaml) so agents execute real deterministic verifiers instead of reading prose.

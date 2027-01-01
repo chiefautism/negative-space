@@ -1,5 +1,6 @@
 domain: accounting_audit_forensics_tax
 pillar: 03-business-and-markets
+env: kind
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
@@ -16,6 +17,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A pre-profit fintech or tech-enabled services startup draws senior secured credit facilities alongside equity rounds to fund recurring operating losses and working-capital gaps.
+    cue: Debt covenants require minimum cash balances above two quarters of burn alongside hard monthly principal amortization.
     forbid: NEVER use senior secured debt facilities to finance negative gross margins or recurring operating burn rather than self-liquidating working capital or revenue-backed assets with >2.0x debt-service coverage.
     unless: Debt is structured as a non-recourse SPV receivables warehouse where borrower defaults are ring-fenced from the parent operating entity.
     instead: Restrict debt exclusively to ring-fenced asset-backed facilities with matched maturities, maintain unrestricted cash exceeding 100% of total debt principal until EBITDA turns positive, and model 300+ bps rate-shock covenants.
@@ -30,6 +32,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A C-corporation conducts a company-funded tender offer, founder buyback, or share repurchase around a primary equity issuance.
+    cue: Cap table ledger shows founder redemptions or tender buybacks scheduled within 12 months of a priced preferred round.
     forbid: "DO NOT execute company-funded share redemptions exceeding >2% of a shareholder's stock (and >$10,000) within 2 years before or after their issuance, or >5% of total corporate stock value within 1 year before or after any new QSBS issuance."
     unless: "The repurchase falls under Treas. Reg. §1.1202-2(d) disregarded exceptions (termination of an employee/director's services, death, disability, mental incompetency, or divorce) or remains at or below $10,000 / 2%."
     instead: Structure founder and employee liquidity as direct third-party stock purchases by investors rather than corporate redemptions, or restrict company buybacks to Treas. Reg. §1.1202-2(d) disregarded terminations, death, disability, or divorce.
@@ -44,6 +47,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A startup with significant prior cash or tax-basis assets raises a large Series B/C equity round that pushes aggregate gross assets past the statutory QSBS threshold at closing.
+    cue: Pre-money tax-basis balance sheet plus incoming Series B/C wire total sits within 10% of the $50M or $75M QSBS cap.
     forbid: DO NOT close a single-tranche equity financing whose incoming cash plus existing adjusted tax-basis assets exceeds the $50M historical (or $75M post-OBBBA 2025) IRC §1202(d)(1) gross-asset ceiling immediately after issuance.
     unless: The company raises non-equity debt that does not constitute a stock issuance, or the equity tranche closes before aggregate cash plus tax-basis assets exceed the statutory $50M/$75M cap.
     instead: Split the equity financing so an initial tranche closes strictly below the $50M/$75M aggregate gross-asset limit and obtain a pre-closing adjusted tax-basis balance sheet certification before wiring the mega-round.
@@ -58,6 +62,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: An employee exercises Incentive Stock Options (early or vested) after the 409A FMV has climbed substantially above the strike price without simultaneous cash liquidity.
+    cue: Exercise confirmation and 409A schedule show a six-figure ISO spread over strike with no liquidity before December 31.
     forbid: DO NOT exercise ISOs carrying a large 409A-to-strike spread and hold illiquid shares across December 31 without modeling your cash AMT liability and downside bankruptcy risk.
     unless: The exercised ISO shares are sold in a disqualifying disposition within the same calendar year, eliminating the AMT preference adjustment, or the spread stays within the annual AMT exemption.
     instead: Exercise ISOs only when the spread is near zero or inside modeled AMT exemption headroom (Compound / Secfi), or execute a same-calendar-year disqualifying disposition or tender sale to cover taxes.
@@ -72,6 +77,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A Delaware C-corp startup has authorized millions of shares (e.g., 10,000,000) and receives its annual franchise tax notice due March 1
+    cue: Delaware franchise tax portal notice bills $50,000+ under Authorized Shares while balance-sheet gross assets are tiny.
     forbid: "NEVER pay Delaware's default Authorized Shares Method franchise tax bill or miss the March 1 annual report deadline ahead of a financing."
     unless: The corporation has an unusually high ratio of total gross assets to issued shares where Authorized Shares actually yields a lower bill than Assumed Par Value Capital.
     instead: "Recalculate the tax online using Delaware's Assumed Par Value Capital Method using IRS Form 1120 Schedule L gross assets and issued shares before paying by March 1 to preserve Delaware Good Standing."
@@ -85,7 +91,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During audit sign-off or investment underwriting of a company facing active fraud and rescission litigation whose potential trial verdict exceeds balance-sheet liquidity.
+    cue: "Footnote contingency language pairs 'more likely than not to prevail' with an unquantified 'reasonably possible' loss range near or above net working capital."
     forbid: "DO NOT treat management and legal counsel's 'more likely than not' non-recovery footnote opinion and an unqualified audit report as sufficient protection against catastrophic loss from pending fraud or rescission suits."
+    unless: "The plaintiff's maximum statutory or contractual recovery plus legal fees is strictly below unencumbered cash, or a binding insurer assumes full defense and indemnity."
+    instead: Stress-test worst-case trial judgment plus appeal bond against liquid cash, and require a litigation escrow, capped indemnity, or adverse-judgment insurance before closing.
     why: "A preliminary 'more likely than not' non-recovery assessment in a financial statement footnote—even when accompanied by an unqualified audit report and independent investor legal diligence—does not prevent an adverse trial verdict from forcing the issuer into federal bankruptcy years before an appellate reversal can overturn the judgment."
     proof: "Sioux, Ltd. v. Coopers & Lybrand (5th Cir. Sept. 20, 1990) (Footnote 8 of Rapada Corp.'s October 31, 1980 statements opined management and counsel believed plaintiffs would more likely than not fail in the Ratner fraud/rescission litigation and Coopers & Lybrand issued an unqualified audit report; $5.6 million VC investors suffered insolvency losses when an April 1982 $13 million jury verdict drove Rapada into federal bankruptcy before the 5th Circuit reversed the judgment in Ratner v. Sioux Natural Gas Corp., 770 F.2d 512 (5th Cir. 1985))."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -96,7 +105,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Classifying revolving credit facility balances on the consolidated balance sheet where cash receipts sweep through a lock-box and the lender holds a subjective acceleration clause.
+    cue: "Credit agreement includes both 'lender may deem itself insecure' default language and a mandatory daily blocked-account sweep to the revolver."
     forbid: NEVER classify revolving credit borrowings as long-term debt when the credit agreement pairs a subjective acceleration clause with a traditional lock-box arrangement, even if stated maturity or automatic renewal extends beyond 12 months.
+    unless: The lender executes a binding written amendment waiving subjective acceleration or replacing the automatic lock-box sweep with borrower-controlled cash settlement.
+    instead: Classify the revolver as current short-term debt under ASC 470-10-45-5, or amend the credit agreement to remove either the subjective acceleration clause or the lock-box sweep.
     why: Under US GAAP (ASC 470-10-45-5), combining a subjective acceleration clause with a lock-box arrangement that automatically applies customer remittances to pay down the revolver makes the obligation effectively callable on demand, forcing short-term debt classification and triggering Item 4.02 non-reliance even when total liabilities, net income, equity, and cash flows are unchanged.
     proof: Star Equity Holdings, Inc. (CIK 0000707388, Form 8-K filed 2021-03-29) restated all periods from March 31, 2019 onward after reclassifying its Sterling National Bank revolver (maturing March 2024) and EdgeBuilder/Glenbrook Gerber Finance revolver (automatic annual renewal) from long-term to short-term debt due to paired subjective acceleration clauses and lock-box requirements.
     src: https://www.sec.gov/Archives/edgar/data/707388/000092189521000879/form8k09271004_03302021.htm
@@ -107,7 +119,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Preparing consolidated statements of cash flows under the indirect method when subsidiaries or monetary balances generate unrealized foreign currency remeasurement gains or losses.
+    cue: "The bottom 'effect of exchange rate changes on cash' line exceeds the plausible FX swing on average foreign cash balances held during the period."
     forbid: "NEVER park unrealized foreign-exchange gains and losses inside the bottom 'Effect of exchange rate changes on cash' cash-flow line instead of reconciling them within 'Net cash flows used in operating activities'."
+    unless: The FX adjustment reflects solely the period-end translation of foreign-currency cash and cash equivalents rather than intercompany or non-cash monetary remeasurement.
+    instead: Reconcile non-cash unrealized FX transaction gains and losses inside Operating Activities, limiting the bottom cash-flow line strictly to FX translation on cash balances.
     why: Only the translation effect of exchange rate changes on cash and cash equivalents held in foreign currencies belongs in the bottom cash-reconciliation line; non-cash unrealized FX transaction/remeasurement gains and losses included in net loss must be reversed inside Operating Activities, or Operating Cash Flow is materially misstated even though ending cash and the balance sheet are unaffected.
     proof: "SmartKem, Inc. (CIK 0001817760, Form 8-K filed 2022-08-15) issued an Item 4.02 non-reliance notice covering its FY2021 Form 10-K and Form 10-Qs from March 31, 2021 through March 31, 2022 because placing unrealized FX gains/losses in 'Effect of exchange rate changes on cash' instead of operating cash flows overstated net cash used in operating activities across every period."
     src: https://www.sec.gov/Archives/edgar/data/1817760/000110465922091420/tm2223484-1_8k.htm
@@ -118,7 +133,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Allocating legal, advisory, or administrative expenditures incurred alongside a convertible preferred stock financing on interim or annual financial statements.
+    cue: General corporate legal retainers, audit fees, or executive time allocations are coded to an equity-issuance contra-APIC suspense account during the quarter.
     forbid: NEVER capitalize or net general operating costs against equity proceeds as stock issuance costs when issuing convertible preferred stock.
+    unless: Vendor invoices are itemized, strictly contingent on or directly attributable to the equity issuance, and would not have been incurred absent the financing.
+    instead: Capitalize against APIC only documented third-party underwriting, legal, and filing fees strictly incremental to closing the offering; expense all internal and ongoing costs.
     why: Only specific incremental costs directly attributable to a successful equity offering may reduce additional paid-in capital/proceeds; classifying ongoing or non-incremental expenses as issuance costs shifts period expenses off the income statement into equity, understating operating loss and triggering an Item 4.02 restatement despite zero change in cash.
     proof: Titan Pharmaceuticals, Inc. (CIK 0000910267, Form 8-K filed 2024-04-01) issued an Item 4.02 non-reliance notice on its Q3 2023 Form 10-Q after year-end audit review revealed $406,000 had been inappropriately classified as equity issuance costs for Series AA Convertible Preferred Stock instead of operating expense for the three- and nine-month periods ended September 30, 2023.
     src: https://www.sec.gov/Archives/edgar/data/910267/000182912624002106/titanpharma_8k.htm
@@ -129,7 +147,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Recording R&D vendor retainers, clinical trial deposits, or advance service billings during interim quarterly closes before goods are delivered or services performed.
+    cue: Quarterly R&D expense spikes sharply in the exact month large CRO retainers or manufacturing reservation deposits are wired, before patient enrollment or delivery.
     forbid: NEVER expense upfront vendor or clinical service payments immediately into R&D during quarterly closes without testing whether future economic benefits require Prepaid Asset capitalization.
+    unless: The advance is non-refundable for completed milestone work or represents sunk costs with zero measurable future economic benefit under ASC 730.
+    instead: Match every R&D vendor advance against signed SOW milestones and delivery receipts at quarter-end, capitalizing unperformed deposits as Prepaid Assets until service delivery.
     why: Cash disbursement does not govern expense recognition under accrual GAAP; expensing unconsumed advances front-loads R&D burn into earlier quarters and understates current/other assets on the balance sheet, forcing multi-quarter Item 4.02 restatements at year-end audit even when ending cash is identical.
     proof: Annovis Bio, Inc. (CIK 0001477845, Form 8-K filed 2023-03-06) declared non-reliance on all three 2022 Form 10-Q filings (March 31, June 30, and September 30, 2022) after its year-end close revealed material amounts had been expensed as R&D that should have been classified as prepaid assets and other assets.
     src: https://www.sec.gov/Archives/edgar/data/1477845/000110465923029078/tm238624d1_8k.htm
@@ -140,7 +161,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Accounting for SPAC public common stock subject to possible redemption upon future events outside the issuer's control under ASC 480-10-S99."
+    cue: The SPAC balance sheet shows exactly $5,000,001 of permanent equity carved out of public redeemable shares alongside a shrinking APIC balance.
     forbid: "NEVER classify any portion of SPAC IPO or overallotment redeemable common stock as permanent equity based on a charter's $5,000,001 minimum net tangible assets threshold."
+    unless: "Share redemption is strictly within the issuer's sole corporate control with no charter, tender-offer, or liquidation trigger forcing cash payout to holders."
+    instead: Record 100% of SPAC public shares carrying outside-control redemption rights in mezzanine temporary equity at full redemption value under ASC 480-10-S99.
     why: "Because redemption is triggered by events outside the SPAC's control, ASC 480-10-S99 requires 100% of redeemable shares to be carried in temporary equity at redemption value; excluding a charter net-tangible-asset slice misstates permanent vs. mezzanine equity, APIC, and accumulated deficit, invalidating the IPO balance sheet and subsequent 10-Qs."
     proof: Global Consumer Acquisition Corp (CIK 0001846288, SEC Form 8-K filed 2021-11-24) restated its June 28, 2021 balance sheet and June 30, 2021 Form 10-Q after initially carving out permanent equity under its $5,000,001 charter threshold instead of recording all redeemable shares in temporary equity against APIC, accumulated deficit, and common stock.
     src: https://www.sec.gov/Archives/edgar/data/1846288/000110465921143642/tm2133749d1_8ka.htm
@@ -151,7 +175,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Restating or adjusting balance sheet equity classification between permanent equity and ASC 480-10-S99 temporary equity for redeemable SPAC shares.
+    cue: A restatement memo reclassifies millions between permanent and temporary equity while the EPS numerator and share-class allocation schedule remain untouched.
     forbid: NEVER reclassify SPAC redeemable common shares from permanent equity to temporary equity without recalculating and reallocating net income or loss in EPS across share classes.
+    unless: The entity has a single class of shares with identical dividend, liquidation, and redemption rights and zero mezzanine-equity remeasurement.
+    instead: Recompute basic and diluted EPS under the two-class or proportional allocation method across redeemable and non-redeemable share classes whenever equity classification shifts.
     why: Changing redeemable common stock to temporary equity alters the contractual participation rights and two-class/proportional earnings allocation mechanics; leaving historical EPS unadjusted leaves reported net income or loss per share misallocated across classes even though net income itself did not change.
     proof: Global Consumer Acquisition Corp (CIK 0001846288, SEC Form 8-K filed 2021-11-24) was forced to restate its earnings per share calculation to allocate net income (loss) proportionally evenly in connection with reclassifying its redeemable common stock to temporary equity.
     src: https://www.sec.gov/Archives/edgar/data/1846288/000110465921143642/tm2133749d1_8ka.htm
@@ -162,7 +189,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Recognizing revenue and direct costs on month-to-month equipment leases commencing throughout a calendar month under ASC 840 or ASC 842.
+    cue: Monthly lease revenue spikes abnormally on the last three business days of a quarter whenever new equipment deliveries are billed full-month upfront.
     forbid: NEVER recognize full monthly lease revenue or expense direct costs upfront in the billing month for mid-month leases solely because early termination does not entitle the lessee to a refund.
+    unless: Lease commencement and billing periods align strictly with calendar month boundaries, leaving zero unperformed service days crossing period-end.
+    instead: Amortize monthly lease billings and matching direct fulfillment costs on a daily straight-line pro-rata schedule across the start and end dates spanning month-end.
     why: Contractual entitlement to the full monthly payment regardless of early termination does not accelerate the lease service period; both ASC 840 and ASC 842 mandate straight-line (daily pro-rata) recognition of lease revenue and matching deferral of direct costs across month-end.
     proof: Viemed Healthcare, Inc. (VMD, CIK 0001729149, SEC Form 8-K filed 2020-03-03) restated its Q2 and Q3 2019 financial statements after recognizing full monthly durable medical equipment rental revenue in the billing month instead of deferring and recognizing both net revenues and associated direct costs on a daily pro-rata (straight-line) basis under ASC 840 and ASC 842.
     src: https://www.sec.gov/Archives/edgar/data/1729149/000172914920000002/form8-kq42019earningsrelea.htm
@@ -173,7 +203,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When contesting a multi-quarter 26 U.S.C. § 6672 trust fund assessment in the U.S. Court of Federal Claims under the divisible-tax partial-payment rule.
+    cue: A refund complaint attaches a single tax deposit receipt while challenging an IRS Form 2751 or assessment notice listing four or more delinquent quarters.
     forbid: "DO NOT pay only a single quarter's one-employee trust fund tax when suing for a § 6672 refund covering multiple delinquent quarters, or assume a partial payment shields the rest from counterclaim."
+    unless: The IRS assessment covers only one tax quarter, or the taxpayer has already paid the entire assessed § 6672 penalty balance in full prior to suing.
+    instead: "Pay one employee's withheld trust-fund tax for every single contested quarter before filing the refund suit, and reserve liquidity for an immediate full-balance counterclaim."
     why: "Employment trust fund taxes are divisible per quarter and per employee, requiring payment of one employee's withheld tax for each contested quarter (all four quarters of 2009 in Noffke), and filing the refund complaint immediately triggers a government counterclaim for the entire unpaid assessment balance."
     proof: "Noffke v. United States, No. 14-106T (Court of Federal Claims, 2016-12-13): Mark V. Noffke paid the trust fund portion for one employee for each of Q1, Q2, Q3, and Q4 2009 for BOOMj.com, Inc. to sue for refund, triggering a government counterclaim for all unpaid portions."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -184,7 +217,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a § 6672 plaintiff attempts to prove that payments or a settlement by a third-party co-responsible officer should reduce the plaintiff's own penalty liability."
+    cue: "Litigation strategy hinges on a Rule 37 motion to compel a co-officer's personal Form 1040 or Offer in Compromise file rather than corporate payment records."
     forbid: "DO NOT rely on civil discovery motions in a § 6672 refund suit to compel production of a co-responsible individual's personal federal tax transcripts."
+    unless: The co-responsible individual executes a valid IRS Form 8821 or written § 6103 consent explicitly authorizing release of their personal return information.
+    instead: "Request the corporate entity's payroll tax transcripts and a 26 U.S.C. § 6103(e)(9) disclosure of the co-responsible officer's liability and collection status instead."
     why: "Third-party federal tax transcripts are protected return information under 26 U.S.C. § 6103; under 26 U.S.C. § 6103(e)(9), the government satisfies disclosure by providing the corporate entity's transcripts and stating the co-responsible party's collection/liability status, causing motions to compel—even for in camera review—to be denied."
     proof: "Jenkins v. United States (Court of Federal Claims, 2009-12-14): court denied Timothy L. Jenkins's motion to compel Gary Puckrein's federal tax transcripts under 26 U.S.C. § 6103 after the government produced DDI's corporate transcripts and a § 6103(e)(9) disclosure."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -195,7 +231,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When multiple corporate officers are assessed under 26 U.S.C. § 6672 for the same unpaid corporate payroll taxes and one officer settles via an Offer in Compromise.
+    cue: "Co-officer counsel circulates an accepted IRS Offer in Compromise notice as proof that the government's joint-and-several trust-fund claim is extinguished."
     forbid: "NEVER assume a co-responsible officer's IRS Offer in Compromise reducing that officer's § 6672 liability to zero eliminates or reduces your own § 6672 assessment."
+    unless: Total cash actually collected by the IRS from all co-responsible officers and the corporation equals or exceeds 100% of the underlying unpaid trust-fund principal.
+    instead: Track the unpaid corporate trust-fund principal balance directly and negotiate your own independent IRS payment plan, Offer in Compromise, or reasonable-cause defense.
     why: "An Offer in Compromise that reduces one co-responsible officer's personal § 6672 liability to zero does not extinguish the underlying unpaid corporate withholding tax or bar the IRS from pursuing and levying another responsible officer for the full unpaid trust fund penalty."
     proof: "Jenkins v. United States (Court of Federal Claims, 2009-12-14): although co-officer Gary Puckrein entered an offer in compromise reducing his § 6672 liability for Dialogue Diaspora, Inc. to zero, the IRS collected the § 6672 penalty against Timothy L. Jenkins by levy."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -206,7 +245,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an individual debtor with a large disputed IRS § 6672 assessment files Chapter 13 and objects to the IRS proof of claim.
+    cue: "Draft Chapter 13 schedules mark a six-figure IRS responsible-person proof of claim as 'contingent/unliquidated ($0)' solely to squeeze under the debt ceiling."
     forbid: DO NOT file Chapter 13 personal bankruptcy assuming a disputed § 6672 IRS trust fund claim is excluded from statutory Chapter 13 eligibility debt limits.
+    unless: Combined noncontingent liquidated unsecured debts—including the entire disputed § 6672 assessment—remain strictly below the statutory 11 U.S.C. § 109(e) cap.
+    instead: Add the full asserted § 6672 IRS claim to noncontingent unsecured debt when testing 11 U.S.C. § 109(e) eligibility, or resolve the tax objection or file Chapter 11 instead.
     why: "Under 11 U.S.C. § 109(e), an IRS § 6672 responsible-person claim counts toward statutory Chapter 13 debt ceilings regardless of whether it is classified as secured or unsecured; if the debtor's claim objection is overruled, the allowed debt immediately disqualifies the debtor from Chapter 13 relief."
     proof: "In re Bourque, 153 B.R. 87 (Bankr. D. Mass. 1993-04-12): Janice T. Bourque listed a disputed $364,414.20 IRS claim and the IRS filed a $390,046.41 § 6672 proof of claim for COPYQUIK, INC.; the court noted overruling her objection would render her ineligible for Chapter 13 under 11 U.S.C. § 109(e)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -217,7 +259,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When preparing Chapter 7 bankruptcy schedules or adversary dischargeability complaints for officers personally assessed for a corporation's unpaid retail sales taxes."
+    cue: Debtor schedules list a state board of equalization officer-liability bill alongside general trade credit cards as an ordinary dischargeable unsecured debt.
     forbid: NEVER schedule a state responsible-officer corporate sales tax assessment as a dischargeable general unsecured debt in Chapter 7 without accounting for 11 U.S.C. § 507(a)(7)(E) excise-tax priority.
+    unless: The state tax assessment is strictly a non-priority penalty outside the statutory lookback window or unrelated to gross-receipts/sales excise taxes.
+    instead: Classify state responsible-officer retail sales tax assessments as priority nondischargeable excise taxes under 11 U.S.C. §§ 507(a) and 523(a)(1)(A) in bankruptcy planning.
     why: "Even though the liability is imposed derivatively on officers under a state responsible-officer statute rather than directly on the retail sale, bankruptcy appellate courts classify it as an \"excise tax\" under 11 U.S.C. § 507(a)(7)(E), making it nondischargeable under 11 U.S.C. § 523(a)(1)(A)."
     proof: "George v. California State Board of Equalization (In re George), 95 B.R. 718 (B.A.P. 9th Cir. 1989), affirming summary judgment that a $10,935.28 Cal. Rev. & Tax. Code § 6829 responsible-officer liability was an \"excise tax\" under § 507(a)(7)(E) and nondischargeable under § 523(a)(1)(A)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -228,7 +273,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an industry joint board or educational trust fund created under a collective bargaining agreement makes direct cash payments to covered workers.
+    cue: "Joint-board trust bylaws describe cash payments to trainees or displaced members as 'educational grants' while skipping W-4 collection and payroll withholding."
     forbid: NEVER disburse worker stipends or program payments from a union or multi-employer collective-bargaining trust fund without income tax withholding on the belief that trust status exempts the payer.
+    unless: The IRS has issued an explicit written determination letter classifying the disbursement as a tax-exempt scholarship, welfare benefit, or bona fide reimbursement.
+    instead: Withhold federal income and payroll taxes at source on all union or joint-trust worker cash stipends and file Forms W-2 or 1099 unless an explicit IRC exemption applies.
     why: The IRS can assess the trust fund directly for multi-year unwithheld income taxes, statutory interest, and failure-to-withhold penalties across every recipient payment, leaving the fund liable for the full uncollected tax burden.
     proof: In re Educational Fund of the Electrical Industry v. United States, 426 F.2d 1053 (2d Cir. 1970), upholding $168,338.53 (less $45.76) in assessed withholding taxes, interest, and penalties for 1958–1961 against a Local 3 IBEW/employer joint educational trust fund.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -239,7 +287,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a payer or trust fund seeks recovery in district court of previously paid IRS assessments for unwithheld income taxes on worker disbursements.
+    cue: "Refund litigation brief argues 'most recipients probably filed taxes' or offers statistical sampling rather than individual payee return records."
     forbid: DO NOT litigate a refund claim for assessed payroll withholding taxes, interest, and penalties unless you can prove for each individual recipient that the payee reported the payment and paid the income tax due.
+    unless: You hold individualized documentary proof for each claimed payee showing the specific disbursement was reported on their return and the resulting income tax was paid.
+    instead: Collect signed recipient tax-payment affidavits or IRS transcript proof on a payee-by-payee basis before suing for abatement of unwithheld payroll taxes.
     why: Courts reject aggregate refund theories once withholding was required; relief from the withholding tax assessment is strictly limited on a recipient-by-recipient basis to the exact tax attributable to payments affirmatively proven at trial to have been self-reported and paid by the payee.
     proof: In re Educational Fund of the Electrical Industry v. United States, 426 F.2d 1053 (2d Cir. 1970), affirming dismissal of a $168,338.53 refund suit except for $45.76 attributable to a single $140 payment proven at trial to have been reported and paid by that one individual.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -250,7 +301,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When holding cryptocurrency across a chain split or hard fork where you gain dominion and control over the forked asset at a non-zero fair market value.
+    cue: Tax software excludes air-dropped or hard-forked tokens from annual ordinary-income schedules solely because no sell or swap transaction occurred.
     forbid: DO NOT assume hard-forked cryptocurrency carries zero current-year tax liability simply because you have not sold or unloaded the new coins.
+    unless: You lack private-key dominion and control over the forked asset during the tax year, or the forked tokens have verifiable zero market value at receipt.
+    instead: Track exact fork-block timestamps, record fair market value at the moment of dominion and control, and reserve USD cash for ordinary income tax on receipt.
     why: Under IRS guidance, tax is triggered at receipt of the new asset rather than at sale, leaving holders owing ordinary income tax at their marginal rate in USD even if they still hold illiquid or crashing forked coins.
     proof: "HN veteran nothanks1 in \"IRS issues additional guidance on tax treatment for cryptocurrency\" (id=21206142), noting holders of unsold BTG and BSV bags owe marginal income tax in USD regardless of whether they unloaded the coins."
     src: https://news.ycombinator.com/item?id=21206142
@@ -261,7 +315,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Capacity-credit SaaS models recognizing revenue under ASC 606 upon consumption while granting unused-credit rollover rights at renewal.
+    cue: cRPO bookings accelerate while metered usage telemetry flattens and sales reps concede renewal credit-rollover extensions to close quarters.
     forbid: DO NOT treat Remaining Performance Obligations (RPO) in prepaid credit contracts as a deterministic 12-month revenue waterfall.
+    unless: Contracts carry strict use-it-or-lose-it expiration dates with zero rollover rights and historical burn rates match linear contract pacing.
+    instead: Model revenue from telemetry-tracked credit burn velocity, adjusted for customer deployment lag and contractual rollover expiration dates, rather than headline RPO.
     why: Unlike ratable seat subscriptions, ASC 606 defers revenue until credits are actually burned; delayed customer deployment and renewal rollover clauses push recognized revenue out past the original contract period, breaking cRPO conversion models.
     proof: "Snowflake's Form 10-K explicitly warns investors that RPO is driven by customer consumption and not indicative of future product revenue growth, citing slower-than-expected drawdowns and credit rollover clauses upon renewal."
     src: https://investors.snowflake.com/financials/quarterly-results/default.aspx
@@ -272,7 +329,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a vertical POS or SaaS PayFac charges merchants a uniform blended flat fee while absorbing underlying Visa/Mastercard interchange schedules.
+    cue: Blended payment take rate stays constant while net payment gross margin shrinks each quarter as consumer Visa Signature/Infinite share rises.
     forbid: DO NOT underwrite embedded payment gross margins on a fixed flat card rate without stress-testing rewards-card mix shifts and debit interchange cap vacatur.
+    unless: Merchant contracts use pass-through Interchange-Plus pricing or automatically reprice whenever card-network interchange schedules or debit caps change.
+    instead: Price flat merchant rates with an interchange-plus fallback or tier buffer, and model card-mix drift toward rewards credit cards plus uncapped debit scenarios.
     why: "Interchange varies steeply by card tier while flat merchant pricing stays fixed: consumer shifts toward premium rewards cards destroy two-thirds of residual spread on identical tickets, and judicial vacatur of Regulation II debit caps threatens the entire debit cross-subsidy."
     proof: "Elriz Technology's Oct 2026 Visa USA interchange audit on a $20 lunch at Square Free's 2.6%+$0.15 ($0.67 fee) shows capped big-bank debit ($0.23 Reg II interchange) leaves $0.44 residual, whereas Visa Signature (2.6% = $0.52) leaves just $0.15 (-66%); the Eighth Circuit vacated Reg II's cap in late 2026."
     src: https://elriztechnology.com/blog/how-pos-companies-make-money/
@@ -283,7 +343,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a HaaS or RaaS contract dedicates identifiable physical hardware at a customer site in exchange for multi-year periodic payments.
+    cue: Investor decks quote 80% SaaS gross margins on bundled hardware-plus-software contracts while serial-numbered equipment sits at customer sites under multi-year minimums.
     forbid: NEVER report bundled HaaS or RaaS subscription fees as pure SaaS ARR or assume straight-line service accounting without auditing contracts for ASC 842 embedded leases.
+    unless: The vendor retains substantive substitution rights over deployed hardware or the customer lacks exclusive control over how and when the physical asset operates.
+    instead: Audit customer agreements under ASC 842 for identified-asset lease criteria, separate hardware lease revenue from software service revenue, and track asset depreciation in COGS.
     why: "Dedicated hardware triggers ASC 842 lessor accounting: Sales-Type classification recognizes hardware revenue and COGS upfront (turning ARR into a financing receivable), while Operating Lease classification keeps hardware depreciating inside COGS, compressing margins below SaaS 70-80% benchmarks and prompting debt-like EV adjustments."
     proof: Hardfin, PwC, and Aventis Advisors ASC 842 analyses show lessor classification splits HaaS deals between upfront Sales-Type COGS/revenue and balance-sheet Operating Lease depreciation, while public RaaS 10-K filings embed hardware depreciation in Cost of Revenues.
     src: https://blog.hardfin.com/hardware-as-a-service-haas-accounting-the-3-standards-your-finance-team-needs-to-know
@@ -294,7 +357,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Transitioning a BNPL portfolio from ~39-day Pay-in-4 receivables to 6–24 month interest-bearing loans retained on balance sheet.
+    cue: Loan originations and GMV double quarter-over-quarter while GAAP net losses widen sharply due to front-loaded credit loss provisions outpacing accrued interest.
     forbid: NEVER scale held-for-investment multi-month BNPL installment loans off short-duration Pay-in-4 working-capital assumptions without reserving equity for upfront CECL provisioning lag.
+    unless: Loans are classified as held-for-sale at origination with binding forward-flow purchase commitments that transfer credit risk off balance sheet immediately.
+    instead: Model day-one lifetime CECL loss reserves against equity capital for every multi-month loan cohort before scaling originations, or offload loans via forward-flow sales.
     why: Under CECL accounting, 100% of lifetime expected credit losses must be expensed at origination on day one while interest income accrues linearly over 6–24 months; accelerating loan originations mechanically widens GAAP losses and consumes regulatory/equity capital before yield arrives.
     proof: Klarna swung to ~$1.65B in operating losses in 2022 with credit provisions peaking near ~0.96% of GMV during rapid expansion before tight underwriting resets compressed provisions to 0.45%–0.72% of GMV, yet still posted a $273M net loss in FY2025.
     src: https://sacra.com/c/klarna/
@@ -305,7 +371,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Transitioning active mid-year W-2 employees from a client entity into a traditional (non-CPEO) PEO or staffing co-employment arrangement.
+    cue: Staffing proposal quotes mid-year employee onboarding without attaching an IRS CPEO certification letter or budgeting employer FICA/FUTA resets.
     forbid: DO NOT migrate client employees onto a non-certified PEO or staffing W-2 mid-calendar-year without pricing or preventing statutory FICA/FUTA wage-base resets.
+    unless: The PEO holds active IRS Certified PEO status under IRC § 3515 or qualifies as a statutory successor employer under § 3121(a)(1) asset-acquisition rules.
+    instead: Schedule W-2 PEO migrations strictly for January 1, or verify the provider holds active IRS Certified PEO (IRC § 3515) status guaranteeing wage-base continuity.
     why: Because a traditional uncertified PEO is treated as a separate legal employer lacking IRC § 3515 Certified PEO continuity rules, mid-year onboarding resets the annual Social Security (FICA) and FUTA taxable wage-base caps—causing duplicate employer payroll tax charges on high earners and employee over-withholding disputes that wreck client economics.
     proof: "IRS CPEO rules (IRC § 3515) and PEO tax analyses document that without Certified PEO status or predecessor-successor continuity, mid-year transfers restart annual FICA and FUTA wage-base caps ('double FICA')."
     src: https://www.trinet.com/insights/aca-fact-sheet-full-time-variable-hour-and-seasonal-employees
@@ -316,7 +385,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Carrying physical single-family homes as GAAP inventory on a corporate balance sheet across quarterly reporting cycles
+    cue: Financial model shows zero inventory impairment whenever average home prices rise 1%, ignoring a wide dispersion of underwater individual addresses.
     forbid: NEVER model iBuyer inventory on a portfolio-netted mark-to-market basis where winning properties offset underwater homes
+    unless: Homes are held in a fair-value investment vehicle under ASC 946 rather than as operating inventory under ASC 330 LCNRV rules.
+    instead: Compute LCNRV write-downs quarterly at the individual property address level, stress-testing downside tails without netting unrealized gains from appreciated homes.
     why: Under GAAP lower-of-cost-or-net-realizable-value (LCNRV), write-downs are recorded property-by-property into Cost of Revenue, expected gains on appreciated homes cannot offset losers, and valuation adjustments cannot be reversed upward if prices rebound.
     proof: "Opendoor's Form 10-K disclosures reflect property-by-property LCNRV accounting that forced $737M in non-offsettable, non-reversible inventory valuation adjustments in FY 2022."
     src: https://www.sec.gov/Archives/edgar/data/1801169/000180116923000024/open-20221231.htm
@@ -327,7 +399,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring tax elections for an active proprietary trader or high-frequency trading entity outside a corporate broker-dealer.
+    cue: High-turnover brokerage account racks up disallowed December wash-sale losses and short-term gains with no § 475(f) attachment on the April extension.
     forbid: NEVER miss the prior-year unextended tax-return due date to file an IRC § 475(f) mark-to-market election if you trade high-turnover equities in an individual or pass-through prop account.
+    unless: The trading account operates inside a newly formed entity within its initial 75-day election window, or the taxpayer ceases trading immediately to seek § 9100 relief.
+    instead: Attach the IRC § 475(f) mark-to-market election statement to the prior-year unextended return (or Form 4868 extension) by April 15, or adopt Form 3115 within 75 days for new entities.
     why: "Without a timely § 475(f) election (due by the prior year's unextended April return deadline, or 75 days from inception for new entities), wash-sale disallowances (IRC § 1091) and the $3,000 capital loss limit create phantom taxable income; continuing to trade past the deadline bars retroactive 9100 relief under Knish."
     proof: IRS IRC § 475(f) and Tax Court rulings Vines v. Commissioner (126 T.C. 279, relief granted because trading stopped) vs. Knish v. Commissioner (T.C. Memo. 2006-268, § 301.9100-3 relief denied because post-deadline trading constituted prohibited hindsight).
     src: https://cases.justia.com/federal/appellate-courts/ca9/06-16820/0616820-2011-02-25.pdf?ts=1411055758
@@ -338,7 +413,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring tax accounting, unit economics, and store-level EBITDA models for state-legal cannabis dispensaries and resellers.
+    cue: Dispensary tax model forecasts a 21% effective corporate tax rate by allocating store rent and budtender wages into COGS under § 263A.
     forbid: NEVER rely on IRC Section 263A uniform capitalization (UNICAP) rules to absorb cannabis dispensary rent, overhead, or retail labor into COGS under Section 280E.
+    unless: The taxpayer is a licensed cultivator or manufacturer performing physical production steps eligible to capitalize direct production costs under § 471.
+    instead: Limit retail cannabis COGS strictly to invoice product cost and inbound freight under pre-1986 § 471 rules, and fund cash tax reserves on gross profit rather than GAAP net income.
     why: Harborside held that IRC § 280E bars § 263A capitalization for Schedule I/II traffickers, confining retail dispensaries to narrow § 471 invoice-and-freight COGS while disallowing rent, SG&A, payroll, and interest—pushing effective tax rates above 70% and triggering positive federal cash taxes even on pre-tax GAAP net losses.
     proof: "Patients Mutual Assistance Collective Corp. v. Commissioner (Harborside), 151 T.C. No. 11 (2018): U.S. Tax Court endorsed IRS CCA 201504011, reading IRC § 263A out of the code for § 280E taxpayers and limiting cannabis resellers to narrow pre-1986 IRC § 471 inventory cost rules."
     src: https://www.gmlaw.com/news/another-280e-defeat-for-the-cannabis-business-taxpayer/
@@ -349,7 +427,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When pricing sign-up bonuses, bonus bets, and VIP free-play offers for regulated mobile sportsbooks.
+    cue: Promo handle surges in a high-GGR-tax state while net gaming margin turns negative on straight bets hit by matched-betting bonus hunters.
     forbid: NEVER deploy national promotional bonus budgets uniformly into jurisdictions that tax Gross Gaming Revenue (GGR) without full promotional credit deductions.
+    unless: The state gaming statute explicitly permits full deduction of promotional wagers and free-play credits from taxable Gross Gaming Revenue.
+    instead: Cap or ring-fence promotional bonus bets per state based on local GGR tax deductibility, restricting high-tax non-deductible states to low-EV parlay promos or tighter hold gates.
     why: When a jurisdiction taxes GGR at 51% without deducting promotional credits, every bonus bet won by a customer or hedged by a matched-betting arbitrageur incurs 51% state tax on the gross win with zero tax shield on the bonus cost, inverting unit contribution margins on low-hold straight bets.
     proof: "New York State Comptroller Report (Sports Wagering in New York): New York enforces a 51% tax on mobile sports betting GGR with zero deduction permitted for promotional free bets or bonus credits."
     src: https://www.osc.ny.gov/files/reports/pdf/sports-wagering-in-new-york.pdf
@@ -360,7 +441,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When forecasting post-tax cash flows and liquidity runways for leveraged AI infrastructure companies
+    cue: Financial projections link zero tax expense directly to negative GAAP EBT despite high debt interest-to-EBITDA ratios and convertible warrant revaluations.
     forbid: NEVER model zero cash income tax during GAAP pre-tax losses in leveraged, high-interest GPU buildouts
+    unless: Adjusted taxable income comfortably covers 100% of interest expense under § 163(j) and all balance-sheet warrant or debt-conversion marks are tax-exempt.
+    instead: Model federal and state cash taxes explicitly for IRC § 163(j) 30% ATI interest limits, nondeductible fair-value markups, and DTA valuation allowances across loss years.
     why: Nondeductible warrant/preferred fair-value adjustments, statutory business interest deduction limitations (IRC § 163(j)), and full deferred tax asset valuation allowances prevent net operating losses from offsetting taxable income across jurisdictions, creating real cash tax leakage during GAAP loss years.
     proof: "CoreWeave's 2025 Form 10-K shows $119M income tax expense in 2024 despite a $(744)M pre-tax loss (-16% effective tax rate) and $36M tax expense in 2023 on a $(558)M pre-tax loss, caused by nondeductible fair-value losses ($756M in 2024), business interest deduction caps, and a full valuation allowance on U.S. deferred tax assets."
     src: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm
@@ -371,7 +455,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring tax allocations in veterinary practice buyouts where sellers seek to bypass C-corp double taxation
+    cue: "Seller's tax advisor proposes allocating 60% of a C-corp clinic asset sale to 'personal goodwill' while the corporate minute book holds a signed shareholder non-compete."
     forbid: NEVER allocate veterinary sale proceeds to personal goodwill for capital-gains tax treatment if the seller signed a prior corporate non-compete
+    unless: The selling veterinarian had zero prior employment contract, non-compete, or restrictive covenant transferring client goodwill to the corporation.
+    instead: Audit all prior employment agreements, IP clauses, and non-competes before LOI, and structure C-corp deals without personal goodwill if corporate covenants exist.
     why: Sellers routinely try to reclassify practice value as personal goodwill to pay capital-gains rates and avoid corporate-level tax, but an existing employment contract or non-compete with the clinic entity legally vests that goodwill in the corporation, causing the IRS to disallow personal goodwill and impose double taxation.
     proof: In Martin Ice Cream Co. v. Commissioner, 110 T.C. 189 (1998) and Norwalk, the Tax Court held personal goodwill belongs to the shareholder only when no prior employment agreement or non-compete transferred client relationships and intangible reputation to the corporation before the sale.
     src: https://www.thetaxadviser.com/issues/2015/apr/tax-clinic-07-apr-2015/
@@ -382,7 +469,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling working capital, cash taxes, and retainer agreements for contingency-fee law firms
+    cue: "Trial firm's cash-basis tax return expenses expert witness and deposition advances directly into Office/Litigation Expense while tracking reimbursable costs off-tax-book."
     forbid: "DO NOT deduct advanced client litigation expenses under IRC § 162 on a contingency firm's tax return when operating under a standard net-fee retainer."
+    unless: Litigation operates exclusively in the Ninth Circuit under a bona fide gross-fee retainer imposing zero client repayment obligation even upon recovery.
+    instead: Budget cash tax liabilities treating net-fee client case advances as nondeductible balance-sheet loans until recovery or § 166 write-off, or switch to gross-fee contracts in the 9th Circuit.
     why: The IRS treats reimbursable case advances as balance-sheet client loans rather than current expenses, forcing firms to pay ordinary income tax on cash spent on experts and discovery while waiting years for a case loss under IRC § 166 or settlement reimbursement.
     proof: Under IRS Rev. Rul. 75-120 and Canelo v. Commissioner, net-fee client cost advances are non-deductible loans deductible only as bad debt under IRC § 166 when lost; Boccardo v. Commissioner, 56 F.3d 1016 (9th Cir. 1995), permitted IRC § 162 deductions only for gross-fee contracts with no client repayment obligation, which the IRS rejects outside the Ninth Circuit.
     src: https://www.woodllp.com/Publications/Articles/pdf/Lawyers_Who_Deduct.pdf
@@ -393,7 +483,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring pricing, revenue mix, or client onboarding for an ERC or specialty employment-tax credit boutique.
+    cue: "Tax boutique's engagement letters quote '15% to 25% of refund' fees while over a fifth of firm revenue stems from amended Form 941-X filings."
     forbid: DO NOT assume Ridgely v. Lew shields a contingency-fee ERC or specialty credit boutique from federal promoter classification and fee-crippling penalties.
+    unless: Firm bills strictly flat or hourly non-contingent fees and keeps specialty credit gross receipts below all statutory promoter revenue and dollar thresholds.
+    instead: Eliminate contingent-fee pricing on ERC or specialty employment-tax work, cap ERC share below 20% of gross receipts, and log document-backed eligibility checks per client.
     why: Crossing the 20% contingent-fee or 50% gross-receipts promoter threshold shifts the business out of ordinary preparer defenses into strict promoter liability, exposing both the firm to 50% gross-income penalties and clients to 20% employment-tax penalties that trigger immediate fee-refund and malpractice demands.
     proof: "Statutory COVID-ERTC promoter rules classify firms deriving >20% of gross receipts from ERC work with contingent fees (or >50% overall, or >20% exceeding $500,000), triggering $1,000 per-failure due-diligence fines, IRC § 6700 penalties (50% of gross income derived), and IRC § 6676's 20% excessive-claim penalty expanded to employment taxes (Form 941-X)."
     src: https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2025/emp-retention-credit-rules.pdf
@@ -404,7 +497,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Scoping and underwriting R&D tax credit studies for B2B engineering, architecture, or custom software development clients.
+    cue: "R&D study includes 100% of billable hours from fixed-fee customer SOWs containing standard 'work-made-for-hire, all deliverables owned by client' clauses."
     forbid: DO NOT claim IRC § 41 R&D tax credits on fixed-price client engineering or software contracts without proving success-contingent payment and retained IP rights.
+    unless: Contract terms expressly condition vendor payment on research success rather than effort, and the contractor retains shared or unrestricted rights to the resulting IP.
+    instead: Audit client SOWs before claiming § 41 QREs, excluding fixed-price contracts unless payment is legally contingent on technical success and the contractor retains substantial IP rights.
     why: "Standard fixed-price SOWs look 'at-risk' to non-tax operators, but unless compensation literally fails if the research fails and the contractor retains substantial IP rights under Treas. Reg. § 1.41-4A(d), 100% of the claimed credit collapses on audit."
     proof: In Meyer, Borgman & Johnson, Inc. v. Commissioner (8th Cir. 2024, ~$190,000 disallowed) and Tangel v. Commissioner (T.C. Memo. 2021-1), courts held that fixed-price contracts requiring professional performance—rather than payment contingent on research success—or broad IP/NDA clauses trigger the § 41(d)(4)(H) funded-research exclusion.
     src: https://law.justia.com/cases/federal/appellate-courts/ca8/23-1523/23-1523-2024-05-06.html
@@ -415,7 +511,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling or amending R&D tax credits for software or R&D-heavy SMBs with low cash reserves or foreign contractors.
+    cue: Sales deck promises immediate net tax refunds from newly identified QREs without showing a § 174 add-back line or offshore-developer 15-year amortization impact.
     forbid: DO NOT pitch standalone IRC § 41 R&D credit studies without modeling IRC § 174 capitalization and mandatory accounting method changes.
+    unless: The client already capitalizes and amortizes all domestic and foreign § 174 SRE expenditures properly or qualifies for an enacted statutory small-business expensing exception.
+    instead: Run a joint § 41 credit plus § 174 5-year/15-year amortization cash-tax model and verify Form 3115 method compliance before pitching R&D studies to cash-tight clients.
     why: Identifying additional QREs without coordinating § 174 amortization forces clients to defer deductions over 5 to 15 years, creating phantom taxable income whose near-term tax bill can exceed the credit and trigger client lawsuits.
     proof: Starting in 2022 under TCJA IRC § 174 rules, companies had to capitalize and amortize domestic R&D expenses over 5 years (and 15 years for foreign R&D) and execute complex accounting method changes, turning uncoordinated § 41 R&D credit claims into immediate cash-flow crunches.
     src: https://www.eisneramper.com/insights/technology/section-174a-rd-expensing-deduction-strategy-0426/
@@ -426,7 +525,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting or reusing commercial advisory engagement-letter templates for SEC-registered or attest audit engagements.
+    cue: "Audit partner reuses the firm's commercial advisory MSA template containing a 'client holds auditor harmless for ordinary negligence' paragraph."
     forbid: "DO NOT include client indemnification or hold-harmless clauses covering the auditor's own negligence in an SEC audit engagement letter."
+    unless: The engagement is purely non-attest tax or commercial consulting for a non-audit client, or the clause covers solely knowing misrepresentations by management.
+    instead: Strip all client indemnity and liability-cap language covering auditor negligence from SEC attest engagement letters, limiting indemnity strictly to knowing management fraud.
     why: "Standard B2B limitation-of-liability and indemnity boilerplate protects advisory margins, but in an audit engagement it creates a prohibited mutuality of interest that invalidates the firm's independence and voids the issued audit report."
     proof: "Under SEC Rule 2-01 of Regulation S-X and Codification Section 602.02.f.i ('Indemnification by Client'), an engagement letter releasing or indemnifying the auditor for its own negligent acts destroys independence, unlike clauses limited solely to knowing misrepresentations by management."
     src: https://www.sec.gov/files/litigation/admin/2016/34-77447.pdf
@@ -437,7 +539,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Issuing current-year attest opinions for cash-constrained clients with aged accounts receivable balances.
+    cue: Client A/R aging report shows unpaid prior-year audit invoices sitting past 365 days while the engagement team schedules sign-off on the current 10-K opinion.
     forbid: DO NOT issue an audit or attest report while carrying significant prior-year unpaid client fees older than one year.
+    unless: All unpaid fees from services rendered more than one year earlier are clearly immaterial to both the firm and engagement partner or are paid in full prior to report release.
+    instead: Collect or formally write off and resolve all prior-year audit receivables older than 12 months before the issue date of the current-period attest report.
     why: "Partners routinely carry slow-paying audit clients to preserve the relationship, unaware that >1-year-old receivables legally convert into a prohibited financial stake in the client's solvency and disqualify the audit opinion."
     proof: "Under AICPA Code of Professional Conduct ET sec. 1.230.010, independence threats are unacceptable if significant unpaid fees at the current attest report's issue date relate to services provided more than one year prior; SEC rules similarly bar significant unpaid prior-period fees on issuer audits."
     src: https://pub.aicpa.org/codeofconduct/ethicsresources/et-cod.pdf
@@ -448,7 +553,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring private-equity roll-ups or MSO/ASA splits of CPA firms that retain public or regulated attest practices.
+    cue: "Post-PE-roll-up attest firm leases staff and brand systems from a sponsor-owned MSO while omitting the PE fund's portfolio companies from conflict-check databases."
     forbid: DO NOT assume a PE-backed Alternative Practice Structure MSO firewall insulates the attest entity from SEC or PCAOB independence rules.
+    unless: The attest practice performs zero SEC, PCAOB, or regulated engagements requiring strict sponsor-wide independence, and state boards approve the specific ASA separation.
+    instead: "Run full SEC/PCAOB conflict and independence checks across the PE sponsor's entire portfolio, shared IT/staffing ASAs, and debt/equity ties before accepting attest work."
     why: "Founders treat the MSO/attest legal split as a complete regulatory wall, only to discover that the PE fund's unrelated portfolio investments and MSO-leased labor can poison attest independence across the entire firm."
     proof: "Under SEC Rule 2-01, AICPA PEEC guidance, and NASBA/state board reviews, shared branding, IT systems, leased staff under an Administrative Services Agreement (ASA), and commercial links between a PE sponsor's portfolio companies and the attest firm still trigger disqualifying independence impairments."
     src: https://www.icpas.org/resources/publications/insight-magazine/article-search/detail/summer-2025/the-ethics-of-alternative-practice-structures-in-the-accounting-profession
@@ -459,7 +567,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Scoping bank-access, treasury-approval, and cash-management duties in fractional CFO or outsourced controller engagements.
+    cue: "Cash-strapped founder asks the fractional CFO to 'handle bank approvals and triage which vendors get paid this Friday' while payroll tax deposits are deferred."
     forbid: DO NOT accept bank check-signing, EFT release, or AP creditor-prioritization authority as a fractional CFO for distressed startups.
+    unless: All Form 941 federal payroll taxes are fully deposited through an automated impounding payroll provider with zero overdue trust-fund balances.
+    instead: Restrict fractional CFO scope strictly to advisory forecasting and reporting, refusing bank signature authority, EFT release tokens, and vendor-payment prioritization.
     why: "Fractional CFOs take payment-approval seats to be 'hands-on,' unknowingly crossing into § 6672 responsible-person status where paying even essential suppliers or net wages ahead of IRS payroll deposits creates non-dischargeable personal tax liability."
     proof: "Under IRC § 6672 (Trust Fund Recovery Penalty), federal courts apply a 'totality of the circumstances' control test regardless of 'fractional' or contractor titles; directing cash to vendors over withheld payroll taxes with knowledge satisfies 'willfulness' without evil intent, imposing 100% personal liability."
     src: https://tax.thomsonreuters.com/news/cfo-was-liable-for-the-trust-fund-recovery-penalty/
@@ -470,7 +581,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring preneed cemetery/funeral sales compensation, working capital, and growth targets.
+    cue: Preneed backlog and sales commissions hit record highs while unrestricted operating cash shrinks and revolver utilization climbs to fund payroll.
     forbid: NEVER scale commission-heavy preneed installment sales without funding the multi-decade cash-flow J-curve created by state trust-deposit mandates and ASC 606 deferral.
+    unless: State law exempts merchandise or service proceeds from trust deposit lockups and the operator maintains surplus unrestricted cash covering 100% of upfront sales commissions.
+    instead: Cap upfront commission payouts to match collected non-trust cash and fund a dedicated liquidity reserve covering the multi-year gap between state trust lockups and ASC 606 delivery.
     why: State statutes lock 80% to 100% of customer cash inside third-party trusts until death or physical delivery decades later, and ASC 606 defers revenue recognition until performance, while 100% of sales commissions and overhead are paid in cash upfront—starving operating liquidity even as deferred revenue backlog grows past $1B.
     proof: StoneMor Inc. 2021 Form 10-K ($1,056.3M deferred revenue backlog trapped until delivery while state laws force 80%-100% trust deposits) and SEC Administrative Proceeding 34-87732 (restatements misstating LP capital by >$10M and understating revenue by ~$30M).
     src: https://www.sec.gov/Archives/edgar/data/1753886/000095017022005236/ston-20211231.htm
@@ -481,7 +595,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Auditing landfill unit economics, depreciation/depletion margins, or municipal permitting risk.
+    cue: Landfill operator maintains flat per-ton depletion expense despite local zoning lawsuits or stalled state expansion permits at flagship high-margin sites.
     forbid: "NEVER take per-ton landfill depletion and ARO accrual rates at face value without isolating unpermitted 'probable expansion' airspace assumptions."
+    unless: 100% of the remaining airspace volume used in the per-ton depletion denominator already holds final, non-appealable operating permits.
+    instead: Recompute landfill depletion and ARO accruals on strictly permitted airspace alone as a downside floor, and verify permit-grant probability and municipal opposition on every expansion.
     why: "Operators amortize capital and closure/post-closure costs per ton over both permitted and unpermitted 'probable expansion' airspace. If state or local authorities deny an expansion permit, remaining tons collapse abruptly—spiking per-ton depletion and ARO catch-up charges and pulling closure forward by decades."
     proof: "Waste Management 2025 Form 10-K (p. 58: per-ton depletion and closure/post-closure rates divide basis by 'remaining permitted and expansion airspace'; $898M depletion on 129M tons = $6.96/ton in 2025) and Republic Services 2015 Form 10-K (5B cubic yards of permitted and probable expansion capacity subject to expansion permits)."
     src: https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm
@@ -492,7 +609,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When managing year-end stock levels or allocation shortfalls for an auto dealership reporting inventory on LIFO.
+    cue: "Lot count drops sharply in Q4 while the dealer's balance sheet carries a massive historical LIFO reserve built up over decades of rising vehicle prices."
     forbid: DO NOT draw down year-end vehicle inventory counts at a LIFO-elected dealership without budgeting for the IRC § 472 LIFO-layer liquidation tax recapture bill.
+    unless: The dealership reports inventory under FIFO/specific identification rather than LIFO, or year-end dollar-value pool indexes remain at or above beginning-of-year baselines.
+    instead: Track LIFO layer balances monthly and execute replacement-vehicle acquisitions or fleet/used-unit substitutions before fiscal year-end to preserve base LIFO pool value.
     why: LIFO defers income tax by matching high current vehicle replacement costs against sales while leaving decades-old low-cost layers on the balance sheet. When supply shocks or intentional de-stocking drop year-end unit counts below historical baselines, those low-cost layers liquidate, triggering a massive phantom ordinary-income tax bill with no cash relief.
     proof: "IRC § 472 dealer LIFO accounting & Supply Chain Disruptions Relief Act (IRC § 473 relief effort): pandemic-era microchip and production shortages emptied dealership lots, liquidating historical LIFO layers and converting decades of deferred LIFO reserves into immediate taxable ordinary income."
     src: https://www.barnesdennig.com/lifo-relief-dealerships/
@@ -503,7 +623,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When receiving split down payments, cash, cashier's checks, or money orders at a retail vehicle finance desk."
+    cue: "F&I desk accepts two $6,000 cashier's checks or cash plus an $8,500 money order on a car sale without flagging Form 8300 compliance."
     forbid: "NEVER treat cashier's checks, money orders, or bank drafts of $10,000 or less as exempt from IRS Form 8300 reporting on a motor vehicle sale."
+    unless: "Payment consists solely of a single personal check, wire transfer, bank loan proceeds, or a single cashier's check exceeding $10,000 (which the issuing bank reports)."
+    instead: "Aggregate all currency, cashier's checks, money orders, and bank drafts <=$10,000 per vehicle transaction and file IRS Form 8300 within 15 days whenever combined cash exceeds $10,000."
     why: "General businesses ignore cashier's checks under $10,000 because issuing banks file CTRs above $10,000. Because car sales are statutory \"designated reporting transactions\" under 26 U.S.C. § 6050I, multiple <=$10,000 cashier's checks or cash combinations aggregating >$10,000 trigger mandatory 15-day Form 8300 filings and criminal anti-structuring exposure."
     proof: "26 U.S.C. § 6050I / IRS Form 8300: auto sales are classified as \"designated reporting transactions,\" expanding \"cash\" to include cashier's checks, bank drafts, and money orders of <=$10,000 and requiring Form 8300 filing within 15 days plus written customer notice by Jan 31."
     src: https://www.irs.gov/businesses/small-businesses-self-employed/report-of-cash-payments-over-10000-received-in-a-trade-or-business-motor-vehicle-dealership-qas
@@ -514,7 +637,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Transitioning accommodation or tour distribution from 'Hotel Collect' (agency) to 'Merchant of Record' checkout flows"
+    cue: Merchant-of-record revenue mix climbs rapidly while payment-processing fees, fraud losses, and municipal occupancy-tax demand notices grow faster than gross bookings.
     forbid: "DO NOT shift an OTA from agency commission to merchant-of-record payments without pricing interchange, fraud chargebacks, and municipal occupancy-tax 'pay-to-play' litigation reserves"
+    unless: The platform operates strictly as a disclosed payment agent where the supplier remains merchant of record and bears all occupancy-tax and chargeback liability.
+    instead: Price merchant-of-record take rates net of card interchange, chargeback losses, and state/local occupancy taxes on retail markup, plus escrow cash for pay-to-play tax appeals.
     why: "Acting as merchant of record exposes the platform's full retail markup to local occupancy/excise tax audits and 'pay-to-play' procedural rules that force full cash prepayment of tax, interest, and penalties just to access judicial review—simultaneously draining cash while card interchange and chargebacks eat into net take rate."
     proof: "Booking Holdings' 2024 10-K notes that shifting toward merchant revenues ($14.142B vs $8.524B agency) increases variable payment-processing and credit-loss expenses that compress operating margins; Expedia's 2022 10-K warns that municipalities (e.g., City of Los Angeles) impose 'pay-to-play' prepayment of disputed hotel occupancy taxes before permitting court challenges."
     src: https://s202.q4cdn.com/757635260/files/doc_financials/2022/ar/EXPE2022-Annual-Report-FINAL.pdf
@@ -525,7 +651,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a custom fabrication shop incurs heavy upfront engineering, CAM programming, and experimental fixture NRE on novel customer parts.
+    cue: Custom fab shop loses money on fixed-price prototype NRE jobs yet gets hit with an unexpected year-end income tax bill after book-to-tax R&D adjustments.
     forbid: DO NOT expense bespoke CAM toolpath engineering, prototype fixture design, or process-development NRE as immediate COGS without screening for IRC Section 174 capitalization.
+    unless: Engineering work applies purely routine, established manufacturing setups with zero technical uncertainty or new process development under § 174.
+    instead: Separate routine production machining from novel CAM programming and experimental fixture engineering in job-cost codes, and model § 174 5-year tax amortization in NRE pricing.
     why: Under TCJA-amended IRC Section 174, Specified Research and Experimental (SRE) labor and CAM/process-development costs must be capitalized and amortized over 5 years domestically rather than deducted in-year, creating phantom taxable income and cash tax bills even when NRE margins are zero or negative.
     proof: TCJA-amended IRC Section 174 requiring 5-year domestic capitalization and amortization of Specified Research and Experimental (SRE) engineering, tooling-development, and software/CAM programming expenditures.
     src: https://www.cbh.com/insights/articles/irc-section-174-news-accounting-guidance-for-tax-year-2024/
@@ -536,7 +665,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring an M&A asset sale of a creator-led C-Corp or S-Corp with built-in gains exposure
+    cue: "Standard startup incorporation docs include a boilerplate PIIA assigning 'all goodwill, likeness, and social channels' to the C-corp while the founder plans an asset exit."
     forbid: DO NOT sign a blanket IP/employment assignment transferring personal audience goodwill into a C-Corp—nor assert personal goodwill in an asset sale without an independent valuation.
+    unless: The transaction is structured as a stock sale (no corporate-level asset tax) or the target is a pure pass-through entity without C-corp built-in gains tax.
+    instead: Keep creator audience rights outside corporate employment/IP assignments from inception, and commission an independent third-party valuation before allocating APA proceeds to personal goodwill.
     why: Under Martin Ice Cream Co. v. Commissioner (110 T.C. 189), personal goodwill avoids 40%-50% corporate-plus-shareholder double taxation only if never assigned to the entity via employment/IP agreements; conversely, arbitrary APA allocations trigger IRS recharacterization as ordinary non-compete income.
     proof: Martin Ice Cream Co. v. Commissioner (110 T.C. 189) allows single-layer capital gains on personal goodwill only absent corporate employment/IP assignments, saving 40%-50% C-Corp asset-sale double taxation when backed by independent valuation.
     src: https://bluecloudcpa.com/guides/small-business-tax-planning-personal-goodwill-business-sale-strategy
@@ -547,7 +679,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Collecting 2-year, 3-year, or lifetime upfront cash packages on accrual accounting to fund CAC or commissions
+    cue: Accrual-basis coaching firm spends 100% of upfront 3-year cash receipts on sales commissions while GAAP balance sheet shows a growing multi-year deferred revenue balance.
     forbid: "DO NOT sell multi-year or 'lifetime' upfront coaching and community bundles assuming income taxes defer pro-rata across the contract life like GAAP ASC 606 revenue."
+    unless: Taxpayer operates on cash-basis accounting (already taxed in Year 1) or limits prepaid contract durations strictly to 12 months or less.
+    instead: Reserve cash taxes on Year 2 acceleration of multi-year unearned revenue under IRC § 451(c), or switch long-term offers to annual/monthly installment billing.
     why: While ASC 606 spreads deferred revenue over all service years, IRC § 451(c) caps tax deferral at the immediately following tax year—accelerating 100% of remaining Year 2+ cash into Year 2 taxable income and creating a phantom tax bill after cash was spent.
     proof: ASC 606 vs. IRC § 451(c)(1)(B) and Treas. Reg. § 1.451-8 allow at most a 1-year tax deferral of advance payments, accelerating all remaining Year 2+ unearned cash from multi-year memberships into Year 2 taxable income.
     src: https://www.thetaxadviser.com/issues/2022/jul/sec-451-regulations-reduce-revenue-acceleration/
@@ -558,7 +693,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Boards or executives review elevated disciplinary termination metrics alongside aggressive centralized sales-quota compliance.
+    cue: "Ethics hotline spikes and thousands of frontline firings for gaming metrics coexist with leadership boasting about 'zero tolerance' while raising sales targets."
     forbid: NEVER treat rising waves of frontline employee terminations for policy gaming as proof that compliance controls work while keeping aggressive quotas intact.
+    unless: Disciplinary terminations are isolated anomalies uncorrelated with quota pressure and independent audit confirms actual customer-consent utilization rates match openings.
+    instead: Audit termination clusters alongside incentive-plan feasibility, decoupling sales quotas from unilateral account-opening metrics and cross-checking customer consent rates.
     why: High firing counts trick leadership into believing ethics enforcement is functioning, when sustained mass misconduct among thousands of ordinary employees is actually a diagnostic proof that the central quota cannot be met honestly.
     proof: "Wells Fargo's April 2017 Independent Directors' Report and OCC filings showed leadership fired thousands of branch staff for opening unauthorized accounts under extreme retail quotas, yet CEO John Stumpf and Carrie Tolstedt dismissed them as 'bad apples' before facing $185M in Sept 2016 penalties, $180M+ in clawbacks, and a 2018 asset cap."
     src: https://www.occ.gov/static/enforcement-actions/ean20-001.pdf
@@ -569,7 +707,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a UK or onshore parent company forms Jersey or offshore SPVs with local directors to execute group tax or asset-restructuring steps.
+    cue: Parent tax advisors email pre-drafted board minutes instructing offshore directors to approve uncommercial below-market asset transfers on the same day.
     forbid: "NEVER instruct offshore subsidiary boards to execute uncommercial parent-financed transactions without documented independent commercial evaluation in the subsidiary's own interest."
+    unless: Applicable double-taxation treaty or domestic law assigns corporate residency strictly by place of incorporation regardless of central management and control.
+    instead: "Grant offshore subsidiary directors genuine independent veto power, fund commercial-terms diligence memos in the SPV's own interest, and avoid predetermined parent-dictated steps."
     why: "Even when local offshore directors physically meet in the offshore jurisdiction and sign formal resolutions, agreeing to carry out uncommercial transactions on the parent's say-so proves they abdicated decision-making authority, shifting Central Management and Control—and corporate tax residency—to the parent's country."
     proof: "HMRC v Development Securities plc & Ors [2020] EWCA Civ 1705 (Court of Appeal, 2020): Reinstated the FTT ruling that Jersey-incorporated SPVs designed for a PwC-devised tax plan were UK tax resident because the Jersey directors followed UK parent instructions to enter uncommercial transactions without independent judgment."
     src: https://www.rpclegal.com/thinking/tax-take/development-securities-court-of-appeal-considers-company-tax-residence/
@@ -580,7 +721,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When an international rights holder, event operator, or contractor operates intensively inside a local partner's physical premises for recurring short windows."
+    cue: Short-window event contract grants the foreign promoter exclusive venue takeover, vendor access, and operational control during multi-year recurring dates.
     forbid: NEVER assume a 3-day event, pop-up operation, or partner-owned facility cannot create a Fixed Place Permanent Establishment when contracts grant operational control.
+    unless: The foreign licensor holds zero operational access or control over the local premises and delivers purely passive IP rights outside the host jurisdiction.
+    instead: Strip exclusive physical-access and venue-control clauses from local event contracts, ring-fencing rights licensing from local operations and pricing TDS withholding into margins.
     why: "Ownership or a multi-year lease is unnecessary for a Fixed Place PE; if commercial agreements place a partner's premises \"at the disposal\" of the foreign company for intense, recurring revenue-generating activity, even a 3-day annual window establishes a taxable PE and mandatory withholding tax (TDS) liability."
     proof: "Formula One World Championship Ltd. v. Commissioner of Income Tax-3 (Supreme Court of India, Civil Appeal Nos. 3849-3851 of 2017, April 24, 2017): Held UK-based FOWC had an Indian Fixed Place PE at the partner-owned Buddh International Circuit during 3-day Grand Prix races in 2011–2013 under Article 5 of the India-UK DTAA, triggering Section 195 TDS withholding."
     src: https://tpcases.com/india-vs-formula-one-world-championship-ltd-april-2017-indias-supreme-court/
@@ -591,7 +735,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a U.S. person receives a large gift or inheritance from a non-U.S. relative and submits a late Form 3520 under delinquent filing procedures.
+    cue: "Taxpayer receives a large wire from a foreign parent and a CPA casually writes 'gifts aren't taxable, no filing needed' without checking Form 3520 thresholds."
     forbid: "NEVER assume a tax-free foreign family gift or reliance on a CPA's verbal assurance prevents a 25% IRS Form 3520 penalty upon delinquent disclosure."
+    unless: Aggregate foreign gifts and bequests from all related non-U.S. individuals remain strictly below the annual Form 3520 statutory reporting threshold.
+    instead: File Form 3520 timely by the original or extended Form 1040 due date (avoiding delinquent submission), or submit a detailed contemporaneous reasonable-cause statement under Boyle.
     why: The IRS systematically auto-assesses up to 25% penalties under IRC § 6039F on late Form 3520s even when the underlying gift owes zero income tax and the taxpayer relied on an accountant; administrative IRS Appeals often grants only partial abatement, forcing taxpayers to pay upfront and litigate in District Court to establish Boyle reasonable cause.
     proof: "Wrzesinski v. United States (E.D. Pa.): After receiving lottery-winning gifts from his mother in Poland and relying on an accountant who confirmed zero income tax but missed Form 3520, the taxpayer filed under DIIRSP and was hit with >$207,000 in 25% penalties; only after paying and suing in federal District Court did the DOJ Tax Division concede and refund."
     src: https://patellawoffices.com/blog/foreign-gift-received-form-3520-penalties-eliminated-in-new-court-case/
@@ -602,7 +749,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a U.S. taxpayer holds an undisclosed foreign fund or foreign corporation—even one generating zero distributions or tax.
+    cue: "Personal tax organizer shows foreign brokerage accounts or offshore holding shares with '$0 dividends' and no attached Form 8621 or Form 5471."
     forbid: NEVER assume a 3-year IRS audit statute of limitations protects your domestic U.S. income if a single Form 8621 (PFIC) or Form 5471 was omitted.
+    unless: The taxpayer qualifies for an explicit statutory Form 8621 de minimis exemption under Treas. Reg. § 1.1298-1(c)(2) and holds zero § 6038 reporting obligations.
+    instead: Screen every foreign account, entity, and fund investment annually for PFIC (Form 8621) and CFC/foreign corp (Form 5471) triggers, filing protective forms to start the 3-year statute.
     why: Under IRC § 6501(c)(8), the normal 3-year assessment period never starts running until 3 years AFTER the missing Form 8621 (§ 1298(f)) or Form 5471 (§ 6038) is finally filed; worse, absent proven reasonable cause, the entire Form 1040 stays open indefinitely, letting the IRS audit unrelated domestic deductions decades later.
     proof: "IRC § 6501(c)(8) Statutory Freeze (Andrew Mitchel / Withum analysis): Omitting Form 8621 under § 1298(f) or Form 5471 under § 6038 suspends the 3-year § 6501(a) audit statute indefinitely for the entire tax return (not merely the foreign item unless reasonable cause is shown) until 3 years after filing."
     src: https://www.andrewmitchel.com/blog/2014_02_statute-of-limitations-for-foreign-related-items
@@ -613,7 +763,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: WHEN a multi-category retailer reports a surging mix of higher-taxed packaged goods while its aggregate reported VAT rate stays flat
+    cue: Management reports surging sales of a 13%-taxed SKU category while consolidated effective VAT stays glued to the 6% core-product rate.
     forbid: NEVER accept reported high-margin product-mix shifts without reconciling effective VAT rates across differential tax brackets
+    unless: All reported product categories carry identical statutory VAT/sales tax rates or the jurisdiction grants verified item-level VAT exemptions matching filings.
+    instead: Reconcile reported category revenue mix directly against statutory tax-rate weighted implied VAT/sales tax remittances and independent store-level receipt samples.
     why: When freshly brewed drinks carry a 6% VAT rate and packaged goods carry 13%, inflating non-core mix from 7% to 23% mechanically forces the blended VAT rate up to 7.6%; a stagnant 6.5% effective VAT rate mathematically exposes either fabricated revenue or tax evasion.
     proof: "Luckin Coffee (2020): 25,843 customer receipts across 2,213 stores proved \"other products\" (13% PRC VAT) were only 6.2% of items vs. 22%–23% reported (~400% inflation) and ASP was RMB 9.97 vs. RMB 11.2 reported; Luckin's reported 6.5% VAT rate reconciled to ~7% mix rather than the 7.6% implied by filings."
     src: https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf
@@ -624,7 +777,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "WHEN an issuer secretly buys a $0-strike option on a captive distributor (~7% of revenue) and cites ASC 280's 10% rule to omit M&A footnote disclosure"
+    cue: Channel inventory sells out cleanly right at quarter-end through a little-known specialty distributor sharing former employees or $0 call options with the issuer.
     forbid: "NEVER accept \"intercompany elimination under VIE consolidation\" as proof against channel stuffing when the captive entity was previously undisclosed"
+    unless: "The distributor is genuinely arm's-length with independent third-party governance, zero option/side agreements, and fully disclosed related-party status."
+    instead: Disclose all undisclosed captive distributors, $0-strike purchase options, and VIE consolidation structures in M&A footnotes regardless of the 10% ASC 280 customer threshold.
     why: Conflating ASC 280 segment-customer thresholds with FASB M&A materiality obscures captive pharmacy networks that manipulate payer reimbursement and inventory relief; once exposed, abruptly cutting off the captive channel strands ~5% of inventory and forces write-offs.
     proof: "Valeant Pharmaceuticals / Philidor (2015): Valeant concealed Philidor (7% of sales, ~5% of inventory) and R&O until Oct 2015, paying $100 for a $0-exercise purchase option while Controller Tanya Carro cited ASC 280's 10% customer threshold ($111M revenue) to omit footnote disclosure; Valeant severed ties and shut Philidor within days after fake-email revelations."
     src: https://francinemckenna.com/2015/11/02/the-case-of-valeant-not-over-by-a-long-shot/
@@ -635,7 +791,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: WHEN an emerging-market operator posts outlier margins above local listed peers alongside delisted reverse-factoring notes and unexplained capex inflation
+    cue: Issuer reports peer-crushing EBITDA margins alongside unexplained payable-days expansion, off-market capex outlays, and delisted structured-finance notes.
     forbid: NEVER take reported net debt at face value when an issuer uses delisted supply-chain finance notes or classifies acquisitions as operating leases
+    unless: "Independent bank confirmations verify zero undisclosed supplier-finance lines and capex unit costs reconcile to arm's-length third-party vendor invoices."
+    instead: Audit trade payables for supply-chain reverse-factoring programs, reclassify finance leases into debt, and benchmark capex-per-unit and EBITDA margins against local peers.
     why: Supply-chain reverse factoring converts trade payables into hidden financial debt outside reported leverage covenants, while misclassifying finance leases and overpaying related parties for capex disguises true debt load until credit lines collapse.
     proof: "NMC Health plc (2019): Muddy Waters exposed reverse-factoring facilities via Credit Suisse and Channel Finance (delisted Nov 2019) omitted from debt, ~$320M of understated FY18 Aspen Healthcare finance leases, and anomalous capex ($107.4M Royal Women's Hospital, $36.4M for 70% of Premier Care) alongside margins far exceeding UAE peers Mediclinic and Aster DM."
     src: https://muddywatersresearch.com/research/nmc/mw-is-short-nmc/
@@ -646,7 +805,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: WHEN both a public company and a controlling family holding vehicle simultaneously consolidate the exact same subsidiaries on their balance sheets
+    cue: Consolidated net leverage looks moderate even as Non-Controlling Interests represent ~40% of EBITDA and a parent holding company consolidates the exact same entities.
     forbid: DO NOT rely on consolidated net-debt-to-EBITDA ratios when an issuer fully consolidates operating entities in which it owns 0% equity
+    unless: The issuer holds direct majority voting equity and economic ownership with zero parallel consolidation by a related-party holding company.
+    instead: Deconsolidate 0%-equity affiliates and strip their Non-Controlling Interest EBITDA from leverage covenants while mapping all intercompany loans to controlling shareholder vehicles.
     why: Double-consolidating 0%-owned affiliates lets the listed company capture ~40% of earnings via Non-Controlling Interests to suppress headline leverage (6x vs. 10x–13x), while undisclosed loans and advances to a 27x-levered family vehicle hide debt-service fragility.
     proof: "Grifols SA (2024): Gotham City Research showed both Grifols (0% equity) and family vehicle Scranton Enterprises (8.4% Grifols holder, 27x leverage) fully consolidated Haema and BPC Plasma—accounting for ~40% of Grifols' NCI earnings and >100% of Scranton's—while omitting a $95M 2018 loan and €59M 2021 advance, masking 10x–13x true leverage (shares fell >50% / >€4.5B)."
     src: https://www.gothamcityresearch.com/post/grifols-sa-scranton-and-the-undisclosed-debts
@@ -657,7 +819,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When preparing federal income tax returns or modeling cash flow for any state-legal Schedule I or II controlled-substance business.
+    cue: Cannabis operator forecasts positive post-tax cash flow despite break-even GAAP pre-tax earnings, omitting a § 280E permanent book-to-tax add-back.
     forbid: NEVER assume IRC §280E only disallows §162 SG&A expenses while preserving §164 state tax, §167 depreciation, or §199A QBI deductions for cannabis operators.
+    unless: The controlled substance is officially rescheduled out of Schedule I/II under federal law or the business operates strictly non-plant-touching ancillary entities.
+    instead: Exclude all § 162 SG&A, § 164 state taxes, § 167 depreciation, and § 199A deductions from federal taxable income calculations, reserving cash taxes directly on gross profit.
     why: IRC §280E sits in Part IX of Subchapter B and overrides all Part VI deductions under §161, disallowing §162 operating costs, §164 state/local taxes, §165 losses, §167 depreciation, and §199A deductions—taxing gross profit and pushing effective tax rates to 70% or higher even on net-unprofitable operators, with no Eighth Amendment defense.
     proof: In Northern California Small Business Assistants Inc. v. Commissioner, 153 T.C. No. 4 (Oct. 23, 2019), the U.S. Tax Court upheld a $1,264,212 tax deficiency and $252,842 IRC §6662(a) penalty against a state-legal California medical marijuana dispensary after disallowing $1.5M in deductions, ruling §280E bars §164 and §167 deductions as well as §162 and is not an Eighth Amendment Excessive Fine.
     src: https://www.journalofaccountancy.com/issues/2020/feb/irs-ec-280e-fine-marijuana-business/
@@ -668,7 +833,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing inventory cost-accounting policies or attempting to shift dispensary SG&A overhead into COGS under IRC §280E.
+    cue: Retail dispensary tax trial balance reclassifies storefront lease expense and cashier payroll into Cost of Goods Sold via § 263A allocation workpapers.
     forbid: NEVER capitalize retail rent, budtender payroll, or store overhead into Cost of Goods Sold under IRC §263A UNICAP rules for a cannabis dispensary.
+    unless: The entity is a licensed cultivator or manufacturer performing physical production steps eligible to capitalize direct production costs under § 471.
+    instead: Restrict dispensary inventory basis strictly to wholesale purchase price and inbound freight under pre-UNICAP § 471 rules, keeping store rent and retail wages out of COGS.
     why: Although COGS is excluded from gross receipts rather than barred as a deduction, the Tax Court restricts controlled-substance taxpayers to pre-UNICAP IRC §471 inventory rules (Treas. Reg. §1.471-3); retail resellers can include only inventory purchase price and freight, whereas only producers may capitalize indirect production costs under §471.
     proof: "In Patients Mutual Assistance Collective Corp. v. Commissioner (Harborside), 151 T.C. 11, aff'd 9th Cir. (Apr. 22, 2021), and Northern California SBA, 153 T.C. No. 4 (2019), the Tax Court and Ninth Circuit rejected §263A UNICAP capitalization for retail cannabis dispensaries, limiting resellers to strict §471 purchase price and freight costs."
     src: https://www.eisneramper.com/insights/manufacturing-distribution/cannabis-industry-deductions-denied-0120/
@@ -679,7 +847,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When granting, ratifying, or exercising nonstatutory stock options whose exercise price is below grant-date fair market value.
+    cue: Board consents ratify option grants with a strike price locked to an earlier term sheet after a higher priced equity round or IPO pricing already closed.
     forbid: NEVER treat discounted nonstatutory stock options as exempt from IRC §409A under pre-2004 Supreme Court exercise-date doctrine or the 2.5-month short-term deferral rule.
+    unless: The option strike price equals or exceeds documented grant-date FMV, or the discounted option forces automatic exercise within the 2.5-month short-term deferral period.
+    instead: Obtain an independent 409A valuation before every option grant, set strike >= grant-date FMV, or fix discounted-option payouts to strict § 409A compliant calendar schedules.
     why: "An option priced below grant-date FMV loses the §409A exclusion and becomes nonqualified deferred compensation; a multi-year exercise window violates §409A's fixed-payment-date rules, and Notice 2005-1/Treas. Reg. §1.409A-1(b)(4) disqualifies the short-term deferral exception upon vesting—triggering immediate ordinary income tax, a 20% federal surtax, and premium interest before exercise."
     proof: In Sutardja v. United States, No. 11-724T (Fed. Cl. Feb. 27, 2013), Marvell Technology Group co-founders Sehat Sutardja and Weili Dai faced a $5,282,125 dispute (including $3,172,832 in 20% §409A(a)(1)(B)(i)(II) tax, $304,456 in §409A(a)(1)(B)(i)(I) tax, and $704,883.49 interest) after the court rejected LoBue/Smith and 30-day post-termination short-term deferral arguments on options ratified Jan. 16, 2004 at $43.64 pre-split FMV vs $36.50 strike.
     src: https://ecf.cofc.uscourts.gov/cofc/opinions/WHEELER.SUTARDJA022713.pdf
@@ -690,7 +861,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a founder, officer, or financial controller with disbursement authority discovers past-due Form 941 trust-fund payroll taxes.
+    cue: "Controller discovers past-due Form 941 notices yet continues releasing Friday supplier wires and executive checks while promising to 'catch up taxes next month.'"
     forbid: NEVER pay vendors, rent, or other creditors with unencumbered corporate cash after learning of prior unpaid federal payroll withholding taxes.
+    unless: Incoming cash is strictly encumbered by a perfected senior security interest predating the tax lien, or current-period payroll taxes are funded via an isolated trust.
+    instead: Freeze all discretionary vendor, landlord, and net-payroll payments immediately upon discovering unpaid Form 941 liabilities, sweeping all unencumbered cash to the IRS first.
     why: Even if a responsible person was unaware when the payroll tax default occurred, IRC §6672 imposes an affirmative duty upon discovery to apply all existing and after-acquired unencumbered funds (cash not legally subordinated to a superior secured creditor under Honey, 963 F.2d 1083) to the IRS ahead of all other creditors or face 100% personal liability.
     proof: Per U.S. Bankruptcy Court SBSE Associate Area Counsel guidance (Nov. 29, 2008) citing Slodov v. United States, 436 U.S. 238 (1978), Garsky v. United States, 600 F.2d 86 (7th Cir. 1979), and United States v. Kim, 111 F.3d 1351 (7th Cir. 1997), responsible persons who fail to divert existing and subsequently acquired unencumbered funds after notice of delinquency incur 100% personal §6672 liability.
     src: https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf
@@ -701,7 +875,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a distressed company delegates check-signing, cash-sweep, or creditor-prioritization authority to an outside lender, accounting firm, or bookkeeper.
+    cue: Workout lender or outside bookkeeper takes over weekly check-run sign-offs and instructs staff to pay critical inventory vendors ahead of Form 941 deposits.
     forbid: NEVER let external lenders, sureties, outside accounting firms, or bookkeepers direct which corporate creditors are paid while payroll withholding taxes remain unpaid.
+    unless: All federal payroll withholding taxes are paid current or escrowed separately before any external party directs operating disbursements.
+    instead: Keep external lenders, bookkeepers, and CPAs strictly out of vendor-payment selection while payroll taxes are delinquent, requiring full IRS remittance before any creditor sweep.
     why: "IRC §6672 'responsible person' status turns on functional control over disbursement priority rather than officer title or stock ownership; third parties outside the corporation who dictate paying vendors over the IRS pierce all corporate boundaries and become 100% jointly and severally liable for unpaid employee withholding."
     proof: Per U.S. Bankruptcy Court SBSE Associate Area Counsel outline (2008), §6672 TFRP liability has been sustained against outside lenders (Adams v. United States, 504 F.2d 73 (7th Cir. 1974)), accounting firms (Quattrone Accountants, Inc. v. IRS, 895 F.2d 921 (3d Cir. 1990)), sureties (McCarty v. United States, 437 F.2d 961 (Ct. Cl. 1971)), and bookkeepers controlling disbursement priority (Bax v. United States, 92-2 U.S.T.C. ¶ 50,354).
     src: https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf
@@ -712,6 +889,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Acquiring a healthcare, reimbursement-heavy, or compliance-regulated business where a seller note is expected to offset unknown compliance risks
+    cue: "Low-bid billing auditor accepts seller's verbal explanations for $10K+ sample variances instead of pulling raw claims."
     forbid: NEVER assume a large seller note hedges against billing fraud or skimp on specialized regulatory/billing auditors during diligence
     unless: Revenue is 100% private-pay POS with zero third-party insurer, Medicaid, or government reimbursement audits or clawback exposure.
     instead: Hire top-tier specialized regulatory/billing auditors rather than budget generalists, investigate every explained-away billing discrepancy without deferring to seller narratives, and if fraud emerges post-close, compare net litigation recovery against operational EBITDA rebuild before spending years in court
@@ -725,6 +903,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating customer concentration in manufacturing, tool-and-die, or multi-SKU B2B acquisitions where top accounts sit near 10%-15% of revenue
+    cue: SKU-level gross margin schedule shows top 10%-15% revenue accounts carry 2x-3x the contribution margin of shop filler.
     forbid: DO NOT rely solely on top-line revenue percentage (10%-15% rule of thumb) to declare customer concentration safe during acquisition underwriting
     unless: Gross and contribution margins are verified to be uniform within +/-5 percentage points across every customer cohort in the QoE
     instead: Calculate customer-level gross margin and contribution-margin/EBITDA concentration across the top 10 customers before pricing or leveraging the acquisition
@@ -738,6 +917,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Migrating a retail or distribution business whose operational workflows track inventory differently than the target ERP's native data schema."
+    cue: ERP discovery sprint logs custom ABAP/extension tickets to override native cost-basis valuation with retail shelf price.
     forbid: "DO NOT customize a standardized ERP's core accounting model to replicate a fundamentally incompatible legacy valuation logic."
     unless: The variance is isolated to a read-only reporting view rather than core general-ledger, purchasing, and inventory-posting tables.
     instead: "Either adapt business processes to the ERP's native purchase/cost model prior to implementation or select an ERP/federated layer built for the native valuation logic."
@@ -751,6 +931,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling a C-corp SaaS company held for 5+ years where founders expect federal capital-gains exclusion under Qualified Small Business Stock (QSBS) rules
+    cue: Initial buyer LOI or first APA draft specifies an asset purchase or 338(h)(10) election rather than a stock acquisition.
     forbid: DO NOT defer asset-vs-stock purchase structure negotiation until definitive APA drafting when sellers rely on QSBS Section 1202 tax exclusion.
     unless: "Target is an LLC/S-corp ineligible for QSBS or buyer pays an explicit cash gross-up covering the seller's incremental ordinary/corporate double-tax spread."
     instead: Lock in Stock Purchase Agreement structure (and any Section 338(h)(10) step-up price gross-up) explicitly in the LOI term sheet before entering exclusive due diligence.
@@ -764,7 +945,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: recording internal exchange liabilities, fiat-settlement balances, or historical ledger migrations across corporate entities
+    cue: An unlabeled internal clearing account carries a growing multi-million or billion-dollar negative balance excluded from related-party reconciliation reports.
     forbid: NEVER reallocate related-party deficits into generically named internal sinkhole subaccounts that strip corporate affiliate identifiers from ledger queries.
+    unless: Temporary migration staging tables preserve immutable source affiliate IDs, automated balance-sheet ties, and dual-approval audit logs cleared within the same close cycle.
     instead: Bind every internal account ID at database-schema level to a verified beneficial-owner entity key and block balance transfers into unowned legacy or alias accounts without dual-control audit signoff.
     why: Ledger queries, auditor exports, and investor diligence filter liabilities by known affiliate identifiers; stripping entity tags from a sinkhole subaccount hides multi-billion-dollar insolvency in plain sight on the production database.
     proof: "CFTC & SEC complaints against FTX (Dec 2022): SBF directed executives to bury Alameda's ~$8B mid-2022 fiat liability inside an unlabeled internal account (`fiat@ftx.com` / \"FTX fiat old\", nicknamed \"the weird Korean account\") lacking `*@alameda-research.com` tags."
@@ -778,6 +961,7 @@ walls:
     geo: US
     role: controller_cfo
     if: Managing key accounting personnel who hold bank-rec, payroll, or disbursement duties and resist cross-training or time away
+    cue: Controller insists on logging in remotely during PTO to clear bank feeds and declines junior cross-training on recs.
     forbid: NEVER allow a trusted controller, treasurer, or bookkeeper to go years without consecutive time off or continue reconciling accounts remotely while on vacation
     unless: Outsourced multi-person accounting firm where duties are already rotated weekly across an audit-logged team with zero sole-preparer access
     instead: Mandate 5 to 10 consecutive business days of uninterrupted leave annually, temporarily suspend their ERP/bank remote access during leave, and require a cross-trained colleague or outside CPA to perform their daily bank and AP duties live
@@ -793,6 +977,7 @@ walls:
     geo: global
     role: controller_cfo
     if: Closing a monthly bank reconciliation that is off by a small dollar amount or shows uncleared deposits and checks from prior months
+    cue: "Monthly bank-rec schedule carries identical 'deposits in transit' or small rounded plug entries past 30 to 60 days."
     forbid: "NEVER plug small unexplained bank reconciliation variances into fake 'deposits in transit' or carry stale >30-day reconciling items forward to make close deadlines"
     unless: Documented immaterial rounding/bank-fee timing difference under a formal de minimis write-off threshold (e.g., <$25) approved in writing by an independent reviewer and cleared to bank charges
     instead: Investigate every unmatched cent to source bank trace numbers before closing, require automatic aging review on any uncleared deposit >5 business days or check >30 days, and have an independent reviewer sign off against raw bank portal exports
@@ -808,6 +993,7 @@ walls:
     geo: global
     role: agency_ma_advisor
     if: Negotiating a cash-free, debt-free agency sale where clients pay retainers upfront or accounts receivable and WIP fluctuate seasonally.
+    cue: "LOI cites 'normal working capital' without a peg table while unearned client retainers sit unsegregated in cash."
     forbid: "NEVER sign an LOI with vague \"sufficient working capital\" wording or without pinning down how deferred revenue is treated in the Net Working Capital peg."
     unless: An asset-light micro-acquisition under $500K structured explicitly as a clean asset purchase with zero AR/AP or deferred revenue transfer.
     instead: Model trailing 12-month vs 6-month NWC pegs before signing the LOI, define operating AR/WIP minus AP/accruals explicitly, and negotiate whether unearned deferred revenue is deducted as debt-like or normalized inside the peg.
@@ -823,6 +1009,7 @@ walls:
     geo: US
     role: professional_firm_partner
     if: Managing partner P&L and capacity in a boutique law firm using headline billing rates and hours worked without tracking downstream revenue leakage
+    cue: Partner pre-bill edit sheets show >10% time write-downs alongside 60+ day A/R aging despite 38% utilization reports.
     forbid: NEVER assume a 38% utilization rate and high hourly rate translate into proportional cash flow when pre-bill write-offs and collection leakage remain unmeasured
     unless: Firm operates 100% on upfront collected subscription or fixed-fee engagements with zero hourly billing or A/R lag
     instead: Track the full revenue leakage chain (Utilization x Realization x Collection) alongside total lockup days, and enforce automated evergreen retainers plus upfront scoping to protect realized cash
@@ -838,6 +1025,7 @@ walls:
     geo: global
     role: professional_firm_partner
     if: Scaling tax-season or CAS delivery capacity by hiring offshore preparers in India or the Philippines to relieve domestic partner workload
+    cue: Offshore workpapers arrive overnight missing naming conventions, forcing domestic partners to spend hours messaging fixes.
     forbid: NEVER route tax prep or accounting work to offshore teams before documenting step-by-step SOPs, workpaper quality standards, and a dedicated onshore intermediate review layer
     unless: Only routing standalone, standardized administrative data-entry tasks with zero professional judgment or partner review dependency
     instead: "Document exact 'what good looks like' workpaper SOPs in workflow tools like Karbon first, assign an onshore owner, and enforce offshore self-review plus onshore manager review before partner desks touch a file"
@@ -853,6 +1041,7 @@ walls:
     geo: global
     role: professional_firm_partner
     if: Running a CPA or advisory firm whose partner and senior capacity is consumed during tax season by low-margin, high-friction legacy clients
+    cue: Time-tracking logs show $150/month legacy bookkeeping accounts driving top quartile support emails and late file chases.
     forbid: NEVER retain legacy $150/month PITA bookkeeping or compliance clients at outdated rates out of fear of shrinking top-line revenue during tax season
     unless: Early-stage solo practice under capacity threshold actively filling initial fixed overhead seats before niche positioning
     instead: Audit the client roster on realization, effective hourly rate, and friction, then aggressively reprice or professionally offboard the bottom 10% to 20% via formal termination notices to free capacity for high-margin advisory seats
@@ -867,7 +1056,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Financing fast-growing B2B suppliers through factoring or ABL facilities with 20%–30% single-debtor concentration limits
+    cue: A single enterprise customer climbs past 25% of AR aging while raw-material cash outlays surge and factoring availability unexpectedly stalls.
     forbid: "NEVER model working-capital availability as proportional to gross accounts receivable growth when single-customer sales exceed the factor's concentration cap"
+    unless: The factor grants a binding written concentration-limit waiver backed by trade credit insurance covering the anchor customer above the standard cap.
+    instead: Cap eligible borrowing base per debtor at the facility concentration limit in liquidity models, and negotiate credit-insured concentration carve-outs before closing anchor accounts.
     why: Landing an anchor enterprise customer often pushes that single buyer above the 30% concentration ceiling, causing every dollar above the cap to be excluded from the eligible borrowing base. The supplier must fund raw materials and fulfillment costs for the large order upfront while receiving zero incremental factoring liquidity, inducing a cash crunch during rapid top-line expansion.
     proof: Standard commercial factoring agreements enforce single-debtor concentration caps (e.g., 30% of ledger), automatically stripping excess exposure (such as 20% of total AR when one customer reaches 50% of sales) as ineligible for cash advances.
     src: https://fundingsolutions.co.uk/finance-guides/guides/invoice-finance-concentration-limit/
@@ -879,6 +1071,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A startup issues a large ISO grant whose aggregate grant-date FMV exceeds $100,000 and makes the entire unvested grant early-exercisable on Day 1.
+    cue: Option grant notice marks an entire >$100K grant-date-FMV ISO award as immediately exercisable in calendar Year 1.
     forbid: DO NOT structure a >$100,000-FMV ISO grant as 100% immediately early-exercisable in Year 1 without splitting the excess into NSOs or warning the grantee of immediate tax conversion.
     unless: The company intentionally splits the excess over $100,000 into NSOs and notifies the grantee of immediate ordinary-income and payroll-withholding exposure upon exercise.
     instead: Cap early-exercisable ISOs at $100,000 of grant-date FMV per calendar year (splitting any excess into explicit NSOs with clear tax disclosures) so employees do not trigger unintended ordinary-income withholding.
@@ -892,7 +1085,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When reconciling W-2s, 1099s, and other IRS-reported income documents ahead of the April 15 US tax filing deadline.
+    cue: "IRS Wage and Income Transcript pulled in early April displays blank entries or 'No record of return filed' for known brokerage or contractor payers."
     forbid: DO NOT rely on IRS Get Transcript records pulled on or before April 15 as a complete inventory of your third-party tax filings.
+    unless: You already possess all original payer-issued W-2s, 1099s, and K-1s directly and pull transcripts only as a secondary cross-check after July.
+    instead: Reconcile tax filings against primary payer W-2/1099 statements and brokerage records, filing a timely extension if missing forms remain unposted on Get Transcript in April.
     why: IRS account transcripts are typically still incomplete on April 15 and only become reasonably complete by mid-summer, causing premature reliance to miss late-posted forms and trigger underreporting notices.
     proof: "HN veteran sokoloff in \"IRS audits poorest families at five times the rate for everyone else\" (id=32430032), noting they check irs.gov/individuals/get-transcript annually but find it incomplete on April 15 until mid-summer."
     src: https://news.ycombinator.com/item?id=32430032
@@ -903,7 +1099,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Interpreting forensic or special audit findings where counterparties withhold underlying records, bank data, or transaction trails.
+    cue: "Special audit report states 'unable to verify' material escrow balances due to missing third-party data while management press releases claim 'no fraud found.'"
     forbid: "NEVER treat an auditor's scope limitation or inability to verify third-party data as affirmative evidence that balance-sheet fraud does not exist."
+    unless: Independent direct bank confirmations and raw payment-processor settlement logs are obtained directly by the auditor, closing the scope limitation completely.
+    instead: Treat any third-party data refusal or auditor scope limitation as an acute risk red flag, demanding direct bank/escrow confirmations or halting credit and capital exposure.
     why: "Management routinely exploits the linguistic gap between 'insufficient evidence to confirm' and 'evidence of forgery' to buy time with boards and markets. Data opacity at material third-party partners is itself an acute solvency risk rather than a neutral technicality."
     proof: "When KPMG's April 27-28, 2020 special audit stated it could not verify Wirecard's 2016–2018 third-party acquiring (TPA) revenues or escrow balances because third parties withheld data, Wirecard management spun the report as finding no evidence of balance sheet forgery less than two months before insolvency."
     src: https://wirecard.com/wp-content/uploads/2021/01/AH_2020_04_28_KPMG-report.pdf
@@ -914,7 +1113,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Within 2 years before/after issuing stock to a shareholder or related person (§§267(b)/707(b)), or 1 year before/after any new QSBS grant.
+    cue: Cap table shows founder or early-investor share buybacks within 12 months of closing a new preferred round or issuing employee option exercises intended for QSBS.
     forbid: NEVER execute corporate share buybacks exceeding $10,000 and 2% (individual 4-year window) or 5% of total stock value (company-wide 2-year window) near a QSBS issuance.
+    unless: Redemptions fall strictly within the Treas. Reg. § 1.1202-2(d) disregarded exceptions (employee termination, death, disability, or divorce) or stay below de minimis caps.
+    instead: Freeze share repurchases above 2% individual / 5% aggregate for ±1 to ±2 years around any QSBS grant, or document redemptions strictly under termination, death, or divorce safe harbors.
     why: IRC §1202(c)(3) and Treas. Reg. §1.1202-2 aggregate small redemptions across the testing windows regardless of benign intent; crossing the de minimis safe harbor retroactively strips QSBS exclusion from the entire newly issued block—even for unrelated hires or investors—unless contemporaneously documented under a narrow termination, death, disability, or divorce exception.
     proof: Per Galek Tax Law analysis of IRC §1202(c)(3)(A)-(B) and Treas. Reg. §1.1202-2 (Aug. 11, 2026), three separate 1% buybacks aggregate to breach the 2% de minimis limit over the 4-year (±2 year) individual window, and a >5% buyback from an unrelated investor within ±1 year disqualifies the entire block of newly issued shares.
     src: https://galek.tax/insights/tax-planning/qsbs-redemption-risks
@@ -925,7 +1127,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling post-tax founder proceeds on a sub-5-year C-corp exit, LLC-to-C-corp conversion, or California-resident equity sale.
+    cue: Exit waterfall assumes a flat 0% or 23.8% blended tax rate on a 3.5-year hold or on pre-conversion LLC appreciation for a California founder.
     forbid: NEVER assume a 3-year or 4-year post-July 4, 2025 QSBS exit taxes the non-excluded slice at 20% LTCG rates, or that California conforms to §1202 exclusions.
+    unless: Shares are held full 5+ years by a C-corp from original issuance, gains stay within the $15M/10x issuer cap, and the taxpayer resides in a QSBS-conforming state.
+    instead: Model sub-5-year exits using the 28% + 3.8% NIIT rate on the non-excluded slice, lock in pre-conversion C-corp basis, and add full state tax for non-conforming states like California.
     why: IRC §1(h)(7) taxes the non-excluded portion of 50% (3-year) or 75% (4-year) QSBS gains at a 28% statutory maximum plus 3.8% NIIT (31.8% vs 23.8% standard LTCG); additionally, pre-conversion LLC/S-corp built-in appreciation is locked out of §1202 via FMV basis under §1202(i), exceeding the $15M annual issuer cap sets future-year exclusion to zero, and California completely ignores §§1202 and 1045.
     proof: Per Madras Accountancy analysis of post-July 4, 2025 IRC §1202 tiered rules and IRC §1(h)(7), selling QSBS with an $8,000,000 gain at Year 3 (50% exclusion) taxes the unexcluded $4,000,000 at 31.8% (28% + 3.8% NIIT) for $1,272,000 federal tax (15.9% effective rate vs 0% at Year 5), while California taxes 100% of the gain.
     src: https://madrasaccountancy.com/blog-posts/qsbs-and-the-qualified-small-business-stock-exclusion
@@ -936,6 +1141,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: compensating market makers or ecosystem partners with large blocks of discounted or loaned issuer tokens
+    cue: Market-maker agreement pairs zero-cost token return options with discounted call strikes and immediate exchange transfers.
     forbid: DO NOT structure service agreements as discounted, zero-cost-returnable token loans to trading firms that immediately distribute unlocked tokens to retail markets.
     unless: the offering and secondary distribution are properly registered or covered by a verified valid securities-law exemption
     instead: Structure compensation in transparent registered offerings or strictly locked vesting schedules subject to securities-law resale restrictions and statutory-underwriter compliance.
@@ -949,6 +1155,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A venture-backed C-corporation older than 2 years holds a large unspent cash balance from prior rounds or parks treasury funds in non-working-capital assets.
+    cue: Treasury balance sheet >2 years post-incorporation holds >50% in idle T-bills or >10% in non-subsidiary equities.
     forbid: DO NOT allow cash and investment reserves held beyond 2 years of corporate existence to exceed 50% of total assets without qualifying R&D/working-capital needs, nor hold >10% in non-subsidiary portfolio stock or real estate.
     unless: The corporation is still within its first 2 years of existence, during which IRC §1202(e)(6) does not cap working capital at 50% of assets.
     instead: Maintain board-documented 2-year working capital and R&D deployment budgets and audit the IRC §1202(e)(1) 80% active-business asset ratio quarterly with startup tax counsel.
@@ -962,6 +1169,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Founders or early employees sell common shares to secondary buyers at or near preferred-round pricing while the company still relies on low-strike options to recruit.
+    cue: Brokered common secondary trades clear within 20% of latest preferred price ahead of the next 409A valuation cycle.
     forbid: DO NOT execute direct common-stock secondary sales at preferred-like prices without modeling the mandatory 409A market-transaction weighting impact on employee option strike prices.
     unless: The company is late-stage and transitioning employee compensation from stock options to RSUs, or the secondary is a one-off de minimis transfer appropriately discounted by appraisers.
     instead: Model the secondary price impact with your 409A provider (Carta) and counsel before closing, and use structured tender offers or pre-established FF Preferred rather than ad-hoc common sales near preferred price.
@@ -975,6 +1183,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A pre-IPO startup grants options in the 12–18 months before filing an S-1 using low 409A strike prices that diverge sharply from secondary trades or expected IPO pricing.
+    cue: 409A option strike sits >40% below recent secondary trade prices or internal investment-banker IPO range memos.
     forbid: DO NOT rely solely on aggressive tax-oriented 409A valuations for GAAP ASC 718 equity expensing during the 12–18 months preceding an IPO without bridging to IPO probability models.
     unless: The company has no IPO or public merger planned within 18–24 months and no active secondary pricing exists above 409A FMV.
     instead: Transition to Probability-Weighted Expected Return Method (PWERM) appraisals and contemporaneous ASC 718 vs. 409A audit-bridge memos with Big 4 auditors 12–18 months before S-1 filing.
@@ -988,6 +1197,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: An employee early-exercises unvested options with a positive spread, pays cash strike plus AMT or income tax, and later departs or is terminated before vesting completes.
+    cue: Stock option agreement pairs early-exercise eligibility with company repurchase at cost upon pre-cliff termination.
     forbid: DO NOT early-exercise unvested options carrying material cash tax liabilities unless you have high conviction you will remain at the company through the vesting cliff and schedule.
     unless: The spread at early exercise is $0.00 (zero tax triggered) and the strike price outlay is negligible relative to personal savings.
     instead: Early-exercise only vested tranches or near-zero-spread grants, and verify repurchase pricing (lower of original cost or current FMV) and non-refundable tax rules before wiring exercise funds.
@@ -1001,6 +1211,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: A founder wants to sell early shares at the incoming VC preferred stock price during a financing round without pre-existing Founders Preferred (FF) stock.
+    cue: Financing term sheet proposes direct company repurchase of founder common shares at preferred price with no FF charter class.
     forbid: "DO NOT have the corporation repurchase a founder's vanilla common stock at the preferred VC round price without proper tax/charter structuring, nor assume standard Clerky charters include FF Preferred conversion mechanics."
     unless: The founder sells standard common stock in a formal company-administered tender offer with pre-modeled 409A impact and tax counsel sign-off.
     instead: Establish Series FF (Founders Preferred) stock at incorporation via specialized counsel (Cooley) if planned, or structure direct investor-to-founder common sales with pre-cleared 409A and compensation-tax review.
@@ -1014,6 +1225,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring executive severance, transaction bonuses, or single/double-trigger equity acceleration ahead of a startup acquisition
+    cue: Deal checklist shows single-trigger option acceleration on low founder W-2 salaries with no 280G worksheet scheduled.
     forbid: DO NOT wait until final M&A closing week to model IRC Section 280G change-of-control acceleration or skip the >75% private-company stockholder cleansing vote.
     unless: "All executives' total change-of-control compensatory payments remain strictly below 3x their 5-year average base compensation (or the company has no change-in-control acceleration/bonuses)."
     instead: Run a Section 280G golden-parachute calculation at the M&A term-sheet stage and obtain a Section 280G(b)(5) cleansing vote (>75% of disinterested voting shares with full disclosure) before closing.
@@ -1029,6 +1241,7 @@ walls:
     geo: global
     role: controller_cfo
     if: Configuring automated bank feeds or reviewing a growing balance in Undeposited Funds / Payments to Deposit clearing accounts
+    cue: Undeposited Funds clearing account grows monotonically past 30 days while P&L revenue exceeds invoiced sales totals.
     forbid: "NEVER turn on 'Auto-Add' bank-feed rules to code customer deposits straight to Revenue in QuickBooks or Xero when an invoicing or sales-receipt workflow is active"
     unless: Pure cash-basis micro-business that never creates customer invoices or sales receipts in the ledger and records revenue solely from settled bank deposits
     instead: "Enforce a strict rule that bank feed deposits must only 'Match' against staged Bank Deposits or Invoice Payments (never 'Add' as income), and verify at every month-end close that Undeposited Funds holds nothing older than 2–5 business days"
@@ -1044,6 +1257,7 @@ walls:
     geo: US
     role: controller_cfo
     if: Reconciling merchant processor batch payouts that arrive in the operating bank account net of fees, refunds, and rolling reserves
+    cue: Gross sales on Stripe or Square 1099-K dashboards exceed P&L top-line revenue by the exact sum of processing fees.
     forbid: NEVER record net payouts from Stripe, Square, or PayPal directly to Revenue without breaking out gross sales, processor fees, refunds, and chargebacks via a clearing account
     unless: Immaterial one-off fee (<0.1% of annual revenue) where gross-vs-net difference cannot distort margins, unit economics, or 1099-K/VAT reporting
     instead: "Model each payment gateway as a balance-sheet clearing account: debit clearing for gross sales, credit clearing for merchant fees and refunds/chargebacks, and book the bank payout strictly as an asset transfer that zeroes the clearing account at settlement"
@@ -1059,6 +1273,7 @@ walls:
     geo: global
     role: controller_cfo
     if: Designing or approving sales compensation payout triggers in a B2B SaaS or services company managing cash runway
+    cue: Commission payroll spikes on signed Net-60 contracts while operating cash collections lag bookings by 60-90 days.
     forbid: NEVER pay 100% of sales commissions upfront on signed bookings while customers pay on Net-60, quarterly, or monthly terms relying on clawbacks to fix defaults
     unless: 100% upfront annual-prepay contracts where cash clears within 15 days and commission payout occurs only in the payroll cycle following verified bank settlement
     instead: Align commission payout timing with cash inflows—either splitting payouts (e.g., 50% at booking/billing and 50% upon cleared cash receipt) or pacing commission disbursements pro-rata with customer billing/collection schedules
@@ -1074,6 +1289,7 @@ walls:
     geo: global
     role: agency_cfo
     if: "Your agency receives an acquisition LOI containing a standard clause requiring delivery of \"sufficient working capital\" at close"
+    cue: Buyer LOI omits a numeric NWC peg schedule while fast-growing Q4 receivables outpace trailing-12-month averages.
     forbid: NEVER sign a cash-free, debt-free agency acquisition Letter of Intent (LOI) without defining the exact Net Working Capital Peg calculation methodology beforehand.
     unless: Unless the transaction is structured purely as an asset purchase explicitly excluding accounts receivable, accounts payable, and deferred retainer liabilities from closing adjustments.
     instead: Model and negotiate the exact Net Working Capital Peg formula (trailing 12 months vs 6-month high-water mark, excluding cash and debt, plus WIP/deferred revenue treatment) with M&A counsel before signing the LOI.
@@ -1089,6 +1305,7 @@ walls:
     geo: global
     role: agency_ma_advisor
     if: Operating a media, performance, or production agency where paid media spend, print, or third-party vendor costs pass through the P&L.
+    cue: Management deck quotes profit margin and EBITDA multiples against gross billings without breaking out AGI net revenue.
     forbid: NEVER value your agency, benchmark profit margins, or structure revenue-based earnouts on gross billings that include pass-through ad spend or direct contractors.
     unless: The agency acts purely as a zero-pass-through advisory shop where clients pay all media platforms and outside vendors directly.
     instead: Strip 100% of pass-through media, software, and COGS contractor costs out of gross billings to track Agency Gross Income (AGI), targeting 50%+ delivery margin and 20%-30% EBITDA as a percentage of AGI.
@@ -1104,6 +1321,7 @@ walls:
     geo: global
     role: agency_ma_advisor
     if: Estimating exit valuation for an agency under $2M revenue or under $500K earnings where the founder pays themselves below market or wears sales/delivery hats.
+    cue: Owner W-2 salary sits under $75K while the founder personally leads client delivery and P&L shows inflated EBITDA.
     forbid: NEVER benchmark a founder-run agency using institutional EBITDA multiples without first deducting a market-rate replacement salary for the founder.
     unless: "An external GM/CEO and dedicated sales lead already run the agency on full market salaries and the founder's only role is non-operational board oversight."
     instead: Normalize P&L profit by deducting a full market-rate salary ($100K-$250K+) for every functional role you perform before applying Adjusted EBITDA multiples, or benchmark strictly against SDE multiples.
@@ -1119,6 +1337,7 @@ walls:
     geo: US
     role: smb_acquirer
     if: Acquiring a cash-basis contractor, custom manufacturer, or service business that collects upfront customer deposits or retainers
+    cue: Tax return shows zero deferred-revenue liability while open work-in-progress job folders already carry paid deposits.
     forbid: NEVER accept cash-basis tax-return revenue as true earned EBITDA when upfront customer deposits are booked straight to top-line sales
     unless: 100% of billing occurs strictly upon final delivery or completion with zero prepaid deposits or milestone retainers.
     instead: Commission a Quality of Earnings adjustment to reclassify unearned customer deposits out of revenue onto the balance sheet as deferred-revenue liabilities
@@ -1134,6 +1353,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Operating out of a single business checking account where all incoming revenue accumulates together
+    cue: Single checking balance swells after client wires, followed within days by unbudgeted tool, gear, or hiring spend.
     forbid: DO NOT keep all revenue, payroll, taxes, and operating spend pooled in one checking account and rely on mental math.
     unless: Unless you actively enforce weekly zero-based cash earmarking inside a strict 13-week cash forecast before every spend decision
     instead: "Split incoming deposits on a fixed bi-weekly schedule into dedicated sub-accounts (Tax, Owner's Pay, Profit, Operating Expenses) and spend strictly from the OpEx balance."
@@ -1149,6 +1369,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Hiring a bookkeeper to reconcile monthly statements and an accountant to file annual taxes
+    cue: Monthly P&L closes cleanly on the 15th while payroll taxes or annual insurance renewals lack a forward 14-day cash map.
     forbid: "NEVER assume a bookkeeper's clean monthly close or a CPA's tax return means your upcoming cash flow is safe."
     unless: Unless you explicitly pay a fractional CFO or bookkeeper to produce and review a weekly rolling 13-week cash forecast with you
     instead: Maintain your own forward-looking 13-week cash flow sheet updated weekly with real customer payment dates and upcoming lump-sum bills using current A/R and A/P data.

@@ -1,5 +1,6 @@
 domain: fashion_textiles_apparel_consumer
 pillar: 03-business-and-markets
+env: wicked
 title: Apparel, Textiles & Consumer Goods
 focus: Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking
 stats:
@@ -17,6 +18,7 @@ walls:
     harness: python_math_sim
     geo: global
     if: Planning replenishment purchase orders for multi-size apparel SKUs where core sizes sold out mid-season
+    cue: Best-selling core size shows zero on-hand units by mid-season while raw season totals look lower than adjacent sizes that stayed in stock.
     forbid: DO NOT compute apparel size-curve reorders from raw historical units sold without normalizing by weeks-in-stock per size variant.
     unless: All sizes remained continuously 100% in stock across every location throughout the entire measurement window.
     instead: Compute true unconstrained weekly sales velocity (units sold divided by active in-stock weeks) per size variant and add waitlist/back-in-stock demand before cutting the next PO.
@@ -32,6 +34,7 @@ walls:
     harness: python_math_sim
     geo: global
     if: Scaling vanity-sized or fit-sensitive online apparel (dresses, denim, tailored sets) with high bracketing and free return shipping
+    cue: Monthly return-portal volume tops 25% of gross units and 3PL restocking credits lag 30-60 days behind peak-season markdown dates.
     forbid: DO NOT price DTC fashion SKUs or greenlight paid media CPA targets on shipped gross margin while ignoring 30-45% return rates and reverse-logistics dwell depreciation.
     unless: Selling non-fitted accessories or low-return (<10%) basics with non-refundable return shipping charged to the buyer.
     instead: Model unit economics on net kept revenue after all-in return cost-to-serve ($10-$65/return), 30-60 day resale dwell markdowns, and incentivize instant size exchanges over cash refunds.
@@ -45,7 +48,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing or selling multi-drawer fabric-bin storage units (e.g., ~31.3 inches tall, ~13.4 inches deep, 31.5 lbs) even when branded as TV stands with LEDs and power outlets.
+    cue: Product specs list height around 30+ inches and multiple pull-out bins/drawers while packaging omits ASTM F2057 tip-over testing and anti-tip anchor hardware.
     forbid: NEVER classify lightweight (31.5 lb) metal-frame, fabric-drawer units marketed as TV stands as exempt from STURDY Act Clothing Storage Unit stability requirements.
+    unless: The unit falls strictly outside STURDY Act scope (under 27 inches height, under 30 lbs empty weight, or lacks enclosed drawer/door storage volume).
+    instead: Test every multi-drawer storage unit (including fabric-drawer TV stands) to ASTM F2057-23 / STURDY Act interlock, tip-weight, and stability thresholds before listing.
     why: Lightweight metal-frame fabric-drawer units positioned at ~31.3 inches tall and ~13.4 inches deep still fall under the mandatory STURDY Act Clothing Storage Units standard regardless of TV-stand marketing; without inherent freestanding stability when unanchored, drawer loading causes forward tip-over and child entrapment.
     proof: "CPSC Recall #26690 (2026-08-13): DUMOS Nine-Drawer Fabric Dressers (sold as TV stand dressers with metal frame, LED lights, power outlets, 13.4 in W x 47 in L x 31.3 in H, 31.5 lbs) recalled for STURDY Act tip-over and entrapment violations."
     src: https://www.cpsc.gov/Recalls/2026/DUMOS-Nine-Drawer-Dressers-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Tip-Over-and-Entrapment-Hazards-Violate-Mandatory-Standard-for-Clothing-Storage-Units
@@ -56,7 +62,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When leasing or supplying non-flame-retardant work uniforms to industrial or groundskeeping employers under contracts stating FR gear is provided only on request.
+    cue: Uniform rental contract relies on boilerplate non-FR customer warranties while supplying industrial maintenance, welding, or groundskeeping accounts.
     forbid: "DO NOT rely solely on a customer-employer's contractual FR warranty (\"none of the employees require flame retardant garments\") to obtain full summary judgment immunity from burn-injury product liability."
+    unless: State product-liability law bars failure-to-warn and design-defect claims against a supplier based on a verified sophisticated-user employer defense.
+    instead: Conduct documented workplace hazard assessments, issue explicit written FR-garment selection disclosures, and secure signed employee-level hazard acknowledgments.
     why: Even when a rental agreement expressly disclaims flame retardancy and shifts a warranty onto the employer that no workers require FR garments, an injured worker appealing summary judgment on design defect, producing cause, and marketing defect can still force reversal and remand in part.
     proof: "Coleman v. Cintas Sales Corp., 40 S.W.3d 544 (Tex. App. 2001) — groundskeeper's leased uniform caught fire causing severe burns; despite lease disclaimers and customer warranty that FR garments were not needed, the Court of Appeals affirmed summary judgment only in part and reversed and remanded in part."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -67,7 +76,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When importing 100% nylon woven jackets coated, filled, or laminated with rubber or plastics and designed for rainwear, hunting, or fishing uses.
+    cue: Customs import specialist cites a water-penetration cup test to reclassify visibly rubber- or plastic-coated outerwear into general apparel duty brackets.
     forbid: "DO NOT accept Customs' higher-duty classification as ordinary woven man-made apparel solely because coated or laminated nylon outerwear fails the waterproofness \"cup test.\""
+    unless: The controlling HTSUS tariff subheading or statutory chapter note explicitly mandates a standardized hydrostatic head or cup-test water-resistance metric.
+    instead: Protest adverse Customs classifications under statutory coated/laminated fabric headings using laboratory fabric construction specs rather than waterproofness tests.
     why: "Where statutory tariff text (TSUS item 376.56) classifies garments of coated, filled, or laminated fabrics at 16.5% ad valorem without mentioning a waterproofness threshold, unexpressed legislative history cannot impose a \"cup test\" requirement; acquiescing to item 380.84 imposes an avoidable 25 cents per pound plus 27.5% ad valorem duty."
     proof: "Outerwear v. United States (Ct. Int'l Trade 1985) — Taiwanese men's 100% nylon woven jackets stipulated to fail the waterproofness \"cup test\" won summary judgment for 16.5% duty under TSUS item 376.56 against Customs' 25¢/lb plus 27.5% rate under TSUS item 380.84."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -78,7 +90,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When domestic textile producers of finished piece-goods fabric seek federal Trade Act of 1974 adjustment assistance due to increased imports of cut-and-sewn knit apparel.
+    cue: TAA petition cites rising foreign apparel retail imports while domestic mill sales records track finished yardage sold to domestic cut-and-sew factories.
     forbid: DO NOT predicate Trade Act § 222(3) worker adjustment assistance petitions for domestic finished-fabric mills on rising imports of finished knit garments.
+    unless: A statutory Trade Adjustment Assistance amendment explicitly extends upstream component-supplier eligibility to downstream finished-article imports.
+    instead: Establish increased imports of directly competitive finished textiles or piece goods rather than downstream cut-and-sewn garments when filing TAA petitions.
     why: "Under 19 U.S.C. § 2272(3), import-injury relief requires increased imports of articles \"like or directly competitive\" with the domestic firm's output; courts treat a finished garment end-product and its component finished fabric as legally distinct articles rather than directly competitive goods, resulting in administrative denial and judicial affirmance."
     proof: "Gropper v. Donovan, 569 F. Supp. 883 (Ct. Int'l Trade 1983) — upheld Secretary of Labor's denial of Trade Act adjustment assistance to former Foxco Industries workers because imported knit fabric garments are not \"like or directly competitive\" with domestic finished fabric."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -89,7 +104,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When importing knit wearing apparel of man-made fibers (such as children's warm-up suits) bearing chest-embroidered corporate trademarks into the United States."
+    cue: Tech pack specifies raised satin-stitch chest logo embroidery on imported man-made knitwear while landed-cost sheets use base unornamented duty rates.
     forbid: "DO NOT embroider a registered brand trademark onto the chest of imported man-made knit apparel assuming Customs will exempt it from \"ornamented\" garment duty rates."
+    unless: Customs binding ruling explicitly confirms the specific mark is non-ornamental or current HTSUS subheadings carry zero duty differential for embroidery.
+    instead: Apply non-ornamental heat-transfer labels, woven tags, or printed marks instead of chest embroidery, or price landed duty at the ornamented garment tariff rate.
     why: "Embroidering a registered trademark such as Nike onto the chest portion of knit apparel satisfies the Customs definition of ornamentation rather than merely functional branding, triggering classification as \"ornamented\" wearing apparel (TSUS item 383.18) upheld by both the Court of International Trade and the Federal Circuit."
     proof: "Nissho Iwai American Corp. v. United States, 842 F.2d 320 (Fed. Cir. 1988), aff'g 664 F. Supp. 1438 — children's knit warm-up suits of man-made fibers with the Nike trademark embroidered on the chest were affirmed as \"ornamented\" wearing apparel under TSUS item 383.18."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -100,7 +118,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When finishing woven cellulosic skirts or garments intended for ordinary consumer wear and professional dry-cleaning care.
+    cue: Fabric samples pass dry-clean solvent tests in the lab yet develop sharp ring-marks or blotches when a single drop of tap water dries on the surface.
     forbid: DO NOT apply heavy water-sensitive chemical sizing to cellulosic apparel fabrics (linen, ramie, rayon, or cotton) even if dry-cleaning solvents leave the sizing intact.
+    unless: The sizing chemistry is permanently cross-linked or cured to be completely insoluble in both dry-cleaning solvents and ambient perspiration/rainwater.
+    instead: Test finished cellulosic garments under AATCC wet-crocking, water-spotting, and dry-cleaning standards to verify sizing does not migrate or stain on incidental moisture.
     why: Although dry-cleaning solvents do not disturb the finish, moisture encountered in normal consumer use or accepted care procedures wets out the cellulose fibers and disturbs heavy water-sensitive sizing, causing irreversible discoloration that recleaning cannot cure and breaching the UCC implied warranty of merchantability.
     proof: Martin v. Dinmark (Ala. Civ. App. 1988) — two linen skirts developed permanent discoloration after dry cleaning; lab testing proved heavy moisture-sensitive sizing on cellulosic fibers reacted to normal incidental water contact, breaching Ala. Code § 7-2-314.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -111,7 +132,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a raw synthetic-fiber manufacturer sells flammable polymer fiber to an intermediate carpet mill for downstream commercial building installation.
+    cue: Polymer fiber spec sheets omit end-use fire-spread limits when shipping to commercial carpet mills supplying hotels, hospitals, or public corridors.
     forbid: "DO NOT rely on an intermediate textile mill's awareness of a raw fiber's flammability traits to shield the fiber manufacturer from § 402A strict liability to end occupants and property owners."
+    unless: The end product undergoes certified chemical flame-retardant treatment and passes mandatory commercial building fire-spread ratings prior to installation.
+    instead: Provide explicit written flammability warnings down the supply chain, restrict high-risk fiber grades from commercial carpet specs, and meet ASTM E84/pill-test standards.
     why: Selling raw fiber to a knowledgeable intermediate mill (such as Callaway Mills) does not cut off strict products liability under Restatement (Second) of Torts § 402A when the finished carpet contributes to catastrophic fire spread; juries can still return adverse verdicts against the fiber manufacturer on victim and building-owner claims despite intermediate-knowledge, owner-negligence, or arson defenses.
     proof: "d'Hedouville v. Pioneer Hotel Co. (9th Cir. 1977) — despite Monsanto's defenses that carpet maker Callaway Mills knew Type 26 acrylic's flammability and that hotel negligence or unknown arson caused the fire, the jury returned strict-liability verdicts against Monsanto."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -122,7 +146,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When buying, selling, or auditing wool-mohair fabrics under the Federal Wool Products Labeling Act (15 U.S.C. § 68 et seq.) for fiber-content compliance.
+    cue: "Lab fiber-content breakdown shows trace synthetic nylon at 1%-4% used as decorative pin-striping on a garment tagged 'Exclusive of Decoration'."
     forbid: "NEVER treat wool-mohair piece goods ticketed 'Exclusive of Decoration' as misbranded solely over undeclared synthetic nylon below 5% total weight."
+    unless: Undeclared non-wool fiber equals or exceeds 5% of total fabric weight or is used structurally rather than strictly as ornamentation.
+    instead: Weigh and verify total ornamental fiber percentage against the 5% statutory threshold before alleging Wool Products Labeling Act misbranding.
     why: 15 U.S.C. § 68 does not require identifying an ornamentation fiber that comprises less than 5% of total product weight; asserting misbranding over trace decorative nylon fails to establish statutory misbranding or excuse nonpayment.
     proof: "In re Arbitration between Rosenbaum-Grinnell, Inc. & Strong, Hewat & Co., Inc. (N.Y. Sup. Ct. Jan. 11, 1960): buyer withheld payment on Style No. 1511 fabric ticketed '62% wool 38% mohair Exclusive of Decoration' due to synthetic nylon admitted at under 5% total weight for ornamentation."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -133,7 +160,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a garment manufacturer buys fabric under a mill contract assigning 'condition or quality' disputes to industry arbitration (such as Mutual Adjustment Bureau rules)."
+    cue: "Contract assigns 'condition or quality' disputes to trade arbitration while counsel drafts a court motion to stay arbitration over labeling."
     forbid: NEVER petition a court to stay textile-trade arbitration by framing a statutory fiber-misbranding claim as outside merchandise condition or quality.
+    unless: The arbitration clause expressly carves out statutory labeling claims or the dispute arises strictly outside merchandise condition, quality, or contract performance.
+    instead: "Evaluate statutory misbranding or fiber-defect claims within the contract's designated trade-arbitration forum rather than moving for a judicial stay."
     why: "Courts treat fiber-content misbranding grievances as controversies relating to 'the condition or quality of the merchandise' even when the buyer does not claim nonconformance with contract specifications; motions to stay arbitration fail and compel trade-bureau adjudication."
     proof: "In re Arbitration between Rosenbaum-Grinnell, Inc. & Strong, Hewat & Co., Inc. (N.Y. Sup. Ct. Jan. 11, 1960): court held buyer's Federal Wool Products Labeling Act misbranding grievance related to 'condition or quality' and was arbitrable before the Mutual Adjustment Bureau."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -144,7 +174,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When classifying imported outerwear (women's raincoats, cotton anoraks, men's cotton vests) under HTSUS Heading 6210 via Heading 5907 ('textile fabrics impregnated, coated or covered')."
+    cue: Import compliance packet relies on 35x micrographs or wet-look shade darkening as the sole proof of fabric coating under Heading 5907/6210.
     forbid: DO NOT rely on fabric color changes or microscopic inspection to prove naked-eye coating visibility for HTSUS Heading 6210 coated-garment duty rates.
+    unless: A non-color-based polymer film, sheen, or texture change is clearly visible to the naked eye across the fabric surface without magnification.
+    instead: Inspect uncoated vs coated fabric side-by-side under unaided natural lighting to confirm the polymer layer itself (not color shift) is visibly distinct.
     why: Note 5(a) to Chapter 59, HTSUS excludes fabrics whose coating cannot be seen with the naked eye and expressly prohibits taking account of any resulting change in color; garments fail Heading 6210/5907 and liquidate under general apparel subheadings such as 6202.12.2010, 6202.92.2061, or 6211.32.0070.
     proof: "Foxfire, Inc. v. United States, 941 F. Supp. 1258, Slip Op. 96-166 (Ct. Int'l Trade Oct. 8, 1996): court applied HTSUS Chapter 59 Note 5(a) barring consideration of color change in naked-eye visibility tests for Australian outerwear claimed under Heading 6210."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -155,7 +188,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When migrating apparel customs classification logic or landed-cost models from pre-HTSUS TSUS Schedule 3 rulings to modern HTSUS Chapter 59 classifications.
+    cue: Customs broker or landed-cost spreadsheet cites pre-1989 TSUS 376.56 case law to justify coated-garment duty rates under modern HTSUS.
     forbid: "NEVER extrapolate TSUS Headnote 2(a) 'visibly affects the surface' or 35x-microscope coating precedent to HTSUS Heading 5907 or 6210 apparel entries."
+    unless: Customs issues a post-HTSUS binding ruling confirming the specific fabric coating passes the strict Chapter 59 Note 5(a) naked-eye test.
+    instead: Audit every legacy TSUS-era coated-apparel ruling against HTSUS Chapter 59 Note 5(a) naked-eye coating visibility standards before setting duty budgets.
     why: Whereas TSUS Headnote 2(a) permitted coated-rainwear classification when a 35x-visible polymer substantially affected the fabric surface, HTSUS Chapter 59 Note 5(a) mandates that the coating itself be visible to the naked eye (ignoring color changes), invalidating TSUS-era assumptions.
     proof: "Contrast United States v. H. Rosenthal Co. (C.C.P.A. 1979) (TSUS Headnote 2(a) 35x-visible acrylic polymer sustained under item 376.56) with Foxfire, Inc. v. United States, 941 F. Supp. 1258 (Ct. Int'l Trade 1996) (HTSUS Chapter 59 Note 5(a) strict naked-eye coating rule)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -166,7 +202,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When merchandising or retailing children's and youth robes (2T through 16 years)—even exclusively via a single brand DTC website—made of 100% cotton terry with long sleeves, hoods, front pockets, and belt loops."
+    cue: "Kids' size 2T-16 hooded, belted robes are cut from loose-fitting 100% cotton terry without tight-fit sleepwear labels or FR certification."
     forbid: "NEVER classify or sell 100% cotton terry long-sleeved hooded belted robes in sizes 2T through 16 years as unregulated bathwear outside federal children's sleepwear flammability standards."
+    unless: The garment meets CPSC snug-fitting sleepwear dimensional exemptions with proper warning hangtags or passes 16 CFR 1615/1616 vertical flame tests.
+    instead: "Manufacture children's robes in sizes 9M-14/16 from inherently flame-resistant fibers or tight-fitting exempt dimensions tested under 16 CFR Part 1615/1616."
     why: "Federal children's sleepwear flammability enforcement covers robes across sizes 2T–16 regardless of bathwear positioning or DTC-exclusive distribution; untreated loop-pile 100% cotton terry supports rapid flame propagation, creating burn hazards and forcing a full size-run recall."
     proof: "CPSC Recall #23754 (2023-05-04): The Company Store (RN#86790) recalled white 100% cotton terry long-sleeved hooded belted children's robes in sizes 2T through 16 years, sold exclusively at thecompanystore.com, for violating federal children's sleepwear flammability standards."
     src: https://www.cpsc.gov/Recalls/2023/The-Company-Store-Recalls-Childrens-White-Robes-Due-to-Violation-of-Federal-Flammability-Standards-and-Burn-Hazard-Sold-Exclusively-at-thecompanystore-com-Recall-Alert
@@ -177,7 +216,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When curating limited-run seasonal subscription boxes branded with youth IP that pair a wearable metal character pin with interactive magnetic cutout clothes.
+    cue: Subscription box pairs painted metal enamel pins with youth-targeted cartoon branding or interactive dress-up play components.
     forbid: "DO NOT treat metal pins bundled inside seasonal subscription boxes with magnetic dress-up play outfits as adult collectibles exempt from children's federal lead-paint regulations."
+    unless: The product is marketed strictly for ages 13+ with zero child-oriented IP, play-dress-up accessories, or youth sizing cues.
+    instead: Submit every wearable accessory and toy bundled inside youth-IP subscription boxes for CPSIA third-party lead-paint and phthalate lab testing.
     why: "Combining youth-themed packaging with interactive dress-up play accessories pulls the bundled metal pin squarely into federal children's product lead-paint jurisdiction, defeating any assumption that subscription-box pins are exempt novelty collectibles."
     proof: "CPSC Recall #23752 (2023-05-04): CultureFly's L.O.L. Surprise! Trick or Treat boxes paired painted metal doll pins (in bra and underwear) with magnetic cutout dress-up clothes and were recalled for violating the federal lead paint ban."
     src: https://www.cpsc.gov/Recalls/2023/CultureFly-Recalls-LOL-Surprise-Trick-or-Treat-Subscription-Boxes-Sold-with-Metal-Doll-Pins-Due-to-the-Violation-of-the-Federal-Lead-Paint-Ban-Lead-Poisoning-Hazard-Recall-Alert
@@ -188,7 +230,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When inventory stockouts, pre-orders, or fast-fashion supply-chain delays prevent shipping within advertised timeframes
+    cue: Backorder queue exceeds 30 days while customer-service macros auto-close cancellation tickets by issuing store-credit gift cards.
     forbid: DO NOT issue store gift cards instead of cash refunds when DTC fulfillment misses promised or 30-day shipping windows
+    unless: The customer affirmatively chooses store credit over an explicitly offered penalty-free original-payment cash refund.
+    instead: Send automated FTC Mail Order Rule delay notices before the promised ship window expires and issue an automatic original-payment refund unless the buyer opts into a wait.
     why: When a DTC seller misses promised shipping windows (or 30 days if unstated), federal mail/internet order rules require notifying customers and offering cancellation for an original-payment refund; substituting store gift cards without affirmative customer consent triggers multi-million-dollar FTC penalties and redress.
     proof: Fashion Nova paid a $9.3M FTC settlement in 2020 for failing to ship merchandise on time, failing to notify shoppers properly, and unlawfully issuing gift cards instead of cash/original-payment refunds.
     src: https://dot.la/fashion-nova-blocked-negative-reviews-2656476926.html
@@ -199,7 +244,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Expanding an indie skincare or body-care catalog under $1M annual revenue to add mascara, eyeliner, lash glue, or gel nail/brow tints
+    cue: Sub-$1M skincare brand adds a single lash serum, waterproof mascara, or semi-permanent brow tint SKU without filing FDA facility registration.
     forbid: NEVER assume sub-$1,000,000 beauty revenue shields your brand from MoCRA registration if even one SKU contacts the eye or lasts over 24 hours
+    unless: "Every SKU in the brand's U.S. portfolio stays strictly under $1M 3-year average sales and avoids eye-area, internal, injected, and >24-hour claims."
+    instead: Segregate MoCRA-regulated eye, injectable, internal, or >24-hour products into a separate legal entity or complete full FDA facility registration and product listing.
     why: The small-business exemption is all-or-nothing at the entity level under 21 U.S.C. § 364h(b); launching one mascara or semi-permanent tint immediately forfeits facility, listing, and GMP exemptions across every other SKU in the catalog.
     proof: Under MoCRA (21 U.S.C. § 364h), brands averaging under $1,000,000 in 3-year U.S. cosmetic sales lose their entire small-business exemption from registration, listing, and GMPs if they make a single eye-mucous, injected, internal, or >24-hour appearance-altering product.
     src: https://eva.guru/answers/mocra-small-business-exemption-cosmetics/
@@ -210,7 +258,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Scaling recurring skincare or nutraceutical subscriptions where cardholders dispute unexpected rebills as \"fraud\""
+    cue: TC40 issuer fraud alerts climb toward 0.5%-0.7% of monthly transactions as customers report unrecognized recurring charges instead of contacting support.
     forbid: NEVER let continuity-billing customer confusion accumulate above 0.9% combined fraud reports and disputes under Visa VAMP
+    unless: Combined monthly fraud reports plus disputes ((TC40 + TC15) / TC05) remain well below 0.5% with clear billing descriptors.
+    instead: Require explicit subscription-terms checkboxes, send pre-rebill email reminders with one-click cancel links, and enroll in Verifi/Ethoca rapid-dispute alerts.
     why: "When buyers call their bank for \"fraud\" instead of a refund, VAMP aggregates both TC40 and TC15 incidents against a sub-1% ceiling, triggering processor account termination and MATCH-list blacklisting that locks principals out of mainstream acquiring for up to 5 years."
     proof: "Visa's VAMP consolidates TC40 fraud reports and TC15 disputes into one ratio ((TC40+TC15)/TC05) with a 0.9% excessive threshold, $10+ per-dispute acquirer fines, 180-day rolling reserve freezes, and 5-year MATCH (TMF) blacklisting."
     src: https://www.chargemate.tech/articles/visa-vamp-exit-requirements
@@ -223,6 +274,7 @@ walls:
     geo: global
     role: tailor
     if: Hand pad-stitching horsehair chest canvas to the undercollar and lapel of a bespoke jacket
+    cue: Finished lapel lies stiff and board-flat on the table or tiny dimpled stitch pricks appear on the outer wool face under raking light.
     forbid: NEVER pull lapel pad-stitches taut flat against the worktable or drive the needle deep enough to dimple the outer wool face.
     unless: Heat-fused mass-market interlinings that bond flat without hand-stitched floating horsehair canvas.
     instead: "Roll the lapel over your supporting fingers toward the wearer's chest while placing diagonal stitches, catching just 1-2 underside wool threads with gentle tension that locks a permanent 3D roll."
@@ -238,6 +290,7 @@ walls:
     geo: global
     role: apparel_factory_sourcer
     if: Writing QC inspection acceptance criteria and AQL sampling tables for apparel or footwear bulk shipments.
+    cue: Inspection sheet lumps broken needle fragments or torn seams under Major/Minor AQL 2.5 columns instead of a zero-acceptance Critical column.
     forbid: NEVER apply AQL 2.5 or 4.0 statistical defect allowances to critical safety or structural failure modes.
     unless: None; critical consumer safety defects must never be absorbed into statistical AQL acceptance numbers.
     instead: Gate critical safety and structural defects (broken needles, sharp metal burrs, failed snaps, delaminating soles) at strict 0-tolerance while reserving AQL 2.5/4.0 solely for minor cosmetic flaws.
@@ -252,7 +305,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: Solving estimate-then-robustify (ETR) joint inventory and advertising models across multiple fashion SKUs using affine recourse adaptation.
+    cue: Multi-SKU robust solver returns suspiciously loose or non-improving objective gaps compared to single-product subproblem benchmarks.
     forbid: NEVER assume an affine-recourse mixed-integer conic reformulation of robust inventory-and-advertising optimization is exact for multi-product portfolios.
+    unless: The optimization problem covers a single independent SKU with zero cross-product demand or return spillover effects.
+    instead: Benchmark affine-recourse solutions against piecewise-linear decision rules or scenario-tree bounds when optimizing multi-SKU inventory and ad spend.
     why: The mixed-integer conic reformulation via affine recourse adaptation is provably exact only for a single product; in multi-product assortments with spillovers it yields an approximation rather than an exact global optimum.
     proof: Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), affine recourse adaptation mixed-integer conic theorem.
     src: http://arxiv.org/abs/2611.16778v1
@@ -263,7 +319,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Setting pre-season inventory levels and online ad spend for e-commerce apparel retailers operating under high return rates.
+    cue: Paid ad spend scales gross checkout volume rapidly while net kept-revenue lags and warehouse reverse-logistics volume spikes 14-30 days later.
     forbid: NEVER model online fashion advertising solely as a demand stimulus without jointly modeling its causal increase in product returns.
+    unless: Historical randomized ad holdout experiments demonstrate zero statistically significant lift in product return rates across promoted SKUs.
+    instead: Incorporate causal direct and cross-SKU ad-to-return elasticity terms into net-demand forecasts before sizing seasonal apparel buys and ad budgets.
     why: Online advertising simultaneously stimulates gross demand and increases product returns via direct and cross-product effects; planning inventory on gross ad-lifted demand rather than net demand distorts stocking and erodes realized profit.
     proof: Data-Driven Robust Inventory Planning and Advertising under Product Return (arXiv:2611.16778v1), linear net-demand and return formulation for Amazon fashion retail.
     src: http://arxiv.org/abs/2611.16778v1
@@ -275,6 +334,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Merchandising footwear SKUs online where customers cannot physically try shoes on for toe-box squeeze or instep height
+    cue: Product page shows only heel-to-toe CM/EU sizing while customer reviews cite pinched pinky toes, tight insteps, and multi-size bracketing.
     forbid: NEVER rely solely on heel-to-toe length conversion charts for online footwear while omitting forefoot width, volume, and last-fit guidance.
     unless: Selling adjustable open-toe sandals or single-last footwear lines with verified historical return rates below 10%.
     instead: "Publish width/volume fit descriptors and crowd-sourced fit feedback (\"runs narrow, size up half\") per last, and pair multi-size bracketers with instant exchange flows."
@@ -290,6 +350,7 @@ walls:
     geo: global
     role: hair_colorist
     if: Executing a global scalp bleach or full-head lightening service across varied hair densities
+    cue: Fine baby hairs at the temples lift to pale yellow in 10 minutes while thick crown sections are still brassy orange, forcing early rinsing.
     forbid: NEVER start global lightener application at the fine front hairline or temple wisps before saturating the denser crown and nape quadrants.
     unless: Isolated face-framing money-piece foiling where the perimeter is formulated with lower-volume developer and rinsed early.
     instead: Begin lightener application at the coarser, denser back and crown quadrants and leave the fragile front hairline and temple perimeter for last, checking elasticity every 5 minutes.
@@ -305,6 +366,7 @@ walls:
     geo: global
     role: hair_colorist
     if: Toning freshly lifted blonde hair that shows blown-open cuticles or uneven porosity at the ends
+    cue: Dry bleached ends grab blue-violet shampoo/toner within 30 seconds on a strand test while mid-shafts stay warm brassy yellow.
     forbid: NEVER apply full-strength ash, blue, or violet demi-permanent toner directly onto unprimed, unevenly porous bleached ends for the full box timer.
     unless: Healthy, low-porosity lifted virgin hair where cuticle scales remain compact and uniform from root to tip.
     instead: Mist porous ends with a porosity equalizer or dilute the toner with clear gloss, apply at the basin on damp hair, and judge pigment grab visually—rinsing within 2 to 5 minutes rather than waiting 20.
@@ -320,6 +382,7 @@ walls:
     geo: global
     role: barber
     if: Shaping short crops, tapers, or fades over an active cowlick or reverse-growth whorl
+    cue: When lifted with a comb wet, crown or hairline follicles angle opposite the surrounding grain and spring upward as soon as moisture dries.
     forbid: NEVER cut a stubborn crown cowlick, nape whirl, or front hairline swirl down to a uniform wet guide while combed flat.
     unless: "All-over clipper buzz shorter than a #1 guard (3 mm) where strands lack enough length to lift away from the follicle vector."
     instead: Inspect dry growth spirals before wetting, leave cowlick zones 1/4 to 1/2 inch longer during the wet foundation cut, and execute final weight removal and point-cutting strictly after blow-drying to natural fall.
@@ -335,6 +398,7 @@ walls:
     geo: global
     role: tattoo_artist
     if: Outlining across soft, concave, or highly elastic skin areas such as stomach, inner bicep, or throat
+    cue: Skin visibly mounds up inside the clear cartridge tip as you drag the tube, hiding the needle tip and leaving blown-out fuzzy edges.
     forbid: "NEVER mash the cartridge tube flat into soft elastic skin (\"riding the tube\") expecting a 2 mm needle hang to cap depth safely."
     unless: Micro-stabilized single-needle stippling on firm bone-backed areas where feather-light tube graze does not compress tissue.
     instead: Float the needle slightly with the cartridge tip hovering just clear of the skin (or skimming at a light 45-60 degree trail) while controlling depth via skin vibration and needle-tip sightlines.
@@ -350,6 +414,7 @@ walls:
     geo: global
     role: tailor
     if: Pressing shaped darts, shoulder caps, and chest contours on structured wool garments
+    cue: Pressed wool dart tip forms a sharp outward nipple peak and reflects a flat glossy sheen under overhead light.
     forbid: NEVER press curved bespoke wool darts, chest pieces, or shoulder caps flat on a hard board with heavy direct iron weight.
     unless: Straight flat trouser outseams or hems pressed open on a flat board and set under a hardwood clapper.
     instead: "Mold curved seams over a contoured tailor's ham using a press cloth and regulated steam, lifting the iron early and letting the curved surface set the 3D wool shape as it cools."
@@ -365,6 +430,7 @@ walls:
     geo: global
     role: apparel_factory_sourcer
     if: Adjusting fabric weight/blend mid-development or rejecting A/B/C lab-dip submissions back to a dye house.
+    cue: "Mill email asks to match a 100% cotton poplin dye code on a poly-elastane blend, or buyer feedback says 'less dull' without illuminant/Delta-E."
     forbid: "NEVER reuse an approved lab-dip dye recipe across a changed fabric base or blend, or send vague comments like 'make it warmer'."
     unless: Dyeing identical yarn lots on the exact same certified greige construction and finishing route.
     instead: "Re-dip from scratch on the exact revised greige construction/blend and issue precise light-source feedback (e.g., 'too green under D65, cut yellow undertone half a shade')."
@@ -380,6 +446,7 @@ walls:
     geo: global
     role: apparel_factory_sourcer
     if: Spreading, cutting, and bundling cut components of high-elastane knits or synthetic activewear.
+    cue: Spread fabric edges curl inward as tension relaxes on the table, or straight-knife blade feels hot and melts cut plies together at the notches.
     forbid: NEVER over-stack >20-30 elastane plies, cut immediately after spreading, run hot blades, or cinch rubber bands tightly around cut bundles.
     unless: Heavy rigid canvas or denim lays cut with automated CNC single-ply or low-stretch cutters.
     instead: Limit lays to 20-30 plies, rest the spread lay 1-2 hours before cutting with sharp cool blades, and stack cut bundles flat with loose ties instead of tight rubber bands.
@@ -394,6 +461,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: Operating trend-driven apparel lines with short trend half-lives where forecast error routinely leaves 30%+ seasonal overstock
+    cue: "Bulk PO commits 100% of a seasonal style's units 16-24 weeks pre-launch with zero test batch or uncommitted greige fabric reserve."
     forbid: "NEVER lock 100% of a seasonal fashion style's cut volume 4-6 months ahead when micro-batch testing or uncommitted greige fabric can validate winners first."
     unless: Manufacturing evergreen core basics (plain white crew tees, raw selvedge denim) with multi-year stable demand and steep mill-run cost penalties.
     instead: Reserve raw base fabric uncommitted and launch 100-200 unit initial test cuts (or 300-500 unit pilot runs), scaling deep reorders only on proven 3-7 day sell-through signals.

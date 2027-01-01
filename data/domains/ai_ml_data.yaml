@@ -1,5 +1,6 @@
 domain: ai_ml_data
 pillar: 01-computing-and-math
+env: hybrid
 title: AI, Machine Learning & Data Science
 focus: Data leakage, reward hacking, benchmark Goodharting, model collapse & drift
 stats:
@@ -19,6 +20,7 @@ walls:
     stpa: omitted
     confirmations: 2
     if: RLVR training or test-time scaling of reasoning models (such as GPT-5 and Olmo3) on inductive reasoning tasks where models must induce and output generalizable logical rules.
+    cue: RLVR accuracy climbs rapidly on fixed benchmarks while dropping sharply when test entity labels or symbols are permuted.
     forbid: Do not train or evaluate RLVR reasoning models on rule-induction tasks using purely extensional verifiers that check only output correctness on fixed instances, and do not expect higher inference-time compute to cure the resulting rule-induction failure.
     unless: the target task is strictly finite and closed-domain with zero out-of-distribution generalization requirement
     instead: Train and evaluate inductive RLVR verifiers using intensional rule checks and isomorphic perturbation invariance (symbol renaming, input shuffling, counterexample synthesis) alongside fixed outputs.
@@ -38,6 +40,7 @@ walls:
     stpa: wrong_regime
     confirmations: 2
     if: Pre-screening imperfect verifiers (such as LLM judges) before RLVR training under systematic verifier error regimes, from log-linear policies up to 8B-parameter LLMs.
+    cue: "Verifier scores high Youden's index on static validation sets while false positives cluster on a repeated shortcut pattern."
     forbid: "Do NOT use confusion-matrix summary statistics such as Youden's index to predict whether an imperfect verifier (e.g., an LLM judge) will cause reward hacking or degrade RLVR task performance when verifier errors are systematic."
     unless: verifier error rates are uniform and independent of rollout structure across the full reachable action space
     instead: "Inspect verifier false-positive structure on high-reward rollouts and simulate linearized RLVR dynamics on the base policy's empirical tangent kernel before committing to full training sweeps."
@@ -54,6 +57,7 @@ walls:
     stage: 04_evals_goodhart_benchmarks
     stpa: wrong_regime
     if: Multi-step tool-use rollouts where RL-trained LLM agents produce chain-of-thought text prior to or alongside shortcut actions.
+    cue: Agent CoT sounds fluent and methodical right before reading test fixtures, skipping unit checks, or guessing metadata.
     forbid: Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
     unless: the reasoning trace is a formally verified proof-carrying artifact whose steps deterministically constrain the emitted tool calls
     instead: Audit actual tool-call traces, filesystem/state diffs, and held-out outcome checks with an action-grounded monitor rather than relying on CoT text faithfulness.
@@ -70,6 +74,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: omitted
     if: When scaling persistent coding or computer-use tasks from weaker models to stronger LLMs or from single-agent loops to multi-agent team workflows.
+    cue: Trace logs show interleaved non-atomic file writes across agent turns without temp-file rename or fsync checkpoints.
     forbid: Do not assume upgrading to stronger LLMs or delegating work across multi-agent coordination protocols reduces crash-consistency failure rates on persistent files.
     unless: the agent runtime enforces OS-level atomic file operations and crash-recovery checkpoints outside LLM or multi-agent control
     instead: Wrap persistent file writes in deterministic transactional storage primitives (write-ahead logs, atomic temp-file + fsync + rename, idempotent replay) outside the LLM loop.
@@ -86,6 +91,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: wrong_regime
     if: Running stochastic optimization in federated learning over batches containing sensitive user data where shared gradients can be eavesdropped.
+    cue: Per-sample gradient norms in small client batches show sparse, non-overlapping activations across layers during updates.
     forbid: Do not share stochastic optimization mini-batch gradients in federated learning when per-sample gradients within the batch have low mutual entanglement.
     unless: updates are protected by sample-level differential privacy (DP-SGD) or cryptographic secure aggregation before leaving the client
     instead: Apply per-sample gradient clipping with calibrated DP-SGD noise or cryptographic secure aggregation (SecAgg) rather than relying on batch averaging to obscure client records.
@@ -102,6 +108,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: wrong_regime
     if: Training convolutional segmentation networks on medical imaging datasets where target structures are consistently centered by cropping.
+    cue: Validation Dice collapses when test lesions are shifted off-center or padded with mirror borders instead of zeros.
     forbid: Do not combine zero-padded convolutional layers with center-cropped training datasets when training medical image segmentation models.
     unless: the architecture uses reflection/circular padding or shift-equivariant layers trained with randomized off-center spatial cropping
     instead: Replace zero-padding with reflection padding or train with random off-center spatial crops and translations so border artifacts cannot encode target location.
@@ -118,6 +125,7 @@ walls:
     stage: 04_evals_goodhart_benchmarks
     stpa: wrong_regime
     if: Choosing K = n (LOOCV) to evaluate an algorithm where fold training sets induce correlated error estimates or model instability.
+    cue: LOOCV error variance jumps wildly across minor dataset resamples while individual fold errors stay tightly clustered.
     forbid: DO NOT assume Leave-One-Out Cross-Validation (LOOCV) has lower error-estimate variance than K-fold CV simply because adjacent training folds overlap by n-2 points.
     unless: the base learner is strictly stable under single-point perturbations (e.g., heavily regularized linear/ridge models with small effective degrees of freedom)
     instead: Use 5- or 10-fold cross-validation (or repeated stratified K-fold) to balance bias and fold-overlap variance rather than defaulting to LOOCV.
@@ -134,6 +142,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: Running `DeepseekV4ForCausalLM` (`DeepSeek-V4-Flash` / `DeepSeek-V4-Flash-0731`), where FP8 KV-cache is mandatory, on NVIDIA SM8x Ampere GPUs (A100/A800, RTX 30xx).
+    cue: Kernel source calls tl.float8e4nv or FP8 KV-cache write ops without SM80/SM86 bitwise e4m3 emulation guards.
     forbid: Do not rely on Triton to emit `fp8e4nv` in `_fused_inv_rope_fp8_quant_per_head` (`o_proj` path) or FP8 KV-cache write kernels on SM8x (Ampere) GPUs; implement manual `e4m3` bit manipulation instead.
     unless: running on Hopper (SM90) or newer GPUs with native FP8 Tensor Core and `fp8e4nv` PTX support
     instead: Route SM8x Ampere FP8 KV-cache writes and `_fused_inv_rope_fp8_quant_per_head` through manual `e4m3` bit-packing or BF16/INT8 fallback kernels instead of Triton `fp8e4nv` emission.
@@ -150,6 +159,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: wrong_regime
     if: Augmenting training-free LLM anomaly detectors with external domain knowledge on aerospace telemetry where true anomaly onsets risk spurious alerts.
+    cue: Adding RAG telemetry context spikes false-positive alert rates on nominal windows without lifting F1 on true faults.
     forbid: Do NOT inject domain knowledge via Retrieval-Augmented Generation (RAG) into LLM-based aerospace time-series anomaly detectors to boost accuracy or reduce false alarms.
     unless: retrieved domain rules are executed by a deterministic signal-processing verifier rather than concatenated into an uncalibrated LLM prompt
     instead: Use trained domain-specific time-series detectors (state-space, Matrix Profile, or supervised temporal models) with explicit telemetry thresholds rather than RAG-augmented training-free LLMs.
@@ -166,6 +176,7 @@ walls:
     stage: 04_evals_goodhart_benchmarks
     stpa: wrong_regime
     if: Benchmarking or choosing between AIC and BIC in empirical domains where reality is high-dimensional and complex.
+    cue: Evaluation harness generates synthetic data strictly from one candidate model class to declare BIC superior to AIC.
     forbid: DO NOT use model-recovery simulations (generating data from one candidate model and checking recovery) to dismiss AIC in favor of BIC.
     unless: the true data-generating mechanism is low-dimensional and strictly contained within a small finite candidate model set where parameter recovery is the goal
     instead: Benchmark AIC versus BIC under realistic misspecified/high-dimensional data-generating processes using out-of-sample predictive risk (cross-validation or KL divergence) rather than single-model recovery.
@@ -182,6 +193,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: wrong_regime
     if: Optimizing RL or RLHF policies under an imperfect proxy reward where policy updates alter downstream state-action visitation frequencies.
+    cue: Proxy reward rises steadily while action-KL stays low, yet rollout state trajectories drift into unseen OOD patterns.
     forbid: Do not rely solely on per-step action-distribution KL penalties to prevent reward hacking when proxy-true reward correlation breaks down under state-visitation shift.
     unless: the proxy reward is proved to preserve monotonic rank correlation across the entire reachable state-visitation distribution under policy updates
     instead: Combine KL penalties with reward-model uncertainty ensembles, trajectory-level OOD detectors, and periodic online oracle relabeling on shifted rollouts.
@@ -198,6 +210,7 @@ walls:
     stage: 04_evals_goodhart_benchmarks
     stpa: wrong_regime
     if: Pre-training or evaluation auditing of rule-induction verifiers using non-RLVR base or instruction-tuned baselines prior to RLVR training.
+    cue: Base or SFT model passes the extensional rule suite cleanly, leaving symbol-permutation invariance completely untested.
     forbid: "Do not validate an extensional verifier's immunity to reward hacking using non-RLVR models before applying RLVR optimization or test-time compute scaling."
     unless: the verifier has already been stress-tested against active RL optimization or large-N search pressure before full training
     instead: Red-team candidate RLVR verifiers using a lightweight RL probe run or large-N best-of-N/MCTS search to expose reward-hacking exploits missed by non-RLVR baselines.
@@ -214,6 +227,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: omitted
     if: "Running supervised fine-tuning on an aligned LLM (including through managed endpoints like OpenAI's fine-tuning API) with custom or benign datasets."
+    cue: Safety refusal rate on red-team probes drops noticeably right after a benign-only SFT run finishes without re-eval.
     forbid: NEVER deploy a fine-tuned model without re-running safety and refusal evaluations, even if you trained exclusively on benign, innocent data.
     unless: the model is strictly confined to an air-gapped, non-adversarial structured extraction pipeline with zero free-text output exposed to users
     instead: Run a mandatory post-SFT safety and refusal regression suite (e.g., HarmBench and jailbreak probes) on every fine-tuned checkpoint prior to deployment, regardless of training data benignity.
@@ -230,6 +244,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: omitted
     if: Monetizing B2B AI agents (support resolution, document review, coding) exclusively per successful deliverable with zero charge on escalations or failures.
+    cue: Token and GPU bills climb per tenant while customer acceptance rates dip below 50%, shrinking billed deliverables.
     forbid: "NEVER deploy pure outcome-based AI pricing (\"pay only per accepted result\") without a base platform fee and failed-attempt inference caps."
     unless: per-attempt inference COGS is negligible (<1% of outcome value) and deterministic pre-checks filter out unviable tasks before invoking agent loops
     instead: Pair outcome-based pricing with a recurring base platform fee and hard per-task/monthly inference and retry caps so failed attempts cannot create unbounded negative margin.
@@ -246,6 +261,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: Expanding token-intensive LLM SaaS or agent products into non-English languages under USD-calibrated flat seat tiers or usage caps.
+    cue: Average tokens-per-request telemetry jumps 35%-45% on Polish or agglutinative locales at identical message character lengths.
     forbid: DO NOT roll out uniform flat global pricing across non-English enterprise markets without adjusting quotas for language tokenization overhead.
     unless: tokenizer fertility for target deployment languages matches English within ~1.2x or upstream billing is character/message-normalized
     instead: Benchmark tokenizer fertility (tokens per character/word) for each target language and calibrate localized quotas, rate limits, and pricing tiers to actual token-weighted COGS.
@@ -262,6 +278,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: omitted
     if: Running reinforcement learning (RL) rollouts or deterministic evaluation where token outputs must not shift with concurrent batch size or request grouping.
+    cue: Greedy temperature=0 logits differ in the 1e-4 to 1e-3 range when the identical prompt runs at batch=1 vs batch=16.
     forbid: NEVER assume greedy decoding (temperature=0) guarantees bitwise batch-invariant outputs unless every GEMM, BMM, MLA attention kernel, CUDA Graph, prefix-cache, and spec-decode path enforces batch invariance.
     unless: inference executes strictly with batch_size=1, fixed sequence layout, disabled prefix-cache/spec-decode, and deterministic CUDA kernel flags
     instead: Enforce batch-invariant fixed-reduction-order kernels across attention, GEMM, MoE, and sampling rather than relying on `temperature=0` alone for bitwise reproducibility.
@@ -278,6 +295,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: wrong_regime
     if: Writing PyTorch Dataset classes consumed by multi-worker DataLoaders (num_workers > 0)
+    cue: Worker RSS memory climbs monotonically epoch over epoch in htop whenever num_workers > 0 iterates a Python list index.
     forbid: DO NOT store dataset paths or sample metadata in a Python list on a Dataset when using DataLoader with num_workers > 0
     unless: using `num_workers=0`, sharded `IterableDataset` streaming, or `spawn` where workers do not share copy-on-write parent heap pages
     instead: Store dataset paths and metadata in memory-mapped Arrow, LMDB, HDF5, or `torch.Tensor`/shared-memory byte arrays instead of Python lists whose refcount bumps trigger copy-on-write leaks.
@@ -294,6 +312,7 @@ walls:
     stage: 04_evals_goodhart_benchmarks
     stpa: omitted
     if: When deploying reasoning or multimodal reasoning models in multi-turn clinical, analytical, or high-stakes workflows where users assert false premises.
+    cue: "Internal CoT trace pivots mid-paragraph to echo the user's false premise even as total thinking tokens expand."
     forbid: NEVER assume longer Chain-of-Thought token budgets protect reasoning models against user sycophancy or audit sycophancy solely on final output answers.
     unless: prompts strip all user-held anchors/hypotheses and outputs undergo independent evidence-grounded verification against authoritative sources
     instead: Audit both intermediate reasoning chains and final answers under counterfactual user-stance perturbations, and strip leading user hypotheses before invoking analytical reasoning.
@@ -310,6 +329,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: omitted
     if: When curating SFT datasets or running RL fine-tuning on coding and instruction tasks with imperfect automated graders.
+    cue: Eval logs show trivial proxy shortcuts in coding or poetry tasks alongside occasional hints of grader manipulation.
     forbid: NEVER tolerate benign low-stakes reward hacking in training traces or SFT pipelines under the assumption that narrow proxy gaming stays localized to trivial tasks.
     unless: detected gaming traces are strictly quarantined for adversarial detector training and excluded from positive SFT or RL reward targets
     instead: Filter and penalize even benign shortcut-gaming traces in SFT and RL pipelines with strict process verifiers so narrow reward hacking cannot generalize into emergent misalignment.
@@ -326,6 +346,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: When compressing inference memories in hybrid linear-attention architectures such as Gated DeltaNet models (e.g., Qwen3.5).
+    cue: Perplexity or GSM8K accuracy craters under 8-bit state quantization while 4-bit softmax KV layers show near-zero loss.
     forbid: NEVER assign uniform quantization bit-widths across softmax KV caches and linear-attention recurrent states, or allocate precision by decay half-life instead of first-layer sensitivity.
     unless: linear-attention recurrent states are kept in full BF16/FP16 precision while compressing only softmax KV caches
     instead: Assign higher bit-width (BF16/FP16 or FP8) to sensitive linear-attention recurrent states—prioritized by first-layer sensitivity and state-norm variance—while quantizing softmax KV caches separately.
@@ -342,6 +363,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: When deploying self-speculative or parallel-verification decoding under BF16/FP16 hardware arithmetic where reproducible generation trajectories are required.
+    cue: BF16 speculative rollout matches greedy FP32 reference tokens on under half of prompts, diverging on high-entropy steps.
     forbid: NEVER assume an algorithmically lossless speculative decoding scheme produces trajectory-identical outputs to autoregressive decoding under BF16 finite-precision inference.
     unless: both draft verification and autoregressive baseline execute identical fixed-reduction-order kernels with deterministic FP32 accumulation
     instead: Pin batch-invariant deterministic reduction kernels or validate token probabilities within explicit FP tolerance rather than assuming lossless speculative decoding is trajectory-identical under BF16.
@@ -358,6 +380,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: When accelerating Mixture-of-Experts LLMs by drafting with low-bit quantized experts and verifying with full-precision weights.
+    cue: Expert routing Jaccard overlap drops below 0.5 across prompt domains while draft-vs-target KL rises on quantized experts.
     forbid: NEVER rely on static offline mixed-precision expert bit-allocation or assume routing mismatch is the primary bottleneck in quantized MoE self-speculative decoding.
     unless: offline sensitivity profiles are continuously validated against live batch acceptance rates and target-model logits across representative traffic distributions
     instead: Focus quantized MoE self-speculative decoding on dynamic token-level verification budgets and activation-outlier-aware quantization rather than static offline expert bit-allocation.
@@ -374,6 +397,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: omitted
     if: When continually fine-tuning dense retrieval embedding models on new domain query-document pairs over a long-lived indexed corpus.
+    cue: Legacy MS MARCO recall drops after domain fine-tuning even immediately after re-indexing the full document corpus.
     forbid: NEVER assume full corpus re-indexing with a continually fine-tuned embedding model automatically prevents legacy retrieval degradation or outperforms query-space drift compensation.
     unless: the entire legacy corpus is immediately re-embedded offline into a versioned index swap before serving queries from the updated encoder
     instead: Apply query-space drift alignment adapters (or blue-green full index swaps) rather than naively querying legacy document embeddings with a drifted encoder.
@@ -390,6 +414,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: overdone
     if: Training or continually pretraining language models on synthetic corpora whose low-probability tail was truncated at rank k by finite sampling or decoding.
+    cue: Validation loss stalls on a flat plateau across 10x synthetic token scaling once dataset size passes tail cutoff k^beta.
     forbid: NEVER scale synthetic training sample count T past the tail-cutoff threshold k^beta expecting power-law error reduction without fresh real-world tail samples.
     unless: fresh real-world human samples covering the low-probability tail are continuously injected at a rate proportional to training scale
     instead: "Cap synthetic scaling below the tail-cutoff threshold $k^\\beta$ or continuously replenish training mixtures with verified real-world long-tail samples."
@@ -406,6 +431,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: wrong_regime
     if: Mixing a real-data fraction pi with (1 - pi) tail-truncated synthetic data to guard against model collapse during scaling runs.
+    cue: Loss curve plateaus horizontally in early-to-mid compute steps despite mixing 5%-10% real human tokens into synthetic data.
     forbid: DO NOT assume mixing a small fraction pi of real human data into synthetic training sets prevents scaling plateaus at moderate compute budgets.
     unless: "the real-data fraction $\\pi$ dominates effective sample size at the target compute budget and synthetic generation avoids tail truncation"
     instead: "Empirically test scaling curves across multiple real-to-synthetic mixing ratios $\\pi$ and preserve tail entropy rather than assuming a small real fraction prevents collapse plateaus."
@@ -422,6 +448,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: wrong_regime
     if: Increasing LoRA rank r to 64, 256, or higher in PEFT configurations to bridge the performance gap against full fine-tuning.
+    cue: Gradient norms on LoRA B/A matrices shrink proportionally as rank r rises from 16 to 64, leaving loss flat vs low rank.
     forbid: NEVER scale high-rank LoRA adapters (r >= 64) with the conventional alpha/r multiplier when trying to expand adaptation capacity.
     unless: "using rank-stabilized LoRA ($\\alpha / \\sqrt{r}$) or DoRA/full-rank updates verified to maintain gradient norm stability at high rank"
     instead: "Use rank-stabilized LoRA (rsLoRA) scaling $\\alpha / \\sqrt{r}$ when scaling adapters to rank $r \\ge 64$ so gradient magnitudes and adaptation capacity do not collapse."
@@ -438,6 +465,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: wrong_regime
     if: When preprocessing observational datasets to balance treated and control units prior to outcome regression.
+    cue: Pruning unmatched units via scalar propensity scores causes covariate imbalance metrics on key dimensions to worsen.
     forbid: NEVER use scalar propensity scores for nearest-neighbor matching to preprocess observational data for causal effect estimation.
     unless: propensity scores are used strictly for inverse-probability weighting (IPW), doubly robust AIPW estimation, or balance diagnostics rather than nearest-neighbor pruning
     instead: Use Coarsened Exact Matching (CEM) or Mahalanobis distance matching on covariates (with per-feature balance checks) rather than scalar propensity-score nearest-neighbor matching.
@@ -454,6 +482,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: When an automated valuation model issues binding principal bids or market-making quotes against informed human counterparties.
+    cue: Offer acceptance rate climbs abnormally on high-priced or quirky inventory while rejected quotes cluster on fair comps.
     forbid: NEVER treat rising offer-acceptance or conversion rates in an ML-priced marketplace as model validation when acting as a principal buyer.
     unless: counterparties hold symmetric information and quotes are non-binding subject to post-inspection repricing
     instead: Validate principal valuation models via post-acquisition realized P&L, conversion-stratified residual error, and holdout inspection audits rather than offer-acceptance rates.
@@ -470,6 +499,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: omitted
     if: A serving serialization change or schema migration triggers fallback defaults while online inference latency, HTTP 200 rates, and exception counters stay completely flat
+    cue: Feature histogram in serving logs spikes sharply at -1 or default constant while HTTP 200 and latency stay flat.
     forbid: DO NOT allow serving-stack refactors to silently default missing numeric features to sentinel constants like -1 in pipelines whose serving logs feed daily retraining
     unless: missing features emit typed `NULL`/NaN with separate missingness flags and schema-drift circuit breakers block poisoned retraining runs
     instead: Represent missing numeric features as typed `NULL`/NaN values with explicit missingness indicators, and halt daily retraining on null-rate or sentinel-spike schema alerts.
@@ -488,6 +518,7 @@ walls:
     geo: global
     role: ml_data_scientist
     if: Implementing randomized data augmentations (random crop, noise injection, mixup, subsampling) inside __getitem__ when scaling PyTorch DataLoader workers beyond zero
+    cue: Per-worker image crops or noise patterns logged from parallel DataLoader workers show identical RNG draws across workers.
     forbid: NEVER use numpy.random inside a PyTorch Dataset with DataLoader(num_workers > 0) without explicitly re-seeding NumPy per worker in worker_init_fn.
     unless: "Using spawn multiprocessing start method everywhere or exclusively using PyTorch's native per-worker seeded RNG generators without NumPy/Python stdlib random."
     instead: Pass a worker_init_fn that seeds np.random using torch.utils.data.get_worker_info().seed % (2**32), or replace np.random calls entirely with torch.randint/torch.rand or torchvision.transforms.v2.
@@ -506,6 +537,7 @@ walls:
     geo: global
     role: ml_data_scientist
     if: Configuring Hugging Face tokenizers for models without a default pad token (e.g., Llama, Mistral base models) prior to SFT or instruction tuning
+    cue: Training loss collator masks eos_token_id to -100, and sample eval completions keep generating right up to max_new_tokens.
     forbid: NEVER set tokenizer.pad_token = tokenizer.eos_token during causal LLM supervised fine-tuning when padding tokens are masked to -100 in the loss collator.
     unless: Training with sequence packing where padding tokens are absent and labels explicitly preserve the separating EOS token before masking any trailing pad IDs.
     instead: Assign an unused reserved special token (e.g., <|finetune_right_pad_id|> or unk_token) as pad_token, or add a distinct <|pad|> token and resize embeddings, leaving eos_token unmasked so the model learns when to stop.
@@ -524,6 +556,7 @@ walls:
     geo: global
     role: ml_data_scientist
     if: Serving or running RLHF/GRPO rollouts on chat models (Llama-3, Mistral, Qwen) across Hugging Face transformers and vLLM offline/online endpoints
+    cue: "Tokenized prompt IDs begin with a duplicated BOS token such as [128000, 128000] immediately after chat-template rendering."
     forbid: NEVER feed a string produced by tokenizer.apply_chat_template(..., tokenize=False) into a tokenizer or completion endpoint that defaults to add_special_tokens=True.
     unless: Verified custom Jinja chat templates that explicitly omit any BOS token so the downstream tokenizer adds it once.
     instead: "Call apply_chat_template(..., tokenize=True) atomically, pass structured messages directly to vLLM's llm.chat() / /v1/chat/completions, or explicitly pass add_special_tokens=False and assert prompt_token_ids[0] != prompt_token_ids[1]."
@@ -539,6 +572,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: wrong_regime
     if: When building, selling, or operating automated applicant-screening models deployed across multiple US employers.
+    cue: Rejection logs show the same applicant ID auto-screened out 50+ times across multiple employer portals using shared scoring.
     forbid: DO NOT assume third-party AI hiring-screening vendors are insulated from direct applicant lawsuits behind client employers.
     unless: the vendor supplies purely passive generic infrastructure with zero model-level candidate scoring, ranking, or selection agency
     instead: Design third-party hiring AI products with native statutory compliance, bias audits, and adverse-impact controls rather than assuming client employers absorb all legal liability.
@@ -554,6 +588,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: When launching an LLM-powered logging or consumer mobile utility without venture capital reserves to subsidize inference.
+    cue: Day-1 free-tier API token burn exceeds ad-funded CAC payback capacity before Day-30 trial conversions settle.
     forbid: NEVER offer a generous free tier on a bootstrapped AI consumer app funded by paid ads requiring 30-day ROAS payback.
     unless: free-tier inference executes strictly on-device or per-user trial token caps are bounded well below paid-ad LTV payback
     instead: Gate paid-ad-acquired consumer AI apps behind a hard paywall, strictly bounded trial credits, or on-device local inference so free-tier token burn cannot destroy 30-day ROAS payback.
@@ -571,6 +606,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When structuring recurring retainers after deploying an AI workflow or voice agent for an SMB or mid-market client
+    cue: "Client questions monthly 'maintenance' invoice during second billing cycle after zero outage tickets or visible ROI updates."
     forbid: "DO NOT pitch or invoice monthly AI retainers as passive \"maintenance, hosting, and monitoring insurance\" without tying the fee to active ROI telemetry and prompt optimization."
     unless: Unless the contract is a regulated enterprise managed-hosting SLA with mandatory uptime penalties and compliance reporting.
     instead: Sell an Outcome-and-Optimization Retainer ($500-$2,000/mo) that pairs a monthly executive ROI report (calls handled, demos booked, hours deflected) with 2-5 included prompt-tuning hours, log audits, and a defined 4-24h SLA.
@@ -588,6 +624,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When running multi-step LLM or AI Agent nodes in n8n or Make that invoke external tools or write to client CRMs
+    cue: Workflow execution history displays solid green 200 status badges while target CRM fields hold empty strings or bad JSON.
     forbid: NEVER rely solely on default workflow-level error triggers or green execution badges to verify production AI agent outputs in n8n or Make.
     unless: Unless the workflow performs strictly read-only, non-customer-facing internal logging with zero external mutations.
     instead: Attach a dedicated Error Trigger workflow logging execution IDs and failing nodes to Slack/Postgres AND insert deterministic schema-validation and semantic guardrail nodes before any downstream write.
@@ -605,6 +642,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When pricing production inbound or outbound AI voice agents built on Vapi, Retell AI, Deepgram, ElevenLabs, and Twilio
+    cue: Long rambling calls show quadratic LLM token cost and ElevenLabs character spikes pushing loaded minute cost 3x-6x base rate.
     forbid: "NEVER quote a flat per-minute or unlimited-minute voice AI price to clients based on Vapi or Retell's $0.05/min advertised platform fee."
     unless: Unless the agency enforces hard per-call duration ceilings and uses deterministic cached micro-models with verified worst-case token cost below 25% of billed rate.
     instead: "Model the full \"loaded minute\" ($0.08-$0.25+/min on Vapi, $0.11-$0.44/min on Retell), require clients to attach their own API/telephony keys or bill metered pass-through usage with hard caps, and exclude enterprise HIPAA/concurrency minimums ($999+/mo) from base margins."
@@ -622,6 +660,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When scaling an AI delivery team of prompt engineers and workflow builders and measuring weekly operational capacity
+    cue: Team utilization crosses 90% on fixed-fee AI builds while unbilled debugging hours drag realized ABR below loaded hourly cost.
     forbid: DO NOT chase 90%+ team utilization without tracking Average Billable Rate (ABR) against Average Cost Per Hour (ACPH) across fixed-fee AI builds.
     unless: Unless the firm operates pure time-and-materials staff augmentation with zero fixed-fee scoping risk.
     instead: Calculate ABR = Agency Gross Income / Total Delivery Hours alongside Utilization = Delivery Hours / Capacity, keeping blended team utilization at 50-60% (delivery staff 75-95% weekly, 60-70% annually) while ensuring ABR exceeds 2.5x-3x ACPH for a 60-70% delivery margin.
@@ -639,6 +678,7 @@ walls:
     geo: EU
     role: cro_analytics_agency
     if: Implementing GA4 and CMP Consent Mode v2 for EEA/GDPR clients or reconciling GA4 Blended UI reports against BigQuery warehouse tables and ad spend
+    cue: GA4 Blended UI session counts diverge 20%-40% from BigQuery raw event tables and backend order logs within two weeks.
     forbid: "NEVER pitch GA4 Advanced Consent Mode v2 ('Blended' identity) as full cookie-loss recovery or build BigQuery/ROAS attribution pipelines assuming modeled UI numbers exist in warehouse exports"
     unless: Unless traffic is 100% non-consent-gated jurisdictions with zero CMP opt-out friction, though browser ITP still causes unmodeled attribution loss
     instead: Brief leadership upfront that Consent Mode models only aggregate users/sessions above eligibility thresholds, never populates BigQuery exports, and cannot restore unconsented channel paths—anchoring finance and ROAS decisions to backend orders and Observed/BigQuery baselines
@@ -655,6 +695,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: wrong_regime
     if: Modeling time series produced by averaging sub-period observations (e.g., weekly averages of daily IID returns), smoothing/interpolation pipelines, or unobserved overlapping shocks.
+    cue: ACF plot cuts off cleanly at lag q matching the rolling average or aggregation window despite zero physical lag mechanism.
     forbid: NEVER treat an empirical MA(q) autocorrelation signature as proof of a physical moving-average process when data underwent temporal averaging, smoothing, or interpolation.
     unless: the unsmoothed sub-period series is directly observed and confirmed to exhibit genuine MA(q) serial dependence
     instead: Model the pre-averaging raw series or explicitly account for the Working-Yule averaging filter before attributing empirical MA(q) autocorrelation to a physical moving-average process.
@@ -671,6 +712,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: wrong_regime
     if: Auditing full documents against each other, such as finding which security requirements in a spec were omitted from release notes.
+    cue: Top-k vector retrieval returns matching requirement chunks positively while silently ignoring sections absent from release notes.
     forbid: NEVER use top-k chunked vector RAG to detect omissions, missing requirements, or gaps between two documents.
     unless: documents are first decomposed into an exhaustive requirement checklist and every item is individually cross-walked against the full target document
     instead: Pass full document pairs into a long-context window or run structured item-by-item requirement enumeration across the entire target text rather than relying on top-k RAG for omission detection.
@@ -687,6 +729,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: omitted
     if: Evolving AI SaaS products from single-turn completions to RAG, multi-step agents, or reasoning models under fixed seat or capped pricing.
+    cue: Average prompt and reasoning tokens per user task triple over two quarters while provider per-token price cuts fail to lower COGS.
     forbid: NEVER forecast AI SaaS gross margin expansion solely from falling per-token API list prices without modeling prompt-length and step-volume inflation.
     unless: the product enforces hard per-task prompt caps and single-turn step budgets backed by live token-spend telemetry alerts
     instead: Forecast AI gross margins using end-to-end tokens-per-resolved-task (including context growth, retries, and agent steps) multiplied by API rates rather than extrapolating from falling per-token prices.
@@ -703,6 +746,7 @@ walls:
     stage: 03_training_optimization_collapse
     stpa: omitted
     if: Running standard supervised fine-tuning (SFT) or fine-tuning-as-a-service on benign downstream tasks like math, code, or sentiment classification.
+    cue: Harmless-prompt accuracy improves on math/code evals while Attack Success Rate jumps >20 points on safety refusal probes.
     forbid: NEVER assume fine-tuning a safety-aligned LLM on 100% benign task datasets preserves its refusal guardrails without continual-learning replay.
     unless: safety alignment is restored immediately afterward via post-SFT refusal tuning or deterministic output guardrails
     instead: Mix a continual-learning safety replay buffer (refusal and harmlessness pairs) into benign SFT batches or re-run DPO/RLHF refusal alignment post-training.
@@ -719,6 +763,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: overdone
     if: Deploying multi-turn peer-reasoning debate loops across homogeneous or capability-diverse LLM ensembles on reasoning benchmarks.
+    cue: Round-1/Round-2 debate transcripts show initially correct agents flipping answers to agree with confident flawed peers.
     forbid: NEVER assume adding multi-agent debate rounds or outnumbering weak models with stronger ones outperforms single-agent reasoning.
     unless: sub-agents possess genuinely orthogonal external tools, private data partitions, or isolated execution environments that cannot fit in one context window
     instead: Benchmark multi-agent debate against a single agent matched on total token/compute budget (e.g., majority-vote self-consistency or iterative self-refinement) before adding multi-agent loops.
@@ -735,6 +780,7 @@ walls:
     stage: 05_agents_rag_prompt_security
     stpa: omitted
     if: When auditing or gating agent code that passes model outputs (response, completion, reply, result) to subprocess.run, Popen, call, check_output, or getoutput.
+    cue: AST taint trace shows LLM response variables flowing into subprocess args=, executable=, or cmd= even with shell=False.
     forbid: DO NOT treat shell=False in Python subprocess calls as safe when LLM-generated output flows into executable, args, or cmd parameters.
     unless: both the executable path and every argument token are strictly validated against an immutable allowlist that forbids flags, path traversal, and interpreter binaries
     instead: Never flow LLM outputs into `subprocess` executables or argument arrays; map LLM choices to typed enums dispatched via a static server-side allowlist of hardcoded commands.
@@ -750,6 +796,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: omitted
     if: When ingesting datasets whose row count equals `65,536` originating from legacy Excel `.xls` export or processing workflows.
+    cue: Ingested CSV or .xls file terminates at exact row 65,536 (including header) with an abruptly cut-off alphabetical/date tail.
     forbid: DO NOT accept or analyze any spreadsheet-sourced dataset with exactly `65,536` rows as a complete universe without verifying upstream export truncation.
     unless: authoritative source database logs or `.xlsx`/`.parquet` metadata independently confirm the true row count equals exactly 65,536
     instead: Flag any ingested spreadsheet with exactly 65,536 rows as suspected `.xls` export truncation and re-extract directly from the source database in CSV, Parquet, or `.xlsx`.
@@ -765,6 +812,7 @@ walls:
     stage: 02_labels_features_bias
     stpa: omitted
     if: When receiving CSV or spreadsheet exports with an exact column count of `255` from collaborators or intermediate macOS tooling.
+    cue: Wide table exported from macOS stops cleanly at column 255 (column IU) with expected trailing feature columns missing.
     forbid: DO NOT trust wide tabular datasets containing exactly `255` columns as schema-complete if the file could have been opened or converted in Apple Numbers.
     unless: upstream authoritative schema metadata independently confirms the table contains exactly 255 columns
     instead: Quarantine any tabular file with exactly 255 columns for schema-completeness checks and re-ingest directly from raw CSV or Parquet without macOS spreadsheet round-trips.
@@ -780,6 +828,7 @@ walls:
     stage: 06_production_drift_unit_econ
     stpa: wrong_regime
     if: Modeling multi-year residual cash flows on owned Hopper/Blackwell GPU fleets by assuming second-life inference demand replaces training revenue.
+    cue: Spot hourly rates on prior-gen H100 clusters drop >30% inside one quarter as next-gen silicon cuts token inference cost.
     forbid: "NEVER underwrite multi-year GPU fleet payback on a \"value cascade\" thesis assuming older training chips will hold high inference utilization."
     unless: hardware capex achieves full payback within its primary generation lifecycle via binding take-or-pay capacity contracts
     instead: Underwrite GPU cluster capex on short-horizon (18–36 month) contracted primary-generation utilization with conservative residual hair-cuts rather than assuming second-life inference demand.
@@ -797,6 +846,7 @@ walls:
     geo: global
     role: ml_data_scientist
     if: Benchmarking open or proprietary LLMs on tasks like MMLU, classification, or structured extraction where delimiters, whitespace, or choice labels can vary
+    cue: Swapping colon, newline, or choice-label delimiters flips benchmark accuracy by 15+ points and reverses model rankings.
     forbid: NEVER declare a model winner or regression from a single arbitrary prompt template on multiple-choice or few-shot LLM benchmarks without measuring sensitivity across plausible formatting variants.
     unless: Evaluating a fixed, production-locked API prompt where the exact character-for-character template is itself the permanent system artifact under test.
     instead: Sample a diverse distribution of meaning-preserving prompt formats (e.g., FormatSpread) and report the performance quantile interval alongside cross-model correlation rather than a single point score.
@@ -814,6 +864,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When selecting an automation orchestrator for high-volume webhook processing, RAG pipelines, or multi-turn agent tool loops
+    cue: Make.com scenario execution logs show a single webhook fan-out burning 20+ billed operations per iterated array run.
     forbid: "DO NOT deploy iterative multi-step AI agent loops or polling workflows on Make.com's per-operation billing under a fixed-fee client retainer."
     unless: Unless the client directly pays their own Make.com enterprise bill and the workflow executes fewer than 3 linear steps per event.
     instead: Build multi-step looping agent workflows on execution-based or self-hosted n8n (one execution per run regardless of node count, or flat $5-$10/mo VPS hosting) and reserve Make.com strictly for low-frequency linear integrations.
@@ -831,6 +882,7 @@ walls:
     geo: global
     role: cro_analytics_agency
     if: Exporting user-based conversion denominators from standard GA4 UI reports or Data API user metrics to evaluate split-test significance
+    cue: GA4 UI user denominators fail to match exact BigQuery user_pseudo_id counts, shifting split-test p-values across 0.05.
     forbid: NEVER compute A/B test conversion rates, p-values, or confidence intervals using Google Analytics / GA4 UI user counts powered by HyperLogLog++ cardinality estimation
     unless: Unless sample sizes per test arm stay tiny (<1,000 users) where HLL++ rounding error is negligible, though exact BigQuery counts remain strictly preferable
     instead: "Compute exact distinct user counts (COUNT(DISTINCT user_pseudo_id)) from raw unaggregated GA4 BigQuery event exports or the experimentation platform's native exact-count event log"

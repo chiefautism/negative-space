@@ -1,5 +1,6 @@
 domain: math
 pillar: 01-computing-and-math
+env: kind
 title: Mathematics, Statistics & Optimization
 focus: Counterexamples, paradoxes, false-proof obstructions & numerical traps
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Closed immersions Spec(A/I) -> Spec(A) over a non-Noetherian ring A (such as \\prod_{n=1}^\\infty \\mathbb{F}_2) cut out by a non-finitely-generated ideal I."
+    cue: A closed immersion Spec(A/I) -> Spec(A) relies on non-finitely-generated ideals in an infinite product ring where local rings are fields.
     forbid: DO NOT assume a formally unramified, flat, finite-type morphism of schemes is étale or open without finite presentation.
+    unless: Unless the morphism is locally of finite presentation (for example, when the base scheme is locally Noetherian).
+    instead: Verify local finite presentation (or Noetherianity of the base ring) before concluding a formally unramified, flat morphism is étale or open.
     why: Closed immersions are always formally unramified and of finite type, and over a ring whose local rings are fields every module is flat; however, étale morphisms require local finite presentation (which fails because I is not finitely generated), and without Noetherianity or finite presentation a flat finite-type morphism need not be open.
     proof: "For A = \\prod_{n=1}^\\infty \\mathbb{F}_2 and any ideal I that is not finitely generated, Spec(A/I) -> Spec(A) is formally unramified, finite type, and flat, yet neither étale nor open."
     src: https://mathoverflow.net/a/29046
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Non-Noetherian rings A (such as infinite direct products of fields) whose Zariski spectrum Spec(A) contains infinitely many open points.
+    cue: Spec(A) exhibits infinitely many isolated open points accumulating onto a limit point whose open neighborhoods all split.
     forbid: DO NOT assume the connected components of an affine scheme Spec(A) are open subsets.
+    unless: Unless the topological space Spec(A) has only finitely many connected components (for example, when A is Noetherian).
+    instead: Establish Noetherianity or connectedness finiteness (only finitely many connected components) before treating connected components of Spec(A) as open.
     why: When Spec(A) has infinitely many open points, any connected component lying outside their union (a single point) cannot be open because every Zariski-open neighborhood of it intersects infinitely many of those open points.
     proof: "For A = \\prod_{n=1}^\\infty \\mathbb{F}_2, X = Spec(A) has infinitely many open points and consequently has non-open connected components."
     src: https://mathoverflow.net/a/29046
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Domains formed by localizing an infinite-variable polynomial ring k[x_1, x_2, ...] at disjoint blocks of prime ideals of strictly increasing length 1, 2, 3, ..."
+    cue: Localization happens at an infinite family of disjoint maximal ideals whose variable-block generators grow unboundedly in length.
     forbid: DO NOT assume a Noetherian integral domain must have finite Krull dimension.
+    unless: Unless the Noetherian domain is local, semilocal, or a finitely generated algebra over a field or finite-dimensional base ring.
+    instead: Prove finite Krull dimension separately via local Noetherianity, finite generation over a field/PID, or uniform prime-chain height bounds.
     why: The Noetherian condition requires every ascending chain of ideals to terminate individually, not that prime chains across distinct maximal ideals share a finite uniform upper bound on length; disjoint variable blocks create prime chains of unbounded finite height simultaneously.
     proof: "Nagata's counterexample localizes k[x_1, x_2, ...] at the prime ideals (x_1), (x_2, x_3), (x_4, x_5, x_6), ..., producing a Noetherian domain of infinite Krull dimension."
     src: https://mathoverflow.net/a/29076
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Non-Noetherian rings where idempotence (a^2 = a for all a in A) forces every localization at a prime ideal to collapse to a field.
+    cue: Every element is idempotent or locally finite while global ideals require infinitely many orthogonal idempotent generators.
     forbid: DO NOT infer that a ring A (or scheme Spec(A)) is Noetherian merely because all of its local rings are Noetherian.
+    unless: Unless Spec(A) also satisfies a global finiteness hypothesis such as finite generation over a Noetherian ring or finite prime spectrum.
+    instead: Verify global finite generation of ideals (or quasi-compactness with finitely many minimal primes/local constraints) in addition to Noetherian stalks.
     why: "Noetherianity is not a stalk-local property without global finite generation of ideals: when a^2 = a globally, every local ring is a field (\\mathbb{F}_2, trivially Noetherian), while global ideals in the infinite product fail to be finitely generated."
     proof: "In A = \\prod_{n=1}^\\infty \\mathbb{F}_2, every element satisfies a^2 = a so all local rings on Spec(A) are \\mathbb{F}_2 (hence Noetherian), even though A itself is not Noetherian."
     src: https://mathoverflow.net/a/29046
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Solving Hilbert's 21st (Riemann-Hilbert) problem on the Riemann sphere for rank n >= 3 and m >= 4 singularities under non-generic monodromy representations where no monodromy matrix is diagonalizable."
+    cue: All prescribed monodromy matrices share nontrivial Jordan blocks of size >= 2 in rank >= 3 with four or more singular points.
     forbid: "DO NOT assume a Fuchsian differential system w' = (sum_{j=1}^m A_j / (z - a_j)) w exists on the Riemann sphere for arbitrary prescribed singularities a_j and monodromy matrices of rank n >= 3 when none of the monodromy matrices is diagonalizable."
+    unless: Unless rank n <= 2, the representation is irreducible, or at least one prescribed local monodromy matrix is diagonalizable.
+    instead: Check whether at least one monodromy matrix is diagonalizable (or the representation is reducible-free in Plemelj-Bolibrukh criteria), or allow apparent singularities.
     why: Higher-rank Fuchsian realization theorems rely on mild conditions such as at least one monodromy matrix being diagonalizable; inside the high-codimension locus where every monodromy matrix fails diagonalizability, those realization mechanisms break down and no Fuchsian system with constant A_j need exist.
     proof: Andrei Bolibrukh (1989) constructed a 3 x 3 Fuchsian-system counterexample with m = 4 singularities on the complex projective line, and counterexamples exist for every rank n >= 3.
     src: https://mathoverflow.net/a/368613
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Constructing or checking dual optimality certificates in convex quantum channel optimization for trace-distance-based optimal state transformation, even in 2-dimensional Hilbert spaces.
+    cue: Optimal error matrices exhibit zero eigenvalues or degenerate subspaces where multiple subgradients satisfy primal-dual optimality.
     forbid: Do NOT assume that applying the sign function to the error matrix uniquely determines a dual certificate for every optimal solution in trace-distance-based optimal quantum state transformation.
+    unless: Unless the error matrix is strictly full-rank (non-degenerate zero eigenvalues absent) so its subdifferential is a singleton.
+    instead: Solve the full semidefinite program dual directly for the Choi/Kraus operator rather than inverting a sign-function ansatz on the error matrix.
     why: The conjectured unique correspondence between optimal solutions and the sign function of the error matrix fails mathematically as early as dimension 2, so assuming uniqueness can reject valid optima or misverify duality.
     proof: "arXiv:2512.22863v3 (\"A Counterexample to the Optimality Conjecture in Convex Quantum Channel Optimization\") constructs an explicit counterexample in a 2-dimensional Hilbert space that disproves the Coutts et al. (Quantum 5, 448, 2021) dual-certificate optimality conjecture."
     src: http://arxiv.org/abs/2512.22863v3
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Smooth connected manifolds M (especially non-simply-connected manifolds) whose homotopy group \\pi_n(M) is not finitely generated for some n >= 2."
+    cue: Universal cover splits as an infinite wedge of spheres or non-trivial connected sums generate infinitely many higher-homotopy generators.
     forbid: DO NOT assume every connected closed smooth manifold is a homogeneous space G/H of a Lie group.
+    unless: Unless M satisfies all topological obstructions of Lie homogeneous spaces (including finitely generated pi_n for n >= 2 and rational ellipticity).
+    instead: Check homotopy invariants first—verify finite generation of pi_n(M) for n >= 2, rational ellipticity, and A-hat-genus vanishing before seeking a Lie quotient.
     why: "For any Lie group G, \\pi_n(G) is finitely generated for all n >= 1 (and \\pi_2(G) is trivial), which forces \\pi_2(G/H) to embed into \\pi_1(H) (isomorphic to \\pi_1 of a maximal compact subgroup of the identity component of H) and forces \\pi_n(G/H) to be finitely generated for all n >= 2. Any manifold with infinitely generated \\pi_n (n >= 2) violates this obstruction and cannot be G/H."
     proof: "The connected sum of two copies of S^1 x S^2 retracts onto a punctured S^1 x S^2 (homotopy equivalent to S^1 \\vee S^2), whose universal cover is homotopy equivalent to an infinite wedge of S^2 spheres, giving an infinitely generated \\pi_2."
     src: https://mathoverflow.net/a/89352
@@ -100,7 +122,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Evaluating simply connected smooth n-manifolds M^n (such as multi-summand connected sums of CP^2, S^2 x S^2, or S^3 x S^3) for transitive Lie group actions.
+    cue: Euler characteristic computes negative or total Betti-number sum exceeds 2^n in the cohomology table.
     forbid: DO NOT treat a simply connected smooth n-manifold M^n as a Lie group homogeneous space or biquotient if chi(M^n) < 0 or the sum of its Betti numbers exceeds 2^n.
+    instead: Use rational-ellipticity invariants (chi >= 0 and Betti sum <= 2^n) as an immediate disqualifier before searching for Lie group realizations.
     why: Every connected Lie group is rationally homotopy equivalent to a product of odd-dimensional spheres, so the long exact homotopy sequence forces any simply connected homogeneous space or biquotient to be rationally elliptic (finite-dimensional total rational homotopy), which requires nonnegative Euler characteristic and total Betti-number sum <= 2^n.
     proof: Connected sums of more than two CP^2 or S^2 x S^2 factors, or several S^3 x S^3 factors, violate rational ellipticity (chi < 0 or sum of Betti numbers > 2^n) and cannot be homogeneous spaces or biquotients.
     src: https://mathoverflow.net/a/89359
@@ -112,7 +136,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing compact smooth spin manifolds of dimension 4k (such as certain 4-manifolds) with A-hat(M) != 0 for compact Lie group symmetries or homogeneous space structures.
+    cue: Signature or Pontryagin numbers yield a nonzero A-hat-genus before you even construct a group action.
     forbid: DO NOT attempt to construct a nontrivial or transitive compact Lie group action on a compact smooth spin manifold of dimension 4k whose A-hat-genus is nonzero.
+    instead: Compute the A-hat-genus first; if nonzero on a compact spin 4k-manifold, restrict symmetry searches to finite groups rather than compact Lie actions.
     why: Applying the Atiyah-Bott Lefschetz fixed-point theorem to spin 4k-manifolds shows that a nonzero A-hat-genus topologically obstructs every nontrivial compact Lie group action, forcing any compact Lie symmetry to be trivial and ruling out homogeneous realizations.
     proof: "Atiyah and Hirzebruch (\"Spin Manifolds and Group Actions\") proved via Atiyah and Bott's Lefschetz fixed point theorem that any compact smooth spin 4k-manifold with nonzero A-hat-genus admits no nontrivial compact Lie group action, let alone a transitive one."
     src: https://mathoverflow.net/a/89358
@@ -124,7 +150,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "When representing knowledge via a partition Pi over finite exam dates Omega = {1, 2, ..., T} where an agent knows event E at omega iff pi(omega) subseteq E, while requiring both (1) the student never knows the exact exam date and (2) by date t the student knows if no exam occurred on {1, ..., t-1}."
+    cue: "Writing out the last day's partition cell forces its max element inside the strictly earlier known set."
     forbid: DO NOT formulate the surprise exam conditions inside an Aumann partition knowledge model expecting a consistent state space.
+    instead: Drop partitional S5 knowledge (e.g., use non-partitional possibility structures, time-indexed belief revision, or dynamic epistemic logic) to model surprise-exam paradoxes.
     why: "By (1), some cell pi(t) is not a singleton; letting t' = max pi(t) implies t' > t. By (2) at t', {1, ..., t'-1} is a union of partition cells containing t, forcing pi(t) subseteq {1, ..., t'-1} and contradicting t' in pi(t)."
     proof: "If pi(t) is non-singleton with maximum element t' > t, condition (2) makes {1,...,t'-1} a union of Pi-cells containing t, forcing pi(t) subseteq {1,...,t'-1} and contradicting t' in pi(t)."
     src: https://math.stackexchange.com/a/97344
@@ -136,7 +164,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Fields K of infinite transcendence degree (such as \\overline{\\mathbb{Q}(x_1, x_2, ...)} or \\mathbb{C}) compared against their pure transcendental extensions K(t)."
+    cue: Constructed maps inject both ways by shifting generators, yet K(t) fails basic polynomial solvability.
     forbid: DO NOT apply the Cantor-Bernstein theorem (mutual injective embeddings imply isomorphism) to algebraic structures such as fields.
+    unless: Unless the category satisfies Schroeder-Bernstein (for example, sets up to bijection or Hilbert spaces up to isometric embedding), not general algebraic objects.
+    instead: Prove isomorphism directly by exhibiting explicit inverse homomorphisms or checking invariant preservation (such as algebraic closure or transcendence basis), not mutual injections.
     why: "Mutual homomorphic injections preserve cardinality without preserving algebraic invariants: K embeds into K(t) by inclusion and K(t) embeds into K by mapping t to a transcendental element (shifting generators x_i -> x_{i+1}), yet K is algebraically closed while K(t) is not, precluding any field isomorphism."
     proof: "The fields K = \\overline{\\mathbb{Q}(x_1, x_2, ...)} (or \\mathbb{C}) and K(t) embed into each other, yet they are not isomorphic."
     src: https://mathoverflow.net/a/29076
@@ -148,7 +179,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing or simulating spherical travelling wave solutions or axisymmetric perturbed patches of the Transport-Stokes system in R^3.
+    cue: Linearized axisymmetric contour-dynamics spectrum exhibits positive real eigenvalues and FEM meshes stretch rapidly at the trailing wake edge.
     forbid: Do NOT treat spherical travelling wave patch solutions of the 3D Transport-Stokes system as dynamically stable under measure perturbations or surface deformations.
+    unless: Unless perturbations are strictly constrained to symmetries preserving exact spherical geometry (translations) with zero shape deformation.
+    instead: Evaluate stability in weighted norms or restrict time horizons to pre-instability bounds while tracking linearized contour-dynamics modes for positive growth rates.
     why: A scaling argument renders spherical travelling waves unstable among probability measures in both the Wasserstein metric and L^1 norm, and linearized contour dynamics around perturbed surfaces admits positive eigenvalues that drive exponential growth of deformations.
     proof: "arXiv:2311.14555v4 (\"On the instability of travelling wave solutions for the transport-Stokes equation\") proves instability in the Wasserstein metric and L^1 norm via a scaling argument, finds positive eigenvalues in the linearized axisymmetric contour-dynamics system, and reproduces the instability via FreeFem FEM simulations."
     src: http://arxiv.org/abs/2311.14555v4
@@ -160,7 +194,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Non-abelian groups (specifically Hamiltonian/Dedekind 2-groups like Q_8) where every proper non-trivial subgroup either lies in the center or has index 2.
+    cue: Every cyclic subgroup normalizes cleanly under conjugation while two order-4 generators still anticommute.
     forbid: DO NOT infer that a group is abelian from the fact that every one of its subgroups is normal.
+    unless: Unless the Dedekind group contains no subgroup isomorphic to the quaternion group Q8 (for example, if it has odd order or no index-2 involutions).
+    instead: Check commutator triviality directly or rule out Hamiltonian groups of the form Q8 x B x D (where B is elementary abelian 2-group and D is periodic odd abelian).
     why: "Universal subgroup normality only forces conjugates of every element to remain in its generated cyclic subgroup, which holds whenever every proper non-trivial subgroup is central ({1, a^2} in Q) or has index 2 (<a>, <b>, <ab> in Q), even though generators fail to commute."
     proof: The quaternion group Q = <a, b | a^4 = 1, a^2 = b^2, ab = ba^3> is non-abelian (ab = ba^3 != ba), yet all of its subgroups are normal.
     src: https://mathoverflow.net/a/29031
@@ -172,7 +209,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Noncommutative cancellative monoids whose defining relations entail additional equations under formal inversion that are not derivable in the monoid.
+    cue: Applying formal inverses derives a new cross-relation like cu = dv not provable by cancellation alone.
     forbid: DO NOT assume a cancellative monoid embeds into a group once multiplication is noncommutative.
+    unless: Unless the cancellative monoid satisfies the Ore condition (common left or right multiples) or all infinite Malcev embeddability conditions.
+    instead: "Verify Malcev's infinite family of quasi-identities or Ore's left/right common-multiple condition before attempting to construct a group of fractions."
     why: "Unlike the commutative case (where fraction construction always works), embedding <a, b, c, d, x, y, u, v : ax = by, cx = dy, au = bv> into a group forces cu = (cx)(y^-1 b^-1)(au) = dy y^-1 b^-1 bv = dv via inverses, an identity that cannot be derived inside the cancellative monoid itself."
     proof: "Malcev's cancellative monoid <a, b, c, d, x, y, u, v : ax = by, cx = dy, au = bv> does not embed into any group."
     src: https://mathoverflow.net/a/29076
@@ -184,7 +224,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Constructing feasible risk-neutral crash probability and conditional depth regions from weekly SPX put bid-ask quotes.
+    cue: Candidate probability-depth pairs satisfy individual put bounds yet trigger LP infeasibility when enforced simultaneously across strike quotes.
     forbid: Do NOT compute bounds on crash probability and conditional/unconditional crash loss separately one factor at a time and combine them into joint crash scenarios.
+    unless: Unless option strikes span only a trivial two-point support or marginal constraints decouple identically without spread interaction.
+    instead: Solve a single joint linear program over discrete martingale measures matching all option bid-ask spreads simultaneously to trace the feasible crash frontier.
     why: Factor-by-factor marginal bounds combine into probability-loss pairs that no single valid risk-neutral distribution pricing all quotes inside their spreads can simultaneously realize, leaving over a third of the marginal box infeasible.
     proof: "Paper \"The Risk-Neutral Crash Frontier: Sharp Joint Bounds on Crash Probability and Conditional Depth from Option Bid-Ask Quotes\" (arXiv:2607.25353v5): across 2013–2023 weekly SPX cross sections, joint linear-program bounds exclude a median 36.6% of the benchmark area formed from separate probability and unconditional-loss bounds (adjusted for 0 <= L <= Kp in probability-depth coordinates)."
     src: http://arxiv.org/abs/2607.25353v5
@@ -196,7 +239,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Testing whether a compact 2-dimensional surface S^2_g (genus g >= 2) can be realized as a homogeneous space G/H under any smooth effective Lie group action (without assuming G acts by isometries).
+    cue: A proper normal subgroup K has 1-D circular orbits, forcing quotient G/K down to a circle.
     forbid: DO NOT assume a Lie group G acting transitively and effectively on a compact 2-surface S^2_g of genus g >= 2 can have a proper normal subgroup K that acts non-transitively.
+    instead: Reduce to simple Lie groups first when analyzing transitive actions on higher-genus surfaces, then apply topological Euler-characteristic obstructions.
     why: Any proper normal subgroup K of G that does not act transitively on S^2_g must have 1-dimensional orbits K/(K intersect H) = S^1, forcing the quotient G/K to also be 1-dimensional and therefore a circle, which cannot project onto a higher-genus surface S^2_g.
     proof: If G/H = S^2_g with effective G-action and proper non-transitive normal K, then K/(K intersect H) = S^1 forces G/K = S^1, which is impossible for higher-genus surfaces S^2_g (reducing G to a simple Lie group, ruled out topologically).
     src: https://mathoverflow.net/a/89359
@@ -208,7 +253,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Formulating linear programs to bound portfolios of threshold digital and put options from discrete strike quotes under strict quote interior conditions.
+    cue: Optimal dual weights shift erratically or fail exact static super-/sub-replication checks whenever arbitrary price-grid spacing changes.
     forbid: Do NOT approximate option-implied crash bounds on an arbitrary price grid when a strict quote interior condition holds across finitely many quoted strikes and a crash threshold.
+    unless: Unless strict quote interiority fails or continuous-support moment constraints prevent finite-piecewise-linear measure reduction.
+    instead: Partition the payoff domain directly at the finite set of quoted strikes and the crash threshold to obtain an exact finite linear program with static replicating portfolios.
     why: Introducing an arbitrary price grid adds discretization error and forfeits exact static super-/sub-replication certificates, whereas partitioning directly at the quoted strikes and threshold yields an exact finite linear system projection.
     proof: "Paper \"The Risk-Neutral Crash Frontier: Sharp Joint Bounds on Crash Probability and Conditional Depth from Option Bid-Ask Quotes\" (arXiv:2607.25353v5): proves that partitioning at the quoted strikes and threshold represents the closed joint set as the exact projection of a finite linear system with no price grid, certified by static super- and sub-replicating portfolios of cash, forward, and quoted options."
     src: http://arxiv.org/abs/2607.25353v5
@@ -220,7 +268,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Noncommutative matrix or subring constructions where distinct rings (such as \\mathbb{Z} and \\mathbb{Q}) act on the left and right of an off-diagonal entry."
+    cue: Upper-triangular matrix blocks combine an infinite-index subring on one diagonal entry with a larger division ring off-diagonal.
     forbid: DO NOT treat the Noetherian property as left-right symmetric in noncommutative rings, or infer left-Noetherianity from right-Noetherianity.
+    unless: Unless the ring is commutative, possesses an anti-automorphism (like transpose with symmetric entries), or is finite-dimensional over a field.
+    instead: Verify both ascending chain conditions on left ideals and right ideals independently whenever working with noncommutative rings or triangular matrix algebras.
     why: "Right multiplication on the upper-right \\mathbb{Q} entry scales by \\mathbb{Q} (collapsing any nonzero entry to all of \\mathbb{Q}), whereas left multiplication scales it only by \\mathbb{Z}, permitting infinite strictly ascending chains of \\mathbb{Z}-submodules of \\mathbb{Q} as left ideals while right ideals remain finitely generated."
     proof: "Lance Small's ring of 2x2 upper-triangular matrices [[a, b], [0, c]] with a in \\mathbb{Z} and b, c in \\mathbb{Q} is right Noetherian but not left Noetherian."
     src: https://mathoverflow.net/a/29016
@@ -232,7 +283,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Solving 2D (or 3D) ideal magnetohydrodynamics (MHD) equations with conservative finite volume or discontinuous Galerkin schemes using Lax-Friedrichs (LF) flux on uniform Cartesian meshes.
+    cue: Discrete div(B) residuals drift slightly above machine zero near strong magnetosonic shocks just before pressure drops negative.
     forbid: Do NOT allow even slight violations of the discrete divergence-free (DDF) condition in 2D conservative finite volume or discontinuous Galerkin (DG) Lax-Friedrichs schemes for ideal MHD, and do NOT assume the standard Euler Lax-Friedrichs positivity-splitting property holds for ideal MHD.
+    unless: Unless the simulation is strictly 1D where B_x is constant and multi-dimensional divergence coupling vanishes.
+    instead: Enforce the exact discrete divergence-free condition alongside generalized Lax-Friedrichs splitting via constrained transport or locally divergence-free DG bases.
     why: The standard LF splitting property fails for ideal MHD; positivity of density and pressure holds only through generalized LF splitting properties whose admissible states are tightly coupled to the DDF condition, so even a minor DDF violation breaks pressure positivity.
     proof: "arXiv:1802.02278v2 (\"Positivity-Preserving Analysis of Numerical Schemes for Ideal Magnetohydrodynamics\") establishes generalized LF splitting properties coupled to the DDF condition and confirms in 2D numerical experiments that even slightly violating the proposed DDF condition causes failure to preserve pressure positivity."
     src: http://arxiv.org/abs/1802.02278v2
@@ -244,7 +298,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Integrating 1D or 2D ideal MHD equations with conservative finite volume or DG schemes using Lax-Friedrichs flux near low-density or low-pressure states.
+    cue: Cell-edge quadrature points exhibit negative internal energy or density undershoots near vacuum cavities or strong MHD rarefactions.
     forbid: Do NOT run first-order or high-order Lax-Friedrichs ideal MHD schemes without sufficient numerical viscosity, nor high-order schemes without a positivity-preserving (PP) limiter satisfying the generalized LF splitting conditions.
+    unless: Unless density and pressure stay strictly bounded far above zero with smooth magnetic fields where polynomial undershoots never leave the admissible set.
+    instead: Set CFL and Lax-Friedrichs wave-speed dissipation above the generalized splitting bound and apply a positivity-preserving limiter at every Runge-Kutta stage.
     why: Insufficient numerical viscosity or un-limited high-order polynomial reconstructions violate the admissible state set required by generalized LF splitting, producing unphysical negative density or pressure.
     proof: "arXiv:1802.02278v2 (\"Positivity-Preserving Analysis of Numerical Schemes for Ideal Magnetohydrodynamics\") proves positivity preservation in 1D/2D for first-order LF schemes only with proper numerical viscosity and for arbitrarily high-order schemes only under conditions enforced by a PP limiter."
     src: http://arxiv.org/abs/1802.02278v2
@@ -256,7 +313,9 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Modeling delayed path intersection (whether one random walk trace intersects the historical trace of another independent walk) on Z^d in dimension d >= 5.
+    cue: "Green's function sums converge in dimension d >= 5, leaving expected return intersections finite."
     forbid: "DO NOT assume one independent simple random walker on Z^d will ever hit a site previously visited by another walker (the \"perfume property\") when d >= 5."
+    instead: Model random-walk collisions in d >= 5 using positive non-intersection probabilities or replace point-hitting with capacity/thick-set intersection bounds.
     why: While delayed trace intersection survives transience in dimensions 3 and 4 (occurring infinitely often), the threshold is exactly d <= 4; at d >= 5 the lattice dimensionality is high enough that two independent walk paths have positive probability of remaining completely disjoint forever.
     proof: "The perfume property (one walker hitting a site previously visited by the other infinitely often) holds on Z^d if and only if d = 1, 2, 3, or 4; on Z^5 there is a positive probability the two walkers never cross each other's historical path."
     src: https://mathoverflow.net/a/181058
@@ -268,7 +327,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Computing discrete eigenvalues detaching from continuous-spectrum edges (edge bifurcations) via the Evans function for linearized spinor systems or optical coupled-mode gap solitons.
+    cue: Direct-shooting basis vectors align exponentially along the fastest-growing mode, making the Evans determinant collapse near zero or spawn spurious roots.
     forbid: Do NOT use naive direct shooting along multi-dimensional stable and unstable manifolds without exterior algebra when evaluating the Evans function for oscillatory edge bifurcations of gap solitary waves.
+    unless: Unless the linearized system is purely 2D (1D stable and 1D unstable manifold) with no multi-dimensional subspace collapse.
+    instead: Integrate the linearized ODEs in exterior-algebra (wedge-product) coordinates on Grassmannian bundles so stable and unstable subspaces remain linearly independent.
     why: Shooting along multi-dimensional stable and unstable manifolds without exterior-algebra stabilization suffers numerical instability and risks generating spurious unstable eigenvalues near continuous-spectrum edges.
     proof: "arXiv:nlin/0408025v1 (\"A robust numerical method to study oscillatory instability of gap solitary waves\") shows that formulating the Evans-function shooting algorithm with exterior algebra enables stable shooting along multi-dimensional stable and unstable manifolds without producing spurious unstable eigenvalues at continuous-spectrum edges."
     src: http://arxiv.org/abs/nlin/0408025v1
@@ -280,7 +342,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When working with infinite partial orders, even if the poset is countable and scattered (contains no suborder isomorphic to ℚ).
+    cue: Every candidate chain C intersects infinitely many levels only finitely often, breaking any spinal map.
     forbid: DO NOT assume a partial order with no infinite antichains admits a chain C and an antichain partition whose every part meets C.
+    unless: Unless the partial order has finite width (Dilworth) or every level has bounded height avoiding Hollom-type finite-chain intersections.
+    instead: Verify finite-chain-intersection bounds or restrict to posets of bounded width or well-quasi-ordered structure before assuming a spinal antichain partition exists.
     why: "Hollom's counterexample P_5 on ℕ³ has no infinite antichains and no ℚ-suborder, yet for every chain C infinitely many levels intersect C finitely (exists_finite_intersection), blocking any spinal map from P_5 to C whose fibers are all antichains."
     proof: "AharoniKorman.lean: Hollom's partial order P_5 on ℕ³ (Hollom.no_infinite_antichain, exists_partition_iff_nonempty_spinalMap)"
     src: https://github.com/leanprover-community/mathlib4/blob/master/Counterexamples/AharoniKorman.lean
@@ -292,7 +357,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When working with non-commutative finite locally free group schemes or Hopf algebras over a base ring where n = 0 but divisors of n are nonzero.
+    cue: Base ring has nonzero nilpotents or zero-divisors dividing n^k while the Hopf comultiplication carries non-trivial group-like twists.
     forbid: "DO NOT apply Deligne's theorem that a finite locally free group scheme of order n is killed by n to non-commutative group schemes."
+    unless: Unless the finite locally free group scheme is commutative (abelian) or the base ring is a field of characteristic zero / coprime to n.
+    instead: Compute the exact convolution-power annihilator directly from the Hopf algebra antipode and comultiplication, or verify commutativity of the group scheme first.
     why: "Over R = ℤ[a, b]/(a³, b³, a²b + 2) (where 4 = 0 but 2 ≠ 0), the rank-4 coordinate Hopf algebra A = R[U, V]/(U² - abU + b²V, V² - a²V) with Δ(U) = U ⊗ 1 + λ ⊗ U has 4th convolution power sending U to (1 + λ + λ² + λ³)·U = 2bUV ≠ 0 (requiring the 8th power to vanish)."
     proof: "GrothendieckPower.lean: GrothendieckPower.R, GrothendieckPower.A, and GrothendieckPower.instHopfAlgebra"
     src: https://github.com/leanprover-community/mathlib4/blob/master/Counterexamples/GrothendieckPower.lean
@@ -304,7 +372,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When comparing countable metrizable spaces without isolated points such as Z with the Furstenberg topology, Z with the p-adic topology, Q, or Q x Q
+    cue: Every point has arbitrarily small clopen neighborhoods and no isolated points in a countable metric space.
     forbid: NEVER treat prime-specific p-adic completions, arithmetic progressions, or finite powers of countable spaces as topological invariants distinguishing spaces from Q
+    unless: Unless you work in the category of metric, uniform, or topological-ring spaces rather than bare topological spaces up to homeomorphism.
+    instead: Distinguish such spaces using metric, uniform, or algebraic-topological invariants (such as non-archimedean valuation or completion) rather than bare topology.
     why: "Because Sierpinski's theorem proves every countably infinite regular second-countable (or metrizable) space with no isolated points is homeomorphic to Q, the Furstenberg topology, all p-adic topologies on Z across distinct primes p, and Q x Q are mutually homeomorphic even though their metric completions and algebraic structures differ."
     proof: "Rational numbers Q / Furstenberg and p-adic topologies on Z (pi-Base S000027; Counterexamples #30, #58, #59 in Counterexamples in Topology)"
     src: https://topology.pi-base.org/spaces/S000027
@@ -316,7 +387,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When classifying infinite-dimensional separable Banach or Frechet spaces up to homeomorphism rather than linear isomorphism
+    cue: Norms and duals look non-isomorphic, yet the space is separable, complete, metrizable, and infinite-dimensional.
     forbid: NEVER assume topological homeomorphism preserves Banach-space isomorphism, Hilbert inner-product structure, or Lp duality in infinite dimensions
+    unless: Unless the spaces are finite-dimensional or morphisms are required to be continuous linear operators or uniform homeomorphisms.
+    instead: Require bounded linear isomorphism or uniform/Lipschitz homeomorphism when classifying infinite-dimensional separable Banach or Frechet spaces.
     why: "By the Anderson-Kadec theorem, R^omega, l^2, all sequence spaces l^p and function spaces L^p([0,1]) for 1 <= p < infinity, and C([0,1]) with the sup norm are all mutually homeomorphic, destroying all topological distinctions between Hilbert, reflexive, and non-reflexive Banach spaces."
     proof: "Countable product of reals R^omega / Anderson-Kadec theorem (pi-Base S000030; Counterexample #36 in Counterexamples in Topology)"
     src: https://topology.pi-base.org/spaces/S000030
@@ -328,7 +402,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When reasoning topologically about the unit sphere, closed unit ball, closed upper half-space, or cone over R^omega in separable infinite-dimensional Hilbert space l^2
+    cue: Closed bounded sequences on the l^2 unit sphere fail to have convergent subsequences, breaking compactness.
     forbid: NEVER extrapolate finite-dimensional compactness, boundary, or sphere-homotopy distinctions to the unit ball, unit sphere, or half-space of l^2
+    unless: Unless the Hilbert space is finite-dimensional or subsets are closed with respect to the weak topology / compact in norm.
+    instead: Use weak topology, finite-rank compactness (Arzela-Ascoli), or Hilbert-manifold/infinite-dimensional homotopy techniques instead of finite-dimensional boundary/compactness arguments.
     why: "Unlike R^n where spheres and closed balls are compact and half-spaces retain a topological boundary, the unit sphere of l^2, closed unit ball of l^2, closed upper half-space {x_1 >= 0}, subspace with infinitely many nonzero entries, and cone over R^omega are all homeomorphic to R^omega itself, hence non-compact, contractible, and boundaryless up to homeomorphism."
     proof: Countable product of reals R^omega / Unit sphere, closed unit ball, and half-space of l^2 (pi-Base S000030; Bessaga-Pelczynski Ch. VI)
     src: https://topology.pi-base.org/spaces/S000030
@@ -340,7 +417,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "When taking the Cartesian square X x X of a compact KC space X that fails to be Hausdorff, such as Q* = Q U {infinity}"
+    cue: Two points cannot be separated by open sets in X, so the diagonal fails to be closed in X x X.
     forbid: NEVER assume the KC property (every compact subset is closed) is preserved under finite products, or that Weak Hausdorff implies KC
+    unless: Unless the factor space X is already Hausdorff (T2), in which case its diagonal is closed and all finite products remain Hausdorff and KC.
+    instead: Require full Hausdorff (T2) separation—not merely KC or Weak Hausdorff—when you need compactness-closedness or closed diagonals to pass to finite products.
     why: "The diagonal Delta = {(x,x) : x in Q*} is homeomorphic to Q* and therefore compact in Q* x Q*, yet a space is Hausdorff if and only if its diagonal is closed in its square; because Q* is non-Hausdorff, Delta is a non-closed compact subset of Q* x Q*, breaking KC while remaining Weak Hausdorff."
     proof: Square of one-point compactification of Q (pi-Base S000031; Weak Hausdorff space not KC)
     src: https://topology.pi-base.org/spaces/S000031
@@ -352,7 +432,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Attaching a point ∞ with neighborhoods U_α = {∞} ∪ ((ω₁ \\ α) × (0,1)) that delete the boundary slice ω₁ × {0} of the long ray."
+    cue: Neighborhoods of the added point are defined via co-bounded sets that omit a non-compact closed boundary slice.
     forbid: NEVER assume that a Hausdorff (even Urysohn) extension of an open locally compact Hausdorff subspace by one point is regular (T3) or compact.
+    unless: "Unless the added point's neighborhoods are precisely complements of compact subsets of the open locally compact Hausdorff subspace."
+    instead: Use the true Alexandroff one-point compactification (neighborhoods whose complements are compact) or check closed-set separation directly for custom boundary points.
     why: "Individual points ⟨β,t⟩ can be separated from ∞ by disjoint closed neighborhoods [0,⟨β+1,0⟩] and cl(U_{β+2}), so the space is Hausdorff and Urysohn (T2½). However, A = ω₁ × {0} is closed (its complement is (ω₁ × (0,1)) ∪ {∞}), and any open set V ⊇ A must contain intervals (⟨α,0⟩, ⟨α,ε_α⟩) for every α < ω₁, which intersect every neighborhood U_γ of ∞ at ⟨γ, ε_γ/2⟩, preventing separation of ∞ from A by disjoint open sets and breaking regularity (T3)."
     proof: "Altered long ray / Altered long line (pi-Base space S000040, Counterexample #47 in Steen & Seebach Counterexamples in Topology)"
     src: https://topology.pi-base.org/spaces/S000040
@@ -364,7 +447,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Assuming first-countability plus compact connected Hausdorffness guarantees arcwise or path connectedness on non-separable linear continua.
+    cue: A proof invokes first-countability on an ordered continuum without checking for an uncountable family of disjoint open intervals.
     forbid: NEVER assume that a compact, connected, Hausdorff, and first-countable space is path-connected, even when every point has a countable neighborhood basis.
+    unless: The space is metrizable, or is both locally connected and locally compact Hausdorff (in which case connectedness implies path-connectedness).
+    instead: Verify separability alongside metrizability or local path-connectedness (Peano continuum criteria) before concluding a compact connected Hausdorff space is path-connected.
     why: "Any continuous path γ: [0,1] → [0,1]²_lex from (0,0) to (1,1) has a connected image in a linear order and must therefore contain all of [0,1]². Because [0,1] is separable, its continuous image γ([0,1]) would have to be separable, contradicting the uncountable pairwise disjoint family of nonempty open sets {{x} × (0,1) : x ∈ [0,1]} and making it impossible to join (0,0) to (1,1) by a path."
     proof: "Lexicographically ordered unit square [0,1]² (pi-Base space S000041, Counterexample #48 in Steen & Seebach Counterexamples in Topology)"
     src: https://topology.pi-base.org/spaces/S000041
@@ -376,7 +462,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Working with categorical epimorphisms (right-cancellable morphisms) in the category of unital rings.
+    cue: A category-theoretic cancellation proof equates right-cancellability in Ring with elementwise onto-ness without checking localization maps.
     forbid: DO NOT assume an epimorphism in the category of rings must be a surjective homomorphism.
+    unless: The codomain is a finite-dimensional algebra over a field or the map is an integral ring homomorphism (where epimorphisms are surjective).
+    instead: Verify surjectivity directly on elements or check that the ring is a field/Artinian quotient, or test whether the image is closed under division before treating a ring epimorphism as onto.
     why: The inclusion of the integers into the rationals is a non-surjective epimorphism because any two ring homomorphisms out of the rationals that agree on the integers must assign identical inverses to nonzero integers and therefore coincide everywhere.
     proof: "Inclusion Z -> Q in the category of unital rings (MathOverflow: Counterexamples in algebra?)"
     src: https://mathoverflow.net/questions/29006/counterexamples-in-algebra
@@ -388,7 +477,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing weak solutions u(x,t) in L^2(R^2 x R) to the 2D incompressible Euler PDE without additional regularity or admissibility criteria.
+    cue: Uniqueness claims rely only on L^2 velocity energy bounds without bounding vorticity in L^p or tracking the vanishing-viscosity limit.
     forbid: DO NOT assume L^2 weak solutions to the 2D incompressible Euler equations are unique or preserve zero initial data.
+    unless: Initial vorticity lies in L^infinity with compact support on R^2 (Yudovich theorem guarantees global uniqueness of bounded-vorticity solutions).
+    instead: Restrict to vorticity in L^1 intersect L^infinity (Yudovich uniqueness) or enforce energy conservation plus viscosity-limit admissibility criteria before claiming uniqueness.
     why: "Without stronger regularity constraints, weak solutions can spontaneously nucleate from rest and vanish again: Scheffer constructed a nontrivial L^2 weak solution to 2D incompressible Euler with compact support inside |x|^2 + |t|^2 <= 1, meaning u is identically zero for t < -1, becomes nonzero around t = 0, and vanishes identically again for t > 1."
     proof: "V. Scheffer, \"An inviscid flow with compact support in space-time\", Journal of Geometric Analysis, vol. 3 (1993), pp. 343-401"
     src: https://mathoverflow.net/questions/68680/counterexamples-in-pde
@@ -400,7 +492,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Studying Keller's conjecture or assuming any tiling of R^n by unit cubes must contain two cubes sharing a full (n-1)-dimensional face."
+    cue: Geometric tiling proofs rely on low-dimensional visualization of boundary overlaps without bounding the Keller graph clique number.
     forbid: NEVER extrapolate low-dimensional face-sharing guarantees in unit-cube tilings of R^n to dimensions n >= 8.
+    unless: The cube tiling is a lattice tiling (all cube centers form a lattice) or the ambient dimension is verified to satisfy n <= 7.
+    instead: "Prove face-sharing via explicit integer-lattice/clique checks in the specific dimension n, or restrict to lattice tilings (where Minkowski's theorem guarantees face-sharing in all n)."
     why: "Dimension-dependent obstructions change qualitatively at dimension 8: every unit-cube tiling of R^n contains a face-sharing pair for all n <= 6 (and for n = 7 via the 2019 computer-assisted proof arXiv:1910.03740), yet Keller's conjecture fails for all n >= 8, where tilings exist with no two cubes sharing a full face."
     proof: "Disproof of Keller's conjecture for n >= 8 vs affirmative resolution for n <= 7 (arXiv:1910.03740; MathOverflow: Results true in a dimension and false for higher dimensions)"
     src: https://mathoverflow.net/questions/180846/results-true-in-a-dimension-and-false-for-higher-dimensions
@@ -412,7 +507,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Computing singular homology of non-manifold or infinitely wild compact subspaces embedded in Euclidean space R^{n+1} with n >= 2."
+    cue: "A topology argument invokes the embedding dimension in R^{n+1} to kill H_k(X) without verifying local contractibility at accumulation points."
     forbid: "DO NOT assume the singular homology groups H_k(X) of a compact subset X of R^{n+1} vanish for k > n + 1 when n >= 2."
+    unless: The compact subset X is a neighborhood retract (ANR), finite CW complex, or topological manifold with boundary.
+    instead: "Use Cech homology/cohomology for compact subsets of R^{n+1} to preserve dimension vanishing k > n, or restrict singular homology claims to CW complexes and ANRs."
     why: "Local topological wildness at an accumulation point breaks dimensional vanishing bounds: the n-dimensional Hawaiian earring H_n = union_{k=1}^infty S(k) in R^{n+1} (spheres of radius 1/(2k) centered at (1/(2k))e_1) for n >= 2 is compact yet possesses nonzero singular homology in arbitrarily high dimensions."
     proof: "Barratt and Milnor, \"An Example of Anomalous Singular Homology\" (n-dimensional Hawaiian earring in R^{n+1}, n >= 2)"
     src: https://mathoverflow.net/questions/189323/can-a-subset-of-the-plane-have-nontrivial-h-2-or-pi-2
@@ -424,7 +522,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Solving the Riemann-Hilbert problem (constructing a Fuchsian system w' = A(z)w on the Riemann sphere with prescribed poles a_j and monodromy) in rank n >= 3."
+    cue: "An existence proof cites Plemelj's generic theorem on a concrete monodromy tuple without checking whether the representation is reducible with unipotent blocks."
     forbid: DO NOT assume a conjecture or PDE existence result proven generically (on a dense G_delta set) or in dimension 2 holds for all n >= 3.
+    unless: The rank is n <= 2, the monodromy representation is irreducible, or at least one local monodromy matrix is diagonalizable.
+    instead: Verify the Bolibrukh irreducibility or diagonalizability condition on the monodromy representation before concluding a Fuchsian ODE realization exists in rank n >= 3.
     why: "Counterexamples can reside on a positive-codimension locus missed by generic arguments: Plemelj (1908) proved existence for generic monodromy, and existence holds for n = 2 or whenever at least one monodromy matrix is diagonalizable, yet Bolibrukh (1989) constructed a 3 x 3 counterexample with m = 4 singularities (and counterexamples exist for every n >= 3) where no Fuchsian system realizes the monodromy."
     proof: "A. A. Bolibrukh, \"The Riemann-Hilbert problem on the complex projective line\", Mat. Zametki 46 (1989), no. 3, 118-120"
     src: https://mathoverflow.net/questions/368606/counterexamples-against-all-odds
@@ -436,7 +537,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Working with maps f: R^n -> R^m whose smoothness falls below the Sard threshold C^k with k > max(n - m, 0), specifically C^1 maps from R^2 to R."
+    cue: A differential topology lemma applies Sard to R^n -> R after checking only C^1 differentiability via a Whitney extension.
     forbid: "NEVER apply Sard's theorem to conclude that the critical values of a C^1 function f: R^2 -> R have Lebesgue measure zero."
+    unless: "The map f: R^n -> R^m satisfies C^k smoothness with k >= max(n - m + 1, 1), or the domain dimension n <= m so C^1 suffices."
+    instead: "Verify C^k regularity with k >= max(n - m + 1, 1) (here C^2 for R^2 -> R) before applying Sard's theorem to measure critical values."
     why: "Because the Koch curve parametrization kappa: [0,1] -> K subset R^2 is alpha-Holder with alpha = log(3)/log(4) < 1, its inverse phi: K -> [0,1] is (1/alpha)-Holder with exponent > 1 and satisfies |phi(x) - phi(y)| = o(|x - y|) uniformly on K. By the C^1 Whitney extension theorem with the zero gradient field on K, phi extends to a C^1 map f: R^2 -> R whose critical points include all of K and whose critical values contain the full interval [0,1] of positive measure."
     proof: "Whitney C^1 extension of the inverse Koch curve parametrization (MathOverflow: A counterexample for Sard's theorem in C^1 regularity)"
     src: https://mathoverflow.net/questions/258141/a-counterexample-for-sards-theorem-in-c1-regularity
@@ -448,7 +552,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing a commensurated pair of subgroups H_1, H_2 inside an ambient group G with K <= H_1 intersect H_2 of finite index in each.
+    cue: A group-theoretic proof intersects normal cores of K in H_1 and H_2 assuming the intersection remains normal in both factors simultaneously.
     forbid: DO NOT assume a subgroup K of finite index in both H_1 and H_2 contains a finite-index subgroup simultaneously normal in both H_1 and H_2.
+    unless: The generated subgroup <H_1, H_2> is virtually abelian, nilpotent, or otherwise admits a finite-index subgroup contained in K.
+    instead: Work with the normal core inside each individual H_i separately or verify commensurability within a residually finite subgroup where <H_1, H_2> is not simple.
     why: Although each H_i alone admits a finite-index normal core of K in H_i, intersecting cores across both groups forces normality in the generated group <H_1, H_2>. In the simple group G = PSL_d(Q_p), taking maximal open profinite subgroups H_1 = PSL_d(Z_p) and a distinct conjugate H_2 = H_1^g yields finite-index K = H_1 intersect H_2 in both, yet <H_1, H_2> = G is simple, so K contains no nontrivial normal subgroup of <H_1, H_2>.
     proof: "Maximal compact open subgroups H_1 = PSL_d(Z_p) and H_2 = H_1^g in simple PSL_d(Q_p) (MathOverflow: Existence of simultaneously normal finite index subgroups)"
     src: https://mathoverflow.net/questions/34592/existence-of-simultaneously-normal-finite-index-subgroups
@@ -460,7 +567,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Evaluating observational correlations involving a state variable maintained near a target setpoint by a controller.
+    cue: Scatter plots show near-zero output variance flat against wide swings in both external load and actuator drive signals.
     forbid: NEVER infer the absence of causal influence from zero correlation when observing an actively controlled or regulated system.
+    unless: The feedback controller is disabled or saturated (open-loop regime) so disturbances propagate directly into output variance.
+    instead: Inject randomized open-loop perturbations (instrumental dithering) or measure controller actuation effort alongside the regulated output to identify causal gains.
     why: Successful regulation requires strong causal actuation to cancel external disturbances and hold the target variable constant; because a constant quantity has zero variance, its correlation with both the disturbances and the control inputs driving it vanishes precisely because causality is active.
     proof: Feedback-controlled system counterexample where active regulation holds the output constant and drives correlation with its causal drivers to zero
     src: https://stats.stackexchange.com/questions/221936/does-no-correlation-imply-no-causality
@@ -472,7 +582,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Using cross-validation to select variables for recovering the true linear data-generating model rather than minimizing prediction error.
+    cue: Adding noise covariates repeatedly improves or ties LOO-CV MSE, causing unstable variable sets across bootstrap resamples.
     forbid: NEVER use leave-one-out cross-validation (LOO-CV) for consistent true-model selection or causal mechanism discovery.
+    unless: The goal is purely minimizing out-of-sample prediction error rather than recovering the sparse true support or causal structure.
+    instead: Use leave-k-out cross-validation with k/n -> 1 (or BIC / stability selection) for consistent variable selection, paired with causal DAG assumptions for mechanism recovery.
     why: LOO-CV is asymptotically equivalent to AIC (Stone 1977) and optimizes predictive efficiency rather than model-selection consistency, whereas consistent linear model selection requires leave-k-out CV with k/n -> 1 as n -> infinity (Shao 1993); furthermore, even consistent CV only identifies predictive correlation, not causal direction.
     proof: "Stone (1977) LOO-CV/AIC asymptotic equivalence vs. Shao (1993) \"Linear Model Selection by Cross-Validation\" requiring k/n -> 1"
     src: https://stats.stackexchange.com/questions/3893/can-cross-validation-be-used-for-causal-inference
@@ -484,7 +597,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Testing whether X causes Y by checking marginal statistical independence in a multivariate normal structural system with confounders.
+    cue: Marginal covariance Cov(X,Y) sits suspiciously near zero while conditioning on a third covariate Z reveals a strong partial correlation.
     forbid: NEVER deduce zero interventional effect P(Y | do(X)) = P(Y) from exact marginal statistical independence P(Y | X) = P(Y).
+    unless: Path coefficients are guaranteed strictly positive (or unfaithfulness has measure zero under known non-canceling priors) with no backdoor confounders.
+    instead: Check the faithfulness assumption explicitly via sensitivity bounds or run randomized interventions / instrumental-variable tests rather than equating marginal independence with zero causal effect.
     why: "A direct causal effect X -> Y of strength b and a backdoor path X <- Z -> Y of product ac can cancel exactly so Cov(X, Y) = b - ac = 0; under joint normality this yields exact independence P(Y | X) = P(Y) even though intervening on X shifts the mean via E[Y | do(X=x)] = bx."
     proof: "Multivariate normal unfaithfulness counterexample (a=0.2, b=0.1, c=0.5 yielding Cov(x,y) = b - ac = 0 while E[Y|do(x)] = 0.1x)"
     src: https://stats.stackexchange.com/questions/357255/does-statistical-independence-mean-lack-of-causation
@@ -496,7 +612,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing observational mediation problems with three variables where unmeasured traits plausibly drive both mediator selection and final outcome.
+    cue: Adding the mediator flips or reverses the exposure coefficient relative to the unadjusted total effect in an observational dataset.
     forbid: NEVER use standard regression to decompose direct and indirect causal effects when unobserved subject differences confound both the mediator and the outcome.
+    unless: Mediator assignment is randomized independently of baseline traits or all common causes of mediator and outcome are measured and adjusted.
+    instead: Use sensitivity analysis for mediator-outcome confounding, instrumental variables for the mediator, or sequential g-estimation rather than standard mediation regression.
     why: Conditioning on the mediator opens confounding paths through unmeasured applicant differences that jointly affect department choice and admission probability, rendering direct and indirect effect decompositions unidentifiable and misleading policy.
     proof: Richard McElreath (Statistical Rethinking 2022, Lecture 11 - Ordered Categories) on 1970s graduate admissions gender discrimination, showing standard regression estimates the total effect but cannot separate direct and indirect effects due to unobserved applicant confounders.
     src: https://www.youtube.com/watch?v=-397DMPooR8
@@ -508,7 +627,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Stratifying by common cause Z in a causal fork to isolate and test the conditional independence or direct effect between X and Y.
+    cue: Regression diagnostics after adding Z report collinearity, rank deficiency, or nearly deterministic R^2 ~ 1 predicting X from Z.
     forbid: DO NOT expect conditioning on common cause Z to deconfound a causal fork (X <- Z -> Y) unless X and Y possess independent unexplained noise variation (E_X, E_Y).
+    unless: Independent exogenous noise E_X and E_Y creates non-degenerate variation within every stratum of Z.
+    instead: Verify residual conditional variance Var(X | Z) > 0 and Var(Y | Z) > 0 (positivity/overlap within strata) before stratifying on Z to test independence.
     why: Stratifying by Z works by isolating independent residual variation from E_X and E_Y; if X and Y were deterministic copies of Z without independent noise, conditioning on Z would collapse all variation in X and make deconfounding impossible.
     proof: Richard McElreath (Statistical Rethinking 2022, Lecture 05 - Elemental Confounds) adding independent error nodes E_X and E_Y to the fork DAG and explaining that independent variation within levels of Z is what allows analyses to deconfound X and Y.
     src: https://www.youtube.com/watch?v=UpP-_mBvECI
@@ -520,7 +642,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When specifying or interpreting multi-predictor generalized linear models that omit explicit product interaction terms in the linear predictor.
+    cue: Predicted probabilities cluster above 0.90 or below 0.10 for subgroups while analysts still report constant percentage-point effects from additive logit terms.
     forbid: NEVER treat predictors in an additive generalized linear model as non-interacting on the outcome scale when any predictor can push predictions toward 0 or 1.
+    unless: Effects are interpreted strictly on the unbounded linear-predictor scale (log-odds or log-rate) rather than the probability/count outcome scale.
+    instead: Compute average marginal effects, predicted probability contrasts, or counterfactual g-computation across the covariate distribution rather than reading log-odds coefficients as uniform effects.
     why: "Even without explicit product terms in the linear predictor, passing the additive sum through a bounded non-linear link couples all predictors: once one variable pushes the expected outcome toward 0 or 1, the marginal effect of every other predictor is compressed toward zero."
     proof: "Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): explains that a structural feature of GLMs is that all predictor variables interact automatically because any variable pushing the probability toward 0 or 1 alters the effect of every other predictor."
     src: https://www.youtube.com/watch?v=YrwL6t0kW2I
@@ -532,7 +657,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When attempting to estimate a direct causal effect (e.g., gender bias in admissions or ethnic bias in police assault) by adjusting for an intermediate selection step (department choice or police stop) while ability or suspicion U is unmeasured.
+    cue: Stratifying on a post-exposure choice variable flips the treatment effect sign compared to the unstratified cohort total effect.
     forbid: NEVER stratify or condition on a mediating choice variable (like department D or police stop Z) to isolate direct discrimination when an unobserved confound U affects both mediator and outcome.
+    unless: No unmeasured variable U affects both the mediator D and outcome A (sequential ignorability holds).
+    instead: Estimate the total effect omitting the mediator D, or collect/instrument the unobserved confounder U and apply front-door or sensitivity bounds before conditioning on D.
     why: The mediator is a collider on the path from exposure to unobserved confound to outcome (G -> D <- U -> A); conditioning on the collider opens a non-causal backdoor path through U, inducing spurious correlation between G and U that offsets and hides true direct discrimination.
     proof: "Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): proves via the grad admissions simulation (G -> D <- U -> A with 20% discrimination in Dept 2) and policing assault DAG (X -> Z <- U -> Y with unobserved 'acting suspicious' U) that conditioning on D or Z opens a non-causal collider path that masks real discrimination."
     src: https://www.youtube.com/watch?v=YrwL6t0kW2I
@@ -544,7 +672,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When deciding which causal estimand is identifiable from observational data where an unmeasured variable U confounds a mediator-to-outcome edge (D -> A).
+    cue: Analysts drop the entire observational study as unidentifiable because a post-treatment mediator is confounded, before checking the unstratified total effect.
     forbid: DO NOT abandon estimating the total causal effect of an exposure just because a mediator-to-outcome path is confounded by an unmeasured variable U.
+    unless: Exposure assignment itself is also confounded by unmeasured variables that cannot be blocked via pre-treatment adjustment.
+    instead: Estimate the total causal effect of exposure by regressing outcome on exposure alone (and pre-exposure covariates only), leaving the confounded mediator D unconditioned.
     why: "While the direct effect requiring stratification on D is ruined by collider bias through U, the unstratified model leaves the collider D closed; trying to 'control for everything' destroys an identifiable total-effect estimate by activating the unobserved confound."
     proof: "Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): shows that even though unobserved ability U confounds the D -> A relationship, Model 1 (which omits D) still accurately estimates the total causal effect of gender G, whereas Model 2 (stratifying on D) becomes confounded."
     src: https://www.youtube.com/watch?v=YrwL6t0kW2I
@@ -556,7 +687,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When comparing conditional outcome rates across subgroups inside a selective institution, department, or pipeline where applicants self-select based on private knowledge of their own qualifications.
+    cue: Disadvantaged applicants inside a selective pool show equal or higher success rates despite sharply lower application rates and higher observable credentials.
     forbid: DO NOT conclude a stratum is free of discrimination merely because disadvantaged-group members inside that stratum achieve high or equal success rates.
+    unless: Entry into the stratum is random or independent of unmeasured ability U across the compared groups.
+    instead: Model selection into the stratum explicitly (Heckman selection / structural choice models) or compare unconditional population-level application and admission rates.
     why: "When disadvantaged individuals expect discrimination and only enter if they possess unusually high unmeasured ability U, the stratum's disadvantaged cohort is positively selected on U; their elevated ability compensates for the discrimination penalty and hides it in conditional averages."
     proof: "Richard McElreath, Statistical Rethinking 2022 Lecture 10 (Counts & Confounds): demonstrates that in Dept 2 (which imposes a 20% penalty on gender 1), high-ability gender-1 applicants still apply thinking they can overcome the barrier, making their average unobserved ability U higher than gender-2 applicants and raising their observed admission rate enough to mask the penalty."
     src: https://www.youtube.com/watch?v=YrwL6t0kW2I
@@ -568,7 +702,10 @@ walls:
     proof_mode: code_provable
     harness: zk_circuit_poc
     if: When selecting code rate rho, field size, and query counts for Reed-Solomon proximity-based STARKs.
+    cue: Prover parameters use query budgets derived from 1 - rho capacity rather than 1 - sqrt(rho) Johnson bounds to hit target 128-bit security.
     forbid: NEVER size FRI, DEEP-FRI, STIR, or WHIR query and grinding parameters assuming the strong proximity gaps conjecture up to capacity 1 - rho.
+    unless: Parameter soundness is proven strictly within the Johnson radius 1 - sqrt(rho) rather than relying on the capacity conjecture up to 1 - rho.
+    instead: Set FRI/STIR/WHIR query counts and grinding bits using provable Johnson-bound (1 - sqrt(rho)) soundness or verified correlated-agreement parameters below capacity.
     why: Near list-decoding capacity, list sizes can blow up exponentially instead of polynomially, invalidating aggressive conjectured soundness margins.
     proof: Diamond & Gruen (ePrint 2025/2010) and Crites & Stewart (ePrint 2025/2046) formally disproved strong Reed-Solomon proximity gaps conjectures up to capacity.
     src: https://ethresear.ch/t/when-lists-go-super-saiyan-a-numerical-example-above-the-elias-bound/23533
@@ -580,7 +717,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Screening Table 1 baseline patient characteristics (age, height, weight) across randomized arms in clinical trials.
+    cue: "Table 1 across multiple unrelated continuous variables shows almost all pairwise p-values clustering tightly above 0.90 instead of spanning [0, 1]."
     forbid: "NEVER treat near-identical baseline group means in a randomized controlled trial's Table 1 as proof of rigorous randomization."
+    unless: Baseline balance was explicitly enforced on that exact variable by stratified block randomization or minimization documented in the protocol.
+    instead: Test the distribution of baseline P-values for uniformity (Kolmogorov-Smirnov / Carlisle-Stouffer distribution test) and inspect individual participant data rather than praising small mean differences.
     why: True random allocation yields uniformly distributed P-values across baseline comparisons; fabricated tables systematically over-suppress variance to look balanced or over-disperse means, clustering combined trial P-values abnormally close to 0 or 1.
     proof: In Carlisle (2017, Anaesthesia 72(8):944-952, PMID 28580651) across 5,087 RCTs (72,261 means of 29,789 variables), 43% (31/72) of subsequently retracted trials had combined baseline P-values within 0.05 of 0 or 1 (vs. 10% expected, p = 1.03e-10), and 43 unretracted trials exhibited probabilities under 1 in 10^15.
     src: https://pubmed.ncbi.nlm.nih.gov/28580651/
@@ -592,7 +732,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Applying Stouffer-Fisher P-value combination to published Table 1 summary statistics to flag suspected RCT fraud.
+    cue: A single trial triggers an extreme combined Table 1 P-value solely from highly correlated anthropometric variables like BMI, weight, and BSA.
     forbid: "NEVER declare data fabrication solely from a single trial's extreme Carlisle-Stouffer-Fisher Table 1 P-value without modeling variable correlation and stratification."
+    unless: All tested baseline variables are confirmed independent under simple unrestricted randomization and IPD confirms anomalous digit/variance suppression.
+    instead: Account for inter-variable covariance, block/stratified randomization design, and rounding precision, and confirm with raw individual-participant data (IPD) audits before alleging misconduct.
     why: Anthropometric and clinical baseline variables are correlated rather than independent, and stratified or minimized randomization intentionally reduces between-arm variance, producing extreme combined P-values in honest trials.
     proof: "Mascha, Vetter, & Pittet (2017, Anesth Analg 125(4):1381-1385, PMID 28786843) documented 10 structural limitations in Carlisle's single-trial method, showing correlated baseline variables, stratified/block randomization treated as simple randomization, and small P-value counts distort combined distributions and create false positives."
     src: https://pubmed.ncbi.nlm.nih.gov/28786843/
@@ -604,7 +747,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When summing 10^6+ Monte Carlo samples, reduction tiles, or gradient micro-batches without pairwise summation, FMA compensation, or wider accumulators.
+    cue: Reduction totals stall or drift asymmetrically once running sums exceed 2^11 times the step size in FP16 or 2^24 in FP32.
     forbid: NEVER accumulate millions of same-scale terms sequentially in a low-precision (FP16 or FP32) accumulator assuming random-walk rounding yields O(1/sqrt(N)) accuracy.
+    unless: The number of summands N is small enough that sqrt(N) * eps remains well below the required tolerance (e.g., N < 10^3 in FP32).
+    instead: Use Kahan/Neumaier compensated summation, tree/pairwise reduction, or promote the reduction accumulator to FP32/FP64 when summing large batches.
     why: Truncation error scales relative to the growing accumulator rather than individual summands, producing relative error O(ε·sqrt(N)) instead of O(ε·sqrt(log2 N)); in FP16, 4×10^6 additions reach 100% relative uncertainty.
     proof: "Lafage (2020, arXiv:2012.02492v1, Section 3.4): demonstrates naive summation of 4×10^6 comparable terms suffers O(ε·sqrt(N)) relative error—yielding 100% relative uncertainty in an IEEE binary16 (FP16) accumulator and leaving at most 4 significant digits in single precision."
     src: https://arxiv.org/html/2012.02492v1
@@ -616,7 +762,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When running gradient-free search, line search, or scientific objective minimization in FP64, FP32, or FP16 and inspecting parameter coordinates.
+    cue: Line-search or Nelder-Mead iterates plateau on a noisy flat floor of width ~sqrt(eps) around the optimum while f(x) flickers by 1 ULP.
     forbid: NEVER expect numerical minimization of a smooth objective evaluated in precision ε to resolve the argmin x* to machine precision ε.
+    unless: Only O(sqrt(eps)) accuracy in parameter coordinates x* is required, or the solver stops based on gradient norm ||grad f|| rather than f(x) differences.
+    instead: Evaluate objectives in higher precision (FP64 or extended precision) or use analytical gradients/Hessian equations (solving grad f(x) = 0 directly) to locate x* to full precision.
     why: "By Taylor's theorem around a non-degenerate minimum x0, f(x0 + h) differs from f(x0) by O(h^2); perturbations smaller than O(sqrt(ε)) fall below 1 ULP of f(x0) and become indistinguishable, halving the effective coordinate precision."
     proof: "Lafage (2020, arXiv:2012.02492v1, Section 3.11): proves the unobservable coordinate floor δx0 ~ O(sqrt(ε)) restricts minimum localization to single precision when f is evaluated in double precision, half precision when evaluated in single precision, and fewer than 2 significant figures in FP16."
     src: https://arxiv.org/html/2012.02492v1
@@ -628,7 +777,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When optimizing high-dimensional non-convex objectives with chained saddle points using vanilla GD without isotropic perturbation or negative-curvature steps.
+    cue: Gradient norm drops near zero while loss plateaus for thousands of steps along a narrow ridge before suddenly plunging again.
     forbid: NEVER rely on unperturbed deterministic gradient descent with random initialization to escape strict saddle points in polynomial time.
+    unless: The objective has no strict saddle points (e.g., convex or strongly invex) or explicit negative-curvature escape steps are enabled.
+    instead: Add periodic isotropic Gaussian perturbations when ||grad f(x)|| is small (Perturbed GD) or apply cubic-regularized / negative-curvature Hessian-vector steps to escape saddles in poly-d time.
     why: Although GD almost surely avoids strict saddles asymptotically, trajectories passing near the stable manifold of sequential saddles can hug near-zero gradient directions for exponentially many iterations in dimension d before negative curvature amplifies enough to escape.
     proof: "Jin, Ge, Netrapalli, Kakade & Jordan (2019, arXiv:1902.04811v2, Section 3, p. 11, citing Du et al. 2017): shows that even on non-pathological smooth functions with natural random initialization, unperturbed GD takes exponential time to escape saddle points, whereas Perturbed GD (PGD) achieves O~(ℓ(f(x0)-f*)/ε^2) polylogarithmic-in-d complexity (Theorem 13)."
     src: https://arxiv.org/pdf/1902.04811
@@ -640,7 +792,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When deploying constant-hyperparameter Heavy-Ball momentum with step sizes and momentum factors derived solely from quadratic condition-number formulas.
+    cue: Loss or gradient norm exhibits growing oscillations or sudden divergence spikes on strongly convex non-quadratic problems under quadratic-optimal beta.
     forbid: "NEVER assume Polyak's Heavy-Ball momentum achieves acceleration or guaranteed convergence on general smooth strongly convex or PL functions using quadratic-tuned parameters."
+    unless: The objective is a convex quadratic function whose Hessian spectrum lies strictly inside the tuned eigenvalue interval.
+    instead: Use Nesterov accelerated gradient with restart conditions, triple momentum tuned via IQC/SDP bounds, or adaptive line search rather than constant-step Heavy-Ball outside quadratics.
     why: Unlike convex quadratics where Heavy-Ball matches optimal eigenvalue damping, nonlinear curvature variations violate the integral quadratic constraints governing momentum stability, causing iterates to overshoot, lose acceleration, or outright diverge.
     proof: "Gupta & Wojtowytsch (2025, arXiv:2410.08395v3, Section 1 Introduction, citing Lessard et al. 2016 and Goujaud et al. 2023): documents that Polyak's heavy-ball method does not generally achieve accelerated convergence for smooth strongly convex functions and may even diverge, and notes (citing Yue et al. 2023) that convexity cannot be weakened to the PL condition ||∇f||^2 >= 2μ(f - inf f) for acceleration."
     src: https://arxiv.org/html/2410.08395v3
@@ -652,7 +807,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Inferring differentiability of a continuous Fourier series from absolute convergence of sum |a_n| or naive O(n^{-2}) termwise bounds."
+    cue: "High-frequency partial sums with quadratic phases n^2 x show self-similar jagged cusps at irrational x despite O(n^{-2}) coefficient decay."
     forbid: "NEVER assume a Fourier series with absolutely summable O(n^{-2}) coefficients is differentiable almost everywhere or anywhere beyond sparse rationals."
+    unless: The Fourier coefficients satisfy sum |n * a_n| < infinity (guaranteeing C^1 termwise differentiation regardless of phase structure).
+    instead: Bound smoothness via Weyl-differencing / exponential-sum estimates on the specific phase polynomial rather than inferring differentiability from sum |a_n| < inf.
     why: Quadratic phases exp(i n^2 x) exhibit coherent square-root cancellation across dyadic blocks (size sqrt(N) rather than N), shifting the critical differentiability threshold from alpha = 2 to alpha = 5/2 and creating fractal graphs of dimension 2 + (1/2)(1/2 - alpha) for 1 <= alpha <= 5/2.
     proof: "For Riemann's function f(x;alpha) = sum_{n=1}^infinity n^{-alpha} exp(i n^2 x), Gerver (1970) proved sum_{n=1}^infinity sin(n^2 x)/n^2 is differentiable at k*pi when k = (2p+1)/(2q+1), while Hardy and Chamizo-Córdoba showed f(x;alpha) is not differentiable at irrationals for alpha < 5/2 (critical exponent 5/2, not 2, due to Weyl-differencing bound sqrt(N) on quadratic Gauss sums)."
     src: https://mathoverflow.net/questions/314574/differentiability-of-fourier-series
@@ -664,7 +822,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Checking lower-bound minorant hypotheses g_n <= f_n to invoke Fatou's lemma under weak convergence of measures."
+    cue: Constructed minorants g_n oscillate across dyadic intervals so their pointwise lower semicontinuous envelope drops strictly below 0.
     forbid: "NEVER weaken limsup to liminf in the minorant integral bound when proving Fatou's lemma for weakly converging or finite measures."
+    unless: The negative part (f_n)^- is uniformly integrable with respect to the converging measures mu_n.
+    instead: Require the limsup of the minorant integral bound (or uniform integrability / lower-semicontinuous envelope condition) rather than liminf when proving Fatou under weak convergence.
     why: "If a minorant g_n oscillates on dyadic subintervals so that liminf_{s'->s} g_n(s') < limsup_{s'->s} g_n(s') = 0, replacing limsup with liminf allows g_n to satisfy the integral lower bound while failing to prevent -2^n mass in f_n from escaping to infinity."
     proof: "Feinberg, Kasyanov & Liang (arXiv:1807.07931v3, Example 3.3) construct on ([0,infinity), 2^{-s} ds) the functions f_n(s) = -2^n 1_{[n,n+1)}(s) with dyadic minorants g_n <= f_n satisfying -infinity < int liminf_{n->infinity, s'->s} g_n(s') dmu = -1/ln(2) <= liminf int g_n dmu, yet Fatou's inequality fails: liminf int f_n dmu = -1/(2 ln 2) < 0 = int liminf_{n->infinity, s'->s} f_n(s') dmu."
     src: https://arxiv.org/pdf/1807.07931
@@ -676,7 +837,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing measurability of quantifier-alternating sets (projections of co-analytic sets or co-projections of analytic sets) in real analysis
+    cue: A measure-theory proof alternates projections and complements past Sigma^1_1/Pi^1_1 into Sigma^1_2 without invoking determinacy or large cardinals.
     forbid: DO NOT assume iterated projections or complements of analytic sets remain Lebesgue measurable in ZFC without extra set-theoretic axioms.
+    unless: Explicit extra axioms beyond ZFC—such as Projective Determinacy (PD) or measurable/Woodin cardinals—are assumed.
+    instead: Restrict sets to the Borel, analytic (Sigma^1_1), or co-analytic (Pi^1_1) classes where ZFC guarantees universal measurability, or explicitly state Projective Determinacy axioms.
     why: Alternating existential and universal projections on Borel sets climbs the projective hierarchy to Sigma^1_2 and Pi^1_2, where ZFC neither proves nor refutes Lebesgue measurability; assuming measurability implicitly invokes large-cardinal or projective determinacy axioms beyond ZFC.
     proof: "In ZFC, every analytic (Sigma^1_1) and co-analytic (Pi^1_1) set is universally/Lebesgue measurable, but at the next projective level, Godel showed that in the constructible universe L there exist Sigma^1_2 (PCA: projection of a co-analytic set) subsets of R that are not Lebesgue measurable."
     src: https://mathoverflow.net/questions/356214/is-the-co-projection-of-the-projection-of-a-borel-set-lebesgue-measurable
@@ -688,7 +852,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Applying Fubini/Tonelli to a function shown to be measurable in each coordinate separately rather than jointly measurable on the product sigma-algebra
+    cue: Iterated integrals give conflicting values or a Fubini invocation cites only slicewise measurability for every fixed x and y.
     forbid: DO NOT infer joint product measurability or equality of iterated integrals of a bounded function f(x,y) from separate measurability of all x- and y-sections.
+    unless: f(x, y) is Caratheodory (measurable in one variable and continuous in the other) or jointly Borel/product-measurable.
+    instead: "Verify joint measurability on the product sigma-algebra (e.g., Caratheodory condition: measurable in x, continuous in y) before applying Fubini or Tonelli."
     why: "Separate measurability in each variable does not imply joint measurability with respect to the product sigma-algebra (nor its completion), and under CH or weaker cardinal assumptions (Joseph Shipman, Trans. AMS 1990) iterated integrals of separately measurable [0,1]-valued functions can disagree."
     proof: "Under the Continuum Hypothesis (CH), Waclaw Sierpinski constructed a subset S of [0,1]^2 (from a well-ordering of order type omega_1) whose horizontal sections are countable and vertical sections are co-countable; f = 1_S is separately Lebesgue-measurable on every slice yet has iterated integrals 0 and 1."
     src: https://mathoverflow.net/questions/319895/fubini-without-ch
@@ -700,7 +867,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Constructing stochastic processes or infinite-product measures over abstract measurable state spaces lacking inner regularity or standard Borel structure
+    cue: A stochastic-process construction invokes Kolmogorov extension on an arbitrary measurable space (Omega, F) with no topology or Borel isomorphism.
     forbid: NEVER invoke the Kolmogorov extension theorem for an infinite projective family of probability measures on arbitrary measurable spaces without Polish, standard Borel, or perfect-measure hypotheses.
+    unless: Every coordinate measurable space is standard Borel (Polish) or the cylinder measures are inner regular with respect to a compact class.
+    instead: Embed state spaces as standard Borel / Polish spaces (Lusin spaces) or verify Marczewski perfectness / inner tightness of the projective family before invoking Kolmogorov extension.
     why: Countable additivity of the projective limit relies on inner approximation by compact sets (via Prokhorov/Polish topology or Marczewski perfectness) so that nested decreasing cylinder sets with positive measure have nonempty intersection; without this, the intersection can be empty and countable additivity fails.
     proof: Andersen and Jessen constructed a consistent projective family of probability measures on an infinite product of non-standard measurable spaces whose finitely additive cylinder set function cannot be extended to a countably additive probability measure on the product sigma-algebra.
     src: https://mathoverflow.net/questions/118636/topological-conditions-of-kolmogorov-extension-theorem
@@ -712,7 +882,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Differentiating integrals or bounding maximal operators over multi-parameter families of anisotropic rectangles or tubes in R^d (d >= 2)
+    cue: "Covering proofs apply Vitali's 5r lemma to thin needles or eccentric tubes whose overlap multiplicity grows logarithmically."
     forbid: NEVER substitute shrinking axis-aligned rectangles of arbitrary aspect ratio for Euclidean balls or cubes in the Lebesgue differentiation theorem for general L^1(R^d) functions.
+    unless: "The function f lies in L(log L)^{d-1} locally (or L^p for p > 1), or rectangle aspect ratios are uniformly bounded."
+    instead: "Restrict to bounded-eccentricity rectangles (Vitali families) or strengthen the integrability hypothesis to the Orlicz class L(log L)^{d-1}(R^d) via Jessen-Marcinkiewicz-Zygmund."
     why: "Vitali's 5r-covering lemma relies on comparable aspect ratios (doubling balls/cubes); highly eccentric rectangles can overlap in logarithmic patterns (hyperbolic cross / Perron-tree geometry) that destroy weak-(1,1) control and break pointwise differentiation in L^1."
     proof: "While centered ball averages converge a.e. for all f in L^1(R^d) via Vitali covering and weak-(1,1) Hardy-Littlewood bounds, the strong maximal operator over arbitrary axis-parallel rectangles fails weak-type (1,1), and L^1 differentiation along rectangles fails (requiring L(log L)^{d-1} integrability by Jessen-Marcinkiewicz-Zygmund)."
     src: https://terrytao.wordpress.com/2026/10/02/247a-notes-2-the-hardy-littlewood-maximal-function-and-applications/
@@ -724,7 +897,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Extending geometric measure theory differentiation, rectifiability, or covering proofs from R^n to Banach spaces or sub-Riemannian Carnot metrics
+    cue: A geometric measure proof counts bounded-multiplicity ball overlaps in L^2/Banach or Heisenberg coordinates without checking doubling/cone geometry.
     forbid: DO NOT rely on the Besicovitch covering theorem or the Besicovitch-Federer projection theorem in infinite-dimensional Banach spaces or step-2 Carnot/Heisenberg groups.
+    unless: The ambient metric space is finite-dimensional Euclidean space R^n (or a finite-dimensional Riemannian manifold of bounded geometry).
+    instead: "Use Federer's area/coarea formula on finite-dimensional Euclidean targets, or substitute Vitali/doubling metric covering arguments when Besicovitch overlap bounds fail."
     why: Euclidean Besicovitch bounded-multiplicity ball coverings depend on finite-dimensional Euclidean angle/cone geometry; in infinite dimensions or Carnot-Caratheodory metrics, balls lack bounded overlap multiplicity, breaking measure differentiation and rectifiability projections.
     proof: David Bate, Marianna Csornyei, and Bobby Wilson (arXiv:1506.08431) constructed in every infinite-dimensional separable Banach space X a purely unrectifiable set of finite H^1-measure whose image under every nonzero x* in X* has positive Lebesgue measure, refuting Besicovitch-Federer; Preiss-Tiser and Rigot similarly showed Besicovitch covering fails in infinite-dimensional Hilbert spaces and Carnot/Heisenberg groups.
     src: https://arxiv.org/html/1506.08431v1
@@ -736,7 +912,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving pointwise almost-everywhere convergence of sparse or polynomial-time Birkhoff averages (such as n^2 or primes) for L^1 observables
+    cue: "An ergodic proof claims a.e. convergence along n^2 or prime times by citing Birkhoff's L^1 theorem or interpolating without an L^1 maximal bound."
     forbid: "NEVER extrapolate Bourgain's pointwise ergodic theorem for polynomial subsequences from L^p (p > 1) down to the endpoint space L^1."
+    unless: "The observable belongs to L^p for some p > 1 (where Bourgain's theorem holds) rather than endpoint L^1."
+    instead: Restrict observables to L^p (p > 1) or L log L when taking polynomial subsequence averages, or verify weak-type (1,1) maximal bounds for the specific subsequence.
     why: "Unlike full Cesaro averages (where Birkhoff's maximal inequality is weak-type (1,1)), sparse arithmetic subsequences lack weak-(1,1) maximal bounds, allowing L^1 spikes to produce almost-everywhere oscillation and divergence despite convergence for every p > 1."
     proof: "Jean Bourgain (1988) proved pointwise a.e. convergence of (1/N) sum_{n=1}^N f(T^{n^2} x) for all f in L^p (p > 1), but Zoltan Buczolich and R. Daniel Mauldin (Annals of Mathematics, Vol. 171, 2010) proved the squares are L^1-universally bad by constructing an ergodic system and f in L^1 whose square averages diverge almost everywhere."
     src: https://annals.math.princeton.edu/2010/171-3/p02
@@ -748,7 +927,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Studying long-time Cesaro averages or recurrence of sigma-finite dynamical systems with mu(X) = infinity
+    cue: Normalized Birkhoff sums S_n f / b_n alternate between vanishing on long excursion gaps and spiking arbitrarily high on rare return clusters.
     forbid: NEVER assume Birkhoff averages on an infinite-measure conservative ergodic system can be stabilized to a finite nonzero a.e. limit by deterministic norming constants b_n.
+    unless: The measure space is finite (mu(X) < infinity, after normalizing to a probability space) or one only takes ratios S_n f / S_n g.
+    instead: "Apply Hopf's ratio ergodic theorem to ratios S_n f / S_n g (with g > 0 in L^1) rather than normalizing S_n f by deterministic constants b_n on infinite-measure conservative systems."
     why: In infinite measure, return times have infinite expectation and heavy-tailed excursions dominate finite windows, so deterministic constants b_n either overshoot almost always (limit 0) or undershoot infinitely often (limsup infinity); only ratios S_n f / S_n g converge a.e.
     proof: "Jon Aaronson's non-normalization theorem proves that for any conservative ergodic infinite-measure-preserving transformation T and any positive sequence b_n, Birkhoff sums S_n f / b_n of positive L^1 functions satisfy either liminf = 0 a.e. or limsup = infinity a.e. (necessitating Hopf's ratio ergodic theorem instead), and Poincare recurrence fails on any dissipative wandering part."
     src: https://mathoverflow.net/questions/242811/normalization-in-birkhoffs-theorem-and-its-failure-in-infinite-measure-spaces
@@ -760,7 +942,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When defining or computing tangent vectors via algebraic derivations on finite-differentiability C^k manifolds.
+    cue: Algebraic tangent-vector computations differentiate products in m_p^2 on a C^k manifold and find uncountably many extra derivations.
     forbid: NEVER identify the tangent space T_p M of a C^k manifold (1 <= k < infinity) with the space of point derivations on germs of C^k functions at p.
+    unless: The manifold smoothness is C^infinity or real-analytic C^omega (where m_p / m_p^2 is finite-dimensional and matches T_p^* M).
+    instead: Define T_p M on C^k manifolds via equivalence classes of C^1 curves through p or local chart transition Jacobians rather than algebraic derivations on C^k function germs.
     why: "Unlike C^infinity or C^omega, the maximal ideal m_p of C^k germs vanishing at p is not generated by coordinate functions modulo m_p^2: every product in m_p^2 gains extra differentiability (k+1 derivatives at p), leaving an infinite-dimensional space of non-geometric derivations."
     proof: "MathOverflow Q23478/61238 (answer citing Newns & Walker 1956, J. Lond. Math. Soc. 31, 400-406; Abraham-Marsden-Ratiu 1988; comment by Ilya Zakharevich): T_p M is isomorphic to derivations of C^k germs only for k = infinity or k = omega, failing for all finite k >= 1."
     src: https://mathoverflow.net/questions/23478/examples-of-common-false-beliefs-in-mathematics/61238
@@ -772,7 +957,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Reordering Koszul or regular sequences in polynomial rings or non-local Noetherian rings to compute depth or quotients
+    cue: "Reordering non-homogeneous elements in k[x, y, z] turns a unit-complement factor like 1 - x into a zero-divisor modulo an earlier generator."
     forbid: NEVER permute elements of a regular sequence in a non-local or ungraded ring and assume the permuted sequence remains regular.
+    unless: The ring is Noetherian local with all sequence elements in the maximal ideal, or positively graded with homogeneous elements of degree >= 1.
+    instead: Localize at a prime ideal containing the sequence (or verify the ring is positively graded with homogeneous elements of positive degree) before permuting a regular sequence.
     why: Permutation invariance of regular sequences requires either a Noetherian local ring (with elements in the maximal ideal) or a positively graded setting; globally, components away from the intersection locus allow later elements to act as zero-divisors when moved earlier.
     proof: "In the non-local Noetherian ring k[x, y, z], (x, y(1-x), z(1-x)) is a regular sequence (since k[x, y, z]/(x) is k[y, z] where y, z is regular), whereas permuting to (y(1-x), z(1-x), x) fails regularity because in k[x, y, z]/(y(1-x)) the element z(1-x) annihilates the nonzero residue class of y."
     src: https://stacks.math.columbia.edu/tag/0AUH
@@ -784,7 +972,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Applying local-global principles for n-th powers or cyclic extensions when 2^k divides n and prime 2 is excluded or omitted
+    cue: Local n-th power checks pass at all odd primes while v_2(a) is not divisible by n and 2^k (k >= 3) divides n.
     forbid: NEVER deduce global n-th power existence from being an n-th power locally at almost all primes without checking Grunwald-Wang 2-power special cases.
+    unless: "The exponent n is odd, or the base field K already contains the 2^k-th roots of unity (specifically zeta_{2^s} for the Wang special-case threshold)."
+    instead: Run the Grunwald-Wang classification check whenever 4 divides n to test whether -1, 2, or -2 fails to be a local square at the dyadic primes over 2.
     why: In the special case where the 2-adic cyclotomic extension fails to be cyclic (such as 8th powers over Q), local solvability at every odd prime is forced by quadratic-residue arithmetic while still failing at p = 2 and globally.
     proof: "Wilhelm Grunwald's 1933 local-global theorem was refuted by Shianghao Wang (1948), who proved 16 = 2^4 is an 8th power in Q_p for every odd prime p (since at least one of -1, 2, -2 is a square mod p), yet v_2(16) = 4 is not divisible by 8 so 16 is not an 8th power in Q_2 or Q."
     src: https://www.ihes.fr/~rzhang/files/HonorsThesis.pdf
@@ -796,7 +987,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Running induction on Krull dimension for arbitrary commutative Noetherian rings without localizing at a prime first
+    cue: Induction on dim R is invoked on an unlocalized Noetherian ring constructed by inverting complements of infinitely many disjoint prime ideals.
     forbid: NEVER assume a Noetherian ring has finite Krull dimension when it is not local or finitely generated over a field or Z.
+    unless: The Noetherian ring is local, semi-local, or finitely generated as an algebra over a field or Z.
+    instead: "Localize at each prime ideal P first (so dim R_P < infinity by Krull's height theorem) or verify finite Krull dimension explicitly via Hilbert's basis/Nullstellensatz hypotheses."
     why: "Although every prime ideal in a Noetherian ring has finite height by Krull's height theorem, the supremum of heights over all maximal ideals can diverge to infinity unless the ring is local or semi-local."
     proof: "Masayoshi Nagata constructed a Noetherian ring of infinite Krull dimension by localizing S = k[x_1, x_2, ...] at S \\ union p_i, where the prime ideals p_i are generated by disjoint blocks of variables of strictly growing sizes m_{i+1} - m_i; every ideal lies in only finitely many maximal ideals, yet their heights are unbounded."
     src: https://mathoverflow.net/questions/21067/noetherian-rings-of-infinite-krull-dimension
@@ -808,7 +1002,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Bounding finite-time amplification or linearized fluid/control stability for dynamical systems driven by non-normal matrices (A^*A != AA^*)
+    cue: "Condition number kappa(V) of the eigenvector matrix is huge (10^4+) and ||e^{tA}|| surges orders of magnitude above 1 before decaying."
     forbid: "DO NOT infer transient stability or uniform smallness of \\|e^{tA}\\| or \\|A^k\\| solely from eigenvalues lying strictly in the stable region"
+    unless: "The matrix or operator A is normal (commutes with its conjugate transpose), so eigenvectors are orthogonal and ||e^{tA}|| equals e^{t alpha(A)}."
+    instead: "Compute the Kreiss constant, numerical abscissa, or epsilon-pseudospectrum (and singular values of e^{tA}) to bound finite-time transient energy growth of non-normal operators."
     why: "Non-normal matrices can have skewed, nearly collinear eigenvectors whose initial destructive cancellation breaks down over intermediate times, producing huge energy amplification before asymptotic decay takes over; peak transient growth is governed by the \\varepsilon-pseudospectrum and Kreiss Matrix Theorem, not eigenvalues alone."
     proof: "L. N. Trefethen and M. Embree (\"Spectra and Pseudospectra\", Princeton University Press, 2005) and Oxford/SIAM fluid-stability analyses show that linearized shear-flow operators (e.g., pipe Poiseuille and boundary layers) have all eigenvalues in the left half-plane yet exhibit \\varepsilon-pseudospectra protruding into the right half-plane, driving massive transient growth that triggers turbulence."
     src: https://people.maths.ox.ac.uk/trefethen/papers.html
@@ -820,7 +1017,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Constructing joint spectral resolutions or integrating Lie-algebraic commutation relations of unbounded operators in quantum mechanics or PDEs
+    cue: "Formal commutator [A, B] = 0 is checked only on C_c^infinity without verifying boundary conditions or self-adjoint extension domains."
     forbid: DO NOT deduce that two self-adjoint operators strongly commute (have commuting spectral projections or unitary groups) solely from ABx = BAx on a dense invariant domain
+    unless: Both operators are bounded, or they share a dense invariant core of vectors that are jointly analytic for A and B (or their resolvents commute).
+    instead: "Verify resolvent commutation [(A - i)^{-1}, (B - i)^{-1}] = 0 or establish a common dense core of joint analytic vectors (Nelson's theorem) to prove strong commutation."
     why: "Formal commutation on a dense core does not control domain boundaries or closure extensions; the generated one-parameter unitary groups e^{itA} and e^{isB} can fail to commute unless stronger joint analytic-vector or resolvent commutation hypotheses hold."
     proof: "Edward Nelson's 1959 counterexample (\"Analytic vectors\", Reed & Simon Section VIII.5) exhibits two essentially self-adjoint operators A and B that commute algebraically on a common invariant dense domain of vectors analytic for each operator separately, yet their unitary groups e^{itA} and e^{isB} fail to commute."
     src: https://mathoverflow.net/questions/386622/local-commutativity-of-self-adjoint-operators
@@ -832,7 +1032,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Assuming bounded sequences in \\ell^1 (or standard basis vectors) have weakly convergent subsequences or converge weakly to zero"
+    cue: A bounded l^1 sequence spreads its mass via sliding humps toward infinity while a proof assumes e_n -> 0 weakly as in l^2.
     forbid: "DO NOT extrapolate reflexive-space weak-nullity intuitions (such as e_n -> 0 weakly in \\ell^p for 1 < p < \\infty) to the sequence space \\ell^1"
+    unless: "The sequence is norm-convergent (in l^1, weak convergence and norm convergence are equivalent by Schur's theorem)."
+    instead: Work in the weak* topology of a predual (such as dual of c_0 is l^1) or verify uniform tail decay (Dunford-Pettis / equi-summability) before claiming weak compactness or weak convergence in l^1.
     why: "Because (\\ell^1)^* = \\ell^\\infty is rich enough to separate any sliding hump from zero, \\ell^1 has Schur's property: every weakly convergent sequence in \\ell^1 is already norm convergent, so no sequence bounded away from zero in norm can converge weakly to zero."
     proof: "By Schur's theorem (proved via a sliding-hump construction in \\ell^\\infty), weak and norm convergence of sequences coincide in \\ell^1, so the standard unit basis (e_n) with \\|e_n\\|_{\\ell^1} = 1 fails to converge weakly to 0 in \\ell^1 even though e_n -> 0 weakly in every \\ell^p for 1 < p < \\infty (Joel Shapiro functional analysis notes)."
     src: https://joelshapiro.org/Pubvit/Downloads/joel_weaktop.pdf
@@ -844,7 +1047,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Constructing separating continuous linear functionals or nontrivial dual pairings on quasi-normed or F-spaces such as L^p([0,1]) for 0 < p < 1"
+    cue: Separating functionals are constructed via Hahn-Banach on a quasi-normed space L^p with 0 < p < 1 without checking convexity of unit balls.
     forbid: DO NOT invoke Hahn-Banach extension or hyperplane separation theorems on topological vector spaces that lack local convexity
+    unless: The topological vector space is locally convex (including all normed, Banach, and Frechet spaces).
+    instead: Verify local convexity (existence of a convex neighborhood base at 0) before applying Hahn-Banach, or use Mackey-topology / L^p-envelope methods when working in F-spaces like L^p (0 < p < 1).
     why: "Hahn-Banach requires convex absorbing neighborhoods to bound sublinear Minkowski functionals; without local convexity, the convex hull of every nonempty open neighborhood can be the entire space, collapsing the topological dual to \\{0\\}."
     proof: "For 0 < p < 1, L^p([0,1]) is a complete metric topological vector space that fails to be locally convex and has a trivial continuous dual (L^p([0,1]))^* = \\{0\\}, possessing no nonzero continuous linear functionals to separate points or extend (Day's normed spaces / L^p counterexamples)."
     src: https://www.scribd.com/document/350432458/An-Introduction-to-Banach-Space-Theory-R-E-Megginson-pdf
@@ -856,7 +1062,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Passing a norm-convergent sequence of bounded operators T_n -> T on a Hilbert or Banach space through spectral-radius limits
+    cue: Nilpotent or truncated shift approximations T_n -> T have r(T_n) = 0 for all n while off-diagonal weights stay bounded away from zero.
     forbid: "DO NOT assume the spectral radius T -> r(T) or spectrum T -> \\sigma(T) is continuous in the operator norm topology on B(H)"
+    unless: All operators T_n and T are normal, compact, or lie inside a commutative Banach algebra (where r(T) is continuous).
+    instead: Rely only on upper semicontinuity of r(T) (limsup r(T_n) <= r(T)) in B(H), or restrict to normal/compact operators or commutative Banach algebras where spectrum is norm-continuous.
     why: "While r(T) is upper semicontinuous in norm, it fails lower semicontinuity in non-commutative operator algebras B(H); norm limits of nilpotent blocks can assemble infinite products of weights via Gelfand's formula that force r(T) > 0 despite r(T_n) = 0 for every n."
     proof: "Shizuo Kakutani's weighted-shift construction (detailed in Halmos's \"A Hilbert Space Problem Book\" and Aupetit's \"A Primer on Spectral Theory\") exhibits a sequence of nilpotent weighted shifts T_n on \\ell^2 with r(T_n) = 0 converging in operator norm to an operator T with r(T) > 0."
     src: https://matwbn.icm.edu.pl/ksiazki/bcp/bcp30/bcp3014.pdf
@@ -868,7 +1077,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Expanding vectors of an arbitrary separable Banach space into norm-convergent basis series or approximating compact operators by finite-rank operators
+    cue: A proof approximates an arbitrary compact operator T on an abstract separable reflexive space by finite-rank projections without proving AP.
     forbid: DO NOT assume every separable (or even separable reflexive) Banach space has a Schauder basis or the Approximation Property
+    unless: The Banach space is explicitly known to satisfy the Approximation Property (such as Hilbert spaces, L^p spaces, or C(K) spaces).
+    instead: Verify explicitly that the Banach space has a Schauder basis or the Bounded Approximation Property (e.g., L^p, C(K), or spaces with unconditional bases) before finite-rank approximation.
     why: Unlike Hilbert spaces, separable reflexive Banach spaces need not admit finite-rank approximations of the identity uniformly on compact sets, so compact operators on such spaces need not be norm limits of finite-rank operators and Schauder bases need not exist.
     proof: "Per Enflo's 1973 Acta Mathematica paper (\"A counterexample to the approximation problem in Banach spaces\") constructed a separable reflexive Banach space (realizable as a subspace of c_0) that fails the Approximation Property and therefore possesses no Schauder basis."
     src: https://mathoverflow.net/questions/212566/is-there-a-quotient-of-c-0-without-the-approximation-property
@@ -880,7 +1092,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Decomposing general bounded Banach-space operators into invariant blocks or proper closed subspaces without compactness or Hilbert-space structure
+    cue: Spectral decomposition arguments assume a non-compact bounded operator on l^1 admits a proper closed invariant subspace.
     forbid: DO NOT assume every bounded linear operator on an infinite-dimensional complex Banach space has a non-trivial closed invariant subspace
+    unless: The operator is compact, commutes with a nonzero compact operator (Lomonosov), or acts on a finite-dimensional complex space.
+    instead: "Restrict invariant-subspace existence claims to compact/quasinilpotent-commuting operators (Lomonosov's theorem) or finite-dimensional/normal operators with spectral projections."
     why: "While compact operators admit invariant subspaces by Lomonosov's theorem, general bounded operators on Banach spaces (even \\ell^1) can generate dense orbits from every nonzero vector, leaving \\{0\\} and the whole space as their only closed invariant subspaces."
     proof: "Per Enflo (Acta Mathematica 158, 1987) and Charles J. Read (BLMS 16, 1984; BLMS 17, 1985, specifically on \\ell^1) constructed explicit bounded linear operators on separable Banach spaces—including the classical space \\ell^1—with no non-trivial closed invariant subspaces."
     src: https://perenflo.com/math
@@ -892,7 +1107,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Checking whether a local martingale satisfies the martingale identity E[M_t | F_s] = M_s using fixed-t integrability bounds."
+    cue: "Monte Carlo or analytic E[M_t] drifts strictly below M_0 over time while fixed-t moments E[M_t^2] stay uniformly bounded."
     forbid: "DO NOT conclude a local martingale is a true martingale merely because the fixed-time family {M_t : t >= 0} is L^2-bounded or uniformly integrable."
+    unless: "The local martingale is bounded in L^p for some p > 1 with sup_{t<=T} |M_t| in L^1, or satisfies Novikov's condition E[exp(<M>_T / 2)] < inf."
+    instead: "Check Class DL (uniform integrability of {M_tau : tau <= T} over all bounded stopping times), Novikov/Kazamaki exponential criteria, or verify E[M_T] = M_0 explicitly."
     why: "True martingality of a local martingale is equivalent to Class DL—uniform integrability across all bounded stopping times τ <= T—not merely across deterministic times t, where mass can escape via stopped extreme paths M_{t ∧ τ_n}."
     proof: "In RiskHub §5–7, M_t = 1/|B_t| in R^3 with |B_0|=1 satisfies E[M_t^2] <= 1.28 for all t >= 0 (bounded in L^2, hence fixed-time UI), yet E[M_1] = 2Φ(1) - 1 = 0.68269 (31.73% lost) and P(sup_{s<=1} M_s >= y) ~ 0.317/y gives E[sup_{s<=1} M_s] = ∞."
     src: https://riskhub.org/blogs/local-martingales-vs-true-martingales
@@ -904,7 +1122,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Taking optional projections onto restricted filtrations in filtering, partial-information control, or bubble models.
+    cue: Dropping an observation variable turns a continuous 1/|B_t|-type local martingale into a process with sudden unannounced jumps and unchanged mean leak.
     forbid: NEVER assume projecting a continuous local martingale onto a coarser filtration preserves path continuity or cures strict local martingality.
+    unless: The original process M is a true uniformly integrable martingale (optional projections of true martingales remain true martingales).
+    instead: "Verify Class DL (or check whether the optional projection preserves expectation E[M_T] = M_0) in the coarser filtration F and allow for totally inaccessible jump components."
     why: Filtration shrinkage removes stopping times of the richer filtration G, turning remaining F-stopping times into totally inaccessible times where the projected strict local martingale develops jumps while retaining its expectation leak.
     proof: "Philip Protter (2014, arXiv:1307.2436v3, 'Strict Local Martingales With Jumps') constructs strict local martingales with totally inaccessible jumps by projecting continuous Delbaen-Shirakawa strict local martingales onto a smaller filtration F (unlike Lévy processes, none of which can be strict local martingales)."
     src: https://arxiv.org/html/1307.2436v3
@@ -916,7 +1137,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Computing conditional distributions on zero-measure manifolds, great circles, or equality constraints in continuous spaces.
+    cue: "Two derivations conditioning on the same geometric curve {X = Y} obtain different densities because one shrinks parallel strips and the other shrinks wedges."
     forbid: "NEVER condition a probability distribution on a probability-zero set like {X = Y} without specifying the generating σ-algebra or limiting neighborhood family."
+    unless: The conditioning event has strictly positive probability P(B) > 0 or the generating sigma-algebra / limiting foliation is uniquely fixed.
+    instead: Compute the regular conditional probability via the disintegration theorem for a specified measurable map Z (e.g., Z = X - Y vs Z = X / Y) and its explicit Jacobian factor.
     why: P(A|B) = P(A ∩ B)/P(B) is undefined as 0/0 on null events, and two coordinate functions sharing the same zero-level set generate distinct sub-σ-algebras and distinct ε-strip limits with different Jacobians, producing contradictory conditional densities.
     proof: "MathOverflow #118160 shows that for i.i.d. standard normal (X, Y), conditioning on the measure-zero line {X = Y} yields different conditional laws for X depending on whether one conditions on Z_1 = X - Y = 0 versus Z_2 = X/Y = 1 (the Borel-Kolmogorov paradox)."
     src: https://mathoverflow.net/questions/118160/which-limit-to-take-as-a-key-applied-math-decision
@@ -928,7 +1152,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When selecting baseline adjustment sets in observational studies or automated covariate-selection pipelines.
+    cue: Including a seemingly benign pre-treatment variable shifts the treatment estimate noticeably toward a spurious correlation.
     forbid: DO NOT treat all pre-treatment covariates as unconditionally safe to adjust for without checking whether an observed covariate sits as a collider on an M-shaped path.
+    unless: The covariate C is not a collider (has no two unmeasured parent paths linking treatment and outcome) or all ancestors on the M-path are adjusted.
+    instead: Draw the causal DAG including plausible unmeasured confounders U1, U2 first, and apply d-separation or M-bias sensitivity bounds rather than adjusting blindly for all pre-treatment variables.
     why: A pre-treatment variable can still be a common effect of two unmeasured confounders (one affecting treatment, one affecting outcome), so adjusting for it introduces collider bias rather than removing confounding.
     proof: "Ding & Miratrix (2015, Journal of Causal Inference 3(1): 41-57) analyzed M-bias (A <- U1 -> C <- U2 -> Y), proving conditioning on pre-treatment C opens a spurious back-door path between U1 and U2, while also showing sensitivity analysis is needed because mild direct confounding between A and Y via C often outweighs pure M-bias."
     src: https://arxiv.org/abs/1408.0324
@@ -940,7 +1167,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When modeling pre-test/post-test observational cohorts or non-equivalent control group designs.
+    cue: ANCOVA reports a statistically significant group effect on the exact same pre-post dataset where the unadjusted change-score t-test shows zero difference.
     forbid: DO NOT expect baseline-adjusted ANCOVA and unadjusted change-score regressions to agree on group effects in non-randomized pre-post studies.
+    unless: Group assignment is randomized so baseline expectations are identical across arms (where ANCOVA and change-score expectations agree).
+    instead: "Specify the causal graph linking group assignment and baseline measurement first: use ANCOVA if assignment depends on baseline, or gain scores if stable group differences drive baseline."
     why: Because baseline status differs between pre-existing groups, regression to the mean and structural causal links between group and baseline cause ANCOVA and difference-in-means to diverge systematically without an explicit causal model.
     proof: "Lord (1967), Holland & Rubin (1983/1986), and Pearl (2016, Journal of Causal Inference, \"Lord's Paradox Revisited\") showed two statisticians analyzing the same dining-hall weight data reach opposite conclusions via ANCOVA vs gain scores because each answers a distinct causal question depending on the unobservable causal graph linking group assignment to baseline."
     src: https://ftp.cs.ucla.edu/pub/stat_ser/r436-reprint-aop.pdf
@@ -952,7 +1182,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When running logistic or Cox proportional-hazards regressions with and without prognostic covariates.
+    cue: Adjusting for a randomized or strictly treatment-independent prognostic variable still moves the estimated odds ratio away from 1.0 toward an extreme value.
     forbid: NEVER diagnose confounding or compare marginal versus conditional causal estimates using changes in an odds ratio or hazard ratio after covariate adjustment.
+    unless: Collapsible effect measures (risk difference or risk ratio) are used, or the outcome is rare (<10%) and proportional hazards hold marginally.
+    instead: Measure confounding with collapsible estimands—marginalized risk differences, risk ratios via g-computation/IPW, or standardized survival differences—instead of ORs/HRs.
     why: Noncollapsibility changes the conditional odds ratio strictly by nonlinear Jensen-like averaging over baseline risk heterogeneity, misleading analysts into claiming confounding where none exists or misinterpreting marginal effects.
     proof: "Greenland, Pearl, & Robins (1999, Statistical Science 14(1): 29-46, \"Confounding and Collapsibility in Causal Inference\") proved that unlike risk differences and risk ratios, the odds ratio and hazard ratio are mathematically noncollapsible: adjusting for a baseline covariate strictly unrelated to treatment still shifts the odds ratio away from the marginal value."
     src: https://projecteuclid.org/journals/statistical-science/volume-14/issue-1/Confounding-and-Collapsibility-in-Causal-Inference/10.1214/ss/1009211805.short
@@ -964,7 +1197,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When proving optimality/admissibility of multi-parameter estimators or designing joint estimation losses in d >= 3.
+    cue: Unshrunk independent MLEs in d >= 3 show total squared norm ||X||^2 systematically exceeding ||theta||^2 + d variance noise across coordinates.
     forbid: NEVER assume the coordinate-wise sample mean or MLE is admissible under total squared-error loss when estimating three or more parameters simultaneously.
+    unless: Only d <= 2 parameters are estimated simultaneously, or optimality is evaluated strictly coordinate-by-coordinate rather than total MSE.
+    instead: Apply James-Stein / empirical Bayes shrinkage toward a common mean or structured prior when jointly estimating d >= 3 parameters under aggregate squared-error loss.
     why: In dimension three or higher, radial noise inflates ||X||^2 disproportionately, so shrinking independent estimates toward a common origin or grand mean uniformly reduces aggregate squared error regardless of independence.
     proof: Stein (1956) and James & Stein (1961) proved that for X ~ N(theta, I_d) with d >= 3, the sample mean X is inadmissible under sum-of-squares loss; the James-Stein shrinkage estimator (1 - c / ||X||^2)X strictly achieves lower total MSE for every true theta in R^d, even across completely unrelated quantities (contrast d = 1, 2 where X is admissible).
     src: https://www.statslab.cam.ac.uk/~rjs57/SteinParadox.pdf
@@ -976,7 +1212,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When modeling compounding wealth, leverage, biological fitness, or iterative multiplicative random processes.
+    cue: Mean wealth across simulated Monte Carlo paths rises steadily while median wealth and >90% of individual trajectories decay toward zero.
     forbid: NEVER optimize sequential single-trajectory decisions by maximizing the one-step ensemble expected value in a multiplicative or non-ergodic process.
+    unless: Returns are additive across periods rather than multiplicative (or full cross-sectional pooling across independent trajectories occurs every step).
+    instead: "Optimize the time-average logarithmic growth rate E[log(R_t)] (Kelly criterion / geometric mean) rather than the arithmetic ensemble expectation E[R_t] on multiplicative trajectories."
     why: "Multiplicative dynamics break ergodicity: rare exponentially lucky ensemble paths pull the cross-sectional mean upward while almost every individual time-series trajectory experiences ruin."
     proof: "Peters (2011, Quantitative Finance 11(11): 1593-1602, arXiv:0902.2965; 2019 Nature Physics) analyzed a fair coin toss giving +50% (x1.5) on heads and -40% (x0.6) on tails: the ensemble average gains +5% per round, yet any single player's time average multiplies by 1.5 x 0.6 = 0.9 every two flips and decays exponentially to zero."
     src: https://arxiv.org/abs/0902.2965
@@ -988,7 +1227,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When specifying difference-in-differences panel estimators across units treated at different calendar dates.
+    cue: Goodman-Bacon decomposition shows heavy negative weights on already-treated control comparisons or TWFE flips sign vs event-study leads/lags.
     forbid: NEVER interpret a standard Two-Way Fixed Effects regression coefficient as a convex average treatment effect under staggered adoption timing.
+    unless: Treatment timing is simultaneous across all treated units, or treatment effects are strictly homogeneous and constant across all cohorts and relative times.
+    instead: "Use heterogeneity-robust staggered DiD estimators (Callaway-Sant'Anna, Sun-Abraham, or Borusyak-Jaravel-Spiess) comparing treated cohorts strictly to not-yet-treated units."
     why: Using already-treated cohorts as controls subtracts changes in their own evolving treatment effect, contaminating the pooled slope with negative weights under treatment-effect heterogeneity.
     proof: "Goodman-Bacon (2021, Journal of Econometrics, \"Difference-in-Differences with Variation in Treatment Timing\") proved algebraically that TWFE decomposes into all 2x2 DiD pairs—including early-treated units acting as controls for later-treated units—assigning negative weights when dynamic treatment effects evolve, which can invert a strictly positive true effect into a negative estimate."
     src: https://econpapers.repec.org/RePEc:eee:econom:v:225:y:2021:i:2:p:254-277
@@ -1000,7 +1242,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When deriving exact conditional densities on continuous manifolds, Bayesian coordinate transformations, or probabilistic programming constraints.
+    cue: Re-parameterizing the same constraint manifold (e.g., X - Y = 0 vs X/Y = 1) changes the posterior mean or density shape in a probabilistic model.
     forbid: NEVER define a conditional probability distribution on a measure-zero event in continuous spaces solely by the geometric subset without specifying its limiting parameterization.
+    unless: The conditioning constraint is specified by a fixed canonical random variable f(X) = c whose sigma-algebra and Jacobian are unambiguous.
+    instead: Define conditional densities on measure-zero manifolds via explicit disintegration of the joint measure with respect to a fixed coordinate map and Jacobian |det D phi|.
     why: A single probability-zero event corresponds to incompatible limits of positive-probability neighborhoods under different coordinate charts or sigma-algebras, making the conditional density ill-defined without the ambient coordinate map.
     proof: The Borel-Kolmogorov paradox shows that conditioning a continuous uniform distribution on a sphere onto a measure-zero great circle produces completely different conditional densities depending on whether the limiting zero-width strip is parameterized by latitude circles or longitudinal meridians.
     src: https://arxiv.org/pdf/2603.27038
@@ -1012,7 +1257,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Proving global convergence of alternating minimization or cyclic coordinate search on nonconvex C^1 multivariable objectives.
+    cue: Cyclic coordinate iterates oscillate indefinitely around a small triangular/polygonal loop with fixed step lengths and nonzero ||grad f||.
     forbid: NEVER assume exact cyclic coordinate descent on a continuously differentiable (C^1) function converges to a stationary point with nabla f = 0.
+    unless: The objective is convex and continuously differentiable (or strictly quasiconvex per coordinate block with unique block minimizers).
+    instead: Add proximal regularization (proximal coordinate descent), verify strict convexity per block / Kurdyka-Lojasiewicz geometry, or use gradient-based descent with Armijo backtracking.
     why: Even with exact 1D line searches along every coordinate axis and continuous differentiability, iterates in three or more variables can converge to a closed non-stationary limit cycle where the gradient remains strictly bounded away from zero unless convexity or block-uniqueness holds.
     proof: "M. J. D. Powell (1973), 'On search directions for minimization algorithms', Math. Programming 4: 193-201 (USP reference): constructs a C^1 function of 3 variables where exact cyclic coordinate descent converges to a closed loop of non-stationary points."
     src: https://users.ime.usp.br/~egbirgin/publications/bmcoor.pdf
@@ -1024,7 +1272,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Applying direct Gauss-Seidel multi-block Alternating Direction Method of Multipliers to linearly constrained convex optimization with m >= 3 blocks.
+    cue: Primal and dual residuals in 3-block ADMM plateau in periodic oscillations or diverge monotonically as penalty gamma increases.
     forbid: DO NOT extend 2-block ADMM convergence proofs to 3-block or multi-block convex separable problems without strong convexity, proximal terms, or restricted step sizes.
+    unless: At least m - 2 objective blocks are strongly convex, or proximal/dual step-size bounds guaranteeing convergence are satisfied.
+    instead: Enforce strong convexity on m - 2 blocks, add proximal damping terms to subproblems, use smaller dual step sizes, or switch to Jacobian/splitting ADMM with proven multi-block convergence.
     why: While 2-block ADMM is globally convergent for any penalty parameter gamma > 0, adding a third sequential block breaks Fejér monotonicity of the primal-dual iterate error and causes iterates to diverge or cycle away from optimality even on simple convex objectives.
     proof: "Chen, He, Ye & Yuan (2016), 'The Direct Extension of ADMM for Multi-Block Convex Minimization Problems is Not Necessarily Convergent', Math. Programming (Stanford PDF): constructs an explicit 3-block linearly constrained convex counterexample where direct e-ADMM diverges."
     src: https://web.stanford.edu/~yyye/ADMM-final.pdf
@@ -1036,7 +1287,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving local optimality in R^n (n >= 2) or function spaces by analyzing scalar restrictions along individual lines through a critical point.
+    cue: Directional second derivatives along every ray are strictly positive yet f vanishes along a curved tangent parabola inside the zero contour.
     forbid: NEVER deduce that x* is a multivariable local minimum from proving that every 1D straight-line restriction t -> f(x* + t*d) has a strict local minimum at t = 0.
+    unless: Every 1D restriction is convex (or f is quadratic, where linewise positive definiteness equals multivariable positive definiteness).
+    instead: Check the Hessian matrix for positive definiteness (or test along polynomial/analytic curves and verify a uniform ball neighborhood f(x) >= f(x*)) rather than testing straight lines only.
     why: Every straight line through the origin leaves the parabolic horn x^2 < y < 2x^2 outside a small enough 1D neighborhood of t = 0, so a function can be strictly positive near 0 on every line while taking strictly negative values along curved paths arbitrarily close to the origin.
     proof: "Giuseppe Peano's counterexample f(x, y) = (y - x^2)(y - 2x^2): along every straight line y = mx (and x = 0), f has a strict local minimum at (0,0), yet along the parabola y = (3/2)x^2, f(x, 1.5 x^2) = -(1/4)x^4 < 0 arbitrarily close to (0,0)."
     src: https://math.stackexchange.com/questions/3358931/let-fx-y-y-x2y-2x2-show-that-on-any-straight-line-through-0-0
@@ -1048,7 +1302,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Establishing second-order sufficient optimality conditions in infinite-dimensional Hilbert or Banach spaces without uniform coercivity alpha ||d||^2.
+    cue: Sequence of Hessian diagonal eigenvalues lambda_k -> 0 as k -> infinity while higher-order Taylor terms decay slower than lambda_k.
     forbid: "DO NOT assume f'(0) = 0 and f''(0)(d, d) > 0 for all d != 0 in an infinite-dimensional Hilbert space implies 0 is a local minimum."
+    unless: "The space is finite-dimensional (where the unit sphere is compact so f''(0)(d, d) > 0 automatically implies uniform coercivity alpha > 0)."
+    instead: "Require uniform coercivity f''(0)(d, d) >= alpha ||d||^2 for some alpha > 0 (Legendre-Clebsch strong ellipticity) or a two-norm discrepancy condition in infinite-dimensional spaces."
     why: In infinite dimensions, strictly positive Hessian eigenvalues 1/k -> 0 lack a uniform positive lower bound, allowing cubic or higher-order terms along high-index basis vectors (1/n) e_n to dominate the shrinking quadratic term arbitrarily close to zero.
     proof: "Hilbert space l^2 counterexample f(x) = sum_{k=1}^inf (x_k^2 / k - 2 x_k^3): nabla f(0) = 0 and f''(0)(d, d) = sum (2/k) d_k^2 > 0 for all d != 0, yet along e_n / n we have f(e_n / n) = 1/n^3 - 2/n^3 = -1/n^3 < 0 with ||e_n / n|| = 1/n -> 0."
     src: https://math.stackexchange.com/questions/4667283/does-strictly-positive-definite-imply-local-minimum
@@ -1060,7 +1317,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Applying the direct method, finite-element discretization, or Euler-Lagrange necessary equations to variational integrals on Sobolev spaces W^{1,p}."
+    cue: Refining smooth finite-element meshes converges to a strictly higher energy than singular test functions with steep local slopes.
     forbid: NEVER assume smooth or Lipschitz trial functions approximate the Sobolev infimum, or that C^inf superlinear strictly convex integrands yield Euler-Lagrange minimizers.
+    unless: "The Lagrangian satisfies polynomial p-growth from above and below matching W^{1,p}, or autonomous regularity conditions ruling out a Lavrentiev gap."
+    instead: Verify coercivity and growth bounds (e.g., Tonelli-Morrey conditions or p-growth matching the space) that rule out the Lavrentiev gap before discretizing with smooth finite elements.
     why: "The Lavrentiev phenomenon creates a strict gap inf_{Lip} I(u) > inf_{W^{1,p}} I(u) even for smooth superlinear strictly convex Lagrangians, trapping piecewise-smooth approximations at a higher energy and preventing rough Sobolev minimizers from satisfying weak Euler-Lagrange equations."
     proof: "B. Manià (1934) I(u) = int_0^1 (t^3 - u)^2 (u')^6 dt (u(0)=0, u(1)=1) has W^{1,1} infimum 0 vs strictly positive Lipschitz infimum; J. M. Ball & V. J. Mizel (1985, Arch. Rational Mech. Anal.) constructed C^inf superlinear strictly convex integrands exhibiting the same Lavrentiev gap and Euler-Lagrange failure."
     src: https://arxiv.org/html/2612.25529v1
@@ -1072,7 +1332,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Applying Tonelli's direct method to multidimensional vector-valued integral functionals int_Omega f(nabla u) dx for m >= 3, n >= 2."
+    cue: "Variational proof checks only rank-one perturbations a tensor b in M^{m x n} with m >= 3, n >= 2 without verifying determinant/minor polyconvexity."
     forbid: "NEVER substitute the Legendre-Hadamard (rank-one convexity) condition for Morrey's quasiconvexity when proving weak* lower semicontinuity of vector-valued variational integrals."
+    unless: Either the target or domain dimension is 1 (m = 1 or n = 1, where quasiconvexity and rank-one convexity collapse to ordinary convexity).
+    instead: "Verify Morrey's quasiconvexity (or stronger polyconvexity, i.e., convexity in minors of nabla u) rather than rank-one convexity when applying Tonelli's direct method to vector problems."
     why: "For vector-valued mappings, sequential weak* lower semicontinuity is equivalent to quasiconvexity rather than rank-one convexity; Šverák's counterexample shows rank-one convex integrands can still lower energy under multidimensional gradient oscillations."
     proof: "Vladimír Šverák (1992, Proc. Roy. Soc. Edinburgh): constructed a quartic polynomial integrand on M^{m x n} (m >= 3, n >= 2) that is rank-one convex (satisfying Legendre-Hadamard) yet fails Morrey's quasiconvexity, refuting Morrey's conjecture."
     src: https://sites.pitt.edu/~lewicka/3020/SverakQuasiconvexity.pdf
@@ -1084,7 +1347,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving well-posedness or uniqueness for bounded weak solutions of multi-dimensional Euler or compressible gas dynamics systems
+    cue: Multi-D Riemann solvers produce grid-dependent turbulent shear instabilities that satisfy discrete entropy inequalities yet diverge under refinement.
     forbid: DO NOT assume the entropy or local energy inequality guarantees uniqueness for weak solutions of multi-D hyperbolic conservation laws
+    unless: The system is a 1D scalar conservation law (Kruzkov entropy uniqueness) or small-BV 1D system satisfying Lax entropy conditions.
+    instead: Enforce stronger selection principles (vanishing viscosity limits or measure-valued/dissipative admissibility) or restrict to 1D scalar/small-BV Glimm regimes for uniqueness.
     why: "Unlike 1D scalar laws where Oleinik's condition suffices, multi-D systems admit convex-integration subsolutions generating infinitely many oscillatory weak solutions satisfying all entropy inequalities."
     proof: De Lellis and Szekelyhidi (arXiv:0712.3288, 2009) and Chiodaroli-De Lellis-Kreml constructed infinitely many admissible weak solutions satisfying local and global energy/entropy inequalities from identical Riemann or compactly supported initial data for multi-dimensional Euler equations.
     src: https://arxiv.org/abs/0712.3288
@@ -1096,7 +1362,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Solving linear parabolic PDEs such as u_t = u_xx on R x [0, T] from given initial data u(0, x)"
+    cue: Uniqueness argument integrates by parts on R^n without checking that boundary surface integrals at |x| = R vanish as R -> infinity.
     forbid: NEVER claim uniqueness for the Cauchy problem of the heat equation on unbounded domains without an explicit spatial growth bound
+    unless: The domain is bounded with fixed boundary data, or solutions satisfy the Tychonoff bound |u(t, x)| <= C exp(c |x|^2) (or positivity u >= 0).
+    instead: "Impose Tychonoff's spatial growth condition |u(t, x)| <= C exp(c |x|^2) (or L^2 / L^infinity boundedness) before claiming uniqueness for the heat Cauchy problem on R^n."
     why: Energy and maximum-principle uniqueness fail when heat energy leaks in from spatial infinity faster than exp(c x^2), admitting nonzero smooth solutions with identically zero initial data.
     proof: "Andrey Tychonoff (1935) constructed a smooth nonzero solution u(t,x) = sum_{k>=0} psi^(k)(t) x^{2k}/(2k)! with psi(t) = exp(-t^{-nu}) (nu > 1 for t > 0, 0 for t <= 0) satisfying u_t = u_xx and u(0,x) = 0; uniqueness holds only under growth |u(t,x)| <= C exp(c x^2)."
     src: https://arxiv.org/pdf/1006.5300
@@ -1108,7 +1377,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Reducing a smooth or analytic dynamical system to its center manifold near a non-hyperbolic fixed point
+    cue: Formal power-series expansions for a center manifold diverge factorially (Gevrey-1) while trajectories match up to exp(-c/x) discrepancies.
     forbid: NEVER assume a center manifold of a C^infinity or real-analytic vector field is unique, analytic, or even C^infinity smooth
+    unless: The vector field satisfies strong spectral-gap conditions for every k (rare) or analyticity is proved via explicit majorant convergence (Lyapunov center theorem).
+    instead: Work with finite C^k center manifolds bounded by the spectral-gap ratio, and treat asymptotic Taylor series as non-unique representations up to exponentially flat terms.
     why: Spectral gap ratios cap the finite differentiability C^k of center manifolds, and distinct manifolds differ by infinitely flat exp(-1/x^2) terms invisible to formal Taylor series.
     proof: "Sebastian van Strien (Math. Z. 166, 1979, \"Center Manifolds are not C^infinity\") proved smooth/analytic systems need not admit C^infinity center manifolds; Carr (1981) and Sijbrand (TAMS, 1985) showed x' = x^2, y' = -y has infinitely many center manifolds differing by flat exp(-1/x) terms."
     src: https://arxiv.org/html/2612.00767v2
@@ -1120,7 +1392,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Certifying stability of non-autonomous dynamical systems via first-approximation Lyapunov exponents
+    cue: Time-varying linear fundamental matrix shows transient singular-value bursts between periods of decay, violating sum of exponents = growth of determinant.
     forbid: NEVER infer asymptotic stability of a nonlinear time-varying ODE from strictly negative Lyapunov exponents of its linearization without verifying Lyapunov regularity
+    unless: The linear system is autonomous (constant coefficients), periodic (Floquet theory), or proven Lyapunov-regular.
+    instead: Verify Lyapunov regularity of the linearized system (or prove exponential dichotomy / uniform contraction on finite time windows) before inferring nonlinear stability from exponents.
     why: "Without Lyapunov's regularity condition on the time-varying linear system, non-uniform transient growth overwhelms negative characteristic exponents under small nonlinear perturbations."
     proof: Oskar Perron (1930) constructed a non-autonomous system whose linear first approximation has strictly negative Lyapunov exponents along the trivial solution, yet the zero solution of the original nonlinear system is Lyapunov unstable—known as the Perron effect.
     src: https://scispace.com/pdf/time-varying-linearization-and-the-perron-effects-2aibyyngmu.pdf
@@ -1132,7 +1407,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Ruling out isometric embeddings of Riemannian surfaces or manifolds into low-codimension Euclidean space
+    cue: High-frequency sinusoidal wrinkles appear in numerical isometric approximations while preserving edge lengths to O(h) in C^1.
     forbid: "NEVER apply Gauss's Theorema Egregium or C^2 curvature obstructions to C^1 isometric embeddings or immersions"
+    unless: "The isometric immersion has regularity C^2 (or C^{1,alpha} above the Borisov-Conti-De Lellis-Szekelyhidi rigidity threshold alpha > 2/3)."
+    instead: "Enforce C^2 (or at least C^{1,alpha} with alpha > 2/3) regularity before applying Gauss curvature rigidity, or model C^1 embeddings via convex-integration corrugations."
     why: Gauss curvature requires second derivatives (C^2); dropping regularity to C^1 lets convex-integration corrugations absorb metric deficits and violate C^2 rigidity completely.
     proof: "John Nash and Nicolaas Kuiper proved any short smooth embedding into R^{n+1} can be uniformly approximated by a C^1 isometric embedding—allowing a flat torus T^2 to embed C^1-isometrically inside an arbitrarily small epsilon-ball in R^3, evading Hilbert's C^2 curvature obstruction."
     src: https://arxiv.org/pdf/1808.01157
@@ -1144,7 +1422,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Invoking Cauchy-Kovalevskaya local solvability intuition for linear PDEs whose coefficients are C^infinity but not real-analytic
+    cue: "Principal symbol has complex characteristics whose Poisson bracket {Re p, Im p} changes sign or fails Nirenberg-Treves condition (P)."
     forbid: NEVER assume every smooth-coefficient linear PDE admits local solutions even in the sense of distributions
+    unless: "The coefficients and data are real-analytic (Cauchy-Kovalevskaya) or the operator satisfies Hormander's condition (P) (e.g., constant coefficients, elliptic)."
+    instead: "Verify Hormander's Condition (P) or subelliptic/principal-type solvability estimates rather than assuming C^infinity coefficients yield local solutions."
     why: Cauchy-Kovalevskaya strictly requires real-analyticity; non-analytic smooth right-hand sides can violate local solvability conditions and destroy even distributional solutions on every open set.
     proof: Hans Lewy (Annals of Mathematics 66, 1957) constructed a first-order linear PDE with polynomial/smooth coefficients on R^3 and a C^infinity right-hand side f for which no solution exists—even as a distribution—on any open neighborhood.
     src: https://arxiv.org/pdf/math/0304335
@@ -1156,7 +1437,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving zero-set rigidity or Cauchy uniqueness for elliptic equations in dimension n >= 3 with non-Lipschitz leading coefficients
+    cue: "Elliptic PDE proof cites Carleman inequalities on C^{0,alpha} coefficients in 3D without bounding |grad a_{ij}| in L^infinity."
     forbid: NEVER assume the unique continuation property holds for second-order uniformly elliptic PDEs with merely Holder-continuous coefficients
+    unless: The spatial dimension is n = 2 (where quasiconformal mapping gives UCP for measurable coefficients) or leading coefficients are Lipschitz continuous.
+    instead: "Require Lipschitz continuity of the leading coefficients a_{ij}(x) in dimension n >= 3 before applying Carleman estimates or frequency-function unique continuation."
     why: "Carleman estimates and Garofalo-Lin monotonicity require Lipschitz leading coefficients; below Lipschitz (even C^{0,alpha} for every alpha < 1), oscillating constructions produce nontrivial solutions vanishing on open sets."
     proof: "A. Plis (1963) for non-divergence form and V. G. Miller (1974) for divergence-form uniformly elliptic PDEs in n >= 3 constructed Holder-continuous coefficients breaking unique continuation; N. Mandache extended failure to coefficients Holder of every order alpha in (0,1), matching Garofalo-Lin's (1986) sharp Lipschitz threshold."
     src: https://arxiv.org/pdf/2507.23614
@@ -1168,7 +1452,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing long-term stability of near-integrable Hamiltonian systems with n >= 3 degrees of freedom
+    cue: Phase-space trajectories slowly creep along intersecting resonance lines in action space despite being surrounded by dense KAM tori.
     forbid: NEVER infer eternal action-variable stability from KAM invariant tori in >= 3 degrees of freedom or when det(d^2 H_0/dI^2) degenerates
+    unless: The system has n <= 2 degrees of freedom (where 2-tori divide the 3D energy surface) and satisfies Kolmogorov non-degeneracy.
+    instead: Bound finite-time Nekhoroshev stability exponentially in 1/eps^(1/2n) (under steepness/quasi-convexity) rather than claiming eternal stability in n >= 3 DOF, and verify det(d^2 H_0/dI^2) != 0.
     why: For n >= 3, n-dimensional KAM tori no longer disconnect the (2n-1)-dimensional energy surface, allowing transition chains along resonant webs (Arnold diffusion) to drift O(1) in action space.
     proof: "Unlike 2-DOF systems where 2-tori trap trajectories inside 3D energy shells, Arnold's mechanism in n >= 3 DOF constructs transition chains of whiskered tori along resonant NHIMs causing O(1) action drift; additionally, Kolmogorov non-degeneracy det(d^2 H_0/dI^2) != 0 is required for tori persistence."
     src: https://arxiv.org/html/1812.05430v1
@@ -1180,7 +1467,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Inferring topological K_k subdivisions from chromatic number lower bounds chi(G) >= k beyond k <= 4
+    cue: Chromatic-number proofs blow up a small cycle/graph into dense cliques, creating chi >= 7 while keeping max degree or path connectivity too tight for K_7.
     forbid: NEVER extrapolate small-k chromatic-to-clique-subdivision theorems to assume chi(G) >= k forces a K_k subdivision for large k
+    unless: The threshold satisfies k <= 4 (where chi(G) >= k does force a K_k topological subdivision).
+    instead: Use Hadwiger-type graph minor bounds (which hold up to k <= 6 and remain open/stronger than topological subdivisions) or Kostochka-Thomason O(k sqrt(log k)) average-degree bounds for subdivisions.
     why: Chromatic number bounds force topological clique subdivisions for small k, but by k = 7 dense blown-up cycle/clique structures achieve chi(G) >= 7 without enough vertex-disjoint paths to realize a K_7 subdivision.
     proof: "Paul A. Catlin (1979, 'Hajós' graph-coloring conjecture: Variations and counterexamples') disproved Hajós's conjecture for all k >= 7, constructing a 15-vertex counterexample (the Catlin graph) with chi(G) = 7 and no K_7 subdivision."
     src: https://iuuk.mff.cuni.cz/~ipenev/KG2S2021Lecture04.pdf
@@ -1192,7 +1482,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Bounding chromatic numbers of graph tensor (categorical) products G x H by projecting factor colorings
+    cue: Product graph colorings exploit coordinated vertex pairs across both factors to reuse colors without projecting onto either G or H.
     forbid: NEVER assume graph tensor product chromatic number satisfies chi(G x H) = min(chi(G), chi(H)) for arbitrary chromatic numbers
+    unless: "min(chi(G), chi(H)) <= 4 (El-Zahar and Sauer proved Hedetniemi's conjecture holds for 4-chromatic graphs)."
+    instead: Bound tensor-product chromatic numbers using El-Zahar-Sauer / Shitov asymptotic bounds (chi(G x H) >= c * min(chi(G), chi(H))) rather than assuming equality for large chromatic numbers.
     why: While projecting a proper coloring of G or H gives chi(G x H) <= min(chi(G), chi(H)), non-projective product colorings in high-chromatic graphs can exploit simultaneous adjacency requirements in both factors to achieve strictly fewer colors.
     proof: Stephen Hedetniemi (1966) conjectured chi(G x H) = min(chi(G), chi(H)), which resisted proof for 53 years until Yaroslav Shitov (Annals of Mathematics, 2019) published a 3-page counterexample proving chi(G x H) < min(chi(G), chi(H)) for sufficiently large chromatic numbers.
     src: https://arxiv.org/abs/1905.02167
@@ -1204,7 +1497,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Proving diameter-reducing partition upper bounds or Helly/Ramsey-type geometric decompositions in arbitrary dimension d
+    cue: "Combinatorial constructions embed {0,1}^d indicator vectors with restricted Hamming distances whose diameters force exponential partition counts."
     forbid: NEVER extrapolate low-dimensional discrete-geometry partition bounds like d+1 into high dimensions without checking exponential combinatorial constructions
+    unless: The ambient dimension satisfies d <= 3 (or the set is a smooth strictly convex body in R^d, where d+1 parts suffice).
+    instead: Check Frankl-Wilson intersection lower bounds and use covering-by-balls / Rogers exponential upper bounds (approx (sqrt(3/2))^d) when partitioning high-dimensional sets by diameter.
     why: Low-dimensional geometric intuition (where d+1 holds for d <= 3) breaks down completely in high dimensions, where set-system intersection obstructions create rigid configurations whose maximum-diameter pairs resist linear-in-d partitioning.
     proof: Karol Borsuk (1932) conjectured every bounded set in R^d of positive diameter splits into d+1 sets of smaller diameter; Jeff Kahn and Gil Kalai (Bull. AMS 1993, math/9307229) disproved it using Frankl-Wilson forbidden-intersection theorems, showing f(d) >= (1.2)^sqrt(d) for large d (originally d=1325).
     src: https://arxiv.org/abs/math/9307229
@@ -1216,7 +1512,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When proving lim^1 = 0 or exactness of countable inverse limits of epimorphisms in an abstract abelian category.
+    cue: A homological algebra proof cites Roos 1961 to kill lim^1 in an abstract AB4* category without verifying the existence of a generator.
     forbid: NEVER assume inverse limits of Mittag-Leffler epimorphic systems are exact in an AB4* abelian category unless the category also has a set of generators.
+    unless: The AB4* abelian category has a set of generators (or the inverse system satisfies the stronger Split-Epimorphism / countable-index stabilization condition).
+    instead: "Verify the abelian category satisfies AB4* AND possesses a set of generators (Roos's corrected theorem), or prove lim^1 = 0 directly via explicit splitting/Surjectivity conditions."
     why: Even when infinite products are exact (AB4*), the absence of a generating set allows projective towers of epimorphisms whose derived inverse limit lim^1 does not vanish, silently invalidating Mittag-Leffler arguments.
     proof: "MathOverflow #291151 & Amnon Neeman (Invent. Math. 2002, appendix by Deligne): Neeman constructed an abelian category satisfying AB4 and AB4* (exact products) lacking a generator, together with an inverse system of epimorphisms having lim^1 != 0—refuting Roos's 1961 claim after 41 years until Roos (2006) added AB3 + a generator."
     src: https://mathoverflow.net/questions/291151/what-was-the-error-in-the-proof-of-roos-theorem
@@ -1228,7 +1527,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Bounding quotient cardinalities, equivalence-class partitions, or fiber counts in choice-free ZF or determinacy models
+    cue: A ZF set-theory proof maps each equivalence class to an arbitrary element to inject P into X without proving X can be well-ordered.
     forbid: NEVER assume a partition of a set into disjoint nonempty subsets has at most as many parts as the set has elements without the Axiom of Choice
+    unless: The Axiom of Choice holds, or the base set X admits a definable well-ordering (giving canonical representatives for every part).
+    instead: Construct an explicit choice function or canonical representative per equivalence class (e.g., via an explicit well-ordering) before bounding quotient size |X / ~| <= |X| in ZF.
     why: Proving |P| <= |X| for a partition P of X requires picking one representative per part via Choice; without AC, a quotient can strictly exceed its base set—when all sets of reals are Lebesgue measurable, 2^omega can be partitioned into strictly more than 2^omega disjoint nonempty sets.
     proof: "MathOverflow 22927 (\"Why worry about the Axiom of Choice?\", Post 2) states that if all sets of reals are Lebesgue measurable, 2^omega can be partitioned into strictly more than 2^omega pairwise disjoint nonempty sets."
     src: https://mathoverflow.net/questions/22927/why-worry-about-the-axiom-of-choice
@@ -1240,7 +1542,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Defining arithmetic provability predicates Prov_F(x), consistency sentences Con(F), or reflection principles
+    cue: "An incompleteness argument replaces standard Prov_F(x) with a Rosser-style or consistency-guarded predicate while still citing Lob's theorem."
     forbid: "NEVER assume Gödel's Second Incompleteness Theorem or Henkin's self-provability problem is invariant under co-extensional changes to the provability predicate"
+    unless: The provability predicate Prov_F(x) is the standard Sigma_1 proof-search predicate verified to satisfy Hilbert-Bernays-Lob conditions D1-D3.
+    instead: "Verify Hilbert-Bernays-Lob derivability conditions (D1-D3) syntactically for the chosen Sigma_1 provability predicate before invoking Godel's Second Incompleteness Theorem or Lob's theorem."
     why: "Following Feferman (1960), while the First Theorem is extensional, the Second Theorem and Henkin's problem (\"I am provable\") are intensional: co-extensional predicates violating Löb's derivability conditions D1-D3 can make F prove its own consistency formula Con*(F)."
     proof: "SEP (\"Gödel's Incompleteness Theorems\", §§3.2-3.3, 4.3, citing Feferman 1960, Löb 1955, Henkin 1952, Kreisel) shows Rosser's Prov*(x) and Feferman's intensional codings yield co-extensional predicates where Con*(F) is provable in F or Henkin sentences flip truth value."
     src: https://plato.stanford.edu/entries/goedel-incompleteness/
@@ -1252,7 +1557,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Constructing bijections from mutual injections in type theory, realizability, or computable mathematics
+    cue: A constructive proof invokes Cantor-Bernstein-Schroder on mutual injections without providing an oracle to decide whether backward chains terminate.
     forbid: NEVER treat a proof using the Cantor-Bernstein-Schröder theorem as constructively valid or algorithmically extractable just because it avoids the Axiom of Choice
+    unless: Classical logic (Law of Excluded Middle) is available and no computable/constructive witness extraction is required.
+    instead: Construct an explicit algorithmic bijection directly from structure-preserving properties of the sets rather than invoking Cantor-Bernstein-Schroder in constructive or computable settings.
     why: "König's proof requires deciding whether backward chains terminate or run infinitely; Pradic and Brown (2019) proved Cantor-Bernstein implies the Law of Excluded Middle constructively, and computable injections exist between N and {n : phi_n(0) diverges} with no computable bijection."
     proof: "MathOverflow 225819 and MO 451785 cite Pradic & Brown (arXiv:1904.09193, \"Cantor-Bernstein implies Excluded Middle\") proving full CBS is equivalent to LEM in constructive set theory; MO 123482 (Post 1) gives computable injections N <-> {n : phi_n(0) diverges} with no computable bijection."
     src: https://mathoverflow.net/questions/225819/how-strong-is-cantor-bernstein-schr%C3%B6der
@@ -1264,7 +1572,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Adding choice principles to intuitionistic set theory (IZF/CZF), type theories, or elementary toposes
+    cue: "Adding full AC to an intuitionistic formalization immediately proves excluded middle for arbitrary propositions via Diaconescu's two-element quotient."
     forbid: DO NOT add the Axiom of Choice to an intuitionistic type theory, topos, or constructive set theory expecting to preserve constructive witness extraction
+    unless: The target logic is classical (LEM accepted) and constructive witness extraction / disjunction property is not required.
+    instead: Use weak choice principles compatible with constructivism (Countable Choice or Dependent Choice in type theory/CZF) rather than full Axiom of Choice.
     why: "By Diaconescu's Theorem (1975), the Axiom of Choice in intuitionistic set theory or an elementary topos forces every subset to be detachable and derives the full Law of Excluded Middle, collapsing constructive existence and disjunction properties."
     proof: "SEP (\"The Axiom of Choice\", citing Diaconescu 1975) proves AC derives detachability of arbitrary subsets U of A and thereby the full Law of Excluded Middle inside intuitionistic set theory (IST)."
     src: https://plato.stanford.edu/archives/win2021/entries/axiom-choice/
@@ -1276,7 +1587,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Formalizing Grothendieck's homotopy hypothesis or replacing weak infinity-groupoids with strict n-groupoids to simplify coherence proofs"
+    cue: Strict interchange axioms force triviality of Peiffer/Whitehead brackets when encoding S^2 or S^3 homotopy groups as strict 3-groupoids.
     forbid: NEVER assume strict associativity and strict unit laws in higher-dimensional categories can model arbitrary homotopy types
+    unless: Only homotopy 2-types (n <= 2) are modeled (every homotopy 2-type is equivalent to a strict 2-groupoid) or strict algebraic 3-types with trivial Whitehead products.
+    instead: Use weak infinity-groupoids (Kan complexes, quasi-categories, or Homotopy Type Theory / weak Segal spaces) rather than strict n-groupoids to model homotopy types in dimension >= 3.
     why: Strict interchange and associativity collapse non-trivial Whitehead products and Postnikov k-invariants in dimension >= 3, making strict n-groupoids strictly less expressive than homotopy n-types and invalidating the theorem itself—not merely a lemma.
     proof: Kapranov and Voevodsky (1989/1991) claimed strict infinity-groupoids model all homotopy types; Carlos Simpson constructed a counterexample for strict 3-groupoids (arXiv 1998/2003), which Voevodsky conceded in Fall 2013 in his 2014 IAS/ASC lecture, motivating Univalent Foundations.
     src: https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/2014_08_ASC_lecture.pdf
@@ -1288,7 +1602,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Comparing Arakelov degrees or arithmetic heights across two different categorical universes connected by an abstract isomorphism like the Theta-link
+    cue: An inequality flips or collapses to a tautology when substituting concrete numeric values for abstractly identified 1D pilot spaces across Hodge theaters.
     forbid: NEVER identify abstract isomorphic copies of ordered 1D real vector spaces across non-canonical links without tracking their concrete scaling factors
+    unless: A canonical rigidifying isomorphism fixing the scaling metric (not merely an abstract linear isomorphism) is proved to commute with the compared heights.
+    instead: Track explicit canonical identifications and scaling factors between isomorphic vector spaces across universes, verifying concrete pilot-object norms on a single shared ambient space.
     why: An abstract isomorphism between prime strips forgets concrete embeddings and quadratic j^2 torsion-point scaling factors; forcing concrete pilot objects to agree along the same identification either turns the target inequality into a tautology or leaves unbridged quadratic scaling gaps.
     proof: "Peter Scholze and Jakob Stix ('Why abc is still a conjecture', 2018) showed that Step (xi) of Mochizuki's IUTT-3 Corollary 3.12 conflates abstract and concrete Theta-pilot and q-pilot objects across two Hodge theaters, leaving no valid proof of -|log(q)| <= -|log(Theta)|."
     src: https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf
@@ -1300,7 +1617,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Applying monotone-class or transfinite-induction arguments to prove that projections or continuous images preserve Borel sets
+    cue: A descriptive-set proof distributes a projection operator across a countable decreasing intersection cap S_n without checking compactness of fibers.
     forbid: NEVER assume projection maps commute with countable decreasing intersections when proving closure of Borel or measurable sigma-algebras
+    unless: The fibers of the projection map are compact (or countable / K_sigma), in which case Lusin-Novikov / Arsenin-Kunugui guarantees Borel images.
+    instead: Track projections of Borel sets inside the strictly larger analytic (Sigma^1_1) hierarchy via Suslin schemes rather than assuming closure under projections and countable intersections.
     why: While projections commute with countable unions, pi(intersection S_n) can be strictly smaller than intersection pi(S_n)—for example S_n = R x (n, inf) has empty intersection yet every projection is R—so projections of Borel sets form analytic (Sigma^1_1) sets, strictly larger than Borel sets.
     proof: "Henri Lebesgue's 1905 memoir erroneously assumed pi(cap S_n) = cap pi(S_n) to claim projections of Borel sets in R^2 are Borel; Mikhail Suslin disproved this in 1917, founding descriptive set theory and analytic sets."
     src: https://almostsuremath.com/2018/12/24/analytic-sets/
@@ -1312,7 +1632,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing Poincare return maps near polycycles or non-elementary singularities to bound limit cycles in planar differential equations
+    cue: Dulac-type return map has a valid infinite asymptotic expansion at 0 while containing exp(-1/x) flat terms that can still oscillate.
     forbid: "NEVER deduce finiteness of zeros or fixed points of an analytic-on-(0, delta] return map solely from having an infinite asymptotic expansion at 0"
+    unless: The asymptotic expansion is proven to lie in a quasi-analytic Denjoy-Carleman class (where zero Taylor/asymptotic series forces g == 0).
+    instead: Prove real-analyticity or Ecalle resurgence / quasi-analyticity of the return map (as in Ilyashenko-Ecalle) rather than concluding finiteness of zeros from an asymptotic series alone.
     why: "A function phi(x) = x + g(x) analytic on (0, delta] can possess a valid infinite asymptotic series at 0 while g(x) is non-zero and flat (zero asymptotic expansion at 0), allowing infinitely many oscillatory fixed points accumulating at x = 0."
     proof: "Henri Dulac's 143-page 1923 memoir on Hilbert's 16th problem fell at its final step by ignoring flat terms in the Poincare map; spotted around 1980-81 and resolved by Yulij Ilyashenko (1991) and Jean Ecalle (1992)."
     src: https://mathoverflow.net/questions/481015/has-the-mathematics-research-community-ever-been-led-astray-by-a-dumb-mistake
@@ -1324,7 +1647,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Conjecturing global pointwise bounds on summatory arithmetic functions such as M(n) = sum_{k<=n} mu(k) from empirical tables"
+    cue: "Empirical ratios like M(x)/sqrt(x) stay well inside [-0.6, 0.6] past 10^16 while spectral sums of 1/|rho * zeta'(rho)| already exceed 1.0."
     forbid: NEVER treat numerical verification up to astronomical N as evidence against slow log-log-log oscillatory blowup in analytic number theory
+    unless: "An explicit analytic proof (not empirical computation) establishes the inequality across all x via zero-free regions or Perron's formula."
+    instead: Bound arithmetic summatory functions via explicit analytic zero-free regions, explicit formulas over zeta zeros, and LLL/Diophantine phase-alignment estimates rather than finite tables.
     why: "Sums over non-trivial Riemann zeta zeros oscillate with amplitudes proportional to 1/|rho * zeta'(rho)| whose phases align via Diophantine approximation only at doubly or triply exponential scales, breaking bounds like |M(n)| < sqrt(n) long past computable ranges."
     proof: Franz Mertens conjectured |M(n)| < sqrt(n) in 1897; Andrew Odlyzko and Herman te Riele (Crelle, 1985) used LLL lattice reduction and zeta zeros to prove limsup M(n)/sqrt(n) > 1.06 and liminf < -1.009, with the first counterexample below exp(1.59e40) despite holding past 10^16.
     src: https://planetmath.org/mertensconjecture
@@ -1336,7 +1662,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Bounding pi(x) against li(x) or comparing asymptotic error terms driven by complex conjugate pairs of zeta zeros
+    cue: Numerical plots of pi(x) - li(x) look monotonically negative as -sqrt(x)/log(x) grows, masking slowly oscillating zeta-zero terms that grow at the same scale.
     forbid: NEVER infer a permanent inequality sign between prime-counting functions from every directly computable value of x
+    unless: "An explicit bound is restricted to a finite verified interval [2, X_0] rather than claiming asymptotic permanence for all x."
+    instead: Use the Riemann-von Mangoldt explicit formula for pi(x) - li(x) and Littlewood-type oscillation estimates over zeta zeros rather than extrapolating finite-range inequality signs.
     why: The first-order bias (-sqrt(x)/log(x)) dominates for all humanly reachable x, masking higher-order oscillatory sums over zeta zeros whose phases constructively align near 10^316 to reverse the sign infinitely often.
     proof: For all directly countable x, pi(x) < li(x), yet Littlewood (1914) proved pi(x) - li(x) changes sign infinitely often, Skewes gave an upper bound ~ 10^(10^(10^964)), and Bays and Hudson (Math. Comp. 2000) proved at least 10^153 integers near 1.39822 x 10^316 satisfy pi(x) > li(x).
     src: https://math.ucr.edu/home/baez/mathematical/skewes/skewes.html
@@ -1348,7 +1677,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: "Working with the summatory Liouville function L(n) = sum_{k<=n} (-1)^{Omega(k)} or sign-definiteness of Dirichlet series partial sums"
+    cue: L(n)/sqrt(n) stays negative across hundreds of millions of integers while its spectral amplitude sum over zeta zeros exceeds the negative bias.
     forbid: NEVER generalize parity biases of prime-factor counts observed below 10^8 to all positive integers
+    unless: The statement is explicitly restricted to the computationally verified range n < 906,150,257.
+    instead: "Analyze sign changes of Dirichlet summatory functions through explicit-formula poles on Re(s) = 1/2 (e.g., Haselgrove's criterion) rather than generalizing finite-range sign biases."
     why: Subleading negative poles and zeta-zero contributions create a transient bias L(n) <= 0 across hundreds of millions of integers before complex-zero resonances push L(n) positive infinitely often.
     proof: George Polya (1919) conjectured L(n) <= 0 for all n > 1; C. Brian Haselgrove disproved it in 1958, R. Sherman Lehman found 906,180,359 in 1960, and Minoru Tanaka found the minimal counterexample n = 906,150,257 in 1980.
     src: https://mathworld.wolfram.com/PolyaConjecture.html
@@ -1360,7 +1692,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Comparing convex bodies via hyperplane section areas, spherical Radon transforms, or intersection-body characterizations
+    cue: "Convex-geometry proof extrapolates Busemann-Petty volume inequalities from R^3/R^4 to R^5 without checking positivity of the Fourier transform of ||x||^{-1}."
     forbid: NEVER extrapolate volume-comparison theorems from central hyperplane sections in R^2, R^3, or R^4 to arbitrary dimension n
+    unless: Ambient dimension is verified to satisfy n <= 4, or the body K is explicitly proven to be an intersection body (e.g., ellipsoids/zonoids in special regimes).
+    instead: "Verify Koldobsky's Fourier intersection-body criterion (inverse radial function has positive Fourier transform) specifically in dimension n."
     why: Sectional volume domination implies total volume domination iff every symmetric convex body is an intersection body, which holds in R^n for n <= 4 but fails for all n >= 5 (and even in R^4 a flawed Radon-transform proof led the same author to publish opposite Annals papers).
     proof: "Larman and Rogers (1975) refuted Busemann-Petty for n >= 12 (later tightened to all n >= 5); Gaoyong Zhang published in Annals of Mathematics (1994) that the R^4 cube is not an intersection body, then after Alexander Koldobsky's 1997 Fourier disproof published the opposite positive theorem for n=4 in Annals."
     src: https://mathoverflow.net/questions/35468/widely-accepted-mathematical-results-that-were-later-shown-to-be-wrong
@@ -1372,7 +1707,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Decomposing high-dimensional polytopes or point sets in R^d by Euclidean diameter without checking extremal set-intersection lower bounds
+    cue: "Partition bounds extrapolate d + 1 simplex/ball intuition from R^2 and R^3 to high-dimensional {0,1}^d vector configurations."
     forbid: NEVER assume linear dimension bounds d + 1 for partitioning bounded sets into smaller-diameter pieces survive high-dimensional concentration
+    unless: Dimension is d <= 3 (or the polytope/set is smooth or centrally symmetric with specific sub-exponential structure).
+    instead: Use Borsuk-number lower bounds from Frankl-Wilson intersection theorems and Bourgain-Lindenstrauss / Schramm exponential covering upper bounds in high dimensions d.
     why: "Using Frankl-Wilson modular intersection theorems on {0,1}-vector indicator sets, pairwise orthogonal or restricted-intersection constraints force the minimum number of smaller-diameter parts to grow exponentially rather than linearly in d."
     proof: Karol Borsuk (1933) conjectured every bounded set in R^d splits into at most d+1 sets of strictly smaller diameter; Jeff Kahn and Gil Kalai (Bull. AMS / arXiv:math/9307229, 1993) disproved it by constructing exponential lower bounds for large d.
     src: https://arxiv.org/abs/math/9307229
@@ -1384,7 +1722,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Deducing global n-th powers or solving Grunwald-type cyclic embedding problems in number fields from local solubility at almost all primes
+    cue: An element passes p-adic n-th power checks at all odd primes while its 2-adic valuation v_2(a) is not divisible by n and 8 | n.
     forbid: NEVER apply a Hasse local-global n-th power principle without explicitly isolating the special cyclotomic extension case at p = 2
+    unless: The exponent n is not divisible by 4, or the field K contains the primitive 2^s-th roots of unity required to avoid the Wang special case.
+    instead: Check the Grunwald-Wang exact criteria at the 2-adic primes whenever 4 | n (verifying cyclotomic solvability over K_v for v | 2) before deducing global n-th powers from odd-prime local data.
     why: When 4 divides n and the base field misses enough 2-power roots of unity, local units at p = 2 behave non-uniformly so an element can be an n-th power at all odd primes yet fail at p = 2 and globally.
     proof: Wilhelm Grunwald (1933) claimed an element of a number field is an n-th power if it is one locally almost everywhere; Shianghaw Wang (Annals of Mathematics, 1948) showed 16 is an 8th power p-adically for all odd primes p but not 2-adically or in Q (2-adic valuation 4 is not divisible by 8).
     src: https://arxiv.org/pdf/2603.04201
@@ -1396,7 +1737,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Testing linear independence of solutions or differentiable families on an interval via vanishing Wronskian determinants
+    cue: Differentiable functions satisfy W = 0 everywhere simply by gluing piecewise zero extensions (like x^2 and x|x|) across isolated boundary points.
     forbid: NEVER conclude that functions are linearly dependent from W(f_1, ..., f_n) = 0 identically without requiring analyticity or a shared differential equation
+    unless: The functions are real-analytic on a connected interval, or are verified solutions of the same n-th order linear ODE with continuous coefficients.
+    instead: Verify real-analyticity of every function on the interval or show they all solve a single regular linear ODE with nonvanishing leading coefficient before deducing dependence from W = 0.
     why: Linearly independent C^1 (and even C^infinity via Bocher) functions can vanish on complementary subintervals or switch signs cleanly at an isolated point so all determinants vanish identically everywhere without global linear dependence.
     proof: Giuseppe Peano disproved the converse of the Wronskian test using f_1(x) = x^2 and f_2(x) = x|x|, which are C^1 and linearly independent on R yet satisfy W(f_1, f_2)(x) = 0 for all x; Bocher later showed analyticity rescues the converse.
     src: https://mathoverflow.net/questions/35468/widely-accepted-mathematical-results-that-were-later-shown-to-be-wrong
@@ -1408,7 +1752,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing sums of independent random variables or stable-law limit theorems by transferring unimodality from summands to convolutions
+    cue: Convolving heavily skewed or sharp-peaked asymmetric unimodal densities creates a secondary bump in the combined distribution tail.
     forbid: NEVER assume unimodality is closed under convolution of arbitrary non-symmetric probability distributions
+    unless: All convolved distributions are symmetric unimodal (Wintner) or at least one is strongly unimodal / log-concave (Ibragimov).
+    instead: "Require strong unimodality (log-concavity, via Ibragimov's theorem) or symmetry + unimodality (Wintner's theorem) before concluding convolutions preserve unimodality."
     why: Asymmetric skewed unimodal densities can create separated local peaks when convolved, invalidating monotone-tail inductions and identities used in classical limit-distribution proofs.
     proof: "Gnedenko and Kolmogorov's influential 1949 monograph (Theorem 3, Section 32, originating from Lapin 1947) claimed convolutions of unimodal distributions are unimodal; Kai Lai Chung constructed a counterexample in 1953, and Appendix II of the 1954 English edition acknowledged two errors in the proof."
     src: https://mathoverflow.net/questions/481015/has-the-mathematics-research-community-ever-been-led-astray-by-a-dumb-mistake
@@ -1420,7 +1767,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When bounding concentration of a function whose Lipschitz bounded-difference property holds only on a typical high-probability subset Gamma.
+    cue: "Martingale-difference proof inserts E[f(X) | F_i, Gamma] claiming coordinate X_i remains conditionally independent of X_{>i} given Gamma."
     forbid: "DO NOT condition on a global high-probability good event Gamma before applying McDiarmid's or Azuma's inequality to independent variables."
+    unless: Conditioning is done on a product event Gamma = prod Gamma_i (preserving coordinate independence across X_1, ..., X_n).
+    instead: "Use Warnke's typical-bounded-differences inequality (averaging/extending the Lipschitz constant over bad events with an explicit O(n * P(bad)) penalty) instead of conditioning on Gamma."
     why: Conditioning on a global event Gamma destroys coordinate-wise independence among X_1,...,X_n, so flipping a single coordinate can globally alter the conditional distribution of all remaining coordinates and invalidate martingale difference bounds.
     proof: "Lutz Warnke (2016, arXiv:1212.5796), \"On the Method of Typical Bounded Differences\", documented that directly conditioning on a global good event Gamma breaks product-space independence in Doob martingales and introduced localized exposure filtrations instead."
     src: https://arxiv.org/pdf/1212.5796
@@ -1432,7 +1782,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: When claiming that generating hard-to-solve random NP instances over a samplable distribution suffices to construct symmetric cryptography.
+    cue: A cryptographic hardness proof invokes average-case hardness of a samplable NP problem without showing how to efficiently sample an instance with its witness.
     forbid: NEVER assume that the existence of average-case hard problems in NP automatically yields cryptographic one-way functions.
+    unless: The hard NP distribution is explicitly constructed by running an efficient forward sampler on random secret witnesses (planted-solution generation).
+    instead: Require an efficient forward-sampling algorithm yielding solved (instance, witness) pairs (moving out of Pessiland into Minicrypt) before claiming OWF security.
     why: Hard random instances without an efficient forward map that generates planted solved (instance, witness) pairs leave no mechanism to sample an instance together with its secret preimage, separating average-case NP hardness from one-way functions.
     proof: "Russell Impagliazzo (1995), \"A Personal View of Average-Case Complexity\", identified \"Pessiland\" as a consistent world where NP is hard on average over samplable distributions yet no one-way functions exist."
     src: https://arxiv.org/html/2606.27139v1
@@ -1444,7 +1797,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When proving termination or correctness of generic augmenting-path max-flow algorithms without restricting capacities to integers/rationals or specifying shortest/fattest path selection.
+    cue: Residual capacities along a small 4-arc cycle shrink by the golden ratio every few augmentations without ever hitting zero.
     forbid: DO NOT assume the Ford-Fulkerson augmenting-path algorithm terminates or converges to the max flow when edge capacities are irrational.
+    unless: All edge capacities are integers or rational numbers (or scaled to integers), or shortest/fattest augmenting path selection is enforced.
+    instead: "Enforce Edmonds-Karp BFS shortest augmenting paths (O(VE^2)), Dinic's blocking flows, or scaling/push-relabel algorithms so termination holds in polynomial time regardless of irrational capacities."
     why: With irrational capacities and adversarial augmenting path choices, flow increments decay geometrically in an infinite cycle whose limit is strictly smaller than the true maximum flow value.
     proof: "Uri Zwick (Theoretical Computer Science, 1995), \"The smallest networks on which the Ford-Fulkerson maximum flow procedure may fail to terminate\", proved a 6-vertex, 8-edge planar acyclic network with irrational capacities loops infinitely and converges below max flow."
     src: https://cris.tau.ac.il/en/publications/the-smallest-networks-on-which-the-ford-fulkerson-maximum-flow-pr/
@@ -1456,7 +1812,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Regressing a continuous outcome Y on treatment A and a fully measured sufficient adjustment set X without measurement error.
+    cue: Adding treatment-by-confounder interaction terms X * A shifts the estimated marginal ATE substantially while residual plots show curvature across X.
     forbid: NEVER assume additive OLS adjustment yields an unbiased marginal ATE solely because backdoor sufficiency, positivity, and SUTVA hold.
+    unless: The treatment effect is truly constant across all strata of X, or the linear specification exactly matches the conditional expectation.
+    instead: Use fully interacted outcome regression (g-computation / AIPW doubly robust estimator) centering covariates X at their sample mean rather than un-interacted additive OLS.
     why: Even when ignorability, positivity, and SUTVA are satisfied, an additive linear regression still returns a biased marginal ATE unless the treatment effect is constant across all levels of confounders X and the linear specification matches the true conditional expectation of Y given X.
     proof: Backdoor-sufficient linear regression ATE bias under heterogeneous treatment effects or nonlinear outcome-confounder surfaces
     src: https://stats.stackexchange.com/questions/544926/why-do-we-do-matching-for-causal-inference-vs-regressing-on-confounders
@@ -1467,7 +1826,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Constructing causal models or evaluating competing causal explanations in academic or industry research.
+    cue: "An analysis strips away causal diagrams in favor of \"model-free\" stepwise regression or all-covariate adjustment, silently opening collider bias."
     forbid: DO NOT exclude subjective expert opinion from causal modeling in an attempt to make a research workflow appear purely objective.
+    unless: Randomized experimentation directly assigns every relevant variable, eliminating ambiguity over causal arrow direction and confounding.
+    instead: Formalize explicit subjective domain assumptions as testable causal DAGs (e.g., Pearl/McElreath structural causal models) and evaluate alternative DAGs transparently via sensitivity checks.
     why: Causal models and scientific theories inherently depend on individual expert judgment; suppressing subjective domain assumptions leaves the analysis without a valid causal structure and forces blind reliance on mechanical procedures that cannot distinguish causal truth.
     proof: "Richard McElreath in Statistical Rethinking 2022 Lecture 20 (\"Horoscopes\", part 3) emphasizes that causal models and theories are inherently subjective because individuals differ in expert opinion, and argues that subjective opinions can be correct while objective consensus can be wrong."
     src: https://www.youtube.com/watch?v=qV3eos7maGs

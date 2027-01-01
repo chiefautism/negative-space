@@ -1,5 +1,6 @@
 domain: linguistics_translation_cross_culture
 pillar: 05-media-and-craft
+env: hybrid
 title: Localization, Unicode & Culture
 focus: Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: "When calling locale-independent .toLowerCase() or Python str.lower()/str.casefold() on Turkish uppercase 'İ' (U+0130) before length checks or equality tests."
+    cue: "Equal-length UTF-16 assertions fail on Turkish cities ('İzmir') or case-insensitive user lookups return zero hits after .toLowerCase()."
     forbid: NEVER assume lowercasing a string preserves UTF-16 or code-point length or that Unicode NFC normalization collapses the resulting combining dot.
+    unless: Unless all strings are guaranteed ASCII-only or explicitly folded with a Turkic locale (tr/az) that maps U+0130 directly to U+0069.
+    instead: "Use explicit locale-aware casing (e.g., toLocaleLowerCase('tr-TR') or PyICU) or strip U+0307 after default folding when matching Turkish identifiers."
     why: "Unicode's SpecialCasing.txt unconditionally maps 'İ' (U+0130) under default rules to two code points: 'i' (U+0069) followed by U+0307 COMBINING DOT ABOVE. This expands 5-letter 'İzmir' to 6 code units, and NFC normalization does NOT recombine i+U+0307 into 'i', causing silent inequality against 'izmir'."
     proof: "Tests on Node v20.15.1 (ICU 74.2) and Python 3.12.13 proved 'İ'.lower() outputs U+0069 U+0307, 'İzmir'.lower() has length 6 (vs 5 under tr-TR) even after unicodedata.normalize('NFC', ...), and 'İSTANBUL'.casefold() == 'istanbul'.casefold() evaluates to False."
     src: https://yemre.com.tr/en/blog/turkish-i-problem/
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When slicing JavaScript/Node.js UTF-16 strings to fit a maximum UTF-8 byte budget in NDJSON framers or streaming transport buffers.
+    cue: Truncated NDJSON frames emit trailing U+FFFD replacement diamonds or invalid lone surrogates when astral emoji land near the byte-budget boundary.
     forbid: "NEVER binary-search UTF-16 string slice offsets against a UTF-8 byte budget using Node's Buffer.byteLength(str.slice(0, mid), 'utf8')."
+    unless: Unless the input string is verified BMP-only (containing zero UTF-16 surrogates in D800-DFFF) before calling slice.
+    instead: Iterate code points (for...of or Array.from / codePointAt) tracking cumulative UTF-8 bytes so slices never bisect UTF-16 surrogate pairs.
     why: "Node's Buffer.byteLength encodes an unpaired high surrogate ('\\\\uD83D') as the 3-byte replacement character U+FFFD (EF BF BD) instead of failing or counting 4 bytes. Whenever exact 3 UTF-8 bytes remain in the budget for a 4-byte astral character ('😀' U+1F600), the binary search accepts the split midpoint and returns an invalid lone surrogate."
     proof: "Orca GitHub issue #58418 showed boundedUtf8Prefix('😀', 3) returning '\\\\uD83D' and boundedUtf8Prefix('a😀b', 4) returning 'a\\\\uD83D' in MainProcessNdjsonFramer because Node's Buffer.byteLength counts a trailing lone surrogate as 3 bytes (U+FFFD)."
     src: https://github.com/stablyai/orca/issues/58418
@@ -39,7 +46,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When auditing or challenging the accuracy of courtroom interpretation of non-English (Hmong) witness testimony after a criminal jury conviction.
+    cue: Witness answers in the English transcript read unusually stilted, non-responsive, or contradicted by bilingual family members in the gallery.
     forbid: DO NOT rely solely on the written English trial transcript or assume appellate counsel will preserve interpreter-error claims without reviewing the original trial audio recording.
+    unless: Unless a full verbatim bilingual transcript of both the source-language audio and English translation was certified contemporaneously at trial.
+    instead: Obtain and preserve original court audio recordings immediately and have independent certified bilingual experts audit source audio against transcripts.
     why: The written trial transcript preserves only the English output of the court interpreters rather than the source-language Hmong testimony, so three bilingual Hmong experts on remand had to examine both the audio tape and the transcript to identify translation problems—and appellate counsel omitted the issue on direct appeal, forcing the defendant to raise it in a pro se supplemental brief.
     proof: State v. Her, 510 N.W.2d 218 (Minn. Ct. App. 1994)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -51,6 +61,7 @@ walls:
     proof_mode: informal_only
     geo: MENA
     if: "Forecasting a Gulf enterprise deal to close this month because an executive smiled warmly and said \"Inshallah, next week.\""
+    cue: "CRM marks deal 'Commit' after warm verbal 'Inshallah' with no dated next step or procurement contact on calendar."
     forbid: "NEVER log verbal enthusiasm or \"Inshallah\" timelines as committed pipeline or booked revenue in your forecast."
     unless: The phrase accompanies an already-countersigned contract schedule paired with an issued purchase order number.
     instead: Keep deals at zero commit until a physical signature, formal PO, or deposit clears, and ask collaboratively what internal steps remain before next week.
@@ -65,6 +76,7 @@ walls:
     proof_mode: informal_only
     geo: UAE
     if: Pitching an Emirati conglomerate or semi-government entity with blunt Silicon Valley debate tactics because Dubai looks cosmopolitan.
+    cue: Pitch deck opens with blunt challenges to a senior Emirati stakeholder in front of subordinates.
     forbid: "NEVER mistake Dubai's Westernized free-zone skyline for flat, egalitarian decision-making inside local Emirati enterprises."
     unless: Meeting exclusively inside a Western multinational subsidiary or fully expat-led venture startup in DIFC.
     instead: Identify whether counterparts operate from the expat corporate track or Gulf Arabic hierarchy, defer to the senior host, and raise substantive disagreements privately offline.
@@ -80,6 +92,7 @@ walls:
     geo: US
     role: interpreter_translator
     if: Interpreting a face-to-face clinical consultation in a three-point triangle seating arrangement.
+    cue: "Clinician looks at the interpreter and says 'Ask him if...' instead of addressing the patient directly."
     forbid: DO NOT maintain direct eye contact with the clinician or patient while listening and rendering in a triadic seating setup.
     unless: The patient has visual/hearing impairments or is a young child requiring direct visual line-of-sight to read lips or signs.
     instead: Sit slightly behind or beside the patient and cast your gaze slightly downward toward a neutral spot, keeping the speaker in peripheral vision so clinician and patient maintain direct eye contact.
@@ -95,6 +108,7 @@ walls:
     geo: global
     role: interpreter_translator
     if: Interpreting simultaneous conference speech from a verb-final (SOV) language such as German or Japanese into an SVO language like English.
+    cue: "Interpreter pauses silently past 4-6 seconds waiting for the speaker's final verb while clauses pile up."
     forbid: DO NOT wait passively in silence for a speaker to utter the final clause verb before beginning your target-language sentence.
     unless: The clause is a short 3-5 word statement where the main verb arrives within two seconds without memory load.
     instead: "Deploy active structural anticipation, neutral padding phrases, and clause slicing (\"salami technique\") to open self-contained target chunks early while preserving ear-voice span capacity."
@@ -110,6 +124,7 @@ walls:
     geo: global
     role: interpreter_translator
     if: Serving as the passive (off-mic) boothmate during a fast technical, financial, or legislative simultaneous interpreting session.
+    cue: "Off-mic boothmate leans in to whisper corrected numbers into the active interpreter's ear during live speech."
     forbid: "DO NOT treat your off-mic turn as break time or whisper spoken corrections into your active boothmate's ear while they are on air."
     unless: An urgent technical equipment failure requires an immediate brief tap or hand signal to switch consoles.
     instead: Stay plugged into the floor channel and silently write every number, unit, proper name, and acronym large on a shared pad or tablet in real time, and queue the exact glossary hit visibly before the active partner reaches it.
@@ -124,7 +139,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When aligning an upgraded MT model using historical post-edits generated from a weaker predecessor system.
+    cue: Eval BLEU/COMET scores drop below the unaligned upgraded base model immediately after running standard DPO on historical MT post-edit logs.
     forbid: NEVER run standard DPO on legacy human post-edits from an older MT model after upgrading to a stronger base model.
+    unless: "Unless an automated reference-free QE filter proves every retained legacy post-edit strictly outperforms the upgraded base model's outputs."
+    instead: Filter legacy post-edits against current base-model outputs or apply anchored token-level preference optimization (e.g., StalePO) rather than vanilla DPO.
     why: Under the Stale Preference problem, the newer base model may already surpass the legacy post-edits; standard sequence-level DPO increases the likelihood of inferior legacy post-edits, erodes existing model quality, and lacks the per-token control needed to fix localized translation errors.
     proof: "StalePO: Anchored Token-Level Preference Optimization using Legacy Post-Edits in Machine Translation (arXiv:2609.16340v1): standard DPO degrades upgraded models on English-to-Hindi and English-to-Turkish localization data under the Stale Preference problem."
     src: http://arxiv.org/abs/2609.16340v1
@@ -136,7 +154,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Selecting between Transformer and recurrent NMT architectures or probing encoder hidden states for syntactic vs. lexical properties
+    cue: Transformer NMT outputs look fluent on lexical synonyms while subtly scrambling long-range agreement or nested clause attachments.
     forbid: DO NOT assume Transformer NMT encoders outperform recurrent NMT encoders on syntactic structure representation solely because they capture stronger lexical semantics.
+    unless: Unless controlled syntactic probing tasks on your exact trained Transformer checkpoints empirically outperform recurrent baselines.
+    instead: Run targeted syntactic probing benchmarks (e.g., structural tree-depth and agreement tests) before assuming Transformer encoders beat RNNs on syntax.
     why: Lexical semantic clustering in Transformer encoder hidden states does not automatically translate into superior syntactic representation; relying on Transformer encoders under the assumption of uniform syntactic superiority risks mischaracterizing or under-capturing underlying syntactic structure compared to recurrent encoders.
     proof: "An Intrinsic Nearest Neighbor Analysis of Neural Machine Translation Architectures (arXiv:1907.03885v1): intrinsic nearest-neighbor evaluation of encoder hidden states against word embeddings, WordNet entries, and syntactic structures showed Transformers are superior at lexical semantics but not necessarily better at capturing underlying syntax."
     src: http://arxiv.org/abs/1907.03885v1
@@ -148,7 +169,10 @@ walls:
     proof_mode: code_provable
     harness: sql_db_repro
     if: When upgrading glibc on a Linux host running PostgreSQL with locale-dependent functional indexes, regex character classes, or text CHECK constraints.
+    cue: Queries using lower(col) or ILIKE miss rows present in the base table after an OS minor-version patch despite pg_collation showing zero warnings.
     forbid: NEVER assume PostgreSQL collation version tracking protects functional indexes, CHECK constraints, or ILIKE queries from OS glibc upgrades.
+    unless: Unless all text indexes and CHECK constraints use deterministic C/C.UTF-8 or pinned ICU collations completely independent of OS glibc LC_CTYPE.
+    instead: Use ICU collations (provider = icu) or rebuild every functional index, CHECK constraint, and ILIKE-indexed column after any OS glibc upgrade.
     why: "PostgreSQL tracks version numbers for LC_COLLATE in pg_collation and pg_database, but does NOT version LC_CTYPE, which governs lower(), upper(), ILIKE, and [[:alpha:]]. When glibc reclassifies code points as letters or alters lower() mappings, functional indexes silently miss rows and stored data violates CHECK rules with zero mismatch warnings."
     proof: "Percona's glibc 2.28 vs 2.34 audit (Case 4) compared the full Unicode catalog across two nodes and showed unversioned LC_CTYPE drift changing lower() outputs and alphabetic classification, breaking lower(login) functional indexes and invalidating historical CHECK constraints forbidding letters without triggering any version warning."
     src: https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/
@@ -160,7 +184,10 @@ walls:
     proof_mode: code_provable
     harness: sql_db_repro
     if: When upgrading glibc beneath PostgreSQL range-partitioned tables whose partition key is a locale-collated text, varchar, char, or citext column.
+    cue: Queries return duplicate primary keys across adjacent partitions or sudden missing-row counts right after OS glibc minor updates.
     forbid: DO NOT rely on REINDEX DATABASE to repair PostgreSQL string-keyed range-partitioned tables after a glibc collation change.
+    unless: Unless the partition key uses the C/POSIX binary collation or ICU collations pinned at identical version across old and new hosts.
+    instead: Delete and reinsert misplaced rows through the parent partitioned table, or rebuild partitions via logical replication or pg_dump/pg_restore before reindexing.
     why: Rows stay physically located in the partition selected by the old glibc sort order at INSERT time, while partition pruning uses the live OS collation to pick which partitions to scan. Because REINDEX only rebuilds indexes inside existing partitions and never moves heap tuples between partitions, pruned queries silently return missing rows and new duplicates route to another partition.
     proof: "Percona's glibc 2.28-to-2.34 reproduction (Case 7) showed string 'waa000' sorted before boundary 'vz' under glibc 2.28 and after 'vz' under 2.34, causing partition pruning to skip the lower partition and hide existing rows until rows are manually deleted from old partitions and reinserted into the parent table."
     src: https://www.percona.com/blog/ten-ways-a-glibc-change-can-break-your-postgresql-cluster/
@@ -171,7 +198,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Localizing UI copy for grammatically gendered languages (such as Hebrew or Arabic) across platforms whose strings feed machine translation, text prediction, or spell-checking corpora.
+    cue: Female-addressed user prompts trigger masculine verb agreements or autocomplete suggestions defaulting to male pronouns in localized strings.
     forbid: DO NOT collapse grammatically gendered languages into a single masculine-default UI string stream when downstream MT, autocomplete, or spellcheck models train on those strings.
+    unless: Unless the copy is strictly isolated from NLP training corpora and uses genuinely epicene wording that avoids gendered inflection.
+    instead: Author gender-inflected UI variants using ICU MessageFormat gender selectors or gender-neutral phrasing, and tag corpus exports by grammatical gender metadata.
     why: Masculine-only UI strings exclude female users in direct interaction and poison the training/reference corpora used by MT, text prediction, and spell-checking, degrading linguistic accuracy across all downstream language technologies.
     proof: "Gilad Almosnino (Chairman of Hebrew Support Committee at Standards Institution of Israel, Localization Academy Podcast #36) on single-gender UI strings hurting both user inclusivity and downstream MT, text prediction, and spellcheck accuracy."
     src: https://www.youtube.com/watch?v=K3R6W20s29M
@@ -183,6 +213,7 @@ walls:
     proof_mode: informal_only
     geo: FR
     if: Presenting a new technical architecture, strategy proposal, or B2B platform to French or German senior stakeholders in initial evaluation meetings.
+    cue: "French or German buyers interrupt slide 2 ROI claims to ask 'How did you derive the underlying logic?'."
     forbid: "DO NOT open French or German executive pitches with US-style 'applications-first' ROI case studies and quick tactical demos before establishing conceptual logic."
     unless: Pitching operational US-founded startups or UK/Nordic product buyers who prefer concrete demos and immediate practical outcomes first.
     instead: "Use a 'principles-first' deductive structure: lay out the underlying theoretical framework, first-principles assumptions, and system logic before presenting practical case studies and ROI numbers."
@@ -198,6 +229,7 @@ walls:
     geo: global
     role: interpreter_translator
     if: Performing Machine Translation Post-Editing (MTPE) on dense technical, medical, or legal copy with complex syntax or domain jargon.
+    cue: "Post-editor spends more minutes untangling MT syntax or misses dropped 'non-' prefixes than translating fresh."
     forbid: DO NOT force-edit a structurally mangled or low-quality neural machine translation draft segment-by-segment assuming editing is always faster than translating fresh.
     unless: Light MTPE is explicitly contracted for low-risk internal gisting where stylistic accuracy is secondary.
     instead: Clear the segment and translate fresh from the source whenever untangling the MT draft takes more than one pass, and run targeted audits specifically for dropped negations and fluent AI hallucinations.
@@ -213,6 +245,7 @@ walls:
     geo: global
     role: interpreter_translator
     if: Needing to cough, clear your throat, or briefly signal your boothmate while live on a simultaneous interpreting console.
+    cue: Interpreter taps the latching main microphone ON/OFF toggle mid-turn instead of holding the cough mute button.
     forbid: DO NOT toggle the main microphone ON/OFF switch during an active turn instead of holding the momentary cough/mute button.
     unless: "You are completing a full scheduled turn handoff where the incoming partner's mic activates seamlessly on the relay console."
     instead: Hold down the spring-loaded cough button for the exact second needed—or execute a clean boothmate handoff—while keeping rustling paper, noisy jewelry, and vibrating phones away from the console mic.

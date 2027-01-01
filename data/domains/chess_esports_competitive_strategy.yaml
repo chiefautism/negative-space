@@ -1,5 +1,6 @@
 domain: chess_esports_competitive_strategy
 pillar: 04-strategy-and-institutions
+env: kind
 title: Chess, Esports & Competitive Play
 focus: Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Formalizing worst-case game-tree depth, FIDE 75-move/fivefold-repetition draw termination rules, or fuzz-testing chess state engines.
+    cue: State-space bounds compute 150 * 118 - 1 = 17,699 without verifying color-to-move parity across consecutive pawn-move or capture resets.
     forbid: NEVER use the naive arithmetic segment bound of 17,699 or 17,700 plies as the maximum legal chess game length under the 2023 FIDE Laws.
+    unless: Modeling variant rulesets that omit the mandatory 75-move automatic draw or allow different promotion/capture segment counts.
+    instead: Bound FIDE 75-move/fivefold-repetition worst-case chess length at 17,697 plies (150 * 118 - 3) accounting for the three mandatory color-parity shifts.
     why: Partitioning at pawn moves and captures yields at most 118 segments of <=150 plies, but every color change between successive segment endpoints sacrifices one ply; ignoring the mandatory minimum of three color parity transitions overestimates the legal maximum by 2 plies.
     proof: "The maximum length of a chess game under the 2023 FIDE Laws (arXiv:2608.14762v1): proving that a 118-segment game incurs at least three endpoint color changes tightens the prior 17,699 arithmetic bound to the exact optimum of 150 * 118 - 3 = 17,697 plies, where all 16 pawns make six single-rank moves and promote."
     src: http://arxiv.org/abs/2608.14762v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Decomposing independent endgame sub-positions, analyzing tempo battles, or proving exact theoretical values in pawn and piece endgames.
+    cue: Decomposition scripts sum piece-count or pawn-tempo integers across Zugzwang sub-games where whoever moves first immediately loses.
     forbid: DO NOT evaluate chess endgames using purely integer, additive, or loop-free Combinatorial Game Theory valuations.
+    unless: Every independent endgame sub-position is proven strictly loop-free and Zugzwang-free with pure integer number values.
+    instead: Use loopy Combinatorial Game Theory (switches, infinitesimals, atomic weights) or exact endgame tablebases rather than scalar integer sums.
     why: Mutual Zugzwang and local tactical threats create initiative-dependent swings (switches and tinies) and repeating move cycles (loopy games) rather than well-ordered integer advantages, causing additive scalar material heuristics to misjudge the side with the winning move.
     proof: "On numbers and endgames: Combinatorial game theory in chess endgames (arXiv:math/9905198v1): constructs mutual Zugzwang positions and standard pawn endgames (referencing Euwe and Hooper) exhibiting fractional values, switches, tinies, and loopy games."
     src: http://arxiv.org/abs/math/9905198v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Analyzing theoretical winning/drawing outcomes or embedding computational trees into unbounded infinite chessboards.
+    cue: Proof sketches assert a forced win in infinite chess by exhibiting a winning response only against recursive or algorithmically generated defenses.
     forbid: DO NOT equate winning under deterministic computable strategies with an actual game-theoretic win in infinite chess positions.
+    unless: The position is restricted to finite-width sub-boards or explicitly models players restricted to Turing-computable strategies.
+    instead: Distinguish computable-strategy win proofs from unrestricted game-theoretic win proofs by checking whether non-computable escapes exist on infinite boards.
     why: Unbounded board geometry allows Black to exploit non-computable escape paths that defeat every deterministic computable White strategy while still leaving no computable counter-strategy, creating a formal separation between computable playability and true game-theoretic value.
     proof: "Transfinite game values in infinite chess (arXiv:1302.4377v2): embedding trees into infinite chess produces a computable position that is a forced win for White if players are restricted to deterministic computable strategies, yet is a draw without that restriction."
     src: http://arxiv.org/abs/1302.4377v2
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: lean4_math
     if: Bounding search depth, ranking forced wins, or proving termination complexity in 2D or 3D infinite chess variants.
+    cue: Termination arguments assume any infinite-board forced win has finite mate-in-N depth or cannot exceed omega^3 countdown steps.
     forbid: NEVER impose finite-horizon mate-in-N or omega^3 ordinal bounds on general infinite chess game trees.
+    unless: Board coordinates or piece placement are bounded within a finite region where total reachable legal positions are finite.
+    instead: Model transfinite game values up to omega^4 in 2D and arbitrary countable ordinals in 3D when proving termination or ranking infinite chess positions.
     why: Because an unbounded board lets defenders delay defeat across nested transfinite countdowns (reaching omega^4 in 2D and every countable ordinal in 3D), any fixed finite depth limit or low transfinite cap fails to certify forced wins or losses.
     proof: "A position in infinite chess with game value ω^4 (arXiv:1510.08155v1) & Transfinite game values in infinite chess (arXiv:1302.4377v2): constructs a 2D infinite chess position with ordinal value omega^4 (beating prior omega^3 bounds) and proves 3D infinite chess realizes every countable ordinal up to true omega_1."
     src: http://arxiv.org/abs/1510.08155v1
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Playing K+B+N vs K on an odd-dimension board variant (e.g., 7×7) even with the 50-move rule disabled
+    cue: On a 7x7 board, all four corners share light squares while the attacking side holds a dark-squared Bishop.
     forbid: "NEVER attempt to force checkmate with King, Bishop, and Knight on an odd-sized square board when the Bishop's color cannot attack the corners"
+    unless: The board has at least one even dimension (yielding opposite-colored corners) or the Bishop matches the corner square color.
+    instead: "Check corner square colors against the Bishop's square color on odd-sized M x N boards before playing for a K+B+N win instead of an immediate draw."
     why: King, Bishop, and Knight can only force checkmate in a corner square controlled by the Bishop; on odd-sized square boards all four corners share the same color, so a wrong-color Bishop has zero mating corners and mate cannot be forced.
     proof: Tablebase confirmation for KBN vs K on M×N boards showing mate is impossible on 7×7 with a wrong-color Bishop, while 10×10 requires up to 47 moves and 16×16 up to 93 moves
     src: https://chess.stackexchange.com/questions/1432/kbn-vs-k-checkmate-on-nonstandard-boards
@@ -75,7 +91,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When rapid pattern recognition fails to yield a clear plan and per-move deliberation time climbs past your baseline cadence
+    cue: Move timer passes double your average cadence while you repeatedly re-verify the same noisy variations without finding a clean plan.
     forbid: DO NOT continue grinding brute-force calculation past an intuitive impasse on a single turn assuming extra deliberation improves move quality
+    unless: You are calculating a concrete forced checkmate or narrow tactical sequence where verifying one critical branch settles the game.
+    instead: Cap single-move deep calculation when no tactical refutation appears within target time, and select the structurally sound front-runner to preserve clock.
     why: "Holding objective complexity, alternative distinctiveness, and clock pressure fixed, prolonged deliberation reflects subjective inability to grasp the position's structure; extended rational search past that cognitive boundary yields worse accuracy while starving future turns of clock."
     proof: Sunde, Zegners, and Strittmatter (PNAS, 2026) matched professional tournament move timestamps against engine benchmarks across configurations against the same opponents and found longer deliberation correlates with worse move quality holding objective difficulty constant; Anderson et al. (2017, Fig. 13) similarly showed FICS moves with >=20s left blunder ~4% when played near-instantly vs >8% when spending >3s.
     src: https://www.lmu.de/en/newsroom/news-overview/news/complex-decisions-the-faster-the-better-0a3aafcb.html
@@ -86,7 +105,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When reaching a theoretically memoryless tactical or endgame state via an unexpected move order or right after a distracting opponent threat
+    cue: Your mental candidate list fixates exclusively on the quadrant where the opponent just moved while ignoring an unguarded tactical motif elsewhere.
     forbid: "DO NOT evaluate a transposed or recurring position solely through the attentional framing induced by your opponent's immediately preceding move"
+    unless: The preceding move directly created a forcing tactical threat or check that uniquely dictates the immediate legal replies.
+    instead: Reset evaluation on transposed positions by running a fresh board-wide king-safety, hanging-piece, and candidate-move scan independent of the last move.
     why: Although the game state is formally Markovian, the preceding move dictates which board features appear psychologically salient (Einstellung effect), producing large systematic swings in blunder probability on the exact same board configuration.
     proof: "Anderson, Kleinberg, and Mullainathan (2017, ACM TKDD 11(4):45, Section 5 & Fig. 14) compared identical recurring <=6-piece positions (>=50 occurrences per preceding move) and found the opponent's immediately preceding move l vs m shifted empirical blunder rates |s_l(P)-s_m(P)| by >=0.05 in >10% of positions and >=0.20 in >1% of positions."
     src: https://sendhil.org/wp-content/uploads/2019/08/Publication-13.pdf
@@ -97,7 +119,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When at intermediate clock reserves in the middlegame and deep variations look noisy despite your intuitive front-runner remaining unchanged
+    cue: Remaining clock sits in the middle third of the game while you spend minutes comparing two near-equal lines whose top move never changes.
     forbid: NEVER allocate deep mid-game clock time purely because candidate lines show high evaluation variance when the shallow top move already holds
+    unless: A critical branching choice exhibits genuine multi-hundred-centipawn divergence between candidate lines where deep calculation resolves the gap.
+    instead: Invest deep clock only when expected evaluation swing between top candidate moves exceeds the time-cost curve, otherwise play the stable top choice.
     why: "The win-probability cost of spending clock accelerates nonlinearly as remaining time T drops, yet humans trigger long thinks off perceived variance E[Delta U_C] even when true Delta U_C=0 and spend slowest at intermediate T rather than scaling down monotonically."
     proof: "Russek et al. (2025, Cognitive Science 49(10):e70119, analyzing 5.17M of >12M online chess games across plies 15-75) showed move times rise concavely with expected computation variance E[Delta U_C] even when true computation gain Delta U_C=0 (Fig. 6), while empirical win-probability cost V_tc(T,U) is convex in time spent and humans burn slowest moves non-monotonically at intermediate T (Section 7.2)."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12553403/
@@ -108,7 +133,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When comparing winning lines that differ sharply in lookahead depth-to-mate or defending against an opponent choosing from complex branches
+    cue: Players pass up a clean mate-in-3 for a messy queen-trade sacrifice that looks winning on paper but doubles calculation depth.
     forbid: DO NOT assume increased subgame complexity merely adds symmetric noise around optimal selections when humans evaluate winning vs losing lines
+    unless: You are evaluating against a minimax-optimal engine or tablebase oracle with zero depth-dependent human satisficing error.
+    instead: Prefer shorter-depth, lower-branching forcing conversions in won positions and model human satisficing error rates rather than symmetric noise.
     why: Experienced players sequentially satisfice rather than maximize; higher complexity disproportionately suppresses objectively winning moves while raising the selection probability of losing moves, and making one winning move complex shifts choices to other winning moves.
     proof: Salant and Spenkuch (2023, NBER WP 30002) across 226,955,095 Lichess endgame decisions (4.6B alternatives, 237,232 players) and a ~4,000-player experiment showed +1 SD in depth raises evaluation errors +9.0 p.p., lowers W-move choice (-0.775 p.p./100 depth), and raises L-move choice (+0.014 to +0.034), rejecting maximization (p<0.05) for >80% of 61,337 high-volume players.
     src: https://www.nber.org/system/files/working_papers/w30002/w30002.pdf
@@ -119,7 +147,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When converting a won position and comparing two winning moves of comparable depth-to-mate that differ in opponent legal reply count
+    cue: Analysis rejects a clean forcing move solely because the defender has six passive legal retreats instead of two, opting for a narrower but riskier line.
     forbid: DO NOT discard an objectively winning line merely because it grants a losing opponent a wider branching factor at fixed depth-to-mate
+    unless: The wider opponent reply tree introduces sharp counterplay that raises your own calculation depth or creates hidden stalemate/perpetual traps.
+    instead: Select winning moves primarily by minimizing your own calculation depth and tactical blunder risk rather than penalizing opponent reply breadth.
     why: Depth-to-mate assumes minimax-optimal stalling by the defender, whereas noisy real opponents with more legal replies are statistically more likely to stumble into a suboptimal defense that shortens the conversion.
     proof: Salant and Spenkuch (2023, NBER WP 30002, Table 3 cols. 3-6) across 213,902,320 W-move observations showed raw opponent width correlates positively with game length (+0.731 moves), but controlling for depth-to-mate reverses the sign to -0.093 subsequent moves per unit width (SE 0.001) on W-moves while vanishing (+0.002) on L-moves.
     src: https://www.nber.org/system/files/working_papers/w30002/w30002.pdf
@@ -130,7 +161,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When calibrating live-service balance frameworks across distinct skill brackets (casual ladder, top 0.1% solo queue, and franchised pro leagues)
+    cue: "Balance patch notes cite a champion's 50% pro win rate to deny nerfs despite 92% pick/ban Presence, or nerf a 49%-WR fan favorite over popularity."
     forbid: DO NOT trigger esports balance changes from raw win-rate thresholds in elite/pro tiers or from raw pick-rate thresholds in casual/average tiers
+    unless: Pro-play match samples span multiple patches with zero targeted draft bans, or a low-tier pick rate spikes exclusively right after a numerical buff.
+    instead: Use win-rate thresholds gated by minimum sample size in casual/average brackets and draft Presence (Pick + Ban) plus Ban-rate triggers in Elite and Pro.
     why: In lower tiers popularity reflects comfort rather than strength, whereas in elite and pro play small sample sizes and coordinated draft counter-picking compress win rates toward 50%—leaving draft Presence (Pick+Ban) as the primary distortion-free power signal.
     proof: "Riot Games' Champion Balance Framework (2019) explicitly excludes pick rate as a power metric below the top 0.1% (citing Yasuo and Lee Sin popularity stability) while replacing win-rate triggers with 45% Ban Rate in Elite play and 90% single-patch or 80% consecutive-patch Presence in Pro play (vs 54.5%-52.5% WR / 49% floor in Average play)."
     src: https://www.leagueoflegends.com/en-au/news/dev/dev-champion-balance-framework/
@@ -141,7 +175,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a character reaches 80-90% draft Presence in coordinated professional play while remaining balanced or weak (~47-49% WR) in solo queue
+    cue: A champion suffers three consecutive stat nerfs at 46-48% solo-queue win rate because coordinated pro teams still lock it at >85% Presence.
     forbid: "NEVER pair an 'overpowered in ANY bracket triggers nerfs' rule with an 'underpowered in ALL brackets triggers buffs' rule without removing pro-skewed mechanics"
+    unless: A temporary championship-patch nerf is explicitly paired with a scheduled post-tournament kit rebalance restoring solo-queue agency.
+    instead: Pair bracket-specific nerf triggers with targeted mechanical reworks that strip pro-exclusive coordination hooks before tuning solo-queue numbers.
     why: "The asymmetric ANY-nerf / ALL-buff ratchet creates a one-way 'pro-play jail' where pro-coordinated utility keeps triggering nerfs that gut solo-queue viability without ever qualifying for compensating buffs until the kit is mechanically reworked."
     proof: "Riot Games' Champion Balance Framework (2019) defines a champion as overpowered if it crosses the top threshold for ANY of four audiences (Average, Skilled, Elite, Pro 80-90% Presence) while requiring ALL audiences below bottom thresholds (49% WR / 5% Presence) to count as underpowered, leaving pro-skewed kits exposed to repeated nerfs at sub-50% solo-queue win rates."
     src: https://www.leagueoflegends.com/en-au/news/dev/dev-champion-balance-framework/
@@ -154,6 +191,7 @@ walls:
     geo: global
     role: esports_coach
     if: A competitive player finishes an intense multi-hour FPS or MOBA block feeling warmed up and faster, and wants to keep grinding ranked solo-queue without breaks.
+    cue: Click speed feels snappy late in the block yet unforced mechanical whiffs, missed skillshots, and early ego peeks double.
     forbid: DO NOT keep queuing consecutive ranked matches or scrims simply because your reaction speed feels heightened after a long session.
     unless: Scheduled official tournament best-of-5 series with fixed stage rules, where brief physiological resets between maps replace full block breaks.
     instead: Enforce mandatory off-screen breaks between blocks, cap continuous high-intensity play, and end ranked sessions immediately when unforced impulse errors or over-peeks appear.
@@ -169,6 +207,7 @@ walls:
     geo: global
     role: esports_coach
     if: A roster gets stomped early in a 90-to-120-minute scheduled scrim block and players ask to remake the map or start ego-challenging 1v1s to salvage scoreboard pride.
+    cue: "Players call 'gg go next' down early rounds and start dry-peeking aim duels instead of running the block's set utility."
     forbid: "NEVER allow players to reset a losing scrim lobby early or abandon the block's tactical focus to chase ego duels and scrim win-rate."
     unless: Unplayable server crash, routing packet-loss failure, or a mutually agreed short micro-drill restart specifically practicing opening pistol/level-1 setups.
     instead: Set one explicit tactical focus per scrim block (such as post-miss rotations or default setups), play out full losing blocks without resetting, and log a 1-page review doc of what broke.
@@ -184,6 +223,7 @@ walls:
     geo: global
     role: chess_coach
     if: A player finishes a rapid or classical game and immediately launches Stockfish or clicks automated Game Review to scan blunder icons and top computer arrows.
+    cue: Player quotes engine centipawn drops immediately after a match yet cannot name why they rejected the human plan on board.
     forbid: NEVER turn on Stockfish or automated game-review accuracy graphs before completing an unassisted manual postmortem of your critical turning points.
     unless: Quickly verifying a single concrete forced checkmate or one-move mouse-slip at the end of a casual 1-minute bullet session with no strategic turning points.
     instead: "Select the 2 to 3 turning points where you spent time or felt uncertain, write down your in-game thoughts, candidate moves, and verdict without any engine (e.g., Studer's 3-Why Method), then verify blind spots with Stockfish last."
@@ -198,7 +238,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Verifying whether a target board configuration is legally reachable via backward-chaining or retrograde un-moves.
+    cue: Retrograde solver prunes a reachability branch immediately because a bishop or queen stands on a ray in the final diagram without testing un-captures.
     forbid: NEVER treat temporary piece obstructions as permanent spatial blocks when pruning candidate move histories in retrograde chess analysis.
+    unless: The blocking piece sits on an unmoved home square corroborated by intact castling rights or pawn structure that makes vacation mathematically impossible.
+    instead: Allow un-captures, un-promotions, and piece-retreat un-moves to clear blocking squares when enumerating candidate retrograde chess paths.
     why: In retrograde state space, squares or diagonals blocked in the terminal position may have been vacated earlier by captures, retreats, or un-promotions; assuming static present obstructions held permanently prunes valid legal pathways and yields false impossibility proofs.
     proof: "RetroChessBench: A Benchmark for Reconstructing and Proving Chess Histories (arXiv:2610.39341v1): failure-mode analysis shows frontier solvers repeatedly reject legal chess histories by misclassifying temporary piece obstructions as permanent."
     src: http://arxiv.org/abs/2610.39341v1
@@ -211,6 +254,7 @@ walls:
     geo: global
     role: chess_coach
     if: A tournament player calculates a sharp middlegame complication by trying to read each candidate branch once to the end without ever revisiting the root position.
+    cue: Clock ticks down >10 minutes on one deep variation while obvious intermediate checks at move two go completely unverified.
     forbid: "DO NOT enforce Kotov's rigid single-pass, no-backtracking tree calculation when comparing complex tactical alternatives in practical games."
     unless: Linear forcing check-capture sequences where the opponent has only one or two legal replies per ply and returning to the root wastes clock.
     instead: List all plausible candidate moves upfront before calculating, eliminate clear tactical refutations by exclusion, compare surviving moves side-by-side, and return freely to the root to verify quiet prophylactic replies.
@@ -226,6 +270,7 @@ walls:
     geo: global
     role: chess_coach
     if: A student reviews Lucena or Philidor rook endgames passively in a book or SRS deck and assumes they can convert winning endgames in hour 4 of a tournament game.
+    cue: Player recites textbook rook-endgame rules cleanly yet drops half a point when defending a slight pawn-structure twist.
     forbid: DO NOT end endgame preparation at passive recognition of textbook diagrams without playing messy practical endgames out against full resistance.
     unless: Early beginners under 1000 Elo who still need basic checkmate geometries and elementary king-and-pawn opposition rules before practical sparring.
     instead: "Pair endgame study manuals with active 'playing out' sessions from real tournament endgames against a sparring partner or max-defense engine until conversion technique holds under clock pressure."

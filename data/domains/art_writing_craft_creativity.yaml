@@ -1,5 +1,6 @@
 domain: art_writing_craft_creativity
 pillar: 05-media-and-craft
+env: wicked
 title: Writing, Storytelling & Craft
 focus: "Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees"
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a copyright proprietor licenses a company to press physical copies (such as LP records) solely for bundled promotional sale with another product and those copies reach downstream retailers.
+    cue: "License agreement relies solely on copyright notice wording ('for promotional bundle only') without binding the licensee to police retail diversion."
     forbid: "DO NOT rely on copyright infringement claims or a \"premium-only\" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies."
+    unless: The reseller is making unauthorized new copies or distributing counterfeit pressings outside the lawfully sold physical units.
+    instead: Enforce downstream channel and bundling restrictions via direct contractual covenants, liquidated damages, and termination rights against the licensee—not copyright.
     why: Under 17 U.S.C. § 1, once the copyright proprietor has sold or disposed of authorized individual copies, copyright law grants no further control over their use or disposition; a downstream buyer who unbundles and resells those copies without making new copies is not liable for copyright infringement, leaving an unpleaded contract claim against the licensee as the only avenue.
     proof: Burke & Van Heusen, Inc. v. Arrow Drug, Inc., 233 F. Supp. 881 (E.D. Pa. 1964)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a comic or periodical publisher grants wholesalers full credit for unsold dated issues on return and relies on printed magazine legends prohibiting non-authorized resale.
+    cue: Wholesalers return only stripped magazine covers for credit while offloading intact coverless bodies to local waste-paper brokers.
     forbid: DO NOT allow wholesalers to sell cover-removed returned comics or periodicals to waste-paper dealers intact if you intend to prevent secondhand reading-market resale.
+    unless: Contracted wholesalers physically shred or pulp returned periodicals prior to transfer rather than selling intact stripped copies.
+    instead: Require wholesalers to shred or pulp stripped returns before waste-paper transfer, and audit destruction certificates rather than relying on cover legends.
     why: "A secondhand dealer who purchases cover-removed comics from waste-paper dealers cannot be enjoined from reselling them as reading material: the Third Circuit affirmed denial of injunctive relief across all six pleaded theories—conversion of literary property, trademark infringement, copyright infringement, unfair competition, violation of the printed legend, and invasion of privacy."
     proof: Independent News Co., Inc., National Comics Publications, Inc., Superman, Inc. v. Harry Williams, 293 F.2d 510 (3d Cir. 1961)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an author or composer assigns rights in a musical or literary work to a publisher in exchange for royalties and the publisher files the copyright registration.
+    cue: "Publishing contract reads 'assigns all right, title, and interest worldwide' in exchange for royalties while leaving registration and enforcement solely to publisher."
     forbid: NEVER assign all copyright ownership in a creative work to a publisher in exchange for royalties while leaving copyright registration solely to the publisher if you expect to sue infringers yourself.
+    unless: The publishing contract grants the creator reversion/enforcement standing or the publisher joins directly as co-plaintiff on the registered work.
+    instead: Retain beneficial/legal co-ownership or include an explicit right-to-sue and mandatory publisher-joinder covenant in the publishing agreement.
     why: Assigning underlying ownership rights in exchange for a royalty stream deprives the creator or their estate of clear legal title, creating a threshold Copyright Act standing barrier when the author or estate later attempts to sue third-party infringers by relying on the registration filed by the publisher.
     proof: Ronald Louis Smith, Jr. v. Harry Wayne Casey, No. 13-12351 (11th Cir. 2014)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an author executes a written assignment transferring a one-half ownership interest in a novel (e.g., Drums of Fu Manchu) to a spouse.
+    cue: Tax plan assigns 50% of future book royalties to a non-writing spouse purely by written assignment deed to split income-tax brackets.
     forbid: "NEVER assign a fractional ownership interest in a literary work to a spouse to split royalty income without an arm's-length contractual bargain."
+    unless: The transfer occurs as a documented gift with gift-tax reporting accepted and zero expectation of shifting income-tax liability via assignment.
+    instead: "Execute a bona fide arm's-length entity or partnership structure where the spouse contributes verifiable capital or contractually obligated services."
     why: "The transfer is treated as an anticipatory assignment of income—failing to shift income tax liability away from the author on the book's royalties—and simultaneously remains subject to federal gift tax on the transferred interest, producing both full income taxation and gift tax exposure."
     proof: Rohmer v. Commissioner (U.S. Tax Court, 1954), citing Sax Rohmer, 14 T.C. 1467 (1950)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an author assigns a literary property interest to a spouse who assisted with writing the book and later claims those services offset federal gift tax.
+    cue: Gift-tax defense rests on informal testimony about a spouse typing manuscripts or giving editorial feedback with no contemporaneous services contract.
     forbid: "NEVER rely on a spouse's informal editorial, research, or secretarial help as retroactive consideration for an IP assignment unless a contemporaneous contract expressly requires those services."
+    unless: A contemporaneous written agreement explicitly obligates the spouse to render specified services as bargained-for consideration for the share.
+    instead: "Execute a written employment or co-authorship contract specifying the spouse's concrete deliverables and compensation before work begins."
     why: "Nothing counts as legal consideration unless bargained for and intended as such by both parties; when the written IP assignment omits any contractual requirement that the spouse perform services, the Tax Court treats the spouse's help as gratuitous aid in a partner's profession and taxes the assignment as a gift."
     proof: Rohmer v. Commissioner (U.S. Tax Court, 1954)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a publishing house hires a series editor-in-chief under a written contract and issues marketing copy advertising the editor's complete autonomy over author selection."
+    cue: "Prospectus touts the series editor's 'untrammeled choice' of authors while the editor hires writers orally without publisher countersignatures."
     forbid: "NEVER boast in a public promotional prospectus that an editor-in-chief has \"untrammeled choice\" in selecting authors while privately denying the editor authority to bind the publisher to pay them."
+    unless: All external promotional copy and author engagement letters expressly disclose that contracts are binding only upon publisher countersignature.
+    instead: "State explicit written budget caps and countersignature rules in both the editor's contract and any public prospectus or author engagement letters."
     why: "Publicly announcing that the editor-in-chief has untrammeled authority to select authors backs up the editor's oral engagements of writers on the publisher's behalf; once manuscripts are delivered and partially typeset or plated, the publisher faces direct assumpsit lawsuits for author fees despite asserting no contractual privity."
     proof: Buchholtz v. Barrie, Superior Court of Pennsylvania (1908)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Placing non-artist collector or estate secondary-market inventory on consignment with a leveraged art gallery.
+    cue: "Gallery asks a collector to sign a standard 'artist consignment' form while carrying an active bank credit line secured by 'all inventory'."
     forbid: NEVER consign collector-owned artworks to a debt-financed gallery without filing a UCC-1 financing statement, assuming artist-trust laws cover you.
+    unless: The consignor is the original living artist qualifying under an applicable state statutory artist-consignment trust law (e.g., NY ACAL § 12.01).
+    instead: File a properly perfected UCC-1 financing statement naming the gallery as debtor and obtain subordination waivers from blanket-lien lenders before delivery.
     why: Under UCC Article 9, commercial consignments not covered by state artist-consignment trust statutes are treated as unperfected security interests; if the gallery files bankruptcy, its blanket-lien bank can sweep up consigned paintings as gallery inventory ahead of the true owner.
     proof: "Washington Journal of Law, Technology & Arts analysis of the Salander-O'Reilly Galleries collapse details how NY Arts and Cultural Affairs Law § 12.01 protects artist-consignors via a statutory trust (strengthened after Salander commingled sale proceeds), whereas non-artist collectors and dealers remain exposed to gallery creditors under UCC Article 9 unless protected by a UCC-1 filing."
     src: https://digitalcommons.law.uw.edu/cgi/viewcontent.cgi?article=1219&context=wjlta
@@ -92,7 +114,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Drafting admissions essays, abstracts, or persuasive prose where writers reach for erudite synonyms or decorative fonts.
+    cue: "Draft relies on SAT-style synonyms ('utilize', 'ameliorate', 'myriad') or ornate display fonts that slow your own first read-aloud."
     forbid: DO NOT substitute longer, rarer thesaurus words or stylized fonts to make prose sound authoritative or intellectual.
+    unless: The audience is evaluating intentional artistic typography or a specialized technical term has no plain-language equivalent.
+    instead: Use plain, exact domain words, short active sentences, and clean serif/sans-serif typography so readers process complex ideas effortlessly.
     why: Needless lexical or typographic complexity degrades cognitive processing fluency, and readers unconsciously misattribute that reading friction to lower author intelligence—reversing only if an obvious external fault like low printer toner takes the blame.
     proof: "Daniel Oppenheimer's 2005 Applied Cognitive Psychology study (DOI: 10.1002/acp.1178) across 5 experiments (graduate applications, sociology abstracts, Descartes translations, Times New Roman vs. italicized Juice font, and low printer toner) found needless complexity lowered author intelligence ratings."
     src: https://www.sciencedaily.com/releases/2005/10/051031075447.htm
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Editing high-ticket, B2B, or direct-response pages where stakeholders demand trimming word counts below ~350 words.
+    cue: Stakeholders demand cutting technical proof and case specifics down to a two-sentence slogan on a high-ticket B2B landing page.
     forbid: "DO NOT cut persuasive product or B2B copy down to brief slogans under the assumption that \"nobody reads long copy.\""
+    unless: The product is an impulse commodity purchase with zero technical differentiation, minimal price risk, and single-click recognition.
+    instead: Structure long-form copy (>350 words) with scannable subheads, proof tables, and specific buyer objections answered while keeping a crisp executive lead.
     why: While ~90% of casual readers skip body copy regardless of length, the remaining ~10% are high-intent prospects who require specifics to convert; short copy starves serious buyers and forfeits the substantive-importance signal conveyed by length.
     proof: Ogilvy on Advertising reports that across direct-response split-run tests (invented by Richard Stanton), long copy—explicitly over 350 words in B2B—consistently outsells short copy even though <10% of publication readers read B2B body copy.
     src: https://www.ryandelaney.co/book-notes/ogilvy-on-advertising-david-ogilvy
@@ -114,7 +142,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When screening historical paintings with in situ p-XRF where detected inorganic elements (lead, iron, titanium, zinc) appear plausibly period-appropriate.
+    cue: "Authentication report cites only bulk p-XRF elemental compatibility ('lead and iron present') with zero polymorph, particle, or binder analysis."
     forbid: NEVER treat bulk elemental compatibility from portable XRF alone as proof of historical pigment authenticity without SEM-EDX particle-morphology or XRD polymorph checks.
+    unless: An unmistakable anachronistic element (such as cadmium or titanium in a pre-1800 canvas) already proves non-period origin negatively.
+    instead: Pair p-XRF elemental screening with micro-Raman or XRD for crystal polymorphs, SEM-EDX for particle morphology, and FT-IR/GC-MS for organic binders.
     why: p-XRF identifies only atomic elements, missing crystal polymorphs, organic synthetic binders/resins, and particle-size distributions that distinguish coarse hand-ground historical pigments from uniform modern industrial milling.
     proof: "Rosa & Lazzari (Heritage 2026, 9(10):394): structured cultural-heritage forensic workflow shows in situ p-XRF must be paired with Raman/XRD for polymorph identification and SEM-EDX to separate manual grinding from modern industrial particle shape/size distributions, plus GC-MS/FT-IR for binders."
     src: https://www.mdpi.com/2571-9408/9/10/394
@@ -127,6 +158,7 @@ walls:
     geo: global
     role: screenwriter
     if: Resolving an Act 3 climax or pulling a protagonist out of a seemingly inescapable Act 2 corner
+    cue: Draft resolves the climax via a sudden ally, device, or coincidence whose origin and cost were never planted in Act 1.
     forbid: NEVER drop an un-foreshadowed Act 3 rescue, hidden gadget, or lucky coincidence to save the protagonist when no Act 1 setup established its origin and cost.
     unless: An explicit absurdist or cosmic-irony satire whose deliberate thematic point is unearned external intervention rather than protagonist agency.
     instead: "Restrict lucky coincidences strictly to getting characters INTO trouble (never out of it), and embed the origin of any decisive Act 3 payoff directly inside the initial Act 1 setup via Rossio's Anthropic Principle."
@@ -142,6 +174,7 @@ walls:
     geo: global
     role: screenwriter
     if: Receiving studio, showrunner, or developmental editorial notes that the third act fails to land emotionally or feels unearned
+    cue: Notes keep calling Act 3 flat or unearned even after you punch up the final battle, while Act 1 lacks a clear protagonist flaw or thematic question.
     forbid: NEVER try to fix a flat, contrived, or emotionally hollow Act 3 climax solely by rewriting the final 25 pages with bigger spectacle or last-minute twists.
     unless: Act 1 and Act 2 setups are already structurally verified and only the runtime trimming or shot-order pacing of the final sequence needs tightening.
     instead: "Audit Act 1 to verify whether the protagonist's flawed core belief (\"anti-theme\"), personal stakes, and payoff setups were planted properly, and repair the Act 1 root cause first."
@@ -155,7 +188,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Evaluating beta-reader or critic claims that a female protagonist sounds male-written due to swearing, pop-culture references, or blunt banter.
+    cue: "Beta notes critique 'sounds like a guy wrote this' without pointing to any contradiction in the character's established voice or motives."
     forbid: "DO NOT rewrite a cross-gender character's voice solely on unblinded \"sounds written by a man/woman\" critiques without running an anonymous or pen-name blind test."
+    unless: "Critics cite specific textual inconsistencies against the character's established background rather than generic author-gender stereotypes."
+    instead: Run blind beta reads removing author gender cues (or swap a pen name) and evaluate dialogue specifically against character backstory and stakes.
     why: Unblinded critics frequently project authorial gender assumptions onto prose rather than reacting to actual textual craft, causing authors to sand down authentic character voice to satisfy biased expectations that vanish under blind submission.
     proof: "Creative-writing classroom blind-submission experiments demonstrating critics' consistent failure to identify author sex from anonymous prose, alongside the female pen-name test diagnostic."
     src: https://writing.stackexchange.com/a/40950
@@ -166,7 +202,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Planting a critical plot object early in written prose without telegraphing its later payoff to attentive readers
+    cue: Early chapter pauses for two sentences to describe a single specific object that plays no immediate role in the current scene.
     forbid: "NEVER mention a lone Chekhov's Gun prop in prose expecting it to hide in the background as it would in film set dressing"
+    unless: The story intentionally foregrounds the object as an overt mystery clue or ticking clock for dramatic tension.
+    instead: Bury critical plot props alongside 2–4 equally weighted mundane or thematic decoy details tied naturally to character action.
     why: "Written prose has no peripheral background layer—every detail typed onto the page sits directly in the reader's foreground spotlight, so an isolated object reads as an obvious signpost unless surrounded by 2-4 comparably weighted symbolic details or used to subvert expectations."
     proof: "Writing.SE discussion 'How do I hide Chekhov's Gun?' contrasting visual film background props against prose where every named detail occupies reader attention unless camouflaged among 2-4 symbolic decoys."
     src: https://writing.stackexchange.com/questions/43486/how-do-i-hide-chekhovs-gun
@@ -179,6 +218,7 @@ walls:
     geo: global
     role: screenwriter_editor
     if: Beginning a structural rewrite on a 100-to-120 page script or full novel draft after receiving developmental notes
+    cue: "You find yourself polishing dialogue cadence on page 4 when structural notes haven't even decided whether Scene 12 survives the rewrite."
     forbid: NEVER start a major second-draft rewrite by opening the script or manuscript at Page 1 and tweaking lines sequentially from start to finish.
     unless: Conducting a final copyedit or production Dialogue Polish after story structure and scene order are already picture-locked.
     instead: Print or export an outline pass, list global structural objectives (e.g., deepening an Act 2 rivalry), jump directly to the scenes serving each goal, or retype broken sequences from a blank page.
@@ -194,6 +234,7 @@ walls:
     geo: global
     role: book_editor
     if: "Drafting or line-editing novel scenes to convey character reactions, routine transitions, or emotional beats under the \"show, don't tell\" maxim"
+    cue: Every paragraph contains clenched jaws, narrowed eyes, or hitched breaths to signal routine mood shifts that one crisp summary line could cover.
     forbid: "NEVER interpret \"show, don't tell\" so literally that you translate every minor emotion and transition into repetitive physical micro-twitches like jaw clenches, narrowed eyes, and hitched breaths."
     unless: Writing a silent high-tension beat where physical micro-behaviors deliberately contradict spoken dialogue to create visible subtext.
     instead: Reserve real-time scenic showing for high-stakes dramatic clashes and use crisp, evocative telling to compress routine transitions and sharpen emotional rhythm.
@@ -207,7 +248,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Writing an Iconic Character whose appeal rests on a fixed, larger-than-life personality acting as a catalyst or walking MacGuffin across episodic entries.
+    cue: Draft forces a larger-than-life catalytic rogue to deliver earnest self-reflection speeches that strip away their signature unpredictability.
     forbid: "DO NOT force a permanent internal character arc onto a catalytic \"Iconic Character\" protagonist."
+    unless: The work is a deliberately finite, single-story tragedy or deconstruction designed to dismantle and retire the iconic persona.
+    instead: Keep the catalytic Iconic Character fundamentally constant across beats while shifting moral growth, reversals, and consequences onto companion arcs.
     why: Iconic Characters function chemically as catalysts that transform the world and surrounding characters while reverting to their own mean; forcing lasting internal change erodes the fixed identity audiences value, whereas channeling development into secondary characters and the world sustains dramatic change.
     proof: "Jack Sparrow in Pirates of the Caribbean (whose apparent arc with Elizabeth Swann resolves into Swann's development while Jack reverts to the mean) and Mad Max as catalytic iconic protagonists."
     src: https://writing.stackexchange.com/a/38988
@@ -220,6 +264,7 @@ walls:
     geo: global
     role: book_editor
     if: Line-editing action sequences or deep-POV passages in a first-person or close third-person novel manuscript
+    cue: "Action lines start with 'he saw', 'she heard', or 'she flinched before the gunshot rang out', distancing the reader from immediate sensation."
     forbid: "NEVER place a character's reaction before the external stimulus that triggered it, nor clutter close-POV sentences with filter verbs like \"she saw,\" \"he heard,\" or \"they realized.\""
     unless: Deliberately conveying emotional shock, clinical dissociation, or an observational narrator pausing to judge their own perception.
     instead: Order every beat as Stimulus -> involuntary physical Reflex -> deliberate Action/Speech (MRU sequence), and strip perception filters so sensory events hit the page directly.

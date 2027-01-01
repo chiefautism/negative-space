@@ -1,5 +1,6 @@
 domain: supply_chain_logistics
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Ejection from tandem-seat tactical aircraft (e.g., F-14) experiencing an aerodynamic flat spin.
+    cue: Aircraft enters an unrecoverable flat spin with low forward airspeed where vertical wake pressure stalls lightweight jettisoned panels.
     forbid: DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
+    unless: Aircraft aerodynamic envelope or canopy rocket impulse is proven to clear the ejection corridor laterally even at full flat-spin yaw.
+    instead: Configure ejection sequencers with zero-delay canopy rocket clearance, through-canopy fracturing systems, or flat-spin-aware trajectory offsets.
     why: "Ejection pyrotechnic timing is calibrated for forward airflow clearing the canopy rapidly; flat-spin low-pressure wake stalls the canopy directly in the vertical ejection corridor just long enough for the rear seat's rocket firing to intersect it."
     proof: In F-14 flat spins, a low-pressure wake above the fuselage stalls the jettisoned canopy so it bobbles for an extra few hundredths of a second over the cockpit, disrupting the canopy -> rear-seat -> front-seat timing sequence and causing the rear-seat occupant to strike the canopy (real Navy incident depicted in Top Gun).
     src: https://aviation.stackexchange.com/a/12828
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: After engine failure during climb-out in a single-engine aircraft, where true airspeed (which rises with altitude for a fixed indicated speed) dictates turn diameter.
+    cue: Engine fails low on upwind climbout at high true airspeed while the pilot banks >45 degrees attempting to stretch a 180-degree return to the field.
     forbid: DO NOT attempt a 180-degree engine-out turnback to the runway without sufficient altitude and climb-to-sink performance margin, especially at high true airspeeds.
+    unless: Aircraft climbed well above verified pre-briefed turnback altitude (accounting for wind, TAS radius, and +41% bank sink) before engine loss.
+    instead: Pitch immediately for best-glide speed and land straight ahead within +-30 degrees of runway heading unless well above pre-briefed turnback altitude.
     why: "Turn radius grows quadratically with true airspeed (spanning ~0.42 nm at 60 kt, ~1.4 nm at 110 kt, and ~3 nm at 160 kt); if the aircraft's climb rate did not exceed its banked glide descent rate (+41% sink at 45° bank) long enough to accumulate altitude above the multi-mile turn path, the glide intersects terrain before reaching the runway."
     proof: "Turnback kinematics: 'At 110 knots (true speed, not indicated) the turn will take about 1.4 nm, at 160 knots it will already be about 3 nm. At 60 knots it will only be 0.42 nm... the plane needs to have sufficient power to climb faster than it will descend in the glide and you have to be high enough.'"
     src: https://aviation.stackexchange.com/a/857
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: High-speed commercial aircraft impact regimes (up to Mach 0.85) against rigid terrain or structures where stopping distance is severely constrained.
+    cue: Structural specs chase rigid hull survivability at cruise speeds without calculating stopping distance s = v^2 / (2a) against human 10 g limits.
     forbid: DO NOT design commercial passenger aircraft fuselages as rigid, impact-proof structures expecting occupants to survive high-speed collisions.
+    unless: Impact occurs at very low vertical sink speed where localized gear and subfloor crush stroke can keep occupant deceleration under Eiband limits.
+    instead: Engineer energy-absorbing crushable fuselage subfloors, stroking seats, and terrain-avoidance/TAWS systems to extend stopping distance or prevent impact.
     why: Kinetic energy scales with velocity squared while human physiological deceleration tolerance drops sharply with duration; an unyielding fuselage transmits lethal peak g-forces and sustained deceleration directly to passengers rather than dissipating energy over survivable stopping distances.
     proof: Eiband diagrams show human deceleration tolerance is limited to 40 g for 0.1 s and 10 g for >1 s; by E = mv^2/2 = mas, stopping at 10 g (98.0665 m/s^2) requires s = v^2/(2a)—already 4.6 m at 30 m/s—whereas a Mach 0.85 crash provides nowhere near the required deceleration distance, leaving occupants dead inside an intact hull.
     src: https://aviation.stackexchange.com/a/16553
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Clearing markets where each valid trade requires coordinating more than two agent roles (e.g., buyers, heterogeneous sellers, transporters, and mediators).
+    cue: Multi-party clearing rules run standard two-sided double auctions, causing subsidy deficits or strategic misreporting by intermediate transporters.
     forbid: Do not apply standard two-sided double-auction rules directly to multilateral supply-chain markets involving buyers, multiple sellers, transporters, and mediators without redefining competition as external competition and multilateral trade reduction.
+    unless: Market restricts every valid trade strictly to simple one-buyer, one-seller pairs with zero intermediate transporters or mediators.
+    instead: Apply multilateral trade reduction with external-competition pricing and multiple ascending prices to clear multi-role supply-chain markets truthfully.
     why: Two-sided double-auction pricing assumes every trade set has strictly one buyer and one seller; applying it without external competition and multi-category trade reduction breaks strong budget balance or truthfulness across multi-party trade chains.
     proof: "arXiv:1911.08094v2 (\"Strongly Budget Balanced Auctions for Multi-Sided Markets\") generalizes Segal-Halevi et al. (2016) from buyer-seller pairs to arbitrary multi-category trade sets using external competition, multilateral trade reduction, and multiple ascending prices to preserve obvious truthfulness and strong budget balance."
     src: http://arxiv.org/abs/1911.08094v2
@@ -65,6 +78,7 @@ walls:
     harness: python_math_sim
     geo: US
     if: Scheduling electrical procurement according to the traditional field build sequence—waiting until foundation, framing, or final electrical submittals are complete before ordering switchgear or transformers.
+    cue: Site schedule shows steel and concrete mobilization dates locked while electrical submittals remain unapproved and no switchgear deposit PO is cut.
     forbid: DO NOT wait for site mobilization or final 100% construction drawings to release purchase orders for electrical switchgear, pad-mount transformers, or large HVAC units.
     unless: Small residential or tenant-improvement jobs using standard off-the-shelf 200A–400A panels verified in local distributor warehouse stock before permit issuance.
     instead: Reverse-engineer from the target energization date on day one, lock factory production slots via early-release packages or Letters of Intent during preconstruction, and enforce strict 5-to-10-day submittal review cycles.
@@ -78,7 +92,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Immediately after landing following an inadvertent controlled-airspace incursion (e.g., entering Class B without clearance) when ATC issues a phone number to call.
+    cue: "Controller issues a \"Brasher warning\" phone number on frequency right after landing following an unplanned Class B or airspace deviation."
     forbid: NEVER volunteer incident details on a post-landing FAA or ATC phone call before consulting aviation legal counsel or AOPA legal services.
+    unless: Immediate safety-of-flight emergency coordination requires real-time operational details with ATC while still airborne.
+    instead: File an ASRS report promptly, consult aviation legal counsel before making substantive statements, and keep any initial ATC check-in strictly factual.
     why: Unprotected admissions made directly to FAA personnel during the post-landing call can be used as evidence in certificate enforcement actions, bypassing the statutory enforcement-immunity protections designed into ASRS self-reporting.
     proof: Following an inadvertent Class B airspace incursion, volunteering explanations on the controller-provided FAA phone line exposes the pilot to enforcement action, whereas filing an Aviation Safety Reporting System (ASRS) report bars the FAA from using submitted details against the pilot in enforcement proceedings.
     src: https://aviation.stackexchange.com/a/11
@@ -89,7 +106,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a transloader, pier operator, or warehouse receives inbound railcars on behalf of cargo owners without being a party to the rail transportation contract.
+    cue: "Inbound rail waybill names the warehouse or transloader alone in the Consignee box with no \"in care of\" owner designation or indemnity clause."
     forbid: NEVER list a third-party transloader or warehouseman as the sole consignee on a rail bill of lading unless they accept demurrage risk.
+    unless: Transloader explicitly agrees in writing to assume statutory consignee demurrage liability and prices that risk into its handling fees.
+    instead: "List the cargo owner as consignee (\"care of\" the transloader) or execute explicit demurrage-indemnity agreements before accepting inbound railcars."
     why: Under the Interstate Commerce Commission Termination Act consignee-agent provision, 49 U.S.C. § 10743(a)(1), an entity named on the bill of lading as sole consignee is presumptively liable by statute for railcar unloading demurrage regardless of lack of privity to the underlying freight contract.
     proof: "CSX Transportation Co. v. Novolog Bucks County, 502 F.3d 247 (3d Cir. 2007): Third Circuit held transloader named as sole consignee on inbound steel railcars was presumptively liable under 49 U.S.C. § 10743(a)(1) despite not signing the rail contract."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -100,7 +120,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a shipper executes a bill of lading containing an express covenant that the consignee will receive cargo immediately and continuously upon vessel readiness.
+    cue: "Bill of lading includes a shipper covenant for continuous consignee receipt alongside a boilerplate clause putting lighterage \"at consignee's risk\"."
     forbid: "NEVER assume a bill-of-lading clause placing discharge and lighterage at the consignee's risk shields the shipper from detention liability."
+    unless: Carrier/charterer executes a binding novation or enforceable cesser clause explicitly releasing the shipper upon cargo loading.
+    instead: Negotiate explicit cesser clauses or charter-party indemnities shifting post-loading detention liability cleanly onto the buyer rather than relying on consignee-risk wording.
     why: "Because the shipper is a direct contracting party to the bill of lading, a consignee's failure to receive cargo continuously or provide lighters constitutes a breach by the shipper itself, making the shipper directly liable to the charterer or carrier for detention damages."
     proof: "Tweedie Trading Co. v. Strong & Trowbridge Co. (2d Cir. 1912): Second Circuit held respondents, as shippers and parties to the bills of lading, liable for the 18-day discharge delay despite Clause VI assigning lighterage risk and expense to consignees."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -111,7 +134,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a seller ships under a cost-plus-freight supply contract transferring title on loading and bill-of-lading delivery while separately contracting for ocean carriage.
+    cue: "Sales contract passes title FOB/CIF at loading while the seller remains the named charterer/shipper on the ocean carrier's bill of lading."
     forbid: "NEVER assume passing cargo title to the buyer at vessel loading extinguishes the seller's liability to the carrier for unloading demurrage."
+    unless: Contract of affreightment includes an enforceable cesser clause extinguishing shipper demurrage liability upon loading and freight prepayment.
+    instead: Include explicit buyer demurrage-reimbursement covenants, letters of credit holdbacks, or direct buyer-carrier affreightment contracts for unloading.
     why: "Title transfer governs ownership between buyer and seller, not the seller's independent privity under its contract of affreightment; if the buyer delays discharge at destination, the vessel owner can still hold the seller liable for unloading demurrage, forcing the seller to seek buyer indemnification."
     proof: "Woodcraft Works, Ltd. v. United States (Ct. Cl. 1957): lumber seller prepaid freight and passed title on loading for delivery to Okinawa, yet remained liable under its affreightment contract for buyer-caused unloading demurrage."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -122,7 +148,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When rail shipments are tendered in transit shortly before an Interstate Commerce Commission demurrage rate increase takes effect prior to arrival and unloading.
+    cue: Shipments depart near month-end right before a published carrier or ICC demurrage tariff hike takes effect prior to destination unloading.
     forbid: NEVER budget or contest railcar detention charges using the demurrage tariff in effect on the bill-of-lading shipment date.
+    unless: Binding rail contract or rate authority explicitly locks demurrage tariffs to the origin bill-of-lading tender date by contract.
+    instead: Forecast rail detention using destination-arrival tariff schedules, monitor pending ICC/carrier rate filings, and include tariff-escalation clauses in contracts.
     why: Demurrage liability attaches upon detention after arrival at destination rather than at origin dispatch, so a higher ICC tariff taking effect mid-transit applies to all post-effective-date detention days and can nearly double accrued charges.
     proof: "Illinois Central Railroad Co. v. Texas Eastern Transmission Corp., 533 F.2d 272 (5th Cir. 1976): 264 pipe carloads shipped April 21–28 were assessed the higher May 1 ICC rate upon May 5–20 unloading ($14,485 vs. $8,030 under the shipment-date rate)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -133,7 +162,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When leasing dense residential or mixed-use storefronts (<400m²) to sustain 10-to-15-minute delivery radii.
+    cue: Lease drafts restrict exterior signage or window transparency while riders queue on sidewalks and 311 noise complaints tick up from adjacent residential units.
     forbid: NEVER sign urban street-level retail leases for dark stores without binding zoning clearance confirming warehouse and fulfillment use.
+    unless: Local municipal code explicitly permits ancillary e-commerce fulfillment and courier staging under a standard retail use class without storage-area caps.
+    instead: Secure a binding zoning determination or conditional-use permit for logistics staging, or co-locate fulfillment inside industrial-zoned micro-hubs with walk-in retail frontages.
     why: Dark stores black out storefront windows and replace retail foot traffic with constant courier staging, sidewalk congestion, and late-night restocking noise. City councils reclassify these sites from retail shops into banned warehouses or wholesale storage, issuing freeze orders and daily fines that strand multi-year lease liabilities and break delivery-radius coverage.
     proof: Paris reclassified dark stores (<400m²) as prohibited urban warehouses in central residential zones with mass closure notices and daily fines against Getir, Gorillas, Flink, and Cajoo; Amsterdam froze new dark stores in 2022; NYC DOB cited Gopuff, Gorillas, and Jokr sites for illegal storage use.
     src: https://reflexscience.univ-gustave-eiffel.fr/en/read/articles/flink-getir-cajoo-dark-stores-and-quick-commerce-are-reshaping-big-cities
@@ -144,7 +176,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating a digital freight brokerage where shippers query instant-quote APIs alongside incumbent brokers on mixed-difficulty lanes.
+    cue: API quote win rates jump sharply on weekend, multi-stop, or deadhead-heavy lanes right before carrier buy-rates exceed quoted sell-rates.
     forbid: NEVER deploy unguarded algorithmic instant-bid pricing on spot or mini-bid truckload lanes without adverse-selection filters and hard margin floors.
+    unless: Tenders come from dedicated contracted shippers on high-density, homogeneous single-pick lanes with pre-committed carrier capacity backstops.
+    instead: Enforce lane-specific confidence intervals, hard per-load gross-margin floors, and anomaly caps that route low-density or multi-stop outliers to human broker pricing.
     why: "Automated pricing suffers a two-sided winner's curse: shippers disproportionately route difficult, underpriced, or undesirable lanes to instant-quote APIs, and the algorithm wins tenders specifically when its rate error underestimates true carrier procurement cost—scaling negative gross-margin loads proportionally with volume."
     proof: Convoy reached 100% automated brokering in Atlanta, Dallas, and Los Angeles by December 2019, yet systematic underpricing in automated auctions compounded per-load losses into roughly $10M/month cash burn prior to its October 2023 shutdown.
     src: https://ideaproof.io/failure/convoy
@@ -155,7 +190,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Underwriting or managing temperature-controlled 3PL warehouses backed by minimum space or fixed-commitment customer contracts.
+    cue: Economic occupancy holds steady while physical pallet occupancy drops over 8 percentage points and utility cost per billed handling unit climbs steadily.
     forbid: NEVER rely on high economic occupancy metrics alone to assume cold-storage warehouse net operating margins are insulated from inventory slowdowns.
+    unless: Customer contracts bundle fixed minimum-handling fees and direct utility pass-through charges that cover base-load refrigeration regardless of pallet throughput.
+    instead: Track physical occupancy, pallet turns, and handling margin per cubic foot separately from minimum-rent occupancy, and pass variable refrigeration power surcharges via tariff clauses.
     why: Fixed space guarantees protect Rent/Storage revenue (economic occupancy) but not variable Warehouse Services revenue (handling, blast-freezing, case-picking); when physical occupancy and inventory turns fall, high-margin handling fees evaporate while fixed sub-zero refrigeration power bills keep running across empty cubic feet.
     proof: "Americold Realty Trust's Form 10-K filings show economic occupancy exceeding physical occupancy by ~10.5–11 percentage points—77.4% vs. 66.9% in FY2024 and 74.6% vs. 63.6% in FY2025—while annual power cost stayed rigid at $147.45M (FY2024) and $144.35M (FY2025)."
     src: https://ir.americold.com/press-releases/news-details/2026/Americold-Announces-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx
@@ -166,7 +204,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When relying on a third-party book distributor or wholesaler to warehouse physical stock and collect retail receivables
+    cue: Distributor stretches remittance beyond net terms, offers sudden early-pay discounts, or amends its senior credit agreement with tighter borrowing-base caps.
     forbid: NEVER concentrate your entire print catalog on consignment with a single book distributor without auditing its secured lender priority and warehouse exit terms
+    unless: "Distribution uses non-consignment sale-and-remit backed by an irrevocable standby letter of credit or segregated lockbox account outside the lender's lien."
+    instead: Split inventory across multiple wholesalers, file UCC-1 consignment notices where permitted, and negotiate direct-fulfillment standby agreements with clear inventory retrieval rights.
     why: In distributor insolvency, secured credit facilities sweep cash proceeds first while publisher receivables become general unsecured claims recovering pennies on the dollar, and consignment stock gets stranded or shifted to third-party warehouses under costly retrieval or pulping deadlines.
     proof: "Baker & Taylor's 2025 NJ Chapter 11 left ~$120M in unsecured liabilities (~$68M owed to publishers including >$23.3M to PRH, ~$16.5M to Simon & Schuster, ~$15.5M to HarperCollins) after paying secured lender CIT Northbridge Credit LLC; Small Press Distribution's March 2024 collapse stranded ~300,000 books across 300-400 presses (~16% claim recovery)."
     src: https://www.wordsandmoney.com/bankruptcy-filing-offers-more-details-into-baker-taylors-stunning-collapse/
@@ -177,7 +218,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Consolidating cross-border shipments above $2,500 or clearing low-AOV parcels routed out of de minimis into formal CBP entry
+    cue: Brokerage invoices begin showing Type 01 formal-entry lines and 499 MPF line items on low-value parcel batches previously billed at flat informal rates.
     forbid: DO NOT model cross-border customs clearance at flat $2.62–$2.69 informal entry rates if shipments risk formal entry conversion
+    unless: Shipments consistently remain under statutory de minimis and informal entry caps with compliant HTS classifications exempt from formal-entry conversion.
+    instead: Model entry economics using the full formal MPF floor plus brokerage fees, and enforce SKU-level Section 321 eligibility and consolidated master-entry routing thresholds.
     why: Once a shipment requires formal entry instead of informal clearance ($2.62–$2.69), the CBP Merchandise Processing Fee (MPF) hits a minimum floor of $32.71 (FY2025) to $33.58 (FY2026) per entry before customs brokerage charges—a >12x baseline fee jump that renders low-AOV parcel entries unit-negative.
     proof: "CBP Merchandise Processing Fee (MPF) schedule: FY2025 formal entry minimum floor of $32.71 (FY2026 $33.58) for commercial shipments over $2,500 versus $2.62–$2.69 informal entry flat fees."
     src: https://www.egetrans.com/en/news/merchandise-processing-fee-increases-effective-october-1,-2025-204
@@ -188,7 +232,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Sourcing goods transshipped through third countries such as Vietnam, Mexico, or the Dominican Republic to bypass China-origin duties
+    cue: "A third-country vendor incorporates near China's border, offers sudden duty-free pricing on AD/CVD SKUs, or CBP issues CF 28/29 origin inquiries."
     forbid: DO NOT assume completed consumer deliveries or past customs releases close the books against retroactive AD/CVD assessments
+    unless: Entries are formally liquidated by CBP as final without suspension or extension and have cleared the statutory protest and reliquidation windows.
+    instead: Audit upstream bill-of-materials origin back to raw inputs, verify substantial transformation rulings from CBP, and reserve contingent AD/CVD exposure until entries liquidate.
     why: Under the Enforce and Protect Act (EAPA, 19 U.S.C. § 1517), competitors or domestic industries can file evasion allegations prompting CBP interim measures that suspend liquidation on past unliquidated entries. Because liquidation can remain open or extended, CBP reaches back years after retail sale to assess multi-million-dollar retroactive AD/CVD bills.
     proof: Enforce and Protect Act (EAPA / 19 U.S.C. § 1517) interim measures suspending liquidation on unliquidated entries and third-country transshipment probes (Vietnam, Mexico, Dominican Republic).
     src: https://www.hugheshubbard.com/news-insights/insights/cbp-interim-regulations-for-adcvd-evasion-claims
@@ -199,7 +246,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Scaling import volumes on SKUs adjacent to AD/CVD orders while backed only by a baseline continuous import bond
+    cue: Surety underwriters request collateral increases on bond renewals, or CBP issues a notice of action suspending liquidation pending EAPA verification.
     forbid: NEVER rely on a standard continuous customs bond as a liability cap during an AD/CVD or country-of-origin dispute
+    unless: The imported SKUs hold an explicit binding CBP or Commerce scope exclusion ruling confirming they fall outside any active AD/CVD order.
+    instead: Stress-test working capital against 100%-plus cash-deposit demands and obtain binding CBP scope rulings or non-AD/CVD third-country supply backups before scaling volume.
     why: When CBP suspects AD/CVD evasion or imposes EAPA interim measures, it deems continuous bonds insufficient and can immediately demand Single Transaction Bonds (STBs) or cash deposits equal to full AD/CVD margins before any final ruling—instantly exhausting operating capital and causing insolvency.
     proof: CBP EAPA interim measures authority imposing Single Transaction Bonds (STBs) and cash deposits matching punitive AD/CVD rates (50% to >1,000%) prior to final ruling.
     src: https://greatlakescustomslaw.com/antidumping-transshipment-eapa-evasion/
@@ -210,7 +260,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Executing fire or mechanical emergency shutdowns on unattended hazmat freight trains parked on or above grades
+    cue: Crews rely solely on air-brake application to hold a consist on grade while engine alarms, exhaust smoke, or oil leaks force an unplanned prime-mover shutdown.
     forbid: NEVER permit emergency responders or local personnel to shut down the sole running locomotive on a parked train without verifying air-independent mechanical securement
+    unless: The train sits on verified dead-level track with independent wheel chocks or derails locked in place and locomotive traction fully isolated.
+    instead: Verify sufficient handbrakes pass a physical push-pull release test with air brakes bled off, or place rail chocks and derails, before shutting down the running locomotive.
     why: "Killing the sole running prime mover to extinguish an engine fire simultaneously terminates the consist's compressed-air source; without verified handbrake-only securement or derails/chocks, responders inadvertently initiate a delayed runaway of hazmat tank cars"
     proof: TSB Report R13D0054 documented that when an engine fire broke out on the sole running lead locomotive at Nantes, emergency responders and local personnel shut down the engine to extinguish it, cutting air supply and triggering the air-brake bleed-off runaway into Lac-Mégantic.
     src: https://www.tsb.gc.ca/eng/medias-media/fiches-facts/r13d0054/r13d0054-20140819a.html
@@ -221,7 +274,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating vendor business-continuity recovery timelines immediately after a localized industrial or fab fire
+    cue: Vendor recovery updates mention HVAC damper shutdowns, UPW resistivity drops, or chemical-fume wipe tests across bays outside the fire perimeter.
     forbid: DO NOT estimate semiconductor fab recovery time from burned floor-area percentages when wet-process tools share cleanroom HVAC and ultrapure water.
+    unless: The damaged tool bay operates inside an isolated fire compartment with dedicated HVAC, independent UPW sub-loops, and zero cross-ducting to main production lines.
+    instead: Map shared fab utilities—ultrapure water loops, cleanroom HVAC plenums, and exhaust scrubbers—when projecting recovery timelines, and qualify dual-fab backup capacity.
     why: Smoke, corrosive fumes, and firefighting damage to shared ultrapure water and cleanroom HVAC contaminate intact tools and work-in-process wafers across the entire building, turning a 5% physical burn into a multi-month facility shutdown.
     proof: "March 19, 2021 Renesas Naka N3 Building (300mm line) Fire (Renesas official update, March 22, 2021): fire from overcurrent plating equipment burned only ~600 m² (~5% of the 12,000 m² cleanroom) and 11 machines (~2% of tools), yet pure-water and AC damage halted N3 at ~¥17B/month loss."
     src: https://www.renesas.com/en/about/press-room/notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire-summary-updates
@@ -232,7 +288,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a commodity repo lender accelerates a forward-sale notice to demand cash repayment for stored metal held in a third-party warehouse without direct warehousekeeper attornment
+    cue: Financing relies on unauthenticated PDF warehouse receipts from non-exchange sheds that refuse direct lender stock audits or tripartite attornment.
     forbid: NEVER treat blank-endorsed port or third-party warehouse receipts as negotiable documents of title in English-law commodity repo agreements
+    unless: The underlying instrument is a statutory or market-recognized negotiable document of title such as an LME warrant or order bill of lading.
+    instead: Require tripartite warehousekeeper attornment agreements, or finance only against recognized documents of title like LME warrants or negotiable bills of lading.
     why: "Under Section 29(4) of the UK Sale of Goods Act 1979, goods in third-party custody cannot be legally delivered by blank-endorsing a non-title warehouse receipt without attornment; the lender's failure to deliver good title gives the borrower a complete circuity-of-action defense against paying the repurchase price."
     proof: "In Mercuria Energy Trading Pte Ltd v Citibank NA [2015] EWHC 1481 (Comm) (22 May 2015), arising from Decheng Mining's 2014 Qingdao port multiple-pledged metal fraud, Mr Justice Phillips rejected Citibank's ~$271M counterclaim because under English law warehouse receipts (unlike LME Warrants) are not documents of title, so blank-endorsed receipts tendered on July 22, 2014 without warehousekeeper attornment failed Sale of Goods Act 1979 s.29(4) delivery."
     src: https://www.legal500.com/intelligence/united-kingdom/corporate-commercial-law/mercuria-v-citi-%E2%80%93-high-court-rules-on-qingdao-warehouse-financing-case
@@ -243,7 +302,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "When a Bill of Lading states \"LME Grade Nickel\" or primary cathode in narrative text while declaring a customs HS tariff code for downstream alloys or fabricated articles"
+    cue: Load-port Bills of Lading list generic alloy or scrap HS headings in box descriptions while commercial invoices claim prime cathode or LME-grade pricing.
     forbid: NEVER rely solely on the free-text cargo description on a Bill of Lading without cross-checking its 8-digit Harmonized System (HS) code against contract purity specifications
+    unless: Independent pre-shipment assay certificates and sealed load-port customs export entries explicitly verify refined-grade purity matching the contract.
+    instead: Implement automated trade-finance document checks matching 8-digit HS tariff codes on Bills of Lading and customs declarations directly against contract purity specifications.
     why: "Trade-finance desks and banks routinely check only the narrative commodity line while ignoring customs tariff digits, allowing shippers to clear low-value stainless steel or scrap through load-port customs under alloy HS codes while borrowing against \"Nickel\" BLs."
     proof: "In [2026] EWHC 159 (Comm) ([138]–[139]), UIL's Bills of Lading described LME Grade Nickel on their face while systematically listing HS Code 75089090 (\"other articles of nickel and nickel alloy\" rather than refined nickel), a mismatch unchallenged by both Trafigura's buy-back operations team and Citibank's $850M repo financing facility."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
@@ -254,6 +316,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Shipping wholesale purchase orders into KeHE distribution centers while operating with a lean accounting or operations team.
+    cue: Remittance advices show tiny recurring short-pays and UDR codes aging past 30 days in the portal while accounting waits for quarter-end close.
     forbid: NEVER defer KeHE remittance reconciliation to quarterly closes or ignore Unloading Discrepancy Reports (UDRs) upon warehouse delivery.
     unless: Unless shipping exclusively direct-to-retail with zero distributor warehouse intermediaries, EDI deductions, or promotional billbacks.
     instead: Audit KeHE K-Solve remittances weekly, contest UDRs within 48 hours of DC receiving, and file all shortage/MCB dispute packets well before the 180-day cutoff.
@@ -267,6 +330,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Shipping natural/organic SKUs through UNFI under the Simplified Supplier Approach (SSA) consolidated monthly remittance program.
+    cue: Monthly UNFI deductions show a 2.5% SSA line item alongside legacy DCE, setup, or slotting codes and gross-invoice totals exceeding net shipped POs.
     forbid: "NEVER assume enrolling in UNFI's 2.5% Simplified Supplier Approach (SSA) flat-fee program stops separate DCE, setup, or slotting line-item deductions."
     unless: Unless UNFI executes a written contract addendum explicitly disabling legacy DCE and slotting EDI billing codes for your vendor account.
     instead: Reconcile monthly East/West SSA remits against net purchases excluding returns and cancelled POs, and dispute any supposedly waived DCE or slotting codes billed on top of the 2.5% fee.
@@ -280,6 +344,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Supplying food or CPG inventory to national grocery distributors under standard vendor compliance and quality-rejection terms.
+    cue: Vendor agreement uses undefined unsalable or unacceptable rejection triggers priced at distributor list without a return-or-destruction proof clause.
     forbid: "NEVER sign distributor vendor agreements permitting unilateral \"unacceptable product\" chargebacks priced at downstream wholesale value without physical return or disposal proof."
     unless: Unless operating under explicit scan-based-trading or third-party recall insurance where shrinkage ownership is contractually priced into gross margin.
     instead: Cap contractual chargebacks at vendor invoiced FOB cost and mandate signed physical inspection, return authorization, or certified disposal documentation prior to remittance deduction.
@@ -293,6 +358,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running temporary promotional price reductions with national distributors such as UNFI or KeHE via Off-Invoice allowances.
+    cue: A distributor submits an unusually large promo-window PO equal to 6-10 weeks of normal velocity just days before a >15% Off-Invoice window closes.
     forbid: NEVER offer Off-Invoice (OI) distributor discounts above 15% without hard PO volume caps tied to historical store pull-through velocity.
     unless: Unless the distributor signs a strict forward-buy cap limiting discounted promo POs to 4 weeks of historical store velocity.
     instead: Cap OI discounts at 10%-15% or shift deeper promotional funding to performance-based scan-backs/MCBs verified against actual POS retail scan data.
@@ -307,6 +373,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Transitioning a post-crowdfunding or seed-stage hardware product from direct-to-consumer sales into big-box retail distribution
+    cue: Retail PO volume grows >20% MoM while cash balance drops each cycle as factory 50% deposits clear 90-150 days before big-box Net 60-90 checks arrive.
     forbid: NEVER scale big-box retail orders at 25%+ monthly growth while paying contract manufacturers 50/50 cash terms against Net 60-90 retail payouts
     unless: You hold dedicated non-dilutive inventory financing or factory Net 60-90 credit terms matching your retail receivables window.
     instead: Keep early volume concentrated in Direct-to-Consumer (Shopify/prepaid card) or negotiate consignment/VMI and asset-backed inventory credit lines before accepting Net 60-90 retail POs
@@ -321,6 +388,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Stuffing ocean FCL containers on wooden pallets or with wooden dunnage across tropical-to-temperate sea lanes
+    cue: Freshly delivered pallets smell of green pine, show >20% pin-meter wood moisture, and containers load on humid days without hanging desiccants.
     forbid: NEVER treat an ISPM 15 heat-treatment stamp as proof of dry wood or skip hanging calcium-chloride container desiccants on multi-week ocean FCL voyages
     unless: Short coastal voyages under 48 hours using plastic pallets and hermetically sealed moisture-barrier drum packaging
     instead: Verify pallet wood moisture below 20% with a pin moisture meter (demanding kiln-dried timber), keep container floor moisture under 15%, leave wall/ceiling air gaps, and hang calculated calcium-chloride desiccant poles in corrugated wall recesses
@@ -335,6 +403,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Pre-cooling an empty refrigerated trailer or container prior to loading temperature-sensitive cargo
+    cue: Condensation beads immediately on the aluminum ceiling and frost rimes the evaporator housing while the trailer sits running with doors open at dock.
     forbid: NEVER pre-cool an empty reefer trailer with its doors open against an unrefrigerated ambient loading dock
     unless: Facility docks equipped with pressurized inflatable dock seals opening directly into a temperature-matched cold-storage anteroom
     instead: Keep trailer doors closed—or sealed tightly against a refrigerated dock shelter—during pre-cooling (roughly 90 minutes for fresh loads and 2 to 4 hours for deep-frozen loads), and turn the TRU off while doors are open at non-refrigerated docks
@@ -349,6 +418,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Programming Transport Refrigeration Unit (TRU) operating mode for chilled, living, or narrow-band cold-chain loads
+    cue: Reefer telemetry shows wide 6-10 degree sawtooth temp swings with sub-freezing discharge air spikes on restart while return-air stays near setpoint.
     forbid: NEVER run a reefer unit in Start-Stop (Cycle-Sentry) fuel-saving mode on fresh produce, cut flowers, or pharmaceuticals
     unless: Deep-frozen commodities (-18°C or colder such as frozen meat or ice cream) where minor air temperature swings cannot thaw core product
     instead: Lock the TRU into Continuous Run mode with calibrated fresh-air exchange vents where produce respiration demands it, reserving Start-Stop mode strictly for hard-frozen loads
@@ -363,6 +433,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Running truckload procurement and routing guide execution heading into Q4 retail peak season or holiday compression windows
+    cue: SONAR Outbound Tender Reject Index crosses 7-8% and primary carriers start declining Friday afternoon loads while Q4 routing guides remain unchanged.
     forbid: NEVER build annual routing guides purely on lowest paper contract rates without pre-vetted secondary backup capacity ahead of Q4 peak
     unless: Dedicated private fleet or multi-year committed drop-trailer contracts with binding volume-and-rate guarantees and severe non-performance penalties
     instead: Weight RFP awards by historical tender-acceptance compliance alongside rate, track Outbound Tender Rejection Index (OTRI) weekly against the 7%-8% inflection point, and lock pre-committed mini-bid or dedicated backup capacity before primary acceptance drops below 90%
@@ -378,6 +449,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: Coupling a tractor to any semi-trailer during drop-and-hook or yard pick-up operations
+    cue: The trailer apron sits slightly high above the fifth-wheel plate before backing in, or the release handle stops short of its fully retracted locked notch.
     forbid: NEVER rely solely on a cab tug test or audible clunk to confirm fifth-wheel coupling before pulling a trailer onto the road.
     instead: Set tractor and trailer brakes after the tug test, grab a flashlight, crawl under the apron, and visually verify zero daylight gap between upper coupler and fifth-wheel plate, locking jaws wrapped cleanly around the kingpin shank, and the release handle seated flush with safety latch engaged.
     why: A high hook occurs when the trailer apron sits slightly high and the kingpin rides over closed fifth-wheel jaws, creating enough friction to pass a low-gear tug test while remaining completely unlocked and ready to drop at highway speed.
@@ -392,6 +464,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: Hauling temperature-sensitive fresh produce (leafy greens, berries, cucumbers, or soft fruit) in a refrigerated trailer
+    cue: Reefer unit stays in Cycle-Sentry/Start-Stop mode with intermittent compressor shutdowns and sub-30F discharge blasts hitting top pallet layers.
     forbid: NEVER run a fresh produce load in Start-Stop (Cycle-Sentry) reefer mode to save diesel fuel, even when the digital setpoint is above 32°F.
     unless: Unless hauling hard-frozen freight (-10°F to 0°F) where shipper rate confirmation explicitly specifies Start-Stop operation.
     instead: Lock the reefer controller into Continuous Run mode so the evaporator fan circulates supply air constantly within roughly ±0.5°F of the setpoint, maintaining uniform humidity and preventing thermal layering.
@@ -407,6 +480,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: Driving a loaded or empty tractor-trailer across black ice, packed snow, or wet-slick winter curves
+    cue: Drive axle tires lose road hiss on polished ice as the Jake brake switch sits on Stage 2 or 3 approaching a downhill curve with trailer push behind.
     forbid: DO NOT engage maximum-stage Jake (engine) braking on glare ice, packed snow, or slick curves to avoid touching the service brake pedal.
     unless: Unless the rig is aligned dead straight on dry pavement or solid cleared tire ruts with confirmed traction on low stage 1.
     instead: Switch the engine brake completely off before entering slick or curved pavement, maintain gentle throttle/gear control, and use Jake stage 1 only when the tractor and trailer are dead straight on dry or solid-traction wheel tracks.
@@ -422,6 +496,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: "Approaching any bridge or overpass marked between 13'6\" and 14'0\" on city streets, industrial corridors, or secondary highways"
+    cue: "Fresh black asphalt overlay sits flush against curbs under an older faded 13'7\\\"-13'9\\\" clearance sign with no new survey placard or milled transition."
     forbid: "DO NOT trust a posted bridge clearance sign at face value when piloting a 13'6\" trailer over freshly repaved urban or secondary roads."
     unless: Unless running a lower-profile flatbed or tanker with verified measured height well below the reduced asphalt-to-girder gap.
     instead: Verify clearance with commercial truck routing plus physical approach checks, watch for fresh blacktop overlays or snowpack that steal 2–6 inches of headroom, maintain at least a 6-inch buffer above exact rig height, and stop with hazards on before committed if clearance looks tight.
@@ -437,6 +512,7 @@ walls:
     geo: US
     role: freight_customs_broker
     if: Dispatching high-value electronics, data center gear, metals, or target commodities on a brokered truckload
+    cue: Dispatch gives excuses for missing ELD pings, the truck arrives with mismatched door decals or paper plates, and driver ID differs from paperwork.
     forbid: NEVER trust a green vetting-platform status alone or allow a shipper dock to load a driver whose company name, tractor markings, or CDL does not match the exact carrier on the rate confirmation.
     unless: Drop-trailer pool program with pre-registered yard-access credentials and closed-loop dedicated fleet tractors
     instead: Check what equipment the carrier actually operates (not just authority active status) and mandate a dock-gate match of carrier name on the BOL, driver CDL, and tractor door placards before releasing freight.
@@ -452,6 +528,7 @@ walls:
     geo: global
     role: freight_customs_broker
     if: Coordinating less-than-container-load (LCL) ocean imports from Asia or Europe where the seller offers CIF freight at $0 to $20/CBM
+    cue: "Supplier's CIF quote shows $0-$20/CBM ocean freight while omitting an itemized destination NVOCC/CFS fee schedule or naming an unfamiliar local agent."
     forbid: "NEVER accept an overseas supplier's suspiciously cheap or \"$0 ocean freight\" CIF quote on an LCL shipment without a binding written cap on all destination NVOCC release and CFS charges."
     unless: "Established FCL contract where seller's CIF agreement explicitly caps DTHC at carrier tariff, bans CISF, and specifies destination free days in writing"
     instead: "Switch the purchase order to FOB or FCA so you nominate your own destination forwarder with pre-agreed local charges, or audit the destination NVOCC agent's full D/O, DTHC, and CISF tariff before booking."
@@ -467,6 +544,7 @@ walls:
     geo: global
     role: freight_customs_broker
     if: Preparing and loading a refrigerated container (reefer) with chilled produce or frozen goods at an ambient packing facility
+    cue: Thick white frost builds across evaporator fins and warm humid air rolls out the open container doors while the reefer fan keeps running at dock.
     forbid: NEVER pre-cool an empty ocean reefer container at an open warehouse dock or stuff warm field cargo with the refrigeration unit running unless docked to a sealed cold tunnel.
     unless: Facility equipped with an inflatable airtight cold-dock seal matching warehouse temperature to container set point
     instead: Pre-cool the cargo in cold storage to within ±1°C–2°C of the set point first, stuff rapidly with the reefer unit turned OFF (unless sealed in a cold tunnel), leave 10–15 cm below the Red Load Line, and power on only after doors seal.
@@ -482,6 +560,7 @@ walls:
     geo: US
     role: freight_customs_broker
     if: Drayage team recommends pre-pulling an import container off a marine terminal to beat port demurrage on Last Free Day
+    cue: Port Last Free Day is tomorrow, ops orders an immediate pre-pull to beat demurrage, and the warehouse calendar shows zero open dock slots this week.
     forbid: NEVER trigger a port pre-pull before Last Free Day without an already-confirmed warehouse unload appointment and a verified empty-return plan in hand.
     unless: Port demurrage tier has escalated above combined daily yard storage + detention + chassis per diem and warehouse space opens within 48 hours
     instead: "Check carrier per-diem detention free days and chassis daily rates against terminal demurrage tiers, and pre-pull only when warehouse receiving and empty-return capacity are scheduled within the carrier's equipment free-time window."
@@ -497,6 +576,7 @@ walls:
     geo: US
     role: logistics_operator
     if: Scaling a DTC brand below 10,000 monthly orders (or under 2,000 stable monthly orders per region / $15M revenue) and considering a 4-node 3PL network to promise 2-day ground delivery.
+    cue: Monthly volume sits under 10,000 orders yet inventory is split across 4 DCs, with inter-warehouse LTL rebalance transfers and safety stock bloating cash.
     forbid: NEVER split DTC inventory across 4+ regional 3PL warehouses before exceeding 500-1,000 daily orders (10,000+ monthly orders) with >40% of shipments crossing Zone 5+.
     unless: Ultra-high-velocity consumable hero-SKU brands with >2,000 stable monthly orders per region and >40% Zone 5+ parcel volume.
     instead: Consolidate stock in 1 central hub—or expand to 2 nodes only once >30% of demand sits >1,500 miles away or expedited air upgrades exceed $15,000-$20,000/month—and place only top-velocity Tier A SKUs regionally.
@@ -512,6 +592,7 @@ walls:
     geo: US
     role: logistics_operator
     if: Evaluating competing 3PL quotes where sales decks highlight an attractive $2.50-$3.50 base pick-and-pack rate alongside a multi-page accessorial schedule.
+    cue: Sales proposal highlights a $2.75-$3.50 base pick fee while burying 20+ per-unit, dunnage, receiving, and WMS minimums in an unmodeled appendix.
     forbid: NEVER compare or sign 3PL fulfillment proposals based on headline pick-and-pack fees without running 90 days of actual order, unit, carton, and storage history through all 20-40 accessorial lines.
     unless: Enterprise cost-plus open-book contracts (>50,000 orders/month) where every labor hour, lease dollar, and packaging SKU is billed at verified vendor cost plus fixed fee.
     instead: Calculate fully loaded non-freight cost per order ((Receiving + Storage + Pick/Pack + Boxes/Dunnage + Accessorials + Account/WMS Fees) / Monthly Orders) across slow, average, and peak months using 90 days of real order-composition data.
@@ -527,6 +608,7 @@ walls:
     geo: US
     role: logistics_operator
     if: Tendering or brokering spot-market truckload freight based solely on a carrier having active FMCSA authority, an insurance certificate on file, and no out-of-service order.
+    cue: Carrier shows active FMCSA authority and a clean COI, yet BASICs alerts, high driver turnover, or chameleon-carrier VIN overlaps sit unchecked.
     forbid: "NEVER rely on FMCSA operating authority or a \"compliant\" paper rating as proof of safe or low-risk carrier selection on spot freight."
     unless: Long-term dedicated contract fleets under audited asset agreements with continuous telematics monitoring and zero spot-board brokering.
     instead: Score forward-looking carrier risk (crash/inspection trends, conditional safety ratings, authority tenure, and equipment/load ratios) and refuse conditional-rated or unvetted carriers on spot tenders.
@@ -542,6 +624,7 @@ walls:
     geo: US
     role: logistics_operator
     if: Booking a cheap spot-market load off a public load board (DAT/Truckstop) via phone or email with an unfamiliar carrier or first-time dispatch.
+    cue: Carrier underbids spot market by 20%+ via a free-webmail dispatch, refuses ELD linkup, and asks to email the rate con to a fresh address.
     forbid: "NEVER issue a spot-load rate confirmation or release dock freight without verifying the physical tractor's 17-digit VIN, connected ELD proximity, and driver ID against the scheduled auto policy."
     unless: Repeat contracted asset carriers tendering via direct EDI with pre-linked Tier-1 ELD feeds and verified facility gate badges.
     instead: Enforce transactional identity rails before dispatch—principal ID verification, non-VPN IP check, connected ELD auto-assigned by facility proximity, VIN matched to scheduled auto policy, and secure rate-con delivery—plus physical VIN verification at the dock gate.
@@ -557,6 +640,7 @@ walls:
     geo: US
     role: logistics_operator
     if: Shipping LTL goods whose NMFC item codes were never re-audited after July 2025 or relying on legacy blanket FAK pricing for mixed or bulky freight.
+    cue: LTL invoices suddenly show density-based re-class upcharges and dimensional-scanner weight corrections on pallets tendered under pre-2025 NMFC codes.
     forbid: NEVER tender LTL freight using legacy pre-2025 NMFC commodity codes or assume a legacy Freight-All-Kinds (FAK) agreement shields low-density pallets from density reclassification.
     unless: Single-commodity high-density freight (>50 PCF) backed by a current carrier-signed commodity addendum and verified dimensioner logs.
     instead: Re-classify every SKU against the NMFTA Docket 2025-1 13-tier density scale (Class 50 at >50 PCF up to Class 500), capture exact handling-unit cube/weight upfront, and renegotiate explicit carrier FAK caps or density-based tariffs.
@@ -572,6 +656,7 @@ walls:
     geo: CIS
     role: cis_ecom_b2b_operator
     if: Scaling B2B wholesale or marketplace B2B orders sourced from Chinese factories (30% deposit / 70% pre-shipment) while granting buyers 14-60 day deferred payment
+    cue: Order backlog rises fast while cash shrinks because 30% deposits and 70% pre-shipment wires exit 75-120 days before 14-60 day B2B invoices pay.
     forbid: NEVER fund rapid wholesale growth by matching upfront 30/70 China factory prepayments against deferred B2B buyer invoices without bridging the 75-120 day cash cycle.
     unless: Holding liquid cash reserves exceeding 1.5x the full import-plus-receivables cycle or collecting 50-100% B2B customer prepayment before placing factory POs.
     instead: Cap deferred-payment share, deploy non-recourse B2B factoring (releasing up to 90% on shipment) or supply-chain trade finance, and cut slow-turn SKUs via ABC/XYZ analysis.
@@ -586,7 +671,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Multi-tier supply networks facing market demand generated by a single homogeneous stationary process across downstream demand streams.
+    cue: Adding parallel distribution tiers leaves per-echelon order variance ratios unchanged while aggregate pipeline inventory holding costs climb.
     forbid: NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
+    unless: Downstream demand streams follow heterogeneous stationary or non-stationary processes whose cross-node pooling cancels variance.
+    instead: Reduce order-variance amplification using point-of-sale demand sharing, shorter lead times, and order-smoothing policies rather than horizontal network widening.
     why: Control-theoretic and Markov-chain analysis proves supply network structure has zero effect on the layer-wise bullwhip effect under identical stationary demand; widening only lowers layer-wise bullwhip under different stationary or non-stationary processes.
     proof: "Paper \"Bullwhip Effect of Supply Networks: Joint Impact of Network Structure and Market Demand\" (analytical propositions validated via numerical simulations)."
     src: http://arxiv.org/abs/2208.04459v1
@@ -598,7 +686,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Random-ordering or positively correlated order-batching models evaluating upstream order variance across a review cycle.
+    cue: Simulation output shows order-variance ratios below 1.0 under staggered batching while closed-form binomial approximations predict false bullwhip spikes.
     forbid: DO NOT assume order batching guarantees a bullwhip effect by modeling random-period ordering retailer counts n as i.i.d. binomial.
+    unless: Order cycles are strictly synchronized across retailers rather than uniformly staggered, or order sizes exceed demand-variance bounds.
+    instead: Model random-period ordering retailer counts using a sequential hypergeometric distribution and decompose total order variance before attributing bullwhip to batching.
     why: The number of ordering retailers n in a randomly chosen period follows a sequential hypergeometric distribution, not an identically distributed binomial; correcting this and applying total-variance decomposition shows batching need not cause bullwhip even under i.i.d. demand.
     proof: "Paper \"A Critical Note on Information Distortion in a Supply Chain The Bullwhip Effect\" (law-of-total-variance refutation of LPW 1997 order-batching theorem)."
     src: http://arxiv.org/abs/2507.00556v1
@@ -610,7 +701,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Production and supply networks with non-sequential topologies such as supply circles, supply ladders, and supply hierarchies.
+    cue: Individual plants pass step-response damping tests, yet network-wide inventory levels exhibit persistent damped ringing after small demand shifts.
     forbid: NEVER assume a supply network is oscillation-free simply because every individual production node and linear chain is non-oscillatory.
+    unless: Material flows form a strictly acyclic tree with zero feedback loops, backorders, or shared capacity couplings across nodes.
+    instead: Compute coupled network eigenvalues or run full-topology balance-equation simulations across cycles and ladders rather than certifying node stability in isolation.
     why: Material-flow coupling across network topologies introduces structural feedback that generates damped oscillations across the network even when every constituent unit and linear sub-chain responds monotonically without oscillating.
     proof: "Paper \"Supply and Production Networks: From the Bullwhip Effect to Business Cycles\" (balance-equation and production-speed adaptation analysis across topologies)."
     src: http://arxiv.org/abs/cond-mat/0411486v1
@@ -622,7 +716,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Decentralized multi-unit supply and production networks where nodes adjust production speeds locally in response to material imbalances.
+    cue: Order rates across adjacent plants oscillate out of phase with growing peak-to-trough amplitude even while external end-market demand stays flat.
     forbid: NEVER interconnect individually damped-oscillator supply units expecting node-level damping to stabilize the coupled production network.
+    unless: Adaptation gains satisfy the analytical multi-node network stability criterion across all coupled cycle and ladder eigenvalues.
+    instead: Enforce global coupled-network stability bounds on production-speed adaptation gains and damp inter-node feedback loops via centralized WIP caps or decoupling buffers.
     why: Coupling networks of damped oscillators causes resonance and phase interactions across material-flow links that invert local damping into growing oscillations, driving self-amplifying business cycles and pulsating output.
     proof: "Paper \"Supply and Production Networks: From the Bullwhip Effect to Business Cycles\" (analytical stability conditions for networks of damped oscillators)."
     src: http://arxiv.org/abs/cond-mat/0411486v1
@@ -635,6 +732,7 @@ walls:
     harness: python_math_sim
     geo: EU
     if: You are evaluating 3PL performance SLAs or onboarding a warehouse where multi-item baskets are common and errors are billed or absorbed monthly.
+    cue: 3PL dashboard boasts 99.7% unit accuracy while customer support tickets for wrong/missing items climb on 3+ unit orders.
     forbid: "NEVER sign or audit a 3PL fulfillment SLA claiming \"99%+ accuracy\" without forcing per-order denominator reporting and internal-plus-customer error tracking."
     unless: Every order in your store is strictly a single-SKU, single-unit shipment where unit, line, and order denominators are mathematically identical.
     instead: Contractually require >=99.5% per-order accuracy (including warehouse catches and customer tickets) backed by mandatory barcode scan-pack verification in the WMS.
@@ -648,7 +746,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When smaller or mid-sized manufacturers face supply chain nervousness and consider stockpiling large safety inventories to hedge shortages.
+    cue: Suppliers begin quoting extended lead times and allocating scarce lots based on historical run-rate rather than sudden oversized purchase orders.
     forbid: DO NOT abandon small, steady Just-In-Time (JIT) order schedules for oversized defensive bulk orders during a supply disruption if you lack tier-one buyer scale.
+    unless: You possess Tier-1 buyer allocation priority backed by prepaid capacity reservations or binding supply-allocation contracts.
+    instead: Maintain steady, predictable small-lot order cadences paired with transparent multi-quarter rolling forecasts and dual-sourced safety stock built during normal supply.
     why: "When buyers jump off JIT into large hoarding orders, aggregate demand spikes far above capacity and suppliers prioritize the biggest buyers' giant orders, leaving smaller operators starved of stock they would have steadily received under small JIT orders."
     proof: HN Veteran RustyConsul in the HN supply chain bottlenecks thread, detailing how jumping off JIT into oversized inventory orders allowed big buyers to capture stock at the expense of smaller firms.
     src: https://news.ycombinator.com/item?id=29029825
@@ -659,7 +760,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When booking inventory purchases, recognizing sales revenue, or derecognizing stock on international trade contracts.
+    cue: Accounting closes in-transit revenue strictly from shipping-term codes on commercial invoices without reviewing master contract retention-of-title clauses.
     forbid: NEVER assume Incoterms risk transfer determines legal ownership or automatically triggers revenue and inventory recognition.
+    unless: The underlying sales contract explicitly stipulates that legal title and IFRS 15 / ASC 606 control transfer simultaneously with the Incoterms risk point.
+    instead: Verify explicit title-transfer, acceptance, and control clauses in the master sales agreement and side letters before posting inventory or revenue recognition entries.
     why: Incoterms govern transport cost allocation, customs formalities, and physical transit risk rather than legal title; recording accounting entries solely from the three-letter trade term without verifying the sales contract and side letters causes premature or delayed inventory and revenue recognition.
     proof: "FinDucation (\"Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners\"): explicitly warns that Incoterms \"do not say who owns the goods legally\" and flags \"confusing ownership and risk\" as common mistake #1, advising accountants to confirm the sales contract and side letters."
     src: https://www.youtube.com/watch?v=EJXW4mdCA_M
@@ -670,7 +774,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When importing or accounting for ocean shipments contracted under C-group terms such as CFR or CIF.
+    cue: Balance-sheet cutoffs omit onboard CFR/CIF containers from buyer inventory while freight-prepaid bills of lading sit in transit across period-end.
     forbid: NEVER delay buyer risk assumption or inventory recognition until destination port arrival just because the seller pays freight under CFR or CIF.
+    unless: A written contract addendum or side agreement explicitly overrides Incoterms rules to retain seller risk until destination discharge.
+    instead: Recognize transit risk and goods-in-transit inventory upon onboard loading at origin under CFR/CIF, and secure contingent marine insurance for buyer exposure.
     why: CFR and CIF split cost from risk—the seller pays main carriage (and minimum insurance under CIF) to the destination port, but risk and control transfer to the buyer once loaded onboard at origin; treating freight-paid status as seller-retained risk misstates goods in transit and leaves transit exposure unmanaged.
     proof: "FinDucation (\"Incoterms Explained | EXW, FOB, CIF, DDP and More for Beginners\"): highlights the CFR \"mismatch between the timeline for covering transportation costs and transfer of risks\" and demonstrates a $500 CIF Rotterdam sugar purchase is accounted for identically to FOB at origin loading."
     src: https://www.youtube.com/watch?v=EJXW4mdCA_M
@@ -681,7 +788,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When scheduling carrier pickup or terminal drop-off under FCA (Free Carrier) in Incoterms 2020.
+    cue: Truckers arrive at an off-site container depot under FCA without unloading gear or labor booked, triggering immediate detention and standby claims.
     forbid: "DO NOT assume the seller must unload cargo at an external terminal under FCA, or skip loading at the seller's own premises."
+    unless: Both parties execute an explicit written modification in the purchase contract reallocating loading or unloading duties regardless of delivery point.
+    instead: Specify exact loading/unloading responsibility and named terminal address in the FCA contract, matching carrier dispatch instructions to premises vs. off-site handover.
     why: "FCA reverses loading/unloading responsibility depending on venue: at the seller's facility the seller must load the buyer's vehicle, but at an off-site terminal the seller leaves goods on its arriving transport for the buyer to unload—misreading this causes equipment standby disputes and uninsured handling damage."
     proof: "Import Export USA (\"Incoterms 2020 Explained [Complete Guide]\"): contrasts the two FCA delivery points—at the seller's premises \"the seller must load the goods,\" whereas at any other named location \"the seller is not responsible for unloading.\""
     src: https://www.youtube.com/watch?v=GTUTLRXcVuA
@@ -692,7 +802,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When shipping multimodal cargo involving multiple carriers under CPT or CIP where the seller contracts main carriage.
+    cue: Buyer insurance policies start coverage only at the ocean leg or destination port despite a multi-leg inland truck or rail handoff at origin.
     forbid: NEVER assume the seller carries transit risk across multi-leg main carriage under CPT or CIP simply because the seller pays the freight.
+    unless: The parties contractually override Group C risk transfer in writing or specify a Group D delivered rule such as DAP or DDP.
+    instead: Insure multimodal CPT shipments from first-carrier handover onward, or mandate CIP (with all-risks Institute Cargo Clauses A) and inspect first-carrier receipts.
     why: Although the seller pays freight to the named destination, risk transfers to the buyer at handover to the very first carrier, exposing the buyer to all loss or damage across subsequent truck, rail, ocean, or air legs.
     proof: "Import Export USA (\"Incoterms 2020 Explained [Complete Guide]\"): warns under CPT that \"risk is transferred from the seller to the buyer as soon as the goods are delivered to the first carrier, even if there are multiple transportations,\" echoed by FinDucation for both CPT and CIP."
     src: https://www.youtube.com/watch?v=GTUTLRXcVuA
@@ -703,7 +816,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When importing cargo on CIF terms and evaluating transit insurance adequacy to the final warehouse.
+    cue: Seller-supplied CIF certificates cite Institute Cargo Clauses (C) limited perils and list only the destination seaport as final coverage terminus.
     forbid: DO NOT rely on CIF seller-arranged insurance for full-risk coverage or inland transit protection past the discharge port.
+    unless: "The sales contract explicitly upgrades CIF insurance to all-risks Institute Cargo Clauses (A) covering through to the buyer's final inland warehouse."
+    instead: Either require CIF with Institute Cargo Clauses (A) plus inland extension in writing, or procure buyer-controlled warehouse-to-warehouse marine and inland coverage.
     why: CIF only obligates the seller to procure minimum marine coverage terminating at the named port of discharge, leaving the buyer exposed for damage exclusions and the entire post-discharge onward leg even though risk transferred at origin loading.
     proof: "Import Export USA (\"Incoterms 2020 Explained [Complete Guide]\"): explains under CIF that the seller \"pays for insurance until the port of discharge at the minimum coverage\" while risk has already transferred to the buyer onboard at origin."
     src: https://www.youtube.com/watch?v=GTUTLRXcVuA
@@ -714,7 +830,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a foreign buyer imports goods across borders and considers an EXW factory-gate quote to minimize the headline purchase price.
+    cue: "Freight forwarders ask for the foreign buyer's local tax ID to file origin export declarations while the supplier refuses to load the container."
     forbid: "NEVER use EXW (Ex Works) for cross-border international shipments unless you have a local representative in the seller's country capable of legally filing export customs and obtaining seller-issued clean cost proof."
+    unless: The buyer holds a licensed local entity or customs broker in the export country with guaranteed seller cooperation on export valuation documents.
+    instead: "Contract on FCA (Seller's Premises) instead of EXW so the domestic seller legally clears export customs and loads the outbound vehicle."
     why: "Under EXW, the foreign buyer is legally responsible for loading the truck and clearing export customs, export licenses, and export taxes in the seller's jurisdiction (e.g., China), where foreign buyers often cannot clear customs directly and customs may demand proof of EXW clean intrinsic value that only the seller can issue, stalling the shipment before it moves."
     proof: customs Advisor Directory (parts 3-4) detailing foreign buyers struggling with export customs/permits and seller-only EXW intrinsic value proof, alongside Simply Shipping And Logistics (part 1) noting export paperwork trouble in China before the container moves.
     src: https://www.youtube.com/watch?v=OKw72ZlDJN8
@@ -725,7 +844,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When executing an FCA (Free Carrier) shipment where the named delivery point is either the seller's facility or a third-party carrier warehouse, rail station, sea terminal, or airport hub."
+    cue: Carrier booking confirmations under FCA lack named dock versus terminal instructions, leaving neither party scheduled to operate unloading equipment.
     forbid: "DO NOT assume the seller is responsible for unloading at an external carrier terminal under FCA, nor assume the buyer loads the vehicle at the seller's own premises."
+    unless: A written FCA contract rider explicitly reassigns loading and unloading obligations at the named point.
+    instead: "Confirm whether the named FCA point is the seller's dock or an external hub, and contractually assign crane, forklift, and unloading labor accordingly."
     why: "FCA flips physical handling liability based on the named location: at the seller's premises, the seller must load the buyer's transport at seller risk, whereas at any external terminal or warehouse, delivery completes while goods remain loaded on the seller's truck ready for unloading by the buyer's carrier."
     proof: "customs Advisor Directory (\"Incoterms 2020: Essential Tips for Importers, Exporters, and Freight Forwarders\", part 3) contrasting FCA delivery at the seller's premises (seller loads buyer's transport) versus another carrier or warehouse (goods arrive on seller's transport ready for unloading)."
     src: https://www.youtube.com/watch?v=OKw72ZlDJN8
@@ -736,7 +858,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When exporting or importing containerized goods dropped off at a port container terminal days prior to the ocean vessel's scheduled arrival."
+    cue: "Forwarders issue Forwarder's Cargo Receipts days before vessel sail date on shipments booked under FOB or FAS."
     forbid: NEVER use sea-only terms like FOB or FAS for containerized cargo handed over at a port terminal or inland depot before vessel loading; use FCA instead.
+    unless: Breakbulk or bulk cargo is loaded directly from truck or barge onto the vessel rail without pre-stowage storage at a container yard.
+    instead: Use FCA (Container Terminal / Yard) for all containerized sea freight so delivery and risk transfer cleanly at terminal gate-in.
     why: Under FOB, risk only transfers when cargo is physically loaded on board the vessel; if a terminal fire or yard accident destroys a container dropped on day one before a day-five ship arrives, the seller absorbs the entire uninsured loss despite having surrendered physical custody days earlier, whereas FCA transfers risk at terminal handover.
     proof: "Vanijja | Trade Insights (\"Choosing the Right Incoterms 2020\", part 2) illustrating the \"container trap\" timeline where a day-three terminal fire destroys a container waiting for a day-five ship under FOB, leaving the seller fully exposed."
     src: https://www.youtube.com/watch?v=pDz9gbNiO4o
@@ -747,7 +872,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When buying or selling internationally under CFR, CIF, CPT, or CIP where the seller contracts and pays carriage to a named destination port or place.
+    cue: "Logistics teams leave Group C freight uninsured at origin because the seller's proforma invoice includes ocean freight to destination."
     forbid: NEVER assume the seller bears transit loss or damage risk under Group C Incoterms (CFR, CIF, CPT, CIP) simply because the seller pays the main freight invoice to destination.
+    unless: The contract uses Group D terms (DAP, DPU, DDP) or explicitly modifies risk transfer in writing to match destination arrival.
+    instead: "Treat origin vessel loading or first-carrier handover as the buyer's risk start on Group C trades, and bind buyer marine insurance from that exact handoff."
     why: "Group C rules split cost and risk at two different geographical points: the seller pays freight to the destination, but physical risk transfers to the buyer early at origin upon vessel loading or first-carrier handover, leaving the buyer financially liable if a container washes overboard in a storm mid-ocean."
     proof: "Simply Shipping And Logistics (part 1) warning that \"sometimes the seller pays the freight but the buyer already carries the risk at sea,\" and Vanijja | Trade Insights (parts 1-2) explaining the C-term two-point split with a storm-lost container crossing the Atlantic."
     src: https://www.youtube.com/watch?v=pDz9gbNiO4o
@@ -758,7 +886,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When shipping manufactured parts or containerized cargo under CIF where the seller purchases the minimum mandatory Incoterms insurance.
+    cue: CIF insurance certificates reference Institute Cargo Clauses (C) for high-value electronics or machinery moving in ocean containers.
     forbid: "NEVER rely on CIF default insurance coverage for high-value manufactured or containerized goods expecting \"all-risks\" protection; CIF defaults to basic minimal coverage meant for bulk commodities, unlike CIP."
+    unless: Cargo consists of low-value bulk commodities where total-loss-only Clauses (C) coverage matches the insured risk profile.
+    instead: Contract containerized multimodal shipments under CIP (which mandates Institute Cargo Clauses A) or add explicit Clause A all-risks terms to CIF agreements.
     why: Incoterms 2020 requires comprehensive all-risks insurance under multimodal CIP, but leaves sea-only CIF at a minimal limited coverage tier suited only for bulk commodities; buyers who fail to upgrade CIF coverage in writing face major unrecovered claims when containers suffer partial damage or non-covered perils.
     proof: "Vanijja | Trade Insights (\"Choosing the Right Incoterms 2020\", part 2) contrasting CIP's mandatory comprehensive all-risks insurance against CIF's basic limited coverage suitable only for bulk commodities."
     src: https://www.youtube.com/watch?v=pDz9gbNiO4o
@@ -769,7 +900,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting international purchase contracts and assuming the chosen Incoterm governs when legal ownership passes or when invoices become due.
+    cue: Trade confirmations specify only price, quantity, and an Incoterm code with no governing master contract or title-passage clause.
     forbid: NEVER rely on an Incoterms 2020 clause to establish legal transfer of ownership (title) or payment deadlines without separate explicit provisions in a written sales contract.
+    unless: The purchase order incorporates a signed master supply agreement that already defines title passage and payment terms.
+    instead: Include explicit retention-of-title, legal ownership transfer, and payment-due milestone clauses in a standalone governing sales contract.
     why: Incoterms strictly govern logistics responsibilities, transit risk transfer, and freight/duty cost allocation; they have zero legal effect on transfer of title or payment schedules, leaving parties exposed to ownership disputes, buyer insolvency claims, or payment defaults if a comprehensive sales contract is omitted.
     proof: "Vanijja | Trade Insights (\"Choosing the Right Incoterms 2020\", part 2) explicitly warning that Incoterms \"absolutely do not transfer the legal ownership of your goods, and they do not establish your final payment deadlines\" and must be backed by a comprehensive sales contract."
     src: https://www.youtube.com/watch?v=pDz9gbNiO4o
@@ -780,7 +914,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a supplier builds a 6–12 month track record of genuine deliveries with skipped inspections, omitted buy-back clauses, and multi-month transit delays before scaling exposure
+    cue: "Ops teams waive missing Certificates of Analysis or 60-day coastal voyage anomalies by citing a counterparty's clean prior-year settlement history."
     forbid: "DO NOT waive missing inspection, voyage-duration, or document controls on a financing structure merely because an initial year of \"honest\" trades exhibited identical anomalies"
+    unless: Every single shipment undergoes independent third-party physical assay and sealed warehouse custody verification prior to financing release.
+    instead: Enforce hard operational tripwires—mandatory independent load-port assays, AIS voyage tracking, and strict max-transit caps—regardless of prior clean trades.
     why: Running honest trades with identical operational red flags conditions operations desks and financing banks to treat missing CoAs, absent inspections, and absurd transit times as benign routine, leaving zero behavioral tripwire when real metal is replaced by worthless material.
     proof: "In [2026] EWHC 159 (Comm) ([71]–[72]), UIL conducted 27 honest nickel buy-back trades (~8,345 MT, ~$100M) from Oct 2018 to Sept 2019 with no inspections, Malaysia–Shanghai voyages up to 80 days, and >1-year buy-backs; from Oct 2019 onward, Prateek Gupta replicated those identical outward operational characteristics while swapping nickel for scrap and carbon steel across ~$3.3B of trades."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
@@ -791,6 +928,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Executing trade promotions across ERP invoicing systems and UNFI/KeHE distributor portals during overlapping calendar windows.
+    cue: ERP promo invoices go out pre-discounted while an active MCB authorization for the same SKU and date range remains unclosed in the UNFI/KeHE portal.
     forbid: NEVER invoice distributors at a pre-discounted Off-Invoice promo unit price while leaving backend Manufacturer Chargeback (MCB) authorizations open for the same SKU window.
     unless: Unless written trade agreements explicitly split a base OI discount from a separate verified retailer scan-back tier with distinct promo codes and non-overlapping dates.
     instead: Enforce single-mechanism promo coding (either OI or MCB per event, never concurrent) and audit every MCB deduction line against the original ERP invoice unit price and signed deal sheet.
@@ -804,6 +942,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Distributing chilled, dairy, or 21-to-90-day clean-label food SKUs through national grocery warehouses and regional DCs.
+    cue: BOL production dates show <75% remaining code life after a factory hold or weekend linehaul delay before the load reaches the grocer DC dock.
     forbid: NEVER ship short-coded or perishable pallets to grocery distribution centers with less than 75% Minimum Remaining Shelf Life (MRSL) upon dock arrival.
     unless: Unless the retail buyer issues a written shelf-life waiver for an explicit high-turn promotional closeout or guaranteed 2-week sell-through window.
     instead: Align batch sizes with FEFO inventory turns, monitor DC weeks-of-supply dashboards weekly, and divert approaching-MRSL lots early into secondary liquidation or foodservice channels.
@@ -817,6 +956,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Building a razor-and-blade connected hardware business with consumable refills or perishable goods
+    cue: BOM adds cameras, Wi-Fi radios, and proprietary DRM tags purely to block third-party refills while fresh pack spoilage burns millions monthly.
     forbid: DO NOT embed mandatory Wi-Fi, optical DRM scanners, and proprietary perishable cold-chain logistics solely to enforce supplier-side pack lock-in without standalone user value
     unless: Regulated clinical diagnostics or pharmaceutical cold-chain dispensers where lot-level expiry lockout prevents patient harm and reimbursement covers logistics overhead
     instead: Validate unit economics using shelf-stable third-party distribution or existing retail cold chains first, and justify every connectivity sensor strictly by measurable buyer utility
@@ -831,6 +971,7 @@ walls:
     proof_mode: informal_only
     geo: US
     if: Receiving LTL shipments with intact-looking outer cartons, shrink-wrapped pallets, or Shipper Load and Count (SLC) bills of lading
+    cue: Outer shrink-wrap looks intact on an SLC pallet yet a corner carton is slightly crushed or rattles, and the driver pushes for an immediate clean signature.
     forbid: NEVER sign a clean Proof of Delivery without inspecting suspicious cartons or let more than 5 business days pass before requesting an OS&D inspection
     unless: Shipments moving under a bespoke shipper-carrier contract that explicitly waives NMFC Item 300135 timelines in favor of a longer claim window
     instead: Inspect compromised outer wraps while the driver waits or write conditional exceptions on the delivery receipt, and if concealed damage is discovered later, email OS&D within 5 business days requesting an inspection while preserving all original cartons and dunnage untouched
@@ -846,6 +987,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: Parking a tractor-trailer overnight in sub-freezing temperatures while staying hooked to the trailer after running through snow, slush, or rain
+    cue: Ambient temp drops below freezing after a slushy run, trailer brake drums steam when parked, and pulling the red knob clamps shoes onto wet iron.
     forbid: DO NOT pull the red trailer parking brake knob when parking overnight on level ground after driving through freezing slush or wet snow.
     unless: Unless dropping the trailer, parking on a grade, or operating under strict fleet yard rules requiring both spring brakes set (in which case dry drums thoroughly and inspect before rolling).
     instead: Lightly fan the brakes during the last quarter-mile to boil moisture off the drums, park on flat ground, leave the trailer air supply pushed in (brakes released) while setting only the tractor brakes and chocking wheels, and if a shoe still freezes, tap the drum perimeter with a hammer after chocking rather than dragging flat-spotted tires.
@@ -861,6 +1003,7 @@ walls:
     geo: US
     role: trucker_dispatcher
     if: Picking up fresh produce or chilled freight in warm ambient weather at a shipper dock
+    cue: Digital thermometer pulp check on staged pallets reads 10-20F above setpoint inside an uncooled dock while the trailer walls feel hot to the touch.
     forbid: NEVER back into a produce dock with a heat-soaked trailer or accept warm pallets without pulping product and noting the temperature on the BOL.
     unless: "Unless loading sealed pre-staged containers where dock access is prohibited, in which case note 'shipper load/count, unable to pulp' and document box return-air logs on the BOL."
     instead: Pre-cool the empty trailer at the rate-con setpoint for 2–3 hours until walls and floor are cold, run a manual defrost right before backing in, insert a calibrated stem thermometer into pallet pulp, and record any above-spec pulp reading on the signed Bill of Lading before departing.
@@ -876,6 +1019,7 @@ walls:
     geo: global
     role: freight_customs_broker
     if: Screening new shipper bookings or preparing House/Master Bills of Lading for electronics, power tools, e-mobility, or scrap returns
+    cue: Shipper booking lists vague hand tools, computer parts, or e-toys from an electronics/scrap exporter with no UN3480/UN3481 battery declaration.
     forbid: "DO NOT pass vague commercial-invoice descriptions like \"hand tools,\" \"computer parts,\" \"plastic toys,\" or \"mobile phone accessories\" into LCL or FCL manifests without verifying whether lithium cells are packed inside."
     unless: Repeat audited manufacturer with verified BOMs and zero lithium-cell SKUs across its product catalog
     instead: Run keyword and HS-code screening on generic hardware descriptions, require a signed non-DG/battery-content attestation from the shipper, and pull suspect cartons for CFS visual/X-ray inspection before container stuffing.
@@ -891,6 +1035,7 @@ walls:
     geo: US
     role: freight_customs_broker
     if: Receiving a demurrage or detention invoice from an ocean carrier, MTO, or NVOCC—especially following terminal shutouts, appointment shortages, or empty-return rejections
+    cue: Carrier D&D invoice arrives >30 calendar days after gate-out, lacks terminal appointment logs, or omits the 46 CFR Part 541 compliance certification.
     forbid: NEVER blindly pay an ocean carrier or marine terminal demurrage/detention invoice without auditing its issuance date and mandatory FMC 46 CFR Part 541 billing elements.
     unless: Uncontested charge issued within 30 days containing complete Part 541 data and certifications where consignee/trucker delay caused the overstay
     instead: Verify the invoice was issued within 30 calendar days of the last incurred charge, includes all required container/LFD/tariff-rule fields and FMC compliance certifications, and file a formal documented dispute within 30 days with terminal screenshot evidence.
@@ -906,6 +1051,7 @@ walls:
     geo: US
     role: freight_customs_broker
     if: Tendering or dispatching drop-trailer or pre-sealed FTL/intermodal shipments where the driver does not count pieces at the dock
+    cue: Pre-loaded SL&C trailer pulls off the dock with STC on the BOL, no bolt-seal serial recorded, and zero timestamped photos of the rear stack.
     forbid: "NEVER release a pre-loaded \"Shipper Load and Count\" (SL&C) trailer or container without recording the bolt-seal serial number on the BOL and capturing timestamped interior load photos before doors close."
     unless: Live-load driver-assist freight where the carrier driver physically counts every piece and signs a clean BOL without SL&C notation
     instead: Photograph the open loaded pallet configuration, photograph the locked high-security seal number on the doors, and retain dock tally sheets and weight tickets alongside the signed BOL.
@@ -921,6 +1067,7 @@ walls:
     geo: ZA
     role: africa_ops_operator
     if: Designing solar-plus-battery backup power systems for cold-chain warehouses under South African load shedding
+    cue: Load-shedding schedule shows Stage 4 evening followed by Stage 6 midnight blocks, leaving only ~4 grid hours to recharge a cold-room battery bank.
     forbid: DO NOT size South African cold-storage lithium BESS purely for an 8-hour outage assuming overnight grid power will fully recharge it
     unless: Ambient dry-goods warehouses running daytime-only shifts with minimal overnight load
     instead: Account for back-to-back Stage 4 (16:00) and Stage 6 (00:00–04:30) gaps leaving <4h recharge, exploit cold-room thermal mass, and keep diesel recharge capacity
@@ -934,7 +1081,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing cockpit instrument bezels, glass-cockpit symbology, or terse control labels (e.g., ALT, HDG, NO STEP) constrained by small bounding boxes.
+    cue: Mixed-case abbreviation labels shrink below minimum angular height thresholds under vibration or low-light dimming compared to uppercase baselines.
     forbid: DO NOT replace all-uppercase lettering with mixed-case text on compact cockpit displays and instrument labels dominated by short abbreviations.
+    unless: Display text consists of multi-word full-sentence alerts or checklists inside large EICAS/MFD windows with ample vertical font height.
+    instead: Keep all-uppercase sans-serif typography for short cockpit labels, bezel annunciators, and 3-to-5-letter avionics abbreviations to maximize glyph height.
     why: Mixed-case typography gains reading speed from whole-word shape recognition in natural-language prose, which provides no benefit for short opaque abbreviations that pilots read as discrete symbols; meanwhile, reserving vertical space for ascenders and descenders forces mixed-case characters to roughly half the height of uniform-height capitals in the same panel footprint, degrading legibility at cockpit viewing distances.
     proof: "'Capitals are fixed height and allow for twice larger letters (thus more readable) within the same amount of space... Mixed case has superior readability for natural English, but the language used in aviation is a specific lingo with heavy use of abbreviations. The word-recognition advantage you use reading this post would not initially work in reading \"ALT\" or \"HDG\".'"
     src: https://aviation.stackexchange.com/a/72502

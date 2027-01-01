@@ -1,5 +1,6 @@
 domain: hardware_embedded_firmware
 pillar: 01-computing-and-math
+env: kind
 title: Embedded Systems, RTOS & IoT
 focus: Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Evaluating DRAM Rowhammer resilience or refresh-based mitigations on servers hosting tenant-accessible FPGAs connected to host main memory.
+    cue: FPGA DMA controllers sustain back-to-back row activations to host DRAM addresses at roughly 2x the rate of CPU CLFLUSH loops.
     forbid: Do NOT bound DRAM Rowhammer threat models on heterogeneous FPGA-CPU servers using CPU-achievable hammering rates or bit-flip counts.
+    unless: Tenant FPGAs lack direct coherent DMA/PCIe access to host DRAM pages shared with other tenants or the hypervisor.
+    instead: Enforce IOMMU isolation with non-shared host DRAM regions, double DRAM refresh rates, or deploy TRR/PRAC defenses sized for FPGA DMA hammering rates.
     why: An FPGA can drive memory transactions to host DRAM at higher sustained hammering cadence than CPU cores (2x faster), producing ~4x more bit flips on the same physical DRAM modules and invalidating CPU-calibrated Rowhammer safety margins.
     proof: "In 'JackHammer: Efficient Rowhammer on Heterogeneous FPGA-CPU Platforms' (arXiv:1912.11523v3), the JackHammer attack executed from an FPGA against host main memory runs twice as fast as a typical CPU Rowhammer attack on the exact same system and induces roughly four times as many bit flips."
     src: http://arxiv.org/abs/1912.11523v3
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When running on out-of-order processors with branch prediction and speculative execution.
+    cue: Bounds-checked array accesses index secret-dependent offsets in hot loops without explicit index masking or speculation barriers.
     forbid: DO NOT rely solely on branch-gated software access checks to guard secret memory reads.
+    unless: Execution runs on a strictly in-order CPU core with zero speculative memory reads or in a single-trust-domain process.
+    instead: Insert speculation barriers (lfence/CSDB), branchless index masking (array_index_nospec), or hardware sandbox isolation around secret-dependent loads.
     why: Speculative execution evaluates secret-dependent loads before branch checks retire, leaving measurable footprints in shared data caches.
     proof: CWE-1037; CVE-2017-5715 and CVE-2017-5753 (Spectre); CVE-2017-5754 (Meltdown).
     src: https://cwe.mitre.org/data/definitions/1037.html
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When OS drivers or hypervisors allow local software access to power, clock, or RAPL controls.
+    cue: Unprivileged user processes can open powercap/RAPL sysfs interfaces or issue MSR voltage-offset writes.
     forbid: NEVER expose unvalidated software interfaces to CPU voltage scaling or power telemetry registers.
+    unless: The system is single-tenant with physical/root trust across all local processes and no confidential computing enclaves.
+    instead: Lock voltage-scaling MSRs and RAPL energy counters behind hardware/BIOS privilege gates or restrict telemetry to coarse non-secret-correlated aggregates.
     why: Software-driven undervolting induces deterministic computation faults across privilege boundaries, while unrestricted power telemetry leaks secret data.
     proof: CWE-1256; CVE-2019-11157 (Plundervolt voltage interface fault), CVE-2020-8694 and CVE-2020-8695 (PLATYPUS RAPL disclosure).
     src: https://cwe.mitre.org/data/definitions/1256.html
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: On out-of-order processors executing speculative loads or recovering from microcode assists across security boundaries.
+    cue: Kernel/VMM entry-exit paths skip VERW microarchitectural buffer scrubs or disable mitigations on affected out-of-order x86 silicon.
     forbid: NEVER leave microarchitectural buffer state uncleared across microcode assists or failed speculative load paths.
+    unless: The processor hardware is immune to MDS/LVI/TAA or runs strictly single-trust-domain workloads without hyperthreading or enclaves.
+    instead: Apply microcode updates and execute VERW/buffer-clearing sequences across every privilege transition, VM exit, and enclave boundary.
     why: Stale microarchitectural state allows transient instructions to consume injected or leftover values and leak restricted data via side channels.
     proof: CWE-1342; CVE-2020-0551 (Load Value Injection via speculative execution exposing information locally)
     src: https://cwe.mitre.org/data/definitions/1342.html
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Across user/kernel, enclave/non-enclave, or cross-address-space boundaries sharing L1 data caches or microarchitectural buffers.
+    cue: Unprivileged guests share physical cores (SMT) or L1D cache lines with sensitive host/enclave pages without L1D_FLUSH on VMENTER.
     forbid: NEVER permit transient operations after faults or transactional aborts to read architecturally restricted data in shared caches like L1D.
+    unless: All co-scheduled processes and VMs share a single trust boundary or hardware enforces strict L1D partitioning with fixed silicon.
+    instead: Flush L1D caches and clear microarchitectural fill/store buffers on VM/enclave/privilege exits, and disable TSX or page-table shadow vulnerabilities.
     why: Faulting or aborting transient execution reads cached privileged or enclave lines before retirement, exfiltrating secrets via covert channels.
     proof: CWE-1421; CVE-2017-5715, CVE-2018-3615 (L1D SGX exposure), CVE-2019-1135 (TSX Asynchronous Abort)
     src: https://cwe.mitre.org/data/definitions/1421.html
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Whenever CPU execution transitions across process, VM, or user-kernel boundaries or crosses prediction barriers on shared predictor hardware.
+    cue: Context switches or VM exits omit IBPB/RSB-stuffing sequences while co-running untrusted code on shared SMT threads.
     forbid: NEVER allow shared branch target, branch history, or return stack buffer (RSB) state to steer transient execution across privilege or VM boundaries.
+    unless: Physical cores never switch across trust boundaries or hardware implements full cross-domain predictor state tagging/flushing.
+    instead: Enable hardware branch-predictor isolation (IBRS/eIBRS, STIBP, retpoline, IBPB on context/VM switches, and RSB stuffing across privilege transitions).
     why: Unpartitioned or un-flushed predictor state lets lower-privilege code bias post-barrier speculative paths and leak out-of-bounds memory via covert channels.
     proof: CWE-1423; CVE-2017-5754 (Spectre v2 BTI), CVE-2022-0001 (Spectre-BHB), CVE-2022-29901 (Retbleed RSB underflow)
     src: https://cwe.mitre.org/data/definitions/1423.html
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: When synthesizing Verilog/VHDL SoC pipelines, co-processor interfaces, debug LSU paths, or program-counter state machines.
+    cue: RTL contains synthesis pragmas, inferred latches, or non-standard bit-width truncations ignored by behavioral simulation.
     forbid: NEVER rely solely on behavioral RTL simulation to sign off security-critical HDL logic without verifying the post-synthesis netlist.
+    unless: The RTL change is strictly non-security-critical or formal RTL-to-netlist equivalence proofs already cover all synthesized logic cones.
+    instead: Run formal equivalence checking (LEC) and gate-level post-synthesis simulation covering reset, debug LSU, and exception paths before tapeout.
     why: Synthesis tools can interpret HDL constructs differently from simulators, producing netlists with flawed address math, truncated debug reads, or undefined PC updates.
     proof: CWE-1461; CVE-2025-51678 (address/co-processor fetch mismatch), CVE-2025-51677 (incomplete debug-load LSU data), CVE-2025-51679 (undefined PC update)
     src: https://cwe.mitre.org/data/definitions/1461.html
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When hardening embedded RSA-CRT implementations against laser or double-pulse voltage/EM fault injection adversaries.
+    cue: "CRT signing code computes s_p and s_q, recombines via Garner's formula, and ends with a single bare if s^e mismatches m abort branch."
     forbid: DO NOT rely on a single unrandomized post-signature equality check as the sole Bellcore countermeasure against dual-glitch attackers.
+    unless: The device runs inside a physically shielded vault where dual laser or double-pulse EM/voltage fault injection is physically infeasible.
+    instead: Implement infective RSA-CRT countermeasures (such as Vigilant or Blomer-Seifert) that algebraically propagate any fault into both CRT primes.
     why: A second fault targeting the final verification branch can bypass the check and release the corrupted signature, whereas infective CRT schemes propagate internal errors into both factors so gcd reveals nothing.
     proof: "Vigilant's countermeasure and Blomer/Seifert analyses (arXiv / EUROCRYPT literature) replace single-point branch checks with algebraic error infection across both prime moduli."
     src: https://arxiv.org/html/1401.8172v2
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When operating multi-tenant hypervisors or co-located workloads sharing physical DDR3/DDR4 DRAM modules.
+    cue: Multi-tenant hypervisor configs show KSM enabled alongside guest VMs holding SSH/TLS keys on non-TRR-verified DDR3/DDR4 DIMMs.
     forbid: NEVER enable cross-tenant memory deduplication alongside cryptographic keys or trusted public keys in shared physical DRAM.
+    unless: All workloads on the physical host belong to a single trusted tenant or DRAM employs full ECC plus proven Rowhammer-proof hardware mitigation.
+    instead: Disable cross-tenant memory deduplication (KSM) permanently on multi-tenant hosts and keep sensitive key pages unshared and isolated.
     why: Deduplication lets an attacker align controlled pages adjacent to victim key structures in DRAM, using Rowhammer charge leakage to flip targeted key bits that weaken moduli or forge trust.
     proof: Flip Feng Shui (USENIX Security 2016) combined Kernel Samepage Merging deduplication with Rowhammer bit flips to corrupt victim RSA/OpenSSH keys and break authentication.
     src: https://files.usenix.org/s3fs-public/cdn/sec16_paper_razavi.pdf
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: Designing fault-containment zones, clock distribution, and deterministic backplane buses for safety-critical avionics.
+    cue: Avionics TMR voting logs show single-channel disagreements during brownout transients or slow clock-edge slew rates across shared backplanes.
     forbid: NEVER assume Triple Modular Redundancy (3 processing channels) tolerates a single arbitrary hardware fault without hardware-enforced Byzantine filtering at receiver boundaries.
+    unless: Signal receivers enforce proven hardware-level Byzantine filtering or fault containment guarantees strict fail-silent physical isolation.
+    instead: Use 3f+1=4 independent fault-containment zones or add hardware-enforced Byzantine bus guardians that sanitize marginal signal levels at receivers.
     why: "A marginally failing line driver or brownout can emit an intermediate voltage hovering near receiver logic thresholds, sampled as '1' by Channel A and '0' by Channel B; because 3 nodes cannot resolve a Byzantine split (requiring 3f+1=4), consensus fractures across the redundant channels."
     proof: "Driscoll, Hall, Sivencrona & Zumsteg (Honeywell Labs / SAFEbus / NASA Langley): physical intermediate voltages, power dips, and marginal line drivers generate non-malicious Byzantine splits across avionics buses, mathematically requiring 3f+1=4 containment zones or hardware Byzantine guardians."
     src: https://klabs.org/DEI/References/interfaces/bus_safetycritical_rushby_2002.pdf
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Locking down SWD/JTAG debug ports in production microcontroller silicon where non-volatile protection bits load into debug control registers at reset.
+    cue: Silicon startup sequence copies flash option bytes into a single volatile debug-lock register during a predictable post-reset window.
     forbid: NEVER rely on a single-cycle boot-time fuse-to-register copy (such as unhardened APPROTECT) to enforce production SWD/JTAG debug lockout.
+    unless: The chip resides inside a tamper-evident physical enclosure preventing probe access to VCC/GND/decoupling pins or uses hardened dual-latch silicon.
+    instead: Latch debug protection across multiple redundant clock cycles with glitch detectors, or verify lock state continuously in firmware via tamper traps.
     why: A single precisely timed voltage or EM pulse during the reset-to-main transfer window corrupts the fuse-state load or protection branch, leaving SWD unlocked for the entire power cycle without triggering tamper alarms.
     proof: CVE-2020-27211 (Nordic Semiconductor nRF52840) allowed attackers to re-enable locked SWD debug interfaces and dump internal flash via a single voltage or EM glitch during boot-time APPROTECT evaluation.
     src: https://nvd.nist.gov/vuln/detail/CVE-2020-27211
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Implementing deterministic record-and-replay engines (such as rr), kernel lazy-restore invariants, or cryptographic equality checks using XGETBV/XSAVE state headers
+    cue: Record-and-replay diverges immediately around AVX/VZEROALL transitions or context switches while architectural registers still match.
     forbid: NEVER rely on XGETBV XINUSE flags or XSAVE xstate_bv headers being deterministic across executions or context switches on x86 processors.
+    unless: Execution runs on verified unaffected silicon steppings or explicitly normalizes/ignores processor-managed lazy XSAVE state headers.
+    instead: Mask or normalize XINUSE/xstate_bv state flags before deterministic comparisons and avoid relying on XGETBV for replay or constant-time checks.
     why: On affected Intel CPUs, executing AVX instructions followed by VZEROALL causes XINUSE flags read via XGETBV to fluctuate non-deterministically—accelerating under context switches—which breaks deterministic replay and state-tracking invariants.
     proof: google/security-research pocs/cpus/xgetbv/README.md (XGETBV non-determinism between XINUSE=0 and XINUSE=2 under AVX/VZEROALL and context switching)
     src: https://github.com/google/security-research/blob/master/pocs/cpus/xgetbv/README.md
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Using EVEX-encoded mixed GPR/vector instructions (vmovq, vpinsrw, vcvtsi2ss) on stack-pointer values after push/pop sequences on Zen 4 cores
+    cue: JIT or hand-assembled EVEX instructions read stale stack pointers right after push/pop sequences only on unpatched Zen 4 steppings.
     forbid: NEVER encode EVEX-prefixed GPR-to-vector transfers that read RSP with the EVEX.X bit set on AMD Zen 4 processors.
+    unless: Target Zen 4 hosts run patched microcode (0xa10113b or newer) or instructions do not set EVEX.X when reading RSP after push/pop.
+    instead: Avoid encoding EVEX.X=1 on RSP-reading GPR-to-vector transfers, copy RSP to a non-RSP GPR first, or apply AMD microcode patch 0xa10113b or newer.
     why: "Stack-engine updates from prior push/pop instructions are not tracked as dependencies when EVEX.X is set, causing instructions such as {evex} vmovq xmm13, rsp to silently load stale stack-pointer values lagging behind the true RSP."
     proof: google/security-research pocs/cpus/errata/amd/genoa-evex-rsp/README.md (AMD Zen 4 Family 0x19 Model 0x11 Stepping 0x01 Patch 0xa10113b EVEX.X RSP lag erratum)
     src: https://github.com/google/security-research/blob/master/pocs/cpus/errata/amd/genoa-evex-rsp/README.md
@@ -171,7 +211,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Qualifying bipolar linear ICs, CMOS devices, and precision quartz oscillators for orbital or deep-space radiation environments.
+    cue: Part qualification reports cite only 50-300 rad/s high-dose-rate chamber tests for bipolar op-amps/regulators scheduled for multi-year orbits.
     forbid: NEVER extrapolate flight Total Ionizing Dose (TID) survival from high-dose-rate lab tests alone, nor treat a Radiation Design Margin (RDM) of 2 as a 100% deterministic safety factor or SEE protection.
+    unless: Devices are certified radiation-hardened ELDRS-free parts tested at flight dose rates with validated single-event latchup/upset immunity.
+    instead: Qualify bipolar and linear ICs with low-dose-rate ELDRS testing (MIL-STD-883 TM 1019), apply spot shielding for RDM of at least 3, and separately test SEU/SEL.
     why: Enhanced Low Dose Rate Sensitivity (ELDRS) causes trapped oxide charge to invert field oxides and collapse transistor gain at a fraction of high-rate TID limits, while model uncertainties of 2x across solar-flare/trapped-belt predictions leave zero real margin and zero protection against single-event latchup (SEL) or upset (SEU).
     proof: "NASA JPL LLIS Entry 792 (TM 4322A PD-ED-1260): Linear IC OP42, rated >100 krads at high dose rates, failed at ~15 krads or lower under flight-like low dose rates (ELDRS); solar-flare/AP8 model uncertainties span RDM 3.5–11.5 (making RDM=2 a mass-driven risk balance, raised to 3 with local/spot shielding), and RDM excludes SEU/SEL single-event effects."
     src: https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=792
@@ -182,7 +225,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Authoring bootloaders or self-test routines on MCUs where debug interfaces remain able to halt the core and inspect SRAM under partial readout protection.
+    cue: Bootloader startup loops read flash chunks into an SRAM buffer for CRC verification before RDP Level 2 is locked.
     forbid: DO NOT copy protected flash firmware blocks into debugger-accessible SRAM for startup CRC verification while RDP Level 1 permits RAM reads.
+    unless: Debug interfaces (SWD/JTAG) are permanently disabled (e.g., RDP Level 2) so attackers cannot halt execution or read SRAM.
+    instead: Verify flash integrity in-place without buffering plaintext firmware into debugger-accessible SRAM, or permanently blow RDP Level 2 / lock debug ports.
     why: Resetting and halting the CPU right after each CRC block load exposes successive plaintext firmware slices in SRAM, defeating flash readout protection iteratively.
     proof: Cold-Boot Stepping (USENIX WOOT 2017, Fraunhofer AISEC) extracted protected STM32F0 flash block-by-block by halting startup SRAM CRC verification via reset timing.
     src: https://www.usenix.org/sites/default/files/conference/protected-files/woot17_slides_tatschner.pdf
@@ -195,6 +241,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Deploying over-the-air (OTA) firmware updates to unattended IoT or industrial fleets using dual-bank (A/B) flash bootloaders.
+    cue: OTA boot code marks the new bank confirmed before comms init or runs destructive EEPROM migrations in main().
     forbid: NEVER confirm a newly booted A/B OTA image in early main() startup or let new firmware destructively migrate persistent EEPROM/flash config schemas before the image is confirmed stable.
     unless: Single-slot devices permanently tethered to an external host controller over wired UART/USB that can unconditionally force ROM bootloader reflashing.
     instead: "Gate the bootloader \"image confirmed\" commit behind an end-to-end health soak (network check-in + peripheral sanity + watchdog survival), track consecutive boot-failure counters to stop ping-pong loops, and keep non-volatile schemas backward-compatible so Bank A never crashes on Bank B's state."
@@ -210,6 +257,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Enabling the L1 Data Cache (write-back default) on ARM Cortex-M7 MCUs such as STM32H7 or STM32F7 alongside DMA-driven UART, SPI, ADC, or Ethernet buffers.
+    cue: DMA RX/TX packets intermittently drop bytes or corrupt adjacent structs whenever D-Cache is enabled.
     forbid: NEVER pass unaligned SRAM buffers to DMA or read/write DMA buffers with the CPU on a Cortex-M7 without explicit cache maintenance or an MPU non-cacheable region.
     unless: Cortex-M0+/M3/M4 cores without an L1 D-Cache, or STM32H7 DTCM RAM (which is uncached on the core TCM bus, though inaccessible to some D2/D3 domain DMA controllers).
     instead: Place all DMA descriptors and buffers in a dedicated SRAM section marked Non-Cacheable/Shareable via the Cortex-M7 MPU, or align every DMA buffer address and size to 32-byte cache-line boundaries and call SCB_CleanDCache_by_Addr before TX and SCB_InvalidateDCache_by_Addr after RX.
@@ -225,6 +273,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Selecting small-package (0402/0603) Class II ceramic capacitors (X5R/X7R) for LDO/buck output decoupling or 12V-24V power rail bulk filtering.
+    cue: LDO or buck output rail rings or oscillates under light load despite matching nominal datasheet uF values.
     forbid: NEVER size Class II X5R/X7R MLCC decoupling or LDO/buck stability capacitors using only their nominal zero-volt datasheet capacitance and voltage rating.
     unless: Class I C0G/NP0 ceramic capacitors, which exhibit virtually zero DC-bias capacitance loss (though practical only at smaller capacitance values <=470 nF).
     instead: "Look up the exact part's capacitance-vs-DC-bias curve at your actual rail voltage, derate voltage ratings by >=2x, and step up to a larger package (0805/1206) or parallel polymer/C0G capacitors where effective capacitance sets loop stability."
@@ -240,6 +289,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Designing a USB Type-C power sink (UFP) port on an embedded board that draws 5V or USB-PD power from modern laptop, phone, or multi-port chargers.
+    cue: Board boots cleanly on passive USB-A-to-C cables but stays dead (0V VBUS) on E-marked USB-C PD chargers.
     forbid: NEVER tie USB-C CC1 and CC2 pins together onto a single shared 5.1 kOhm Rd pull-down resistor to ground on a USB Type-C sink port.
     unless: Legacy USB-A-to-USB-C passive cables lacking an E-marker IC on VCONN, which masked this flaw on bench setups using dumb cables.
     instead: Terminate CC1 and CC2 independently to GND with two separate 5.1 kOhm Rd pull-down resistors so each Configuration Channel pin presents an isolated sink termination.
@@ -255,6 +305,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Designing 12V-48V DC power inputs fed by live wall adapters, long bench-supply banana leads, or hot-pluggable backplanes into MLCC-decoupled switching regulators.
+    cue: Buck converter ICs blow immediately on bench-lead hot-plug even though steady-state VIN is half their max rating.
     forbid: "NEVER place only low-ESR ceramic MLCCs at a hot-pluggable 12V-48V DC power input without bulk ESR damping or a TVS clamp below the regulator's absolute maximum rating."
     unless: Fixed internal PCB power rails permanently soldered downstream of a soft-starting upstream regulator with <1 cm trace inductance.
     instead: "Add a parallel aluminum electrolytic or tantalum bulk capacitor (or series damping / hot-swap soft-start FET) to damp the wire-inductance LC tank, plus a TVS diode across VIN clamped safely below the downstream IC's abs-max voltage."
@@ -270,6 +321,7 @@ walls:
     geo: global
     role: electronics_repair_tech
     if: Receiving a liquid-damaged smartphone or laptop motherboard covered in dried residue, mineral crust, or green/white corrosion
+    cue: Green or white oxidation trails sit visibly bridged across 0201 caps—evidence that ultrasonic washing will erase.
     forbid: NEVER drop a liquid-damaged logic board into an ultrasonic cleaner BEFORE completing a full microscope visual inspection
     unless: Sticky sugary soda or seawater immersion threatening rapid active rot, and only after high-resolution microscope photos record every corroded zone
     instead: Inspect and photograph every corroded trace, burned pad, and missing resistor under a microscope first; use the ultrasonic bath only at the end of the repair to clear flux and final grime
@@ -285,6 +337,7 @@ walls:
     geo: global
     role: electronics_repair_tech
     if: Measuring resistance to ground on a modern laptop or phone CPU/GPU Vcore inductor with a standard multimeter
+    cue: Multimeter continuity buzzer beeps on CPU Vcore rail, yet diode mode reads 0.025V rather than 0.000-0.002V.
     forbid: NEVER condemn a CPU as shorted or inject voltage just because CPU Vcore measures 1 to 5 ohms and makes the continuity buzzer beep
     unless: Older low-current microcontrollers or higher-voltage rails (3.3V, 5V, 12V) whose healthy resistance to ground measures hundreds of ohms to kilo-ohms
     instead: Switch the multimeter to Diode Mode and compare voltage drop against a known-good donor board (typically 0.015V-0.050V normal vs 0.000V-0.002V dead short) before diagnosing a Vcore short
@@ -299,7 +352,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Using Write-Back L1 D-Cache alongside AXI/AHB DMA peripherals on ARM Cortex-M7 microcontrollers such as STM32F7/H7.
+    cue: Adjacent stack variables, counters, or DMA descriptors silently revert to old values right after SCB_InvalidateDCache_by_Addr returns.
     forbid: NEVER call SCB_InvalidateDCache_by_Addr on a Cortex-M7 DMA receive buffer whose start address or byte size is not 32-byte aligned.
+    unless: The buffer resides in non-cacheable SRAM/DTCM configured via MPU attributes or L1 D-Cache is disabled.
+    instead: Align every DMA receive buffer start address and byte length to 32-byte cache-line multiples (__ALIGNED(32)) using MPU/linker sections before invalidation.
     why: Cortex-M7 cache invalidation rounds addresses down to 32-byte cache-line boundaries, silently discarding dirty CPU writes to adjacent variables, stack frames, or control blocks sharing the same 32-byte line without flushing them to RAM.
     proof: STMicroelectronics STM32H7/Cortex-M7 L1 cache coherency application notes document 32-byte cache-line truncation discarding dirty neighboring CPU variables during unaligned SCB_InvalidateDCache_by_Addr calls.
     src: https://community.st.com/stm32-mcus-products-25/sd-card-memory-corruption-due-to-overly-aggressive-cache-maintenance-83305
@@ -313,6 +369,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Designing >5 Gbps SerDes, PCIe Gen3+, USB3, or HDMI links on thick (>=1.6 mm) multilayer PCBs where traces drop from L1 to L3/L4
+    cue: VNA S21 sweep shows a sharp insertion-loss suck-out notch at one specific multi-GHz frequency while eye closes.
     forbid: NEVER route multi-Gbps differential pairs from Top to a shallow inner layer through a full-thickness through-hole via without back-drilling or eliminating the stub.
     unless: Edge rates/baud rates are low enough that the quarter-wave stub resonance frequency sits well above the 5th harmonic of the signal, or signals transition full-board from Top to Bottom.
     instead: Route high-speed links to the bottommost signal layer so the stub is minimal, use blind/microvias, or specify controlled-depth back-drilling on the unused via barrel.
@@ -326,7 +383,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Configuring reset-to-debug handshakes and option-byte loading state machines in microcontroller silicon and board-level boot sequences.
+    cue: Early SWD connection immediately following NRST de-assertion returns non-zero flash words before protection fault flags assert.
     forbid: DO NOT allow SWD/JTAG debug bus transactions to initialize or service memory reads before option-byte readout-protection latches fully settle.
+    unless: Debug ports are permanently fused off in silicon or the boot controller clocks option-byte latches completely prior to releasing SWD/JTAG.
+    instead: Keep debug access ports gated behind hardware-enforced reset synchronization until option-byte protection latches finish settling and lock.
     why: Timing races during early debug attachment can slip unprotected memory reads into bus buffers before readout-protection gates assert across flash controllers.
     proof: Obermaier & Tatschner (USENIX WOOT 2017) identified custom SWD debug timing race conditions on STM32F0 devices that leaked protected flash bits into read buffers.
     src: https://www.aisec.fraunhofer.de/en/FirmwareProtection.html?source=techstories.org
@@ -339,6 +399,7 @@ walls:
     geo: global
     role: embedded_pcb_engineer
     if: Probing a switching buck/boost converter output rail with an oscilloscope during PCB power bring-up to debug voltage ripple or ringing.
+    cue: Scope shows 300+ mVpp high-frequency ringing spikes synced to the switch node even with the tip shorted to ground.
     forbid: "NEVER measure switching buck/boost converter output ripple using a standard oscilloscope probe's 10-15 cm alligator-clip ground lead or full 200+ MHz bandwidth."
     unless: Low-frequency (<100 kHz) linear bench rail checks far from switching magnetics where sub-millivolt high-frequency ringing accuracy is irrelevant.
     instead: Remove the probe hook and alligator lead, attach a short coaxial ground spring to the probe barrel, and probe tip-and-spring directly across the output MLCC pads using AC coupling and a 20 MHz bandwidth limit.
@@ -354,6 +415,7 @@ walls:
     geo: global
     role: robotics_drone_engineer
     if: Configuring fault responses and emergency-stop behavior for high-inertia articulated arms carrying heavy payloads or dynamically balancing legged/humanoid robots
+    cue: E-stop test produces an audible metallic clunk and joint backlash spike or knocks a dynamic biped off balance.
     forbid: DO NOT trigger an unsequenced Category 0 raw power cut that slams spring-applied holding brakes mid-motion on high-inertia manipulators or walking legged robots.
     unless: Imminent human-impact hard-wired safety-relay trip (SIL 3 / PL e Category 0) where immediate energy cutoff is mandatory regardless of mechanical gearbox damage.
     instead: Use a Category 1 controlled-deceleration stop that commands active torque braking to zero velocity before engaging static holding brakes on heavy arms, and design legged fault policies to crouch/damp rather than freezing joints mid-stride.

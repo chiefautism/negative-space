@@ -1,5 +1,6 @@
 domain: investing_trading
 pillar: 03-business-and-markets
+env: wicked
 title: Investing, Trading & Financial Risk
 focus: Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales
 stats:
@@ -19,6 +20,7 @@ walls:
     stpa: omitted
     confirmations: 2
     if: Pricing concentration add-ons, liquidity haircuts, and counterparty credit limits for hedge funds or family offices trading opaque bilateral swaps.
+    cue: A family office builds illiquid single-name TRS positions via multiple dealers while avoiding 13D thresholds and requesting static margin.
     forbid: "NEVER calibrate prime-brokerage initial margin or liquidation-horizon haircuts assuming your own book represents the counterparty's total market footprint in synthetic OTC derivatives."
     unless: Counterparty exposures are cleared centrally or verified via real-time tri-party reporting that aggregates positions across all prime brokers.
     instead: Require periodic cross-prime-broker concentration disclosures and scale initial margin and liquidation haircuts dynamically to aggregate market open interest and ADV.
@@ -38,6 +40,7 @@ walls:
     stpa: wrong_regime
     confirmations: 2
     if: Operating or trading daily-rebalanced inverse ETPs in volatility futures or thin derivative markets after extended low-volatility crowding
+    cue: Combined inverse ETP vega equals a double-digit share of daily VIX futures volume while front-month contango keeps attracting inflows.
     forbid: NEVER hold or provide liquidity to daily-reset inverse volatility ETPs when issuer hedging concentration grows large relative to futures market depth
     unless: Aggregate short-volatility ETP rebalancing vega remains a small fraction (e.g., <5%) of continuous front-month VIX futures depth across stressed volatility regimes.
     instead: Monitor aggregate inverse-vol ETP rebalancing notional relative to front-month VIX futures depth daily and exit positions or widen market-making quotes before issuer hedging crowds market liquidity.
@@ -54,6 +57,7 @@ walls:
     stpa: omitted
     confirmations: 2
     if: Trading illiquid or squeeze-prone exchange commodity contracts or relying on executed fills to flatten physical or options exposure.
+    cue: Clearing members request emergency credit extensions as intraday price swings exceed exchange default-fund capacity during a short squeeze.
     forbid: NEVER price exchange-cleared commodity futures fills as irreversible legal entitlements during disorderly short squeezes without modeling exchange rulebook cancellation risk.
     unless: The contract is purely cash-settled against an automated index with zero physical delivery congestion and explicit exchange trade-finality guarantees.
     instead: Apply exchange-rulebook cancellation-risk haircuts to squeeze-session fills and hedge physical books across cleared spreads or bilateral OTC contracts outside congested expiry months.
@@ -72,6 +76,7 @@ walls:
     stpa: bad_timing
     confirmations: 2
     if: Operating pooled multi-client Liability-Driven Investment (LDI) vehicles that use repo or interest-rate swaps to hedge long-term defined-benefit pension liabilities.
+    cue: Collateral buffers tighten below 100 bps while multi-scheme trustee sign-offs for cash calls require T+2 to T+5 days.
     forbid: NEVER rely on trustee-governed multi-pension capital calls inside pooled LDI funds as the primary liquidity backstop for leveraged sovereign bond and derivative margin calls.
     unless: Pension sponsors have granted standing irrevocable liquidity sweep authority backed by liquid cash pools settled T+0 inside the same custodian.
     instead: Hold pre-funded segregated cash and short-dated liquid buffers directly inside the LDI vehicle sized to survive >=300 bps yield shocks, with pre-authorized automated collateral sweep mandates rather than multi-trustee approval loops.
@@ -88,7 +93,10 @@ walls:
     stpa: omitted
     confirmations: 2
     if: Holding founder or early-stage equity in a private corporation where SEC public-company protections are weaker and a 50%+1 vote authorizes new share issuances.
+    cue: Shareholder agreement grants a controlling founder >50% voting power over new share authorizations while stripping the minority holder of preemptive or veto rights.
     forbid: DO NOT sign away voting rights on minority equity in a private startup without binding anti-dilution protections.
+    unless: Equity is held in a public corporation subject to exchange listing rules and minority fiduciary protections, or carries binding preemptive and veto covenants.
+    instead: Retain voting control or negotiate binding anti-dilution, preemptive pro-rata, and protective veto rights over new share issuances before accepting minority private equity.
     why: "Whoever holds 50%+1 of voting power can legally authorize selective or large new share issuances—such as structuring an issuance alongside an acquisition—to shrink a non-voting minority holder's ownership percentage toward zero without needing the minority holder's consent."
     proof: "Eduardo Saverin's Facebook stake dilution (money.stackexchange.com/a/10910): Saverin surrendered voting control and was diluted via a share issuance paired with the buyout of a Florida company. | Also confirmed by: Eduardo Saverin dilution in Facebook Inc. combined with a buyout and dot-com bubble stock-issuance delistings"
     src: https://money.stackexchange.com/a/10910
@@ -104,6 +112,7 @@ walls:
     stage: 02_backtest_overfit_quant
     stpa: overdone
     if: Determining optimal trading rules for mean-reverting price series governed by a discrete Ornstein-Uhlenbeck process.
+    cue: Research notebook sweeps dozens of threshold parameters in a historical simulator instead of solving the OU transition density directly.
     forbid: Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
     unless: Price dynamics depart materially from a stationary discrete Ornstein-Uhlenbeck process (e.g., fat-tailed jumps, structural breaks, or regime-switching volatility) so closed-form O-U formulas break down.
     instead: Estimate O-U mean-reversion speed, long-run mean, and diffusion parameters via maximum likelihood and compute optimal entry and exit boundaries analytically.
@@ -120,6 +129,7 @@ walls:
     stage: 02_backtest_overfit_quant
     stpa: omitted
     if: Running statistical hypothesis tests for log-periodic power-law divergence ahead of equity market crashes (e.g., pre-1987 crash window).
+    cue: Model estimation excludes the final 10% to 15% of observations closest to the peak where log-periodic frequency acceleration concentrates.
     forbid: Do NOT remove or truncate the final data window closest to a suspected critical point (such as dropping the last year or final 15% of pre-crash data) when testing for log-periodic precursors to financial crashes.
     unless: The final window contains verified exchange quoting outages or trading halts that corrupt price timestamps without reflecting market-clearing order flow.
     instead: Retain the full pre-crash sample up to the event boundary and assess LPPL significance using out-of-sample rolling fits and block-bootstrap null distributions.
@@ -136,6 +146,7 @@ walls:
     stage: 02_backtest_overfit_quant
     stpa: omitted
     if: Reconstructing historical small-cap benchmark composition via market-capitalization / price-volume ranking across multi-year backtests.
+    cue: Backtest universe backfills only delisted tickers while ignoring graduated and demoted index exits that account for over half of turnover.
     forbid: Do NOT adjust small-cap index backtests only for delisted stocks while ignoring graduated and demoted constituents, or attempt historical universe reconstruction without delisted-inclusive market data (such as bhavcopy).
     unless: A verified point-in-time benchmark feed directly supplies exact historical constituent entry, graduation, demotion, and delisting dates.
     instead: Reconstruct point-in-time small-cap universes using historical market-cap, float, and liquidity filters at each rebalance date so delisted, demoted, and graduated stocks all remain in their contemporaneous windows.
@@ -152,6 +163,7 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: wrong_regime
     if: Modeling liquidity provision and optimal execution risk on a common electronic venue with endogenous feedback loops.
+    cue: Risk engine disables flash-crash stress checks whenever top-of-book volume is high or pre-trade spreads look calm.
     forbid: Do NOT assume mini-flash crashes only materialize in low-volume, illiquid regimes or exhibit reliable advance warning certainty right before onset.
     unless: Execution takes place exclusively in periodic batch auctions protected by explicit volatility-collar mechanisms rather than continuous limit order books.
     instead: Model endogenous order-flow feedback cascades across high-volume continuous electronic venues and enforce hard volume-adjusted participation throttles.
@@ -168,6 +180,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: overdone
     if: Inferring risk-neutral crash probability and conditional shortfall depth from finitely many index put option bid-ask quotes.
+    cue: Calibration pipeline interpolates a single smooth mid-price density from wide bid-ask put quotes instead of solving min/max bounds.
     forbid: Do NOT fit a single risk-neutral density to finitely many option bid-ask quotes when estimating crash probability and conditional crash depth.
     unless: Continuously quoted strikes span the full support with zero bid-ask spread, uniquely pinning down the Breeden-Litzenberger state-price density.
     instead: Formulate crash probability and conditional shortfall as a linear or conic optimization problem over all probability measures matching observed option bid-ask intervals to obtain sharp min-max bounds.
@@ -184,6 +197,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: omitted
     if: Computing joint risk-neutral crash probability and conditional depth bounds from SPX put cross sections.
+    cue: Put-wing input filter trims strikes beyond the nearest 8 quotes around the crash threshold, leaving deep OTM tail constraints unused.
     forbid: Do NOT restrict option quote inputs to only the near-threshold strikes (e.g., the 8 strikes closest to the crash threshold) while discarding the remainder of the put wing when bounding crash probability and depth.
     unless: Deep-OTM wing quotes are demonstrably stale or crossed with zero executable size, in which case wide bid-ask intervals should be retained as slack constraints rather than truncated.
     instead: Include the entire cross-section of executable SPX put strikes down into the deep OTM wing when solving martingale-constrained crash bounds.
@@ -200,6 +214,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: Calibrating drawdown distributions or tail-risk models on major equity indices (Nasdaq Composite, DJIA).
+    cue: QQ-plot of index drawdowns bends sharply upward above the 90th percentile, showing a distinct regime from bulk daily losses.
     forbid: Do NOT pool the top 1% to 10% quantile of largest equity index drawdowns into the same probability distribution as smaller everyday market moves.
     unless: Empirical tail diagnostics (QQ plots and Hill estimator stability) confirm the absence of a distinct outlier regime above the bulk distribution.
     instead: Isolate extreme top-quantile equity drawdowns from everyday fluctuations and model tail risk using Extreme Value Theory (Generalized Pareto) or Dragon-King regime-switching distributions.
@@ -216,6 +231,7 @@ walls:
     stage: 02_backtest_overfit_quant
     stpa: omitted
     if: Iterating through strategy hypotheses, parameter tweaks, or candidate rule variations on multi-year daily price histories.
+    cue: Research log shows 40+ rule tweaks on the same 5-year daily series while the final report presents only the winning backtest Sharpe.
     forbid: NEVER evaluate or present the winning strategy from an untracked search over dozens of iterations without accounting for the ~45-trial pure-luck threshold.
     unless: The exact strategy specification was pre-registered strictly out-of-sample prior to inspecting historical return data with zero iterative tuning.
     instead: Track every strategy iteration in an experiment ledger and apply a multiple-testing Sharpe haircut (flagging untracked searches within the ~45-trial pure-luck band as false discoveries).
@@ -232,6 +248,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: omitted
     if: A client requests a daily take-or-pass gas contract struck at the current market forward price (e.g., 30 GBP/MWh strike vs 30 GBP/MWh forward)
+    cue: "Pricing sheet shows zero mark-to-market value because fixed contract strike equals today's forward strip price."
     forbid: "NEVER quote zero or near-zero value for a multi-day gas supply right simply because the fixed strike equals today's forward price"
     unless: The contract grants zero daily volumetric optionality (a firm fixed-volume baseload swap) and forward price volatility is zero.
     instead: Value the at-the-forward take-or-pass gas contract as a strip of daily Black-76 options (coupled with any multi-day constraints) using implied forward volatility rather than intrinsic value.
@@ -248,6 +265,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: Structuring or pricing a multi-day energy option when an aggregate total volume limit is added alongside a daily maximum volume cap
+    cue: Valuation workbook sums 365 independent daily Black-76 options even after an aggregate contract volume cap is added to the term sheet.
     forbid: DO NOT price a daily gas option with an overall total volume cap using the same independent-daily-strip valuation as an uncapped deal
     unless: The aggregate total volume cap is non-binding (greater than or equal to the sum of daily maximum takes across every delivery day).
     instead: Price volume-constrained swing options via backward dynamic programming or Least-Squares Monte Carlo tracking remaining cumulative volume state alongside daily limits.
@@ -264,6 +282,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Scaling high-cost non-bank digital SMB lending in markets where deposit-funded commercial banks and subsidized SBA programs serve prime borrowers
+    cue: First-time prime borrowers repay early and churn out after one cycle while repeat-borrower share and average APRs climb together.
     forbid: NEVER project long-term SMB lender unit economics from static early-vintage loss curves without modeling prime-borrower graduation to deposit-funded banks and SBA lenders
     unless: Borrowers are bound by enforceable prepayment lockouts or exclusive collateral covenants preventing refinancing into lower-cost bank or SBA credit.
     instead: Model cohort unit economics with a competing-risks hazard curve separating prime-borrower prepayment/graduation to banks from adverse-selected renewals.
@@ -280,6 +299,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Structuring debt maturities, hurdle rates, or fixed-multiple pricing for commercial litigation finance portfolios
+    cue: Active deployed WAL creeps past concluded-case WAL and approaches corporate debt maturity as appellate cases sit unresolved past year 4.
     forbid: NEVER underwrite litigation-finance debt capacity or fund liquidity using concluded-case Weighted Average Life (WAL) when active portfolio duration is lengthening and carries 6-to-10-year appellate tails.
     unless: Funded receivables carry binding third-party liquidity puts or fixed-date sovereign payment guarantees independent of court schedules.
     instead: Underwrite litigation-finance debt maturities and liquidity reserves against active-docket duration stress tests (modeling continuances and appeals) rather than early concluded-case WAL.
@@ -296,6 +316,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: wrong_regime
     if: Designing liability-driven investment (LDI) collateral buffers or leveraged fixed-income hedging structures
+    cue: Long-duration sovereign bonds serve as repo/swap margin collateral while leverage pushes yield-spike survival buffers near 100 bps.
     forbid: NEVER back leveraged interest-rate derivative or repo positions with long-duration sovereign bonds under contractual leverage ceilings
     unless: Collateral consists solely of cash or near-zero-duration T-bills whose market value does not drop when interest rates spike.
     instead: Post cash or ultra-short Treasury bills as variation-margin collateral and size unencumbered cash buffers so forced collateral sales cannot breach contractual leverage ceilings.
@@ -312,6 +333,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: wrong_regime
     if: Setting leverage caps, prime-brokerage credit limits, and stress-capital buffers on managed-floor or pegged FX pairs
+    cue: "Retail brokers offer 50x-200x leverage on a central-bank floor while the central bank's foreign reserves swell relative to domestic GDP."
     forbid: NEVER size broker capital or client leverage on central-bank-pegged currencies from realized volatility or assume stop-loss orders cap client negative equity
     unless: The currency board holds 100% liquid foreign-reserve backing with automatic statutory convertibility and client accounts carry guaranteed exchange-level hard price collars.
     instead: Size client leverage caps and broker stress-capital buffers for discrete 20–30% overnight currency de-peg gap shocks rather than trailing realized volatility or stop-loss assumptions.
@@ -328,6 +350,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: Pricing options or enforcing no-arbitrage parity identities in continuous-time asset bubble models under an ELMM Q.
+    cue: Quoted call prices drop as maturity lengthens, or synthetic forwards diverge from spot minus discounted dividends across expiries.
     forbid: NEVER apply standard risk-neutral put-call parity or assume European call prices increase with maturity when discounted underlyings are strict local martingales.
     unless: The discounted underlying price process is proven to be a true uniformly integrable martingale (not a strict local martingale) under Q.
     instead: Verify true-martingale conditions (e.g., Feller boundary or Novikov tests) under ELMM Q before invoking put-call parity, and price bubble-regime calls via minimal super-replication.
@@ -344,6 +367,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: Inverting a strictly positive FX rate or switching numéraire in continuous-time semi-martingale pricing models.
+    cue: Model flips numeraire or inverts an exchange rate showing bubble drift without re-verifying true martingality of the reciprocal process.
     forbid: DO NOT assume an arbitrage-free market under general admissible integrands remains arbitrage-free after changing numéraire or inverting an exchange rate.
     unless: The numéraire change density process is proven to be a strictly positive true martingale (not a strict local martingale) under the baseline pricing measure.
     instead: Verify the true-martingale property of the Radon-Nikodym numéraire change density before assuming no-arbitrage invariance across FX inversions or numéraire switches.
@@ -360,6 +384,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: overdone
     if: Comparing levered growth-optimal allocations against unlevered or fractional-Kelly portfolios over 2-to-10-year investment horizons
+    cue: Monte Carlo paths at full Kelly show wider drawdown dispersion and slower 80%-confidence wealth milestones than half-Kelly allocations.
     forbid: DO NOT assume full Kelly leverage reaches high-confidence positive return milestones faster than conservative fractional Kelly over finite horizons
     unless: The investment horizon approaches infinity with zero interim drawdown constraints, continuous rebalancing, and zero parameter-estimation error.
     instead: Size exposures using fractional Kelly (typically 0.25x–0.5x) calibrated to maximize finite-horizon wealth milestone probabilities under drawdown constraints.
@@ -376,6 +401,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: When holding, market-making, or risk-managing daily-reset inverse or leveraged ETNs during transitions from low-volatility carry to tail spikes.
+    cue: Prospectus includes an intraday <=20% indicative-value Event Acceleration trigger while intraday VIX futures jump toward +80%.
     forbid: NEVER price or size structured notes or ETNs as continuous linear exposures when the governing prospectus contains an intraday Acceleration Event knock-out clause.
     unless: The structured note or ETN prospectus contains no intraday or closing forced-acceleration knock-out trigger and permits uncapped issuer creations/redemptions.
     instead: Model prospectus Acceleration Event clauses directly as discontinuous intraday knock-out barriers and cap position sizing to survive total gap-through termination.
@@ -392,6 +418,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: When an exchange updates matching-engine software to allow negative pricing ahead of a delivery bottleneck and front-to-second-month calendar spreads decouple from carry economics
+    cue: Exchange issues a matching-engine notice enabling negative price ticks while front-to-second-month storage spreads blow past tanking costs.
     forbid: DO NOT hardcode a zero-price floor into commodity futures risk models, option pricers, or spread-margin stress tests when an exchange permits negative ticks
     unless: Exchange matching-engine rules and clearinghouse contract specifications strictly enforce a hard zero price floor.
     instead: Replace lognormal Black-76 models and zero-floor constraints with Bachelier (normal) or shifted-lognormal pricers and negative-tick-capable margin engines whenever exchanges enable negative pricing.
@@ -410,6 +437,7 @@ walls:
     geo: global
     role: trader_portfolio_manager
     if: Sizing a leveraged multi-asset or market-neutral portfolio solely off trailing 6-month realized volatility and calm-period correlations.
+    cue: Gross leverage quietly climbs past 6x during a multi-quarter low-vol stretch while factor crowding metrics across peer funds peak.
     forbid: NEVER scale leveraged book exposure up off a trailing 6-month calm volatility window without multi-regime stress caps.
     unless: Fully unlevered cash-only mandates with zero margin financing or mechanical volatility-targeted leverage scaling.
     instead: Floor volatility inputs with multi-year crisis-regime covariance matrices, cap gross leverage independently of recent calm vol, and stress-test margin consumption at correlation -> 1.0.
@@ -428,6 +456,7 @@ walls:
     geo: global
     role: trader_portfolio_manager
     if: Operating daily-rebalanced leveraged or inverse volatility books whose end-of-day hedge flow is material relative to futures closing depth.
+    cue: Projected 4:00 PM close-auction rebalance notional exceeds 15% of average daily futures volume during a sharp afternoon vol spike.
     forbid: NEVER assume daily mechanical volatility-target rebalancing is price-neutral or immune to endogenous close-auction feedback loops.
     unless: Multi-week or monthly rebalanced unlevered portfolios whose maximum single-day rebalance flow stays under 1% of closing depth.
     instead: Measure projected daily rebalance notional against closing auction and futures depth, widen rebalance bands or stagger execution, and hard-cap book participation before the close.
@@ -446,6 +475,7 @@ walls:
     geo: global
     role: quant_researcher
     if: Iterating through dozens or hundreds of signal rules, feature sets, or parameter sweeps while inspecting backtest curves to select the best variant.
+    cue: Candidate strategy clears t = 2.0 only after dozens of undocumented parameter sweeps and visual equity-curve inspections.
     forbid: NEVER promote a backtested strategy using a raw t-stat of 2.0 or unadjusted Sharpe after running multiple parameter trials or inspecting curves.
     unless: Pre-registered single-hypothesis economic risk-premia evaluations with N = 1 trial and zero parameter tuning.
     instead: Pre-specify hypotheses before running the simulator, track total trial count N, run purged and embargoed cross-validation, and require Deflated Sharpe Ratio (DSR) plus a multiple-testing t-stat >= 3.0.
@@ -464,6 +494,7 @@ walls:
     geo: global
     role: trader_portfolio_manager
     if: Building a multi-stock or multi-manager portfolio and relying on nominal line-item count or sector labels to judge risk diversification.
+    cue: Principal-component analysis shows 80%+ of portfolio variance explained by one or two factors despite holding 100+ tickers or sleeves.
     forbid: NEVER mistake holding dozens of tickers, sleeves, or external managers for true diversification without measuring orthogonal risk bets.
     unless: Portfolios explicitly constructed and constrained in orthogonal factor space with verified ENB matched to independent risk limits.
     instead: "Decompose portfolio covariance via PCA or Minimum Torsion into orthogonal risk drivers (Meucci's Effective Number of Bets) and audit shared factor crowding across value, momentum, rates, and liquidity weekly."
@@ -482,6 +513,7 @@ walls:
     geo: US
     role: futures_options_trader
     if: Holding or trading daily-reset inverse or leveraged volatility ETPs (such as -1x VIX futures notes) overnight.
+    cue: Short-vol ETP market cap grows large enough that a 50% VIX jump forces tens of thousands of futures buys into the 4:00 PM close.
     forbid: NEVER hold daily-rebalanced inverse volatility ETPs as passive carry trades without modeling their end-of-day forced rebalance loop.
     unless: Holding strictly intraday with flat exposure before the 4:00 PM ET VIX futures settlement rebalance window.
     instead: Trade explicit defined-risk options spreads on VIX or index ETFs without daily path-dependent compounding or issuer termination triggers.
@@ -500,6 +532,7 @@ walls:
     geo: global
     role: futures_options_trader
     if: Sizing leveraged positions across multiple tickers or relative-value trades assuming historical low pairwise correlations hold in drawdowns.
+    cue: Risk model uses a calm-window correlation matrix to justify >3x gross leverage across relative-value books crowded by peer funds.
     forbid: NEVER rely on historical calm-regime correlation matrices to justify >3x leverage across nominally diversified trades.
     unless: Positions carry zero leverage and zero forced-liquidation triggers so temporary mark-to-market convergence cannot force asset sales.
     instead: Stress-test portfolio drawdown assuming pairwise correlations jump to 1.0 during liquidity crunches and diversify across true non-correlated asset classes.
@@ -518,6 +551,7 @@ walls:
     geo: US
     role: futures_options_trader
     if: Building leveraged equity or derivatives exposure across multiple prime brokers using OTC total return swaps (TRS) or cross-margined facilities.
+    cue: Client routes identical single-name TRS blocks to separate prime brokers while refusing consolidated risk transparency or dynamic add-ons.
     forbid: DO NOT stack undisclosed 5x-10x synthetic swap leverage across separate prime brokers on concentrated single-name equities.
     unless: Exposure consists of ultra-liquid broad-index futures where single-fund holdings remain below 1% of daily volume.
     instead: Aggregate total gross notional exposure across all counterparties into a single liquidity-adjusted liquidation days-to-exit limit.
@@ -533,6 +567,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: When underwriting or auditing Operating Cash Flow and CapEx-derived Free Cash Flow on quarterly Form 10-Q filings of capital-intensive businesses.
+    cue: Ending cash and balance sheet tie cleanly, yet CapEx-to-OCF ratios swing sharply quarter-over-quarter without operational changes.
     forbid: Do not treat a reconciled ending cash balance, clean balance sheet, and unchanged income statement as evidence that Operating Cash Flow, Investing Cash Flow, or Free Cash Flow are free of material misstatement.
     unless: Working-capital accruals, CapEx payables, and cash-flow classifications have been independently audited against underlying sub-ledgers.
     instead: Reconcile quarterly Form 10-Q Operating Cash Flow and CapEx independently against balance-sheet working-capital deltas, PP&E accounts-payable aging, and footnote disclosures.
@@ -548,6 +583,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Managing residual post-maturity convertible note balances or underwriting distressed convertible notes described as asset-backed.
+    cue: "10-Q debt footnotes leave a small matured note stub unpaid past due date or describe collateral as 'purporting to be secured.'"
     forbid: "Do not leave a small remaining stub of matured senior convertible notes in uncured payment default, and do not assume \"all-asset\" security language in note agreements guarantees perfected collateral priority."
     unless: The stub is formally waived or extended in writing before maturity and perfected first-priority UCC-1 filings cover all core assets free of senior carve-outs.
     instead: Extinguish or secure written maturity extensions on residual convertible note stubs prior to due dates and verify actual UCC-1 collateral filings and senior intercreditor priorities.
@@ -563,6 +599,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: wrong_regime
     if: Holding or attempting to enforce an indenture Event of Default acceleration clause after the issuing parent entity files a voluntary Chapter 11 petition.
+    cue: Distressed debt memo models immediate cash payoff from a 25%-holder acceleration notice right after a Chapter 11 petition.
     forbid: Do not model or price Chapter 11 ipso facto acceleration clauses (such as a trustee or 25%-noteholder acceleration notice) as yielding immediate post-petition cash recovery on junior subordinated debentures.
     unless: The obligation qualifies under a statutory Bankruptcy Code safe harbor (e.g., repos or qualified financial contracts under 11 U.S.C. §§ 555–560) exempt from the automatic stay.
     instead: Model distressed debt recoveries strictly under Chapter 11 automatic-stay and absolute-priority waterfall rules (11 U.S.C. §§ 362, 365(e)), ignoring ipso facto acceleration payouts.
@@ -578,7 +615,9 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: wrong_regime
     if: Pricing, scheduling, or converting quotes for UK National Balancing Point (NBP) daily gas options or cross-commodity gas-and-power deals
+    cue: Gas-pricing script sets NBP delivery windows to 00:00-24:00 or passes raw pence-per-therm quotes straight into pound-per-MWh power hedges.
     forbid: DO NOT model British NBP natural gas delivery days as midnight-to-midnight or mix pence per therm with pounds per MWh
+    unless: You are pricing purely financial index swaps settled solely on published calendar-date averages with explicit same-unit contract specifications rather than physical gas days.
     instead: Enforce the UK NBP 05:00–05:00 gas-day calendar and normalize all quotes into a single canonical energy unit (e.g., £/MWh via the exact therm-to-MWh conversion) at ingestion.
     why: A British gas day runs 24 hours from 05:00 to 05:00 UK time rather than midnight-to-midnight, and NBP quotes in pence per therm while power trades in pounds per MWh; mismatched clocks or unconverted units corrupt delivery windows and cross-commodity hedges.
     proof: "Durga Analytics (\"What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1\") explicitly converts 87.9 pence per therm into 30 pounds per megawatt hour and specifies that a British gas day runs 05:00 to 05:00 UK time for Northstar Energy's 365-day NBP contract."
@@ -592,6 +631,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Operating a debit-interchange-driven neobank via a small sponsor bank or acquiring a charter as total deposits approach $10 billion.
+    cue: Combined sponsor-bank consolidated assets creep past $9B while debit interchange still drives the bulk of neobank gross margin.
     forbid: DO NOT build a free-checking neobank whose contribution margin depends on exempt debit interchange without contractual balance-sheet caps keeping the issuer under $10B in assets.
     unless: The issuing sponsor bank is contractually barred from crossing $10B in total assets or card economics remain positive at regulated ~21 bps + $0.05 interchange.
     instead: Cap sponsor-bank consolidated assets contractually below $10B via multi-bank routing triggers or build unit economics profitable under regulated Durbin debit interchange caps.
@@ -607,6 +647,7 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: wrong_regime
     if: "When a centralized crypto custodian's user agreement grants the platform legal title or broad rights to lend, pledge, or commingle assets"
+    cue: "Terms of Use state that the platform takes legal title or may pledge and commingle deposited coins while marketing 'safe custody.'"
     forbid: NEVER include title-transfer or rehypothecation clauses in Terms of Use if depositors expect bankruptcy-remote custody
     unless: Depositors explicitly contract for an unsecured yield/lending product with full risk disclosure rather than bankruptcy-remote custody.
     instead: Eliminate title-transfer and rehypothecation clauses from Terms of Use and custody client assets in segregated, bankruptcy-remote trust accounts or dedicated on-chain vaults.
@@ -622,6 +663,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: omitted
     if: Managing concentrated overnight or intraday inventory inside a broker-dealer computing net capital under SEC Rule 15c3-1.
+    cue: Single-issuer block inventory crosses 9% of tentative net capital on the FOCUS run, threatening a steep non-linear haircut jump.
     forbid: NEVER size a single-issuer market-making or block-facilitation position above 10% of tentative net capital without pre-modeling the undue concentration surcharge.
     unless: The position is fully offset by qualifying hedged positions recognized under SEC Rule 15c3-1 or covered by an explicit regulatory exemption.
     instead: Integrate real-time SEC Rule 15c3-1(c)(2)(vi)(M) 15% undue concentration haircuts into pre-trade capital checks whenever single-issuer inventory approaches 10% of tentative net capital.
@@ -637,6 +679,7 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: wrong_regime
     if: Launching or operating a non-customer proprietary trading firm executing across multiple exchanges, ATSs, or off-exchange venues.
+    cue: Prop firm budget omits FINRA membership and TAF fees while routing proprietary orders onto off-exchange ATSs or non-member venues.
     forbid: NEVER build a U.S. off-exchange proprietary trading broker-dealer budget assuming Exchange Act Rule 15b9-1 exempts you from FINRA membership and regulatory fees.
     unless: The broker-dealer trades exclusively on exchanges where it is a direct member with zero off-exchange routing, or strictly meets amended Rule 15b9-1 hedging exceptions.
     instead: Budget for full FINRA membership, Trading Activity Fees (TAF), and Consolidated Audit Trail (CAT) compliance from inception for any multi-venue or off-exchange prop broker-dealer.
@@ -652,6 +695,7 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: wrong_regime
     if: Market-making or shorting hard-to-borrow equities through a third-party clearing broker under SEC Regulation SHO.
+    cue: "Clearing broker's morning CNS fail report shows an unclosed Rule 204 fail-to-deliver in a ticker your desk expects to short locate-free."
     forbid: NEVER assume your Reg SHO Rule 203(b)(2)(iii) bona-fide market-maker locate exemption remains valid if your clearing firm carries an unclosed fail-to-deliver in that ticker.
     unless: The clearing broker confirms zero unclosed CNS fail-to-deliver positions in the ticker and quoting satisfies continuous two-sided bona-fide market-making criteria.
     instead: "Verify the clearing firm's per-ticker Reg SHO Rule 204 CNS fail-to-deliver status before market open and require pre-trade locates whenever an unclosed FTD exists."
@@ -667,6 +711,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: bad_timing
     if: Managing an options market-making or volatility-arbitrage book into expiration Friday under OCC Rule 805.
+    cue: Near-the-money short options remain unflattened at 3:55 PM ET Friday ahead of scheduled post-close earnings or macro releases.
     forbid: NEVER leave near-the-money short options positions unflattened into the 4:00 p.m. ET expiration close assuming OTM settlement or protective spread legs eliminate overnight assignment risk.
     unless: All near-strike short options are hedged against after-hours moves or covered by explicit contrary-exercise/do-not-exercise instructions matched to post-close delta risk.
     instead: Flatten or roll near-the-money short options prior to the 4:00 p.m. ET expiration-Friday close instead of carrying post-close OCC Rule 805 contrary-exercise pin exposure overnight.
@@ -682,6 +727,7 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: omitted
     if: Structuring commodity inventory repos, buy-back financing, or collateralized metal loans under English law or cross-border port storage.
+    cue: Closing checklist accepts blank-endorsed warehouse receipts without written attornment signed directly by the port warehouse operator.
     forbid: NEVER treat blank-endorsed warehouse receipts as valid legal delivery or transfer of constructive possession in a commodity repo without formal warehouse operator attornment.
     unless: Governing law or exchange clearing rules (such as electronic LME warrants) confer statutory negotiability and constructive possession by registry transfer alone.
     instead: Obtain formal written attornment directly from the physical warehouse operator acknowledging constructive possession before funding commodity inventory repos.
@@ -697,7 +743,10 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Underwriting Card-Not-Present payment portfolios or building dispute-prevention flows for payment processors and PayFacs
+    cue: Risk dashboard reports a healthy 0.6% chargeback ratio while raw TC40 fraud notices equal another 0.6%, silently pushing the combined VAMP score over threshold.
     forbid: NEVER model Visa monitoring risk solely off net chargeback-to-sales percentages without tracking combined TC40 fraud and TC15 dispute double-counts
+    unless: "Payments settle strictly on card networks without VAMP double-counting or merchant fraud/dispute volume stays below VAMP's minimum monthly event floor."
+    instead: Model VAMP monitoring ratios directly as (TC40 + TC15) / TC05, resolve pre-dispute alerts before TC15 escalation, and maintain buffers well below 0.5%-1.5%.
     why: Under the Visa Acquirer Monitoring Program (VAMP), the ratio numerator sums both TC40 fraud alerts and TC15 chargebacks over TC05 settled transactions. A single unauthorized transaction reported as TC40 that escalates into a TC15 chargeback counts twice in the numerator, doubling the effective rate and triggering $8-per-item fines or acquirer portfolio breach.
     proof: Visa Acquirer Monitoring Program (VAMP) calculates (TC40 + TC15) / TC05, capping merchants at 1.5% Excessive (with a 1,500-event monthly floor) effective April 1, 2026 and acquirer portfolios at 0.5% Above Standard / 0.7% Excessive, with $8 per excess disputed/fraud transaction.
     src: https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf
@@ -710,7 +759,10 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: wrong_regime
     if: Managing treasury liquidity and capital adequacy for state-licensed money transmitters or stablecoin/remittance ramps
+    cue: Daily treasury reconciliation counts emerging-market prefunding, >30-day partner receivables, or USD cash against stablecoin liabilities as permissible reserves.
     forbid: NEVER count foreign-corridor receivables, >30-day agent balances, or fiat assets against crypto liabilities toward state MTL permissible investments
+    unless: Excess domestic cash and statutory-eligible Treasuries already cover 100% of customer liabilities even after zeroing out all foreign and >30-day receivables.
+    instead: Maintain 100% continuous domestic investment-grade coverage excluding >30-day agent receivables and foreign balances, and match crypto liabilities with like-kind crypto.
     why: State examiners test permissible investments continuously at all times, not just quarter-end, and strip out illiquid foreign receivables, trapped emerging-market balances, >30-day delegate receivables, and mismatched fiat/crypto assets—creating an instant statutory trust deficiency and license suspension even when the company is GAAP solvent.
     proof: CSBS Model Money Transmission Modernization Act (MTMA) Section 10.03 (adopted across 35+ states) enforces continuous 100% coverage, caps single-delegate receivables at 10%, excludes >30-day/doubtful/undue-risk foreign receivables, and requires like-kind virtual-currency matching (mirroring 23 NYCRR Part 200).
     src: https://www.csbs.org/sites/default/files/2023-02/CSBS%20Money%20Transmission%20Modernization%20Act.pdf
@@ -723,7 +775,10 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: overdone
     if: Underwriting greenfield PPP equity returns predicated on refinancing high-margin construction debt once completion risk expires.
+    cue: "Greenfield PPP financial model jumps sponsor IRR via a Year-4 senior-debt refi spread compression while omitting the concession's gain-sharing clawback tab."
     forbid: NEVER model 100% of post-construction debt refinancing spread compression into PFI/PPP sponsor equity IRR projections.
+    unless: The concession agreement contains an explicit zero-clawback refinancing schedule verified in writing by the contracting public authority.
+    instead: Subtract contractual 50%-70% authority refinancing gain-sharing clawbacks directly in initial equity IRR models and require lender/authority consent scenarios in base cases.
     why: "Standardized PPP/PFI regimes classify post-completion margin compression or tenor extensions as \"qualifying refinancing gains\" subject to mandatory authority approval and 50% to 70% cash clawbacks, evaporating modeled equity IRR lift."
     proof: HM Treasury standardized PFI/PF2 contracts and refinancing codes enforce mandatory public-sector gain-sharing clawbacks—historically splitting qualifying refinancing windfalls 50:50 to 70:30—requiring authority consent and capping private sponsor upside.
     src: https://www.gov.uk/government/publications/pfippp-finance-guidance
@@ -736,7 +791,10 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: omitted
     if: "Selling continuous series of Regulation A+ fractional asset securities directly through a platform's own web checkout."
+    cue: Unregistered Reg A+ platform charges percentage sourcing/placement fees on continuous primary series offerings while marketing its own secondary liquidity board.
     forbid: NEVER collect transaction-linked sourcing fees on direct platform primary securities offerings without a registered broker-dealer.
+    unless: Primary sales involve zero transaction-based compensation and strictly satisfy Exchange Act Rule 3a4-1 issuer-employee safe harbors with zero secondary trading facilitation.
+    instead: Register as an SEC/FINRA broker-dealer or route all primary Reg A+ offerings and secondary ATS liquidity exclusively through an independent, duly registered broker-dealer.
     why: Repeatedly marketing series offerings for transaction-based fees or facilitating secondary ATS resales without Exchange Act § 15(a) broker-dealer registration exposes the issuer to SEC enforcement and Section 29(b) investor rescission demands for full principal plus interest.
     proof: Masterworks 2025 Form 1-A (CIK 0001956601) warns in Risk Factors that Masterworks is not a registered broker-dealer under the Securities Exchange Act of 1934 or state laws and could face claims that direct primary sales and ATS facilitation require broker-dealer registration.
     src: https://www.sec.gov/Archives/edgar/data/1956601/000149315225011207/partiiandiii.htm
@@ -749,7 +807,10 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: omitted
     if: Large index funds or retail DRIPs automatically deploy dividend cash into broad equities on peak corporate payout dates.
+    cue: Reinvestment engine queues 100% of dividend-cash buys for market-on-open or close on top-quintile corporate payout calendar days.
     forbid: NEVER assume automatic dividend reinvestment or purchases on major dividend payout dates execute free of marketwide price-pressure drag.
+    unless: Daily equity dividend payout volume sits in the bottom quintile with negligible aggregate reinvestment demand relative to normal market turnover.
+    instead: Stagger index and DRIP reinvestment orders across non-peak trading days via TWAP/VWAP execution or liquidity-seeking algos rather than sweeping the market on peak payout dates.
     why: Even though dividend payment dates convey zero new information weeks after announcement and ex-dividend dates, predictable uninformed reinvestment demand temporarily pushes up aggregate value-weighted market prices across deep equity markets worldwide.
     proof: Hartzmark & Solomon (FESE working paper, Predictable Price Pressure) document that a 1-SD increase in daily dividend payouts raises value-weighted market returns by 3.2 bps (vs 4.1 bps mean), with top-quintile payout days earning 4x bottom-quintile days (+12.8 bps on top-5 days of past 250) across 58 countries.
     src: https://www.fese.eu/app/uploads/2025/01/ppp-021722.pdf
@@ -762,7 +823,10 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: wrong_regime
     if: WHEN nominee-directed tax-haven FPI funds hold near-100% single-group equity portfolios and drive >30% of non-intraday exchange delivery volume
+    cue: "Top public FPI shareholders hold >90% of their entire fund AUM in one conglomerate's shares while driving 30%+ of exchange delivery volume."
     forbid: NEVER treat exchange-reported public float as genuine free-trading liquidity when offshore funds hold >90%-concentrated single-group portfolios
+    unless: Independent beneficial-ownership disclosures verify diversified institutional FPI mandates with zero promoter links and broad multi-sector portfolio holdings.
+    instead: Discount exchange-reported float whenever foreign portfolio investors hold >90%-concentrated single-group books, and audit beneficial ownership before lending against stock.
     why: Promoter-linked offshore shells disguised as public investors evade mandatory 25% minimum-float delisting rules while cornering deliverable supply, manufacturing 800%+ price appreciation on illiquid float that collapses if margin-pledged shares face collateral calls.
     proof: "Adani Group (2023): Hindenburg mapped 38 Mauritius shells tied to Vinod Adani; offshore funds at Elara (~99% Adani-concentrated, ~$3B), Monterosa ($4.5B), and New Leaina (~95% Adani Green, $420M) drove 30%–47% of annual delivery volume in Adani Transmission (2018–2019) and up to 33% in Adani Enterprises, putting 4 listed firms near SEBI's 25% float delisting floor."
     src: https://hindenburgresearch.com/adani/
@@ -775,6 +839,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: overdone
     if: When a trading desk attempts to offset regulatory risk-weighted assets (RWA) or Basel III capital charges by adding new derivative legs rather than unwinding core risk.
+    cue: Gross notional and position count triple inside a quarter to lower RWA while net basis risk stays unclosed in an illiquid index.
     forbid: NEVER reduce regulatory capital charges on an illiquid derivative book by layering offsetting long-risk credit indices over existing shorts without gross notional limits.
     unless: Offsetting derivatives are centrally cleared, identically matched in reference entity and maturity, and eligible for strict regulatory netting.
     instead: Enforce gross notional caps, CS01 basis-risk limits, and illiquid-tranche concentration charges independently of net Basel III regulatory RWA offsets.
@@ -790,7 +855,10 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: When independent price verification (VCG) applies symmetric bid-offer spread tolerances around consensus mid-market prices on large illiquid books.
+    cue: Trader marks drift from consensus mid to sit tightly just inside the favorable outer limit of the VCG bid-offer tolerance band across consecutive month-ends.
     forbid: NEVER treat trader marks that systematically migrate to the aggressive boundary of a bid-offer tolerance band as presumptively fair value.
+    unless: Position size sits well within verifiable daily market-maker turnover where consensus mid-market quotes reflect executable two-way exit liquidity.
+    instead: Flag systematic mark clustering at the aggressive edge of VCG bid-offer corridors as a valuation break, and mark oversized illiquid books to exit-bid depth rather than mid.
     why: When positions exceed normal market depth, traders deliberately shift marks to the favorable boundary of the audit corridor to mask mounting losses while appearing compliant—accumulating hundreds of millions in unrecognized P&L shortfalls.
     proof: "JPMorgan London Whale (2012, SEC Release No. 34-70458): CIO-VCG wrote down SCP by only $17M on April 4, 2012 because marks stayed near or inside bid-offer thresholds; IB-VCG later showed trader marks exceeded Markit/Totem consensus mid by $767M (and conservative exit bids by >$1B), forcing a Q1 2012 restatement and $200M SEC penalty."
     src: https://www.sec.gov/files/litigation/admin/2013/34-70458.pdf
@@ -803,6 +871,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: wrong_regime
     if: When unrealized HTM mark-to-market losses approach or exceed CET1 capital at a bank whose uninsured depositors share tight social/VC communication networks
+    cue: Unrealized HTM bond losses near 90%+ of CET1 capital while >90% of deposits sit uninsured across overlapping VC-backed accounts.
     forbid: NEVER rely on Held-to-Maturity (HTM) amortized-cost accounting to shield capital when >90% of funding is concentrated, uninsured corporate demand deposits
     unless: Deposits are contractually term-locked or backed 100% by pre-positioned central-bank/FHLB liquidity lines on unencumbered collateral.
     instead: Deduct unrealized HTM mark-to-market losses from economic CET1 in liquidity stress tests and match concentrated uninsured deposits with short-duration liquid assets or hedged AFS securities.
@@ -818,6 +887,7 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: omitted
     if: Trading or operating retail/institutional brokerage infrastructure during social-media-driven momentum surges in heavily shorted equities and options.
+    cue: One-sided retail call and stock volume spikes T+2 VaR toward clearing-member capital as NSCC flags rising Excess Capital Premium ratios.
     forbid: DO NOT assume short-squeeze price spikes end once institutional shorts cover, nor ignore clearinghouse Excess Capital Premium (ECP) margin risk on T+2 retail-driven surges.
     unless: Equity settlement operates on real-time T+0 pre-funded atomic settlement that eliminates clearinghouse VaR and ECP exposure between trade and settlement.
     instead: Model broker-dealer capital buffers for extreme intraday VaR and clearinghouse ECP multipliers during retail volume spikes, and avoid trading on the thesis that declining short interest immediately ends momentum rallies.
@@ -833,6 +903,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: omitted
     if: Issuing, market-making, or trading structured ETNs linked to proprietary real-time volatility indices during after-hours or high-stress market dislocations.
+    cue: Published index level freezes flat for minutes during a violent VIX futures surge while underlying futures keep gapping sharply.
     forbid: "DO NOT rely on third-party published ETN indicative values without verifying whether the underlying index uses undisclosed circuit-breaker \"Auto Hold\" freezes during extreme volatility."
     unless: The index calculation methodology is contractually guaranteed to stream unthrottled live exchange futures quotes with zero manual or automated hold overrides.
     instead: "Audit and publicly disclose all index provider quality-control halts or \"Auto Hold\" override rules in offering prospectuses, and cross-check ETN fair value directly from live underlying futures quotes rather than stale index feeds."
@@ -848,6 +919,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: overdone
     if: operating a token buyback or rewards-treasury desk for a native platform token alongside insider token allocations
+    cue: Treasury desk buys more native tokens on open markets than weekly user reward payouts require while insiders liquidate holdings.
     forbid: NEVER execute open-market buybacks of a company-issued token in excess of actual reward distributions while telling depositors purchases merely fund yield.
     unless: Buybacks are strictly capped at verified protocol-revenue distributions, pre-disclosed deterministically, and never represented as depositor yield generation.
     instead: Disclose exact weekly buyback volumes versus on-chain reward payouts and prohibit corporate treasury purchases while executives or employees liquidate vested token allocations.
@@ -863,6 +935,7 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: wrong_regime
     if: stabilizing a pegged asset or algorithmic stablecoin during a secondary-market depeg event
+    cue: Stablecoin suddenly snaps back to $1.00 on thin exchange order books right after large off-chain market-maker token transfers.
     forbid: NEVER disguise secret issuer-incentivized market-maker bailouts as proof that an algorithmic stablecoin peg self-heals autonomously.
     unless: an explicit, pre-disclosed stability fund or automated on-chain reserve backstop executes publicly auditable peg defense
     instead: Disclose all emergency liquidity-support agreements, discounted option vestings, and third-party intervention trades immediately rather than attributing peg recovery to protocol code.
@@ -880,6 +953,7 @@ walls:
     geo: global
     role: trader_portfolio_manager
     if: Accumulating concentrated single-name equity leverage via bilateral Total Return Swaps across multiple prime brokers with static haircuts and siloed reporting.
+    cue: Prime-broker risk dashboard shows an unhedged client running concentrated single-name swaps under static, non-tiered margin haircuts.
     forbid: NEVER split concentrated leveraged Total Return Swap books across multiple prime brokers assuming static margin terms prevent simultaneous fire sales.
     unless: Centrally cleared listed derivatives margined transparently on-exchange within strict exchange-wide position accountability limits.
     instead: Aggregate gross street-wide concentration across all swap counterparties, stress-test simultaneous cross-dealer margin calls against stressed ADV, and hold unencumbered liquidity outside prime credit lines.
@@ -897,6 +971,7 @@ walls:
     geo: US
     role: futures_options_trader
     if: Trading seasonal futures calendar spreads (e.g., winter vs spring natural gas) at sizes exceeding daily market depth.
+    cue: "Single fund's calendar-spread open interest exceeds 20%+ of exchange volume while opposing dealers begin widening bid-ask quotes."
     forbid: DO NOT treat futures calendar spreads as low-risk hedges when your position exceeds a small fraction of exchange open interest.
     unless: Positions are matched against physical storage or transport capacity enabling delivery through expiration without market liquidation.
     instead: Stress-test spread liquidation cost against extreme basis blowouts and cap notional size to single-digit percentages of daily volume.
@@ -913,6 +988,7 @@ walls:
     stage: 02_backtest_overfit_quant
     stpa: wrong_regime
     if: When choosing between state-only queue-reactive order-book event models and two-scale historical simulators for aggressive execution or microstructure backtesting.
+    cue: Aggressive taker orders move mid-price far more in the queue-reactive sim than live fills, or the simulator conditions on future price.
     forbid: DO NOT evaluate highly liquidity-consuming strategies on a pure Queue-Reactive order-book simulator without accounting for excessive simulated price impact, nor mistake future-price-conditioned simulators for causal live models.
     unless: Simulated child orders represent a negligible fraction of resting queue depth (passive posting or tiny sizing) where order-flow feedback does not alter future liquidity arrivals.
     instead: Validate aggressive liquidity-consuming execution algorithms on a two-scale historical simulator or empirical transient-impact model calibrated to observed fill-rate decay.
@@ -929,6 +1005,7 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: bad_timing
     if: Trading or shorting deep-ITM American call options or spreads immediately before a large special dividend ex-date
+    cue: Deep-ITM American calls trade with zero extrinsic value above dividend parity just before a large special cash dividend ex-date.
     forbid: NEVER hold short deep-in-the-money American call positions across an ex-dividend date for a large special cash dividend
     unless: "The special distribution triggers an OCC contract strike-price adjustment (standard for special cash dividends >= $0.125 per share) or the corresponding put's time value exceeds the unadjusted dividend."
     instead: Close or roll short deep-ITM American call positions prior to the ex-dividend date whenever remaining put extrinsic value falls below the net dividend capture.
@@ -945,7 +1022,10 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: omitted
     if: Pricing passive quoting strategies in $0.01-spread tick-constrained equities under exchange volume-tiered maker-taker schedules.
+    cue: Market-making backtest shows negative gross spread capture offset solely by assumed max-tier exchange rebates, or algo ramps aggressive fills near month-end.
     forbid: NEVER build a tick-constrained market-making strategy whose net positive expectancy depends on top-tier monthly exchange maker rebates without modeling tier-miss cliffs.
+    unless: Strategy maintains positive expected value even at the lowest baseline exchange rebate tier or executes strictly on inverted/flat-fee venues without TCV cliffs.
+    instead: Model monthly TCV distribution variance with explicit tier-miss cliff penalties in backtests, and price passive quotes assuming baseline rebate tiers rather than top-tier max.
     why: Exchange rebates hinge on non-linear monthly Total Consolidated Volume (TCV) thresholds capped under SEC Rule 610(c) at $0.0030/share; missing a tier cutoff by a fraction of a basis point retroactively slashes per-share rebates across the whole month and pushes marginal algos into negative-EV volume chasing.
     proof: SEC Rule 610(c) ($0.0030/share access fee cap) and SEC market-structure releases analyzing volume-tiered maker-taker rebate conflicts and non-linear Total Consolidated Volume (TCV) cliff distortions.
     src: https://www.sec.gov/spotlight/emsac/memo-maker-taker-fees-on-equities-exchanges.pdf
@@ -961,6 +1041,7 @@ walls:
     geo: global
     role: trader_portfolio_manager
     if: Splitting an institutional block order into deterministic equal-sized child slices fired on a fixed clock schedule (e.g., every 60 seconds) on lit exchanges.
+    cue: Tick-level TCA shows adverse price drift immediately before each 60-second child order fires across lit venues.
     forbid: NEVER route large institutional parent orders via rigid fixed-interval TWAP slices across lit books without timing and size randomization.
     unless: Small orders under 0.5% of 5-minute volume executed in a single passive or marketable limit clip inside top-of-book depth.
     instead: Inject stochastic jitter into slice intervals and sizes, adapt participation to real-time book depth via Almgren-Chriss scheduling, use midpoint dark pools/icebergs, and audit venue fill markouts.
@@ -979,6 +1060,7 @@ walls:
     geo: global
     role: futures_options_trader
     if: Managing short-premium options positions (strangles, short puts, credit spreads) opened around 45 days to expiration.
+    cue: Short-strangle gamma begins doubling inside 21 DTE while remaining collectible theta drops below half of initial credit.
     forbid: DO NOT hold short-gamma option positions inside 21 DTE chasing the final residual theta pennies to expiration.
     unless: Position is a fully hedged long-gamma calendar/ratio or deep-ITM covered structure with zero short-gamma tail exposure.
     instead: Close or roll 45-DTE short options mechanically at 21 DTE (or 50% max profit) to cap late-stage gamma risk.
@@ -994,7 +1076,10 @@ walls:
     stage: 01_thesis_valuation_traps
     stpa: omitted
     if: Assessing active portfolio managers across bull (+10%) and bear (-10%) market environments.
+    cue: Fund pitchbook boasts +20% bull-market returns against a +10% index while omitting its -20% drawdown during the prior -10% market decline.
     forbid: Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
+    unless: The investor explicitly desires levered beta exposure and cannot access cheaper index futures or low-fee ETF leverage directly.
+    instead: Benchmark active managers on risk-adjusted upside/downside capture asymmetry (outperforming in drops or capturing more upside than downside) rather than raw bull-market gains.
     why: Symmetric return amplification or dampening reflects mere aggressiveness or passive defensiveness with zero selection skill or discernment; investors can replicate market beta or cash buffers cheaply via an index fund without paying active management fees.
     proof: "Howard Marks, 'How to Think About Risk' (Part 1), contrasting zero-skill symmetric leverage (+20%/-20%) and zero-skill defensiveness (+5%/-5%) against positive asymmetry (+15%/-10% or +10%/-5%)."
     src: https://www.youtube.com/watch?v=WXQBUSryfdM
@@ -1007,7 +1092,10 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: bad_timing
     if: When selling a broad-market ETF at a loss (e.g., SPY) and immediately redeploying proceeds into a near-twin ETF tracking virtually the same stock basket (e.g., IVV or VTI) inside the 30-day window.
+    cue: Tax-loss harvesting automation swaps SPY directly into IVV or VOO inside 30 days, showing ~99% daily return correlation and overlapping top holdings.
     forbid: DO NOT tax-loss harvest an index ETF by rotating within 30 days into another ETF with over 95% underlying holdings overlap—nor assume historical IRS leniency on mutual funds protects ETFs.
+    unless: Replacement ETF tracks a genuinely distinct index with substantially divergent sector/constituent weights well below wash-sale similarity thresholds, or sits >30 days out.
+    instead: Rotate tax-loss harvest proceeds into an ETF tracking a meaningfully different index or asset class with lower holdings overlap (e.g., S&P 500 into small-cap or equal-weight).
     why: "Although former IRS Publication 564 stated one mutual fund was 'ordinarily' not substantially identical to another (and mutual funds cannot pass through individual stock losses), index ETFs with ~99% stock correlation sit in an unresolved IRS grey zone where >95% overlap risks wash-sale disallowance."
     proof: "StackExchange Money ETF wash-sale analysis citing Kitces guidance and former IRS Publication 564: rotating from SPY into IVV or VTI (~99% underlying stock correlation) creates material 'substantially identical' wash-sale exposure, unlike rotating across low-overlap bond funds such as CMF into AGG or NYF."
     src: https://money.stackexchange.com/a/73239
@@ -1020,7 +1108,10 @@ walls:
     stage: 05_options_vol_tail_risk
     stpa: omitted
     if: Holding long-dated OTM or ITM equity options on a target company undergoing an all-cash acquisition
+    cue: Target stock pins tightly right below the all-cash buyout price while OTM call options still trade near zero and ITM contracts approach accelerated expiration.
     forbid: NEVER hold options through a pending all-cash corporate buyout without verifying exchange special settlement rules and exercise deadlines
+    unless: Acquisition consideration includes substantial acquirer stock triggering standard OCC option contract adjustment into surviving equity rather than cash settlement.
+    instead: Close or roll option positions before merger close, verify OCC/CBOE special settlement acceleration memos, and submit explicit exercise instructions prior to deal cutoffs.
     why: In an all-cash buyout, target shares cease to exist rather than converting into acquirer options, pinning stock near the deal price so higher strikes expire worthless while ITM holders risk missing broker/CBOE special exercise cutoffs.
     proof: Google all-cash acquisition of Motorola ($38 buyout example stranding $40 calls vs $30 calls) and CBOE special settlement rules
     src: https://money.stackexchange.com/questions/10277/what-happens-to-options-if-a-company-is-acquired-bought-out
@@ -1033,7 +1124,10 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: wrong_regime
     if: Running cross-hub bullion or physical-to-futures EFP arbitrage books across London Good Delivery (400 oz) and COMEX deliverable bars.
+    cue: Passenger air cargo capacity drops or a major Swiss bullion refinery announces closures while EFP spreads widen several standard deviations beyond historic norms.
     forbid: NEVER treat London spot bullion and New York futures linked by Exchange-for-Physical (EFP) contracts as fungible when bar-size refining or air-freight bottlenecks can sever delivery.
+    unless: Arbitrageur already holds exchange-warranted bars inside the destination delivery vault (e.g., COMEX 100-oz warrants) matching short futures exposure one-for-one.
+    instead: Stress-test EFP basis books for air-freight and refinery halts, hold physical delivery capacity in the destination vault/bar spec, and widen basis VaR limits for delivery shocks.
     why: EFP spreads remain tight only while physical metal can be cheaply flown in passenger belly cargo and refined into exchange-deliverable bar specs. When flights ground and refineries shut, deliverable futures decouple from spot hubs, blowing out the EFP basis and triggering massive mark-to-market VaR breaches on hedged books.
     proof: "March 2020 Gold EFP crisis: COVID-19 grounded passenger cargo flights and shuttered Swiss refineries, blowing the London-COMEX EFP spread out to ~$70/oz; HSBC disclosed a single-day ~$200M loss and 12 VaR breaches that month."
     src: https://www.financemagnates.com/institutional-forex/hsbc-takes-200-million-hit-on-gold-volatility-spurred-by-cocona/
@@ -1046,7 +1140,10 @@ walls:
     stage: 04_liquidity_execution_crowding
     stpa: omitted
     if: When evaluating single-stock crowding, short-squeeze fragility, or counterparty credit exposure across equity markets.
+    cue: Borrow-cost stability alongside surging stock price and unexplained multi-block prints near market close across non-13F family-office accounts.
     forbid: NEVER treat cash-equity 5% beneficial ownership filings or traditional prime-brokerage loan limits as upper bounds on synthetic market crowding.
+    unless: Unless every financing dealer holds real-time cross-prime transparency under tri-party collateral agreements and statutory swap-position reporting.
+    instead: Aggregate prime-brokerage TRS, prime-loan, and options delta across dealers via mandatory bi-weekly counterparty exposure certifications and ISDA caps.
     why: US Section 13(d) ownership thresholds omit cash-settled TRSs, family-office exemptions bypass Form PF/FSOC oversight, and fragmented trade-repository reporting leaves both regulators and lending banks blind to multi-dealer leverage build-up.
     proof: "Archegos Capital Management (2021, ESMA Report 50-165-2096): As a family office, Archegos was exempt from SEC/FSOC reporting, avoided US 5% share-ownership disclosures by using synthetic TRSs instead of cash shares, and defaulted in March 2021—seven months before SEC Regulation SBSR security-based swap reporting took effect in November 2021."
     src: https://www.esma.europa.eu/sites/default/files/library/esma50-165-2096_leverage_and_derivatives_the_case_of_archegos.pdf
@@ -1059,7 +1156,10 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: wrong_regime
     if: When a pegged currency sits within 1% of its mandatory intervention floor and central bank reserves are visibly draining despite triple-digit annualized overnight funding rates
+    cue: Central bank overnight rate hikes fail to pull spot off the intervention floor while daily foreign-exchange reserve drawdowns accelerate.
     forbid: DO NOT assume short-squeeze overnight funding spikes at a currency-band floor can defeat macro shorts when asymmetric band geometry caps short-side loss
+    unless: Unless the central bank has unlimited hard-currency swap lines or credible domestic willingness to sustain punitive rates beyond political pain.
+    instead: Size currency defenses around real reserve-depletion velocity and credible fiscal or rate-hike commitment, or exit the peg before reserves exhaust.
     why: A hard bilateral band provides speculators a one-way option with bounded downside and large devaluation upside, meaning brief carry pain is rational to endure while official intervention supplies cheap liquidity to exit into.
     proof: "RiskHub analysis of Black Wednesday (Sept 16, 1992): despite overnight sterling funding hitting 100% and weekend money 180% annualized as BoE bought £2B/hour and borrowed ECU 10B, Quantum Fund and macro peers (reported >$10B short, >$1B profit) stayed short at the DM 2.7780 floor because maximum upside inside the ±6% band around DM 2.95 was tiny versus a >6%–13% drop (DM 2.61 on Sept 18; DM 2.5095 on Sept 30)."
     src: https://riskhub.org/blogs/the-1992-black-wednesday-currency-crisis
@@ -1072,7 +1172,10 @@ walls:
     stage: 03_sizing_leverage_margin
     stpa: omitted
     if: When spot commodity prices double during an exchange squeeze, pushing a repo bank near its regulatory physical mark-to-market cap while transshipment BLs prevent repo novation
+    cue: Repo bank risk officers request ad-hoc mark-to-market concentration reviews as futures curves enter backwardation and BL novation stalls.
     forbid: NEVER rely on a single repo bank to fund illiquid transshipment-BL commodity inventories when an exchange short squeeze threatens regulatory mark-to-market ceilings
+    unless: Unless the inventory is backed by exchange-warranted warehouse receipts freely novatable across multiple clearing banks without BL restrictions.
+    instead: Split commodity repo lines across multiple clearing banks with pre-approved transshipment BL eligibility and dynamic exchange-margin credit buffers.
     why: "Rising prices inflate exchange variation margin and the repo lender's regulatory exposure simultaneously; because other banks reject transshipment BLs, the borrower cannot refinance the inventory and faces abrupt termination and multi-hundred-million-dollar cash buy-backs."
     proof: "During the March 8–18, 2022 LME Nickel squeeze (detailed in [2026] EWHC 159 (Comm) [106]–[110]), Citi financed ~27,000 MT (~$800M at $30k/T) for Trafigura; internal emails warned that at $50k/MT Citi's regulatory physical MTM cap would force an immediate 11 KT ($550M) buy-back and that Trafigura \"cannot really transfer this material to another repo because of the transhipment BLs,\" before Citi terminated the $850M line on Oct 27, 2022."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
@@ -1085,7 +1188,10 @@ walls:
     stage: 06_tax_custody_behavioral
     stpa: wrong_regime
     if: When enforcing an English High Court fraud judgment or Chabra asset-freezing injunction through an offshore enclave court (such as DIFC) against assets located onshore
+    cue: Opposing counsel consents to offshore jurisdiction formalities while quietly contesting onshore attachment recognition or moving local bank balances.
     forbid: "NEVER assume an offshore common-law financial-center freezing order can be routed via \"conduit jurisdiction\" to freeze fraudster assets in the adjacent onshore jurisdiction"
+    unless: Unless an executed bilateral judicial treaty or explicit onshore statutory recognition route covers interim offshore freezing injunctions.
+    instead: Seek direct onshore interim attachment or recognition proceedings in the asset-situs court alongside parallel English and offshore-enclave applications.
     why: Offshore enclave courts can reject conduit enforcement for interim freezing orders, barring asset seizure in the surrounding onshore jurisdiction and forcing claimants into separate onshore proceedings while assets risk dissipation.
     proof: "Following Trafigura's January 30, 2026 UK Commercial Court judgment for >$700M against Prateek Gupta, the DIFC Court of First Instance (H.E. Justice Robert French AC, CFI 040/2025, 9 Sept & 13 Oct 2026) ruled that \"conduit jurisdiction\" is unavailable for onshore enforcement of DIFC freezing orders against Ms Ginni Gupta and mandated an undertaking not to enforce outside the DIFC without Court permission."
     src: https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/10/13/cfi-0402025-1-trafigura-pte-ltd-2-trafigura-india-pvt-ltd-v-1-mr-prateek-gupta-2-ms-ginni-gupta
@@ -1100,6 +1206,7 @@ walls:
     geo: US
     role: boring_asset_operator
     if: Retrofitting cashless tap/credit card readers and cellular telemetry onto legacy or used snack and drink vending machines
+    cue: Card reader LEDs power up normally, yet MDB telemetry logs zero successful cashless vend polls because VMC firmware defaults to no card.
     forbid: NEVER buy or deploy a cashless card reader onto an older vending machine without verifying MDB board support, VMC EPROM firmware, and cell signal strength
     unless: Deploying factory-new machines shipped with pre-activated MDB Level 3+ firmware and integrated factory telemetry.
     instead: "Audit the Vending Machine Controller (VMC) for MDB compatibility and EPROM firmware updates before buying, switch the controller from 'no card' default to 'MDB card', and mount external high-gain antennas in concrete/elevator dead zones"
@@ -1117,6 +1224,7 @@ walls:
     geo: US
     role: cre_developer_builder
     if: A bridge-debt property faces a maturity shortfall or rate-cap call and sponsors evaluate rescue preferred equity versus common LP capital calls.
+    cue: Rescue term sheet layers 15%+ compounding PIK preferred equity senior to common LPs alongside pay-to-play dilution penalties.
     forbid: NEVER underwrite rescue preferred equity or mezzanine debt as a harmless liquidity bridge without modeling compounding PIK interest and senior liquidation preferences.
     unless: Rescue capital is contributed pro-rata by existing common LPs at parity terms with zero senior liquidation preference.
     instead: Stress-test capital calls and rescue preferred tranches through the full waterfall so common equity holders see exact dilution and wipeout thresholds before committing capital.

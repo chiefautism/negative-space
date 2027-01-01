@@ -1,5 +1,6 @@
 domain: metallurgy_welding_machining_cnc
 pillar: 02-engineering-and-physical
+env: kind
 title: Metallurgy, Welding & CNC Machining
 focus: Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter
 stats:
@@ -18,6 +19,7 @@ walls:
     role: cnc_machinist_welder
     confirmations: 2
     if: Deburring, beveling, or surface-grinding aluminum or soft non-ferrous alloy brackets on a pedestal or surface grinder
+    cue: Silver-white metal smears clog the wheel pores, surface glosses smooth, and grinder pitch drops.
     forbid: NEVER grind aluminum, brass, or soft non-ferrous metals on a closed-structure vitrified aluminum-oxide grinding wheel meant for steel.
     unless: Unless grinding with a specialized open-porosity non-ferrous wheel under continuous flood coolant and frequent diamond dressing before pore glazing occurs.
     instead: Use a dedicated belt grinder, carbide rotary burr, or coarse open-structure silicon-carbide wheel dressed and lubricated with wax/stearic stick to prevent chip smearing.
@@ -33,7 +35,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Inspecting and managing carbon steel refinery piping exposed to sulfur-containing hydrocarbons at high temperatures (e.g., 640°F).
+    cue: Inspection logs show wide wall-thickness scatter between adjacent elbows or a spool heat number missing from original mill test certificates.
     forbid: Do NOT rely on spot-checking only selected segments of high-temperature sulfur-bearing carbon steel piping, and do not leave low-silicon carbon steel in such service or defer replacement based on partial wall-thickness readings.
+    unless: Complete mill heat-traceability records verify >=0.10 wt% silicon across every single spool in the circuit and process temperature stays below sulfidation onset.
+    instead: Perform 100% component-by-component PMI (positive material identification) for silicon content and full ultrasonic thickness mapping on every high-risk piping spool.
     why: Sulfidation corrosion accelerates dramatically in pipe segments with low silicon content; because silicon varies across pipe spools, thickness measurements on sampled segments do not predict remaining wall thickness on adjacent uninspected segments.
     proof: "US CSB Chevron Richmond Refinery (2012) investigation: the ruptured 1976 carbon steel pipe was low in silicon and failed from sulfidation corrosion; despite a 2002 Chevron Salt Lake City failure and a 2009 recommendation to inspect every high-risk carbon steel segment, Chevron checked only some locations during a 2011 turnaround and deferred full replacement up to 5 years before an uninspected segment failed."
     src: https://www.youtube.com/watch?v=QiILbGbk8Qk
@@ -44,7 +49,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Setting shielding gas regulator flow rate prior to indoor short-circuit MIG welding.
+    cue: Weld bead shows clustered pinhole porosity and loud hissing turbulence at the MIG gun nozzle right after turning the regulator past 35 CFH.
     forbid: DO NOT crank MIG shielding gas flow far above ~20 CFH expecting cleaner welds or stronger atmospheric coverage.
+    unless: Large-diameter gas-lens cups or outdoor high-draft conditions are paired with calibrated flowmeter verification proving laminar non-turbulent coverage.
+    instead: Set MIG shielding gas flow to 18-25 CFH measured at the nozzle with a pea-shooter flowmeter and erect windbreaks rather than raising regulator pressure.
     why: Gas ripping out of the nozzle too fast creates a Venturi effect that draws surrounding air behind the gas stream directly into the molten weld pool, causing porosity while wasting gas.
     proof: "Weld.com ('How NOT TO Weld: Most Common MIG Welding Mistakes', part 3) contrasts a 20 CFH baseline against cranked-up flow, explaining the Venturi effect pulling ambient air into the pool alongside wasted gas."
     src: https://www.youtube.com/watch?v=Xod-ByrxHg4
@@ -55,7 +63,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Preparing an oil quench pan in cold ambient shop conditions before hardening forged carbon-steel blades.
+    cue: Quenched blade emerges covered in stubborn soot scale, exhibits patchy soft spots under a file test, or fails to skate a 60 HRC hardness file.
     forbid: NEVER quench a hot knife blade into cold quench oil below 150°F without preheating the oil bath first.
+    unless: Manufacturer TDS for an engineered fast-quench oil explicitly specifies a lower operating window verified by calibrated bath temperature control.
+    instead: Preheat the quench oil bath to 150-160F using an immersion heater or hot steel bar and verify bath temperature with a thermometer before quenching blades.
     why: Cold quench oil has excessive viscosity and forms an insulating vapor/vacuum pocket around hot steel instead of wetting the surface cleanly, stalling heat extraction and preventing the blade from hardening properly.
     proof: "Furnace Brook Iron Works ('How I Heat Treat And Temper My Knife Blades') monitors quench oil with a thermometer and swirls hot rebar until the oil exceeds 150°F, noting cold oil is too thick and fails to quench properly."
     src: https://www.youtube.com/watch?v=g-urlWjkDIM
@@ -66,7 +77,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When specifying melt-practice cleanliness for fracture-critical rotating titanium alloy components subjected to high centrifugal bore stress
+    cue: Billet melt logs record vacuum pressure spikes, argon purge-chamber oxygen alarms, or sponge-weld rework steps prior to VAR remelting.
     forbid: NEVER produce rotating aerospace Ti-6Al-4V disks via double-VAR melting or argon-chamber brick welding without oxygen-exclusion and cold-hearth refining
+    unless: The component is non-fracture-critical static hardware where a localized hard-alpha defect cannot cause uncontained rotor burst.
+    instead: Mandate vacuum induction or cold-hearth melting (EBM/PAM) followed by VAR, paired with strict inert-chamber weld qualification and oxygen/nitrogen monitoring.
     why: Trace oxygen or nitrogen ingress during Kroll sponge-brick welding stabilizes brittle, high-melting-point alpha cores devoid of transformed beta; double Vacuum Arc Remelting (VAR) lacks the residence time and thermal dissolution margin of Cold Hearth Melt + VAR to dissolve hard-alpha nuggets.
     proof: "United Airlines Flight 232 (July 19, 1989, Sioux City, NTSB/AAR-90/06 & ISASI 2019 Best Paper): GE CF6-6 Stage 1 fan disk S/N MPO 00385 from early-1970s double-VAR TIMET heat K8283 contained a nitrogen-stabilized hard-alpha inclusion traced to impure argon sponge-brick welding; 2 of 6 recalled sister disks (MPO 00382, 00388) also held rejectable hard-alpha defects."
     src: https://www.isasi.org/resources/Documents/WebPage%20Awards/2019%20Best%20Paper%20Comparisons%20and%20Lessons%20Learned%20from%20UA232%20Sioux%20City%20and%20AA383%20Chicago%20Uncontained%20Events.pdf
@@ -77,7 +91,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When ultrasonic inspection acceptance gates assume any critical titanium melt inclusion will reflect as a sharp void echo
+    cue: Forging travelers clear billet contact-UTI cleanly despite upstream melt-record anomalies, or sonic noise floor masks subtle acoustic-impedance shifts.
     forbid: NEVER rely on billet contact-UTI or sonic-shape immersion-UTI alone to reject solid-filled hard-alpha inclusions in Ti-6Al-4V forgings
+    unless: Automated phased-array multizone UT calibration blocks demonstrate verified PoD on uncracked synthetic hard-alpha inclusions at the target zone depth.
+    instead: Supplement ultrasonic inspection with multizone phased-array UT, eddy-current/FPI surface scans, and cold-hearth melt pedigree verification for critical rotors.
     why: A solid, uncracked nitrogen- or oxygen-stabilized hard-alpha inclusion bonded to the Ti-6Al-4V matrix exhibits nearly identical acoustic impedance to surrounding metal, hiding beneath ultrasonic noise floors until subsequent forging or machining opens voids.
     proof: "NTSB AAR-90/06 (United Airlines Flight 232, 1989): TIMET 16-in billet contact-UTI (1970) and GEAE +12 dB immersion-UTI on rectilinear machine forged (RMF) disk S/N MPO 00385 (1971) both passed a nitrogen-stabilized hard-alpha inclusion (0.044 in axial × 0.018 in radial core) because it lacked a large internal void."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf
@@ -88,7 +105,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When qualifying nickel-superalloy turbine disks solely with triple-melt VIM+ESR+VAR pedigree and conventional surface/sonic NDT without DDWS-specific PoD characterization
+    cue: Ultrasonic inspection relies solely on conventional flat-bottom-hole calibration while forging grain noise obscures subtle internal melt anomalies.
     forbid: NEVER assume triple-melt (VIM+ESR+VAR) Inconel 718 forgings are immune to uninspectable melt anomalies or skip cross-program inclusion audits
+    unless: Probabilistic fracture mechanics explicitly models subsurface uncracked DDWS anomaly distributions across all inspection intervals with verified PoD curves.
+    instead: Combine triple-melt chemistry controls with fine-grain billet multizone phased-array UT, eddy-current inspections, and probabilistic DDWS damage-tolerance life limits.
     why: Uncracked, non-voided Discrete Dirty White Spots evade ultrasonic echoes and surface penetrants during manufacture, then nucleate multiple subsurface fatigue cracks with unknown surface-break timing until sudden rotor separation.
     proof: "American Airlines Flight 383 (Boeing 767-323 N345AN, Chicago O'Hare, Oct 28, 2016, CF6-80C2B6 HPT Stage 2 disk forged 1997 via VIM+ESR+VAR, ISASI 2019 Best Paper): a subsurface, uncracked Discrete Dirty White Spot (DDWS) passed billet UTI, sonic UTI, FPI, and 2 in-service FPI/ECI checks before bursting 4,016 cycles short of its life limit and severing a wing fuel line."
     src: https://www.isasi.org/resources/Documents/WebPage%20Awards/2019%20Best%20Paper%20Comparisons%20and%20Lessons%20Learned%20from%20UA232%20Sioux%20City%20and%20AA383%20Chicago%20Uncontained%20Events.pdf
@@ -99,7 +119,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting stainless-steel suspension rods, bolts, or wires above heated chlorinated water in enclosed acoustic ceiling cavities inaccessible to washdown
+    cue: Unwashed Type 304/316 rods in warm pool ceilings develop damp white-gray salt crusts or faint surface discoloration with zero visible red rust.
     forbid: NEVER specify Type 304 (1.4301) or Type 316 (1.4401) stainless steel for load-bearing overhead hangers in unwashed indoor chlorinated pool plenums
+    unless: Hangers are exposed to frequent scheduled freshwater washdown and remain outside the warm chloramine-condensation vapor zone per certified inspection.
+    instead: Specify 6%-Mo superaustenitic grades (EN 1.4529, 1.4547, or 1.4565) per Z-30.3-6 Category 4 or non-metallic/titanium hangers for unwashed chlorinated pool plenums.
     why: Contrary to the pre-1985 50–60 °C CSCC threshold myth, volatile chloramines condense on unwashed overhead hardware and concentrate into low-pH, high-chloride electrolytes that drive silent transgranular/branched CSCC through tensioned Type 304/316 rods with zero warning rust.
     proof: Uster indoor swimming pool collapse (May 9, 1985, Switzerland, 12 killed, 19 injured, 10 mm Type 304/V2A ceiling rods failed after ~13 years) and Steenwijk pool collapse (2001, Netherlands), leading to German Z-30.3-6 (1999) Category 4 mandating 6%-Mo grades 1.4529, 1.4547, or 1.4565 per IMOA.
     src: https://www.imoa.info/molybdenum-uses/molybdenum-grade-stainless-steels/architecture/pool-building-design-article.php
@@ -110,7 +133,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When substituting duplex 2205 (1.4462) or using bulk water chloride measurements (<1,500 ppm) to justify fasteners in stagnant warm-air plenums above wave pools or flumes
+    cue: Dust-laden ceiling fasteners above wave pools develop moist, sticky salt films or microscopic selective pitting along ferrite bands under magnification.
     forbid: NEVER rely on bulk pool-water NaCl limits or substitute standard 2205 duplex steel in unwashed indoor pool roof cavities exposed to building dust
+    unless: Fasteners are hermetically sealed away from humid pool air or subjected to regular documented freshwater washdown preventing hygroscopic salt buildup.
+    instead: Specify 6%-Mo superaustenitic stainless (1.4529/1.4547) or 25Cr superduplex (Zeron 100/2507) rated for saturated acidic chloride deposits in unwashed pool plenums.
     why: Hygroscopic calcium, zinc, and aluminum chloride dust absorbs air humidity to form saturated 27–42% chloride films that hydrolyze to extreme acidity and selectively dissolve the ferrite phase of 2205 duplex steel, requiring 6%-Mo austenitics (1.4529/1.4547) or superduplex (Zeron 100/2507).
     proof: "Rolled Alloys forensic investigation of indoor pool CSCC (citing El Din / UK & European failures): deposits on failed 304L/316L hangers held 27–42% chloride Ca/Zn/Al salts (vs 16% max for NaCl and 1,500 ppm pool water); 7-day 4.3N NaCl + 0.7N HCl (~pH -0.4) tests cracked 304L/316L and selectively attacked 2205 ferrite, whereas 904L (10 µm) and Zeron 100 (5 µm) resisted cracking."
     src: https://www.rolledalloys.com/articles/chloride-stress-corrosion-cracking-cscc-in-indoor-swimming-pools/
@@ -121,7 +147,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a preloaded high-strength fastener lot suffers delayed brittle under-head or first-thread fracture days after torquing and maintenance suggests re-baking or upgrading bolt grade
+    cue: Electroplated high-strength bolts snap cleanly at the under-head fillet or first engaged thread 24-72 hours after tightening without plastic necking.
     forbid: NEVER attempt to reclaim hydrogen-cracked bolts by re-baking or replace snapped plated bolts with a higher property class for extra margin
+    unless: Bolts from an un-torqued, un-cracked lot undergo immediate post-plate hydrogen-relief baking within 4 hours of plating and pass ASTM F519/F1624 testing.
+    instead: Quarantine and scrap the entire affected fastener lot, audit plating/pickling for hydrogen embrittlement, and replace with non-electrolytic zinc-flake coated bolts.
     why: Baking only outgasses mobile atomic hydrogen before crack nucleation and cannot heal existing intergranular flakes, while swapping to a higher-strength/higher-hardness property class drastically lowers the critical hydrogen threshold unless replaced by non-electrolytic zinc-flake coatings.
     proof: "Dr. Arman Sedghi failure-analysis protocol & ASM International technical consensus (AMS2759/9, ASTM F519/F1624): SEM reveals intergranular facets at thread/fillet origins without necking; hydrogen microcracks (\"flakes\") cannot fuse shut without >40% forging reduction, and upgrading to harder classes (e.g., 10.9 to 12.9) accelerates HE failure."
     src: https://armansedghi.com/insights/what-causes-hydrogen-embrittlement-in-high-strength-bolts
@@ -134,6 +163,7 @@ walls:
     geo: global
     role: cnc_machinist_welder
     if: TIG, MIG, or Stick welding on an assembled shaft, rotary fixture, machine bed, or vehicle/equipment frame containing rolling-element bearings
+    cue: Ground clamp sits across a bearing housing from the weld, and faint clicking or warm races appear soon after.
     forbid: NEVER attach the welding ground clamp across machine bearings, lathe/mill spindles, gearboxes, or linear rails from the actual weldment.
     unless: Unless the bearing housing is bridged with a dedicated low-resistance copper shunt strap rated for the full welding amperage.
     instead: Clamp the work lead directly to clean bare metal on the exact workpiece being welded on the same side of any bearing, pivot, or linear guide, isolating sensitive electronics and shafts.
@@ -149,6 +179,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Milling steel, aluminum, or stainless on a manual Bridgeport-style knee mill equipped with standard acme lead screws and nuts
+    cue: Handwheel shows 0.010-0.030 in of dead play when reversing direction before cutting starts.
     forbid: NEVER climb-mill on a worn manual Bridgeport or acme lead-screw knee mill with uncompensated table backlash.
     unless: Unless the machine has preloaded zero-backlash ballscrews or you are taking a sub-0.005 in spring finish pass with gibs and opposing axis locks tightened.
     instead: Conventional-mill (up-mill) so cutting force pushes against table feed to keep lead-screw threads loaded, and take a heavy enough initial bite (>0.010 in) in 304 stainless to avoid entry rubbing.
@@ -164,6 +195,7 @@ walls:
     geo: global
     role: bench_jeweler
     if: "Resizing or retipping a diamond-set gold ring with a jeweler's torch after polishing or normal customer wear"
+    cue: Microscope inspection shows greasy film or tripoli residue tucked behind prong seats before torching.
     forbid: NEVER dip dirty diamond-set rings into boric acid fire-coat before torch sizing under the belief that boric acid thermally insulates the stones.
     unless: Stones are unmounted from the setting prior to soldering or a pulsed laser welder is used strictly on the shank bottom.
     instead: Ultrasonically clean and steam-degrease the stones until spotless before applying boric acid + denatured alcohol as an oxygen barrier, or isolate the crown in water/laser-weld the shank.
@@ -179,6 +211,7 @@ walls:
     geo: global
     role: bench_jeweler
     if: Retrieving soldered sterling silver or karat gold work from a warm Sparex/sodium bisulfate acid pickle bath
+    cue: Bath has turned pale blue-green from dissolved copper and steel tweezers sit right next to the pot.
     forbid: NEVER insert steel tweezers, iron binding wire, or magnetic tools into a used sodium bisulfate pickle pot while silver or gold pieces are submerged.
     unless: The pickle solution is brand new and has never pickled copper-bearing alloys, though copper tongs remain mandatory shop discipline.
     instead: Use copper, brass, bamboo, or acid-resistant plastic tongs exclusively, and discard or refresh exhausted blue copper-saturated pickle before reuse.
@@ -194,6 +227,7 @@ walls:
     geo: global
     role: bench_jeweler
     if: Electroplating sterling silver jewelry (92.5% Ag / 7.5% Cu) to give it a bright white tarnish-resistant finish
+    cue: Fresh white-gold pieces come out of the rhodium bath slightly cloudy or yellowish after a silver run.
     forbid: NEVER immerse bare sterling silver directly into a rhodium electroplating tank without an intermediate barrier strike layer.
     unless: Using a dedicated disposable pen-plating tip strictly on small accent areas rather than tank-immersing in the main shop rhodium bath.
     instead: Electroclean, rinse in distilled water, acid-activate, and deposit a nickel or palladium barrier strike layer before entering the rhodium bath, and keep polishing dust isolated from plating beakers.
@@ -209,6 +243,7 @@ walls:
     geo: global
     role: watchmaker
     if: Oiling balance shock-protection cap jewels (endstones) with Moebius 9010 during mechanical movement reassembly
+    cue: Under loupe, the oil drop spreads past two-thirds of the cap jewel diameter toward the chaton bevel.
     forbid: NEVER flood Incabloc or KIF balance cap jewels beyond two-thirds of the jewel diameter or seat a hole jewel off-center over an over-oiled cap jewel.
     unless: Large pocket-watch or clock cap jewels with factory oil sinks where manufacturer tech sheets specify exact oiler gauge and drop volume.
     instead: Apply a centered micro-droplet of Moebius 9010 that expands under the hole jewel to a perfectly round, concentric circle covering 1/2 to 2/3 of the cap jewel diameter; if it forms a smeared crescent or touches the rim, strip, clean, epilame-treat if needed, and re-oil.
@@ -224,6 +259,7 @@ walls:
     geo: global
     role: watchmaker
     if: Servicing the Swiss lever pallet stones and escape wheel teeth of a mechanical watch movement
+    cue: Watch amplitude drops 30+ degrees within days of service and oil beads migrate down the pallet fork.
     forbid: NEVER lubricate pallet-fork impulse stones with thin pivot oil like Moebius 9010 or assemble high-beat Swiss lever escapements without epilame surface treatment.
     unless: Ultra-low-beat vintage pocket watches or cylinder escapements where a specific maker service bulletin specifies Moebius 941 oil instead of 9415 grease.
     instead: Clean and dip the escape wheel and pallet fork in epilame (such as Fixodrop) to create an oleophobic molecular fence, then apply Moebius 9415 thixotropic escapement grease sparingly to the pallet impulse faces.
@@ -239,6 +275,7 @@ walls:
     geo: global
     role: watchmaker
     if: Cleaning shellac-mounted ruby pallet stones or balance impulse (roller) jewels during movement teardown
+    cue: Shellac around the ruby stone turns tacky or edges soften on contact with alcohol or acetone vapors.
     forbid: NEVER soak or ultrasonically clean a pallet fork or balance roller assembly in isopropyl alcohol, denatured alcohol, or acetone.
     unless: Intentionally stripping old shellac on a pallet-stone warmer to re-set or replace a chipped pallet stone or roller jewel.
     instead: Clean the pallet fork and balance roller briefly in pure technical naphtha/heptane or watch-specific ammoniated/non-ammoniated cleaner with cold air drying, avoiding prolonged heated baths.
@@ -254,6 +291,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Finish-turning, boring, or peck-drilling work-hardening austenitic stainless steel (e.g., 304 or 316) to sneak up on final bore tolerance or clear chips.
+    cue: Cut shifts from clean curling chips to high-pitched squeal, stringy dust, and a bright burnished glaze.
     forbid: "NEVER take ultra-shallow zero-DOC 'spring' passes or micro-pecks below minimum chip thickness in austenitic stainless steel (304/316)."
     unless: Free-machining non-work-hardening alloys like 6061 aluminum or 12L14 steel where light spring passes cleanly correct tool deflection.
     instead: Program a positive finishing depth of cut (ap >= 0.15-0.2 mm) and feed (>= 0.05-0.08 mm/rev) with sharp positive-rake PVD carbide and flood coolant, or use fewer deeper pecks without dwelling.
@@ -269,6 +307,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Selecting coated carbide endmills and speeds/feeds for milling soft or gummy aluminum alloys under heat and high friction.
+    cue: Purple-bronze TiAlN flutes pick up shiny smeared aluminum specks at the cutting edge within first passes.
     forbid: NEVER mill aluminum alloys using TiAlN- or AlTiN-coated carbide endmills on a CNC or manual mill.
     unless: "High-temperature ferrous alloys, stainless steels, or titanium where TiAlN's oxidation resistance and thermal barrier protect the carbide substrate."
     instead: Use uncoated polished carbide, ZrN (Zirconium Nitride), or DLC-coated 2-flute or 3-flute high-helix (35-45 deg) endmills with flood coolant or air blast and healthy chip loads.
@@ -284,6 +323,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Feeding a workpiece into a rotating endmill on a manual vertical or horizontal mill without preloaded ballscrews.
+    cue: Table lurches slightly forward as cutter teeth enter while the manual feed crank feels slack.
     forbid: NEVER climb mill on a manual Bridgeport-style milling machine fitted with standard Acme leadscrews and bronze nuts.
     unless: Machines explicitly equipped with preloaded ballscrews or active mechanical anti-backlash nuts engaged for climb cuts.
     instead: Use conventional (up) milling where cutting forces push against the leadscrew thrust face, and lock all unused table axes before taking a cut.
@@ -299,6 +339,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Parting off long or heavy lathe bar stock that was previously center-drilled and supported with a tailstock live center.
+    cue: Chips suddenly jam in the narrowing slot and spindle load spikes as the parting neck approaches break-off.
     forbid: NEVER part all the way through a workpiece while its free end remains constrained by a tailstock live center.
     unless: Short stubby workpieces cantilevered strictly from the chuck with no tailstock constraint so the parted drop can fall freely without pinching.
     instead: Part down to a small remaining stub (leaving a thin pip) with the live center engaged, retract the tailstock clear, and finish breaking or sawing the piece off safely.
@@ -314,6 +355,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Threading a blind hole that does not pass completely through the workpiece, especially in ductile metals like aluminum or mild steel.
+    cue: No chips curl upward out of the blind hole while tap wrench torque rises sharply near bottom depth.
     forbid: "NEVER drive a spiral-point ('gun') tap into a blind threaded hole."
     unless: Through-holes or deep blind holes intentionally drilled far deeper than thread length with dedicated chip reservoir clearance beyond the tap chamfer.
     instead: Use a spiral-flute bottoming or semi-bottoming tap to auger chips upward out of the hole, leaving adequate drill depth clearance beneath the target thread depth.
@@ -328,7 +370,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When cutting or engraving copper, copper-coated substrates (such as 2mm copper-coated alumina), or aluminium with a CO2 laser where absorption is only ~1-2%.
+    cue: Laser power drops unexpectedly, nozzle/lens temperatures spike rapidly, or optical mirrors show burn rings during initial copper/aluminium piercing.
     forbid: NEVER fire a CO2 laser perpendicular to copper or aluminium workpieces without tilting the processing head off-normal.
+    unless: Cutting head integrates a certified back-reflection optical isolator and sacrificial beam dump rated for full 10.6-micron CW specular return power.
+    instead: Tilt the processing head 10-15 degrees off-normal with an optical isolator/back-reflection monitor, or switch to a 1-micron fiber laser with back-reflection protection.
     why: At the CO2 laser wavelength, copper and aluminium absorb only 1-2% of incident energy and reflect the remainder; an untilted processing head funnels specularly reflected radiation straight back into the laser resonator, risking resonator damage and hazardous stray reflections while leaving insufficient absorbed energy to melt through.
     proof: "Engineering.SE thread '150W laser cutting various materials' analyzing Universal PLS6.150D CO2 laser cutting of 2mm copper-coated alumina (question 60024)."
     src: https://engineering.stackexchange.com/questions/60024/150w-laser-cutting-various-materials
@@ -340,7 +385,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When assessing remaining fatigue life of welded structures containing tensile residual stresses under low external R-ratio cyclic loading.
+    cue: Fatigue life calculations on as-welded joints show crack-closure retardation or use R = 0.1 base-metal da/dN curves without a residual-stress term.
     forbid: NEVER calculate mode I fatigue crack propagation life of flawed welded joints carrying tensile residual stresses using low cyclic stress ratio (R = 0.1) base-metal curves.
+    unless: Post-weld heat treatment (PWHT) or mechanical stress relief has been verified by neutron/contour measurement to eliminate tensile residual stress at the flaw.
+    instead: Apply BS7910 high-R (R >= 0.5) upper-bound crack propagation curves or explicitly superpose measured welding residual K_res onto external K_min/K_max.
     why: Tensile welding residual stress introduces a positive residual stress intensity factor Kres that continuously elevates the local crack-tip stress ratio Rlocal and eliminates crack closure, accelerating mode I crack growth under external R = 0.1 loading to match residual-stress-free material solicited at high stress ratio (R = 0.7), making R > 0.5 curves necessary per BS7910.
     proof: "CT-RES specimen contour-method and weight-function testing in \"A new experimental method to study the influence of welding residual stresses on fatigue crack propagation\" showed R = 0.1 welded specimens matched R = 0.7 as-machined crack growth rates."
     src: http://arxiv.org/abs/1709.06942v1
@@ -352,7 +400,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When programming finish-milling or cutting parameters inside chatter-free SLD pockets where tight dimensional tolerance and surface finish are required.
+    cue: Spindle runs completely quiet with zero chatter squeal inside a stable SLD pocket, yet finished walls measure systematically over- or under-cut.
     forbid: DO NOT select CNC finish-machining spindle speeds and depths of cut using Stability Lobe Diagrams (SLD) alone without evaluating Surface Location Error (SLE).
+    unless: Wide dimensional tolerances (>5x predicted tool deflection) render forced-vibration surface location error negligible for the finishing pass.
+    instead: Run coupled Surface Location Error (SLE) frequency-response prediction alongside SLD checks and trim axial/radial engagement or runout before finishing.
     why: Eliminating regenerative chatter via SLD stability boundaries does not eliminate forced vibration in the angle-varying delay differential machining system; forced vibrations inside stable SLD zones still generate significant Surface Location Error (SLE) and surface roughness, causing dimensional out-of-tolerance parts.
     proof: "Angle-varying DDE semi-discretization and lifting analysis in \"Unified and Efficient Analysis of Machining Chatter and Surface Location Error\"."
     src: http://arxiv.org/abs/2601.03819v1
@@ -364,7 +415,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When laser pulse durations reach picosecond timescales in austenitic stainless steel (Fe0.5875Cr0.25Mn0.09Ni0.07C0.0025) at absorbed doses around ~0.45 eV/atom.
+    cue: Simulation or optical pump-probe telemetry shows lattice temperature surging past melting within 1-5 ps despite energy well below 1.4 eV/atom.
     forbid: NEVER assume austenitic stainless steel remains solid below the ~1.4 eV/atom nonthermal collapse dose during picosecond-scale laser pulses.
+    unless: Pulse duration is strictly sub-picosecond (<100 fs) so lattice electron-phonon thermalization finishes only after nonthermal/ablation criteria are met.
+    instead: Enforce absorbed-dose thresholds around <=0.3-0.4 eV/atom from coupled two-temperature + molecular dynamics models for picosecond laser processing of steel.
     why: Electron-phonon coupling transfers energy from excited electrons to the lattice over picosecond timescales, inducing conventional thermal melting at ~0.45 eV/atom—less than one-third the dose required for sub-picosecond nonthermal melting.
     proof: "\"Stainless steel in an electronically excited state\" (arXiv:2504.19798v3): thermal melting occurs at ~0.45 eV/atom via electron-phonon coupling on picosecond timescales, versus ~1.4 eV/atom for sub-picosecond nonthermal melting."
     src: http://arxiv.org/abs/2504.19798v3
@@ -376,7 +430,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When modeling chemical balance, microstructure tuning, or corrosion protection in low-Cr Fe-Cr steels alloyed with Al, Ti, V, Mn, Co, Ni, or Mo.
+    cue: Non-magnetic DFT predicts wrong phase-separation signs or misfits experimental Fe-Cr-X solubility limits for 3d solutes like Co, Ni, or Mn.
     forbid: NEVER omit spin-magnetic contributions when computing mixing energies and chemical potentials for low-Cr Fe-Cr stainless steel alloys.
+    unless: Alloy is far above its magnetic transition temperature in an experimentally validated paramagnetic limit where spin moments have zero differential effect.
+    instead: Compute alloy mixing energies and chemical potentials using spin-polarized DFT (EMTO/CPA) coupled with magnetic Ising Hamiltonians capturing solute-host moments.
     why: "In low-Cr Fe-Cr alloys, the solute atom's magnetic moment combined with induced magnetic-moment changes in surrounding host atoms forms the primary physical framework governing mixing energy and chemical potentials; non-magnetic approximations mispredict alloying stability."
     proof: "\"Magnetic origin of chemical balance in alloyed Fe-Cr stainless steels: first-principles and Ising model study\" (arXiv:1201.4336v1): ab initio EMTO and Ising spin modeling show solute and induced host magnetic moments dominate mixing energy and chemical potentials in low-Cr Fe-Cr alloys with Al, Ti, V, Mn, Co, Ni, and Mo."
     src: http://arxiv.org/abs/1201.4336v1
@@ -387,7 +444,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When characterizing hydrogen-induced degradation in stainless steel subjected to electrochemical hydrogen charging.
+    cue: Ex-situ XRD shows clean austenite peaks right after charging, while freshly removed specimens outgas bubbles and fracture with cleavage facets.
     forbid: DO NOT rely on ex-situ post-charging diffraction or assume stainless steel is immune to hydride formation when diagnosing hydrogen embrittlement.
+    unless: Hydrogen fugacity is strictly below the threshold for metastable phase formation and real-time in-situ diffraction confirms pure FCC matrix stability.
+    instead: Use in-situ real-time X-ray/synchrotron diffraction or neutron scattering during active electrochemical hydrogen charging to capture transient hydride phases.
     why: Elevated hydrogen chemical potential during electrochemical charging combined with low defect formation energy of hydrogen interstitials induces phase instability and forms metastable hydrides that decompose outside the charging environment; ex-situ analysis misses these transient phases and misidentifies the embrittlement causation.
     proof: "In-situ real-time diffraction in \"Exploring Hydride Formation in Stainless Steel Revisits Theory of Hydrogen Embrittlement\" revealed metastable hydrides forming in stainless steel despite its conventional classification as non-hydride-forming."
     src: http://arxiv.org/abs/2209.09516v1
@@ -398,7 +458,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting 316L stainless steel processing routes for sub-zero (-50 C) hydrogen-exposed pressure or structural components.
+    cue: Ambient hydrogen-charged tensile bars show identical elongation across AM and wrought 316L, masking steep divergence in post-test Feritscope readings.
     forbid: DO NOT use room-temperature hydrogen-charged tensile parity to predict cryogenic (-50 C) embrittlement resistance between conventional and HIP LPBF 316L.
+    unless: Component operating temperature remains strictly >=20C across all transient cooldowns and verified nickel-equivalent stability blocks martensite.
+    instead: Qualify 316L processing routes with sub-zero (-50C) hydrogen-charged tensile and Feritscope martensite-fraction tests, preferring HIP-processed LPBF 316L.
     why: While hydrogen-charged AM and conventionally manufactured (CM) 316L show similar ductility at ambient temperature, cooling to -50 C triggers far higher strain-induced martensite formation in CM 316L; HIP AM 316L resists martensitic transformation and retains nearly double the ductility of CM 316L, and even 30% cold-worked AM 316L matches CM ductility at 2x yield strength.
     proof: "Low-temperature (-50 C) hydrogen-charged tensile and Feritscope measurements in \"Hydrogen embrittlement susceptibility of additively manufactured 316L stainless steel: influence of post-processing, printing direction, temperature and pre-straining\"."
     src: http://arxiv.org/abs/2404.01573v1
@@ -409,7 +472,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When modeling flight-cycle fatigue crack growth of cast and HIP'ed gamma-TiAl 4522XD turbine blades cycling between 400 C and 750 C."
+    cue: Isothermal 750C Paris-law predictions systematically overpredict crack growth during lab tests that cycle temperatures between 400C and 750C.
     forbid: DO NOT assume higher fatigue crack growth rates at 750 C in gamma-TiAl 4522XD imply a lower Delta K_th threshold or linear interpolation under thermal cycling.
+    unless: Component operates strictly isothermally at a single temperature without thermal excursions between 400C and 750C.
+    instead: Parameterize crack-growth models with temperature-dependent Delta K_th curves and thermal-cycle retardation laws calibrated to 400-750C mission profiles.
     why: Although gamma-TiAl 4522XD propagates cracks faster at 750 C than at 400 C once growing, its threshold Delta K_th is paradoxically higher at 750 C; furthermore, thermal excursions between 400 C and 750 C induce crack growth retardation during both heating and cooling, invalidating monotonic isothermal damage summation.
     proof: "Variable-temperature fatigue crack experiments on cast and HIP'ed gamma-TiAl 4522XD in \"Fatigue cracking in gamma titanium aluminide\"."
     src: http://arxiv.org/abs/2007.04764v2
@@ -420,7 +486,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: 316L stainless steel mating surfaces under ambient sliding contact (ASTM G196 regime) without a pre-formed passive or PWR oxide layer.
+    cue: Freshly machined shiny 316L threads or sliding pins seize abruptly within the first few rotations at low torque with torn metal prows.
     forbid: DO NOT run freshly machined, unoxidised 316L stainless steel in unlubricated sliding contact even at 4.2 MPa normal stress expecting low adhesive wear.
+    unless: Contact stresses stay strictly below measured threshold galling stress with continuous boundary lubrication separating both metallic surfaces.
+    instead: Pre-passivate or thermally oxidize 316L mating surfaces (or apply hard coatings/lubricants) and verify ASTM G196 galling thresholds before dry assembly.
     why: Without an oxide barrier to reduce surface adhesion, 316L undergoes severe wedge growth and flow, folding multilayered prows ahead of the adhesive junction and tearing deep troughs via successive shear failure—yielding 14% galled area and 780 um Rt roughness at 4.2 MPa instead of 1.2% and 26 um when oxidised.
     proof: "\"The Interaction of Galling and Oxidation in 316L Stainless Steel\" (ASTM G196 testing of unoxidised vs. 850 h PWR-oxidised 316L at 4.2 MPa: 14% galled area and Rt = 780 um unoxidised vs. 1.2% and Rt = 26 um oxidised)."
     src: http://arxiv.org/abs/1912.05488v1
@@ -431,7 +500,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Arc-welded 304L austenitic stainless steel exposed to chloride-induced stress corrosion cracking environments under sustained mechanical stress.
+    cue: EBSD maps show TGCISCC cracks cutting straight across special low-Sigma twin boundaries without halting inside welded 304L heat-affected zones.
     forbid: DO NOT rely on grain boundary character engineering (controlling GB type) to prevent or arrest transgranular chloride-induced stress corrosion cracking in arc-welded 304L.
+    unless: Cracking mechanism is proven intergranular (IGSCC) sensitization rather than transgranular chloride-induced stress corrosion cracking.
+    instead: Mitigate TGCISCC via tensile residual-stress relief, chloride/dissolved-oxygen exclusion, or duplex/high-Ni alloy selection instead of grain-boundary engineering.
     why: Measurements across >300 grains show grain boundary type plays no significant role in TGCISCC behavior or susceptibility; cracks propagate both hard-to-soft (mechanically) and soft-to-hard, arresting at soft-to-hard boundaries only when mechanical stress, crystallographic orientation, and crack-tip corrosion are all insufficient.
     proof: "\"Crystallographic effects on transgranular chloride-induced stress corrosion crack propagation of arc welded austenitic stainless steel\" (EBSD and FEA across >300 grains along TGCISCC crack paths in arc-welded 304L)."
     src: http://arxiv.org/abs/2204.14238v1
@@ -442,7 +514,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Directed energy deposition (DED) or fusion joining of Fe-alloy SS316L directly to Cu-containing Monel400 alloys.
+    cue: EDS line scans across the fusion boundary reveal Cu-rich interdendritic pockets alongside micro-fissures opening perpendicular to solidification front.
     forbid: DO NOT directly fusion-weld or DED-grade SS316L stainless steel into Cu-bearing Monel400 without inserting a Ni-enriched intermediate transition layer.
+    unless: Solid-state joining processes (friction welding or diffusion bonding) keep peak interface temperatures well below Cu-segregation solidus.
+    instead: Deposit a compositionally graded Ni-enriched interlayer (such as 55/45 wt% SS316L/Ni) between SS316L and Monel400 to eliminate Cu-rich terminal liquid films.
     why: Severe Cu microsegregation during solidification leaves an interdendritic Cu-rich liquid film at the end of solidification that cannot support thermal contraction stresses and causes hot cracking; grading Ni concentration (such as 55/45 wt% SS316L/Ni) eliminates this terminal cracking path.
     proof: "\"Circumventing cracking in grading 316L stainless steel to Monel400 through compositional modifications\" (DED multi-layer SS316L-Ni-Monel400 trials and crack-free SS316L to 55/45 wt% SS316L/Ni to Monel400 FGM fabrication)."
     src: http://arxiv.org/abs/2407.16050v1
@@ -453,7 +528,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Bimetallic Ti+SS and Nb+SS transition elements fabricated by explosion welding for 2 K cryogenic and ultra-high-vacuum (4.6e-9 atm-cc/sec) operation.
+    cue: As-welded bimetallic joints pass 4.6e-9 atm-cc/sec He leak checks cleanly while neutron diffraction or strain-relief cuts reveal ~1000 MPa residual stress.
     forbid: NEVER deploy explosion-welded Ti/stainless-steel or Nb/stainless-steel transition joints in 2 K cryogenic service as-welded without post-weld thermal tempering.
+    unless: Neutron or X-ray diffraction directly verifies locked-in interfacial residual stress has been relaxed below cryogenic fracture limits.
+    instead: Execute a qualified post-weld thermal tempering cycle on explosion-welded Ti/SS and Nb/SS transitions and verify residual stress relaxation before 2 K service.
     why: Even when explosion-welded joints pass helium leak checks at 4.6e-9 atm-cc/sec, neutron diffraction shows they retain ~1000 MPa of locked-in residual stress across the Ti, Nb, and stainless steel; thermal tempering is mandatory to relax these internal stresses so the joint becomes serviceable.
     proof: "\"Recent advances in Ti and Nb explosion welding with stainless steel for 2K operating (ILC Program)- To the proceedings of LCWS11\" (neutron diffraction measurement of ~1000 MPa residual stress in leak-tight Ti+SS and Nb+SS explosion-welded joints)."
     src: http://arxiv.org/abs/1201.3472v1
@@ -464,7 +542,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Fabricating pressure vessels for deep-underground rare-event (dark matter or neutrinoless double-beta-decay) detectors requiring <= 1 mBq/kg 60Co activity.
+    cue: HPGe gamma spectroscopy of incoming welding rods shows a sharp 1173/1332 keV 60Co doublet despite clean mill certificates on base plates.
     forbid: DO NOT weld low-radiation-background stainless steel pressure vessels using standard commercial welding rods instead of screened low-60Co consumables.
+    unless: Weld mass is negligible and located outside detector shielding where total 60Co activity remains verified below background budget.
+    instead: Procure assay-certified low-background stainless steel plates and matching low-60Co welding consumables, verifying <=1 mBq/kg via HPGe gamma counting.
     why: Standard stainless steel stock and commercial welding consumables contain anthropogenic 60Co radioactivity that overwhelms rare-event detector sensitivity; both the vessel plate (custom or nuclear-grade stainless steel) and matching welding rods must be custom-produced and verified at <= 1 mBq/kg 60Co.
     proof: "\"Low Background Stainless Steel for the Pressure Vessel in the PandaX-II Dark Matter Experiment\" (PandaX-II pressure vessel fabrication using custom CISRI/TISCO low-background stainless steel and welding rods at <= 1 mBq/kg 60Co)."
     src: http://arxiv.org/abs/1609.07515v1
@@ -475,7 +556,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Under localized sliding frictional contact on 316H stainless steel where compressive hydrostatic stress develops ahead of the moving asperity.
+    cue: "Synchrotron diffraction directly under an indenter detects epsilon-martensite HCP peaks while alpha'-martensite BCC peaks appear only in the scratch wake."
     forbid: "NEVER assume hydrostatic compression ahead of a sliding asperity directly promotes alpha'-martensite formation in 316H austenitic stainless steel."
+    unless: Stress state is purely uniaxial tension/shear without compressive hydrostatic confinement ahead of the contact zone.
+    instead: "Separate hydrostatic compression and deviatoric shear-strain tensors in constitutive models to capture sequential gamma -> epsilon -> alpha' transformation."
     why: "Hydrostatic compression ahead of the contact suppresses alpha'-martensite nucleation and favors the gamma -> epsilon transformation; alpha' only forms after lateral sliding relieves hydrostatic constraint and introduces shear strain to drive epsilon -> alpha'."
     proof: "\"Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel\" (arXiv:2607.19239v1): in-situ synchrotron X-ray nanodiffraction and FEM show hydrostatic compression retains epsilon-martensite while lateral sliding drives sequential gamma -> epsilon -> alpha'."
     src: http://arxiv.org/abs/2607.19239v1
@@ -488,6 +572,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Machining custom soft jaws on a CNC hydraulic or manual scroll chuck for tight-concentricity or thin-wall turning operations
+    cue: Indicator shows slight front-edge taper or 0.003 in jaw tilt when hydraulic pressure engages.
     forbid: NEVER bore CNC lathe soft jaws in an unloaded free state or preload ID-clamping jaws on an OD ring before machining the grip step.
     unless: Unless using a zero-backlash collet chuck or precision diaphragm chuck that holds radially without jaw-lift play.
     instead: Clamp a rigid boring ring or internal plug in the jaws at the exact operating hydraulic pressure and in the exact radial clamping direction (OD vs ID) before boring the step.
@@ -503,6 +588,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Rough milling or performing interrupted turning cuts in steel, alloy steel, or cast iron using coated carbide inserts
+    cue: Tiny perpendicular hairline cracks appear along the insert rake edge under 10x loupe inspection.
     forbid: NEVER splash intermittent flood coolant onto a carbide insert during interrupted milling or rough interrupted turning of steels and cast iron.
     unless: Unless cutting gummy aluminum (requiring constant flood/mist to stop built-up edge) or superalloys with uninterrupted high-pressure thru-spindle coolant.
     instead: Machine dry with compressed air blast or MQL to keep carbide temperature steady, or switch to a tough PVD grade with continuous high-volume flood aimed directly at the cut zone.
@@ -518,6 +604,7 @@ walls:
     geo: global
     role: cnc_machinist
     if: Drilling, milling, or turning austenitic stainless steels (304/316) or nickel superalloys (Inconel 718/625) when tool heat or squeal appears
+    cue: High-pitched chatter squeal starts and the workpiece surface turns mirror-bright instead of sheared.
     forbid: NEVER drop feed rate below minimum chip thickness, dwell at hole bottom, or take <0.010 in rubbing skim passes in 304/316 stainless or Inconel.
     unless: Unless performing dedicated high-speed micro-finishing with a razor-sharp positive-rake uncoated/PVD ground insert whose edge hone is smaller than the programmed chip load.
     instead: Reduce spindle RPM (surface feet per minute) to lower cutting temperature while maintaining or increasing positive chip-load feed per tooth, eliminate bottom dwells, and keep finish DOC >= 0.010–0.015 in.

@@ -1,5 +1,6 @@
 domain: business_bankruptcy
 pillar: 03-business-and-markets
+env: wicked
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
@@ -20,6 +21,7 @@ walls:
     role: agency_owner
     confirmations: 4
     if: An agency manages paid media budgets, production pass-throughs, or 1099 white-label spend and benchmarks salaries against total top-line client invoices.
+    cue: P&L lumps client media pass-throughs into top-line revenue so payroll looks like 35% of gross billings even as net cash sits near zero.
     forbid: NEVER size W-2 payroll commitments or overhead budgets against Gross Billings instead of Adjusted Gross Income (AGI) after subtracting pass-through media and contractor costs.
     unless: You operate strictly on pure-fee retainers with zero pass-through ad spend, print, software reselling, or third-party production billing.
     instead: "Strip out all media spend and outside COGS to compute Adjusted Gross Income (AGI), then enforce Agency Management Institute's 55-25-20 split: maximum 55% of AGI on people, 25% on overhead, and 20% net profit."
@@ -40,6 +42,7 @@ walls:
     stpa: bad_timing
     confirmations: 3
     if: "Receiving inbound meeting requests from a larger company's Corporate Development (\"corp dev\") team while growing an early-stage startup."
+    cue: "Corp dev emails asking for 'a quick product roadmap coffee' before your startup hits product-market scale, pulling founders into data-room prep."
     forbid: DO NOT take meetings with corporate development when your fast-growing startup is under a year old or in a mid-stage growth phase and you do not want to sell immediately.
     unless: You have deliberately decided to sell the company right now and are running a structured, board-approved competitive M&A process.
     instead: Decline exploratory corp dev chats politely by stating you are focused on building independently, and engage acquirers only when ready to run a competitive multi-bidder process.
@@ -56,6 +59,7 @@ walls:
     stpa: omitted
     confirmations: 2
     if: "Operating a three-party BaaS deposit program where fintech end-user balances are commingled inside omnibus \"For Benefit Of\" accounts at sponsor banks."
+    cue: Middleware ledger balance and sponsor bank FBO cash total drift apart in daily end-of-day reports with no automated bank-core reconciliation.
     forbid: DO NOT delegate beneficial-owner sub-ledgering exclusively to a BaaS middleware layer above a pooled FBO omnibus account without daily bank-side core tie-outs.
     unless: The sponsor bank maintains the authoritative real-time beneficial-owner sub-ledger directly on its own core banking system via segregated individual or bank-native sub-accounts.
     instead: Require bank-side core beneficial-owner ledgering—or automated daily three-way reconciliation between bank core, payment rails, and middleware with contractual failover access—before onboarding end-user funds.
@@ -76,6 +80,7 @@ walls:
     role: agency_cfo
     confirmations: 2
     if: Your agency bills clients for paid media, print production, software licenses, or white-label vendors alongside internal services
+    cue: Default QuickBooks P&L shows 75% gross margin because media pass-through sits in COGS and delivery salaries sit buried in overhead Expenses.
     forbid: DO NOT benchmark payroll, overhead, hiring capacity, or profit margins against Gross Revenue or total client billings when your agency passes through media spend, printing, or resold third-party vendor costs.
     unless: Unless your business model carries zero pass-through media, hardware, print, or resold vendor spend and retains 100% of gross billings as internal service fees.
     instead: Strip all pass-through expenses out at the top of your P&L to isolate Agency Gross Income (AGI = Gross Billings - Pass-Through Expenses), and size headcount, overhead, and margin targets strictly as percentages of AGI.
@@ -96,6 +101,7 @@ walls:
     role: agency_cfo
     confirmations: 2
     if: You are setting agency-wide P&L targets, approving project budgets, or building service rate cards above direct labor costs
+    cue: Project rate cards clear only 50% margin against base hourly pay while weekly utilization hovers near 70%, leaving no cushion for 25% overhead.
     forbid: DO NOT target under 50% agency-wide P&L Delivery Margin or price client engagements below a 60-70% project Delivery Margin assuming thin margins can be fixed by cutting overhead.
     unless: Unless your firm operates a near-zero-overhead solo or micro-boutique structure whose non-delivery operating expenses are permanently locked below 10% of AGI.
     instead: Engineer P&L Delivery Margin ((AGI - Delivery Costs) / AGI) at 50%+ overall and price target rates at 70%+ Delivery Margin (roughly 3.5x Average Cost Per Hour) to leave room for 20-30% AGI overhead and 20%+ net operating profit.
@@ -114,6 +120,7 @@ walls:
     role: agency_cfo
     confirmations: 2
     if: Your agency bills via flat-rate projects, retainers, or value-based fees, or suffers low timesheet compliance from task-level micromanagement
+    cue: "Staff stop logging hours entirely on flat-fee retainers—or spend Friday inventing 15-minute PM task entries that clearly don't match reality."
     forbid: DO NOT abandon time tracking when switching from hourly to flat-fee or value-based pricing, nor force hyper-granular task-level timesheets tied directly to billing lines inside your PM tool.
     unless: Unless contractual client auditing in Time & Materials enterprise or government engagements legally mandates itemized task-level timesheets for invoicing.
     instead: Decouple time tracking from client billing—treating time data like restaurant food-cost tracking—and collect directional, role-mapped hours either in a lightweight time tool or a centralized PM-updated Resource Plan.
@@ -134,6 +141,7 @@ walls:
     role: agency_cfo
     confirmations: 2
     if: An agency owner plans to sell, execute a management buyout, or maximize enterprise equity value within the next 3 to 5 years
+    cue: One client still accounts for >25% of annual revenue, EBITDA sits below 18%, and every major pitch or escalation still waits on the founder.
     forbid: DO NOT enter a 3-to-5-year exit window with a single client exceeding 20-25% of revenue, <20% Adjusted EBITDA margins, or revenue tied to founder heroics.
     unless: Unless you intentionally accept a concentrated anchor client short-term (per David C. Baker / 2Bobs) to fund specialized capabilities and aggressively diversify the book before entering M&A diligence.
     instead: Normalize Adjusted EBITDA (including market-rate owner comp) above 20% over a 3-5 year weighted track record, cap single-client concentration below 15-20%, build recurring specialized revenue, and delegate key relationships 5 years before exit.
@@ -152,6 +160,7 @@ walls:
     role: agency_owner
     confirmations: 2
     if: Preparing an agency for a strategic sale or private-equity exit within a 1-to-3-year horizon
+    cue: Buyers keep asking who runs key accounts and sales if the founder steps back, and initial LOI drafts shift over half the price into earnouts.
     forbid: "DO NOT enter an M&A exit process while client relationships, strategic IP, and closing authority still live inside the founder's head"
     unless: "Acqui-hire deals where the buyer explicitly pays only for the founder's personal employment contract and IP."
     instead: "Build \"owner optionality\" 24+ months pre-exit by transferring primary client ownership to Account Directors, codifying delivery SOPs, and proving 3-year revenue growth without founder intervention"
@@ -172,6 +181,7 @@ walls:
     role: agency_owner
     confirmations: 2
     if: "An agency owner decides to build a custom internal SaaS product using retained agency profits and 'slack' time from senior agency developers or strategists."
+    cue: "Senior devs charge 'slack' hours to an internal SaaS build while agency cash reserves quietly dip whenever a mid-sized client pauses a retainer."
     forbid: "NEVER fund an internal SaaS side-project out of the core agency's operating cash flow, P&L, or billable engineering capacity without a ring-fenced entity and pre-capped burn limit."
     unless: "The SaaS entity is spun out with independent outside capital or a strictly ring-fenced dividend budget that never touches the agency's 3-6 month payroll reserve."
     instead: Spin the software initiative into a separate P&L cost center with dedicated capital, a hard 6-month kill milestone, and zero unbilled borrowing of core agency delivery staff; validate paid external willingness-to-pay via manual productized service first.
@@ -192,6 +202,7 @@ walls:
     role: outbound_agency_owner
     confirmations: 2
     if: Growing an outbound agency past $1M+ in annual revenue with an eye toward resilience or an eventual M&A exit.
+    cue: Single whale client crosses 25% of monthly billings while leadership excuses weak 10% margins because top-line volume keeps climbing.
     forbid: NEVER allow a single client to exceed 20% to 25% of total agency billings or build agency earnings around founder-dependent custom heroics.
     unless: Early-stage (<$300k ARR) boutique agencies deliberately using one anchor client to fund initial payroll while actively diversifying.
     instead: Cap single-client revenue concentration under 20-25% across a diversified roster (e.g., 8-15 healthy core clients), institutionalize delivery away from the founder, and stabilize EBITDA margins above 15-35% of AGI.
@@ -210,6 +221,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: Operating leveraged neocloud or self-hosted GPU data centers funded by debt facilities backed by depreciating NVIDIA hardware.
+    cue: GPU depreciation stretches to 6 years to flatter EBITDA while secondary H100 resale/rental quotes drop 50% and net interest exceeds EBIT.
     forbid: DO NOT finance owned GPU clusters with high-yield debt amortized over 5-6 year accounting lives while silicon obsoletes every 18-24 months.
     unless: Debt principal fully amortizes within 24–30 months against binding take-or-pay contracts from creditworthy investment-grade counterparties prior to next-generation silicon obsolescence.
     instead: Match GPU debt amortization strictly to 24-to-36-month economic useful lives backed by investment-grade contracts, or capitalize clusters primarily with equity and non-recourse project leases.
@@ -226,6 +238,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: When a HaaS operator uses asset-backed debt or warehouse lines with 60-80% advance rates, minimum DSCR or Asset Coverage Ratios, and mandatory borrowing-base compliance certificates.
+    cue: Weekly borrowing-base certificate flags rising idle/returned hardware units shrinking eligible collateral just as refurbishment cash needs spike.
     forbid: NEVER finance deployed HaaS fleets with asset-backed credit facilities whose borrowing base marks down idle, churned, or impaired collateral without an unencumbered liquidity buffer.
     unless: The facility is structured as fixed-amortization non-recourse project debt with no mark-to-market borrowing-base sweep, or unencumbered corporate cash exceeds 12 months of debt service and churn CapEx.
     instead: Pair HaaS asset-backed warehouse lines with non-cancelable customer contracts, pledged liquidity reserves sized for 20–30% fleet idle spikes, and dynamic step-down advance rates before draw.
@@ -242,6 +255,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: Operating a thin-surplus regional or single-state catastrophe property insurer reliant on annual excess-of-loss (XoL) cat towers.
+    cue: "Reinsurance renewal quotes double attachment retention while coastal storm losses climb, eating a thin regional insurer's statutory surplus."
     forbid: DO NOT model catastrophe reinsurance renewal risk solely as a premium rate-on-line increase without stress-testing statutory surplus against forced multi-fold retention attachment hikes.
     unless: "Verified statutory surplus exceeds 3x the carrier's 1-in-250-year probable maximum loss at elevated retention levels, or multi-year committed cat-bond protection is already bound."
     instead: Stress-test statutory RBC ratios against 2x–3x forced retention jumps and multi-event reinstatement exhaustion, and lock in multi-year ILS or quota-share contingent capital prior to renewal season.
@@ -258,6 +272,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: omitted
     if: A digital health or insurtech platform signs fixed-fee capitated value-based care or Medicaid contracts assuming full downside medical cost risk to accelerate top-line revenue.
+    cue: Top-line capitated membership surges while cohort Medical Loss Ratio creeps above 95% with no actuarial stop-loss reinsurance in place.
     forbid: NEVER sign uncapped full-risk capitated care contracts to hit SPAC or growth-stage revenue targets without actuarial stop-loss reinsurance and cohort-level Medical Loss Ratio (MLR) circuit breakers.
     unless: Contracts are structured as upside-only shared savings or carry hard per-member and aggregate stop-loss reinsurance corridors backed by verified actuarial risk-adjustment reserves.
     instead: Retain stop-loss insurance above defined per-member claim thresholds, start new populations on shared-savings or risk-corridor models, and price capitation rates using 24-month audited claims experience rather than optimistic AI triage savings.
@@ -274,6 +289,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: Funding inventory, ad spend, or operating burn with an RBF or MCA facility that sweeps 8%-20% (or up to 30% weekly cap) of gross top-line sales
+    cue: Daily 12%-20% RBF revenue sweeps keep pulling fixed top-line cash while Meta CAC rises and net margins compress under 10%.
     forbid: DO NOT take top-line revenue-sweep RBF when gross margins are below 50% or use RBF to cover ongoing operating losses
     unless: Contribution margin after COGS, fulfillment, and CAC comfortably exceeds 3x the top-line sweep percentage even under a 30% ROAS compression stress test
     instead: Model 180-day cash conversion cycles separately for inventory (60-120 days) vs. ad spend (14-30 days) and restrict RBF strictly to self-liquidating, high-margin (>50% GM) short-cycle deployments
@@ -291,6 +307,7 @@ walls:
     stpa: wrong_regime
     geo: global
     if: Running a New Year or Black Friday 12-month paid-in-full (PIF) promotion that dumps upfront bulk cash into the operating account
+    cue: January bank balance spikes from discounted 12-month PIF promos while recurring monthly billing drops and owners spend the lump sum in Q1.
     forbid: NEVER treat discounted annual gym or studio prepayments as immediately spendable Q1 profit or deploy the lump sum on buildouts and draws
     unless: Upfront lump-sum cash is strictly isolated in a dedicated reserve account releasing only 1/12th per month to operating cash
     instead: Escrow 11/12ths of prepaid cash as a deferred-service reserve releasing only 1/12th monthly for rent and payroll, or sell non-discount specialty add-on programs instead
@@ -309,6 +326,7 @@ walls:
     geo: global
     role: recruiting_agency_owner
     if: Scaling a temporary or contract staffing desk rapidly while enterprise or MSP clients dictate Net-45 to Net-90 invoice terms
+    cue: Weekly contractor payroll clears every Friday while enterprise Net-60/90 A/R aging swells past 60 days, widening the cash-trough gap.
     forbid: NEVER fund rapid weekly contract or temp staffing payroll growth out of operating cash alone when clients pay on Net-45 to Net-90 terms.
     unless: Unless contract placements are capped strictly within self-funded cash reserves exceeding 10 weeks of gross payroll plus statutory on-costs or clients prepay retainers.
     instead: Secure an invoice factoring facility (80-95% same-day advance against approved timesheets) or dedicated asset-based payroll credit line before signing Net-60+ staffing MSAs, and price factoring fees into bill-rate markups.
@@ -327,6 +345,7 @@ walls:
     geo: US
     role: agency_owner
     if: An agency doing $800k to $2M in annual revenue tries to escape founder burnout by hiring W-2 senior specialists and project managers ahead of committed retainer growth.
+    cue: Founder hires two $140k+ W-2 leads and a PM on pipeline optimism before signed retainer gross profit covers 3-6 months of fixed payroll.
     forbid: NEVER hire full-time W-2 senior specialists or middle-management layers until recurring retainer margin covers 3 to 6 months of their fully loaded payroll and 3 to 6 months of operating cash reserves are already funded.
     unless: You have signed, non-cancellable multi-quarter enterprise contracts with upfront deposits that mathematically guarantee 3-6 months of fully loaded payroll coverage for the new role.
     instead: Wait until delivery team utilization sustains 85%+ across multiple consecutive weeks, verify the new hire keeps P&L delivery margin above 50% (and Revenue Per Employee above $125k-$175k), and bridge demand spikes with a Core-Flex 1099 bench first.
@@ -345,6 +364,7 @@ walls:
     geo: global
     role: agency_owner
     if: An agency sets project rates at 2x Average Cost Per Hour (50% project delivery margin) while carrying normal ~30% agency overhead and realistic ~70% billable utilization.
+    cue: Team feels slammed at 100% capacity pricing work at 2x hourly cost, yet monthly P&L delivery margin stalls near 30% and net profit goes negative.
     forbid: NEVER price client retainers or fixed-bid projects at a 50% target delivery margin (2x hourly labor cost) expecting to clear a 20% net profit margin at year-end.
     unless: Your delivery model has near-zero overhead (<10%) and 100% pass-through contractor billing with zero salaried bench capacity.
     instead: "Price every scope to hit Parakeeto's 70% to 75% target project delivery margin (Average Billable Rate ~3x Average Cost Per Hour) so that real-world utilization drops and scope leakage still leave a 50-55%+ P&L delivery margin."
@@ -360,6 +380,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Evaluating customer-facing deposit continuity or counterparty risk when a bank holding company enters Chapter 11 while its operating bank subsidiary remains outside bankruptcy/receivership.
+    cue: Holding company files Chapter 11 notice while its state/federal bank regulator confirms the chartered subsidiary bank remains open and capitalized.
     forbid: "Do not assume a parent bank holding company's Chapter 11 bankruptcy filing forces the closure or operational freeze of its subsidiary bank branches."
     unless: Federal or state banking regulators separately place the operating subsidiary bank itself into FDIC receivership due to subsidiary-level insolvency or liquidity exhaustion.
     instead: Evaluate subsidiary bank deposit continuity and counterparty solvency independently from parent holding-company Chapter 11 filings by auditing subsidiary Tier 1 capital, uninsured run rates, and FDIC ring-fencing.
@@ -375,6 +396,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Filing a voluntary prepackaged Chapter 11 petition for a parent and finance-subsidiary issuers/guarantors with standard bankruptcy-default indenture clauses.
+    cue: Draft bond indenture Section 6.1 lists voluntary bankruptcy filing as an immediate Event of Default with automatic acceleration and zero grace period.
     forbid: NEVER assume a consensual, prepackaged Chapter 11 reorganization petition avoids triggering an Event of Default and automatic debt acceleration under existing bond indentures.
     unless: The issuer has already obtained binding pre-filing consent waivers or forbearance from the required bondholder supermajority under the governing indenture.
     instead: Solicit binding Restructuring Support Agreements and supplemental-indenture waivers from blocking bondholder majorities—or refinance triggering tranches—before filing even a consensual prepackaged Chapter 11 petition.
@@ -390,6 +412,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: Immediately upon a publicly traded corporation filing a voluntary Chapter 11 petition while holding valuable tax attributes (e.g., J. C. Penney on May 15-16, 2020).
+    cue: Debtor enters Chapter 11 with large NOL tax attributes while major equity holders continue trading shares without a day-one NOL trading-restriction order.
     forbid: DO NOT allow unrestricted common-stock transfers or stockholder declarations of worthlessness without court-ordered notice, hearing, and ownership-disclosure procedures upon entering Chapter 11.
     unless: The debtor holds zero material net operating loss (NOL) or tax-credit carryforwards under IRC § 382, or a confirmed plan has already locked in § 382(l)(5)/(6) tax treatment.
     instead: File a first-day NOL trading-order motion under 11 U.S.C. §§ 105(a) and 362 imposing court-mandated notice and sell-down restrictions on >=4.5% shareholders and worthlessness claims.
@@ -405,6 +428,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: "Evaluating or entering a Chapter 11 DIP facility alongside an incumbent secured revolver (e.g., hhgregg's FILO + Revolver DIP rolling up Wells Fargo's Prior Facility)."
+    cue: DIP credit term sheet highlights a big headline commitment alongside a hidden FILO tranche and Final-Order roll-up that sweeps pre-petition revolver debt.
     forbid: "NEVER count a DIP facility's face commitment as net new operational liquidity or assume pre-petition bank debt stays subordinated when the DIP embeds a FILO tranche and Final-Order roll-up."
     unless: The DIP facility contains zero roll-up of pre-petition debt, zero FILO trapping mechanics, and is provided solely by third-party lenders without priming existing liens.
     instead: Compute net new Chapter 11 liquidity by deducting rolled-up pre-petition balances, LC sublimits, and minimum-cash covenants from DIP commitments, and model waterfalls assuming full DIP superpriority priming.
@@ -420,7 +444,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: When initially recognizing U.S. deferred income taxes attributable to foreign subsidiaries or foreign operations with CTA balances.
+    cue: Balance sheet shows growing CTA balances in equity while tax-provision footnotes show zero deferred tax entries booked through OCI.
     forbid: Do NOT omit allocating U.S. deferred income taxes to foreign currency translation adjustments (CTA) when initially recognizing deferred taxes on foreign operations.
+    unless: Foreign operations carry zero cumulative translation adjustment differences or are governed by permanent-reinvestment assertions under ASC 740-30.
+    instead: Allocate U.S. deferred income tax provisions between continuing operations and Foreign Currency Translation Adjustments (CTA) in OCI using intraperiod tax allocation rules under ASC 740.
     why: "Failing to allocate deferred tax components to CTA distorts both accumulated other comprehensive income in stockholders' equity and tax expense in continuing and discontinued operations, forcing multi-year restatements even though total operating cash flows do not change."
     proof: "El Paso Corp. disclosed in its June 16, 2005 Form 8-K that upon initially recognizing U.S. deferred income taxes related to certain foreign operations it failed to properly allocate taxes to CTA, requiring restatement of 2003 and 2004 losses and a $1M decrease to total stockholders' equity as of December 31, 2004."
     src: https://www.sec.gov/Archives/edgar/data/1066107/000095012905006276/h26291e8vk.htm
@@ -433,7 +460,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: When preparing indirect-method consolidated statements of cash flows for entities recognizing unrealized gains and losses from foreign exchange rate changes.
+    cue: Bottom FX line on the cash-flow statement swings sharply in proportion to accounts-payable or intercompany debt remeasurement rather than cash balances.
     forbid: "Do NOT present unrealized foreign exchange gains and losses under 'Effect of exchange rate changes on cash' instead of reconciling them within 'Net cash flows used in operating activities' on the consolidated statement of cash flows."
+    unless: Entity holds zero non-cash monetary assets or liabilities denominated in foreign currencies across reporting periods.
+    instead: Reconcile non-cash unrealized FX remeasurement gains and losses inside operating cash flows under ASC 230, limiting the bottom FX line strictly to cash and cash-equivalent translation effects.
     why: Non-cash unrealized FX remeasurement gains and losses embedded in net loss must be adjusted inside operating cash flows rather than pushed to the ending cash FX reconciliation line; misrouting them systematically distorts operating cash burn across every filing period even while ending cash, the balance sheet, and the income statement are unaffected.
     proof: "SmartKem, Inc. (SMTK) restated its FY2021 Form 10-K and Form 10-Qs from March 31, 2021 through March 31, 2022 because placing unrealized FX gains and losses in 'Effect of exchange rate changes on cash' instead of operating cash flows materially overstated net cash used in operating activities."
     src: https://www.sec.gov/Archives/edgar/data/1817760/000110465922091420/tm2223484-1_8k.htm
@@ -446,7 +476,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: "When corporate managers or insiders engage in self-dealing transfers from a debtor and later move to dismiss a bankruptcy trustee's fiduciary-duty or avoidance complaint as time-barred."
+    cue: Defense memo relies on pre-petition expiration dates to dismiss insider transfer claims despite allegations of self-dealing by debtor managers.
     forbid: NEVER assume statutes of limitations bar bankruptcy trustee claims against self-dealing corporate managers for fiduciary breaches or fraudulent transfers.
+    unless: Controlling jurisdiction strictly enforces an un-tolled statute of repose expressly overriding equitable fiduciary tolling rules.
+    instead: Model unlimited temporal clawback exposure on insider self-dealing transactions in solvency and litigation reserves without assuming pre-petition limitations cutoffs bar trustee suits.
     why: Bankruptcy courts hold that the protections of statutes of limitations are unavailable to self-dealing fiduciaries, stripping managers of time-bar defenses against estate recovery claims.
     proof: Collins v. Kohlberg & Co. (In Re Southwest Supermarkets, LLC), 325 B.R. 417 (Bankr. D. Ariz. 2005)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -459,7 +492,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When defending an actual fraudulent transfer claim brought by a bankruptcy trustee standing in the shoes of a hypothetical creditor under 11 U.S.C. § 544(a)(2).
+    cue: Motion to dismiss argues pre-petition press reports or creditor knowledge started the discovery clock on a Section 544(a)(2) avoidance count.
     forbid: "DO NOT rely on actual creditor or debtor knowledge to trigger pre-petition limitations bars against a bankruptcy trustee's § 544(a)(2) actual fraudulent transfer claim."
+    unless: Trustee brings the claim exclusively under Section 544(b) tied to a specific actual unsecured creditor rather than Section 544(a)(2).
+    instead: Evaluate avoidance risk under 11 U.S.C. Section 544(a)(2) assuming a hypothetical creditor with zero pre-petition knowledge, rather than relying on actual notice to known creditors.
     why: The discovery rule applicable to actual fraudulent transfers prevents statutes of limitations from running against the hypothetical creditor of 11 U.S.C. § 544(a)(2), because that hypothetical creditor is statutorily defined to lack knowledge.
     proof: Collins v. Kohlberg & Co. (In Re Southwest Supermarkets, LLC), 325 B.R. 417 (Bankr. D. Ariz. 2005)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -472,7 +508,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When acquiring substantially all assets of a debtor-seller while creditor litigation is pending against the seller or its principals, even after complying with California Bulk Sales Act notice rules (Cal. U. Com. Code § 6101 et seq.).
+    cue: "Buyer's closing checklist treats a published Bulk Sales Act notice as a complete liability shield despite discounted price or pending lawsuits."
     forbid: NEVER assume statutory Bulk Sales Act notice compliance insulates an asset purchase from Fraudulent Transfer Act or Civil Code § 3440 avoidance claims.
+    unless: "Buyer pays provably reasonably equivalent value in an arm's-length transaction with zero badges of fraud or creditor-hindrance intent."
+    instead: Obtain independent solvency opinions, fair-equivalent-value appraisals, and escrow holdbacks alongside Bulk Sales notices when acquiring assets from litigation-exposed sellers.
     why: Compliance with Bulk Sales Act notice procedures does not preempt or bar claims under the Fraudulent Transfer Act and California Civil Code § 3440, leaving the buyer exposed to avoidance, constructive trust, and fraud liability if the transfer is actually or constructively fraudulent.
     proof: Monastra v. Konica Business Machines, U.S.A., Inc., 43 Cal. App. 4th 1628, 51 Cal. Rptr. 2d 528 (Cal. Ct. App. 1996)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -485,7 +524,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When a bankruptcy or SIPA trustee negotiates a global estate settlement recovering net withdrawals or assets from an alleged co-conspirator for the benefit of all customers.
+    cue: Global estate settlement motion includes broad permanent-injunction language barring all duplicative or derivative customer third-party actions.
     forbid: DO NOT assume defrauded customers can preserve separate state-law recovery suits against a settling third party once the bankruptcy or SIPA trustee settles with that party.
+    unless: Claims rest on individualized, non-derivative injuries unique to the plaintiff that the bankruptcy trustee lacked standing to pursue.
+    instead: File formal objections before settlement approval or carve out non-derivative personal claims before the bankruptcy court enters a permanent channeling injunction.
     why: "Upon approving the trustee's settlement (such as returning $5B to the BLMIS estate plus ~$2.2B forfeiture), the bankruptcy court can issue a final injunction permanently precluding all third-party claims that were duplicative, derivative, or could have been brought by the trustee, extinguishing parallel customer class actions."
     proof: Fox v. Picard (S.D.N.Y., affirming approval of Picard-Picower $5 billion settlement and final injunction in BLMIS SIPA proceeding)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -498,6 +540,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: "When a financial counterparty or depository bank holds a Chapter 11 debtor's deposit account while also holding guarantor or ISDA derivative claims involving affiliated entities."
+    cue: Bank holding debtor deposits relies on an ISDA guaranty cross-affiliate setoff clause where legal counterparties across the debts are not identical.
     forbid: "NEVER rely on derivative safe harbors under 11 U.S.C. §§ 560 and 561 or ISDA Master Agreement setoff clauses to override § 553(a)'s strict mutuality requirement."
     unless: The setoff is strictly bilateral between two identical legal entities under a single master agreement, or the creditor holds a perfected pre-petition cross-affiliate security interest outside the § 547 preference window.
     instead: Obtain perfected pre-petition cross-collateralized cash pledges or letters of credit from affiliates rather than relying on ISDA triangular setoff provisions or §§ 560–561 safe harbors in bankruptcy.
@@ -513,6 +556,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When a secured lender seeks to defend a vehicle security interest perfected after the debtor took possession on closing day against a 11 U.S.C. § 547 preference counterclaim.
+    cue: DMV title/lien filing date on a PMSI vehicle loan lands weeks after the borrower drove off the lot, inside the 90-day preference window.
     forbid: "DO NOT rely on the 11 U.S.C. § 547(c)(1) contemporaneous-exchange exception to defeat a bankruptcy trustee's preference-avoidance counterclaim on a delayed purchase-money vehicle lien."
     unless: The secured lender perfects its purchase-money security interest within the statutory 30-day enabling-loan safe harbor of 11 U.S.C. § 547(c)(3)(B).
     instead: Enforce DMV and UCC lien perfection strictly within the 30-day purchase-money window under § 547(c)(3)(B) and hold vehicle delivery in escrow until perfection filings are submitted.
@@ -528,6 +572,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: omitted
     if: Scaling a digital health carrier on state or federal ACA exchanges where enrollment skews younger or healthier than the statewide risk pool.
+    cue: "Rapid ACA enrollment growth wins younger low-claim members at thin premiums while zero statutory reserve is booked for next year's HHS risk-adjustment bill."
     forbid: DO NOT price ACA exchange or risk-pooled health plans aggressively to win healthy digital-first enrollees without reserving full actuarial liabilities for retroactive federal risk-adjustment transfer payables.
     unless: The carrier operates solely in non-risk-adjusted off-exchange/self-funded plans or holds audited capital reserves sized for >30% of gross ACA premium risk-adjustment outflows.
     instead: Accrue conservative monthly CMS risk-adjustment transfer payables against statewide morbidity benchmarks and hold risk-based capital buffers for mid-year settlement true-ups before pricing ACA plans aggressively.
@@ -543,7 +588,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: A franchisor securitizes brand IP, franchise agreements, and royalty streams into Whole Business Securitization notes while operating thin corporate cash reserves.
+    cue: Quarterly servicer report shows DSCR edging toward cash-sweep thresholds alongside delayed audited financials or missed backup-manager deliverables.
     forbid: NEVER treat a restaurant Whole Business Securitization as covenant-free cheap debt without modeling DSCR rapid amortization and backup-manager takeover triggers.
+    unless: Securitization indenture contains zero DSCR rapid-amortization sweeps and zero manager-termination replacement triggers.
+    instead: Model system-wide sales sensitivity down to DSCR cash-trap and rapid-amortization floors and automate backup-manager and audit reporting calendars with cure-period buffers.
     why: When system-wide sales drop below Debt Service Coverage Ratio thresholds, WBS indentures trigger rapid amortization that sweeps residual cash to bondholders; missed auditor or backup-manager reporting deadlines empower the trustee to oust the corporate parent as manager, stripping operational control over brand IP.
     proof: TGI Fridays Inc. (TGIF Funding LLC Series 2017-1, $375M Class B notes) entered rapid amortization in Q2 2020 on SWS/DSCR breaches; trustee Citibank declared a Manager Termination Event on Sept 3, 2024 installing FTI Consulting before Case No. 24-80069 (Bankr. N.D. Tex.).
     src: https://www.kbra.com/publications/fvhsJDwV
@@ -556,6 +604,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: A multi-unit QSR franchisee finances acquisitions with floating-rate debt while the franchisor requires $500k-$1.8M per-store remodels alongside prime-cost inflation.
+    cue: Floating-rate debt service doubles alongside food/labor inflation just as the franchisor issues mandatory $500k-$1.8M per-store remodel notices.
     forbid: DO NOT run a leveraged multi-unit franchise portfolio without stress-testing variable-rate debt service against mandatory franchisor remodel capex cycles.
     unless: Franchise agreements cap remodel costs with automatic downturn deferrals, or all acquisition debt is fixed-rate long-term with pre-funded CapEx reserves.
     instead: Model floating-rate debt service alongside mandatory 5-to-7-year franchisor remodel schedules, hedge rate exposure with interest-rate caps, and trap free cash flow into dedicated CapEx escrows.
@@ -571,7 +620,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: A hospitality or restaurant chain sells decades of non-expiring gift cards and spends breakage float while delaying or avoiding state escheatment compliance.
+    cue: Balance sheet treats multi-decade unredeemed gift card liabilities as routine working capital while ignoring state escheatment audits.
     forbid: DO NOT treat unredeemed non-expiring gift card cash as free working capital or rely on breakage revenue without modeling state escheatment and M&A buyer haircuts.
+    unless: Cards are lawfully issued in jurisdictions exempting gift cards from escheatment and carry fully backed liquid escrow reserves.
+    instead: Segregate unredeemed gift card reserves, remit required state unclaimed-property escheatment timely, and model explicit liability haircuts in distressed valuations.
     why: Although bankruptcy courts classify gift cards as general unsecured claims rather than § 507(a)(7) priority deposits, state unclaimed-property authorities pursue unremitted escheatment claims and stalking-horse asset buyers discount valuations heavily or refuse to assume tens of millions in overhanging dining obligations.
     proof: TGI Fridays entered Nov 2024 Chapter 11 carrying ~$49.7M in non-expiring gift card liabilities dating back to 2003, drawing Texas bankruptcy judge scrutiny over restructuring viability, while Buca di Beppo carried >$1.3M in unredeemed gift cards into its Aug 2024 filing.
     src: https://fortune.com/2024/11/05/tgi-fridays-50-million-gift-cards-chapter-11-bankruptcy/
@@ -584,6 +636,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: When a media or performance agency buys digital ad inventory for clients while relying on a sequential-liability clause in its client MSA.
+    cue: "Agency links its own credit card or billing profile to Meta/Google ad accounts on a client's promise of 'sequential liability' in the MSA."
     forbid: DO NOT link an agency credit line or billing profile to Meta or Google ad accounts without upfront client pre-funding of media spend.
     unless: "The ad platform executes a tripartite billing agreement expressly binding only the client's payment method and releasing the agency from joint and several media liability."
     instead: "Require upfront client pre-funding into segregated media escrow accounts or connect Meta and Google billing profiles directly to the client's own corporate payment method."
@@ -599,6 +652,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When an agency collects overdue receivables from a financially distressed client shortly before that client enters Chapter 7 or Chapter 11.
+    cue: Distressed client suddenly clears overdue 90-day invoices in irregular lump sums while delaying new SOWs or gossiping about restructuring.
     forbid: DO NOT treat catch-up payments collected from a distressed client within 90 days of its bankruptcy filing as unrestricted operating cash.
     unless: Payments strictly satisfy ordinary-course-of-business (§ 547(c)(2)) historical terms or are offset by subsequent unpaid new value (§ 547(c)(4)), or total receipts sit below statutory small-claim venue thresholds.
     instead: Segregate catch-up payments collected from distressed clients into a 90-day preference-contingency reserve and transition delinquent accounts to Cash-in-Advance (CIA) prior to delivery.
@@ -614,6 +668,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: When a wholesale distributor or manufacturer stretches supplier payables via third-party reverse factoring or inventory SPVs
+    cue: Supplier payable days stretch past 150-200 days through reverse-factoring programs while off-balance-sheet inventory SPVs hide total debt.
     forbid: NEVER treat reverse-factoring supply chain finance or off-balance-sheet inventory SPVs as non-debt trade working capital without strict collateral segregation
     unless: Reverse-factoring obligations carry zero cross-defaults, zero non-trade acceleration covenants, and remain strictly uncommitted trade payables disclosed under ASU 2022-04.
     instead: Classify committed supply-chain finance and inventory-SPV lines as financial debt in leverage models, and segregate financed inventory with explicit intercreditor carve-outs.
@@ -629,6 +684,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Restructuring, selling, or foreclosing on solar or storage assets within five years of their Placed-in-Service date under IRC Section 48/48E.
+    cue: Distressed solar/storage workout contemplates foreclosure or SPV ownership change within five years of Placed-in-Service with no ITC recapture reserve.
     forbid: NEVER assume IRA tax-credit transferability or asset-level SPV transfers eliminate 5-year tax-credit recapture liability during corporate workouts or foreclosures.
     unless: "Five full years have elapsed since the asset's Placed-in-Service date, or the restructuring keeps ownership within the same taxpayer without triggering an IRC § 50(a) disposition or basis step-down."
     instead: Require seller tax-credit recapture indemnities backed by tax-insurance or escrow, and execute workouts inside the existing project partnership rather than foreclosing directly on asset title inside the 5-year window.
@@ -644,6 +700,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: "Operating or acquiring an IP-dependent licensee under Chapter 11 in 'hypothetical test' jurisdictions (3rd, 4th, 9th, and 11th Circuits)"
+    cue: Restructuring term sheet plans a reverse triangular merger or Chapter 11 assumption of a key non-exclusive patent license without licensor consent.
     forbid: NEVER assume a non-exclusive inbound patent or copyright license survives Chapter 11 reorganization or a reverse triangular merger without explicit licensor consent
     unless: "The debtor-licensee sits in an 'actual test' circuit permitting Chapter 11 assumption without third-party assignment, or the inbound license expressly waives § 365(c) anti-assignment restrictions."
     instead: Secure explicit written licensor consent and change-of-control waivers pre-petition, structure acquisitions as court-approved asset settlements with the licensor, or hold critical IP in a bankruptcy-remote JV.
@@ -659,6 +716,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Acquiring trademark portfolios in Section 363 bankruptcy sales or restructuring encumbered brand-licensing estates
+    cue: "Section 363 asset buyer prices exclusive brand territory assuming the debtor's contract rejection wiped out existing trademark licensees."
     forbid: "NEVER buy distressed brand IP out of bankruptcy assuming the debtor's Section 365 contract rejection extinguishes existing trademark licensees' usage rights"
     unless: The trademark licensee affirmatively elects to treat the rejected agreement as terminated or the license already expired pre-petition on its own contractual terms.
     instead: "Price distressed brand-IP acquisitions net of existing trademark licensees' surviving usage rights and negotiate consensual buyouts or quality-control settlements directly with incumbent licensees before closing the § 363 sale."
@@ -674,6 +732,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When structuring distressed debt workouts, landlord leases, or corporate restructurings for active or formerly plant-touching cannabis companies.
+    cue: Workout memo on a distressed cannabis operator or landlord assumes Chapter 11 automatic stay and plan confirmation will block state-court creditors.
     forbid: NEVER underwrite secured cannabis debt or leaseholds assuming federal Chapter 11 reorganization, automatic stay, or cramdown will be available upon distress.
     unless: The debtor has completely divested all Schedule I plant-touching operations, inventory, and revenue pre-petition, or federal statutory law removes cannabis from Schedule I.
     instead: Underwrite cannabis credit and leaseholds exclusively on state-court receivership, UCC Article 9 foreclosure, or state Assignment for the Benefit of Creditors (ABC) recovery timelines rather than federal Chapter 11.
@@ -689,6 +748,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: Acquiring or acting as Merchant of Record for prepaid travel, ticketing, or custom goods delivered months after checkout
+    cue: Merchant-of-record rolling reserve covers only 30-90 days while customer flights or custom orders deliver 6-12 months post-checkout.
     forbid: NEVER underwrite forward-delivery travel, airline, or custom-furniture merchants using standard 30-to-120-day rolling reserve math
     unless: Fulfillment completes within 7 days of checkout or 100% of forward-delivery customer funds are locked in an independent third-party escrow released only upon verified delivery.
     instead: Size rolling merchant-acquirer reserves to cover the full 6-to-12-month forward-delivery chargeback tail and segregate unearned customer prepayments inside bonded trust or escrow accounts.
@@ -704,7 +764,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When lending against long-term data center colocation leases or structuring data center ABS/CMBS collateral
+    cue: ABS offering deck underwrites 100% of a 15-year single-tenant MW colocation contract cash flow assuming full-term bankruptcy damage recovery.
     forbid: NEVER underwrite 15-year colocation leases or SPV notes assuming full-term recovery under Bankruptcy Code § 502(b)(6)
+    unless: Financing is secured directly by fee-simple real estate and power equipment collateral valued independently of colocation tenant leases.
+    instead: Cap lease-rejection collateral credit at Section 502(b)(6) limits (greater of 1 year or 15% up to 3 years), separate power/equipment contracts, and build true bankruptcy-remote SPV structure.
     why: In Chapter 11, real-property lease rejection damages are capped under 11 U.S.C. § 502(b)(6) at the greater of 1 year or 15% (max 3 years) of remaining rent, while hybrid power-and-equipment agreements risk recharacterization as personal-property leases (§ 365(d)(5) 60-day deferral) or bifurcated secured financings (§ 506(a)).
     proof: PSZJ notes Cyxtera rejected leases with 11-14 years left (including an ABS-pledged Chicago STACK lease with 11.6 yrs remaining) where § 502(b)(6) caps landlord damages at 1-3 years; hybrid MW-priced agreements (Riot 191 MW, Applied Digital 15-yr CoreWeave leases backing $2.35B 9.25% SPV notes) also face § 506(a) disguised-financing cramdown risk.
     src: https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/
@@ -717,7 +780,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: When taking collateral over greenfield or converted crypto-to-AI data center power rights in project financings
+    cue: Credit agreement security schedule relies solely on standard UCC-1 all-assets language to encumber a non-assignable utility load-queue position.
     forbid: NEVER assume project-finance UCC liens automatically perfect over utility interconnection queue positions and permits
+    unless: Governing ISO/RTO tariff and utility interconnection agreement expressly permit unilateral collateral assignment and foreclosure transfer.
+    instead: Structure project collateral via pledges of equity in the special-purpose permit-holding entity, explicit utility assignment consents, and Section 364(c)(2) liens on proceeds.
     why: Large-load interconnection agreements, queue positions, and air/water permits are site- and applicant-specific regulatory rights that may trigger Bankruptcy Code § 365(c)(1) anti-assignment bars unless structured with subsidiary equity pledges and § 364(c)(2) proceeds liens.
     proof: "PSZJ highlights that while Core Scientific's $9B bid and Riot's $9.1B Rockdale lease hinged on approved interconnections, ISO/RTO tariffs and Texas S.B. 6 (2025) restrict transfer without utility consent; no reported decision confirms a DIP or prepetition lien attaches directly over a non-transferable load queue position under § 365(c)(1)."
     src: https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/
@@ -730,7 +796,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: When sizing day-one liquidity or drafting power purchase agreements for high-density AI data centers
+    cue: Competitive retail power PPA uses standard EEI/ISDA forward-contract master terms without carve-outs alongside a 100+ MW campus load.
     forbid: NEVER ignore § 366 utility adequate-assurance cash deposits or § 556 forward-contract termination rights on power PPAs
+    unless: Power is supplied exclusively by a regulated local utility barred from forward-contract termination and post-petition deposits are pre-escrowed.
+    instead: Budget Day-1 DIP liquidity for 2-week Section 366 utility adequate-assurance cash deposits and negotiate explicit bankruptcy-stay protections or physical-delivery carve-outs in PPAs.
     why: A 24/7 multi-hundred-MW campus faces massive statutory adequate-assurance cash lockups by day 30 under § 366, and competitive electricity suppliers or behind-the-meter PPA counterparties may assert forward-contract safe harbors (§§ 546(e), 556) to terminate power immediately upon filing.
     proof: PSZJ notes 11 U.S.C. § 366(b)-(c) lets utilities demand multi-million-dollar 2-week power deposits within 30 days for 100+ MW campuses, while split decisions (In re Agrifos vs. In re Erving Indus.; In re Clear Peak Energy 488 B.R. 647) leave bilateral/retail electricity PPAs exposed to § 556 forward-contract termination outside the stay.
     src: https://www.pszjlaw.com/powering-down-what-a-distressed-ai-data-center-might-look-like-in-chapter-11/
@@ -743,6 +812,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: Structuring high-TI, front-loaded free-rent leases for credit-risk office, coworking, or retail tenants.
+    cue: Tenant pushes back on an evergreen Letter of Credit or asks for extra free rent upfront in exchange for a larger cash deposit.
     forbid: NEVER fund heavy upfront tenant improvements (TIs) or free rent on a commercial lease backed only by a cash security deposit instead of a third-party Letter of Credit, assuming unamortized TI clawbacks bypass 11 U.S.C. § 502(b)(6).
     unless: The tenant or an unconditional lease guarantor is investment-grade and upfront TI outlays are backed by a fully secured non-cash collateral package.
     instead: Replace large cash security deposits with unconditional third-party evergreen Letters of Credit—which sit outside the § 502(b)(6) estate cap on cash deposits—and amortize TIs only over verified creditworthy cash flows.
@@ -758,6 +828,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: Structuring senior project-finance debt or mezzanine tranches alongside a USDOT TIFIA direct loan on revenue-risk infrastructure.
+    cue: "TIFIA credit agreement defines a 'Bankruptcy Related Event' that elevates the federal tranche to first-lien pari passu status."
     forbid: DO NOT price senior commercial bank debt on a US P3 toll road assuming federal TIFIA loans stay subordinated through distress.
     unless: The TIFIA loan agreement explicitly waives its statutory springing-parity lien right under 23 U.S.C. § 603(b)(6) in a binding intercreditor carve-out.
     instead: Model senior P3 project debt recovery assuming federal TIFIA direct loans spring to pari passu first-lien status upon any bankruptcy or insolvency trigger, and size debt coverage accordingly.
@@ -773,7 +844,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: "Acquiring lateral contingency partners or underwriting collateral recovery on a distressed law firm's portable docket"
+    cue: Lateral recruiting model counts 100% of incoming contingency docket fees from a distressed firm without checking lender security agreements or Jewel waivers.
     forbid: NEVER assume Heller Ehrman and Thelen shield departing contingency-fee portfolios or pre-dissolution WIP from bankruptcy estate and secured-lender claims.
+    unless: Matters are strictly post-dissolution hourly engagements governed by an express Jewel waiver and clear of lender WIP liens.
+    instead: Exclude unfinished contingency matters and pre-dissolution WIP from lateral acquisition economics or obtain written estate and secured-lender lien waivers prior to partner onboarding.
     why: Heller Ehrman and Thelen carved out hourly fee work based on at-will client choice for future labor, leaving contingency matters and pre-dissolution quantum meruit exposed to Jewel v. Boxer estate claims and secured-funder liens that strip economics from the lateral-hiring firm.
     proof: Heller Ehrman LLP v. Davis Wright Tremaine LLP (Cal.) and In re Thelen LLP (Geron v. Seyfarth Shaw LLP, N.Y.) excluded pending hourly matters from estate property, whereas unfinished contingency matters under Jewel v. Boxer (1984) and pre-dissolution quantum meruit remain subject to estate and creditor recovery claims.
     src: https://scholarship.law.stjohns.edu/cgi/viewcontent.cgi?article=1178&context=bankruptcy_research_library
@@ -786,7 +860,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: Financing funeral-home consolidation or facing major local tort/antitrust verdicts during M&A disputes.
+    cue: M&A acquisition targets small regional businesses in high-verdict tort venues with tight debt covenants and no excess appeal-bond facility.
     forbid: NEVER underwrite leveraged roll-ups in jurisdictions with uncapped punitive-damage exposure without modeling statutory supersedeas appeal-bond liquidity requirements.
+    unless: Operating jurisdictions cap appeal bonds cleanly at low statutory dollar ceilings (e.g., $25M-$50M) independent of punitive verdicts.
+    instead: Size committed liquidity lines and excess liability/appeal-bond insurance towers to cover state statutory supersedeas bond multiples (e.g., 125%) in uncapped punitive-damage venues.
     why: "State appeal-bond statutes (such as Mississippi's 125% supersedeas bond rule) can require posting cash or surety exceeding the entire judgment within days to stay asset seizure. Debt-heavy roll-ups with illiquid real estate cannot post nine-figure bonds, effectively forfeiting appellate rights and triggering distressed settlements or Chapter 11 insolvency."
     proof: "The Loewen Group, Inc. v. United States (ICSID Case No. ARB(AF)/98/3) and Alderwoods Group SEC Form 424B3: a 1995 Mississippi jury awarded $500M ($400M punitive) over a ~$4M dispute; the MS Supreme Court demanded a $625M (125%) bond within 7 days, forcing a $175M settlement and Loewen's 1999 Chapter 11 bankruptcy."
     src: https://icsid.worldbank.org/sites/default/files/parties_publications/C9734/D%20-%20Statement%20of%20Claim%20-%2006.10.%202022/Legal%20Authorities/CL-0045-ENG%20-%20Loewen%20Group%20v%20USA.pdf
@@ -799,6 +876,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: When placing high-value consignment stock with a boutique, marketplace, or watch dealer that operates under its own trade name.
+    cue: Dealer displays your pieces mixed with owned stock under its store signage without a UCC-1 filing or intercreditor notice.
     forbid: NEVER deliver luxury watches, handbags, or designer inventory on consignment to a multi-brand retailer without filing an Article 9 UCC-1 financing statement and notifying existing secured lenders.
     unless: "The consignee is generally known by its creditors to be substantially engaged in selling others' goods (UCC § 9-102(a)(20)) or goods are held in a separately incorporated bailment showroom under the consignor's name."
     instead: File a PMSI-compliant Article 9 UCC-1 financing statement covering consigned inventory and deliver authenticated written notice to all prior-perfected inventory lenders BEFORE shipping goods.
@@ -814,6 +892,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Using Chapter 11 to restructure live sports broadcast rights or executory licensing contracts
+    cue: "Debtor motion asks to keep airing games while paying a 'market-adjusted' per-game fee instead of curing contract arrears."
     forbid: "NEVER assume 11 U.S.C. § 365 allows a Chapter 11 debtor RSN to unilaterally slash contractually fixed team rights fees while continuing to broadcast that team's games."
     unless: The agreement is drafted as legally severable site-by-site or team-by-team contracts with independent consideration and no cross-default, or the counterparty executes a consensual post-petition amendment.
     instead: Treat § 365 assumption-or-rejection as an all-or-nothing choice—either reject the unprofitable rights contract outright and pivot programming, or negotiate consensual fee reductions pre-petition.
@@ -829,7 +908,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Structuring co-financing slate deals, sequel/derivative rights, or pre-paid studio output agreements
+    cue: "Deal drafts label your derivative share a 'revenue participation' or 'license right' while omitting recorded Copyright Office assignment schedules."
     forbid: NEVER treat co-financing derivative rights or pre-paid studio distribution agreements as bankruptcy-remote property rather than 11 U.S.C. § 365 executory contracts.
+    unless: The counterparty has no material balance-sheet debt and you hold a perfected first-priority UCC/copyright security interest over the underlying IP.
+    instead: Convey sequel and derivative IP via perfected true-sale copyright assignment recorded at the Copyright Office plus a bankruptcy-remote SPV holding chain of title.
     why: "Unless rights are conveyed as perfected true-sale copyright assignments rather than executory co-financing/licensing obligations, a counterparty's Chapter 11 filing exposes sequel/derivative rights to § 365 rejection or § 363 free-and-clear auction transfer."
     proof: "In Village Roadshow Entertainment Group's March 2025 Delaware Chapter 11 (precipitated by liquidity strain and Warner Bros. arbitration), co-financing/derivative/pre-sale agreements became entangled in § 365 executory-contract disputes alongside a ~$440M Section 363 asset sale to Alcon Media Group."
     src: https://www.soliccapital.com/solic-capital-advisors-village-roadshow-alcon-media-sale/
@@ -842,7 +924,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: "When structuring bankruptcy-remote rental fleet securitizations backed by non-program \"risk\" vehicles."
+    cue: Monthly Manheim or NADA wholesale index prints tick down 2%+ while SPV borrowing-base reports tighten excess spread toward early-amortization triggers.
     forbid: DO NOT finance unhedged non-program rental fleets with ABS facilities without sizing cash reserves for monthly mark-to-market collateral true-up triggers.
+    unless: Fleet collateral consists of OEM program vehicles carrying binding fixed-depreciation manufacturer buyback guarantees from an investment-grade automaker.
+    instead: Fund a dedicated mark-to-market liquidity reserve sized for a 20-30% wholesale residual haircut and pair it with manufacturer repurchase backstops.
     why: Unlike corporate term loans, rental ABS SPVs enforce continuous monthly mark-to-market tests comparing net book value against wholesale guide prices. Any drop in used-car values automatically ratchets up required overcollateralization or credit enhancement, forcing immediate liquidity drains or rapid debt amortization.
     proof: "Fitch Ratings HVF III (Hertz Vehicle Financing III LLC) ABS criteria: monthly mark-to-market vehicle value tests against third-party NADA/J.D. Power guides and minimum monthly depreciation tests on non-program vehicles trigger dynamic overcollateralization/credit-enhancement increases when wholesale values fall."
     src: https://www.fitchratings.com/research/structured-finance/fitch-rates-hertz-vehicle-financing-iii-llc-2026-3-2026-4-affirms-outstanding-notes-27-08-2026
@@ -855,6 +940,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When modeling downside fleet-contraction flexibility in Chapter 11 for securitized car-rental operators.
+    cue: Securitization indenture bundles every vehicle into one single Master Lease Agreement with no unit-level severability clause.
     forbid: NEVER assume a rental company in Chapter 11 can selectively reject excess vehicles under Bankruptcy Code § 365 while keeping core cars inside an ABS master lease.
     unless: Individual vehicle schedules are documented as legally separate, non-cross-defaulted leases with independent rent allocation rather than a single integrated ABS master lease.
     instead: Negotiate consensual fleet-contraction amendments with ABS noteholders pre-petition, or model Chapter 11 liquidity for either assuming the entire master lease or rejecting it in full and re-sourcing fleet capacity.
@@ -870,7 +956,10 @@ walls:
     stage: 01_unit_economics_margins
     stpa: wrong_regime
     if: Projecting 3-to-5-year stabilized NOI and resident-tenure cohorts in private-pay assisted living facilities
+    cue: Pro formas hold stabilized occupancy above 90% at flat 4% annual rent escalators while resident average length of stay exceeds 28 months without turnover.
     forbid: DO NOT model assisted living private-pay census as static or assume Medicaid HCBS waivers reimburse full monthly rent and meals after resident spend-down
+    unless: The operator holds licensed Medicaid SNF beds with full room-and-board reimbursement or enforces strict move-out covenants upon liquid-asset depletion.
+    instead: Build cohort-decay underwriting modeling 18-30 month private-pay spend-down attrition, Medicaid waiver slot caps, and separate room-and-board SSI ceilings.
     why: "Long-stay private-pay seniors paying $5,000-$6,000+/month systematically exhaust liquid assets ('spend down') into Medicaid eligibility; unlike institutional nursing homes, Medicaid HCBS 1915(c) waivers legally exclude room and board, capping housing revenue at resident SSI/Social Security alongside below-cost care rates."
     proof: Senior Housing News, NIC, and NCOA document private-pay spend-down compressing assisted living margins because Medicaid HCBS 1915(c) waivers only reimburse personal/nursing care services while prohibiting room-and-board coverage and capping state waiver slots.
     src: https://seniorhousingnews.com/2011/07/28/assisted-living-residents-face-challenges-when-transitioning-from-private-pay-to-medicaid/
@@ -883,6 +972,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: When acquiring high-dollar 5-axis spindles or metal printers via third-party equipment finance leases instead of secured term loans.
+    cue: "Equipment lease schedule includes an unconditional 'hell-or-high-water' payment clause and waives vendor-default offsets."
     forbid: DO NOT finance CNC or industrial 3D-printing equipment under a commercial true lease expecting OEM breakdowns or Chapter 11 filing to pause or cram down monthly payments.
     unless: The contract includes a nominal buyout option (e.g., $1 purchase option) recharacterizable as a disguised security interest under UCC § 1-203 or expressly conditions rent on verified OEM uptime SLAs.
     instead: Finance mission-critical industrial equipment via secured equipment term loans or revocable OEM uptime-SLA contracts so equipment defects or Chapter 11 cramdown retain enforceable remedies.
@@ -898,6 +988,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: When bidding unionized sites, acquiring regional janitorial/security firms, or restructuring subsidiaries participating in union MEPPs.
+    cue: "Target's union pension footnote lists Zone Status Red/Critical or declining active-to-retiree contributor ratios in Form 5500."
     forbid: NEVER acquire or exit a unionized building-services contract or subsidiary without underwriting off-balance-sheet multiemployer pension plan (MEPP) withdrawal liability.
     unless: "The multiemployer pension plan is certified 'Green Zone' (>80% funded) with written trustee confirmation of zero unfunded vested benefits, or a stock purchase preserves continuous CBA contributions."
     instead: Request formal ERISA § 101(l) withdrawal-liability estimates from pension fund trustees prior to bidding and escrow or deduct unfunded MEPP exposure dollar-for-dollar from purchase price.
@@ -913,7 +1004,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: When incoming management takes an impairment charge on a troubled prior acquisition while publicly blaming seller fraud
+    cue: Impairment memos raise WACC by several hundred basis points or cite missed post-close synergies alongside fraud claims without itemizing restatements.
     forbid: DO NOT calibrate post-acquisition goodwill write-downs to match share-price drops without documented attribution to target accounting misstatements
+    unless: The impairment model uses pre-deal WACC inputs and reconciles every dollar of write-down directly to audited revenue or cost restatements.
+    instead: Isolate seller-misstatement losses using transaction-level forensic restatements at the deal-date valuation model, holding discount rates constant.
     why: "Using a sweeping goodwill impairment to reset expectations or absorb the buyer's own post-close mismanagement and market-cap compression destroys credibility in quantum trials, where courts strip out discount-rate hikes and synergy shortfalls to award a fraction of the headline charge."
     proof: "HP-Autonomy ([2025] EWHC 1877 (Ch), July 22, 2025): High Court Judge Hildyard ruled HP's $8.8B write-down and $5B fraud claim 'substantially exaggerated'—finding fraud added £2.50/share (~£698M / ~$1.1B, an eighth of the write-down), while $3.6B came from raising the discount rate from 10% to 16% and internal emails admitted no formal irregularity attribution existed."
     src: https://www.researchtesseract.com/blog/hp-autonomy-due-diligence
@@ -926,7 +1020,10 @@ walls:
     stage: 03_premature_scaling_expansion
     stpa: wrong_regime
     if: When post-merger management attempts to instill market discipline by splitting stores and product lines into competing autonomous P&Ls
+    cue: Store managers remove competitor-location lookups from POS terminals and comp plans penalize outbound inventory transfers as zero-margin shrinkage.
     forbid: DO NOT restructure merged retail stores and departments into adversarial profit centers that forbid cross-store customer referrals for out-of-stock items
+    unless: Business units operate distinct non-overlapping brands or customer bases where cross-store fulfillment cannot salvage the lost retail transaction.
+    instead: Keep unified chain-wide inventory visibility and credit referring stores with a split-commission transfer credit when fulfilling stockouts at sister sites.
     why: Incentivizing local managers to hoard traffic and refuse cross-store inventory referrals converts temporary stockouts into permanent customer defection to outside competitors, destroying the core network advantage of a multi-store chain.
     proof: "Sears-Kmart (2005–2018, The Food Institute): Under CEO Eddie Lampert, stores and internal departments were forced to compete against one another, including barring stores in the same chain from referring shoppers to sister locations for out-of-stock goods, accelerating brand abandonment ahead of the 2018 bankruptcy."
     src: https://foodinstitute.com/focus/what-killed-kmart-key-retail-missteps-led-to-demise/
@@ -939,6 +1036,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: bad_timing
     if: When a retailer or distributor relies on unsecured open-account supplier terms to finance seasonal working-capital inventory.
+    cue: Merchandise vendors quietly shorten Net-60 terms, demand letters of credit, or hold PO shipments after an accelerated buyback.
     forbid: NEVER execute accelerated cash share buybacks immediately after a negative-comp or loss quarter in a trade-credit-dependent business.
     unless: The company holds committed, undrawn bank revolver capacity exceeding 100% of peak seasonal accounts payable with zero supplier credit-insurance downgrade exposure.
     instead: Halt discretionary share buybacks immediately upon comp-sales or margin deterioration and preserve unencumbered cash plus committed ABL headroom to prevent credit-insurance pulls and COD vendor terms.
@@ -954,7 +1052,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: When a commercial landlord leases long-term office or retail space to an operator structured across hundreds of subsidiary tenant entities.
+    cue: Lease drafts insert single-purpose LLC shell tenants with zero parent guaranty alongside heavy landlord-funded tenant-improvement allowances.
     forbid: NEVER underwrite long-term commercial leases with multi-entity tenant SPVs at full face value without discounting for the Section 502(b)(6) rejection cap.
+    unless: The tenant SPV holds unencumbered income-producing assets exceeding total remaining lease liability or posts an unconditional bank letter of credit.
+    instead: Require a creditworthy parent guarantee, irrevocable letter of credit covering 18-36 months rent, or full TI reimbursement escrowed before occupancy.
     why: Under Bankruptcy Code §§ 365 and 502(b)(6), a debtor can unilaterally reject unprofitable leases and cap total future-rent claims at the greater of 1 year or 15% (max 3 years) of remaining term—paid as unsecured cents on the dollar—forcing landlords into deep out-of-court concessions.
     proof: "WeWork Ch. 11 (Nov 6, 2023, D.N.J.): Filing with several hundred affiliates and an RSA covering ~92% of secured notes, WeWork moved immediately to reject leases (targeting >30% of wholly-owned sites per 8-K cleansing materials), capping landlord damages under § 502(b)(6) at 1–3 years as general unsecured claims."
     src: https://www.legal500.com/intelligence/united-states/real-estate-and-construction/wework-files-chapter-11-issues-for-landlords
@@ -967,7 +1068,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: When migrating a high-volume, low-margin retail chain from proprietary merchandising systems onto packaged ERP retail modules.
+    cue: System integrators propose custom Z-table extensions across core MM/FI posting exits to translate shelf prices into cost-based stock movements.
     forbid: NEVER force retail-price (shelf-value) inventory accounting into an ERP whose core stock ledger is architected on purchase-price (supplier-cost) valuation.
+    unless: The business runs standard purchase-price weighted-average costing across all stores and needs no historical shelf-price margin continuity.
+    instead: Adopt a dual-ledger valuation architecture natively supporting retail-price inventory accounting or rewrite merchandising workflows around cost-ledger ERP.
     why: Switching between shelf-price and supplier-cost valuation is not a configuration toggle—it redefines the monetary unit of every stock movement, markdown, and historical margin comparison, forcing invasive core rewrites (Anpassungsaufwand) that destroy upgradeability.
     proof: "Lidl eLWIS SAP programme (2011–July 2018): after ~7 years and ~€500M spent reconciling SAP purchase-price ledgers with Lidl retail-price stock logic, Lidl cancelled without going live in core markets and reverted to Wawi."
     src: https://www.thraexsoftware.com/guides/lidl-sap-programme-ended/
@@ -980,7 +1084,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: bad_timing
     if: When automated planning software issues overseas factory purchase orders across 6–9 month manufacturing lead times without immutable PO retention.
+    cue: Planning tables truncate open-order snapshots on a rolling 6-week window while factory lead times exceed 16 weeks and manual spreadsheet overrides spike.
     forbid: DO NOT allow predictive demand-planning modules to auto-delete or purge ordering records before physical factory fulfillment and ERP reconciliation complete.
+    unless: "Factory lead times and physical transit fit entirely inside the planner's active retention horizon with automated reconciliation prior to archive."
+    instead: Persist immutable versioned purchase-order logs in an append-only ledger until factory goods receipt, customs clearance, and ERP three-way match close.
     why: Silent deletion of order history 6–8 weeks post-entry hides duplicate or dropped factory orders until physical shipment windows close, forcing double margin compression from retail markdowns on unwanted SKUs and 5–10x emergency air-freight costs.
     proof: "Nike i2 failure (2000–2001): i2's demand planner deleted ordering data 6–8 weeks after entry, blinding planners to duplicated/missing factory POs; Foot Locker slashed Air Garnett IIIs from $140 to $90 while Nike air-freighted late shoes at $4–$8/pair vs $0.75 by boat."
     src: https://www.henricodolfing.ch/en/case-study-16-nikes-100-million-dollar-supply-chain-speed-bump/
@@ -993,6 +1100,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: When a parent holding company guarantees short-term commercial paper or OTC derivatives of an unregulated affiliate while holding core liquidity in statutory insurance subsidiaries
+    cue: Treasury dashboard counts subsidiary statutory surplus as parent cash despite state-commissioner dividend-cap thresholds.
     forbid: NEVER treat liquid assets trapped inside state-regulated insurance operating subsidiaries as fungible group liquidity for parent-guaranteed non-insurance liabilities
     unless: State insurance regulators issue prior written Form D approval for extraordinary dividends or intercompany loans while subsidiary statutory RBC ratios remain well above regulatory action thresholds.
     instead: Maintain dedicated unencumbered HoldCo cash and committed credit lines completely independent of regulated insurance-subsidiary surplus to service parent-guaranteed debt and derivative margin calls.
@@ -1008,7 +1116,10 @@ walls:
     stage: 05_supplier_customer_concentration
     stpa: wrong_regime
     if: A controlling private-equity or corporate parent holds both board governance and exclusive protein supply contracts for flagship menu items.
+    cue: Sponsor-affiliated vendor invoices expand as a share of COGS while corporate launches permanent below-cost all-you-can-eat promos during input inflation.
     forbid: DO NOT allow an equity sponsor who is also the exclusive commodity supplier to dictate menu loss-leader promotions
+    unless: Related-party commodity pricing is indexed transparently to public spot benchmarks and franchisees or minority directors hold veto over menu promos.
+    instead: Mandate independent-director approval and competitive benchmark pricing for related-party supply contracts, with store-level margin floors on promotions.
     why: The dual sponsor-supplier captures wholesale margin on every pound shipped regardless of store profitability, incentivizing volume-maximizing promotions that force stores to absorb above-market inventory at a loss.
     proof: "In re Red Lobster Management LLC (2024, Case No. 6:24-bk-02486): creditor filings investigated whether equity sponsor and primary shrimp supplier Thai Union Group forced above-market inventory absorption via Endless Shrimp."
     src: https://www.seafoodsource.com/news/business-finance/red-lobster-files-for-bankruptcy-says-it-s-investigating-thai-union-s-undue-influence-in-shrimp-purchasing-decisions
@@ -1021,7 +1132,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: A franchisor pledges brand IP and royalty streams into bankruptcy-remote securitization vehicles while retaining lease-heavy corporate stores on the operating balance sheet.
+    cue: Corporate store 4-wall EBITDA falls below lease obligations while securitization DSCR triggers trap excess brand royalties inside SPV reserve accounts.
     forbid: NEVER assume corporate-operated restaurant stores can tap ring-fenced whole-business securitization IP royalties during Chapter 11
+    unless: Securitization indentures include explicit intercompany residual-distribution mechanics permitting unrestricted cash upstreaming without DSCR lockboxes.
+    instead: Stress-test corporate store liquidity strictly on store-level four-wall cash flows and unencumbered cash, excluding ring-fenced securitization royalties.
     why: Securitization ring-fencing isolates brand royalties for bondholders, stranding the corporate store debtor with rigid lease and supply-chain liabilities and no internal royalty cushion to fund restructuring.
     proof: "TGI Fridays Inc. Chapter 11 filing (late 2024, N.D. Tex.): corporate U.S. store operations entered bankruptcy while global IP and master franchise agreements remained ring-fenced in separate securitization entities."
     src: https://tgifridays.com/wp-content/uploads/2024/11/TGI-Fridays-Inc-Files-Voluntary-Chapter-11-Petitions-.pdf
@@ -1034,6 +1148,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: When a mortgage or note places an unqualified solvency or timely debt-payment requirement inside SPE separateness covenants tied to a springing recourse guaranty
+    cue: "SPE covenant reads 'shall remain solvent and pay debts as they become due' with no carve-out for property cash-flow shortfalls."
     forbid: "NEVER execute a non-recourse CMBS loan guaranty incorporating \"will remain solvent and pay debts as due\" SPE covenants without an explicit cash-flow shortfall carve-out"
     unless: The guaranty already limits SPE solvency and timely-payment covenants with an express exception for cash-flow shortfalls from the mortgaged property itself.
     instead: "Redline CMBS and non-recourse loan documents to insert explicit 'insufficient property revenue' and 'no obligation to contribute additional capital' carve-outs into all SPE separateness covenants."
@@ -1049,7 +1164,10 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: When a liquidity-strapped borrower records an unconsented bridge second mortgage or subordinate lien intending to pay it off well before any senior loan default
+    cue: Draft bridge-loan closing checklists omit senior CMBS special-servicer consent letters while title updates prepare a subordinate deed of trust.
     forbid: DO NOT take out unconsented junior financing or permit unbonded liens on a non-recourse CMBS property assuming subsequent payoff cures the carve-out trigger
+    unless: The senior loan agreement expressly carves out permitted mezzanine pledges or subordinate liens under a pre-negotiated intercreditor agreement.
+    instead: Obtain written senior CMBS servicer consent before recording any subordinate lien, or use unsecured parent-level capital outside the mortgaged SPE.
     why: Courts classify subordinate-lien carve-outs as contractually defined conditions fixing liability rather than liquidated-damage penalties requiring lender harm; once the unconsented lien is recorded, full-recourse liability locks in permanently and cannot be cured by later payoff.
     proof: In CSFB 2001-CP-4 Princeton Park Corporate Center, LLC v. SB Rental I, LLC, 410 N.J. Super. 114 (2009), the borrower obtained an unconsented $400,000 second mortgage and repaid it in full prior to defaulting on the senior CMBS loan; the court held subsequent payoff was legally ineffective and enforced full personal deficiency liability against the guarantors.
     src: https://www.fennemorelaw.com/Templates/media/files/insights/materials/Bad%20Boy%20Guarantees%20Article_Nov%202012%20(Final).pdf
@@ -1062,7 +1180,10 @@ walls:
     stage: 01_unit_economics_margins
     stpa: overdone
     if: When tuition exceeds public community-college prices by >4x while combined Title IV, GI Bill, and DoD tuition revenue exceeds 85%–90% of total cash receipts.
+    cue: Tuition rises just past federal loan limits while internal private-loan reserves exceed 40% loss rates and veteran enrollment campaigns surge.
     forbid: NEVER inflate career-college tuition above federal Title IV limits to manufacture a private-loan 90/10 buffer or exploit GI Bill loopholes to reach 95% government-aid dependency.
+    unless: Tuition remains below Title IV Pell/loan caps so students incur zero private gap debt and employer-paid tuition forms a genuine 25%+ cash share.
+    instead: Price tuition competitively against public alternatives and cap combined federal aid dependency below 75% without relying on captive gap-lending programs.
     why: Raising tuition to force subprime students into predatory gap loans (~64% default rate) and targeting veterans to satisfy the 10% non-Title IV cap leaves the school totally uncompetitive without taxpayer subsidies and exposed to simultaneous VA/ED/CFPB enforcement.
     proof: Per the October 2016 ITT Collapse report citing Senate HELP and SEC 10-Q filings, ITT Tech priced 2-year associate degrees at ~$45,000 (vs $9,385 at Ivy Tech community college) to create a funding gap for 90/10 compliance, pulled $178M in Post-9/11 GI Bill aid (2009–2011, second highest nationally) before loophole closure, relied on ~95% total government-sourced revenue in its final 10-Q, and suffered an estimated 64% default rate on private student loans.
     src: https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf
@@ -1075,7 +1196,10 @@ walls:
     stage: 03_premature_scaling_expansion
     stpa: bad_timing
     if: Building a capital-intensive, regulated startup while manually compiling niche industry contacts or datasets to operate
+    cue: Prospects ask to buy your internal prospecting list during discovery calls while your engineering roadmap remains blocked on SEC or broker-dealer approval.
     forbid: DO NOT sink six figures into building a regulated consumer fintech product before testing whether the manual research spreadsheet behind it is the real product.
+    unless: You have already secured binding distribution partnerships and regulatory licensing capital sufficient to cover 24+ months of zero-revenue compliance.
+    instead: Monetize the curated industry dataset directly as a paid spreadsheet, directory, or API before committing capital to regulated infrastructure.
     why: Regulated consumer products burn massive engineering and compliance capital before achieving distribution, whereas packaging the painful 600-row research database itself solves an immediate transactional bottleneck with near-zero burn.
     proof: Rashid Khasanov burned roughly $220,000 and maxed out credit cards on a failed SEC-registered robo-advisor startup before turning the 600-investor Excel sheet he manually compiled while fundraising into Angel Match (plus Investor Hunt and Journalist Hunt), reaching $32,000-$42,000/month MRR.
     src: https://www.youtube.com/watch?v=5-G9WHwQMwQ
@@ -1088,6 +1212,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: wrong_regime
     if: Expanding a CPG food brand into 20,000+ national grocery doors using upfront slotting fees and promotional allowances.
+    cue: Gross-to-net trade spend tops 20% of gross sales while store door count climbs and slotting fees sit below the gross-margin line.
     forbid: NEVER classify retail slotting fees, demo allowances, and trade discounts as temporary marketing OpEx when modeling unit economics or debt covenants.
     unless: Unless slotting is strictly one-time on a proven hero SKU whose post-slotting baseline gross margin exceeds 40% net of ongoing trade spend.
     instead: Model slotting, demos, and trade allowances as direct GAAP variable-consideration revenue reductions and halt door expansion if net gross margin approaches zero.
@@ -1103,6 +1228,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: wrong_regime
     if: Underwriting a DTC or e-commerce brand with floating-rate SBA debt where seller reporting attributes only ~50% of sales to paid search or social ads
+    cue: "Paid ad spend pauses for 72 hours and 'organic' branded search, email signups, and affiliate coupon revenue drop in lockstep."
     forbid: NEVER accept last-click multi-channel revenue splits (email, affiliate, organic Amazon) at face value when underwriting paid-ad-driven e-commerce with SBA debt
     unless: Verified cohort data shows >40% organic 12-month repeat purchases from unbranded direct traffic that persists during paid-media pause tests.
     instead: Run pre-close holdout/geo-lift tests or incrementality audits, model CPC tripling and 5x spikes against customer repeat-purchase cohort curves, and reject SBA leverage unless repeat purchase rates organically sustain unit economics without rising ad spend
@@ -1118,6 +1244,7 @@ walls:
     stage: 05_supplier_customer_concentration
     stpa: omitted
     if: "An acquisition target's largest customer is 'only' 10–25% of top-line revenue (within standard lender thresholds) or is served by a single specialized technician/rep without a transferable system."
+    cue: One 15% revenue client generates over 35% of gross margin dollars and routes every rush spec through a single veteran rep.
     forbid: DO NOT clear customer-concentration risk using top-line revenue percentage alone or trust informal renewal handshakes without modeling fixed-cost operating deleverage and job-level gross margin.
     unless: Fixed costs are purely variable/subcontracted (100% piece-rate labor with zero facility or debt load), which almost never holds in SBA-leveraged SMB acquisitions.
     instead: "Compute each top customer's exact contribution to EBITDA (including fixed-overhead absorption if they leave), lock any account representing >15% of EBITDA behind a forgivable/contingent seller note, and verify key technicians have enforceable non-solicits before closing."
@@ -1133,6 +1260,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: "A seller-financed promissory note (especially in jurisdictions like Virginia or commercial B2B contracts) includes a 'confession of judgment' clause alongside an SBA 7(a) senior loan or DSCR standby covenant."
+    cue: "Promissory note contains a 'cognovit' or 'warrant of attorney to confess judgment' waiving notice and prejudgment hearing."
     forbid: "DO NOT sign any seller note or vendor contract containing a confession of judgment clause—even if an SBA standby agreement purports to subordinate the seller's remedies."
     unless: Every cognovit and confession-of-judgment provision is deleted from the note and ancillary agreements, or borrower counsel verifies statutory unenforceability in the governing jurisdiction.
     instead: Strike confession-of-judgment clauses unconditionally before closing, replace them with standard notice-and-cure default procedures requiring court adjudication, and enforce strict contractual subordination through bank-controlled escrow rather than seller-held sweep accounts.
@@ -1148,6 +1276,7 @@ walls:
     stage: 03_premature_scaling_expansion
     stpa: wrong_regime
     if: Operating a multi-million ARR bootstrapped SaaS and attempting to manufacture higher ARPU via an upmarket multi-product enterprise push
+    cue: ARR ticks upward from higher-priced enterprise deals while monthly net paying customer logos and self-serve signups shrink.
     forbid: NEVER abandon a proven SMB/creator core market for an upmarket enterprise pivot while ignoring falling paying-customer counts
     unless: Enterprise buyers actively pull the product upmarket with funded multi-year contracts without cannibalizing core self-serve retention.
     instead: Track active paying logo count alongside ARPU, purge stale metrics, and double down on core SMB/creator workflow simplicity
@@ -1163,6 +1292,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: wrong_regime
     if: Financing or structuring an e-commerce or consumer-brand aggregator with hundreds of SKUs across shared fulfillment and ad channels.
+    cue: Portfolio brands share one Amazon Seller Central account, FBA prep center, and ad-ops team while lender decks claim diversification.
     forbid: DO NOT layer senior asset-backed debt onto unintegrated multi-brand aggregators on the assumption that brand diversification lowers default risk.
     unless: "Collateral consists of audited, independent receivables or liquid real assets uncorrelated with a single marketplace's fee and ad-auction algorithm."
     instead: Require SKU-level contribution-margin visibility and consolidated working-capital covenants before allowing senior lenders to fund additional brand purchases.
@@ -1178,6 +1308,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: Collecting upfront customer payments on a company storefront for a hardware product still in R&D or pre-tooling
+    cue: Checkout charges full card payments at order time for a ship date 4+ months away before EVT/DVT tooling quotes are signed.
     forbid: DO NOT accept direct website pre-order payments for unmanufactured hardware as a substitute for crowdfunding without a documented reasonable basis for stated ship dates and escrowed refund capacity
     unless: Authorized B2B custom equipment contracts governed by negotiated commercial milestones and explicit non-refundable NRE tooling schedules
     instead: Delay direct payment capture until EVT/DVT milestones produce a binding factory schedule, or capture only refundable $1-$100 deposits held in segregated escrow with automated delay-consent workflows
@@ -1193,6 +1324,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: wrong_regime
     if: Operating an on-demand labor marketplace that classifies workers as 1099 independent contractors
+    cue: Ops playbook grades 1099 workers on mandatory branded uniforms, fixed shift blocks, and verbatim customer-greeting scripts.
     forbid: NEVER mandate uniforms, fixed shifts, scripted protocols, or compulsory training for 1099 contractors to enforce service quality
     unless: "Workers are employed on W-2 payroll (or via a compliant Employer-of-Record) with customer pricing structured to absorb payroll taxes, overtime, and workers' compensation."
     instead: Either hire workers as W-2 employees with pricing scaled to full labor burden, or govern quality solely through customer ratings, output SLAs, and matching filters without behavioral control
@@ -1208,6 +1340,7 @@ walls:
     stage: 03_premature_scaling_expansion
     stpa: wrong_regime
     if: Running a consumer social or local-meetup startup whose repeat usage depends on constant founder curation and fails to compound organically
+    cue: Cohort retention stays flat near zero past week two unless founders personally text attendees to organize each meetup.
     forbid: NEVER execute cosmetic vanity pivots inside the same broken consumer tarpit by tweaking UI, city, or event format while retention stalls
     unless: Cohort retention curves already flatten above zero organically in a single city without ongoing promo subsidies or concierge matching
     instead: Abandon the structurally broken thesis decisively and pivot the team into a high-frequency transactional market with verified pull
@@ -1223,6 +1356,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: "Underwriting, holding, or modeling recovery waterfalls for Additional Tier 1 (AT1) CoCo instruments issued under jurisdictions with statutory or contractual \"Viability Event\" triggers."
+    cue: "Bond prospectus defines 'extraordinary public support' or liquidity backstop as a Viability Event triggering full write-down."
     forbid: NEVER price or allocate Additional Tier 1 (AT1) contingent convertible bank bonds under the assumption that equity must be wiped out to zero before AT1 principal is written down.
     unless: "The jurisdiction's statutory resolution regime strictly prohibits statutory or contractual write-downs ahead of common equity under any liquidity-support scenario."
     instead: Parse the exact prospectus write-down triggers—especially clauses activated by extraordinary central-bank liquidity guarantees—and model AT1 instruments with binary full-loss tail risk senior to residual equity rescue payouts.
@@ -1238,6 +1372,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: A distressed company issues shortened (<60-day) WARN notices citing liquidity collapse, failed financing, or sudden shutdown
+    cue: "Draft <60-day WARN notice cites 'unforeseen business circumstances' without naming specific failed lenders or lost contracts."
     forbid: "NEVER rely on WARN Act \"faltering company\" or \"unforeseeable business circumstances\" exceptions with generic boilerplate layoff notices"
     unless: A truly unforeseeable external shock (e.g., sudden customer cancellation or natural disaster) occurs inside the 60-day window AND the employer issues immediate notices detailing the exact factual cause.
     instead: Include specific, factually verifiable dates, failed financing/customer events, and causal explanations explaining why 60-day notice was impossible inside the very first written notice
@@ -1254,6 +1389,7 @@ walls:
     stpa: wrong_regime
     geo: UAE
     if: Modeling UAE B2B cash runway on Western Net-30 collection assumptions and relying solely on automated invoice emails.
+    cue: Overdue AR aging past 45 days creeps above 50% of receivables as buyers cite multi-signature AP approval queues.
     forbid: DO NOT treat contractual payment terms in the UAE as self-enforcing or budget runway without a 90-to-120-day collection buffer.
     unless: Standardized SaaS subscriptions collected upfront via corporate card or backed by an irrevocable bank letter of credit.
     instead: Collect 40-50% upfront retainers, tie tranches to signed delivery milestones, run D-10/D+1/D+15 escalations, and deploy executive relationships to clear Accounts Payable bottlenecks.
@@ -1270,6 +1406,7 @@ walls:
     stpa: wrong_regime
     geo: US
     if: Managing multiple active projects where Project A suffers cost overruns or slow draw collection while Project B receives a fresh deposit or progress draw.
+    cue: Bookkeeper asks which subcontractor invoices to delay this Friday until a deposit clears on an unrelated new job.
     forbid: "DO NOT use Project B's progress draws or customer deposits to cover Project A's payroll, supplier bills, or cost overruns (\"robbing Peter to pay Paul\")."
     unless: Only a documented, interest-bearing corporate intercompany bridge backed by verified collectible receivables on Project A avoids silent insolvency.
     instead: Tag every deposit and progress draw in project-level job-cost accounts, review a portfolio rolling weekly cash-flow forecast, and maintain a working-capital credit line sized to trough deficits.
@@ -1287,6 +1424,7 @@ walls:
     geo: global
     role: controller_cfo
     if: Evaluating cash balance spikes, CAC payback, and hiring capacity after closing upfront annual or multi-year subscription contracts
+    cue: Bank balance swells from annual prepays while monthly recognized revenue and gross renewal rate stall or drift downward.
     forbid: NEVER treat cash collected from annual or multi-year customer prepayments as earned run-rate revenue or expand fixed headcount burn against deferred revenue cash balances
     unless: Zero-delivery-cost non-refundable transactional fees earned instantaneously at point of payment with zero ongoing service obligation
     instead: Track Bookings, Cash Collections, Deferred Revenue liability burn-off, and ASC 606 GAAP Recognized Revenue on separate reconciled schedules, and gate fixed OpEx commitments to earned gross-margin run-rate and net retention rather than upfront cash spikes
@@ -1304,6 +1442,7 @@ walls:
     geo: global
     role: agency_cfo
     if: Your team is 70-90%+ booked and slammed with work yet monthly cash and net profit remain thin
+    cue: Staff timesheets show 85%+ billable utilization yet Average Billable Rate sits below 2x loaded hourly delivery cost.
     forbid: NEVER manage agency performance or trigger new hires solely by hitting high utilization percentages without pairing utilization with Average Billable Rate (ABR = AGI / Delivery Hours).
     unless: Unless your Average Billable Rate is already verified at >=2.5-3.5x your Average Cost Per Hour across every active service line.
     instead: Multiply Delivery Hours by ABR across each client to diagnose rate-vs-volume leakage, and reprice or rescope low-ABR accounts before adding headcount.
@@ -1321,6 +1460,7 @@ walls:
     geo: global
     role: agency_owner
     if: You realize a single anchor client exceeds 25-35% of your AGI and panic-launch outbound to bring in dozens of small retainers.
+    cue: Sales team adds four small monthly retainers in a quarter yet top client share of AGI still sits above 30% as PM load spikes.
     forbid: DO NOT try to fix a >25% gorilla-client concentration problem by chasing a high volume of small project clients.
     unless: Unless you are intentionally pivoting your entire business model from bespoke enterprise work to high-volume productized retainers.
     instead: "Stop pursuing small-project volume and target one or two comparable whale-sized accounts to materially dilute the dominant client's percentage of AGI."
@@ -1338,6 +1478,7 @@ walls:
     geo: global
     role: agency_owner
     if: Aggressive pipeline growth coincides with shrinking bank balances or constant cash-flow stress
+    cue: New project wins force immediate contractor hiring while closed-job delivery margin reports consistently land under 55%.
     forbid: DO NOT scale outbound sales or headcount on service lines whose project-level Delivery Margin sits below 60% of AGI
     unless: Explicitly loss-leading paid discovery audits strictly capped in hours that convert >50% into 65%+ margin retainers.
     instead: Calculate client- and project-level Delivery Margin (AGI minus direct delivery labor) before scaling acquisition, and reprice, re-scope, or cut offerings under 60% project delivery margin
@@ -1355,6 +1496,7 @@ walls:
     geo: global
     role: productized_agency_owner
     if: Pricing a monthly unlimited or full-stack productized service subscription below $3,000-$5,000/month.
+    cue: Sub-$1,500/mo clients treat the Slack queue like a full-time hire and submit multi-deliverable daily requests.
     forbid: NEVER anchor a flat-rate creative or technical productized subscription at $499-$1,500/month expecting volume to compensate for thin unit margins.
     unless: "Fulfilling micro-tasks ($69-$79/mo like WP Curve's 30-minute WordPress fixes) via strict 30-minute task caps and global labor arbitrage."
     instead: Raise flat-rate pricing via demand-based increments toward $3,000-$5,000+/month to filter out high-friction micromanagers and fund 50-70% delivery margins with fewer active clients.
@@ -1372,6 +1514,7 @@ walls:
     geo: global
     role: productized_agency_owner
     if: Enterprise or mid-market buyers ask for bespoke strategy, multi-week brand overhauls, or custom integrations inside a flat-rate subscription.
+    cue: "Account managers mark custom discovery workshops or one-off integrations as 'included' to close flat-rate tier renewals."
     forbid: NEVER absorb custom, open-ended, or bespoke enterprise deliverables into a flat-rate productized tier as a relationship favor.
     unless: The bespoke enterprise engagement is priced as a standalone value-based custom contract with dedicated senior margin (60%+).
     instead: Lock the subscription to a strictly enumerated deliverable menu with explicit exclusions and route out-of-box requests into a separate scoped change order or higher-ticket offer.
@@ -1389,6 +1532,7 @@ walls:
     geo: global
     role: devshop_founder
     if: You have optimistic late-stage sales conversations and want to hire full-time senior developers onto the bench so delivery can start immediately upon closing
+    cue: "Payroll adds salaried senior engineers for 'verbal commits' while signed SOW backlog covers under four weeks of bench burn."
     forbid: NEVER hire salaried senior engineers onto an unbilled bench ahead of signed SOWs without verified pipeline lead-time and 3+ months of cash reserves covering loaded payroll.
     unless: You hold 6+ months of liquid cash runway and an active backlog of signed, deposit-paid SOWs delayed only by onboarding.
     instead: Keep core W-2/full-time engineering headcount sized to committed baseline revenue (55% or less of AGI), and flex surge capacity with vetted fractional specialists or pre-vetted contractor pools tied directly to signed deposits.
@@ -1406,6 +1550,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Evaluating dev shop health solely by monthly bank balance or net income without separating direct delivery labor cost from overhead and AGI
+    cue: Monthly P&L lumps developer salaries inside total payroll with no project-level Effective Hourly Rate or Delivery Margin line.
     forbid: NEVER track only bottom-line net profit on your P&L while ignoring project-level Delivery Margin and Effective Hourly Rate.
     unless: Only for temporary, explicitly approved loss-leader discovery phases capped at <2 weeks with a contracted transition to full-margin implementation.
     instead: Measure Delivery Margin = (Agency Gross Income - Direct Delivery Labor) / AGI every month per project and across the firm, enforcing a 50-65%+ P&L delivery margin floor (55-75% per project) alongside 20-30% overhead.
@@ -1423,6 +1568,7 @@ walls:
     geo: global
     role: devshop_founder
     if: Allowing one anchor US enterprise account to grow to 30-40%+ of monthly billings while the founder personally manages account escalation and architecture
+    cue: "One client's PO approvals exceed 25% of monthly revenue and every weekly sprint escalation goes straight to the founder."
     forbid: NEVER let a single staff-augmentation client exceed 15% to 20% of total agency revenue or keep delivery dependent on founder heroics.
     unless: Only as a deliberate, temporary bootstrap launchpad under 12 months while aggressively reinvesting cash flow into outbound diversification.
     instead: Cap single-client revenue concentration under 10-15%, transition accounts from pure body-shopping to managed pods with documented SOPs, and decouple founder day-to-day involvement before seeking growth capital or an exit.
@@ -1440,6 +1586,7 @@ walls:
     geo: global
     role: seo_agency_owner
     if: Firing experienced SEO strategists and editors to operate client accounts with bare-bones LLM automation and junior prompt operators.
+    cue: Client editors flag repetitive AI phrasing or factual hallucinations in drafts right after senior strategists are cut.
     forbid: NEVER execute mass layoffs of senior SEO strategists and human editors to run client retainers on unassisted AI workflows just to inflate short-term EBITDA.
     unless: Unless cutting genuinely redundant non-delivery admin overhead while expanding senior editorial QA and client-facing strategy capacity.
     instead: Pair AI agentic loops (research, schema, internal-link audits, programmatic drafts via Claude Code or Make.com) with retained senior editors and strategists to lift revenue per FTE above $200K-$250K without quality collapse (Eric Siu / Single Grain & Matt Diggity).
@@ -1457,6 +1604,7 @@ walls:
     geo: global
     role: seo_agency_owner
     if: Expanding a specialized SEO/content agency into full-service web dev, social, PR, and custom builds to grow ARR past 25-50 FTEs.
+    cue: Headcount crosses 20 FTEs on custom web and social add-ons while net margin slides from high teens toward single digits.
     forbid: NEVER bolt on unproductized side services (custom dev, social media, full-service creative) just to chase top-line revenue while scaling headcount past 10-25 employees.
     unless: Unless acquiring or spinning up an autonomous, separately P&L-managed practice with dedicated leadership and pre-validated 60%+ delivery margin.
     instead: Keep the service catalog narrow and scale repeatable core SEO/GEO/Paid-Search pods—maintaining $180K-$250K+ revenue per FTE and 19-30% net profit margins (Promethean Research / WEBRIS verticalized legal model).
@@ -1474,6 +1622,7 @@ walls:
     geo: global
     role: seo_agency_owner
     if: Letting one anchor SEO client grow past 25% of agency revenue—or relying on volatile project spikes—while planning an M&A exit.
+    cue: Quality-of-Earnings prep flags one client over 25% of revenue or annual project churn above 35% despite rising EBITDA.
     forbid: NEVER allow any single client to exceed 25% of annual agency billings or assume headline Adjusted EBITDA alone will command cash-at-close exit multiples.
     unless: Unless the anchor account is locked into a multi-year non-cancellable enterprise contract and the owners are executing an explicit cash-harvest (non-exit) hold strategy.
     instead: Maintain a balanced roster of ~8-15 core retainer clients with every single account capped under 20-25% of billings (2Bobs / Peter Kang) and build Quality-of-Earnings (QofE) Margin Stability and Net Revenue Retention (TobinLeff).
@@ -1491,6 +1640,7 @@ walls:
     geo: global
     role: ai_agency_owner
     if: When building an AI automation agency toward an eventual M&A exit or capital raise
+    cue: "Spreadsheet labels repeat project builds or informal month-to-month support as 'ARR' without multi-month binding contracts."
     forbid: "NEVER classify repeat one-off AI build fees or handshake monthly arrangements as \"recurring revenue\" when forecasting agency valuation or exit readiness."
     unless: Unless the founder explicitly treats the agency as a zero-exit cash-flow lifestyle vehicle.
     instead: Paper 50-60%+ of revenue in contracted, multi-month managed AI operations agreements with documented SOPs and non-founder account leads, and negotiate AGI/revenue floors plus overhead caps in any LOI earn-out.
@@ -1508,6 +1658,7 @@ walls:
     geo: global
     role: agency_owner
     if: Running paid media (Meta, Google, programmatic) or third-party production pass-throughs for clients who demand Net-30 to Net-90 reimbursement terms.
+    cue: Agency credit card autopays Meta/Google weekly while client media reimbursements routinely slip past 45 days.
     forbid: NEVER front client ad spend or third-party media buys on agency credit lines while billing the client Net-30/60—and never treat pass-through media spend as agency revenue.
     unless: When the agency uses dedicated non-recourse media factoring or collects 100% cleared wire pre-funding before any ad spend is committed on the platform.
     instead: Have clients put their own payment method directly inside ad platforms, or require 100% media pre-funding in a segregated pass-through account before launch, separate pass-through costs from Agency Gross Income (AGI), and charge 15-20% media / 25-50% vendor management fees as explicit line items.
@@ -1525,6 +1676,7 @@ walls:
     geo: US
     role: agency_owner
     if: An agency experiences rapid revenue growth past $5M and expands fixed headcount, management layers, and rich internal perks faster than per-client contribution margin.
+    cue: Non-billable managers, culture stipends, and perks grow faster than gross profit per FTE as contribution margin thins.
     forbid: NEVER scale W-2 headcount and employee-first perks ahead of contribution margin or treat internal team happiness as a substitute for client profitability accountability.
     unless: Operating profit after all perks and loaded payroll consistently exceeds 25% of AGI with documented 6+ months cash runway.
     instead: Anchor every headcount and role addition to client contribution margin and Revenue Per Employee targets, consolidating overlapping specialist seats through standardized workflows and automation before adding salaried layers.
@@ -1542,6 +1694,7 @@ walls:
     geo: global
     role: si_partner_agency
     if: Pushing delivery implementers above 80%–85% utilization on fixed-fee CRM/ERP projects to maximize perceived billable efficiency
+    cue: Implementers cross 82% billable hours while QA ticket reopens and post-go-live data-fix hours spike on fixed-fee builds.
     forbid: NEVER optimize SI delivery teams past 75%–80% firm-wide utilization or judge fixed-fee project health by raw utilization instead of Effective Hourly Rate (EHR)
     unless: Pure staff-augmentation body-shopping billed strictly hourly with zero fixed-fee rework liability
     instead: Target 55%–65% firm-wide utilization (Karl Sakas / SPI benchmarks) and track project Effective Hourly Rate (Revenue / Actual Hours) weekly against a 2.5x–3.5x Average Cost Per Hour threshold (Parakeeto)
@@ -1559,6 +1712,7 @@ walls:
     geo: global
     role: mssp_agency_owner
     if: "Pricing a recurring managed security or MSP support agreement where clients expect \"all-inclusive\" coverage when a major cyber incident occurs"
+    cue: "Managed-services MSA promises 'unlimited remote and onsite IT remediation' with no carve-out for cyber breaches or forensics."
     forbid: NEVER include unlimited incident-response remediation, ransomware recovery, or forensic eradication inside a flat-rate monthly MSP or MSSP retainer.
     unless: Parametric or reinsured cyber-warranty structures explicitly underwritten by a third-party insurance carrier with capped per-incident payout limits.
     instead: Separate monthly readiness (tabletop drills, EDR monitoring, SLA response) from active incident remediation, billing active DFIR and system rebuilding via pre-negotiated emergency hourly rates, prepaid hour blocks, or a separate SOW.
@@ -1576,6 +1730,7 @@ walls:
     geo: US
     role: professional_firm_partner
     if: Recruiting lateral rainmakers to grow a boutique or mid-market law partnership by offering guaranteed multi-year compensation packages
+    cue: Lateral partner origination collections lag draw guarantees by >25% while legacy equity partners question profit-pool cuts.
     forbid: NEVER lock a professional partnership into multi-year fixed lateral partner compensation guarantees unbacked by realized collections
     unless: Backed by dedicated external private equity or corporate balance-sheet reserves rather than legacy partner profit pools
     instead: Tie lateral partner compensation strictly to realized collections and net contribution margin, using performance-gated earn-outs and deferred vesting rather than fixed guarantees
@@ -1593,6 +1748,7 @@ walls:
     geo: US
     role: ae_firm_principal
     if: A hospital, institutional owner, or general contractor presents a non-standard bespoke contract on a rush job and claims their legal department never modifies indemnification or standard-of-care wording.
+    cue: "Client MSA inserts 'highest industry standard,' 'free of defects,' or immediate 'defend and indemnify' wording before fault."
     forbid: "DO NOT sign owner-drafted agreements containing 'highest quality', 'perfect design' warranties, or upfront 'defend and indemnify' clauses regardless of professional negligence."
     unless: "Your E&O broker and construction coverage counsel confirm in writing that a specific endorsement covers the exact contractual obligation (note: standard E&O carriers virtually never cover upfront duty-to-defend)."
     instead: "Lead with AIA/EJCDC/CASE standard-of-care language tied to ordinary negligence, strike 'defend' obligations (retaining indemnity strictly to the extent caused by your negligent acts), or walk away if the client refuses."
@@ -1610,6 +1766,7 @@ walls:
     geo: global
     role: event_agency_owner
     if: Signing a corporate experiential or trade-show activation carrying 70-80% third-party pass-through costs under enterprise Net-60 or Net-90 payment terms.
+    cue: Fabricator and AV POs demand 50% upon signing while client procurement insists on Net-60 after final event load-out.
     forbid: NEVER advance 50% upfront and 40% pre-load-in venue, AV, or fabricator deposits on agency cash or credit cards before collecting matching cleared client funds.
     unless: Agency holds a dedicated receivables factoring facility or committed credit line explicitly sized and priced into a 3-5% pass-through financing fee.
     instead: Decouple pass-through billing from Net-60 fee terms using a Net-0 production deposit clause requiring 75-100% of committed vendor deposits to clear before binding suppliers.
@@ -1627,7 +1784,9 @@ walls:
     geo: UK
     role: event_agency_owner
     if: Holding upfront client production deposits for multiple overlapping live activations while operating cash tightens between milestone collections.
+    cue: "Controller delays paying Event A's lighting and rigging subcontractors until Event B's initial client deposit wire clears the operating account."
     forbid: "DO NOT commingle Event B's upfront client vendor deposits into general operating cash to fund agency payroll, overhead, or Event A's budget overruns."
+    unless: Client deposits are held in segregated project escrow accounts or backed by an undrawn credit facility covering 100% of active vendor payables.
     instead: Ring-fence client production funds in project-tracked sub-accounts and run a live dated Cash-Flow-at-Risk matrix separating cash collected from unpaid vendor liabilities.
     why: "Using next month's client deposits as operating float creates Ponzi-like fragility; when one client cancels or delays, vendors go unpaid, suppliers refuse load-in, and insolvency creditors pursue preference clawbacks."
     proof: Ellipsis Entertainment (Layered Reality, behind Elvis Evolution) collapsed into liquidation owing >£20M across unpaid suppliers and staff, while Climax Promotions folded owing >£4M to local festival vendors and traders.
@@ -1643,6 +1802,7 @@ walls:
     geo: global
     role: gamedev_agency_owner
     if: Opening satellite VFX or game-art facilities across subsidy hubs (Montreal, London, Culver City, India) using debt facilities to bridge operations while awaiting regional tax rebates.
+    cue: Revolving credit line balances climb against accrued tax-credit receivables aged 12+ months while studio utilization dips.
     forbid: NEVER finance multi-country studio expansion with corporate debt predicated on lagging government tax-credit rebates and thin VFX service margins.
     unless: Debt-free expansion funded entirely from pre-collected customer mobilization deposits or parent-equity cash reserves.
     instead: Expand international hubs only against non-cancellable multi-year client capacity commitments, model working capital for 12–18 month tax-credit collection lags, and keep debt service inside worst-case trough EBITDA.
@@ -1660,6 +1820,7 @@ walls:
     geo: US
     role: smb_acquirer
     if: Operating a newly acquired first SMB and being pitched a second bolt-on competitor within the first 6-12 months post-close
+    cue: "Operator drafts LOI #2 before Acquisition #1 closes a clean month-end reconciliation or survives one seasonal cash trough."
     forbid: "NEVER close a second bolt-on acquisition within weeks of Acquisition #1 before integrating systems, stabilizing cash conversion, and building liquidity reserves"
     unless: The platform company has >18 months of stable post-close cash flow under the new owner, a dedicated integration COO, and ring-fenced non-recourse financing.
     instead: "Enforce a 12-to-18-month stabilization gate on Acquisition #1—proving audited cash flow, crew retention, and untouched credit lines—before signing a second LOI"
@@ -1677,6 +1838,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Assigning daily HVAC/plumbing service calls across multiple technicians on a live dispatch board
+    cue: Dispatch log shows top closers driving 45+ minutes between calls while low-converting techs take 10-year-old replacement leads.
     forbid: NEVER run pure route-based or pure dollar-based dispatching without matching technician close capability to high-opportunity calls inside tight geographic zones.
     unless: Operating a low-ticket recurring route business (e.g., weekly pool/lawn maintenance) with near-zero diagnostic upsell variance.
     instead: "Implement blended dispatch-for-profit: keep tight geographic zones to protect wrench time above 40% while routing high-ticket replacement/aging-equipment calls to your highest-converting diagnostic closers and tune-ups to maintenance techs."
@@ -1694,6 +1856,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Attempting to cut SG&A overhead by moving call-center CSR seats to an overseas or outsourced third-party team
+    cue: Internal CSR booking rate swings >15% week-to-week and dispatchers routinely call customers back to fix missing job notes.
     forbid: DO NOT offshore your entire inbound call center before internal CSR scripts, call-QA scoring, and dispatch handoff SOPs are fully documented and proven in-house.
     unless: You already operate a documented, QA-monitored call center and are strictly outsourcing after-hours overflow with narrow booking-only scripts.
     instead: Build and stabilize scripts, QA call scoring, and CSR-to-dispatch handoffs in-house first, then layer vetted remote/overseas or AI overflow seats gradually onto a proven system.
@@ -1711,6 +1874,7 @@ walls:
     geo: global
     role: dtc_operator
     if: Growing a physical-goods DTC brand past $15M/year with 60-90 day ocean lead times and upfront supplier production deposits.
+    cue: Cash conversion cycle stretches past +60 days as quarterly tax estimates collide with upfront ocean-freight PO deposits.
     forbid: DO NOT accept prepaid or Net-30 overseas factory terms on long-lead inventory while funding hyper-growth solely from retained earnings and short-term debt.
     unless: Unless the brand holds excess equity capital specifically earmarked to finance 120+ days of inventory float without triggering covenant breaches.
     instead: Negotiate >90-day supplier payment terms (DPO > 90) or localize on-demand manufacturing closer to customers so checkout cash arrives before vendor invoices come due.
@@ -1728,6 +1892,7 @@ walls:
     geo: US
     role: cre_developer_builder
     if: Signing non-recourse floating-rate bridge loans carrying completion, rate-cap maintenance, and bad-boy carve-out guaranties.
+    cue: Interest-rate cap nears expiration at 3x-5x renewal cost while rehab completion milestones slip past loan extension dates.
     forbid: "NEVER assume a 'non-recourse' bridge loan shields sponsor personal assets if rate-cap maintenance, completion deadlines, or lien covenants are breached."
     unless: Loan agreement explicitly waives personal recourse triggers for market-driven rate-cap cost spikes or missed stabilization milestones.
     instead: Audit every carve-out trigger with counsel and fund dedicated completion and rate-cap escrows so liquidity shortfalls cannot convert non-recourse debt into personal deficiency liability.
@@ -1745,6 +1910,7 @@ walls:
     geo: global
     role: saas_growth_lead
     if: Early-stage SaaS startup below $1M ARR or with unflattened retention cohorts facing pressure to accelerate top-line growth by expanding payroll.
+    cue: Month-3/month-6 cohort retention curve still slopes steadily toward zero with no flat tail while hiring plans add growth roles.
     forbid: NEVER hire a dedicated growth team, Head of Growth, or scaled sales/engineering headcount before proving true cohort retention PMF and clean internal telemetry.
     unless: Capital-intensive deep-tech or regulated infrastructure requiring upfront R&D or compliance headcount prior to commercial launch.
     instead: "Keep growth founder-led with a lean single-digit core team, hire strictly \"when it hurts\" with high ARR-per-employee discipline, and wait until >=$1M ARR with clean data before adding growth specialists."
@@ -1762,6 +1928,7 @@ walls:
     geo: global
     role: strategy_exec
     if: Bootstrapping a new two-sided marketplace from zero liquidity where neither buyers nor sellers gain value without the other side present.
+    cue: Paid ads send buyers to search pages showing zero local listings or instant cancellations from unengaged providers.
     forbid: NEVER split early acquisition spend equally across buyers and sellers or launch an empty two-sided marketplace expecting both sides to wait for liquidity.
     unless: Your market is inherently one-sided where the exact same user persona acts as both buyer and seller (e.g., Poshmark or Match).
     instead: Target the harder side first (often supply, 2-10x harder to win) with a single-player SaaS or syndication tool that delivers network-independent value at zero demand.
@@ -1779,6 +1946,7 @@ walls:
     geo: global
     role: strategy_exec
     if: Launching a new hardware or format standard against emerging rivals in a market dependent on third-party content or complementary ecosystems.
+    cue: Key studios or upstream content licensors refuse evaluation units and sign non-exclusive or early deals with a rival format.
     forbid: NEVER trust superior engineering specs alone in a standards war while keeping licensing closed or antagonizing upstream content and distribution gatekeepers.
     unless: Your product is a self-contained single-player appliance with zero third-party content, software, or complementor dependency.
     instead: Build open cross-licensing alliances with rival OEMs and share ecosystem upside with content owners early—as Sony later did with Philips on the 1980 CD standard—to lock in distribution ubiquity.
@@ -1796,6 +1964,7 @@ walls:
     geo: global
     role: strategy_exec
     if: An incumbent with a dominant high-margin licensing franchise confronts a platform shift (such as desktop to mobile) where rivals use free OS or integrated hardware models.
+    cue: Product reviews mandate desktop window chrome or per-device OEM fees that force hardware partners onto a free rival OS.
     forbid: NEVER force a new-paradigm product to preserve your legacy desktop UI, chip architecture, or per-seat OEM licensing model just to avoid cannibalizing existing cash cows.
     unless: Regulatory mandates or enterprise file-format dependencies strictly compel customers to run the exact legacy interface on the new form factor.
     instead: "Charter an autonomous ring-fenced team empowered to adopt the new paradigm's native UX and monetization model—even competing with legacy lines—before carriers and developers lock you out."
@@ -1813,6 +1982,7 @@ walls:
     geo: US
     role: strategy_exec
     if: An asset-light marketplace or consumer data leader enters capital-intensive principal buying (e.g., iBuying homes) using internal valuation models.
+    cue: Algorithmic bid acceptance rates surge past 30% because manual pricing overrides get disabled to hit monthly purchase quotas.
     forbid: NEVER expand a high-margin asset-light lead-gen or pricing-data marketplace into holding illiquid physical inventory on your own balance sheet under algorithmic volume quotas.
     unless: You operate a dedicated commodity-hedging desk, multi-cycle underwriting team, and >30% unit margin buffers capable of absorbing macro illiquidity shocks.
     instead: "Keep asset-heavy principal risk off-balance-sheet via partner marketplaces or strictly capped exposure, and never enforce volume targets (\"Project Ketchup\") that override underwriting discipline."
@@ -1830,6 +2000,7 @@ walls:
     geo: US
     role: founder_ceo
     if: Running a viral hardware launch or crowdfunding campaign whose order volume jumps orders of magnitude past initial prototypes
+    cue: Campaign reward tiers sell thousands of units with DFM quotes still pending and estimated BOM margin under 35%.
     forbid: DO NOT lock fixed pre-order or crowdfunding reward pricing across tens of thousands of units before finalizing tooling and factory COGS
     unless: Unless the hardware uses off-the-shelf contract-manufactured subassemblies with signed fixed-price supplier contracts prior to launch
     instead: Cap early-bird reward tiers to small pilot batches and lock binding Tier-1 supplier BOM quotes plus a 30% logistics buffer before opening unlimited pre-orders
@@ -1847,6 +2018,7 @@ walls:
     geo: US
     role: founder_ceo
     if: Planning next-year hardware manufacturing runs immediately after a breakout product launch or record crowdfunding round
+    cue: Factory PO commits 12 months of non-cancellable component volume based solely on launch-month backer velocity.
     forbid: NEVER extrapolate a viral launch spike into rigid full-year factory purchase orders without mid-year cancellation gates
     unless: Unless excess inventory can be liquidated above landed unit cost through guaranteed distributor buybacks
     instead: Commit rolling 60-90 day component purchase orders anchored to trailing 90-day retail sell-through rather than top-down annual stretch targets
@@ -1864,6 +2036,7 @@ walls:
     geo: US
     role: founder_ceo
     if: Shifting a labor-heavy business from 1099 contractors to W-2 payroll or running with under 90 days of cash buffer
+    cue: "Outsourced CFO cash sheet shows 4 weeks of 'monthly average' runway while a 3-paycheck month hits before bridge funds wire."
     forbid: NEVER abdicate raw bank-balance and pay-period cash visibility to an outsourced bookkeeper or CFO while operating near zero runway
     unless: Unless a full-time internal controller runs daily cash-zero-date forecasting reviewed live every Monday by founders and board observers
     instead: Reconcile weekly cash-in/cash-out against biweekly 26-pay-period calendars directly as CEO and alert co-founders and the board the day runway drops below 8 weeks
@@ -1881,6 +2054,7 @@ walls:
     geo: US
     role: founder_ceo
     if: Offering unlimited usage tiers where the company pays third-party suppliers full retail price per user transaction
+    cue: Median user transaction cost exceeds monthly subscription fee within week two as heavy users dominate daily redemptions.
     forbid: NEVER scale an all-you-can-eat consumer subscription priced below marginal retail fulfillment cost hoping data monetization will bail out unit economics later
     unless: Unless ironclad wholesale supply contracts cap per-user variable cost well below subscription ARPU across the top decile of power users
     instead: Enforce positive contribution margin per active subscriber from Day 1 via usage caps, wholesale supplier discounts, or tiered pricing before spending on growth
@@ -1898,6 +2072,7 @@ walls:
     geo: US
     role: first_time_founder
     if: You are about to commit personal savings to leases, custom LLC setups, software subscriptions, or branding before consistent sales
+    cue: Monthly fixed SaaS, lease, and agency retainers exceed cash collected from real customer invoices before month three.
     forbid: NEVER assume running out of cash is bad luck—it is usually the delayed bill for spending personal savings on Day-1 overhead before proving demand.
     unless: A signed customer contract or pre-paid deposit already covers 100% of the fixed commitment you are about to sign.
     instead: Guard your personal savings fiercely by keeping fixed monthly overhead near zero until customer revenue pays for every new expense.
@@ -1915,6 +2090,7 @@ walls:
     geo: US
     role: first_time_founder
     if: Signing commercial leases, SBA loans, or vendor credit lines under an LLC believing personal assets are shielded
+    cue: "Loan closing packet attaches an 'Unconditional Guarantee' or lease addendum asking for your SSN and home address."
     forbid: DO NOT assume your LLC protects your personal savings or home after you sign a Personal Guarantee (PG)
     unless: Your company has multi-year audited financials strong enough for the landlord or lender to waive the PG in writing
     instead: Negotiate a larger refundable security deposit, a capped/rolling burn-off guarantee, or shorter lease terms instead of an uncapped multi-year PG
@@ -1932,6 +2108,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Experiencing rapid sales growth, winning huge contracts, or doubling customer orders in one quarter
+    cue: Weekly payroll and material POs jump 2x while customer AR aging rises and checking balance drops during record sales weeks.
     forbid: NEVER double order volume or payroll aggressively without modeling the cash lag between upfront costs and customer payouts.
     unless: Unless customers prepay 100% upfront before you purchase inventory or schedule extra labor
     instead: Stress-test working capital before accepting large volume spikes, demand deposits or shorter payment terms, and keep a liquid cash buffer for payroll timing gaps.
@@ -1949,6 +2126,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Your partner has weak personal credit, so a landlord, lender, or equipment supplier asks only you to personally guarantee the debt.
+    cue: Lender drops the co-owner from the guaranty signature page at closing and leaves only your name on 100% of the obligation.
     forbid: NEVER sign a personal guarantee alone for 100% of a partnership lease, loan, or credit card while your partner signs nothing.
     unless: "Unless you own 100% of the business or hold collateralized security over the partner's assets equal to their share of the liability."
     instead: Require every equity owner to co-sign personal guarantees proportionally—or require non-signing partners to sign a binding personal indemnification backing their share of the debt.
@@ -1966,6 +2144,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Prospects accept almost every estimate immediately without pushing back or asking for cheaper options
+    cue: Prospects sign quotes on the spot without negotiating scope or asking for a second bid, pushing close rate above 80%.
     forbid: DO NOT celebrate winning 80% to 100% of your price quotes—treat an effortless yes-rate as an urgent underpricing alarm
     unless: Capacity-capped specialty work already clearing 50%+ net margins where you intentionally prefer zero price friction.
     instead: Raise your rates 20%-30% on the next five quotes (using Good/Better/Best tiers) until roughly 30%-50% of bids walk away on price.
@@ -1983,6 +2162,7 @@ walls:
     geo: global
     role: first_time_founder
     if: Your current offer hits its first slow month or uncomfortable rejection streak and a brand-new business idea suddenly looks way more exciting
+    cue: Outbound dial volume drops to zero the same week a founder buys a new domain and drafts pitch decks for an unrelated idea.
     forbid: DO NOT mistake sudden Year 1 urges to pivot or start a fresh venture for strategic insight—treat them as sales-avoidance traps
     unless: After 50+ real sales conversations, data proves the core unit economics are physically impossible or the market problem does not exist.
     instead: Ban yourself from starting anything new for 12 months, put the distraction in a notebook, and make 20 direct sales calls or follow-ups today.
@@ -1998,6 +2178,7 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: omitted
     if: When a default-dead startup counts on external capital to survive, even when revenue or usage growth looks steep.
+    cue: Cash-zero date is under six months away at current net burn with no signed term sheet and no written cost-cut Plan B.
     forbid: DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
     unless: A binding, unconditional financing round is already signed and wired into your bank account, or discretionary burn can be cut at will to reach cash-flow breakeven.
     instead: Execute immediate burn reductions, pricing adjustments, or revenue changes to reach Default Alive on current cash so external fundraising becomes optional leverage rather than a survival cliff.
@@ -2013,7 +2194,10 @@ walls:
     stage: 05_supplier_customer_concentration
     stpa: wrong_regime
     if: When a vertical SaaS platform expands from payments into embedded merchant cash advances or working-capital lending repaid from daily GPV.
+    cue: Credit models extrapolate 90-day trailing POS volume during peak season while failing to flag falling average ticket size or rising merchant refund rates.
     forbid: DO NOT assume real-time platform transaction visibility reduces portfolio credit risk when underwriting embedded loans concentrated in a single industry vertical.
+    unless: The embedded loan book is offloaded via non-recourse whole-loan sales or spans counter-cyclical merchant verticals under stress-tested loss reserves.
+    instead: Cap single-vertical embedded loan exposure with cross-sector capital cushions and dynamically adjust GPV holdbacks using forward bookings, not trailing sales.
     why: "Unlike diversified commercial banks, a single-vertical SaaS lender holds 100% correlated exposure: a macro or sector shock simultaneously elevates borrower default rates while shrinking the daily card volume from which both loan repayments and payment fees are deducted."
     proof: "Baringa's Sept 2026 embedded-finance analysis warns that even with live POS transaction data across 164,000 Toast locations or Shopify Capital's $4.2B in 2025 originations, vertical SaaS lending books remain structurally exposed to single-sector concentration and correlation risk."
     src: https://www.baringa.com/en/insights/balancing-human-tech-ai/beyond-the-subscription/
@@ -2026,7 +2210,10 @@ walls:
     stage: 02_working_capital_cash_crunch
     stpa: wrong_regime
     if: Using payroll factoring (80%–90% advance, 10%–20% reserve) at 1%–4% per 30 days to fund temporary staffing payroll.
+    cue: Factor reserve holdbacks creep above 20% as MSP invoice aging passes 60 days and factor statements deduct prior-month disputed-timecard chargebacks.
     forbid: DO NOT rely on recourse invoice factoring to finance 90-to-120-day VMS staffing receivables when MSPs retain retroactive timecard-dispute rights.
+    unless: VMS contracts waive retroactive timecard clawbacks after 14 days and end-client DSO stays under 35 days with non-recourse credit insurance.
+    instead: Secure non-recourse factoring, require MSP timecard finality within 14 days, or fund payroll with an asset-based revolver priced at annual SOFR spreads.
     why: Under recourse factoring, if an end-client stalls or an MSP issues a retroactive timecard chargeback or fee adjustment months later, the factor drains the 10%–20% reserve and demands an immediate cash chargeback from the agency—while cumulative 1%–4% per-30-day discount fees across a 90–120-day cycle erase thin light-industrial spreads.
     proof: Staffing factoring breakdowns show 80%–90% advances with 10%–20% reserves and 1%–4% per-30-day fees, where recourse chargebacks on disputed or past-due VMS/MSP invoices trigger immediate cash clawbacks and acute liquidity crises.
     src: https://flexent.com/invoice-factoring-staffing/
@@ -2039,7 +2226,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When negotiating enterprise occupancy agreements or pre-petition arrears settlements with a distressed master-lease flex-office or retail tenant.
+    cue: "Occupancy agreements use 'revocable license' wording while the flex operator demands lump-sum catch-up wires or non-standard rent prepayments."
     forbid: "DO NOT treat flex-space \"membership\" contracts as protected subleases or accept non-ordinary-course arrears workouts within 90 days of tenant insolvency."
+    unless: The landlord signs a binding recognition and non-disturbance agreement guaranteeing direct lease attornment if the master tenant rejects.
+    instead: Convert critical flex-space agreements into recorded subleases with landlord SNDA protection, and structure arrears workouts as ordinary-course installments.
     why: Master-lease rejection strips space occupants of Section 365 possession rights if their contract is drafted as a revocable license rather than a sublease, while irregular catch-up payments within 90 days pre-petition can be clawed back as avoidable preferences.
     proof: "WeWork Ch. 11 (Nov 2023): Facing ~$25.1B in undiscounted lease obligations across 777 spaces and >500 lessee subsidiaries, WeWork counterparties were warned that only formal subtenants—not \"license\"-holding members—retain § 365 occupancy protections on rejection, and non-ordinary-course payments within 90 days face preference clawback."
     src: https://www.nixonpeabody.com/insights/alerts/2023/11/06/wework-bankruptcy-what-should-counterparties-expect
@@ -2052,6 +2242,7 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: Executing a multi-unit lease portfolio where a single cross-defaulted master agreement governs both top-decile and negative-EBITDA stores.
+    cue: Draft lease schedules 10+ store addresses under one cross-defaulted Master Lease barring single-site surrender or rejection.
     forbid: DO NOT bundle multiple restaurant locations into a single indivisible master lease if store-level closures may be needed in distress
     unless: The landlord grants a material concession (>20% rent or TI advantage) paired with explicit property-level release, assignment, and severability rights capped at a fixed location basket.
     instead: Execute separate location-specific leases in single-purpose subsidiary LLCs with zero cross-default or cross-collateralization clauses so underperforming sites can be individually rejected under 11 U.S.C. § 365.
@@ -2067,6 +2258,7 @@ walls:
     stage: 04_debt_covenants_lbo
     stpa: omitted
     if: "When a guarantor considers opposing a lender's receiver motion or raising procedural foreclosure defenses to gain workout leverage on a defaulted non-recourse loan"
+    cue: "Guaranty lists 'contesting, delaying, or interfering with foreclosure or receiver appointment' as a full-recourse springing event."
     forbid: "NEVER file procedural oppositions to foreclosure or receiver appointment on a defaulted non-recourse loan without auditing \"hinders, delays, or interferes\" carve-out triggers"
     unless: "Counsel confirms the loan documents explicitly carve out good-faith legal defenses from 'hinders, delays, or interferes' triggers or the lender executes a written recourse waiver first."
     instead: Conduct settlement, standstill, or deed-in-lieu negotiations under an executed Pre-Negotiation Agreement (PNA) rather than filing contested foreclosure oppositions or receiver-blocking motions.
@@ -2082,7 +2274,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: wrong_regime
     if: When an insolvent Title IV chain nears collapse and regulators or rival for-profits urge students to transfer credits immediately into comparable programs.
+    cue: Acquirer term sheets retain existing for-profit academic leadership and distribute transfer-only FAQs that omit federal closed-school discharge forms.
     forbid: DO NOT engineer distressed transfers of failing for-profit campuses to non-educator debt collectors or steer students into comparable transfers that forfeit Closed School Discharges.
+    unless: The acquirer is an accredited nonprofit or public institution providing full teach-out credits with explicit regulatory preservation of borrower defense.
+    instead: Notify students of automatic Closed School Loan Discharge eligibility and build direct transfer pathways into accredited public community colleges.
     why: "Transferring into a comparable program voids students' statutory right to automatic federal Closed School Loan Discharge (applicable within 120 days of closure), while reselling campuses to non-educator debt collectors creates regulator conflicts of interest and perpetuates predatory practices."
     proof: "In Corinthian Colleges' 2015 collapse, ED held a $17.5M 7-year financial stake in selling 53 campuses to debt-collection firm ECMC (Zenith), which rehired Corinthian's senior VP/academic officer, kept dispute barriers, and obscured federal Closed School Discharge rights; by contrast, in ITT's 2016 collapse (estimated $500M discharge cost vs $124M surety held), ED rejected rescue sales and directed students to automatic discharges and low-tuition community colleges."
     src: https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf
@@ -2095,6 +2290,7 @@ walls:
     stage: 01_unit_economics_margins
     stpa: bad_timing
     if: Preparing a bootstrapped SaaS business for acquisition within the next 6-12 months.
+    cue: "Pre-sale promo pushes 30-50% annual discounts, pulling next year's renewals into cash while post-close MRR cohorts flatten."
     forbid: NEVER run aggressive one-off annual pre-pay discounting campaigns right before listing or negotiating the sale of a SaaS company.
     unless: Annual billing has been a steady, multi-year structural norm disclosed transparently in cohort renewal history.
     instead: Maintain consistent monthly/annual mix and transparent trailing cash-vs-accrual metrics rather than pulling forward future revenue into pre-sale cash spikes.
@@ -2110,7 +2306,9 @@ walls:
     stage: 03_premature_scaling_expansion
     stpa: bad_timing
     if: A venture-backed robotics startup builds bespoke mobile manufacturing hardware (baking inside moving delivery trucks) before proving that automation beats human unit costs in a stationary facility.
+    cue: Test batches require speed-limit route rules or custom stabilizers just to keep molten toppings centered before a single unit economics sheet closes.
     forbid: NEVER scale multi-million-dollar mobile robotics fleets and $10M/month burn around a physical process whose core physics degrade product quality in transit.
+    unless: "Stationary prototype testing has proven positive gross unit margin and transit motion does not alter the product's physical geometry or defect rate."
     instead: Benchmark stationary unit economics against best-in-class human prep first, validate physical quality under real road vibration on a single prototype truck for 6 months, and require positive contribution margin per delivery before raising mega-rounds.
     why: Baking pizzas inside moving vehicles caused molten cheese to slide in corners and added massive truck capex, maintenance, and regulatory complexity—yielding worse food quality and higher per-unit costs than stationary pizzerias.
     proof: Backed by a $375M SoftBank Vision Fund round at a $2.25B valuation in 2018 (~$425M-$500M+ total raised), Zume burned ~$10M/month on transit pizza trucks where melting cheese slid during transport, shuttered pizza ops in early 2020 (>50% layoffs), and liquidated in mid-2023.
@@ -2125,6 +2323,7 @@ walls:
     stpa: wrong_regime
     geo: UK
     if: Operating as a Tier 2 or Tier 3 subcontractor under commercial contracts where 3%–5% cash retention is held by a main contractor for 12–24 months post-practical completion without a ring-fenced trust account.
+    cue: Subcontract omits a segregated retention trust account and the main contractor stretches progress payments or disputes small snags.
     forbid: NEVER assume held cash retentions are safe from upper-tier insolvency or rely on uncollected retention balances to fund ongoing payroll and plant costs.
     unless: Retentions backed by a verified third-party retention bond or deposited into a legally segregated, dual-signatory project trust account.
     instead: Demand project bank accounts, retention bonds, or separate ring-fenced trust accounts where possible, monitor main-contractor credit distress signals quarterly, and exclude uncollected retentions from short-term liquidity forecasts.
@@ -2142,6 +2341,7 @@ walls:
     geo: global
     role: agency_cfo
     if: Your P&L shows overhead exceeding the 20-30% of AGI benchmark (Admin 8-12%, S&M 8-14%, Facilities 4-6%) and net profit below 15%
+    cue: Admin and S&M headcount match peer benchmarks while realized ABR or billable utilization sits 15+ points below target.
     forbid: NEVER slash overhead expenses like admin, sales, marketing, or tooling first when overhead exceeds 30% of AGI before auditing whether low Delivery Margin or under-earned AGI is distorting the denominator.
     unless: Unless Delivery Margin already exceeds 55% of AGI and specific facilities, software, or administrative headcount are demonstrably bloated above peer benchmarks.
     instead: Check Delivery Margin, Utilization, and Average Billable Rate first; if overhead dollars are reasonable for your headcount, fix under-earned AGI through pricing, scoping, and utilization rather than starving sales and ops.
@@ -2159,6 +2359,7 @@ walls:
     geo: global
     role: agency_cfo
     if: A fixed-fee project or retainer runs over its scoped budget and team members log extra delivery time to protect project budget metrics
+    cue: "Timesheets log suspicious spikes in 'internal admin' or 'training' hours on weeks when fixed-fee client sprints ship late."
     forbid: DO NOT allow producers or PMs to log unbilled client overages as non-billable internal time or omit eaten hours when calculating utilization and project profitability.
     unless: Unless the work is strictly internal R&D, marketing, or training with zero deliverable connection to any paying client account.
     instead: Require all client-related time—including unbilled rework, internal fixes, and out-of-scope favors—to be tagged as Delivery Hours on the client/project so ABR and capacity reflect reality.
@@ -2176,6 +2377,7 @@ walls:
     geo: global
     role: agency_owner
     if: Calculating agency profitability or preparing financials for valuation and M&A readiness
+    cue: P&L claims 18% EBITDA while the working founder-CEO takes a $50K W-2 draw and personally runs top client delivery.
     forbid: NEVER omit a fair-market owner salary from your P&L labor line when claiming a 15% to 20% EBITDA profit margin
     unless: Early-stage (<$300k AGI) bootstrapped shops explicitly tracking founder-sweat-equity draw separately from long-term unit economics.
     instead: Book a full market-rate executive salary for the founder(s) inside the 55% loaded-labor bucket before measuring whether net EBITDA hits the 15-20%+ target
@@ -2193,6 +2395,7 @@ walls:
     geo: global
     role: productized_agency_owner
     if: Modeling subscription margins around the gym-membership Law of Subscribed Non-Usage in an unlimited creative or dev service.
+    cue: Low-volume clients cancel immediately after finishing their initial backlog while power users keep queues permanently saturated.
     forbid: NEVER build unit-economic projections assuming light users will permanently stay subscribed to subsidize negative-margin power users.
     unless: Per-task scope is strictly micro-capped (e.g., 30-minute fixes) and fulfilled via standardized global labor arbitrage.
     instead: Price every seat so even a 100%-utilized power user (inside the 1-active-task gate) yields >=50% gross margin, backed by strict task-sizing and complexity exclusions.
@@ -2210,6 +2413,7 @@ walls:
     geo: global
     role: outbound_agency_owner
     if: "Scaling an outbound agency's client roster and domain count into the 50 to 200+ inbox range under fixed client retainers."
+    cue: Monthly workspace license bills grow dollar-for-dollar with new domains while ops engineers spend full days editing DNS records.
     forbid: NEVER scale high-volume agency infrastructure on retail per-seat Google Workspace pricing when managing 50 to 200+ sending domains.
     unless: Low-volume account-based outreach (<15 total mailboxes) funded directly on client-owned corporate billing.
     instead: Adopt flat-rate or bulk cold-email infrastructure with automated SPF/DKIM/DMARC provisioning while retaining domain ownership via DNS records, keeping infrastructure overhead predictable as clients scale.
@@ -2227,6 +2431,7 @@ walls:
     geo: global
     role: mssp_agency_owner
     if: Reselling consumption-priced SIEM platforms (e.g., Splunk, Microsoft Sentinel) to SMB clients under predictable fixed monthly pricing
+    cue: Client cloud debug flags or firewall chatter spikes daily GB/day ingestion toward the next billing tier with zero overage pass-through.
     forbid: NEVER absorb uncapped per-GB SIEM log ingestion costs inside a fixed-fee per-seat or per-endpoint MSSP contract.
     unless: Endpoint- or asset-priced SIEM/MDR backends that contractually decouple monthly platform licensing from gigabytes ingested per day.
     instead: Filter and route raw telemetry upstream through a pipeline (e.g., Cribl or NXLog) to strip debug noise and divert compliance logs to cheap object storage, while adding a contractual >20% ingestion-spike baseline clause and daily anomaly alerts.
@@ -2244,6 +2449,7 @@ walls:
     geo: US
     role: professional_firm_partner
     if: Drafting or updating a law or accounting partnership agreement governing partner capital accounts and withdrawal rights
+    cue: Partnership agreement grants full capital-account payout within 30-90 days of notice with no annual aggregate cash-out cap.
     forbid: NEVER permit departing partners to withdraw their full contributed capital immediately upon exit without multi-year repayment staggering
     unless: Single-owner LLC or corporate entity with zero multi-partner equity buy-in capital accounts
     instead: Amend partnership agreements to stagger departing-partner capital repayments over multiple years and cap aggregate annual capital outflows relative to firm cash flow
@@ -2261,6 +2467,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Building or revising Customer Service Representative (CSR) phone scripts and CRM intake checklists
+    cue: Call-center logs show inbound calls exceeding 4 minutes with callers hanging up before reaching the appointment slot step.
     forbid: DO NOT let CSR intake scripts bloat past 3 minutes with multi-step qualification questionnaires during inbound booking calls.
     unless: Handling specialized commercial bid intake or complex multi-trade project scoping where dispatch cannot deploy without engineering specs.
     instead: Strip the intake flow to essential booking data (name, address, issue, dispatch window) to hit a 2–2.5 minute average booking time and move non-urgent profiling to post-booking or field arrival.
@@ -2278,6 +2485,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Specifying fleet vehicles for a growing residential HVAC, plumbing, or electrical service fleet
+    cue: Service trucks carry duplicate fittings, obsolete parts, and uncounted refrigerant tucked into oversized upper shelves.
     forbid: DO NOT default to buying $50,000–$60,000 high-roof sprinter vans for standard daily service routes when lighter chassis or trailer staging can handle the job.
     unless: A specialized commercial or heavy plumbing drain/jetting unit physically requires high-roof payload and onboard mounted machinery on every daily dispatch.
     instead: Standardize daily service techs in lower-capex $27K-class pickups/compact vans with tight seasonal SKU lists and separate the payload for heavy jobs using dedicated enclosed install trailers.
@@ -2295,6 +2503,7 @@ walls:
     geo: US
     role: home_service_owner
     if: Absorbing an acquired fleet of aging service vans or considering bringing fleet repair and full warehousing in-house
+    cue: Dispatchers spend Monday mornings shuffling techs out of broken vans while bay-mechanic parts invoices and shrinkage climb.
     forbid: "DO NOT keep running high-mileage post-acquisition \"hooptie\" trucks past 150,000 miles or build an unspecialized in-house mechanic shop and self-run warehouse too early."
     unless: Operating a dense single-metro fleet of 50+ identical vehicles with dedicated ASE mechanics and audited barcode warehouse controls.
     instead: Cycle fleet trucks out at 100,000–150,000 miles (~5 years) via structured fleet leases and outsource non-core vehicle repairs and bulk distribution until scale justifies dedicated controls.
@@ -2312,6 +2521,7 @@ walls:
     geo: global
     role: strategy_exec
     if: Operating an attention-driven platform hit simultaneously by an external monetization/privacy shock and a fast-rising rival format stealing user time.
+    cue: Younger cohorts shift daily time spent to a rival format while product roadmaps stall to protect legacy CPMs for two quarters.
     forbid: NEVER delay shipping a lower-monetizing defensive product format for 6-12 months just to smooth quarterly earnings optics or protect legacy ad CPMs while a rival steals daily user attention.
     unless: You lack the balance-sheet liquidity (<12 months runway) to survive two to four quarters of deliberate margin and ARPU compression.
     instead: Self-cannibalize immediately while users still open your app, absorbing short-term ARPU and valuation drawdowns to halt daily compounding user defection to the rival.
@@ -2329,6 +2539,7 @@ walls:
     geo: US
     role: founder_ceo
     if: Selling low-margin commodity-linked physical goods funded by personal debt or friends-and-family capital
+    cue: Supplier raw-material surcharges rise 10-15% in a month while retail price tags remain fixed with sub-25% gross margin.
     forbid: NEVER scale thin-margin physical retail or wholesale SKUs without dynamic price-pass-through clauses or landed-COGS shock buffers
     unless: Unless fixed-price raw-material supply contracts match the full duration of fixed customer retail pricing
     instead: Stress-test unit contribution against 50%+ raw-material or freight spikes and build flexible pricing or vendor hedges before signing personal guarantees
@@ -2346,6 +2557,7 @@ walls:
     geo: global
     role: first_time_founder
     if: "You have limited savings, no steady business income yet, and are tempted to launch a novel \"cool\" concept nobody sells locally"
+    cue: Budget burns on branding, custom software, and LLC filings while zero unaffiliated strangers have paid for the core offer.
     forbid: "DO NOT spend your savings as a first-time founder on a \"fun\" unproven idea that requires investors or inventing a new market."
     unless: You already have 12+ months of personal living runway and can afford to lose 100% of your capital testing a moonshot.
     instead: Start a proven, unsexy business where customers already pay competitors today, and beat them by answering fast and showing up on time.
@@ -2363,7 +2575,9 @@ walls:
     geo: global
     role: first_time_founder
     if: You and a partner share customer payments through a business bank account, Stripe, Square, or invoicing software.
+    cue: One partner handles all processor logins alone, delays sharing raw bank statements, or changes merchant-account payout routing without notice.
     forbid: NEVER leave one business partner with unchecked control over bank transfers, merchant payout routing, and bookkeeping.
+    unless: Dual-control banking requires two-person approval on wires and payout-destination edits, and all partners receive real-time read-only ledger alerts.
     instead: Require two-person approval on bank transfers above a low threshold, keep independent read-only bank and processor logins with instant alerts, and reconcile statements weekly.
     why: Trust is not an accounting control. By the time a trusting founder realizes customer payouts were diverted to a separate account or drained, the cash is already gone and legal recovery costs more than the balance.
     proof: "Small-business disaster posts on r/smallbusiness ('How screwed am I? Business partner routing...') document rogue partners opening secret secondary bank accounts, rerouting customer payouts, and locking co-owners out of the books."
@@ -2379,6 +2593,7 @@ walls:
     geo: global
     role: first_time_founder
     if: "You serve 3 different brands/teams owned by one corporation, or run traffic across Instagram, Facebook, and Meta Ads Manager as your \"three channels.\""
+    cue: "Three top 'clients' share one corporate AP department and master MSA, or all ad accounts sit inside one Business Manager."
     forbid: "NEVER count separate departments of one parent company—or multiple accounts on one parent ad platform—as \"diversified\" revenue."
     unless: Each subsidiary holds legally independent budgets and contracts that cannot be frozen by a single parent-company directive.
     instead: Roll up concentration by ultimate parent entity and parent platform so no single parent company exceeds 20% of revenue and no single ad/marketplace parent owns your survival.
@@ -2394,7 +2609,10 @@ walls:
     stage: 06_insolvency_restructuring_ch11
     stpa: omitted
     if: Receiving a hostile trademark lawsuit threat while operating an exact-match domain and already planning to wind down within two months.
+    cue: Opposing counsel sends an aggressive cease-and-desist demanding immediate free domain transfer within 7 days without citing a filed complaint.
     forbid: DO NOT surrender an exact-match domain or settle a trademark threat for free when you can offer to sell the domain and LLC or dissolve as planned.
+    unless: "The domain clearly infringes a registered trademark in active commerce with willful bad-faith UDRP exposure exceeding the asset's salvage value."
+    instead: Present a buyout offer for the domain and entity assets, and if rejected while winding down, set a fixed dissolution date rather than signing free transfers.
     why: Capitulating for free forfeits your only salvageable assets to offset losses, whereas offering to sell the domain and LLC—or taking two months for paperwork and shutting down if sued—forces an unreasonable claimant to waste legal fees suing a dissolved entity while alienating the domain owner.
     proof: "HN practitioner trevelyan in \"Ask HN: My Startup is Going to Die Because I Messed Up\" recommends offering to sell the domain and LLC to cut losses, buying two months for paperwork, and shutting down if sued so the claimant wastes legal fees on a defunct company and alienates the exact-match domain holder."
     src: https://news.ycombinator.com/item?id=2622238

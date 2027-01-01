@@ -1,5 +1,6 @@
 domain: insurance_actuarial_underwriting
 pillar: 03-business-and-markets
+env: wicked
 title: Insurance & Actuarial Risk
 focus: Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Launching a venture-backed MGA or captive-backed digital program using quota-share reinsurance to transfer underwriting risk while holding thin cash reserves.
+    cue: Term sheet pairs generous ceding commissions with a 60%-80% loss corridor while cash-flow models still assume seamless reinsurance recovery.
     forbid: DO NOT sign fronting or quota-share reinsurance treaties containing an unhedged loss corridor band without stress-testing operating cash reserves to fund 100% of claims inside that loss-ratio bracket.
+    unless: The MGA or captive holds ring-fenced, liquid cash reserves verified to cover 100% of maximum corridor liability across at least two consecutive accident years.
+    instead: Stress-test cash reserves to fund 100% of the corridor band (e.g., 60%-80% loss ratio), cap corridor width, or buy an aggregate stop-loss wrap over the retained layer.
     why: "A loss corridor contractually terminates reinsurer indemnification once the book's loss ratio enters a middle band (e.g., 60%–75% or 70%–80%), throwing 100% of losses in that bracket back onto the MGA's captive or fronting carrier. Because social inflation or severe convective storms push immature digital books straight into the corridor, the MGA faces sudden, unbudgeted cash calls that wipe out working capital."
     proof: Insurtech MGA postmortems and Milliman treaty analyses document that loss corridors (commonly structured in 60%–75% or 70%–80% loss-ratio bands) suspend reinsurer payouts and force the MGA or fronting carrier to fund 100% of corridor-band claims out-of-pocket, rapidly exhausting venture reserves when secondary perils or adverse development strike.
     src: https://insurnest.com/agent-details/insurance/reinsurance/loss-corridor-detection-ai-agent-in-reinsurance-of-insurance/
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Structuring excess-of-loss (XL) reinsurance and retrocession books across interconnected syndicates or regional markets
+    cue: Inter-syndicate ceded premiums climb rapidly as a share of market gross premium while brokers offer cheap top-layer XL cover back into the same syndicate pool.
     forbid: NEVER write XL-on-XL retrocession inside the same closed subscription market where you cede your own low-retention XL treaties
+    unless: All retrocession capacity is supplied by external reinsurers carrying zero cross-participations in the underlying primary or lower-layer syndicates.
+    instead: Place retrocession exclusively with external, unaligned capital providers outside the subscription pool, and disclose gross-to-net spiral leverage in all submissions.
     why: "Reciprocal XL-on-XL placements create a closed feedback loop where claims recirculate above low retentions until one participant's Probable Maximum Loss (PML) cover exhausts, concentrating losses catastrophically instead of dispersing them."
     proof: "Bain (University of Glasgow, citing Walker 1992 & Phillips 1994) documents that Lloyd's LMX syndicates grew from 13.1% to 26.4% of market gross premiums (1983-1990), amplifying Piper Alpha gross claims to ~10x insured losses and forcing Lloyd's to bear 55% of Piper Alpha and 36% of Hurricane Hugo vs. AIRAC's 15.1% baseline US storm share; a Gooda Walker $3m direct claim produced $20m in cumulative inter-syndicate gross payments."
     src: https://www.gla.ac.uk/media/Media_219037_smxx.pdf
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When a subscription market relies on intra-market XL-on-XL retrocession with small outside-market capacity (low alpha) and low initial retentions
+    cue: Market-wide gross ceded premium volume grows multiples faster than underlying original policyholder exposure in the same catastrophe class.
     forbid: NEVER place excess-of-loss (XL) retrocession layers into a closed syndicate pool whose participants write and cede identical catastrophe perils
+    unless: Retrocessionaires hold zero direct or inward-reinsurance exposure to the same catastrophe perils within the syndicate pool.
+    instead: Route retrocession to external third-party reinsurers outside the syndicate pool, raise primary retentions, and enforce strict per-event cross-participation caps.
     why: Once primary deductibles are breached, claims recirculate through inside reinsurers instead of exiting to external capital, inflating gross claims up to 10x the original loss and dumping involuntary net losses onto whichever syndicates exhaust their top XL reinsurance cover first
     proof: "Lloyd's of London LMX spiral (1988–1992): inter-syndicate reinsurance rose from 9.1% (1984) to 16.1% (1990) of Lloyd's gross premiums; Piper Alpha (1988) generated gross claims ~10x the insured loss, concentrating 55% of Piper Alpha losses onto Lloyd's and £3.5B in 1989–1992 Chatset-estimated syndicate losses"
     src: https://www.gla.ac.uk/media/Media_219037_smxx.pdf
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: When retrocessionaires apply standard diminishing exceedance-probability curves across stacked XL attachment layers in an interconnected subscription market
+    cue: Upper-layer XL rates-on-line drop near zero while syndicate underwriters simultaneously buy cheap top-layer protection to arbitrage dear lower layers.
     forbid: DO NOT price upper excess-of-loss retrocession layers as exponentially decaying tail risk when lower layers recirculate through a market spiral
+    unless: Underlying treaties contain strict spiral-exclusion clauses barring re-cession of intra-market XL recoveries into upper pool layers.
+    instead: Model full network-graph recirculation across all market participants to identify R0 and R1 exhaustion thresholds, and price upper XL layers for flat spiral pass-through.
     why: Between outside-reinsurer exhaustion (R0) and first-tier insider exhaustion (R1), every claim passes upward in full with zero deductible erosion, flattening attachment probability across upper layers and rendering cheap top-layer pricing actuarially bankrupt
     proof: "Andrew Bain (University of Glasgow) & Gooda Walker / Feltrim judgments (Phillips J 1994/1995): Lloyd's LMX upper layers were \"grossly underrated\" as virtually risk-free, letting informed underwriters arbitrage cheap high layers against dear lower layers while spiral claims wiped out Gooda Walker and Feltrim syndicates"
     src: https://www.gla.ac.uk/media/Media_219037_smxx.pdf
@@ -66,6 +79,7 @@ walls:
     geo: US
     role: insurance_underwriter_adjuster
     if: Evaluating casualty, commercial auto, excess/umbrella, or cyber rate adequacy from recent accident years (0-36 months maturity).
+    cue: Accident-year 12-to-24m paid LDF jumps above historical triangle while case counts stay deceptively low
     forbid: NEVER price or expand a long-tail commercial liability or cyber line off 2-3 years of calm early loss ratios using unadjusted historical Chain-Ladder development factors.
     unless: Short-tail physical damage lines with >95% claims settled within 12 months and capped sublimits.
     instead: Apply severity-trend and social-inflation overlays to 12-to-60-month LDFs, decompose frequency from litigation-driven severity drift, and track Calendar Year development acceleration before cutting rates.
@@ -82,6 +96,7 @@ walls:
     geo: global
     role: insurance_underwriter
     if: Binding new cyber, tech E&O, D&O, or contingent business interruption policies across multiple corporate accounts sharing cloud, EDR, or vertical SaaS stacks.
+    cue: Portfolio stack audit shows >30% of insureds running the same EDR agent or single cloud region
     forbid: NEVER underwrite commercial cyber or property-catastrophe portfolios as independent risks or assume geographic spread eliminates single-vendor aggregation clash.
     unless: Fully isolated single-tenant air-gapped risks with explicit systemic-vendor sublimits and aggregate clash reinsurance already attaching below tolerance.
     instead: "Map each insured's core OS, cloud region, EDR agent, and critical SaaS vendors against portfolio-wide accumulation caps and stress-test 24-to-48-hour non-malicious outage clash scenarios across all triggered lines."
@@ -95,7 +110,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a reinsurer raises a late-notice defense under a facultative reinsurance certificate governed by New York law, including multi-month delays or omitted notice of signing the Wellington Agreement.
+    cue: Coverage-denial memo cites only months of notice delay with zero quantified proof of lost defense, commutation, or subrogation rights.
     forbid: "NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law."
+    unless: The contract is governed by a non-New York condition-precedent notice jurisdiction, or the reinsurer proves tangible economic prejudice from the delay.
+    instead: Document concrete, quantifiable prejudice (such as lost commutation value, missed subrogation, or impaired defense rights) before asserting a New York late-notice defense.
     why: Following certification to the New York Court of Appeals (79 N.Y.2d 576), a reinsurer must affirmatively prove actual prejudice resulting from delayed notice to prevail; even a five-month late loss notice and failure to notify the reinsurer of signing the Wellington Agreement did not defeat coverage where the reinsurer failed to prove prejudice.
     proof: Unigard Security Insurance Co. v. North River Insurance Co., 4 F.3d 1049 (2d Cir. 1993), citing certified holding at 79 N.Y.2d 576 (1992)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -106,7 +124,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When cumulative claim and expense costs under a facultative reinsurance certificate exceed the stated reinsurance policy liability limits.
+    cue: Facultative billing includes loss-adjustment expenses pushing total ceded demand above the certificate face limit under standard subject-to-limits wording.
     forbid: DO NOT reserve, price, or demand facultative reinsurance recoveries assuming the reinsurer must pay loss-adjustment or defense expenses in excess of stated policy liability limits.
+    unless: The facultative certificate contains unambiguous in-addition-to-limits language or an explicit Bellefonte-override clause covering defense expenses above the limit.
+    instead: Specify an explicit expenses-in-addition-to-limits endorsement in the facultative certificate, or cap loss reserves and ceded recoveries strictly at the stated limit.
     why: Although the district court (762 F.Supp. 566) held the facultative reinsurer liable for expense costs exceeding policy liability limits, the Second Circuit reversed in part, holding that the reinsurer is not liable for expenses that exceed the reinsurance policy liability limits.
     proof: Unigard Security Insurance Co. v. North River Insurance Co., 4 F.3d 1049 (2d Cir. 1993), reversing in part 762 F.Supp. 566 (S.D.N.Y. 1991)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -117,7 +138,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When underwriting, administering, or rescinding California life or health insurance policies subject to California Insurance Code §§ 10113 and 10381.5.
+    cue: Claims or SIU team prepares a California rescission letter based on application misstatements when the policy jacket file lacks an attached application copy.
     forbid: NEVER raise applicant fraud or misrepresentation to defend a policy rescission in California unless the application was physically attached to or endorsed on the policy when issued.
+    unless: The signed application was physically attached to or endorsed upon the California policy at the time of issuance as required by Ins. Code sections 10113 and 10381.5.
+    instead: Physically attach or endorse the full signed application onto every issued California life or health policy at delivery and verify packet completeness before binding.
     why: California Insurance Code §§ 10113 and 10381.5 strip an insurer of any fraud defense based on application statements that were neither attached to nor endorsed on the issued policy, rendering post-claims rescission unenforceable regardless of applicant misstatements.
     proof: Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -128,7 +152,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defending an insurer against a California Business & Professions Code § 17200 (UCL) action alleging statutory violations in underwriting or rescission.
+    cue: Defense answer pleads unclean hands or applicant fraud as an affirmative defense to a California UCL section 17200 unlawful-rescission complaint.
     forbid: NEVER assert equitable defenses such as unclean hands or fraud to defeat a California Unfair Competition Law (§ 17200) claim challenging unlawful policy rescissions.
+    unless: The plaintiff asserts purely common-law contract or equitable claims outside California Business & Professions Code section 17200 where unclean hands remains cognizable.
+    instead: Defend California UCL section 17200 claims on statutory compliance, absence of unlawful/unfair predicate conduct, or lack of standing/restitution rather than equitable defenses.
     why: Under California appellate precedent, equitable defenses cannot be used to defeat a statutory UCL cause of action as a matter of law, causing trial-court rulings that credit unclean hands or fraud defenses against UCL liability to be reversed.
     proof: Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -139,7 +166,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When opposing class certification under Proposition 64 in a California UCL suit over rescissions of policies issued without attached or endorsed applications.
+    cue: Class-certification opposition brief argues individual policyholder misrepresentations defeat predominance in a California unattached-application UCL suit.
     forbid: DO NOT oppose Proposition 64 UCL class certification by arguing individual insured fraud issues predominate when statutory non-attachment bars the fraud defense.
+    unless: "Signed applications were properly attached to or endorsed upon every class member's policy at issuance, keeping individual fraud defenses legally viable."
+    instead: Contest Proposition 64 UCL class certification on non-commonality of actual injury, restitution calculation, or statutory violation proof—not individual applicant fraud.
     why: Because Insurance Code §§ 10113 and 10381.5 preclude the fraud defense when applications are unattached and unendorsed, and equitable defenses cannot defeat a UCL claim, individual fraud questions drop out and cannot predominate over common liability issues.
     proof: Ticconi v. Blue Shield of California Life & Health Ins. Co., 157 Cal. App. 4th 707, 68 Cal. Rptr. 3d 785 (Cal. Ct. App. Dec. 4, 2007)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -150,7 +180,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating or litigating rescission of an auto liability policy where the application containing false health disclosures was not incorporated into the policy.
+    cue: Coverage opinion relies solely on a standard declarations entire-contract boilerplate clause to conclude unattached application lies cannot support rescission.
     forbid: "NEVER assume a policy's \"declarations\" integration clause bars rescission for application fraud merely because the application was not made part of the issued policy."
+    unless: An applicable state statute (like California Ins. Code section 10113 for life/health) explicitly bars reliance on unattached applications even for fraud in the inducement.
+    instead: Evaluate fraud-in-the-inducement rescission directly against governing state materiality and incorporation statutes rather than assuming an integration clause waives fraud.
     why: "Where fraudulent misrepresentation or concealment in the application induces the contract of insurance itself, the policy's integration provision does not apply as a matter of law to shield the contract from rescission for fraud in the inducement."
     proof: Brook J. Jones and J. Fred Jones v. State Farm Mutual Automobile Insurance Company, 402 F.2d 65 (5th Cir. Oct. 14, 1968), adhering to 343 F.2d 55
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -161,7 +194,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an insurer discovers material driving-record misrepresentations (speeding fine and license suspension) after an early claim on an issued Pennsylvania auto policy and unilaterally rescinds.
+    cue: Underwriting sends an immediate rescission letter and premium refund check on a PA auto policy after a post-binding MVR hit instead of issuing an Act 78 notice.
     forbid: DO NOT assume unilateral common-law rescission and premium refund for undisputed driving-record fraud avoids administrative reinstatement under Pennsylvania Act 78.
+    unless: "Termination strictly follows Act 78's statutory notice rules within the 60-day underwriting period or involves a line of business exempt from Act 78."
+    instead: Follow Pennsylvania Act 78 statutory cancellation and nonrenewal notice procedures strictly rather than issuing an extrastatutory unilateral rescission and premium refund.
     why: Refusing an early $878 vandalism claim and unilaterally notifying the insured of rescission with a premium return outside Act 78 termination rules allowed the insured to seek Section 8 review, resulting in a PA Insurance Commissioner order to reinstate the policy until terminated under Act 78.
     proof: Metropolitan Property & Liability Insurance Co. v. Commonwealth of Pennsylvania, Insurance Commissioner, 97 Pa. Commw. 219, 509 A.2d 1346 (Pa. Commw. Ct. May 13, 1986)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -172,7 +208,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring insurer financial incentives, pricing plans, or projecting underwriting margins under ACA Medical Loss Ratio (MLR) regulations.
+    cue: Financial model or executive bonus plan treats rising claim-denial rates as unconstrained underwriting profit without accruing statutory MLR rebate liabilities.
     forbid: DO NOT model or incentivize health-plan profitability by assuming unlimited claim denials can be retained as underwriting profit or executive performance bonuses.
+    unless: The product is an ACA-exempt line (such as fixed-indemnity, short-term limited-duration, or standalone dental/vision) not subject to statutory MLR rebate floors.
+    instead: Project health-plan profits within ACA MLR caps (80% individual/small group, 85% large group) and base margin on medical-cost management and admin efficiency, not denials.
     why: Pre-ACA carriers could deny claims aggressively and convert the retained premium spread directly into executive bonuses, whereas ACA MLR rules mandate that a minimum percentage of collected premiums be spent on actual healthcare claims, capping pure denial-driven margin expansion.
     proof: "HN practitioner fencepost on ACA underwriting rules (HN item 20601011): explains that requiring insurers to pay a minimum percentage of premiums toward healthcare ended the pre-ACA model of denying claims to fund executive performance bonuses."
     src: https://news.ycombinator.com/item?id=20601011
@@ -183,7 +222,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating a full-stack balance-sheet insurer or captive scaling rapidly via high-CAC digital acquisition under U.S. Statutory Accounting Principles (SAP).
+    cue: Rapidly growing digital carrier sees RBC ratio fall each quarter despite rising GAAP revenue because upfront CAC hits statutory surplus immediately against UPR.
     forbid: DO NOT scale Gross Written Premium (GWP) above a 3:1 Net Written Premium-to-surplus ratio without proportional quota-share reinsurance cessions or pre-funded statutory surplus injections.
+    unless: Customer acquisition costs are minimal or deferred at the parent MGA level while the carrier holds excess statutory surplus keeping NWP-to-surplus well under 2:1.
+    instead: Pair rapid GWP growth with proportional quota-share reinsurance cessions for ceding-commission relief, or inject pre-funded statutory surplus before NWP-to-surplus nears 2.5:1.
     why: Under SAP, customer acquisition costs and commissions must be expensed immediately when a policy is bound, while collected premiums are locked into the Unearned Premium Reserve (UPR) liability and recognized as revenue only proportionally over the policy term. Faster growth widens this upfront expense-to-earned-revenue gap, directly eroding statutory surplus until NWP-to-surplus breaches 3:1 regulatory ceilings.
     proof: SEC S-1 and 10-K filings for Root, Inc. and Lemonade detail how statutory accounting surplus strain from upfront expense recognition vs. deferred UPR forced heavy reliance on quota-share reinsurance cessions (e.g., Lemonade ceding ~55% of written premiums) to relieve surplus strain while scaling.
     src: https://www.sec.gov/Archives/edgar/data/1691421/000104746920003416/a2241721zs-1.htm
@@ -194,7 +236,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring fronting carrier, captive, or full-stack insurer balance sheets relying on unauthorized, certified, or collateralized ILS reinsurers to reduce net liabilities.
+    cue: Schedule F aging report shows paid-loss recoverables nearing 20% over 90 days past due, or collateral files hold unconfirmed non-SVO bank LOCs.
     forbid: DO NOT take statutory balance-sheet credit for reinsurance ceded to unauthorized or unrated collateralized vehicles without NAIC SVO-qualified evergreen LOCs or compliant trusts, or let authorized reinsurer recoverables age past 90 days.
+    unless: "Reinsurance is placed strictly with fully authorized, un-delinquent reinsurers keeping over-90-day overdue recoverables well below Schedule F's 20% slow-payer trigger."
+    instead: Back unauthorized cessions with NAIC SVO-qualified evergreen LOCs or compliant Regulation 114 trusts, and collect or commute authorized recoverables before 90 days past due.
     why: "Under NAIC Schedule F, any uncollateralized recoverable from an unauthorized reinsurer triggers a 100% dollar-for-dollar liability provision directly reducing statutory surplus. Furthermore, under the Schedule F slow-payer rule, if more than 20% of an authorized reinsurer's paid-loss recoverables exceed 90 days past due, the penalty cascades across all recoverables from that reinsurer, vaporizing statutory surplus overnight."
     proof: NAIC Schedule F (Provision for Reinsurance) mandates a 100% dollar-for-dollar statutory surplus charge for unsecured recoverables from unauthorized reinsurers, sliding-scale collateral penalties for Secure-1 through Secure-6 certified reinsurers, and sweeping penalties across all recoverables from an authorized reinsurer if >20% of its paid-loss recoverables are >90 days overdue.
     src: https://www.botminds.ai/solutions/reinsurance-recoverables-management/schedule-f-penalty-reinsurance
@@ -205,7 +250,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating a holding-company structure with licensed U.S. insurance subsidiaries funded by venture equity or parent-level debt.
+    cue: Parent treasury model assumes surplus cash inside a licensed insurance subsidiary can be swept upward to service holding-company debt without prior DOI sign-off.
     forbid: NEVER assume cash or surplus inside a regulated insurance subsidiary is fungible with the parent holding company, or rely on intercompany distributions without accounting for NAIC Holding Company Act extraordinary dividend caps.
+    unless: "The distribution qualifies strictly as an ordinary dividend below the state's 10% surplus/net-gain cap and leaves post-dividend RBC well above Company Action Level."
+    instead: Ring-fence parent operating liquidity outside the carrier, size capital raises for subsidiary-level RBC buffers, and treat intercompany dividends as DOI-gated under the 10% cap.
     why: "State Insurance Holding Company Acts legally firewall regulated carriers from parent holding companies, classifying any 12-month distribution above 10% of prior-year policyholders' surplus or statutory net gain as an extraordinary dividend requiring prior DOI approval. When underwriting losses erode RBC ratios, regulators freeze outbound dividends and block parent-subsidiary cash sweeps, forcing subsidiary receivership even while parent structures remain separate."
     proof: "Under the NAIC Model Holding Company Act adopted across U.S. states, distributions exceeding 10% of Dec 31 policyholders' surplus or statutory net gain from operations require prior regulatory approval; when Bright Health Group and Friday Health Plans breached statutory RBC thresholds, state DOIs firewalled and placed state subsidiaries into receivership and liquidation."
     src: https://www.rgare.com/docs/default-source/investor-relations/10-k-annual-report-2025.pdf?sfvrsn=dab96995_4
@@ -216,7 +264,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Writing personal auto or homeowners lines in California under Proposition 103 prior-approval rate regulation.
+    cue: Carrier accelerates California personal-lines marketing spend while pending CDI rate filings exceed 6.9% and face public intervenor petitions.
     forbid: DO NOT scale personal auto or homeowners GWP aggressively in strict prior-approval jurisdictions like California on the assumption that claims inflation or telematics learnings can be rapidly repriced.
+    unless: "Filed rate increases remain under California's ~6.9% intervenor-hearing threshold and rely strictly on approved Prop 103 class-plan rating factors."
+    instead: Pre-bake multi-year rate-approval lag and catastrophe load into initial California pricing, throttle growth in underpriced zips, and diversify into file-and-use states.
     why: Prop 103 mandates explicit California DOI approval before any rate hike takes effect, restricts core telematics rating factors, and exposes rate requests crossing ~6.9%–7% to public intervenor challenges—with insurers legally forced to reimburse intervenor legal fees upon substantial contribution. Multi-month to multi-year approval backlogs lock carriers into underpriced policies while repair inflation and wildfire reinsurance costs surge.
     proof: "Root's SEC Form 10-K explicitly flags California Proposition 103 prior-approval delays, telematics rating-factor restrictions, and public intervenor processes as material barriers to rate adequacy; California rate increases crossing the ~6.9%–7% threshold trigger public notice and intervenor hearings that delay filings for months or years."
     src: https://ir.joinroot.com/static-files/9a44f4f3-7642-4b0e-b39e-b06acd5503e0
@@ -227,7 +278,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an agency or dev shop accepts an enterprise MSA excluding IP indemnity or consequential damages from its Limitation of Liability cap.
+    cue: Enterprise customer redlines the MSA Limitation of Liability section to carve out indemnification obligations from the dollar cap while citing standard E&O minimums.
     forbid: NEVER sign an enterprise MSA carving out IP indemnification from your liability cap on the assumption that E&O insurance will absorb it.
+    unless: The E&O policy contains a verified manuscript endorsement explicitly covering third-party contractual IP indemnities up to the uncapped MSA exposure limit.
+    instead: Subject IP indemnification to the general MSA Liability Cap (or a supercap matched to E&O sublimits), require insurer-approved defense control, and bind IP-infringement riders.
     why: "E&O policies insure professional negligence up to $1M-$5M sublimits and routinely exclude liabilities assumed strictly via contractual indemnity or MSA clauses that strip the insurer's defense control, leaving the agency's balance sheet uninsured."
     proof: Agency MSA and E&O coverage analyses document that standard $1M-$5M E&O policies carry contractual-liability exclusions denying coverage for uncapped IP indemnities assumed solely by contract above common-law negligence.
     src: https://www.caunsel.com/guides/how-to-draft-customer-master-services-agreement-limitation-of-liability-clause-n
@@ -238,7 +292,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Operating a blue-collar, light-industrial, or PEO staffing business under high-deductible or self-insured workers' compensation programs."
+    cue: "Actuarial reserve review shows open long-tail workers' comp claims creeping upward while the insurer requests an off-cycle collateral true-up letter of credit."
     forbid: "DO NOT model self-insured or high-deductible workers' compensation purely as income-statement expense without reserving for carrier collateral calls."
+    unless: Coverage is structured as guaranteed-cost insurance with zero deductible, zero retrospective premium adjustment, and zero collateral-posting obligations.
+    instead: Stress-test revolving credit capacity against worst-case actuarial IBNR development and maintain dedicated restricted liquidity or surety lines sized for collateral escalations.
     why: Insurance carriers and state regulators require restricted cash trusts, surety bonds, or revolving-credit letters of credit to collateralize long-tail claim liabilities against insolvency; adverse loss development on open and Incurred But Not Reported (IBNR) claims triggers simultaneous earnings charges and tens of millions in sudden collateral calls that consume revolver capacity.
     proof: TrueBlue, Inc. Form 10-K (FY2024) discloses restricted cash/investments in special-purpose trusts (Bank of New York Mellon) and credit-facility letters of credit, with total collateral commitments shifting by $24.5 million in FY2024 and $25.2 million the prior year; Barrett Business Services (BBSI) 10-K similarly flags adverse loss development on captive IBNR reserves.
     src: https://investor.trueblue.com/sec-filings/annual-reports/content/0000768899-24-000043/0000768899-24-000043.pdf
@@ -249,7 +306,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Obtaining payment and performance bonds for commercial or public construction projects under standard surety indemnity agreements
+    cue: Standard surety GAI package arrives with spousal signature lines and a unilateral collateral-security-upon-demand clause prior to any adjudicated loss.
     forbid: NEVER execute a surety General Agreement of Indemnity with a collateral security clause without understanding that the surety can demand upfront cash before any loss is paid
+    unless: The surety accepts a corporate-only indemnity limited strictly to bonded project cash flows with explicit deletion of unilateral collateral-security and personal-asset clauses.
+    instead: Negotiate deletion or capping of collateral security clauses, carve out spouse/personal homes from GAI indemnity, and hold liquid dispute reserves before claiming on bonded jobs.
     why: Unlike insurance, suretyship grants absolute recourse; an unresolved subcontractor dispute or owner threat triggers a unilateral collateral demand that freezes corporate working capital and attaches personal homes and bank accounts via joint-and-several personal indemnity.
     proof: U.S. courts routinely grant specific performance of GAI collateral security provisions, compelling corporate and personal indemnitors (including spouses) to deposit liquid cash immediately upon a bond claim or surety insecurity—before the surety pays a single dollar.
     src: https://www.sauerconstructionlaw.com/construction-law-articles/understanding-the-general-indemnity-agreement-an/
@@ -260,7 +320,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Holding standard \"all-risk\" event cancellation insurance for an outdoor festival, sports match, or ticketed gathering"
+    cue: Promoter drafts cancellation press releases citing incoming storm forecasts or weak ticket sales before any government shutdown order or venue closure exists.
     forbid: DO NOT cancel an event preemptively based on weather forecasts, government advisories, or weak sales expecting event cancellation insurance payout
+    unless: "A binding civil-authority order already prohibits the event or an independent on-site weather gauge breaches the policy's exact cancellation threshold."
+    instead: Confirm an objective policy-defined trigger (such as mandatory civil-authority closure or threshold on-site weather measurements) with the broker in writing before canceling.
     why: "Event cancellation policies require an objective physical impossibility or mandatory civil-authority order beyond the insured's control; pulling the plug early out of caution, fear of sparse crowds, or unfulfilled storm forecasts converts an insurable peril into an excluded voluntary cancellation, leaving 100% of sunk costs uninsured."
     proof: "Event cancellation policy analyses (AJG, Roamly, Hunton) show insurers invoke \"disinclination\" and voluntary-cancellation exclusions to deny claims whenever cancellation follows a forecast that misses the venue, rain/wind below strict policy thresholds, or non-mandatory government advisories."
     src: https://www.roamlytravel.com/guides/event-cancellation-insurance
@@ -271,7 +334,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Relying on \"civil authority\" or \"denial of access\" clauses in event cancellation policies to cover municipal shutdowns"
+    cue: Event cancellation binder advertises Civil Authority coverage while the exclusions section silently lists communicable disease, quarantine, or fear-of-loss bars.
     forbid: NEVER assume a government shutdown order triggers event cancellation insurance if the underlying cause of the mandate is an excluded peril
+    unless: The underlying cause of the municipal shutdown order is an explicitly covered peril (e.g., physical venue damage) and the policy contains no overriding exclusion.
+    instead: Audit civil-authority wording against every root-cause exclusion (especially communicable disease) and buy explicit endorsement coverage for pandemic or government closures.
     why: Insurers evaluate the proximate root cause behind a government closure order rather than the order itself; if the municipal mandate stems from an excluded peril such as communicable disease, civil authority coverage is barred while force majeure still leaves the promoter exposed to refund litigation.
     proof: "When the City of Austin mandated SXSW 2020's cancellation, SXSW received zero payout under its cancellation policy due to the communicable disease exclusion and later settled the Bromley ticketholder class action for >$1M while litigating against Chubb in the 5th Circuit."
     src: https://www.musicbusinessworldwide.com/sxsw-disaster-event-admits-it-has-no-insurance-for-coronavirus-cancellation/
@@ -282,7 +348,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting property, marine, or multi-line treaty exclusions for state-sponsored cyber perils and silent-cyber accumulation
+    cue: All-risk property policy includes broad electronic-data coverage while relying solely on a decades-old hostile-or-warlike-action exclusion to cap cyber accumulation.
     forbid: "NEVER rely on legacy \"hostile or warlike action\" exclusions in all-risk property wordings to block nation-state malware or silent-cyber claims"
+    unless: The policy already incorporates a modern stand-alone cyber endorsement or LMA5564-series war-and-cyber-operation exclusion tested for silent-cyber clarity.
+    instead: Replace legacy war exclusions in all-risk property treaties with explicit cyber-operation wordings (LMA5564-LMA5567) specifying clear state-attribution and non-silent-cyber terms.
     why: "Courts strictly construe policy exclusions against drafters and limit \"hostile or warlike action\" to kinetic military conflict, leaving all-risk property insurers and their property-cat reinsurers fully on the hook for billion-dollar state-backed cyber events unless explicit cyber exclusions are inserted."
     proof: In Merck & Co., Inc. v. ACE American Ins. Co., 475 N.J. Super. 420 (App. Div. 2023), the New Jersey Appellate Division affirmed summary judgment for Merck on ~$699m-$700m of disputed $1.4B NotPetya losses across 40,000 computers despite Russian GRU attribution, holding traditional war exclusions require armed military forces; insurers settled confidentially in Jan 2024 days before N.J. Supreme Court oral argument.
     src: https://www.appellatelaw-nj.com/a-hostile-warlike-exclusion-in-an-insurance-policy-does-not-bar-coverage-for-a-cyberattack
@@ -293,7 +362,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring MGA fronting programs backed by unrated collateralized reinsurers or ILS transformers
+    cue: Fronting carrier writes 90%+ ceded volume through an unrated ILS transformer backed by LOCs from banks with no direct verification call or public rating alignment.
     forbid: NEVER operate a 90-100% ceded fronting carrier with unauthorized collateralized reinsurers without reserving capital for immediate NAIC Schedule F non-admitted collateral shocks
+    unless: Reinsurance is ceded to licensed, highly rated domestic reinsurers or backed by verified cash-funded Regulation 114 trusts held at a US qualified financial institution.
+    instead: "Verify bank-issued LOCs directly with the issuing bank's SWIFT/compliance desk, cap unrated collateralized concentrations, and hold surplus buffers for instant Schedule F charges."
     why: "Statutory accounting leaves the fronting carrier 100% legally liable to policyholders; if the reinsurer's security fails regulatory Credit for Reinsurance standards, Schedule F strips the ceded asset credit immediately, wiping out statutory surplus and triggering rating downgrades."
     proof: "KBRA's Aug 2024 analysis of Clear Blue Insurance after the 2023 Vesttoo LOC fraud shows Clear Blue had to place prior-year Vesttoo treaties in run-off, take a $21.1 million provision / Schedule F penalty and credit-loss allowance, open a bank credit line, and accept a $10 million emergency equity injection from owner Pine Brook."
     src: https://www.artemis.bm/news/clear-blue-responded-quickly-and-aggressively-to-limit-vesttoo-impact-kbra/
@@ -304,7 +376,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring collateralized reinsurance through offshore transformer vehicles with US-nexus sponsors or counterparties
+    cue: Term sheet touts Bermuda SAC cell segregation as bankruptcy-proof while the transformer sponsor operates through US offices or Delaware entities.
     forbid: NEVER assume offshore Bermuda Segregated Accounts Company (SAC) transformer cells are insulated from US Chapter 11 automatic-stay freezes during collateralized-reinsurer insolvencies
+    unless: The transformer sponsor and all collateralized cell counterparties are strictly non-US entities with zero US assets, operations, or Chapter 11 jurisdictional nexus.
+    instead: Require segregated assets to sit in US-domiciled Regulation 114 trusts governed exclusively by US insolvency-remote trust law rather than relying solely on offshore SAC cells.
     why: Cross-border insolvency conflicts between US Bankruptcy Code automatic stays and Bermuda Monetary Authority (BMA) / Supreme Court segregated-cell liquidations freeze cell assets, trap ceded premiums, and force multi-year litigation across jurisdictions.
     proof: "In Vesttoo's Aug 2023 US Chapter 11 proceedings, Vesttoo moved to enforce the US automatic stay against Aon's White Rock Insurance (SAC) Ltd. and Joint Provisional Liquidators pursuing Bermuda Supreme Court liquidations over tainted cells ($2.35B invalid LOCs, $136.7M sought premium reparations), delaying cross-border resolution while Clear Blue and Porch Group lawsuits against brokers dragged into 2025."
     src: https://www.artemis.bm/news/aon-and-clear-blue-settle-over-vesttoo-fraud-legal-case-dismissed-with-prejudice/
@@ -315,7 +390,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When completing cyber-insurance underwriting applications or advising MSSP clients on policy warranties.
+    cue: Cyber questionnaire checks Yes for universal privileged MFA while a legacy server or remote-admin console still accepts single-factor logins.
     forbid: "NEVER check \"yes\" on a cyber-insurance MFA attestation based on firewall or email MFA alone while legacy servers or consoles lack MFA."
+    unless: All legacy non-MFA servers are physically air-gapped or explicitly disclosed as scheduled exceptions acknowledged in writing by the cyber underwriter prior to binding.
+    instead: Audit MFA enforcement across every server, RDP endpoint, VPN, and legacy admin console before signing cyber applications, and document any exceptions on the form.
     why: Underwriting questionnaires act as legally binding warranties; even an unintentional mismatch between attesting MFA for privileged access and a single unprotected server lets the carrier sue to rescind the policy void ab initio, refunding only the premium and paying $0 on a ransomware claim.
     proof: "In Travelers Property Casualty Co. v. International Control Services (C.D. Ill. No. 2:22-cv-02145, Aug 2022), Travelers rescinded a $1M CyberRisk policy after a May 2022 Zeon ransomware attack hit an un-MFA'd server despite firewall MFA, leaving ICS with $0 coverage."
     src: https://www.insurancejournal.com/news/national/2022/07/12/675516.htm
@@ -326,7 +404,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When sizing enterprise cyber risk transfer, incident-response retainers, or vendor-breach indemnification caps.
+    cue: Cyber renewal quote arrives with a new LMA5564/LMA5565 endorsement attached while enterprise risk models still assume full ransomware and wiper payout coverage.
     forbid: NEVER assume cyber-insurance policies or Merck v. ACE property precedents still cover wiper malware or supply-chain attacks tied to sovereign states.
+    unless: The policy includes an explicit affirmative buyback for state-attributed cyber operations above the LMA5564 standard threshold with clear attribution-evidence caps.
+    instead: Size incident-response retainers, self-insured retentions, and vendor SLAs assuming LMA5564-style state-backed exclusions apply, or procure affirmative state-cyber carve-backs.
     why: "After Merck v. ACE American rejected legacy physical-war exclusions on $1.4B NotPetya damages, Lloyd's Market Bulletin Y5381 mandated from March 31, 2023 that standalone cyber policies adopt explicit state-backed cyber-operation exclusions (LMA5564–LMA5567) with formal state-attribution clauses, shifting catastrophic systemic losses back onto victims and vendors."
     proof: "Following Merck & Co. v. ACE American Insurance Co. ($1.4B NotPetya claim, settled Jan 2024), Lloyd's Market Bulletin Y5381 mandated effective March 31, 2023 that standalone cyber policies (Risk Codes CY/CZ) include LMA5564A/LMA5565A-style state-backed attack exclusions."
     src: https://algopolis.eu/glossary/cyber-war-exclusion
@@ -337,7 +418,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When architecting dispatch, insurance APIs, and coverage-period telemetry for TNCs or commercial robotaxi services.
+    cue: Dispatch backend logs trip-start only at passenger pickup rather than ride acceptance, leaving a multi-minute deadhead coverage gap in Period 2 telemetry.
     forbid: NEVER configure autonomous or ride-hail fleet telematics without automated state-machine handoffs into $1,000,000 primary commercial liability at dispatch acceptance.
+    unless: The vehicle operates strictly in Period 0 (app offline) or in a non-TNC jurisdiction with lower statutory commercial-dispatch minimums verified by counsel.
+    instead: Bind telematics dispatch-acceptance events directly to an atomic state machine that activates primary $1,000,000 commercial TNC coverage and logs immutable Period 2/3 timestamps.
     why: Statutory TNC frameworks mandate immediate primary $1,000,000 coverage from the exact millisecond a ride request is accepted (Period 2 deadhead en route through Period 3 drop-off); any logging gap or personal-auto P2P exclusion leaves the operator exposed to uncovered statutory liability.
     proof: California Public Utilities Code § 5433(b)(1) requires primary commercial TNC insurance of at least $1,000,000 for death, personal injury, and property damage from ride acceptance through trip completion, while insurers enforce strict P2P/sharing-economy exclusions on underlying policies.
     src: https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/transportation-network-companies/tnc-insurance-requirements
@@ -348,7 +432,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When all-risk commercial property or cyber policies omit explicit cyber-operation exclusions and rely on Cold War-era warlike-action clauses against state-attributed malware
+    cue: Claims counsel cites sovereign attribution news reports to deny a commercial malware loss under an old hostile-or-warlike-action property exclusion.
     forbid: "NEVER rely on traditional \"hostile or warlike action\" exclusions in all-risk property policies to deny coverage for nation-state cyberattacks on commercial targets"
+    unless: A binding cyber endorsement already explicitly excludes all electronic data restoration and business interruption losses caused by malicious code regardless of actor.
+    instead: Draft explicit cyber-operation exclusions (LMA5564-LMA5567) defining state attribution, critical infrastructure triggers, and non-kinetic malware exclusions in property forms.
     why: "Courts strictly construe policy exclusions narrowly in favor of coverage, holding that \"hostile or warlike action\" requires traditional armed-force military combat rather than commercial collateral damage from sovereign-linked malware spread across non-military software"
     proof: "Merck & Co., Inc. v. ACE American Ins. Co., 475 N.J. Super. 420 (N.J. App. Div. May 1, 2023): Appellate panel affirmed summary judgment for Merck on nearly $700M in disputed coverage after NotPetya infected 40,000+ Merck computers via M.E.Doc tax software, ruling \"hostile or warlike action\" requires military action, not mere sovereign ill will"
     src: https://www.appellatelaw-nj.com/a-hostile-warlike-exclusion-in-an-insurance-policy-does-not-bar-coverage-for-a-cyberattack
@@ -361,6 +448,7 @@ walls:
     geo: global
     role: insurance_underwriter_adjuster
     if: "Setting initial and interim case reserves on catastrophic auto, premises, or commercial general liability claims, or reviewing incurred loss triangles built from adjusters' case estimates."
+    cue: Severe BI files stay parked at $50k placeholder reserves past month 9 until plaintiff surgery bills hit
     forbid: "NEVER suppress early case reserves on severe bodily-injury files or \"stair-step\" reserves upward in small reactive increments ($50k -> $100k -> $250k -> $500k) as litigation drags on."
     unless: High-frequency attritional small-claims books with statutory fixed-benefit schedules where ultimate severity is known within days of FNOL.
     instead: Reserve to full probable ultimate exposure at first credible severity indicator (surgical recommendation, brain/spine trauma, high-exposure venue) and audit claim-level reserve velocity so actuaries adjust LDFs for historical stair-stepping lag.
@@ -376,6 +464,7 @@ walls:
     geo: global
     role: insurance_underwriter_adjuster
     if: Adjusting widespread hurricane, convective-storm, hail, or flood claims—or aggregating catastrophe loss occurrences for treaty reinsurance recovery.
+    cue: First-wave contractor bids come in 40% above pre-storm Xactimate sheets while storm dates span 96h
     forbid: "NEVER settle post-catastrophe commercial property scopes off pre-catastrophe local unit-cost sheets, nor lump multi-day weather losses into reinsurance bordereaux without verifying the treaty's exact hours clause."
     unless: Single isolated localized losses occurring outside declared catastrophe footprints with normal regional contractor availability.
     instead: "Apply localized post-catastrophe demand-surge pricing and supply-chain lead-time adjustments to repair estimates, and audit meteorological timestamps of every claim against the treaty's exact hours window (e.g., 72, 168, or 504 hours) before coding event IDs."
@@ -390,7 +479,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Controlling surplus via mean-variance-priced reinsurance to minimize discounted exponential Parisian ruin probability in a classical risk model
+    cue: HJB derivation hits a jump discontinuity in the Hamiltonian at the Parisian excursion boundary, breaking standard Crandall-Ishii comparison steps.
     forbid: DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
+    unless: The HJB Hamiltonian is verified to be continuous across the entire state-control domain so standard viscosity comparison theorems strictly hold.
+    instead: "Prove value-function uniqueness and optimal control characterization using stochastic Perron's method via constructed viscosity sub- and supersolutions."
     why: "The Hamilton-Jacobi-Bellman Hamiltonian exhibits a discontinuity that invalidates standard comparison principle proofs for viscosity solutions, requiring stochastic Perron's method instead."
     proof: "Minimizing the Discounted Probability of Exponential Parisian Ruin via Reinsurance (arXiv:2001.08344v2): proves uniqueness via stochastic Perron's method due to Hamiltonian discontinuity."
     src: http://arxiv.org/abs/2001.08344v2
@@ -402,7 +494,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: A monopolistic reinsurer designing risk-minimizing treaties under asymmetric information across a continuum of insurer types
+    cue: Mechanism-design solver outputs identical full-coverage allocations across all private insurer types when optimizing over quota-share contract parameters.
     forbid: DO NOT offer quota-share reinsurance menus to screen ceding insurers holding private multi-dimensional exposure and VaR risk preferences
+    unless: Insurer risk preferences and loss distributions are fully observable (symmetric information), eliminating the need for incentive-compatible screening menus.
+    instead: Screen private multi-dimensional exposure and VaR risk types using stop-loss reinsurance menus with type-dependent deductibles and endogenous participation thresholds.
     why: Unlike stop-loss treaties that separate participating types via type-dependent deductibles, quota-share contracts fail to screen private risk types and collapse into complete pooling at full coverage.
     proof: "Risk-minimizing reinsurance with adverse selection (arXiv:2504.17468v3): proves quota-share contracts induce complete pooling at full coverage under multi-dimensional VaR screening."
     src: http://arxiv.org/abs/2504.17468v3
@@ -414,7 +509,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Designing optimal reinsurance contracts under adverse selection with VaR preferences and continuous multi-dimensional loss-exposure types
+    cue: Adding change-loss slope parameters to the numerical screening optimizer yields identical expected profit and participation cutoffs as pure stop-loss treaties.
     forbid: DO NOT expand screening reinsurance menus from optimal stop-loss designs to change-loss policies expecting extra reinsurer profit
+    unless: Underlying loss distributions or utility preferences violate the mild monotonicity/convexity conditions under which Breeden-Litzenberger hinge sufficiency holds.
+    instead: Restrict the screening menu to optimal stop-loss contracts with calibrated deductibles and endogenous exclusion thresholds, avoiding superfluous change-loss complexity.
     why: Because optimal indirect utility takes a hinge form via a Breeden-Litzenberger representation with an endogenous market-exclusion threshold, change-loss policies yield no extra profit beyond optimal stop-loss designs under mild conditions.
     proof: "Risk-minimizing reinsurance with adverse selection (arXiv:2504.17468v3): shows change-loss policies add zero profit over optimal stop-loss contracts and leave low-exposure types excluded."
     src: http://arxiv.org/abs/2504.17468v3
@@ -426,7 +524,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Minimizing aggregate capital requirements across n insurers and a representative reinsurer using Range-Value-at-Risk (RVaR)
+    cue: Network optimization minimizes RVaR across independent or negatively correlated portfolios while assuming layer treaties stay socially optimal.
     forbid: DO NOT assume layer reinsurance treaties remain socially optimal under Range-Value-at-Risk without verifying positive risk dependence
+    unless: The regulator or network minimizes pure VaR under monotone pricing, or individual insurer loss distributions satisfy provable positive stochastic-ordering dependence.
+    instead: Verify positive risk dependence via stochastic ordering across all n insurer portfolios before deploying layer reinsurance treaties under RVaR minimization.
     why: While VaR guarantees social optimality of layer treaties with no dependence assumptions under monotone reinsurance pricing, extending optimality to general RVaR breaks unless individual insurer risks are positively dependent through stochastic ordering.
     proof: "Optimal Risk Allocation in Reinsurance Networks (arXiv:1711.10210v1): establishes dependence-free layer optimality for VaR but requires positive stochastic-ordering dependence for RVaR."
     src: http://arxiv.org/abs/1711.10210v1
@@ -438,7 +539,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Evaluating discrete-time risk processes with proportional reinsurance and surplus investment under heavy-tailed claims
+    cue: Numerical root-finder fails to converge on a positive Lundberg adjustment coefficient R when plugged into the Pareto claim-severity moment equation.
     forbid: NEVER apply Lundberg adjustment-coefficient upper bounds to estimate finite-time ruin probability when periodic claims are Pareto-distributed
+    unless: Claim severity follows a light-tailed distribution (such as exponential or gamma) whose moment generating function exists in a positive neighborhood of zero.
+    instead: Compute finite-time ruin probabilities under Pareto claims using exact recursive integral equations or subexponential large-capital asymptotic approximations.
     why: Unlike light-tailed exponential claims where a Lundberg adjustment coefficient exists to bound ruin probability, the adjustment coefficient does not exist for heavy-tailed Pareto distributions, requiring exact recurrence or large-initial-capital asymptotic approximations instead.
     proof: "Ruin probability of a discrete-time risk process with proportional reinsurance and investment for exponential and Pareto distributions (arXiv:1306.3479v2): proves Lundberg adjustment coefficient non-existence for Pareto losses."
     src: http://arxiv.org/abs/1306.3479v2
@@ -450,7 +554,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Modeling lapse-supported life insurance portfolios where insurers cannot observe private mortality risk such as genetic test results
+    cue: Pricing actuary assumes high-risk impaired policyholders will lapse at standard portfolio rates despite an active secondary life-settlement broker market.
     forbid: DO NOT extrapolate small asymmetric-information adverse selection loss estimates to markets with active secondary life-settlement trading
+    unless: Policies carry enforceable anti-assignment clauses or operate in jurisdictions where viatical and secondary life-settlement trading is legally prohibited.
+    instead: Incorporate secondary life-settlement take-up rates into lapse-assumption stress tests and price impaired-policy retention separately from standard healthy-lapse curves.
     why: While direct asymmetric-information losses alone may remain small, a secondary market buys and keeps impaired policies in force instead of letting them lapse, destroying expected lapse gains and multiplying adverse selection losses several-fold.
     proof: "Lapse-supported life insurance and adverse selection (arXiv:2409.01843v1): shows secondary markets prevent high-risk policies from lapsing and increase adverse selection losses by multiples."
     src: http://arxiv.org/abs/2409.01843v1
@@ -462,7 +569,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Structuring capital-injection reinsurance in a perturbed risk model (subordinator claims plus Brownian perturbation) where reinsurer injections trigger only on jumps exceeding a retention level.
+    cue: Solvency model assumes retention-triggered capital-injection reinsurance eliminates equity calls while simulated paths still hit ruin via small oscillatory drifts.
     forbid: DO NOT rely on retention-triggered capital-injection reinsurance to absorb Brownian-oscillation ruin or sub-retention claim deficits without shareholder recapitalization.
+    unless: The risk model has zero Brownian diffusion perturbation and the retention trigger for reinsurer capital injections is set at zero so every deficit is covered.
+    instead: Hold dedicated shareholder equity reserves to absorb continuous Brownian-oscillation ruin and sub-retention deficits, or lower the capital-injection trigger threshold to zero.
     why: Ruin arises from two distinct mechanisms—continuous Brownian oscillations or discrete claim jumps—and the treaty injects capital exclusively when ruin is caused by jumps above the retention threshold, leaving oscillatory ruin and small sub-retention deficits completely uncovered and forcing shareholders to raise equity.
     proof: "arXiv paper \"On Fair Reinsurance Premiums; Capital Injections in a Perturbed Risk Model\" — restricts reinsurer capital injections to ruin events from jumps exceeding the retention level while requiring shareholders to fund small deficits and Brownian-oscillation ruin."
     src: http://arxiv.org/abs/1710.11065v4
@@ -474,7 +584,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Setting the safety loading as a leader reinsurer in a Stackelberg game against a rational follower insurer with power utility selling capital-guaranteed equity-linked products.
+    cue: Equilibrium solver places the follower insurer exactly on the zero-surplus indifference boundary where demand for maximal vs. zero reinsurance is degenerate.
     forbid: NEVER charge the exact theoretical Stackelberg equilibrium reinsurance premium when pricing coverage for power-utility insurers on equity-linked products.
+    unless: The reinsurer and insurer resolve indifference via an explicit side-payment or minimum-volume covenant binding the insurer to full coverage at equilibrium.
+    instead: Price slightly below the theoretical Stackelberg equilibrium safety loading so the power-utility insurer receives a strictly positive incentive to buy full coverage.
     why: In the explicit power-utility Stackelberg equilibrium, the reinsurer selects the highest safety loading at which the insurer can still purchase maximal reinsurance, rendering the insurer strictly indifferent to the reinsurance amount purchased; without discounting below equilibrium, the insurer lacks any strict incentive to buy full coverage.
     proof: "arXiv paper \"Risk sharing in equity-linked insurance products: Stackelberg equilibrium between an insurer and a reinsurer\" — proves insurer indifference at the explicit power-utility Stackelberg equilibrium and recommends charging a discounted premium below equilibrium."
     src: http://arxiv.org/abs/2203.04053v2
@@ -486,7 +599,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Forecasting mortality and pricing longevity risk in high-longevity populations such as Sweden and West Germany where historical residuals exhibit non-stationary drift.
+    cue: Li-Lee residual plots for high-longevity countries show sustained multi-decade widening trends rather than crossing zero, causing consistent under-reserving.
     forbid: NEVER assume country-specific mortality deviations mean-revert in Li-Lee multi-population longevity models when pricing high-longevity clusters.
+    unless: Stationarity tests confirm country-specific mortality deviations around the common factor strictly mean-revert with no persistent unit-root drift.
+    instead: Test country mortality residuals for unit roots via ADF/KPSS checks and switch to non-stationary co-integrated or Hybrid-Lift LSTM longevity models when drift persists.
     why: Mortality residuals in Sweden and West Germany exhibit persistent unit roots—a stationarity paradox marking a systemic break from mean reversion—which causes linear Li-Lee models to systematically misprice longevity risk and trail non-linear Hybrid-Lift forecasts by 17.40% and 12.57% out-of-sample (2012–2020).
     proof: "arXiv paper \"Neural-Actuarial Longevity Forecasting: Anchoring LSTMs for Explainable Risk Management\" — identifies persistent unit roots in Sweden and West Germany mortality residuals and documents 17.40% and 12.57% Li-Lee out-of-sample underperformance (2012–2020)."
     src: http://arxiv.org/abs/2605.06438v1
@@ -497,7 +613,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Negotiating D&O policy language for a business that relies on commercial contracts, vendor agreements, or distributor deals.
+    cue: "D&O binder's exclusions section opens the contract exclusion with based-upon, arising-out-of, or attributable-to any actual or alleged breach of contract."
     forbid: "DO NOT accept a D&O contractual liability exclusion phrased as \"arising out of\" a contract instead of narrow \"for\" breach-of-contract wording."
+    unless: The D&O policy covers solely public-company securities claims or omits a contractual liability exclusion altogether.
+    instead: Negotiate replacement of arising-out-of with narrow for-breach-of-contract wording in the D&O contractual liability exclusion, preserving coverage for tortious counts.
     why: "When a counterparty sues for breach of contract alongside an executive tort claim like pre-deal misrepresentation, broad \"arising out of\" wording lets the insurer exclude the entire lawsuit, whereas \"for\" wording leaves the misrepresentation claim a chance at coverage."
     proof: "Gordon Coyle (The Coyle Group - Business Insurance) cites a distributor suing for breach of agreement plus alleging the president misrepresented the product line: narrow \"for\" wording gives the misrepresentation count a shot, while broad \"arising out of\" wording lets the carrier deny it."
     src: https://www.youtube.com/watch?v=q01Ng0inYME
@@ -508,7 +627,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Insuring leadership at startups, closely held firms, or multi-founder businesses where internal governance disputes are realistic.
+    cue: Cap table shows multiple co-founders holding executive titles while the draft D&O policy carries an unmodified private-company Insured-vs-Insured exclusion.
     forbid: DO NOT bind D&O insurance for a founder-led or partner-owned company without negotiating Insured-vs-Insured carve-backs for co-founder lawsuits.
+    unless: The policy replaces the broad Insured-vs-Insured exclusion entirely with a narrower Entity-vs-Insured exclusion limited strictly to company-brought suits.
+    instead: Add an explicit co-founder/past-insured carve-back (e.g., for officers terminated over 1-2 years prior or non-participating insureds) to the Insured-vs-Insured exclusion.
     why: Standard Insured-vs-Insured exclusions bar suits between people insured by the policy; when co-founders fall out and a voted-out COO sues the company and remaining partner, the ousted officer is an insured and the entire claim gets excluded unless carved back.
     proof: Gordon Coyle (The Coyle Group - Business Insurance) gives the example of two co-founders having a falling out where the voted-out COO sues his former partner and the company—an internal suit excluded under Insured vs. Insured unless explicitly carved back.
     src: https://www.youtube.com/watch?v=q01Ng0inYME
@@ -519,7 +641,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating D&O policy terms for companies with outside shareholders, regulatory exposure, or downside insolvency risk.
+    cue: D&O renewal proposal omits explicit carve-backs for derivative plaintiffs, whistleblowers, and bankruptcy trustees inside the Insured-vs-Insured clause.
     forbid: DO NOT bind a D&O policy without confirming Insured-vs-Insured carve-backs for shareholder derivative suits, whistleblowers, and bankruptcy trustees.
+    unless: The policy provides dedicated Side-A DIC coverage or an Entity-vs-Insured form that already exempts derivative, whistleblower, and bankruptcy-trustee claims.
+    instead: Request explicit Insured-vs-Insured carve-backs for shareholder derivative actions, statutory whistleblower claims, and bankruptcy-trustee suits before binding.
     why: "Without explicit carve-backs, derivative suits brought on the company's behalf, insider whistleblower actions, and claims filed by a bankruptcy trustee if the company fails can trigger the Insured-vs-Insured bar and strip executives of coverage."
     proof: Gordon Coyle (The Coyle Group - Business Insurance) highlights that good D&O policies carve back shareholder derivative suits, whistleblower claims, and bankruptcy trustee claims if the company goes under—and stresses that all of these are negotiable if asked for.
     src: https://www.youtube.com/watch?v=q01Ng0inYME
@@ -530,7 +655,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Placing D&O coverage for venture-backed, PE-backed, or closely held companies where major investors appoint board directors.
+    cue: VC or PE term sheet grants a board seat while the D&O policy carries standard Insured-vs-Insured wording with no investor-director carve-back.
     forbid: NEVER assume investor lawsuits are covered by D&O when an investor holds a seat on your board without checking the Insured-vs-Insured carve-back.
+    unless: The policy uses an Entity-vs-Insured exclusion or contains an explicit major-shareholder / investor-director exception in the Insured-vs-Insured section.
+    instead: Negotiate an explicit Insured-vs-Insured carve-back for claims brought by investor-directors or funds they represent acting in their capacity as shareholders.
     why: Although shareholder suits are a core reason D&O exists, a board director is an insured under the policy, so a lawsuit brought by an investor who sits on the board can run straight into the Insured-vs-Insured exclusion unless explicitly carved out.
     proof: Gordon Coyle (The Coyle Group - Business Insurance) flags investor board seats as one of two hidden exceptions to D&O investor-lawsuit coverage, warning that an investor-director triggers the Insured-vs-Insured exclusion.
     src: https://www.youtube.com/watch?v=q01Ng0inYME
@@ -541,7 +669,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When state regulators freeze policy nonrenewals (e.g., capping reductions at 5% annually) after a major catastrophe without allowing risk-adequate pricing
+    cue: National insurers quietly incorporate single-state pup subsidiaries and halt new policy bindings immediately after a multi-year nonrenewal freeze passes.
     forbid: NEVER impose multi-year post-catastrophe nonrenewal caps assuming they lock in diversified national carrier capital rather than triggering subsidiary ring-fencing and exit
+    unless: Carriers can reprice policies simultaneously to full actuarial adequacy and pass through catastrophe reinsurance costs without regulatory delay.
+    instead: Pair any temporary post-catastrophe consumer protections with risk-adequate base rates and reinsurance cost pass-throughs rather than multi-year nonrenewal freezes.
     why: "National insurers refuse to stake multi-state surplus on trapped catastrophe risk, splitting off thinly capitalized single-state \"pup\" subsidiaries and halting new business—leaving local homeowners dependent on fragile domestic carriers and a massive state residual pool"
     proof: "Florida post-Andrew 5%/year nonrenewal moratorium (1993–1996, III 2012): National carriers cut Florida market share from 94% (1992) to 18% (Sept 2011) by shifting into single-state \"pups\" (14%) and exiting to domestic startups (45%), while state-run Citizens ballooned 230% from $154.6B (2002) to $510.7B (2011)"
     src: https://www.iii.org/sites/default/files/paper_HurricaneAndrew_final.pdf
@@ -552,7 +683,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When regulators compel carriers to grant fixed percentage discounts for home hardening without permitting risk-reflective base rates or probabilistic wildfire models
+    cue: Carriers suspend new bindings across entire wildfire-exposed zip codes shortly after fixed mitigation discounts are mandated over capped legacy base rates.
     forbid: NEVER mandate uniform mitigation discounts on base property rates that remain capped below actuarially adequate wildfire risk levels
+    unless: Base property rates are already actuarially adequate under forward-looking catastrophe models and discounts match empirically validated loss reductions.
+    instead: Allow forward-looking probabilistic catastrophe models and risk-adequate base rates first so mandatory mitigation discounts reflect genuine marginal risk reduction.
     why: Mandatory discounts further depress already inadequate unit margins on correlated WUI exposures, accelerating full-zip-code carrier withdrawals that push even mitigated homeowners into the undercapitalized residual pool
     proof: "UC Berkeley Haas / Brookings (2026) citing Sproul (2025) & Taylor et al. (2025): California's \"Safer From Wildfires\" mandatory discount regulations created perverse incentives for carriers to pull out of high-risk zip codes completely, while post-moratorium shedding immediately resumed FAIR Plan adverse selection"
     src: https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf
@@ -565,6 +699,7 @@ walls:
     geo: US
     role: insurance_underwriter
     if: Pricing excess casualty or commercial umbrella layers above primary auto, GL, or professional liability policies with exposure to catastrophic injury or commercial fleet operations.
+    cue: Primary BI claims cluster just below policy limits with rising plaintiff attorney retention rates
     forbid: DO NOT price high-attachment commercial excess or umbrella layers ($5M xs $5M and above) by applying static primary severity averages and flat historical Increased Limit Factors (ILFs).
     unless: Captive or fronting layers 100% collateralized by the insured with zero net risk retention by the carrier.
     instead: "Model \"jumper\" claim velocity—the rate at which modest primary BI files breach attachment points under venue inflation—and re-steepen ILF severity tails for non-economic verdict acceleration rather than relying on sparse layer experience."
@@ -580,6 +715,7 @@ walls:
     geo: US
     role: insurance_underwriter_adjuster
     if: Underwriting sprinklered/alarmed commercial properties or adjusting fire, kitchen-hood, or burglary claims on policies carrying a Protective Safeguards Endorsement.
+    cue: Missing central-station test logs, expired hood tags, or unrecorded riser valve shutoffs in the application packet.
     forbid: NEVER assume a commercial fire-protection credit or Protective Safeguards Endorsement (ISO CP 04 11) is satisfied at bind or loss without checking central-station monitoring contracts, inspection tags, and temporary impairment shutoff logs.
     unless: Policies without a Protective Safeguards Endorsement where safety-system maintenance is only an underwriting risk-control recommendation rather than a condition precedent.
     instead: "Require current UL/NFPA inspection tags and active central-station monitoring proof before applying protective credits, and verify at claim intake whether any sprinkler valve or alarm was shut off for maintenance beyond the endorsement's notice window (typically 48 hours)."

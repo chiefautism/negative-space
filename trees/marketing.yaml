@@ -24,6 +24,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: When a legacy promotional retailer derives most of its revenue from coupons and markdowns and attempts to simplify into honest flat pricing
+        cue: Store foot traffic and unit volume drop abruptly in week one after coupons and markdown tags vanish.
         forbid: NEVER abolish coupons and high-low markdowns overnight in favor of transparent Everyday Low Pricing for deal-conditioned shoppers
         unless: You are launching a brand-new retail banner from scratch targeting price-transparency buyers or executing a multi-year gradual transition with loyalty-locked price guarantees.
         instead: Retain clear reference-price anchors and targeted promotional events while gradually narrowing discount depth on core evergreen SKUs across segmented cohorts.
@@ -40,7 +41,9 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Selling cash-pay GLP-1 weight-loss memberships at MedSpas using compounded semaglutide billed via standard credit-card merchant processors.
+        cue: Ad copy uses generic Ozempic keywords or merchant account reserve holds and goods-not-as-described chargebacks spike past 0.9%.
         forbid: "NEVER market compounded semaglutide/GLP-1 peptides as \"generic,\" \"identical,\" or \"FDA-approved\" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans."
+        unless: Unless prescribing an individualized patient-specific compounded formulation permitted during an active FDA shortage without false brand-equivalence marketing.
         instead: Market only clinician-prescribed, state-licensed 503A/503B compounded formulations with explicit non-FDA-approved disclaimers and medical-necessity documentation, using healthcare-underwritten merchant processors.
         why: "FDA warning letters and state AG deceptive-trade suits over false equivalence claims trigger waves of patient \"goods not as described / unapproved drug\" credit card chargebacks, pushing chargeback ratios past processor thresholds and freezing or terminating merchant payouts."
         proof: "The FDA issued sweeps of warning letters penalizing MedSpas and telehealth clinics marketing compounded GLP-1 drugs as \"generic,\" \"identical,\" or \"FDA-approved\" equivalents to brand-name Ozempic or Wegovy."
@@ -53,6 +56,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Operating in the product development and introduction stages (stages 1–2 of the product lifecycle, e.g., seed-stage startups creating a new market) rather than the mainstream growth phase.
+        cue: Discounted pitch draws bargain hunters asking for missing features instead of urgent early adopters.
         forbid: "Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price."
         unless: You possess a structural 10x unit-cost advantage (e.g., automated AI delivery replacing human services) and are explicitly executing a low-end disruption wedge into underserved non-consumers.
         instead: Target an acutely underserved wedge segment willing to pay full or premium prices for differentiated outcomes, and fund customer acquisition through high gross margins.
@@ -67,6 +71,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When authorizing company instructors or branded personas to appear in major scripted series without supplying or contracting the hero prop.
+        cue: Production signs only a talent appearance release while sourcing your hardware off-contract without script approval.
         forbid: DO NOT clear branded employee talent for scripted television appearances without contractual visibility into how independently procured hardware is depicted.
         unless: The brand explicitly negotiates full cameo/plot-line approval or restricts talent appearances to non-branded personal credits.
         instead: Require written script and prop clearance clauses in talent-release agreements—covering hardware safety, product failure storylines, and termination triggers—before any scripted shoot.
@@ -81,6 +86,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Entering a crowded B2B category dominated by a massive default tool (e.g., Calendly in scheduling).
+        cue: Landing page headline pitches generic feature parity while prospects reply they already use the default tool.
         forbid: NEVER compete head-on with broad feature-parity messaging against a category incumbent holding ~90%+ market share.
         unless: The incumbent has suffered a catastrophic pricing, security, or shutdown event creating a mass horizontal migration wave.
         instead: Carve out an underserved ~5% wedge of buyers who care intensely about a specific neglected dimension (e.g., recipient experience) and win that sub-market cleanly.
@@ -641,6 +647,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When choosing top-of-funnel distribution channels for a monthly subscription SaaS tool
+        cue: Launch posts on X bring quick indie-hacker signups followed by ~20% monthly churn as users hop tools.
         forbid: NEVER rely primarily on building-in-public on X to acquire customers for a recurring B2B or creator workflow SaaS.
         unless: Your actual paying ICP consists of indie hackers, solo SaaS founders, or AI builders who actively buy workflow tools directly on X.
         instead: Invest in channels where non-founder target buyers already hold purchase intent—such as high-intent Google Search, integration marketplaces, targeted cold outbound, or vertical YouTube tutorials.
@@ -657,6 +664,7 @@ stages:
         geo: global
         role: strategy_exec
         if: Running a self-serve SMB SaaS product when large corporate logos offer oversized contracts conditioned on custom features and dedicated support.
+        cue: Procurement sends a 40-page security questionnaire and custom roadmap addendum before signing.
         forbid: NEVER let a profitable self-serve SMB software business chase enterprise whale accounts by accepting bespoke roadmap checkboxes, 42-page security audits, and concierge SLAs.
         unless: Your product exhibits low SMB retention and high seat-expansion economics that mathematically require $50K+ ACVs and enterprise sales from inception.
         instead: Maintain uniform customer sizing so losing any random 10% of accounts never threatens survival, or ring-fence enterprise sales in a completely separate product and org unit.
@@ -673,6 +681,7 @@ stages:
         geo: global
         role: first_time_founder
         if: Entering a local market with zero brand awareness and needing steady referrals without spending on ads.
+        cue: Door-knocking yields polite rejections while neighboring pet, lawn, or property shops serve your exact buyers.
         forbid: NEVER rely solely on cold knocking individual consumers when nearby non-competing businesses already talk to your exact buyers daily.
         unless: Your business sells anonymous online impulse goods with no local or B2B partner ecosystem.
         instead: Visit 10 complementary local businesses this week (such as dog groomers for pet-waste removal or property managers for cleaning) and set up a simple referral swap.
@@ -1006,6 +1015,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When a programmatic mobile or display vendor suddenly delivers installs or signups far below organic or established paid CAC
+        cue: Mobile ad network reports $5 apparent CPAs against $40 historical CAC with zero lift in total installs.
         forbid: NEVER trust an ad network solely because its reported Cost-Per-Acquisition beats your historical baseline by multiples
         unless: Independent server-side attribution and randomized holdout tests confirm real downstream retention, payment, and incremental revenue lift.
         instead: Audit device-level install-to-event timestamps for click-injection/click-spamming patterns and require incremental lift validation plus post-install retention parity before scaling budget.
@@ -1020,6 +1030,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When programmatic display campaigns span hundreds of thousands of long-tail websites with high impression volume and suspiciously cheap clicks
+        cue: Display placement report lists 100,000+ obscure long-tail domains with cheap clicks and near-zero engagement.
         forbid: NEVER assume cutting programmatic display spend or blacklisting 99% of publisher domains will shrink your human audience reach
         unless: Domain-level human viewability audits and cross-device reach curves confirm the long-tail placements carry unique verified humans not already reached via top-tier publishers.
         instead: Enforce strict allowlists of verified, high-attention publisher domains with ads.txt/sellers.json validation and measure incremental human reach rather than raw impression volume.
@@ -1034,6 +1045,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When running TikTok or Instagram paid acquisition campaigns for consumer AI mobile apps with tight CAC-to-LTV unit economics.
+        cue: Ad-set CPA spikes immediately after bumping daily spend >20% or running a single creative without variants.
         forbid: NEVER hand-craft one polished short-form video ad or scale winning ad-set budgets faster than 20% every three days.
         unless: You have proven deep-pocketed LTV margins and duplicate winning ad sets into separate campaigns rather than vertically spiking an active learning-phase budget.
         instead: Ship 10–20 lo-fi hook variations weekly in modular creative testing packs and scale winning ad sets by <=20% per 72 hours (or via clean campaign duplication).
@@ -1048,6 +1060,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When scaling a bootstrapped consumer utility or health-tracking mobile app via paid search and Google Ads.
+        cue: iOS CPI climbs 3-4x higher than target while Android Google Ads conversion parity goes unmeasured.
         forbid: NEVER default 100% of mobile paid user-acquisition spend to iOS without benchmarking Android Google Ads CAC and conversion parity.
         unless: Your app is strictly iOS-only (e.g., Apple HealthKit/WatchKit native dependency) or historical cohort telemetry proves Android net LTV/CAC falls below payback thresholds.
         instead: Run a controlled Android Google App Campaign benchmark test measuring Day-7/Day-30 net ROAS alongside iOS before locking platform budget splits.
@@ -1062,6 +1075,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When launching initial paid ads for a bootstrapped mobile app with an untested creative-to-paywall funnel.
+        cue: Early $50/day U.S. ad tests buy too few clicks to pinpoint which onboarding screen leaks users.
         forbid: DO NOT spend initial paid user-acquisition budgets in saturated Tier-1 U.S. mobile ad auctions before debugging onboarding and paywall conversion in low-CPM markets.
         unless: Your app relies on US-specific localization, regulatory integrations, or cultural context that invalidates non-US onboarding funnel metrics.
         instead: Validate onboarding drop-off, paywall view rate, and trial-start conversion in English-speaking Tier-2/low-CPM geos before unlocking Tier-1 US spend.
@@ -1076,6 +1090,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When scaling consumer subscription mobile apps via Facebook/Meta Ads after validating messaging hooks organically.
+        cue: Viral hook earns rock-bottom CPMs and high thumbstops while hard-paywall conversion sits near zero.
         forbid: DO NOT pause paid Meta ad creatives merely for high CPMs, or scale cheap-CPM viral hooks without verifying paywall ROAS.
         unless: High-CPM impressions fail to clear downstream paywall conversion or net ROAS targets after exiting the learning phase (50+ optimization events).
         instead: Bid and kill creatives strictly on downstream cost-per-trial-start and Day-7/Day-30 predicted ROAS rather than front-end CPM or thumbstop rate.
@@ -1090,6 +1105,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When scaling Google Search campaigns for a subscription compliance or SaaS product with casual curiosity traffic
+        cue: Google Ads hits cheap cost-per-signup while curiosity leads bounce before viewing the payment page.
         forbid: DO NOT optimize Google Ads conversion bidding around free top-of-funnel sign-ups instead of high-intent paywall or payment views
         unless: Monthly paid conversions fall below ~30 events per campaign (starving Smart Bidding) and you pass qualified-lead value weights via Enhanced Conversions.
         instead: Set primary Google Ads bidding goals to server-side checkout-initiated, paywall-reached, or qualified-trial events via Offline Conversion Imports rather than raw free registrations.
@@ -1104,6 +1120,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Allocating paid UA budgets across iOS and Android for a consumer subscription app
+        cue: Android installs flood blended CPI campaigns while D35 download-to-paid lags iOS by nearly 3x.
         forbid: NEVER bid a blended cross-platform CPI ceiling assuming Android installs convert to paid at iOS rates
         unless: Operating primarily in Android-dominant regions (such as parts of Latin America or Southeast Asia) with localized pricing validated per market
         instead: Separate iOS and Android CAC bids by platform D35 download-to-paid conversion while still offering trials on Android where trial-start parity holds
@@ -1119,6 +1136,7 @@ stages:
         stpa: bad_timing
         geo: global
         if: A prospecting creative hits 7-day frequency >= 3.0 concurrent with a >= 15% week-over-week CTR drop, or relies on discount codes to maintain conversion.
+        cue: Contribution margin per ad dollar falls even while platform ROAS stays green and promo-code orders climb.
         forbid: DO NOT let a fatigued Meta hero ad creative keep spending just because platform ROAS still sits above your paper break-even threshold.
         unless: The ad sits inside a small, high-LTV retargeting pool where frequency naturally runs higher with verified incremental lift and zero margin-eroding coupon reliance.
         instead: Trigger a creative refresh at frequency 2.5–3.0 by rotating fresh hooks and angle variants weekly so new assets replace fatigued winners within 3–5 days.
@@ -1135,6 +1153,7 @@ stages:
         geo: global
         role: paid_media_agency_owner
         if: Signing e-commerce growth retainers priced solely at 10–20% of monthly ad spend
+        cue: Account team pitches bigger ad budgets while marginal aMER slides toward breakeven and net CM% erodes.
         forbid: NEVER price performance retainers purely as a flat percentage of gross ad spend without a contribution-margin floor.
         unless: Client runs fixed-budget brand awareness where incremental marginal CM is explicitly excluded by contract.
         instead: Cap spend-linked fees against a brand spend ceiling tied to Contribution Margin (CM) and marginal aMER, or pair a base retainer with CM/profit-gated performance tiers.
@@ -1151,6 +1170,7 @@ stages:
         geo: global
         role: paid_media_agency_owner
         if: Counting pass-through media buys inside top-line agency revenue on P&Ls or M&A buyer decks
+        cue: P&L shows sub-25% gross margin and bloated top-line revenue because client media spend sits above the line.
         forbid: NEVER treat client pass-through ad spend as agency revenue when sizing margins, concentration, or exit multiples.
         unless: Agency operates as a principal media reseller taking genuine inventory risk and spread markup recognized under GAAP net vs. gross rules.
         instead: Strip 100% of pass-through media out to compute Agency Gross Income (AGI / Net Revenue), benchmarking 50–60%+ Delivery Margin and 4x–7x EBITDA multiples strictly off AGI.
@@ -1167,6 +1187,7 @@ stages:
         geo: global
         role: paid_media_agency_owner
         if: Scaling Meta or TikTok spend above $50k/month while shipping fewer than 5–10 net-new ad concepts weekly
+        cue: Ad frequency creeps past 2.5x while 1-2 aging ads swallow over 80% of spend and CPA climbs week over week.
         forbid: NEVER scale paid social budgets on a trickle of ad variations hoping one random batch holds ROAS.
         unless: Running capped local lead-gen or low-frequency retargeting under $5k/month where creative fatigue takes quarters rather than days.
         instead: "Plan output using CTC's Creative Demand Formula (spend delta × carry rate ÷ expected spend per new ad) and ship 12–19+ distinct concepts weekly via dedicated creative strategists."
@@ -1183,6 +1204,7 @@ stages:
         geo: global
         role: paid_media_agency_owner
         if: Paying Meta or Google Ads charges on agency credit cards and invoicing clients Net-30 or Net-60
+        cue: Client invoices age past terms while media spend on one shared agency card nears credit limits.
         forbid: NEVER float client ad spend on agency credit cards or share one master card across client ad accounts.
         unless: Client posts an irrevocable letter of credit or 100% cash escrow upfront covering the maximum billing cycle exposure.
         instead: "Enforce client-side billing inside the client's own Business Portfolio/MCC, or mandate 100% upfront wire funding ('no funds, no ads') isolated per client via dedicated virtual cards."
@@ -1199,6 +1221,7 @@ stages:
         geo: global
         role: paid_media_agency_owner
         if: "Pushing media buyers past 80–85% utilization on underpriced flat retainers to 'grow out of' low profitability"
+        cue: Buyer timesheets top 85% billable while Delivery Margin stays under 45% and campaign QA slips.
         forbid: NEVER try to fix thin agency margins by pushing media-buyer utilization above 80% on low Effective Hourly Rate retainers.
         unless: Temporary 2-week seasonal surge such as BFCM peak week backed by pre-scheduled post-event recovery time.
         instead: Audit Effective Hourly Rate (EHR = retainer ÷ actual delivery hours) monthly against a 3x Average Cost-Per-Hour (ACPH) floor, keeping gross utilization at 50–65% while repricing sub-floor accounts.
@@ -1215,6 +1238,7 @@ stages:
         geo: global
         role: creative_agency_owner
         if: Measuring and incentivizing creative strategists on a 15-25%+ creative hit rate across Meta and TikTok testing sprints
+        cue: Weekly sprint decks fill with minor headline or color tweaks while cold-traffic spend stagnates.
         forbid: NEVER optimize a creative team around maximizing percentage creative hit rate by shipping cautious micro-tweaks instead of high-volume conceptual swings
         unless: Account spends under $10K/month where budget cannot reach minimum statistical conversions across 10+ variants
         instead: Target a 5-15% hit rate on conceptually distinct ads and scale monthly shot volume proportional to spend (~1 new ad per $3,000 monthly spend) so the power law produces true whale winners
@@ -1231,6 +1255,7 @@ stages:
         geo: global
         role: creative_agency_owner
         if: Delivering client batches of 15-25 static or video iterations that share the same visual framing, actor, and narrative arc
+        cue: New ad variants get zero impressions or duplicate-entity throttling days after launch in Andromeda.
         forbid: NEVER count 20 cosmetic color, font, or text-overlay swaps of a single winning template as valid weekly creative volume under Meta Andromeda
         unless: Testing isolated hook swaps on a single proven video body purely to reset first-3-second fatigue rather than satisfy portfolio diversity
         instead: "Ship 6-8 genuinely distinct ad formats and separate emotional angles, personas, and use cases (targeting 20+ conceptually distinct ads/month) so Andromeda's embedding extractor routes each asset to a different buyer pocket"
@@ -1247,6 +1272,7 @@ stages:
         geo: US
         role: dtc_operator
         if: Scaling a $20M-$100M DTC brand and recruiting a Fortune 500 CPG VP of Marketing accustomed to large brand budgets, agency layers, and quarterly planning cycles.
+        cue: New VP requests quarterly planning decks, brand-awareness budgets, and RFP layers before testing a single ad.
         forbid: NEVER hire a legacy Fortune 500 VP of Marketing to lead hands-on DTC performance growth, daily creative testing, and paid social execution.
         unless: Unless the brand is already >$150M+ omnichannel with established internal creative/media operators and hires specifically for national retail trade marketing.
         instead: Keep growth teams lean with generalist operators ($5M revenue/employee benchmark, OpEx <15%) who own creative velocity and CM3 payback, and confine big-brand execs to retail/enterprise expansion if needed.
@@ -1261,6 +1287,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When building ad-fraud defenses against distributed botnets or click farms that target specific search queries and ad slot ranks.
+        cue: Traffic from scattered foreign IPs searches identical English phrases and clicks only the exact third ad slot.
         forbid: DO NOT immediately hard-block or return errors to coordinated click-fraud IPs exhibiting patterned behavior (such as multi-country IPs searching identical English queries and clicking fixed ad positions).
         unless: The automated traffic threatens immediate infrastructure exhaustion (DDoS) or triggers direct variable third-party API/LLM cost per request that cannot be cached.
         instead: Silently sinkhole, tarpit, or serve low-cost cached decoys while logging behavioral telemetry so botnet operators do not detect blocking and rotate IPs or evade fingerprinting.
@@ -1275,6 +1302,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Writing the opening hook lines of a Facebook ad targeting a specific local demographic or user attribute.
+        cue: "Draft primary text opens with 'you' or 'you ladies' followed by an age, health, or neighborhood trait."
         forbid: "NEVER use direct personal attributes or callouts like \"you\" or \"you ladies\" to identify the reader in Facebook ad primary text."
         unless: "Meta's ad policy explicitly permits neutral service-eligibility descriptions that do not assert or imply knowledge of a viewer's personal traits."
         instead: "Frame the hook around the universal situation, city, or third-person persona ('Local Austin homeowners wanting...') rather than directly asserting the viewer's personal attributes."
@@ -1289,6 +1317,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When running paid search campaigns on high-intent infrastructure queries for a sticky developer API SaaS.
+        cue: Month-1 CPA looks underwater against first invoice while cohort retention curves stay flat past month 6.
         forbid: DO NOT kill bottom-of-funnel Google Search ads targeting exact developer-intent keywords solely because initial CPA exceeds short-term month-one LTV.
         unless: Gross-margin payback still exceeds 12 months after factoring verified 12–24 month net dollar retention, or cash runway cannot finance the payback lag.
         instead: Model paid-search ROI against 12–24 month cohort expansion LTV and cap bids at multi-quarter gross-margin payback rather than Month-1 revenue.
@@ -1303,6 +1332,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Scaling a consumer or prosumer subscription app with paid social acquisition in expensive Tier-1 ad auctions
+        cue: US CPMs burn through test budget before any hook stabilizes and free-tier users drop off unmonetized.
         forbid: NEVER launch full-budget US paid social ads or open un-gated free access before calibrating creative hooks in low-CAC markets
         unless: Product relies on B2B multi-seat collaboration where free team trials drive bottom-up expansion.
         instead: Validate ad hooks cheaply in lower-CAC geographies first and gate full app access behind a hard paywall after onboarding value summary
@@ -1319,6 +1349,7 @@ stages:
         geo: global
         role: creative_agency_owner
         if: Launching new UGC concepts or fresh hooks directly alongside mature high-spend winning ads inside an unconstrained Meta CBO / Advantage+ campaign
+        cue: New ads receive under 500 impressions a day while legacy ads consume 90%+ of CBO budget.
         forbid: NEVER evaluate untested creative concepts inside a CBO campaign shared with proven legacy winners without ad-set minimum spend floors or isolated ABO test lanes
         unless: Campaign contains only fresh untested concepts of similar age and no entrenched legacy Post ID with months of conversion history
         instead: Force fair initial impression delivery using dedicated ABO test ad sets or CBO ad-set minimum spend limits during the evaluation window, then graduate winners by Post ID into scaling CBO/Cost-Cap campaigns
@@ -1335,6 +1366,7 @@ stages:
         geo: global
         role: creative_agency_owner
         if: Running peak promotional periods (Black Friday/Cyber Monday or seasonal drops) where the agency expects freshly produced sale-callout ads to outperform evergreen winners
+        cue: Fresh sale-only creatives enter Learning Limited at rising CPMs while proven evergreen ads sit paused.
         forbid: NEVER pause proven evergreen UGC and hero ads during major promo windows like BFCM to force 100% of spend into newly launched sale-only creative
         unless: The promotional offer requires explaining a complex bundle or threshold mechanic that contradicts evergreen pricing claims
         instead: Keep proven evergreen ads competing in the auction alongside sale-banner variants of existing winners, and let the on-site promo offer and landing page carry the conversion urgency
@@ -1351,6 +1383,7 @@ stages:
         geo: global
         role: creative_agency_owner
         if: Diagnosing a sudden rise in CPA or drop in ROAS on a client account and immediately ordering emergency creative replacements
+        cue: Account CPA jumps overnight even though 3-second thumbstop and outbound CTR remain completely flat.
         forbid: NEVER kill or rotate out top-spending ads solely because account CPA spiked or ROAS dipped without verifying whether 3-second hook rate and link CTR actually fell
         unless: 7-day rolling CTR or 3-second hook rate on the individual ad simultaneously fell 20-30% below its week-1 baseline at prospecting frequency >2.5
         instead: Check leading attention indicators (3-second hook rate, hold rate, and link CTR) alongside website uptime, stockouts, homepage edits, and checkout conversion rate before blaming or pausing working ads
@@ -1367,6 +1400,7 @@ stages:
         geo: global
         role: first_time_founder
         if: Your appointment calendar or shop revenue dips unexpectedly next week or next season
+        cue: "Next week's dispatch board shows open gaps while your CRM holds hundreds of unmessaged past buyers."
         forbid: DO NOT panic-buy cold ads or discount coupons during a slow week before messaging your past customers.
         unless: You opened last week and genuinely have fewer than 20 past customers or quotes in your database—then focus on outbound local outreach and Google Maps reviews.
         instead: Send a helpful check-in or seasonal maintenance text/email blast to past customers and unconverted quotes in your CRM before spending a cent on cold ads.
@@ -2071,6 +2105,7 @@ stages:
         geo: KR
         confirmations: 2
         if: Planning organic search acquisition, content marketing, and brand credibility for South Korean B2B or B2C buyers.
+        cue: Brand queries on Naver show zero Blogs, Cafes, or KnowledgeiN posts despite strong .com Google rankings.
         forbid: "DO NOT invest exclusively in Google SEO on an external .com site for South Korea discovery while ignoring Naver's closed content ecosystem."
         unless: Your buyers are strictly Korean software engineers searching English-language API docs or academic papers on Google.
         instead: "Run a dual-engine strategy: pair Google SEO for technical/English dev queries with an active official Naver Blog (2-4 posts/month) and Naver Cafe community presence to capture domestic commercial search."
@@ -2087,6 +2122,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When scaling YouTube influencer sponsorships for a gamified technical or developer product.
+        cue: Coding-only YouTube CPMs surge while creators show stiff, improvised screen captures from text briefs.
         forbid: DO NOT restrict developer-tool influencer sponsorships solely to coding channels or send creators generic text briefs without custom B-roll
         unless: The product is a deeply specialized infrastructure SDK whose only buyers exclusively watch niche engineering tutorials.
         instead: Sponsor adjacent gaming, hardware, and tech-entertainment creators alongside dev channels, supplying a tight visual hook, custom B-roll, and playable sandbox links.
@@ -2101,6 +2137,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Recruiting short-form UGC creators for advice, career, or trust-sensitive B2C products
+        cue: Young lifestyle UGC creators cost more while viewer comments question their real-world career credibility.
         forbid: DO NOT default to young trendy influencers for career or advice UGC when demographic credibility drives clicks
         unless: Your target buyers are Gen Z/early-career consumers seeking peer-level social validation rather than seasoned authority.
         instead: "Match creator age, profession, and on-camera demeanor to the buyer's trusted advisor archetype (e.g., seasoned practitioners or hiring managers) and test demographic cohorts head-to-head."
@@ -2115,6 +2152,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Scaling TikTok and Reels short-form creator distribution for an AI SaaS or consumer product.
+        cue: Mega-creator one-off post delivers polite main-feed views while app signups and referral clicks stay near zero.
         forbid: NEVER spend $20K+ on one-off mega-influencer posts on their main profile instead of recurring UGC on fresh product-dedicated accounts.
         unless: You are running a one-time tentpole launch burst to establish instant social proof for PR or enterprise credibility with whitelisting rights included.
         instead: Seed 10–30 fresh, warmed product-dedicated accounts posting daily iterative UGC hooks under performance-tiered payouts, then whitelist only proven winners.
@@ -2129,6 +2167,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When scaling niche mobile apps like sports or hobby utilities and deciding between founder-posted organic TikToks versus creator-built paid ad assets.
+        cue: Hundreds of founder TikToks stall under a few thousand views with rare viral clips yielding zero retention.
         forbid: NEVER rely on high-volume founder-led organic TikToks as a primary growth engine for hyper-niche consumer apps.
         unless: You are running a small batch of initial test videos yourself solely to discover a winning repeatable format before handing scripts to niche-authentic creators, or the founder is an elite practitioner in that exact hobby.
         instead: Partner with micro-creators who are genuine practitioners inside that sport or hobby niche and distribute native problem-solving clips through their trusted peer voices.
@@ -2143,6 +2182,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Launching a daily consumer web game or interactive utility expecting an existing creator audience to sustain MAU
+        cue: Traffic spikes briefly on each founder post and drops within hours with no result cards shared in chats.
         forbid: NEVER rely on your personal social media follower count as the primary traffic engine for a consumer web app or daily game
         unless: "Your personal audience exceeds hundreds of thousands of daily active viewers whose exact daily habit aligns with the game's core loop."
         instead: Engineer built-in shareable result artifacts (like spoiler-free daily score grids), SEO landing pages, and browser/homescreen re-engagement loops so each user compounds organic acquisition.
@@ -2157,6 +2197,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When recruiting and scaling a TikTok or Instagram Reels creator fleet (10–60+ creators) for mobile app distribution
+        cue: Retainer UGC clips hit 300k views with under 200 likes and negligible app installs.
         forbid: NEVER pay UGC creators fixed retainers or grant blank-slate creative freedom before validating a winning video format yourself
         unless: You are targeting a hyper-niche sport or skill vertical where you lack peer credibility and must co-script initial test formats with 1–2 authentic practitioners.
         instead: Prove 2–3 repeatable hook-and-demo scripts in-house first, then distribute exact shot-by-shot briefs to creators on low base plus view-milestone/CPM performance contracts.
@@ -2173,6 +2214,7 @@ stages:
         geo: global
         role: seo_agency_owner
         if: Signing a technical SEO retainer for a client whose engineering team has zero dedicated sprint bandwidth to deploy recommendations.
+        cue: Technical SEO client declines CMS/repo access and notes engineering sprints are booked for months.
         forbid: NEVER onboard a technical-SEO-heavy client by shipping a 50-page PDF audit or generic Jira backlog without pre-secured developer sprint capacity or direct agency implementation access.
         unless: Unless the engagement is explicitly scoped and priced as a one-off advisory diagnostic with zero retention dependency on traffic growth.
         instead: "Gate onboarding on the 70/30 implementation reality (Aleyda Solis / Gagan Ghotra): secure staging/CMS/edge access, ship merge-ready PRs or exact JSON-LD/Cloudflare snippets, or decouple dev-blocked outcomes from 90-day KPIs inside an agile SEO Sprint (Ryan Stewart / WEBRIS)."
@@ -2187,6 +2229,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Launching a mobile-first paid streaming product that relies on social media buzz to drive organic subscriber acquisition
+        cue: Early beta users complain screenshots of scenes turn solid black, cutting off quote-card and meme sharing.
         forbid: NEVER enforce OS-level DRM screenshot blackouts on a consumer media app to satisfy studio anti-piracy requirements
         unless: Binding studio or rights-holder licensing contracts legally mandate HDCP/FairPlay/Widevine frame-capture blocking as a non-negotiable condition of content distribution.
         instead: Negotiate carve-outs allowing static watermarked screenshots or pre-rendered shareable clip cards with attribution so fans can post memes and reactions natively.
@@ -2201,6 +2244,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Running X (Twitter) organic distribution to sell a niche technical SaaS or developer library
+        cue: A broad meme or hot-take thread crosses 100k views while signups and checkout clicks stay flat at baseline.
         forbid: NEVER optimize developer-tool social posts for broad 1M-view algorithmic virality instead of technical waitlist and open-source channels
         unless: Your product is a mass-market consumer or prosumer AI tool whose actual ICP browses general viral feeds rather than technical forums.
         instead: Publish deep technical benchmarks, reproducible code demos, and GitHub/HN/Discord launch threads that convert niche engineering practitioners directly into waitlist or repo stars.
@@ -2215,6 +2259,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Marketing a consumer AI tool (such as a real-time interview copilot) via raw, real-world short-form video demos
+        cue: Comments erupt into ethics arguments while watch-time completion and non-follower reach spike together.
         forbid: NEVER delete or shy away from polarizing ethical debate in TikTok or Reels comment sections when demonstrating a controversial AI utility
         unless: Your primary buyers are risk-averse enterprise procurement teams or regulated industries where public controversy triggers compliance bans.
         instead: Keep polarizing comment threads open, pin clarifying use-case replies, and reply with follow-up demo videos that harness debate-driven watch time into top-of-funnel reach.
@@ -2229,6 +2274,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Marketing a high-intent niche consumer mobile app on TikTok, Instagram Reels, and Meta Ads
+        cue: Hyper-specific organic clips stall at 300 views yet convert 5-10% of viewers into installs.
         forbid: DO NOT abandon organic short-form channels over low 200-500 view counts or launch paid Meta ads before validating creator UGC hooks.
         unless: You have already run 30+ distinct organic hook formats with zero conversion signal and possess deep paid-acquisition budget for high-velocity Meta creative testing.
         instead: Treat early 200–500 view organic posts as zero-cost hook telemetry, iterate until an organic angle hits 10x baseline views and installs, and only then amplify that winner with paid Meta spend.
@@ -2243,6 +2289,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When relying on Google organic search as the primary $0-to-$10K/month acquisition channel for a utility or education website.
+        cue: Root domain ranks poorly for head terms because the homepage holds under 150 words of hero copy.
         forbid: DO NOT strip a niche SaaS or learning-tool homepage down to minimalist hero copy when targeting high-intent search queries.
         unless: Your primary acquisition comes from paid social, outbound, or direct word-of-mouth rather than organic Google search rankings.
         instead: Keep a crisp above-the-fold CTA while embedding structured, query-matched H2 sections, FAQs, and interactive use-case copy below the fold for search crawlers.
@@ -2257,6 +2304,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When acquiring users for a utility iOS app whose core buyers actively search for specific problem-solving guides rather than impulse-buying from social feeds.
+        cue: Search Console shows thousands of impressions and near-zero clicks on exact problem queries.
         forbid: DO NOT burn early budget on paid social ads or TikTok creator dances for high-intent privacy utility apps while ignoring Search Console impression-without-click gaps.
         unless: Search Console shows zero keyword demand for your problem space and user research confirms buyers only discover the need passively via social feeds.
         instead: Audit Google Search Console for high-impression/low-CTR queries and build targeted problem-solution web guides and comparison pages that funnel intent directly to App Store downloads.
@@ -2271,6 +2319,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When configuring App Store Connect title, subtitle, and keyword metadata for an English-language iOS app targeting US search volume.
+        cue: Secondary US-indexed locales like Spanish (Mexico) sit blank in App Store Connect metadata.
         forbid: NEVER leave secondary App Store localization fields (such as Spanish-Mexico in the US storefront) empty or filled with non-US keywords when targeting US App Store search.
         unless: Your app actively targets and converts genuine Spanish-Mexico native-language search queries in the US storefront at higher incremental ROAS than English keyword slots.
         instead: "Populate the US storefront's secondary indexed localizations (e.g., Spanish-Mexico, Chinese-Simplified) with non-duplicated English target keywords to multiply indexed US search terms."
@@ -2285,6 +2334,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When a technical founder without ad budget or marketing expertise needs compounding organic B2B SaaS pipeline
+        cue: Editorial blog posts sit on page 4 behind high-DR incumbents while KD < 10 tool queries go unserved.
         forbid: DO NOT burn paid ad budget or write generic SEO blog posts when you can ship single-purpose free tools targeting KD < 10 utility keywords
         unless: Each free-tool execution carries high marginal API/GPU COGS without immediate lead/upgrade capture, or keyword research shows zero low-difficulty utility search intent.
         instead: Build and ship 3–5 single-purpose browser utilities targeting low-KD transactional queries (calculators, converters, validators) with contextual CTAs into your paid SaaS.
@@ -2301,6 +2351,7 @@ stages:
         geo: US
         role: first_time_founder
         if: You or a technician wrap up a great job while standing face-to-face with a pleased customer
+        cue: Customer smiles and compliments the tech on-site, yet automated follow-up emails get under 2% review rate.
         forbid: "DO NOT send generic 'please review our company' emails weeks later when you can ask in person for the technician or owner."
         unless: The customer prefers privacy or declines a photo—respect that immediately and still send the direct review link with your name.
         instead: "Ask if they'd leave a Google review mentioning you or the technician by name, snap a quick photo together by the finished work or truck, and text them the direct link on the spot."
@@ -2317,6 +2368,7 @@ stages:
         geo: global
         role: first_time_founder
         if: You are spending 10+ hours a week filming short-form trend videos hoping one viral clip will rescue flat Year 1 sales
+        cue: Reels rack up overseas views and teen comments while local phone inquiries and booked jobs stay zero.
         forbid: NEVER chase viral views on TikTok or Reels as a substitute for targeted buyer outreach and conversion fixes
         unless: Consumer impulse products under $40 whose exact target demographic actively buys straight from in-app short-form video shops.
         instead: Cut broad trend posting and spend that exact time talking to 10 target buyers daily, fixing checkout friction, and serving boring high-intent niches.
@@ -2909,6 +2961,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Operating user retention and email alerts in crypto, fintech, or other high-scam/phishing-sensitive domains
+        cue: Promotional fintech/crypto newsletters trigger rising spam flags and unsubscribes despite catchy subject lines.
         forbid: NEVER send generic marketing newsletters or promotional blasts in high-phishing ecosystems—trigger emails strictly when verifiable monetary value is waiting.
         unless: The user explicitly opted into an editorial research digest hosted on an isolated marketing subdomain separate from transactional auth and wallet domains.
         instead: Restrict primary-domain emails to cryptographically signed, action-triggered notifications (claimable rewards, settlement receipts, or security alerts) with verifiable in-app deep links.
@@ -2923,6 +2976,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When running paid Meta ads to a single-purpose AI content tool like an eBook generator.
+        cue: LLM API costs surge from cold-ad free trials while Meta pixel logs almost zero paid conversions.
         forbid: NEVER gate an AI generator sold via paid cold ads behind a free trial when buyers expect an immediate output.
         unless: The product is an ongoing multi-session workflow SaaS where sustained retention justifies onboarding before monetization, or zero-CAC organic SEO subsidizes the trial.
         instead: Offer an instant low-friction preview or one-time/credit output purchase upfront so cold ad clicks monetize on Day 0 when users expect an immediate result.
@@ -2937,6 +2991,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Marketing a live Regulation Crowdfunding campaign on your company homepage, blog, Meta ads, or email newsletters
+        cue: "Website banner or email pairs 'invest now' promo copy with share price, target raise, or closing date."
         forbid: "NEVER mention your Reg CF raise target, security type, share price, or closing date in promotional website copy or social posts outside the funding portal's communication channel."
         unless: "The communication occurs strictly inside the registered funding portal's own Q&A/updates channel, or is a pre-filing Rule 206 \"Testing the Waters\" post carrying the mandatory SEC disclaimer before Form C is filed."
         instead: "Keep promotional ads strictly within SEC Rule 204(b) \"tombstone\" limits (factual company blurb + bare terms + link to portal) and isolate any offering mention to a dedicated landing page linking straight to the portal rather than your main product website."
@@ -2952,6 +3007,7 @@ stages:
         stpa: wrong_regime
         geo: KR
         if: Designing post-signup onboarding, transactional alerts, and customer retention messaging for South Korean users.
+        cue: Korean user email opens trail transactional receipts while support tickets ask for KakaoTalk updates.
         forbid: NEVER rely on email drip campaigns or WhatsApp/Messenger flows as your primary retention and lifecycle notification channel in South Korea.
         unless: You are delivering formal B2B contract documents, invoices, or multi-party enterprise correspondence to corporate work inboxes.
         instead: Anchor transactional notices on pre-approved KakaoTalk Alimtalk templates (up to 1,000 characters) and build a KakaoTalk Channel friend list for metered FriendTalk promotions, falling back to SMS only on non-delivery.
@@ -2967,6 +3023,7 @@ stages:
         stpa: wrong_regime
         geo: global
         if: Reviewing Steam Next Fest or post-demo analytics where total demo players far exceed post-demo wishlist additions
+        cue: Demo analytics show ~80% of players skip wishlisting while store wishlists from non-players keep climbing.
         forbid: NEVER pull your demo or panic-rewrite your game solely because 75-85% of demo players do not wishlist afterward
         unless: Median playtime collapsing under 5 minutes alongside negative demo reviews signals genuine onboarding failure or crashes rather than normal Steam shopper behavior.
         instead: Evaluate demo performance by total wishlists gained, median playtime by genre, and creator pickup rather than chasing a high demo-to-wishlist ratio
@@ -2982,6 +3039,7 @@ stages:
         stpa: bad_timing
         geo: KR
         if: Sending promotional upsells in KakaoTalk AlimTalk templates or blasting Kakao marketing messages 24/7 across timezones
+        cue: AlimTalk draft embeds promo copy or >40 variables, or Brand Messages queue after 20:50 KST without opt-out.
         forbid: NEVER include promotional copy or >40 variables in Kakao AlimTalk templates, and NEVER send Kakao Brand Messages outside 08:00–20:50 KST or without opt-out labels.
         unless: Holding explicit separate statutory night-time consent from the Korean recipient under Article 50 of the Network Act.
         instead: Send strictly non-commercial order/auth notices via pre-approved AlimTalk templates (~2 business days review via official dealers like NHN Cloud or Solapi) with SMS fallback, and restrict opt-in promotions to Kakao Brand Message within 08:00–20:50 KST.
@@ -2998,6 +3056,7 @@ stages:
         geo: global
         role: outbound_agency_owner
         if: "Provisioning domain and mailbox infrastructure for a client's ongoing monthly outbound volume target."
+        cue: Active sending volume hits 100% of warmed inbox capacity with zero reserve domains warming in backup.
         forbid: NEVER run client outbound at 100% of your warmed mailbox capacity without pre-warmed backup domains sitting in continuous reserve.
         unless: Short-term fixed-window test campaigns where downtime between batches has zero contractual penalty.
         instead: "Provision 1.5x to 2x total sending capacity (Eric Nowoslawski's Domain Flywheel: warm-up -> active -> retire) so burned or throttled domains are instantly swapped with pre-warmed backups at zero downtime."
@@ -3014,6 +3073,7 @@ stages:
         geo: global
         role: outbound_agency_owner
         if: Pushing scraped prospect lists from Apollo, Prospeo, or Clay waterfalls into high-volume Google Workspace or Microsoft 365 sending inboxes
+        cue: Clay waterfall marks catch-all emails valid and initial campaign hard bounces creep above 2-3%.
         forbid: "NEVER launch Clay-to-Smartlead/Instantly cold campaigns using raw scraped lists or default Clay validation without turning on 'Only mark Safe to Send emails as valid' and enforcing a <2-3% hard bounce ceiling."
         unless: Sending low-volume (<50/day) opt-in or warm 1:1 follow-ups from a dedicated corporate relationship inbox.
         instead: De-duplicate and lowercase domains first, run a multi-provider email waterfall (e.g., FullEnrich -> Leads Magic -> BounceBan/Scrubby or Blitz API real-time verification), disable catch-all auto-approval unless verified by catch-all-safe tools like Scrubby/BounceBan, and auto-pause any inbox exceeding a 3% bounce rate.
@@ -3030,6 +3090,7 @@ stages:
         geo: global
         role: outbound_agency_owner
         if: Using LLMs inside Clay or OpenAI API pipelines to generate personalized first lines or tailored pitch ideas at scale
+        cue: AI first lines open with generic LinkedIn school fluff or pitch unbuilt features in client replies.
         forbid: "NEVER deploy generic ChatGPT icebreakers like 'I saw you went to Stanford' or unconstrained AI 'creative ideas' prompts that invent unvetted claims or deliverables."
         unless: A human SDR manually writes and approves every 1:1 email for top-50 whale enterprise accounts.
         instead: Constrain AI outputs strictly to 3 pre-approved value propositions/capabilities, front-load deep business context in the system prompt, hand-write 5-10 few-shot gold examples yourself (never delegate examples to AI/interns), and manually audit the first 50 outputs before sending.
@@ -3044,6 +3105,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Evaluating App-to-Web or Stripe checkout links to save Apple/Google store commissions on a weekly-plan-dominated mobile app
+        cue: Web checkout conversion drops noticeably below IAP and Month-1 cancellations steepen within two weeks.
         forbid: DO NOT migrate weekly-heavy iOS subscription paywalls to web/Stripe checkout solely to bypass the 15–30% App Store fee without measuring net cohort ARPU.
         unless: Unless acquisition originates on web-to-app paid funnels (avoiding store attribution gaps) or targets Android/annual plans where web LTV beats net IAP proceeds.
         instead: A/B test web checkout against native IAP by cohort LTV and drop-off; retain native IAP for weekly-driven mobile flows and reserve web checkout for web-to-app ad funnels or annual offers.
@@ -3060,6 +3122,7 @@ stages:
         geo: global
         role: outbound_agency_owner
         if: Targeting B2B prospects hosted on Microsoft 365 / Outlook using newly registered domains and standard placement seed tests.
+        cue: Seed test reads green at send time, then bounces show 550 5.7.515 or replies vanish after 30 seconds.
         forbid: NEVER trust single-snapshot inbox placement tests alone as proof of Microsoft 365 / Outlook deliverability or launch cold campaigns on brand-new Microsoft tenants at full quota.
         unless: Campaigns segmented exclusively to Google Workspace recipient domains with verified placement and reply telemetry.
         instead: "Use 20-to-30-year aged auction domains with heavy spintax/AI copy variation for Microsoft-heavy lists, respect Microsoft's TERRL onboarding ramp (10% quota days 1-30, 25% days 31-60), and track real reply-rate drops rather than seed tests alone."
@@ -3869,6 +3932,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When market research uses isolated, decontextualized sensory A/B tests to justify reformulating an iconic consumer product.
+        cue: Reformulated drink wins a 1-oz blind sip test while testers leave full 12-oz cans half-finished.
         forbid: NEVER generalize blind single-sip preference tests into full-product replacement decisions without testing full-serving fatigue and brand-attachment loss.
         unless: You are launching a net-new SKU or flavor extension without replacing or altering an existing flagship product that carries habitual brand loyalty.
         instead: Run multi-week in-home full-serving usage trials alongside branded purchase-intent and switching-friction tests before altering any flagship formula.
@@ -3883,6 +3947,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When non-experimental OLS or platform ROAS dashboards report triple- to quadruple-digit returns on broad search campaigns
+        cue: Ad platform claims >1,000% ROAS on broad search while total company orders stay flat when spend shifts.
         forbid: DO NOT evaluate paid-search ROI using observational regressions or post-click attribution windows on active shoppers
         unless: You are targeting strictly non-brand discovery queries with zero prior organic/direct brand intent and have verified no selection bias via an initial geo or time holdout.
         instead: Run randomized geo-split holdouts or keyword-level pause experiments and measure total incremental revenue lift rather than platform-attributed ROAS.
@@ -3897,6 +3962,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When search lift tests prove that pausing ads eliminates a large share of paid clicks and platform click-lift studies look positive
+        cue: Pausing paid search cuts ad clicks 40%+ while total site sessions and revenue drop barely 2%.
         forbid: DO NOT treat statistically verified incremental ad clicks as proof of incremental revenue or conversions
         unless: Your organic search listing and direct navigation links are completely absent or suppressed in the SERP so users have no alternative path to reach your site.
         instead: Measure net total conversions (paid + organic + direct combined) across treatment and holdout geos to isolate true incremental sales from organic-click cannibalization.
@@ -3911,6 +3977,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When running randomized holdout experiments on CPC/CPA or conversion-optimized display and retargeting platforms
+        cue: PSA control arm reaches a completely different user profile and CTR than the action-optimized treatment ad.
         forbid: NEVER use Public Service Announcements (PSAs) as the control arm to measure lift on machine-learning-optimized ad campaigns
         unless: Bidding algorithms are frozen to uniform random impression delivery and the PSA creative matches the exact auction clearing price and demographic targeting.
         instead: Use platform-supported ghost-bidding / predicted-ghost-ads or intent-to-treat counterfactual exposure logging so the control group matches the exact users the ML bidder would select.
@@ -3925,6 +3992,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When finance teams discount in-campaign display ad lift assuming conversions were merely pulled forward from subsequent weeks
+        cue: Display attribution report cuts off on the final campaign day without tracking 2-4 post-exposure weeks.
         forbid: DO NOT assume short-term display ad lift merely steals future baseline sales via intertemporal substitution without measuring post-campaign carryover
         unless: The product is an unexpandable, fixed-frequency necessity where total category consumption per household cannot increase.
         instead: Keep randomized control and treatment geos intact for 4–8 weeks post-campaign and measure cumulative net revenue over the full flight plus carryover window.
@@ -3939,6 +4007,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Scaling a longer free-trial variant that beat a shorter baseline on revenue per install in a split test
+        cue: Global rollout of the longer trial attracts eager trial-starters whose paid conversion drops below test norms.
         forbid: NEVER roll out a winning trial-length A/B test to 100% of traffic without checking paid-acquisition targeting drift
         unless: Applies when traffic is purely organic with fixed intent distribution rather than algorithmically bid-optimized paid social/search campaigns.
         instead: Hold back a persistent control group or monitor post-rollout paid-ad cohort conversion rates across acquisition channels before retiring the shorter trial
@@ -3954,6 +4023,7 @@ stages:
         stpa: bad_timing
         geo: IN
         if: Running Meta Ads for an Indian D2C storefront where 50-70% of checkout volume arrives via Cash-on-Delivery.
+        cue: Ads Manager shows glowing Purchase ROAS while courier RTO and doorstep rejections hit 30-50%.
         forbid: DO NOT fire the Meta Pixel or CAPI Purchase event immediately when a shopper clicks Place Order on an Indian COD checkout.
         unless: Storefronts with >85% prepaid order share where checkout completion closely matches realized delivered revenue.
         instead: Hold COD checkout events server-side (via sGTM or webhook middleware) as a custom COD_Submitted event, and fire the official Purchase or Delivered CAPI event only after WhatsApp/OTP confirmation or 3PL delivery confirmation while feeding RTO_Order back as a negative signal.
@@ -3970,6 +4040,7 @@ stages:
         geo: global
         role: cro_analytics_agency
         if: Evaluating an experiment whose observed variant split deviates from the intended allocation or whose primary KPI shows a surprising double-digit conversion surge
+        cue: Observed traffic split drifts even 0.2% off target or a trivial UI tweak posts an unlikely double-digit lift.
         forbid: "NEVER declare, present, or ship an A/B test winner—especially one showing an unusually large lift—without running an automated Sample Ratio Mismatch (SRM) chi-square check (p < 0.001) and enforcing Twyman's Law"
         unless: Unless an intentional unequal multi-armed bandit ramp is in use, in which case standard fixed-ratio SRM does not apply and inverse propensity weighting must be verified instead
         instead: Halt readout immediately, run a chi-square SRM test at p < 0.001, audit trigger timing, bot bursts, browser-specific crashes, and double-fired conversion pixels before re-running clean
@@ -3986,6 +4057,7 @@ stages:
         geo: US
         role: dtc_operator
         if: Diversifying ad spend beyond Meta into emerging mobile, video, or affiliate platforms where view-through or self-attributed ROAS looks unusually high or low.
+        cue: Platform ROAS looks sensational while overall blended MER and direct-to-checkout sales barely move.
         forbid: DO NOT scale or kill new acquisition channels (AppLovin, TikTok Shop, YouTube) solely on in-platform CPA/ROAS without geo-holdout incrementality testing (iCPA).
         unless: Unless total ad spend is too small (<$50k/month) for statistical power in geo-lift experiments, in which case use blended MER and post-purchase surveys.
         instead: Run controlled geo-lift / holdout tests to measure true incremental CPA (iCPA) and track cross-channel halo lift on Amazon and direct web search before shifting major budget blocks.
@@ -4002,6 +4074,7 @@ stages:
         geo: global
         role: cro_analytics_agency
         if: "Designing a GA4 event taxonomy and custom dimension schema for a high-traffic client whose UI reports show '(other)' buckets or thresholded rows"
+        cue: "GA4 exploration tables collapse rows into '(other)' even while raw BigQuery event exports stay intact."
         forbid: "DO NOT truncate or strip valuable granular dimensions from a client's measurement plan solely to avoid GA4 UI high-cardinality '(other)' row collapsing or reporting thresholds"
         unless: Unless the client has zero engineering/BI capacity to query BigQuery and relies 100% on standard GA4 UI tables, in which case high-cardinality IDs should be pushed to user_id/BigQuery-only parameters rather than deleted from collection
         instead: Preserve full lossless event granularity in the underlying dataLayer and stream all raw events to BigQuery for unthresholded SQL reporting, keeping GA4 UI dimensions lean only where UI exploration is required
@@ -4018,6 +4091,7 @@ stages:
         geo: global
         role: pr_talent_agency
         if: Defending $10K+/month PR or creator campaign retainers during quarterly business reviews with brand CFOs or growth leaders
+        cue: QBR deck leans on fictional EMV multipliers and gross impressions while CFO asks for pipeline lift.
         forbid: DO NOT rely on arbitrary Earned Media Value (EMV) multipliers and gross impressions as primary proof of ROI in quarterly PR or influencer renewal reviews
         unless: Pure regulated-industry brand-awareness or investor-perception mandates where direct conversion tracking is legally or structurally unavailable
         instead: Replace EMV vanity math with sentiment-adjusted share of voice, referral traffic, unique promo/UTM conversion lift, branded-search velocity, and sales-enablement usage metrics tied to client pipeline goals

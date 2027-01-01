@@ -3,7 +3,7 @@
 > **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  
 > Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · **[`data/index.yaml`](data/index.yaml)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)
 
-**`16,048`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,820` `code_provable` [23.8%] + `12,228` `informal_only` [76.2%] · **`4,014` Diamond S3** · **`210`** multi-source confirmed · **`4,270`** `unless:` regime boundaries · **`4,552`** `instead:` structural escapes · **`2,949`** `geo:` regional/market daily-ops tags · **`2,642`** `role:` profession craft tags (209 roles)) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`10,290`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
+**`16,048`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,820` `code_provable` [23.8%] + `12,228` `informal_only` [76.2%] · **`4,014` Diamond S3** · **`210`** multi-source confirmed · **`6,568`** `unless:` regime boundaries · **`6,812`** `instead:` structural escapes · **`4,014`** `cue:` early warning signs · **`2,949`** `geo:` regional/market daily-ops tags · **`2,642`** `role:` profession craft tags (209 roles)) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`10,290`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
 
 ---
 
@@ -52,8 +52,9 @@ No custom CLI, no `pip install`, no embeddings, no MCP server, no ugly escaped J
 ```bash
 git clone https://github.com/chiefautism/negative-space.git && cd negative-space
 
-# 0. Orient in <170 lines (fits always-on agent map budget)
+# 0. Orient in <170 lines (domains + env: kind|hybrid|wicked) & look up exact role:/geo: slugs
 cat data/index.yaml
+rg -i "founder|agency|plumber|hvac|sre|RU|US|CN" data/roles.yaml
 
 # 1. Check Layer 0 deterministic CLI oracles FIRST
 rg -i -C 3 "reentrancy|sql|migration|unsafe|shell" data/oracles.yaml | head -n 45
@@ -225,7 +226,8 @@ negative-space/
 ├── data/
 │   ├── domains/*.yaml       # 85 canonical domain YAML files (16,048 primary-blood walls, Diamond S3 sorted first)
 │   ├── oracles.yaml         # 509 offloaded static-analyzer rules grouped by 36 deterministic CLI tools
-│   └── index.yaml           # Compact always-on map (<170 lines) of every domain, tree & count
+│   ├── roles.yaml           # Exact lookup index of 209 profession role: tags & 29 geo: tags
+│   └── index.yaml           # Compact always-on map (<170 lines) of every domain, env: kind|hybrid|wicked, tree & count
 ├── trees/                   # 15 flagship Experience Trees in native nested YAML (stage -> criterion -> walls[])
 ├── skill/SKILL.md           # Drop-in pure-YAML agent skill (Three-Layer Epistemic Rule + native rg/yq recipes)
 ├── scripts/
@@ -244,6 +246,7 @@ negative-space/
 ```yaml
 domain: cryptography_math_protocols
 pillar: 01-computing-and-math
+env: kind
 title: Cryptographic Protocols, ZK & MPC
 walls:
   - id: CRYPTO-041
@@ -256,6 +259,7 @@ walls:
     stage: 05_zk_circuits_fiat_shamir
     stpa: omitted
     if: Compiling an interactive zero-knowledge proof (Bulletproofs, Plonk, Girault) into a non-interactive proof via Fiat-Shamir.
+    cue: Challenge hash call only absorbs prover commitment bytes while public inputs or VK sit outside the transcript helper.
     forbid: NEVER omit public inputs or initial commitment elements from the Fiat-Shamir transcript hash before deriving challenge scalars.
     unless: Protocol runs interactively with a live verifier sending fresh uniform random challenges after receiving all commitments.
     instead: Bind domain separator, circuit VK, all public inputs, and every round commitment sequentially into a structured transcript (e.g., Merlin/Sponge) before squeezing challenges.

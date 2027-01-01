@@ -1,5 +1,6 @@
 domain: intelligence_osint_counterintel
 pillar: 04-strategy-and-institutions
+env: wicked
 title: Intelligence, OSINT & Counterintel
 focus: Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: Deploying long-distance Quantum Key Distribution (QKD) using weak coherent-state sources and independent reference lasers.
+    cue: QKD transmitter applies active intensity or phase modulation directly to signal pulses while claiming source-side-channel-free MDI security proofs.
     forbid: NEVER modulate coherent-state QKD optical pulses beyond sending-or-not-sending when claiming side-channel-free source security.
+    unless: Every optical side-channel dimension (spectrum, emission time, direction, spatial modes) is proven strictly identical across all modulated signal states.
+    instead: Implement a 3-state no-touch sending-or-not-sending protocol (two phase-randomized weak coherent states plus vacuum) mapped from an ideal source for MDI-QKD security.
     why: Modulating weak coherent pulses risks side-channel leakage across photon frequency spectrum, emission time, propagation direction, and spatial angular momentum; only a 3-state no-touch sending-or-not-sending protocol mapped from an ideal source achieves both source side-channel-free and measurement-device-independent security.
     proof: Practical scheme for long distance side-channel-free quantum key distribution with weak coherent states only (arXiv:1806.01708v1)
     src: http://arxiv.org/abs/1806.01708v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Using E2EE messaging apps with automatic delivery receipts against network-monitoring adversaries.
+    cue: Network captures show small fixed-size server packets returning to the sender within tens of milliseconds after each outbound encrypted message burst.
     forbid: NEVER assume sealed-sender headers hide communication graphs when delivery receipts trigger immediate network responses.
+    unless: All outbound messages and delivery receipts are strictly padded into synchronized constant-rate cover traffic across a multi-hop mixnet hiding packet timing.
+    instead: Disable automatic delivery receipts, pad/batch server responses into constant-rate cover traffic, or route relay traffic through mixnets to mask timing correlations.
     why: Correlating outbound message timestamps with server-relayed receipt bursts reveals who is communicating with whom without breaking encryption.
     proof: arXiv traffic-analysis research on Signal Sealed Sender shows delivery-receipt timing correlations deanonymize sender-receiver pairs across message flurries.
     src: https://arxiv.org/abs/2305.09799
@@ -39,7 +46,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Backstopping cover identities in state administrative, tax, or migration databases.
+    cue: Administrative database query returns a valid passport number paired with zero pre-issuance tax history, blank address fields, or a Do-Not-Provide flag.
     forbid: "DO NOT suppress civil registry histories or attach 'Do Not Provide Information' flags to covert cover dossiers."
+    unless: The cover identity operates strictly outside jurisdictions or counterparties capable of querying or leaking domestic administrative, tax, and border registries.
+    instead: Construct authentic, chronologically continuous civil, tax, and migration histories matching normal citizens rather than blanking fields or adding suppression flags.
     why: Selective suppression acts as a database-query beacon that separates intelligence officers from ordinary citizens with normal multi-year records.
     proof: "Bellingcat showed GRU dossiers had missing pre-issuance histories, blank pages, and 'Do Not Provide Information' markers in leaked databases."
     src: https://www.bellingcat.com/news/europe/2018/09/20/skripal-suspects-confirmed-gru-operatives-prior-european-operations-disclosed/
@@ -50,7 +60,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Publishing sensitive voice or ambient audio recordings requiring location and time deniability.
+    cue: Audio spectrogram reveals a faint 50 Hz or 60 Hz hum and harmonics whose micro-frequency drift tracks regional power-grid logs over the clip duration.
     forbid: NEVER treat EXIF-stripped audio recordings as unattributable when captured near mains power or AC equipment.
+    unless: Recording occurs exclusively on DC-isolated gear in an electromagnetically shielded environment miles from any grid-synchronized AC power source.
+    instead: Record strictly on battery-isolated equipment far from AC mains wiring and lighting, or apply targeted ENF notch filtering and synthetic noise masking before release.
     why: Micro-second power-grid frequency fluctuations bleed electromagnetically into audio tracks, matching public historical grid logs for exact timestamping.
     proof: arXiv and European forensic ENF studies demonstrate inter-grid localization and exact timestamping by matching 50/60 Hz bleed-through to historical grid logs.
     src: https://arxiv.org/html/2502.10011v1
@@ -61,7 +74,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Sanitizing indoor video recordings where audio has been removed to conceal location or time.
+    cue: Rolling-shutter video frames exhibit subtle horizontal luminance banding oscillating at 100 Hz or 120 Hz that persists even after audio stripping.
     forbid: DO NOT omit optical Electric Network Frequency checks on muted video filmed under indoor artificial lighting.
+    unless: Footage is captured solely under flicker-free DC LEDs or natural daylight with zero mains-powered artificial lighting anywhere in the scene.
+    instead: Film exclusively under constant DC-regulated lighting or sunlight, or apply frame-level temporal brightness normalization and sensor-strip scrubbing before release.
     why: "Rolling-shutter CMOS sensors encode subtle illumination flicker from mains-powered lights, preserving the grid's ENF timestamp without audio."
     proof: PubMed/NIH and European forensic research confirms rolling-shutter cameras capture ambient light flicker embedding grid ENF fingerprints in video.
     src: https://publications.jrc.ec.europa.eu/repository/handle/JRC141581
@@ -72,7 +88,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Assessing apparent multi-service consensus across allied agencies on a denied-area threat target.
+    cue: Multiple allied intelligence reports arrive within weeks echoing identical technical quirks or phrasing while citing vague sensitive foreign liaison sources.
     forbid: NEVER treat allied intelligence assessments as independent corroboration when liaison services strip source identities and sub-source chains to protect sources and methods.
+    unless: Partner agencies retain cryptographic or serialized sub-source identifiers confirming zero shared informants, defectors, or intermediary networks.
+    instead: Preserve unique source-chain provenance hashes across liaison sharing and trace every confirming report back to its original sub-source before upgrading confidence.
     why: Multiple allied services unknowingly ingest the exact same unvetted émigré or exile network, circulate finished analysis back to partner capitals without provenance tags, and mistake circular repetition for independent multi-source confirmation—scaling groupthink internationally.
     proof: "The Silberman-Robb Commission (2005, Iraq Conclusion 21 & BW Finding 3) documented that Curveball and two single-report émigré sources were cited in the October 2002 NIE as \"multiple sensitive sources,\" while extensive sharing of source-stripped reporting among allied services produced false international corroboration across U.S. and European assessments despite zero independent verification."
     src: https://govinfo.library.unt.edu/wmd/report/report.html
@@ -83,7 +102,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Assessing an opaque adversary with a documented history of concealment after losing on-site inspection access.
+    cue: Analysts explain away contradicting imagery or physical impossibilities as clever deception without naming any evidence that could falsify the claim.
     forbid: "NEVER invoke an adversary's known denial-and-deception (D&D) capability to dismiss contradicting imagery or engineering evidence as a \"cover story\" without defining observable criteria that could falsify the threat hypothesis."
+    unless: Independent empirical evidence directly proves the specific anomalous structure is a staged decoy rather than merely invoking generalized D&D reputation.
+    instead: Pre-register explicit, observable falsification criteria for the threat hypothesis and treat contradicting physical evidence as disconfirmation unless disproven.
     why: Past deception trauma shifts the burden of proof to proving a negative; once absent or contradictory evidence is automatically reinterpreted as proof of clever concealment, the threat hypothesis becomes unfalsifiable and immune to fruitless searches or physical contradictions.
     proof: "The Silberman-Robb Commission (2005, BW Finding 2 & Conclusions 12–13) showed analysts dismissed 2001 imagery of a solid wall blocking the exact path Curveball claimed mobile BW trailers drove as a temporary Iraqi \"deception\" wall, dismissed Iraq's 1996-declared 81mm rocket specs as a nuclear \"cover story,\" and never once from 1991 to 2003 examined whether Saddam destroyed WMD to escape sanctions."
     src: https://govinfo.library.unt.edu/wmd/report/report.html
@@ -94,7 +116,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Receiving an unexpected downtime alert or connectivity failure on high-risk darknet server infrastructure
+    cue: Critical hidden service drops offline abruptly during normal local waking hours right as hosting alerts prompt urgent manual console login and key entry.
     forbid: DO NOT respond immediately to sudden unexplained production server outages from an unencrypted live workstation without treating the outage as a potential physical-raid synchronization lure.
+    unless: Downtime matches a scheduled provider maintenance window verified out-of-band with no anomalies, and triage occurs from a hardened, non-colocated jump host.
+    instead: "Treat sudden unexplained server downtime as a hostile-raid trigger: avoid plain credential access, enforce hardware FIDO/full-disk locks, and use out-of-band triage."
     why: Law enforcement uses deliberate service outages to force operators to open plaintext credential files, disable screen locks, and authenticate directly into datacenter control panels at the exact moment a physical raid team breaches the residence.
     proof: "United States v. Alexandre Cazes / AlphaBay (E.D. Cal. 1:17-at-00557, July 5, 2017): Law enforcement triggered a service outage on AlphaBay immediately prior to executing arrest and search warrants at Cazes' Bangkok residence; Royal Thai Police, FBI, and DEA found his laptop open and unencrypted in his bedroom logged in as 'Admin' rebooting the hosting datacenter server, yielding all server passkeys and a 'TOTAL NET WORTH' asset spreadsheet."
     src: https://www.justice.gov/d9/press-releases/attachments/2017/07/20/alphabay-cazes_forfeiture_complaint.pdf
@@ -105,7 +130,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Migrating communications to a new closed-loop encrypted handset platform following law-enforcement dismantlement of an incumbent provider
+    cue: Proprietary closed-source handset surges via word-of-mouth right after a competitor takedown while disabling user key inspection or independent builds.
     forbid: DO NOT trust closed-source hardened encrypted communications devices solely because distribution requires vouching by known criminal networks after competitor takedowns.
+    unless: Device firmware and cryptographic protocols are fully open-source, independently reproducibly built, and verified to hold zero vendor-controlled escrow keys.
+    instead: Audit open-source end-to-end cryptographic code, verify reproducible builds independently, and eliminate centralized provisioning or silent-key escrow architectures.
     why: Criminal-only distributor vetting and scarcity pricing create an illusion of security that law enforcement exploits via recruited insiders, turning post-takedown migration waves (3,000 to 9,000 active users) into wholesale plaintext collection via silent master-key BCC routing.
     proof: "Operation Trojan Shield / ANOM (S.D. Cal. 3:21-mj-01948-MSB, May 2021): FBI recruited a CHS (paid $120,000 plus $59,508 expenses) to push Anom through 3 former Phantom Secure distributors (50-device Australian beta scaling to 11,800 total and ~9,000 active devices after EncroChat's July 2020 and Sky Global's March 12, 2021 takedowns); a built-in silent master key BCC'd over 20 million messages from 300+ TCOs in 90+ countries to FBI-controlled iBot servers."
     src: https://www.justice.gov/usao-sdca/press-release/file/1402426/dl
@@ -116,7 +144,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When hostile intelligence services recruit ideological insiders pre-entry and instruct them to exfiltrate secrets without removing paper or media.
+    cue: Sensitive agency skips pre-employment polygraphs required by peers while a cleared analyst reads classified files intensively without printing or exporting.
     forbid: NEVER leave Top Secret intelligence billets exempt from pre-employment polygraphs or rely solely on egress controls to catch memory-based exfiltration.
+    unless: The position holds strictly non-sensitive administrative duties with zero compartmented access to classified human sources, operations, or analytical briefings.
+    instead: Mandate uniform pre-employment TS polygraphs across all cleared intelligence billets, archive exam charts permanently, and pair egress checks with CI vetting.
     why: Adversaries exploit agency-level gaps in pre-employment polygraph coverage to place penetrations at softer targets, where an analyst who memorizes classified briefings and types notes at home leaves zero print, USB, or network egress trace.
     proof: "DOD OIG Report 05-INTEL-18 on Ana Montes (June 16, 2005, Findings 5-6): Recruited by Cuba in late 1984, Montes applied to DIA in 1985 specifically knowing DIA lacked CIA/NSA pre-employment TS polygraphs; she spied 16 years (1985-2001) by memorizing secrets rather than removing docs, and beat a 1994 CSP polygraph whose charts DIA did not retain in perpetuity."
     src: https://nsarchive.gwu.edu/media/15951/ocr
@@ -129,6 +160,7 @@ walls:
     geo: global
     role: private_investigator
     if: Preparing a modern digital handheld camcorder to record evidentiary surveillance footage for litigation or client delivery
+    cue: Timestamp shows on the camcorder LCD during playback, yet exported MP4 files carry a separate subtitle stream or none at all.
     forbid: "DO NOT assume a digital camcorder's on-screen time and date stamp is burned into exported evidentiary video files without running a test export first."
     unless: Dedicated fixed CCTV/bodycam units with hardware-level OSD burn-in enabled and verified on exported MP4/AVI files.
     instead: Verify an exported file on a computer before deployment, record raw time-and-date metadata streams or GPS-synced timestamps, and burn subtitle tracks into a working copy via validated timestamping software (such as Time Stamp It or NLE subtitle extraction) while archiving the untouched native file.
@@ -144,6 +176,7 @@ walls:
     geo: US
     role: private_investigator
     if: Acquiring digital photographs, dashcam footage, or files from physical storage media intended for civil or criminal evidentiary admission
+    cue: Media mounted directly in Windows Explorer shows an updated last-accessed timestamp or a newly created System Volume Information folder.
     forbid: NEVER plug a seized or evidentiary SD card, USB drive, or suspect storage medium directly into a live Windows or host OS without a hardware write-blocker.
     unless: Live volatile RAM acquisition or powered-on mobile logical extraction where physical drive removal is impossible, executed under documented SWGDE live-acquisition protocols.
     instead: Connect source media exclusively through a validated hardware write-blocker (e.g., Tableau or WiebeTech), acquire a bit-stream forensic image (E01 or raw dd) preserving unallocated/slack space, immediately verify matching SHA-256 or SHA-512 hashes between source and image, and perform all review strictly on working copies.
@@ -159,6 +192,7 @@ walls:
     geo: global
     role: executive_protection
     if: "Building the medical advance plan for an executive protection detail ahead of a principal's travel or public appearance"
+    cue: Advance packet lists only drive time to the nearest clinic or ER without verifying trauma center level, cath lab, or helipad.
     forbid: NEVER designate the closest GPS clinic or community emergency room as an executive protection medical evacuation destination based solely on shortest drive time.
     unless: Immediate catastrophic hemorrhage or airway collapse where a pre-briefed stabilization stop is required en route solely for damage-control resuscitation before trauma transfer.
     instead: "Identify and vet the nearest 24/7 Level 1 Trauma Center (or highest-capability regional trauma, stroke, and cardiac catheterization facility), physically drive the evacuation route during the principal's movement window, verify dedicated ambulance/emergency bay entrances, and pre-clear patient intake, insurance, or foreign-national documentation protocols."
@@ -174,6 +208,7 @@ walls:
     geo: global
     role: executive_protection
     if: Executing an airport and Fixed-Based Operator (FBO) advance for a principal arriving or departing via private aircraft
+    cue: "Tail-number flight plan lists a different FBO ramp or passenger lounge than the principal's calendar, or tailwinds push ETA 45 minutes early."
     forbid: "DO NOT rely on the principal's personal itinerary to identify a private aviation arrival FBO or assume planeside motorcade pickup is permitted without verifying with aircrew and FBO staff."
     unless: Commercial terminal arrivals handled through pre-cleared airport authority VIP tarmac-escort programs with written gate confirmation.
     instead: "Obtain the aircrew's official Trip Sheet and join crew-to-FBO email threads, reconcile time-zone conversions, meet General Aviation staff on-site to verify tarmac escort vs terminal parking-lot transfer rules (such as Teterboro, NJ FBOs that shuttle passengers straight to parking lots), confirm driver airfield licensure, and stage vehicles at least 60 minutes prior to ETA."
@@ -188,7 +223,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Dimensioning multi-antenna cognitive emitters and IRS arrays under imperfect primary-user CSI while enforcing QoS and interference caps.
+    cue: Robust beamforming solver returns frequent infeasibility flags whenever CSI error radii increase despite adding extra transmit antennas or IRS elements.
     forbid: DO NOT scale secondary-transmitter antenna counts or IRS phase-shift elements arbitrarily without balancing channel feasibility rates.
+    unless: Perfect CSI is available with zero estimation error, or primary-user interference caps are slack enough that worst-case channels stay feasible.
+    instead: Jointly optimize secondary-transmitter antenna counts, IRS phase-shift size, and robust beamforming margins against measured CSI error bounds before deployment.
     why: Under CSI uncertainty, the number of transmit antennas at the secondary transmitter and phase shifts at the IRS directly govern a trade-off between minimum total transmit power and channel realization feasibility rate; uncalibrated sizing causes optimization infeasibility under interference limits.
     proof: Robust Beamforming Design for Intelligent Reflecting Surface Aided Cognitive Radio Systems with Imperfect Cascaded CSI (arXiv:2004.04595v4)
     src: http://arxiv.org/abs/2004.04595v4
@@ -200,7 +238,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Entering passwords or authentication secrets on smartphones without power side-channel mitigations
+    cue: Unprivileged background app polls battery current/power sysfs nodes at high frequency whenever soft-keyboard focus enters a password input field.
     forbid: NEVER assume masked mobile password entry hides credential length from co-resident unprivileged code
+    unless: OS hardware/kernel sandboxing completely blocks unprivileged code from reading battery voltage, current, or high-frequency power-consumption telemetry.
+    instead: Isolate or rate-limit power/battery telemetry APIs from unprivileged apps and inject randomized dummy power loads or constant-power masking during credential input.
     why: Unprivileged power consumption traces capture real-time device power fluctuations during authentication input, enabling practical side-channel attacks that guess password lengths and reduce credential search space.
     proof: A Study on Power Side Channels on Mobile Devices (arXiv:1512.07972v1)
     src: http://arxiv.org/abs/1512.07972v1
@@ -212,7 +253,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Operating smartphones in location-sensitive environments where unprivileged apps can read power traces
+    cue: App with zero GPS or network-location permissions continuously reads battery voltage/current sysfs files while the device moves along known transit routes.
     forbid: DO NOT treat revoking OS location permissions as sufficient to block geo-location inference on smartphones
+    unless: Unprivileged processes are strictly barred from accessing any hardware power, current, or voltage telemetry at sub-second or trajectory-revealing resolution.
+    instead: Strip or heavily quantize high-frequency power/battery sensor access for unprivileged apps rather than relying solely on GPS and location permission toggles.
     why: Unprivileged power consumption traces on mobile devices leak operational and environmental state, enabling practical power side-channel attacks that estimate user geo-locations without querying privileged GPS or location APIs.
     proof: A Study on Power Side Channels on Mobile Devices (arXiv:1512.07972v1)
     src: http://arxiv.org/abs/1512.07972v1
@@ -224,7 +268,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: When processing Bitcoin merchant payments or auditing wallet and payment-processor implementations built on the BIP70 standard.
+    cue: Payment-processor implementation accepts unsigned or unauthenticated refund_address fields inside incoming BIP70 Payment protobuf messages.
     forbid: NEVER deploy or rely on standard BIP70 Bitcoin Payment Protocol flows without explicit cryptographic authentication of the customer refund address.
+    unless: Refunds are disabled altogether or authenticated out-of-band via a separate customer-signed cryptographic challenge before returning any funds.
+    instead: Enforce cryptographic signature authentication over the customer refund address inside payment requests, or upgrade to BIP70 successors with authenticated refund binding.
     why: Standard BIP70 omits authentication and secrecy guarantees for the refund address field inside payment requests, allowing an adversary to substitute an attacker-controlled refund address without giving the merchant publicly verifiable evidence of the legitimate payee, enabling refund-redirection attacks.
     proof: "Formal Modelling and Security Analysis of Bitcoin's Payment Protocol (2021) formally verified that BIP70 violates refund address authentication and secrecy security goals, confirming vulnerability to refund attacks."
     src: http://arxiv.org/abs/2103.08436v1
@@ -236,7 +283,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: Bounding distinguishing advantage across multi-step interactive cryptographic systems with transcript and physical leakage traces
+    cue: Security proof adds individual leakage epsilon terms directly across parallel oracle calls instead of bounding the product total-variation distance.
     forbid: NEVER apply an additive composition rule uniformly across both sequential and parallel side-channel leakage steps in interactive protocols
+    unless: Parallel composition involves zero independent side-channel channels (purely sequential single-tape execution) where additive bounds remain tight.
+    instead: Sum morphism defects only across sequential protocol continuations while applying the product-TV bound to parallel side-channel and transcript compositions.
     why: Sequential morphism defects accumulate additively along composed continuations, whereas parallel composition obeys a product-TV bound; conflating the two composition laws misstates the total distinguishing advantage across transcripts and side-channel traces
     proof: "Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — real/ideal emulation theorem establishes additive sequential morphism defects versus a product-TV bound for parallel defects"
     src: http://arxiv.org/abs/2607.03610v1
@@ -248,7 +298,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: Evaluating interactive protocols with session identifiers, adaptive schedulers, and oracle forwarding under nonuniform environments
+    cue: Composable leakage proof invokes a static non-adaptive simulator while allowing the environment to issue adaptive session-scheduled side-channel queries.
     forbid: DO NOT claim composable observer-quotient security against adaptive observers using only non-adaptive emulation bounds without an explicit wrapper construction
+    unless: The adversary is strictly restricted to non-adaptive, static probe schedules fixed entirely before observing any protocol transcript or leakage trace.
+    instead: Construct an explicit adaptive-scheduler wrapper around the observer-indexed experiment and prove emulation bounds hold against adaptive oracle/probe queries.
     why: An adaptive observer can select subsequent leakage probes or scheduling choices conditioned on prior transcript and side-channel observations, bypassing static-observer simulator guarantees unless an explicit wrapper absorbs adaptive choice
     proof: "Observer-Quotient Security: Composable Leakage Bounds for Hidden State Continuations — proves adaptive observer choice must be absorbed by an explicit wrapper construction in observer-indexed experiments"
     src: http://arxiv.org/abs/2607.03610v1
@@ -260,7 +313,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: Computing aggregate sums over private inputs across multiple semi-honest participants in ring or neighbor-passing SMC protocols
+    cue: Ring SMC protocol code passes an unsplit private scalar through a static list of participant IDs across consecutive summation rounds.
     forbid: NEVER execute multi-party secure sum computation with unsegmented inputs and a fixed party neighbor order across protocol rounds
+    unless: All participants use a full zero-knowledge or threshold-homomorphic sum protocol that hides intermediate partial aggregates without neighbor-ring passing.
+    instead: "Split each participant's private input into multiple randomized segments and permute the neighbor-passing order across every protocol round."
     why: "Passing unsegmented private inputs through a static neighbor arrangement lets semi-honest neighboring parties correlate intermediate sums across rounds and infer another participant's private data value"
     proof: Changing Neighbors k Secure Sum Protocol for Secure Multi Party Computation — requires breaking each input into segments and changing neighbor arrangement every round for zero leakage against semi-honest parties
     src: http://arxiv.org/abs/1002.2409v1
@@ -272,7 +328,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: Parameterizing device-independent OT for security parameter lambda under adaptive bidirectional quantum leakage between laboratories
+    cue: Parameter script allocates full budget ell independently to both preprocessing and execution phases without summing cross-window leakage in the entropy bound.
     forbid: NEVER budget the leakage parameter ell independently per device window instead of sharing one total leakage budget across preprocessing and execution windows
+    unless: Bidirectional leakage between laboratories is physically zero during preprocessing so only execution-window leakage exists.
+    instead: Define a single shared total leakage budget ell spanning both preprocessing and execution device windows, and size bounds to Theta(ell + log^2 lambda).
     why: Allocating ell separately per window multiplies cumulative bidirectional leakage across preprocessing and protocol windows beyond what the Theta(ell + log^2 lambda) coordinate error-correction and Fourier bounds can absorb
     proof: Robust and leakage-resilient device-independent oblivious transfer in MiniQCrypt — explicitly specifies that the prescribed total leakage budget ell is shared across all device windows including preprocessing
     src: http://arxiv.org/abs/2610.01421v3
@@ -283,7 +342,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating multiple plausible explanations for ambiguous intelligence where individual clues seem to fit your preferred story.
+    cue: Analytical memo stacks confirming anecdotes for a preferred theory while ignoring or omitting contradictory evidence that fails to fit the narrative.
     forbid: NEVER rank competing intelligence hypotheses by tallying supporting facts instead of building an Analysis of Competing Hypotheses (ACH) matrix to eliminate theories with inconsistencies.
+    unless: Only one physically possible hypothesis exists and every alternative explanation has already been empirically falsified by direct observation.
+    instead: Construct an Analysis of Competing Hypotheses (ACH) matrix listing all viable explanations and eliminate hypotheses based on diagnostic inconsistencies.
     why: Confirming evidence is analytically weak because the same fact is usually consistent with multiple hypotheses; only disconfirming evidence eliminates false theories, so the surviving judgment must be the one with the fewest inconsistencies, not the most confirmations.
     proof: "Stephen Petro explaining Richards Heuer's 1970s CIA Analysis of Competing Hypotheses (ACH) matrix method (hypotheses across top, evidence down side marked consistent, inconsistent, or N/A)."
     src: https://www.youtube.com/watch?v=NMElghTG_kI
@@ -294,7 +356,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When analysts or decision-makers already possess minimum decision-grade data on a complex target and demand more reporting to 'be sure' before concluding."
+    cue: Briefing requests demand dozens more background reports on a target while analytical confidence rises sharply despite flat predictive accuracy.
     forbid: NEVER keep gathering additional variables or intelligence reports once you hold the minimum data needed for a judgment, expecting extra volume to fix accuracy rather than inflate overconfidence.
+    unless: Additional collection specifically targets unresolved diagnostic disconfirmers that discriminate between competing hypotheses rather than piling up confirming trivia.
+    instead: Stop collecting once the ~5 key diagnostic variables are gathered, stress-test the underlying interpretive framework with red-teaming, and seek disconfirming tests.
     why: Beyond ~5 key variables, added data fails to improve accuracy while driving steep overconfidence because a flawed interpretive framework simply filters every new report to reinforce itself—producing catastrophically wrong, high-confidence failures like the 2003 Iraq WMD estimate.
     proof: "Stephen Petro citing Richards Heuer's 'information paradox' study of 8 experienced horse-race handicappers (calibrated at 5 variables, overconfident with flat accuracy at 40 variables) and the 2003 Iraq WMD assessment."
     src: https://www.youtube.com/watch?v=NMElghTG_kI
@@ -305,7 +370,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Producing coordinated multi-agency estimates on disputed scientific, engineering, or proliferation indicators.
+    cue: "Interagency estimate cites most-agencies-assess while burying a specialist lab's technical dissent in a footnote or masking conflicting rationales behind one claim."
     forbid: "DO NOT collapse contested interagency technical assessments into democratic \"most agencies believe\" tallies that equate generalist agencies with the domain's primary technical authority and mask incompatible rationales."
+    unless: All participating agencies independently arrive at the same conclusion using identical, validated technical evidence and transparent shared engineering criteria.
+    instead: Weight primary domain-laboratory technical assessments above generalist votes and display divergent agency rationales explicitly rather than merging them into one headline.
     why: Counting agency votes treats non-specialist entities identically to core technical laboratories, diluting domain dissent; worse, agencies agreeing on a bottom-line headline for mutually contradictory reasons create an illusion of unified proof.
     proof: "The Silberman-Robb Commission (2005, Conclusion 23) found the October 2002 NIE weighted agencies equally (\"FBI has the same vote as the DOE\") on Iraq's 7075-T6 aluminum tubes—muting DOE and IAEA nuclear experts who assessed the 81mm tubes were ill-suited for centrifuges, while concealing that CIA/DIA judged nuclear \"reconstitution\" solely from the tubes whereas DOE rejected the tubes yet backed \"reconstitution\" on unrelated grounds."
     src: https://govinfo.library.unt.edu/wmd/report/report.html
@@ -316,7 +384,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Assessing intercepted industrial dual-use procurements (specialty alloys, tolerances, machine tools) as evidence of covert WMD reconstitution.
+    cue: "Report declares imported tolerances too precise for rockets using only domestic or Soviet baselines without checking the target's actual rocket blueprints."
     forbid: "DO NOT let military-intelligence analysts declare dual-use procurement tolerances \"excessive\" for conventional weapons without checking the engineering drawings of the target's legacy hardware and reverse-engineered foreign baselines."
+    unless: "Verified engineering specs of both the target's legacy weapons and their foreign parent designs are already checked and proven physically incompatible with the tolerances."
+    instead: "Compare seized procurement tolerances directly against engineering blueprints of the target's actual legacy hardware and its non-Soviet foreign design parents."
     why: Analysts accustomed to a legacy adversary standard (e.g., Soviet rockets) assume strict tolerances prove exotic nuclear end-use, overlooking mundane domestic drivers such as bureaucratic fear of rejected batches, storage corrosion, or reversion to non-Soviet foreign blueprints.
     proof: "The Silberman-Robb Commission (2005, Conclusion 14 & Nuclear Case Study) found that U.S. Army NGIC \"rocket experts\" judged Iraq's 7075-T6 aluminum tube tolerances \"excessive\" for rockets while admitting to Commission staff they did not know the specs of Iraq's Nasser 81 rocket, its Italian Medusa parent, or comparable U.S. rockets—whereas ISG found Iraqi engineers tightened specs to fix rocket scatter and storage corrosion under Dr. Huwaysh's punitive pressure."
     src: https://govinfo.library.unt.edu/wmd/report/report.html
@@ -329,6 +400,7 @@ walls:
     geo: global
     role: executive_protection
     if: Designing a vehicle counter-surveillance detection route to determine whether a principal is under hostile mobile surveillance
+    cue: Checkpoint 1 sits within sight of the departure gate or on a multi-lane highway merge where plates and makes cannot be logged cleanly.
     forbid: "NEVER place Surveillance Detection Route (SDR) Checkpoint 1 immediately outside the principal's departure gate or on high-speed highways and congested roundabouts."
     unless: High-security fixed-perimeter exit sweeps specifically hunting static eyeball spotters staged directly outside a compound gate.
     instead: Place Checkpoint 1 far enough down a natural, logical route (e.g., past a signal-controlled turn) so trailing surveillance units settle into formation and complete initial handovers, then cross-reference 8-10 trailing vehicles across 3-4 forced-funnel choke points (narrow bridges, single-lane turns) and designate an Emergency RV if surveillance is confirmed.

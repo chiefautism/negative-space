@@ -23,6 +23,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When screening applicants with incentivized behavioral or integrity questionnaires asking whether breaking rules is ever necessary
+        cue: Candidate scores 100% never-break-rules on screen yet asks zero clarifying questions about edge cases
         forbid: "NEVER score pre-hire self-reports claiming \"rules should never be broken\" as lower misconduct risk than nuanced rule-flexibility answers"
         unless: the screening instrument explicitly controls for faking-good social desirability using validated forced-choice pairings or objective work-sample integrity checks
         instead: Replace transparent yes/no integrity questionnaires with structured behavioral work-samples, reference verification, and forced-choice situational judgment tests calibrated against actual post-hire misconduct.
@@ -37,6 +38,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When recruiting an elite producer or executive out of a tightly coupled team without hiring or reconstructing their supporting cast
+        cue: "Star candidate's case studies rely on named partner specialists they will not bring along to your shop"
         forbid: DO NOT poach a star knowledge worker solo without their complementary working unit even when moving between peer-tier firms
         unless: "the role's output depends purely on portable individual skill and external client relationships rather than specialized internal team routines, tooling, or co-workers"
         instead: "Lift out the star's core complementary working unit (key deputies, domain analysts, or trusted collaborators) together under clear non-solicitation compliance, or explicitly budget 12-18 months for them to rebuild team chemistry."
@@ -51,6 +53,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Hiring employees into California or maintaining legacy employment templates signed out-of-state containing non-compete clauses
+        cue: Offer packet still contains a 12-month non-compete clause or omits the Feb 2024 AB 1076 void notice
         forbid: NEVER retain void non-compete clauses in California offer letters or attempt to enforce an out-of-state non-compete against a California-based employee
         unless: Statutory sale-of-business, partnership dissolution, or LLC dissolution exceptions under Cal. Bus. & Prof. Code §§ 16601-16602.5
         instead: Purge non-compete clauses from employment templates and deliver individualized written voiding notices to covered current and former California employees
@@ -66,6 +69,7 @@ stages:
         stpa: omitted
         geo: US
         if: A placed permanent candidate gets an offer and prepares to resign from their current employer inside a 30-to-90-day placement guarantee window
+        cue: Candidate hesitates when asked for exact resignation script and asks to delay notice until next Monday
         forbid: NEVER celebrate a candidate verbal offer acceptance without running pre-resignation counteroffer inoculation and locking explicit guarantee void conditions in writing
         unless: Unemployed or laid-off candidates who have no incumbent employer capable of extending a counteroffer (though onboarding/first-day no-show check-ins still apply)
         instead: Role-play the resignation and likely counteroffer days before notice—anchoring the candidate to their original push factors—and ensure client agreements void the 60-90 day guarantee if role, manager, or comp changes or invoices go unpaid
@@ -82,6 +86,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: Filtering engineering or product candidates through high-variance single-round coding screens or pedigree-based resume screens.
+        cue: Calibration audit shows passing candidates failing follow-up loops by 1+ point on the 4-point rubric
         forbid: DO NOT treat a single unstructured technical screen or resume brand pedigree (FAANG or elite school) as deterministic hiring signal.
         unless: Unless the role legally requires a specific accredited license or verified regulatory credential.
         instead: Strip pedigree proxies from initial evaluation, score job-representative work samples against calibrated multi-dimension rubrics, and design second-look or multi-signal gates knowing single-interview noise is high.
@@ -98,6 +103,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: A hiring manager, executive, or investor wants to quietly text mutual contacts to check on a finalist without telling the candidate.
+        cue: "Investor offers to text a mutual contact at the finalist's current company before formal reference signoff"
         forbid: "NEVER run unconsented back-channel reference checks touching a candidate's current employer or treat off-the-record hearsay as a secret veto."
         unless: Unless the candidate explicitly authorizes outreach to specific former colleagues from prior employers during late-stage mutual diligence.
         instead: Obtain explicit candidate permission before contacting any shared acquaintance outside their reference list, strictly exclude current-employer contacts, and cross-check any negative signal transparently with the candidate against structured scorecard evidence.
@@ -114,6 +120,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: Closing an employed finalist whose current company has underpaid them or relies heavily on their institutional knowledge.
+        cue: Candidate describes their current boss as a close mentor and cites pay alone as their reason to leave
         forbid: DO NOT wait for a Monday-morning counteroffer call to address retention bids; inoculate the candidate two weeks pre-offer.
         unless: Unless the finalist is unemployed, between contracts, or exiting an office or business unit undergoing shutdown.
         instead: "Uncover what specifically changed in the last 90 days (scope erosion, manager friction, stalled growth), ask explicitly 'When they match our base and offer a promotion on resignation day, how will you respond?', and rehearse their resignation script before offer paper goes out."
@@ -130,7 +137,9 @@ stages:
         geo: global
         role: job_seeker_employee
         if: You reach late-stage interviews at a target company where mutual LinkedIn connections or former colleagues overlap with your past teams
+        cue: After enthusiastic technical rounds, a recruiter suddenly goes quiet for days right after mentioning mutual former colleagues on LinkedIn.
         forbid: "NEVER assume final-round interviewers will only speak to the 2 or 3 friendly references you listed on HR's official form"
+        unless: Your target company enforces strict HR compliance bans prohibiting interviewers from contacting unlisted references without prior candidate consent.
         instead: Pre-brief trusted mutual contacts before interviews, mend cold relationships before exiting past jobs, and expect quiet LinkedIn back-channel checks
         why: Hiring managers routinely bypass curated reference sheets to message former peers off the record; a single lukewarm or bitter back-channel reply silently kills offers without warning.
         proof: r/careerguidance and hiring-manager threads document off-the-record back-channel reference checks via LinkedIn mutuals sinking final-round candidates with zero feedback or explanation
@@ -144,6 +153,7 @@ stages:
         harness: ml_eval_repro
         stpa: omitted
         if: When evaluating counterfactual demographic fairness in LLM or algorithmic resume scoring pipelines that feed ranked candidate shortlists
+        cue: Demographic mean scores match within 1% while top-decile shortlist rates diverge by >15% on tail check
         forbid: DO NOT certify an automated resume ranking system as unbiased using only mean score parity across demographic groups
         unless: decisions are purely binary pass/fail on a calibrated threshold with zero downstream rank ordering or top-k shortlist truncation
         instead: Audit counterfactual demographic fairness at the actual top-k shortlist and selection-rate cutoff thresholds using rank-aware metrics (e.g., NDCG parity or selection-ratio bounds at k), not whole-pool mean scores.
@@ -158,6 +168,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When executives eliminate junior engineering requisitions to capture immediate AI-driven labor savings
+        cue: Junior req count sits at zero for 4 straight quarters while senior reviewers absorb all routine triage
         forbid: DO NOT freeze entry-level engineering hiring for multiple cycles on the assumption that AI coding assistants replace junior pipelines
         unless: the company has a short-term (<12 month) survival cash crunch where immediate burn reduction takes precedence over multi-year senior talent pipelines
         instead: Maintain a disciplined junior engineering intake paired with AI-assisted code review, automated test gates, and structured senior mentorship so your mid-level pipeline never hollows out.
@@ -174,6 +185,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: Scoping an executive or first-time functional head role (e.g., first VP Finance or VP People) that the hiring leader has never managed before.
+        cue: Draft JD mixes contradictory VP tactical tasks and C-suite strategy before any outside peer call
         forbid: NEVER draft the job description or retain an external search firm for a brand-new function before running 2-3 operator calibration calls.
         unless: Unless the hiring leader has previously built, scaled, and managed that exact function at a comparable company stage.
         instead: Run 30-minute calibration calls with 2-3 proven practitioners currently excelling in that exact seat (sourced via investors or peer leaders) to map their actual weekly time split and strategic vs. executional scope before writing the spec.
@@ -190,6 +202,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: "A hiring manager facing delivery pressure pushes to approve an offer despite a panelist's hard 'no' vote or lukewarm loop."
+        cue: "HM schedules a post-debrief 'sell call' to explain away a panelist's hard-no technical concern"
         forbid: "DO NOT let an urgent hiring manager unilaterally override a dissenting 'no' scorecard flag or waive the team hiring bar."
         unless: Unless an executive sponsor invokes a documented formal escalation override and explicitly owns onboarding remediation risk.
         instead: "Assign an independent Bar Raiser outside the hiring team's reporting chain to co-own the debrief, require explicit reconciliation of every 'no' flag (via evidence, follow-up call, or targeted reference), and track 1-year washouts by interviewer."
@@ -206,6 +219,7 @@ stages:
         geo: global
         role: executive_search_partner
         if: "Entering final-round executive interviews where board members or investors offer to \"call someone I know\" off the record about a passive sitting executive"
+        cue: "Board member asks for finalist's current boss's cell number off-thread before formal offer consent"
         forbid: NEVER let board directors or PE operating partners run rogue, uncoordinated back-channel reference calls during the finalist stage.
         unless: Finalist explicitly authorizes a named mutual board contact to be approached after verbal offer alignment is reached.
         instead: Establish a written search-governance rule at kickoff prohibiting unauthorized back-channel calls, and route all investor/board network checks through the lead search partner only after candidate consent at finalist stage.
@@ -222,6 +236,7 @@ stages:
         geo: global
         role: first_time_founder
         if: Choosing between an expensive industry veteran and an inexperienced, sharp, eager applicant for a systemized role
+        cue: Veteran applicant pushes back on step-by-step checklists during interview while demanding extra perks
         forbid: NEVER prioritize corporate pedigree or 20 years of industry experience over coachability and attitude for a first hire.
         unless: The role legally requires a master trade license, heavy machinery certification, or specialized technical mastery you cannot teach in-house.
         instead: Screen for clear communication, positive attitude, and logical problem-solving with mock scenarios—and hire trainable beginners if your SOPs teach the technical steps.
@@ -236,6 +251,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When an interviewer feels a candidate is weak for their own team but suggests placing them on another team.
+        cue: "Interviewer writes 'strong culture fit, maybe another squad' while declining to take them on own team"
         forbid: "NEVER submit a \"Hire, but not for my team\" verdict on an interview debrief; convert it directly into No Hire."
         unless: the mismatch is strictly a narrow domain-specialization gap rather than a general engineering bar issue, and the candidate completes a targeted domain loop for the sister team
         instead: "Enforce a strict binary Hire / No Hire decision against a unified company-wide engineering bar so weak candidates cannot get passed laterally into another manager's queue."
@@ -1234,6 +1250,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: When designing performance calibration rules for specialized 8-to-12-person engineering teams
+        cue: Senior engineers quietly request transfers off top-performing 10-person squads right before annual calibration.
         forbid: NEVER apply fixed team-level forced-distribution curves (e.g., 20/70/10 or 15/70/15) across small or high-density engineering squads
         unless: performance calibration is run at an executive-wide division level (>100-200 employees) strictly as a soft diagnostic signal to audit manager leniency without mandatory per-team failure quotas
         instead: Evaluate engineers against calibrated, role-level competency rubrics across a sufficiently large organization-wide cohort and decouple performance ratings from fixed team-level bottom-tier termination quotas.
@@ -1250,6 +1267,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Operating an Applicable Large Employer (50+ FTE) staffing agency placing variable-hour W-2 temps across rotating client assignments.
+        cue: Payroll tracks 30-hour ACA eligibility per client assignment instead of summing total weekly hours under one EIN.
         forbid: DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
         unless: the worker experienced a qualifying break in service of at least 13 consecutive weeks with zero credited hours of service (or satisfies the IRS rule of parity under 26 C.F.R. § 54.4980H-3)
         instead: "Aggregate all hours across every client assignment under the staffing agency's single common-law EIN in your timekeeping system, enforce automated weekly hour caps below 30 hours per worker, or price ACA health coverage into the bill rate."
@@ -1264,6 +1282,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Structuring counselor pay, overtime classifications, and off-season monetization for day or overnight camps
+        cue: Camp facility stays open past 7 months or off-season 6-month revenue approaches 30%+ of summer peak receipts.
         forbid: NEVER add off-season weekend retreats, after-school programs, or year-round facility rentals to a summer camp legal establishment without testing 29 U.S.C. § 213(a)(3) thresholds
         unless: the off-season activities operate as a genuinely separate legal establishment (distinct physical site or separate entity/books) or total operations still satisfy the 29 U.S.C. § 213(a)(3) seven-month operating window or 33⅓% off-season receipts test
         instead: House off-season retreats, rentals, and after-school programs inside a separate legal entity with distinct payroll and accounting records, or transition camp staff to compliant FLSA minimum-wage and overtime pay.
@@ -1278,6 +1297,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When modeling direct-labor payroll tax burden (67%-75% of bill rate) for multi-year commercial cleaning or manned guarding bids.
+        cue: Bid sheet caps annual SUTA per FTE seat even though W-2 count issued per post exceeds 2-3 hires per year.
         forbid: NEVER price janitorial or security labor burden using steady-state single-employee annual SUTA caps when frontline turnover exceeds 100%.
         unless: annual frontline seat turnover stays below 15% or the client contract explicitly passes through actual statutory payroll-tax variances on an open-book basis
         instead: Model effective SUTA burden per billable seat by multiplying the statutory SUTA rate and taxable wage base by expected annual headcount churn per seat (e.g., 2x-3x base resets at 100%-200% turnover) before locking multi-year fixed rates.
@@ -1292,6 +1312,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When deploying attendance or shift-fill incentives to curb night-shift no-shows among non-exempt hourly guards and janitors working >40 hours.
+        cue: Payroll stub shows flat attendance bonus separate from base while OT prints at exactly 1.5x base rate
         forbid: NEVER pay flat attendance, night-shift, or post-completion bonuses to hourly cleaners or guards without retro-adjusting their FLSA overtime regular rate.
         unless: the bonus qualifies as genuinely discretionary under 29 U.S.C. § 207(e)(3) with no prior promise, announcement, or formula, or the employee worked zero overtime hours during the bonus period
         instead: Configure payroll to automatically recompute the FLSA regular rate across each bonus-earning workweek and pay the true-up overtime delta, or structure incentives as a percentage of total straight-time plus overtime earnings.
@@ -1306,6 +1327,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Launching a venture inside a corporate studio or incubator where a parent conglomerate holds control over governance and internal pricing.
+        cue: Option grant lets parent board set internal FMV and repurchase vested shares at termination without 409A
         forbid: "NEVER structure founding builders' upside inside a corporate incubator solely as discretionary subsidiary options whose strike or exit valuations are controlled by the parent company."
         unless: the corporate parent guarantees independent third-party 409A/fair-market valuation mechanics, transparent liquidation preferences, and contractually locked spin-out vesting acceleration
         instead: Negotiate either direct common-equity spinout caps with fixed repurchase/drag-along floors, cash milestone/exit-multiple bonuses tied to third-party revenue, or an independent external lead investor to price the cap table.
@@ -1320,6 +1342,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Floor managers announce a \"most closes by Friday wins $250-$300\" race and watch participation stall by Tuesday afternoon"
+        cue: Dial velocity in the middle 60% of reps drops after Tuesday lunch once two top closers pull ahead
         forbid: DO NOT run closed-ended winner-take-all leaderboard contests across a multi-tier sales floor to boost weekly output
         unless: every rep competes on an identical lead pool and tenure tier or the contest rewards a controllable activity/conversion lift normalized to individual baseline quotas
         instead: Structure spiffs around tiered individual quota-attainment thresholds, paired/random team brackets, or lottery tickets earned per qualified close so lower-tier reps stay mathematically in contention all week.
@@ -1334,6 +1357,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When reforming a Peter-Principle promotion pipeline by shifting management selection away from solo output onto coaching and coordination signals
+        cue: Top IC quota attainment flattens right after promo rubric shifts to coaching without IC bonus expansion
         forbid: NEVER decouple top individual performance from management promotions without first installing steep variable pay-for-performance on the IC track
         unless: the organization operates a pure research/mission culture with flat salary bands where top individual contributors demonstrably value autonomy over marginal cash upside
         instead: Build a parallel Principal/Staff IC career ladder with compensation ceilings and variable performance upside matching or exceeding engineering management roles before separating IC output from management promotion criteria.
@@ -1348,6 +1372,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Structuring enterprise sales compensation plans where mega-deals can exceed annual target OTE by multiples.
+        cue: Recruiting deck touts uncapped OTE while the Incentive Plan Letter reserves unilateral cap discretion
         forbid: "DO NOT market 'uncapped commissions' in recruiting and plan letters while retaining arbitrary post-close discretionary caps or selectively enforcing caps."
         unless: Written plan explicitly and uniformly caps single-deal commission eligibility prior to deal registration with zero discretionary override.
         instead: Define transparent, objective decelerator tiers or windfall rules in binding written commission agreements applied uniformly across all reps before deals enter pipeline.
@@ -1364,6 +1389,7 @@ stages:
         geo: global
         role: devshop_founder
         if: Setting weekly utilization mandates at 90-100% across delivery engineers and scheduling zero buffer for code review, scoping, PTO, or tech debt
+        cue: PR review queues stretch past 48 hours and bug-fix reopen rates climb as logged utilization hits 92%
         forbid: DO NOT push full-time developer utilization targets above 85% to 90% on an ongoing basis to squeeze short-term billings.
         unless: Only during short, strictly time-boxed 1-to-2-week launch sprints followed by planned recovery/cooldown capacity.
         instead: Target 70-85% weekly billable utilization for individual engineers and 55-60% annual agency-wide gross capacity utilization (including PTO, holidays, internal QA, and pre-sales scoping).
@@ -1381,6 +1407,7 @@ stages:
         geo: global
         role: recruiting_agency_owner
         if: Evaluating mid-tier consultant performance or designing commission structures for permanent or contract recruiters
+        cue: "Commission sheet shows a recruiter 'profitable' at 1.5x base billings while agency net margin stays flat or negative."
         forbid: NEVER evaluate recruiter profitability or set commission thresholds against base salary alone while ignoring statutory on-costs and Cost of Seat overhead.
         unless: Unless operating a zero-overhead solo desk with no non-billing managers, office leases, tech stack, or back-office admin staff.
         instead: Calculate true Cost of Seat (total annual agency overhead excluding fee-earner salaries, divided by active fee-earners), add base salary plus ~15% statutory on-costs, and gate commissions above that true breakeven so total GP hits >=3.0x salary cost.
@@ -1395,6 +1422,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: People ops or executive leadership sets an annual target percentage of employees managers must place into Focus/PIP or exit involuntarily
+        cue: Hiring managers relax bar on one backfill requisition right after HR publishes annual 6% PIP targets
         forbid: NEVER enforce fixed unregretted attrition (URA) or PIP-entry quotas on managers as a recurring operational KPI
         unless: the organization is executing a transparent, one-time workforce reduction or performance-bar reset governed by central calibration rather than recurring annual manager quotas
         instead: "Track manager calibration quality and time-to-address documented misses rather than numerical exit quotas, avoiding artificial \"hire-to-fire\" buffer hiring"
@@ -1410,6 +1438,7 @@ stages:
         stpa: wrong_regime
         geo: US
         if: A commission salon stylist with fluctuating books or walk-in dependence considers moving to booth rental or a private suite to keep 100%
+        cue: Walk-in bookings make up >30% of weekly chair hours and color backbar invoices exceed 12% of ticket
         forbid: NEVER jump from a commission salon to fixed weekly booth rent on gross-ticket envy before auditing true net margin after color, fees, and solo overhead
         unless: The stylist holds a self-generated, waitlisted clientele booked 4+ weeks out with proven retail attachment and color-cost control
         instead: Audit chair utilization, self-sourced vs salon-sourced repeat rate, and backbar/color cost percentage on tiered commission, transitioning only once booked 85-90%+ weeks ahead
@@ -1426,6 +1455,7 @@ stages:
         geo: global
         role: devshop_founder
         if: "Accepting thin 20-30% markups on overflow contractors or white-labeling another dev shop's engineers just to say yes to client headcount requests"
+        cue: Contractor invoice clears 55% of billed rate before PM hours, FX fees, and unbilled sprint rework
         forbid: DO NOT pay freelance subcontractors more than 50% of the client billing rate or subcontract margin-bearing staff-aug to partner agencies.
         unless: Only when a rare strategic enterprise MSA requires temporary niche coverage and the client explicitly funds a separate management fee.
         instead: Enforce a minimum 100% markup on individual contractors (pay <50% of the client rate, e.g., pay $80-$125/hr when billing $160-$250/hr), and convert partner-agency overflow into a clean referral commission rather than low-margin pass-through.
@@ -1440,6 +1470,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When structuring performance incentives, recognition, and project milestones for multi-team technical migrations.
+        cue: Promo packet highlights v2 launch adoption at 70% while legacy pipeline still serves core traffic
         forbid: NEVER grant promotion credit or organizational recognition for initiating a migration before it reaches 100% completion and legacy deprecation.
         unless: a multi-year platform migration is decomposed into independently valuable, production-verified milestones that permanently retire distinct legacy subsystems at each stage
         instead: Gate promotion credit, bonuses, and public recognition on verified 100% legacy cutover and deletion of the deprecated system rather than launch announcements.
@@ -1456,6 +1487,7 @@ stages:
         geo: global
         role: first_time_founder
         if: Delegating core operations to your first 1-5 hourly or salaried employees
+        cue: First hire stops picking up after-hours texts and asks for written shift boundaries in month two
         forbid: "NEVER expect Employee #1 to care about your business like a founder or work unpaid hero hours out of passion."
         unless: They hold meaningful vested equity as a true co-founder rather than standard employee compensation.
         instead: Design clear schedules, fair on-time pay, 3-5 measurable daily KPIs, and mistake-proof checklists so a reliable 9-to-5 worker succeeds without needing owner obsession.
@@ -1784,6 +1816,7 @@ stages:
         role: agency_owner
         confirmations: 2
         if: Rewarding senior creative or technical performers who hit the top of their execution pay band
+        cue: "Newly 'deputized' senior dev spends 40h/wk still shipping code while client scope creeps and junior devs churn."
         forbid: NEVER promote top individual-contributor designers or developers into Account Director or Project Manager roles without leadership training and Desire-Competence-Capacity validation
         unless: Explicit 90-day paid trial apprenticeship where the IC opts in, drops billable load by >=30%, and receives active mentorship.
         instead: "Offer a dual career track (Principal IC / Creative Director vs. Management), screen candidates on Karl Sakas's Desire + Competence + Capacity triad, and deliver structured PM/AM training plus protected non-billable capacity before transition"
@@ -1800,6 +1833,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When pricing takeover bids for commercial buildings or public contracts in California, New York City, or similar municipal retention jurisdictions.
+        cue: RFP labor schedule omits incumbent union seniority tiers or 60-to-90-day transition wage carryovers
         forbid: NEVER underbid a commercial building takeover assuming you can replace incumbent union or high-seniority cleaners and guards with cheaper new hires on day one.
         unless: the target site falls outside covered municipal or state displaced-worker retention ordinances or below statutory building square-footage and contractor headcount thresholds
         instead: Price takeover bids using the incumbent union or statutory wage-and-benefit schedule plus mandatory 60-to-90-day retention-period labor costs rather than entry-level replacement wage assumptions.
@@ -1814,6 +1848,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Operating a solo or tiny-team high-ticket creative/engineering subscription service facing sudden demand spikes
+        cue: Calendar blocks fragment into 30-minute check-ins while waitlist intake outpaces 2x weekly turnarounds
         forbid: NEVER allow discovery calls, status meetings, or uncapped concurrent client queues in a solo productized service business
         unless: the business transitions from a flat-rate solo productized model to custom high-ticket enterprise engagements staffed with dedicated account managers and bespoke scoping
         instead: Enforce a strict active-client WIP cap with a paid waitlist, route all intake through self-serve async forms/Loom briefs, and deliver asynchronous status updates on a fixed cadence.
@@ -1828,6 +1863,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Operating a flat-rate subscription service solo without account managers or project coordinators
+        cue: Unread client Slack badges pile up past 20 during deep-work blocks while delivery slips past 48 hours
         forbid: NEVER offer live discovery calls, recurring status meetings, or real-time Slack channels inside a solo productized service
         unless: the engagement is a high-touch fractional executive or six-figure enterprise retainer explicitly priced to include synchronous advisory time
         instead: Replace live sales and status calls with recorded video walkthroughs, structured async request boards (e.g., Trello/Linear), and a 24-48 hour SLA without real-time chat channels.
@@ -1842,6 +1878,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: You acquire a relationship-driven B2B/residential service business run on manual folders where a few salespeople and designers drive the majority of top-line pipeline.
+        cue: Top producer stops logging quote statuses while personal Gmail tabs appear on estimating workstations
         forbid: DO NOT simultaneously impose mandatory CRM software, install an external CEO over existing staff, fire the in-house bookkeeper, and cut key producers from hourly/OT to lower base-plus-commission pay in the first months.
         unless: Existing compensation plans are mathematically bankrupting the company (e.g., paying negative-margin commissions on uncollected receivables), and even then changes require staged individual negotiation with retention floor guarantees.
         instead: "Keep existing compensation structures intact for at least 6 months, involve senior staff in interviewing new leadership hires, and verify every employee's unpaid commission balances against seller books before altering incentives."
@@ -1857,6 +1894,7 @@ stages:
         harness: python_math_sim
         stpa: bad_timing
         if: Projecting cash runway for a ~400-person W-2 workforce (~$400K/mo burn) while depending on an unclosed $3M bridge round
+        cue: Cash forecast assumes equal monthly payroll disbursements despite running a biweekly Friday pay schedule.
         forbid: NEVER convert hundreds of contractors to W-2 payroll or model annual cash runway on 24 semi-monthly cycles instead of 26 biweekly pay dates
         unless: Cash in bank exceeds 12 months of full W-2 payroll plus statutory severance without relying on pending bridge funds
         instead: Model exact calendar pay-date cash outflows including 3-paycheck months and full W-2 overhead, and close financing before expanding payroll obligations
@@ -1873,6 +1911,7 @@ stages:
         geo: global
         role: recruiting_agency_owner
         if: Scaling an agency past initial founder-led traction where top billers are juggling both heavy business development and full candidate delivery
+        cue: Top billers cancel client BD blocks to source niche reqs while pipeline submissions drop every quarter
         forbid: NEVER force scaling desks to stay in unfocused 360-degree generalist roles once client accounts outgrow single-recruiter bandwidth.
         unless: Unless running a small sub-5-person executive boutique where low deal volume per client requires end-to-end partner ownership of niche relationships.
         instead: "Intentionally architect 180-degree BD/delivery pods or hybrid split desks aligned to each consultant's strengths, backed by transparent fee-split rules and a dedicated commercial strategy or account-expansion function."
@@ -1889,6 +1928,7 @@ stages:
         geo: US
         role: recruiting_agency_owner
         if: Expanding a UK, EU, or domestic recruitment agency into the US or a distant geographic market
+        cue: New US desk misses quota for two straight quarters while relying on HQ discount approvals to win reqs
         forbid: NEVER launch a US or new-country office by sending an unproven junior recruiter or managing it remotely on split time zones without a loyal senior leader on the ground.
         unless: Unless first proving US unit economics remotely via retained/high-ticket search from HQ with senior billers before signing US leases or relocating junior staff.
         instead: Hire or relocate a proven, loyal senior leader first (before the team), budget for 12-month visa/entity lead times and multi-quarter zero-billing runway, and anchor the new hub locally with non-negotiable standards.
@@ -1905,6 +1945,7 @@ stages:
         geo: global
         role: recruiting_agency_owner
         if: Crossing the 10-15 headcount threshold as a founder or managing sub-teams of 2-8 recruiters
+        cue: "Founder's personal desk bills 35% of firm revenue at 14 staff while onboarding drops and pods stall"
         forbid: NEVER remain a hands-on personal biller while scaling past 10-15 staff or allow managers of small 2-8 person teams to become non-billing admins.
         unless: Unless deliberately capping the agency as a boutique cash-cow lifestyle practice under 8 seats where the founder prefers solo high-margin billing.
         instead: Step off personal billing as founder at the 10-15 staff Valley of Death to focus on leadership and GP-per-head, while keeping team managers of 2-8 desks as player/managers who rain-make and coach.
@@ -1921,6 +1962,7 @@ stages:
         geo: global
         role: agency_account_manager
         if: "A digital agency or dev shop avoids hiring Account Managers to 'stay lean' and lets developers, designers, or media buyers run all client relationships directly."
+        cue: Engineers approve unpaid out-of-scope Slack asks directly while weekly change-order billing drops to $0
         forbid: DO NOT eliminate the account management role or force technical SMEs and creatives to manage client politics, expectations, and change orders alone.
         unless: Ultra-lean productized async shops (<3 staff) delivering fixed-menu work solely through ticket portals with zero live client strategy calls.
         instead: Allocate 20-25% of client budgets to dedicated AM/PM coverage who pull client data, sell uncomfortable strategic truths, execute change orders, and read social churn signals—while keeping AMs copied on SME client calls.
@@ -1935,6 +1977,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When scaling a tech-enabled tax, legal, or compliance subscription service past $50K MRR toward $1M ARR
+        cue: Onboarding call backlog hits 10+ days and PDF filings pile up while engineering ships UI polish
         forbid: NEVER keep engineering focused on web-app features once manual regulatory paperwork and client onboarding calls bottleneck growth
         unless: the company is still pre-product-market fit (<$20K MRR) where manual concierge execution is intentionally being used to discover regulatory edge cases before automating
         instead: Reallocate core engineering sprints directly to automating intake forms, regulatory filing pipelines, and self-serve onboarding until manual ops hours per customer drop linearly.
@@ -1951,6 +1994,7 @@ stages:
         geo: global
         role: agency_owner
         if: Structuring client service delivery teams as account complexity and retainer count scale past 15-20 active clients
+        cue: One hybrid AM/PM skips change-order enforcement to keep client happy while account margin slips 10%
         forbid: DO NOT conflate inward Project Management (scope, schedule, budget) and outward Account Management (relationship, retention, upsell) into one overloaded role past $1M AGI
         unless: Boutique <$750k AGI shops running standardized single-productized services with minimal custom scope negotiation.
         instead: Separate internal Project Management (protecting the Iron Triangle of scope, timeline, and budget) from external Account Management/Strategy (growing client trust and account revenue), using explicit handoff gates
@@ -1967,6 +2011,7 @@ stages:
         geo: US
         role: home_service_owner
         if: Designing the field ops org chart as truck count scales past 6–10 active service vans
+        cue: Service manager skips ride-alongs for two straight weeks as truck count hits 7 and callbacks double
         forbid: NEVER assign a Service Manager more than 5 direct technician reports regardless of how experienced the manager is.
         unless: The role is strictly administrative dispatch coordination without coaching, ride-alongs, call-ticket reviews, or performance accountability.
         instead: Cap every Service Manager or field supervisor at 3–5 direct reports and split teams into pods or add a field lead layer before expanding fleet headcount.
@@ -2604,6 +2649,7 @@ stages:
         stpa: omitted
         geo: global
         if: Celebrating closed-won enterprise or mid-market deals and handing customers a self-serve knowledge base with passive CS check-ins.
+        cue: Admin invite goes unaccepted by Day 7 and seat logins drop to zero after kickoff call
         forbid: DO NOT leave newly closed B2B SaaS customers unguided after signature without tracking 7-to-14-day activation milestones and Time-to-First-Value.
         unless: Ultra-low-ACV (<$20/month) consumer or prosumer PLG tools where automated in-app onboarding checklists replace human-led onboarding unit-economically.
         instead: Execute a scripted Day-1 Sales-to-CS handoff with a milestone-gated onboarding checklist that flags stalled technical setup or missed aha-moments within 7 to 14 days.
@@ -2619,6 +2665,7 @@ stages:
         stpa: omitted
         geo: global
         if: "Noticing an account's primary buyer or executive sponsor bounced an email or updated LinkedIn to a new company."
+        cue: Sponsor email soft-bounces or QBR invites get delegated down to a junior analyst without sign-off
         forbid: "DO NOT treat a customer champion's departure or job change as a minor CRM contact update to address at the next scheduled check-in."
         unless: Deeply entrenched multi-department systems of record (e.g., core payroll or ERP) locked in by active multi-stakeholder steering committees.
         instead: "Trigger a same-week Champion Churn playbook: drop the account health score automatically, multi-thread into 2-3 surviving users, re-pitch executive ROI to the replacement, and prospect the champion's new firm."
@@ -2635,6 +2682,7 @@ stages:
         geo: global
         role: executive_search_partner
         if: Scaling a boutique or multi-partner retained search practice where rainmaking partners juggle active C-suite searches alongside new business development
+        cue: Original origination pipeline dries up two quarters after partner execution hours cross 65% of week
         forbid: DO NOT allow senior pitch partners to hand off search execution to junior researchers while staying uninvolved—or let partner execution utilization exceed 60%.
         unless: Boutique solo-partner practice intentionally capped at 4-6 concurrent searches with no institutional growth mandate.
         instead: Separate leveraged market-mapping and longlist outreach to senior associates while keeping the lead partner accountable for candidate calibration, direct passive-target calls, and final close—capping partner delivery utilization under 60%.
@@ -2649,6 +2697,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Setting expectations, coaching engineering managers, or evaluating EM leadership candidates across an engineering org.
+        cue: Tenured EM remains sole escalation point on every incident after 18 months with zero L5->L6 promo path
         forbid: DO NOT allow engineering managers to optimize simultaneously for multiple objectives instead of optimizing solely for growing their reports to replace them subject to delivery constraints.
         unless: the organization is an early-stage startup (<15 engineers) where an EM must act primarily as a player-coach shipping code directly while no successor pool exists
         instead: Make developing autonomous, successor-ready engineers and tech leads—subject to team delivery constraints—the primary scorecard objective on EM performance reviews and promotion packets.
@@ -2663,6 +2712,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When derisking a new platform or infrastructure architecture after drafting and shopping the initial design doc.
+        cue: Pilot deck celebrates 100% adoption on three stateless toy services while core monolith stays untouched
         forbid: NEVER pilot a cross-team technical migration with the easiest teams first; embed directly with the one or two hardest edge-case teams instead.
         unless: the migration is a strictly trivial syntactic upgrade with zero behavioral differences or edge-case architectural constraints across teams
         instead: Run the initial pilot embedded inside the 1-2 highest-complexity edge-case teams so the target architecture and migration tooling absorb real constraints before fleet-wide rollout.
@@ -2679,6 +2729,7 @@ stages:
         geo: US
         role: restaurant_operator
         if: You are scaling from one or two units toward a multi-unit brand and delegating store operations to managers
+        cue: Owner still personally edits weekly shift rosters and texts vendor overrides every Friday night
         forbid: DO NOT assume single-unit profitability means your business is systemized when you personally still own scheduling, ordering, or fire-fighting
         unless: Deliberate boutique chef-counter model capped permanently at one dining room with zero plans for multi-unit replication
         instead: "Audit every workflow where you are an undocumented bottleneck, codify training into step-by-step manuals/videos, and track each store's standalone P&L and Prime Cost independently"
@@ -2695,6 +2746,7 @@ stages:
         geo: global
         role: first_time_founder
         if: Completing a short paid working trial where the candidate looked energetic and capable
+        cue: Week-2 timesheet shows 15-minute late punches and skipped cleanup logs right after a spotless 3-day trial
         forbid: NEVER treat a smooth 1-to-3-day paid trial as final proof of reliability and stop checking work afterward.
         unless: The role is strictly a one-off, bounded freelance deliverable that ends when the trial project ships.
         instead: Use the paid trial to screen immediate red flags, then lock in mandatory Day 7, Day 30, and Day 90 reviews tied to 3-5 measurable KPIs before granting full autonomy.
@@ -3342,6 +3394,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When executive leadership debates an RTO mandate to restore collaboration or trim headcount across an engineering org
+        cue: LinkedIn profile updates and recruiter inbound spikes cluster among top-decile L6+ engineers pre-deadline
         forbid: NEVER mandate a uniform company-wide Return-to-Office policy expecting broad compliance without modeling seniority-skewed attrition
         unless: the organization operates physical hardware/lab infrastructure requiring co-location or is executing an intentional attrition reduction with pre-budgeted backfill capacity for senior departures
         instead: Model attrition elasticity by engineering level and local market alternatives first, then coordinate team-level anchor days around genuine co-located dependencies while preserving remote exceptions for critical senior talent.
@@ -3356,6 +3409,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When HR pairs an abrupt RTO effective date with career-progression penalties for remote employees
+        cue: Terminal-level ICs decline promo calibration prep while badge swipes lag and internal Slack goes quiet
         forbid: DO NOT enforce strict RTO mandates with less than two months notice or expect promotion threats to retain terminal-level senior engineers
         unless: the organization is consolidating a closed facility with statutory WARN-compliant notice and pre-funded severance packages for non-relocating staff
         instead: Provide at least 3-6 months of transition notice with relocation support for movable roles, and retain terminal-level remote senior engineers via explicit geographic exemptions rather than promotion-gate threats.
@@ -3370,6 +3424,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: A high-performing IC or executive consistently engages in bullying, harassment, rule-breaking, or public belittling of peers
+        cue: Adjacent teammates go silent in retros and request internal transfers despite strong solo billings
         forbid: "NEVER retain a \"brilliant jerk\" or toxic high-output performer to protect short-term individual output metrics"
         unless: a single isolated interpersonal friction incident is immediately remediable through documented executive coaching with explicit behavioral red lines and a 30-to-60-day probation window
         instead: "Measure net team output including collateral attrition and exit toxic performers immediately—especially at the executive (\"big dog\") level where tolerance signals cultural permission"
@@ -3386,6 +3441,7 @@ stages:
         geo: global
         role: recruiter_hrbp
         if: "A business unit's leadership and HRBP spend most weekly 1:1 cycles managing recurring underperformers while treating reliable top performers as 'low maintenance.'"
+        cue: "Manager 1:1 notes are 80% PIP docs while top performers' career check-ins get pushed three weeks out"
         forbid: NEVER spend 80% of HRBP and manager energy rescuing chronic low performers while starving top performers of capacity and recognition.
         unless: "Unless an employee's dip stems from a documented temporary medical accommodation or a recent internal role transfer under 60 days."
         instead: "Time-box underperformance diagnosis (skill vs. role-fit vs. 'won't-do') with decisive exits when missed, and skew manager coaching, workload protection, stretch visibility, and finite merit/recognition budgets toward top performers."
@@ -3402,6 +3458,7 @@ stages:
         geo: global
         role: agency_owner
         if: A high-revenue salesperson, lead strategist, or senior creative repeatedly violates cultural values or mistreats peers
+        cue: Top biller threatens to walk during review of a junior complaint while A-players quietly go silent
         forbid: "NEVER tolerate a \"brilliant jerk\" or top-billing Prima Donna who bullies teammates, bypasses processes, or threatens to quit over accountability"
         unless: Isolated, non-recurring burnout spikes caused by temporary company-created overload where the employee takes ownership and corrects immediately.
         instead: Issue one explicit behavioral ultimatum tied to measurable conduct standards and transition key client relationships to team-owned pods—then terminate swiftly if behavior does not change
@@ -3416,6 +3473,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When monitoring engineering teams experiencing frequent requirement shifts, priority thrash, or unstable task scopes for early burnout signs
+        cue: Sprint scope churn spikes 3x and devs show cynical Slack tone even while self-rated efficacy stays flat
         forbid: NEVER use self-reported or perceived professional efficacy drops as a diagnostic proxy for task-instability burnout in software teams
         unless: combined with direct behavioral telemetry tracking scope churn, rework rates, and emotional exhaustion indicators
         instead: Measure requirement volatility directly via sprint scope-churn rates, mid-sprint ticket cancellations, and wasted-PR ratios alongside qualitative exhaustion check-ins rather than waiting for efficacy scores to drop.
@@ -3430,6 +3488,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Voluntary attrition dips while employee sentiment, eNPS, or manager span-of-control metrics worsen during efficiency or post-layoff periods
+        cue: Voluntary quits hit a 3-year low in the same quarter manager eNPS drops 8 points and job-board pings rise
         forbid: DO NOT assume low voluntary turnover during a tight hiring market reflects healthy retention or ignore middle-manager burnout
         unless: external labor market demand is expanding rapidly with rising voluntary exit rates already serving as a timely leading signal
         instead: Track leading indicators—manager engagement, eNPS, and leadership confidence—and rebalance manager spans before the external job market reopens
@@ -3711,6 +3770,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When terminating or losing single-site janitorial or security contracts employing 50+ workers where immediate local redeployment is unavailable.
+        cue: Client MSA shows 30-day termination for convenience while site roster holds 50+ headcount with no bench
         forbid: "NEVER assume a client's 30-day termination-for-convenience clause shields you from 60-day WARN Act mass-layoff liability when losing a major facility account."
         unless: the site layoff falls below federal/state WARN headcount thresholds (fewer than 50 full-time workers at a single employment site, or under 33% of site staff when below 500 affected) or qualifies as a documented unforeseeable business circumstance with notice issued as soon as practicable
         instead: Reserve 60 days of WARN-period severance and payroll exposure in account pricing and issue conditional WARN notices immediately upon receiving a 30-day client termination-for-convenience notice while executing cross-site redeployment.
@@ -3725,6 +3785,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When leadership proposes headcount cuts based on AI pilot demos showing 90%+ routine task automation
+        cue: Pilot deck reports 92% routine completion accuracy with zero confusion matrix on high-severity tail misses
         forbid: "NEVER justify engineering or QA layoffs using an AI system's routine task-completion rate without measuring its consequential-failure catch rate"
         unless: the AI workflow has already run in shadow or production for at least two quarters with verified incident-catch parity and bounded rollback blast radius
         instead: Audit AI systems against a held-out benchmark of rare, high-severity production failures and human-review throughput before reducing engineering or QA headcount.
@@ -3739,6 +3800,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: "You acquire a legacy manufacturing or craft service SMB where institutional product knowledge (patterns, custom tooling specs, or undocumented workflows) resides in one veteran operator's head rather than digital CAD/SOP files."
+        cue: "Shop floor runs off hand-marked templates and one cutter's memory with zero CAD files in shared drives"
         forbid: DO NOT terminate or force out a difficult, irreplaceable veteran technician over attendance or behavioral friction before you have captured and digitized their proprietary production knowledge.
         unless: The employee is actively committing theft, fraud, or physical safety hazards on the floor, or the business already has documented digital SOPs and cross-trained backups.
         instead: Retain the bottleneck specialist temporarily while running a dedicated pattern-digitization or SOP-extraction sprint (e.g., converting physical patterns into CAD files for CNC cutting), and replace easily trainable roles first.
@@ -3753,6 +3815,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Shortly after closing, a former owner pressures you to fire a specific accounting, estimating, or operations employee—claiming they promised other staff to let that person go before the sale.
+        cue: Seller insists on firing one bookkeeper day 30 while refusing direct access to job-cost WIP backups
         forbid: DO NOT execute a seller-requested termination of an administrative or accounting employee during the post-close honeymoon without independently auditing what that employee knows about pre-close books.
         unless: "You personally observe verifiable misconduct, embezzlement, or incompetence from that employee independent of the seller's narrative."
         instead: "Refuse the demand calmly, immediately audit the employee's work product and historical job-costing/WIP files in private, and protect them as a primary witness if financial irregularities surface."
@@ -3767,6 +3830,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Executing a reduction in force after post-fundraise overhiring or a market downturn slows revenue growth below plan
+        cue: Post-RIF cash burn still projects <18 months runway while managers whisper about round-two headcount
         forbid: NEVER default to mimetic 10-15% headcount cuts when post-raise burn threatens runway instead of modeling a deep single reset to reach default alive or default fundable
         unless: "A rigorous bottom-up financial model with a true downside 'recession scenario' proves that a 10-15% reduction genuinely achieves cash-flow break-even or >=24 months of runway."
         instead: "Model a 25-50% cut scenario up front and execute one decisive cut deep enough to secure 24-36 months of runway ('default alive' or 'default fundable') so you can rehire selectively rather than running multiple sequential layoffs"
@@ -3781,6 +3845,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: "When a current or former contractor claiming employee status submits a written demand for copies of the company's ERISA employee benefit plan documents."
+        cue: Long-tenured 1099 sends certified mail requesting Summary Plan Description and 401(k) plan documents
         forbid: NEVER ignore or refuse a written request for employee benefit plan documents solely because the requester was classified as an independent contractor.
         unless: legal counsel confirms the requester has no colorable claim to participant status under ERISA § 502(c)(1) (e.g., clearly outside any covered entity or statute of limitations) and provides a documented timely written response
         instead: Respond to every written benefit-plan document request within 30 days with the current Summary Plan Description and plan documents while preserving your worker-classification defense separately.
@@ -3795,6 +3860,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Due diligence already proved that specific roles (such as non-working seller family members or duplicated admin positions) must be eliminated post-close to hit debt-service EBITDA.
+        cue: Day-1 town hall promises zero layoffs despite two non-working seller relatives listed on the payroll
         forbid: "DO NOT tell the assembled staff on Day 1 that 'no one is losing their job' and then quietly fire redundant personnel two to three months later."
         unless: You have not yet audited who actually performs critical hidden workflows (such as an unheralded spouse running billing or scheduling), in which case defer cuts until a 30-to-60-day role audit completes.
         instead: Execute pre-identified structural layoffs transparently on Closing Day with generous severance, paid offboarding handoff time, interview flexibility, and active reference support while reassuring remaining core operators directly.

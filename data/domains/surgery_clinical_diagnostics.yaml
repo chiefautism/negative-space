@@ -1,5 +1,6 @@
 domain: surgery_clinical_diagnostics
 pillar: 06-biology-and-human
+env: kind
 title: Surgery, Anesthesia & Diagnostics
 focus: Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 stats:
@@ -16,7 +17,9 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When implementing or validating 2D/3D radiation therapy treatment planning software (TPS) digitizing custom shielding blocks for dose and monitor-unit calculation.
+    cue: Physicists merge multiple block outlines into one continuous loop to bypass a software block-count cap, producing anomalously high MU outputs.
     forbid: NEVER allow treatment planning geometry engines to silently accept self-intersecting or overlapping shielding-block polygon contours instead of rejecting non-simple polygons.
+    instead: Enforce strict geometric validation in TPS software that rejects self-intersecting or overlapping block polygons and requires separate closed contours per shielding block.
     why: "Physicists bypassing a hard limit on total block count entered multiple shielding blocks as a single crossed \"double-loop\" contour; the TPS polygon algorithm misinterpreted the intersecting boundaries, corrupted effective field area and scatter integration, and output drastically inflated monitor units (beam-on times)."
     proof: "IAEA Investigation of an Accidental Exposure of Radiotherapy Patients in Panama (2000-2001): Multidata Systems International RTP/2 v2.1.1 accepted overlapping \"double-loop\" shielding-block contours on Theratron 780-C Co-60 treatments, delivering 20% to 100% overprescribed doses to 28 cancer patients with multiple fatalities."
     src: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf
@@ -27,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating an oral-surgery informed-consent claim where plaintiff rested without an affirmative consent expert and the defense puts its own clinical expert on the stand.
+    cue: Plaintiff rests without calling a consent expert while the court reserves judgment on dismissal, leaving the informed-consent count live on the verdict sheet.
     forbid: "DO NOT call a defense expert witness in an oral-surgery trial assuming they are insulated from proving the plaintiff's qualitative informed-consent disclosure standard."
+    unless: The plaintiff has already withdrawn or suffered dismissal with prejudice on the informed-consent count before the defense opens its case.
+    instead: "Move for directed verdict on informed consent at the close of plaintiff's case if missing expert proof, and prep defense experts strictly on clinical standard-of-care boundaries."
     why: "Plaintiff's counsel can cross-examine the defense's retained expert on what qualitative risk information should have been disclosed prior to surgery, supplying the very expert testimony needed to sustain the plaintiff's informed-consent verdict."
     proof: "Carrasquillo v. Rothschild (1981-09-02): During defendants' case-in-chief, plaintiff's counsel questioned defendants' own retained expert about the qualitative information required prior to surgical extraction of an impacted molar, satisfying any expert-testimony requirement over defense objection."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -38,7 +44,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: During laparoscopic sigmoidectomy after firing a circular stapler that required excessive handle force, failed to close the firing handle completely, or lacked audible feedback.
+    cue: The stapler trigger demands unusual squeeze force, stalls short of full stroke, or fails to produce a crisp audible crunch as the washer cuts.
     forbid: NEVER accept complete tissue donuts and a visible Mylar-ring cut as proof of staple integrity after a high-force or silent circular stapler firing.
+    instead: Perform a routine proctoscopic air-leak test under pelvic irrigation after any circular stapling—and immediately re-inspect or oversew if handle force or click felt abnormal.
     why: The circular blade can still sever the Mylar ring and produce two intact tissue donuts even when incomplete handle stroke leaves staples only half-closed instead of proper B-shapes, creating a false-normal visual check that leaks on air-testing and forces open conversion.
     proof: "FDA MAUDE 1219930-2008-00170: In a laparoscopic sigmoidectomy with excessive firing force, incomplete handle closure, and no audible feedback, Mylar-ring cut and donuts were complete, yet air-leak testing bubbled from half-closed non-B-shaped staples, forcing open conversion."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1002013
@@ -49,7 +57,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a patient develops acute, unexplained hypotension approximately one hour after receiving intravenous contrast for a CT scan.
+    cue: Sudden hypotension with bronchospasm, laryngeal tightness, or GI cramping develops within an hour of IV contrast while skin remains completely clear.
     forbid: NEVER rule out anaphylactic shock or withhold epinephrine solely because a hypotensive patient has no skin rash, particularly after IV contrast.
+    unless: An alternative shock etiology (such as pericardial tamponade, massive PE, or hemorrhagic bleed) is definitively confirmed on bedside ultrasound.
+    instead: Administer intramuscular or IV epinephrine immediately when refractory distributive shock follows IV contrast or allergen exposure, even in the complete absence of cutaneous signs.
     why: Approximately 10–15% of anaphylaxis cases present without a rash; focusing only on chest/abdominal ultrasound and running norepinephrine misses the anaphylactic etiology, leaving the patient refractory until epinephrine reverses the distributive collapse.
     proof: "Amal Mattu (Hippo EM, '5 Common Errors in Shock') recounted an ED patient who became hypotensive roughly one hour after a CT scan with contrast without any rash, failed ultrasound workup and norepinephrine, and recovered immediately after an EpiPen dose."
     src: https://www.youtube.com/watch?v=4U0K1qVcLlA
@@ -60,7 +71,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When resuscitating a hypotensive patient with right ventricular strain from massive pulmonary embolism or worsening hypotension following an initial 500 cc fluid challenge.
+    cue: Blood pressure drops further right after a 500 cc crystalloid bolus while bedside echo shows a dilated RV bowing the septum into the LV.
     forbid: NEVER give additional IV fluid boluses to a hypotensive patient with suspected massive pulmonary embolism or whose blood pressure drops after a 500 cc bolus.
+    unless: Bedside ultrasound proves a collapsed, volume-depleted IVC and small underfilled ventricles with zero right-ventricular strain.
+    instead: Stop fluid boluses immediately if BP falls after 500 cc or bedside echo shows RV dilation/septal flattening, and initiate norepinephrine plus PE reperfusion therapy.
     why: A 500 cc fluid bolus flows into the already distended right ventricle, pushing the interventricular septum further into the left ventricle, reducing LV cavity filling and cardiac output and driving blood pressure even lower.
     proof: "Amal Mattu (Hippo EM, '5 Common Errors in Shock') demonstrated septal shift from right ventricular overload and warned that a blood pressure drop after a 500 cc bolus points to PE requiring immediate vasopressors instead of fluids."
     src: https://www.youtube.com/watch?v=4U0K1qVcLlA
@@ -71,7 +85,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When connecting an intubated cardiac arrest patient to a mechanical ventilator during active CPR.
+    cue: Ventilator high-pressure alarms chime on every chest compression while exhaled tidal-volume readouts drop near zero.
     forbid: "NEVER place an arresting patient on a mechanical ventilator during chest compressions without raising the ventilator's peak pressure limit."
+    unless: The ventilator is operating in a dedicated validated CPR mode engineered to deliver preset tidal breaths against chest-compression peak pressures.
+    instead: "Raise the ventilator's peak pressure limit (typically 60+ cmH2O) or turn off pressure-cycled truncation, and verify delivered tidal volumes during compressions."
     why: Chest compressions spike airway pressures above standard ventilator peak pressure limits, preventing the machine from delivering breaths during the downstroke and recreating the upstroke-only ventilation defect that blocks venous return.
     proof: "Scott Weingart (EMCrit, 'The New Intra-Arrest from SMACCgold') warned that failing to set peak pressure limits high on the ventilator during CPR prevents breath delivery during chest compressions."
     src: https://www.youtube.com/watch?v=jKNFAfC7tB8
@@ -82,7 +99,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Deciding whether to apply a mechanical compression device during active cardiac arrest resuscitation.
+    cue: Resuscitation teams pause compressions for over 20–30 seconds to strap on a mechanical piston device when well-rested manual compressors are already at bedside.
     forbid: DO NOT deploy a mechanical CPR device expecting higher neurologically intact survival than high-quality manual chest compressions.
+    unless: Sustained high-quality manual compressions are physically impossible, such as during ambulance transport, helicopter evacuation, or fluoroscopic PCI.
+    instead: Deploy mechanical CPR specifically for prolonged transport, cath-lab PCI, ECPR cannulation, or staffing-limited resuscitations while maintaining flawless manual compressions early.
     why: Three trials including a JAMA publication show mechanical CPR fails to improve neurologically intact hospital discharge over good manual CPR; its real operational advantage is eliminating the 7-person compressor queue and enabling rhythm checks, shocks, and transport during ongoing compressions.
     proof: "EMCrit ('The New Intra-Arrest from SMACCgold') citing three trials including a JAMA study showing mechanical CPR devices do not increase hospital discharge or neurologically intact survival over good manual CPR."
     src: https://www.youtube.com/watch?v=jKNFAfC7tB8
@@ -93,7 +113,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Choosing to administer vasopressor medications during ACLS cardiac arrest resuscitation rather than taking a drug-nihilist approach.
+    cue: Serial epinephrine doses generate brief arterial-line spikes without sustained ROSC while end-tidal CO2 drifts downward across prolonged CPR cycles.
     forbid: DO NOT administer ACLS epinephrine monotherapy during cardiac arrest without adding vasopressin and corticosteroids (Solu-Medrol).
+    unless: Immediate ROSC is achieved with early defibrillation before vasopressor cycles begin, or the patient has an absolute contraindication to vasopressin.
+    instead: Administer combined vasopressin, epinephrine, and methylprednisolone (VSE protocol) where institutional cardiac-arrest protocols support cerebral-perfusion augmentation.
     why: Epinephrine supports coronary back-perfusion for ROSC but does not adequately preserve cerebral perfusion; two randomized controlled trials demonstrate higher neurologically intact survival when combining epinephrine with vasopressin (for cerebral perfusion) and synergistic steroids.
     proof: "EMCrit ('The New Intra-Arrest from SMACCgold') citing two RCTs showing higher neurologically intact survival when adding vasopressin and Solu-Medrol to epinephrine, plus Dan Davis's San Diego physiological findings."
     src: https://www.youtube.com/watch?v=jKNFAfC7tB8
@@ -104,7 +127,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing presumed pneumonia-induced septic shock after 2 to 3 liters of fluid when the patient remains cold/clammy, altered, tachycardic, tachypneic, or has non-clearing lactate.
+    cue: Pulse-pressure variation or passive leg raise yields transient bumps that vanish within minutes as oxygenation worsens and peripheral edema climbs.
     forbid: DO NOT keep giving fluid boluses beyond 2 to 3 liters in septic shock simply because stroke-volume fluid-responsiveness testing shows a bump.
+    unless: Documented ongoing severe hypovolemia (such as active hemorrhage or massive GI fluid loss) persists alongside low filling pressures.
+    instead: Transition promptly to early norepinephrine infusion after 2–3 liters of balanced crystalloid to restore vascular tone rather than chasing transient stroke-volume bumps.
     why: A transient rise in stroke volume after a fluid bolus ignores where that fluid sits an hour later; chasing fluid responsiveness past 2 to 3 liters drives tissue edema and ICU fluid overload instead of restoring tone with first-line norepinephrine.
     proof: "Dr. Chris Nixon (intensivist) on EM Cases Episode 83 ('5 Critical Care Controversies from SMACC Dublin'), analyzing a 75-year-old with lobar pneumonia and septic shock (HR 130, BP 100/40, SpO2 90%)."
     src: https://www.youtube.com/watch?v=uDOsrjSExFY
@@ -115,7 +141,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing an awake patient with acute pulmonary edema (with severe hypertension) or COPD exacerbation presenting with SpO2 in the 70s.
+    cue: An awake patient sits bolt upright with SpO2 in the 70s, severe hypertension, and frothy sputum or wheezing while maintaining strong respiratory effort.
     forbid: DO NOT treat severe hypoxemia alone (such as SpO2 74% in hypertensive acute pulmonary edema or COPD) as an indication for immediate RSI before trialing non-invasive ventilation to maximize saturation.
+    unless: The patient is apneic, actively vomiting without airway reflexes, or completely intolerant of an NIV mask despite gentle coaching and low-dose sedation.
+    instead: Apply immediate non-invasive positive-pressure ventilation (BiPAP/CPAP) and vasodilators/bronchodilators to pre-oxygenate above 93% before considering RSI.
     why: Pushing RSI induction and paralytics at 74% SpO2 removes intrinsic respiratory drive and positive airway pressure when the patient has zero oxygen reserve, causing immediate peri-intubation cardiac arrest, whereas non-invasive ventilation frequently resolves the crisis without intubation or raises SpO2 to a safe threshold first.
     proof: "Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') explains that patients presenting at SpO2 74% with sky-high blood pressure and acute pulmonary edema or hypoxic COPD are now placed on NIV first, avoiding intubation entirely or intubating safely after saturation recovers."
     src: https://www.youtube.com/watch?v=yDfw95e2Qkc
@@ -126,7 +155,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Delivering BVM rescue breaths during peri-intubation apnea to a critically ill or low-cardiac-output patient whose SpO2 display has not yet risen.
+    cue: Clinicians squeeze the bag rapidly with both hands while epigastric fullness rises and SpO2 stays frozen despite visible chest rise.
     forbid: DO NOT bag harder and faster with a BVM during peri-intubation apnea simply because the pulse oximeter stays stuck at ~80% after starting breaths.
+    instead: Deliver slow, gentle, small-volume BVM breaths (one every 5–6 seconds over 1 second) while waiting 30–120 seconds for delayed pulse-oximetry readings to catch up.
     why: The pulse oximeter displays saturation from 30 seconds ago—and up to 2–3 minutes in the past during poor cardiac output—so escalating BVM rate and pressure in response to a flat reading exceeds esophageal sphincter opening pressure, causing gastric inflation, vomiting, and passive regurgitation/aspiration.
     proof: "Dr. Scott Weingart (Coda Change, 'Emergent Intubation Resequenced') warns that pulse oximetry lags 30 seconds (and 2–3 minutes in low cardiac output), tempting clinicians' 'monkey brain' to over-bag and induce gastric insufflation and passive regurgitation."
     src: https://www.youtube.com/watch?v=yDfw95e2Qkc
@@ -137,7 +168,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When performing preoperative risk stratification for elective noncardiac surgery on patients with known cardiomyopathy or prior systolic dysfunction.
+    cue: Automated surgical risk calculators output low cardiac risk scores on patients whose chart history lists old echocardiograms with EF below 50%.
     forbid: NEVER classify an asymptomatic patient with structural heart disease or reduced ejection fraction (such as dilated cardiomyopathy with EF 45%) as normal general-population risk based on the ACS Surgical Risk Calculator.
+    unless: Preoperative echocardiography and cardiac biomarkers confirm completely normal ventricular structure, systolic function, and diastolic filling.
+    instead: Screen preoperative records for prior echocardiograms, reduced LVEF, or structural heart disease and obtain cardiology risk optimization beyond the ACS 30-day CHF checkbox.
     why: The ACS Surgical Risk Calculator defines congestive heart failure strictly as newly diagnosed CHF or active signs/symptoms within 30 days prior to surgery, scoring an asymptomatic patient with abnormal heart structure and EF 45% identically to a cardiac-healthy control.
     proof: "Ben Lerman (Stanford Surgery, 'Heart failure and postoperative mortality in elective noncardiac surgery') contrasting his own asymptomatic dilated cardiomyopathy (age 27, EF 45%) against the ACS risk calculator definition."
     src: https://www.youtube.com/watch?v=cI1SyxA_Toc
@@ -148,7 +182,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When interpreting arterial blood gas results during the primary or secondary respiratory assessment of a pregnant trauma patient.
+    cue: A gravid trauma patient appears fatigued with tachypnea while the arterial blood gas prints a seemingly normal PaCO2 of 38 to 42 mmHg.
     forbid: "DO NOT reassure yourself or withhold ventilatory support when a pregnant trauma patient presents with a \"normal\" PaCO2 level."
+    unless: The patient is in the very early first trimester before progesterone-driven hyperventilation lowers baseline PaCO2, or has a known chronic CO2-retaining disorder.
+    instead: Compare pregnant trauma ABGs against gestational hypocapnic baselines (PaCO2 27–32 mmHg) and prepare early airway and ventilatory support once PaCO2 climbs toward 35–40 mmHg.
     why: Physiologic hyperventilation in pregnancy keeps baseline PaCO2 hypocapnic, so a PaCO2 reading in the non-pregnant normal range actually reflects hypoventilation, rising CO2 retention, and impending maternal respiratory failure that threatens both mother and fetus.
     proof: Dr. Atef Ahmed (No1doctor) S2 Ep15 ATLS trauma review warning that pregnant trauma patients should be hypocapnic and a normal PaCO2 signals impending respiratory failure.
     src: https://www.youtube.com/watch?v=zEWcNaKz5gg
@@ -159,7 +196,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When choosing an isotonic resuscitation crystalloid for a patient presenting with hyperkalemia or high risk for elevated potassium.
+    cue: Serum chloride rises and bicarbonate drops after initial saline boluses while repeat potassium trends upward instead of falling.
     forbid: "DO NOT withhold Lactated Ringer's in favor of 0.9% Normal Saline out of fear of LR's small potassium content in hyperkalemic patients."
+    unless: The patient has severe traumatic brain injury requiring strictly isotonic/hypertonic saline to avoid hypotonic cerebral edema, or active metabolic alkalosis.
+    instead: "Resuscitate hyperkalemic or acidemic patients with balanced crystalloids such as Lactated Ringer's or Plasma-Lyte rather than large-volume 0.9% Normal Saline."
     why: "0.9% Normal Saline has an acidic pH and induces hyperchloremic non-anion-gap metabolic acidosis; excess extracellular H+ ions shift into cells in exchange for intracellular K+, driving serum potassium higher than balanced Lactated Ringer's."
     proof: "Conan Liu, M.D. (Guide To IV Fluids) showing that Normal Saline's lower pH causes hyperchloremic acidosis and extracellular H+ exchange for intracellular K+, raising serum potassium more than Lactated Ringer's."
     src: https://www.youtube.com/watch?v=nAg3bdadiHk
@@ -170,7 +210,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When managing hypotensive ICU patients needing blood pressure elevation or evaluating early hemodynamics after starting a weight-based dobutamine infusion.
+    cue: Mean arterial pressure dips 5–10 mmHg shortly after starting or titrating dobutamine even as extremities warm and mixed venous oxygen saturation rises.
     forbid: DO NOT start dobutamine expecting it to elevate systemic arterial blood pressure, or treat a slight BP drop after starting it as cardiac output failure.
+    unless: Baseline systemic vascular resistance is markedly elevated (high-SVR cardiogenic shock) where mild beta-2 afterload reduction improves forward flow without hypotension.
+    instead: Combine dobutamine with norepinephrine when systemic arterial pressure is low, and evaluate therapy response via cardiac output, lactate clearance, and ScvO2 rather than MAP alone.
     why: Dobutamine combines strong beta-1 cardiac stimulation with modest beta-2 smooth-muscle relaxation and negligible alpha-1 constriction; the resulting peripheral vasodilation lowers vascular resistance and can cause blood pressure to dip slightly even while cardiac output rises markedly.
     proof: "MedCram - Medical Lectures Explained CLEARLY (\"Vasopressors Explained Clearly...\") explains that dobutamine strongly stimulates beta-1 receptors while adding modest beta-2 vasodilation and minimal alpha-1 constriction, warning that systemic blood pressure may actually go down slightly even as cardiac output increases tremendously."
     src: https://www.youtube.com/watch?v=zf28Rjbu3VM
@@ -181,7 +224,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When assembling trocar/cannula access ports for laparoscopic monopolar electrosurgical dissection.
+    cue: Surgical staff combine a reusable metal trocar sleeve with a disposable plastic threaded stability grip on a port carrying a monopolar hook.
     forbid: NEVER pair a conductive metal laparoscopic cannula with a non-conductive plastic anchoring sleeve or fascial plug when activating monopolar electrosurgery.
+    unless: An active electrode monitoring system (AEM) continuously detects and shunts capacitively coupled stray currents directly back to the electrosurgical generator.
+    instead: Use exclusively all-plastic or exclusively all-metal conductive trocars (never metal cannulae inside plastic anchors), or switch to bipolar/ultrasonic energy.
     why: High-frequency AC from the active electrode couples capacitively across intact insulation into the surrounding metal cannula; when a plastic anchor insulates that metal sleeve from the abdominal wall, RF charge accumulates on the cannula and discharges at a single off-screen contact point on bowel, causing delayed perforation.
     proof: "FDA / SAGES laparoscopic stray-energy findings: hybrid plastic-anchored metal trocars isolate capacitively coupled RF energy from the dispersive abdominal wall, producing off-screen thermal bowel necrosis that presents 4 to 10 days postoperatively as peritonitis and sepsis."
     src: https://www.laparoscopyhospital.com/v32.htm
@@ -192,7 +238,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Following hospital medical-gas pipeline maintenance, construction, or anesthesia workstation commissioning.
+    cue: Anesthesia workstation startup follows recent wall-outlet construction or manifold servicing without independent paramagnetic/galvanic O2 verification.
     forbid: NEVER rely solely on mechanical hypoxic-guard proportioning links (e.g., Link-25) without an independent continuous inspired FiO2 analyzer downstream in the breathing circuit.
+    instead: Verify continuous calibrated inline inspired-FiO2 monitoring with active low-oxygen alarms on every anesthesia circuit, and run post-maintenance gas-purity checks at outlets.
     why: Mechanical proportioning guards enforce flow-ratio limits assuming the O2 wall supply actually contains 100% oxygen; if a pipeline cross-connection swaps nitrous oxide into the oxygen outlet, the guard happily delivers a 100% hypoxic gas mixture at normal flow ratios, causing silent fatal hypoxia unless caught by an FiO2 sensor.
     proof: "APSF & NIH anesthesia workstation safety literature: mechanical hypoxic guard systems (Link-25) enforce flow-ratio limits (~25% O2) but cannot detect upstream O2/N2O pipeline cross-connections, making continuous FiO2 monitoring with low-limit alarms mandatory to prevent fatal hypoxic brain injury."
     src: https://www.ncbi.nlm.nih.gov/books/NBK615871/
@@ -203,7 +251,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Managing or interrogating Medtronic ICDs and CRT-Ds manufactured after October 2017 with glassed feedthroughs
+    cue: Device telemetry logs a sudden, persistent ~50% drop in RA, RV, or LV pacing impedance prior to any high-voltage therapy delivery.
     forbid: NEVER leave high-voltage therapy pathways programmed as AX>B or perform prophylactic generator explant on post-2017 Medtronic glassed-feedthrough ICDs/CRT-Ds.
+    unless: Device interrogation confirms a pre-October-2017 non-glassed feedthrough model, or the patient faces an unrelated absolute clinical indication for generator replacement.
+    instead: Reprogram affected post-2017 Medtronic ICDs/CRT-Ds from AX>B to B>AX pathway immediately and monitor remotely for sudden ~50% drops in pacing impedance.
     why: Devices configured with AX>B high-voltage delivery pathways inappropriately trigger internal Short Circuit Protection (SCP) during defibrillation, delivering reduced-energy or zero-energy shocks during fatal arrhythmias; a persistent ~50% drop in RA/RV/LV pacing impedance precedes failure, while prophylactic explant adds unnecessary surgical mortality risk.
     proof: "FDA Class I Recall (May 10, 2023 initiation): 348,616 U.S. devices (Cobalt, Crome, Claria/Amplia/Compia MRI, Viva, Brava, Visia AF, Evera, Primo, Mirro); 28 incidents and 22 injuries reported; FDA/Medtronic mandate B>AX reprogramming and monitoring for ~50% pacing impedance drops."
     src: https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/medtronic-recalls-implantable-cardioverter-defibrillators-icds-and-cardiac-resynchronization-therapy
@@ -214,7 +265,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Closing a surgical cavity after emergency procedures, unplanned intraoperative changes, shift handovers, or high-bleed operations.
+    cue: Unexpected bleeding, shift handoffs, or emergency tray openings force rapid pack additions mid-case before a hurried verbal count is declared correct.
     forbid: "NEVER rely on a formally declared 'correct' manual sponge or instrument count as proof that no surgical item remains inside the body cavity."
+    unless: The procedure is strictly superficial with zero body-cavity entry and uses only non-retainable external dressings verified under direct vision.
+    instead: Perform systematic four-quadrant wound inspection and deploy adjunct RF-chipped/barcoded sponge detection or intraoperative radiographs whenever counts carry any risk factors.
     why: "Manual counting breaks down precisely under cognitive load—rapid pack insertion during hemorrhage, shift changes mid-case, or undocumented additions—creating paired arithmetic or recording errors that cancel out and produce a false-reassuring 'correct' count. Treating that verbal declaration as closure clearance halts methodical wound exploration and prevents deploying adjunct radiofrequency/barcode tracking or intraoperative radiographs."
     proof: "Atul Gawande et al. NEJM study (2003) and The Joint Commission Sentinel Event Alert Issue 51 (2013): Gawande's review found roughly 88% of retained sponge cases had a formally declared 'correct count' at closure, while Joint Commission data logged 772 retained foreign object events (2005-2012) resulting in 16 deaths and roughly 95% requiring extended hospitalization."
     src: https://www.ncbi.nlm.nih.gov/books/NBK143227/
@@ -225,7 +279,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An investigation into a severe patient-harm event uncovers routine protocol drift (such as normalized ADC overrides) that the clinician truthfully disclosed to aid mitigation and root-cause analysis.
+    cue: Staff routinely hit override buttons across a unit to bypass delayed pharmacy verification while leadership treats overrides as individual policy violations.
     forbid: "NEVER impose outcome-based criminal or 'three-strikes' punitive sanctions on clinicians who transparently self-report non-reckless at-risk workarounds after an adverse event."
+    unless: Formal investigation proves conscious, malicious, or substance-impaired disregard of a substantial and unjustifiable risk.
+    instead: Apply a Just Culture framework separating human slips and system-induced workarounds from reckless disregard—remediating ADC workflow traps while protecting good-faith self-reports.
     why: Retributive deterrence assumes fear prevents slips, yet human errors lack conscious disregard of perceived risk; weaponizing candid disclosures into criminal evidence destroys Just Culture, hides normalized override traps on other units, and diverts clinician cognitive bandwidth from care toward self-protective cover-ups.
     proof: "ISMP April 7, 2022 Special Issue Vol. 27 Issue 7 (State of Tennessee v. RaDonda Vaught, Case 2019-A-76, March 25, 2022 guilty verdict carrying 3–6 yrs felony neglect + 1–2 yrs negligent homicide): prosecutors repeatedly used Vaught's candid internal and Board of Nursing self-disclosures as admissions of guilt, prompting ISMP, ANA, AHA, ASHP, and IHI warnings that criminalizing human error drives reporting underground."
     src: https://www.ismp.org/sites/default/files/attachments/2022-04/20220407_0.pdf
@@ -236,7 +293,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A chest-pain patient presents with an acute coronary syndrome (ACS) pretest probability far exceeding aortic dissection (AD) and waiting for gated aortic imaging would delay empiric anticoagulation.
+    cue: Anticoagulation door-to-needle times exceed benchmarks on routine NSTEMI/STEMI chest pain patients waiting on low-yield rule-out aortic CT angiograms.
     forbid: "NEVER mandate an aggressive rule-out-aortic-dissection-before-anticoagulation policy for all undifferentiated emergency chest-pain patients based on 'rule out the worst-case killer first' heuristics."
+    unless: High-risk clinical features (tearing back pain, pulse/BP differential, widened mediastinum, or pericardial effusion) raise aortic dissection pretest probability substantially.
+    instead: Apply clinical pretest probability thresholds (such as ADD-RS plus D-dimer or bedside echo) to reserve pre-anticoagulation CTA for genuine aortic dissection suspicion.
     why: Because AD and ACS have competing therapies (anticoagulation helps ACS but accelerates fatal rupture/tamponade in AD) and starkly asymmetric prevalence, delaying ACS treatment across low-suspicion chest-pain cohorts inflicts aggregate ischemic mortality exceeding the lives saved by catching rare atypical dissections.
     proof: "McNutt RA, Abrams RI, Hasler S (AHRQ WebM&M, May 2005, 'Diagnosing Diagnostic Mistakes'): decision-threshold analysis assuming AD:ACS <= 1:250, 100% survival gain from immediate AD detection, and just a 1% increase in death/MI from delaying ACS anticoagulation demonstrates that a blanket AD-first delay kills or causes MI in 2–3 ACS patients for every 1 AD patient saved."
     src: https://psnet.ahrq.gov/web-mm/diagnosing-diagnostic-mistakes
@@ -247,7 +307,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When executing Plan D emergency front-of-neck access during Can't Intubate, Can't Ventilate hypoxia in theatre, ICU, or ED"
+    cue: Clinicians reach for a 14G IV angiocatheter during worsening hypoxia after failed intubation and failed supraglottic rescue.
     forbid: NEVER rely on narrow-bore (<=2 mm ID) cannula cricothyroidotomy as the primary rescue over open surgical front-of-neck airway access in CICV
+    unless: An experienced operator uses a large-bore (>4 mm ID) cuffed Seldinger cricothyroidotomy kit or surgical landmarks are verified in a pediatric airway under 8 years.
+    instead: Perform scalpel-bougie-tube open surgical cricothyroidotomy (or emergency tracheostomy) as the default Plan D front-of-neck airway in CICV.
     why: Narrow-bore <=2 mm cannulae kink, fracture, detach from the hub, misplace extratracheally, and cause barotrauma during jet ventilation, whereas surgical cricothyroidotomy or tracheostomy enables immediate low-resistance ventilation and waveform capnography.
     proof: "2011 RCoA/DAS NAP4 Full Report (Chapters 6 & 13, pp. 45, 109–110): narrow-bore cannula cricothyroidotomy failed in 12 of 19 anaesthesia cases (63%), wide-bore failed in 3 of 7 (43%), and 6 of 8 needle attempts failed in ICU/ED (75%; 4/4 ED cannula attempts failed vs 6/6 surgical successes)."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -258,7 +321,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Immediately after placing a narrow-bore transtracheal cannula or airway exchange device during emergency airway rescue
+    cue: Subcutaneous crepitus spreads across the neck after the first jet breath, or bagging hits immediate circuit resistance with zero chest rise.
     forbid: NEVER connect a low-pressure anaesthesia circuit to a <=2 mm cannula cricothyroidotomy or fire a high-pressure Manujet without verified tracheal placement and egress
+    unless: A cuffed >=4 mm wide-bore airway is secured inside the trachea permitting standard low-pressure circle-circuit ventilation with continuous capnography.
+    instead: Use a high-pressure jet ventilator only with confirmed free tracheal lumen aspiration, upper-airway expiratory egress, and pause-for-deflation monitoring, or convert to surgical airway.
     why: Poiseuille resistance across a <=2 mm lumen blocks low-pressure tidal ventilation causing hypoxic arrest, whereas high-pressure jet insufflation through a misplaced cannula or occluded upper airway dissects gas into tissue planes, causing bilateral tension pneumothoraces and obliterating neck landmarks.
     proof: "2011 RCoA/DAS NAP4 Full Report (Ch. 13 p. 109, Ch. 15 p. 123): connecting a low-pressure anaesthetic circuit to an IV cricothyroidotomy cannula precipitated cardiac arrest, while Manujet ventilation caused massive facial/neck surgical emphysema in 3 of 7 failed cannula rescues and bilateral tension pneumothoraces in Ch. 15 Case 1."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -269,7 +335,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When exchanging a tracheal tube or conducting a staged high-risk extubation over an airway exchange catheter (AEC)
+    cue: The operator meets sudden distal resistance while advancing the exchange catheter past the 26 cm mark, or the patient coughs blood-tinged secretions.
     forbid: NEVER advance an airway exchange catheter beyond 26 cm at the lips or deliver high-pressure jet ventilation through an AEC when expiratory egress is uncertain
+    unless: Continuous bronchoscopic visualization confirms tip position above the carina and an unobstructed glottic path permits full passive exhalation.
+    instead: Keep airway exchange catheter depth strictly <=25–26 cm at the lips (matching ETT length) and avoid jet ventilation unless upper-airway egress is guaranteed.
     why: Inserting a stiff AEC past the carina into distal bronchi causes direct parenchymal perforation, and delivering high-pressure gas through a narrow lumen below an obstructed glottis traps volume without egress, causing explosive bilateral tension pneumothoraces.
     proof: "2010 Fatal Accident Inquiry 15 (Sheriff Linda M. Ruxton into death of Mr X / Gordon Ewing, NAP4 p. 6 & Ch. 12 pp. 100–101): failure to follow AEC depth/ventilation instructions caused right lung perforation and fatal barotrauma; NAP4 Ch. 12 also documented bilateral tension pneumothoraces after a single Manujet test breath via an AEC."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -280,7 +349,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Immediately after tracheal intubation—especially if the ETT caught on laryngeal cartilage requiring rotation over a bougie or gastric fluid appears in the tube
+    cue: EtCO2 drops from a brief initial blip to a flat zero line within 3–4 breaths while gastric contents appear in the lumen or airway pressure climbs.
     forbid: DO NOT accept 2–3 transient EtCO2 deflections, chest rise, breath sounds, or tube fogging as tracheal confirmation when sustained waveform capnography is absent
+    instead: Require sustained, repeating alveolar waveform capnography across >=5–7 breaths (or direct/videolaryngoscopic tracheal confirmation) before securing any tube.
     why: Gastric CO2 from bag-mask insufflation can yield 2–3 diminishing waveforms from an esophageal tube before flattening, and rotating a caught tube over a bougie can deflect it into the esophagus while anchoring on unreliable auscultation or misting delays tube removal.
     proof: "2024 UK Coroner Regulation 28 PFD Report 2024-0389 (Joseph Parker, Avon Coroner M.E. Voisin): after video laryngoscopy and rotating a caught ETT over a bougie at 9:37 AM, clinicians noted 2–3 EtCO2 traces plus chest movement, breath sounds, and fogging while discounting large-volume vomit from the tube; cardiac arrest at 9:41 AM caused fatal hypoxic encephalopathy (died 16 April 2022)."
     src: https://www.judiciary.uk/prevention-of-future-death-reports/joseph-parker-prevention-of-future-deaths-report/
@@ -291,7 +362,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a newly intubated or peri-arrest patient undergoing CPR displays a zero/flat EtCO2 waveform and high inflation pressures
+    cue: Capnography shows a completely flat baseline during active high-quality chest compressions while SpO2 drifts downward and bag compliance stiffens.
     forbid: "NEVER attribute a completely flat capnograph trace to \"cardiac arrest,\" \"anaphylaxis,\" or \"equipment fault\" without immediately re-checking and removing the tracheal tube"
+    unless: Direct flexible bronchoscopy through the ETT lumen visualizes tracheal rings and the carina while suction confirms zero tube obstruction.
+    instead: Immediately inspect the airway with laryngoscopy/bronchoscopy or remove and replace the ETT and resume facemask/supraglottic oxygenation whenever EtCO2 reads flat.
     why: Effective chest compressions during cardiac arrest still deliver pulmonary perfusion that generates an attenuated, visible—never flat—exhaled CO2 trace; blaming absent cardiac output or severe bronchospasm leaves esophageal placement or total ETT obstruction uncorrected until anoxic brain death.
     proof: "2011 RCoA/DAS NAP4 Full Report (Ch. 6 p. 45, Ch. 12 Case 4 p. 99): 9 unrecognized esophageal intubations caused 6 deaths and 1 persistent vegetative state; in Ch. 12 Case 4, a flat capnograph during CPR was dismissed as absent cardiac output and anaphylaxis for 20 minutes (SpO2 <70%), leaving the patient in a persistent vegetative state."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -302,7 +376,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a patient develops acute cyanosis, impossible ventilation, or flat EtCO2 after extubation or re-intubation following intra-oral, dental, or ENT surgery
+    cue: Airway pressures spike abruptly with a flat capnograph trace right after extubation or re-intubation following intra-oral or ENT surgery.
     forbid: "NEVER misdiagnose post-extubation impossible ventilation and a flat capnograph after oral, dental, or ENT surgery as \"bronchospasm\" without immediately suctioning for a tracheal blood clot"
+    unless: Immediate passage of a suction catheter and flexible bronchoscope confirms a completely patent tracheal lumen and bronchi free of clot or debris.
+    instead: Perform immediate deep ETT and tracheal suctioning, rigid bronchoscopy, or tube exchange/extubation to clear blood clots whenever ventilation fails after oral/ENT surgery.
     why: Blood clots pooled at or below the glottis form a complete ball-valve obstruction inside or distal to the re-inserted ETT; treating the flat capnograph and high airway pressures as bronchospasm delays tracheal suctioning until hypoxic cardiac arrest occurs.
     proof: "2011 RCoA/DAS NAP4 Full Report (Ch. 8 p. 64 & Ch. 19 p. 160): two nearly identical post-extubation clot events—a child post-tonsillectomy who suffered hypoxic cardiac arrest and death after impossible ventilation was misattributed to bronchospasm, and Ch. 8 Case 1 (dental surgery) requiring 10 min CPR with flat capnography before tracheal suction extracted massive clots."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -313,7 +390,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When inducing anaesthesia in patients with stridor, obstructing laryngeal/pharyngeal tumors, or post-thyroidectomy/carotid neck hematomas
+    cue: Progressive inspiratory stridor, muffled voice, or neck swelling develops post-thyroidectomy while clinicians prepare volatile mask induction.
     forbid: NEVER rely on inhalational induction to preserve spontaneous breathing in stridor/airway tumors or assume surgical evacuation of a neck hematoma restores normal laryngoscopy
+    unless: Immediate awake nasendoscopy and CT confirm a widely patent, non-collapsible supraglottic and glottic inlet with zero edema or dynamic obstruction.
+    instead: Secure stridorous or obstructed airways via awake flexible bronchoscopic intubation or awake tracheostomy under local anesthesia, maintaining surgical airway readiness.
     why: Volatile deepening abolishes pharyngeal muscle tone, converting partial dynamic obstruction into complete collapse without rapid awakening, while post-operative neck hematomas impair venous/lymphatic drainage so severe laryngeal edema persists even after surgical wound decompression.
     proof: "2011 RCoA/DAS NAP4 Full Report (Ch. 18 pp. 148–151): across 72 head-and-neck airway events (17 deaths), inhalational induction caused complete loss of spontaneous ventilation in 11 patients and compromise in 12; re-operation for post-op neck bleeding repeatedly showed obliterated edematous glottic views despite wound opening."
     src: https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf
@@ -324,7 +404,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When bringing legacy infusion pumps, patient monitors, ECG leads, or ASTM F2503-05 MR Conditional accessories into an MRI suite, especially after a 1.5T-to-3.0T scanner upgrade.
+    cue: "Legacy equipment bears pre-2005 'MR Safe' stickers or 1.5T tags inside a newly upgraded 3T bay while infusion lines run across coils or skin-to-skin loops."
     forbid: "DO NOT assume devices cleared under pre-2005 \"MR safe\" labels or 1.5 Tesla \"MR Conditional\" specs remain safe inside 3.0 Tesla scanners or leave non-MR infusion pumps functioning inside the fringe field."
+    unless: Equipment carries explicit, verified 3.0T MR Conditional or modern MR Safe certification and is positioned strictly within labeled gradient and spatial-field limits.
+    instead: Verify current ASTM F2503 MR Conditional ratings at exact 3.0T field strength, keep non-MR pumps outside the 5-gauss zone via long extension tubing, and pad all ECG leads.
     why: Static magnetic fields can silently invert infusion-pump motor/valve behavior while displaying normal screens, 3T upgrades exceed 1.5T torque/translational limits, and conductive ECG/SpO2 leads or crossed-limb body loops induce full-thickness RF thermal burns.
     proof: "VA NCPS MR Hazard Summary documents a PCA pump and an insulin pump reversing flow while showing normal displays inside an MR field, full-thickness burns from ECG/SpO2 loops and skin-to-skin contact, and hazardous 1997 \"MR safe\" vs ASTM F2503-05 1.5T-to-3T extrapolation."
     src: https://www.patientsafety.va.gov/docs/joe/mr_summary_haz_v2.docx
@@ -335,7 +418,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When separate donor draw times yield discordant B vs AB results or weak 1+ forward anti-A agglutination with anti-A1 on reverse typing.
+    cue: Forward typing shows trace or 1+ anti-A agglutination on one lab draw while reverse typing lacks anti-A1 or another lab calls the same donor Group B.
     forbid: NEVER resolve an inter-laboratory Group B versus Group AB discrepancy in a deceased organ donor by defaulting to Group B without molecular ABO genotyping.
+    unless: Massive uncrossmatched Group O red-cell transfusions fully explain transient mixed-field reactivity verified against pre-transfusion specimen genotyping.
+    instead: Quarantine discordant donor ABO results, execute rapid molecular ABO genotyping (PCR/sequencing), and hold organ allocation or treat conservatively as Group AB until resolved.
     why: Weak A subgroups such as AwB carry ABO glycosyltransferase substitutions that reduce A-antigen density below STAT serologic detection on some draws; allocating the donor as Group B to a Group B recipient risks ABO-incompatible rejection against cryptic A antigen.
     proof: A 2025 OPTN laboratory case report (PMC13158325) details a 58-year-old female organ donor typed as AB RhD+ in Lab 1 (1+ to 2+ anti-A, anti-A1) and B RhD+ across four draws in Lab 2; RT-PCR confirmed an AwB genotype/phenotype, requiring AB allocation (OPO discrepancy rate 0.04% over 3 years).
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC13158325/
@@ -348,6 +434,7 @@ walls:
     geo: global
     role: er_nurse_paramedic
     if: A patient exhibits refractory central cyanosis or chocolate-colored blood after topical anesthetics, nitrites, or dapsone while standard SpO2 hovers around 82-88%
+    cue: Blood drawn for labs looks dark chocolate-brown and fails to turn bright red on air exposure while SpO2 sticks stubbornly at 84-86% despite 100% O2.
     forbid: DO NOT interpret an SpO2 stubbornly stuck near 85% despite 100% O2 as mild hypoxemia when the patient is severely cyanotic or exposed to benzocaine, dapsone, or nitrites.
     unless: True pulmonary shunt with verified normal co-oximetry MetHb fraction (<1.5%), where standard SaO2 genuinely sits in the mid-80s.
     instead: Check for a saturation gap between standard SpO2 and calculated ABG SaO2, send a direct co-oximetry blood gas panel for MetHb%, and prepare methylene blue per toxicology protocol.
@@ -363,6 +450,7 @@ walls:
     geo: global
     role: er_nurse_paramedic
     if: A patient presents with sudden severe dyspnea, diffuse rales, frothy sputum, and extreme hypertension (SBP >180-200 mmHg) from Sympathetic Crashing Acute Pulmonary Edema (SCAPE)
+    cue: Patient sits bolt upright with pink frothy sputum, diffuse crackles, and SBP >190 mmHg while a nurse hangs an empiric saline bolus or 10 mcg/min nitro.
     forbid: NEVER give routine crystalloid fluid boluses, rely on low-dose 10 mcg/min nitro drips, or reflexively push furosemide as sole therapy in hypertensive flash pulmonary edema (SCAPE).
     unless: Right ventricular infarction, severe aortic stenosis, recent PDE-5 inhibitor use (sildenafil/tadalafil), or hypotensive cardiogenic shock where high-dose nitrates can cause fatal collapse.
     instead: Start NIV/BiPAP immediately (titrating PEEP rapidly to 10-12+ cmH2O) and administer high-dose nitroglycerin (e.g., 400-800 mcg SL/IV bolus followed by 100-200 mcg/min infusion titrated up rapidly) under continuous bedside BP monitoring.
@@ -378,6 +466,7 @@ walls:
     geo: global
     role: er_nurse_paramedic
     if: Assessing an older adult (>65 years) after a fall, MVC, or infection whose home baseline BP is 160-180 mmHg or who takes beta-blockers/calcium channel blockers
+    cue: Septic or injured 75-year-old on metoprolol reads normal at 118/76 mmHg and HR 76 despite chronic baseline SBP 170+ and cool mottled extremities.
     forbid: "NEVER treat a 'textbook normal' 120/80 mmHg blood pressure and heart rate of 80 bpm as reassuring in an elderly trauma or sepsis patient with chronic hypertension."
     unless: Verified baseline normotension in a healthy older adult without antihypertensive therapy and completely normal perfusion markers (warm extremities, normal lactate, baseline mentation).
     instead: Treat SBP <110 mmHg or a >30-40 mmHg drop from home baseline as relative shock, immediately check lactate, skin mottling, and capillary refill, and maintain a low threshold for trauma-team activation.
@@ -393,6 +482,7 @@ walls:
     geo: global
     role: paramedic
     if: Ventilating a cardiac arrest patient via bag-valve-mask or advanced airway during ongoing chest compressions
+    cue: Rescuer squeezes the BVM every 2-3 seconds (>20 breaths/min) during chest compressions as ETCO2 drops below 10 mmHg despite textbook compression depth.
     forbid: NEVER squeeze the BVM rapidly (>10-12 breaths/min) or over-deliver tidal volume during cardiac arrest CPR out of adrenaline rush.
     unless: Severe metabolic acidosis (e.g., salicylate overdose) post-ROSC requiring targeted minute ventilation guided by blood gas pH rather than arrest-rate compression physiology.
     instead: Deliver 1 breath every 6 seconds (10 breaths/min with an advanced airway) over 1 second using just enough volume for visible chest rise (~400-600 mL), using a metronome or inline ventilation-rate feedback.
@@ -408,6 +498,7 @@ walls:
     geo: global
     role: er_nurse_paramedic
     if: Confirming endotracheal tube placement immediately after laryngoscopy in a patient who received prior BVM bagging or recently drank carbonated beverages
+    cue: First 1-2 breaths after intubation show small rounded CO2 blips that shrink with each squeeze instead of 4-6 crisp flat-topped square waves.
     forbid: NEVER declare endotracheal tube placement confirmed from 1-3 transient capnography blips or colorimetric color flicker without at least 4-6 sustained square-wave ETCO2 breaths.
     unless: Confirmed cardiac arrest with zero pulmonary blood flow can yield low ETCO2 (<10 mmHg), though a complete flatline still mandates immediate visual/laryngoscopic tube verification.
     instead: "Require continuous waveform capnography showing >=4-6 consistent square-wave tracings; if waveforms shrink sequentially or flatten ('no trace = wrong place'), pull the tube immediately and re-oxygenate."
@@ -423,6 +514,7 @@ walls:
     geo: global
     role: anesthesiologist
     if: Noticing marked masseter muscle spasm preventing mouth opening right after administering succinylcholine while volatile agents are planned or running.
+    cue: After succinylcholine, the mandible stays locked rigid (jaws of steel) for >60 seconds preventing laryngoscopy even as peripheral limbs go flaccid.
     forbid: "NEVER dismiss 'jaws of steel' masseter muscle rigidity after succinylcholine as routine fasciculation stiffness or proceed casually with volatile anesthesia."
     unless: Isolated transient mild jaw tone without whole-body rigidity or hypermetabolism requires close observation rather than immediate dantrolene bolus, though triggers must still be avoided.
     instead: Immediately discontinue triggering agents (switch to clean TIVA/non-triggering maintenance), call for the MH cart/dantrolene readiness, monitor EtCO2, core temperature, and CK/myoglobinuria closely, and evaluate aborting elective surgery per MHAUS protocol.
@@ -438,6 +530,7 @@ walls:
     geo: global
     role: anesthesiologist
     if: Observing a subtle or steadily creeping rise in end-tidal CO2 accompanied by rising minute ventilation demand, sinus tachycardia, or warm soda lime during triggering anesthesia.
+    cue: End-tidal CO2 creeps past 50-60 mmHg with unexplained sinus tachycardia and warm soda-lime canisters long before core temperature spikes.
     forbid: DO NOT wait for a spiking core body temperature before treating an unexplained, relentlessly climbing EtCO2 and tachycardia under volatile anesthesia.
     unless: When the EtCO2 rise plateaus and resolves promptly after correcting hypoventilation, ventilator valve malfunction, or laparoscopic insufflation absorption.
     instead: Rule out hypoventilation/CO2 insufflation instantly, and if EtCO2 keeps climbing despite increased minute ventilation, immediately call an MH crisis, shut off volatile vapors, hyperventilate with 100% O2 at high flows, and administer dantrolene early.
@@ -453,6 +546,7 @@ walls:
     geo: global
     role: surgeon
     if: Seeing pulsatile bright-red blood through the trocar/Veress lumen or sudden profound hypotension immediately after blind primary laparoscopic entry.
+    cue: Bright red pulsatile blood wells up inside the Veress/trocar lumen or BP plunges seconds after blind umbilical entry before insufflation starts.
     forbid: NEVER pull out a Veress needle or primary trocar immediately if you suspect a retroperitoneal major vessel puncture during laparoscopic entry.
     unless: Trivial abdominal-wall epigastric vessel bleeding clearly localized superficial to the peritoneum and controllable with bipolar/suture under direct vision.
     instead: Leave the offending trocar or needle strictly in situ to maintain temporary tamponade and mark the track, alert anesthesia to activate massive transfusion, and perform an immediate midline laparotomy for proximal and distal vascular control.
@@ -468,6 +562,7 @@ walls:
     geo: global
     role: veterinarian
     if: Triaging a deep-chested dog presenting with non-productive retching, abdominal tympany, hypersalivation, and tachycardia/poor pulses
+    cue: Deep-chested dog retches unproductively with a tympanic pinging cranial abdomen and weak femoral pulses while staff prep hindlimb IVs or X-ray.
     forbid: NEVER place primary shock-resuscitation IV catheters in the lateral saphenous veins of a dog with suspected Gastric Dilatation-Volvulus (GDV) or delay gastric decompression for radiography
     unless: If a calm, hemodynamically stable dog has equivocal abdominal distension, rapid right-lateral radiography may follow initial cephalic catheterization and stabilization
     instead: Immediately place two large-bore (14-18G) cephalic or jugular IV catheters above the diaphragm, start isotonic crystalloid shock boluses (up to 90 mL/kg titrated to perfusion) concurrently with percutaneous trocarization or orogastric decompression, and only then shoot a right lateral abdominal radiograph
@@ -483,6 +578,7 @@ walls:
     geo: global
     role: obgyn
     if: Monitoring a laboring patient with external ultrasound cardiotocography during pushing, maternal tachycardia, or suspected fetal distress
+    cue: "External fetal tracing stays oddly smooth at 115-140 bpm during active pushing while matching the laboring mother's radial pulse beat-for-beat."
     forbid: DO NOT accept a smooth 110-150 bpm external Doppler tracing as fetal heart rate without simultaneously verifying it against an independent maternal pulse source
     unless: Confirmed intrauterine fetal demise where continuous fetal heart monitoring is intentionally discontinued
     instead: Run continuous maternal pulse oximetry or ECG alongside the fetal monitor, palpate the maternal radial pulse against the audible Doppler beat, and switch immediately to a fetal scalp electrode or bedside POCUS if rates track together
@@ -498,6 +594,7 @@ walls:
     geo: global
     role: obgyn
     if: A postpartum patient develops unexplained tachycardia, hypotension, inability to void, or severe pressure pain despite a firm midline uterus and minimal visible vaginal bleeding
+    cue: "Postpartum patient complains of escalating rectal/perineal pressure and can't void as HR climbs above 110 bpm despite a firm, midline uterine fundus."
     forbid: NEVER dismiss escalating perineal/rectal pain, urinary retention, or unexplained postpartum tachycardia as normal recovery simply because the uterine fundus feels firm and lochia is scant
     unless: Hemodynamically stable patient with a small (<3 cm), non-expanding superficial vulvar hematoma confirmed by direct exam and serial vital signs
     instead: Perform an immediate speculum, bimanual, and rectovaginal exam plus bedside pelvic/abdominal ultrasound and lactate check to rule out a paravaginal, vulvar, or retroperitoneal hematoma or concealed post-cesarean hemoperitoneum
@@ -513,6 +610,7 @@ walls:
     geo: global
     role: obgyn
     if: A smooth round mass protrudes through the cervix or introitus after birth with sudden maternal hypotension out of proportion to visible bleeding and an absent abdominal fundus
+    cue: Umbilical cord fails to lengthen on check, a smooth beefy mass appears at the introitus, and BP drops faster than visible bleeding explains.
     forbid: NEVER apply traction to the umbilical cord before signs of placental separation appear, and DO NOT peel off a still-attached placenta once uterine inversion has occurred
     unless: Morbidly adherent placenta (placenta accreta spectrum) recognized intraoperatively, where forced manual placental removal must be avoided in favor of hysterectomy
     instead: Stop oxytocin immediately, call anesthesia and blood bank, cup the inverted fundus in the palm and push upward toward the umbilicus (Johnson maneuver) to replace the uterus first (using nitroglycerin/terbutaline if the cervical ring constricts), and remove the placenta only after replacement and tone restoration
@@ -528,6 +626,7 @@ walls:
     geo: global
     role: pediatrician
     if: Treating acute symptomatic hypoglycemia in a neonate in the delivery room, NICU, or emergency department
+    cue: Hypoglycemic neonate order or code-cart draw pulls a 50 mL adult D50W bristojet/ampule instead of a 2 mL/kg D10W syringe.
     forbid: NEVER push adult 50% dextrose (D50W) or undiluted concentrated dextrose ampules through a neonatal peripheral or umbilical vein to treat hypoglycemia
     unless: Older children beyond infancy when peripheral D25W is protocolized and D10W volume limits cannot achieve target glucose delivery
     instead: Administer a weight-calculated bolus of 10% dextrose in water (D10W) at 2 mL/kg IV (200 mg/kg) over 1-2 minutes, followed by a continuous D10W infusion (glucose infusion rate 4-8 mg/kg/min) and serial bedside glucose checks
@@ -543,6 +642,7 @@ walls:
     geo: global
     role: obgyn_pediatrician
     if: Managing umbilical cord transfer and initial positive-pressure ventilation (PPV) at birth for term or extremely preterm (<28 weeks) newborns
+    cue: Delivery team reaches to milk the cord on a <28-week preemie or sets the term resuscitation blender dial straight to 100% O2 before first breaths.
     forbid: NEVER perform intact umbilical cord milking in extremely preterm newborns (<28 weeks gestation), and DO NOT begin term newborn positive-pressure ventilation with 100% oxygen
     unless: Non-vigorous term/late-preterm infants (>=28 weeks) under local cord-milking protocols, or infants requiring chest compressions where FiO2 is raised to 100%
     instead: Use delayed cord clamping (>=30-60 seconds) without milking in vigorous infants <28 weeks, and start PPV with 21% room air for term infants (or 21-30% blended oxygen for <35 weeks) titrated by preductal SpO2 targets
@@ -558,6 +658,7 @@ walls:
     geo: global
     role: pediatrician
     if: Resuscitating a child or adolescent presenting in diabetic ketoacidosis (DKA) with severe acidemia (pH <7.0) and moderate-to-severe dehydration without hypotensive shock
+    cue: Alert pediatric DKA patient with pH 6.95 and Kussmaul breathing is ordered an amp of sodium bicarbonate or a second rapid 20 mL/kg saline bolus.
     forbid: NEVER administer routine IV sodium bicarbonate to correct acidemia in pediatric DKA, and DO NOT push repeated rapid >20 mL/kg fluid boluses in normotensive non-shocked children
     unless: Life-threatening hyperkalemia with ECG instability or refractory hemodynamic collapse/cardiac arrest requiring targeted bicarbonate rescue
     instead: Give a cautious 10 mL/kg isotonic 0.9% saline bolus over 30-60 minutes (repeating only for true hemodynamic shock), replace remaining deficit evenly over 24-48 hours, and start low-dose insulin infusion (0.05-0.1 units/kg/hr) after initial fluid expansion without an insulin bolus
@@ -573,6 +674,7 @@ walls:
     geo: global
     role: pediatrician
     if: A child has suspected or witnessed ingestion of a button or lithium coin battery with possible esophageal lodgment
+    cue: Toddler drools, gags, or refuses water after playing near key fobs or hearing aids while a coin-shaped object on CXR shows a double-ring halo sign.
     forbid: NEVER delay emergency transport or OR endoscopy for an esophageal button battery, and NEVER administer honey to an infant under 12 months old or >12 hours post-ingestion
     unless: Infant <12 months old (infant botulism risk), >12 hours since ingestion (established perforation risk), or active drooling/obstruction/perforation signs requiring strict NPO
     instead: If the child is >=12 months old, swallows safely, and ingestion occurred <=12 hours ago, give 10 mL (2 tsp) commercial honey every 10 minutes (up to 6 doses) immediately en route while activating emergent OR endoscopic removal (keep NPO otherwise; use sucralfate in-hospital)
@@ -588,6 +690,7 @@ walls:
     geo: global
     role: toxicology_ems_clinician
     if: Correcting severe chronic hyponatremia (>48h or unknown onset), especially with concurrent hypokalemia, alcohol use disorder, malnutrition, or liver disease
+    cue: Serum sodium jumps by >3-4 mEq/L in the first 6-8 hours alongside sudden large-volume dilute urine output in a chronic hyponatremic patient.
     forbid: NEVER correct chronic hyponatremia faster than 6-8 mEq/L in 24 hours (or >4-6 mEq/L/24h in high-risk patients) with rapid hypertonic saline or unchecked diuresis
     unless: Acute symptomatic hyponatremia (<48h onset) with active seizures or herniation risk, where an initial controlled 4-6 mEq/L rise is required urgently before halting further rapid correction
     instead: Limit correction to 4-6 mEq/L in the first 24 hours (strictly <=8 mEq/L per 24h), monitor serum Na+ frequently, and clamp brisk free-water diuresis with desmopressin (DDAVP) plus D5W re-lowering if overshoot occurs
@@ -603,6 +706,7 @@ walls:
     geo: global
     role: toxicology_ems_clinician
     if: Managing severe salicylate (aspirin) toxicity presenting with marked compensatory tachypnea, respiratory alkalosis, and high-anion-gap metabolic acidosis
+    cue: Salicylate-toxic patient breathes 36/min with respiratory alkalosis while a clinician orders midazolam or preps RSI with standard 6-8 L/min vent settings.
     forbid: NEVER sedate, paralyze, or intubate a salicylate-poisoned patient solely to normalize tachypnea, nor place them on standard low-minute-ventilation ventilator settings
     unless: Frank hypercapnic respiratory exhaustion or loss of airway protection, provided pre-intubation IV NaHCO3 and immediate high-minute-ventilation matching minimize apnea and acidemia
     instead: Avoid intubation while airway reflexes hold; alkalinize blood and urine with IV sodium bicarbonate, pursue emergent hemodialysis, and if intubation is unavoidable, match high pre-intubation minute ventilation immediately
@@ -618,6 +722,7 @@ walls:
     geo: US
     role: toxicology_ems_clinician
     if: Managing wide-complex tachycardia or QRS widening in a suspected tricyclic antidepressant (TCA) or sodium-channel-blocker overdose
+    cue: Overdose ECG shows QRS >100 ms, a terminal >3 mm R-wave in aVR, and widening complexes while team reaches for amiodarone instead of NaHCO3.
     forbid: NEVER treat wide-complex tachycardia caused by tricyclic antidepressant or sodium-channel-blocker overdose with standard Class Ia/Ic/III antiarrhythmics like amiodarone or procainamide
     unless: Confirmed monomorphic ventricular tachycardia from structural heart disease or ischemia with no sodium-channel-blocker exposure and normal baseline conduction
     instead: Administer immediate IV boluses of hypertonic sodium bicarbonate to narrow the QRS complex and alkalinize serum, alongside airway/hemodynamic support and lipid emulsion if refractory
@@ -633,6 +738,7 @@ walls:
     geo: global
     role: toxicology_ems_clinician
     if: Managing severe anticholinergic agitation or delirium after unknown polypharmacy, cyclic antidepressant, or massive diphenhydramine ingestion with QRS >=100 ms
+    cue: Agitated anticholinergic overdose patient shows QRS >=100 ms and rightward terminal axis on 12-lead ECG before physostigmine is drawn up.
     forbid: NEVER administer physostigmine for anticholinergic delirium when the 12-lead ECG shows QRS prolongation (>=100 ms) or cyclic antidepressant exposure is suspected
     unless: Isolated pure antimuscarinic poisoning (e.g. atropine or Datura) with a strictly normal 12-lead ECG (QRS <100 ms, normal PR/QTc) under continuous cardiac monitoring
     instead: Control agitation and seizures with IV benzodiazepines and reverse sodium-channel-blocker QRS widening immediately with IV hypertonic sodium bicarbonate boluses
@@ -648,6 +754,7 @@ walls:
     geo: global
     role: toxicology_ems_clinician
     if: Evaluating suspected toxic alcohol ingestion (antifreeze, windshield fluid, snowglobe fluid) early post-ingestion or with unexplained metabolic acidosis
+    cue: "Intoxicated patient has a wide osmolal gap (>10-15 mOsm/kg) and calcium oxalate crystals or Wood's-lamp urine fluorescence while anion gap is normal."
     forbid: DO NOT rule out ethylene glycol or methanol poisoning from a normal initial anion gap or delay fomepizole while awaiting send-out toxic-alcohol levels
     unless: Confirmed non-toxic etiology of elevated osmolal gap (e.g. measured ethanol fully explaining the gap) with normal pH, zero oxalate crystals, and no clinical ingestion history
     instead: Calculate the serum osmolal gap alongside the anion gap immediately, administer IV fomepizole empirically upon clinical suspicion, and evaluate early for hemodialysis
@@ -663,6 +770,7 @@ walls:
     geo: global
     role: toxicology_ems_clinician
     if: Risk-stratifying acetaminophen toxicity with staggered dosing over hours, unknown time of ingestion, or extended-release formulations
+    cue: History reveals staggered doses over 8+ hours or extended-release tablets, making a 4-hour single-level Rumack-Matthew nomogram plot falsely reassuring.
     forbid: NEVER apply the single-ingestion Rumack-Matthew nomogram to withhold N-acetylcysteine (NAC) in staggered, chronic, or extended-release acetaminophen overdoses
     unless: Verified single acute immediate-release acetaminophen ingestion with exact known ingestion time, plotted between 4 and 24 hours post-ingestion
     instead: Initiate N-acetylcysteine (NAC) immediately upon suspicion of toxic cumulative exposure and track serial acetaminophen concentrations, AST/ALT, and INR rather than plotting a single nomogram point
@@ -676,7 +784,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When removing a central venous catheter indwelling for >24 hours to weeks or encountering withdrawal resistance/vein thrombosis
+    cue: The exit tract fails to collapse after CVC removal, leaving a visible dimpled opening or faint whistling sound during patient inspiration.
     forbid: DO NOT omit an airtight occlusive dressing after removing a long-dwelling (>24 h to weeks) CVC even when Trendelenburg positioning and gauze pressure are used
+    unless: Surgical cutdown or direct suture closure of the venous tract completely obliterates the skin-to-vein track under direct vision.
+    instead: Apply an airtight petroleum-jelly/occlusive dressing over the CVC exit site immediately upon withdrawal in Trendelenburg, keeping it sealed for 24–72 hours.
     why: A rigid endothelialized fibrin sheath forms around indwelling catheters and splints open a persistent dermis-to-vein fistula even after catheter extraction and head-down positioning, admitting breath-synchronous venous air bubbles for >24 hours until sealed with an air-occlusive dressing.
     proof: "2013 Case Rep Crit Care (PMC4010003, University Hospital of Padova): removing a 28-day left IJ CVC in head-down position with gauze pressure caused persistent shock (BP 86/40 mmHg, PaO2/FiO2 146); echo and CT >24 hours later proved a persistent fibrin sheath fistula from dermis to thrombosed IJ vein streaming breath-synchronous air bubbles into the right heart until sealed airtight."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4010003/
@@ -689,6 +800,7 @@ walls:
     geo: global
     role: anesthesiologist
     if: Seeing rising peak airway pressures, unilateral breath sounds, or falling SpO2 shortly after CO2 pneumoperitoneum and steep Trendelenburg positioning.
+    cue: Shortly after CO2 insufflation and steep Trendelenburg tilt, peak airway pressure jumps and breath sounds vanish on the left despite unchanged lip cm-mark.
     forbid: DO NOT assume an endotracheal tube stayed tracheal just because its cm-marking at the lips has not moved after tilting into steep Trendelenburg and insufflating.
     unless: Patients intentionally managed with bronchial blockers or double-lumen tubes for thoracic isolation.
     instead: Re-auscultate bilaterally (and check fiberoptically if equivocal) after final positioning and insufflation, verify symmetric chest rise, and withdraw the ETT 1–2 cm if it migrated into the right mainstem bronchus.
@@ -704,6 +816,7 @@ walls:
     geo: global
     role: surgeon
     if: Using monopolar electrosurgery during laparoscopic procedures through hybrid trocars or heavily reused insulated instruments.
+    cue: Metal laparoscopic cannula is threaded through a plastic abdominal anchor sleeve, or reusable monopolar shafts show hairline cracks or heat discoloration.
     forbid: NEVER mix a metal laparoscopic cannula with a plastic anchoring sleeve or fire high-voltage coagulation through uninspected reusable insulated shafts.
     unless: When using bipolar-only or ultrasonic energy devices rather than monopolar active electrodes.
     instead: Use all-metal or all-plastic cannula systems (never hybrid metal-in-plastic), keep power/voltage at the lowest effective cut/blend setting, and ensure reusable shafts pass high-voltage insulation spark testing before sterilization.
@@ -719,6 +832,7 @@ walls:
     geo: US
     role: patient_advocate
     if: Hospital staff warn you that signing out Against Medical Advice (AMA) will cause your health insurance to deny payment for the entire stay.
+    cue: Staff casually warn that leaving AMA will force your insurer to deny the entire hospital bill when no payer policy or written denial exists.
     forbid: NEVER stay in an unwanted hospital bed solely out of fear that leaving AMA automatically voids your insurance coverage for care already provided.
     unless: Leaving prematurely poses real clinical danger (such as unstable sepsis, chest pain, or hypoxia) where medical risk—not insurance myths—justifies staying.
     instead: Evaluate the genuine medical risks of leaving first; if you still choose to leave for home or another hospital, request prescriptions and follow-up instructions—coverage remains intact.
@@ -734,6 +848,7 @@ walls:
     geo: global
     role: anesthesiologist
     if: Escalating vasopressors or fluids based on an arterial line reading after Trendelenburg/reverse-Trendelenburg tilt or when observing a sluggish upstroke and missing dicrotic notch.
+    cue: Arterial line waveform looks damped with a sloped upstroke and missing dicrotic notch, or transducer sits above/below phlebostatic axis after bed tilt.
     forbid: DO NOT treat invasive arterial blood pressure numbers at face value after a bed height/tilt change or when the trace looks blunted without a fast-flush test.
     unless: Confirmed mechanical non-invasive cuff correlation across both arms matching the arterial MAP and systolic morphology.
     instead: Re-level the transducer strictly to the phlebostatic axis (4th intercostal space, mid-axillary line) after every bed/table shift, verify 300 mmHg pressure-bag inflation, and run a square-wave fast-flush test to expose overdamping from air bubbles, clots, or kinks.
@@ -749,6 +864,7 @@ walls:
     geo: global
     role: patient_advocate
     if: A physician refuses to order a specific blood test or imaging scan that you asked for during a clinical evaluation.
+    cue: Patient pulls out a phone or demands document your refusal in my chart to compel an unindicated test instead of asking about differential risks.
     forbid: "NEVER rely on the viral 'document your refusal in my chart' threat expecting it to legally force a doctor into ordering an unindicated test."
     unless: Clinician refuses to document an objective symptom, vital sign, or explicit diagnostic concern you reported in the history.
     instead: Ask calmly what conditions sit on their differential diagnosis, what treatment would change if the test were positive, what symptoms trigger re-testing, and seek a second opinion if needed.

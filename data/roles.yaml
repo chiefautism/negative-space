@@ -1,0 +1,248 @@
+# negative-space — Profession (role:) & Regional/Market (geo:) Tag Lookup
+# Grep this file first (`rg -i <term> data/roles.yaml`), then grep exact slugs in data/domains/.
+version: 6.0.0
+stats:
+  total_role_walls: 2642
+  unique_roles: 209
+  total_geo_walls: 2949
+  unique_geos: 29
+geos:
+  global: {n: 2177, domains: [sales, real_estate_construction, business_bankruptcy, marketing]}
+  US: {n: 571, domains: [real_estate_construction, business_bankruptcy, supply_chain_logistics, hospitality_retail_restaurants]}
+  EU: {n: 25, domains: [fashion_textiles_apparel_consumer, sales, hiring_management, maritime_naval_shipping]}
+  CN: {n: 20, domains: [manufacturing, supply_procurement_vendor_mgmt, fashion_textiles_apparel_consumer, supply_chain_logistics]}
+  UK: {n: 18, domains: [bio_medicine, business_bankruptcy, hospitality_retail_restaurants, pr_crisis_journalism_reputation]}
+  CIS: {n: 16, domains: [ecommerce_marketplaces_networks, supply_chain_logistics, photography_film_visual_design, sales]}
+  IN: {n: 14, domains: [ecommerce_marketplaces_networks, marketing, sales]}
+  JP: {n: 14, domains: [sales, product_ux_design, linguistics_translation_cross_culture, marketing]}
+  BR: {n: 13, domains: [ecommerce_marketplaces_networks, sales, marketing]}
+  KR: {n: 12, domains: [marketing, ecommerce_marketplaces_networks, product_ux_design, sales]}
+  NG: {n: 7, domains: [ecommerce_marketplaces_networks, hospitality_retail_restaurants, real_world_ops_events_venues, sales]}
+  DE: {n: 6, domains: [sales, ecommerce_marketplaces_networks, linguistics_translation_cross_culture, marketing]}
+  KE: {n: 6, domains: [ecommerce_marketplaces_networks]}
+  MENA: {n: 6, domains: [sales, linguistics_translation_cross_culture]}
+  SEA: {n: 6, domains: [ecommerce_marketplaces_networks]}
+  UAE: {n: 6, domains: [sales, business_bankruptcy, linguistics_translation_cross_culture]}
+  AFRICA: {n: 4, domains: [supply_chain_logistics, cyber_social_engineering_fraud, ecommerce_marketplaces_networks]}
+  KSA: {n: 4, domains: [sales, linguistics_translation_cross_culture]}
+  AU: {n: 3, domains: [real_estate_construction, manufacturing]}
+  BD: {n: 3, domains: [fashion_textiles_apparel_consumer]}
+  FR: {n: 3, domains: [sales, linguistics_translation_cross_culture]}
+  TR: {n: 3, domains: [fashion_textiles_apparel_consumer]}
+  CA: {n: 2, domains: [marketing, photography_film_visual_design]}
+  LATAM: {n: 2, domains: [linguistics_translation_cross_culture, sales]}
+  MX: {n: 2, domains: [ecommerce_marketplaces_networks, sales]}
+  TW: {n: 2, domains: [semiconductors_vlsi_asic]}
+  ZA: {n: 2, domains: [ecommerce_marketplaces_networks, supply_chain_logistics]}
+  LB: {n: 1, domains: [security_opsec]}
+  UA: {n: 1, domains: [photography_film_visual_design]}
+roles:
+  first_time_founder: {n: 178, domains: [business_bankruptcy, sales, personal_finance_career, hiring_management]}
+  agency_owner: {n: 60, domains: [business_bankruptcy, sales, hiring_management, personal_finance_career]}
+  creative_agency_owner: {n: 47, domains: [sales, marketing, photography_film_visual_design, personal_finance_career]}
+  devshop_founder: {n: 31, domains: [hiring_management, personal_finance_career, sales, business_bankruptcy]}
+  outbound_agency_owner: {n: 31, domains: [marketing, sales, ai_ml_data, business_bankruptcy]}
+  cnc_machinist: {n: 22, domains: [metallurgy_welding_machining_cnc]}
+  hvac_refrigeration_tech: {n: 19, domains: [architecture_acoustics_hvac]}
+  embedded_pcb_engineer: {n: 18, domains: [hardware_embedded_firmware]}
+  freight_customs_broker: {n: 18, domains: [supply_chain_logistics]}
+  interpreter_translator: {n: 18, domains: [linguistics_translation_cross_culture]}
+  petroleum_driller_offshore: {n: 18, domains: [oil_gas_offshore_pipelines]}
+  pharmacist: {n: 18, domains: [bio_medicine]}
+  process_plant_operator: {n: 18, domains: [chemistry_lab_industrial_safety, oil_gas_offshore_pipelines]}
+  trial_lawyer: {n: 18, domains: [law_contracts]}
+  veterinarian: {n: 18, domains: [veterinary_animal_husbandry, surgery_clinical_diagnostics]}
+  agency_account_manager: {n: 17, domains: [sales, hiring_management]}
+  airline_ga_pilot: {n: 17, domains: [aviation_piloting_atc]}
+  apparel_factory_sourcer: {n: 17, domains: [fashion_textiles_apparel_consumer]}
+  arborist_tree_climber: {n: 17, domains: [forestry_wildfire_water_resources]}
+  audio_sound_engineer: {n: 17, domains: [music_audio_production, real_world_ops_events_venues]}
+  civil_structural_eng: {n: 17, domains: [physics_engineering, real_estate_construction]}
+  electrician: {n: 17, domains: [energy_hardware_ee]}
+  event_stage_manager: {n: 17, domains: [real_world_ops_events_venues, crisis_emergency_disaster_response]}
+  firefighter_sar: {n: 17, domains: [crisis_emergency_disaster_response]}
+  founder_ceo: {n: 17, domains: [business_bankruptcy, fundraising_vc_ma, hiring_management]}
+  home_cook: {n: 17, domains: [hospitality_retail_restaurants]}
+  home_service_owner: {n: 17, domains: [business_bankruptcy, hiring_management, sales]}
+  homeowner_driver: {n: 17, domains: [real_estate_construction, automotive_mechanics_transport]}
+  ml_data_scientist: {n: 17, domains: [ai_ml_data, gpu_hpc_distributed_ml_infra]}
+  nonprofit_fundraiser: {n: 17, domains: [philanthropy_nonprofits_effective_aid]}
+  optics_laser_engineer: {n: 17, domains: [optics_lasers_photonics]}
+  paid_media_agency_owner: {n: 17, domains: [marketing, ecommerce_marketplaces_networks, sales]}
+  patient_advocate: {n: 17, domains: [surgery_clinical_diagnostics, personal_finance_career, bio_medicine]}
+  plumber: {n: 17, domains: [real_estate_construction]}
+  print_packaging_prod: {n: 17, domains: [photography_film_visual_design, manufacturing]}
+  property_manager: {n: 17, domains: [real_estate_construction]}
+  real_estate_broker: {n: 17, domains: [real_estate_construction]}
+  strategy_exec: {n: 17, domains: [business_bankruptcy, marketing, fundraising_vc_ma]}
+  teacher_professor: {n: 17, domains: [education_performance]}
+  wedding_event_planner: {n: 17, domains: [real_world_ops_events_venues]}
+  wetlab_scientist: {n: 17, domains: [pharma_wetlab_bioprocessing, chemistry_lab_industrial_safety]}
+  academic_researcher_pi: {n: 16, domains: [publishing_journalism_academic_research]}
+  ae_firm_principal: {n: 16, domains: [architecture_acoustics_hvac, sales, business_bankruptcy]}
+  africa_ops_operator: {n: 16, domains: [ecommerce_marketplaces_networks, supply_chain_logistics, sales]}
+  agency_cfo: {n: 16, domains: [business_bankruptcy, accounting_audit_forensics_tax]}
+  agency_ma_advisor: {n: 16, domains: [fundraising_vc_ma, accounting_audit_forensics_tax]}
+  appraiser_art_dealer: {n: 16, domains: [cyber_social_engineering_fraud, archaeology_museums_archival_preservation]}
+  architect_structural_eng: {n: 16, domains: [architecture_acoustics_hvac, real_estate_construction]}
+  asic_fpga_rtl_engineer: {n: 16, domains: [semiconductors_vlsi_asic]}
+  auto_mechanic: {n: 16, domains: [automotive_mechanics_transport]}
+  b2b_sales_ae: {n: 16, domains: [sales]}
+  backend_db_engineer: {n: 16, domains: [databases_storage_internals, cloud_devops_sre_incidents]}
+  bike_moto_mechanic: {n: 16, domains: [automotive_mechanics_transport]}
+  boring_asset_operator: {n: 16, domains: [real_estate_construction, investing_trading, business_bankruptcy]}
+  building_science_builder: {n: 16, domains: [architecture_acoustics_hvac, real_estate_construction]}
+  car_buyer: {n: 16, domains: [automotive_mechanics_transport, personal_finance_career]}
+  cis_ecom_b2b_operator: {n: 16, domains: [ecommerce_marketplaces_networks, supply_chain_logistics, sales]}
+  coach_physical_therapist: {n: 16, domains: [sports_athletics_biomechanics, nutrition_metabolism_longevity]}
+  controller_cfo: {n: 16, domains: [accounting_audit_forensics_tax, business_bankruptcy, cyber_social_engineering_fraud]}
+  craft_science_practitioner: {n: 16, domains: [hospitality_retail_restaurants, sports_athletics_biomechanics, nutrition_metabolism_longevity]}
+  cro_analytics_agency: {n: 16, domains: [marketing, ai_ml_data, product_ux_design]}
+  dtc_operator: {n: 16, domains: [ecommerce_marketplaces_networks, marketing, business_bankruptcy]}
+  electronics_repair_tech: {n: 16, domains: [hardware_embedded_firmware, energy_hardware_ee]}
+  everyday_athlete: {n: 16, domains: [mental_health_burnout_habits, sports_athletics_biomechanics]}
+  everyday_communicator: {n: 16, domains: [public_speaking_persuasion_debate, negotiation_game_theory]}
+  everyday_consumer: {n: 16, domains: [personal_finance_career, cyber_social_engineering_fraud]}
+  everyday_digital_user: {n: 16, domains: [security_opsec, cyber_social_engineering_fraud]}
+  executive_search_partner: {n: 16, domains: [hiring_management, sales]}
+  fractional_exec_firm: {n: 16, domains: [personal_finance_career, sales, hiring_management]}
+  futures_options_trader: {n: 16, domains: [investing_trading, cyber_social_engineering_fraud]}
+  home_buyer_renovator: {n: 16, domains: [real_estate_construction, personal_finance_career]}
+  hotel_general_manager: {n: 16, domains: [hospitality_retail_restaurants]}
+  logistics_operator: {n: 16, domains: [supply_chain_logistics, ecommerce_marketplaces_networks]}
+  maritime_officer: {n: 16, domains: [maritime_naval_shipping]}
+  marketplace_agency_owner: {n: 16, domains: [ecommerce_marketplaces_networks]}
+  master_diag_tech: {n: 16, domains: [automotive_mechanics_transport, energy_hardware_ee]}
+  mssp_agency_owner: {n: 16, domains: [security_opsec, business_bankruptcy, sales]}
+  outdoor_everyday_safety: {n: 16, domains: [travel_survival_expeditions, crisis_emergency_disaster_response]}
+  parent_caregiver: {n: 16, domains: [parenting_pedagogy_child_dev]}
+  partner_spouse: {n: 16, domains: [dating_social, personal_finance_career]}
+  pcb_hardware_engineer: {n: 16, domains: [energy_hardware_ee, hardware_embedded_firmware]}
+  pet_owner: {n: 16, domains: [veterinary_animal_husbandry, personal_finance_career]}
+  photographer_cinematographer: {n: 16, domains: [photography_film_visual_design]}
+  pr_talent_agency: {n: 16, domains: [pr_crisis_journalism_reputation, sales, marketing]}
+  product_manager: {n: 16, domains: [product_ux_design]}
+  professional_firm_partner: {n: 16, domains: [accounting_audit_forensics_tax, business_bankruptcy, hiring_management]}
+  recruiter_hrbp: {n: 16, domains: [hiring_management]}
+  redteam_ciso: {n: 16, domains: [security_opsec, cyber_social_engineering_fraud]}
+  renter_mover: {n: 16, domains: [real_estate_construction, personal_finance_career]}
+  restaurant_operator: {n: 16, domains: [hospitality_retail_restaurants, business_bankruptcy, hiring_management]}
+  robotics_drone_engineer: {n: 16, domains: [robotics_control_drones, hardware_embedded_firmware]}
+  saas_growth_lead: {n: 16, domains: [product_ux_design, sales, business_bankruptcy, marketing]}
+  semiconductor_fab_engineer: {n: 16, domains: [semiconductors_vlsi_asic]}
+  si_partner_agency: {n: 16, domains: [programming, business_bankruptcy, sales]}
+  smb_acquirer: {n: 16, domains: [fundraising_vc_ma, accounting_audit_forensics_tax, business_bankruptcy]}
+  sre_dba_sysadmin: {n: 16, domains: [cloud_devops_sre_incidents, databases_storage_internals]}
+  therapist_psychologist: {n: 16, domains: [mental_health_burnout_habits]}
+  toxicology_ems_clinician: {n: 16, domains: [surgery_clinical_diagnostics, nutrition_metabolism_longevity]}
+  trucker_dispatcher: {n: 16, domains: [supply_chain_logistics]}
+  cre_developer_builder: {n: 15, domains: [real_estate_construction, investing_trading, business_bankruptcy]}
+  event_agency_owner: {n: 15, domains: [real_world_ops_events_venues, business_bankruptcy, sales]}
+  frequent_traveler: {n: 15, domains: [travel_survival_expeditions, cyber_social_engineering_fraud]}
+  job_seeker_employee: {n: 15, domains: [personal_finance_career, hiring_management]}
+  recruiting_agency_owner: {n: 15, domains: [hiring_management, business_bankruptcy, sales]}
+  seo_agency_owner: {n: 15, domains: [marketing, sales, business_bankruptcy]}
+  ai_agency_owner: {n: 14, domains: [ai_ml_data, sales, business_bankruptcy]}
+  dentist: {n: 14, domains: [dentistry_ophthalmology_derm]}
+  gamedev_agency_owner: {n: 14, domains: [gamedev_media_creator, hiring_management, business_bankruptcy]}
+  power_grid_operator: {n: 13, domains: [energy_grid_oil_renewables]}
+  productized_agency_owner: {n: 13, domains: [business_bankruptcy, sales, product_ux_design]}
+  clinical_trial_scientist: {n: 12, domains: [bio_medicine, pharma_wetlab_bioprocessing]}
+  er_nurse_paramedic: {n: 12, domains: [surgery_clinical_diagnostics, crisis_emergency_disaster_response]}
+  mariner: {n: 12, domains: [maritime_naval_shipping]}
+  autobody_painter: {n: 11, domains: [automotive_mechanics_transport, chemistry_lab_industrial_safety]}
+  clinical_dietitian: {n: 11, domains: [nutrition_metabolism_longevity]}
+  ophthalmologist: {n: 11, domains: [dentistry_ophthalmology_derm]}
+  anesthesiologist: {n: 10, domains: [surgery_clinical_diagnostics]}
+  bartender: {n: 10, domains: [hospitality_retail_restaurants]}
+  farmer: {n: 10, domains: [agriculture_food_ecology]}
+  obgyn: {n: 10, domains: [surgery_clinical_diagnostics]}
+  aircraft_mechanic: {n: 9, domains: [aviation_piloting_atc]}
+  bench_jeweler: {n: 9, domains: [metallurgy_welding_machining_cnc]}
+  esports_coach: {n: 9, domains: [chess_esports_competitive_strategy, mental_health_burnout_habits]}
+  pentester: {n: 9, domains: [security_opsec]}
+  watchmaker: {n: 9, domains: [metallurgy_welding_machining_cnc]}
+  chess_coach: {n: 8, domains: [chess_esports_competitive_strategy]}
+  locomotive_engineer: {n: 8, domains: [rail_transit_high_speed]}
+  pet_groomer: {n: 8, domains: [veterinary_animal_husbandry]}
+  pilot: {n: 8, domains: [aviation_piloting_atc]}
+  pr_crisis_lead: {n: 8, domains: [pr_crisis_journalism_reputation]}
+  private_investigator: {n: 8, domains: [intelligence_osint_counterintel]}
+  stunt_coordinator: {n: 8, domains: [photography_film_visual_design]}
+  trader_portfolio_manager: {n: 8, domains: [investing_trading]}
+  winemaker: {n: 8, domains: [agriculture_food_ecology]}
+  av_archivist: {n: 7, domains: [archaeology_museums_archival_preservation, photography_film_visual_design]}
+  cabinetmaker: {n: 7, domains: [real_estate_construction]}
+  crane_operator: {n: 7, domains: [real_estate_construction]}
+  dermatologist: {n: 7, domains: [dentistry_ophthalmology_derm]}
+  designer: {n: 7, domains: [photography_film_visual_design]}
+  fiber_technician: {n: 7, domains: [telecommunications_networking_rf]}
+  land_surveyor: {n: 7, domains: [mining_geology_tunneling]}
+  rf_telecom_engineer: {n: 7, domains: [telecommunications_networking_rf]}
+  screenwriter: {n: 7, domains: [art_writing_craft_creativity]}
+  soc_analyst: {n: 7, domains: [security_opsec]}
+  surveyor_mining_driller: {n: 7, domains: [mining_geology_tunneling]}
+  aquaculture_farmer: {n: 6, domains: [agriculture_food_ecology, veterinary_animal_husbandry]}
+  baker: {n: 6, domains: [hospitality_retail_restaurants]}
+  beekeeper: {n: 6, domains: [agriculture_food_ecology, veterinary_animal_husbandry]}
+  butcher: {n: 6, domains: [agriculture_food_ecology]}
+  cheesemaker: {n: 6, domains: [agriculture_food_ecology]}
+  claims_adjuster: {n: 6, domains: [insurance_actuarial_underwriting]}
+  concrete_mason: {n: 6, domains: [real_estate_construction]}
+  conservator_archivist: {n: 6, domains: [archaeology_museums_archival_preservation]}
+  executive_protection: {n: 6, domains: [intelligence_osint_counterintel]}
+  greenhouse_grower: {n: 6, domains: [agriculture_food_ecology]}
+  insurance_underwriter_adjuster: {n: 6, domains: [insurance_actuarial_underwriting]}
+  journalist: {n: 6, domains: [pr_crisis_journalism_reputation, publishing_journalism_academic_research]}
+  luthier: {n: 6, domains: [music_audio_production]}
+  pediatrician: {n: 6, domains: [surgery_clinical_diagnostics]}
+  rail_signal_tech: {n: 6, domains: [rail_transit_high_speed]}
+  rigger: {n: 6, domains: [real_estate_construction]}
+  screenwriter_editor: {n: 6, domains: [art_writing_craft_creativity]}
+  welder: {n: 6, domains: [metallurgy_welding_machining_cnc]}
+  book_editor: {n: 5, domains: [art_writing_craft_creativity, publishing_journalism_academic_research]}
+  car_detailer: {n: 5, domains: [automotive_mechanics_transport]}
+  coffee_roaster: {n: 5, domains: [agriculture_food_ecology]}
+  commercial_diver: {n: 5, domains: [maritime_naval_shipping]}
+  crane_operator_rigger: {n: 5, domains: [real_estate_construction]}
+  dog_trainer: {n: 5, domains: [veterinary_animal_husbandry]}
+  film_director_stunt_coord: {n: 5, domains: [photography_film_visual_design, real_world_ops_events_venues]}
+  hair_colorist: {n: 5, domains: [fashion_textiles_apparel_consumer]}
+  industrial_designer: {n: 5, domains: [product_ux_design]}
+  sports_nutritionist: {n: 5, domains: [sports_athletics_biomechanics, nutrition_metabolism_longevity]}
+  tailor: {n: 5, domains: [fashion_textiles_apparel_consumer]}
+  ux_designer: {n: 5, domains: [product_ux_design]}
+  woodworker_luthier: {n: 5, domains: [real_estate_construction]}
+  art_conservator: {n: 4, domains: [archaeology_museums_archival_preservation]}
+  barber: {n: 4, domains: [fashion_textiles_apparel_consumer]}
+  barista: {n: 4, domains: [hospitality_retail_restaurants]}
+  carpenter: {n: 4, domains: [real_estate_construction]}
+  clinical_trial_cra: {n: 4, domains: [bio_medicine, pharma_wetlab_bioprocessing]}
+  dog_trainer_groomer: {n: 4, domains: [veterinary_animal_husbandry]}
+  film_director: {n: 4, domains: [photography_film_visual_design]}
+  insurance_underwriter: {n: 4, domains: [insurance_actuarial_underwriting]}
+  line_cook: {n: 4, domains: [hospitality_retail_restaurants]}
+  mason: {n: 4, domains: [real_estate_construction]}
+  mining_engineer: {n: 4, domains: [mining_geology_tunneling]}
+  paramedic: {n: 4, domains: [surgery_clinical_diagnostics]}
+  prop_trader: {n: 4, domains: [investing_trading]}
+  quant_researcher: {n: 4, domains: [investing_trading]}
+  rf_engineer: {n: 4, domains: [telecommunications_networking_rf]}
+  roofer: {n: 4, domains: [real_estate_construction]}
+  surgeon: {n: 4, domains: [surgery_clinical_diagnostics]}
+  surgeon_anesthesiologist: {n: 4, domains: [surgery_clinical_diagnostics]}
+  tattoo_artist: {n: 4, domains: [fashion_textiles_apparel_consumer]}
+  chef: {n: 3, domains: [hospitality_retail_restaurants]}
+  chef_baker: {n: 3, domains: [hospitality_retail_restaurants]}
+  cnc_machinist_welder: {n: 3, domains: [metallurgy_welding_machining_cnc]}
+  endodontist: {n: 3, domains: [dentistry_ophthalmology_derm]}
+  nuclear_operator: {n: 3, domains: [energy_grid_oil_renewables]}
+  sommelier: {n: 3, domains: [hospitality_retail_restaurants]}
+  investigator_executive_protection: {n: 2, domains: [cyber_social_engineering_fraud]}
+  journalist_pr_lead: {n: 2, domains: [pr_crisis_journalism_reputation]}
+  pastry_chef: {n: 2, domains: [hospitality_retail_restaurants]}
+  rail_engineer_signal_tech: {n: 2, domains: [rail_transit_high_speed]}
+  autobody_painter_detailer: {n: 1, domains: [automotive_mechanics_transport]}
+  dental_hygienist: {n: 1, domains: [dentistry_ophthalmology_derm]}
+  er_nurse: {n: 1, domains: [surgery_clinical_diagnostics]}
+  obgyn_pediatrician: {n: 1, domains: [surgery_clinical_diagnostics]}

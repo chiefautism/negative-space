@@ -1,5 +1,6 @@
 domain: dating_social
 pillar: 06-biology-and-human
+env: wicked
 title: Social Dynamics, Dating & Relations
 focus: Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration
 stats:
@@ -18,6 +19,7 @@ walls:
     stpa: overdone
     confirmations: 4
     if: A conflict discussion shifts into rapid-fire defensiveness, raised voices, or visible autonomic distress
+    cue: "Partner's voice pitch rises or flattens, speech speeds up, breathing turns shallow, and calm clarifying questions get misheard as attacks."
     forbid: "DO NOT push through a heated conflict to \"finish the talk\" once either partner's heart rate exceeds 100 bpm"
     unless: An immediate physical safety hazard, child-care handoff, or acute emergency requires a 60-second logistical decision before separating; always pair the pause with an explicit return time rather than silent withdrawal (SOCIAL-031/SOCIAL-214).
     instead: Call a mutually agreed 20-to-30-minute physiological cool-down break with an explicit time to resume, and spend the break self-soothing via non-ruminative distraction rather than rehearsing rebuttals.
@@ -37,6 +39,7 @@ walls:
     stpa: bad_timing
     confirmations: 2
     if: After initial mutual contact when you want to maximize romantic interest from an uncertain prospect
+    cue: "Before any mutual tension builds, immediate full-certainty confession makes the prospect's replies visibly shorter, warmer-platonic, or slower."
     forbid: DO NOT declare unambiguous, unconditional romantic interest prematurely in early courtship
     unless: You have moved past early attraction into established multi-date dating where exclusivity or relationship expectations must be clarified (SOCIAL-064), or the prospect shows clear signs of disengaging due to perceived coldness (SOCIAL-218).
     instead: Signal genuine warmth and enjoyment during interactions while leaving long-term romantic commitment open-ended so curiosity and mutual pursuit develop organically.
@@ -52,6 +55,7 @@ walls:
     stage: 06_trust_commitment_longterm
     stpa: bad_timing
     if: When a spouse files prohibited alimony, asset-restraint, or equitable-distribution claims in a divorce action despite an existing prenuptial waiver.
+    cue: Opposing counsel drops or omits waived prenup claims in draft divorce findings without a simultaneous breach counterclaim.
     forbid: "DO NOT wait until after a final divorce decree enters to file a separate lawsuit against a spouse for breaching a prenuptial agreement's waivers."
     unless: The divorce court expressly severed or reserved the prenuptial breach-of-contract claim on the record, or lacked personal or subject-matter jurisdiction to adjudicate it.
     instead: Plead the prenuptial agreement as an affirmative defense and file any breach-of-contract counterclaim or motion to enforce within the pending divorce proceeding before final judgment.
@@ -67,6 +71,7 @@ walls:
     stage: 06_trust_commitment_longterm
     stpa: omitted
     if: "When defending a decedent's estate in Tennessee probate court against a surviving spouse's claim allegedly barred by a prenuptial agreement."
+    cue: Estate counsel skips the statutory probate exception deadline while citing the prenup only in correspondence or oral argument.
     forbid: "NEVER omit filing a timely probate exception to a surviving spouse's claim in reliance on a prenuptial waiver."
     unless: "The surviving spouse's probate claim itself was filed after the statutory non-claim bar date and is void as a matter of law, or the court entered an express written extension of the exception deadline."
     instead: File a formal written probate exception attaching the prenuptial agreement within the statutory 30-day objection window after notice of the claim so the court adjudicates the waiver before the claim becomes final.
@@ -82,6 +87,7 @@ walls:
     stage: 05_conflict_communication_gottman
     stpa: wrong_regime
     if: Evaluating conflict balance or coaching partners on acceptable disagreement dynamics during a 15-minute relationship dispute
+    cue: Partners trade polite one-for-one jabs and brief acknowledgments with zero warmth, laughter, or repair attempts for minutes.
     forbid: NEVER settle for a polite 1:1 ratio of positives to negatives during couple conflict assuming emotional parity equals stability
     unless: You are measuring purely neutral administrative logistics (e.g., calendar scheduling) with zero negative affect, criticism, or attachment threat present.
     instead: Track and cultivate at least a 5:1 ratio of positive affect cues (validation, affection, humor, shared agreement) to negative cues during active conflict discussions.
@@ -97,6 +103,7 @@ walls:
     stage: 05_conflict_communication_gottman
     stpa: wrong_regime
     if: Diagnosing or intervening in pursue-withdraw conflict cycles between partners across alternating conversation topics
+    cue: The usually quiet partner suddenly interrupts and pushes relentlessly as soon as conversation switches to their own grievance.
     forbid: NEVER assume demand-withdraw roles are fixed traits independent of whose problem is being discussed in a couple conflict
     unless: One partner exhibits a clinically verified pervasive personality disorder or severe attachment avoidance that drives withdrawal identically even when they hold the active grievance.
     instead: "Map the pursue-withdraw pattern separately for each partner's self-selected topic so both see how the role flips depending on who seeks change versus who protects the status quo."
@@ -112,6 +119,7 @@ walls:
     stage: 05_conflict_communication_gottman
     stpa: wrong_regime
     if: Raising sensitive internal relationship issues or family finances that one partner has previously avoided
+    cue: One partner opens a sensitive topic unbuffered and the other immediately leans back, sighs, or changes the subject.
     forbid: NEVER assume the pursuer-distancer deadlock is a fixed gender personality trait rather than an artifact of who initiated the issue
     unless: Both partners jointly own the agenda equally in structured mediation and behavioral tracking still shows unilateral withdrawal regardless of topic ownership.
     instead: Ask the usually withdrawing partner to pick and lead a change topic they care about to demonstrate role symmetry, and replace opening blame with a specific, non-global behavioral request.
@@ -127,6 +135,7 @@ walls:
     stage: 01_first_impression_approach
     stpa: wrong_regime
     if: When attempting to appear simultaneously competent and sympathetic on dates, social feeds, or networking
+    cue: A speaker pairs a status boast with a forced complaint about how exhausting their success is and listeners go flat.
     forbid: DO NOT disguise achievements or status signals inside complaints or performative modesty
     unless: You are speaking inside a trusted, already-established close confidant circle where venting about the real downsides of a stressor is explicitly solicited rather than staged for status.
     instead: Share accomplishments plainly and directly in relevant context—paired with genuine credit to collaborators or candid acknowledgment of help—so warmth and competence register without perceived insincerity.
@@ -142,6 +151,7 @@ walls:
     stage: 06_trust_commitment_longterm
     stpa: wrong_regime
     if: When a romantic partner faces an acute high-stakes stressor such as a major exam or deadline
+    cue: Stressed partner stiffens, gives clipped thanks, or insists they can handle it alone right after you highlight your help.
     forbid: DO NOT announce, highlight, or make your practical and emotional help overtly visible to a stressed partner
     unless: The partner explicitly asks for direct reassurance, makes a direct emotional connection bid (SOCIAL-157), or needs explicit verbal affirmation to counter rejection sensitivity (SOCIAL-184).
     instead: Deliver invisible support—quietly absorbing background chores, protecting uninterrupted focus blocks, and offering calm normalcy—without framing yourself as the rescuer.
@@ -157,6 +167,7 @@ walls:
     stage: 06_trust_commitment_longterm
     stpa: overdone
     if: When trying to win devotion by absorbing all relationship effort and declining partner contributions
+    cue: Partner stops offering small favors, looks uncomfortable when thanked, or keeps score of debts they cannot repay.
     forbid: NEVER systematically over-give rewards, favors, or sacrifice without allowing your partner balanced reciprocal inputs
     unless: Your partner is temporarily incapacitated by acute illness, bereavement, or postpartum recovery under a short-term caregiving phase with a clear return to shared balance.
     instead: Make concrete, joyful space for your partner to reciprocate—accepting favors gracefully and requesting specific contributions—so both partners experience fair agency and mutual investment.
@@ -172,6 +183,7 @@ walls:
     stage: 01_first_impression_approach
     stpa: overdone
     if: During pre-date profile crafting, early texting, or first-date self-disclosure before strong mutual rapport is established
+    cue: "Date's warm smile cools mid-conversation right after you volunteer a niche quirk, political take, or rigid lifestyle rule."
     forbid: NEVER front-load exhaustive trait lists or unfiltered biographical detail on profiles and first dates assuming more knowledge builds liking
     unless: A strict non-negotiable lifestyle constraint (e.g., having children, location permanence, or sobriety) would cause immediate wasted investment if withheld past initial matching.
     instead: Lead with 2-3 vivid, conversation-sparking hooks and allow personal depth to unfold reciprocally across turns so positive initial impression is not prematurely narrowed by minor trait mismatches.
@@ -187,6 +199,7 @@ walls:
     stage: 03_attraction_polarity_calibration
     stpa: wrong_regime
     if: "When interpreting self-reported partner ideals ('I only date X' or survey weights) versus predicting live face-to-face romantic initiation"
+    cue: Dater raves about strict height or career cutoffs beforehand, then lingers and laughs longest with someone outside that list.
     forbid: NEVER calibrate your dating strategy or partner targeting around what people explicitly claim they prioritize on stated-preference checklists
     unless: Filtering on hard binary dealbreakers (e.g., geographic distance, smoking, desire for children, or age boundaries) where stated rules directly govern pre-meeting swipe elimination.
     instead: Test real-world romantic chemistry through brief, low-friction live interactions and observe behavioral responsiveness rather than optimizing against abstract profile wishlists.
@@ -202,6 +215,7 @@ walls:
     stage: 03_attraction_polarity_calibration
     stpa: wrong_regime
     if: During live 4-minute to 30-day early romantic initiation when deciding whether to lead with career credentials versus physical presentation and warmth
+    cue: Counterpart nods politely through a five-minute job and income pitch while scanning the room and giving short closed replies.
     forbid: DO NOT over-index on earning/status displays for women while neglecting physical/personable presence, nor assume women discount looks in vivo
     unless: Navigating formal arranged-marriage or explicit family-vetted matchmaking contexts where credential screening occurs offline before any live interpersonal meeting.
     instead: Invest first in physical presentation, relaxed body language, and warm conversational chemistry in early meetings, letting career ambition emerge naturally rather than as a status pitch.
@@ -217,6 +231,7 @@ walls:
     stage: 05_conflict_communication_gottman
     stpa: overdone
     if: Seeing a partner go silent, look away, and stop giving listener acknowledgement during an intense disagreement
+    cue: "Partner's jaw locks, gaze drops away from your face, and verbal nods vanish completely mid-argument."
     forbid: "DO NOT interpret a partner's sudden silence, gaze aversion, and lack of verbal nods (stonewalling) as cold indifference and push harder"
     unless: The partner is deliberately deploying prolonged multi-day silent treatment as coercive control outside an acute physiological arousal episode.
     instead: Recognize stonewalling as autonomic overwhelm, lower vocal intensity immediately, and propose a timed 20-to-30-minute break with a confirmed resumption hour (SOCIAL-213/SOCIAL-214).
@@ -232,6 +247,7 @@ walls:
     stage: 03_attraction_polarity_calibration
     stpa: wrong_regime
     if: In long-term committed relationships where partners deeply love and trust each other yet experience declining sexual desire.
+    cue: Couple finishes every sentence together in cozy predictability, yet physical touch stays strictly affectionate and brief.
     forbid: DO NOT assume that building high emotional intimacy, safety, and closeness will automatically generate or preserve erotic desire.
     unless: The relationship currently lacks baseline emotional safety, attachment trust, or minimum shared co-presence (SOCIAL-152/SOCIAL-157) due to active resentment or parallel living.
     instead: Cultivate intentional separateness—autonomous hobbies, social independence, and spaces where you observe your partner thriving in their own element—to restore the polarity and curiosity that fuel desire.

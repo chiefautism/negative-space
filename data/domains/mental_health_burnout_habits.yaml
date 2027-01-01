@@ -1,5 +1,6 @@
 domain: mental_health_burnout_habits
 pillar: 06-biology-and-human
+env: wicked
 title: Burnout, Addiction & Habits
 focus: Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a treating physician who knew a patient suffered from severe depression and chronic alcohol intoxication seeks pretrial dismissal after the patient's suicide."
+    cue: Defense summary-judgment brief cites general tort intervening-cause doctrine while medical records document known severe depression and chronic intoxication.
     forbid: "DO NOT rely on an outpatient's suicide as a per se superseding, intervening cause to obtain summary judgment in a medical malpractice action."
+    unless: Controlling statutory immunity or binding precedent in the specific jurisdiction expressly deems outpatient suicide a superseding cause absent custodial control.
+    instead: Litigate foreseeability, standard-of-care compliance, and proximate causation at trial rather than moving for summary judgment on suicide as a per se superseding cause.
     why: "Because foreseeability and causation in medical treatment of severely depressed, intoxicated patients raise fact questions, a decedent's suicide is not a superseding, intervening cause as a matter of law and must be resolved at trial rather than via summary judgment."
     proof: White ex rel. Estate of White v. Lawrence, 975 S.W.2d 525 (Tenn. 1998) — Tennessee Supreme Court rejected appellate summary judgment for Dr. William H. Lawrence after the suicide of severely depressed, chronically intoxicated patient Earl R. White.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When defending a healthcare provider in a comparative-fault jurisdiction against a wrongful death claim arising from a depressed patient's suicide."
+    cue: Proposed jury verdict form includes a comparative-fault percentage line for the deceased patient alongside the treating clinician.
     forbid: "NEVER attempt to reduce a treating clinician's malpractice liability by apportioning comparative fault to the decedent's intentional act of committing suicide."
+    unless: "The governing state's comparative-fault precedent explicitly permits apportioning fault to a non-custodial patient's intentional suicide."
+    instead: Defend on breach of standard of care, foreseeability, and causation rather than requesting a comparative-fault instruction attributing fault to the suicide.
     why: "Under Tennessee's comparative fault doctrine (McIntyre v. Balentine), a decedent's intentional act of suicide may not be considered in assessing fault against a negligent physician defendant, barring fault-shifting to the deceased patient."
     proof: "White ex rel. Estate of White v. Lawrence, 975 S.W.2d 525 (Tenn. 1998) — Tennessee Supreme Court held that Earl R. White's intentional act of suicide may not be considered in assessing fault against Dr. William H. Lawrence."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When bringing federal statutory claims against an emergency department and physicians who treated a patient's physical complaints while allegedly overlooking psychiatric symptoms."
+    cue: Federal complaint cites 42 U.S.C. 1395dd solely over a missed psychiatric diagnosis with no unstable transfer or screening disparity.
     forbid: "DO NOT plead a hospital emergency room's failure to address psychiatric symptoms during physical treatment as a federal EMTALA violation without screening or stabilization-transfer facts."
+    unless: Concrete facts show the ED applied a non-uniform screening protocol for psychiatric complaints or transferred/discharged an unstable emergency condition.
+    instead: Plead state-law medical malpractice / negligent psychiatric evaluation, or allege specific EMTALA facts showing disparate medical screening or unstable transfer/discharge.
     why: EMTALA (42 U.S.C. § 1395dd) was enacted to stop hospital patient dumping and only mandates appropriate emergency medical screening and stabilization before transfer or discharge; framing missed psychiatric care during physical treatment under EMTALA fails Rule 12(b)(6) dismissal.
     proof: "Gerber v. Northwest Hospital Center, Inc., 943 F. Supp. 571 (D. Md. 1996) — District Court dismissed Juanita Gerber's EMTALA claim alleging emergency room defendants failed to address psychiatric symptoms while treating physical complaints."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Performing parathyroid gland surgery or dye-localized procedures in patients maintained on venlafaxine for affective disorder.
+    cue: Preoperative anesthesia medication reconciliation lists active venlafaxine/SSRI/SNRI alongside surgeon preference card requesting methylene blue dye.
     forbid: NEVER administer methylene blue (methylthioninium chloride) as a surgical localization dye to a patient actively taking venlafaxine or any SNRI/SSRI without prior washout.
+    unless: The patient has completed full SNRI/SSRI washout (at least 2 weeks, or 5 weeks for fluoxetine) verified before administering methylene blue.
+    instead: Use alternative non-MAO-inhibiting parathyroid localization (e.g., indocyanine green ICG fluorescence, Tc-99m sestamibi, or intraoperative PTH) or complete SNRI/SSRI washout >= 2-5 weeks prior.
     why: Methylene blue is a potent reversible MAO-A inhibitor; even at surgical staining doses it halts intraneuronal serotonin breakdown while venlafaxine blocks SERT/NET reuptake, triggering acute postsynaptic serotonin flooding, fulminant serotonin syndrome, and refractory circulatory collapse.
     proof: "FDA FAERS Fatal Reports #10305408 and #10309481: intraoperative methylthioninium chloride during parathyroid gland operation in patients taking venlafaxine for affective disorder caused drug interaction, serotonin syndrome, and fatal circulatory collapse."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10305408
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Monitoring venlafaxine-treated patients under general anesthesia with propofol, sevoflurane, and neuromuscular blockade (atracurium) after methylene blue exposure.
+    cue: Anesthetized patient exposed to methylene blue develops profuse salivary hypersecretion, unexplained hyperthermia, and refractory hypotension under atracurium.
     forbid: DO NOT rely on motor signs (clonus or rigidity) to exclude serotonin syndrome during propofol, sevoflurane, and atracurium anesthesia in venlafaxine-treated patients exposed to methylene blue.
+    unless: Neuromuscular blockade and deep volatile/propofol anesthesia have fully worn off so motor clonus and rigidity are unmasked.
+    instead: Monitor autonomic markers (unexplained tachycardia, hypertension or refractory hypotension, hyperthermia, diaphoresis, salivary hypersecretion) and treat immediately with cyproheptadine/cooling.
     why: Atracurium blocks skeletal muscle clonus and rigidity while propofol and sevoflurane suppress cortical agitation, leaving autonomic clues (salivary hypersecretion, refractory circulatory collapse) as the only early signs while hyperreflexia and depressed consciousness emerge too late to prevent fatal shock.
     proof: "FDA FAERS Fatal Reports #10289422 and #10112328: venlafaxine plus methylene blue under propofol, sevoflurane, and atracurium anesthesia presented with salivary hypersecretion, circulatory collapse, depressed consciousness, agitation, hyperreflexia, and fatal serotonin syndrome."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10289422
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Surgical, ICU, or diagnostic procedures using propofol sedation where methylene blue is ordered for vasoplegia, methemoglobinemia, or dye tracing in patients on venlafaxine.
+    cue: Pre-op medication reconciliation lists an SNRI alongside a standing surgical order for methylene blue dye or rescue vasoplegia bolus.
     forbid: NEVER administer intravenous methylene blue to a patient maintained on venlafaxine or other SNRIs during propofol-anesthetized procedures.
+    unless: No alternative exists in life-threatening refractory vasoplegia or methemoglobinemia and continuous neuromuscular monitoring with cyproheptadine rescue is staged.
+    instead: Use non-serotonergic vasopressors (norepinephrine, vasopressin) or indigo carmine/fluorescein dye, or taper off SNRIs >=2 weeks pre-op.
     why: "Methylene blue is a potent reversible MAO-A inhibitor; combined with venlafaxine's dual serotonin-norepinephrine reuptake inhibition, synaptic monoamines surge uncontrollably even under propofol anesthesia, manifesting as clonus, salivary hypersecretion, neuromyopathy, haemodynamic instability, and lethal serotonin syndrome."
     proof: "FDA FAERS Fatal Report #10537629 (20141021): venlafaxine hydrochloride combined with methylene blue and propofol produced drug interaction, clonus, salivary hypersecretion, neuromyopathy, haemodynamic instability, and fatal serotonin syndrome."
     src: https://api.fda.gov/drug/event.json?search=safetyreportid:10537629
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When assessing severe depression, anxiety, insomnia, or suicidality in patients actively engaging in chronic heavy substance or digital dopamine overconsumption.
+    cue: Patient reports severe dysphoria and insomnia that spike specifically during brief breaks from daily alcohol, stimulants, or compulsive scrolling.
     forbid: NEVER diagnose primary Major Depressive Disorder or immediately start antidepressants in heavy substance or high-dopamine users before a 30-day abstinence washout when medically safe.
+    unless: Acute psychotic features, severe melancholia, or imminent self-harm require immediate inpatient psychiatric pharmacotherapy during detoxification.
+    instead: Mandate a 30-day supervised dopamine/substance abstinence washout with sleep and behavioral stabilization, then re-administer standardized depression scales.
     why: "Chronic dopamine overload drives compensatory 'gremlins' onto the pain side of the balance, producing a prolonged dopamine-deficit withdrawal state (dysphoria, anxiety, insomnia) clinically indistinguishable from primary depression; medicating without resetting the reward pathway treats a secondary deficit state while leaving the driver intact."
     proof: "Dr. Anna Lembke (The Weekend University, 'Reset Your Dopamine System'): cites Mark Schuckit's hospital study where 80% of alcohol-addicted men meeting DSM Major Depressive Disorder criteria remitted after 30 days of abstinence with zero depression treatment, matching her Silicon Valley clinical cases recovering without antidepressants or psychotherapy."
     src: https://www.youtube.com/watch?v=LsIae8UeWGE
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Multi-day schedules capping sleep at 4-6 hours/night once subjective sleepiness ratings stop climbing and workers report feeling 'only slightly sleepy'."
+    cue: "Worker's Stanford Sleepiness score flattens after day 3 of 6-hour nights while reaction-time errors, micro-nods, or missed radio calls climb."
     forbid: NEVER clear personnel for cognitive or safety-critical duties based on subjective alertness after multi-day 6-hour sleep restriction.
+    unless: Personnel achieved >=7.5 hours of verified objective sleep per night over the preceding 72 hours with zero PVT lapse elevation.
+    instead: Gate safety-critical clearance on objective Psychomotor Vigilance Test (PVT) lapse counts and actigraphy/sleep-diary totals rather than self-report.
     why: "Chronic partial sleep restriction induces metacognitive blindness: interoceptive sleepiness perception adapts and plateaus after an initial spike, while objective sustained-attention deficits accumulate monotonically without adaptation, masking severe impairment."
     proof: "Van Dongen, Maislin, Mullington, & Dinges (2003, Sleep 26(2):117-126) restricted adults to 6h or 4h time in bed for 14 consecutive days: Psychomotor Vigilance Test (PVT) performance dropped to match 24h (6h group) and ~48h (4h group) of total sleep deprivation while Stanford Sleepiness Scale ratings plateaued early at 'only slightly sleepy'."
     src: https://pubmed.ncbi.nlm.nih.gov/12683469/
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Repeating weekly cycles of 5 workdays of sleep restriction paired with unrestricted weekend sleeping-in intended to 'pay back' sleep debt."
+    cue: Monday-Friday sleep stays under 6 hours while weekend sleep rebounds past 10 hours alongside rising fasting glucose or evening craving spikes.
     forbid: NEVER prescribe ad libitum weekend catch-up sleep as a metabolic offset for recurring Monday-to-Friday insufficient sleep.
+    unless: Sleep restriction was an isolated one-week anomaly rather than a recurring multi-week schedule, and daytime naps are paired with full weekday recovery.
+    instead: Lock a consistent 7.5-9 hour nightly sleep window across all seven days and enforce a digital curfew 60 minutes before bed.
     why: Short-term weekend sleep extension masks symptoms by blunting weekend late-night snacking, yet fails to reset metabolic homeostasis; once weekday restriction resumes, insulin-sensitivity loss and weight gain continue to compound across cycles.
     proof: "Depner et al. (2019, Current Biology 29(6):957-967.e4) tested repeating 5-day insufficient sleep with ad libitum weekend recovery sleep in a controlled lab: despite temporary reductions in late-night snacking, weekend sleep-ins failed to prevent continued declines in insulin sensitivity and weight gain."
     src: https://pubmed.ncbi.nlm.nih.gov/30827911/
@@ -114,7 +142,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When questioned as a cooperative witness or suspect in a high-stakes criminal, corporate, or disciplinary inquiry without legal representation
+    cue: Investigator frames the interview as an informal routine chat to clear up confusion and asks you to reconstruct exact dates and times from memory.
     forbid: DO NOT waive counsel, enter unrepresented questioning, or volunteer unverified alibis on the assumption that innocence is self-evident
+    unless: Counsel is physically present after reviewing full discovery and explicitly advises a narrow, documented proffer with written immunity protections.
+    instead: Invoke the right to counsel immediately, decline substantive questioning until represented, and verify all timeline facts against records before speaking.
     why: Belief in a just world and the illusion of transparency cause innocent people to waive procedural shields and offer approximate alibis, which investigators treat as suspicious discrepancies that escalate directly into accusatory interrogation.
     proof: In Kassin & Norwick (2004) cited in Kassin (2008), 81% of innocent mock-theft participants waived Miranda rights compared to 36% of guilty participants; real-world analogs include Amanda Knox (2007) and Jeffrey Deskovic, who served 15 years after cooperating without counsel before DNA exoneration in 2006.
     src: https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2008-APS-CD.pdf
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Tolerance to prescribed mixed amphetamine salts prompts dose escalation beyond 30 mg dextroamphetamine equivalents/day during high-stress startup sprints
+    cue: Requests for early refills or mid-afternoon booster doses coincide with <5 hours of sleep, pressured speech, and grandiose sprint estimates.
     forbid: NEVER escalate prescription amphetamine dosages above 30 mg dextroamphetamine equivalents per day to sustain marathon work output
+    unless: A psychiatrist documents refractory narcolepsy or severe adult ADHD requiring higher titration under weekly sleep, blood-pressure, and mania monitoring.
+    instead: Cap prescribed amphetamine dose at <=30 mg/day dextroamphetamine equivalents or switch to methylphenidate, while scheduling fixed recovery sleep blocks.
     why: Amphetamines trigger 4x higher presynaptic dopamine release than methylphenidate; crossing 30 mg/day creates a steep dose-response cliff that multiplies first-episode mania and psychosis hospitalization odds more than fivefold, collapsing executive risk judgment.
     proof: In Moran et al., Am J Psychiatry (Sept. 12, 2024; 181(10):901-909; McLean Hospital EHR study of 1,374 cases vs. 2,748 controls, 2005-2019), past-month prescription amphetamines carried aOR = 2.68 (95% CI 1.90-3.77) for incident psychosis or mania hospitalization (vs. methylphenidate aOR = 0.91), escalating sharply to aOR = 5.28 (95% CI 3.06-9.13; 81.0% attributable risk) above 30 mg dextroamphetamine equivalents/day, and aOR = 4.10 in adults >22 years old.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11905971/
@@ -138,6 +172,7 @@ walls:
     geo: global
     role: therapist_psychologist
     if: Client arrives in acute emotional distress, grief, or shame during Sessions 1 to 3
+    cue: Client crosses arms, gives clipped one-word answers, or cancels Session 2 right after reframing.
     forbid: "DO NOT jump into cognitive reframing, Socratic challenging, or problem-solving advice before explicitly validating the client's emotional reality"
     unless: Client explicitly requests rapid tactical coaching for an immediate practical decision after confirming they feel heard
     instead: Mirror and validate why their emotional response makes complete sense given their context (Linehan Levels 1-5) and ask permission before shifting to perspective-taking or change tools
@@ -153,6 +188,7 @@ walls:
     geo: global
     role: therapist_psychologist
     if: Client narrates severe trauma calmly and analytically with detached affect and clinical insight
+    cue: Client recites horrific details in a flat monotone using clinical terms without micro-expressions.
     forbid: DO NOT mistake calm, articulate verbal fluency or psychological jargon for nervous-system readiness for trauma reprocessing
     unless: Client has already completed stabilization and demonstrates verifiable dual awareness with somatic anchoring during recall
     instead: Slow the narrative pace, track micro-physiological cues (breath holds, fixed gaze, vocal flattening), and check in on present somatic sensations before proceeding
@@ -168,6 +204,7 @@ walls:
     geo: global
     role: therapist_psychologist
     if: Client with OCD asks repetitive certainty-seeking questions such as whether they harmed someone or contaminated a surface
+    cue: "Client re-asks the exact same 'just to be sure' safety question minutes after getting your answer."
     forbid: "DO NOT offer comforting verbal reassurance, probability arguments, or certainty guarantees to lower an OCD client's anxiety"
     unless: Initial diagnostic psychoeducation before ERP begins, where expectations are explained once without repeating answers to intrusive doubts
     instead: Name the reassurance bid warmly without answering it, pivot to Inhibitory Learning expectancy-violation exercises, and coach tolerating doubt without safety rituals
@@ -183,6 +220,7 @@ walls:
     geo: global
     role: therapist_psychologist
     if: Ongoing outpatient therapy reaches Session 3 and beyond and sessions feel subjectively cordial or routine
+    cue: Client stays overly polite and agreeable while standardized ROM symptom scores silently tick upward.
     forbid: DO NOT rely solely on clinical gut instinct or subjective session warmth to detect treatment failure, stagnation, or impending dropout
     unless: Single-session crisis triage or emergency medical stabilization where longitudinal tracking is not applicable
     instead: Administer a 2-minute Routine Outcome Monitoring scale (such as OQ-45 or ORS/SRS) every session and act immediately on not-on-track signal alarms
@@ -198,6 +236,7 @@ walls:
     geo: global
     role: therapist_psychologist
     if: Client presents in an acute depressive crash requesting psychotherapy or psychiatric medication referral
+    cue: History reveals past 3-day stretches of 4-hour sleep, racing projects, and spending sprees they felt great about.
     forbid: DO NOT assume unipolar Major Depressive Disorder or endorse SSRI monotherapy without mapping multi-year lifetime hypomania history
     unless: Verified longitudinal medical record already rules out lifetime hypomanic/manic episodes and bipolar family history
     instead: Conduct a structured longitudinal timeline review probing past unusually energized, low-sleep, high-output stretches and administer the Mood Disorder Questionnaire (MDQ)
@@ -213,6 +252,7 @@ walls:
     geo: global
     role: esports_coach
     if: A player develops dorsal or palmar wrist and forearm pain after a high-APM practice spike and plans to immobilize the wrist in a splint or quit playing until pain hits zero.
+    cue: Pain localizes to forearm tendons during high-APM clicks with zero thumb-index tingling or night numbness.
     forbid: NEVER prescribe complete indefinite rest, rigid daytime immobilization braces, or carpal-tunnel assumptions as the primary fix for gamer wrist pain.
     unless: Player exhibits true median-nerve sensory symptoms (persistent thumb, index, or middle finger numbness or nocturnal tingling), which requires medical nerve evaluation before loading.
     instead: Screen for true median-nerve numbness versus tendon overload, trim optional ranked volume if pain exceeds 5/10, restore neutral mouse-wrist alignment, and run high-rep progressive tendon loading over 6 to 12 weeks.
@@ -228,7 +268,9 @@ walls:
     geo: global
     role: everyday_athlete
     if: You are winding down for bed and tempted to pour wine, beer, or liquor to fall asleep quickly
+    cue: Wearable or nocturnal logs show a deep early-night heart-rate elevation followed by a 3:00 AM wake-up, dry mouth, and fragmented vivid dreams.
     forbid: NEVER use alcohol as a nightcap to knock yourself out faster before bed.
+    unless: Ethanol is consumed at least 4 hours before bedtime at a single light serving with food so blood alcohol clears prior to sleep onset.
     instead: Finish any alcoholic drink at least 3 to 4 hours before bedtime, hydrate with water, and wind down with dim light or reading.
     why: "Alcohol is sedation, not sleep: once your liver clears it around 3:00 AM, your heart rate spikes, REM rebounds violently, and your night shatters into micro-awakenings."
     proof: Sleep Foundation & sleep clinicians document that 4–5h liver clearance triggers a 3:00 AM sympathetic surge and REM rebound after suppressing early-night REM.
@@ -240,7 +282,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Seeking medical treatment for recurring depressive crashes interspersed with sudden surges of high productivity or elevated mood.
+    cue: Patient describes cyclical 6-month crashes alternating with 4-day bursts of 4-hour sleep, rapid coding output, and sudden project launches.
     forbid: NEVER accept standard unipolar depression SSRIs for recurring burnout cycles without screening for Bipolar Type II hypomanic episodes first.
+    unless: Longitudinal psychiatric evaluation and collateral history explicitly rule out past hypomanic or manic episodes across multiple mood cycles.
+    instead: Conduct a structured lifetime hypomania screen (MDQ or collateral family history of energized sprints) and evaluate mood stabilizers before prescribing SSRIs.
     why: Bipolar Type II lacks full-blown mania, so patients mistake hypomanic drives for normal happiness or productivity and omit them during diagnosis, yet standard SSRIs can actively destabilize and worsen Bipolar Type II.
     proof: "HN practitioner samuraiseoul in \"Ask HN: How to cope with burnout every 6 months?\" noting from personal evaluation that unreported hypomanic bursts look like productive happiness while standard SSRIs negatively affect Bipolar Type II."
     src: https://news.ycombinator.com/item?id=21187231
@@ -251,7 +296,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When facing a high-stakes task like studying for a final exam where partial progress feels worthless unless you complete enough to succeed.
+    cue: Opening the textbook triggers immediate dread and avoidance because 10 minutes of reading leaves the exam pass threshold looking impossibly distant.
     forbid: "DO NOT rely on \"just get started\" micro-step advice (like reading one line of a textbook) when the goal is perceived as an all-or-nothing threshold."
+    unless: The task has no minimum threshold for payoff and a 2-minute physical setup step genuinely removes the sole friction barrier.
+    instead: Reframe the session around a bounded sub-goal that yields standalone value (one complete concept map or practice problem set) instead of an arbitrary tiny start.
     why: "Just as digging 5 feet of a 100-foot-deep well yields zero water, your brain categorizes small starts as completely wasted effort, causing \"just get started\" advice to trigger resistance and worsen procrastination over time."
     proof: "HealthyGamerGG (\"How To Defuse Procrastination And Be Productive (Without Using Willpower) (part 1)\") uses the 100-foot well analogy to show why telling people to read one textbook line fails empirically and leaves procrastination getting worse, not better."
     src: https://www.youtube.com/watch?v=VBifDZwPiI4
@@ -262,7 +310,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Strict streak-based or binary restraint regimes right after an objectively minor, single-instance slip or boundary breach.
+    cue: One unplanned snack or missed workout causes the participant to abandon tracking for the rest of the week and binge before restarting Monday.
     forbid: NEVER enforce rigid all-or-nothing abstinence rules without slip-recovery margins in long-term habit or dietary adherence protocols.
+    unless: Substance use disorder involves severe chemical dependence where any single re-exposure reliably triggers physiological relapse.
+    instead: Build explicit slip-recovery rules (never miss twice in a row) and measure rolling 14-day adherence percentage rather than fragile unbroken streaks.
     why: "Binary restraint frames any minor lapse as total failure of the regime (abstinence violation), collapsing perceived efficacy and triggering counterregulatory disinhibition ('what the hell, it is already ruined') that turns a small slip into full behavioral collapse."
     proof: "Polivy & Herman identified the counterregulatory 'what-the-hell' disinhibition effect, showing that dieters governed by rigid restraint spiral into excessive consumption and rule abandonment immediately following a small perceived abstinence violation."
     src: https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2020.00030/full
@@ -275,6 +326,7 @@ walls:
     geo: global
     role: esports_coach
     if: A team exits a tilted scrim stomp or tournament loss and the coach immediately pulls the roster into a multi-hour frame-by-frame critique of every mechanical misplay.
+    cue: Players sit silent or snap defensively in voice comms within 10 minutes of a tilted post-loss VOD.
     forbid: DO NOT run confrontational, exhaustive 40-mistake VOD reviews immediately after an emotionally charged loss or watch replays continuously without pausing.
     unless: Brief 5-minute between-map tournament triage strictly to adjust one draft priority or veto read before the next map starts.
     instead: Enforce a post-match cooling-off window, run focused 20-to-45-minute reviews capped at two recurring macro themes, pause on pre-death decision frames, and periodically audit wins to catch lucky mistakes.
@@ -288,7 +340,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When interpreting self-assessment calibration curves across skill quartiles or citing the Dunning-Kruger effect.
+    cue: Slide deck displays an unlabelled cartoon peak labeled Mount Stupid where novices supposedly outrate domain experts in absolute raw score.
     forbid: "NEVER model or diagnose novice overconfidence using the popular \"Mount Stupid\" curve where beginners rate themselves higher in absolute terms than experts."
+    unless: Empirical data from a specific variance-heavy binary task directly measures and reproduces a statistically significant local peak in the lower quartiles.
+    instead: Plot empirical self-rating against objective percentile with positive monotonic slope and highlight miscalibration via the narrower gap between bottom and top quartiles.
     why: "Popular \"Mount Stupid\" cartoons exaggerate variance artifacts into a false non-monotonic peak; empirical plots in Kruger & Dunning (1999) and Dunning (2011) show subjective perceived performance rising monotonically with competence, and only raw Wason-task scores in Schlösser et al. (2013) show a small variance-driven quartile bump."
     proof: Kruger & Dunning (1999) J Personality Social Psych 77(6):121-34; Dunning (2011) Advances Exp Soc Psych 44:247-96; Schlösser et al. (2013) Fig. 1 Wason task
     src: https://psychology.stackexchange.com/questions/17825/what-is-the-primary-source-of-the-mount-stupid-graphic
@@ -299,7 +354,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting aesthetic, personal-preference, or satisfaction-driven items where long-term contentment matters more than defensible justification.
+    cue: Chooser keeps listing rationalized pros and cons that sound persuasive on paper while feeling strangely reluctant about the winning option.
     forbid: DO NOT force people to list explicit verbal reasons before making subjective preference choices.
+    unless: The decision must be audited or defended against fixed fiduciary, safety, or multi-stakeholder procurement criteria rather than personal taste.
+    instead: Elicit initial gut preference on holistic visual/affective impression first, and use structured criteria only for objective technical constraints.
     why: Requiring pre-choice rationalization shifts attention away from authentic affective preference toward easily verbalizable attributes, distorting the selection and causing significantly lower satisfaction at multi-week follow-up compared to intuitive choice.
     proof: Poster-selection follow-up experiment showing students forced to give reasons chose different poster styles and reported significantly lower follow-up satisfaction
     src: https://psychology.stackexchange.com/questions/8596/does-fixing-cognitive-biases-do-more-harm-than-use

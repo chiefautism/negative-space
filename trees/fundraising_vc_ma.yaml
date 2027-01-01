@@ -23,6 +23,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When a C-corporation conducts founder liquidity buybacks, tender offers, or share repurchases within 1–2 years of issuing new equity or option exercises.
+        cue: Cap table ledger shows founder share repurchases or tender offers exceeding 2%/5% within 12-24 months of new QSBS share issuances.
         forbid: DO NOT execute stock redemptions or secondary buybacks exceeding both $10,000 and 2% (summed across multiple purchases) within 2 years before/after an issuance to that holder or related persons, or exceeding 5% of total stock within 1 year before/after an issuance to anyone.
         unless: The redemption falls within Treas. Reg. § 1.1202-2(d) disregarded categories (employee termination of services, death, disability/incompetency, or divorce) or remains under the de minimis $10,000/2% thresholds.
         instead: Structure founder or early-holder liquidity as direct third-party secondary share purchases (rather than company-funded redemptions/tender offers) outside the 1-year/2-year § 1202(c)(3) lookback windows.
@@ -37,6 +38,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When buying back equity from departing advisors/consultants or imposing investor-demanded vesting and repurchase rights on previously issued founder shares.
+        cue: Company buys back advisor/contractor shares or adds retroactive vesting buybacks on active founders while claiming QSBS termination safe harbor.
         forbid: DO NOT assume repurchasing shares from an independent contractor or advisor is disregarded under the 26 CFR § 1.1202-2(d) termination-of-services safe harbor, nor layer retroactive vesting buybacks onto founder stock without a bona fide separation from service.
         unless: The repurchased shares were held by a bona fide W-2 employee (not an independent contractor) and bought back strictly incident to termination of employment.
         instead: Require third-party buyers to purchase departing advisor shares directly rather than using corporate cash, and avoid imposing new vesting/repurchase conditions on already-vested stock that risk a tax-law re-issuance.
@@ -51,6 +53,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Facing a 50/50 stockholder deadlock or pending DGCL § 226 custodianship suit where one faction holds a board majority.
+        cue: Board notices call an emergency meeting to issue new insider shares right after a 50% co-founder files a DGCL 226 custodian petition.
         forbid: DO NOT issue new corporate stock to an insider or aligned director to dilute a deadlocked 50% co-owner below majority-blocking control.
         unless: The capital raise is conducted at an independently verified fair valuation with full pre-emptive pro-rata participation offered to the co-owner, approved for a legitimate corporate liquidity need rather than entrenchment.
         instead: Resolve 50/50 deadlocks through a contractual buy-sell/shotgun buyout, neutral mediation, or court-appointed custodian under DGCL § 226 rather than issuing dilutive insider shares.
@@ -65,7 +68,9 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Any patentable invention is conceived or first reduced to practice under a federal SBIR, STTR, DOE, or NIH funding agreement.
+        cue: Patent counsel discovers an SBIR/DOE grant citation missing from a provisional filing as the 2-month iEdison disclosure window nears expiration.
         forbid: DO NOT miss the 2-month iEdison subject-invention disclosure or 2-year title-election deadline (or 60-day bar cutoff) under 35 U.S.C. 202 on SBIR/DOE-funded patents.
+        unless: The funding agency formally grants a written statutory extension or waiver under 37 CFR 401.14 prior to any 1-year patent statutory bar.
         instead: Appoint a dedicated IP compliance counsel to file iEdison disclosures within 60 days of internal invention notice, elect title promptly, and include the mandatory Federal Support Clause in every patent filing.
         why: Missing Bayh-Dole statutory reporting windows strips the startup of its unilateral right to retain title, turning core company IP into a government-claimable asset that fails Series A/B IP diligence.
         proof: Under 35 U.S.C. 202(c) and 37 CFR 401.14, failing to disclose within 2 months, elect title within 2 years (shortened to 60 days before a 1-year statutory patent bar), or acknowledge federal support permits the agency to claim title to the patent.
@@ -78,6 +83,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: A federally funded deep-tech or biotech startup files a U.S. provisional patent application covering a Bayh-Dole subject invention.
+        cue: Patent counsel calendars the standard 12-month USPTO bar date on an SBIR or grant-funded provisional filing.
         forbid: DO NOT wait until month 12 to convert a Bayh-Dole subject-invention provisional patent application to a non-provisional filing.
         unless: The funding agency grants a written extension in iEdison prior to the 10-month statutory deadline.
         instead: Calendar the non-provisional conversion or PCT filing at month 10 (60 days prior to the 12-month provisional expiration) or submit a formal extension request in iEdison before month 10.
@@ -92,6 +98,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Spinning academic research out of a university lab or hiring researchers who visited external corporate or university labs prior to or during founding.
+        cue: "Inventor's prior consulting or visiting-scholar agreement uses 'hereby assigns' while yours says 'agrees to assign'."
         forbid: "NEVER take university spinout licenses or federal grants over founder/employee IP agreements that use future-tense 'agree to assign' instead of present-tense 'hereby assign' language."
         unless: Every inventor executes a verified confirmatory assignment clearing all prior employer, university, and visitor-agreement claims before conception.
         instead: "Audit every inventor's historical consulting, visitor, and university agreements and execute clean present-tense ('does hereby assign') IP assignments before applying for federal grants or venture rounds."
@@ -106,6 +113,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When an early-stage startup sits around 100 users and founders are tempted to seek premature mass-scale channels.
+        cue: "Founders dismiss 10% weekly organic user growth as 'only 10 signups' and divert engineering to paid ad funnels."
         forbid: DO NOT abandon manual, one-by-one user acquisition just because adding 10 users a week looks tiny in absolute terms.
         unless: Weekly percentage growth stalls or early cohorts churn out without organic retention, proving the core product lacks product-market fit rather than merely starting from a small base.
         instead: Track weekly percentage growth rate (targeting 5–10%+ WoW) and cohort retention on manually onboarded users, keeping manual outreach running until retention and word-of-mouth stabilize.
@@ -120,6 +128,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When selecting between assets-over, assets-up, or interests-over (Rev. Rul. 84-111) structures to convert an operating LLC with profits interests into a C-corp.
+        cue: Conversion checklist uses Form 8832 check-the-box without checking Rev. Rul. 85-164 split basis or profits-interest vesting.
         forbid: "DO NOT default blindly to an \"assets-over\" LLC-to-C-corp conversion (including via Form 8832 check-the-box) without modeling Rev. Rul. 85-164 split holding periods, Rev. Rul. 84-111 liability treatment, and immediate compensation income on restricted profits interests."
         unless: The LLC has minimal built-in gain at conversion and all members agree to identical tax treatment, making the simpler assets-over/Form 8832 path economically equivalent.
         instead: Model assets-over, assets-up, and interests-over (Rev. Rul. 84-111) conversions with tax counsel before converting an appreciating LLC so § 1202 basis, split holding periods, and § 751 hot-asset taxes are optimized.
@@ -134,6 +143,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: A startup commercializing an SBIR/STTR- or federal-grant-funded invention plans to use non-U.S. contract manufacturers or overseas supply chains.
+        cue: Hardware team sends RFQs to Asian ODMs on an SBIR-patented assembly with no iEdison manufacturing waiver filed.
         forbid: DO NOT sign overseas contract manufacturing or supply agreements for federally funded hardware or biologics without first securing a 35 U.S.C. 204 Domestic Manufacturing Waiver.
         unless: Substantial manufacturing of the final product embodying the subject invention occurs inside the United States.
         instead: Apply proactively through NIST iEdison for a formal Domestic Manufacturing Waiver documenting unsuccessful U.S. licensing/sourcing efforts before signing foreign OEM contracts.
@@ -555,6 +565,7 @@ stages:
         stpa: wrong_regime
         confirmations: 7
         if: When closing more than one seed or pre-seed SAFE on the post-2018 Y Combinator post-money form before a priced Series A round.
+        cue: "Cap table adds a new 'post-money valuation cap' column without recalculating earlier post-money SAFEs against a fixed pre-round share pool."
         forbid: NEVER issue sequential YC post-money SAFEs assuming each new SAFE dilutes earlier SAFE holders proportionally instead of stacking 100% onto founders.
         unless: Every outstanding post-money SAFE is formally amended in writing to convert on a pre-money basis or includes an explicit anti-stacking side letter pooling dilution across SAFE tranches.
         instead: "Model cumulative post-money SAFE ownership percentages linearly (summing every tranche's cap fraction) and convert to a single priced seed round once cumulative SAFE dilution approaches 15–20%."
@@ -578,6 +589,7 @@ stages:
         stpa: bad_timing
         confirmations: 3
         if: When an early investor (such as an accelerator) holds an uncapped Most Favored Nation SAFE and you price a subsequent bridge or angel SAFE.
+        cue: Data room holds an unconverted uncapped MFN SAFE while the new angel bridge term sheet inserts a lower valuation cap.
         forbid: DO NOT issue a low-cap post-batch angel SAFE while an earlier uncapped MFN SAFE remains unconverted on the cap table.
         unless: "The prior uncapped MFN SAFE holder formally waives the MFN trigger in writing for the bridge tranche, or the new SAFE's valuation cap exceeds the company's target priced-round cap."
         instead: Terminate or convert existing uncapped MFN SAFEs—or negotiate an explicit MFN carve-out for small angel checks—before issuing any low-cap SAFE that would cascade across the MFN pool.
@@ -596,6 +608,7 @@ stages:
         stpa: bad_timing
         confirmations: 3
         if: You are considering raising money at the idea stage because you fear launching a rough product will expose weak initial demand.
+        cue: Deck emphasizes TAM slides and stealth-mode polish with zero shipped prototype, user retention cohort, or live customer LOI/payment.
         forbid: NEVER raise seed capital on a slide deck before shipping an MVP to real users just to avoid being judged on early revenue numbers.
         unless: Repeat founders with marquee exits raising straight Series A, or regulated hardware/biotech where an unapproved MVP cannot legally be shipped to customers.
         instead: Build a minimal, inexpensive working prototype or desk-scale MVP, get initial users or early revenue first, and only then fundraise on demonstrable motion.
@@ -614,6 +627,7 @@ stages:
         stpa: wrong_regime
         confirmations: 3
         if: Closing a priced Seed or Series A round while both post-money SAFEs and a pre-money option pool expansion are on the cap table
+        cue: Cap table model applies SAFE ownership % and option pool % sequentially on separate tabs instead of solving simultaneous pro-forma dilution.
         forbid: NEVER model SAFE conversion and pre-money option pool top-ups independently as sequential percentages instead of running a simultaneous pro forma conversion spreadsheet
         unless: Raising a clean priced round with zero outstanding convertible notes or SAFEs and zero option pool increase
         instead: Run a circular pro forma cap table model before signing the term sheet so the exact share price, SAFE conversion shares, and post-closing founder ownership are locked in writing
@@ -633,6 +647,7 @@ stages:
         stpa: overdone
         confirmations: 3
         if: Closing $25K-$100K angel checks on SAFEs where early investors request pro-rata side letters for future priced rounds
+        cue: "Multiple $25K-$100K angel SAFEs have separate side letters granting 'full pro-rata rights in all future rounds' totaling >15% of Series A."
         forbid: DO NOT grant unconditional pro-rata investment rights via side letters to small angel or pre-seed SAFE investors
         unless: Including a strict company-waiver clause allowing the Board to cut back angel pro-rata allocations proportionally if required by the Series A lead investor
         instead: Restrict pro-rata rights strictly to Major Investors above a high dollar threshold (e.g., $250K-$500K+ or >=2%-5% ownership) with a pay-it-or-lose-it sunset at Series A/B
@@ -651,6 +666,7 @@ stages:
         stpa: bad_timing
         confirmations: 2
         if: Planning cash burn, hiring pace, and milestone targets right after closing a Seed round
+        cue: Post-seed hiring plan burns cash on an 18-month runway while SaaS benchmarks show median Series A timelines stretching past 24-30 months.
         forbid: NEVER budget Seed runway for 12-18 months assuming historical 30%+ Series A graduation odds in a post-2022 venture market
         unless: Operating in a hyper-growth outlier sector (e.g., breakout AI infrastructure) with pre-emptive Series A term sheets well ahead of 18 months
         instead: Design Seed burn for a 24-to-36-month runway anchored to hitting ~$3M+ ARR or clear Series A unit-economic milestones before starting the next raise
@@ -668,6 +684,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Raising a $750K-$2M Seed round from super angels and micro-funds without a single institutional or super-angel lead investor
+        cue: Round closes with 15+ sub-$250K checks, no board seat, and no single investor holding >5% ownership or dedicated Series A bridge reserves.
         forbid: DO NOT raise your entire Seed as an un-led party round of 15-30 small $50K-$250K checks at a 50-100% valuation premium without securing a committed lead with follow-on reserves
         unless: The founding team has repeat-founder credibility or immediate breakout traction that guarantees Series A demand without inside bridge support, or the startup can reach cash-flow break-even on the initial raise.
         instead: Anchor the Seed with at least one lead investor (e.g., an institutional seed fund or concentrated super-angel writing a meaningful ownership check with follow-on reserves) or raise strictly enough to hit clear Series A metrics without needing a rescue bridge
@@ -685,6 +702,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Reviewing DocSend pitch analytics where investors spend 60+ seconds lingering on your opening product, financials, or team slides
+        cue: DocSend analytics show 60+ seconds per view on slide 2 or 3 followed by immediate drop-off before the traction/ask slides.
         forbid: DO NOT interpret 60+ seconds of investor dwell time on early product or financial slides as strong interest, or pack dense spreadsheets into an initial deck
         unless: Only put multi-tab financial models and cohort breakdowns in a separate data-room appendix requested after an initial partner screen.
         instead: Lead with a single declarative Company Purpose sentence and distribute clarity evenly so investors grasp purpose in ~22s and finish the deck inside ~2m 18s
@@ -699,6 +717,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: You are entering an active seed or Series A fundraising sprint with a list of target angels and VCs.
+        cue: Fundraising tracker schedules only 1-2 investor pitches per week over 3 months while silent passes spread across backchannel partner calls.
         forbid: NEVER pitch target investors serially one or two per week over multiple months.
         unless: Deliberately booking 2–3 low-priority practice meetings first to debug pitch delivery before launching the main parallel wave.
         instead: Batch and schedule all initial investor meetings in parallel inside a compressed 1–2 week window, prioritized by expected value.
@@ -713,6 +732,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: You are building your initial investor outreach queue with zero signed checks committed in the round.
+        cue: "CRM pipeline fills with 'we don't lead, circle back when you have momentum' angel meetings while zero checks are signed."
         forbid: "NEVER start a seed fundraise by chasing 'non-lead' investors, angel groups, or crowdfunding sites before securing your first anchor commitment."
         unless: You already have a signed lead term sheet or $50k+ anchor check from a respected investor and are filling remaining allocation with follower angels.
         instead: Rank your funnel by probability of saying yes first—targeting fast-moving lead angels and seed funds to land a $50k+ credible anchor—and push non-leads to the very end.
@@ -727,6 +747,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: You are setting the valuation cap on your initial seed SAFE before receiving market clearing demand from lead investors.
+        cue: Seed SAFE deck opens with an above-market valuation cap while initial investor calls stall on price without term sheets.
         forbid: NEVER anchor your first seed round on an aggressively high valuation cap that forces you to walk the price down mid-round.
         unless: Accepting an uncapped SAFE with a Most Favored Nation (MFN) clause from an eager first angel so the eventual lead investor sets the market price without premature anchoring.
         instead: Let the market set the cap or start at a clean, reasonable threshold (or use an uncapped SAFE with an MFN clause for eager early angels) and get the round closed quickly.
@@ -741,6 +762,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Investor demand lets you raise significantly more than 12–18 months of lean operating runway at your current pre-product-market-fit stage.
+        cue: Monthly burn climbs past $150k with an agency rebrand underway before cohort retention flattens.
         forbid: DO NOT raise 3–5 years of excess runway or oversized seed rounds just because investors are willing to write larger checks.
         unless: Capital-intensive hard tech, biotech, or manufacturing businesses whose staged equipment/lab milestones strictly require larger upfront tranches calibrated to risk removal (Marc Andreessen, YC Stanford Lecture).
         instead: Raise only what is needed to reach profitability or the next Series A milestone (12–18 months at lean headcount, ~10–20% seed dilution) and ring-fence excess cash.
@@ -756,6 +778,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Raising SAFEs at an aggressive valuation cap (e.g., $40M-$50M) and later pricing Series A below that cap
+        cue: "Forecast model treats a $50M SAFE cap as a 'minimum valuation' without running a sensitivity table for a $20M priced Series A conversion."
         forbid: DO NOT treat a high post-money valuation cap as a fixed maximum dilution guarantee when Series A prices lower
         unless: "The company executes an up-round priced strictly above every outstanding SAFE's valuation cap"
         instead: Model a downside priced-round scenario at 50% of the cap before accepting large SAFE checks, and constrain total SAFE dollars raised relative to realistic Series A pre-money valuations
@@ -771,6 +794,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Filling out a Seed round by taking small $100K-$500K exploratory checks from large multi-stage Series A/B venture funds
+        cue: "Mega-fund offers a $150K-$500K seed 'tracking check' with zero board involvement while refusing to commit meaningful ownership."
         forbid: "NEVER accept a small $100K-$500K 'option check' into your Seed round from a large multi-stage Series A-C mega-fund unless they take real ownership or commit partner attention"
         unless: You have a top-1% breakout growth trajectory where external Series A firms will aggressively bid regardless of insider participation, or the mega-fund has a formal, non-signaling scout program or written competitive-conflict exemption.
         instead: Raise Seed capital from dedicated seed funds, super angels, and operator angels who do not lead Series A rounds, or require a multi-stage VC to lead the full Seed (20-25% ownership) with genuine partner conviction
@@ -786,6 +810,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Raising a bridge round or insider extension via convertible notes or SAFEs between Seed and Series A or between Series A and Series B
+        cue: Bridge note stacks a 20% discount AND a lower valuation cap on top of an earlier unconverted bridge without tying spend to a single milestone.
         forbid: NEVER raise stacked insider bridge notes or extensions with BOTH a valuation cap and a discount or without a single dated milestone and unified conversion price
         unless: The bridge is solely a 4-to-8-week no-shop wire bridge after a Series A term sheet is already signed and closing mechanics are underway.
         instead: Tie the bridge to a specific dated operating milestone (e.g., reaching $1M ARR within one quarter), negotiate only a cap OR a discount (not both), enforce one unified conversion cap across the bridge, and secure broad participation from existing syndicate insiders
@@ -800,6 +825,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Raising a pre-product or early seed round where an unvetted investor offers an aggressive headline valuation far above market benchmarks (e.g., $12M pre-product instead of $3M-$5M).
+        cue: A non-institutional lead offers 3x median cap before launch while existing tier-1 funds decline to co-invest.
         forbid: NEVER accept a high-valuation seed or Series A from an unrespected or weak lead investor if you will need follow-on VC capital later.
         unless: You are 100% certain this is the last outside equity round you will ever raise and you can reach cash-flow profitability without follow-on institutional capital.
         instead: "Price the round at Keith Rabois's Goldilocks zone where both founder and tier-1 investor feel moderately uncomfortable (leaving room for a $7M bridge or 3x Series A step-up)."
@@ -814,6 +840,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Building your target investor CRM for a seed or Series A raise, or when a prospective VC asks you to speak with one of their existing portfolio founders for diligence.
+        cue: The partner asks for architecture specs early and offers a diligence call with an adjacent portfolio CEO.
         forbid: "NEVER pitch a VC firm that holds an active competing portfolio company or agree to a VC's 'portfolio company check' with a peer in your space."
         unless: The existing portfolio company operates in a demonstrably non-overlapping customer segment and you share zero proprietary roadmap, pricing, or GTM data.
         instead: Screen out conflicted funds from your target list upfront, and decline close-competitor portfolio checks by offering independent industry experts or customers instead.
@@ -828,6 +855,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Raising a seed round for a non-consensus product built on a recent technological or behavioral inflection where mainstream investors ask how you compare to incumbents.
+        cue: "Your slide headlines get rewritten around 'X for Y' comps and partner Q&A fixates on incumbent TAM."
         forbid: "NEVER let consensus VCs anchor your pitch around present-day comparables ('X meets Y') or mutate your deck into a 'Frankendeck' to appease skeptics."
         unless: You are entering an established, commoditized category where unit-cost arbitrage against a direct incumbent benchmark is the entire thesis.
         instead: "Reject comparison framing ('we force a choice, not a comparison'), keep the narrative anchored on the non-consensus future inflection, and target 1-2 high-conviction co-conspirator anchors."
@@ -842,6 +870,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Pre-product-market-fit at pre-seed or seed when bullish market conditions let you raise a $3.5M-$5.5M round just to extend runway and build out a team.
+        cue: Pre-launch headcount passes 10 and you lease branded space before running a single paid demand smoke test.
         forbid: NEVER raise a bloated $3M-$5M+ seed round before falsifying whether a desperate niche of customers actually wants your product.
         unless: You are building capital-intensive biotech trials, deep-tech hardware, or enterprise infrastructure (like Snowflake) where a partial product cannot ship to initial customers.
         instead: Raise only the minimum viable capital (~1.5x 1-year burn or a lean $1M-$1.5M seed-strap) to run rapid falsification tests (like smoke-test 404 pages) before scaling headcount.
@@ -857,6 +886,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Converting low-cap SAFEs or convertible notes into a priced equity round at a significantly higher valuation
+        cue: "Pro-forma cap table converts $0.10-cap notes directly into $2.00 Series A Preferred shares, inflating note holders' liquidation preference 20x."
         forbid: NEVER convert capped SAFEs or convertible notes directly into the same primary series of preferred stock as new cash investors
         unless: The priced round valuation is at or below the SAFE/note valuation cap with no discount applied, making the effective conversion price equal to the new money price
         instead: Create a Shadow Preferred sub-series (e.g., Series A-2) with identical governance rights but a per-share liquidation preference and conversion price pegged to the actual discounted/capped price paid by note holders
@@ -871,6 +901,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Preparing a pre-seed or seed pitch deck intended for asynchronous VC inbox screening before securing a partner meeting.
+        cue: DocSend analytics show partners dropping off around slide 7 at 2:15 before reaching your traction slides.
         forbid: NEVER structure or pace a cold or intro pitch deck around the outdated 3-minute-44-second reading-time assumption or bury key proof in the back third.
         unless: When sharing a post-meeting deep-dive diligence deck or technical appendix specifically requested by a partner who has already committed to a 45-minute follow-up review.
         instead: Budget the entire narrative for a 2-minute-15-second to 2-minute-30-second skim, front-loading company purpose, wedge, traction, and team in the opening slides before attention drops.
@@ -885,6 +916,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Launching an outbound seed or pre-seed fundraising campaign with a newly drafted deck across a broad VC target list.
+        cue: "The first 15 cold or warm sends draw polite 'too early for us' passes citing the same unclear wedge."
         forbid: NEVER blast version one of your pitch deck to 100-200 target investors simultaneously without first testing pass language on a small control batch.
         unless: When an already-validated Series A/B company with warm existing insider syndication runs a tightly time-boxed 2-week competitive process with pre-committed lead interest.
         instead: "Send v1 to a test batch of 5 low-priority investors you can afford to burn, log exact pass phrases ('too crowded', 'not differentiated'), iterate the narrative (up to 15-20 revisions), and cap core seed outreach around ~70 investors."
@@ -899,6 +931,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Pitching in a saturated horizontal market (e.g. mental health, GenAI writing tools, marketing automation) or an investor-disliked category (e.g. ad-supported media).
+        cue: "Your title slide says 'AI writing tool' or 'digital media' and intro emails convert below 5% to first calls."
         forbid: NEVER pitch a crowded or VC-allergic business category honestly using generic category labels without explicitly reframing the compounding moat or why incumbents fail.
         unless: When the company already exhibits undeniable breakout category-leader metrics (e.g., triple-digit organic ARR growth at high net dollar retention) that overwhelm category bias on their own.
         instead: "Use Hustle Fund's positioning jiujitsu: explicitly name why the 100 existing tools or incumbents fail on a structural axis (e.g., frame a teacher newsletter/community as a proprietary database business rather than a media company)."
@@ -913,6 +946,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Negotiating SAFE side letters with early angel or pre-seed investors who ask for parity with future institutional leads
+        cue: "A $25k angel side letter grants 'Major Investor' status without tying it to a minimum share or dollar threshold."
         forbid: "NEVER hand out blanket 'Major Investor' status via pre-seed SAFE side letters to small checks without tying the definition to an explicit Series A threshold."
         unless: Only grant unconditional Major Investor status to institutional anchor funds writing >=10-20% of the pre-seed/seed round who require it for LP fiduciary governance.
         instead: Omit Major Investor grants from sub-$100k SAFEs or explicitly condition Major Investor status on holding at least the dollar/share threshold established in the Series A Investor Rights Agreement (typically $250k-$1M+ or >=1-2% ownership).
@@ -928,6 +962,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Founding a B2B SaaS targeting a niche vertical with a $15M-$30M realistic ceiling and pitching institutional VCs managing $50M-$100M+ funds
+        cue: Pitching $100M+ institutional VCs on a niche B2B SaaS whose entire addressable market caps realistic ARR around $5M-$10M.
         forbid: NEVER raise institutional VC for a business whose realistic ceiling is a $15M-$30M exit or $5M ARR
         unless: You have a concrete multi-product expansion or adjacent market wedge that credibly expands Total Reachable Market past $1B+ before Series A
         instead: Size the business bottom-up by Total Reachable Market (TRM) and fund via bootstrapping, customer revenue, or indie micro-seed (like TinySeed) so a $20M-$50M exit is a win
@@ -943,6 +978,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Scaling from a successful $10M-$20M Fund I to a $50M-$75M+ Fund II after strong early markups
+        cue: Fund II deck jumps 3x-4x in fund size while keeping the same 20-25 deal count, forcing average check sizes into Series A/B valuations.
         forbid: DO NOT double or triple fund size from Fund I to Fund II without explicitly re-underwriting check size, ownership math, and entry stage with LPs.
         unless: You expand GP headcount proportionally and formally shift thesis to lead larger Series A rounds with demonstrable right-to-win.
         instead: "Cap Fund II growth at a disciplined ~1.5x-2x step-up that preserves your proven initial check size, target ownership percentage, and stage discipline (\"crawl, walk, run\")."
@@ -957,6 +993,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Choosing between a company-managed Rule 3a-9 SPV and a third-party financial custodian to hold retail Reg CF shares for secondary ATS trading
+        cue: Custody agreement lacks sub-ledger portability rights or relies on omnibus commingled retail accounts.
         forbid: NEVER rely on a third-party custodial nominee structure for Reg CF cap-table aggregation without contractual portability and insolvency-remote segregation of shareholder records.
         unless: "The issuer directly engages an SEC-registered transfer agent maintaining segregated book-entry records in the company's own shareholder ledger."
         instead: "Verify the custodian's bankruptcy-remote trust status, SEC-registered transfer agent integration, and unilateral issuer right to migrate beneficial ownership records to a replacement custodian or SPV upon distress."
@@ -971,6 +1008,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: You are scheduling initial or follow-up investor meetings as a multi-founder startup or facing live term/cap negotiation from a VC.
+        cue: Calendar invites show all three co-founders booked into intro VC calls where partners float cap numbers live.
         forbid: NEVER bring your entire founding team to early/mid-stage investor meetings or negotiate valuation and deal terms live in the room.
         unless: A final Series A partner/decision meeting where the lead investor explicitly requires meeting all co-founders as the last step before issuing a term sheet.
         instead: Assign the CEO alone to run fundraising meetings while technical co-founders keep shipping, and defer any live offer by saying you must consult your co-founders.
@@ -985,6 +1023,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: You are deciding what target raise amount to state to early angels and seed investors at the beginning of your fundraise.
+        cue: "With $150k circled, pitch deck states 'Raising $2M' and investors ask who else is leading before committing."
         forbid: NEVER announce an inflated total raise target at the start of a seed fundraise when a smaller initial target can close first.
         unless: Institutional Series A rounds where a single lead VC targets a fixed 20–30% ownership check ($8M–$15M) tied to an explicit multi-quarter hiring plan.
         instead: Prepare tiered plans and quote a conservative initial target (e.g., $250k before expanding to $500k+) so early checks create visible scarcity and momentum.
@@ -999,6 +1038,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Holding a small initial check (e.g., a $150K accelerator note) and deciding whether to raise the main Seed pre-launch on Demo Day momentum or wait until post-launch metrics arrive
+        cue: "Founders skip Demo Day investor meetings to 'get metrics first' while monthly burn leaves under 6 months post-launch."
         forbid: DO NOT burn initial accelerator/angel cash waiting to launch publicly before raising your Seed round if post-launch traction may underwhelm investors
         unless: The initial $150K-$300K can carry the company all the way to self-sustaining cash-flow profitability (bootstrapping) or near-certain breakout metrics.
         instead: Use initial committed cash as shrinking-supply leverage to close the Seed pre-launch or during Demo Day urgency while investors price the vision—unless you already have undeniable hockey-stick post-launch traction
@@ -1013,7 +1053,9 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Pitching a novel marketplace, developer tool, or disruptive wedge whose current niche revenue appears small to institutional VCs
+        cue: "Slide 4 quotes a top-down $50B-$100B macro industry report unrelated to the company's actual initial product wedge and customer count."
         forbid: DO NOT inflate or pad early-stage TAM by stretching your initial wedge into unrelated industries just to put a $10B+ number on slide 4
+        unless: "Bottom-up unit-count math explicitly links the initial wedge's product expansion roadmap to adjacent customer segments with validated willingness to pay."
         instead: Own the modest initial wedge bottom-up (like eBay collectibles or Airbnb air mattresses) and show the concrete usage or supply mechanism that expands total market consumption
         why: Artificially stretching a niche into an unrelated macro category collapses during diligence, whereas Sequoia and a16z explicitly back deceptively small initial wedges when 10x functionality or lower price unlocks non-consumers.
         proof: "a16z \"16 More Startup Metrics\" (#1 TAM citing eBay collectibles and Airbnb spare rooms expanding TAM via new behavior) and Sequoia \"Writing a Business Plan\" (\"Some of the best companies invent their own markets\")"
@@ -1026,6 +1068,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Planning outreach and opening-slide emphasis for a pre-seed or seed fundraise targeting experienced institutional VCs and angels
+        cue: Cold deck sends put waitlists on slide 2, push founder bios to slide 11, and convert under 2% to partner meetings.
         forbid: DO NOT rely on cold inbound deck blasting or bury founding-team credentials beneath early vanity traction when pitching experienced early-stage investors
         unless: At Series B+ growth stages, audited net dollar retention and unit economics carry co-equal weight alongside executive team quality.
         instead: Secure warm introductions via mutual operators or investors and foreground founder-market fit and technical execution credentials immediately
@@ -1040,6 +1083,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: An early-stage VC firm routes your warm intro or outreach to a Principal or Senior Associate rather than a Managing Partner.
+        cue: "Founders reject warm Principal intros demanding 'GP-only' calls, leaving zero internal champion at the partnership."
         forbid: DO NOT refuse or dismiss first meetings with ambitious Principals or Senior Associates on the dogma that you should only pitch check-writing GPs.
         unless: You already hold a direct, warm founder-to-GP introduction straight to a check-writing Managing Partner at that exact fund.
         instead: "Take the meeting with the hungry junior partner and give them crisp, info-rich written ammunition they can champion directly at Monday's partner meeting."
@@ -1054,6 +1098,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Onboarding international LPs or global operators into a Delaware SPV or RUV backing a U.S. C-Corporation
+        cue: "International angel syndicate requests 'foreign non-U.S. exemption' check-boxes instead of U.S. accreditation proof."
         forbid: DO NOT admit non-U.S. angels into an SPV investing in a U.S. startup without verifying they satisfy U.S. accredited investor thresholds.
         unless: If the offering is structured as a pure offshore Regulation S tranche completely segregated from U.S. Regulation D investors and U.S. solicitation.
         instead: Require every non-U.S. SPV member to complete full U.S. Rule 501(a) accredited investor verification/certification and screen for Reg S separation and tax/withholding compliance before accepting wires.
@@ -1069,6 +1114,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Raising from alternative indie or calm micro-funds using revenue-redemption or shared-earnings structures (e.g. 5% gross revenue redemption up to 3x after 36 months)
+        cue: Term sheet pairs a 5% gross-revenue redemption starting Month 36 with an LP base new to non-power-law funds.
         forbid: "NEVER assume an alternative indie VC's follow-on capacity is permanent or ignore how gross-revenue redemption percentages reduce post-year-3 operating cash flow"
         unless: Your gross margins exceed 80% (SaaS) so a 5% top-line redemption ($10K/mo at $200K MRR) leaves ample profit for reinvestment while systematically retiring investor equity
         instead: "Model the exact 3%-7% gross-revenue redemption payment against net margins at Month 36 and verify the fund's LP durability so you are never stranded expecting follow-on checks"
@@ -1083,6 +1129,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Facing LP pushback on fees while raising a $10M-$25M Fund I or II
+        cue: Annual 1% fee on a $12M fund leaves <$50k net after audit and admin costs, forcing GP side-syndicates.
         forbid: NEVER slash annual management fees below sustainable operating budgets (e.g., cutting 2% to 1% on a micro-fund) just to win reluctant early LPs.
         unless: The GP runs a separate profitable operating business or management company balance sheet that fully subsidizes fund overhead.
         instead: Present a transparent, line-item annual operating budget (audit, fund admin, legal, travel, lean team) and negotiate a sustainable fee floor or front-loaded 2.5% investment-period fee with a post-investment step-down.
@@ -1098,6 +1145,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Designing portfolio construction and reserve ratios for a sub-$30M seed-stage Fund I/II
+        cue: Fund model reserves 50% for Series A/B follow-ons priced at 6x seed entry, leaving initial checks under 1.5%.
         forbid: NEVER default blindly to a 50/50 initial-to-reserve capital split in a micro-seed fund when Series A/B follow-on valuations trade at 5x-6x your seed entry price.
         unless: Your fund is large enough ($100M+) to command super-pro-rata Series A lead allocations at protected entry discounts, or LP mandates explicitly require heavy reserve defense.
         instead: Bias deployment toward initial entry ownership (e.g., 70%-80% initial / 20%-30% selective Series A pro-rata reserves) and use SPVs for later Series B/C opportunities.
@@ -1112,6 +1160,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Structuring a Reg CF Crowdfunding Vehicle (SPV) under SEC Rule 3a-9 to pool retail investors who expect Section 1202 QSBS tax exclusion or clean 1099 tax handling
+        cue: SPV formation docs classify the 3a-9 vehicle as a partnership LLC with zero line item for annual K-1 prep fees.
         forbid: DO NOT launch a Reg CF Crowdfunding SPV organized as a pass-through LLC without budgeting issuer-paid administration and assessing Schedule K-1 and QSBS tax impacts.
         unless: "The portal's turnkey SPV uses an IRS-recognized custodian/partnership wrapper with automated tax reporting explicitly vetted for Section 1202 QSBS preservation."
         instead: Model annual LLC tax-prep costs (borne by the issuer, not investors) before launch, confirm with tax counsel whether the SPV structure preserves pass-through QSBS eligibility, and automate K-1/co-issuer EDGAR filings with your portal.
@@ -2093,6 +2142,7 @@ stages:
         stpa: overdone
         confirmations: 5
         if: "Faced with a choice between repricing down cleanly at 1x non-participating preferred versus keeping the prior round's headline valuation via embedded structured protections."
+        cue: "Term sheet preserves last round's valuation headline while burying 2x+ prefs, compounding PIK dividends, IPO ratchets, or M&A vetoes in fine print."
         forbid: "DO NOT accept a 'dirty' structured term sheet (ratchets, PIK dividends, guaranteed IPO multiples, or M&A vetoes) merely to avoid the optical stigma of a clean down round."
         unless: The company has an imminent, contracted IPO or profitable exit within quarters that avoids raising another private round (e.g., Box/Square threading the needle).
         instead: Take the clean down round at a lower price per share with standard 1x non-participating terms, or cut burn toward cash-flow breakeven.
@@ -2112,6 +2162,7 @@ stages:
         stpa: omitted
         confirmations: 3
         if: Holding or exercising common options during an IPO delay at a unicorn burdened by heavy preferred liquidation preferences.
+        cue: 409A strike/FMV climbs while secondary buyers bid below last preferred price and preferred liquidation preferences exceed near-term M&A comps.
         forbid: DO NOT exercise or encourage employees to exercise stock options at high late-stage 409A valuations without modeling how preferred liquidation preferences crush common payouts in a down-round exit.
         unless: The option holder models the full preferred liquidation stack, has deep liquidity to absorb a total loss of exercise cash plus tax liability, and expects an exit far above the preference overhang.
         instead: Extend post-termination exercise windows (PTEW) or wait for a liquidity event/tender offer rather than spending cash and triggering AMT/tax bills on options buried under senior liquidation preferences.
@@ -2131,6 +2182,7 @@ stages:
         stpa: omitted
         confirmations: 3
         if: Negotiating a priced equity term sheet that requires creating or expanding an employee stock option pool on a post-money basis within the pre-money valuation
+        cue: "Term sheet states 'option pool of X% post-money included in the pre-money valuation' alongside a low headline share price calculation."
         forbid: DO NOT accept a term sheet specifying an unallocated post-money option pool percentage to be carved out of the pre-money valuation without recalculating effective pre-money price
         unless: Investor explicitly agrees to create or expand the option pool post-closing so dilution is shared pro-rata between existing shareholders and incoming investors
         instead: Build a bottom-up 12-to-18-month hiring plan to size the minimum required pool, credit existing unallocated options first, or raise the headline pre-money valuation dollar-for-dollar by the pool value
@@ -2150,6 +2202,7 @@ stages:
         stpa: overdone
         confirmations: 3
         if: Raising a late-stage pre-IPO private round where crossover or growth investors demand a guaranteed minimum IPO return via a price ratchet
+        cue: Late-stage term sheet includes an automatic conversion-price adjustment tied to a minimum IPO price or fixed % return above Series E.
         forbid: NEVER grant late-stage preferred investors an IPO price-protection ratchet guaranteeing a fixed percentage return above their entry share price
         unless: None in standard venture financings; IPO make-whole ratchets create severe moral hazard and public-market overhang.
         instead: Negotiate a lower clean entry share price upfront or use standard weighted-average anti-dilution without a guaranteed IPO return floor
@@ -2169,6 +2222,7 @@ stages:
         stpa: omitted
         confirmations: 3
         if: Accumulating multiple priced VC rounds and bridge notes whose aggregate liquidation preference approaches or exceeds realistic M&A bids ($10M-$30M)
+        cue: Total senior debt plus cumulative preferred liquidation preferences already equals >70% of realistic M&A comp multiples for the business.
         forbid: NEVER stack preferred equity and convertible bridge rounds without modeling the exact exit price where common holders clear $0
         unless: You accept that any sub-preference acquisition returns 100% of proceeds to preferred holders and require a management carve-out before pursuing M&A
         instead: Cap total outside preferred capital below 25% of conservative M&A value, or negotiate a voluntary investor cap-table reset/buyback if VC scale stalls
@@ -2187,6 +2241,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Negotiating Investor Rights Agreements or side letters with corporate venture arms or strategic industry investors.
+        cue: "CVC investor rights draft extends 'Right of First Refusal' from share transfers to 'any Change of Control, merger, or sale of substantially all assets'."
         forbid: DO NOT grant a strategic corporate VC (CVC) a Right of First Refusal (ROFR) or matching right over whole-company M&A, mergers, or asset sales.
         unless: The strategic investor pays a binding control-level strategic premium upfront, or the right is strictly limited to a brief non-binding notice period with zero matching or exclusivity rights.
         instead: Limit corporate VC rights strictly to a short-window Right of First Notice (ROFN) to submit an initial bid alongside other suitors, explicitly banning M&A ROFRs and matching rights.
@@ -2205,6 +2260,7 @@ stages:
         stpa: overdone
         confirmations: 2
         if: Reviewing a preferred stock term sheet or distressed bridge financing that proposes full-ratchet price-protection anti-dilution
+        cue: "Conversion price adjustment clause omits any 'weighted-average' formula and resets preferred conversion directly to 'lowest price issued'."
         forbid: NEVER sign a financing charter containing full-ratchet anti-dilution protection regardless of how confident you are in future up-rounds
         unless: The investor holds zero alternatives during a literal bankruptcy rescue, where even then a capped weighted-average or pay-to-play reset is structurally safer
         instead: Insist strictly on NVCA-standard broad-based weighted-average anti-dilution with explicit carve-outs for employee option pools and equipment/bank warrants
@@ -2223,6 +2279,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Negotiating preferred stock anti-dilution terms in a priced equity round or distressed bridge financing
+        cue: "Charter anti-dilution text says 'ratchet' or resets conversion price to the new lower issue price regardless of how small the down round is."
         forbid: NEVER grant full-ratchet anti-dilution protection on a preferred round without a minimum round-size floor or time sunset
         unless: An explicit full-ratchet bridge is the sole alternative to immediate insolvency and common founders receive a simultaneous management carve-out or reset grant
         instead: Insist on broad-based weighted-average anti-dilution (CP2 = CP1 * (A + B) / (A + C)) or negotiate a partial/full waiver before closing a small down-priced round
@@ -2241,6 +2298,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Drafting the weighted-average anti-dilution formula NCP = OCP * ((CSO + CSP) / (CSO + CSAP)) in the term sheet or Certificate of Incorporation.
+        cue: "Anti-dilution formula defines 'Common Stock Outstanding' excluding unissued option pool shares, warrants, or convertible securities."
         forbid: "DO NOT accept 'narrow-based' weighted-average anti-dilution or leave 'Common Stock Outstanding' (CSO) undefined in the charter's conversion formula."
         unless: Investors explicitly agree to exclude only out-of-the-money warrants while keeping the full option pool inside CSO.
         instead: Explicitly define CSO on a broad-based fully diluted basis including all outstanding common, as-converted preferred, warrants, and the full reserved employee option pool.
@@ -2257,6 +2315,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Underwriting hostile tender-offer completion odds based on target shareholder appetite for an immediate cash premium.
+        cue: Arbitrageurs assume >50% tender participation will force a Delaware target board to pull its 15% poison pill without a proxy contest.
         forbid: DO NOT assume a majority of stockholders favoring an all-cash, all-shares tender offer forces a Delaware board to redeem its poison pill.
         unless: The hostile bidder wins sufficient proxy contests (across staggered cycles if classified) to replace a board majority, or proves the board breached Unocal by keeping the pill indefinitely without a legitimate threat.
         instead: Pair any hostile all-cash tender offer with a multi-cycle proxy solicitation (or negotiated bump) to replace a majority of the board rather than betting on judicial pill redemption.
@@ -2271,6 +2330,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Drafting protective provisions for a preferred financing round where one fund holds concentrated consent power or bridge leverage.
+        cue: Term sheet gives a single preferred holder unilateral veto over outside debt/equity while the company has <6 months cash runway.
         forbid: NEVER grant a single preferred investor unilateral blocking or veto rights over outside equity and debt financings without conflict-recusal or fiduciary guardrails.
         unless: The blocking right is held collectively by a disinterested majority/supermajority of preferred stockholders acting without self-dealing or inside-financing conflicts.
         instead: Require preferred-class supermajority thresholds across multiple independent funds for financing vetoes and mandate fiduciary recusal whenever a blocking investor participates as an inside lender or acquirer.
@@ -2285,6 +2345,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Modeling late-stage preferred preference stacks or contesting a VC-backed M&A exit that wipes out common equity.
+        cue: Merger proxy pairs a sub-preference sale price with a rich Management Incentive Plan carving out 10%+ of proceeds while common gets $0.
         forbid: NEVER rely on Delaware fiduciary-duty suits to rescue common stock in a mid-range sale where preferred liquidation preferences and executive carve-outs absorb 100% of proceeds.
         unless: Discovery shows the board acted in bad faith or manipulated the sale process when common stock held plausible standalone option value above the preference stack, exposing fiduciaries to entire-fairness damages or fee-shifting.
         instead: Negotiate common-stock minimum-floor protections, management-carveout caps, or disinterested-stockholder voting thresholds upfront in charter documents rather than counting on post-exit fiduciary litigation.
@@ -2299,6 +2360,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When an executive or founder owning roughly 20%-30% equity exercises dominant influence over the company, management, and board during an insider transaction.
+        cue: CEO holding 20%-30% equity personally picks the compensation committee, sets terms, and bypasses an independent special committee.
         forbid: NEVER assume a founder or CEO holding under 50% equity avoids Delaware controlling-stockholder status and entire-fairness review on conflicted awards.
         unless: The transaction is conditioned ab initio under the MFW framework on both a wholly independent, empowered special committee and an informed majority-of-the-minority stockholder vote.
         instead: Treat any 20%+ founder/executive with board or operational sway as a de facto controller and apply full MFW dual protections (independent committee + majority-of-minority vote) from the outset.
@@ -2314,6 +2376,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Raising >$100M in late-stage rescue financing for a hardware company facing margin compression and slowing unit growth
+        cue: Rescue credit facility carries a >=2x liquidation multiple and senior lien above equity while hardware unit gross margins remain negative.
         forbid: NEVER accept late-stage venture debt or structured credit carrying >=2x liquidation multiples and senior preferences over equity holders to sustain negative-margin hardware operations
         unless: Short-dated working-capital revolvers strictly secured by confirmed purchase orders and investment-grade retail accounts receivable with <1x principal payoff
         instead: Restructure burn, divest underperforming SKUs, or pursue a clean M&A exit before enterprise value falls below the senior debt stack rather than layering high-multiple preference debt on top of equity
@@ -2329,6 +2392,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Compromising on participating preferred by adding a 2x or 3x return cap (e.g., investor participates until receiving 3x original purchase price, then stops).
+        cue: Preferred term sheet caps participation at 2x or 3x without checking the exit band where investor proceeds stay flat as sale price rises.
         forbid: "NEVER agree to capped participating preferred without modeling the flat-spot dead zone where the investor's dollar payout plateaus across wide exit price bands."
         unless: Investors explicitly convert to common or waive M&A approval rights inside the flat-spot exit band.
         instead: Replace capped participation with 1x non-participating preferred, or verify the cap-to-conversion dead zone spans as narrow a valuation band as possible and align board voting thresholds so capped holders cannot force premature sales.
@@ -2344,6 +2408,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Raising a Series B, C, or late-stage bridge round where incoming investors demand seniority ahead of earlier preferred classes rather than pari passu ranking.
+        cue: "Series B/C term sheet inserts 'senior to all prior series of Preferred Stock' in the Liquidation Preference waterfall."
         forbid: NEVER grant a new financing series senior (last-in, first-out) liquidation preference over prior preferred rounds without modeling full-stack wipeouts.
         unless: A cramdown rescue round where existing investors refuse to participate and new money requires seniority as a condition of survival.
         instead: Enforce pari passu liquidation preference across preferred series and cap total stacked preferences well below realistic mid-range M&A outcomes.
@@ -2358,6 +2423,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Negotiating the fifth \"independent\" tie-breaker seat on a Series A/B 5-person board (2 founders, 2 VCs, 1 independent)."
+        cue: "The lead VC proposes three 'independent' candidates who are all their LPs or past CEOs."
         forbid: "NEVER allow the lead VC's syndicate to nominate or approve an \"independent\" director from their own LP network, venture partners, or co-investor CEOs without common-stock veto and objective criteria."
         unless: Founders hold dual-class super-voting stock (such as Facebook or Snap structures) that preserves common control over director elections regardless of preferred board seats.
         instead: Require mutual written consent from both the CEO/common holders and preferred holders for the independent seat, and recruit a true domain operator with zero financial ties to the fund.
@@ -2372,6 +2438,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Negotiating the Protective Provisions section of the Certificate of Incorporation across Series Seed, Series A, and subsequent priced rounds.
+        cue: "Charter redlines split protective-provision votes by 'each series voting separately' instead of combined preferred."
         forbid: DO NOT grant protective provision veto rights on a separate per-series vote (e.g., majority of Series A alone) instead of an aggregate preferred-class vote.
         unless: "A narrow series-only vote is strictly limited to charter amendments that uniquely and adversely alter that specific series' economic terms differently from all other preferred series."
         instead: Require all preferred series to vote together as a single combined class (>50% or >66.7% aggregate preferred) on senior security issuances, M&A, and charter amendments.
@@ -2387,6 +2454,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Signing an NVCA Voting Agreement where the drag-along right triggers solely on Board approval plus a majority of Preferred Stock, with no Common Stock vote or minimum valuation floor.
+        cue: "Voting Agreement drag-along clause triggers on 'Board + Majority of Preferred' with zero Common Stock class vote or minimum exit floor."
         forbid: NEVER accept a drag-along trigger controlled solely by preferred stockholders without requiring majority Common Stock approval or a minimum common-payout valuation floor.
         unless: The drag-along contains a strict minimum consideration test guaranteeing common stockholders a negotiated dollar threshold or multiple of aggregate invested capital.
         instead: Require drag-along activation to include majority Common Stock approval (or a minimum-price floor clearing the preference stack so common receives positive proceeds) alongside Board and Preferred approval.
@@ -2401,6 +2469,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Delaying an IPO despite reaching public scale because late-stage private capital offers higher paper marks and less disclosure
+        cue: Latest 409A common valuation sits at a 60%+ discount to preferred mark as senior liquidation overhang compounds.
         forbid: DO NOT keep a mature company private indefinitely under stacked preferred stock just to avoid public stock volatility or SEC reporting scrutiny
         unless: The company is still pre-product-market-fit or lacks predictable quarterly revenue visibility and Big Four audited financials.
         instead: Execute an IPO (or direct listing) once scale and predictability are ready so preferred shares convert into common stock and eliminate liquidation preferences and investor vetoes
@@ -2416,6 +2485,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Setting the initial target raise size and implied valuation when pitching institutional VCs for a Series A or Series B round
+        cue: "VC partner replies 'valuation feels ahead of where we play' or ghosts after one call because your initial raise ask implies 4x-5x higher price."
         forbid: NEVER anchor high on the dollar amount or valuation you ask VCs for at the start of a Series A/B fundraise hoping they will negotiate you down
         unless: You already have multiple competing term sheets in hand or undeniable breakout metrics that force preemptive bidding regardless of initial ask.
         instead: Anchor slightly low on the initial ask (e.g., asking for $6M-$7M when targeting $10M) so multiple VCs view the entry price ($24M-$35M implied post-money at 20-25% ownership) as attractive, begin diligence, and bid the round size and valuation up via auction dynamics
@@ -2431,6 +2501,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Evaluating late-stage term sheets from growth equity, hedge funds, or private equity firms offering high headline valuations with structured downside protections
+        cue: Growth term sheet pairs a flat/up headline valuation with guaranteed IPO return ratchets, sale clawbacks, or unilateral financing vetoes.
         forbid: NEVER accept high headline valuations in exchange for IPO ratchets, sale-price clawbacks, stacked liquidation preferences, or preferred vetoes over future fundraising and M&A
         unless: The company is in distressed restructuring where structured seniority is the sole alternative to immediate insolvency.
         instead: "Trade down on headline price if needed to keep terms simple (1x non-participating preferred or common stock in hot late rounds), strip IPO ratchets and sale clawbacks, and eliminate investor vetoes on future financings, option pools, and arm's-length M&A"
@@ -2445,6 +2516,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Preparing to raise a Series A or bridge round when existing seed investors have pro-rata rights or offer to shop your deck around to their co-investor network.
+        cue: An existing seed lead quietly passes on pro-rata or offers to forward your deck to 20 Series A peers.
         forbid: DO NOT ask your existing seed investors to blast-introduce you to downstream Series A VCs or let an insider skip pro-rata quietly without a narrative.
         unless: Your existing pre-seed investor is a dedicated micro-fund or angel whose written fund mandate caps check sizes below Series A participation and you proactively state that constraint.
         instead: Source warm Series A introductions from 1-2 non-conflicted, high-status founders or domain experts, and secure unambiguous insider pro-rata commitments early.
@@ -2459,6 +2531,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Evaluating lead term sheets for your first priced institutional round where the lead investor requests a board seat and preferred protective provisions.
+        cue: "Backchannel CEOs from the partner's past deals hesitate when asked how the board handled a missed quarter."
         forbid: NEVER put a VC with a track record of replacing founders onto your board or concede asymmetric voting/veto control in your first priced round.
         unless: You are intentionally hiring an outside professional CEO and explicitly transferring operational and board control to institutional investors.
         instead: "Backchannel founder references from the partner's failed and struggling portfolio companies to screen out 'CEO-killers', and negotiate founder-aligned voting control upfront."
@@ -2473,6 +2546,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Receiving an offer from existing multi-stage investors to lead your next priced up-round internally versus deciding whether to take an inside survival bridge
+        cue: Term sheet comes from existing insiders via a bridge note with 1.5x+ liquidation or pay-to-play warrants.
         forbid: NEVER reflexively reject an attractive inside-led up-round solely for external VC branding—nor confuse a survival inside bridge with an up-round signal.
         unless: When an existing investor offering an inside round is a small seed fund capped by check-size limits that force an artificially low valuation ceiling.
         instead: "Evaluate inside offers strictly by round structure: move quickly on fair inside-led up-rounds (optimizing dilution and avoiding diligence drag), while treating survival inside bridges as a signal-risk last resort requiring operational restructuring."
@@ -2487,6 +2561,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Raising capital from or sharing deep product roadmaps and unit metrics with a corporate venture arm whose parent operates an adjacent or overlapping platform ecosystem.
+        cue: "Corp-dev staff join diligence calls asking for customer lists and 18-month roadmaps under a verbal 'firewall'."
         forbid: "NEVER rely on a corporate investor's verbal assurances of an internal 'firewall' to protect confidential roadmaps, customer metrics, and product architecture during diligence or observer participation."
         unless: "The CVC is structurally separated in an independent GP/LP vehicle with contractual information walls, outside headquarters, and non-overlapping product lines (per Cooley's CVC Primer)."
         instead: Keep early technical diligence at public/high-level abstraction, withhold granular customer lists, roadmaps, and engineering specs from corporate portals, require an express non-compete/non-use wall if feasible, and never assume verbal firewall claims bind parent product teams.
@@ -2501,6 +2576,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: A strategic corporate investor offers a seed or bridge check (even 5% equity or a small convertible note) while demanding a board seat and protective veto rights over subsequent financings and M&A.
+        cue: A 5% strategic note demands a full voting board seat plus protective consent over future financings and exits.
         forbid: NEVER grant a minority strategic investor a board seat paired with director-level or investor veto rights over future equity financings, debt, or M&A exits.
         unless: The strategic holds a standard passive preferred minority stake without director-level blocking rights over third-party financings or M&A approvals.
         instead: Keep strategic investors out of voting board seats and deny them financing/M&A veto rights; if governance rights are unavoidable, limit protective provisions strictly to anti-fraud/charter amendments affecting their specific share class and require independent fiduciary recusal on competitive or financing votes.
@@ -2515,6 +2591,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: A strategic investor declines or is denied a formal voting board seat (citing fiduciary or antitrust policy) and requests a board observer seat instead.
+        cue: "After declining a voting seat for 'antitrust policy', the strategic demands an unrestricted board observer seat."
         forbid: "NEVER concede a 'non-voting' board observer seat to a strategic corporate investor as a harmless consolation prize in place of a full board seat."
         unless: The observer is an institutional financial co-investor with a strict contractual confidentiality/recusal wall covering all executive sessions, commercial bids, and M&A discussions.
         instead: Reject board observer rights outright for strategics; offer standardized quarterly financial/KPI information rights with executive-level 1-on-1 updates and explicit recusal/redaction carve-outs for competitive or M&A discussions, or a revocable advisor role.
@@ -2529,6 +2606,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: An early-stage investor, angel syndicate, or foreign-owned fund requests a Management Rights Letter (MRL) or bespoke side letter during a seed or priced round
+        cue: A foreign-LP syndicate sends a standard Management Rights Letter granting facility inspection and board access.
         forbid: DO NOT rubber-stamp a Management Rights Letter (MRL) or broad information side letter for non-U.S. investors or small angels without CFIUS and precedent review.
         unless: The investor is a purely domestic U.S. institutional VC fund requiring standard NVCA VCOC ERISA qualification and the side letter grants no bespoke vetoes or foreign-person governance rights.
         instead: Restrict MRLs strictly to U.S. institutional funds needing ERISA VCOC compliance (50%+ asset test), screen all non-U.S. counterparties for CFIUS triggers, and maintain a central side-letter obligations ledger.
@@ -2543,6 +2621,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: Achieving steady traction in a niche creator or SMB category after raising multi-million-dollar seed or Series A venture rounds
+        cue: Paid CAC triples to keep MoM growth at 15% while organic signups flatten and burn tops 2x net new ARR.
         forbid: DO NOT scale headcount and burn rate to chase the 20%+ MoM VC Series B hurdle when organic category demand is plateauing
         unless: Verified net dollar retention (>120%) and CAC payback (<6 months) prove additional burn directly compounds scalable demand rather than masking TAM saturation
         instead: Cut burn immediately to reach default-alive profitability before runway drops below 18 months and align product scope with sustainable unit economics
@@ -2558,6 +2637,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Negotiating an atypical Series A with non-traditional VCs where you intend to pay returns via profit distributions rather than an IPO or sale
+        cue: Equity term sheet adds a 9% annual redemption/put right after Year 5 plus protective vetoes blocking common/angel liquidity until Series A exits.
         forbid: NEVER accept investor downside-protection put or interest rights (e.g. 9% annual return after year 5) without modeling the cash buyout liability
         unless: Projected net cash reserves at the trigger year comfortably exceed 2x the accrued redemption claim without starving operating working capital
         instead: Specify capped dividend-only payouts from excess net cash flow without put-option acceleration or preferred protective-provision vetoes on common/seed liquidity
@@ -2572,6 +2652,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Board materials or meeting agendas include sensitive legal advice, IP/employment disputes, M&A conflict counsel, or threatened litigation while an investor holds board observer rights
+        cue: Board packet PDF sent to observers attaches litigation counsel memos or IP dispute risk assessments.
         forbid: NEVER distribute attorney-client privileged legal counsel or attend litigation briefings with third-party Board Observers present.
         unless: Formal legal counsel has structured and documented a binding common-interest / joint-defense agreement covering a shared transaction where privilege preservation is verified under applicable state law.
         instead: Enforce explicit contractual observer-exclusion and privilege-carveout clauses in the Investor Rights Agreement/Observer Letter, excusing observers and redacting privileged counsel from observer packets.
@@ -2586,6 +2667,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Negotiating Series A board composition (e.g., 2 founders + 2 VCs + 1 independent, or 1 founder + 1 VC + 1 independent) and vesting terms
+        cue: After one missed quarter, the independent director meets privately with the VC directors before board calls.
         forbid: "NEVER assume a 3- or 5-seat Series A board with a neutral 'independent' director guarantees founder CEO job security."
         unless: Founders hold super-voting dual-class common stock that explicitly preserves unilateral power to appoint and remove a majority of board seats.
         instead: "Retain majority founder/common-elected board control where possible (Paul Graham's 'Founder Control'), strictly vet any independent swing seat for true founder alignment, and negotiate double-trigger/severance protections."
@@ -2600,6 +2682,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Evaluating founder control in a priced Preferred Stock financing where founders keep 2 of 3 or 3 of 5 board seats
+        cue: Founders hold 2 of 3 board seats, yet the charter requires majority preferred consent for debt, M&A, or new shares.
         forbid: NEVER rely solely on holding a majority of board seats as proof that founders cannot be blocked by minority investors.
         unless: Financing is executed exclusively via standard post-money SAFEs or convertible notes prior to filing an Amended and Restated Certificate of Incorporation.
         instead: Audit every Charter Protective Provision threshold (M&A, debt caps, board-size changes, senior stock, charter amendments) and ensure voting thresholds aggregate across preferred classes rather than giving one fund a unilateral veto.
@@ -2614,6 +2697,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Pitching or closing an institutional round with a multi-stage VC firm that has backed an existing incumbent or adjacent startup in your vertical
+        cue: During diligence, the VC partner references benchmark KPIs only your direct competitor would know.
         forbid: NEVER grant a board seat or unrestricted information rights to a VC whose portfolio already includes a direct or adjacent competitor without explicit conflict firewalls.
         unless: The competitive overlap is purely incidental (<5% revenue) and both parties sign binding recusal and information-quarantine agreements vetted by independent company counsel.
         instead: Disclose and map portfolio overlaps before signing the term sheet, require strict information-wall / recusal covenants on competitive deals, or walk away from firms unable to eliminate dual-partner conflicts.
@@ -2630,6 +2714,7 @@ stages:
         geo: US
         role: founder_ceo
         if: Scaling paid acquisition aggressively while 6-month retention falls below 40% and marginal CAC climbs above blended historical averages
+        cue: Marginal quarterly CAC climbs 50%+ above blended lifetime CAC while 6-month cohort retention drops under 40%.
         forbid: NEVER mask rising marginal CAC and steep early cohort churn behind blended lifetime marketing averages to justify IPO or growth-round ad spend
         unless: Unless organic referral loops bring blended CAC down fast enough to offset decaying marginal paid channels
         instead: Pause paid ad scaling until 6-month cohort retention stabilizes and marginal CAC payback clears contribution margin within 6-12 months
@@ -2644,7 +2729,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When reviewing governing-law and jury-waiver provisions in Series A term sheets and investment agreements.
+        cue: Counterparty redlines standard Delaware financing documents to strike the jury-trial waiver while leaving complex preferred-stock waterfalls intact.
         forbid: DO NOT reject judge-ruled bench-trial clauses in favor of jury trials when negotiating dispute-resolution terms in financing documents.
+        unless: Mandatory local jurisdiction law renders pre-dispute contractual jury waivers unenforceable (e.g., certain non-arbitration California state venues).
+        instead: Retain Delaware or California governing law with explicit mutual jury-trial waivers and judge-ruled bench-trial forum provisions in financing docs.
         why: Jury trials leave complex corporate disputes to a random group of laypeople, creating an unpredictable wild card that prevents your lawyers from forecasting outcomes. Judge-ruled proceedings follow established legal precedent, allowing counsel to study past rulings and give actionable advice that keeps you on the right side of the law.
         proof: "HN Veteran dkoston in 'A Standard and Clean Series A Term Sheet' (HN id=19019017), contrasting judicial precedent predictability against the random 'wild card' risk of jury trials."
         src: https://news.ycombinator.com/item?id=19019017
@@ -2656,6 +2744,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Drafting Stockholder Voting Agreements that allocate special founder or investor board-seat designation rights.
+        cue: "Voting Agreement buries a broad mandatory JAMS or AAA arbitration clause covering 'any dispute arising under' board rights."
         forbid: DO NOT sign investor voting agreements containing broad mandatory arbitration clauses if you expect public Delaware Chancery injunctive relief during a board control fight.
         unless: The arbitration clause expressly carves out provisional equitable and injunctive relief in Delaware Chancery Court and the parties deliberately trade speed/precedent for confidentiality.
         instead: Select exclusive Delaware Chancery Court jurisdiction (or pair arbitration with an explicit Chancery injunctive-relief carve-out) in stockholder voting agreements to preserve rapid board-control enforcement.
@@ -2670,6 +2759,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Executing a Stockholders' Agreement as a minority common or early preferred holder in a venture-backed or PE-controlled company."
+        cue: "Stockholders' Agreement drag-along clause includes an explicit covenant waiving statutory DGCL Section 262 appraisal."
         forbid: "NEVER sign a drag-along Stockholders' Agreement containing an advance waiver of statutory appraisal rights assuming courts will void ex-ante waivers as unfair."
         unless: The stockholder is a passive institutional investor explicitly pricing the waiver into lower entry valuation while receiving commensurate tag-along, price-floor, and equal-treatment protections.
         instead: Strike advance statutory appraisal waivers from drag-along agreements—or condition any drag-along obligation on disinterested majority approval, pro-rata equal consideration, and an independent fairness floor.
@@ -2685,6 +2775,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Raising a priced round at the same headline valuation as a prior SAFE cap or priced round after accumulating bridge notes and option expansions
+        cue: "Pro-forma cap table shows common share price dropping 25% beneath a 'flat' headline valuation after pool top-ups."
         forbid: NEVER treat a flat nominal Series A/B valuation as dilution-neutral when stacked discount SAFEs and option top-ups convert underneath it
         unless: The new round raises capital strictly above all prior SAFE caps with zero discount triggers and zero unallocated pool expansion
         instead: Compute the true effective price per share to common stockholders after SAFE conversions and pool refreshes to see whether the round is an invisible down round
@@ -2699,6 +2790,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Drafting standard anti-dilution carve-outs in a Series A or Series B charter where multiple funds sit on the preferred cap table.
+        cue: "Certificate of Incorporation anti-dilution exceptions omit the standard 'unless waived by majority preferred' clause."
         forbid: NEVER omit a majority-class anti-dilution waiver carve-out from the preferred stock anti-dilution exceptions.
         unless: A single institutional investor holds 100% of the preferred series (though majority-waiver language remains harmless best practice).
         instead: Include an explicit carve-out exempting any issuance with respect to which the holders of a majority of the outstanding series of preferred waive anti-dilution rights.
@@ -2714,6 +2806,7 @@ stages:
         harness: monte_carlo_quant
         stpa: wrong_regime
         if: "Benchmarking founder net worth, employee option grants, or secondary pricing off a late-stage round's headline post-money valuation that included structured preferences."
+        cue: Term sheet includes IPO return ratchets, seniority, or down-IPO vetoes while employees price options off headline post.
         forbid: DO NOT treat headline post-money valuation as the economic fair value of common stock when preferred shares carry seniority, ratchets, or IPO vetoes.
         unless: All preferred shares on the cap table are strictly 1x non-participating pari passu with no ratchets, cumulative dividends, or IPO conversion blocks.
         instead: Price common equity and option upside using contingent-claims / Monte Carlo waterfall valuation that discounts common for seniority, participation, and IPO return guarantees.
@@ -2728,6 +2821,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: "Being pitched a late-stage pre-IPO Special Purpose Vehicle (SPV) or secondary shares \"at a 20-40% discount\" by existing marquee VCs who say \"you are invited\""
+        cue: "Broker or insider offers 'invite-only' pre-IPO SPV shares at a 30% discount to last round with double-layer carry."
         forbid: NEVER treat the presence of famous earlier-stage VCs on a cap table as a proxy for due diligence when they solicit outside capital via late-stage SPVs
         unless: The investor receives full Big Four audited financials with zero qualifications and existing lead insiders are committing fresh primary pro-rata capital at the same price.
         instead: "Demand direct access to audited GAAP financials, speak directly to the external auditor about audit qualifications, and verify whether existing insiders are pro-rata buyers or \"at capacity\""
@@ -2742,7 +2836,9 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: "Raising or evaluating an oversubscribed \"hot deal\" round where founder charisma and competitive velocity pressure parties to waive standard diligence"
+        cue: Data room lacks audited financials, board minutes, or named CFO while founders pressure a 48-hour wire via competing term-sheet rumors.
         forbid: NEVER substitute insular echo-chamber praise or compressed 48-hour FOMO timelines for independent financial audits, real board governance, and counterparty checks
+        unless: You are investing an insignificant option ticket under a pre-agreed sidecar mandate with zero governance expectations and capped downside.
         instead: Enforce independent accounting controls, a formal board and CFO function, and off-network customer/counterparty verification regardless of deal heat
         why: "As Sequoia's $214M FTX wipeout demonstrated, high-velocity FOMO and backchannels confined to an aligned peer echo chamber blind even elite VCs to missing governance and unverified financial statements."
         proof: "Sequoia Capital $214M FTX write-down to zero, Alfred Lin's first post-collapse interview (TechCrunch, Jan 13, 2023), and WSJ/bankruptcy filings on FTX's missing board/CFO and unreconciled 2021-2022 pitch projections"
@@ -2755,6 +2851,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Closing early enterprise AI or software pilots funded out of discretionary R&D or innovation pockets prior to Series B scale-up
+        cue: "Customer POs come from 'Innovation Lab' cost centers without a named P&L owner or core-budget renewal path."
         forbid: "NEVER underwrite Series A/B expansion projections on 'experimental innovation budget' pilots without verifying transition into permanent core operating budgets."
         unless: "If the initial innovation pilot includes a pre-negotiated contractual expansion trigger into the customer's core IT/operations budget upon hitting quantitative KPIs."
         instead: Require executive sponsorship tied to core operational KPIs and track the percentage of ARR sourced from permanent line-item operating budgets rather than one-off innovation funds.
@@ -2769,6 +2866,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Benchmarking an AI-era B2B startup's Series A or Series B deck (growth rate, ARR per FTE, gross margin, and NRR) against historical SaaS cohorts"
+        cue: Deck leads with 3-slide margin apologies and a 40-person hiring plan while ARR per FTE sits below $150k.
         forbid: NEVER pitch top-tier Series A/B growth funds using 2021 T2D3 growth assumptions or bloated headcount hiring plans while over-defending 55% AI gross margins.
         unless: Targeting the ~10% of traditional B2B VCs explicitly underwriting non-AI T2D3 paths with high capital efficiency and clear path to cash-flow profitability.
         instead: Benchmark growth and headcount lean-ness against current Pacesetter cohorts (scaling ARR per FTE far past $200K toward $655K+ at scale) and emphasize 100% gross logo retention and 3-4 month acceleration rather than apologizing for 55% inference margins.
@@ -2784,6 +2882,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Structuring voting agreements, share classes, or SAFE conversion terms across 30+ angel investors and micro-funds
+        cue: Charter sets an 80% supermajority class vote while passive <1% angels and un-proxied SPVs aggregate past 22%.
         forbid: NEVER allow scattered micro-angels or unpooled seed shares to form a blocking minority under supermajority protective provisions or M&A drag-along clauses.
         unless: "If small checks are consolidated inside an SPV/RUV controlled by a single lead manager bound by the Voting Agreement's drag-along."
         instead: Cap aggregate pre-seed angel ownership (PXR Law recommends <=15%), require all small checks to sign a voting proxy/pooling agreement and strong majority drag-along, and compute class-by-class blocking thresholds before signing protective provisions.
@@ -2798,6 +2897,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Counting on a corporate VC investor on your cap table to champion an inside bridge round or rescue financing during a downturn or miss.
+        cue: Original CVC deal champion leaves for a traditional VC firm or parent earnings guidance tightens ahead of bridge.
         forbid: NEVER assume a corporate VC will behave like a traditional VC partner on follow-on bridges or high-risk turnarounds when its team lacks carried interest and sits inside a multi-billion-dollar parent P&L.
         unless: The corporate investor operates an independent, spin-out or committed-capital GP/LP vehicle with uncapped carried interest and multi-vintage institutional LPs.
         instead: Underwrite CVC compensation and structure before taking their check—verify whether they operate a committed fund with real/synthetic carry and dedicated follow-on reserves, and maintain relationships with traditional financial VCs for bridge and Series A/B leadership.
@@ -2814,6 +2914,7 @@ stages:
         geo: US
         role: strategy_exec
         if: Scaling a consumer or marketplace startup after raising a large late-stage growth round off viral early-adopter cohort metrics.
+        cue: Paid user cohorts show 50% lower repeat purchase rates in Month 2 than early organic cohorts while ad spend doubles.
         forbid: NEVER pour late-stage capital into paid acquisition, warehouses, and headcount on the assumption that mainstream cohorts will match zero-CAC early-adopter retention.
         unless: Paid mainstream acquisition cohorts already demonstrate equal or faster contribution-margin payback than your organic early adopters.
         instead: Validate paid acquisition payback and repeat purchase curves on non-organic mainstream cohorts across 2-3 cycles before committing heavy fixed fulfillment overhead.
@@ -3988,7 +4089,9 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: Justifying aggressive paid marketing spend or Series A/B valuation multiples using an LTV-to-CAC ratio in your pitch deck
+        cue: Pitch deck quotes a >10x LTV/CAC ratio using top-line revenue, flat 1% monthly churn assumptions, and blended organic-plus-paid CAC.
         forbid: NEVER compute LTV on top-line revenue or gross bookings, or treat LTV = (ARPU - Costs) / churn as a static constant while scaling paid acquisition
+        unless: LTV is computed strictly on net contribution margin per cohort over a capped horizon while marginal CAC is tracked separately by incremental channel spend.
         instead: Compute LTV strictly on net contribution margin after all variable support costs, anchor decisions on 12- and 24-month historical cohort payback, and assign LTV ownership to finance rather than marketing
         why: "With churn in the denominator (n = 1/churn), small optimistic errors or omitting variable support costs cause projected LTV to spike hyperbolically, while Gurley's \"Five Horsemen\" interdependence means raising price increases churn and 4x-ing spend escalates marginal CAC."
         proof: "Bill Gurley, Benchmark Capital, \"The Dangerous Seduction of the Lifetime Value (LTV) Formula\" (2012: 5-10% affiliate cap vs 30-50% LTV-justified spend, 5 interdependent horsemen) and a16z \"16 Startup Metrics\" (#5 Contribution-Margin LTV) | Also confirmed by: Bill Gurley, \"The Dangerous Seduction of the Lifetime Value (LTV) Formula\" (Sep 4, 2012): contrasts Skype's $0.001 organic user cost vs Vonage's $400"
@@ -4001,7 +4104,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When closing the sale, divestiture, or abandonment of a foreign subsidiary or foreign investment that carries accumulated CTA balances.
+        cue: Cumulative translation adjustment balance in equity stays unchanged across a quarter in which a foreign subsidiary is divested or wound down.
         forbid: Do NOT leave accumulated foreign currency translation adjustment (CTA) balances on the balance sheet after a foreign business or investment is sold or abandoned.
+        unless: Only a partial equity stake is sold without losing control or substantially liquidating the foreign entity under ASC 830.
+        instead: Reclassify accumulated CTA out of AOCI into discontinued-operations or disposal gain/loss in the exact period the foreign entity is sold or abandoned.
         why: Accumulated CTA associated with a disposed or abandoned foreign entity must be recycled out of equity into earnings upon exit; leaving orphaned CTA balances sitting in equity misstates gains or losses across both continuing and discontinued operations.
         proof: El Paso Corp. restated its 2003 and 2004 financial statements after discovering its CTA balances still included amounts tied to previously sold or abandoned businesses and investments that should have been reclassified to earnings, contributing to a $45M net loss reduction in 2003 and $1M in 2004.
         src: https://www.sec.gov/Archives/edgar/data/1066107/000095012905006276/h26291e8vk.htm
@@ -4013,7 +4119,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When accounting for transaction-adjacent expenses during an issuance of convertible preferred stock (such as Series AA Convertible Preferred Stock) in interim or annual financial statements.
+        cue: Operating expenses dip unusually during an equity raise quarter while capitalized/deferred issuance costs jump by hundreds of thousands.
         forbid: Do NOT classify operating expenses as stock issuance costs against proceeds from a convertible preferred stock offering.
+        unless: Costs are strictly incremental, directly attributable to the equity offering, and would have been avoided had the financing been aborted.
+        instead: Segregate legal, audit, and incremental underwriting fees strictly attributable to the offering from general corporate operating expenses under ASC 340-10-S99.
         why: Booking operating expenses as equity issuance costs removes them from the income statement and nets them against offering proceeds, artificially understating operating expenses and net loss; even with period-end cash unchanged, the earnings misstatement invalidates Form 10-Q reliance.
         proof: Titan Pharmaceuticals, Inc. restated its unaudited condensed financial statements for the three and nine months ended September 30, 2023 after determining $406,000 was inappropriately classified as issuance costs for its Series AA Convertible Preferred Stock instead of operating expense.
         src: https://www.sec.gov/Archives/edgar/data/910267/000182912624002106/titanpharma_8k.htm
@@ -4025,7 +4134,10 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When scoping Item 4.02 restatements triggered by mispresentation of equity securities acquired at a discrete M&A transaction closing date.
+        cue: Restatement workplan proposes amending Q1 and Q2 10-Qs for an equity-consideration error from an acquisition that did not close until Q3.
         forbid: Do not omit the merger-closing quarter from restatement scope—or unnecessarily restate pre-merger quarters—when an accounting error involves equity consideration or shares received upon closing of a merger.
+        unless: Pre-closing periods already recorded pre-merger deposits, contingent assets, or misstated standalone balances unrelated to closing consideration.
+        instead: Anchor Item 4.02 restatement scope strictly to the first interim or annual reporting period in which the M&A closing occurred and subsequent periods.
         why: The equity asset and its unrealized fair-value movements only enter the financial statements in the period the merger closes; failing to anchor restatement boundaries to the exact closing quarter either misses the initial impacted 10-Q or wastes audit effort amending unaffected pre-merger periods.
         proof: Black Ridge Oil & Gas, Inc. (SEC Form 8-K, 2020-05-15) restated only its Q3 2019 Form 10-Q and FY2019 Form 10-K for AESE share presentation errors, explicitly declining to amend earlier 2019 Form 10-Qs because Q3 2019 was the first quarterly period in which the AESE merger transaction closed.
         src: https://www.sec.gov/Archives/edgar/data/1490161/000168316820001630/brog_8k.htm
@@ -4037,6 +4149,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When a vertical SaaS company scales gross-recognized payment processing past 50% of GAAP revenue ahead of late-stage fundraising, IPO, or M&A.
+        cue: Payments pass-through revenue climbs past 50% of GAAP revenue, pulling blended GAAP gross margin down from ~80% toward 40%-60%.
         forbid: DO NOT project vertical SaaS exit valuations using pure-software EV/Revenue multiples once embedded payments are booked gross and exceed half of GAAP revenue.
         unless: Embedded payment flows are recognized on a net take-rate basis under ASC 606 principal-versus-agent rules, or buyers explicitly underwrite blended gross-profit/net-revenue multiples.
         instead: Split core SaaS ARR from gross payment processing volume in financial reporting and underwrite exit valuations on net revenue and gross-profit multiples rather than blended GAAP revenue.
@@ -4051,6 +4164,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When granting vesting carried interest (Applicable Partnership Interests) or exiting PE/VC deals before year 3.
+        cue: "Carry distribution schedule counts 3-year LTCG eligibility from the GP's Section 83(b) grant date rather than portfolio asset acquisition dates."
         forbid: NEVER assume an IRC Section 83(b) election starts the 3-year long-term capital gains clock for carried interest
         unless: "The partner's interest qualifies as a bona fide capital interest under Treas. Reg. § 1.1061-3(c), is held through a C-corporation, or the gain arises from § 1231/§ 1256 assets excluded from IRC § 1061."
         instead: File a timely § 83(b) election for ordinary-income/vesting protection while independently tracking the 3-year asset-holding period required by IRC § 1061 before realizing carry gains.
@@ -4065,6 +4179,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When a hedge fund or non-VCOC private fund admits corporate pensions, 401(k)s, IRAs, or BPI-tainted feeders.
+        cue: Side-pocket or new share class receives IRA/pension capital without re-running the 25% Benefit Plan Investor test per individual class.
         forbid: "DO NOT test ERISA's 25% Benefit Plan Investor ceiling only at closing or only on an aggregate fund-wide basis"
         unless: The fund qualifies and continuously operates as a Venture Capital Operating Company (VCOC) or Real Estate Operating Company (REOC) from its first long-term investment onward.
         instead: Run the 25% ERISA Benefit Plan Investor test class-by-class upon every subscription, redemption, and transfer—excluding GP/affiliate interests from the denominator—or maintain strict VCOC management-rights compliance.
@@ -4079,6 +4194,7 @@ stages:
         proof_mode: informal_only
         stpa: overdone
         if: When managing a venture capital fund or crypto-VC vehicle as an Exempt Reporting Adviser under Rule 203(l)-1.
+        cue: Exempt VC fund pipeline logs secondary share purchases, LP stakes, or liquid crypto tokens approaching 18%-20% of total committed capital.
         forbid: NEVER allocate >20% of committed capital to secondaries, crypto tokens, or LP fund stakes in an Exempt VC fund
         unless: The manager registers as a full Registered Investment Adviser (RIA) with the SEC or applicable state regulator rather than relying on the Rule 203(l)-1 Venture Capital Adviser Exemption.
         instead: Enforce a hard <20% committed-capital cap on secondaries, crypto tokens, public securities, and fund-of-funds stakes at every close and capital call, or complete full RIA registration before crossing the threshold.
@@ -4093,6 +4209,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When managing or soliciting capital commitments from U.S. state, county, or municipal pension plans.
+        cue: New fundraising hire or partner made a $151+ political contribution within two years prior to soliciting a state or municipal pension LP.
         forbid: NEVER hire a covered associate or allow political donations above $350/$150 without pre-screening public pension ties
         unless: "The political contribution strictly satisfies Rule 206(4)-5's $350/$150 de minimis cap, qualifies for the <=$350 four-month discovery / 60-day return cure, or receives an SEC exemptive order."
         instead: Mandate pre-clearance for all political donations by covered associates (including two-year lookback screening on new hires) before soliciting or accepting commitments from any public pension plan.
@@ -4108,7 +4225,9 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Pitching or valuing a marketplace, payments, or e-commerce startup where 80-90% of transaction dollars pass through to third-party suppliers or merchants
+        cue: "Marketplace deck divides valuation by Gross Merchandise Value to claim a 'modest 4x revenue multiple' when actual net take-rate is 10%-15%."
         forbid: NEVER apply SaaS or net-revenue valuation multiples (e.g., 10x) to Gross Merchandise Value (GMV) or gross billings where supplier payouts dominate top-line volume
+        unless: Valuations apply multiples strictly to net take-rate revenue (or gross profit) and benchmark GMV multiples separately at sub-1x marketplace ranges.
         instead: Report and benchmark valuations strictly on GAAP net revenue (take-rate fee retained) and true gross margin dollars, matching public comparables like eBay or GrubHub
         why: Paying a net-revenue multiple on gross pass-through volume systematically overvalues the company by 5x-10x because the retained economic footprint and free-cash-flow potential sit exclusively in the net take-rate
         proof: "Bill Gurley, \"Investors Beware\" (Feb 25, 2015) & \"All Revenue is Not Created Equal\" (May 24, 2011): warns \"you should not pay a net revenue multiple for a gross revenue disclosure\" when 80-90% goes to suppliers; 122 Internet stocks showed a 100x spread (0.2x Overstock to 21.7x Youku; >72% below 4x)"
@@ -4122,7 +4241,9 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Pitching SaaS or marketplace retention metrics when early whale customers expand spend while smaller customers churn out
+        cue: SaaS deck touts 115% Net Dollar Retention while customer logo count stagnates and acquisition spend rises just to replace churning SMBs.
         forbid: NEVER present only Net Revenue Churn/NRR or annual blended retention without disclosing monthly Gross Logo Churn and vintage cohort retention curves
+        unless: Disclosures pair Net Dollar Retention alongside monthly Gross Logo Churn, gross dollar churn, and full vintage cohort retention curves.
         instead: Disclose monthly Gross Churn alongside Net Revenue Churn and plot cohort retention by signup vintage (Month 1 = 100%) demonstrating flattening curves and newer-cohort improvement
         why: Net dollar retention blends expansion upsells with cancellations, hiding 5%-8% monthly gross logo decay that destroys half a customer cohort within a year until upsell headroom exhausts and growth stalls.
         proof: "Andreessen Horowitz \"16 Startup Metrics\" (#11 Gross vs Net Churn) and \"16 More Startup Metrics\" (#10 Cohort Analysis: Mixpanel weekly cohort example showing decay to 2.27% by week 12)"
@@ -4135,6 +4256,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Selling 5-, 6-, or 7-figure enterprise SaaS contracts or running customer pilots ahead of a Series A or Series B raise
+        cue: Enterprise champions request a 90-day free custom pilot with zero procurement review or services line item.
         forbid: "NEVER offer unpaid enterprise pilots requiring custom deployment or waive 15-20% implementation services fees on 5-to-7-figure deals just to look like '100% pure SaaS'."
         unless: True self-serve freemium products requiring only minutes of setup with zero custom deployment or business-process change can run free trials.
         instead: Charge for every non-self-serve pilot (converting at 60-90%+ with defined 60-day success metrics) and attach profitable 15-20% implementation/training services (targeting 35-40%+ services gross margin) while keeping services <=25% of total revenue.
@@ -4149,6 +4271,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Operating a venture-backed SaaS or AI startup with a <=1.0x Burn Multiple while assuming capital efficiency alone guarantees the next funding round
+        cue: Cloud inference bills push gross margin near 55% while NRR dips under 100%, yet burn multiple still reads 0.9x.
         forbid: "NEVER treat a 'good' Burn Multiple (<=1.0x) as proof that your burn rate is safe without checking Gross Margin, NRR, and your exact Zero Cash Date."
         unless: When the company is cash-flow breakeven or profitable (Burn Multiple <=0x) with zero reliance on external equity financing.
         instead: Demand a lower Burn Multiple whenever Gross Margin is under 75-80% or NRR is under 100%, and manage to Zero Cash Date unless next-round probability exceeds 95%.
@@ -4163,6 +4286,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Presenting Series A/B retention and growth metrics driven heavily by seat expansion, price hikes, or multi-year escalators on existing accounts
+        cue: Headline NRR tops 130% while net new-logo additions drop below 20% YoY and direct enterprise logo count shrinks.
         forbid: NEVER rely on 120%-150% headline NRR as proof of Series B PMF while new-logo customer count growth drops below 20% YoY or direct enterprise segments shrink.
         unless: Ultra-concentrated vertical monopolies with a fixed universe of <1,500 global Fortune/pharma buyers (like Veeva) where wallet-share expansion is the primary finite TAM driver.
         instead: Track logo retention (~90%+ target) and net new logo growth (>=50% of total revenue growth, >20% YoY customer count) alongside GRR/NRR segmented separately by direct field sales versus self-serve.
@@ -4177,6 +4301,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Fundraising for Fund II when Fund I is 2-4 years old and shows high paper TVPI but near-zero cash distributions
+        cue: Fund I shows 2.5x TVPI driven by two inside markups while realized DPI sits at 0.0x entering Year 4.
         forbid: NEVER pitch Fund II solely on headline paper TVPI markups from recent up-rounds without disaggregating valuation fragility, concentration, and realistic paths to DPI.
         unless: Paper markups are backed by independent, third-party priced rounds with verified ARR/cash-flow metrics and clear secondary or M&A liquidity windows.
         instead: Present bottom-up attribution of every markup (revenue traction, inside-led vs outside-led rounds, entry ownership, and write-downs) alongside transparent secondary/liquidity pacing rather than headline TVPI multiples.
@@ -4192,6 +4317,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Sizing a $10M-$15M Fund I with standard 2% annual management fees over a 10-year term and $150K-$250K organizational expenses
+        cue: Fund model shows 100% of $10M LP commitments deployed into startups without deducting 20% cumulative management fees and org expenses.
         forbid: "NEVER model a sub-$15M emerging fund's return math assuming 100% of committed capital is invested into startups without accounting for cumulative 10-year management fee and org-expense drag."
         unless: The LPA enforces fee step-downs or fee-free recycling sufficient to push total deployed capital back to >=95%-100% of committed capital.
         instead: Include LPA capital recycling provisions (typically capped at 20%-25% of commitments or fees drawn) and model net-to-LP multiples off the true ~78% net investable capital base.
@@ -4207,6 +4333,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Negotiating a 1%-5% GP commitment on a $10M-$25M Fund I while relying on management fees for partner salaries
+        cue: Emerging GP budget funds a 2%+ personal cash commitment out of 2% management fees taxed as ordinary income in Years 1-4.
         forbid: NEVER commit to a 2%+ out-of-pocket cash GP commitment on a small Fund I without modeling post-tax partner take-home cashflow over the deployment period.
         unless: All general partners have independent liquid personal net worth outside management fees sufficient to fund capital calls on demand.
         instead: Structure the GP commit to call ratably with LP drawdowns, arrange non-recourse/credit-union GP lines if needed, or pair with an institutional-counsel-vetted fee waiver carrying genuine entrepreneurial risk.
@@ -4221,6 +4348,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Closing a Reg CF round using a Rule 3a-9 Crowdfunding Vehicle (SPV) that pools more than 300 underlying human investors into a single cap-table entry
+        cue: "Cap table shows 'Crowdfunding SPV: 1 holder' while the transfer agent ledger lists 450+ beneficial owners."
         forbid: DO NOT file Form C-TR to terminate annual Form C-AR reporting after Year 1 just because your Rule 3a-9 Crowdfunding SPV appears as 1 line item on your cap table.
         unless: Total beneficial investors inside the SPV plus direct holders of record of that class are genuinely under 300 and at least one Form C-AR has been filed.
         instead: Count every beneficial investor inside the Rule 3a-9 SPV toward the 300-holder threshold and keep filing annual Form C-AR on EDGAR and your website for the full 3-year statutory window (unless underlying SPV holders < 300).
@@ -4236,6 +4364,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Setting a first-time Reg CF maximum offering target between $1,235,001 and $1,260,000 where CPA review ($3,500) jumps to a full independent GAAP audit ($18,000+)
+        cue: Reg CF offering cap sits between $1,235,001 and $1,260,000, just above the SEC threshold that swaps a $3.5K CPA review for an $18K+ GAAP audit.
         forbid: NEVER cap a Reg CF offering just $10,000-$15,000 above the $1,235,000 first-time SEC GAAP audit threshold without modeling net cash after incremental audit fees.
         unless: The company already possesses audited financial statements (which SEC rules require disclosing regardless of raise size) or is a repeat Reg CF issuer raising over $618,000.
         instead: Either cap the first-time Reg CF target at exactly $1,235,000 (requiring only a CPA review) or raise the target (or sidecar Reg D 506(c) tranche) high enough above $1.3M+ to amortize the $15K-$30K audit expense.
@@ -4251,6 +4380,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Founders or employees consider exercising ISOs with a large spread between strike price and 409A fair market value ahead of a planned IPO or exit
+        cue: Employees trigger large ISO spreads via early exercise right before an exit/IPO when senior preferred liquidation preferences remain unmodeled.
         forbid: DO NOT early-exercise Incentive Stock Options (ISOs) based on inflated late-stage private FMVs without reserving cash for Alternative Minimum Tax (AMT) exposure or modeling downside liquidation haircuts.
         unless: Unless the exercise occurs in the same calendar year as a disqualifying disposition at a confirmed cash exit, or total AMT spread stays within the annual AMT exemption threshold.
         instead: Model the worst-case AMT liability assuming the stock settles below the 409A price, or use non-qualified exercises / same-day sales at actual liquidity.
@@ -4266,7 +4396,10 @@ stages:
         harness: monte_carlo_quant
         stpa: wrong_regime
         if: Applying real-options valuation to capital budgeting projects where management can exit early if performance disappoints.
+        cue: Capital-budgeting model prices expansion options as calls yet assigns zero value or a call payoff to the right to shut down a losing project.
         forbid: DO NOT model the real option to abandon an investment as a call option or omit exit flexibility when valuing uncertain capital projects.
+        unless: Exit incurs decommissioning or severance liabilities exceeding gross salvage value, making early abandonment strictly value-destructive.
+        instead: Model early exit or salvage flexibility as an American put option on project continuation value using binomial lattices or decision-tree real-options pricing.
         why: Unlike delay and expansion real options, abandonment is uniquely a put option; omitting or misclassifying it ignores the downside loss-truncation value created by retaining the flexibility to get out of a failed investment.
         proof: "Aswath Damodaran in \"Session 24: Distressed Equity as an Option and Acquisition Valuation (part 1)\" explains that among delay, expand, and abandon real options, abandonment is uniquely a put option that adds project value by limiting losses and giving flexibility to exit if an investment fails."
         src: https://www.youtube.com/watch?v=7oUgHVSn5Y0
@@ -4279,6 +4412,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Negotiating warrant coverage on a venture loan facility split into initial and milestone-gated tranches or kept undrawn as an insurance buffer
+        cue: Warrant grant calculates coverage percentage on the full $10M commitment at signing rather than per-tranche draws.
         forbid: NEVER allow warrant coverage on a multi-tranche or undrawn venture debt facility to be calculated upfront on the entire committed line rather than on funds actually drawn.
         unless: The startup intends to draw 100% of the facility at closing and the lender waives all undrawn commitment/ticking fees.
         instead: Structure warrants to vest strictly pro rata as each tranche is actually drawn, cap coverage at 0.5%-2% of drawn principal (or 10-50 bps fully diluted), and insist on cashless net-exercise.
@@ -4293,6 +4427,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Scaling a late-stage private startup above $10M in gross assets (including unspent raised cash) with multiple SPVs, crowdfunding rounds, or employee tender offers
+        cue: Option-exercise secondary transfers climb while cash tops $10M and SPVs stack without tracking beneficial holder counts.
         forbid: "NEVER assume Reg D SPVs or secondary share transfers shield you from Section 12(g)'s 2,000-total or 500-non-accredited holder-of-record SEC registration trigger."
         unless: "If the company's gross assets stay strictly below $10M at fiscal year-end or each separate stock class stays under both 2,000 total and 500 non-accredited holders without conversion/recapitalization."
         instead: "Audit gross assets and per-class holder-of-record counts annually (tracking Reg D SPVs 'formed for the purpose' under Rule 12g5-1(b)(3) look-through rules and secondary transferees of former employee stock), engage a registered transfer agent, and file Reg A/CF periodic reports strictly on time."
@@ -4307,6 +4442,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Reviewing the warrant agreement accompanying a venture debt facility or commercial credit line
+        cue: Warrant draft covers Preferred Stock or runs 10 years without automatic net-exercise and termination on M&A.
         forbid: NEVER issue preferred-stock warrants or 7-to-12-year warrants without automatic cashless exercise and termination upon an M&A exit or IPO.
         unless: The lender agrees to a pure success-fee or common-stock warrant structure with automatic net exercise and M&A termination.
         instead: Negotiate common-stock warrants (or fixed last-round preferred price without down-round/future-series ratchets), require automatic cashless net-exercise on exit/IPO, and ensure warrants terminate at M&A closing rather than surviving to bind the acquirer.
@@ -4711,6 +4847,7 @@ stages:
         stpa: omitted
         confirmations: 5
         if: Executing a venture-backed startup sale where preferred liquidation preferences approach or exceed the deal price and VC-designated directors control the board alongside a management incentive plan (MIP).
+        cue: Deal waterfall allocates 100% of proceeds to preferred liquidation and a management carveout while board minutes show no common-only committee.
         forbid: NEVER allow VC-preferred directors and management-carveout beneficiaries to steer an exit wiping out common stockholders without an independent committee or standalone common valuation record.
         unless: Common stock is empirically proven to have zero standalone going-concern value prior to the transaction (as narrowly proved fair price in Trados).
         instead: "Empower a disinterested committee representing common stockholders, neutralize conflicted MIP exit incentives, and create a contemporaneous going-concern valuation record establishing common stock's standalone economic worth."
@@ -4731,6 +4868,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: "Post-closing Delaware fiduciary litigation challenging a target company's sale process under enhanced scrutiny where both directors and officers are named defendants."
+        cue: "Defense memo cites only the corporate charter's DGCL 102(b)(7) director exculpation clause while non-director officers led the sale process."
         forbid: DO NOT assume a corporate charter exculpatory provision protecting directors from duty-of-care damages also shields corporate officers during a contested M&A sale process.
         unless: The Delaware corporation adopted a charter amendment after August 1, 2022 under amended DGCL § 102(b)(7) expressly exculpating senior officers for direct (non-derivative) duty-of-care claims.
         instead: Ensure officers document rigorous deal-process oversight, disclose all buyer communications and conflicts to the board, and adopt post-2022 DGCL § 102(b)(7) officer-exculpation charter amendments.
@@ -4745,6 +4883,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Preferred stockholders or acquirers evaluating a Delaware triangular cash-out merger where target preferred shares are converted into cash subject to appraisal rights.
+        cue: "Preferred holders' counsel drafts an injunction citing only charter redemption language to block a statutory reverse triangular cash-out merger."
         forbid: DO NOT rely on charter redemption terms to block or reprice a cash-out of preferred stock structured as a Delaware reverse subsidiary merger.
         unless: The corporate charter explicitly triggers redemption, liquidation-preference, or class-veto rights upon a merger, consolidation, or reverse triangular cash-out, not merely upon liquidation or redemption.
         instead: Draft charter protective provisions and liquidation-preference triggers to explicitly cover mergers, consolidations, and reverse triangular cash-outs—or obtain a preferred-class vote veto over any merger.
@@ -4759,6 +4898,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When a minority shareholder cashed out in a two-step tender-offer freeze-out merger brings federal § 14(e) claims following an adverse state regulatory fairness decision.
+        cue: Complaint repeats the exact merger-price unfairness claim already adjudicated before the state Corporations Commissioner without pleading separate damages.
         forbid: DO NOT attempt to relitigate the fairness of a freeze-out merger price in federal § 14(e) litigation once a state corporations commissioner has already ruled the price fair.
         unless: The state administrative fairness hearing denied a full and fair opportunity to litigate, was procured by fraud or material nondisclosure, or the federal § 14(e) claim challenges disclosure omissions rather than share-price fairness.
         instead: Focus federal § 14(e) pleadings on specific material proxy or tender-offer misrepresentations and non-price causation injuries rather than re-arguing valuation fairness decided by the state commissioner.
@@ -4773,6 +4913,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When financing a small-business search acquisition ($5M debt cap per 3-digit NAICS code family) using an SBA 7(a) loan.
+        cue: SBA 7(a) cap table gives passive investors 20%+ equity or treats searcher personal guarantees like non-recourse PE downside.
         forbid: NEVER structure a self-funded search acquisition with SBA 7(a) debt while modeling equity-like downside protection, or allow passive outside investors to cross the 20% ownership threshold unaware.
         unless: Every passive outside investor remains strictly below the 20% equity/voting threshold and guarantors explicitly underwrite the full joint-and-several personal guarantee required of >=20% owners.
         instead: Cap every passive search investor below 20% equity (or model full joint-and-several personal guarantees), stress-test fixed-charge coverage for 25–35% revenue drops, or use non-SBA conventional/seller financing.
@@ -4787,6 +4928,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When acquiring a founder-dependent SMB with SBA 7(a) financing where post-close customer retention is uncertain and seller price expectations exceed bank debt limits.
+        cue: SBA 7(a) LOI includes a contingent earn-out or seller performance holdback to bridge a valuation gap with a retiring owner.
         forbid: DO NOT commit to an SBA 7(a) acquisition letter of intent expecting to bridge seller valuation gaps or customer-transition risk with a performance-contingent earn-out.
         unless: The buyer replaces SBA 7(a) financing with conventional bank debt or private equity/seller financing, or structures a strictly compliant fixed-rate seller note on full standby without performance contingencies.
         instead: Lower the upfront purchase price via a documented QoE adjustment or use non-SBA conventional/seller financing rather than relying on an SBA-prohibited performance-contingent earnout.
@@ -4801,6 +4943,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Drafting buyer-breach damages and enforcement remedies under New York-law or Delaware-influenced merger agreements.
+        cue: Sell-side merger draft restricts remedies to target-entity damages and omits explicit stockholder third-party-beneficiary lost-premium wording.
         forbid: "NEVER omit an explicit \"Con Ed\" third-party-beneficiary or lost-premium damages provision from a sell-side M&A merger agreement."
         unless: The target negotiates an ironclad specific-performance remedy backed by committed equity/debt financing and a high reverse termination fee that fully covers lost deal premium.
         instead: Draft explicit DGCL § 261(a) lost-premium damages language (or appoint the target as stockholder agent to recover lost merger premium) alongside specific performance and reverse termination fee remedies.
@@ -4815,7 +4958,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When acquiring a UK/public target in a competitive auction where written information shared with one bidder must be provided to competing bidders
+        cue: Deal team restricts diligence to scripted executive phone Q&A sessions out of fear that written Q&A requests must be shared with rival bidders.
         forbid: NEVER conduct diligence primarily by telephone to evade rival-bidder disclosure rules under public-takeover equality-of-information statutes
+        unless: All competing bidders waive equal-access rights or clean-team accounting advisors review full underlying source contracts with signed audit trails.
+        instead: Demand written primary-source ledger, contract, and customer-revenue reconciliations in the data room under clean-team NDAs even under Takeover Code rules.
         why: Shifting diligence to unrecorded phone calls to avoid handing documents to rival bidders deprives the buyer of contract-level and ledger-level audit trails, allowing pre-scripted target management answers and off-list hardware/reseller contracts to pass unchallenged.
         proof: "HP-Autonomy (2011–2022 High Court judgment [2022] EWHC 1178): Fearing Oracle ('the O company') could demand written diligence under UK Takeover Code rules, HP ran 18 days of mostly telephone checks; KPMG warned on Aug 9 that findings rested on oral management claims, missing >$100M in loss-making hardware resales."
         src: https://www.researchtesseract.com/blog/hp-autonomy-due-diligence
@@ -4827,7 +4973,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When routing a cross-border public acquisition through a newly created Bidco shell and relying on target earnings calls or published accounts under UK FSMA
+        cue: Cross-border public M&A closing uses a newly incorporated Bidco shell while fraud/misstatement protections rely only on issuer-published accounts.
         forbid: DO NOT execute a public-market M&A purchase through a freshly incorporated SPV without preserving direct reliance and statutory issuer-claim standing
+        unless: Statutory liability under the governing jurisdiction permits direct acquirer claims against selling executives without routing through the target entity.
+        instead: Structure acquisition SPVs, warranty deeds, and executive representations to preserve direct buyer contractual recourse rather than relying solely on issuer statutes.
         why: "Statutory securities regimes like UK FSMA Schedule 10A restrict claims to 'published information' (excluding earnings-call transcripts) and make only the issuer—now 100% owned by the buyer—liable to the acquirer SPV, creating a standing paradox where the buyer must sue itself to reach former executives."
         proof: "HP/Autonomy v Lynch & Hussain (2022 High Court FSMA Schedule 10A ruling): HP bought Autonomy via 3-day-old Dutch SPV Hewlett Packard Vision B.V. ('Bidco'), blocking direct suits against Autonomy unless HP forced its wholly owned subsidiary to admit Schedule 10A liability to Bidco in a contorted 'dog-leg' claim against ex-directors."
         src: https://www.traverssmith.com/knowledge/knowledge-container/hpautonomy-v-lynch-hussain-a-fsma-first
@@ -4839,6 +4988,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When a foreign acquirer buys a US chemical, pharma, or consumer manufacturer facing contested hazard classifications before closing
+        cue: "Target's flagship product carries a recent IARC/WHO hazard classification despite clean FDA/EPA labels, with plaintiff mass-tort ads rising."
         forbid: NEVER assume federal agency product approval preempts state-court jury mass-tort successor liability when international scientific bodies already flagged carcinogenicity
         unless: The acquisition is structured via a Section 363 bankruptcy sale free and clear of successor claims (within constitutional due-process limits) or ring-fenced with full escrowed insurance/indemnity backing.
         instead: Price independent scientific/toxicology hazard assessments directly into valuation and isolate legacy tort risk via ring-fenced acquisition structures, tail insurance, or price walkaway.
@@ -4853,7 +5003,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When a CPG acquirer justifies a purchase multiple on distribution consolidation across superficially similar beverage or snack categories
+        cue: M&A synergy model projects massive logistics savings by terminating regional cold-channel DSD distributors in favor of national warehouse drops.
         forbid: "NEVER force a 'cold-channel' single-serve DSD beverage brand into a 'warm-channel' supermarket warehouse distribution network to manufacture scale synergies"
+        unless: The acquired brand already generates >70% of velocity from ambient multipack grocery shelves with proven pull-through independent of DSD merchandising.
+        instead: Preserve independent cold-box DSD distributor networks and single-serve incentive economics rather than migrating impulse beverage SKUs to warm supermarket warehouses.
         why: Independent cold-box distributors act as high-touch local evangelists with unit margins tied to single-serve impulse placement; routing the brand through low-touch supermarket warehouse slots strips out distributor incentives and collapses impulse velocity.
         proof: "Quaker Oats-Snapple (1994–1997): Quaker paid $1.7B in 1994 expecting to merge Snapple ($674M sales built via small distributors supplying refrigerated delis and lunch counters) with Gatorade's supermarket distribution; channel mismatch destroyed $1.4B ($1.6M/day) in 27 months before a $300M sale to Triarc."
         src: https://www.latimes.com/archives/la-xpm-1997-03-28-fi-42931-story.html
@@ -4865,6 +5018,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: When a target facing post-signing cash or regulatory stress halts compliance spending, IT remediation, or scheduled audits during the executory period.
+        cue: Executory-period emails freeze scheduled compliance audits, defer IT data-integrity fixes, or pause QC testing without buyer written consent.
         forbid: "DO NOT curtail quality-control, IT data-integrity, or compliance audits between M&A signing and closing without the buyer's written consent."
         unless: The merger agreement contains explicit emergency carve-outs permitting specific cost-containment or regulatory actions without consent, or the buyer signs a written waiver.
         instead: Maintain all scheduled compliance audits, IT data-integrity controls, and quality programs through closing, and seek written buyer consent before altering any material ordinary-course practice.
@@ -4882,6 +5036,7 @@ stages:
         geo: US
         role: smb_acquirer
         if: Conducting due diligence on a B2B manufacturing, machining, or services business financed with an 80% SBA 7(a) loan
+        cue: Customer Concentration tab shows top client at only 12% of sales, but gross-margin-by-customer reveals it drives ~50% of total EBITDA.
         forbid: NEVER measure customer concentration solely as a percentage of top-line revenue without computing customer-level gross margin and EBITDA contribution
         unless: Pricing and gross margins are strictly uniform across all accounts under automated rate cards with zero key-employee relationship ownership.
         instead: Calculate contribution margin and EBITDA share per customer and per key salesperson/estimator, and require forgivable seller-note holdbacks if any single customer or employee-controlled account exceeds 15% of EBITDA
@@ -4896,6 +5051,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Running pre-close financial and legal diligence on a multi-location SMB ($400k+ diligence budget) relying only on executive interviews and data-room uploads
+        cue: Data room contains zero raw payer remittance/audit logs and seller insists on chaperoning every conversation with frontline billing staff.
         forbid: DO NOT close a regulated or multi-site acquisition without direct, unchaperoned pre-close interviews with frontline billing staff and direct payer/regulator portal checks
         unless: The seller has fewer than 3 employees where the owner performs all billing personally, in which case direct bank-to-EOB/clearinghouse API reconciliation replaces staff interviews
         instead: Conduct confidential, seller-absent interviews with frontline billing/AP/AR clerks and verify active payer or state audit statuses directly with Medicaid/insurer portals before closing
@@ -4910,6 +5066,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Acquiring an asset with milestone earnouts governed by an objective/outward-facing CRE clause benchmarked to peer industry standards.
+        cue: "Post-close budget cuts R&D headcount and trial timelines to zero on an earnout drug governed by an outward-facing 'peer CRE' covenant."
         forbid: "DO NOT shelve or deprioritize an acquired product under an outward-facing 'commercially reasonable efforts' (CRE) earnout covenant expecting multi-year deadlines to shield early inaction."
         unless: The merger agreement expressly disclaims any fiduciary or objective peer standard and grants the buyer absolute sole discretion to terminate development at any time.
         instead: Either negotiate a purely inward-facing sole-discretion efforts standard (with explicit right to shelve for portfolio priorities) or fund milestone budgets to peer norms.
@@ -4924,6 +5081,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Drafting regulatory or commercialization earnout milestones in M&A agreements where FDA clearance pathways, payer coding, or platform rules could tighten.
+        cue: Earnout milestone draft ties payout solely to a specific FDA 510(k)/PMA pathway without spelling out fallback obligations if rules shift.
         forbid: NEVER rely on the implied covenant of good faith and fair dealing to rescue earnout milestones when a foreseeable regulatory or commercial pathway shifts post-close.
         unless: "The buyer commits actionable fraud or breaches an express contractual 'commercially reasonable efforts' or specific-action covenant spelled out in the merger agreement."
         instead: Expressly enumerate alternative regulatory pathways (e.g., De Novo vs. 510(k)), budget floors, and substitute milestone triggers inside the earnout schedule.
@@ -4938,6 +5096,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Managing a target company between signing and closing of an acquisition during a macro crisis under a \"consistent with past practice\" ordinary course covenant."
+        cue: Between signing and closing, seller shutters sites or slashes staff to cut crisis burn without getting written buyer waiver under ordinary-course.
         forbid: NEVER assume an MAE carve-out for pandemics or calamities permits the target to close facilities, slash headcount, or alter operations without buyer consent under an unqualified ordinary course covenant.
         unless: The ordinary course covenant expressly cross-references MAE carve-outs or permits commercially reasonable responses to extraordinary emergencies without buyer consent.
         instead: Draft explicit crisis/law-compliance exceptions inside the interim operating covenant and obtain documented buyer consent before executing emergency shutdowns or layoffs.
@@ -4952,6 +5111,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Structuring any conflicted controlling-stockholder transaction (buyout, reorganization, or spin-off conferring non-ratable benefits) using MFW to secure business judgment review.
+        cue: Special committee reviewing a non-ratable controller transaction includes a director with consulting ties or long-standing co-investments with the controller.
         forbid: NEVER assume a non-freezeout conflicted controller deal escapes MFW cleansing rules or seat even one director with controller ties on the special committee.
         unless: The transaction delivers strictly pro-rata consideration identically to the controller and minority stockholders with zero non-ratable side benefits.
         instead: Condition every conflicted controller transaction ab initio on both an uncoerced majority-of-the-minority stockholder vote and a special committee where 100% of members are strictly independent of the controller.
@@ -4967,6 +5127,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Your cumulative preferred liquidation preference stack approaches or exceeds realistic near-term M&A bids while private paper marks remain higher
+        cue: Board rejects an all-cash M&A bid near the preference stack total while employees still exercise options against an outdated peak 409A.
         forbid: DO NOT reject a clean strategic M&A exit or anchor employee equity expectations to peak paper valuations when stacked preferred preferences sit ahead of common stock
         unless: You have sufficient runway and cash-flow breakeven velocity to outgrow the preference overhang without raising additional senior preferred capital.
         instead: Model the exact exit waterfall across 0.25x-2.0x bid scenarios before rejecting offers, and pursue an IPO or clean recapitalization to convert preferred to common if public readiness exists
@@ -4982,6 +5143,7 @@ stages:
         harness: monte_carlo_quant
         stpa: wrong_regime
         if: Receiving an inbound all-cash or liquid-stock acquisition offer after raising a late-stage venture round at an inflated paper markup
+        cue: Executives compare a binding all-cash M&A bid against an illiquid 12-month-old preferred markup instead of current public SaaS multiples.
         forbid: DO NOT reject a life-changing cash or liquid-blue-chip acquisition offer solely because it sits below your latest illiquid VC paper valuation markup.
         unless: Unless current revenue growth, net dollar retention, and unit economics independently support a standalone public market multiple well above the offer even under compressed sector multiples.
         instead: Model the risk-adjusted expected net payout to common stock after future dilution, liquidation preference stacking, and execution probability against the guaranteed post-tax cash on the table.
@@ -4997,6 +5159,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Taking a private company public via a SPAC merger backed by a nominal $10.00-per-share trust and public warrants
+        cue: "SPAC merger deck values target equity at '$10.00/share' while excluding the 20% founder promote, public warrants, and 50%+ expected redemptions."
         forbid: NEVER price a de-SPAC merger assuming $10.00 of trust cash per share without deducting the 20% sponsor promote, warrant overhang, deferred underwriting fees, and high expected redemptions.
         unless: Unless sponsor promote shares are heavily cancelled or locked behind high price hurdles and committed institutional PIPE capital guarantees the minimum closing cash threshold.
         instead: Negotiate sponsor promote forfeitures/earnouts tied to stock performance, secure non-redeemable committed PIPE capital at fair market pricing, and model net cash per share under 70%-90% redemption scenarios.
@@ -5012,6 +5175,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: "Selling a SaaS or high-growth tech company on a 'cash-free, debt-free' basis subject to a post-closing NWC true-up"
+        cue: "LOI leaves the NWC peg undefined or classifies upfront annual SaaS deferred revenue inside 'Indebtedness' rather than normalized working capital."
         forbid: NEVER sign an M&A Letter of Intent with an undefined Net Working Capital (NWC) peg or allow upfront SaaS deferred revenue to be double-counted as both a NWC liability and debt-like deduction.
         unless: "Unless the transaction is structured as a fixed-price 'locked box' deal with no post-closing working capital adjustment."
         instead: Model historical monthly NWC before signing the LOI, exclude or haircut deferred revenue to actual fulfillment cost, and negotiate a binding NWC collar threshold.
@@ -5028,6 +5192,7 @@ stages:
         geo: global
         role: agency_ma_advisor
         if: "Negotiating a multi-year earnout for an agency that will be integrated into a buyer's platform, holding company, or shared-services structure."
+        cue: "LOI ties earnout to 'GAAP Net EBITDA' with zero caps on parent shared-services, IT, or management allocations."
         forbid: NEVER accept an earnout tied to post-close Net EBITDA or Net Income if the buyer controls corporate overhead, staffing, or investment spend.
         unless: Seller retains contractual, veto-backed operating control over headcount, overhead allocations, and budgets as a standalone profit center.
         instead: Tie earnout formulas to Adjusted Gross Income (AGI / net fee revenue) when integrated, or lock in standalone P&L autonomy with written EBITDA add-backs for any buyer-imposed overhead or growth investments.
@@ -5044,6 +5209,7 @@ stages:
         geo: global
         role: agency_ma_advisor
         if: Accepting a multi-year earnout or contingent payout from a strategic acquirer or private-equity-backed roll-up platform.
+        cue: Purchase agreement lacks an earnout acceleration trigger if the PE-backed buyer itself gets resold.
         forbid: NEVER sign a deferred-consideration or earnout agreement without a Change-of-Control acceleration clause protecting against upstream resale.
         unless: 100% of the purchase price is paid in cash at closing or backed by an unconditional third-party escrow/promissory note with senior security.
         instead: Insert a Change-of-Control clause in the Purchase Agreement so all remaining earnout payments immediately vest and become payable if the buyer is sold, and value unprotected earnouts at zero when evaluating cash-at-close offers.
@@ -5060,6 +5226,7 @@ stages:
         geo: global
         role: agency_ma_advisor
         if: Comparing competing agency acquisition offers that mix upfront cash, 3-year earnouts, and minority rollover equity in a PE or holding-company parent.
+        cue: The highest LOI headline multiple puts >40% of consideration into 3-year earnouts and unvetted rollover units.
         forbid: NEVER chase a higher headline valuation multiple by sacrificing guaranteed cash at close for heavy earnouts and unvetted illiquid rollover equity.
         unless: "Rollover equity is in a liquid, publicly traded acquirer with short lockup periods and the seller intentionally seeks a high-risk \"second bite\" equity bet."
         instead: Rank offers by guaranteed after-tax cash at closing first, rigorously discounting rollover equity and contingent earnouts for buyer leverage, integration risk, and lack of liquidity.
@@ -5076,6 +5243,7 @@ stages:
         geo: US
         role: smb_acquirer
         if: Structuring an SBA 7(a) acquisition capital stack with a seller promissory note to bridge a valuation gap
+        cue: "Broker's SBA model shows 1.7x DSCR because the 5-year amortizing seller note payments are omitted from debt service."
         forbid: NEVER model an amortizing or interest-paying seller note as excluded from SBA Debt Service Coverage Ratio (DSCR) calculations
         unless: The seller executes a binding full-standby subordination agreement deferring all principal and interest until the SBA 7(a) loan is paid in full.
         instead: Place the seller note on full principal-and-interest standby for the entire 10-year life of the SBA loan, or include its debt service in pro forma DSCR
@@ -5090,7 +5258,10 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Pricing a public-company acquisition where the acquiring firm is roughly 10x larger than the target company.
+        cue: "Acquirer stock drops 2%-5% on deal announcement day while management celebrates the target's 20%-30% premium pop as 'value creation'."
         forbid: NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
+        unless: Verified cost synergies alone exceed the acquisition control premium and earn-out structures shift integration risk onto selling shareholders.
+        instead: Underwrite acquisitions strictly on standalone intrinsic value plus conservatively risk-adjusted hard synergies rather than target announcement premiums.
         why: While target shares jump ~20% on announcement, acquiring company shares fall ~2% on average; because the typical bidder is roughly 10 times larger than the target, the 2% acquirer decline offsets the target gain, revealing a zero-sum value transfer driven by systematic overpayment.
         proof: "Aswath Damodaran in \"Session 25: Acquisition Valuation\" compares announcement-day returns (targets +20%, acquirers -2% at ~10x target size) to show M&A acts collectively as a zero-sum wealth transfer from acquirer shareholders to target shareholders because bidders overpay."
         src: https://www.youtube.com/watch?v=ovCrsa7SFK8
@@ -5102,6 +5273,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Underwriting synergy assumptions to justify paying a control or strategic acquisition premium over standalone target value.
+        cue: Deal model only hits target IRR when year-2 EBITDA assumes 400 bps of uncontracted SG&A and cross-sell synergies.
         forbid: NEVER build an acquisition valuation that relies on higher margins or lower costs without accounting for a ~50% probability of zero synergy and ~33% risk of reverse synergy.
         unless: The cost synergies are already contractually locked in (such as duplicated public-company compliance or overlapping facility leases with scheduled exits) prior to closing.
         instead: Discount projected revenue synergies heavily, apply probability-weighted downside cases for dis-synergies (customer/talent churn), and cap the acquisition bid so standalone cash flows cover most of the price.
@@ -5116,7 +5288,10 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Modeling long-term capital allocation and terminal value for strategic corporate acquisitions.
+        cue: M&A model assumes perpetual 3% terminal growth forever with zero probability of divestiture, goodwill impairment, or post-merger breakup.
         forbid: DO NOT underwrite an acquisition on the assumption that the combined business will remain intact indefinitely without pricing in the ~50% 10-year divestiture rate.
+        unless: The deal is a bolt-on tuck-in integrated onto an existing core platform with historical post-merger retention rates exceeding 85%.
+        instead: Stress-test acquisition IRR and terminal values against explicit 5-to-7-year divestiture probabilities, exit multiples, and stranded integration costs.
         why: Half of all acquisitions are reversed and sold off within 10 years of closing (often around year 7), representing an explicit admission by the acquirer that the transaction failed and forcing capital losses after years of integration drag.
         proof: "Aswath Damodaran in \"Session 25: Acquisition Valuation\" highlights that half of all acquisitions are reversed within 10 years (for example, buying a company and selling it 7 years later), calling it the ultimate admission that the deal did not work out."
         src: https://www.youtube.com/watch?v=ovCrsa7SFK8
@@ -5128,6 +5303,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Structuring purchase price adjustments and closing balance sheet definitions in an M&A transaction where customers prepay deposits or retainers.
+        cue: Balance sheet shows surging cash alongside rising deferred-revenue liabilities for undelivered annual contracts.
         forbid: DO NOT exclude debt-like liabilities—especially unearned revenue collected pre-close for undelivered goods or services—from the purchase price deduction.
         unless: The deferred revenue is already fully absorbed into the normalized Net Working Capital peg target with zero post-close fulfillment cost, or the buyer separately adjusts NWC dollar-for-dollar.
         instead: Classify unearned customer prepayments and deposits—net of any marginal fulfillment cost or double-counting in the NWC peg—as explicit debt-like purchase price deductions in the SPA.
@@ -5142,6 +5318,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Normalizing earnings and reviewing broker/seller add-back schedules for capital-intensive businesses like commercial printing or manufacturing.
+        cue: "Seller's QoE add-back schedule removes $200k+ of machinery depreciation while omitting the 5-year CapEx replacement cycle."
         forbid: NEVER add back depreciation to EBITDA when valuing equipment-heavy businesses that must replace core production machinery on a fixed multi-year cycle (such as every 5 years).
         unless: The equipment is genuinely non-core or one-time and will not require replacement to sustain the underwritten revenue and margin profile.
         instead: Underwrite capital-intensive businesses on Free Cash Flow (EBITDA minus normalized annual maintenance and replacement CapEx) rather than unadjusted EBITDA.
@@ -5156,6 +5333,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Underwriting a healthcare, compounding pharmacy, or insurer-reimbursed acquisition carrying heavy leverage (6.5x EBITDA / $200k+ monthly debt service)
+        cue: SKU-level margin audit reveals 1-2 reimbursement codes generate ~50% of EBITDA despite 5,000+ active patients.
         forbid: NEVER assume a drug, CPT code, or payer pricing benchmark (AWP) is stable merely because patient-level revenue looks broadly diversified
         unless: The business is strictly cash-pay consumer healthcare with zero third-party PBM, Medicare, Medicaid, or AWP pricing dependencies
         instead: Map EBITDA contribution by individual drug, CPT code, and payer fee schedule and stress-test debt service against an abrupt 50%-90% statutory or PBM reimbursement cut
@@ -5170,7 +5348,9 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Negotiating or transitioning an SMB acquisition where the seller cites sudden personal illness or family emergencies to excuse missing records or stall audits
+        cue: Seller abruptly cites an unverified personal health crisis right when bank-statement reconciliations or customer-concentration audits come due.
         forbid: "NEVER relax forensic financial verification, delay accountability deadlines, or waive primary-source reconciliations out of sympathy for a seller's claimed medical or family crisis"
+        unless: Independent CPA verification of raw bank statements, tax transcripts, and customer invoices is completed directly without seller-filtered delays.
         instead: Freeze closing timelines and escrow releases immediately until IRS tax transcripts, bank statements, and direct customer/vendor confirmations reconcile 100% without seller storytelling
         why: Dishonest sellers weaponize fabricated personal tragedies—including faking terminal illness—to exploit buyer empathy, delay post-close accountability, and keep falsified financial statements unexamined until funds are gone
         proof: During a manufacturing acquisition detour while building Miller Companies, Chandra Rao encountered a seller who falsified company financials to inflate performance and faked having cancer to emotionally manipulate the buyers and stall accountability as the deal unraveled.
@@ -5183,6 +5363,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Discovering post-close that a target's historical balance-sheet estimates or accounting policies differed from GAAP outside the signing-to-closing delta."
+        cue: Closing true-up draft challenges pre-signing accounting policies rather than working-capital drift since signing.
         forbid: DO NOT use a post-closing net working capital (NWC) true-up arbitrator to relitigate historical GAAP accounting compliance or pre-signing balance-sheet errors.
         unless: The purchase agreement explicitly defines the closing NWC schedule as overriding consistency with historical accounting principles in favor of de novo GAAP audit.
         instead: Route historical financial-statement and GAAP breaches through express indemnification reps/warranties (or R&W insurance), keeping NWC true-ups strictly limited to consistent signing-to-closing deltas.
@@ -5197,6 +5378,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: "Drafting an M&A merger agreement that disclaims stockholder third-party beneficiary rights while intending for the target to recover stockholders' lost deal premium on buyer breach."
+        cue: Merger draft combines a lost-premium damages clause with a blanket no-third-party-beneficiaries disclaimer.
         forbid: NEVER rely on boilerplate Con Ed lost-premium damages clauses alongside blanket no-third-party-beneficiary disclaimers without expressly invoking statutory authority under DGCL § 261.
         unless: Specific performance remains available and enforceable against a solvent buyer to compel closing rather than seeking post-termination expectation damages.
         instead: "Expressly appoint the target corporation as stockholders' statutory agent/enforcer to pursue lost-premium damages under DGCL § 261(a)(1) or include an enforceable liquidated reverse termination fee."
@@ -5213,6 +5395,7 @@ stages:
         geo: US
         role: smb_acquirer
         if: Searching for 6-12+ months with multiple dead deals and feeling social or financial pressure to finally close an acquisition
+        cue: Month-11 diligence memo explains away a core customer-churn red flag that violated your original dealbox.
         forbid: DO NOT waive a Month-1 walk-away criterion or footnote a red flag in Month 12 simply to end an exhausting search
         unless: An institutional investment committee or co-investor syndicate with zero sunk-cost emotional fatigue holds binding final approval over closing.
         instead: Codify hard kill criteria in writing on Day 1 of search and require an independent skeptical advisor or QoE lead with veto power to sign off before lifting diligence contingencies
@@ -5227,6 +5410,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Attempting to sell a multi-division digital agency or hybrid services-plus-software company where buyers discount or walk away over non-core divisions
+        cue: Buyers in IOIs repeatedly ask to carve out one division or slash the blended multiple by 40% over non-core ops.
         forbid: DO NOT force distinct service/product revenue lines into a single blended M&A listing after a whole-company sale fails diligence.
         unless: Divisions share an inseparable multi-tenant codebase or cross-subsidized enterprise contracts that cannot be assigned independently.
         instead: Separate financial P&Ls, client contracts, and teams by unit and run parallel targeted sales processes to strategic buyers who value each standalone line.
@@ -6671,6 +6855,7 @@ stages:
         harness: monte_carlo_quant
         stpa: wrong_regime
         if: When a sub-$100M market-cap biotech raises emergency PIPE or Registered Direct capital after traditional institutional syndicates walk away.
+        cue: S-1 resale filing pairs resettable/variable warrants with 4.99%/9.99% ownership blockers as short interest and daily volume spike ahead of pricing.
         forbid: DO NOT issue reset/full-ratchet warrants or variable-rate convertibles paired with S-1 resale registrations and 4.99%/9.99% ownership blockers to bridge a clinical cash gap.
         unless: The company has a near-term binary catalyst with committed non-toxic insider or strategic capital to retire or force-convert the instrument before any reset date triggers.
         instead: Raise fixed-price straight equity with non-resetting warrants, cut clinical burn via program prioritization, or execute a structured asset partnership/royalty deal before accepting variable-rate or reset-warrant PIPEs.
@@ -6685,6 +6870,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When a micro-cap biotech executes a 1-for-10 to 1-for-50 reverse stock split to cure a sub-$1.00 Nasdaq listing deficiency while warrant inducement deals remain outstanding.
+        cue: Reverse split proxy leaves proportional warrant price-adjustment and reset clauses intact while daily share dilution keeps accelerating.
         forbid: DO NOT treat a Nasdaq minimum-bid reverse stock split as a reset of legacy warrant dilution overhangs without retiring or capping anti-dilution reset clauses.
         unless: All outstanding warrants and convertibles have fixed-share conversion ratios without price-reset triggers, or holders formally waive or exchange anti-dilution resets prior to the split.
         instead: Negotiate a warrant-exchange tender offer or cashless warrant retirement/cap amendment prior to executing a reverse stock split so the post-split price does not trigger multiplicative share resets.
@@ -6699,6 +6885,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Managing cash balances that include unearned consumer pre-order proceeds while seeking bridge debt to fund tooling or inventory
+        cue: Cash-flow sheet commingles unshipped customer pre-order deposits into general operating cash pledged as collateral for a working-capital loan.
         forbid: NEVER pledge customer pre-order cash or unearned deposits as collateral for working-capital loans or operational burn before production units are ready to ship
         unless: Escrow-released milestone drawdowns explicitly consented to by buyers in regulated commercial construction or B2B aerospace contracts
         instead: Segregate pre-order liabilities from operating cash in restricted accounts and finance tooling/NRE strictly with equity or non-recourse asset-backed facilities tied to finished-goods receivables
@@ -6714,6 +6901,7 @@ stages:
         harness: python_math_sim
         stpa: bad_timing
         if: A high-burn fintech depends on a pending public listing (IPO/de-SPAC) to fund operations while simultaneously taking on senior debt and acquiring cash-burning adjacent startups.
+        cue: Cash-flow forecast treats unreleased SPAC trust proceeds as available liquidity while closing floating-rate debt and cash-burning tuck-in M&A.
         forbid: NEVER execute cash-or-debt-financed M&A to pad pre-IPO cross-sell metrics or assume pending SPAC proceeds as committed runway before cash actually settles in bank accounts.
         unless: The de-SPAC/IPO proceeds are backed by an irrevocable, non-redeemable PIPE or binding minimum-cash backstop already funded in escrow, or the M&A closing is strictly contingent on listing cash settlement.
         instead: Model runway strictly on unrestricted cash-in-hand minus contractual debt service, require standalone positive unit economics from any acquisition target, and prohibit M&A closings while carrying >12 months of negative cash flow.
@@ -6729,6 +6917,7 @@ stages:
         harness: python_math_sim
         stpa: bad_timing
         if: Operating a startup that raised at inflated revenue multiples (e.g., 50x-100x ARR) or lacks true product-market fit while considering another insider extension to buy time
+        cue: Company raises its third flat insider bridge at a 50x ARR legacy mark while net new ARR growth stalls below 20%-30% annually.
         forbid: DO NOT use sequential insider extensions, flat bridges, and founder secondary sales to keep a pre-PMF startup alive past its natural expiration point
         unless: The startup has genuinely turned the corner on unit economics and cohort retention and a single bounded extension reaches cash-flow break-even without new external equity.
         instead: "Audit whether the business can reach 'default alive' or a realistic 10x forward-revenue multiple within 18-24 months; if not, execute an immediate clean M&A exit, sharp burn reset, or early shutdown rather than stacking another insider bridge"
@@ -6743,6 +6932,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Evaluating a venture debt term sheet or Loan and Security Agreement with a subjective default or tranche-draw condition
+        cue: "Loan draft defines Event of Default to include a 'material adverse change in business prospects' or Funding MAC."
         forbid: "NEVER sign a venture debt loan agreement containing an undefined Material Adverse Change (MAC) clause covering 'prospects' or an unrestricted Funding MAC on future tranches."
         unless: Single-tranche loan drawn 100% at closing with no subjective MAC event of default and only objective numeric financial covenants.
         instead: "Demand deletion of the MAC clause (especially 'prospects'), or narrow it to objective financial deterioration with macro/sector downturn carve-outs, a 15-30 day cure period, or substitute an Investor Abandonment clause tied strictly to equity backers' intent."
@@ -6758,6 +6948,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Taking a venture debt facility that includes a minimum cash balance floor or minimum months-of-runway liquidity covenant
+        cue: "Venture debt credit agreement requires keeping $2M+ 'minimum unrestricted cash' at all times, leaving true spendable cash half the headline loan."
         forbid: NEVER count cash locked under a minimum cash or liquidity covenant as spendable runway in your operating forecast or debt-sizing model.
         unless: "Early-stage bank facility structured as a genuine 'no financial covenant' deal without any minimum cash or liquidity floor."
         instead: Model usable runway strictly as (Total Cash - Minimum Cash Floor) / Monthly Net Burn, set an internal yellow-flag alarm at 120% of the floor, and negotiate covenant headroom of 30-50% below downside burn or step-down floors tied to amortization.
@@ -6772,6 +6963,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Closing a commercial bank venture debt facility that bundles treasury management and primary operating account requirements
+        cue: Credit agreement requires 100% of operating cash in lender accounts with no outside Treasury or sweep carve-out.
         forbid: NEVER sign a bank venture debt deposit covenant requiring 100% of corporate cash to remain locked at the lending bank without secondary-account and Treasury carve-outs.
         unless: Borrowing from a non-bank private credit fund (e.g., Hercules, Runway Growth, Apollo) that does not take deposits, though they still require deposit-account control agreements (DACAs).
         instead: "Negotiate explicit carve-outs permitting secondary operating accounts at another bank (e.g., JPMorgan) or direct U.S. Treasury money-market sweeps, plus an automatic right to move uninsured deposits if the lender's credit rating or capital position deteriorates."
@@ -6787,6 +6979,7 @@ stages:
         harness: python_math_sim
         stpa: omitted
         if: Stacking successive venture debt or warehouse credit facilities on top of existing preferred equity liquidation preferences
+        cue: Debt schedules add senior term loans on top of preferred liquidation preferences without a waterfall chart showing common payout at 1x raised.
         forbid: "NEVER evaluate venture debt as 'non-dilutive' without modeling the exit liquidation waterfall at 0.5x, 1x, and 2x total capital raised to check if debt zeros out common equity."
         unless: Total debt principal plus end-of-term fees represents less than 10% of conservative downside exit enterprise value and can be retired from cash flow.
         instead: Build a full liquidation waterfall model stacking senior debt principal + exit fees + accrued interest ahead of preferred preferences before signing, and reject debt if modest/base-case exits pay founders $0.
@@ -6801,6 +6994,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: A climate or energy hardware startup plans to use a U.S. DOE Loan Programs Office loan guarantee to fund its first factory within a 12-month cash horizon.
+        cue: LPO legal and independent-engineer retainers top $100k/mo while cash runway drops under 15 months.
         forbid: DO NOT design a Series B or FOAK capital plan around a DOE Loan Programs Office (LPO) loan if total project CapEx is under ~$250M or runway is under 18 months.
         unless: The project exceeds $250M in total CapEx, has secured binding investment-grade offtake agreements, and already holds 18-24+ months of unconditioned cash runway.
         instead: Use DOE LPO only for $250M+ projects with independent bridge liquidity covering 12-24+ months of application diligence, and pursue catalytic climate debt or corporate JVs for sub-$250M FOAK facilities.
@@ -6816,6 +7010,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Evaluating a Revenue-Based Financing (RBF) advance advertised as a 6% to 12% flat fee rather than an annualized interest rate
+        cue: "RBF term sheet advertises a '10% flat fee' collected via fixed % of daily gross revenue, with no cap on early-payoff effective APR."
         forbid: NEVER compare an RBF flat-fee percentage directly against an annual loan APR without modeling actual payback velocity in months
         unless: The provider contract guarantees a published pro-rata fee reduction for early payoff and the capital turns inventory with verified contribution margin >2.5x the effective APR
         instead: Convert the flat fee and projected weekly or daily revenue sweep into true XIRR / effective APR across fast (3-4 month) and baseline (12 month) revenue scenarios before signing
@@ -6830,6 +7025,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Signing a non-dilutive, no-personal-guarantee RBF or merchant cash advance contract marketed as unsecured working capital
+        cue: RBF agreement includes a blanket security-interest grant and power of attorney to file a UCC-1 financing statement.
         forbid: NEVER sign an RBF master agreement without checking for a UCC-1 blanket lien filing clause and a mandatory post-payoff termination timeline
         unless: You have confirmed with your senior bank lender or venture debt facility that an intercreditor subordination agreement permits the specific asset lien
         instead: Negotiate an explicit exclusion of all-asset UCC-1 filings (or restrict collateral strictly to specific receivables) and require automatic UCC-3 termination within 10 business days of payoff
@@ -6844,6 +7040,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: When limited partners or lenders underwrite a long-dated, multi-sponsor leveraged buyout with permitted fee and recapitalization baskets.
+        cue: Credit agreement includes wide permitted-distribution and sponsor-monitoring fee baskets while leverage tops 6x.
         forbid: DO NOT evaluate LBO sponsor alignment using blended deal IRR/MOIC models that omit GP-level management fees and mid-hold dividend recaps.
         unless: The LP holds zero-fee, zero-carry co-investment rights alongside the sponsor with strict caps on transaction/monitoring fees and recapitalization distributions.
         instead: Rebuild LBO underwriting net of all management, monitoring, and transaction fees—and model GP waterfall cash extraction from mid-hold dividend recaps—before committing LP or debt capital.

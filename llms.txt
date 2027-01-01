@@ -3,7 +3,8 @@
 > Pure-YAML negative-space dataset: 16,048 epistemically partitioned, 100% primary-blood failure walls (0% Wikipedia; 3,820 code-provable across 13 executable harnesses + 12,228 irreducible informal-only postmortems; 4,014 counter-intuitive Diamond S3; 6,074 obvious filler & 1,392 Wikipedia rows purged) + 509 offloaded static CLI oracle routes across 36 tools, stored as 85 clean YAML files + 15 native YAML Experience Trees. Zero custom CLI, zero install.
 
 ## Agent-First Entry Points (Pure YAML — Built for `rg`, `yq` & Direct File Reads)
-- [data/index.yaml](data/index.yaml): Compact always-on map of all 85 domain YAML files & stats (<170 lines)
+- [data/index.yaml](data/index.yaml): Compact always-on map of all 85 domain YAML files, `env: kind|hybrid|wicked` tags & stats (<170 lines)
+- [data/roles.yaml](data/roles.yaml): Exact lookup index of all 209 `role:` profession tags & 29 `geo:` market/region tags
 - [data/oracles.yaml](data/oracles.yaml): 509 offloaded static-analyzer rules grouped by 36 deterministic CLI tools
 - [trees/README.md](trees/README.md): 15 flagship Domain Experience Trees in native nested YAML (`trees/*.yaml`)
 - [skill/SKILL.md](skill/SKILL.md): Drop-in pure-YAML Agent Skill for Claude Code / Codex / Cursor / Antigravity

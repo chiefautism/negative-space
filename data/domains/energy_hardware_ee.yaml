@@ -1,5 +1,6 @@
 domain: energy_hardware_ee
 pillar: 02-engineering-and-physical
+env: kind
 title: Electrical Engineering & Thermal
 focus: Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When terminating a USB connector shield on a PCB near the I/O connector section where shield ground ties to logic ground at a single point (or multiple points in an aperture-free solid metal enclosure).
+    cue: Radiated emissions plots show broadband peaks at USB clock harmonics whenever a ferrite bead, resistor, or capacitor sits in the connector shield return path.
     forbid: DO NOT isolate a USB connector shield or couple it to shield/logic ground through a resistor or capacitor simply to block ground loops in standard USB hardware.
+    unless: Low-frequency audio/instrumentation ground-loop rejection requires DC isolation verified inside a double-shielded coax or differential-input topology.
+    instead: Bond the USB connector shield directly to the PCB chassis/ground plane with multiple low-inductance vias right at the I/O connector perimeter.
     why: Effective cable shielding requires the lowest possible inductance/impedance path to shunt common-mode noise; inserting a resistor or capacitor forces high-frequency common-mode currents to divert through parasitic capacitance and radiate into the environment, nullifying the shield.
     proof: "Top answer (35 upvotes) states there is 'rarely... a reasonable reason' to insert resistors or capacitors at the shield-to-ground connection because 'such tactics will prevent ground loops, but they will also rend your shielding all but ineffective' by forcing noise through parasitic capacitance."
     src: https://electronics.stackexchange.com/a/10778
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Distributed AC mains power networks serving buildings and neighboring premises.
+    cue: Neutral-to-earth voltage fluctuates above several volts across outlets or neighboring loads dim and flicker asynchronously when local appliances switch.
     forbid: DO NOT leave AC mains neutral floating (unbonded from earth) in a distributed power system under the belief that it isolates users from electric shock.
+    unless: A truly local, single-appliance isolated secondary is served by a dedicated isolation transformer with continuous insulation monitoring (IT medical system).
+    instead: Bond the mains neutral solidly to earth at the service entrance/transformer and protect personnel circuits with GFCI/RCD residual-current breakers.
     why: In a real distributed system, unknown alternate paths back to the transformer (such as ground faults in neighboring systems) can still complete a circuit through a person touching active; furthermore, a floating neutral allows ground-path shorts to couple across in-house and neighboring premises unpredictably.
     proof: "Answer states \"With a floating system it is possible to have a short between both in-house and neighboring systems via the ground path... Turning a light on in your house can cause a light to go on in your neighbors house too\" and \"in a distributed power system... you have no way to know if there is some other path back to the transformer via a different route... you may be in danger of being electrocuted just as much as if your neutral was grounded.\""
     src: https://electronics.stackexchange.com/a/361824
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: High-current MOSFET switching or CMOS operation where non-zero Rds(on) generates substantial channel voltage drop.
+    cue: Device fails to turn off when gate voltage returns to zero, accompanied by runaway drain current and rapid thermal destruction.
     forbid: "NEVER short a MOSFET's body to its source through external package leads instead of directly on the silicon die (or leave the body unshorted under high drain current)."
+    unless: Drain current is strictly limited below the level where I_D * R_ds(on) reaches ~0.6 V across the parasitic body-source diode under maximum temperature.
+    instead: Use power MOSFETs with an internal die-level body-source short and design CMOS layouts with dense guard rings and substrate/well ties near active regions.
     why: "A MOSFET contains a parasitic NPN BJT (and CMOS contains PNPN parasitic thyristors). High drain current across Rds(on) creates enough voltage drop to forward-bias the body-source junction, turning the device into a BJT or triggering CMOS latchup; external shorting leads introduce parasitic inductance and resistance that fail to firmly clamp the parasitic BJT's base-emitter junction."
     proof: "Answer explains \"If the drain current is high, then the voltage across the channel... can also be high, because R_DS(on) is non-zero. If it's high enough to forward-bias the body-source diode, you don't have a MOSFET anymore: you have a BJT\" (and in CMOS, a \"parasitic thyristor\" causing \"latchup\"), adding that external shorting leads add \"high parasitic inductance and resistance, making the 'holding off' of the parasitic BJT not so strong. Instead, you short them right at the die.\""
     src: https://electronics.stackexchange.com/a/72603
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When switching a series-resistor-limited load (e.g., LED + R1) with an NMOS transistor and sweeping V_GS above V_TH.
+    cue: Measured V_DS sits near a few tens of millivolts while raising gate voltage from 5 V to 10 V produces zero measurable increase in LED current.
     forbid: "DO NOT equate MOSFET 'saturation' (V_DS > V_GS - V_TH) with a fully closed switch, or expect raising V_GS to increase load current once R_DS drops far below the series load resistance."
+    unless: The MOSFET is intentionally biased as a linear active current source with V_GS held close to V_TH and adequate thermal dissipation for V_DS * I_D.
+    instead: Drive the MOSFET into the ohmic/triode region (V_DS < V_GS - V_TH) and size the series load resistor R1 or dedicated current regulator to set load current.
     why: In MOSFET saturation (V_DS > V_GS - V_TH), the channel acts as a constant current source rather than a low-resistance switch; once gate overdrive drives R_DS much smaller than series load R1, the voltage divider R1 / (R1 + R_DS) drops virtually the entire rail across R1 (pulling V_DS near 0 V), so R1 fixes the current and further V_GS increases produce zero additional current.
     proof: Answer (37 upvotes) clarifies that MOSFET saturation behaves like a V_DS-independent current source, and in an LED + series resistor R1 circuit, once V_GS ≈ 4 V makes R_DS << R1, R1 drops ~10 V of the 12 V supply and caps current regardless of higher V_GS.
     src: https://electronics.stackexchange.com/a/18904
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When coordinating high-breaking-capacity fuses (such as 500 V, 20,000 A rated fuses) on BMS-protected battery banks with small conductors.
+    cue: Undersized battery leads smoke and glow red under a bolted dead short while a 20,000 A rated fuse remains intact and cold.
     forbid: DO NOT assume small supply cables or a 30 kWh BMS-limited bank will trip high-capacity DC fuses before sustaining an uncontrolled arc.
+    unless: "Minimum prospective short-circuit current with hot conductors is verified to exceed the fuse's <10 ms total clearing current rating."
+    instead: "Size conductors and busbars for full prospective short-circuit current so fault current exceeds the fuse's fast-melt region within milliseconds, and add a DC breaker."
     why: "Small supply conductors rapidly heat up under fault current, raising their electrical resistance and throttling the current below the fuse's multi-second trip threshold—allowing a dangerous sustained arc without ever blowing the fuse."
     proof: "DIY Solar Power with Will Prowse (\"DEAD SHORT 88kWh Lithium Battery Bank! What Will Break First?!\") dead-shorted a 30 kWh BMS-protected bank across test fuses and produced a sustained hot arc without tripping the fuses because heating wires increased resistance and limited current."
     src: https://www.youtube.com/watch?v=mEeIDxOkN9w
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When applying high-speed Zone-1 mho or quadrilateral distance protection on EHV/HV lines using CCVTs rather than wound inductive VTs.
+    cue: Oscillography from close-in external faults shows a 1-2 cycle low-frequency voltage ring-down depressing apparent impedance inside the Zone-1 mho circle.
     forbid: NEVER set instantaneous Zone-1 distance reach aggressively close to the remote bus (>80-85%) on lines fed by Coupling-Capacitor Voltage Transformers (CCVTs) without transient overreach blocking.
+    unless: "The line uses wound inductive VTs or the relay's validated CCVT transient-blocking logic is enabled and proven via EMTP fault simulations."
+    instead: Limit Zone-1 reach to 75%-80% on CCVT-fed lines or enable vendor CCVT transient-overreach blocking and directional/memory-polarized supervision.
     why: "When a severe external fault collapses primary voltage near zero, energy trapped in the CCVT's capacitive divider, tuning reactor, and ferroresonance suppression circuit discharges as a low-frequency subsidence transient for 1-2 cycles; this depresses measured fundamental voltage below actual bus voltage, artificially shrinking Z = V/I so an out-of-section fault appears inside Zone 1."
     proof: SEL and IEEE distance protection analyses demonstrate that CCVT 1-2 cycle subsidence transients under-estimate fundamental V during close-in external faults, inducing Zone-1 transient overreach unless mitigated by dynamic Zone-1 reach reduction or CCVT transient detection logic.
     src: https://selinc.com/api/download/122616/?lang=en-us
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When performing NERC TPL-007 GMD thermal and reactive-power vulnerability assessments or siting neutral DC blocking devices.
+    cue: Substation MVAR draw and tie-winding oil temperatures spike sharply during minor <10 A neutral GIC events on single-phase or 5-leg auto-transformers.
     forbid: NEVER extrapolate 3-leg core-form transformer GIC tolerance to single-phase banks, 5-leg core-form, or shell-type grounded-wye transformers when modeling reactive losses and hot-spot heating.
+    unless: Every grounded-wye bank on the assessed corridor is verified from nameplate and factory drawings to be a 3-leg core-form construction.
+    instead: Model core-topology-specific zero-sequence reluctance explicitly for every transformer bank and prioritize single-phase, 5-leg, and shell units for GIC blocking.
     why: In a 3-leg core-form unit, zero-sequence DC flux must return through high-reluctance air/tank paths, limiting saturation; conversely, single-phase banks, 5-leg core-form, and shell-type transformers provide low-reluctance iron return yokes for DC flux, driving deep half-cycle saturation, extreme VAR consumption, and stray-flux winding overheating at tiny GIC levels.
     proof: DOE/NERC GMD technical assessments and Doble/EnerNex studies establish that single-phase, 5-leg core-form, and shell-type transformers saturate under much smaller DC GIC bias than 3-leg core-form units due to low zero-sequence reluctance paths.
     src: https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1002&context=ece_present
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When setting Breaker Failure (50BF) fault-detector dropout margins and coordination timers on high X/R substations subject to severe CT DC offset.
+    cue: Breaker-failure relay records show the 50BF pickup element staying asserted for 2-4 cycles after primary breaker main contacts open cleanly.
     forbid: NEVER rely on slow-resetting fundamental-only overcurrent detectors in 50BF schemes without fast subsidence-current dropout detection or 52a/zero-crossing supervision.
+    unless: Line CTs are oversized against maximum X/R and DC offset or optical/Rogowski sensors eliminate trapped magnetic core flux.
+    instead: Configure 50BF fault detectors with fast-reset subsidence-current rejection, 52a auxiliary contact supervision, and zero-crossing detection.
     why: Even when the circuit breaker successfully extinguishes primary fault current at current zero, trapped magnetic energy in a saturated CT core discharges through the secondary L/R burden as a decaying exponential DC subsidence current; if this tail keeps the 50BF current detector asserted past the tight breaker-failure timer, 50BF falsely back-trips the entire substation bus.
     proof: IEEE C37.119 and SEL breaker-failure protection design notes identify CT secondary subsidence current as a primary cause of delayed 50BF reset and false bus back-trips unless dedicated subsidence-current detection and fast-reset algorithms are used.
     src: https://tizagrp.com/en/guides/dead-zone-and-stub-protection/
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When selecting replacement or higher-margin Class II barium-titanate (BaTiO3) MLCCs for DC-DC converter output filters or decoupling rails.
+    cue: Output ripple doubles and loop phase margin collapses at full DC rail voltage even after swapping in higher-voltage-rated X7R MLCCs.
     forbid: NEVER assume upgrading a Class II MLCC from X5R to X7R or raising its rated voltage guarantees lower DC-bias capacitance loss at the same applied DC voltage.
+    unless: Verified vendor 3D DC-bias measurement data at the exact part number, case size, and operating DC voltage confirms sufficient effective capacitance.
+    instead: Check vendor DC-bias capacitance curves at exact operating voltage and temperature, or switch to larger case sizes, C0G/NP0, or polymer/tantalum caps.
     why: "X5R (-55 to +85 C) and X7R (-55 to +125 C) define only temperature tolerance bands, while rated voltage is an insulation rating rather than a dielectric field-saturation guarantee; three vendors' 10 uF 6.3 V 0805 X7R capacitors lost 35% to 65% at rated voltage (leaving 3.5-6.5 uF), and Novak et al. (2011) measured 1 uF 16 V 0603 X7R parts performing equal to or worse than comparable X5R parts under DC bias."
     proof: "EPCI Passive Components Blog (\"MLCC DC BIAS and AGEING Capacitance Loss Explained\"), citing Istvan Novak et al. (2011) 1 uF 16 V 0603 X5R/X7R measurements at 100 Hz / 500 mV RMS and Figure 3 three-vendor 10 uF 6.3 V 0805 X7R comparison (-35% to -65% at 6.3 V; -12% to -32% at 3.3 V)."
     src: https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When measuring power-rail loop stability, RC timing constants, or filter cutoffs on boards within hours of SMT solder reflow.
+    cue: Freshly reflowed prototype boards measure 10%-15% higher capacitance and pass stability checks that fail weeks later after sitting on a shelf.
     forbid: DO NOT qualify Class II MLCC capacitance margins on freshly reflowed boards without subtracting multi-decade logarithmic ferroelectric ageing from the vendor referee time.
+    unless: All timing and stability-critical capacitors use non-ferroelectric C0G/NP0, film, or aluminum-polymer dielectrics with zero ageing.
+    instead: Apply logarithmic ageing derating from the vendor referee time (48 h or 1,000 h) to end-of-life, or age boards at room temperature before loop-stability sign-off.
     why: "Heating BaTiO3 above its ~125 C Curie temperature during solder reflow resets ferroelectric domains and temporarily restores capacitance, after which domain relaxation decays capacitance logarithmically via C(t) = C(t_ref)[1 - (A/100)*log10(t/t_ref)]—typically ~5.0%/decade (48 h referee time) for BME X5R and ~2.0%/decade (1,000 h referee time) for BME X7R—causing factory-passing boards to drift out of spec in the field."
     proof: EPCI Passive Components Blog Table 3 (KEMET BME X5R 5.0%/decade at 48 h referee time vs. BME X7R 2.0%/decade at 1,000 h referee time; Eq. 2 logarithmic decay law) and Murata FAQ char/0005 (~125 C BaTiO3 Curie crystal transition).
     src: https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When sizing Class II MLCC bulk/hold-up banks or calculating switching-regulator transient droop from datasheet or SimSurfing DC-bias curves.
+    cue: Bulk rail voltage droops 2x-3x deeper during a real load transient than predicted by SPICE models built from datasheet 1 V RMS small-signal bias curves.
     forbid: "NEVER plug a vendor's small-signal AC DC-bias curve directly into large-signal hold-up or load-step energy calculations without integrating dq/dV over the actual voltage excursion and dwell history."
+    unless: Hold-up energy is supplied by linear-dielectric capacitors (film, C0G, electrolytic) whose capacitance is independent of voltage excursion.
+    instead: Integrate effective capacitance dq/dV across the target voltage droop window, derate for low AC ripple (<100 mV) and tolerance, and validate with pulsed load-step tests.
     why: "Ferroelectric polarisation is nonlinear and hysteretic: C_diff(V) = dq/dV measured with a small AC signal after a 60 s bias dwell does not equal total charge delivered over a large voltage swing, drops further under small (<100 mV) AC operating ripple, and relaxes past short sweep dwells—in a worked 5 V rail example, a nominal 10 uF 6.3 V X5R 0805 capacitor delivers ~2.9 uF after operating derating and ~2.33 uF after -20% tolerance."
     proof: EPCI Passive Components Blog Sections 2.4, 2.7 & 3.1 (citing Murata Sept 2022 SimSurfing 60 s bias-dwell protocol, Novak et al. 2011 500 mV RMS vs. 10 mV AC divergence, and worked 5 V rail 10 uF 6.3 V X5R 0805 -> 2.33 uF worst-case calculation).
     src: https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/
@@ -150,6 +184,7 @@ walls:
     geo: US
     role: electrician
     if: Swapping panel breakers, adding a tandem (twin) breaker in a full panelboard, or landing two hots of a 3-wire cable onto adjacent stabs.
+    cue: Voltmeter reads 0V between the two hot conductors or clamp ammeter on the shared neutral equals the sum of both leg currents.
     forbid: NEVER land both hot conductors of a multi-wire branch circuit onto the same bus phase or onto a single-space tandem breaker without verifying phase-to-phase voltage.
     unless: Two-wire circuits pulling dedicated individual neutrals back to the neutral bar or installations with an engineered double-sized neutral.
     instead: Probe across the two hot lugs before energizing to verify 240V split-phase (or 208V three-phase) rather than 0V, ensuring return currents subtract on the shared neutral instead of adding.
@@ -166,6 +201,7 @@ walls:
     geo: global
     role: electrician
     if: Replacing or calibrating an ammeter, kWh submeter, power monitor, or protective relay connected to switchgear CTs while the main bus remains live.
+    cue: CT shorting screws are unbridged on the terminal block while the main feeder ammeter still shows primary load current.
     forbid: NEVER open, disconnect, lift terminal links, or install a fuse in an energized Current Transformer (CT) secondary circuit while primary current flows.
     unless: Voltage-output Rogowski coils or split-core CTs equipped with factory-integrated internal burden resistors and clamping protection (verify datasheet first).
     instead: Close the CT shorting block or test switch across the secondary terminals FIRST (verifying continuity across the shorting bar), or fully de-energize and LOTO the primary conductor before lifting any CT secondary wire.
@@ -182,6 +218,7 @@ walls:
     geo: global
     role: electrician
     if: Opening a 240V or 480V VFD enclosure to swap motor leads, inspect DC bus fuses, or service drive electronics immediately after throwing and locking out the upstream breaker.
+    cue: Multimeter in DC volts across DC+ and DC- bus terminals still reads >50V even after the drive keypad and charge LED go dark.
     forbid: "NEVER touch Variable Frequency Drive (VFD) DC bus bars, IGBTs, or output leads right after opening the disconnect—and never trust the \"Bus Charged\" LED as proof of zero voltage."
     unless: Low-voltage micro-drives only after direct CAT-rated multimeter confirmation across DC+ to DC- and chassis ground shows zero stored energy.
     instead: Apply LOTO, wait the full manufacturer bleed period (typically 5-15 minutes depending on drive kVA), then measure DC+ to DC- and both DC rails to ground with a CAT III/IV multimeter to verify <42V DC before touching anything.
@@ -198,6 +235,7 @@ walls:
     geo: US
     role: electrician
     if: Upgrading an electrical service, replacing a corroded ground clamp on a copper water main, or cutting out metallic plumbing in an occupied building.
+    cue: Clamp-on ammeter around the bare copper water-pipe GEC reads steady 5A-40A+ AC load current or shows tiny sparks when loosening the clamp.
     forbid: NEVER unbolt a grounding electrode conductor (GEC) water-pipe clamp or cut a metal water main without first clamping an ammeter on the GEC and installing a temporary jumper.
     unless: De-energized new construction before utility meter installation where zero electrical load exists on the premises or adjacent shared metallic mains.
     instead: Clamp an AC ammeter around the GEC and water pipe first; if measurable current (>0.5A) is present, install a heavy-gauge bonding jumper across the work zone and inspect the utility service neutral for an open/corroded splice before unbolting anything.
@@ -214,6 +252,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Filtering a power rail feeding a high-speed PLL, ADC, or MCU domain using a series ferrite bead into local ceramic bypass capacitors
+    cue: Impedance sweep or step-load oscilloscope trace on the post-ferrite rail shows a sharp voltage ringing spike in the 100 kHz-5 MHz band.
     forbid: NEVER drop a ferrite bead in series with low-ESR MLCC power-rail decoupling without analyzing DC-bias saturation and LC tank resonance.
     unless: Board-level impedance simulation and network analyzer verification at max DC load current confirm damping keeps resonant gain below 1–2 dB across all switching harmonics.
     instead: Simulate the PDN impedance profile at operating DC current, add lossy parallel damping (e.g., an electrolytic/tantalum cap or MLCC + series resistor) if a Q-peak appears, or power the sensitive node with a local LDO.
@@ -227,7 +266,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting THHN wire gauges for branch circuits or feeders landing on breakers, disconnects, or equipment terminals.
+    cue: Panelboard or breaker lugs show 75C markings while the electrical schedule sizes THHN feeders straight out of the 90C NEC ampacity column.
     forbid: NEVER size THHN circuit conductors using the 90°C ampacity column; use the 60°C column for equipment rated 100A or less (or 14–1 AWG) and the 75°C column above 100A (or >1 AWG) unless terminals are listed and labeled higher.
+    unless: Both the supply and load equipment terminals are explicitly listed and marked for 90C operation and the ampacity adjustment stays within terminal limits.
+    instead: Select conductor ampacity from NEC Table 310.16 using the 60C column for <=100 A (14-1 AWG) and 75C column above 100 A unless terminals are dual-rated higher.
     why: Even though THHN insulation is rated 90°C, equipment terminals are limited to 60°C or 75°C per NEC 110.14(C); sizing from the 90°C column (valid for derating calculations only) overheats termination lugs beyond their thermal listing, creating a fire risk and failing inspection.
     proof: Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) detailing NEC 110.14(C) terminal temperature limits versus THHN 90°C insulation ratings.
     src: https://www.youtube.com/watch?v=rf7mOtcPAMQ
@@ -238,7 +280,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Increasing phase conductor wire sizes on long branch-circuit or feeder runs to compensate for voltage drop.
+    cue: Long feeder schedule shows 4 AWG or 2 AWG phase wires feeding a 20 A or 30 A circuit alongside a bare 12 AWG or 10 AWG ground wire.
     forbid: NEVER upsize ungrounded circuit conductors for voltage drop without proportionally increasing the Equipment Grounding Conductor (EGC) gauge per NEC 250.122(B).
+    unless: Phase conductors are upsized solely due to ambient temperature or conduit-fill derating rather than voltage drop, or an engineering fault-clearing study proves adequacy.
+    instead: Scale the Equipment Grounding Conductor circular mil area proportionally whenever ungrounded phase conductors are upsized for voltage drop per NEC 250.122(B).
     why: Keeping the EGC at the original Table 250.122 size while upsizing phase wires creates excessive fault-loop impedance over the run, preventing adequate fault current from tripping the breaker fast enough and causing NEC 250.122(B) inspection failure.
     proof: Voltage Vault (10 NEC Mistakes That Fail Inspections & Exams, part 1) citing NEC 250.122(B) as a commonly missed field rule that fails inspections.
     src: https://www.youtube.com/watch?v=rf7mOtcPAMQ
@@ -249,7 +294,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Configuring solar charge controllers or inverter charge profiles and maintaining cell balance in a LiFePO4 bank.
+    cue: Individual cell voltages drift >80-150 mV apart near top-of-charge, triggering premature BMS high-voltage cutoffs long before rated Ah capacity.
     forbid: DO NOT cap LiFePO4 charging at 80%–90% SoC (or add active balancers instead of charging to 100%) out of fear of NMC/NCA-style high-voltage degradation.
+    unless: The pack uses a verified active balancer programmed to balance across the flat voltage plateau or operates under a scheduled periodic full-charge equalization.
+    instead: Charge LiFePO4 packs periodically to 3.45-3.55 V/cell (100% SoC) at low absorption current so the BMS passive top-balancer equalizes cells, then float lower.
     why: "LiFePO4's iron-phosphate lattice tolerates 100% SoC at low solar C-rates without NMC/NCA-style degradation, whereas BMS passive dissipative balancers only activate when cells reach 100% SoC; stopping at 80%–90% starves the balancer, causes progressive cell imbalance, and wastes 20%–40% of usable capacity to inevitable calendar aging."
     proof: "DIY Solar Power with Will Prowse ('The Rules of LiFePO4'): debunks the 80–90% NMC/NCA charge-cap myth and bolt-on active balancer obsession, explaining that charging to 100% triggers the BMS passive balancer (just like 100 kWh EV packs) and avoids losing 40% usable capacity to calendar fade."
     src: https://www.youtube.com/watch?v=UbZiHzflKMY
@@ -260,7 +308,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Setting BMS thermal trip limits and safety margins for battery packs exposed to repeated cold fast-charging
+    cue: Cold-charged cells show persistent capacity drop, elevated post-charge resting voltage plateau, and swelling well before hitting 100 C.
     forbid: DO NOT evaluate aged or cold-cycled cell thermal safety using fresh-cell thermal runaway onset temperatures
+    unless: Internal cell heating keeps anode potential strictly above 0 V vs Li/Li+ during every charge pulse and electrochemical diagnostics confirm zero lithium plating.
+    instead: Enforce BMS low-temperature charge cutoffs/derating below 0-5 C, inspect impedance and dV/dQ plating signatures, and set conservative thermal margins for aged packs.
     why: Plated metallic lithium is far more reactive than intercalated LiC6; it slashes the activation energy threshold for exothermic reaction with organic carbonate electrolyte right as SEI breakdown starts around 80-120 C, well before separator melt.
     proof: Calorimetry and thermal-runaway studies (ResearchGate / Nature portfolio literature) show plated metallic lithium reacts violently with organic liquid electrolyte upon SEI decomposition (80-120 C), dramatically lowering thermal runaway activation energy compared to unplated cells (researchgate.net).
     src: https://www.researchgate.net/publication/337371091_Thermal_Runaway_Triggered_by_Plated_Lithium_on_the_Anode_after_Fast_Charging
@@ -271,7 +322,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing high-frequency bipolar-driven (>16 kHz, 10^8+ cycles) SiC converters with negative VGS(off)
+    cue: Aged SiC power modules exhibit rising conduction losses and case temperature over months of operation while static DC-HTGS bench units show flat VGS(th).
     forbid: NEVER rely solely on static DC-HTGS qualification to bound lifetime VGS(th) drift in SiC MOSFETs
+    unless: The converter switches at low frequency (<10^8 lifetime bipolar cycles) or operates with unipolar VGS(off) >= 0 V verified to induce negligible GSI drift.
+    instead: Qualify SiC gate stability using high-frequency bipolar Gate Switching Stress (GSS) testing matched to lifetime switching-cycle count and negative VGS(off) swing.
     why: Static DC High-Temperature Gate Bias misses Gate Switching Instability (GSI), where repeated bipolar swings between positive VGS(on) and negative VGS(off) dynamically pump SiC/SiO2 interface traps. Past 10^8 cycles, AC GSI drift overtakes DC drift, shifting VGS(th) upward, shrinking overdrive (VGS(on) - VGS(th)), and escalating channel resistance Rch losses.
     proof: Infineon Gate Switching Stress (GSS) tests at VGS = +20 V / -10 V, Tj = 150 C, fsw = 500 kHz revealed a steeper AC-fit ΔVGS(th) slope overtaking DC drift past 10^8 cycles, requiring end-of-application-profile cycle modeling (e.g., 1.52e13 cycles over 20 years at 48 kHz, 50% duty).
     src: https://www.infineon.com/assets/row/public/documents/24/54/infineon-sic-mosfet-enhances-stability-under-real-application-conditions-article-en.pdf
@@ -282,7 +336,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When qualifying SiC MOSFETs for 3rd-quadrant freewheeling or synchronous rectification via the body diode
+    cue: High-power SiC units exhibit sudden >20% RDS(on) and V_SD jumps within the first 50-100 hours of third-quadrant conduction while most devices remain unchanged.
     forbid: NEVER extrapolate SiC MOSFET body-diode bipolar degradation lifetimes using thermal or electrical stress acceleration
+    unless: An external SiC Schottky freewheeling diode prevents body-diode turn-on or synchronous gate turn-on keeps body-diode voltage drop below bipolar knee voltage.
+    instead: Specify vendor 100% factory BPD-screened SiC MOSFETs or add an anti-parallel SiC Schottky diode to bypass third-quadrant body-diode current.
     why: Electron-hole recombination during body-diode conduction expands Basal Plane Dislocations (BPDs) into resistive Shockley stacking faults, raising RDS(on) and leakage. However, bipolar instability has no known acceleration factor or predictive wear-out model; it behaves as <100 h infant mortality governed strictly by factory BPD screening.
     proof: Wolfspeed Reliability Director D. Gajewski (PowerAmerica 2021) reports zero failures in 1000 h BDOL across 61x 3.3 kV (40 A) and 65x 10 kV (15 A) MOSFETs after BPD screening, noting bipolar failures occur in <100 h with no known acceleration factor or wear-out model.
     src: https://poweramericainstitute.org/wp-content/uploads/2021/11/5.-SiC-Reliability-DGajewski-20211116.pdf
@@ -293,7 +350,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When sizing DC-link VDS/Vaval derating for high-altitude, traction, or cold-ambient SiC power stages
+    cue: Field converters operating at high altitude or winter cold-starts experience abrupt catastrophic drain-source shorts with zero prior gate-threshold drift.
     forbid: DO NOT qualify high-voltage SiC converters for cosmic-ray neutron SEB exclusively at maximum junction temperature
+    unless: Operating VDS stays strictly below the vendor-verified zero-fail neutron SEB voltage threshold (e.g., <=850 V for 1200 V SiC) across minimum ambient temperature.
+    instead: Qualify terrestrial cosmic-ray neutron SEB failure rates at minimum expected cold junction temperature and derate VDS below the cold avalanche/FIT knee.
     why: Terrestrial neutron Single-Event Burnout (SEB) in the SiC drift region has a negative temperature coefficient—colder junction temperatures raise carrier impact ionization and abrupt FIT failure rates without prior parametric drift—and scales directly with die area and VDS/Vaval independently of gate voltage VGS.
     proof: Wolfspeed neutron beam data (Lichtenwalner et al., IRPS 2018 / ECSRCM 2021 in PowerAmerica 2021, slides 38-44) fits lambda proportional to exp((T0 - T)/C6), proving colder TJ increases FIT/cm^2, drift-region breakdown dominates (0/6 fails <=850 V for 1200 V SiC), and VGS has zero effect.
     src: https://poweramericainstitute.org/wp-content/uploads/2021/11/5.-SiC-Reliability-DGajewski-20211116.pdf
@@ -306,6 +366,7 @@ walls:
     geo: global
     role: electrician
     if: Servicing an industrial MCC bucket, HVAC control cabinet, generator transfer gear, or UPS enclosure containing control or isolation transformers.
+    cue: Transformer hums or shows live voltage on secondary leads tied to a separate control/UPS bus even with the primary breaker locked out.
     forbid: NEVER touch the primary terminals of a step-down or control transformer after opening only its primary disconnect without verifying secondary backfeed isolation.
     unless: Standalone single-source transformers whose secondary leads are physically disconnected, capped, and verified open before servicing the primary side.
     instead: Trace, isolate, and LOTO all secondary feeds—including external 120V control power, UPS outputs, and interlocked PLC circuits—and perform Live-Dead-Live testing on both primary and secondary windings before touching any terminal.
@@ -321,6 +382,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Designing mixed-signal PCBs containing ADCs, DACs, microcontrollers, and switching power supplies on a shared board
+    cue: Signal traces cross a visible moat gap between AGND and DGND copper pours in Gerber/layout view, or near-field probe spikes along the split edge.
     forbid: DO NOT split a PCB ground plane into separate AGND and DGND islands when any signal trace or coupling path crosses the split.
     unless: Reinforced galvanic isolation barriers (e.g., medical or mains creepage/clearance slots) where zero copper traces cross the isolation gap and communication uses optocouplers/digital isolators.
     instead: Use a single continuous, uninterrupted solid ground reference plane and partition analog and digital components into separate physical zones so return currents never overlap.
@@ -336,6 +398,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Designing a 4-layer PCB with fast digital edges (>10 MHz or sub-ns rise times) or controlled-impedance differential pairs like USB/RMII/SPI
+    cue: Signal vias jump between L1 and L4 on a Sig-GND-PWR-Sig stackup with no adjacent GND stitching via or nearby decoupling cap bridging the planes.
     forbid: DO NOT use a 4-layer Sig-GND-PWR-Sig stackup for high-speed signals without tightly coupled return stitching across GND-PWR layer transitions.
     unless: Slow legacy <1 MHz control boards or when an explicit stitching capacitor connects GND and PWR immediately next to every L1-to-L4 signal transition via.
     instead: Adopt a Sig/PWR - GND - GND - Sig/PWR stackup (two internal ground planes adjacent to both outer routing layers) and place ground-stitching vias beside every signal layer-change via.
@@ -351,6 +414,7 @@ walls:
     geo: US
     role: master_diag_tech
     if: Replacing a powertrain control module diagnosed with a dead cylinder spark/injector driver (e.g., P0351-P0358 coil driver open/shorted) or burnt internal MOSFET output stage.
+    cue: "Primary winding resistance on the cylinder's coil measures near 0 ohms, or coil connector harness shows melted plastic/blown fuse trace before PCM swap."
     forbid: NEVER bolt in a replacement PCM/ECM after an ignition coil or solenoid driver failure without first testing the downstream coil, injector, or solenoid windings for shorts.
     unless: The vehicle uses smart logic-level coils where the power MOSFET resides inside the coil pack itself and the PCM only sends a low-current 5V trigger pulse with verified harness isolation.
     instead: Measure primary winding resistance, test for power/ground shorts under heat, and inspect coil/solenoid current ramps with a low-amp clamp before connecting the replacement computer; replace any shorted inductive load simultaneously.
@@ -366,6 +430,7 @@ walls:
     geo: global
     role: electronics_repair_tech
     if: Diagnosing a shorted main system bus rail (such as MacBook PPBUS_G3H at ~12.6V) reading under 20 ohms to ground
+    cue: Ohmmeter reads under 1 ohm directly between the PPBUS_G3H fuse pad and a CPU/GPU Vcore inductor before powering the bench supply.
     forbid: NEVER inject voltage onto a shorted MacBook PPBUS_G3H rail before measuring resistance directly from PPBUS_G3H to the CPU/GPU Vcore coils
     unless: PPBUS_G3H-to-Vcore coil resistance measures high (>50 ohms), confirming the short is isolated to a PPBUS_G3H filter capacitor rather than a high-side Vcore FET
     instead: Measure ohm resistance between PPBUS_G3H and every CPU/GPU Vcore inductor first; if it reads under 1 ohm (0.3-0.8 ohms), pull the shorted high-side Vcore MOSFET and re-test before applying any power
@@ -380,7 +445,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Designing or troubleshooting mixed-signal PCBs containing both analog and digital circuits, especially when trying to prevent or fix EMI failures.
+    cue: Traces crossing a split between AGND and DGND planes show elevated common-mode noise on near-field probes and radiated emission spikes.
     forbid: DO NOT split the ground plane between analog and digital sections on a mixed-signal PCB; use a single continuous solid ground plane instead.
+    unless: Safety galvanic isolation requires an isolated barrier (e.g., medical IEC 60601 or high-voltage opto/transformer boundary) with zero traces crossing the gap.
+    instead: Route over a single solid, uninterrupted reference ground plane and partition analog and digital component placement and return paths by physical floorplanning.
     why: Splitting the ground plane between analog and digital domains causes EMI problems on real boards; Rick Hartley eliminated EMI failures across roughly two dozen boards simply by removing their ground splits, and Robert Feranec confirmed encountering the exact same EMI failure mode.
     proof: "Rick Hartley and Robert Feranec (Fedevel Academy, 'Ground in PCB Layout - Separate or Not Separate?'): Hartley states he has never split analog and digital grounds since starting PCB design in 1977 and resolved roughly two dozen EMI cases by removing ground splits, which Feranec corroborates from his own experience."
     src: https://www.youtube.com/watch?v=vALt6Sd9vlY
@@ -392,7 +460,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When planning substation energization sequences during black-start restoration or parallel transformer switching in low-short-circuit networks.
+    cue: Slowly rising bus phase voltages with erratic neutral shift or heavy 2nd-harmonic currents appear across an already-energized parallel transformer bank.
     forbid: NEVER energize unloaded transformers through series-graded open breakers, single-pole switching, or parallel to already-energized banks without checking 87T 2nd-harmonic blocking and EMT ferroresonance damping.
+    unless: EMT simulation confirms series grading capacitance cannot sustain ferroresonance and 87T relays remain blocked during worst-case parallel inrush.
+    instead: Run EMT switching studies for ferroresonance and sympathetic inrush, verify 87T 2nd-harmonic restraint thresholds, and use three-pole gang-operated breakers.
     why: Switching a parallel bank induces transient DC-offset sympathetic inrush in the already-energized transformer—potentially tripping healthy 87T differential relays—while energizing an unloaded saturable iron core through breaker grading capacitance or open-phase coupling excites chaotic ferroresonance overvoltages that rupture surge arresters and transformer insulation.
     proof: RTDS/CIGRE and IntechOpen/IEEE PSRC transformer transient analyses document sympathetic inrush misoperations on 87T relays and destructive multi-per-unit ferroresonance overvoltages during unbalanced or series-capacitive switching.
     src: https://www.rtds.com/technology/case_studies/generator-and-transformer-protection---bc-hydro
@@ -404,7 +475,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When specifying LCC-HVDC fault ride-through margins for low Short-Circuit Ratio (SCR <= 3) receiving grids
+    cue: Point-of-wave EMT sweeps at 2 ms steps show commutation failure even with CFPREV enabled whenever faults hit after valve firing begins.
     forbid: NEVER assume CFPREV firing advance prevents first-cycle commutation failure mid-commutation or in weak SCR <= 3 grids
+    unless: Receiving AC grid short-circuit ratio exceeds 5 under N-1 outage conditions or grid-forming VSC/synchronous condensers hold AC bus voltage stiffness.
+    instead: Supplement LCC-HVDC at SCR <= 3 with synchronous condensers or STATCOM voltage support and validate fault ride-through via full EMT point-of-wave sweeps.
     why: "If an AC voltage dip strikes after valve commutation has already started, advancing subsequent firing pulses cannot restore the active valve's lost voltage-time area. Worse, in weak networks (SCR = 3), advancing the inverter firing angle spikes reactive power consumption, depressing the AC bus voltage further into multi-valve collapse."
     proof: Oketch (Chalmers Univ. / ABB Ludvika, 2016) point-of-wave scans (100-118 ms, 2 ms steps) show both existing and improved CFPREV fail at 104, 106, 108, and 114 ms on 1-phase faults (SCR = 5) and fail on all 3-phase faults (83-92% voltage), while SCR = 3 fails at 85% 1-phase voltage where SCR = 5 rides through.
     src: https://publications.lib.chalmers.se/records/fulltext/242743/242743.pdf
@@ -418,6 +492,7 @@ walls:
     geo: US
     role: electrician
     if: Wiring a 4-wire subpanel, transfer-switch load center, or detached outbuilding panel fed from an upstream main service disconnect.
+    cue: "Clamp ammeter on the subpanel's equipment ground feeder or copper water line shows steady AC amps even when all local branch loads are off, or GFCIs trip."
     forbid: NEVER leave the green bonding screw or neutral-to-ground strap installed in a subpanel, or mix neutrals and grounds under one bar downstream of the main disconnect.
     unless: The main service disconnecting means (first point of disconnect) or the secondary of a separately derived system (e.g., isolation transformer) where a single system bonding jumper is required.
     instead: Remove and discard the green bonding screw/strap, keep the neutral bus floating on insulated standoffs, bolt a separate ground bar directly to bare steel enclosure metal, and ohm out neutral-to-ground isolation before landing the feeder neutral.
@@ -434,6 +509,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Designing broadband power-distribution decoupling networks for FPGAs, MCUs, or high-speed digital ICs
+    cue: PDN impedance plot (S21/Z11) shows a sharp upward impedance peak between two capacitor self-resonant frequencies, or rail ripple worsens at mid-MHz.
     forbid: NEVER blindly parallel multiple different MLCC capacitance values (e.g., 10 uF + 100 nF + 1 nF) in the same footprint without checking anti-resonance peaks.
     unless: "Explicit PDN S-parameter/SPICE simulation confirms parallel ESR damps all anti-resonance poles below the IC's allowable voltage ripple impedance target."
     instead: Use multiple identical low-ESL capacitance values in the smallest practical package with minimal via inductance, or verify mixed-value networks with controlled ESR so anti-resonance peaks stay below Z_target.
@@ -449,6 +525,7 @@ walls:
     geo: global
     role: electrician
     if: Running out of pulling gel mid-job on a wire pull and considering dish soap or grease from a truck toolbox to finish the conduit run.
+    cue: Pulling crew reaches for Dawn/Joy bottle or grease tub beside the fish tape, or old conduit pulls reveal chalky white crust and cracked THHN jackets.
     forbid: NEVER use household dishwashing liquid, laundry soap, or petroleum grease as a makeshift wire-pulling lubricant inside electrical conduit.
     unless: None—only listed electrical pulling lubricants compatible with the installed conductor jacket are acceptable inside raceways.
     instead: Stop and fetch UL-listed polymer or water-based electrical pulling lubricant (e.g., Polywater or Ideal Aqua-Gel/Yellow 77) verified chemically compatible with the specific cable jacket.
@@ -464,6 +541,7 @@ walls:
     geo: global
     role: pcb_hardware_engineer
     if: Designing low-level microphone/piezo preamplifiers, precision op-amp integrators, PLL loop filters, or AC-coupled audio paths on PCBs subject to vibration or flex
+    cue: Tapping the PCB with a plastic probe produces millivolt spikes on the op-amp output scope trace matching mechanical vibration frequency.
     forbid: NEVER place Class II ferroelectric MLCCs (X5R/X7R/Y5V) in high-gain analog signal paths, VCO loop filters, or sensitive sensor front-ends.
     unless: Capacitors are strictly used for non-critical bulk power supply decoupling or the circuit tolerates tens of millivolts of mechanical/acoustic microphonic error.
     instead: Use Class I C0G/NP0 ceramic capacitors or film capacitors in all sensitive analog signal and frequency-determining nodes.

@@ -1,5 +1,6 @@
 domain: dentistry_ophthalmology_derm
 pillar: 06-biology-and-human
+env: kind
 title: Dentistry, Ophthalmology & Derm
 focus: Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Evaluating statute-of-limitations accrual for an optometry malpractice claim under a 'discontinues treating or otherwise serving' statute when exams recur under an ongoing optical plan"
+    cue: Patient chart shows recurring biennial eye exams billed to the same optical-services plan after the missed referral.
     forbid: DO NOT assume a two-year medical-malpractice statute of limitations bars a missed-glaucoma-referral claim merely because over two years passed between routine biennial eye exams
+    unless: The patient completely terminated care with the provider and had zero subsequent recurring exams under the plan.
+    instead: Audit the full continuum of recurring eye exams, optical-plan renewals, and shared-provider treatment records before asserting a limitations bar.
     why: "Where a patient receives recurring routine eye examinations every two years from the same optical-services provider under a continuing group contract, the provider may not have 'discontinued treating or otherwise serving' the patient after the missed-referral exam, causing an appellate reversal of a limitations dismissal"
     proof: Morgan v. Taylor, 434 Mich. 180, 451 N.W.2d 852 (Mich. 1990) (reversing Court of Appeals limitations bar)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Placing endosseous dental implants in dense cortical Bone Type I (e.g., mandibular site #19) during osteotomy seating."
+    cue: Insertion torque surges toward 45 N.cm during seating in dense mandibular cortex with an implant not cleared for Type I.
     forbid: NEVER equate high insertion torque (e.g., 45 N.cm) with osseointegration safety when placing an implant design not indicated for Bone Type I.
+    unless: The chosen implant design and dense-bone osteotomy/tap sequence are explicitly cleared for Bone Type I.
+    instead: Select an implant macro-design indicated for Bone Type I, execute dense-bone osteotomy and bone-tap steps, and keep torque within specified limits.
     why: Dense Type I cortical bone has sparse vascularity and low compliance; driving an unindicated thread/macro geometry to 45 N.cm crushes osteocytes and compresses cortical capillaries, producing localized avascular necrosis and early non-osseointegration within 1 month despite strong initial mechanical lock.
     proof: "FDA MAUDE 3008261720-2020-02073 (Neodent - JJGC S.A. endosseous dental implant): installed in intraoral region #19 in a patient with Bone Type I using an implant design not recommended for that bone quality; despite achieving 45 N.cm primary stability, non-osseointegration occurred 1 month post-insertion."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10002017
@@ -37,7 +44,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When using facial mist sprays or rosewater mists onto the face for perceived hydration or refreshment.
+    cue: Skin feels tighter, drier, or mildly irritated 10-15 minutes after air-drying a water or rosewater facial mist.
     forbid: DO NOT mist plain water or rosewater facial sprays onto bare skin and let them air-dry without immediately sealing them beneath a moisturizer.
+    unless: An occlusive or humectant-sealing moisturizer is layered over the damp skin immediately before evaporation.
+    instead: Apply facial mists only on damp skin immediately followed by an emollient or occlusive moisturizer, and skip fragranced rosewater on sensitive skin.
     why: As sprayed water evaporates from the skin surface, it draws additional moisture out of the stratum corneum—making skin drier and more irritated—while rosewater leaves behind non-evidence-based fragrance components that frequently provoke contact irritation.
     proof: "Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) explains that sprayed water evaporates and draws water out of the skin while rosewater acts like irritating perfume, warning that even moisturizing active sprays must be locked under a moisturizer."
     src: https://www.youtube.com/watch?v=zUVMTFmAg_s
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Bilateral acute ocular pain, blurred vision, shallow anterior chamber without iris bombe, and acute myopic shift (up to -17 D) peaking ~2 weeks after starting or escalating topiramate.
+    cue: Bilateral shallow anterior chambers and -5 D to -17 D acute myopic shift appear ~2 weeks after starting topiramate without iris bombe.
     forbid: NEVER treat topiramate- or sulfonamide-induced bilateral acute angle-closure glaucoma with pilocarpine or laser peripheral iridotomy (LPI).
+    unless: Slit-lamp and UBM confirm unilateral pupillary block with iris bombe in a patient not taking sulfa-class drugs.
+    instead: Stop topiramate/sulfonamide immediately, give cycloplegics (atropine/cyclopentolate) to shift the lens-iris diaphragm back, plus aqueous suppressants and steroids.
     why: Topiramate triggers an idiosyncratic ciliochoroidal effusion and ciliary body edema that pushes the entire lens-iris diaphragm forward without pupillary block; pilocarpine contracts the ciliary muscle, relaxing zonules and driving the lens-iris diaphragm even further forward to worsen angle crowding and spike IOP, while LPI fails because pupillary block is absent.
     proof: Systematic review of 73 publications / 77 TiAAC cases (PMC9333044, 2022) found 75.3% female, mean age 34.88 ± 11.21 years, mean onset 14.1 ± 31.5 days (59.7% migraine), with 10.4% (8/77) subjected to ineffective LPI; AAO EyeNet (Oct 2020) notes myopic shifts up to -17 D; Magera et al. (Cesk Slov Oftalmol, 2022, PMID 35760585) reported a 51-year-old failing pilocarpine, osmotics, and LPI until topiramate cessation plus cycloplegics and steroids normalized IOP.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9333044/
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Post-ocular surgery, persistent epithelial defect, severe dry eye, or neurotrophic cornea where topical NSAIDs are chosen to avoid steroid-induced IOP elevation or cataract.
+    cue: Patient reports strangely decreasing eye pain while slit-lamp exam shows a persistent epithelial defect or stromal thinning.
     forbid: NEVER prescribe prolonged topical ophthalmic NSAIDs (ketorolac, diclofenac, bromfenac, nepafenac) as a steroid-sparing drop on compromised or neurotrophic corneas.
+    unless: The corneal epithelium is intact with normal corneal sensation and NSAID duration remains within labeled post-op limits.
+    instead: Discontinue topical NSAIDs on epithelial defects or neurotrophic corneas, treat pain with oral analgesics, and use preservative-free lubricants.
     why: Topical NSAIDs reduce corneal sensitivity (masking early pain), inhibit epithelial repair, and promote stromal matrix degradation—compounded by elevated formulation pH and benzalkonium chloride (BAK) added for corneal penetration—culminating in silent corneal ulceration and full-thickness corneal melting.
     proof: Dang, Riaz & Karamichos (Drugs, 2022, PMC8843898, citing Lin et al., Arch Ophthalmol, 2000;118:1129–1132 and Aragona et al., Eye, 2000) document corneal sensitivity loss, ulceration, and postoperative corneal melting associated with topical ketorolac and diclofenac on compromised ocular surfaces.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC8843898/
@@ -70,7 +86,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Immediately post-emesis (hyperemesis, bulimia, GERD) or after drinking acidic citrus juice or carbonated beverages when patients feel rough or sour film on enamel.
+    cue: Smooth, glossy cupped enamel surfaces or incisal translucency progress alongside post-reflux brushing habits.
     forbid: NEVER brush teeth immediately after vomiting, gastric reflux, or acidic citrus/soda intake in an effort to scrub the acid off the teeth.
+    unless: Toothbrushing occurs prior to the acid challenge or after targeted fluoride remineralization and acid neutralization.
+    instead: Rinse immediately with plain water, baking soda solution, or fluoride mouthwash after emesis or acid intake, and brush before acidic meals instead.
     why: Acid demineralizes and softens the outer 2–5 µm of enamel and dentin; immediate mechanical toothbrush abrasion strips off that softened mineral matrix before saliva can buffer and stabilize it, multiplying enamel wear ~2.8-fold and dentin wear ~3.7-fold compared to brushing prior to the acid challenge.
     proof: Wiegand, Egert & Attin (Am J Dent, Feb 2008;21(1):13–16, PMID 18435369) 14-day crossover in-situ study (n=10) measured mean enamel wear of 6.4 ± 3.0 µm when brushed after acid erosion vs 2.3 ± 1.0 µm when brushed before, and dentin wear of 15.3 ± 6.8 µm after vs 4.1 ± 1.6 µm before.
     src: https://pubmed.ncbi.nlm.nih.gov/18435369/
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Counseling patients with frequent dietary acid intake or GERD that simply delaying brushing by 30–60 minutes neutralizes brushing abrasion without pre-acid fluoride or acid reduction.
+    cue: Erosive cupping and dentin sensitivity worsen despite strict patient adherence to waiting 30-60 minutes after acidic drinks.
     forbid: DO NOT rely solely on waiting 30–60 minutes after consuming acidic foods or drinks before toothbrushing as an effective stand-alone prevention against erosive tooth wear.
+    unless: The 30-60 minute wait is paired with acid neutralization, fluoride/stannous protection, and reduced acid frequency.
+    instead: Prescribe pre-acid stannous/fluoride toothpaste, dietary acid reduction, and immediate neutralizing rinses rather than relying solely on brushing delay.
     why: Waiting 30–60 minutes in saliva fails to re-harden the acid-softened enamel surface enough to resist toothbrush abrasion, so standard post-acid waiting advice alone yields no statistically significant reduction in erosive tooth wear compared with immediate brushing.
     proof: SBU Enquiry Service report ut202216 (Jun 2022), evaluating Hong et al. (Clin Oral Investig, 2020;24(12):4169–4183, 6 human enamel studies), reported waiting 30–60 minutes in saliva (5 studies) produced a non-significant SMD of −0.15 (95% CI, −0.54 to 0.24) vs immediate brushing.
     src: https://www.sbu.se/en/publications/responses-from-the-sbu-enquiry-service/toothbrushing-and-erosive-tooth-wear/
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Pre-operative dental planning in patients with >3–4 years of bisphosphonate therapy or when comparing perioperative cessation timing for bisphosphonates versus denosumab.
+    cue: Pre-op dental chart schedules a 2-3 month bisphosphonate pause expecting jaw bone remodeling to normalize before extraction.
     forbid: "NEVER rely on a short 2–3 month bisphosphonate \"drug holiday\" to clear jaw bone before surgery, or equate denosumab's washout window with bisphosphonate persistence."
+    unless: The antiresorptive is denosumab (not a bisphosphonate), where a ~6-month dosing window allows predictable clearance.
+    instead: Perform atraumatic surgery with primary closure and antiseptic/antibiotic coverage based on cumulative exposure rather than relying on short drug holidays.
     why: Although 95% of unbound bisphosphonate is excreted within hours, bone-bound bisphosphonate locks into hydroxyapatite with a skeletal half-life exceeding a decade—so brief drug holidays fail to reverse jaw suppression while risking fractures—whereas denosumab does not bind bone and clears within ~6 months.
     proof: AlRowis et al. (Saudi Dent J, Mar 2022, PMC9346931, citing Lombard et al. 2016, Favia et al. 2018, Ruggiero et al. 2014, Yamashita & McCauley 2012) document bisphosphonate bone half-life >10 years vs ~6-month denosumab clearance and conclude clinical evidence supporting drug holidays for MRONJ prevention remains inadequate.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9346931/
@@ -103,7 +128,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Thick scaly plaque psoriasis where salicylic acid is added to boost drug penetration alongside vitamin D3 analogs or prior to UVB/PUVA phototherapy sessions.
+    cue: Psoriasis plaques fail to clear on compounded calcipotriol + salicylic acid, or UV sessions fail to achieve expected erythema.
     forbid: NEVER co-apply topical calcipotriol (calcipotriene) with salicylic acid or acidic ammonium lactate, nor apply salicylic acid before UV phototherapy.
+    unless: The keratolytic is non-acidic (such as urea) verified compatible with calcipotriol and applied only post-phototherapy.
+    instead: Separate application schedules completely (e.g., morning salicylic acid washed off before evening calcipotriol) and apply salicylic acid strictly after phototherapy.
     why: Unlike topical corticosteroids whose penetration salicylic acid enhances, calcipotriol is acid-labile and rapidly degrades upon contact with acidic keratolytics (salicylic acid, ammonium lactate); applied before phototherapy, salicylic acid acts as a UV filter that blocks therapeutic ultraviolet penetration.
     proof: Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) and DermNet NZ CME (Topical therapy for psoriasis) specify that calcipotriene is chemically degraded by 6% salicylic acid, 12% ammonium lactate, and hydrocortisone-17-valerate ointment, and that salicylic acid blocks UV light and must be applied after phototherapy.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/
@@ -116,6 +144,7 @@ walls:
     geo: global
     role: endodontist
     if: Sequentially irrigating a root canal with sodium hypochlorite (NaOCl) and chlorhexidine (CHX) during endodontic chemo-mechanical preparation
+    cue: Clear irrigating solution turns cloudy orange-brown at the canal orifice the moment chlorhexidine hits residual bleach.
     forbid: NEVER introduce chlorhexidine directly into a root canal containing residual sodium hypochlorite without an intermediate neutralizing flush
     unless: Single-irrigant protocols using NaOCl and EDTA alone (note EDTA + CHX also forms a white salt precipitate, requiring an intermediate saline/water rinse)
     instead: Flush copiously with sterile saline or distilled water, neutralize with sodium thiosulfate or absolute alcohol, and blot-dry the canal with paper points before introducing CHX
@@ -131,6 +160,7 @@ walls:
     geo: global
     role: dentist
     if: Using an etch-and-rinse (total-etch) adhesive system after rinsing phosphoric acid etchant off exposed coronal or cavity dentin
+    cue: Etched dentin surface loses its glossy wet sheen and turns chalky white under prolonged air-syringe blasting.
     forbid: NEVER blast phosphoric-acid-etched dentin bone-dry with the air syringe until it looks chalky and desiccated before applying primer
     unless: Enamel-only margins (which require thorough drying to check frostiness) or universal/self-etch adhesives used in strict self-etch mode without phosphoric acid on dentin
     instead: Blot-dry gently with a damp cotton pellet, microbrush, or high-volume suction held off the surface to leave visibly glistening moist dentin (or use ethanol wet-bonding) before priming
@@ -146,6 +176,7 @@ walls:
     geo: global
     role: dentist
     if: Taking a polyvinyl siloxane (VPS / addition silicone) final crown, bridge, or veneer impression or manipulating retraction cords beforehand
+    cue: Tray impression shows smeared, tacky unpolymerized spots along margins wherever gloved fingers touched putty or cord.
     forbid: NEVER handle polyvinyl siloxane (VPS) putty, retraction cords, or prepared teeth while wearing natural rubber latex gloves—even briefly or after washing gloved hands
     unless: Polyether or condensation silicone impression materials (which do not rely on a platinum hydrosilation catalyst) or full digital intraoral optical scanning
     instead: Switch to sulfur-free nitrile or vinyl gloves (or use a polyethylene over-glove) during tooth/cord handling and putty mixing, and thoroughly clean preps if latex contact occurred
@@ -161,6 +192,7 @@ walls:
     geo: global
     role: dentist
     if: Placing a temporary crown, onlay, or provisional restoration on a vital tooth scheduled for definitive adhesive resin bonding or composite core build-up
+    cue: Provisional chart specifies ZOE temporary cement on a tooth scheduled for adhesive ceramic or composite resin bonding.
     forbid: NEVER cement a provisional crown or inlay with eugenol-containing zinc oxide (ZOE) cement when the definitive restoration will use adhesive resin cement or composite bonding
     unless: Definitive cementation using non-resin conventional luting cements (such as zinc phosphate or conventional glass ionomer) on retentive full-coverage preparations
     instead: Use eugenol-free zinc oxide or resin-based temporary cement; if a ZOE provisional was previously placed elsewhere, air-abrade the dentin with aluminum oxide (Al2O3) and acid-condition before bonding
@@ -176,6 +208,7 @@ walls:
     geo: global
     role: dentist
     if: Preparing for or delivering a definitive ceramic, zirconia, or implant-supported crown or posterior restoration
+    cue: Articulating paper shows heavy blue smear marks on non-working cuspal inclines when the patient slides jaw laterally.
     forbid: NEVER check only static maximum intercuspation (MI) after numbing the patient or skip excursive and protrusive checks on rigid ceramic or implant crowns
     unless: Provisional restorations deliberately taken completely out of functional occlusion, or bilateral balanced full-denture occlusal schemes
     instead: Map baseline MIP and eccentric contacts with articulating paper BEFORE administering local anesthesia, then verify MIP plus lateral excursive and protrusive movements with thin (8-40 um) articulating film or Arti-Spray until all premature contacts are eliminated
@@ -191,6 +224,7 @@ walls:
     geo: global
     role: ophthalmologist
     if: Managing elevated intraocular pressure in a patient presenting with traumatic hyphema (blood in the anterior chamber)
+    cue: Traumatic hyphema patient of African or Mediterranean descent shows spiking IOP before a sickle screen is ordered.
     forbid: NEVER administer carbonic anhydrase inhibitors (acetazolamide, methazolamide, dorzolamide, or brinzolamide) or aggressive systemic hyperosmotics to lower IOP in a traumatic hyphema patient before ruling out sickle cell disease or sickle cell trait.
     unless: Confirmed negative sickle cell status in a patient without hemoglobinopathy risk.
     instead: Order a rapid sickle cell screen (and hemoglobin electrophoresis if positive) immediately; use topical beta-blockers or alpha-2 agonists (in patients >2 years) first, and intervene with surgical washout earlier (even IOP >24 mmHg for 24 hours) in sickle-positive patients.
@@ -206,6 +240,7 @@ walls:
     geo: global
     role: ophthalmologist
     if: Treating congenital glaucoma, infantile ocular hypertension, or post-pediatric-cataract IOP spikes in patients under 2 years old
+    cue: Pediatric chart for an infant under age two includes brimonidine drops on the post-op or glaucoma order set.
     forbid: NEVER prescribe or instill topical brimonidine tartrate (alone or in fixed combinations) in neonates, infants, or young children under 2 years of age.
     unless: Older pediatric patients (>2-6 years and >20 kg per regional labeling) monitored closely when first-line therapies fail.
     instead: Use topical beta-blockers with nasolacrimal punctal occlusion, topical carbonic anhydrase inhibitors, or prompt angle surgery (goniotomy/trabeculotomy) rather than alpha-2 agonists in infants.
@@ -221,6 +256,7 @@ walls:
     geo: global
     role: ophthalmologist
     if: Evaluating an older adult (>50 years) with sudden monocular vision loss, arteritic AION, jaw claudication, scalp tenderness, or elevated ESR/CRP
+    cue: Patient over 50 with jaw claudication and elevated ESR/CRP leaves clinic without same-day steroids pending biopsy.
     forbid: NEVER withhold or delay high-dose systemic corticosteroids while waiting to schedule or obtain pathology results from a temporal artery biopsy when Giant Cell Arteritis is clinically suspected.
     unless: An alternative non-ischemic etiology definitively proven before steroid administration.
     instead: Administer high-dose IV methylprednisolone (or high-dose oral prednisone) immediately the same day GCA is suspected, then perform the temporal artery biopsy within 1-2 weeks while inflammatory histology remains readable.
@@ -234,7 +270,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Early-adulthood myopes reporting transient rainbows/halos or brief blurring during exercise or dim ambient lighting.
+    cue: Young myopic adult describes transient rainbow halos or blurred vision specifically after exercise or entering dark rooms.
     forbid: NEVER dismiss exercise- or dim-light-induced halos around bright lights in young myopic adults as benign refractive glare.
+    unless: Same-day slit-lamp, gonioscopy, and IOP measurements rule out pigment dispersion, corneal edema, and angle closure.
+    instead: Perform prompt gonioscopy, dilated exam for Krukenberg spindles or iris transillumination, and diurnal/post-exercise IOP checks in young myopes with halos.
     why: Acute intraocular pressure spikes in melanin-dispersion syndrome or angle-closure attacks overpower corneal endothelial drainage, forcing fluid into the stroma (intracorneal edema) so displaced matrix fibers disperse light—often serving as the sole early symptom before glaucomatous optic nerve damage.
     proof: "MedicalSciences.SE #663: melanin-dispersion syndrome (MDS) in early-adulthood myopes presents with exercise- or dim-light-triggered IOP spikes, intracorneal edema, and halos."
     src: https://medicalsciences.stackexchange.com/questions/663/when-someone-with-glaucoma-sees-rainbows-around-lights-what-exactly-is-happenin
@@ -245,7 +284,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Newly dispensed astigmatic spectacles causing trapezoidal warping, tilted surfaces, eye strain, and headache that vanish monocularly and persist past hours of wear.
+    cue: Trapezoidal monitor warping or tilted desk distortion vanishes instantly whenever the patient covers either eye.
     forbid: NEVER tell a patient with persistent binocular geometric distortion in new astigmatism glasses to wait days to adapt before checking the lenses.
+    unless: Lensometry confirms exact Rx cylinder, axis, and PD within ANSI tolerance and spatial distortion resolves rapidly.
+    instead: Verify dispensed cylinder, axis, pupillary distance, and pantoscopic tilt immediately on a lensometer against the prescription and remake mismatched lenses.
     why: Even a 0.25 D cylinder fabrication error in one eye (-0.50 vs -0.25 OS) induces asymmetric meridional magnification and binocular spatial distortion that disappears when covering either eye and will not resolve through neuroadaptation until the lens is remade to Rx.
     proof: "MedicalSciences.SE #3161 (\"Astigmatism eyeglass lenses -- how much distortion is normal?\"): OS cylinder fabricated at -0.50 instead of prescribed -0.25 caused trapezoidal monitor distortion and 30-degree desk tilt."
     src: https://medicalsciences.stackexchange.com/questions/3161/astigmatism-eyeglass-lenses-how-much-distortion-is-normal
@@ -256,7 +298,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Sustained short-distance screen reading in individuals at risk of myopia onset or progression.
+    cue: Rapid myopic progression or eye strain correlates with long daily hours of close-range dark-on-white text reading.
     forbid: NEVER default to prolonged near-distance reading of dark text on bright white backgrounds when dark-mode contrast polarity is available.
+    unless: Reading occurs at extended viewing distances or in balanced high-ambient daylight with minimal sustained near screen work.
+    instead: Switch prolonged near-distance screen reading to light-on-dark (dark mode) polarity, increase viewing distance, and take regular far-focus breaks.
     why: "Predominantly light surfaces with dark text asymmetrically overstimulate specific retinal pathways compared to balanced natural scenes, driving front-to-back axial elongation of the eyeball and myopic misfocusing, whereas light-on-dark (\"dark mode\") polarity substantially reduces retinal overstimulation."
     proof: "\"Reading and Myopia: Contrast Polarity Matters\" cited in MedicalSciences.SE #26217 (\"sitting close to a screen regularly can cause short-sightedness\")."
     src: https://medicalsciences.stackexchange.com/questions/26217/is-the-common-saying-that-sitting-close-to-a-screen-regularly-can-cause-short-si
@@ -267,7 +312,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "Undergoing subjective phoropter refraction where the clinician compares lens options ('better one or two') to finalize glasses power."
+    cue: Patient hesitates on lens comparisons noting letters look smaller and darker while the phoropter adds minus power.
     forbid: "DO NOT stay silent during the 'better one or two' refraction test if lens choices make the letters look smaller and darker; report that perceptual shift immediately."
+    unless: Objective cycloplegic refraction is used to lock baseline sphere without subjective accommodation bias.
+    instead: Coach patients before refraction to speak up immediately whenever lens choices look smaller and darker rather than clearer, preventing over-minusing.
     why: Letters appearing smaller and darker indicates the clinician is giving you too much lens power; failing to speak up results in an over-powered glasses prescription when less power was actually needed.
     proof: "Dr. Joseph Allen (Doctor Eye Health) in '7 Eye Exam Tips for Better Vision, Glasses and Overall Experience [part 1]' calls this an insider refraction pro tip because smaller, darker letters signal excess power."
     src: https://www.youtube.com/watch?v=UfG6lmMUQUg
@@ -278,7 +326,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When selecting moisturizers for the cheeks and periorbital area in a daily skincare regimen.
+    cue: Recurrent scaly eyelid irritation persists even though complex facial moisturizers are applied only to the cheeks.
     forbid: DO NOT rely on separate dedicated eye creams as a safety boundary against facial moisturizer migration, and DO NOT use overly complex multi-ingredient facial moisturizers if prone to eyelid irritation.
+    unless: "A dedicated eye product delivers a specific tolerated active proven non-irritating on that patient's eyelids."
+    instead: Apply a single minimal-ingredient, fragrance-free facial moisturizer across cheeks and periorbital skin instead of layering separate complex eye creams.
     why: Topical products do not respect anatomical boundaries between the cheek and eye—they migrate onto the eyelids—so a separate eye cream is redundant, while a heavy multi-ingredient facial moisturizer will transfer and irritate sensitive eyelid skin.
     proof: "Dr Dray ('10 Skin care PRODUCTS I DON'T USE', part 1) calls dedicated eye creams a gimmick because facial moisturizer does not stay glued in place and transfers onto eyelids anyway, making a minimal-ingredient facial moisturizer sufficient."
     src: https://www.youtube.com/watch?v=zUVMTFmAg_s
@@ -289,7 +340,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Prolonged (months to years) use of 2–5% hydroquinone on photo-exposed cheeks, forehead, or chin where hyperpigmentation Paradoxically darkens into coalescing reticulate pin-head macules.
+    cue: Treated melasma stops fading and develops fine, coalescing slate-brown or blue-black pin-head macules on sun-exposed cheeks.
     forbid: NEVER continue or escalate topical hydroquinone concentration when treated facial melasma develops progressive speckled blue-black or slate-brown darkening.
+    unless: Serial dermoscopy confirms uniform lightening without slate-gray pin-head macules during short (<3 month) supervised cycles.
+    instead: Stop hydroquinone immediately at the first sign of blue-black or slate-gray macules, confirm via dermoscopy/biopsy, and switch to strict sunscreen plus non-HQ brighteners.
     why: Chronic hydroquinone inhibits dermal homogentisic acid oxidase, accumulating homogentisic acid that polymerizes into insoluble ochre deposits irreversibly bound to dermal collagen—producing permanent exogenous ochronosis that mimics worsening melasma and traps patients into applying more hydroquinone.
     proof: Gandhi, Verma & Naik (Indian J Dermatol, Sep 2012;57(5):394–395, PMC3482806) reported biopsy-proven dermal banana-shaped ochre deposits in a 50-year-old woman after prolonged 2–5% hydroquinone use, demonstrating extended duration—even at 2% OTC strength—causes exogenous ochronosis.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3482806/
@@ -300,7 +354,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patient with personal history of psoriasis presenting with acute generalized erythema and sterile pustules misattributed to acute generalized exanthematous pustulosis (AGEP).
+    cue: Lakes of sterile pustules erupt violently across erythematous skin within days of tapering oral or pulse corticosteroids.
     forbid: NEVER treat psoriasis flares or unbiopsied acute pustular eruptions mimicking AGEP with systemic pulse or oral corticosteroids.
+    unless: Histopathology and drug-exposure timeline definitively confirm AGEP and exclude personal or family psoriasis history.
+    instead: Biopsy and check psoriasis history first; stop systemic steroids if psoriasis is present and treat generalized pustular flares with acitretin, cyclosporine, or biologics.
     why: Systemic corticosteroids suppress psoriatic plaques transiently while destabilizing IL-36/neutrophil inflammatory control; tapering or withdrawing prednisone triggers violent rebound into life-threatening Generalized Pustular Psoriasis (von Zumbusch) with lakes of pus and systemic toxicity, tempting clinicians to re-escalate steroids in a vicious cycle.
     proof: Westphal et al. (An Bras Dermatol, Sep 2016;91(5):664–666, PMC5087232) documented a 70-year-old woman with prior palmoplantar psoriasis misdiagnosed with AGEP and treated with pulse steroids then oral prednisone up to 80 mg/day who suffered severe GPP rebound with lakes of pus on every taper until steroids were stopped and acitretin 30 mg/day induced complete regression.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5087232/
@@ -313,6 +370,7 @@ walls:
     geo: global
     role: ophthalmologist
     if: Conducting preoperative cataract assessment or preparing the operating tray for phacoemulsification
+    cue: Pre-op med reconciliation lists only current drugs and never asks an older male patient about past Flomax/tamsulosin use.
     forbid: NEVER schedule or start cataract phacoemulsification without specifically screening for both current and historical lifetime exposure to tamsulosin (Flomax) or other alpha-1A adrenergic antagonists.
     unless: Patients confirmed never exposed to systemic alpha-1 adrenergic antagonists or similar atypical antipsychotics.
     instead: Ask patients directly by brand/generic name about prostate or urinary medications taken even years prior (since stopping tamsulosin does NOT reverse dilator muscle atrophy), and pre-stage intracameral phenylephrine/epinephrine, cohesive OVD, iris hooks, or pupil expansion rings.
@@ -328,6 +386,7 @@ walls:
     geo: global
     role: dermatologist
     if: Infiltrating lidocaine with epinephrine prior to delicate facial dermatologic surgery, blepharoplasty, or Mohs reconstruction
+    cue: Skin blanches right at the injection wheel while brisk bright-red capillary oozing persists 3-7 minutes post-infiltration.
     forbid: NEVER incise at 2-3 minutes just because lidocaine analgesia has set in—or assume maximal epinephrine vasoconstriction has already peaked by 7 minutes—when performing facial flaps, Mohs stages, or excisions needing a bloodless field.
     unless: Rapid minor punch biopsies or urgent hemostatic procedures where surgical delay outweighs field visualization.
     instead: "Inject local anesthetic 15-25 minutes before incising (e.g., before prepping/draping or while completing another room's check) so cutaneous hemoglobin drops to its true vasoconstriction nadir before the first cut."

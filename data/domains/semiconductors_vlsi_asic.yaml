@@ -1,5 +1,6 @@
 domain: semiconductors_vlsi_asic
 pillar: 01-computing-and-math
+env: kind
 title: Semiconductors, VLSI & ASIC Tape-Out
 focus: CDC metastability, hold-time violations, antenna effect, electromigration & yield
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Adding circuit-level physical security primitives to constrained FPGA or ASIC designs (such as Xilinx Spartan-6 targets) facing both power SCA and fault/Trojan threats.
+    cue: Separate SCA masking logic and fault detectors duplicate routing congestion while leaving unmonitored clock-grid or power-domain gaps.
     forbid: Do NOT implement fault-injection detection and power side-channel masking as separate, single-vector hardware countermeasures when securing FPGA/ASIC cryptographic circuits.
+    unless: Area and power budgets allow independent, formally verified dual-rail masking and glitch detectors with full spatial sensor coverage.
+    instead: Deploy an integrated Programmable Ring Oscillator grid to simultaneously detect EM or voltage faults via frequency shifts and randomize power draw.
     why: Developing disjoint per-vector countermeasures incurs separate design and hardware costs without unified spatial-temporal visibility, whereas an integrated PRO grid simultaneously monitors on-chip power-network frequency anomalies across space/time and randomizes power draw to mask cipher execution at low cost.
     proof: "In 'Programmable RO (PRO): A Multipurpose Countermeasure against Side-channel and Fault Injection Attack' (arXiv:2106.13784v1), a Xilinx Spartan-6 FPGA prototype demonstrates that a single on-chip grid of Programmable Ring Oscillators (PROs) detects EM fault injection, power glitches, and hardware Trojans in time and location via RO frequency monitoring while also injecting random frequency-switching power noise that significantly reduces cipher side-channel leakage."
     src: http://arxiv.org/abs/2106.13784v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: During out-of-order or speculative processor execution crossing privilege or bounds-check boundaries.
+    cue: RTL allows cache line allocation signals to assert before MMU permission validation or branch-resolution retirement confirms authorization.
     forbid: NEVER allow speculative execution or branch prediction to populate microarchitectural caches before architectural access checks resolve.
+    unless: Both speculative branch paths share identical security domains and privilege levels with zero cross-context microarchitectural state sharing.
+    instead: Gate speculative cache fills behind resolved privilege and bounds checks or isolate transient reads in a non-shared speculative buffer cleared on squash.
     why: Transient instructions fetch restricted data into shared CPU caches before mispredicted or faulted checks roll back architectural state, enabling cache-timing recovery.
     proof: CWE-1037 (CVE-2017-5715, CVE-2017-5753 Spectre; CVE-2017-5754 Meltdown)
     src: https://cwe.mitre.org/data/definitions/1037.html
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When processors allow OS or local software access to DVFS voltage controls or power-reporting interfaces like RAPL.
+    cue: User-space MSRs or sysfs knobs accept sub-nominal voltage offsets or expose sub-millisecond per-core energy deltas during crypto loops.
     forbid: NEVER expose unvalidated software interfaces to hardware voltage/frequency scaling or fine-grained energy telemetry counters.
+    unless: Voltage and telemetry interfaces are accessible only in single-tenant bare-metal debug mode with hardware-enforced enclave isolation.
+    instead: Restrict DVFS controls to signed firmware enforcing verified voltage-frequency guardbands and quantize or noise-pad unprivileged energy counters.
     why: Software-induced undervolting triggers deterministic computation faults inside privileged enclaves, while fine-grained power telemetry leaks cryptographic secrets.
     proof: CWE-1256 (CVE-2019-11157 Plundervolt; CVE-2020-8694 and CVE-2020-8695 PLATYPUS RAPL leak)
     src: https://cwe.mitre.org/data/definitions/1256.html
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When a speculative CPU pipeline triggers a fault, microcode assist, or load-value speculation that aborts and squashes architectural state.
+    cue: Dependent speculative loads consume load-buffer or fill-buffer entries before fault/assist clear signals zero the stale data payload.
     forbid: NEVER leave dirty microarchitectural buffer state uncleared across incorrect microcode assists or transient execution rollbacks.
+    unless: Execution stays strictly within a single trust domain with SMT disabled and no untrusted code sharing the pipeline.
+    instead: Flush microarchitectural fill, load, and store buffers on every pipeline squash, fault, or microcode assist and gate transient forwarding on valid permissions.
     why: Unsanitized internal buffers persist after pipeline squash, letting transient dependent instructions sample stale values (e.g., via Load Value Injection) and leak them over a side-channel.
     proof: "CWE-1342 (CVE-2020-0551: Load Value Injection via transient execution and uncleared microarchitectural state after microcode assists)"
     src: https://cwe.mitre.org/data/definitions/1342.html
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When a processor executes speculatively past faulting loads, TSX aborts, or across user/kernel/enclave boundaries sharing L1D or fill buffers.
+    cue: Speculative load pipelines issue L1D tag/data lookups concurrently with TLB permission checks without suppressing dependent forward paths.
     forbid: NEVER permit transient, non-architectural execution paths to bypass page-table or enclave privilege checks when reading shared caches like L1D.
+    unless: Cache partitioning or core dedication prevents any untrusted context from co-residing or timing the same L1D and fill buffers.
+    instead: Block L1D and fill-buffer reads on pending fault or permission checks and flush L1D state across privilege, enclave, and VM domain transitions.
     why: Even though the faulting instruction never retires, transient dependent operations fetch restricted data from the shared cache and encode its value into microarchitectural cache-line state.
     proof: CWE-1421 (CVE-2017-5715 user-mode transient access to L1D kernel data; CVE-2018-3615 SGX enclave L1D leak; CVE-2019-1135 TSX Asynchronous Abort)
     src: https://cwe.mitre.org/data/definitions/1421.html
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When designing a multi-manager shared on-chip bus interconnect where an untrusted or buggy manager can stall write-data beats.
+    cue: Interconnect forwards AWVALID/AWREADY downstream while WVALID remains low, leaving shared subordinate write channels pinned indefinitely.
     forbid: NEVER speculatively propagate an AXI write request downstream before write data reception or completion timeouts are guaranteed on a shared bus.
+    unless: Every connected manager is a formally verified trusted master guaranteed never to stall between AWVALID and WLAST completion.
+    instead: Buffer complete AXI write-data bursts before issuing downstream write addresses or enforce bounded subordinate write-data timeouts with error isolation.
     why: Forwarding the write address phase without bounded write-data completion lets a single stalled manager occupy downstream subordinate channels and deadlock or stall the entire shared bus.
     proof: "CWE-1476 ([REF-1586]: commercial AXI interconnect IPs allow a manager to stall the shared bus via uncompleted speculative write propagation)"
     src: https://cwe.mitre.org/data/definitions/1476.html
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When determining via-stitching spacing, stackup shielding needs, or cable resonance frequencies for low-clock-rate digital designs.
+    cue: Datasheet lists a modest 10 MHz clock rate while IBIS V-t tables show sub-nanosecond rise times on fast CMOS output buffers.
     forbid: "NEVER estimate a PCB's highest harmonic frequency or EMI risk from its clock rate (such as 10 MHz) instead of checking the IC's edge rise/fall time in IBIS or SPICE models."
+    unless: Series damping resistors or programmable slew-rate controls demonstrably slow actual driver edge transitions across all PVT corners.
+    instead: Extract actual output edge rise and fall times from IBIS or SPICE models and calculate EMI bandwidth and stitching spacing from 0.35 divided by rise time.
     why: Fast silicon edge rates dictate harmonic content regardless of clock frequency; a 500 ps rise/fall time found in an IBIS or SPICE model injects 1 GHz harmonic energy into every switching signal even when the clock runs at only 10 MHz.
     proof: "Rick Hartley recounting consulting cases to Robert Feranec where '10 MHz' boards failed 1 GHz EMI because IBIS/SPICE models revealed 500 ps rise times."
     src: https://www.youtube.com/watch?v=52fxuRGifLU
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When routing signals or designing ground planes for circuits operating at AC frequencies from a couple of kilohertz upward.
+    cue: Signal traces cross splits, slots, or antipad voids in the adjacent ground plane along the straight-line path between driver and receiver.
     forbid: DO NOT assume AC return currents above a couple of kilohertz take the shortest straight-line geometric path across a ground plane instead of tracking directly underneath the forward signal trace.
+    unless: Signal frequency is strictly DC or sub-kilohertz where trace inductive reactance is negligible compared to plane sheet resistance.
+    instead: Maintain a continuous, unbroken reference ground plane directly beneath all AC signal traces and route return-via pairs beside every layer transition.
     why: At AC frequencies above a few kilohertz, return current concentrates directly beneath the forward trace on the adjacent reference plane rather than taking the shortest point-to-point path; obstructing or splitting the plane under the trace forces large loop areas that ruin signal integrity and radiate EMI.
     proof: "Phil's Lab #56 (PCB Stack-Up and Build-Up), golden rule on AC return current behavior starting around a couple of kilohertz vs. DC shortest-path intuition."
     src: https://www.youtube.com/watch?v=QAOEtfvCaMw
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Routing high-current or critical signals on a multi-layer stack-up with multiple ground planes (e.g., L2 and L4) below the trace, even without changing the primary reference plane.
+    cue: Stackup places multiple ground planes under a high-speed route with stitching vias placed only sparsely at board perimeters.
     forbid: DO NOT assume high-frequency return current is confined solely to the single nearest adjacent ground plane when multiple ground planes exist underneath a signal layer.
+    unless: Electromagnetic field simulation confirms negligible current coupling onto deeper ground planes across the entire signal bandwidth.
+    instead: Place dense ground-stitching vias tying L2 and L4 planes together along critical signal corridors and near every signal layer transition.
     why: Even when a signal stays on L1 and L3 sharing L2 as its primary reference plane, Keysight ADS current-density results show non-zero return current also coupling onto the deeper L4 ground plane, leaving secondary return paths unmanaged if L2 and L4 are never stitched.
     proof: Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS simulation of L1-to-L3 routing over L2 GND showing unexpected return current density also flowing on the deeper L4 ground plane.
     src: https://www.youtube.com/watch?v=nPx2iqmVAHY
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Designing ultra-critical signal routes that require near-total confinement of return currents without leakage into surrounding ground plane areas.
+    cue: Field solver plots show return current fanning across the reference plane away from the trace despite a cluster of 6 vias at the layer change.
     forbid: DO NOT expect adding a cluster of extra stitching vias solely at a single layer-change point (e.g., 6 vias instead of 1) to eliminate all plane-wide return-current spreading for ultra-critical traces; pair flanking ground tracks with dense ground vias along the path instead.
+    unless: Full-wave 3D EM extraction shows plane spreading stays below the crosstalk and emission budget with transition-only vias.
+    instead: Co-route flanking ground guard tracks tied to the reference planes with dense stitching vias spaced along the entire ultra-critical signal path.
     why: Adding 6 vias purely at the transition gives only marginal improvement over 1 via; without co-routed ground tracks and dense ground vias flanking the signal trace, residual return currents still diffuse outward across the ground planes.
     proof: Robert Feranec (How GND VIAs Improve Your PCB Layout), Keysight ADS comparison showing 6 stitching vias at the transition differed only slightly from 1 via, whereas flanking ground tracks + dense ground vias virtually eliminated off-track plane currents.
     src: https://www.youtube.com/watch?v=nPx2iqmVAHY
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Fixing setup/hold timing slack across clock trees routed over non-uniform power grids or heavy switching hotspots.
+    cue: Silicon fails timing across all tested clock frequencies including slow scan shifts while failing paths share localized IR-drop hotspots.
     forbid: DO NOT assume dynamic voltage droop only causes setup failures that can be mitigated post-silicon by lowering the global clock frequency.
+    unless: Static and dynamic IR drop differential between launch and capture clock branches is verified within tight single-digit millivolt bounds.
+    instead: Run dynamic vector-based IR-drop-aware STA on clock launch and capture paths, reinforce local power grids, and place decoupling caps near clock spines.
     why: Asymmetric supply droop between launch and capture clock branches creates transient clock skew that directly consumes hold margin; hold violations occur within a single edge transition and cannot be cured by slowing f_max.
     proof: Dynamic IR-drop clock-network timing studies show localized supply sag injects transient clock skew across launch vs. capture paths causing frequency-independent hold violations, while naively upsizing clock buffers worsens local di/dt droop.
     src: https://www.ijritcc.org/index.php/ijritcc/article/download/4324/4324/4299
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Designing superscalar register-renaming engines with shared physical vector register pools and speculative zero-tracking optimizations.
+    cue: RAT zero-tracking bits deallocate physical registers speculatively at decode/rename before branch resolution confirms retirement.
     forbid: NEVER release physical vector register slots via speculative RAT zero-bit metadata without atomic slot isolation across branch misprediction rollbacks.
+    unless: Physical vector register pools are strictly partitioned per hardware thread and VM context with zero cross-context slot sharing.
+    instead: Synchronize physical vector register slot release and RAT zero-bit updates to non-speculative instruction retirement or checkpoint z-bits across rollbacks.
     why: Speculatively setting a RAT z-bit on `VZEROUPPER` frees the backing physical slot for immediate reallocation; when misprediction rollback clears the z-bit, architectural state remains bound to stale physical data from another thread or VM.
     proof: "Tavis Ormandy's Zenbleed disclosure (CVE-2023-20593) proved AMD Zen 2 speculative VZEROUPPER RAT z-bit rollback corruption leaks live physical YMM register data across processes and VMs like a hardware use-after-free until microcode patched."
     src: https://lock.cmpxchg8b.com/zenbleed.html
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Implementing out-of-order SIMD scatter/gather (`vgather*`) execution paths over shared physical vector register buffers on SMT cores.
+    cue: Microarchitecture reuses a single multi-entry vector staging buffer across SMT siblings or security modes without context-ID tagging.
     forbid: DO NOT transiently forward data from shared multi-context vector routing buffers to dependent operations before security-domain ownership is cleared.
+    unless: SMT is disabled and vector routing buffers are flushed on every privilege, process, enclave, and VM boundary switch.
+    instead: Clear or partition shared vector gather routing buffers per security context and block speculative data forwarding from stale buffer entries.
     why: Multiplexing scattered loads through shared temporary vector structures allows transient execution to forward stale register contents left by a sibling hyperthread, kernel call, or SGX enclave into attacker-observable side channels.
     proof: "Daniel Moghimi's Downfall / Gather Data Sampling disclosure (CVE-2022-40982) extracted AES-128/256 keys and kernel secrets 8 bytes at a time across process, VM, and SGX boundaries on Skylake–Ice Lake/Rocket Lake CPUs via vgather transient forwarding."
     src: https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/advisory-guidance/gather-data-sampling.html
@@ -172,7 +212,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Designing cryptographic implementations or CPU power-management firmware on processors with closed-loop TDP-driven DVFS.
+    cue: Constant-time crypto loops show bimodal or input-correlated CPU package power draw and fluctuating clock frequencies near TDP limits.
     forbid: DO NOT assume instruction-level constant-time execution guarantees constant wall-clock latency under dynamic frequency scaling.
+    unless: Hardware enforces fixed-frequency execution without TDP throttling or cryptographic keys are single-use per power window.
+    instead: Mask secret intermediates to equalize switching power and lock CPU frequency or disable turbo DVFS during sensitive cryptographic execution.
     why: Data-dependent switching power pushes cores near TDP limits, causing DVFS to throttle clock frequency and convert internal power variance into remotely observable wall-clock timing differences.
     proof: Hertzbleed (USENIX Security 2022, UT Austin/UIUC/UW; CVE-2022-23823, CVE-2022-24436) extracted full SIKE keys remotely on Intel and AMD x86 CPUs via DVFS frequency throttling.
     src: https://www.usenix.org/conference/usenixsecurity22/presentation/wang-yingchen
@@ -184,7 +227,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Implementing register-renaming optimizations and lazy upper-half zeroing for wide SIMD instructions such as vzeroupper.
+    cue: Rename logic sets a fast-path zero bit in-place on vzeroupper without saving prior zero-bit state in the branch reorder checkpoint.
     forbid: DO NOT decouple lazy vector-register zero-tracking metadata from speculative branch-misprediction checkpoint and rollback logic.
+    unless: Lazy upper-half zeroing is disabled and vector register merges materialize explicit zeroed physical registers before retirement.
+    instead: Checkpoint and atomically restore all lazy zero-tracking and register-merge bits in the rename map table on every pipeline flush or misprediction.
     why: If a mispredicted speculative sequence alters a register-merge or zero-tracking state bit without transactional rollback, stale physical register contents from prior contexts remain visible.
     proof: Zenbleed (CVE-2023-20593, 2023, discovered by Tavis Ormandy) exposed upper 128–255-bit YMM register data across processes and VMs on all AMD Zen 2 CPUs.
     src: https://lock.cmpxchg8b.com/zenbleed.html
@@ -196,7 +242,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Architecting DDR4/LPDDR memory refresh controllers or certifying high-density DRAM modules for multi-tenant isolation.
+    cue: Vendor datasheets market TRR immunity without disclosing table size, sampling window, or worst-case multi-aggressor blast radius.
     forbid: NEVER rely on opaque, fixed-capacity in-DRAM Target Row Refresh tables as the sole mitigation against row-disturbance bit flips.
+    unless: "ECC plus verified deterministic in-DRAM PRAC bounds every row's activation count strictly below the node's disturbance threshold."
+    instead: Enforce memory-controller-side per-row activation counters, Per-Row Activation Counting (PRAC), or doubled refresh rates rather than opaque DRAM TRR.
     why: Proprietary TRR samplers track only a bounded number of aggressor rows per refresh window, allowing multi-row activation patterns to evict or overflow tracking entries.
     proof: TRRespass (IEEE S&P 2020, VUSec) showed many-sided hammering across 19 or more concurrent aggressor rows bypassed proprietary TRR defenses across modern DDR4 modules.
     src: https://arxiv.org/abs/2004.01807
@@ -208,7 +257,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Testing memory-controller refresh heuristics and in-DRAM TRR state machines against worst-case physical charge leakage.
+    cue: Qualification suites only sweep single-sided or double-sided uniform hammering bursts aligned inside one 64 ms refresh interval.
     forbid: DO NOT validate DRAM disturbance mitigations solely against uniform periodic activation intervals within a single refresh window.
+    unless: Mitigation deterministically tracks exact per-row activation counts in hardware with zero probabilistic sampling or phase alignment.
+    instead: Fuzz DRAM disturbance defenses with non-uniform frequency-modulated, multi-phase, and randomized aggressor patterns spanning multiple refresh windows.
     why: Non-uniform access schedules with varying phases, frequencies, and amplitudes desynchronize deterministic or sampled TRR victim refreshes, permitting cumulative charge loss.
     proof: Blacksmith (IEEE S&P 2022, ETH Zurich) used non-uniform frequency-domain activation patterns to bypass TRR protections across every tested DDR4 DRAM module.
     src: https://comsec.ethz.ch/wp-content/files/blacksmith_sp22.pdf
@@ -220,7 +272,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Scaling DRAM cell pitch in dense LPDDR4x and newer nodes where capacitive and charge-coupling effects span multiple wordlines.
+    cue: Refresh logic hardcodes +/-1 row offsets while dense LPDDR4x process nodes show bit flips two wordlines away from heavy aggressors.
     forbid: DO NOT confine row-disturbance neighbor tracking and victim refresh logic strictly to immediate distance-1 adjacent wordlines.
+    unless: Silicon characterization across worst-case Half-Double patterns proves zero charge-coupling upsets beyond distance-1 neighbors.
+    instead: Extend controller and DRAM neighbor-refresh tracking to distance-2 wordlines and apply blast-radius-aware PRAC thresholds on dense LPDDR nodes.
     why: Heavy activations on a distance-2 row combined with sparse distance-1 accesses propagate charge disturbance two rows away, evading TRR logic that only refreshes immediate neighbors.
     proof: Half-Double (Google Security Blog May 2021 / USENIX Security 2022, Google & TU Graz) proved distance-2 charge coupling caused bit flips on LPDDR4x devices despite TRR defenses.
     src: https://security.googleblog.com/2021/05/introducing-half-double-new-hammering.html
@@ -231,7 +286,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running quantized integer matrix multiplications (e.g., INT8 LLM inference) on GPU tensor cores.
+    cue: Long-running INT8 inference jobs produce rare, non-reproducible logit spikes or NaN downstream activations with zero CUDA or Xid ECC errors.
     forbid: Do NOT assume INT32 tensor-core accumulators used in quantized integer GPU GEMMs are protected by hardware parity or ECC.
+    unless: Hardware explicitly documents full ECC or parity coverage across internal tensor-core INT32 accumulator registers and datapaths.
+    instead: Wrap quantized tensor-core GEMMs in software-based algorithm-based fault tolerance (ABFT) checksums or syndrome decoding to catch silent accumulator errors.
     why: Because tensor-core INT32 accumulators lack both parity and ECC hardware, single or multi-bit transient faults produce silent numerical corruption without raising any hardware or CUDA error.
     proof: "arXiv:2609.19743v1 (\"Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic\") explicitly documents that INT32 accumulators inside GPU tensor cores have neither parity nor ECC, causing transient datapath faults to return valid-format wrong integers with no interrupt."
     src: http://arxiv.org/abs/2609.19743v1
@@ -242,7 +300,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When two clocks (e.g., C1 and C2) drive non-interacting logic sets with no connecting data paths, yet both clock wires run physically in parallel on silicon
+    cue: SDC files label independent parallel clock nets as -physically_exclusive, causing STA crosstalk delta-delay reports to read zero.
     forbid: DO NOT declare separate clocks routed on parallel physical nets as -physically_exclusive instead of -logically_exclusive
+    unless: Physical layout verification confirms zero parallel routing adjacency or capacitive coupling between the two clock networks.
+    instead: Constrain separate clocks routed on parallel physical silicon nets using set_clock_groups -logically_exclusive so STA preserves crosstalk checks.
     why: Marking parallel clocks as -physically_exclusive tells STA they never coexist electrically and disables cross-talk analysis completely, silently hiding real aggressor-victim capacitive coupling noise that degrades setup and hold margins on neighboring nets.
     proof: "Maharshi Sanand Yadav T (\"set clock groups | set_clock_group | SDC Constraints | Synthesis and STA\") contrasting parallel clocks C1 and C2 (requiring -logically_exclusive so cross-talk is checked) against mux-shared GC1 and GC2."
     src: https://www.youtube.com/watch?v=JsLuB7K_Ud4
@@ -253,7 +314,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When root clocks C1 and C2 drive other logic or run in parallel elsewhere in the chip before converging onto a local 2:1 multiplexer
+    cue: SDC applies -physically_exclusive to master root clocks even though both clocks also feed separate blocks or parallel routing channels.
     forbid: DO NOT apply -physically_exclusive set_clock_groups directly to upstream root clocks when exclusivity only holds downstream of a clock mux
+    unless: Root clocks C1 and C2 drive no logic and have zero parallel routing anywhere upstream of the single multiplexer.
+    instead: Define generated clocks at the 2:1 mux output and apply -physically_exclusive solely to those generated clocks rather than the upstream root clocks.
     why: Applying exclusivity directly to root clocks C1 and C2 suppresses timing and/or cross-talk verification across the entire design wherever C1 and C2 interact outside the mux, instead of scoping exclusivity locally to generated clocks GC1 and GC2 at the mux output.
     proof: "Maharshi Sanand Yadav T (\"set clock groups | set_clock_group | SDC Constraints | Synthesis and STA\") warning practitioners to \"use generated clocks for local exclusivity to avoid impacting other parts of the design.\""
     src: https://www.youtube.com/watch?v=JsLuB7K_Ud4
@@ -264,7 +328,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defining SVID voltage-request tables and transient boost policies for high-frequency desktop or server CPUs at 65W TDP and above.
+    cue: Systems pass sustained thermal stress yet suffer rising Vmin, single-core game/idle crashes, and decompression errors over months of field use.
     forbid: DO NOT restrict silicon aging and Vmin-shift stress qualification solely to sustained full-load thermal worst-case workloads.
+    unless: SVID voltage tables enforce strict static-and-transient Vmax clamping below the clock-tree gate-oxide reliability ceiling across all states.
+    instead: Cap SVID transient voltage ceilings via microcode and qualify aging using bursty idle-to-light-load voltage-spike profiles alongside full-load stress.
     why: Brief, elevated voltage requests during idle or light background activity disproportionately stress clock-tree transistors, permanently raising minimum stable operating voltage (Vmin).
     proof: "Intel's 13th/14th Gen Vmin Shift root-cause update (September 2024, microcode 0x12B) identified idle and light-activity overvoltage on 65W+ CPUs as a primary driver of irreversible clock-tree wear."
     src: https://community.intel.com/t/intel-core-13th-and-14th-gen-desktop-instability-root-cause-update/127016
@@ -275,7 +342,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing on-chip non-volatile option bytes that enforce permanent readout protection (e.g., RDP Level 2) on microcontrollers.
+    cue: RDP Level 2 lock state is stored as standard flash charge bits whose erased state maps to a lower, unlocked protection level.
     forbid: NEVER encode irreversible security-lockdown option bits using single-cell or asymmetrically erasable non-volatile flash configurations.
+    unless: Physical package encapsulation and internal metal shielding are certified against optical decapping and UV-C erasure attacks.
+    instead: Encode permanent security option bits with redundant multi-cell, complementary, or eFuse/OTP structures plus active UV/decapping tamper sensors.
     why: If optical energy such as UV-C light can selectively flip or erase option-byte cells back toward a less restrictive state, permanent hardware lockdown can be downgraded.
     proof: Shedding too much Light (USENIX WOOT 2017, Obermaier & Tatschner, Fraunhofer AISEC) demonstrated UV-C optical exposure on decapped STM32F0 chips downgraded RDP Level 2 to Level 1.
     src: https://www.usenix.org/system/files/conference/woot17/woot17-paper-obermaier.pdf
@@ -288,6 +358,7 @@ walls:
     geo: global
     role: asic_fpga_rtl_engineer
     if: Constraining an asynchronous FIFO or Gray-coded multi-bit CDC pointer in SDC or XDC alongside global clock-group declarations.
+    cue: STA timing report shows Gray-pointer CDC paths marked ignored/unconstrained even though SDC defines set_max_delay -datapath_only.
     forbid: NEVER apply a blanket `set_clock_groups -asynchronous` or `set_false_path` across clocks that carry Gray-coded CDC pointers constrained by `set_max_delay -datapath_only` or `set_bus_skew`.
     unless: The two clock groups share zero physical CDC paths anywhere on the die, or scoped vendor CDC macros apply internal constraints without conflicting top-level `set_clock_groups`.
     instead: Exclude Gray-pointer paths from blanket clock-group exclusions (or constrain CDCs with scoped `set_max_delay -datapath_only` <= min(T_src, T_dst) and `set_bus_skew`), and run `report_exceptions -ignored` to confirm no exception overrides them.
@@ -303,6 +374,7 @@ walls:
     geo: global
     role: asic_fpga_rtl_engineer
     if: Closing hold timing on an advanced FinFET ASIC node (16nm, 7nm, 5nm, or below) or low-voltage DVFS / near-threshold power domain.
+    cue: Post-layout STA shows hold slack shrinking at +125 C low-Vdd corners compared to -40 C, or hold buffer fixes bouncing between corners.
     forbid: NEVER assume cold temperature (-40 C or 0 C) is the sole worst-case fast corner for hold-time signoff on FinFET nodes (16nm and below) at low operating voltages.
     unless: Designing strictly on mature planar CMOS nodes (>=40nm) or strictly above the foundry-characterized ZTC voltage across all DVFS modes and IR-drop margins.
     instead: Include fast-process, high-temperature (+105 C to +125 C) low-Vdd corners below the Zero Temperature Coefficient (ZTC) point in the MCMM matrix, and optimize hold buffers concurrently across both cold and hot bounds.
@@ -318,6 +390,7 @@ walls:
     geo: global
     role: asic_fpga_rtl_engineer
     if: Routing signals between flip-flops on the exact same clock where the launch register is controlled by a subsystem soft reset and the capture register uses a different reset or no reset.
+    cue: Lint or RDC report flags same-clock data paths where launch and capture flip-flops sit on separate asynchronous or soft reset nets.
     forbid: DO NOT skip Reset Domain Crossing (RDC) checks or assume same-clock data paths are safe when launch and capture flip-flops use different asynchronous or soft resets.
     unless: Both launch and capture registers use strictly synchronous resets on the identical clock, or formal reachability proves their resets never assert while downstream capture or clock-gating is active.
     instead: Qualify or isolate cross-reset paths with reset-ordering sequencing, enable-gated holding during reset assertion, or explicit synchronizers, and audit RDC paths feeding Integrated Clock Gating (ICG) enables.
@@ -333,6 +406,7 @@ walls:
     geo: US
     role: semiconductor_fab_engineer
     if: Scaling a logic process node beyond 2x area density without EUV lithography by combining multi-patterning and new metallization
+    cue: Inline SEM cross-sections show keyholes/voids in high-aspect-ratio cobalt trenches alongside rising SAQP overlay sigma on pilot wafers.
     forbid: NEVER stack an unproven interconnect material jump (such as pure cobalt M0/M1 gap-fill) together with aggressive multi-patterning (SAQP/hex-patterning) in the same baseline node ramp.
     unless: Acceptable only on non-volume R&D pathfinding test chips or when EUV single-patterning and verified barrier-seed gap-fill chemistries already show <0.1 defects/cm2 in pilot runs.
     instead: Decouple node shrinks from unproven BEOL material swaps by limiting scaling to <=2.0x per generation, introducing EUV before sub-40nm metal pitches, or validating cobalt/ruthenium liners on a mature node first.
@@ -348,6 +422,7 @@ walls:
     geo: TW
     role: semiconductor_fab_engineer
     if: Defining lithography ground rules for a leading-edge 3nm-class foundry node targeting high-volume smartphone and HPC customers
+    cue: Pilot-lot defect maps show elevated stochastic D0 and EPE spread on double-patterned EUV metal layers alongside surging mask/cycle times.
     forbid: DO NOT mandate EUV double patterning across dozens of critical layers in a volume foundry node without a relaxed single-patterning fallback variant.
     unless: Permissible only for a single anchor customer willing to absorb wafer-price premiums and early SRAM-density compromises while a relaxed HVM variant is taped out in parallel.
     instead: Design relaxed-pitch rules that eliminate EUV double patterning (dropping EUV mask count from ~25 to ~19 layers) or use self-aligned single-exposure pitch-splitting schemes with wide overlay margins.
@@ -363,6 +438,7 @@ walls:
     geo: global
     role: semiconductor_fab_engineer
     if: Preparing planarized SiO2/SiCN dielectric and embedded Cu pad surfaces for room-temperature direct hybrid bonding
+    cue: AFM/profilometer post-CMP scans show Cu recess outside 3-5 nm or surface particle counts spiking before room-temperature wafer bonding.
     forbid: DO NOT release copper-dielectric hybrid bonding CMP lots with Cu pad dishing outside the 3 to 5 nm recess window or without front-end-grade megasonic particle cleaning.
     unless: None — bumpless hybrid bonding has no compressible solder reflow buffer to absorb topography or trapped particulates.
     instead: Hold CMP Cu recess strictly within 3 to 5 nm across all pattern densities via dummy Cu tiling, activate surfaces with hydrophilic plasma, and qualify <10 nm particle defectivity in a Class 1/ISO 3 front-end cleanroom.
@@ -378,6 +454,7 @@ walls:
     geo: global
     role: semiconductor_fab_engineer
     if: Tuning EUV scanner exposure dose and Chemically Amplified Resist (CAR) thickness for tight-pitch contacts, vias, or metal lines at <=5nm nodes
+    cue: CD-SEM edge-roughness tails widen and isolated contact-hole opens appear at ppb rates after dialing down EUV dose to boost WPH.
     forbid: DO NOT starve EUV exposure dose below the stochastic photon-shot-noise floor simply to hit wafer-per-hour throughput targets on sub-30nm pitch features.
     unless: Acceptable only on relaxed-pitch non-critical layers printed with 193i DUV or large-margin EUV features with redundant dual-via layouts.
     instead: Enforce stochastic-aware OPC/design rules, increase EUV photon dose or adopt high-absorption metal-oxide resists (MOR), and screen rare tail failures with e-beam inspection rather than optical brightfield alone.
@@ -392,7 +469,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Constraining asynchronous FIFO Gray-coded pointers or multi-bit counters across unrelated clock domains during place-and-route.
+    cue: SDC applies blind set_false_path between asynchronous clock domains on multi-bit Gray pointer buses without max-delay skew bounds.
     forbid: NEVER transfer a Gray-coded multi-bit bus across asynchronous clock domains via independent 2-FF synchronizers without bounding inter-bit skew.
+    unless: An explicit handshake or valid-ready enable protocol holds the multi-bit bus completely stable across multiple destination clock cycles.
+    instead: Constrain Gray-coded CDC buses with set_max_delay -datapath_only strictly under one destination clock period and cluster ASYNC_REG synchronizer flops.
     why: Gray coding only guarantees single-bit transitions at launch; if P&R routing skew exceeds one destination clock cycle or source update interval, bits from non-adjacent counts latch on different destination edges and recombine into an invalid state.
     proof: "Clifford Cummings' SNUG asynchronous FIFO and CDC papers establish that Gray-code single-bit safety breaks when datapath skew spans destination clock edges, mandating bounded `set_max_delay -datapath_only` constraints and clustered `ASYNC_REG` flops."
     src: http://www.r-5.org/files/books/computers/hw-layers/hardware/verilog/John_Williams-Digital_VLSI_Design_with_Verilog-EN.pdf
@@ -403,7 +483,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When two clock domains are asynchronous (infinite timing window) yet physical routing proximity requires STA to still evaluate cross-talk coupling on active paths
+    cue: Signoff STA reports zero aggressor-victim crosstalk delay between tightly packed asynchronous clock or data buses after switching to -asynchronous.
     forbid: DO NOT omit -allow_paths on set_clock_groups -asynchronous when cross-talk analysis is still required between physically adjacent asynchronous clocks
+    unless: Physical routing enforces wide shielding or isolation guaranteeing zero capacitive coupling between the asynchronous clock domains.
+    instead: Specify set_clock_groups -asynchronous -allow_paths when adjacent asynchronous clocks require STA to keep evaluating capacitive crosstalk coupling.
     why: By default, set_clock_groups -asynchronous disables both timing path checks and cross-talk analysis between the groups; omitting -allow_paths suppresses cross-talk aggressor-victim checks even when parallel routing causes real signal integrity coupling.
     proof: "Maharshi Sanand Yadav T (\"set clock groups | set_clock_group | SDC Constraints | Synthesis and STA\") explaining that `-allow_paths` is added with `-asynchronous` to keep timing paths active while still performing cross-talk analysis."
     src: https://www.youtube.com/watch?v=JsLuB7K_Ud4
@@ -416,6 +499,7 @@ walls:
     geo: global
     role: asic_fpga_rtl_engineer
     if: Writing formal SVA `assert()` and `assume()` properties to prove bus protocol compliance, arbitration, or FIFO/CDC invariants.
+    cue: Formal solver proves every assert() green in seconds while companion cover() properties on active transactions remain absent or unreachable.
     forbid: NEVER sign off a formal verification proof based solely on green `assert()` properties without companion `cover()` reachability witnesses on key scenarios.
     unless: Purely combinational equivalence proofs (`assert(a == b)`) containing zero `assume()` constraints and zero temporal implication operators.
     instead: Constrain `assume()` strictly to legal primary-input environment contracts (never internal signals or outputs), and require non-trivial `cover()` witnesses (full transactions, FIFO full->empty, reset release) to produce valid traces.
@@ -431,6 +515,7 @@ walls:
     geo: global
     role: semiconductor_fab_engineer
     if: Maintaining 13.5nm Extreme Ultraviolet laser-produced plasma (LPP) light sources firing pulsed lasers at ~25 um molten tin droplets tens of thousands of times per second
+    cue: Collector-mirror reflectivity telemetry trends steadily downward and dose-controller laser power creeps up between scheduled cleans.
     forbid: DO NOT operate an LPP EUV tin-plasma source without continuously tuned H2 radical flushing and scheduled collector-mirror reflectivity metrology.
     unless: None — unbuffered tin-plasma vapor coats Mo/Si multilayer optics within hours of sustained firing.
     instead: Maintain calibrated hydrogen buffer flow (with controlled trace gas chemistry) to convert deposited Sn into volatile stannane (SnH4) gas and schedule proactive collector mirror swaps before source power throttles WPH.
@@ -446,6 +531,7 @@ walls:
     geo: global
     role: asic_fpga_rtl_engineer
     if: Writing high-speed multipliers, MAC pipelines, SRL delay lines, or BRAM read paths targeting FPGA fabrics such as AMD/Xilinx UltraScale+.
+    cue: Vivado utilization report shows DSP48 AREG/MREG/PREG=0 or BRAM REG=0 while fabric slice FF count and routing congestion spike.
     forbid: DO NOT code asynchronous resets (`negedge rst_n`) onto FPGA datapath pipelines, DSP48 internal registers, or Block RAM output registers.
     unless: Developing ASIC-targeted RTL that is temporarily prototyped on an FPGA, where ASIC reset architecture is preserved via synthesis `ifdef` or reset-conversion wrappers.
     instead: Use synchronous resets only on control state machines, omit resets on valid-qualified datapath pipelines (relying on FPGA Global Set/Reset at configuration), and match vendor DSP48/BRAM synchronous reset templates.

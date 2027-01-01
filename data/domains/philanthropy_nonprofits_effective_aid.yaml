@@ -1,5 +1,6 @@
 domain: philanthropy_nonprofits_effective_aid
 pillar: 05-media-and-craft
+env: wicked
 title: Philanthropy, NGOs & Foreign Aid
 focus: PlayPump, Scared Straight backfire, free-goods market crush & overhead myths
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a nonprofit public benefit corporation director files a derivative or self-dealing suit on the charity's behalf and the board subsequently votes to remove them."
+    cue: Defense counsel proposes an emergency board meeting to vote out a whistleblowing director solely to file a lack-of-standing demurrer.
     forbid: NEVER rely on a post-filing board vote removing a dissenting director to defeat their standing in a pending fiduciary-duty lawsuit.
+    unless: "The governing jurisdiction's nonprofit statute explicitly extinguishes pending director-derivative standing upon removal—unlike California Corp. Code precedent."
+    instead: Prepare to litigate the underlying fiduciary-duty merits or negotiate board governance settlement rather than moving to dismiss based on post-suit director removal.
     why: Under California appellate precedent, a director who held standing when filing suit does not lose standing merely because opposing directors orchestrate their subsequent removal from the board, so demurrers asserting post-filing loss of standing will be overruled.
     proof: "Summers v. Colette (Cal. Ct. App., 5th Dist., Apr. 15, 2019): Wildlife Waystation board's post-suit removal of director Margaret Summers did not strip her standing to pursue self-dealing claims against co-director Martine Colette."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating or scaling juvenile delinquency prevention programs using prison visits or inmate confrontation.
+    cue: Evaluators rely on emotional testimonials right after the prison visit while ignoring 6-to-12-month juvenile court arrest rates.
     forbid: NEVER fund or deploy prison-tour shock-deterrence programs for at-risk youth based on intuitive fear appeal or participant testimonials.
+    unless: The activity is strictly voluntary, non-confrontational civic or legal-career education for general students rather than fear-based delinquency deterrence.
+    instead: Reallocate grants toward evidence-backed multisystemic therapy, cognitive-behavioral interventions, or mentored youth employment programs.
     why: Fear-based prison confrontations backfire psychologically by hardening delinquent identity, triggering defiance, or normalizing prison, producing higher reoffending rates than doing nothing.
     proof: Petrosino et al. Cochrane/Campbell systematic review of randomized trials found Scared Straight participants had higher official reoffending odds than no-treatment controls (pooled odds ratios ~1.47 to 1.68-1.72, roughly 68% higher odds of reoffending).
     src: https://methods.cochrane.org/equity/scared-straight
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Scaling conditional or targeted cash transfer programs in remote villages where local protein and perishable markets face transport bottlenecks.
+    cue: Village prices for eggs, fresh fish, and dairy jump >15% immediately on payout days while non-beneficiary households cut protein intake.
     forbid: NEVER deploy high-saturation targeted cash transfers in isolated markets with inelastic perishable food supply without supply-side or universal buffers.
+    unless: Local markets are well integrated with elastic food supply or transfers represent <5% of local perishable-food demand.
+    instead: Pair cash transfers with supply-side cold-chain/market support or expand eligibility broadly (universal/near-universal) in isolated inelastic food markets.
     why: Concentrated beneficiary demand bids up local prices of nutrient-rich perishables, pricing out ineligible poor neighbors and severely worsening malnutrition among excluded children.
     proof: Filmer, Friedman, Kandpal, and Onishi (World Bank Policy Research) evaluation of the Philippines 4Ps CCT found local perishable food price spikes caused a 34% increase (11 percentage points) in stunting among young non-beneficiary children in high-saturation remote villages.
     src: https://ideas.repec.org/a/tpr/restat/v105y2023i2p327-343.html
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling general-equilibrium price risks and local fiscal multipliers for GiveDirectly-style lump-sum cash transfers in connected markets.
+    cue: Program designers delay cash distributions over theoretical inflation fears even though regional roads and wholesale grain supply operate normally.
     forbid: DO NOT withhold large-scale unconditional cash transfers in integrated rural economies out of unverified fears of runaway consumer price inflation.
+    unless: The target area is an active blockade, disaster choke point, or isolated cash-only enclave with verified inelastic supply of staple goods.
+    instead: Assess local market integration and supply elasticity first, then deploy lump-sum unconditional cash transfers while tracking local CPI and spillover multipliers.
     why: When markets are integrated and slack capacity exists, large cash infusions expand local firm revenue and generate positive income multipliers for non-recipients rather than eroding purchasing power through inflation.
     proof: Egger, Haushofer, Miguel, Niehaus, and Walker (Econometrica, 2022) studied ~$1,000 GiveDirectly transfers in Kenya (>15% local GDP shock) and found average price inflation was ~0.1% to <1%, alongside positive spillovers and a local transfer multiplier of 2.4 to 2.5.
     src: https://www.nber.org/system/files/working_papers/w26600/w26600.pdf
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Choosing between conditional (CCT) and unconditional (UCT) cash transfers for adolescent girls in high-dropout settings.
+    cue: Compliance monitoring shows the poorest girls dropping off transfer rolls right before peak adolescent marriage and pregnancy ages.
     forbid: "NEVER tie adolescent girls' cash transfers strictly to school attendance when protecting high-risk dropouts from early marriage and pregnancy is a core goal."
+    unless: The sole objective is maximizing marginal school enrollment and early marriage/pregnancy risk among school leavers is empirically negligible.
+    instead: Provide unconditional cash transfers—or keep an unconditional base grant intact alongside small schooling nudges—so dropouts retain financial protection.
     why: Cutting off income support the moment a girl leaves school strips away her financial safety net precisely when she is most vulnerable to transactional marriage and early childbearing.
     proof: Baird, McIntosh, and Özler (Quarterly Journal of Economics, 2011) Zomba, Malawi RCT found marriage and pregnancy rates fell 44% and 27% respectively in the UCT arm vs. control/CCT—driven almost entirely by school dropouts—even though UCT dropout reduction was 43% as large as CCT.
     src: https://academic.oup.com/qje/article-abstract/126/4/1709/1922509
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Pricing insecticide-treated bed nets or preventative health commodities distributed at prenatal clinics in low-income settings.
+    cue: Clinic uptake plunges >50% after introducing even a nominal sub-$1 co-pay while home spot-checks show unchanged usage rates among buyers.
     forbid: NEVER impose nominal co-pays on high-externality preventative health goods under the assumption that user fees reduce waste or screen for the sickest.
+    unless: The good is a rival private therapeutic with severe over-consumption harm and zero positive community transmission externalities.
+    instead: Distribute bed nets and high-externality preventative health goods at zero user price ($0) via clinics or mass campaigns to preserve herd protection.
     why: Even tiny positive user fees crush uptake among cash-constrained households without raising usage rates among buyers or selecting for higher disease risk, collapsing community-level transmission protection.
     proof: Cohen and Dupas (Quarterly Journal of Economics, 2010) Kenya RCT showed raising bed-net prices from $0 to $0.75 slashed uptake by 75% (~60 percentage points), yielded zero difference in home-verified net usage or maternal anemia selection, and cut effective high-risk coverage by 60%.
     src: https://ccpr.ucla.edu/wp-content/uploads/2024/04/Free-Distribution-or-Cost-Sharing_-Evidence-from-a-Randomized-Malaria-Prevention-Experiment.pdf
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When designing \"gamified\" human-powered infrastructure intended to convert children's play into municipal or village utility output"
+    cue: Children leave the carousel early from dizziness or fatigue, forcing adult women to push the wheel sideways or pay kids to spin it.
     forbid: NEVER couple essential daily survival utilities like community water pumping to recreational child play energy without testing stroke discharge and adult fallback ergonomics
+    unless: The play apparatus is purely supplemental recreation paired with an independent primary water source (e.g., electric or standard handpump).
+    instead: Benchmark daily liters/hour, starting torque, and adult ergonomics against standard handpumps or solar pumps before deploying play-coupled utility hardware.
     why: Once novelty wears off or torque fatigue and concrete-apron injuries deter play, essential water demand forces adult women into degrading, mechanically inefficient sideways pushing or creates coercive child labor to keep storage tanks from running dry.
     proof: "UNICEF PlayPump Evaluation (Oct 2007): short piston strokes took ~4 hours of continuous pumping in Mozambique to fill a 2,500L tank; high starting torque exhausted primary school children and fast spinning over concrete bases caused cuts, a fractured arm, dizziness, and vomiting; adult women in Mozambique felt humiliated spinning roadside carousels, and Zambian adults paid children to spin it."
     src: https://www-tc.pbs.org/frontlineworld/stories/southernafrica904/flash/pdf/unicef_pp_report.pdf
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Juvenile justice agencies or nonprofits propose prison visits, inmate rap sessions, or shock deterrence tours for teenagers ages 13–18.
+    cue: Program brochure markets dramatic inmate shouting sessions and anecdotal teen tears as proof of deterrence without longitudinal arrest tracking.
     forbid: NEVER deploy confrontational prison-tour or inmate-scare deterrence programs for at-risk or adjudicated youth instead of doing nothing.
+    unless: The program involves strictly non-confrontational voluntary restorative-justice dialogue or courtroom civics education unrelated to shock deterrence.
+    instead: Replace prison-scare deterrence with family therapy, CBT-based youth diversion, or zero-intervention control rather than confrontational tours.
     why: Instead of inducing fear-based compliance, aggressive prison confrontation normalizes criminal identity, introduces impressionable adolescents to criminogenic peer dynamics, and provokes reactance or status-seeking defiance—raising official arrest odds by roughly 1.7:1 compared to no intervention.
     proof: "Petrosino et al. (2013/2022 Cochrane/Campbell systematic review of 9 US RCTs, 1967–1992, N=946 aged 14–20; 7 trials pooled) found fixed-effect OR=1.68 (95% CI 1.20–2.36) and random-effects OR=1.72 (95% CI 1.13–2.62) for increased post-visit offending vs. controls (NJ Finckenauer 1982: 41% vs. 11%; MI DOC 1967: 43% vs. 17%)."
     src: https://www.cochrane.org/evidence/CD002796_scared-straight-and-other-juvenile-awareness-programs-preventing-juvenile-delinquency
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Social interventions identify high-risk youths early, label them as pre-delinquent, and deliver multi-year group activities and intensive casework.
+    cue: Youths in intensive labeled cohorts bond over rule-breaking inside group clubs and show worse behavioral dependence as program funding tapers.
     forbid: "NEVER aggregate labeled \"pre-delinquent\" boys into multi-year intensive counseling and youth-club cohorts without tracking multi-decade iatrogenic health and crime outcomes."
+    unless: Interventions avoid public risk labeling, prevent unsupervised high-risk peer aggregation, and measure multi-year adult morbidity and arrest rates.
+    instead: "Deliver non-stigmatizing structural or family-centered supports without labeling youths 'pre-delinquent' or aggregating high-risk peers, and track long-term outcomes."
     why: Early clinical labeling induces stigma and expectation effects while group recreation concentrates high-risk peers together (deviancy training) and breeds dependency that collapses upon program termination, producing latent harms in adulthood that short-term evaluations miss.
     proof: "Cambridge-Somerville Youth Study (Cabot, late 1930s) randomized pre-delinquent boys to ~5.5 years of counseling, tutoring, medical aid, and youth clubs vs. untreated controls; Joan McCord's 30-year follow-up found statistically significantly higher repeat crime, alcoholism, mental illness, stress-related disease, and earlier mortality among treated men."
     src: https://cssh.northeastern.edu/sccj/research/cambridge-somerville-youth-study/
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Donors surge bulk grain or in-kind food shipments into fragile states experiencing active insurgencies or recent post-conflict instability.
+    cue: Bulk grain convoys repeatedly pay checkpoint tolls or vanish before reaching displaced camps while armed faction recruitment surges.
     forbid: DO NOT inject large-scale in-kind commodity food aid shipments into regions with active or recent civil conflict without securing distribution against armed-group capture.
+    unless: Independent third-party monitoring verifies secure last-mile custody with zero armed-checkpoint taxation or rebel diversion.
+    instead: Deploy electronic/cash vouchers, fortified ready-to-use foods with low resale value, or verified secure-corridor distribution during active conflict.
     why: Bulk, easily lootable food aid acts as a contestable rent and logistical subsidy that armed factions steal, tax at checkpoints, or sell to finance fighters—prolonging ongoing civil wars rather than stabilizing civilian welfare.
     proof: "Nunn & Qian (2014, American Economic Review 104(6): 1630–1666) instrumented U.S. food aid via U.S. wheat production shocks and recipient eligibility, finding that increased U.S. food aid significantly increased the incidence and duration of civil conflicts in recipient countries (most pronounced where recent conflict existed), with no robust effect on inter-state war."
     src: https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630
@@ -127,6 +158,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Structuring annual operating budgets around 1-year restricted program grants to cover permanent staff payroll, office rent, and core utilities
+    cue: Unrestricted cash reserve falls below 60 days of payroll while 80%+ of incoming receivables carry project-only restriction codes.
     forbid: NEVER fund permanent multi-year payroll or fixed facility leases strictly off 1-year restricted project grants without an unrestricted operating reserve
     unless: Time-bounded pilot or emergency relief project staffed exclusively by fixed-term contractors explicitly matching the grant window
     instead: Price full indirect overhead into every grant budget, cap core fixed-payroll reliance on single-year restricted grants, and build 3 to 6 months of liquid unrestricted operating reserves
@@ -142,6 +174,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Preparing annual donor reports, grant budgets, or board scorecards under pressure to showcase a low administrative and fundraising ratio
+    cue: "Grant budgets reclassify IT and donor-database hours under \"program delivery\" while first-year donor attrition climbs past 70%."
     forbid: NEVER starve fundraising operations, CRM infrastructure, staff training, or outcome evaluation just to advertise an under-10% overhead ratio
     unless: Statutory or contractually mandated indirect cost cap on a specific government reimbursement line item where unrecovered overhead is explicitly backfilled by unrestricted revenue
     instead: Budget and transparently report true full-cost program delivery—including IT, evaluation, compliance, and development capacity—and educate donors on impact-per-dollar rather than overhead-per-dollar
@@ -157,6 +190,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Allocating annual fundraising budgets between new-donor acquisition campaigns and first-year donor onboarding/stewardship
+    cue: CRM reports strong new-donor acquisition counts while second-gift conversion at 90 days sits under 15% and net donor count drops.
     forbid: NEVER pour budget into new-donor acquisition while treating first-time donor onboarding as an automated tax-receipt email sent weeks later
     unless: One-off peer-to-peer micro-donations under $10 where manual phone calls are replaced by segmented automated video/SMS onboarding
     instead: Trigger a 24-to-48-hour personal thank-you (call, handwritten note, or personal video) plus a 90-day non-ask welcome impact sequence for every first-time donor
@@ -172,6 +206,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Negotiating a major restricted gift for a new facility, named wing, equipment, or non-cash asset like real estate or closely held stock
+    cue: Donor term sheet bans selling or repurposing the property while containing zero committed endowment line for utilities and repairs.
     forbid: NEVER accept a restricted capital building gift or complex non-cash asset without a Gift Acceptance Policy review covering 20-year operating/maintenance costs and a liquidation exit path
     unless: Gift is unrestricted liquid cash or immediately marketable public securities settled through an existing brokerage liquidation workflow
     instead: Require a companion maintenance/operating endowment (or explicit operating budget absorption plan) for capital gifts, establish minimum endowment thresholds, and enforce board committee sign-off on non-cash assets
@@ -186,7 +221,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When analyzing granular implementation or engagement logs (such as tool or hint usage) generated as a by-product of a randomized controlled evaluation.
+    cue: Within-treatment regression shows heavy users of optional remedial hints scoring lower simply because struggling students click hints most often.
     forbid: NEVER treat within-treatment observational regressions or naive mediation on post-assignment usage logs as causal proof of intervention harm in an RCT.
+    unless: Post-assignment tool usage is itself directly randomized (e.g., via randomized encouragement or forced-usage sub-arms).
+    instead: Use intent-to-treat (ITT) assignment, principal stratification, or exogenous encouragement designs to analyze post-randomization engagement logs.
     why: Post-assignment usage is not randomized and is undefined for the control group, creating confounding by need or latent potential usage; in an Algebra I RCT, observational and mediation analyses falsely suggested hints lowered scores while principal stratification showed positive correlation with treatment effects.
     proof: "Paper \"Student Log-Data from a Randomized Evaluation of Educational Technology: A Causal Case Study\" (Cognitive Tutor Algebra I hint-usage RCT analysis)."
     src: http://arxiv.org/abs/1808.02528v3
@@ -197,7 +235,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When running longitudinal social-media persuasion or nonprofit advocacy campaigns targeting users with entrenched opposing views.
+    cue: Opposing target accounts double down with sharper partisan rhetoric immediately after receiving liking notifications paired with counter-arguments.
     forbid: NEVER pair strictly opposing advocacy messaging with social endorsement gestures like liking posts when engaging entrenched opposition online.
+    unless: The audience consists of genuinely undecided persuadables rather than entrenched ideological opponents.
+    instead: Use pacing-and-leading messaging—acknowledging valid shared concerns before gently bridging—paired with social contact rather than purely oppositional arguing.
     why: "In a longitudinal Twitter field experiment, bots applying arguing (exclusively opposing content) alongside contact (liking subjects' posts) consistently produced a backfire effect—raising extreme opposing language above untreated controls—whereas pacing and leading with contact was most effective."
     proof: "Paper \"Mitigating the Backfire Effect Using Pacing and Leading\" (longitudinal Twitter field experiment on anti-immigration users comparing arguing+contact vs. pacing-and-leading+contact)."
     src: http://arxiv.org/abs/2008.00049v1
@@ -208,7 +249,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing climate-philanthropy policy advocacy or environmental regulations targeting energy-intensive, geographically mobile compute loads.
+    cue: Local miner shutdowns coincide with surging hash-rate connections and coal-fired power load in neighboring high-emission jurisdictions.
     forbid: NEVER advocate or fund unilateral cryptocurrency-mining bans in low-emission electricity jurisdictions as a global decarbonization policy.
+    unless: Bans are coordinated globally or target regions where displaced hashpower cannot profitably migrate to higher-carbon grids.
+    instead: Pair regional grid pricing or clean-compute incentives with global carbon accounting rather than unilateral bans in low-carbon electricity jurisdictions.
     why: Geographic mobility lets banned mining operations relocate directly to regions with dirtier, higher-carbon-intensity power grids, triggering aggravated carbon leakage that produces a net increase in global carbon emissions rather than a reduction.
     proof: "Paper \"The Unintended Carbon Consequences of Bitcoin Mining Bans: A Paradox in Environmental Policy\" (empirical displacement emissions analysis)."
     src: http://arxiv.org/abs/2411.07254v1
@@ -219,7 +263,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Advising graduates or professionals with aptitude for high-income roles on how to maximize lifetime philanthropic impact.
+    cue: Career advisors equate moral impact with personal proximity to need while ignoring that a senior salary could fund 5+ full-time local specialists.
     forbid: DO NOT default to direct field aid work over high-earning careers like finance without calculating how many field workers your donations could fund.
+    unless: The individual holds rare irreplaceable field expertise (e.g., specialized trauma surgery or local leadership) that donated funding cannot hire.
+    instead: Compare expected counterfactual impact per dollar of high-earning donations against direct field execution before choosing between earning-to-give and direct work.
     why: "A single person working directly in the field delivers one worker's output, whereas a high earner donating six figures annually can fund roughly five developing-country aid workers through an effective organization, quintupling total impact."
     proof: "Peter Singer (TED, \"The why and how of effective altruism\"): cites Will Crouch's career analysis and Matt Weiger (Princeton philosophy prize winner working in NYC finance) donating six figures to fund multiple aid workers."
     src: https://www.youtube.com/watch?v=Diuv3XZQXyc
@@ -230,7 +277,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When distributing portable, high-value state-owned learning devices or tools through public schools in low-income communities
+    cue: "Schools log high device-delivery counts while take-home permission forms sit unsigned and laptops stay locked inside the principal's office."
     forbid: "NEVER build an educational hardware program's impact model around home use without legally indemnifying local school custodians against student damage or theft"
+    unless: Devices are insured and governed by written district policy shielding local staff from financial liability for lost or damaged units.
+    instead: Provide explicit statutory indemnification relieving principals and teachers of personal financial liability for normal student device wear, damage, or theft.
     why: When principals and teachers face unindemnified bureaucratic or personal liability for broken equipment, rational self-preservation drives them to ban take-home use and lock devices in cabinets, severing the off-campus learning channel the deployment relied upon.
     proof: "IDB OLPC Peru Evaluation (Dec 2011): although the program expected daily take-home use, nearly half of students did not bring XO laptops home—43% because their school prohibited it, 27% for fear of damage, and 5% for fear of theft—leaving 16.2% of students not using the laptop at all in the prior week and only 17% of teachers using it daily."
     src: https://edutechdebate.org/wp-content/uploads/2012/03/OLPC_Peru_IDB_Report_Synopsis.pdf
@@ -243,6 +293,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Assigning major-gift portfolios during annual planning or after a donor makes a single large event, tribute, or windfall contribution
+    cue: "Over 40% of an MGO's assigned 200+ donor records show zero two-way meetings or returned calls in the last six months."
     forbid: "NEVER load a Major Gift Officer's active portfolio past 150 donors or auto-assign a donor solely because they wrote one large check without relational qualification"
     unless: Temporary 60-to-90-day qualification queue strictly used to test responsiveness before promoting or returning donors to mid-level automation
     instead: Run a formal qualification outreach cadence to confirm the donor actually wants a personal relationship, cap active caseloads at <=150 qualified donors, and tier them A/B/C for time allocation
@@ -258,6 +309,7 @@ walls:
     geo: global
     role: nonprofit_fundraiser
     if: Securing a verbal or documented revocable bequest intention or beneficiary designation from a loyal supporter
+    cue: Legacy society roster shows zero touchpoints logged in 12+ months for pledged bequest donors, and event RSVPs quietly drop to zero.
     forbid: "NEVER treat a signed bequest commitment as 'closed' and drop the donor into silence or stop regular legacy-society stewardship"
     unless: Donor explicitly requests complete anonymity and zero ongoing communication upon submitting legacy documentation
     instead: Enroll confirmed bequestors into an active Legacy Society cadence with annual personal check-ins, insider mission updates, and proper CRM documentation of gift type and advisor/executor notes
@@ -271,7 +323,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating disaster relief charities a year after a major catastrophe when large fractions of pledged donations remain unspent despite visible ground needs.
+    cue: Media critiques slam an unspent reserve ratio during acute port/customs gridlock while ignoring whether fast-spending peers bought low-value clutter.
     forbid: DO NOT treat slow post-disaster spending rates as evidence that relief charities are hoarding funds or neglecting urgent needs.
+    unless: Audits uncover actual embezzlement, misappropriation, or idle funds without credible multi-year reconstruction plans.
+    instead: Evaluate relief charities on operational capacity, absorption bottlenecks, transparency, and multi-year recovery ROI rather than raw cash-burn speed.
     why: Spending is one of the only objective metrics charities can show for PR, giving them strong incentives to spend quickly; when less than one-third of $5B+ pledged for Haiti was spent after a year despite cholera and tent camps, slow disbursement reflected hard ground constraints and multi-year recovery reserves rather than stinginess.
     proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\") analysis of the January 2010 Haiti earthquake one year post-disaster (over $5 billion given or pledged, less than one-third spent)."
     src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
@@ -282,7 +337,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting specific charities to fund within a chosen cause area on a finite personal philanthropy budget.
+    cue: Donor spreads small checks equally across five familiar local charities without checking cost-per-outcome metrics or independent evaluations.
     forbid: DO NOT assume the best charities are only 1.5x to 2x better than average and allocate donations casually among familiar nonprofits.
+    unless: Independent quantitative impact evaluations establish that candidate charities within the portfolio fall within a narrow <2x cost-effectiveness band.
+    instead: Screen charities using formal cost-effectiveness evaluations (e.g., GiveWell/DALY or QALY per dollar) to target the 10x-1,000x right tail.
     why: Charitable impact follows an extreme heavy-tailed distribution where top organizations achieve 10x to 1,000x greater impact per dollar than average ones; assuming a modest 1.5-2x spread causes donors to forfeit orders of magnitude of achievable good.
     proof: "Giving What We Can (\"How to find the highest impact charities\"), contrasting common donor estimates (1.5-2x) against observed 10x, 100x, or 1,000x differences across charities."
     src: https://www.youtube.com/watch?v=rgZssMf18eM

@@ -1,5 +1,6 @@
 domain: rail_transit_high_speed
 pillar: 02-engineering-and-physical
+env: kind
 title: Railways, Signaling & Freight
 focus: Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD
 stats:
@@ -17,7 +18,9 @@ walls:
     role: locomotive_engineer
     confirmations: 2
     if: Securing an unattended freight or hazmat consist on a descending grade before crew departure
+    cue: Crew logs show a push-pull handbrake check passed immediately after stopping without releasing locomotive independent brakes.
     forbid: NEVER perform a handbrake holding-effectiveness test on a parked train while the locomotive independent air brakes or car air brakes remain applied
+    unless: All locomotive independent and automatic air brakes on every car are fully bled off before pushing/pulling to test handbrake holding.
     instead: Apply the full table-calculated number of handbrakes, release ALL locomotive independent and automatic air brakes completely, wait at least 1 minute for zero roll, and test slight tractive push/pull against handbrakes alone before cutting off or shutting down
     why: Applied air brakes carry the primary holding load during the push/pull test and mask an insufficient number of set handbrakes; once pneumatic pressure leaks down, the mechanical handbrakes alone cannot hold the consist tonnage on the grade
     proof: "TSB Railway Investigation Report R13D0054 (Lac-Mégantic) established that at Nantes, Quebec, the engineer tested handbrake effectiveness with the locomotive's independent air brakes still applied, giving the false impression that handbrakes alone could hold the train on the descending grade."
@@ -32,7 +35,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Operating a mixed freight train at low speed (12 mph) on straight, level track in dry weather with front empty flat cars followed by rear loaded box cars over decayed ties.
+    cue: Track walks reveal spike-killed or rotted ties and slight rail cant along tangent segments carrying rear-heavy consists.
     forbid: NEVER assume straight, level track and slow 12 mph speeds prevent gauge-spreading derailments when cross-ties are unsound and loaded box cars trail empty flat cars.
+    unless: Track cross-ties and fasteners pass loaded gauge-restraint inspection and lighter cars trail behind heavier tonnage.
+    instead: Enforce cross-tie soundness inspections for lateral spike restraint and marshal heavy loaded cars ahead of empty flat cars.
     why: Unsound cross-ties fail to hold spike and rail-base lateral restraint even under modest buff/draft forces from heavy trailing box cars pushing lighter empty flat cars, allowing the gauge to widen and overturn the cars.
     proof: "Duncan v. St. Louis, Iron Mountain & Southern Railway Co. (Supreme Court of Louisiana, 1899-06-12): at 12 mph in fine weather on straight, level track, insufficient sound ties let rails spread under 15-16 cars (front empty flat cars, rear loaded box cars), killing brakeman James Duncan."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -44,7 +50,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Pulling a multi-thousand-ton freight train around a sharp horizontal curve under high coupler tension.
+    cue: High drawbar pull readings coincide with light or empty cars trailing behind heavy head-end locomotives entering sharp curvature.
     forbid: NEVER apply heavy pulling (draft) force on a long freight consist with light cars while negotiating a sharp curve.
+    unless: The light cars carry sufficient vertical axle weight or distributed power keeps coupler drawbar tension below string-lining thresholds.
+    instead: Limit tractive effort in sharp curves, distribute power mid-train (DPUs), and marshal lighter cars toward the rear of the consist.
     why: Taut couplers act like a tight string pulled straight rather than following the curve, tugging light cars inward toward the inside of the bend until a wheel flange is lifted up and over the rail in a string-lining derailment.
     proof: "Brassline Stories ('Why Slack Action is a Train Conductor's Worst Nightmare') breakdown of string lining derailments under heavy curve tension."
     src: https://www.youtube.com/watch?v=5b9unlGuJGo
@@ -56,7 +65,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Operating a ~2-mile (178-car) freight train downhill through a curve posted at 30 mph.
+    cue: Consists exceeding 10,000 feet run un-distributed head-end power over rolling grades and sharp curves near posted timetable limits.
     forbid: DO NOT assume obeying the posted curve speed limit prevents derailment when running an ultra-long, multi-mile freight consist downhill.
+    unless: Train length, car-weight distribution, and distributed power keep lateral L/V wheel-rail force ratios strictly within safe curve bounds.
+    instead: Enforce train-length-adjusted curve speed limits, distributed power placement, and strict buff/draft force management rules.
     why: Even below the limit at 29 mph with zero external obstacles, internal train-length slack and lateral buff/draft forces generated by the consist itself can throw dozens of cars off the track, as shown in the August 2017 Pennsylvania derailment of 33 cars and 3 ruptured tank cars.
     proof: "Rivetfall ('Why This 2-Mile Freight Train Derailed Itself') documenting the August 2017 Pennsylvania derailment of a 178-car, 2-mile train doing 29 mph in a 30 mph curve where 33 cars derailed and 3 tank cars ruptured."
     src: https://www.youtube.com/watch?v=IJeA3JyNkfs
@@ -68,7 +80,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Marshaling mixed-weight freight consists scheduled to traverse steep mountain grades and curved track alignments.
+    cue: Train consist lists show long blocks of empty cars in the first third of the train ahead of concentrated rear tonnage.
     forbid: "NEVER marshal large blocks of empty freight cars at the front of a long train directly ahead of heavy loaded cars carrying most of the train's tonnage."
+    unless: Distributed power units or strict train-makeup software limits prevent compressive buff forces on light lead cars below critical L/V limits.
+    instead: Marshal heavy loaded cars at the head end behind locomotives and place large blocks of empty cars toward the rear.
     why: Trains stay on the rails primarily via vertical weight pressing each wheel flange onto the railhead; heavy rear cars pushing downhill against light empty lead cars create severe lateral squeeze forces that push the empty cars sideways off curves.
     proof: Rivetfall analysis of the Pennsylvania derailment where 36 of the first 42 cars were empty (10% of weight) ahead of 90% rear tonnage, prompting investigators to order empty blocks moved toward the rear.
     src: https://www.youtube.com/watch?v=IJeA3JyNkfs
@@ -80,7 +95,9 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Moving a train down a mountain grade after stopping, especially when empty cars are positioned near the head end.
+    cue: Smoke, sparks, or flat-spotted screeching sounds appear from front empty cars immediately after departing a mountain summit hold.
     forbid: NEVER leave handbrakes applied on empty freight cars to control speed or help hold a train back during a downhill descent.
+    instead: Release all handbrakes completely before moving and control descent speed exclusively with dynamic braking and train air brakes.
     why: Applied handbrakes on low-weight empty cars lock the wheels so they slide rather than turn; sliding friction overheats the wheel treads until metal builds up on the surface, defeating the inner steel flange lip and causing derailment on curves.
     proof: "Rivetfall breakdown of the Pennsylvania derailment at 4:54 AM: 31 of the 33 derailed cars had handbrakes on, car 35 (empty) came off in a curve, and investigators banned using handbrakes on empty cars for speed control."
     src: https://www.youtube.com/watch?v=IJeA3JyNkfs
@@ -92,7 +109,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Pulling hard uphill or accelerating a long mixed-weight freight train around sharp track curvature.
+    cue: Head-end ammeter and tractive-effort gauges spike while light cars sit mid-consist ahead of heavy loaded blocks in a curve.
     forbid: DO NOT apply excessive pulling (draft) force through a curve when light empty cars are marshaled between head-end power and heavy trailing cars.
+    unless: Distributed rear power pushes proportionally to keep mid-train coupler draft tension below critical wheel-lift thresholds.
+    instead: Use distributed power mid/rear, cap throttle notches through curves, and avoid marshaling light empty cars between heavy blocks.
     why: High tensile force tries to pull the curved train into a straight chord; while heavy trailing cars stay planted on the rails, light cars lack downward wheel load and are tipped toward the inside of the curve.
     proof: Rivetfall explanation of curve stringlining physics—pulling hard on both ends of a curved consist like a necklace causes heavy rear resistance to pull light middle cars inward off the track.
     src: https://www.youtube.com/watch?v=IJeA3JyNkfs
@@ -104,7 +124,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Descending a grade into a curve with concentrated heavy loaded cars behind light empty cars at the front.
+    cue: Heavy dynamic or independent braking at the head end coincides with slack run-in bumps from rear loaded tonnage entering a curve.
     forbid: DO NOT apply heavy front-end braking in a curve while heavy rear tonnage is pushing downhill against light empty cars ahead of it.
+    unless: Heavy loads lead the consist ahead of empties or distributed braking balances compressive buff forces below wheel-climb limits.
+    instead: Apply blended rear-distributed or train-wide air braking early before curves while keeping head-end dynamic braking restrained.
     why: Retarding the front while heavy rear cars push down the grade creates extreme compressive buff forces across the light cars; without enough axle weight to keep the wheel flanges seated, the squeezed cars buckle sideways off the rails.
     proof: "Rivetfall analysis of the Pennsylvania curve derailment ('In Pennsylvania, it was the squeeze'), where empty car 35 was squeezed off the track by 90% rear tonnage pushing downhill."
     src: https://www.youtube.com/watch?v=IJeA3JyNkfs
@@ -115,7 +138,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defending FELA crew-injury suits alleging inadequate grade-crossing collision training on FRA-regulated rail lines.
+    cue: Defense litigation memos rely solely on FRA regulation compliance charts without producing crew collision-training records.
     forbid: "DO NOT rely on Federal Railroad Administration (FRA) regulations to preempt or preclude an employee's FELA failure-to-train claim."
+    unless: An explicit federal statutory preemption clause in the governing rail safety act bars the specific FELA negligence theory.
+    instead: Provide documented crew grade-crossing collision response training and evaluate FELA exposure independently of FRA regulatory compliance.
     why: FRA safety regulations do not preempt or preclude federal statutory negligence claims under FELA, leaving railroads exposed to jury determinations on whether reasonable training could have avoided or reduced conductor injuries in foreseeable collisions.
     proof: "Norfolk Southern Railway Co. v. Zeagler (Supreme Court of Georgia, 2013-09-23): held on certiorari that conductor Zeagler's FELA failure-to-train claim is neither preempted nor precluded by FRA regulations."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -126,7 +152,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating FELA claims arising from manual yard switch throws, nocturnal locomotive herding, or railroad-tie trip hazards in yards.
+    cue: Summary-judgment motions cite FRSA track-safety compliance to dismiss worker claims involving unlit yard switches or protruding ties.
     forbid: DO NOT treat Federal Railroad Safety Act (FRSA) compliance or regulations as a bar against FELA negligence liability for yard switch injuries.
+    unless: Congress explicitly amends FRSA or FELA to establish federal statutory preclusion for the specific yard hazard.
+    instead: Audit physical switch maintenance, lighting, and tie-edge walkways proactively and defend FELA suits on site-specific negligence facts.
     why: Applying POM Wonderful v. Coca-Cola Co. (2014), the Federal Railroad Safety Act of 1970 (49 U.S.C. § 20101 et seq.) and its promulgated regulations do not preclude federal FELA claims, leaving railroads liable for multi-million-dollar verdicts when yard switches and tie hazards injure workers.
     proof: "Fair v. BNSF Railway Co. (California Court of Appeal, 2015-06-30): rejected BNSF's FRSA preclusion defense and upheld a $3,216,000 FELA verdict for herder Delton R. Fair injured throwing yard switch 5176 at 1:30 a.m. in Fresno and falling onto a railroad tie edge."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -137,7 +166,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defending FELA derailment suits on sharp, downhill, superelevated curves where both train overspeed and a broken rail segment are present.
+    cue: Defense case evaluations treat a Railway Adjustment Board firing for overspeed as a complete bar despite documented broken rails.
     forbid: "DO NOT assume an engineer's Board-upheld discharge for overspeed bars FELA recovery when track defects coincide with a curve derailment."
+    unless: The broken rail or track geometry defect played zero causal part whatsoever in initiating or worsening the derailment.
+    instead: Audit track geometry, broken-rail history, and superelevation alongside speed data when assessing FELA comparative negligence and exposure.
     why: "Under FELA's relaxed causation standard (\"caused in whole or in part\"), administrative discipline upheld by the Railway Adjustment Board for exceeding the speed limit does not foreclose tort recovery if a broken rail or curve geometry concurrently contributed to the derailment."
     proof: "Southern Ry. Co. v. Roberts (Supreme Court of Alabama, 1979-12-21, 380 So. 2d 774): despite engineer John H. Roberts's dismissal for overspeed being upheld by the Railway Adjustment Board after a derailment near Old Fort on a sharp downhill 1-inch superelevated curve with a 7-foot broken rail, a FELA jury awarded him $100,000."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -148,7 +180,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating grade-crossing collisions where the train engineer claims whistle-post horn/bell activation while an injured motorist testifies listening and hearing nothing.
+    cue: "Case files lack locomotive event-recorder logs and pit an engineer's routine habit testimony against an attentive motorist."
     forbid: "DO NOT assume an engineer's affirmative whistle-post testimony establishes adequate crossing warning as a matter of law against an attentive driver's negative testimony."
+    unless: Objective event-recorder data or disinterested witnesses corroborate warning activation without credible attentive counter-testimony.
+    instead: Preserve locomotive event-recorder horn/bell telemetry and third-party audio/video rather than relying on crew testimony for judgment.
     why: "Testimony from a driver who actively listened for crossing signals and heard none directly conflicts with the engineer's affirmative whistle-post account rather than failing as passive inattention, preventing directed verdict on warning adequacy."
     proof: "Albaugh v. Pennsylvania R. (D.D.C., 1954-03-24): truck driver Albaugh's testimony that he listened for signals and heard none, opposed by the engineer's testimony of sounding bell and horn at the whistle post, created a triable jury issue defeating directed verdict."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -159,7 +194,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing track-circuit train detection reliability and seasonal mitigation rules on leaf-fall corridors
+    cue: Track-circuit occupancy flickers or drops out behind short trains during dry afternoon spells following damp autumn mornings.
     forbid: NEVER assume autumn leaf-fall risk on signaled lines is solely a wet-weather low-adhesion braking hazard while treating dry railhead leaf residue as benign
+    unless: Train detection uses non-shunt axle counters rather than electrical track circuits across the leaf-fall corridor.
+    instead: Deploy continuous railhead scrubbing, sandite/traction-gel protocols, and axle-counter or overlay detection on leaf-fall corridors.
     why: When crushed leaf debris dries on the steel railhead, it cures into an insulating dielectric film rather than a lubricant; wheelsets fail to shunt the track circuit current across the rails, causing a wrong-side failure where an occupied block appears unoccupied to the interlocking
     proof: RAIB railhead-contamination findings and Network Rail standard NR/L2/OPS/095 classify dried crushed-leaf residue as an insulating layer that interrupts wheel-to-rail electrical contact and causes wrong-side track circuit failures (occupied track reporting clear).
     src: https://assets.publishing.service.gov.uk/media/68d299a0ca266424b221b19c/R122023_231024_Salisbury.pdf
@@ -170,7 +208,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Validating interlocking train-detection integrity and signal spacing across seasonal weather transitions (drizzle followed by drying)
+    cue: Signal tests pass in steady rain yet intermittent block-dropouts appear hours later as sun or wind dries the railhead.
     forbid: DO NOT rely on dry-weather track-circuit shunting integrity or wet-weather braking friction as a proxy for the opposite phase of railhead contamination
+    unless: Corridors run non-shunt axle counters and non-organic adhesion controls unaffected by leaf-film phase transitions.
+    instead: Validate both wet-adhesion braking margins and dry-residue electrical shunting separately across the full wet-to-dry leaf-fall cycle.
     why: "Moisture inverts the failure mode of the exact same crushed organic deposit: wet film kills mechanical adhesion (causing SPADs and slides), whereas drying turns that film into electrical insulation (making trains invisible to track circuits), so passing one regime masks exposure to the other"
     proof: Network Rail NR/L2/OPS/095 and RAIB analyses (Salisbury Report 12/2023 context) explicitly group seasonal leaf-fall zones as dual-hazard sites where wet crushed leaves create slippery low-adhesion films and dried leaf films insulate railheads to cause wrong-side track circuit detection failures.
     src: https://www.orr.gov.uk/sites/default/files/2024-10/2024-10-23-salisbury-tunnel-junction-response-to-raib.pdf
@@ -181,7 +222,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Interpreting ultrasonic non-destructive testing (NDT) data on high rails of curves with rolling contact fatigue (RCF)
+    cue: Ultrasonic test cars log repeated loss of back-wall echo or high signal attenuation across spalled high rails on curves.
     forbid: NEVER treat a clean standard ultrasonic rail-inspection pass as proof of subsurface integrity across curves exhibiting closely spaced gauge-corner cracking or spalling
+    unless: Surface grinding has completely removed shallow gauge-corner head checks and spalling prior to ultrasonic interrogation.
+    instead: Pair eddy-current or phased-array oblique NDT with rail grinding and preventive replacement on curves showing gauge-corner cracking.
     why: Dense arrays of shallow surface head checks and spalling scatter and attenuate ultrasonic waves before they can interrogate deeper fractures, creating an acoustic shadow that hides downward-propagating fatigue cracks until catastrophic rail failure
     proof: Following the October 17, 2000 Hatfield derailment (4 fatalities, >100 injuries), investigations found heavy surface spalling and closely spaced shallow gauge-corner head checks masked ultrasonic signals, blinding standard ultrasonic test vehicles to internal crack depth.
     src: https://www.railengineer.co.uk/rail-management-improvements-and-the-reduction-in-broken-rails-since-2000/
@@ -194,6 +238,7 @@ walls:
     geo: US
     role: locomotive_engineer
     if: Cutting locomotives away from a standing block of freight cars on a yard lead or grade after an automatic brake application
+    cue: Trainline gauge needle drifts slowly upward or a faint air hiss from a control valve follows closing the angle cock.
     forbid: "NEVER close both angle cocks to \"bottle the air\" inside the brake pipe as a shortcut to hold a standing cut of cars without handbrakes"
     unless: Performing a brief locomotive runaround on level track under continuous crew attendance with manual handbrakes already applied per carrier rules
     instead: Exhaust/bleed the brake pipe to atmosphere (or leave in emergency) and secure the cut exclusively with verified manual handbrakes before uncoupling
@@ -209,7 +254,9 @@ walls:
     geo: global
     role: rail_signal_tech
     if: Responding to a sudden red/occupied track circuit fault during winter or sharp temperature drops when no train is visible in the block
+    cue: A track circuit suddenly drops to occupied during a sharp overnight freeze while train dispatch shows no consist in the block.
     forbid: "NEVER jump or strap around an unexplained \"occupied\" track circuit in cold weather assuming a broken bond wire without physically inspecting every foot of rail in the block"
+    unless: A full end-to-end physical walking inspection of both rails in the block confirms zero rail fractures or pull-aparts.
     instead: Walk or hi-rail the entire track circuit length checking every weld, bolted joint, and insulated rail joint for a rail pull-apart or transverse break before touching any relay rack wiring
     why: A cold-weather rail pull-apart opens the exact same electrical path as a snapped bond wire; bridging the track circuit restores a green clear signal directly over a fractured rail, routing the next train onto a broken track at speed
     proof: RAIB Summary of Learning 09 (Wrong-side failures of signalling, May 2024) and FRA Part 236 signal maintenance rules on broken-rail detection integrity
@@ -222,7 +269,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When electronically verifying double-track integrity before railway traffic starts and discriminating which track and rail failed.
+    cue: Monitoring schematics show single-ended current sensors or cross-bonded tracks that merge left and right rail return paths.
     forbid: DO NOT attempt to isolate broken rails on double-track sections without measuring all eight rail currents across both emitting and receiving ends.
+    unless: Detection only needs binary block-occupancy status without isolating which specific track or rail broke.
+    instead: Instrument both emitting and receiving ends of all four rails (eight currents total) and run PCA differential fault localization.
     why: Breakage detection and discrimination between tracks and between internal, external, or dual-rail fractures depend on evaluating current imbalances across all eight end-node currents (one per rail at emitting and receiving ends); omitting any boundary current eliminates the differential signature needed to localize the damaged rail.
     proof: Advanced monitoring of rail breakage in double-track railway lines by means of PCA techniques (eight-current emitting/receiving node architecture)
     src: http://arxiv.org/abs/2402.02613v1
@@ -234,7 +284,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating braking performance upgrades or stopping envelopes on multi-thousand-ton freight consists equipped with ECP brakes.
+    cue: Signal-spacing studies shorten stopping block lengths assuming ECP brake response matches automotive friction stopping curves.
     forbid: DO NOT assume Electronically Controlled Pneumatic (ECP) brakes eliminate mile-long stopping distances on heavy freight trains.
+    unless: Consist weight and operating speed are reduced proportionally to light passenger/transit axle loads within short block limits.
+    instead: Maintain full freight braking sight/signal block distances based on kinetic energy and steel-on-steel adhesion limits alongside ECP.
     why: While ECP transmits brake commands electrically so every car brakes nearly simultaneously instead of waiting for a 900–950 ft/s pneumatic signal wave, it cannot reduce the millions of pounds of train mass or add grip at the dime-sized steel wheel contact patch.
     proof: "The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') analysis of 2008/2015/2018 ECP braking rules noting ECP removes propagation delay but cannot remove mass or add wheel-rail grip."
     src: https://www.youtube.com/watch?v=D3myrwCg4ik
@@ -247,6 +300,7 @@ walls:
     geo: global
     role: locomotive_engineer
     if: Experiencing an undesired emergency (UDE) or heavy service brake application on a long freight train with empty cars ahead of heavy trailing tonnage
+    cue: Brake cylinder gauge stays pressurized after an automatic/emergency application while rear slack runs in hard.
     forbid: NEVER leave the locomotive independent brake applied (un-bailed) during an automatic or emergency brake application on a mixed empty-load consist
     unless: Operating light locomotives or short solid cuts where trailing compressive buff forces are negligible
     instead: "Continuously actuate (\"bail off\") the locomotive independent brake immediately as train air sets so head-end locomotives roll freely while braking propagates rearward"
@@ -262,6 +316,7 @@ walls:
     geo: global
     role: locomotive_engineer
     if: Braking or accelerating a single locomotive, hi-rail unit, or short 1-to-3 car train across interlocked turnouts or grade-crossing approach circuits
+    cue: Visible sand buildup coats the railhead over insulated joints as track-circuit occupancy flickers clear on the panel.
     forbid: NEVER dump heavy locomotive sand continuously across switch points, insulated joints, or road-crossing island circuits, especially on light-engine or short consists
     unless: Emergency braking where stopping distance overrides signal preservation, provided the dispatcher is immediately alerted to potential loss of shunt
     instead: Cut off sanders before entering turnouts and crossing approaches (or use minimal intermittent bursts only when essential) and report heavy sanding on track circuits to the dispatcher/signaller immediately

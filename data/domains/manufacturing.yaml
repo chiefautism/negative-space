@@ -1,5 +1,6 @@
 domain: manufacturing
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Manufacturing & Medical Devices
 focus: FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
 stats:
@@ -17,6 +18,7 @@ walls:
     geo: CN
     confirmations: 2
     if: You are commissioning custom injection molds or metal dies with a Chinese manufacturer.
+    cue: "Tooling invoice says 'Mold Fee' with 100% upfront payment and lacks bilingual ownership and asset-plate terms."
     forbid: "NEVER pay 100% upfront for custom tooling or assume a paid 'Mold Fee' invoice alone proves you own and can relocate the steel mold."
     unless: The tooling is already housed at a separate, independent mold shop that contracts directly with you rather than your assembly vendor.
     instead: Pay tooling in staged gates (30-40% start, 30% T1/T2 samples, 30% MP approval), rivet a permanent asset serial plate onto the mold base, verify dated open-cavity photos, and bind a 7-day no-release-fee handover in a bilingual red-chopped agreement.
@@ -33,7 +35,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When matching glaze thermal expansion to a clay body on functional ware with rims or sharp edges.
+    cue: Fine hairline flaking along sharp rim edges, pinging pops during kiln cooling, or crescent glaze chips detaching days after firing.
     forbid: DO NOT pair a glaze that shrinks less than the clay body during cooling, especially on vessels with sharp rims.
+    unless: "Unless the glaze COE stays only slightly below the clay body's without exceeding compressive failure thresholds on thick rounded profiles."
+    instead: Reformulate the glaze with higher-COE fluxes such as sodium or potassium or add silica to slightly raise glaze thermal contraction into mild compression.
     why: When the clay contracts more than the glaze during cooling, it squeezes the glaze under extreme compression until razor-sharp chunks of glaze violently pop off the surface—a defect known as shivering.
     proof: "Dr. Ali Ghafary (\"21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters\") warns that shivering—when glaze shrinks less than the body—is far more dangerous than crazing because chunks of glaze literally pop off sharp edges like rims."
     src: https://www.youtube.com/watch?v=SSZ-swcmSgY
@@ -45,7 +50,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When designing fingertip transmittance or reflectance SpO2 optical front-ends and empirical calibration curves for patients with dark skin or low peripheral perfusion (<1.0%).
+    cue: Bench calibration curves diverge upward above true SaO2 whenever LED forward current shifts center wavelength or perfusion index drops below 1.0%.
     forbid: "NEVER assume dual-wavelength (660 nm / 940 nm) systolic-to-diastolic \"ratio-of-ratios\" normalization cancels epidermal melanin absorption in broadband LED pulse oximeters."
+    unless: Unless the oximeter uses monochromatic narrow-band emitters and empirically validated multi-tone calibration curves down to low perfusion.
+    instead: Characterize narrow-band LED spectral drift, replace white reflective bandages with dark light-absorbing wraps, and validate calibration across skin tones at <1.0% perfusion.
     why: Because epidermal melanin absorption falls steeply with wavelength, broadband 660 nm red light red-shifts during skin entry and boundary reflections—amplified by reflective white sensor bandages and low AC/DC modulation—skewing calibration toward SpO2 overestimation.
     proof: FDA CDRH Executive Summary (Feb 2, 2024, pp. 4-5) documents broadband 660 nm red LED spectral red-shift across melanin, light-colored bandage reflection artifacts, and UCSF clinical evidence that racial accuracy disparities concentrate when perfusion index drops below 1.0.
     src: https://www.fda.gov/media/175828/download
@@ -56,7 +64,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During granulation, pellet coating, or encapsulation of Propranolol Hydrochloride 60 mg Extended-Release Capsules using austenitic (300-series) stainless steel equipment.
+    cue: Periodic sieve teardowns show shiny non-magnetic flakes or darkening wear streaks on 316L granulator screens while magnetic traps stay clean.
     forbid: Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
+    unless: Unless all product-contact surfaces are non-metallic or exclusively martensitic/ferritic alloys verified with seeded austenitic test pieces.
+    instead: Deploy multi-frequency stainless-tuned metal detectors or X-ray inspection downstream of encapsulation, paired with scheduled screen and punch wear checks.
     why: Austenitic stainless steel is non-magnetic (or only weakly paramagnetic if cold-worked), so magnetic separators fail to capture shed wear fragments and ferrous-tuned detectors require higher sensitivity or multi-frequency/X-ray inspection; undetected fragments remain inside 100-count ER capsule bottles.
     proof: "FDA Drug Recall D-0194-2027 (Class II): Breckenridge Pharmaceutical, Inc. / Adare Pharmaceuticals Inc. recalled Propranolol Hydrochloride 60 mg Extended-Release Capsules, USP, 100-count bottles due to foreign metal contamination identified as austenitic stainless steel."
     src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-0194-2027
@@ -67,7 +78,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When developing brake-by-wire, regenerative braking, or stability control firmware for electric recreational off-highway vehicles (ROVs) traversing jumps or rough terrain.
+    cue: CAN logs show brief wheel-speed zeroing or regenerative torque spikes coinciding with near-zero suspension travel readings over crests.
     forbid: NEVER allow off-road electric vehicle braking or traction firmware to engage or latch brakes while wheel-load and speed telemetry indicate the vehicle is airborne.
+    unless: Unless the rider explicitly holds the physical hydraulic service brake pedal with airborne ABS lockup prevention disabled by design.
+    instead: Gate brake-hold and traction-latching states on suspension load or IMU vertical-G airborne detection so wheel-speed drop mid-air inhibits brake clamping.
     why: If braking control logic misinterprets airborne free-wheel deceleration or suspension unload as a braking or slip condition, it locks the wheels mid-air; upon touchdown, the stationary locked tires hit the ground at vehicle speed, causing violent directional loss and crash hazard.
     proof: "CPSC Recall #27091 (Vanderhall MY 2024-2026 Brawley GTS Electric ROVs, VINs ending 5927-6152; 6 reports of braking system unexpectedly locking while airborne, fixed via firmware v8.1.2)"
     src: https://cpsc.gov/Recalls/2027/Vanderhall-Recalls-Brawley-GTS-Electric-Recreational-Off-Highway-Vehicles-ROVs-Due-to-Risk-of-Serious-Injury-or-Death-from-Crash-Hazard
@@ -78,7 +92,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Integrating automatic-retracting seat belts routed through seat-mounted guide slots in recreational off-road vehicles (ROVs)
+    cue: Belts snap violently against the seat bezel on unbuckling and increasingly jam at full-in until occupants yank hard to free them.
     forbid: NEVER allow unrestricted high-velocity seat belt retraction through a rigid seat guide slot without speed-damping geometry
+    unless: Unless the retractor uses a web-sensitive clutch calibrated to disengage locking at maximum free-spool retraction velocity.
+    instead: Add a friction-damping guide-slot insert or spring-controlled retraction limiter calibrated below the retractor inertial-lock threshold.
     why: Unchecked snap-back velocity during belt release slams the webbing to the full-retract stop at excessive speed, tripping or jamming the retractor mechanism permanently in the locked-retracted state so occupants cannot pull the belt back out to buckle up.
     proof: "CPSC Recall #27064 (Vanderhall North America Model Year 2024–2026 Brawley GTS Electric ROVs, VINs ending 005927–006152); 11 reports of permanent full-retraction lockup, remedied by installing a guide-slot insert to slow retraction speed."
     src: https://www.cpsc.gov/Recalls/2027/Vanderhall-North-America-Recalls-All-Model-Year-2024-2026-Brawley-Electric-Recreational-Off-road-Vehicles-Due-to-Injury-and-Crash-Hazards
@@ -89,7 +106,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing sealed-enclosure residential condensing gas boilers that route condensate through an internal collection dish adjacent to the combustion path
+    cue: Faint raw-gas odor near the boiler jacket, intermittent rough light-offs, or hairline crazing and water weeping at condensate dish corners.
     forbid: NEVER place an unreinforced condensate dish inside a sealed-cabinet gas boiler where delayed-ignition pressure pulses can crack it
+    unless: Unless combustion-chamber pressure spikes are mechanically isolated from the condensate pan by an external trap and burst-tested enclosure.
+    instead: Fabricate the condensate dish from pressure-rated metal or reinforced polymer isolated from the combustion chamber by a verified pressure-relief path.
     why: A delayed ignition pulse cracks the internal condensate dish, breaching combustion containment and allowing unburned fuel gas to accumulate inside the sealed cabinet; subsequent ignition causes an enclosure deflagration that blows the metal front cover off and leaks fire and CO.
     proof: "CPSC Recall #27051 (Ariston NTI FTVN/TFTN and HTP EFTU residential gas boilers); 34 broken condensate dishes, 3 blown-off front covers, and 1 technician jaw fracture."
     src: https://cpsc.gov/Recalls/2027/NTI-and-HTP-Brand-Gas-Boilers-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Carbon-Monoxide-CO-Poisoning-and-Impact-Hazards-Manufactured-by-Ariston-formerly-NTI-Boilers
@@ -100,7 +120,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Packaging decorative lava rocks as burner media for outdoor propane conversion inserts operating over direct gas flames
+    cue: Sharp popping, crackling noises, or flying grit fragments as rocks heat past boiling point during initial burner ignition after rain or damp storage.
     forbid: NEVER supply unvetted or moisture-retaining lava rocks with propane conversion burners installed inside wood/charcoal fire pits
+    unless: Unless media are certified non-spalling ceramic logs or tested dry-and-saturated refractory stones rated for direct propane flame impingement.
+    instead: Supply kiln-dried, porosity-screened ceramic or high-temp pumice media tested under concentrated propane impingement after full water saturation cycles.
     why: Improperly selected or contaminated porous lava rocks trap moisture or combustible residues and suffer extreme localized thermal gradients over concentrated propane jets, causing the rocks to ignite and violently explode into shrapnel.
     proof: "CPSC Recall #27021 (Snow Peak Takibi propane insert and lava rocks, model ST-332-US for Pack & Carry Fireplace L ST-032 and XL ST-034); 1 report of lava rocks exploding with property damage, remedied by replacing only the lava rocks."
     src: https://www.cpsc.gov/Recalls/2027/Snow-Peak-Recalls-Propane-Fireplace-Inserts-and-Lava-Rocks-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-and-Fire-Hazards
@@ -111,7 +134,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During post-market telemetry monitoring and diagnostic algorithm design for active-fixation atrial leads (such as 5076-58) beyond the acute implant window.
+    cue: Remote monitoring shows an abrupt drop in pacing impedance below baseline alongside loss of atrial capture or new diaphragmatic stimulation.
     forbid: NEVER assume cardiac lead dislodgement or perforation always presents with high impedance or limit diagnostic fault-trees to open-circuit alarms.
+    unless: Unless imaging and intracardiac electrograms confirm stable tip engagement with intact endocardial capture and unchanged sensing amplitude.
+    instead: Trigger clinician alerts on sudden bidirectional impedance shifts (low as well as high) paired with capture-threshold jumps or sensing amplitude drops.
     why: When a lead tip perforates thin atrial wall tissue and dislodges, the electrode exits the higher-resistivity myocardial interface into lower-resistivity blood or pericardial fluid, producing an unexpected drop to low impedance alongside mechanical dislodgement.
     proof: "FDA MAUDE MDR 3008973940-2020-00983: approximately 2 years after implant of a W2DR01 IPG and 5076-58 RA lead, the patient experienced cardiac perforation while the RA lead exhibited low impedance and dislodgement, necessitating explant and replacement."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000183
@@ -122,7 +148,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: In global medical device quality systems where an OUS-only model (such as 640G) shares hardware or software lineage with a US-marketed sibling (such as Paradigm Real-Time).
+    cue: Complaint-handling SOP filters MDR eligibility solely by ship-to country code while OUS sister SKUs log rising field injuries on shared assemblies.
     forbid: NEVER exclude non-US marketed medical device SKUs from US 21 CFR Part 803 MDR evaluation and CAPA when they share core platform architecture with US-cleared models.
+    unless: Unless the OUS SKU has zero shared design, firmware, manufacturing process, or failure mode overlap with any US-marketed device.
+    instead: Map all OUS SKUs to shared US hardware/software platform families in QMS complaint triage so serious foreign events automatically enter 21 CFR 803 MDR review.
     why: FDA Medical Device Reporting rules treat serious injuries on architecturally similar foreign devices as reportable events; omitting OUS field failures triggers FDA Warning Letters, mandatory retrospective MDR reviews, and cross-platform recall actions.
     proof: "FDA MAUDE MDR 2032227-2020-110287: filed under retrospective review and remediation for an FDA Warning Letter (updated H9: Z-0958-2020) on a non-US 640G insulin pump because the device is similar to the US-marketed Paradigm Real-Time pump."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000366
@@ -133,7 +162,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Surgical replacement of an implantable programmable infusion pump (delivering morphine/baclofen) and catheter following poor pain control, spasticity, and an occluded catheter confirmed by dye study.
+    cue: Pharmacy or clinic history shows repeated dose escalations over weeks despite worsening pain or spasticity and failed catheter aspiration.
     forbid: NEVER initialize a newly implanted replacement infusion pump and catheter at the escalated drug rate programmed prior to explanting an occluded catheter.
+    unless: Unless pre-explant diagnostics conclusively proved the pump and entire catheter remained fully patent with zero flow restriction.
+    instead: Reset the replacement pump to a conservative starting or test-bolus dose and retitrate upward only after confirming patent catheter flow.
     why: Clinicians frequently escalate programmed flow rates to compensate for worsening symptoms caused by progressive catheter occlusion; transferring that elevated rate directly to a patent replacement catheter delivers a sudden toxic bolus, precipitating acute overdose, stroke, and vision loss.
     proof: "FDA MAUDE 6000030-2008-00715 (Rice Creek Mfg programmable implanted pump): after a dye study confirmed catheter occlusion (unable to aspirate), a replacement pump and catheter were implanted and turned on at the prior high dose, causing patient stroke and vision loss."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=1000040
@@ -144,7 +176,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When manufacturing hermetically sealed active implantable pulse generators expected to sustain multi-year battery longevity.
+    cue: Accelerated battery voltage sag or unexplained quiescent microamp current creep appearing well before projected mid-life telemetry milestones.
     forbid: NEVER seal an implantable pulse generator case without controlling excess internal hydrogen accumulation near internal capacitors.
+    unless: Unless capacitor chemistry and hermetic enclosure materials are certified hydrogen-impervious and verified by long-term gas-evolution testing.
+    instead: Bake out components prior to laser sealing, incorporate validated hydrogen-getter materials, and run accelerated high-drain screening on sealed lots.
     why: Excess hydrogen trapped inside the sealed device case compromises internal capacitors, creating a high current drain that causes premature battery depletion and forces early surgical explant (~3.5 years post-implant).
     proof: FDA MAUDE 2124215-2020-09218 (Boston Scientific Accolade pacemaker declared explant ~3.5 years post-implant after excess hydrogen in the device case compromised capacitors and caused high current drain).
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000700
@@ -155,7 +190,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When qualifying or performing failure analysis on implantable coaxial/coil electrode leads constructed with ductile inner conductor coils.
+    cue: Returned lead exhibits normal ohmmeter continuity despite visible outer-insulation necking, local kinking, or intermittent sensing noise in vivo.
     forbid: NEVER rely on DC resistance continuity testing alone to rule out structural severance in multi-layer coil pacemaker leads.
+    unless: Unless the lead is a single-conductor solid core where any structural severance necessarily creates an open electrical circuit.
+    instead: Require biplane fluoroscopy or X-ray coil-pitch inspection plus mechanical pull/flex microscopy alongside DC continuity during lead failure analysis.
     why: The outer lead body can be completely severed into two segments while a stretched inner cathode coil bridges the break and passes DC continuity resistance checks, masking catastrophic mechanical separation without visual and X-ray inspection.
     proof: FDA MAUDE 2124215-2020-09202 (Boston Scientific RA lead returned severed into two segments still tested electrically continuous on resistance testing, while X-ray showed a stretched cathode inner coil near the tip).
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10000682
@@ -166,7 +204,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Building solid wood boxes, lids, or panels (such as a 6-inch-plus solid lid) expected to remain flush across humid summer and dry winter environments.
+    cue: Flush-planed tabletops or box lids develop seasonal lip edges or hairline joint checks within their first winter or summer humidity swing.
     forbid: DO NOT rely on surface finishes or sealers to stop solid wood furniture components from expanding or contracting seasonally.
+    unless: Unless the component is thin veneer laminated to a dimensionally stable engineered core or kept in tightly humidity-controlled storage.
+    instead: Design joinery with elongated screw slots, floating panels, or sliding dovetails and finish all faces equally so wood moves without splitting.
     why: A surface finish only slows the rate of moisture absorption or loss rather than blocking it completely; the wood still equilibrates with seasonal humidity, causing flush-built components like a 6-inch box lid to shrink visibly in winter and overhang in summer.
     proof: "Rob Cosman (RobCosman.com, \"Furniture Building For Beginners - How to Deal with Wood Movement\") shows a finished box with a lid just over 6 inches wide that was built flush yet visibly shrank back in dry winter air after protruding past the box edge in summer."
     src: https://www.youtube.com/watch?v=vHkZG-HDelQ
@@ -177,7 +218,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Choosing torrefied lumber (such as torrefied maple) for its zero-movement stability and lack of table-saw blade pinch.
+    cue: Clean-looking torrefied edges snap abruptly with powdery, short-fiber fractures along screw holes or thin tenon shoulders during test fitting.
     forbid: DO NOT use torrefied (thermally modified) wood for small pieces or thin structural segments that must bear mechanical loads.
+    unless: Unless the thin piece is purely decorative trim bearing negligible bending, shear, or fastener pullout loads.
+    instead: Reserve torrefied wood for thick panels or non-load-bearing trim and substitute kiln-dried straight-grain hardwood or quarter-sawn stock for thin load-bearing parts.
     why: Cooking wood in an oxygen-free chamber alters its cell structure so it stops absorbing moisture and stays dead flat even when ripped to 1/8-inch strips, but the thermal modification simultaneously weakens the wood fibers, leaving small segments brittle.
     proof: "Rob Cosman (RobCosman.com, \"Strategies to minimize wood movement\") verifies by ripping a 7/8-inch torrefied maple board into a 1/8-inch strip that stayed flat for months without pinching the saw, yet warns the process weakens the wood for small parts."
     src: https://www.youtube.com/watch?v=zbVs4LHMBDI
@@ -188,7 +232,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When bringing up Linux or BSD kernels and device drivers on x86 motherboards such as AMD Threadripper platforms.
+    cue: Peripheral controllers return zeroed BARs or fail probe silently on BSD/Linux while initializing normally under Windows on identical hardware.
     forbid: DO NOT assume x86 motherboard ACPI AML tables return valid hardware initialization values to non-Windows operating systems.
+    unless: Unless firmware ACPI tables are verified via acpidump to lack OS-string gates or target hardware boots with vendor-validated Linux/BSD support.
+    instead: Inspect decompiled DSDT/SSDT AML _OSI checks on bring-up and apply targeted OS-identification overrides or kernel ACPI quirks for affected device IDs.
     why: "Vendor ACPI AML (such as AMI0010/AMI0020) can check the OS _OSI string and unconditionally return 0 unless the OS identifies as \"Windows 2015\", breaking device initialization and forcing kernel-level AML overrides."
     proof: "HN practitioner contras1970 quoting FreeBSD commit 277918494930ec3fb0c7fdbd4d35060a3bc6d181 by Warner Losh (imp@FreeBSD.org) in \"System76 on US Manufacturing and Open Hardware\", documenting a Threadripper board's AMI00[12]0 AML returning non-zero only for \"Windows 2015\"."
     src: https://news.ycombinator.com/item?id=18342744
@@ -199,7 +246,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Post-processing upright-printed structural ASA parts in acetone vapor to try to recover isotropic tensile strength
+    cue: Vapor-smoothed upright parts show a glossy outer shell yet snap cleanly flat along a single horizontal layer plane when flexed.
     forbid: DO NOT rely on acetone vapor smoothing to cure Z-axis inter-layer weakness in upright-printed ASA parts
+    unless: Unless the goal is strictly cosmetic surface gloss or sealing outer skin porosity under negligible Z-axis tensile stress.
+    instead: Reorient the part so primary tensile loads run along XY perimeters, increase print chamber/nozzle temperatures for fusion, or embed metal fasteners across layers.
     why: Acetone vapor only welds the outer skin and blunts exterior layer-line stress risers (taking longer than ABS), leaving internal layer interfaces weak so the part still fractures cleanly between layers.
     proof: "CNC Kitchen (Stefan) ASA hook test: vapor-smoothing an upright hook in acetone only raised failure load slightly by smoothing surface layer notches, and the hook still broke cleanly between the layers."
     src: https://www.youtube.com/watch?v=M0tYr2JH_Do
@@ -210,7 +260,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing 3D-printed machine frames, motor/extruder mounts, or hot-zone brackets fastened with torqued bolts or constant mechanical loads.
+    cue: Fastener torque drops noticeably within 24 hours of assembly, requiring repeated bolt retightening as washers sink into the nylon surface.
     forbid: NEVER use unannealed Carbon Fiber PA6 (Nylon 6) for bolted joints under pretension or continuous structural/thermal loads, even at 25%–50% of rated tensile strength.
+    unless: Unless loads are purely transient or steel compression sleeves carry the full bolt preload independently of the polymer matrix.
+    instead: Switch structural bolted mounts to annealed CF-PA12, CF-PET, or CF-PC, or install metallic compression limiters/bushings under every bolted clamping joint.
     why: Unannealed PA6 exhibits severe viscoelastic creep well inside its elastic limit, causing the plastic to slowly flow away under constant clamping torque or heat so bolts lose pretension daily and brackets permanently warp within hours.
     proof: "CNC Kitchen (Stefan) in \"Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon\", documenting a CF-PA6 CPU cooler bracket collapsing within hours (crashing his PC), VORON 0 screws needing daily retightening, and M4 0.8 Nm / 25%-load spring creep tests."
     src: https://www.youtube.com/watch?v=u8dIpwd6tzo
@@ -221,7 +274,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting between CF-PA6 and CF-PA12 for structural brackets or high-load parts operating outside a desiccated or desert environment.
+    cue: Brackets feel rock-rigid straight off the build plate but noticeably soften and sag under steady load within a few days in shop air.
     forbid: NEVER size load-bearing CF-PA6 parts for normal ambient humidity using dry fresh-off-the-bed or datasheet stiffness and strength numbers (e.g., 140–170 MPa / 0.7 mm deflection).
+    unless: Unless the assembly operates inside a sealed desiccated enclosure permanently maintained near 0% relative humidity.
+    instead: Design using moisture-conditioned (50%–75% RH) mechanical properties or switch to lower-moisture-uptake CF-PA12 or glass/carbon PET blends.
     why: Once removed from the printer, CF-PA6 absorbs ~3% ambient moisture (reached in 3 days at 75% RH / 35°C), slashing bending stiffness to roughly one-third (2 mm vs 0.7 mm deflection) and dropping tensile strength to 56%—below conditioned CF-PA12.
     proof: "CNC Kitchen (Stefan) in \"Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon\", measuring CF-PA6 dropping from 140 MPa / 0.7 mm flex dry to 56% tensile strength and ~2 mm flex after 75% RH conditioning, underperforming conditioned CF-PA12."
     src: https://www.youtube.com/watch?v=u8dIpwd6tzo
@@ -232,7 +288,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When heat-treating (annealing) Carbon Fiber PA6 parts intended for outdoor, humid, or non-climate-controlled structural applications.
+    cue: Annealed PA6 parts gain slight mass over the first week in ambient air and flex visibly further under identical test weights.
     forbid: DO NOT assume post-print annealing will moisture-proof CF-PA6 stiffness or preserve its dry tensile strength in humid service.
+    unless: Unless parts are hermetically sealed against moisture vapor after dry annealing or used solely in dry indoor climate-controlled spaces.
+    instead: Condition annealed CF-PA6 test coupons at service humidity before sizing load paths, or switch to low-hygroscopic polymers such as CF-PA12 or CF-PPA.
     why: Although annealing increases crystallinity in PA6, moisture uptake still plasticizes the conditioned part so it retains only 41% of its dry reference stiffness and gains only marginal tensile strength over unannealed conditioned PA6.
     proof: "CNC Kitchen (Stefan) in \"Everyone gets this Wrong when 3D Printing Carbon Fiber Nylon\", testing annealed-then-conditioned CF-PA6 coupons at 75% RH and finding only 41% stiffness retention and marginal strength recovery."
     src: https://www.youtube.com/watch?v=u8dIpwd6tzo
@@ -243,7 +302,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting filament for crash-prone or shock-loaded parts after observing PETG stretch without snapping during slow hand-bend or static pull tests.
+    cue: Hand-bent test hooks whiten and stretch plastically, yet dropped prototypes shatter with sharp glass-like shards along layer lines.
     forbid: "DO NOT assume PETG's high ductility in slow static pulls prevents brittle fracture under sudden shock or impact loading."
+    unless: Unless loads remain quasi-static without high-strain-rate impacts, sharp stress-concentrating notches, or sub-ambient cold exposure.
+    instead: Screen candidate filaments with drop-weight or Charpy/Izod impact testing at service temperature and specify ASA, TPU, or PC blends for shock-loaded parts.
     why: "Thermoplastics exhibit strong strain-rate dependence: PETG's ability to yield and stretch slowly at low strain rates vanishes under high-speed impact, yielding only modest energy absorption (8.6 kJ/m²) compared to ASA (18 kJ/m²)."
     proof: "CNC Kitchen (Stefan) Prusament static hook pull vs. pendulum impact test: PETG stretched continuously in the slow 55 kg pull test yet absorbed only 14% impact energy (8.6 kJ/m²), less than half of ASA's 30% (18 kJ/m²)."
     src: https://www.youtube.com/watch?v=ycGDR752fT0
@@ -254,7 +316,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When indicating chucks, tramming milling heads, or sweeping internal bores and rotating journals with a swiveling lever dial test indicator.
+    cue: Runout measurements change significantly when swapping indicator orientations or adjusting stylus knuckle angle on the same true journal.
     forbid: NEVER set a lever dial test indicator stylus at a steep angle such as 30° or 45° to the workpiece instead of parallel to the surface.
+    unless: Unless you explicitly multiply readings by the calibrated cosine correction factor for the exact fixed stylus angle.
+    instead: Align the lever stylus as close to 0° parallel to the measured surface as clearance allows, or apply exact secant/cosine correction from a calibrated angle.
     why: Setting the indicator finger off-parallel introduces cosine error that distorts needle deflection by over 13% at 30° and over 29% at 45°, causing a mystery 0.0003-in error or leading the machinist to over-correct chuck jaws and send an out-of-round spindle into high-speed service.
     proof: "The Forgotten Machinist ('Origins of the Dial Indicator') documents how a lever test indicator stylus cocked at 30° introduces >13% cosine error (>29% at 45°), causing a mystery 0.0003-in error and chuck-jaw over-correction."
     src: https://www.youtube.com/watch?v=RhBiXrRE8fQ
@@ -265,7 +330,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a domestic CNC job shop or 3D-printing bureau quotes, programs, or machines any article on the U.S. Munitions List (USML).
+    cue: RFQ drawings bear ITAR/DFARS legends or military cage codes while CAD shares sit on open shop-floor NAS folders accessible to all staff.
     forbid: DO NOT skip DDTC registration or let foreign-national machinists view customer CAD/CAM files simply because your CNC shop never ships parts outside the U.S.
+    unless: Unless written classification from the prime or DDTC confirms the part is strictly EAR99/dual-use with no USML technical data involved.
+    instead: Maintain active DDTC registration and enforce ITAR Technology Control Plans segregating USML CAD/CAM servers, badges, and shop travelers to verified U.S. persons.
     why: Under 22 CFR § 122.1, engaging in the business of manufacturing USML defense articles or furnishing defense services inside the U.S. requires DDTC registration even with zero physical exports; moreover, allowing H-1B visa holders, green-card applicants, or unvetted foreign-national employees or visitors to access CAD blueprints, G-code, or shop-floor drawings constitutes an illegal deemed export carrying statutory penalties exceeding $1.2M per violation, 3-to-5-year Consent Agreements with a Special Compliance Officer (SCO), and debarment.
     proof: 22 CFR § 122.1 domestic USML manufacturing registration mandate and DDTC enforcement framework (>$1.2M statutory penalty per violation, 3-5 year Consent Agreements, mandatory external Special Compliance Officer).
     src: https://deccs.pmddtc.state.gov/ddtc_public?id=ddtc_kb_article_page&sys_id=384b968adb3cd30044f9ff621f961941
@@ -276,7 +344,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting internal sound-and-vibration dampening elastomers inside positive-pressure airway blowers exposed to moisture, heat, or consumer cleaning agents.
+    cue: Accelerated aging with heat, humidity, and ozone produces tackiness, crumbling foam edges, or black specks downstream on filter pads.
     forbid: NEVER place polyester-based polyurethane (PE-PUR) acoustic foam inside pressurized respiratory airflow paths upstream of patient humidifiers or masks.
+    unless: Unless the acoustic material is hermetically isolated from the breathing path with validated barrier films rated against heat and cleaners.
+    instead: Isolate acoustic baffling outside the wet airstream or substitute hydrolysis-resistant silicone elastomer or closed-cell polyether-based materials verified for VOC/particulate stability.
     why: PE-PUR foam undergoes chemical hydrolysis and oxidative degradation under high heat, humidity, and ozone cleaners, shedding respirable black particulate debris and off-gassing volatile organic compounds (VOCs) directly into the patient airstream.
     proof: Philips Respironics June 2021 recall of PE-PUR CPAP, BiPAP, and ventilator devices logged >116,000 FDA MDRs including 561 death reports from April 2021 through September 30, 2023 (up from 30 pre-recall MDRs in 2011-April 2021).
     src: https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/problems-reported-recalled-philips-ventilators-bipap-machines-and-cpap-machines
@@ -287,7 +358,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When factory engineers reorder wireless/RF test scripts or repeatedly re-run failing boards on a pogo-pin fixture without logging prior test attempts.
+    cue: Factory yield logs show multiple consecutive passes on identical MAC/UIDs within minutes or units arriving at QA still broadcasting test SSIDs.
     forbid: NEVER allow a factory test jig to burn shipping serial numbers before all tests pass, or omit a circular rework log and step-cleanup dependency checks.
+    unless: Unless every test step is stateless and idempotent and serial assignment is strictly read-only until final golden-image verification.
+    instead: Gate shipping serial provisioning behind an atomic pass-all state machine with enforced post-step cleanup and cryptographic per-board rework counters.
     why: Reordering test steps bypasses cleanup routines and leaves temporary tester flags active in shipping firmware (e.g., Bluetooth locked in test mode), while unlogged re-testing lets operators pass marginal solder faults via random environmental noise instead of repairing them.
     proof: "Bunnie Huang's Exclave analysis (2018) documents reordered factory test scripts leaving Bluetooth stuck in test mode on shipping units, and shows burning Bitmark serial coupons plus circular rework logs exposes factories re-testing failing units without repair."
     src: https://www.bunniestudios.com/blog/category/the-factory-floor/page/2/
@@ -298,7 +372,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an elastic or body-worn product relies on adhesive glue seals and passes standard certification-lab water-resistance and twist-cycle tests before launch.
+    cue: Field-returned units show corroded board traces near flex seams despite passing factory pressure-decay and pure-water dunk inspections.
     forbid: NEVER sign off wearable or glue-sealed enclosure waterproofing using only pure H2O tank immersions and short-term mechanical twist/heat infant-mortality tests.
+    unless: Unless enclosures use compression O-rings or ultrasonic/laser welds proven impervious to surfactants under long-term dynamic flex.
+    instead: Qualify seals under dynamic cyclic flexing immersed in surfactant solutions (soap, synthetic sweat, skin oils, lotions) across multi-week aging protocols.
     why: "Real-world sweat, skin oils, lotion, and soap act as surfactants that alter water viscosity and wick past glue seals at a molecular level during weeks of user flexing (\"midlife mortality\"), corroding internal processors and batteries."
     proof: Jawbone founders Hosain Rahman, Yves Behar, and Roelof Botha disclosed (Sequoia Crucible Moments, going from ~$4B valuation to liquidation) that pure-H2O lab tests missed soap, lotion, and skin-oil seal penetration plus elastic flexing, forcing a 2011 UP recall and late-2012 redesign.
     src: https://sequoiacap.com/podcast/crucible-moments-jawbone
@@ -309,6 +386,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Expanding high-volume shelf-stable or refrigerated beverage lines across national retail and foodservice channels.
+    cue: Co-packed liquid COGS plus tolling and freight leave gross margin below 30% before scaling retail distribution.
     forbid: NEVER scale a low-ticket high-volume liquid CPG brand with >50% of production locked in third-party full-service co-packers at sub-30% gross margins.
     unless: Unless retail pricing supports >55% raw gross margin even after paying full-service co-packer tolling, packaging markup, and inbound freight.
     instead: Rationalize low-velocity SKUs and shift to hybrid or co-located core manufacturing (partnering scaled facilities like Ya Ya Foods) to strip out stacked third-party tolling markups.
@@ -322,6 +400,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Automating final assembly tasks involving deformable wiring harnesses, fabrics, insulation mats, or high-variance human dexterity steps
+    cue: Assembly line plan routes limp wiring harnesses or soft insulation mats through tightly coupled rigid robots.
     forbid: NEVER deploy rigid lights-out robotics and tightly coupled conveyors on compliant soft goods or unstabilized general-assembly steps
     unless: Rigid, millimeter-repeatable body-in-white welding or stamping cells where part geometry is strictly fixtured
     instead: "Stabilize the assembly sequence manually first (\"automate last\"), decouple stations with physical WIP buffers, and restrict robotics to structured, repeatable rigid-body tasks"
@@ -335,6 +414,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Building capital-intensive automated factories in high-cost markets to replace multi-material, rapidly changing consumer-goods supply chains
+    cue: Reshoring CAPEX model counts local labor savings while 90% of sub-components remain tied to overseas suppliers.
     forbid: DO NOT justify heavy fixed-automation CAPEX on local-reshoring labor savings when specialized material ecosystems and style agility sit elsewhere
     unless: High-volume, mono-material commodity products with multi-year design stability and localized raw material inputs
     instead: Model full Total Cost of Ownership including retooling rigidity, mechatronics maintenance, and supplier proximity, and co-locate automated cells inside agile existing supplier clusters
@@ -348,6 +428,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Specifying mechanical force, torque, or actuation complexity for a consumer or light-commercial hardware device
+    cue: Engineering spec calls for multi-ton press force before benchmarking how much work hand-squeezing actually needs.
     forbid: NEVER engineer actuators, transmissions, or enclosures for extreme peak force before benchmarking minimum viable mechanical work against cheap or manual baselines
     unless: Industrial or clinical equipment where ergonomic safety, repetitive-strain elimination, or sterile containment requires automated high-force actuation regardless of manual feasibility
     instead: Run a 1-week physical benchmark comparing hand operation and simple low-force mechanisms (such as dual pinch rollers) before writing actuator and structural requirements
@@ -362,6 +443,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: "A Chinese factory wins your initial order with an unexpectedly low \"honeymoon\" price and delivers a flawless Batch 1."
+    cue: Factory quotes 25%+ below peers to win tooling, delivers a spotless Batch 1, then small specs drift in Batch 2.
     forbid: NEVER squeeze a factory down to a zero-margin introductory price without locking material specs and expecting Batch 2+ to hold Golden Sample quality.
     unless: You run an open-book cost-plus partnership with a transparent BOM and independent lab/QC checks on every lot.
     instead: "Negotiate an open-BOM price where the supplier's sustainable margin is explicit, and measure hidden material specs (weight, wall thickness, active ingredient concentration, copper strand count) on every batch."
@@ -376,6 +458,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: Your electronics assembly relies on active ICs, MCUs, or power-management silicon sourced through local brokers or turnkey Shenzhen factories.
+    cue: Broker-sourced IC reels show mixed date codes, faint laser top-marks, or dull reballed solder joints.
     forbid: NEVER rely on checking chip top-marks or sampling one unit per reel to screen for substituted or counterfeit ICs in Shenzhen supply chains.
     unless: Every IC is supplied directly by you on consignment from authorized OEM distributors with serialized reel traceability.
     instead: Enforce a strict Approved Manufacturer List (AML) sourced from authorized franchised distributors, mandate 100% electrical/functional test jigs on the factory floor, and ban unapproved pin-compatible swaps.
@@ -390,6 +473,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Setting pre-order or Kickstarter pledge pricing and allocating campaign proceeds before cutting production tooling
+    cue: Crowdfunding pledge price sits near 1x raw electronics BOM with tooling, yield fallout, and freight omitted.
     forbid: NEVER treat crowdfunding or pre-order revenue as startup equity or price rewards near 1x raw electronics BOM cost
     unless: The hardware tooling is already paid for and existing mass-production COGS is verified with binding factory quotes.
     instead: Price pre-orders against full landed COGS (BOM + assembly labor + tooling amortization + freight + duties + 3-5% scrap/returns buffer) and ring-fence campaign funds strictly as delivery liabilities
@@ -404,6 +488,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Setting up functional end-of-line quality gates for PCBA and final assembly ahead of PVT and mass production
+    cue: Contract manufacturer offers to write the end-of-line PCBA test script free before reviewing failure modes.
     forbid: NEVER outsource production test-program authoring to your contract manufacturer even when they offer to write it for free
     unless: The product is a simple passive or commodity assembly where the CM contractually guarantees 100% defect liability with zero rework pass-through.
     instead: Engineer, own, and maintain your own pogo-pin test jig and linear pass/fail test software with remote SSH/VPN update capability and barcode-linked serial audit logs
@@ -418,7 +503,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing PCB land patterns for BGAs with large Distance to Neutral Point (DNP) under cyclic thermal loads.
+    cue: Dye-and-pry or cross-section checks after initial thermal-shock screening reveal circumferential cracks initiating right at outer-corner solder-mask edges.
     forbid: DO NOT specify Solder-Mask-Defined (SMD) PCB pads on large-DNP BGA footprints subject to thermal cycling unless mechanical pad-lift retention requires mask overlap.
+    unless: Unless extreme drop/shock pad-cratering risk demands SMD pad anchoring and IPC-9701 thermal-cycling qualification still meets life targets.
+    instead: Use Non-Solder-Mask-Defined (NSMD) copper pads with tight mask clearance around outer corner balls to allow solder sidewall wetting and reduce stress concentration.
     why: CTE mismatch between silicon/package (3–7 ppm/C) and FR-4 (14–18 ppm/C) concentrates cyclic shear strain on outer corner balls; SMD pads overlap copper with solder mask, forming a sharp notch right at the mask boundary that accelerates fatigue crack propagation, whereas Non-Solder-Mask-Defined (NSMD) pads allow sidewall wetting for larger interfacial area and lower stress concentration.
     proof: Jiahon IPC-9701 solder-joint reliability evaluation and JinnHoo BGA cracking analysis (3–7 ppm/C package vs. 14–18 ppm/C FR-4 CTE mismatch, peak shear at outer DNP balls, NSMD sidewall wetting vs. SMD mask stress riser).
     src: https://jiahon.com.tw/en/cte-mismatch-ipc-9701a-thermal-cycling-reliability/
@@ -430,7 +518,9 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Rolling out OEE dashboards on production lines where operators or supervisors can edit downtime codes, ideal cycle times, or scrap counts
+    cue: Reported OEE hovers suspiciously at 90%–100% while overtime climbs, customer backlogs grow, and scheduled downtime buckets balloon.
     forbid: DO NOT tie supervisor bonuses to raw OEE percentages or rely on manual HMI downtime and scrap entry without automated PLC reconciliation
+    unless: Unless OEE counters, stop timestamps, ideal cycle standards, and reject weights are automatically captured from locked PLC sensors without manual edits.
     instead: Decouple OEE from punitive pay, capture cycle counts and micro-stops directly from PLC/sensor pulses, lock ideal cycle times in versioned engineering masters, and reconcile good counts against ERP material consumption
     why: "Goodhart's Law turns OEE into a gaming target: reclassifying 20-30 minute jams as scheduled stops, inflating ideal cycle times, and hiding scrap creates phantom factory capacity that breaks ERP delivery promises."
     proof: Evocon audits show manually reported plant OEE sits falsely at 90-100% while automated capture reveals true OEE up to 50% lower (50-70%), and Walker Reynolds documents legacy baselines collapsing to 30-40% once real-time automated OEE replaces management estimates of 60%+.
@@ -442,7 +532,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing enclosures and power architectures for low-volume hardware runs before injection-molding scale is reached.
+    cue: Contract-shop quotes show per-unit machining setup and fixturing charges exceeding the base stock enclosure price by 3x to 5x at <500 units.
     forbid: "DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts (\"semi-custom\") is inexpensive in small production quantities."
+    unless: Unless you commit to high-volume CNC fixture amortization or accept standard unmachined knockouts and off-the-shelf panel plates.
+    instead: Use flat laser-cut aluminum/FR-4 front-and-rear endplates inside extruded profiles, 3D-printed/urethane-cast shells, or external wall-wart power bricks until tooling volumes justify molds.
     why: Machining custom cutouts into stock enclosures still triggers high setup and per-part machining fees at low volumes, leaving both full-custom and semi-custom cases costly alongside small-batch off-the-shelf power supplies.
     proof: "HN veteran buescher in \"Ask HN: How does one go about bringing a hardware product to market?\", explaining that small-volume enclosures are expensive either as full-custom builds or as semi-custom stock cases with machined holes, and small-qty off-the-shelf power supplies are also relatively expensive."
     src: https://news.ycombinator.com/item?id=30586175
@@ -453,7 +546,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Specifying filament for a high-strength functional part where heat resistance is not the limiting requirement
+    cue: Tensile test coupons or bracket bosses printed in ABS snap at noticeably lower pull forces than identical-infill PLA parts under room-temperature loads.
     forbid: DO NOT choose ABS or non-PC ABS-likes expecting higher mechanical strength than standard filaments like PLA
+    unless: Unless elevated ambient temperature (>55°C), acetone-vapor finish requirements, or impact toughness dictate ABS over PLA despite lower tensile strength.
+    instead: Select annealed PLA, PETG, polycarbonate, or fiber-reinforced nylon/PET blends matched to your required tensile strength, toughness, and thermal deflection.
     why: "Despite ABS's reputation as a tough industrial plastic, FFF-printed ABS and ABS-likes (excluding PC blends) generally yield lower mechanical strength than most other common printing plastics, especially if chamber conditions are imperfect."
     proof: "Made with Layers (Thomas Sanladerer) ABS properties breakdown: explicitly warns that parts printed in ABS and ABS-likes (except perhaps polycarbonate) are typically weaker than most other 3D-printing plastics."
     src: https://www.youtube.com/watch?v=YCdvL87bv0w
@@ -464,7 +560,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Inspecting fired pots showing popped craters, blisters, and slumped glaze on vertical walls or bowls.
+    cue: Glaze pools thickly at foot rings or drips onto kiln shelves while sharp, glassy crater rims remain frozen along vertical vessel walls.
     forbid: DO NOT misdiagnose sharp-edged popped glaze craters paired with downward glaze flow as underfiring defects.
+    unless: Unless witness cones prove an underfired kiln and craters have rounded, un-slumped lips with zero downward glaze movement on vertical walls.
+    instead: Lower peak firing temperature or shorten soak time, and test raw glaze materials for high-temperature off-gassing before refiring or re-glazing.
     why: "Sharp crater edges combined with visible glaze movement prove the glaze became overly molten and exceeded its materials' thermal decomposition limit, causing gas boiling; refiring hotter will worsen boiling and running rather than healing it."
     proof: "Washington Street Studios (\"Understanding Pottery Chapter 19 Glaze Defects\", part 2) distinguishes overfired boiling craters (sharp edges plus wall runs/sliding) from underfired bubbles that lack movement and sharp edges."
     src: https://www.youtube.com/watch?v=zO-X-0BnPRc
@@ -475,7 +574,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating whether a legacy medical device can enter or remain in the US market without filing a 510(k) premarket notification.
+    cue: Regulatory files cite only competitor catalog equivalence from the 1970s with no invoices or legal assignment linking the current legal manufacturer.
     forbid: DO NOT claim a May 28, 1976 pre-amendment 510(k) exemption unless the exact same firm legally distributed the device in the US supply chain before that date or formally acquired its marketing rights.
+    unless: Unless documented bills of lading, invoices, or asset-purchase agreements prove pre-May 28, 1976 US distribution or formal rights transfer.
+    instead: Audit corporate acquisition and pre-1976 US distribution records; if missing, prepare a traditional 510(k) (or De Novo) submission using a valid predicate device.
     why: Pre-amendment 510(k) exemption does not transfer by product similarity alone; if the firm neither distributed the device in the US supply chain before May 28, 1976 nor legally acquired the rights to market that pre-amendment or cleared device from the original firm, FDA treats it as an unexempted new device requiring submission.
     proof: "David R. Dills (GlobalCompliance Panel, 'Bullet Proof 510(k) - Latest FDA Proposed Changes to the Process') detailing the strict 'same firm in the US prior to May 28, 1976' or formally acquired marketing-rights prerequisite for pre-amendment exemptions."
     src: https://www.youtube.com/watch?v=Dh-OkD0LET8
@@ -486,7 +588,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Conducting a regulatory pathway analysis for a legacy or niche product category that lacks a specific FDA device classification regulation.
+    cue: Product-code lookups show unclassified status with a pre-amendment procode while launch plans omit FDA establishment registration or 510(k) clearance checks.
     forbid: "DO NOT assume an 'unclassified' pre-amendment medical device is unregulated or exempt from FDA general controls and 510(k) clearance."
+    unless: Unless FDA explicitly exempts the product code from 510(k) by regulation or determination, while still maintaining establishment registration and general controls.
+    instead: Register the establishment, list the product, implement 21 CFR 820 QMS general controls, and verify 510(k) requirements via FDA classification search or 513(g) inquiry.
     why: Unclassified devices lack product-specific regulations primarily because they existed before specific rules took effect, not because they are deregulated; FDA general controls (registration, listing, basic QMS) still apply to every unclassified product, and the bulk of them still require a 510(k).
     proof: "leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') warning that general controls apply to unclassified products and the bulk of unclassified devices still require 510(k)s."
     src: https://www.youtube.com/watch?v=l9iqgrdLlfc
@@ -497,7 +602,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Deploying MES terminals to capture downtime reasons, changeover delays, and reject counts from active production operators
+    cue: Operators enter generic Other or Operator Error codes on every stop while maintaining handwritten tally sheets beside the HMI console.
     forbid: NEVER design shop-floor MES screens around management blame assumptions or force operators to type complex codes while lines are jamming
+    unless: Unless downtime classification is automated via PLC fault tags so operators only confirm or select one-tap macro categories during non-critical intervals.
     instead: Auto-classify stops from PLC fault registers, limit operator HMI interaction to one-tap exception confirmation, and surface real-time scheduling and starvation metrics collaboratively to every shift
     why: Most OEE losses stem from upstream starvation, scheduling, and changeovers rather than operator pace; punitive, high-friction MES forms cause night-shift rejection, dummy reason codes, and shadow paper logs.
     proof: Walker Reynolds (4.0 Solutions) documented legacy plants discovering true 30-40% OEE and jumping to ~80% within 60-90 days simply by showing real-time scheduling, changeover, and starvation bottlenecks to the shop floor rather than policing operator speed.
@@ -510,6 +617,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: You are running repeat production reorders (Batch 2, 3, 4+) over 6 to 24 months with the same Guangdong or Shenzhen supplier.
+    cue: Incoming QC compares Batch 4 only to Batch 3 while wall gauge or formulation drifts ~5% each reorder.
     forbid: DO NOT inspect Batch N only against Batch N-1 or rely on memory instead of retaining and comparing physical samples from every production run.
     unless: Automated dimensional and material lab testing (e.g., XRF/FTIR/weight-spec telemetry) logs every lot against absolute engineering tolerances.
     instead: Archive a dated, signed retention sample from every single shipment and inspect Batch N directly against both Batch 1 (the Golden Sample) and Batch N-1 side by side.
@@ -524,6 +632,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: A Shenzhen factory hands you 3 to 5 pristine pre-production units and immediately pushes for deposit release to run 5,000+ units.
+    cue: Factory ships 3-5 pristine hand-built samples while production fixtures and multi-cavity molds sit unfinished.
     forbid: "DO NOT assume a flawless Golden Sample proves the factory's mass-production line can hold tolerances and yield at full volume."
     unless: The product uses mature, already-tooled off-the-shelf assemblies with documented Cpk > 1.33 line telemetry from prior runs.
     instead: Audit a pilot run (First Article / DUPRO inspection) made on the actual mass-production molds, fixtures, and line operators, and require dedicated factory test jigs for 100% functional screening.
@@ -538,6 +647,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: Your first batch of the year is being assembled in the 4 to 6 weeks immediately following Chinese New Year reopening.
+    cue: Post-CNY March shipments show new QC inspector names on reports and zero tooling recalibration logs.
     forbid: "DO NOT treat the factory's post-Chinese New Year reopening date as the date production resumes at normal pre-holiday quality."
     unless: The factory documents >90% line and QC-staff return retention for your specific line before restarting production.
     instead: Require an on-site first-article / in-process (DUPRO) audit on the first post-CNY run to verify operator training, machine calibration, and the competence of newly hired QC inspectors and technicians.
@@ -552,6 +662,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Optimizing a board or enclosure BOM for DFM between EVT and PVT when unit margins look tight
+    cue: BOM cost-down replaces constant-current drivers with bare resistors or adds multi-pass masked paint trims.
     forbid: NEVER chase penny-level BOM savings using tolerance-sensitive circuits or multi-step painted trims that force factory rework
     unless: The component is non-critical and 100% automated rework costs less per finished unit than the upgraded part or process.
     instead: Spend extra BOM cents on active regulation (e.g., current-feedback driver ICs) or integrated processes (double-shot molding) and track effective yielded COGS (unit COGS * built / good units) plus compounding multi-step yield
@@ -566,6 +677,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Translating minimalist industrial design renderings into injection-molded or machined production enclosure CAD
+    cue: Enclosure CAD specifies unpainted mirror gloss, zero-draft walls, or micro-CNC features on a startup budget.
     forbid: "NEVER specify unpainted glossy \"honest\" finishes, zero-draft walls, or micro-CNC features on a startup budget without visiting the line"
     unless: You have Fortune-500 CapEx to fund custom machine lines and pay for 40%+ cosmetic scrap rates.
     instead: Visit the target factory early to design within processes running daily on their floor, and default to matte/textured finishes and generous parting lines that hide normal molding blemishes
@@ -581,6 +693,7 @@ walls:
     geo: AU
     role: print_packaging_prod
     if: Applying DTF transfers onto synthetic polyester jerseys, hoodies, or sublimated athletic blanks
+    cue: White DTF print looks bright right off the 320F press on red polyester, then edges tint pink hours later.
     forbid: NEVER press standard white DTF TPU powder at normal 320°F+ cotton temperatures onto red, maroon, or dark 100% polyester merch blanks
     unless: Printing onto 100% ring-spun cotton or non-disperse-dyed natural fibers that do not sublimate under heat press temperatures
     instead: Use carbon-black anti-migration DTF powder (or dye-blocker white) and drop press temperature to 260°F–290°F (125°C–140°C) with adjusted dwell time, testing a sample overnight before running the batch
@@ -596,6 +709,7 @@ walls:
     geo: global
     role: print_packaging_prod
     if: Specifying corrugated board ECT/BCT strength for palletized cartons stored in non-climate-controlled warehouses, cold chains, or maritime shipping containers
+    cue: Carton spec relies on dry 50% RH lab ECT numbers while bottom pallet boxes bulge or soften in humid storage.
     forbid: DO NOT size corrugated shipping cartons strictly to dry 50% RH lab ECT ratings for summer warehouses or ocean freight
     unless: Cartons operate exclusively inside climate-controlled (<55% RH) air-freight or dry retail backrooms with short dwell times under load
     instead: Apply a 1.5x–2x environmental safety factor (upgrade ECT or move from single-wall to double-wall), add moisture-barrier coatings, and column-stack pallets off the floor

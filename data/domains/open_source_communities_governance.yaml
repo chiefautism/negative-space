@@ -1,5 +1,6 @@
 domain: open_source_communities_governance
 pillar: 01-computing-and-math
+env: wicked
 title: Open Source & Platform Governance
 focus: Maintainer burnout, XZ-style social engineering, license wars & bus factor
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Designing dynamic-linker relocation mechanisms (ELF GOT / IFUNC) and shared-library isolation boundaries.
+    cue: Transitive dependency defines an IFUNC resolver performing symbol-lookup table walks or writing outside its own GOT segment during dlopen/startup.
     forbid: DO NOT allow dynamically linked libraries to share writable cross-boundary GOT/IFUNC tables or execute arbitrary imperative code in IFUNC resolvers.
+    unless: Static linking eliminates runtime dynamic-linker relocations and IFUNC dispatchers entirely.
+    instead: Enforce per-library read-only RELRO GOT isolation and restrict IFUNC resolvers to declarative CPU-feature dispatch without cross-DSO write access.
     why: Imperative IFUNC resolvers with cross-library write access let a transitive, never-explicitly-called dependency execute arbitrary code at load time and overwrite function pointers belonging to unrelated security-critical targets like sshd.
     proof: "Analysis of the XZ Utils backdoor using IFUNC resolvers to patch OpenSSH's RSA_public_decrypt GOT entry across library boundaries, prompting proposals for per-library read-only GOTs and declarative IFUNC."
     src: https://news.ycombinator.com/item?id=40017310
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When downstream Linux distributions or build pipelines ingest upstream release tarballs instead of building reproducibly from signed Git tags.
+    cue: Release tarball contains modified autotools/M4 scripts or extra files absent from the corresponding signed Git commit.
     forbid: "DO NOT treat auditing a project's public Git commit history as proof that its distributed release tarballs are free of injected build-time implants."
+    unless: Release tarballs are bit-for-bit deterministically reproduced from audited source commits by independent builders.
+    instead: Build distributions directly from verified signed Git tags via reproducible builds and diff generated release tarballs against clean tag checkouts.
     why: A compromised release maintainer can commit opaque binary test fixtures into Git while injecting the activating build script (such as modified M4 macros) solely into generated release tarballs, bypassing all source-repository code review.
     proof: "OffSec XZ Backdoor analysis (April 9, 2024): after making 450+ commits since June 2022, JiaT75 hid binary \"test\" files in Git for XZ Utils 5.6.0 and 5.6.1 while injecting the activating build-time backdoor solely into GitHub release tarballs, bypassing Git source inspection."
     src: https://www.offsec.com/blog/xz-backdoor/
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When evaluating the blast radius of downstream distribution patches or trusting upstream contributors who also alter external CI and fuzzing configs.
+    cue: Downstream distro patch pulls a new helper library into sshd while an upstream maintainer quietly disables oss-fuzz sanitizers.
     forbid: NEVER assume a low-level utility library is isolated from network-facing daemons based only on upstream dependency manifests.
+    unless: Binary is statically compiled from inspected source with zero distribution-patched transitive shared libraries.
+    instead: Audit downstream distribution runtime linkage (ldd), restrict shared-library exposure via sandboxing or dlopen isolation, and monitor external fuzzer config edits.
     why: Distribution-specific patches can silently bridge an unprivileged library into an internet-exposed daemon via transitive shared libraries, while an infiltrated maintainer simultaneously weakens external fuzzers to blind automated anomaly detection.
     proof: "Safeguard XZ Utils postmortem (2024): upstream OpenSSH does not link liblzma, but Debian and Fedora downstream patches linked sshd to libsystemd, which linked liblzma; meanwhile Jia Tan disabled checks in google/oss-fuzz before Andres Freund caught a half-second SSH login delay on March 28-29, 2024."
     src: https://safeguard.sh/resources/blog/the-xz-utils-backdoor-a-timeline-and-technical-post-mortem
@@ -51,7 +61,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When selecting a Proxy-Wasm SDK or verifying ABI spec compliance (`v0.1.0` vs `v0.2.1`) for Envoy Wasm extensions.
+    cue: Spec repository shows single-member governance, empty ABI-version directories, and year-old unmerged version PRs.
     forbid: Do not rely on the `proxy-wasm` GitHub organization (`proxy-wasm/spec`) as an actively maintained upstream specification for cross-proxy Wasm ABI compatibility.
+    unless: Upstream proxy-wasm/spec resumes active multi-maintainer releases and publishes versioned ABI conformance suites.
+    instead: Target the exact Envoy host ABI version and actively maintained implementation SDKs (such as tetratelabs/proxy-wasm-go-sdk) with pinned ABI integration tests.
     why: "The `proxy-wasm` org has collapsed to a single member with an empty `abi-versions` directory and stalled spec PRs, forcing extension authors to depend on third-party SDKs (such as Tetrate's Go SDK) whose ABI assumptions are not backed by an authoritative upstream spec."
     proof: "GitHub issue envoyproxy/envoy#35420 documents that `proxy-wasm/spec/tree/main/abi-versions` is empty, `proxy-wasm/spec` PR #42 for `v0.2.1` sat unmerged for nearly a year, `proxy-wasm` has only one org member (`lizan`), and working implementations rely on external SDKs like `tetratelabs/proxy-wasm-go-sdk`."
     src: https://github.com/envoyproxy/envoy/issues/35420
@@ -62,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Reviewing commits or maintaining repositories that store compressed or deliberately malformed binary files for fuzzing/regression tests.
+    cue: Commits add opaque compressed test blobs alongside subtle build-system tweaks that inspect or extract bytes from test directories.
     forbid: "DO NOT treat corrupted or fuzzed binary 'bad data' test fixtures in repositories as benign, non-executable files exempt from binary auditing."
+    unless: Every binary fixture is deterministically generated from readable human-reviewed source during the build or verified via reproducible seed scripts.
+    instead: Isolate binary test fixtures from build scripts, verify deterministic generation scripts for every test file, and block unreviewed binary blobs in source tarballs.
     why: Structured malicious payloads disguised as corrupted test archives bypass human diff review and provide attackers with a repeatable channel to ship or extend backdoor stages without modifying readable source code.
     proof: "The XZ Utils ('Jia Tan' / xzbot) backdoor, which hid encrypted payload stages inside structured 'bad data' .xz test files and supported adding Stage 2 patches via additional test files."
     src: https://news.ycombinator.com/item?id=39895344
@@ -73,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When vetting third-party libraries released under Creative Commons CC0 for production integration in OSS or proprietary products.
+    cue: Dependency audit flags CC0-1.0 in core algorithms authored by a commercial entity holding active patents in the same domain.
     forbid: DO NOT incorporate CC0-dedicated libraries into commercial or open-source software under the assumption that public-domain dedication grants patent safety.
+    unless: The author executes an explicit supplemental patent grant or clean-room reimplementation removes all patented methods.
+    instead: Require an OSI-approved license containing an explicit patent grant (such as Apache-2.0) or obtain a separate signed patent license from the author.
     why: CC0 Clause 4(a) explicitly states that no patent or trademark rights held by the Affirmer are waived, abandoned, surrendered, or licensed—creating a submarine-patent trap where the original author can demand royalties or sue once the library is deeply integrated into a profitable project.
     proof: "opensource.SE: \"How could using code released under CC0 infringe on the author's patents?\" (+26 votes), citing CC0 Clause 4(a) and OSI's refusal to approve CC0 as an OSS license"
     src: https://opensource.stackexchange.com/questions/133/how-could-using-code-released-under-cc0-infringe-on-the-authors-patents
@@ -84,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An open-core vendor grafts commercial non-compete add-ons onto a standard GNU copyleft license text or a competitor forks it relying on Section 7 removal rights
+    cue: License file appends a custom commercial restriction section below standard GNU AGPLv3 boilerplate text.
     forbid: NEVER append a proprietary Commons Clause to AGPLv3 text and assume either enforceable hybrid protection or safe downstream Section 7 stripping
+    unless: The license text is an unmodified standard OSI-approved copyleft license without conflicting proprietary rider clauses.
+    instead: Use a distinct, standalone source-available license cleanly separated from GNU trademarks, or adopt pure AGPLv3 with separate commercial dual-licensing.
     why: "Hybridizing copyleft text with proprietary restrictions creates severe legal ambiguity: forkers who strip the restriction and advertise the output as clean FOSS incur federal DMCA Section 1202 and false-advertising liability, while the upstream vendor faces coordinated FOSS advocacy backlash and litigation drag."
     proof: "In Neo4j, Inc. v. PureThink, LLC (N.D. Cal. Case No. 5:18-cv-07182), PureThink forked Neo4j's Commons-Clause-modified AGPLv3 (\"Neo4j Sweden Software License\") into ONgDB and stripped the Commons Clause under AGPLv3 Section 7; the court granted summary judgment to Neo4j for DMCA Section 1202 (altering Copyright Management Information) and false advertising with $597,000 in actual damages, while provoking FSF and SFC amicus interventions condemning the hybrid mash-up."
     src: https://www.casemine.com/judgement/us/66a08394dbcfce5a03285f56
@@ -95,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An infrastructure vendor adopts BSL or SSPL to block cloud hyperscalers while expecting ordinary enterprise engineering teams to keep using the free tier
+    cue: "Enterprise legal teams pause CI/CD upgrades and demand written comfort letters clarifying whether internal SaaS counts as \"competing hosting.\""
     forbid: "DO NOT assume BSL or SSPL \"competing managed service\" exclusions leave non-competing enterprise buyers unaffected at legal procurement gates"
+    unless: Target buyers operate strictly under signed commercial enterprise agreements that explicitly supersede source-available ambiguities.
+    instead: Model explicit enterprise OSPO blacklisting of BSL/SSPL dependencies or retain a clean Apache-2.0/MIT core with separate proprietary enterprise binaries.
     why: Risk-averse enterprise legal and OSPO teams cannot cleanly bound vague commercial-hosting clauses against internal developer platforms or customer-facing SaaS embeddings, so procurement blacklists the source-available version outright and triggers multi-year migrations to foundation forks.
     proof: "Enterprise compliance analyses of HashiCorp's BSL 1.1 and MongoDB/Elastic's SSPL transitions document legal teams halting CI/CD pipelines, auditing supply chains, and rewriting security policies to block or freeze BSL/SSPL dependencies due to ambiguity over what constitutes a \"competing\" or internal multi-tenant hosted service, accelerating enterprise migration toward OpenTofu and Valkey."
     src: https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis
@@ -106,7 +131,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An embedded or infrastructure software vendor ships under GPLv2 expecting copyleft reciprocity to prevent OEMs from locking down commercial hardware appliances
+    cue: OEM publishes raw tarball dumps of GPLv2 kernel source while shipping signed, locked-bootloader consumer hardware.
     forbid: NEVER rely on GPLv2 copyleft compliance to compel OEM hardware vendors into shipping open, user-modifiable commercial firmware ecosystems
+    unless: OEM contracts explicitly mandate unlocked bootloaders or the software runs strictly on user-owned open platforms.
+    instead: License under GPLv3 (with explicit Installation Information requirements) or embed cryptographic/hardware-unlock mandates directly into OEM distribution contracts.
     why: "Without GPLv3's explicit \"Installation Information\" mandate, OEMs can legally satisfy GPLv2 by dumping raw source code while using cryptographic signing or locked bootloaders to block modified binaries—neutralizing community leverage and commercial dual-license pressure."
     proof: "In Software Freedom Conservancy v. Vizio, a California state court ruled that GPLv2 requires providing complete corresponding source code but does not obligate hardware manufacturers to supply installation tools or allow users to reinstall modified firmware onto devices (unlike GPLv3's Installation Information requirement)."
     src: https://todaysgeneralcounsel.com/what-the-vizio-ruling-means-for-open-source-and-general-public-license-compliance/
@@ -117,7 +145,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a lone, burned-out volunteer maintainer of critical infrastructure receives persistent public complaints alongside offers from a helpful long-term contributor.
+    cue: Unknown fresh accounts aggressively pressure a solo exhausted maintainer to hand over release rights to a newer helpful contributor.
     forbid: NEVER grant co-maintainer or release authority based solely on years of helpful patches combined with vocal community pressure for faster reviews.
+    unless: Repository requires hardware-backed multi-party release sign-off where no single maintainer can push unreviewed release artifacts.
+    instead: Require multi-maintainer identity verification, hardware-key release signing, and independent security-team review before granting release or commit keys.
     why: Patient threat actors manufacture urgency using coordinated sock-puppet personas that bully exhausted maintainers into delegating commit and release rights to an infiltrated alias whose multi-year patch history established false trust.
     proof: "XZ Utils CVE-2024-3094 postmortem (March 2024): \"Jia Tan\" (JiaT75) built credibility from 2021 before apparent sockpuppets (\"Jigar Kumar\", \"Dennis Ens\") pressured sole unpaid maintainer Lasse Collin over slow responses until Collin granted commit and release authority, enabling a CVSS 10.0 backdoor in 5.6.0 and 5.6.1."
     src: https://safeguard.sh/resources/blog/the-xz-utils-backdoor-a-timeline-and-technical-post-mortem
@@ -128,7 +159,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An OSS proposal stays unresolved beyond 30 days while drawing heavy community discussion alongside elevated confusion and negative sentiment.
+    cue: RFC crosses 30+ days with dozens of external comments while core governance-team members remain silent or non-committal.
     forbid: DO NOT treat high commenter counts or well-connected participant engagement on a design RFC as proof that it is converging toward acceptance.
+    unless: Core decision-makers actively post binding sign-off criteria and narrow open blockers toward a scheduled merge window.
+    instead: Track governance-team engagement (Echo Score) and explicit decision deadlines, closing or splitting RFCs that stall past 30 days without core sponsor buy-in.
     why: "Proposals heading into indefinite postponement (\"governance debt\") mimic accepted RFCs in commenter volume and network centrality while lacking core governance-team engagement (Echo Score), burning 2.5x more review time without converging."
     proof: "Adejumo et al. (arXiv:2612.34876, 2026) analyzed 1,469 Rust RFCs (2014–2026, 57,108 comments): postponed RFCs matched accepted ones in median unique commenters (11 vs 11, p=0.994; rejected=8) and Influence Score (663.5 vs 775) yet had lower Echo Score (0.143 vs 0.190) and took 135.3 median days (IQR 560.3 vs 104.4)."
     src: https://arxiv.org/html/2612.34876v1
@@ -139,7 +173,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When attempting to relicense a multi-contributor repository where past contributors added code or even pure code deletions (\"negative code\")."
+    cue: Relicensing effort tries to git revert or strip commits from unreachable past contributors while keeping their surrounding modified architecture.
     forbid: DO NOT assume you can relicense a copyleft codebase to a permissive license by simply deleting or rewriting contributions from non-consenting developers.
+    unless: All historical commits are covered by signed Contributor License Agreements granting broad relicensing rights or clean-room rewrite is verified.
+    instead: Obtain signed relicensing consent (or CLAs upfront) from every historical copyright contributor, or execute a documented clean-room rewrite from specification.
     why: "Software copyright does not behave like independent \"painted bricks\" that can be plucked out; copyright operates like overlapping \"tarpaulins\" recording every contributor who modified the work, so even pure deletions shape the resulting work under the copyleft tarp and leave those contributors' consent required for relicensing."
     proof: "opensource.SE: \"Can there be a copyright on negative code?\" (+46 votes), citing a practising copyright barrister's bricks-vs-tarpaulins legal model"
     src: https://opensource.stackexchange.com/questions/10141/can-there-be-a-copyright-on-negative-code

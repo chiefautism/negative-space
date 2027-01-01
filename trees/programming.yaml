@@ -25,6 +25,7 @@ stages:
         stpa: omitted
         confirmations: 2
         if: Whenever comparing or computing integers derived from untrusted or external input in Bash or POSIX shells
+        cue: "ShellCheck flags unquoted variables in arithmetic/test brackets, or test inputs with brackets like 'a[0]' fail unexpectedly."
         forbid: "NEVER pass unsanitized external input into (( ... )), let, array indices, [[ -gt ]], or unquoted [ $var -gt ... ] comparisons"
         unless: "The variable has already been validated to match ^[+-]?[0-9]+$ (no whitespace, operators, or array syntax) immediately before evaluation."
         instead: "Validate integer inputs strictly against an anchored regex like ^[+-]?[0-9]+$ before any arithmetic or comparison context, or offload arithmetic to awk or Python."
@@ -40,6 +41,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When storing monetary amounts across multiple currencies or in PostgreSQL clusters where the lc_monetary locale setting may change across sessions, migrations, or servers.
+        cue: Staging vs. prod queries return different currency symbols or decimal scaling on the exact same stored money rows.
         forbid: "DO NOT store currency values in PostgreSQL's money column type without an explicit currency column, nor alter lc_monetary on databases containing money columns."
         unless: The database serves a single fixed currency under a permanently frozen lc_monetary locale across all environments and backups.
         instead: Store currency amounts in numeric(19, 4) alongside an explicit ISO-4217 char(3) currency column and format currency symbols solely in the presentation layer.
@@ -55,6 +57,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "When comparing char(n) values under collations where whitespace is significant (such as collate \"C\"), converting char(n) to other string types, or matching with LIKE/regex"
+        cue: Equality checks pass on space-padded char(n) values while LIKE, regex, or casts to text drop or expose trailing spaces.
         forbid: DO NOT rely on char(n) comparison ordering in whitespace-sensitive collations or mix char(n) with LIKE, regular expressions, varchar, or text
         unless: Trailing spaces carry zero semantic meaning and every query compares char(n) exclusively against char(n) with =, <, or > without LIKE, regex, or text casts.
         instead: Replace char(n) with text or varchar, enforce exact length with CHECK (length(col) = n), and apply rpad() only when formatting fixed-width exports.
@@ -70,6 +73,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When silencing standard streams of any program or subprocess in shell scripts
+        cue: "Subprocess exits non-zero with EBADF ('Bad file descriptor') only when log suppression is enabled."
         forbid: NEVER close stdin, stdout, or stderr with <&-, >&-, or 2>&- as a shorthand for /dev/null
         unless: You are writing a low-level file-descriptor test harness explicitly designed to verify EBADF behavior on closed descriptors.
         instead: Redirect unused standard streams to /dev/null (< /dev/null, > /dev/null, 2> /dev/null) so file descriptors 0, 1, and 2 remain safely occupied.
@@ -85,7 +89,9 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: "Combining '==', '!=', '<', '>', 'is', or 'in' in a single Python expression without explicit parentheses."
+        cue: Code reviews spot mixed == and in or is operators unparenthesized on a single line during boolean condition checks.
         forbid: "NEVER chain heterogeneous comparison, identity, or membership operators (such as 'a == b in c' or 'a is b == c') expecting binary left-to-right evaluation."
+        unless: "The expression intentionally checks an ordered mathematical range like '0 <= x < 10' with homogeneous inequalities."
         instead: Parenthesize sub-expressions explicitly—such as (a == b) in c or (a is b) == c—whenever mixing comparison, identity, or membership operators.
         why: "Per Python's comparison grammar, 'a op1 b op2 c' desugars to '(a op1 b) and (b op2 c)' with each operand evaluated at most once rather than passing a boolean result forward; consequently 'False == False in [False]' becomes '(False == False) and (False in [False])' (True) instead of '(False == False) in [False]' or 'False == (False in [False])' (both False)."
         proof: "wtfpython example \"Be careful with chained operations\" and Python 3 Reference Manual (expressions.html#comparisons): False == False in [False] evaluates to True while both parenthesized groupings evaluate to False."
@@ -99,6 +105,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Comparing OrderedDict objects against both regular dicts and differently ordered OrderedDicts, or inserting mixed dict/OrderedDict subclasses with colliding hashes into a set.
+        cue: "Set deduplication count or 'a == c' assertions flip depending on element insertion order between dict and OrderedDict."
         forbid: NEVER mix OrderedDict and regular dict instances in equality chains or custom hashable sets assuming transitive equality or order-independent set sizes.
         unless: All compared or hashed mappings are strictly homogeneous—either all plain dicts or all OrderedDicts.
         instead: Standardize on built-in dict (insertion-ordered since Python 3.7) or convert inputs uniformly to dict or tuple(d.items()) before comparing or hashing.
@@ -114,6 +121,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Checking inheritance or interface conformance with issubclass() involving ABCs such as collections.abc.Hashable across built-in or user-defined types.
+        cue: Static type checks pass while runtime isinstance/issubclass checks against collections.abc.Hashable unexpectedly return False.
         forbid: "NEVER assume Python's issubclass() relation is transitive when testing against Abstract Base Classes or metaclasses with custom __subclasscheck__ hooks."
         unless: Every class involved uses standard nominal inheritance without ABC virtual-subclass registration or custom __subclasscheck__ metaclasses.
         instead: Check concrete capability protocols or rely on EAFP duck typing rather than assuming issubclass() transitivity across ABCs or custom __subclasscheck__ hooks.
@@ -129,6 +137,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: Comparing Python lists or containers containing `NaN` floats where the same `NaN` object may be aliased versus freshly constructed.
+        cue: List equality returns True for a cached/aliased object list and False for a freshly deserialized copy with identical values.
         forbid: "DO NOT rely on Python container equality (`==`) to compare collections that may hold IEEE 754 `float('nan')` values."
         unless: All values are validated non-NaN at ingestion or you explicitly intend IEEE 754 NaN != NaN semantics.
         instead: Compare collections containing floats element-wise with math.isnan() or numpy.array_equal(..., equal_nan=True), or normalize NaN values before comparison.
@@ -144,6 +153,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: In browser DOM JavaScript type-guards, polyfills, or feature checks that may receive legacy host objects such as document.all (not applicable in Node.js).
+        cue: "Property lookup works or 'instanceof Object' is true while 'typeof el === undefined' and 'el == null' also evaluate true."
         forbid: "NEVER rely on typeof x === 'undefined' or x == null in browser JavaScript to prove a value is absent or not an object when document.all may be inspected."
         unless: The code executes strictly in a non-DOM runtime (such as Node.js, Deno, or a Web Worker) where document.all does not exist.
         instead: Check absence with strict equality (x === undefined || x === null) or inspect Object.prototype.toString.call(x) instead of typeof or loose equality.
@@ -159,7 +169,9 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: Building URL validators, SSRF protections, IP allowlists/blocklists, or network parsers accepting user-supplied host strings.
+        cue: "URL validation code uses regexes with dot-escaped octets or string splits on '.' instead of standard library IP parsers."
         forbid: NEVER validate, parse, or blocklist IPv4/IPv6 addresses using naive dot-splitting or strict dotted-quad decimal string matching.
+        unless: Input has already been parsed and re-serialized into canonical form by the OS or standard library inet_pton/ipaddress parser.
         instead: Parse candidate hosts with a canonical OS/standard-library IP parser (such as Python ipaddress or Go netip.ParseAddr), resolve DNS once, and enforce IP blocklists at the socket-connect layer.
         why: IPv4 addresses allow omitted octets, single integer decimal forms, and octal notations alongside varied IPv6 encodings, enabling non-canonical IP representations to evade naive regex or string-based security filters.
         proof: "Kevin Deldycke's awesome-falsehood Networks section citing Mattias Geniar (\"There's more than one way to write an IP address\", ma.ttias.be) on omitted parts, decimal/octal notations, and IPv6."
@@ -173,6 +185,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: When deriving exact false-positive probabilities for Bloom filters or multi-probe bitmaps of size m after inserting n items.
+        cue: Measured production false-positive rate consistently runs slightly above the textbook formula on small bitmaps.
         forbid: "NEVER compute a Bloom filter's false-positive rate as (1 - e^(-kn/m))^k by assuming the k queried bit positions are independent."
         unless: Only an asymptotic large-bitmap (m >> k) approximation is needed rather than exact finite-m capacity guarantees.
         instead: Compute tight Bloom filter false-positive rates using the exact finite-bitmap Stirling/Bose-et-al. formula (or calibrate empirically with a safety margin).
@@ -187,6 +200,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When designing consumer analytics utilities on top of locked-down social media platforms
+        cue: Users report sudden checkpoint/captcha prompts and 429 blocks on residential IPs within days of connecting accounts.
         forbid: NEVER request user Instagram passwords or scrape live social endpoints to power third-party follower analytics tools.
         unless: The tool uses strictly approved official OAuth APIs within permitted platform scopes and rate limits rather than scraping or collecting user passwords.
         instead: Integrate solely through approved official OAuth APIs within permitted scopes, or ingest user-exported account archives (GDPR/CCPA exports) without credentialed scraping.
@@ -203,6 +217,7 @@ stages:
         geo: global
         role: devshop_founder
         if: "A fixed-bid build requires integrating with a client's legacy codebase or brittle external third-party APIs (e.g., ERP, marketplace, or payment APIs)"
+        cue: "Sales SOW lists 'integrate existing ERP/marketplace API' as a single line item with zero rate-limit or schema appendix."
         forbid: NEVER include legacy-code refactoring, undocumented database migrations, or third-party API integrations inside an all-in fixed-price SOW without a prior code-audit contingency or T&M carve-out.
         unless: The third-party API is a stable, sandbox-verified provider with documented SLAs and you have built the exact integration pattern previously.
         instead: Isolate all legacy refactoring and third-party API work into a Time & Materials (T&M) or capped-sprint bucket after a paid code audit, while keeping only greenfield UI/feature modules fixed-scope.
@@ -219,6 +234,7 @@ stages:
         geo: EU
         role: si_partner_agency
         if: "Agreeing in pre-sales to customize core SAP, NetSuite, or Salesforce valuation/accounting logic to mirror a client's idiosyncratic legacy software"
+        cue: "Discovery workshops end with 'just add a custom Z-table so SAP posts retail margins like our legacy AS/400'."
         forbid: DO NOT accept fixed-scope SI contracts to bend core ERP data models (like cost vs. retail inventory valuation) around legacy processes instead of adopting standard workflows
         unless: Client funds an uncapped T&M R&D build with formal executive risk acceptance for permanent upgrade-path divergence
         instead: Run a hard Fit-Gap workshop before SOW execution where executive sponsors sign off on adopting standard platform data models, isolating true exceptions into bounded middleware
@@ -234,7 +250,10 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: When running interactive Bash shells with default histexpand enabled, especially prior to Bash 4.3 or before parens/quotes.
+        cue: Interactive commands with punctuation inside double quotes throw event-not-found errors or echo prior history items.
         forbid: "NEVER leave exclamation marks unescaped or rely on backslash-escaping \\! inside double quotes in interactive Bash."
+        unless: Execution runs inside a non-interactive shell script where histexpand is disabled by default or set +H is active.
+        instead: Use single quotes for literal strings containing exclamation marks, or disable history expansion in interactive shells with set +H.
         why: "Interactive Bash enables csh-style history expansion on ! even inside double quotes, causing event-not-found errors or unintended substitutions, while backslash-escaping as \\! inside double quotes preserves a literal backslash in the string."
         proof: "BashPitfalls: `echo \"Hello World!\"` throws `bash: !\": event not found` prior to Bash 4.3, `echo \"hi\\!\"` outputs `hi\\!`, and even in Bash 4.3+ `echo \"Hello, World!(and the rest of the Universe)\"` and `echo \"foo!'bar'\"` trigger history expansion unless `set +H` is set."
         src: https://mywiki.wooledge.org/BashPitfalls
@@ -247,6 +266,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: When unsetting variables or array elements in scripts where the target variable might not exist and a shell function with the same name may be defined.
+        cue: "Subsequent command in the script fails with 'command not found' after unsetting an uninitialized variable."
         forbid: NEVER call unset on a variable name without passing the -v flag when only variable removal is intended.
         unless: You explicitly intend to remove a shell function, in which case pass unset -f instead.
         instead: Always pass unset -v varname for variables (and unset -f fn for functions) so Bash never falls back to unsetting a same-named shell function.
@@ -262,6 +282,7 @@ stages:
         harness: exploit_poc_repro
         stpa: omitted
         if: "Evaluating dynamic property chains like val[key1][key2](payload) on JavaScript objects or primitives in expression evaluators or template sandboxes."
+        cue: Template evaluator permits bracket notation on strings/objects without an explicit hasOwnProperty or key allowlist.
         forbid: "NEVER allow untrusted or user-controlled keys in bracket property lookups (obj[key]) even on primitive strings without blocking \"constructor\"."
         unless: Lookups run strictly against a Map/Set or a null-prototype object (Object.create(null)) with no primitive autoboxing and an allowlisted key set.
         instead: Store dynamic user-keyed data in a JavaScript Map (map.get(key)), gate object access with an explicit allowlist and Object.hasOwn(), and reject __proto__, constructor, and prototype keys.
@@ -276,6 +297,7 @@ stages:
         proof_mode: informal_only
         stpa: bad_timing
         if: Debating whether to bundle a future capability into an active component refactor to supposedly save duplicate engineering effort later.
+        cue: "Sprint estimates swell with 'while we're in here' abstractions for unvalidated future roadmap items."
         forbid: "DO NOT justify building speculative features early on 'it is cheaper now' claims without pricing in delay cost and the >= 2/3 odds the feature fails."
         unless: An irreversible one-way door (such as a public wire protocol, immutable schema, or hardware interface) makes retrofitting prohibitive AND demand is already validated.
         instead: Price in cost-of-delay and >= 2/3 feature-failure odds before building early, keeping current abstractions clean so confirmed future features stay cheap to add later.
@@ -290,7 +312,9 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When designing safety-critical control software that alters handling characteristics while claiming backward-compatible operator qualification
+        cue: Customer contracts attach multi-million-dollar training rebates to keeping new flight-control changes out of simulator curricula.
         forbid: NEVER tie commercial penalty clauses or internal regulatory-review reporting lines to software-behavior classifications that incentivize hiding failure modes from operator manuals
+        unless: Certification authority and training classification sign-offs sit outside commercial penalty structures with full operator manual disclosure.
         instead: Insulate safety-critical behavior reviews under an independent safety authority free of commercial penalty clauses and mandate operator disclosure for any handling/failure shift.
         why: Commercial penalties and conflicted self-certification incentives cause management to override test-pilot failure data, omit system descriptions from flight manuals, and leave operators unable to diagnose runaway single-sensor actuation.
         proof: "U.S. House Transportation Committee 245-page Report on Boeing 737 MAX (2020, Time): Boeing's $1M-per-aircraft simulator-training penalty with Southwest, 39% of FAA-deputized Boeing Authorized Representatives reporting 'undue pressure', downgrading a 2012 >10s test-pilot reaction ('catastrophic') to 4s assumptions, and omitting MCAS from manuals preceded Lion Air 610 (Oct 2018) and Ethiopian 302 (Mar 2019) crashes killing 346 people."
@@ -305,6 +329,7 @@ stages:
         geo: global
         role: si_partner_agency
         if: Pitching headless Shopify Plus architectures (Hydrogen/Next.js) to mid-market merchants without proving native Online Store 2.0 cannot satisfy functional requirements
+        cue: "Merchant's third-party review/loyalty apps lack storefront APIs, forcing custom React rewrites on the estimate sheet."
         forbid: DO NOT recommend or fixed-bid a headless storefront on Shopify Plus unless the client passes an explicit multi-gate technical check proving OS 2.0 + Checkout Extensibility fails
         unless: Enterprise brand ($100M+ GMV) with existing in-house React/Hydrogen engineering team and validated multi-region CMS/experience requirements impossible in Liquid
         instead: Deploy modular Shopify OS 2.0 JSON themes with Checkout Extensibility and reserve headless strictly for validated edge cases with dedicated post-launch engineering budgets
@@ -1669,7 +1694,10 @@ stages:
         harness: crypto_poc_script
         stpa: bad_timing
         if: When evaluating radix lookup tables using tfhe::integer::wopbs::WopbsKey (e.g., PARAM_MESSAGE_2_CARRY_2_KS_PBS with WOPBS_PARAM_MESSAGE_2_CARRY_2_KS_PBS) on ciphertexts whose degree varies across homomorphic operations prior to wopbs().
+        cue: Decrypted WoPBS outputs intermittently fail only on code paths where smart_mul or addition precedes table lookup.
         forbid: "DO NOT pre-generate a TFHE-rs radix WoPBS lookup table with WopbsKey::generate_lut_radix(&ct, ...) and reuse it after operations like server_key.smart_mul that alter the ciphertext's degree or carry state."
+        unless: "Every homomorphic operation prior to wopbs() is strictly degree-preserving and leaves the ciphertext's carry metadata unchanged."
+        instead: Call WopbsKey::generate_lut_radix(&ct, ...) on the actual post-operation ciphertext after keyswitching to WoPBS parameters.
         why: "WopbsKey::generate_lut_radix is not carry-invariant and depends on the passed ciphertext's degree/carry state; once smart_mul changes ct's degree, applying the pre-generated LUT via wopbs(&ct, &lut) after keyswitch_to_wopbs_params mismatches the ciphertext's degree and produces an incorrect decrypted value."
         proof: "tfhe-rs issue #1016: generating lut_1 via wopbs_key.generate_lut_radix(&ct, ...) on ct=encrypt(2), running ct = server_key.smart_mul(&mut ct, &mut ct_2) (2*4=8), keyswitching to WoPBS params, and running wopbs(&ct, &lut_1) does not yield the expected LUT output for 8."
         src: https://github.com/zama-ai/tfhe-rs/issues/1016
@@ -1682,6 +1710,7 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: "Declaring a Python generator expression whose outer iterable, inner nested 'for' iterables, or 'if' filter conditions reference variables that are rebound or mutated before consumption."
+        cue: "Generator yields values reflecting a loop variable's final state instead of the values present when created."
         forbid: "NEVER rebind variables referenced in a generator expression's inner 'for' or 'if' clauses—or mutate the outermost iterable in-place—expecting declaration-time snapshot semantics."
         unless: Both the outer iterable and any referenced inner/filter variables are immutable and never rebound or mutated before the generator is consumed.
         instead: Eagerly materialize snapshots with a list comprehension at declaration time or bind loop-invariant variables via a helper function/default argument when lazy evaluation is required.
@@ -1697,6 +1726,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Recovering from an undo log on ext3 or ext4 mounted with data=writeback (or any mode that decouples metadata size updates from data blocks).
+        cue: After unclean reboot, log file size matches the write while tail bytes contain NULs or unrelated ASCII garbage.
         forbid: NEVER trust an undo log or recovery file on disk based solely on header length or format without verifying an embedded checksum.
         unless: The underlying storage layer guarantees ordered, checksummed copy-on-write commits where data blocks are always durable before metadata size updates.
         instead: "Include an end-to-end CRC32C or cryptographic checksum covering each undo-log record's header and payload, and discard any record failing verification during replay."
@@ -1712,6 +1742,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Shipping software that relies on ordering between file writes, creates, renames, and unlinks across Linux filesystems such as btrfs, ext2, or byte-level NVRAM.
+        cue: Crash-consistency tests pass on ext4 rootfs yet leave orphaned zero-byte files or stale renames on btrfs CI runners.
         forbid: NEVER assume directory operations cannot be reordered with other filesystem operations just because your code works on ext3 or ext4.
         unless: Every target filesystem and mount option in production has been explicitly verified under crash-testing to uphold the required ordering invariants.
         instead: Enforce crash ordering explicitly by calling fsync() on written files before atomic rename() and fsync() on the parent directory afterward.
@@ -1727,6 +1758,7 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: Calling id() or hash() inline on ephemeral objects whose lifetimes end before the next temporary object is allocated in CPython.
+        cue: "Assertions comparing 'id(Foo()) == id(Foo())' pass unpredictably while 'Foo() is Foo()' returns False."
         forbid: "NEVER compare id() or default object hash() values of sequentially created temporary expressions like 'id(Cls()) == id(Cls())' to assert distinct instances."
         unless: Both objects are simultaneously bound to live variables whose lifetimes overlap across the entire comparison.
         instead: "Bind both objects to live variables first (a = Cls(); b = Cls()) and test identity with 'a is b' rather than calling id() on ephemeral expressions."
@@ -1742,6 +1774,7 @@ stages:
         harness: exploit_poc_repro
         stpa: wrong_regime
         if: "Updating a mutable object (such as a `list`) referenced at an index of an immutable `tuple` via `t[i] += val`."
+        cue: Code catches TypeError from tuple item assignment and continues while downstream reads see the modified list element.
         forbid: NEVER use in-place augmented assignment (`+=`) on a mutable element stored inside a Python `tuple`, even inside a `try/except TypeError` block.
         unless: "The element at t[i] is immutable (such as int, str, or tuple) or its __iadd__ performs no in-place mutation before tuple item assignment fails."
         instead: "Invoke the mutating method directly (such as t[i].extend(val)) without assignment, or reconstruct a new tuple instead of using += on the indexed slot."
@@ -1757,6 +1790,7 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: Catching exceptions with `except E as e:` inside a module or function scope where `e` is already bound and used afterward.
+        cue: Code after a handled exception block sporadically raises UnboundLocalError or NameError only on the failure branch.
         forbid: DO NOT reuse an existing variable name from the enclosing scope as the `except Exception as <name>:` target in Python 3.
         unless: The enclosing variable is strictly dead after the try/except block and never referenced again in that scope.
         instead: Use a dedicated exception target name (such as except ValueError as exc:) and copy any needed data to another variable before leaving the except block.
@@ -1772,7 +1806,9 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: Writing multi-target chained assignments `(target_list =)+ expr` in Python involving mutable containers.
+        cue: "A single line contains multiple '=' operators where a later target uses bracket indexing or dot access on an earlier variable."
         forbid: "DO NOT use chained assignment where a later target indexes into a variable assigned by an earlier target (e.g., `a, b = a[b] = {}, 5`)."
+        unless: Every assignment target is an independent flat variable name with no subscript, attribute, or slice indexing into an earlier target.
         instead: "Break multi-target updates into explicit sequential statements (a = {}; b = 5; a[b] = ...) so evaluation and assignment order are unambiguous."
         why: "Python evaluates the RHS expression once and unpacks/assigns the resulting object reference to target lists strictly from left to right. Thus `a` and `b` are bound first to `{}` and `5`, and `a[b]` then mutates the newly bound `a` to reference `({}, 5)`, silently creating a self-referential circular structure (`a[b][0] is a`) instead of raising an error or assigning independent values."
         proof: "wtfpython 'Let's see if you can guess this?': `a, b = a[b] = {}, 5` produces `{5: ({...}, 5)}` where `a[b][0] is a` is `True`, and `some_list = some_list[0] = [0]` produces `[[...]]`."
@@ -1786,6 +1822,7 @@ stages:
         harness: exploit_poc_repro
         stpa: bad_timing
         if: Zipping a stateful iterator with multiple sequential shorter iterables to partition or consume chunks of the iterator.
+        cue: Chunked batch outputs drop exactly one item between consecutive slices while total row counts come up short.
         forbid: NEVER pass a partially consumed or reusable Python iterator before a shorter iterable in `zip(it, shorter)`.
         unless: The remainder of the iterator is never read or reused after the zip() call finishes.
         instead: Place the shorter terminating iterable first in zip(shorter, it) so exhaustion stops before pulling an extra item from it, or slice explicitly with itertools.islice(it, n).
@@ -1801,6 +1838,7 @@ stages:
         harness: lean4_math
         stpa: wrong_regime
         if: When designing multi-threaded data structures, lock-free algorithms, or diagnosing memory visibility bugs.
+        cue: "Design relies on 'cores will flush caches soon' or lacks explicit acquire/release memory barriers in atomic paths."
         forbid: NEVER base concurrent synchronization or lock-free correctness proofs on informal mental models of CPU cache behavior.
         unless: You are modeling cache-line performance or false sharing rather than proving memory-visibility or synchronization correctness.
         instead: "Reason strictly via the target language's formal memory model (e.g., C++20/Rust happens-before and acquire/release) and verify lock-free protocols with Loom, CDSChecker, or TLA+."
@@ -2104,6 +2142,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: When mapping a country code and transaction timestamp to a single active ISO currency via CLDR or financial reference tables.
+        cue: Date-filtered currency lookup returns multiple rows for one country code during a transition year instead of a scalar.
         forbid: "NEVER assume a country's or territory's currency validity date ranges are mutually exclusive and non-overlapping in historical or current lookups."
         unless: Lookups target only single-currency eras with no dual-circulation transition or parallel legal tender, verified against current ISO-4217/CLDR tables.
         instead: Model country-to-currency lookups as one-to-many active currency sets per date and require an explicit currency code on every financial transaction.
@@ -2121,6 +2160,7 @@ stages:
         stpa: wrong_regime
         confirmations: 2
         if: When persisting future appointments, recurring local schedules, or civil dates across regions whose governments may alter DST or timezone rules.
+        cue: Calendar schema stores only a UTC timestamp column with no IANA zone ID or wall-clock local time field.
         forbid: DO NOT blindly store all timestamps exclusively in UTC as a universal solution for civil, recurring, or future scheduled events.
         unless: The timestamp records an immutable past instant (such as an audit log, metric, or historical ledger entry) whose physical instant never shifts with future timezone legislation.
         instead: "Store future civil or recurring appointments as local wall-clock date-time paired with an IANA timezone ID (e.g., 'America/New_York'), resolving UTC instants dynamically."
@@ -2138,6 +2178,7 @@ stages:
         harness: tla_dst_chaos
         stpa: bad_timing
         if: In a distributed transactional KV store (e.g., TiKV) using async commit, when a read in the same session uses a max u64 timestamp right after an async-committed write.
+        cue: Same-session read immediately following an async-commit ACK intermittently returns the pre-write value under concurrency.
         forbid: DO NOT issue reads at max_u64 that ignore uncommitted locks immediately after an async commit transaction while expecting linearizable read-your-writes.
         unless: The read explicitly requests stale snapshot isolation (e.g., an older historical read_ts) and does not expect linearizability immediately after an async commit.
         instead: Route read-your-writes queries through standard TSO timestamp allocation or check and resolve uncommitted async-commit locks (via min_commit_ts) before returning values.
@@ -2153,6 +2194,7 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: In a multi-region distributed transactional KV store using async commit where causally ordered writes target keys in separate regions whose leaders hold divergent max_read_ts values.
+        cue: Cross-region snapshot reads at intermediate timestamps observe a newer key write while an earlier causal write appears missing.
         forbid: "DO NOT assign an async commit transaction's commit timestamp solely from the target region leader's local max_read_ts without enforcing global causal or real-time ordering across regions."
         unless: All causally dependent reads and writes remain confined to a single consensus region with a single linearizable leader clock.
         instead: Assign async-commit timestamps from a globally ordered TSO or a TrueTime-bounded Hybrid Logical Clock that enforces causal and real-time ordering across regions.
@@ -2168,7 +2210,9 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Crash-prone anonymous distributed systems (the extreme homonymous case where all processes share the same or no distinct identifier) with no initial membership knowledge.
+        cue: Protocol specification relies on leader election across identical processes without symmetry-breaking IDs or H_Omega semantics.
         forbid: Do NOT design an anonymous distributed consensus protocol around implementing the anonymous failure detector class A_Omega, even in fully synchronous networks.
+        instead: Implement the homonymous failure detector H_Omega under partial synchrony or assign unique process identifiers for standard Omega.
         why: Because processes lack distinguishable identities, the anonymous leader detector A_Omega is provably unimplementable even with synchronous timing bounds, whereas homonymous failure detector H_Omega avoids this impossibility under partial synchrony.
         proof: "\"Failure Detectors in Homonymous Distributed Systems (with an Application to Consensus)\" (arXiv:1110.1842v3) proves that while the homonymous failure detector H_Omega can be implemented under partial synchrony, the analogous anonymous class A_Omega cannot be implemented even in synchronous systems."
         src: http://arxiv.org/abs/1110.1842v3
@@ -2181,7 +2225,10 @@ stages:
         harness: tla_dst_chaos
         stpa: omitted
         if: Crash-tolerant consensus in homonymous, anonymous, or unique-ID asynchronous systems with no initial knowledge of system membership when omitting H_Sigma and relying solely on H_Omega.
+        cue: Deployment configs omit initial member counts or quorum checks while permitting simultaneous crashes of half the fleet.
         forbid: Do NOT deploy H_Omega-only consensus (without H_Sigma) in homonymous or anonymous asynchronous distributed systems lacking initial membership knowledge unless a strict majority of processes are guaranteed not to crash.
+        unless: Fault tolerance is strictly capped below half the system so a majority of processes are guaranteed never to crash.
+        instead: Pair H_Omega with the quorum failure detector H_Sigma to enforce intersecting survival sets in unknown-membership systems.
         why: Dropping the quorum-style failure detector H_Sigma removes the survival/intersection guarantee provided by <H_Omega, H_Sigma>, causing consensus safety or liveness to break if a majority of processes are not correct.
         proof: "\"Failure Detectors in Homonymous Distributed Systems (with an Application to Consensus)\" (arXiv:1110.1842v3) presents consensus algorithms without membership knowledge showing that <H_Omega, H_Sigma> solves general consensus, whereas the H_Omega-only algorithm (and its partial-synchrony anonymous corollary) requires a majority of correct processes."
         src: http://arxiv.org/abs/1110.1842v3
@@ -2194,7 +2241,9 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Distributed uniform consensus among n rational agents that prefer consensus, where up to t agents may commit general omission failures (crash, send omission, or receive omission).
+        cue: Node count is sized at 2t+1 while network telemetry logs asymmetric packet drops or one-way link timeouts.
         forbid: Do NOT deploy rational uniform consensus under general omission failures with n <= 2t + 1 total agents for t potentially faulty agents.
+        unless: All t faults are restricted strictly to pure crash failures without any send or receive omissions.
         instead: Provision at least n >= 2t + 2 total agents (or restrict the fault model to crash-only with cryptographic accountability) before deploying rational uniform consensus.
         why: Send and receive omissions obscure which endpoint failed and require combining link-endpoint failures with message-chain validation; the Nash equilibrium guaranteeing rational agents gain nothing by deviating breaks down unless n > 2t + 1.
         proof: "\"Rational Uniform Consensus with General Omission Failures\" (arXiv:2208.07740v1) establishes that its rational uniform consensus protocol with link-state conversion and message-chain validation forms a Nash equilibrium when n > 2t + 1."
@@ -2208,6 +2257,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When inserting or defaulting high-precision timestamps such as now() into a PostgreSQL column that drops fractional seconds
+        cue: Audit rows created just after a .500ms boundary record timestamps one second ahead of monotonically logged request times.
         forbid: DO NOT store now() into a reduced-precision timestamp or time column assuming PostgreSQL truncates sub-second fractional digits
         unless: "The column is explicitly populated via date_trunc(...) at the target precision rather than relying on PostgreSQL's implicit half-away-from-zero rounding."
         instead: "Keep microsecond precision in timestamptz columns or wrap now() in date_trunc('second', now()) whenever deterministic truncation is required."
@@ -2223,6 +2273,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When applying AT TIME ZONE with a fixed numeric offset rather than an ISO time zone name/abbreviation or an INTERVAL value
+        cue: "Converted timestamps shift in the opposite direction of ISO-8601 expectations (e.g., '+04' moves 4 hours west instead of east)."
         forbid: DO NOT pass a bare fixed numeric offset string (instead of an ISO zone name, abbreviation, or INTERVAL) to AT TIME ZONE
         unless: The fixed offset is passed as a PostgreSQL INTERVAL type rather than a bare numeric or POSIX offset string.
         instead: "Pass a canonical IANA timezone name (such as 'America/New_York') or an explicit INTERVAL value (such as INTERVAL '+02:00') to AT TIME ZONE."
@@ -2237,6 +2288,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: When parsing historical dates (such as early 20th-century timestamps) into local timezones and subtracting their epoch milliseconds.
+        cue: Date arithmetic across pre-1970 timestamps yields odd minute-and-second remainders like 352 seconds instead of whole hours.
         forbid: NEVER subtract epoch millisecond timestamps across distant historical dates assuming modern or constant local timezone offsets.
         unless: Both timestamps are already anchored in UTC/TAI or fall within a verified post-standardization era with explicit stored offsets.
         instead: Resolve historical local timestamps through a complete historical IANA tzdb (preserving LMT transitions) or perform calendar arithmetic in proleptic Gregorian UTC before subtracting.
@@ -2615,6 +2667,7 @@ stages:
         proof_mode: informal_only
         stpa: omitted
         if: Integrating Superwall with RevenueCat `PurchaseController` or Android Google Play Billing in production builds
+        cue: "Superwall telemetry logs 'subscriptionStatus_timeout' or 'BILLING_SERVICE_UNAVAILABLE' while crashlytics stays completely silent."
         forbid: NEVER leave custom PurchaseController `subscriptionStatus` uninitialized on cold launch or omit fallback error handling for Play Billing unavailability
         unless: "Using Superwall's default built-in StoreKit/Play handler without a custom `PurchaseController` bridge"
         instead: Synchronize initial `subscriptionStatus` immediately on app launch before triggering placements and surface graceful fallback UI on `subscriptionStatus_timeout` or `BILLING_SERVICE_UNAVAILABLE`
@@ -2631,6 +2684,7 @@ stages:
         geo: global
         role: si_partner_agency
         if: "Quoting a fixed-fee HubSpot, Salesforce, or ERP migration before inspecting the client's live legacy database schema and record hygiene"
+        cue: "Client estimates 'just 50k contacts' without sharing a live schema export, custom-field count, or duplicate rate."
         forbid: DO NOT bundle legacy data cleansing, deduplication, and relational remapping into a fixed-fee implementation SOW without a paid pre-build data audit
         unless: Greenfield implementation with zero legacy record migration or client-warranted pre-cleaned CSV templates with strict reject-on-error SLAs
         instead: Sell a standalone paid Discovery & Data Audit phase first to profile duplicate rates, orphaned custom objects, and historical volume, then price migration T&M or per-object capped sprints
@@ -2646,6 +2700,7 @@ stages:
         harness: sql_db_repro
         stpa: omitted
         if: "During online SQL schema-change backfills in a distributed KV database (such as CockroachDB's sql/backfill.go) writing into key ranges where valid target keys may already exist."
+        cue: Retryable backfill job aborts with ConditionFailed errors on ranges where an earlier attempt partially wrote valid keys.
         forbid: DO NOT use unfiltered conditional puts (CPut) during schema-change backfills without first filtering out keys that are already present.
         unless: The backfill writes exclusively into a brand-new empty index or key range guaranteed to contain zero pre-existing entries.
         instead: Scan the destination key range or read-before-write in batches to filter out already-present keys before issuing conditional puts during schema-change backfills.
@@ -2660,6 +2715,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: Implementing SKAdNetwork 4.0 (`updatePostbackConversionValue(_:coarseValue:lockWindow:)`) for multi-day subscription trial measurement
+        cue: Postbacks 2 and 3 arrive with coarse-value or null conversion fields while Window 1 postbacks populate normally.
         forbid: NEVER assume SKAN 4.0 Postbacks 2 and 3 return fine 0-63 values or fire automatically from Window-1 SDK calls
         unless: "Measuring only Day 0-2 Window-1 behavior with `lockWindow: true`"
         instead: Trigger conversion value updates across all three windows (Days 0-2, 3-7, 8-35) with explicit `.low`/`.medium`/`.high` coarse tiers and parse `coarse-conversion-value` for Postbacks 2 and 3
@@ -2675,6 +2731,7 @@ stages:
         stpa: overdone
         geo: global
         if: Submitting sprawling multi-hundred-line pull requests to avoid creating multiple small reviews for teammates.
+        cue: "PR review queue shows >700-LOC diffs sitting untouched for >16 hours before receiving a 2-minute 'LGTM' stamp."
         forbid: DO NOT bundle multi-day features into >700-line pull requests expecting peer reviewers to catch subtle defects in one pass.
         unless: Automated mechanical refactors such as generated schema definitions or deterministic rename-only codemods requiring no behavioral logic review.
         instead: Slice or stack daily work into focused <200-line PRs with narrow diffs and enforce a team norm of sub-1-hour first-review pickup times.
@@ -3055,6 +3112,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: When an indexed char(n) column is compared against a parameterized query whose database driver explicitly types the bound parameter as text or varchar
+        cue: EXPLAIN ANALYZE from application driver shows a Seq Scan on an indexed char(n) column that uses Index Scan in psql.
         forbid: DO NOT use char(n) columns in tables queried by drivers that bind string parameters explicitly as text or varchar
         unless: The driver explicitly binds parameters as bpchar (blank-padded char) or the query casts the parameter to char(n) directly.
         instead: Migrate char(n) columns to text or varchar(n) (with a CHECK constraint if fixed length is required) so index scans match driver parameter bindings.
@@ -3070,6 +3128,7 @@ stages:
         harness: sql_db_repro
         stpa: wrong_regime
         if: "Writing exclusion queries between tables whose subquery output size can exceed PostgreSQL's small hashed-Subplan threshold."
+        cue: EXPLAIN plan switches from Hashed SubPlan to plain SubPlan as subquery rows grow, or query fails silently on NULLs.
         forbid: DO NOT use `NOT IN (SELECT ...)` for row exclusion on PostgreSQL tables that can grow beyond small test sizes.
         unless: The subquery table is a tiny static lookup set guaranteed to remain well below the hashed-Subplan threshold and declared NOT NULL.
         instead: Replace NOT IN (SELECT ...) with NOT EXISTS (SELECT 1 FROM ...), a LEFT JOIN ... WHERE right.key IS NULL anti-join, or EXCEPT.
@@ -3085,6 +3144,7 @@ stages:
         harness: python_math_sim
         stpa: overdone
         if: Using a backtracking regex engine where switching to a DFA engine or non-regex parser is unavailable and the pattern checks whether a greedy character-class run reaches end-of-string.
+        cue: CPU spikes to 100% on long whitespace-heavy lines that end with a single non-whitespace character.
         forbid: "DO NOT use an end-anchored unbounded repetition (`\\s+$`) in a backtracking regex engine to check trailing-whitespace runs when a substring check or an explicit optional non-matching absorber (`\\s+\\S?`) can be used instead."
         unless: "The regex executes on a guaranteed linear-time DFA/Thompson-NFA engine (such as RE2 or Rust's regex crate) or input lengths are tightly bounded."
         instead: Validate or strip trailing whitespace with non-regex string operations (such as s.rstrip() != s, str.endswith, or a reverse scan from the end of the string).
@@ -3099,6 +3159,7 @@ stages:
         proof_mode: informal_only
         stpa: wrong_regime
         if: "Diagnosing a SQL Server deadlock mentioning \"communication buffer resources\" where the XML deadlock graph (from system_health) shows e_waitPipeGetRow consumer waiters and multiple processes at the same execution stack point."
+        cue: Deadlock XML shows multiple SPIDs sharing the exact same SQL handle and CXPACKET/e_waitPipeGetRow consumer waits.
         forbid: "DO NOT treat SQL Server \"deadlocked on lock | communication buffer resources\" as a standard two-transaction table lock or simple low-memory failure without inspecting the parallel query execution plan."
         unless: The XML deadlock graph confirms zero parallel exchangePort or CXPACKET wait resources are involved.
         instead: Inspect the system_health XML deadlock graph for intra-query parallel exchangePort waits and eliminate the deadlock via MAXDOP tuning, covering indexes, or isolation-level adjustments.
@@ -3114,6 +3175,7 @@ stages:
         harness: tla_dst_chaos
         stpa: wrong_regime
         if: Running stateful applications on ext3, NTFS, or reiserfs under real hardware where transient read faults or disk write failures occur.
+        cue: dmesg logs quiet block-layer I/O warnings or remounts read-only while the application write() call still returned 0.
         forbid: NEVER assume the filesystem safely detects or propagates disk I/O errors; ext3 ignores most write errors and remounts read-only on transient read errors.
         unless: Data resides on an end-to-end checksummed filesystem (such as ZFS or Btrfs with data checksums) combined with strict fsync() error handling.
         instead: Verify application-level end-to-end checksums on every critical disk read and trigger immediate node failover or read-only quarantine on any fsync error or checksum mismatch.
@@ -3129,6 +3191,7 @@ stages:
         harness: python_math_sim
         stpa: wrong_regime
         if: When replacing full randomness with k-wise independent hash functions in open-addressed linear probing hash tables.
+        cue: Probe-length p99 climbs logarithmically under clustered keys even though load factor remains below 50%.
         forbid: DO NOT assume 2-wise, 3-wise, or 4-wise independent hash families suffice for O(1) expected time in linear probing.
         unless: Load factor is kept sub-constant (o(1)) or hash table capacity is bounded to a small constant.
         instead: Use a 5-wise independent hash family (such as degree-4 polynomial hashing over a prime field) or tabulation hashing to guarantee O(1) expected linear probing.

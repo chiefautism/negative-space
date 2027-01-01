@@ -1,5 +1,6 @@
 domain: aviation_piloting_atc
 pillar: 02-engineering-and-physical
+env: kind
 title: Piloting, IFR/IMC & ATC
 focus: Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: During startup, liftoff, touchdown, or immediately after setting a three-or-more-bladed articulated-rotor helicopter down when unusual rocking and vibration begins and hover RPM is available.
+    cue: Sudden lateral rocking and violent airframe shudder begins just as skids or wheels lightly touch or bounce on the ground at flight RPM.
     forbid: DO NOT stay on the ground or hesitate to pick up into a hover if ground resonance starts while sufficient rotor RPM is available.
+    unless: Rotor RPM is below minimum hover threshold, in which case picking up is impossible and immediate engine cutoff plus rotor brake is required.
+    instead: Immediately apply crisp upward collective to break ground contact into a hover whenever sufficient rotor RPM exists to fly out of ground resonance.
     why: On the ground, rotor vibrations bounce through the airframe and landing gear at matching natural frequencies, amplifying in a positive-feedback ping-pong loop that destroys the airframe in seconds; breaking ground contact removes the landing gear bounce path and immediately stops the resonance.
     proof: Fly High with Caro The Pilot on Helicopter Ground Resonance, citing the 2012 Para, Brazil Eurocopter AS350 medevac helicopter destruction and recovery procedure.
     src: https://www.youtube.com/watch?v=CyM2RplP6CU
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: During engine startup or shutdown on a helicopter with three or more articulated blades when ground resonance develops below hover-capable rotor RPM.
+    cue: Side-to-side fuselage oscillation builds rapidly during spool-up or coast-down while rotor RPM indicator sits clearly below the green hover arc.
     forbid: DO NOT attempt to pick up off the ground if ground resonance begins when rotor RPM is too low to sustain a hover; instead shut off the engine and apply the rotor brake immediately.
+    unless: Rotor RPM has already reached full flight operating speed sufficient for an immediate crisp pickup into a stable hover.
+    instead: Lower collective fully, chop throttle/fuel cutoff to shut down the engine, and immediately engage the rotor brake to arrest rotor energy.
     why: Without sufficient rotor RPM the aircraft cannot break ground contact to interrupt the coupled rotor-to-landing-gear oscillation loop, leaving the fuselage rocking violently on the ground until the rotor and airframe shake apart; only cutting engine power and braking the rotor arrests the energy buildup.
     proof: Fly High with Caro The Pilot on Helicopter Ground Resonance recovery when insufficient RPM is available to hover.
     src: https://www.youtube.com/watch?v=CyM2RplP6CU
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: During a slow approach or out-of-ground-effect hover below effective translational lift (under ~30 knots in a Robinson) with a sink rate above 300 ft/min and over 20% power.
+    cue: High-rate vertical sink (>300 fpm) below ETL triggers sudden low-frequency rotor shudder, mushy cyclic response, and uncommanded yaw.
     forbid: DO NOT raise the collective to stop an unexpected descent when the helicopter starts shuddering abnormally, controls go sloppy, and uncommanded yawing begins at low airspeed.
+    unless: Airspeed is well above effective translational lift (>30–35 kt) where clean inflow prevents vortex ring formation.
+    instead: Push cyclic forward to gain airspeed out of the downwash (or execute a Vuichard lateral escape) while temporarily lowering collective if altitude allows.
     why: Because blade roots sit at the highest angle of incidence due to washout twist, upward airflow through the inner rotor disc during Vortex Ring State stalls the blade root; pulling up collective increases pitch and angle of attack further, deepening the root stall and accelerating the fall.
     proof: Fly High with Caro The Pilot on Vortex Ring State, detailing the steep tree-lined garden approach scenario and rotor blade root washout stall physics.
     src: https://www.youtube.com/watch?v=LrNf2ZzjfHo
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Executing a lateral Vuichard VRS escape maneuver across helicopters with opposite main-rotor rotation and power-pedal polarity (e.g., Robinson vs. Lama).
+    cue: "Type-transition pilot instinctively rehearses 'right cyclic, left pedal' for Vuichard escape in a clockwise-rotor helicopter like a Lama."
     forbid: DO NOT apply a fixed Robinson-style right-cyclic and left-pedal Vuichard recovery input blindly across different helicopter models without accounting for main-rotor rotation direction.
+    unless: Every helicopter in your operational fleet shares the exact same main-rotor rotation direction and power-pedal polarity.
+    instead: "Verify the aircraft's main-rotor rotation direction before flight and apply cyclic toward the tail-rotor thrust vector paired with the power pedal."
     why: "The Vuichard technique uses tail-rotor thrust combined with matching cyclic to slide sideways out of the vortex ring; because a Lama's power pedal is opposite to a Robinson's, applying the wrong pedal and cyclic direction fights tail-rotor thrust instead of accelerating laterally into clean air."
     proof: Fly High with Caro The Pilot demonstrating the Vuichard Recovery Aviation Safety Foundation technique (up collective + left pedal + right cyclic in a Robinson vs. exiting left in a Lama).
     src: https://www.youtube.com/watch?v=LrNf2ZzjfHo
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: At the moment of liftoff when asymmetric skid release or uncommanded rolling begins around a grounded skid.
+    cue: One skid lifts clear while the opposite side feels heavy or pinned, accompanied by a sudden roll tilt during slow collective raise.
     forbid: DO NOT continue pulling collective or hesitate to lower it if you feel or see one skid rising while the opposite skid remains anchored to the ground.
+    unless: The helicopter is completely clear of the ground with zero skid contact, snag, or dynamic-rollover pivot point remaining.
+    instead: Smoothly lower collective immediately to re-level both skids onto the ground before re-checking weight balance, slope, or tiedown/snag hazards.
     why: Continuing to add collective increases the rolling moment around the pinned skid pivot, rapidly driving the center of mass toward and past the critical rollover angle in a fraction of a second instead of letting the aircraft settle squarely back down.
     proof: Pilot Yellow in-cockpit demonstration deliberately holding the right skid down while lifting the left skid to show how continuing to pull collective rotates the helicopter around the pinned skid.
     src: https://www.youtube.com/watch?v=kVO7AsihmvE
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Sizing manual reversion jackscrew gearing and writing runaway-stabilizer recovery procedures for aircraft with trimmable horizontal stabilizers.
+    cue: Pulling aft on the yoke requires heavy two-handed force while the manual trim wheel binds solidly against one-handed rotation.
     forbid: NEVER rely on unassisted manual trim wheels to recover a mistrimmed all-moving horizontal stabilizer at high dynamic pressure when opposing elevator deflection is simultaneously required to arrest a dive.
+    unless: Airspeed and dynamic pressure are low enough that manual trim wheel cranking torque easily overcomes net stabilizer hinge loads.
+    instead: "Unload elevator hinge moments via a deliberate pitch-down 'roller-coaster' unloading maneuver to crank manual trim, or size electric/hydraulic trim authority properly."
     why: Pulling aft on the control column to arrest a nose-down dive deflects the elevators upward, superimposing massive aerodynamic hinge moments across the stabilizer pivot directly onto the jackscrew threads; friction torque can exceed human one-handed cranking strength while the other hand holds the yoke, trapping the crew unless airloads are relieved by pitching down.
     proof: FAA JATR and NTSB Boeing 737 MAX flight-control reviews documenting that severely nose-down stabilizer mistrim creates aerodynamic hinge moments and jackscrew thread friction impossible to overcome manually with one hand while pulling the control column without first unloading airloads.
     src: https://www.faa.gov/sites/faa.gov/files/2021-08/Final_JATR_Submittal_to_FAA_Oct_2019.pdf
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: Defining stall-warning validity predicates across degraded fly-by-wire control laws (e.g., Alternate Law) after pitot icing or air-data loss.
+    cue: Stall warning chirps on and off in sync with small pitch oscillations while CAS hovers near 60 kt during high nose-up descent.
     forbid: DO NOT gate aural stall warnings on computed airspeed exceeding a low-speed validity cutoff without latching or flagging unreliable-airspeed deep-stall regimes.
+    unless: Aircraft is unambiguously on the ground with weight-on-wheels switches compressed and wheel speed near zero.
+    instead: Latch active stall warning and high-AoA state once entered below airspeed cutoff, and trigger a dedicated unreliable-airspeed alert when inertial vertical speed contradicts pitch attitude.
     why: When airspeed decays or iced probes report below the cutoff (60 kt CAS), invalidating AoA silences the stall warning precisely as the aircraft enters a deep stall; pushing the nose down raises CAS above 60 kt and re-triggers the alarm while pulling up silences it, inverting crew feedback and reinforcing the stall.
     proof: "BEA Final Report on Air France Flight 447 and Safety Recommendation FRAN-2012-051: ADR logic invalidated AoA and silenced the stall warning whenever CAS fell below 60 knots, causing nose-down recovery inputs to sound the alarm and nose-up stall inputs to silence it."
     src: https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601/pdf/f-cp090601.pdf
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: z3_smt
     if: Implementing 2-out-of-3 majority voting on external aerodynamic probes exposed to common environmental freezing or clogging hazards.
+    cue: Two AoA channels read identical tenths of a degree across pitch changes while the third channel tracks vertical-speed changes smoothly.
     forbid: NEVER treat agreement between two static or slowly drifting triplex sensors as proof that the third diverging sensor is faulty without physical rate-of-change and cross-kinematic consistency checks.
+    unless: Probes are tested during static ground preflight with pitot-static covers removed and zero pitch-rate excitation.
+    instead: Cross-check triplex AoA probes against inertial pitch minus flight-path angle and flag any pair whose variance stays artificially flat during maneuvering as frozen.
     why: If two probes freeze simultaneously at an identical cruise value, they remain in tight mutual agreement while the single healthy probe tracks real pitch and speed changes; naive 2-of-3 voting isolates the sole working sensor, leaves the flight computer in Normal Law with frozen AoA, and suppresses alpha-floor protection until aerodynamic stall.
     proof: "BEA Final Report on XL Airways Germany Flight 888T (A320-232, Nov 27, 2008): wash water froze two of three AoA vanes at a fixed cruise angle, causing triplex voting to reject the sole operating third vane and disable alpha-floor and stall protections in Normal Law."
     src: https://bea.aero/fileadmin/documents/docspa/2008/d-la081127e.en/pdf/d-la081127e.en.pdf
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When writing full-scale pressure-vessel or fuselage fatigue test spectra that insert periodic static proof-pressure spikes between load cycles
+    cue: Fatigue test spectrum inserts periodic 1.5x to 2x proof-pressure spikes between nominal cabin cycles on the primary fatigue article.
     forbid: NEVER apply periodic overpressure proof loads during full-scale fuselage fatigue qualification testing
+    unless: The tested airframe is a retired static-strength article explicitly excluded from fatigue life and crack-growth certification credit.
+    instead: Run representative flight-by-flight pressure cycles at operational delta-P only, reserving static proof pressure for a separate dedicated test article never used for fatigue qualification.
     why: Periodic overpressure proof loads induce local tensile plastic yielding at high-Kt notches like square window corners, which leaves a compressive residual stress field upon unloading that artificially lowers effective mean stress and retards fatigue crack growth by 6x to 14x compared with un-proofed service airframes.
     proof: de Havilland Comet 1 G-ALYP (Jan 10, 1954, 35 killed, 1,290 cycles / 3,600 hr) and G-ALYY (Apr 8, 1954, 21 killed, 900 cycles) vs ground fatigue rig with 1.12 atm proof every 1,000 cycles (double 0.56 atm ΔP) lasting 18,000 cycles, and post-crash test airframe failing in 1,830 cycles after 1,230 flights + 0.75 atm proof (3,060 total) per JST Failure Knowledge Database.
     src: https://www.shippai.org/fkd/en/cfen/CB1071012.html
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When executing runaway-stabilizer memory items at high airspeed after repeated uncommanded nose-down trim pulses
+    cue: Pilot pulls heavy aft column force while the manual trim wheel cannot be budged with two hands after cutout switches are flipped.
     forbid: DO NOT flip stabilizer trim cutout switches to CUTOUT before electrically re-trimming a severe nose-down out-of-trim horizontal stabilizer back toward neutral
+    unless: Electric trim is already inoperative or manual trim-wheel force remains within single-pilot cranking limits at current airspeed.
+    instead: Immediately oppose nose-down trim with thumb electric trim toward neutral and reduce airspeed below aerodynamic hinge-lockout loads before switching stabilizer trim cutouts to CUTOUT.
     why: High airspeed loads the horizontal stabilizer jackscrew so heavily that manual trim-wheel crank forces become physically immovable, trapping crews between exhausting elevator pull forces and re-enabling electric trim—which immediately rearms the runaway system.
     proof: "NTSB ASR-19/01 (2019) and FAA JATR F3.10-A (2019): on Ethiopian Airlines 302 (Mar 10, 2019), the crew moved STAB TRIM CUTOUT to CUTOUT while still nose-down out-of-trim; unable to turn the manual trim wheel against aerodynamic loads, they re-enabled electric trim 32 s before impact, triggering another AND input 5 s later."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/asr1901.pdf
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When modeling and testing one-engine-inoperative (OEI) takeoff rotation and V2 performance inside wing-span proximity to the runway
+    cue: Flight test data show sudden roll-off or wing drop near liftoff at pitch attitudes well below the free-air stick-shaker AoA threshold.
     forbid: NEVER calibrate takeoff stall-warning stick shakers or V2 target speeds using free-air maximum lift coefficient and stall AoA without ground-effect testing
+    unless: Aircraft operates exclusively outside ground effect above one full wingspan AGL with zero takeoff certification credit inside ground effect.
+    instead: Calibrate takeoff stick-shaker AoA and V2 margins from flight-test and wind-tunnel ground-effect curves within one wingspan of the runway rather than free-air polars.
     why: Ground effect alters wingtip vortex downwash—raising lift at low AoA while lowering actual stall angle of attack and CLmax below free-air values—so stall-warning shakers calibrated to higher free-air AoA remain silent until a wing drops into an uncommanded roll.
     proof: "NTSB AAR-12-02 / DCA11MA076 (2012) & Oct 10, 2012 Board report on Gulfstream G650 N652GD crash (April 2, 2011, Roswell, NM, 4 killed): overestimated in-ground-effect stall AoA kept stick shaker and pitch-limit indicators silent during an OEI V2 stall and fatal right wingtip strike."
     src: https://www.ntsb.gov/investigations/Pages/DCA11MA076.aspx
@@ -148,6 +182,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Designing or certifying autothrottle flare-retard logic that consumes a single-channel radio altimeter value (such as -8 ft) without cross-channel voting or barometric sanity gating
+    cue: Left and right radio altimeters split on PFD—one stuck at -8 ft above 1,500 ft AGL—while autothrottle unexpectedly commands RETARD.
     forbid: NEVER let a single unvoted radio altimeter reading within plausible ground values command autothrottle flare/idle retard in flight
     unless: Autothrottle idle retard is gated by weight-on-wheels or verified multi-sensor radio altitude below 50 ft AGL
     instead: Require dual-channel radio altimeter agreement and barometric/glideslope plausibility bounds before permitting RETARD/flare idle thrust, and trigger immediate amber caution on altimeter disagree
@@ -162,6 +197,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Testing AoA-dependent flight-envelope protections after fuselage washing/painting where water ingress can freeze multiple redundant AoA vanes at the same angle
+    cue: Two of three AoA vanes read identical frozen angles during pre-stall pitch-up after fuselage wash, while only the third channel tracks changing pitch.
     forbid: NEVER execute low-altitude stall/alpha-protection tests without first verifying live AoA sensor movement, and never trust 2-of-3 majority voting when two sensors can fail frozen identically
     unless: Sensor health logic explicitly disqualifies zero-variance frozen channels before majority voting
     instead: Verify independent AoA vane motion against pitch/airspeed during climb before conducting alpha-floor tests, enforce strict waterproof masking during washes, and detect frozen-stuck channels via variance/rate checks rather than pure 2-of-3 value voting
@@ -176,6 +212,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Flight-control computers ingest high-rate Angle of Attack packets from an Air Data Inertial Reference Unit (ADIRU) directly into stall-protection pitch-down laws
+    cue: ADIRU throws brief millisecond AoA parity/spike glitches or spurious stall warnings on cruise screens before any uncommanded pitch-down occurs.
     forbid: DO NOT allow single-frame or transient ADIRU AoA data spikes to trigger full-authority nose-down flight-control pitch commands without temporal persistence filtering
     unless: Spikes are rejected by rate-limiting and multi-ADIRU median persistence filters before reaching elevator actuators
     instead: Apply multi-cycle temporal persistence, physical rate-of-change bounds, and cross-ADIRU discrepancy latching before activating high-authority pitch-down protection commands
@@ -192,6 +229,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: Applying go-around or climb thrust in IMC or over featureless dark water/terrain with no visible outside horizon
+    cue: "Sudden nose-up seat-of-the-pants pressure during dark-night go-around thrust doesn't match the attitude indicator showing level or shallow pitch."
     forbid: DO NOT push the yoke forward to counter a sudden pitch-up sensation during thrust increase in IMC or dark-night departures/go-arounds without verifying attitude on the artificial horizon.
     unless: Bright daytime VMC with an unmistakable natural horizon and continuous peripheral ground-texture cues
     instead: Lock eyes onto the primary attitude indicator (ADI), vertical speed indicator, and airspeed tape, flying strictly by instrument pitch targets rather than vestibular seat-of-the-pants pitch sensations.
@@ -205,7 +243,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When an ASEL or rotorcraft pilot renews Part 107 currency via the 'Part 61 Pilots Recurrent' course and subsequently allows Part 61 flight currency to lapse."
+    cue: Logbook shows last manned flight review date older than 24 months while pilot relies solely on a Part 61 recurrent UAS certificate.
     forbid: DO NOT continue exercising Part 107 remote pilot privileges using a Part 61 recurrent certificate after your manned-aircraft flight review expires.
+    unless: Manned Part 61 flight review or qualifying proficiency check under 14 CFR 61.56 remains current within the preceding 24 calendar months.
+    instead: Complete the FAA Part 107 Non-Part 61 Pilot Recurrent online training course before operating any UAS whenever your manned Part 61 flight review exceeds 24 calendar months.
     why: "The Part 61 recurrent path remains valid only while maintaining a current Part 61 flight review; once manned currency expires, flying UAS without completing the 'Non-Part 61 Pilot Recurrent' course constitutes unauthorized Part 107 flight operations."
     proof: NASA ASRS Report ACN 28 (ASEL/rotorcraft pilot and Part 107 instructor flew UAS for months after Part 61 currency expired before taking Non-Part 61 Pilot Recurrent course)
     src: https://huggingface.co/datasets/elihoole/asrs-aviation-reports
@@ -216,7 +257,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Intercepting an approach early in a B737NG with Flaps 5, open speed window, and autothrottles engaged, then arresting a LVL CHG descent into ALT HOLD to honor an airspace floor.
+    cue: Airspeed trend vector arrows downward rapidly through bug speed while throttles sit aft at idle in ALT HOLD with Flaps 5 extended.
     forbid: NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
+    unless: Autothrottles are already confirmed in active SPD mode holding target airspeed on the FMA prior to heads-down CDU entry.
+    instead: Monitor FMA thrust mode and airspeed tape immediately upon ALT HOLD capture, advancing thrust levers manually or engaging SPD mode before shifting attention to CDU reprogramming.
     why: Pulling thrust to idle during LVL CHG and abruptly switching to ALT HOLD while heads-down reprogramming VNAV path leaves high-drag flaps out at idle/low thrust, bleeding airspeed rapidly (180 to 155 kts) as pitch holds altitude.
     proof: "NASA ASRS ACN 20013: B737NG FO on HYDRR1 arrival to PHX 25L retarded throttles to idle in LVL CHG at Flaps 5/180 kts, leveled at 3,900 ft in ALT HOLD for Class B, and bled down to ~155 kts while setting up VNAV until pushing throttles to stops."
     src: https://huggingface.co/datasets/elihoole/asrs-aviation-reports
@@ -227,7 +271,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Opening or working enroute sectors beneath newly redesigned arrival STARs where departures climb out from an adjacent ATC facility.
+    cue: Adjacent center issues unrestricted climb clearances directly beneath a newly published STAR floor without an explicit fix crossing cap in the LOA.
     forbid: NEVER assume published STAR floor altitudes guarantee procedural separation from neighboring departures unless the matching departure cap is codified in the active LOA.
+    unless: Lateral route geometry guarantees mandatory radar-free horizontal or divergence separation at all climb and descent altitudes.
+    instead: Codify matching departure altitude caps and crossing fixes inside the bilateral inter-facility Letter of Agreement before activating any new STAR arrival procedure.
     why: "If airspace offices omit the designed departure route and altitude ceiling (e.g., over GRD at 16,000 ft) from the inter-facility Letter of Agreement, the adjacent center climbs departures straight into the STAR's \"at or above 17,000 ft\" stream, forcing tactical stop-offs and vectors."
     proof: "NASA ASRS ACN 20030: ZTL Center had to cap a KCAE departure at 16,000 ft and vector it clear of KCLT BANKR STAR arrivals because ZTL's Airspace office omitted the GRD/16,000 ft procedural separation rule from the ZTL-ZJX Letter of Agreement."
     src: https://huggingface.co/datasets/elihoole/asrs-aviation-reports
@@ -238,7 +285,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Immediately after experiencing a close airborne traffic or UAV conflict during approach or terminal operations when reporting to Tower.
+    cue: Controller asks for traffic distance casually on frequency without issuing an NMAC tracking number or requesting crew contact details.
     forbid: "NEVER report an airborne drone or traffic conflict to ATC using informal descriptions without explicitly stating the words \"near miss\" on the initial radio transmission if formal ATC NMAC logging is required."
+    unless: Traffic separation clearly exceeded facility NMAC lateral and vertical thresholds with no evasive maneuver or flight-path threat.
+    instead: Explicitly state the exact phrase near miss on the initial radio transmission to Tower and follow up with a formal pilot or NMAC report via dispatch.
     why: "ATC facility reporting criteria can hinge on explicit keyword triggers in the pilot's initial radio transmission; omitting the literal phrase \"near miss\" allows Tower to decline filing an official near-miss report even when a drone passes within 100 ft below the nose on final approach, forcing flight crew and dispatch to file separately."
     proof: "NASA ASRS ACN 35025: An Airbus Captain on visual approach to SAN Runway 27 at 1,200 ft MSL passed less than 100 ft above a drone after REEBO and immediately reported it to Tower; the SAN Tower Controller later stated she would not file a near-miss report because the initial radio call did not include the exact phrase \"near miss\"."
     src: https://huggingface.co/datasets/elihoole/asrs-aviation-reports
@@ -249,7 +299,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: In cruise when a minor hydraulic annunciation appears whose QRH lists no immediate actions, and pumps are subsequently turned off after observing falling reservoir quantity.
+    cue: Hydraulic synoptic reservoir quantity falls steadily in cruise, then rebounds sharply upward minutes after shutting off the system pumps.
     forbid: NEVER stop troubleshooting at a benign Level 1 hydraulic QRH message without checking reservoir synoptics for active depletion, nor trust a post-shutoff quantity jump as system recovery.
+    unless: Ground maintenance physically refills, pressurizes, and leak-checks the affected hydraulic reservoir and lines prior to dispatch.
+    instead: Inspect the hydraulic synoptic immediately on any Level 1 fluid alert, lock out depleted pumps permanently once quantity falls, and treat post-shutoff volume rises as depressurization artifacts.
     why: A Level 1 annunciation can precede any low-quantity warning while a hydraulic leak rapidly drains the reservoir (e.g., 4.5 to 0.1 gal); shutting off the pumps can cause an unpressurized quantity rebound (e.g., jumping to 12.0 gal) that mimics fluid restoration, yet re-engaging pumps for approach still triggers system failure and leaves the aircraft without nose-wheel steering after landing.
     proof: "NASA ASRS ACN 35033: At FL380 after a Level 1 #3 Hydraulic Elev annunciation whose QRH had no steps, a crew checked the Hydraulic Synoptic, saw #3 reservoir drop from 4.5 to 0.1 gal, and shut off #3 pumps—whereupon quantity displayed 12.0 gal within 2 minutes; re-engaging pumps at 5,000 ft triggered Hyd 3 Fail and lost nose-wheel steering after landing, requiring a tow."
     src: https://huggingface.co/datasets/elihoole/asrs-aviation-reports
@@ -260,7 +313,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Negligence and injury litigation arising from crash landings of recreational sightseeing hot air balloon rides in California.
+    cue: Complaint relies exclusively on common-carrier heightened-duty counts without alleging specific landing-instruction omissions.
     forbid: DO NOT assume a commercial sightseeing hot air balloon operator is legally classified as a common carrier owed a heightened duty of care under California law.
+    unless: The operator conducts point-to-point commercial air transportation under a Part 119 air carrier certificate rather than recreational sightseeing.
+    instead: Plead and prove specific negligent launch, weather-assessment, or pre-flight instruction failures rather than relying on common-carrier heightened duty under Cal. Civ. Code 2100.
     why: California courts hold that a balloon tour operator is not a common carrier subject to a heightened duty of care under Cal. Civ. Code § 2100 and that primary assumption of risk bars ordinary landing-impact claims, eliminating heightened-duty recovery.
     proof: "Grotheer v. Escape Adventures, Inc. (Cal. Ct. App. 5th Dist. 2017): Appellate court held a balloon tour company is not a common carrier under Cal. Civ. Code § 2100 and affirmed summary judgment for defendants based on primary assumption of risk."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -271,7 +327,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating or assessing government air traffic controller liability under the FTCA (28 U.S.C. §§ 1346(b), 2671-2680) following an IFR decision-height crash in Florida.
+    cue: Defense trial brief treats pilot decision-height error as an automatic complete bar under superseding cause without comparative-fault allocation.
     forbid: "DO NOT assume under Florida tort law in FTCA suits that a pilot's fatal error at decision height supersedes prior ATC negligence as the sole proximate cause."
+    unless: "The pilot's unforeseeable conduct was completely independent of and broke any causal chain from earlier ATC vectors or weather omissions."
+    instead: Analyze comparative fault between controller omissions and pilot execution under Florida tort apportionment rather than seeking dismissal on superseding-cause grounds alone.
     why: "The Eleventh Circuit reversed a bench-trial defense judgment holding the pilot solely liable, ruling that under Florida negligence principles the pilot's intervening actions at decision height did not automatically supersede ATC negligence to absolve the United States."
     proof: Worthington v. United States, 21 F.3d 399 (11th Cir. 1994), reversing 807 F.Supp. 1545 (S.D.Ga. 1992)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -282,7 +341,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Handling an FTCA claim where alleged ATC negligence occurred at facilities in one or more jurisdictions (e.g., Dulles Approach in Virginia) and the crash occurred in another state (Maryland).
+    cue: Damages valuation prices nonpecuniary parental grief under approach-facility state law even though the crash occurred across a state border.
     forbid: DO NOT assume the law of the state where an approach control facility is located governs substantive liability or wrongful death damages in a cross-border crash.
+    unless: Controlling forum choice-of-law rules apply a federal enclave exception or point to the state of the negligent ATC act for that specific claim.
+    instead: Evaluate liability caps and wrongful-death damages under the substantive tort law of the state where the aircraft impacted, not the state housing the ATC facility.
     why: "Under FTCA lex loci delicti, the crash state's substantive law governs liability and the measure of wrongful-death damages (barring parents from recovering nonpecuniary losses for adult children), whereas lex fori governs only procedural remedies."
     proof: Spring v. United States, 833 F. Supp. 575 (E.D. Va. 1993)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -293,7 +355,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating multi-state aviation wrongful-death claims against the United States over an FAA chart published in Washington, D.C. in a forum whose conflict rules follow Indiana law.
+    cue: "Brief argues D.C. negligence standards govern FAA chart publication while another state's damages law governs the crash in an Indiana forum."
     forbid: DO NOT assume issue-by-issue depecage will let plaintiffs apply District of Columbia substantive law to an FAA-chart claim when the crash occurred elsewhere.
+    unless: The forum jurisdiction explicitly recognizes issue-by-issue depecage under Restatement Second choice-of-law doctrine.
+    instead: "Apply a single jurisdiction's entire substantive tort law selected under Indiana's lex loci delicti and most-significant-relationship rules rather than splitting issues by depecage."
     why: The Indiana Supreme Court held that Indiana rejects depecage and the Restatement (Second) policy-analysis component, creating a true conflict with D.C. choice-of-law rules and preventing fragmented issue-by-issue application of D.C. law.
     proof: Simon v. United States, 805 N.E.2d 798 (Ind. 2004)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -304,7 +369,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: After takeoff rotation (145 knots) on a multi-engine jet when thrust loss and yaw follow a loud metallic crack and dead flight displays.
+    cue: Uncommanded roll tendency and stick-shaker onset appear at V2 climb pitch right after a loud airframe bang and partial flight-deck bus loss.
     forbid: DO NOT blindly hold standard V2 climb pitch after a violent takeoff jolt if asymmetric wing hydraulic loss could retract the leading-edge slats.
+    unless: Slats are confirmed symmetrically locked extended and wing-leading-edge hydraulic pressure remains intact across both wings.
+    instead: Lower pitch attitude smoothly to accelerate above clean-wing stall speed whenever severe asymmetric thrust, hydraulic loss, and electrical bus failure occur simultaneously at liftoff.
     why: "Bled hydraulic pressure allows the damaged wing's slats to retract, raising its stall speed from 124 knots to 159 knots—6 knots above V2 (153 knots)—causing an immediate unrecoverable roll into a 90-degree bank and ground impact."
     proof: Pilot Debrief (Hoover) breakdown of American Airlines Flight 191, where FO James Dillard pitched to hold V2 (153 knots) per standard engine-out training after No. 1 engine separation severed left-wing hydraulics, stalling the slatless left wing at 325 ft AGL and crashing 31 seconds after liftoff.
     src: https://www.youtube.com/watch?v=vKY4bPcIMko
@@ -315,7 +383,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Transitioning from thrust-reverser deployment back toward flight on aircraft equipped with weight-on-wheels hydraulic cutoffs.
+    cue: Reverse-unlocked amber light flickers or stays illuminated as throttles advance past takeoff power during a touch-and-go or rejected-abort change.
     forbid: DO NOT allow the main landing gear to lift off the runway before verifying thrust reverser bucket doors are fully stowed and locked.
+    unless: Aircraft design retains full in-flight hydraulic stow authority independent of weight-on-wheels air/ground interlocks.
+    instead: Confirm reverser unlocked lights extinguished and reverse levers fully stowed before committing to rotation or aborting immediately while main gear remains on the runway.
     why: As soon as main-gear weight-on-wheels switches sense the aircraft is airborne, the air/ground interlock cuts hydraulic power to the reverser door actuators to prevent in-flight deployment—leaving any un-stowed reverser buckets hydraulically trapped open in flight.
     proof: "Mentour Pilot on PWA Flight 314 (737-200): Boeing issued a 1977 FCOM caution that weight-on-wheels switches cut hydraulic door-actuating power upon liftoff, stranding open reversers in flight."
     src: https://www.youtube.com/watch?v=h9D8iVRJn74
@@ -326,7 +397,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During takeoff rotation at V2 speed if an engine or pylon separation severs wing hydraulic lines and bleeds pressure out.
+    cue: Hydraulic schematic shows slat extend ports venting straight to return without mechanical locks or check-valves when wing pressure drops to zero.
     forbid: DO NOT design or operate leading-edge wing slats that retract automatically upon hydraulic pressure loss without positive mechanical retention.
+    unless: Clean-wing stall speed with retracted slats remains safely below V2 takeoff safety speed with full lateral control margin.
+    instead: Fit positive mechanical uplocks or hydraulic check-valves on slat actuators so hydraulic pressure loss freezes slats in their commanded extended position until normal retraction.
     why: "Uncommanded retraction of one wing's slats spikes its stall speed above V2 (from 124 kt to 159 kt versus a 153 kt V2 on the DC-10), stalling that wing while the opposite slatted wing keeps lifting and rolls the aircraft."
     proof: "Pilot Debrief analysis of American Airlines Flight 191 (DC-10): pylon separation severed wing hydraulic lines, bleeding pressure so left slats retracted and raised left-wing stall speed from 124 kt to 159 kt—6 kt above the 153 kt V2."
     src: https://www.youtube.com/watch?v=vKY4bPcIMko
@@ -337,7 +411,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: During post-maintenance power-up and troubleshooting after a C2 check or service bulletin that replaced primary aileron control cables.
+    cue: EICAS shows Flight Controls No Dispatch immediately after a C-check involving primary cable swaps while BITE module tests report healthy.
     forbid: "NEVER clear an EICAS \"Flight Controls No Dispatch\" alert after cable replacement using only computer module tests without checking surface movement from the yoke."
+    unless: Maintenance replaced only electronic LRU modules with zero disturbance to mechanical control cables, pulleys, or pushrods.
+    instead: Perform an independent physical flight-control rigging and direction-of-deflection check comparing cockpit yoke roll commands directly against actual aileron surface travel.
     why: Flight-control computer diagnostics and static physical continuity checks cannot detect reversed roll polarity; only watching aileron deflection against cockpit yoke input catches crossed mechanical rigging.
     proof: "Mentour Pilot on Air Astana Flight 1388 (Embraer 190-100LR maintained at OGMA in Portugal): after aileron cable replacement triggered \"Flight Controls No Dispatch\", technicians tested flight control modules and physical connections without checking how the ailerons moved when the yoke was moved."
     src: https://www.youtube.com/watch?v=5ywaMkMTwWk
@@ -348,7 +425,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When evaluating the safety risk of leaving low-clearance under-wing engine fan cowl doors unlatched prior to morning departure.
+    cue: Standing walk-around looks normal from upright eye level while a small gap along the lower nacelle seam is visible only when crouching.
     forbid: DO NOT count on a pilot or pushback tug walk-around to catch unfastened under-cowl latches on low-slung jet engines.
+    unless: Cowls use top-hinged or mid-body latches fully visible from standing eye level with automated cockpit cowl-unlatched annunciators.
+    instead: Require mechanics to kneel with a flashlight to physically tug every bottom latch and require walk-around crews to bend below nacelle line-of-sight using high-visibility latch flags.
     why: Under-wing engine nacelles sit so close to the tarmac that mechanics must lie down to fasten the bottom latches; from standing walk-around height, protruding handles and panel gaps go unnoticed until takeoff aerodynamic loads rip the doors off.
     proof: "Overdue Work Order / AAIB finding on Heathrow A319 (G-EUOE): both the co-pilot and tug driver walked around the jet and missed protruding latch handles and a panel gap visible in training photos."
     src: https://www.youtube.com/watch?v=38_RXRQTOWw
@@ -359,7 +439,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Driving countersunk windshield or structural fasteners with a torque-limiting driver when an undersized diameter shares the target thread pitch.
+    cue: Torque screwdriver slips smoothly without the normal high-resistance ramp-up or leaves screw heads sitting slightly recessed in countersinks.
     forbid: NEVER assume a bolt is the right diameter just because it threads smoothly into the nut and causes your torque-limiting screwdriver to slip or click.
+    unless: Automated optical/barcode fastener kitting guarantees exact part-number issuance with zero mixed-bin diameters in the work area.
+    instead: Verify fastener part numbers, thread diameter, and grip length via micrometer or thread gauge and perform tactile fit checks before driving with any torque-limiting tool.
     why: Matching thread pitch lets an undersized bolt engage and then slip inside the nut before reaching design clamping load, mimicking the feel of a calibrated driver slipping at target torque and leaving the panel unable to resist flight loads.
     proof: "Small Mistakes, Big Disasters technical breakdown of BA 5390, showing 8C bolts shared the same thread spacing as 8D bolts, allowing them to screw in and slip inside the nut while feeling identical to the screwdriver's torque clutch."
     src: https://www.youtube.com/watch?v=QpV98LHY3QY
@@ -370,7 +453,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Leveraged carrier extending merchant-acquiring contracts ahead of near-term senior secured note maturities
+    cue: Processing amendment adds an Early Maturity Date reverting the contract term if secured notes remain unrefinanced 90 days before maturity.
     forbid: DO NOT allow credit-card processing agreements to embed springing early-maturity dates tied to bond or note refinancing deadlines
+    unless: Committed, fully underwritten refinancing proceeds are already escrowed to retire the maturing notes prior to the springing trigger date.
+    instead: Negotiate standalone card-processing extensions governed solely by holdback reserves and operational covenants, decoupling termination triggers from senior debt refinancing deadlines.
     why: Processors insert springing maturity clauses that snap a multi-year acquiring contract back to immediate expiration if secured notes miss a refinancing deadline; this creates an unbridgeable synchronization deadlock where bondholders refuse to refinance without intact card processing and the processor refuses to extend without refinanced debt.
     proof: "Spirit Airlines 2024 Form 10-K (R17.htm): a July 2, 2024 processing amendment extended the term to Dec 31, 2025 but reverted to an Early Maturity Date of Dec 31, 2024 if senior secured notes due 2025 were not extended/refinanced by Sept 20, 2024 (extended twice to Oct 21 and Dec 23, 2024 before the Nov 18, 2024 bankruptcy)."
     src: https://www.sec.gov/Archives/edgar/data/1498710/000149871025000008/R17.htm
@@ -381,7 +467,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating lessor leasing commercial jets to foreign carriers operating through jurisdictions with statutory fleet-wide detention liens
+    cue: "Lessee falls behind on Eurocontrol navigation bills or MRO invoices for sister aircraft while continuing to fly the lessor's jet into those hubs."
     forbid: DO NOT underwrite aircraft lease recovery assuming each repossessed airframe is encumbered only by its own airport or maintenance debts
+    unless: Aircraft operates exclusively in jurisdictions where statutory aviation liens are strictly airframe-specific with zero fleet-detention rights.
+    instead: Require Eurocontrol and airport-authority direct-debit escrow letters, cap exposure via sovereign-lien jurisdiction limits, and reserve maintenance security deposits sized to fleet arrears.
     why: "Multiple foreign airport authorities, air-navigation agencies, and MROs hold statutory detention or fleet-lien rights allowing them to seize a lessor's specific jet until the defaulting airline's unpaid charges across its entire fleet—including aircraft owned by unrelated third parties—are paid in full."
     proof: "Air Lease Corporation 2024 Form 10-K (p. 8): discloses that upon aircraft repossession, \"we may be required to pay outstanding mechanics' liens, airport charges, navigation fees and other amounts secured by liens on the repossessed aircraft. These charges could relate to other aircraft that we do not own but were operated by the lessee.\""
     src: https://www.airleasecorp.com/storage/annual_reports/46f604e4-2540-4230-b246-b84049e42a1f.pdf
@@ -392,7 +481,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Aircraft lessor asserting lease-rejection default damages based on fixed SLV schedules in U.S. Chapter 11 proceedings
+    cue: Lease default schedule shows Stipulated Loss Values climbing or staying flat above market hull value to protect lessor tax-equity IRR.
     forbid: DO NOT rely on ROI-targeted Stipulated Loss Value (SLV) schedules as default liquidated damages in New York-governed aircraft leases
+    unless: Claim arises solely from an actual casualty or total loss event where SLV mirrors insurable hull replacement value rather than lease rejection.
+    instead: Draft default damages clauses anchored to discounted fair-market-value residual loss and actual remarketing costs rather than fixed ROI-preserving Stipulated Loss Value tables.
     why: Standard SLV tables are calibrated to preserve lessor target equity IRR and tax-depreciation benefits rather than market residual loss; bankruptcy courts strike down SLV-based default claims as unenforceable penalties under UCC Article 2A and New York law, wiping out both the inflated claim and any parent guarantee tied to it.
     proof: "In re Republic Airways Holdings Inc., 598 B.R. 118 (Bankr. S.D.N.Y. 2019), cited in Chapman & Cutler (p. 29): court held SLV liquidated-damages provisions engineered to guarantee a 4% lessor ROI (rather than approximate actual damages) violated NY public policy as unenforceable penalties, also voiding related guarantees."
     src: https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf
@@ -403,7 +495,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Aircraft lessor or EETC creditor navigating the 60-day automatic-stay window in a U.S. carrier's Chapter 11 reorganization"
+    cue: Debtor files a Section 1110(a) cure notice without a Section 365 assumption motion while continuing heavy flight cycles on engines near shop-visit limits.
     forbid: "DO NOT treat a debtor airline's Bankruptcy Code § 1110(a) election to cure and perform as a permanent § 365 lease assumption"
+    unless: The bankruptcy court has entered a final order explicitly approving formal lease assumption under 11 U.S.C. Section 365.
+    instead: Demand strict compliance with Section 1110(a) maintenance covenants and file motions compelling timely Section 365 assumption or adequate protection for engine green-time burn.
     why: A § 1110(a) election only temporarily lifts repossession risk while requiring current performance; the debtor can still reject the aircraft months later under § 365 after flying off engine green-time, forcing the lessor to litigate whether redelivery shortfalls are priority administrative claims or unsecured rejection damages.
     proof: "Chapman & Cutler (Apr 2020, pp. 4, 12): stresses that § 1110(a) elections \"do not qualify as an assumption of the lease under § 365,\" leaving the airline free to reject later; only post-petition breach of the § 1110(a) maintenance covenant (as in In re TWA) elevated return-condition damages to administrative-expense priority."
     src: https://www.chapman.com/media/publication/1011_Chapman_Bankruptcy_and_Aircraft_Finance_0420.pdf
@@ -414,7 +509,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When exiting a holding pattern or configuring for descent and approach after exposure to freezing drizzle or freezing rain
+    cue: Ice ridges accumulate visibly aft of pneumatic boots on upper wings or side windows while autopilot holds increasing lateral trim deflection.
     forbid: DO NOT alter flap configuration or execute rapid angle-of-attack transitions while holding or descending with suspected SLD runback icing aft of boots
+    unless: Aircraft has thermal anti-ice covering full chordwise surfaces certified for Supercooled Large Droplet envelopes without runback ridges.
+    instead: Maintain current configuration, reduce airspeed smoothly only within verified safe margins, exit SLD icing altitudes immediately, and delay flap changes until clear of ridge ice.
     why: Changing flap deflection or angle of attack shifts the chordwise pressure gradient across an aft-boot spanwise ice ridge, abruptly reversing aileron hinge moments from centering to hard-over deflection that overpowers both autopilot servos and flight-crew control forces.
     proof: "NTSB/AAR-96/01 (ATR 72-212, Roselawn, 1994; 68 fatalities): the violent, unrecoverable roll upset from aileron hinge moment reversal occurred specifically as the aircraft changed configuration and angle of attack during descent from holding in SLD."
     src: https://forensicspot.com/cases/american-eagle-flight-4184
@@ -425,7 +523,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing flight-deck aural alerting systems for takeoff configuration faults and cabin pressurization or altitude warnings
+    cue: Configuration horn sounds during climb above 10,000 ft while crew checks flap/trim indicators and disregards cabin altitude gauge.
     forbid: NEVER assign an identical auditory warning tone to two distinct failure modes separated only by ground-versus-air logic
+    unless: The warning system uses unambiguous spoken voice alerts explicitly naming the active fault condition in flight.
+    instead: Assign acoustically distinct voice callouts or separate tonal cadences and dedicated visual annunciators for Cabin Altitude versus Takeoff Configuration warnings.
     why: Pilots conditioned to associate a specific horn signature with ground takeoff-configuration faults suffer expectation bias when it triggers during climb, misinterpreting an acute cabin-altitude emergency as a nuisance configuration or equipment-cooling issue until hypoxia incapacitates them.
     proof: "AAIASB investigation of Helios Airways Flight 522 (Boeing 737-300, Grammatiko crash): an identical warning horn served both ground Takeoff Configuration Warning and in-flight High Cabin Altitude Warning (>10,000 ft, triggered at 12,040 ft), causing fatal misdiagnosis."
     src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522
@@ -436,7 +537,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When flying final approach or departure beneath convective storms or virga where indicated airspeed abruptly spikes above target
+    cue: Indicated airspeed jumps 15+ knots suddenly accompanied by uncommanded pitch-up ballooning beneath virga or storm cells on final.
     forbid: DO NOT reduce engine thrust to recapture a glidepath when experiencing a sudden uncommanded airspeed surge and nose-up ballooning near convective weather
+    unless: Aircraft is clear of convective activity on a smooth stable approach with zero vertical speed or airspeed fluctuations.
+    instead: Hold or increase thrust and execute an immediate windshear go-around when indicated airspeed surges abruptly beneath convective storms instead of retarding power.
     why: A microburst outflow ring begins with a strong headwind that transiently inflates indicated airspeed and lifts the aircraft above glidepath; pulling power back strips critical total energy seconds before entering the central downdraft and severe tailwind shear.
     proof: "NTSB investigation of Delta Air Lines Flight 191 (L-1011 TriStar, DFW Runway 17L, Aug 2, 1985; 137 fatalities): initial microburst headwind caused an airspeed increase and ballooning that prompted throttle reduction immediately before a severe downdraft and >50 kt tailwind loss."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8605.pdf
@@ -447,7 +551,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: "When a reactive GPWS windshear warning (\"Windshear! Windshear! Windshear!\") activates or sudden low-altitude airspeed loss occurs"
+    cue: Reactive windshear warning sounds while flight-director bars command nose-down pitch as vertical speed plunges rapidly toward terrain.
     forbid: DO NOT follow standard flight-director pitch-down cues or sacrifice altitude to maintain normal target airspeed during reactive windshear escape
+    unless: Terrain clearance is verified positive and all windshear alerts plus severe downdraft trends have definitively ceased.
+    instead: Apply maximum TOGA thrust immediately, disconnect conflicting flight-director pitch cues if needed, and pitch to the 15-degree or stick-shaker margin until clear of shear.
     why: Normal flight-director pitch bars and airspeed-seeking recovery profiles pitch the nose down to regain indicated airspeed, accelerating descent into the ground inside a downdraft; survival requires trading kinetic energy for lift by pitching cleanly to the target attitude or alpha/stick-shaker limit.
     proof: "FAA/NASA Windshear Training Aid & NTSB Delta 191 (1985; 137 fatalities): standard smooth instrument recovery failed against microburst energy loss, prompting mandatory TOGA maximum thrust and priority pitch attitude (e.g., 15° or stick-shaker/alpha-margin limit) overriding conflicting flight-director bars."
     src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/N726DA
@@ -458,7 +565,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When flying coupled or semi-manual approaches with autothrottle engaged while changing autopilot pitch or vertical-speed modes
+    cue: FMA thrust box displays HOLD in white while thrust levers rest at idle and airspeed begins drifting below the approach bug.
     forbid: NEVER assume autothrottle airspeed protection remains active after disconnecting autopilot or selecting vertical modes that silently transition autothrottle to HOLD
+    unless: Autothrottle is confirmed in SPD mode on the FMA with active speed-protection logic engaged across the selected pitch mode.
+    instead: Monitor the FMA thrust column after every vertical mode change or autopilot disconnect, and verify active SPD protection or manually control thrust levers continuously.
     why: In automated flight decks where specific vertical-mode selections transition the autothrottle into HOLD, thrust levers remain idled without active speed-floor protection; a crew with an inaccurate mental model suffers automation surprise as energy decays silently below glidepath.
     proof: "NTSB investigation of Asiana Airlines Flight 214 (Boeing 777, San Francisco, 2013): flight crew believed autothrottle protected target airspeed with autopilot off, unaware mode transitions placed autothrottle into HOLD and idled thrust levers, allowing fatal airspeed decay on visual approach."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf
@@ -469,7 +579,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing or analyzing pressure-seated fuselage plugs whose load-bearing stop pads rely on vertical position maintained by shear/arrestor bolts.
+    cue: Intermittently audible whistling or cabin-pressure controller transients occur during climb after cabin-interior work near a mid-exit door plug.
     forbid: NEVER assume missing vertical arrestor bolts on a pressure-seated door plug will cause immediate failure on flight one or be visible on walkarounds.
+    unless: Interior trim remains uninstalled and a positive visual and tactile inspection confirms all arrestor bolts and castellated nuts are torqued.
+    instead: Mandate dual-signoff physical torque-seal and witness-wire verification on all door-plug arrestor bolts whenever a plug is opened or translated, before closing interior panels.
     why: Under cabin differential pressure, friction at the 12 stop pads holds the plug in place during cruise, while brief low-g inertial unloading and depressurization transients allow the plug to ratchet upward incrementally over dozens of cycles until the stop pins clear the stop pads by ~0.5 inches and blow outward mid-climb.
     proof: "NTSB Aviation Investigation Report AIR-25-04 (June 24, 2025, Sec. 1.10.1.3 & Findings 3-4, 11): Alaska Airlines Boeing 737-9 N704AL flew 510 hours / 154 cycles after delivery (Oct 31, 2023) with all 4 vertical arrestor and upper guide track bolts missing; QAR data showed 0.40-0.45 g excursions reducing effective plug weight from 63 lbs to 25 lbs as it ratcheted upward invisibly until separating at 14,830 ft on Jan 5, 2024."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/air2504.pdf
@@ -480,7 +593,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When certifying cargo hold fire protection standards or auditing contract maintenance chains that move hazardous aircraft components.
+    cue: Unpackaged expired chemical oxygen generators or unlabeled hazmat canisters sit in maintenance shipping boxes routed as company comat cargo.
     forbid: DO NOT assume an airtight cargo compartment without smoke detection or active suppression will self-extinguish fires by starving them of ambient oxygen.
+    unless: Cargo compartment carries zero self-oxidizing or lithium-battery materials and meets certified Class C active detection and suppression rules.
+    instead: Require Class C active smoke detection and Halon/agent fire suppression in all main and belly cargo holds and enforce strict hazardous-materials chain-of-custody audits.
     why: Passive Class D containment assumes combustion depends on external cabin air; self-oxidizing materials like chemical oxygen generators supply their own oxygen while burning at extreme temperatures, turning an unmonitored sealed hold into a blast furnace that destroys flight controls before pilots get any warning.
     proof: "NTSB/AAR-97/06 (ValuJet 592, May 11, 1996; 110 killed): the NTSB faulted the FAA for not requiring smoke detection and suppression in Class D cargo holds and faulted ValuJet for poor oversight of contractor SabreTech after oxygen generators fed a catastrophic hold fire."
     src: https://www.ntsb.gov/safety/safety-recs/recletters/a97_56_77.pdf
@@ -491,7 +607,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Descending below the MCP target altitude on a Boeing 777 when FLCH SPD is selected and thrust levers are pulled aft to idle, annunciating HOLD on the FMA.
+    cue: FMA shows HOLD alongside FLCH SPD while MCP altitude sits above current altitude and airspeed decays below Vref without throttle movement.
     forbid: NEVER override autothrottles to idle during a Flight Level Change (FLCH) descent expecting low-speed wake-up protection to catch an airspeed decay.
+    unless: Autothrottles are in active SPD mode or manually disconnected with pilot hands physically managing thrust levers against airspeed.
+    instead: Set MCP altitude below current aircraft altitude or switch to V/S or FPA with active SPD autothrottle mode, or disconnect autothrottles and fly manual thrust directly.
     why: Selecting FLCH SPD below the MCP altitude initiates a climb, prompting pilots to pull thrust to idle and triggering HOLD mode; unlike an armed/disconnected state, Boeing 777 A/T wake-up protection is explicitly inhibited in FLCH SPD and HOLD, leaving speed control completely dead.
     proof: "NTSB/AAR-14/01 (Asiana Airlines Flight 214, 2013): at 1,550 ft with MCP altitude 3,000 ft, FLCH SPD plus manual idle thrust forced A/T into HOLD, disabling the 124-kt low-speed wake-up; speed decayed to 103 kt (Vref 132 kt) before seawall impact."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf
@@ -502,7 +621,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Operating in Alternate Law after unreliable airspeed reversion when measured airspeed drops below 60 knots during sustained nose-up pitch and heavy airframe buffet.
+    cue: Stall warning stops abruptly while pitch stays above 10 degrees nose-up and vertical speed plunges past 5,000 fpm downward.
     forbid: NEVER treat the silencing of an Airbus stall warning during a high-pitch deceleration as evidence that the aircraft has recovered from an aerodynamic stall.
+    unless: Aircraft is stationary on the runway or conducting normal ground taxi well below liftoff speed.
+    instead: Execute immediate nose-down pitch recovery to reduce angle of attack regardless of transient stall-warning silence or reactivation until positive airspeed and climb are restored.
     why: Below 60 knots measured airspeed, the flight control computer classifies Angle-of-Attack data as invalid and mutes the stall warning; pitching nose-down accelerates speed back above 60 knots and re-triggers the alarm, conditioning startled pilots to pull back up to silence it.
     proof: "BEA AF447 Investigation Update (May 27, 2011): during the 3 min 30 sec stall, speeds fell below 60 kt and silenced the stall warning as AoA exceeded 40° at -10,000 fpm; when the PF pitched down at 02:12:17, valid speed returned and the stall warning immediately reactivated."
     src: https://bea.aero/fileadmin/documents/enquetes/vol.af.447/point.enquete.af447.27mai2011.en.pdf
@@ -513,7 +635,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Intercepting an ILS glideslope from above (e.g., 2,000 ft at 5.5 NM) on CMD B when the left radio altimeter intermittently sends a negative height (-8 ft) marked as normal data.
+    cue: Left PFD shows negative or frozen radio altitude while FMA annunciates RETARD FLARE above 500 feet AGL and throttles pull to idle.
     forbid: NEVER assume engaging the right-hand autopilot (CMD B) isolates the autothrottle from an unflagged erroneous left-hand radio altimeter.
+    unless: Both radio altimeters agree within tolerance and the aircraft is below 50 feet AGL in the normal landing flare zone.
+    instead: Cross-check left and right radio-altimeter readouts during approach briefing and disconnect autothrottles immediately if RETARD FLARE annunciates above 50 feet AGL.
     why: On the Boeing 737-800, the autothrottle defaults exclusively to the left radio altimeter unless flagged unserviceable; triggering RETARD FLARE at 1,950 ft initially mimics the expected descent deceleration from above glideslope, masking idle thrust until the right A/P pitches into a stall.
     proof: "Dutch Safety Board Report M2009LV0225_01 (Turkish Airlines Flight 1951, May 2010): left RA transmitted -8 ft classified as 'normal' while right PFD/CMD B read true height; A/T entered RETARD FLARE at 1,950 ft (5.5 NM vs 6.2 NM norm), stalling the 737-800 at 460 ft (9 fatalities)."
     src: https://catsr.vse.gmu.edu/SYST460/TA1951_AccidentReport.pdf
@@ -524,7 +649,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Monitoring pilot hears a stick shaker immediately after lowering flaps in icing conditions (within 1 second of selecting flaps 10°) on a turboprop regional aircraft.
+    cue: Stick shaker fires immediately upon flap extension in icing and pilot responds by yanking the yoke aft while reaching for the flap handle.
     forbid: DO NOT teach generic icing tailplane-stall recovery procedures (pull aft, raise flaps) on airframes that are aerodynamically immune to tailplane stall.
+    unless: Flight-test data for that specific aircraft type document actual susceptibility to horizontal-stabilizer ice-induced tailplane stall.
+    instead: Train type-specific aerodynamic stall recovery, applying full power, lowering nose pitch to break AoA, and preserving flap setting, while prohibiting tailplane-stall drills on immune types.
     why: Exposing crews to tailplane-stall videos on non-susceptible aircraft creates negative training that primes aft column pull and uncommanded flap retraction (reinforced by single-pilot trainer habits), dumping wing lift right at stall onset and accelerating stall entry.
     proof: "NTSB/AAR-10/01 (Colgan Air Flight 3407, 2010): Findings 14 and 38 confirmed the Q400 is not susceptible to tailplane stall, yet NASA icing video exposure and solo PA-28 CFI habits coincided with the FO retracting flaps from 10° to 0° 7 seconds after stick shaker onset."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf
@@ -535,7 +663,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When classifying pressurized fuselage skins or bonded tear-strap bays during damage-tolerance audits as self-evident fail-safe structure
+    cue: Visual external checks show tiny hairline cracks or paint pillowing along upper-crown lap-joint rivet rows across multiple adjacent bays.
     forbid: NEVER exclude minimum-gage pressurized skin from damage-tolerance inspection programs on the assumption of benign flapping decompression
+    unless: Full-scale fatigue and residual-strength testing demonstrates crack arrest across disbonded tear straps with multi-site rivet damage.
+    instead: Subject all pressurized lap joints and tear-strap bays to scheduled non-destructive eddy-current inspections for Multi-Site Damage regardless of skin thickness.
     why: Tear straps that disbond from corrosion (reported on 737s starting 1974) cannot bridge the crack-tip load path, while co-linear Multi-Site Damage (MSD) cracks at adjacent rivet holes link up instantaneously into a supercritical fracture that unzips the crown before controlled flapping can occur.
     proof: "1978 14 CFR 25.571 Supplemental Structural Inspection Program (SSIP, effective Nov 1985) excluded 737 minimum-gage skin as \"damage obvious or malfunction evident,\" disproven by Aloha Airlines Flight 243 N73711 on Apr 28, 1988 (NTSB/AAR-89/03) when 18 ft of upper fuselage crown separated at 24,000 ft."
     src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711
@@ -546,7 +677,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When performing Functional Hazard Assessments (FHA) to classify uncommanded flight-control or trim failures as Major rather than Catastrophic
+    cue: Certification FHA assumes a fixed 4-second pilot response time while simulator scenarios omit concurrent stick-shaker and airspeed alerts.
     forbid: "DO NOT extrapolate AC 25.1329-1C's 4-second test-pilot delay guideline into a certification design bound for line pilots facing cascading cockpit alerts"
+    unless: The failure generates a single isolated, unmistakable cockpit cue with zero concurrent warnings or flight-deck workload spikes.
+    instead: Test runaway failure scenarios in full-crew line simulations with realistic cascading alerts and measure actual time-to-recognition distributions before classifying hazard severity.
     why: The 1-second recognition plus 3-second reaction rule was written to force test pilots to pause during clean, expected test runs; line crews hit simultaneously by stick shaker and disagree alerts experience cognitive overload and take far longer than 4 seconds to isolate the root fault.
     proof: FAA JATR (Oct 2019, O2.8-A–E) and NTSB ASR-19/01 (Sep 2019) found Boeing relied on an unsubstantiated 4-second rule (assuming ~1 deg trim at 0.27 deg/s) and simulated MCAS runaway in isolation without the simultaneous AoA-driven stick shaker, Master Caution, IAS DISAGREE, and ALT DISAGREE alerts.
     src: https://www.faa.gov/sites/faa.gov/files/2021-08/Final_JATR_Submittal_to_FAA_Oct_2019.pdf
@@ -557,7 +691,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When transient airdata sensor faults trigger silent or abrupt flight-control law degradation and force manual takeover across two pilot stations.
+    cue: Autopilot drops off unexpectedly while one pilot holds full aft sidestick unseen by the other pilot amid conflicting airspeed tapes.
     forbid: NEVER leave dual pilot flight controls mechanically uncoupled without unambiguous dual-input prioritization cues, nor omit a clear cockpit display when flight computers detect inconsistent airspeed data.
+    unless: Primary flight controls are mechanically back-driven across stations with an explicit automated airdata-discrepancy ECAM/EICAS message.
+    instead: Display an explicit cockpit Airspeed Disagree or Unreliable Speed diagnostic upon autopilot disconnection and enforce active dual-input tactile or visual priority alerts across controls.
     why: Without an explicit cockpit diagnostic linking autopilot disconnect to computer-detected speed inconsistency, startled crews misread the casualty; meanwhile, uncoupled sidesticks provide no tactile cross-cockpit feedback, preventing the monitoring pilot from feeling sustained nose-up inputs holding the aircraft in a deep stall.
     proof: "BEA Final Report Presentation, Air France Flight AF 447 (June 1, 2009, Airbus A330-203, 228 fatalities; report July 5, 2012): ice-crystal pitot obstruction triggered autopilot disconnection and reconfiguration to alternate law; BEA cited the \"lack of a clear display in the cockpit of the airspeed inconsistencies identified by the computers\" alongside startle-weakened task-sharing and unrecognized stall inputs."
     src: https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf
@@ -568,6 +705,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Flight crew encounters repeated non-critical flight-control advisory faults (e.g., rudder travel limiter) or maintenance tracks ECAM/PFR defects solely across individual flight legs
+    cue: Maintenance log shows the same rudder-limiter advisory tripping repeatedly across legs while crews keep clearing it via circuit-breaker resets.
     forbid: DO NOT reset flight-control computer circuit breakers in flight to clear recurring avionics faults, and never bury repeat maintenance defects outside trend logs
     unless: Aircraft is on the ground in maintenance configuration or an explicit QRH checklist directs a specific computer reset
     instead: Follow ECAM/QRH without cycling flight-augmentation circuit breakers in flight, and mandate centralized fleet-wide Post Flight Report (PFR) defect trending to ground recurring solder/hardware faults
@@ -583,6 +721,7 @@ walls:
     geo: global
     role: pilot
     if: Adjusting altitude, speed, or vertical mode on the Mode Control Panel during descent or visual/instrument approach
+    cue: "FMA thrust box switches to white/amber 'HOLD' after an MCP FLCH/altitude tweak while engines quietly sit at idle on approach."
     forbid: DO NOT assume an automation button press (especially FLCH or V/S changes on approach) engaged the expected thrust or pitch mode without physically reading and verbally calling out the Flight Mode Annunciator (FMA) boxes.
     unless: Raw manual flight with both Flight Directors, Autopilot, and Autothrottle disconnected
     instead: Read the active (top) and armed (bottom) FMA columns aloud—Thrust, Roll, Pitch—after every MCP change and verify throttle movement with one hand on the levers during visual/low-altitude transitions.
@@ -598,6 +737,7 @@ walls:
     geo: global
     role: pilot
     if: Entering a narrowing mountain valley or box canyon in a piston or turboprop aircraft with rising terrain ahead
+    cue: Canyon walls rise faster than climb rate while GPS groundspeed stays stubbornly high in a shallow bank, eating horizontal room to turn.
     forbid: NEVER attempt a 180-degree canyon turnaround by banking gently to keep the nose flat or holding a constant ground-reference radius when flying up-canyon toward rising terrain.
     unless: High-power twin/turbine aircraft operating strictly above surrounding ridge elevations with documented climb gradient margin
     instead: Commit to an escape turnaround early while valley width exceeds 2x turn diameter, hug the windward wall on entry for maximum turning room, drop to Vy/Vx (or partial flap canyon-turn config), and pull a coordinated 45-degree bank turn.
@@ -613,6 +753,7 @@ walls:
     geo: global
     role: aircraft_mechanic
     if: Servicing, leak-testing, or assembling gaseous/liquid aircraft oxygen cylinders, lines, or regulator fittings
+    cue: Technician picks up an ordinary shop rag, petroleum grease tube, or unrated PTFE tape near an aircraft oxygen fill port or regulator fitting.
     forbid: DO NOT touch high-pressure aircraft oxygen fittings, valves, or filler ports with standard shop grease, oily hands, hand lotion, or unapproved thread sealants.
     unless: Low-pressure cabin breathing air / masks downstream of cabin-pressure regulators (though oil-free cleanliness still applies to all oxygen components)
     instead: Use dedicated oxygen-clean tools kept separate from hydraulic/oil tooling, degrease parts to oxygen-clean standard, wear lint-free clean gloves, and apply only OEM-approved fluorinated (e.g., Krytox/PTFE) oxygen-compatible lubricant and tape.
@@ -628,6 +769,7 @@ walls:
     geo: global
     role: aircraft_mechanic
     if: Relubricating horizontal stabilizer jackscrews, landing gear wheel bearings, or actuator pivots when switching grease specs or encountering unknown existing grease
+    cue: Old grease wipes out with a watery oil bleed, crusty soap wax, or color-mismatched streaks when servicing a jackscrew or wheel bearing.
     forbid: NEVER top off wheel bearings, jackscrews, or flight-control actuators with a different grease specification (e.g., mixing clay-thickened MIL-PRF-81322 with lithium-complex MIL-PRF-23827) without completely purging and solvent-cleaning the old grease.
     unless: Topping off with the exact same verified OEM-listed grease batch/spec already confirmed in the assembly log
     instead: Check the AMM/CMM exact MIL/AMS grease spec; if switching thickener families (clay vs lithium-complex vs polyurea), completely disassemble, wash away 100% of old grease with approved solvent, dry, and repack fresh compatible grease.
@@ -643,6 +785,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: "Intervening manually on a conventionally linked Boeing control column or wheel when the other pilot's hands are on the controls"
+    cue: "Control column feels unusually stiff against the other pilot's hand without any dual-input audio alert, followed by asymmetric pitch response."
     forbid: NEVER apply opposing force on a Boeing dual-control yoke against the other pilot without executing an immediate verbal positive transfer of control.
     unless: Single-pilot certification operations or verified mechanical jam on one side requiring intentional breakout override
     instead: "Call out 'My controls' clearly, obtain verbal 'Your controls' confirmation so the other pilot releases the column completely, or disconnect autopilot cleanly before applying corrective input."
@@ -658,6 +801,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: Using FLCH (Flight Level Change) during descent or approach while the missed-approach altitude is already dialed above current aircraft altitude
+    cue: MCP altitude window sits above aircraft altitude in FLCH as throttles are manually pulled to idle, flipping the FMA box to HOLD.
     forbid: DO NOT manually pull thrust levers to idle after selecting FLCH with the MCP altitude window set above current altitude expecting autothrottle speed protection to remain active.
     unless: Autothrottle is completely disengaged (switches OFF) and the pilot flying is actively scanning N1/EPR and airspeed tape
     instead: Verify the Flight Mode Annunciator (FMA) reads SPD rather than HOLD whenever managing airspeed manually, or disconnect autothrottle explicitly and fly thrust manually against target Vref.
@@ -673,6 +817,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: Flying an ILS/glideslope approach with single-channel autopilot and autothrottle engaged while a radio altimeter flags or reads erroneous low altitude
+    cue: Radio altimeter flags or disagrees side-to-side on ILS while autothrottle drops to idle early and autopilot pitches higher to hold glideslope.
     forbid: NEVER leave autothrottle engaged during an approach when left/right radio altimeters disagree or show spurious negative ground elevations.
     unless: Both radio altimeters are verified healthy and cross-checked within tolerance during a monitored CAT II/III autoland
     instead: Cross-check both radio altimeters and FMA thrust modes continuously; if any RA discrepancy appears or FMA unexpectedly commands RETARD above flare height, immediately disconnect autothrottle and advance thrust manually.
@@ -688,6 +833,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: Encountering heavy wake turbulence or Dutch roll upset below design maneuvering speed Va in transport or GA aircraft
+    cue: Pilot makes rapid full-throw alternating rudder kicks in wake turbulence even while airspeed sits below Va.
     forbid: DO NOT apply rapid, alternating full-deflection rudder reversals to counter wake-turbulence roll or yaw oscillations even when airspeed is below maneuvering speed Va.
     unless: Single-input aerodynamic certification test regimes explicitly authorized in flight-test operations
     instead: Stabilize bank with coordinated aileron and smoothly neutralize rudder toward center rather than cycling pedal-to-pedal reversals.
@@ -702,7 +848,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Tuning high-gain pitch/roll flight control laws and sizing control-surface actuator rate limits for fly-by-wire aircraft.
+    cue: Nichols chart or describing-function sweep shows sudden phase drop past -180 degrees as stick input amplitude crosses actuator rate limits.
     forbid: NEVER validate fly-by-wire closed-loop handling qualities solely with linear frequency-domain phase margins without computing Open-Loop Onset Point (OLOP) lag under actuator rate saturation.
+    unless: Maximum command frequencies and amplitudes remain strictly inside linear actuator rate capability with verified OLOP margin.
+    instead: Compute Open-Loop Onset Point (OLOP) phase lag under full actuator rate limits and incorporate phase-compensated rate limiters validated via high-gain closed-loop PIO flight tests.
     why: When pilot or outer-loop commands exceed the actuator rate limit, the surface triangle-waves behind the command, injecting severe nonlinear phase lag and effective gain attenuation; pilots instinctively increase stick gain to compensate for sluggish response, crossing -180 deg phase into divergent Category II Pilot-Induced Oscillation.
     proof: ICAS/Saab Gripen and YF-22 rate-limiter phase-compensation studies (Rundqwist; Feb 1989 JAS-39 Gripen and Apr 1992 YF-22 crashes) showing hydraulic/actuator rate saturation caused violent Category II PIOs until phase-compensated rate limiters were added.
     src: https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0805_paper.pdf
@@ -714,7 +863,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When a structural test engineer proposes cutting costs by testing a truncated pressurized fuselage panel anchored to a rigid fixture wall
+    cue: Strain gauges near window corners on a wall-mounted panel read sharply lower hoop stress than analytical unrestrained cylinder formulas.
     forbid: NEVER qualify pressurized cutout fatigue life using a partial fuselage barrel bolted to a rigid steel reaction wall
+    unless: Validated nonlinear FEA proves rigid boundary constraints alter corner membrane hoop stresses and crack-tip SIF by under 2 percent.
+    instead: Qualify pressurized fuselage cutouts using full-circumference unrestrained cylindrical barrel specimens with realistic end bulkheads that allow free hoop and longitudinal expansion.
     why: Rigid end-wall clamping suppresses hoop expansion, longitudinal bending, and membrane redistribution around ADF and cabin window cutouts, systematically under-predicting peak corner strains by an order of magnitude relative to a free-flying fuselage.
     proof: de Havilland Comet 1 pre-service fuselage fatigue test (1950–1952) fixed a partial cylindrical section to a rigid steel wall and predicted >10,000 cycles (18,000 to first crack), whereas unrestrained service hulls G-ALYP and G-ALYY suffered explosive mid-air breakup at 1,290 and 900 cycles in 1954 (JST Failure Knowledge Database).
     src: https://www.shippai.org/fkd/en/cfen/CB1071012.html
@@ -726,7 +878,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When testing fly-by-wire rotorcraft near Vne redline airspeed with simulated one-engine-inoperative low rotor RPM (91–92% NR)
+    cue: Flight test telemetry reveals growing 5-7 Hz collective oscillation spikes coupled with seat vertical acceleration during low-NR high-speed runs.
     forbid: NEVER omit biomechanical notch or low-pass filtering on fly-by-wire helicopter collective and cyclic axes when off-nominal rotor RPM modes exist
+    unless: Structural flight-test sweeps across all OEI rotor RPM and Vne combinations demonstrate zero biomechanical coupling or mode instability.
+    instead: Design biomechanical notch filters into collective and cyclic control paths and tune AHRS structural-flex rejection against coupled airframe-pilot aeroservoelastic models across low-NR regimes.
     why: "High forward speed at slow rotor RPM excites a 6 Hz airframe-bending \"scissors mode\" (±3 g at the seat) that oscillates the pilot's arm into feeding matching 6 Hz collective commands while AHRS sensors mistake structural flex for attitude motion and amplify it until tail-boom strike."
     proof: "NTSB investigation of Bell 525 Relentless prototype crash (July 6, 2016, Arlington, TX, 2 test pilots killed): at 213 mph redline and 91–92% rotor RPM, a 6 Hz scissors-mode vibration hit ±3 g (~40x normal), coupling via pilot arm and AHRS into collective until main rotor severed the tail boom at 21 s."
     src: https://www.aerospacetestinginternational.com/news/structural-testing/the-debrief-how-a-6hz-rotor-vibration-destroyed-the-bell-525-relentless.html
@@ -740,6 +895,7 @@ walls:
     geo: global
     role: aircraft_mechanic
     if: Torquing hydraulic B-nuts, engine mounts, or tight-access bolts using a crowsfoot or offset torque adapter at any angle other than 90 degrees
+    cue: Technician clips a crowsfoot inline straight ahead of the torque wrench head and dials the raw manual spec without adjusting the setting.
     forbid: NEVER dial a torque wrench to the bare manual spec when using an inline crowsfoot or offset extension adapter without recalculating the effective lever-arm setting.
     unless: Adapter mounted strictly perpendicular (90 degrees) to the torque wrench centerline, where cos(90) = 0 and dial reading equals applied torque
     instead: Measure torque-wrench center-of-grip length L and adapter extension E, and set the wrench dial to T_set = T_spec * L / (L + E) when inline (0 deg), or mount the crowsfoot exactly 90 deg to the handle so effective length remains L.
@@ -753,7 +909,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When returning from the parts room or tool crib and finding that the panel, latch, or fluid reading you left open is suddenly secured or normal.
+    cue: Technician walks up to the bay and notices fan cowls latched or fluid sight-glass full when both were left open minutes earlier.
     forbid: DO NOT rationalize away an unexpected aircraft condition—like doors you left open now appearing fastened—before checking the tail registration.
+    unless: A documented shift handover log confirms another authorized technician from your exact crew completed and signed off the step on that tail.
+    instead: Stop work immediately and physically verify the aircraft tail registration against the active work order whenever any component state differs from how you left it.
     why: "Inventing explanations ('someone else must have closed it') conceals the immediate clue that you are standing beside the wrong aircraft, causing you to skip re-opening/servicing the actual aircraft assigned to your work order."
     proof: "Overdue Work Order analysis of Heathrow May 2013: upon reaching A321 X-ray India and finding the fan cowls closed and oil normal, technicians tried to explain it away instead of matching the tail number to the work order."
     src: https://www.youtube.com/watch?v=38_RXRQTOWw
@@ -764,7 +923,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When Pitot-tube icing or sensor disagreement disconnects autopilot at high altitude and triggers cockpit startle.
+    cue: Recurrent simulator checks only test automated FD/autothrottle approaches without raw-data pitch-and-power high-altitude stall recovery.
     forbid: NEVER design stall-warning logic that silences below ultra-low airspeed thresholds or rely on high automation without preserving raw manual attitude-recovery skill.
+    unless: Aircraft is parked on the ground with weight-on-wheels switches engaged and zero aerodynamic flight regime.
+    instead: Preserve valid AoA stall warnings down to zero forward speed via inertial-hybrid logic and drill raw pitch-plus-power unreliable-airspeed memory attitudes in recurrent simulator checks.
     why: Startled pilots with eroded manual flying proficiency instinctively pull nose-up into a deep stall; if angle-of-attack sensor limits silence the stall warning at extreme low speed and re-trigger it when pitching down to recover, the perverse negative feedback tricks the crew into pulling back up.
     proof: "BEA/Human Factors analysis of Air France Flight 447 (Airbus A330, June 1, 2009, Atlantic Ocean; 228 fatalities): ice crystals blocked Pitot tubes, autopilot disconnected, and the Junior First Officer held continuous nose-up inputs while ambiguous stall warnings cycled on and off as angle-of-attack thresholds fluctuated."
     src: https://humanfactors101.com/incidents/air-france-flight-447/
@@ -775,7 +937,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When crews experience severe vibration and cabin smoke shortly after takeoff on a newly upgraded aircraft variant with redesigned engine instrumentation.
+    cue: Cabin smoke subsides momentarily right when autothrottle disconnects and power drops on the damaged engine, masking which side failed.
     forbid: "DO NOT rely on low-salience or historically mistrust-prone engine vibration monitors to override pilots' legacy mental models of cabin bleed-air routing during twin-engine emergencies."
+    unless: Clear single-engine mechanical seizure, fire-bell confirmation, or unmistakable N1/EGT divergence isolates the failed engine unambiguously.
+    instead: Cross-check N1, N2, EGT, and high-salience engine vibration alerts systematically before shutting down any engine rather than inferring failure source from cabin smoke routing.
     why: Prior false-alarm unreliability destroys operator trust in the vibration indicator, causing pilots to ignore accurate peak readings; coupled with coincidentally reduced smoke and vibration when autothrottle is disconnected, legacy air-conditioning mental models lead crews to shut down the intact engine.
     proof: "AAIB / University of Glasgow Human Factors Analysis of the Kegworth Accident (January 8, 1989, British Midland Boeing 737-400 G-OBME, 47 killed, 74 injured): after a port fan blade detached, the crew ignored their airborne vibration monitors (perceived as \"notoriously unreliable\"), mistakenly shut down the healthy right engine due to cabin smoke assumptions, and crashed on the M1 embankment when the damaged left engine failed on approach."
     src: https://www.dcs.gla.ac.uk/~johnson/SYS_SCS_2013/Tutorials/4.%20Day%20Four%20Exercise%20Human%20Factors%20of%20the%20Kegworth%20Accident.pdf
@@ -788,6 +953,7 @@ walls:
     geo: global
     role: airline_ga_pilot
     if: Departing after prolonged taxi or hold in freezing rain, snow, or slush on EPR-referenced turbofan engines
+    cue: EPR needles climb briskly toward takeoff target in freezing slush while N1 RPM lags noticeably behind normal acceleration and airspeed feels sluggish.
     forbid: NEVER set takeoff thrust using EPR alone during freezing precipitation or ground icing delays without engine anti-ice active and cross-checking N1/acceleration.
     unless: Dry OAT above freezing with zero visible moisture and confirmed N1-primary thrust instrumentation
     instead: Engage engine anti-ice per freezing-moisture procedures before takeoff, verify clean N1/EPR correlation during static run-up, and abort immediately if acceleration or engine instrument pairing looks sluggish.

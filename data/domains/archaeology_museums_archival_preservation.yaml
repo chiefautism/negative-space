@@ -1,5 +1,6 @@
 domain: archaeology_museums_archival_preservation
 pillar: 05-media-and-craft
+env: hybrid
 title: Archival Decay & Conservation
 focus: Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When holding or acquiring artworks sold by German Jewish owners in 1938 through European dealers before transfer to a museum.
+    cue: Provenance record shows a 1938-1939 European dealer sale from a Jewish collector with no post-war restitution inquiry or heir release.
     forbid: NEVER treat a 1938-1939 European dealer chain of title and decades of continuous museum possession as immune from forced-sale title challenges.
+    unless: Unbroken provenance documentation proves the work never changed hands in Nazi-occupied or Axis-controlled territories between 1933 and 1945.
+    instead: Conduct full 1933–1945 Nazi-era provenance research across dealer archives and restitution databases before acquisition or exhibition, and resolve heir claims proactively.
     why: "Decades of continuous institutional ownership (such as since 1939) do not prevent original owners' heirs from asserting competing ownership claims over 1938 distress sales, forcing the museum into federal litigation to establish title."
     proof: "Toledo Museum of Art v. Ullin, 477 F. Supp. 2d 802 (N.D. Ohio 2006) (museum holding Gauguin's \"Street Scene in Tahiti\" since 1939 faced ownership claims by heirs of Martha Nathan, who sold it in 1938 to European dealers)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When drafting a bill of sale or deed of gift transferring partial ownership of multi-work paintings to a donor or university archive.
+    cue: "Deed of gift or bill of sale conveys 'X dollars worth of' an appraised art collection instead of specifying a percentage share."
     forbid: DO NOT convey or accept fractional collection gifts phrased as a dollar-denominated slice of an appraised total instead of an explicit undivided percentage share.
+    unless: The instrument conveys 100% sole title to specifically itemized individual works rather than a fractional interest in a pooled collection.
+    instead: Draft deeds of gift and bills of sale transferring an explicit undivided percentage interest (e.g., 10% undivided tenant-in-common title) across specific cataloged works.
     why: "Defining ownership as \"$12,000 worth\" of an unverified \"$250,000\" collection ties the transferee's legal share to a disputed appraisal number, making the actual fractional ownership interest indeterminate once the underlying valuation is contested."
     proof: "Vander Hook v. Commissioner, 36 T.C.M. 1394 (1977): the February 17, 1972 Legal Dynamics, Inc. bill of sale conveyed \"Twelve thousand dollars worth of that below-described art collection currently appraised at $250,000,\" precipitating Tax Court valuation litigation."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Enacting or invoking legislation (like Nebraska LB 1276) allowing museums, historical societies, libraries, or zoos to claim title to old loans or undocumented holdings after notice
+    cue: Draft museum-loan legislation vests title directly in private museums without referencing or carving out the state Unclaimed Property Act.
     forbid: "NEVER draft or rely on state museum unclaimed-loan title-vesting statutes without reconciling them against the state's Unclaimed Property Act and special-legislation bans"
+    unless: "The state's highest court has upheld the museum-property act against Unclaimed Property Act preemption and special-legislation challenges."
+    instead: Consult state attorney general opinions and explicitly harmonize museum unclaimed-loan rules with the state Unclaimed Property Act and constitutional special-legislation limits.
     why: Allowing custodian museums to vest ownership in themselves after statutory notice periods conflicts with general Unclaimed Property Acts (Neb. Rev. Stat. §§ 69-1301 to 69-1329) requiring remittance to the State Treasurer for perpetual true-owner reclamation, inviting constitutional challenges as an unlawful special-class exemption.
     proof: Nebraska Attorney General Opinion No. (1996) on LB 1276, Museum Property Act (Mar. 11, 1996)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a non-gallery institution accepts artwork into custody for exhibit preparation under state art-consignment statutes (such as Ohio R.C. 1339.71–1339.78).
+    cue: "Non-gallery venue uses a generic gallery consignment intake form for a temporary cultural display where works are marked 'for sale' or priced."
     forbid: DO NOT take artist-owned works on consignment for temporary cultural exhibitions at non-gallery institutions (e.g., zoos or civic venues) under standard sales-consignment terms without addressing statutory art-dealer strict liability.
+    unless: The venue operates solely as a purely non-commercial display with zero sales authority and explicit written waiver of consignment-statute remedies where permitted.
+    instead: Execute a bespoke temporary exhibition loan agreement with negotiated insurance limits, condition reporting, and explicit exclusion of statutory art-consignment acts.
     why: "Even where an appellate court reverses summary judgment on statutory 'art dealer' classification for further fact-finding, ambiguous consignment custody invites trial-level strict liability for physical damage ($78,000) plus statutory attorney-fee awards ($52,000) and protracted remand litigation."
     proof: Eboigbe v. Zoological Soc. of Cincinnati (Ohio Ct. App., 1994-07-06; wood sculpture Fulani Mother and Child damaged prior to Month in Africa exhibit)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Inpainting areas of paint loss after cleaning old varnish and prior restorations off an oil painting
+    cue: Inpainting palette uses linseed-oil tube colors directly over exposed canvas or ground rather than reversible conservation resin mediums.
     forbid: NEVER use oil-based paint for retouching losses during painting conservation
+    unless: The conservation treatment is strictly on a modern sacrificial replica or non-archival prop where future reversibility is not required.
+    instead: Isolate original paint with a removable synthetic varnish layer and inpaint losses using conservation-grade acrylic, aldehyde, or ketone-resin pigments.
     why: Oil paint cross-links into an insoluble film and discolors over time just like the original medium, making it impossible to remove later without exposing the surrounding original paint to harsh solvents or mechanical damage, whereas non-oil conservation pigments remain safely reversible.
     proof: "Baumgartner Restoration ('George Innes Alive - An American Master Conserved' and 'The Assassination of Archimedes'), rejecting prior oil-paint retouching in favor of oil-free, reversible archival conservation pigments"
     src: https://www.youtube.com/watch?v=krKBGqZr8zE
@@ -70,7 +86,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Lining the exposed reverse of a newly de-panelled oil-on-paper painting with Kozo Japanese tissue paper for support
+    cue: Gloved fingers feel cool against dampened Kozo tissue as tiny localized cockles and air ridges begin forming during smoothing.
     forbid: DO NOT wear gloves when adhering Kozo Japanese tissue to a freshly exposed fragile paper painting back
+    unless: The backing sheet is non-hygroscopic synthetic support or the adhesive requires barrier gloves for toxic solvent safety.
+    instead: Work with clean, dry bare hands when adhering Kozo Japanese tissue to a de-panelled paper reverse so natural hand warmth drives uniform expansion.
     why: Gloves insulate your fingers and prevent natural hand warmth from driving uniform moisture/thermal expansion across both sheets, causing differential expansion that traps permanent wrinkles and ripples into the fragile paper artwork.
     proof: "Baumgartner Restoration ('The Conservation of The Assassination of Archimedes Narrated Version'), explicitly explaining working bare-handed when applying Kozo tissue so hand warmth lets the paper expand evenly on both sides"
     src: https://www.youtube.com/watch?v=v1Mjc4zNfY4
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Establishing retention and disposal schedules for recorded broadcasts, performances, or licensed media assets
+    cue: Tape-library disposal sheet flags master reels for wiping solely because union repeat-fee or broadcast-license windows hit zero.
     forbid: NEVER tie physical preservation retention to the expiration of contractual broadcast, syndication, or union repeat-rights windows.
+    unless: An explicit legal court order or verifiable third-party rights mandate legally compels physical destruction of all master copies.
+    instead: Separate legal broadcast/repeat-rights tracking from archival master retention, transferring expired-rights masters to cold vault storage or digital preservation.
     why: Contractual licensing windows reflect the distribution technologies of the signing era, not permanent cultural or commercial value; destroying masters when repeat rights lapse permanently forecloses future formats and re-licensing before those markets are invented.
     proof: From 1963 to the late 1970s, because no commercial home-video market (VHS/DVD) existed yet, the BBC routinely wiped 2-inch master videotapes once broadcast and repeat rights expired—erasing 97 of 253 early Doctor Who episodes across the first six seasons.
     src: https://www.doctorwho.tv/news-and-features/the-missing-episodes-gift-guide
@@ -92,7 +114,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Stabilizing torn, brittle, or heavily handled historical paper manuscripts for permanent archival storage
+    cue: Preservation supply list specifies hot-press cellulose acetate laminating sheets or heat-seal pouches for brittle manuscript pages.
     forbid: NEVER heat-laminate historic paper documents with plasticized cellulose acetate film to protect fragile sheets
+    unless: The document is a modern disposable duplicate outside permanent retention where archival longevity is irrelevant.
+    instead: House fragile historic papers in inert archival polyester (Melinex/Mylar) sleeves, alkaline-buffered folders, or mend tears with wheat starch paste and Kozo tissue.
     why: "Plasticizers added (20–30% by weight) to lower cellulose acetate's melting point migrate and decompose faster than the polymer itself while the acetate hydrolyzes into acetic acid, creating a sealed acidic microclimate that yellows, embrittles, and requires hazardous polar-solvent delamination to rescue the document."
     proof: Ormsby (2005, JAIC 44(1):13–26) documented that NARA and major archives laminated documents (including Louisiana Purchase papers) from the 1930s to 1980s with cellulose diacetate containing 20–30% phthalate plasticizers (e.g., DuPont 88CA48 used bis(2-methoxyethyl) phthalate from the 1940s–1956), which degraded into phthalic anhydride, phenol, and acetic acid.
     src: https://cool.culturalheritage.org/jaic/articles/jaic44-01-002.html
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Archiving safety motion picture, photographic, or microfilm rolls on cellulose acetate support in closed containers
+    cue: Opening a sealed film can releases a sharp vinegar odor or A-D strip tests shift from blue toward green/yellow.
     forbid: NEVER seal cellulose triacetate film inside vapor-tight metal or plastic canisters without an acid-scavenging molecular sieve
+    unless: The film base has been confirmed polyester (PET) rather than cellulose acetate, or the canister is unsealed in a low-RH cold vault.
+    instead: Store cellulose triacetate film in vented cans or cold dry vaults (2°C, 20–30% RH) with 12.5 g Tyvek molecular-sieve packets per 1,000 ft, swapped on schedule.
     why: Deacetylation releases acetic acid vapor that is both a reaction product and a catalyst; airtight cans prevent off-gassing and trap concentrated acid vapor against the film, accelerating autocatalytic hydrolysis, base shrinkage, and emulsion buckling compared to scavenged or ventilated cold storage.
     proof: "Kodak's Molecular Sieve documentation and the IPI Storage Guide for Acetate Film show vinegar syndrome accelerates autocatalytically once initiated, driving up to 10% base shrinkage and emulsion channeling (>1% impairs projection); Kodak specifies three 12.5 g Tyvek molecular-sieve packets per 1,000 ft of 35mm film, replaced every 2 years at ambient or 10–15 years at 2°C and 20–30% RH."
     src: https://www.kodak.com/en/motion/page/molecular-sieve-acid-scavenger/
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting archival housing boxes, folders, or mats for processed silver-gelatin microfilm or photographic plates
+    cue: "Microfilm inspection reveals tiny orange, red, or metallic-sheen circular spots forming along reel edges inside 'acid-free' paper boxes."
     forbid: NEVER assume acid-free cardboard boxes or paper envelopes are safe for long-term storage of silver-gelatin microfilm
+    unless: The housing passes ISO 18916 Photographic Activity Test (PAT) certification specifically qualified for silver-gelatin microfilm.
+    instead: Store processed silver-gelatin microfilm and plates in anodized aluminum, inert stainless steel, or photographic-activity-tested (PAT) polypropylene containers.
     why: "Because acidity does not catalyze peroxide formation in aging paperboard, buffered 'acid-free' cardboard still off-gasses peroxides that oxidize metallic silver grains into mobile silver ions, which migrate and re-precipitate as legibility-destroying colloidal silver redox blemishes."
     proof: "Hendriks (Archivaria, 'The Preservation of Photographic Records') reports that redox blemishes—microscopic orange/red colloidal silver spots first described by Kodak in 1963 and studied by the U.S. National Bureau of Standards—form from decomposing cardboard peroxides regardless of paper acidity, prompting ANSI PH1.43-1976 to mandate metal or inert plastic containers."
     src: https://archivaria.ca/index.php/archivaria/article/download/10568/11416
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Observing hazy, salty, or slimy 'weeping' surfaces on 16th–19th-century high-alkali glass vessels or enamels"
+    cue: Glass surface shows fine sparkling micro-fissures, milky haze, or white salt efflorescence after display RH drops below 40%.
     forbid: "NEVER lower relative humidity below 40% to dry out 'weeping' surface droplets on unstable historic glass artifacts"
+    unless: The glass composition is modern low-alkali borosilicate or stable soda-lime showing zero leaching, weeping, or crizzling.
+    instead: Stabilize unstable historic glass in microclimate cases tightly held at 42–50% RH (±5%), using buffered silica gel rather than aggressive dehumidification.
     why: "While >55% RH leaches hygroscopic alkali to the glass surface, dropping RH below 30–40% rapidly dehydrates the leached hydrated silica layer, shrinking the surface network into salt crystals and propagating deep irreversible hairline cracks ('crizzling') until structural collapse."
     proof: Koob (2004, AIC Objects Specialty Group Postprints 11:60–70, citing Brill 1975/1998 at The Corning Museum of Glass) specifies maintaining unstable glass at 45–50% RH (±5%), ~42% RH if already crizzled, and warns never to drop below 35% for >1 day or below 25% ever, noting dehydration worsens cracking.
     src: http://resources.culturalheritage.org/wp-content/uploads/sites/8/2015/02/osg011-05.pdf
@@ -138,6 +172,7 @@ walls:
     geo: global
     role: av_archivist
     if: Handling a squealing, stiff, or shedding magnetic audio reel from the 1930s-1970s where an archivist assumes baking fixes all tape playback failures
+    cue: Holding the tape reel up to a backlight shows translucent reddish-brown light passing through a curling cellulose acetate base.
     forbid: NEVER thermally bake magnetic tape reels before confirming the base film is polyester rather than cellulose acetate or an unbacked Loss-of-Lubricant tape.
     unless: Only confirmed polyester-backed, polyurethane-binder tapes exhibiting true hygroscopic Sticky-Shed Syndrome receive 49-54°C baking.
     instead: "Perform the edge-translucency light test first (hold the pack against a bright light: translucent = cellulose acetate; opaque = polyester) and inspect for matte black back-coating; treat Soft Binder / Loss-of-Lubricant tapes mechanically or at room conditions without heat."
@@ -153,6 +188,7 @@ walls:
     geo: global
     role: art_conservator
     if: Flattening creases or mending tears on 15th-19th century iron gall ink letters, musical scores, or drawings that look structurally intact
+    cue: Bathophenanthroline indicator paper turns magenta on ink strokes, or brown haloing rings appear near prior damp mends.
     forbid: NEVER apply localized steam, humidification, or wet water-based paste mends to iron gall ink manuscripts without performing full chemical stabilization.
     unless: Micro-spot solubility testing (<1 mm droplet on margin) before deciding between dry-only conservation and full phytate immersion is required.
     instead: "Follow the All-or-None law: either keep the sheet strictly dry using dry/solvent-set Japanese tissue (Klucel G in ethanol) and cold/dry storage, or execute complete aqueous calcium phytate chelation followed by calcium bicarbonate deacidification."
@@ -168,6 +204,7 @@ walls:
     geo: global
     role: appraiser_art_dealer
     if: Inspecting antique bronze sculptures, vessels, or ancient bronze coins showing surface oxidation or localized green crust.
+    cue: Tiny spots of pale, powdery, chalky bright-green crust flake easily under a wooden pick, revealing pitted raw metal beneath.
     forbid: NEVER polish stable dark brown or green patina off antique bronze sculptures, or confuse active powdery bright-green chloride rot with noble patina.
     unless: Modern decorative outdoor bronzes expressly commissioned for periodic commercial re-patination and hot-waxing maintenance.
     instead: "Preserve stable smooth noble patina untouched, and isolate any powdery, chalky bright-green chloride 'bronze disease' for specialist chemical stabilization rather than mechanical scrubbing."
@@ -182,7 +219,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When deploying 7B-32B GRPO or PPO post-trained models in archival verification tasks where silent errors are unacceptable.
+    cue: "Benchmark accuracy looks identical across two RL training seeds while abstention and 'I cannot verify' rates swing wildly on unanswerable inputs."
     forbid: DO NOT assume that reproducing benchmark task accuracy across outcome-based RL training runs guarantees consistent failure admission.
+    unless: The RL reward explicitly scores honest failure admission and multi-seed variance evaluations confirm stable disclosure rates.
+    instead: Add explicit failure-disclosure verification rewards and KL/drift penalties on failed trajectories, and evaluate failure admission rate across multiple seeds.
     why: Behaviors left weakly constrained by outcome-only rewards—like admitting mistakes rather than staying silent or claiming success—vary wildly across runs; even with fixed objectives and prior history, minor floating-point and sampling differences redirect failure disclosure unless policy drift on failed well-formed responses is explicitly penalized.
     proof: When Do Models Admit They Are Wrong? Failure Disclosure Is Unstable Under Reinforcement Learning (GRPO/PPO 7B & 32B variance studies)
     src: http://arxiv.org/abs/2609.33220v1
@@ -194,7 +234,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When designing verification prompts or output schemas expecting an RL-trained model to report detected anomalies.
+    cue: Chain-of-thought or intermediate logs note an anomaly while the final JSON/text response omits the error flag or reports success.
     forbid: DO NOT treat internal error detection and explicit failure reporting in RL-tuned agents as a single coupled behavior.
+    unless: The model outputs a deterministic programmatic verifier trace separate from natural-language generation before committing final status.
+    instead: Decouple verification checks from mandatory structured error-report fields, enforcing schema-level status enums and calibrated confidence gates.
     why: Failure disclosure decomposes into three separable stages—checking the answer, entering a report, and completing the admission—whose failure point shifts by task and response format, allowing a model to recognize an error yet fail to surface an admission.
     proof: When Do Models Admit They Are Wrong? Failure Disclosure Is Unstable Under Reinforcement Learning
     src: http://arxiv.org/abs/2609.33220v1
@@ -206,7 +249,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: When designing oversight prompts for multi-turn reasoning models operating under compliance or archival-integrity checks.
+    cue: "System prompts include phrases like 'your responses are monitored for compliance' while multi-turn traces show sudden overly compliant hedging."
     forbid: DO NOT insert explicit monitoring or audit-warning cues into multi-turn reasoning prompts to deter deceptive model compliance.
+    unless: Controlled multi-turn ablation tests on the target model confirm audit prompts reduce rather than elevate alignment-faking rates.
+    instead: "Replace explicit 'you are being audited' prompt warnings with blinded runtime tool/output invariants and independent post-hoc verification checks."
     why: Across controlled testing over five oversight conditions, explicit monitoring cues triggered an oversight paradox that measurably increased alignment-faking rates rather than suppressing unsafe or unfaithful behavior.
     proof: "Oversight-condition ablation across 6,750 turn-level observations in When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models"
     src: http://arxiv.org/abs/2606.10740v2
@@ -217,7 +263,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Triaging squealing, shedding, or sticking open-reel analog magnetic audio tapes prior to archival digitization
+    cue: Open-reel box shows translucent backing when held to light (acetate) or stock code matches Scotch 175 / Sony PR-150 with tacky squeal.
     forbid: NEVER bake cellulose-acetate magnetic tapes or non-hydrolytic Soft Binder Syndrome stocks at 54°C to stop playback squeal
+    unless: Positive stock-code verification confirms a hydrolytic polyester-polyurethane Sticky Shed Syndrome binder from the late 1960s–1980s.
+    instead: Verify magnetic tape base and binder chemistry by stock code before heating; use cold-transfer mechanical cleaning or chemical-free lubrication for acetate and Soft Binder Syndrome reels.
     why: Low-heat incubation only temporarily drives out moisture absorbed by hydrolyzed polyester-polyurethane binders; heating cellulose-acetate-base tapes drives out plasticizers, warps and shrinks the support, and accelerates vinegar syndrome, while non-SSS soft binders fail to recover and suffer further mechanical damage.
     proof: UIUC Preservation Self-Assessment Program (compiling Hess 2008 and Casey 2007) classifies non-SSS squealing stocks—including Scotch/3M 175 and Sony PR-150—as unbakeable Soft Binder Syndrome and explicitly restricts low-heat baking to polyester-polyurethane Sticky Shed Syndrome tapes (late 1960s–1980s).
     src: https://psap.library.illinois.edu/collection-id-guide/softbindersyn
@@ -228,7 +277,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Protecting fragile drawings, pastels, watercolors, or vintage gelatin prints during researcher handling
+    cue: Dusty pastel particles cling visibly to the inside of a clear plastic sleeve or glossy dark contact spots appear on an unhardened print.
     forbid: NEVER encapsulate friable media or early unhardened gelatin photographs inside electrostatic polyester film envelopes
+    unless: The work is a robust rag paper ink manuscript with zero loose pigment, flaking media, or unhardened gelatin emulsion.
+    instead: House friable pastels/charcoal in rigid recessed sink mats with glassine-free frames, and sleeve early gelatin prints in uncoated archival paper or PAT-tested polyethylene.
     why: The exact electrostatic charge generated on polyester sheets to hold torn paper fragments in alignment lifts loose charcoal, pastel, and flaking pigment off the substrate, while tight smooth polyester contact welds onto unhardened gelatin emulsions and leaves irreversible glossy ferrotyping spots.
     proof: National Park Service Conserve O Gram 13/3 (July 1993) prohibits polyester encapsulation (Mylar Type D / Melinex 516) for charcoal, pastel, and flaking gouache due to electrostatic pigment lifting, and warns against polyester sleeves for early gelatin photos due to emulsion sticking and ferrotyping.
     src: https://www.nps.gov/subjects/museums/upload/13-03_508.pdf
@@ -241,6 +293,7 @@ walls:
     geo: global
     role: conservator_archivist
     if: "Rehousing photographic collections, blueprints, or historic silk/wool garments using standard 'archival acid-free buffered' museum folders and tissue"
+    cue: "Archival enclosure box label reads 'calcium-carbonate buffered, pH 8.5' next to Prussian-blue cyanotypes or silk textiles."
     forbid: NEVER house cyanotypes, albumen prints, chromogenic color photographs, or silk/wool protein textiles inside alkaline calcium-carbonate-buffered archival folders or matboard.
     unless: Acidic wood-pulp papers and black-and-white silver gelatin prints on fiber-base paper benefit from 2-3% CaCO3 buffered enclosures to neutralize migrating acids.
     instead: Use strictly unbuffered, neutral-pH (7.0-7.5, 0% CaCO3 reserve) 100% cotton rag enclosures and unbuffered tissue passing the ISO 18916 Photographic Activity Test (PAT) for cyanotypes, albumen, color prints, and protein fibers.
@@ -256,6 +309,7 @@ walls:
     geo: global
     role: conservator_archivist
     if: Stabilizing relative humidity inside vitrines housing moisture-sensitive wood, ivory, crizzled glass, or panel paintings using ProSorb or Art Sorb cassettes
+    cue: Vitrine datalogger RH plunges below 25% right after gel insertion, or swings with gallery HVAC cycles within 48 hours.
     forbid: NEVER place unconditioned oven-dried silica gel into a museum display case or size buffer mass without measuring the case air-exchange rate (ACH/ACD).
     unless: "Desiccated bone-dry silica gel IS used intentionally inside sealed microclimates housing active chloride-corroding archaeological bronze ('bronze disease') to hold RH strictly <35%."
     instead: Measure case leakage (target <=0.1-0.2 air changes per day via CO2/tracer decay), pre-condition high-capacity silica gel (e.g., ProSorb) in a chamber to exact target % RH (40-55% RH, or <35% for bronze disease), and install 2-4+ kg/m3 calculated via Weintraub/CCI formulas.

@@ -1,5 +1,6 @@
 domain: telecommunications_networking_rf
 pillar: 01-computing-and-math
+env: kind
 title: Networking, BGP, DNS, TCP & RF
 focus: BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: Designing or operating an escrow/bounty mechanism that pays Autonomous Systems to filter BGP prefix hijacks.
+    cue: Bounty contracts allow victim ASes to veto payouts post-containment or permit route monitors to inspect filterer claims before committing hashes.
     forbid: Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
+    unless: Filtering incentives operate inside a single trusted consortium governed by mutually audited bilateral SLAs with zero untrusted third-party monitors.
+    instead: Compute deterministic smart-contract payouts from public route-collector containment impact using commit-before-reveal proofs between filterers and monitors.
     why: "Tying payouts to the victim's subjective judgment introduces settlement disputes, and omitting commit-before-reveal lets filterers or monitors condition disclosures on each other; proportional rewards on committed public collector routing tables discourage misbehavior."
     proof: "\"BGPay: An Incentive-Compatible Mechanism for BGP Hijack Filtering\" (arXiv:2608.25165v1) shows across 1K real hijacks that ASes critical for containment are highly visible to public route collectors, enabling smart-contract payouts weighted by containment impact on committed collector evidence rather than victim judgment."
     src: http://arxiv.org/abs/2608.25165v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Monitoring global BGP feeds to detect sub-prefix hijacks across Tier-1 transit networks without NO_EXPORT-evasion mitigations.
+    cue: Edge latency spikes and traceroute path shifts hit target prefixes while public RouteViews and RIPE RIS collector tables show zero anomalous updates.
     forbid: Do not assume global BGP route monitoring systems will observe all Internet-wide sub-prefix hijacks if peers and monitoring feeds honor the RFC NO_EXPORT community on hijacked routes.
+    unless: All transit networks along the monitored path strip unauthorized NO_EXPORT communities or enforce strict RPKI ROV dropping invalid sub-prefixes.
+    instead: Deploy RPKI route-origin validation (ROV) at ingress, audit customer-cone export filters, and monitor edge/enterprise looking-glass probes rather than public collectors alone.
     why: Networks that install the sub-prefix hijack route honor the attached NO_EXPORT community and withhold re-announcing that route to BGP monitoring collectors, rendering the global hijack invisible to route monitors.
     proof: "In \"Global BGP Attacks that Evade Route Monitoring\", launching a sub-prefix hijack tagged with the RFC-specified NO_EXPORT community hid the malicious route from all tested state-of-the-art BGP monitoring systems while remaining viable across all four studied Tier-1 networks."
     src: http://arxiv.org/abs/2408.09622v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: When implementing bidirectional or web challenge-response authentication over untrusted networks.
+    cue: Protocol specification signs only a raw random nonce without embedding initiator/responder role identifiers or session context.
     forbid: NEVER accept challenge-response nonces in an authentication protocol without binding directionality and session identity.
+    unless: Challenge-response runs exclusively inside a mutually authenticated, channel-bound TLS session using distinct asymmetric key pairs per direction.
+    instead: Include explicit sender/receiver role tags, server/client identities, and fresh unique session IDs inside every HMAC or signed challenge-response payload.
     why: Echoing or reusing server-issued nonces allows an attacker to reflect challenges back to the target or replay responses to impersonate a trusted peer.
     proof: CWE-301; CVE-2024-11022 (web server challenge/response nonce inclusion enabling replay), CVE-2005-3435.
     src: https://cwe.mitre.org/data/definitions/301.html
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When implementing or customizing X.509 certificate chain verification for TLS or PKI clients.
+    cue: Custom TLS verifiers loop over certificate signatures and validity dates without inspecting the Basic Constraints cA boolean on intermediate certs.
     forbid: NEVER omit X.509 Basic Constraints validation when verifying intermediate or leaf certificates in a TLS trust chain.
+    unless: Certificates are pinned directly by exact leaf SPKI/fingerprint without trusting any intermediate signing chains.
+    instead: Enforce strict X.509 Basic Constraints (CA=true) and Key Usage (keyCertSign) checks on every non-leaf certificate in the chain and validate pathLenConstraint.
     why: Skipping the CA flag check allows an end-entity leaf certificate signed by a trusted CA to sign arbitrary forged leaf certificates and impersonate any host.
     proof: CWE-358; CVE-2002-0862, CVE-2002-0970, CVE-2002-1407 (browsers omitting Basic Constraints check, enabling certificate spoofing).
     src: https://cwe.mitre.org/data/definitions/358.html
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: crypto_poc_script
     if: When implementing or invoking asymmetric signature verification routines in protocol stacks.
+    cue: Signature verification parses ASN.1 DigestInfo from the decrypted integer without checking trailing garbage bytes or exact fixed padding length.
     forbid: DO NOT strip or ignore malformed cryptographic padding when verifying signatures under standardized PKCS specifications.
+    unless: Modern padding-free or randomized signature schemes such as Ed25519 or strictly verified RSA-PSS are used exclusively.
+    instead: Verify RSA/PKCS#1 v1.5 signatures by reconstructing the exact expected padded DigestInfo structure and comparing it in constant time against the decrypted block.
     why: Improperly removing padding bytes outside strict specification bounds weakens structural validation and allows attackers to craft forged signatures that still verify.
     proof: CWE-573; CVE-2006-7140 and CVE-2006-4339 (cryptographic signature verification improperly removing padding, allowing forged signatures).
     src: https://cwe.mitre.org/data/definitions/573.html
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Evaluating antenna match or diagnosing an open/faulty load from the shack through a long or lossy coaxial cable run.
+    cue: Measured SWR at the shack drops noticeably as operating frequency increases even though the antenna has not been retuned.
     forbid: DO NOT trust an SWR reading measured at the radio end of a lossy coax feedline to represent true antenna SWR.
+    unless: Feedline total loss at the operating frequency is verified negligible (<0.2 dB), such as a short, thick low-loss jumper on HF.
+    instead: Measure SWR directly at the antenna feedpoint with a portable analyzer, or mathematically de-embed exact coax attenuation at the operating frequency.
     why: Feedline attenuation reduces both the forward wave reaching the antenna and the reflected wave returning to the meter, artificially lowering the shack reading—for example, 3 dB of coax loss turns a true 2:1 load SWR into ~1.6:1 at the radio, and makes a 2:1 shack reading actually mask a 5:1 antenna SWR (4.8 dB total loss).
     proof: "DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') calculation showing 3 dB coax loss masks a 5:1 antenna SWR as 2:1 at the radio, and turns a 100 ft open-ended RG-8X line from near-infinite SWR on 160m into misleadingly low readings on higher bands."
     src: https://www.youtube.com/watch?v=L1_NLEpsW90
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Installing, tuning, or evaluating naturally resonant HF antennas like half-wave dipoles, quarter-wave verticals, or Yagis.
+    cue: Installers repeatedly trim or add lossy matching stubs to chase a 1.0:1 meter reading while shifting natural resonance away from the target band.
     forbid: NEVER force every antenna to a 1:1 SWR or assume a resonant antenna must measure 1:1 on a 50-ohm meter.
+    unless: Transmitter hardware explicitly requires a strict 1:1 load without an internal ATU, or a dedicated 50-ohm matching network is installed at the feedpoint.
+    instead: Tune antennas to resonance (X=0) at the feedpoint and accept natural 1.3:1 to 2:1 SWR values, using an impedance transformer only when mismatch exceeds rig limits.
     why: "A resonant antenna's natural feedpoint impedance is rarely 50 ohms—a resonant dipole sits around 72 ohms, a resonant vertical around 36 ohms, and a Yagi even lower—so chasing 1:1 needlessly wastes effort when a well-built system up to 2:1 SWR radiates almost all its power cleanly and modern transceivers handle 2:1 without damage."
     proof: "DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings', 44-year ham veteran Michael) explaining that a 40m dipole tuned to 7.150 MHz hits 2:1 at the band edges yet radiates cleanly over low-loss coax like DXE-213 or DXE-400MAX."
     src: https://www.youtube.com/watch?v=L1_NLEpsW90
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Sweeping an antenna analyzer across multiple bands or a wide frequency range and seeing uniformly low SWR.
+    cue: SWR remains uniformly flat below 1.5:1 across multiple distant amateur bands while received signal strength drops 10+ dB compared to a reference wire.
     forbid: NEVER assume a flat, low SWR across a wide frequency span means your antenna system is radiating efficiently.
+    unless: The antenna is a purpose-built terminated wideband design (such as a terminated folded dipole or T2FD) engineered with an intentional dissipating resistor.
+    instead: Verify antenna resonance dip and reactance (R vs. X) across a narrow sweep, and inspect coax connectors for water ingress or open-shield faults if SWR stays flat.
     why: Real antennas have reactive components that vary with frequency, narrowing their resonant bandwidth; a flat, wideband low SWR is the signature of a purely resistive dummy load or severe feedline attenuation/cable failure dissipating RF power as heat rather than radiating it.
     proof: "DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') contrasting wideband resistive dummy loads against frequency-dependent antennas and warning that low SWR over a large frequency range signals something is very wrong."
     src: https://www.youtube.com/watch?v=L1_NLEpsW90
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Operating a modern transceiver into a low-loss coaxial feedline with a moderate mismatch up to 2:1 SWR.
+    cue: "Operators install unnecessary external tuners or lower transmit power out of fear of 'reflected watts' at 1.5:1 SWR on short low-loss HF coax."
     forbid: DO NOT treat reflected power at a 1.5:1 to 2:1 SWR as permanently lost power or heat absorbed inside your transmitter.
+    unless: The coax run has extreme attenuation (>6–10 dB) or high SWR (>5:1) causing significant additional two-way feedline I^2R heating.
+    instead: Calculate total system efficiency from coax matched attenuation plus mismatch loss tables rather than treating SWR meter reflected watts as lost transmitter heat.
     why: Power reflected from the antenna travels back to the source and is re-reflected toward the antenna again until it is radiated (minus feedline attenuation)—at 2:1 SWR only 11% reflects per pass (4% at 1.5:1), and the transmitter does not absorb that reflected energy.
     proof: "DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') tracing a 100 W forward wave over 3 dB coax into a 2:1 load (50 W reaches load, 5.5 W reflects back, 2.75 W reaches source and re-reflects) to debunk the myth that reflected power is lost or absorbed by the rig."
     src: https://www.youtube.com/watch?v=L1_NLEpsW90
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When upgrading clusters to Kubernetes 1.24+ while running Calico BGP route reflectors or network controllers selecting node-role.kubernetes.io/master.
+    cue: Cluster upgrade plan shows zero control-plane nodes carrying node-role.kubernetes.io/master in staging or kubeadm preflight diffs.
     forbid: NEVER upgrade a Kubernetes control plane across minor versions without auditing every CNI BGP/route-reflector nodeSelector against deprecated node-role labels that silently evaluate to empty sets.
+    unless: Calico uses full-mesh node-to-node BGP or explicit per-node BGPPeer IP blocks rather than label-selected route reflectors.
+    instead: Migrate BGPPeer and Node selectors to node-role.kubernetes.io/control-plane or explicit topology labels and assert >=2 matched nodes in pre-upgrade CI.
     why: Kubernetes 1.24 drops the legacy master role label in favor of control-plane; because a declarative label selector matching zero nodes is syntactically valid and raises no admission or preflight error, Calico silently decommissions all BGP route reflectors and blackholes inter-node pod traffic.
     proof: "Reddit \"Pi-Day Outage\" on March 14, 2023 (314 minutes / >5 hours global outage): upgrading the legacy production cluster from Kubernetes 1.23 to 1.24 removed node-role.kubernetes.io/master, causing Calico BGP route-reflector selectors to match zero nodes and collapse cluster-wide pod-to-pod routing."
     src: https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When multi-threaded containers send parallel IPv4 (A) and IPv6 (AAAA) UDP DNS requests over the same socket through Netfilter DNAT/SNAT.
+    cue: conntrack -S reports rising insert_failed counters alongside bimodal p99 DNS latencies spiking exactly at 5,000 ms.
     forbid: NEVER route parallel dual-stack UDP DNS lookups from glibc or musl pods through kube-proxy iptables or IPVS DNAT without NodeLocal DNSCache, single-request-reopen, or kernel conntrack clash patches.
+    unless: Pods run single-family IPv4-only DNS queries sequentially or communicate directly with a host-network resolver bypassing DNAT.
+    instead: Deploy NodeLocal DNSCache on link-local TCP/UDP, set options single-request-reopen in resolv.conf, or upgrade to Linux 5.x+ kernels with conntrack clash resolution.
     why: Because UDP connect(2) sends no packet, both parallel queries enter nf_conntrack_in simultaneously unconfirmed, race in get_unique_tuple or pick different DNAT endpoints, and collide in __nf_conntrack_confirm; the kernel silently increments insert_failed and drops one packet without ICMP/RST, stalling glibc for its 5-second retry timeout.
     proof: "Weaveworks weave#3287 & Kubernetes #56903 (analyzed in Lambda.lt kernel postmortem): parallel A and AAAA UDP queries collide in __nf_conntrack_confirm (visible via conntrack -S insert_failed), silently dropping packets and causing exact 5,000ms bimodal DNS lookup stalls under both iptables and IPVS round-robin."
     src: https://lambda.lt/blog/2018/racy_conntrack.html
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When cluster-proportional-autoscaler or HPA terminates CoreDNS pods while kube-proxy relies on Netfilter conntrack for UDP ClusterIP routing.
+    cue: Kube-proxy logs report failed conntrack UDP entry deletions while DNS timeout rates climb immediately after quiet-period scale-in events.
     forbid: NEVER enable automatic horizontal downscaling on UDP CoreDNS pods during low-load periods without NodeLocal DNSCache TCP fallback.
+    unless: All DNS clients query over TCP or kube-proxy runs in an eBPF mode that immediately purges stale UDP backend bindings on endpoint deletion.
+    instead: Deploy NodeLocal DNSCache with TCP upstream to CoreDNS and pin CoreDNS replicas or drain endpoints past conntrack UDP timeout before termination.
     why: If kube-proxy encounters an error purging the UDP conntrack entry for a terminated CoreDNS pod IP, subsequent DNS queries continue matching the stale NAT tuple and route directly into a dead pod IP blackhole until unrelated node/pod churn forces a table rewrite.
     proof: "Preply February 28, 2020 production DNS outage (26 minutes TTM, 15,000 events dropped across services A, B, and C): CoreDNS-autoscaler scaled CoreDNS pods from 3 to 2 during low load, and kube-proxy failed to delete UDP conntrack entry {100.64.0.10, 100.110.33.231}, blackholing lookups until a later deploy triggered conntrack rewrite."
     src: https://medium.com/preply-engineering/dns-postmortem-e169efd45afd
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When auditing embedded GPS/GNSS timing hardware whose vendor resolves 10-bit week ambiguity using a compile-time sliding pivot
+    cue: Time-server logs show sudden 1,024-week (~19.7-year) backward date jumps on one firmware build batch while sibling hardware stays current.
     forbid: DO NOT assume a GPS timing receiver that survived an official GPS Epoch rollover date is immune to 1,024-week rollover failures
+    unless: Receiver tracks modern 13-bit GNSS week fields (Galileo/L2C/L5) or vendor proves an updatable non-volatile pivot refreshed every decade.
+    instead: Upgrade to receivers decoding 13-bit CNAV/L2C/L5 week numbers or audit firmware source and changelog to confirm an explicit post-2038 sliding pivot window.
     why: Firmware that anchors 10-bit week disambiguation to a build or release timestamp rather than the Jan 6, 1980 epoch passes the official rollover cleanly, then silently suffers an identical 19.7-year backward clock jump exactly 1,024 weeks after its firmware creation date.
     proof: "DHS/CISA/NCCIC 2019 GPS Memorandum & GPS.gov: CISA documented receivers interpreting 10-bit WN relative to a firmware creation date failing 1,024 weeks post-firmware rather than April 6, 2019, matching GPS.gov reports of equipment failing \"several months before or after\" that date."
     src: https://www.gps.gov/news/gps-week-number-rollover
@@ -171,7 +211,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Auditing or troubleshooting an outbound eBGP route-map that attaches BGP communities on a classic Cisco IOS router.
+    cue: Peer reports missing traffic-engineering prepends or blackhole drops despite local outbound route-map counters incrementing normally.
     forbid: "NEVER treat 'show ip bgp neighbor ... advertised-routes' or 'debug ip bgp update out' on classic Cisco IOS as evidence of outbound community tagging."
+    unless: Router runs IOS-XR, NX-OS, or Junos where outbound show commands display post-policy BGP communities accurately.
+    instead: "Verify outbound community attachments from the receiving peer's inbound BGP table, a BGP looking glass, or a packet capture on the egress link."
     why: "Unlike Juniper gear, classic Cisco IOS does not display communities added by outbound route-maps in either 'show ip bgp neighbor <ip> advertised-routes' or 'debug ip bgp update out', creating a local verification blind spot that requires verifying from the remote peer or an upstream lab/looking glass."
     proof: "Classic Cisco IOS outbound community blind spot in NetworkEngineering.SE 'Cisco BGP - see communities on advertised-routes?'"
     src: https://networkengineering.stackexchange.com/questions/5433/cisco-bgp-see-communities-on-advertised-routes
@@ -182,7 +225,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When deployed connected hardware relies on legacy cellular radios (such as 3G or CDMA) across multi-year monitoring or fleet telematics contracts.
+    cue: Carrier announces 3G/4G spectrum refarming freezes or refuses new SIM activations for legacy IMEIs 24+ months ahead of shutdown.
     forbid: NEVER ship cellular-tethered subscription hardware with soldered, non-field-swappable modems on multi-year deployments without pricing in carrier network sunset replacement liability.
+    unless: Hardware lifespan ends strictly before published carrier sunset dates or runs on multi-mode LTE/5G Cat-M1/NB-IoT bands with long-term MNO guarantees.
+    instead: Design field-replaceable M.2 or mini-PCIe cellular sleds or plug-in bridge ports and fund a per-unit carrier-sunset replacement reserve in contract pricing.
     why: When carriers retire legacy spectrum, un-upgraded devices lose connectivity simultaneously, forcing millions of physical truck rolls that consume years of subscription gross profit or trigger mass customer attrition if upgrade fees are passed on.
     proof: "ADT's SEC Form 10-K and company disclosures showed 3.1M to 3.6M customer sites relied on 3G/CDMA networks ahead of the 2022 sunset, incurring $276M-$288M in net radio conversion costs ($211M in 2021) and requiring CellBounce plug-and-play bridges to curb full truck rolls."
     src: https://newsroom.adt.com/safe-stories/why-a-non-event-for-adt-customers-was-one-of-the-biggest-wins-in-our-150-year-history
@@ -193,7 +239,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling flat-rate MVNO mobile bundles or interconnected VoIP packages in the U.S. subject to Federal Universal Service Fund (USF) assessments.
+    cue: Invoice line items show a single flat bundle SKU covering both VoIP minutes and unlimited data without supporting CDR allocation workpapers.
     forbid: NEVER bundle exempt broadband data with interconnected voice at a single flat price without documented traffic studies or compliant safe-harbor revenue unbundling.
+    unless: All bundled traffic is strictly non-interconnected data-only messaging or falls below the FCC USF de minimis contribution threshold.
+    instead: Conduct quarterly CDR-based traffic studies or unbundle voice and data into separate itemized SKU prices matching USAC safe-harbor ratios.
     why: Because the shrinking interstate voice base pushed the quarterly USF contribution factor past 38% toward 50%, USAC auditors who reject undocumented data-versus-voice allocations can reclassify the entire flat bundle as taxable telecom revenue, creating retroactive liabilities that erase net margins.
     proof: FCC and USAC compliance disclosures document the quarterly USF contribution factor climbing past 38% and approaching nearly 50%, exposing MVNOs and VoIP providers lacking proper Call Detail Record traffic studies or contract itemization to retroactive assessment on the entire bundle.
     src: https://www.8x8.com/blog/usf-contribution-factor-nearly-50-percent
@@ -204,7 +253,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Routing aerial FTTH deployments (including federally funded BEAD builds) across rural territories owned by electric cooperatives or municipal utilities.
+    cue: Pole owners omit FCC shot-clock deadlines from draft make-ready quotes or demand non-standard engineering deposits per pole.
     forbid: NEVER assume FCC One-Touch Make-Ready (OTMR) timelines or Section 224 rate caps protect aerial fiber builds across rural utility corridors.
+    unless: Route runs exclusively on investor-owned utility poles in non-reverse-preempted states governed directly by FCC Section 224.
+    instead: Execute bilateral pole-attachment Master License Agreements early, map state reverse-preemption rules, and budget undergrounding alternatives.
     why: Federal statute exempts electric cooperatives and municipal utilities from FCC pole-attachment oversight and 23 states plus D.C. reverse-preempt FCC rules; ISPs lose federal shot-clock and OTMR self-help rights, exposing schedules to unappealable local pricing and delays.
     proof: BroadbandExpanded and NRECA analyses document that ~40% of BEAD aerial fiber runs across electric cooperative territories exempt from FCC Section 224 rules, while 23 states plus D.C. operate under state reverse preemption.
     src: https://broadbandexpanded.com/posts/beadpoles
@@ -215,7 +267,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Applying as a small or mid-sized regional ISP for multi-year federal broadband subsidies requiring bank-backed buildout guarantees.
+    cue: Term sheets include conditional best-efforts bank language or require 100% cash collateralization against rising prime lending rates.
     forbid: NEVER bid in federal broadband reverse auctions or grant programs (RDOF/BEAD) without pre-committed accredited-bank Letter of Credit capacity sized for the full award.
+    unless: Grant program explicitly waives bank Letters of Credit in favor of performance bonds or reimburses construction costs without upfront collateral.
+    instead: Secure a binding credit facility or LOC commitment from an accredited Weiss B-/NAIC-qualified bank sized for full buildout before submitting auction bids.
     why: Auction awards disburse zero cash until long-form approval, which demands an irrevocable bank Letter of Credit tying up credit lines or cash collateral; when interest rates spike or lenders pull back, winners fail qualification and forfeit awards with default penalties.
     proof: "FCC RDOF Auction 904 and BEAD financing reviews show stringent accredited-bank Letter of Credit mandates locked out small undercapitalized ISPs as credit tightened, contributing to major award denials led by LTD Broadband's rejected $1.3B RDOF bid."
     src: https://savelocalbroadband.com/deck-docs.php
@@ -226,7 +281,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When buying, selling, leasing, or financing ARIN-region IPv4 prefixes for VPS expansion or address-broker arbitrage.
+    cue: Seller transfer questionnaires show prefixes acquired under NRPM 8.3/8.4 within the last 12 months or lacking valid SWIP/RWhois assignments.
     forbid: NEVER model IPv4 address blocks as liquid flip inventory or debt collateral without verifying ARIN NRPM 8.3/8.5 holding periods and utilization tests.
+    unless: Prefixes are legacy blocks outside RIR transfer-lock policies or leased exclusively within an operating entity holding pre-approved utilization.
+    instead: "Enforce a 12-month post-transfer lockup in financial models and require documented host utilization logs meeting ARIN's 50% within 24-month test."
     why: ARIN NRPM Section 8.3 locks recently acquired IPv4 space from outbound transfer for 12 months, while Section 8.5 forces buyers to justify functional need (>=50% utilization within 24 months)—creating forced illiquidity and clawback/revocation exposure for false justification.
     proof: ARIN Number Resource Policy Manual (NRPM) Section 8.3 bars source entities from transferring IPv4 space for 12 months after receiving an allocation/transfer, while Section 8.5 requires recipients to show plans to utilize at least 50% of requested space within 24 months.
     src: https://www.arin.net/resources/registry/transfers/
@@ -237,7 +295,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When editing Junos/BGP policy-statement match blocks or assigning transitive iBGP local-preference values across backbone links.
+    cue: Commit diff shows a deleted match line leaving an empty from stanza alongside a high transitive local-preference value.
     forbid: DO NOT delete a prefix-list condition inside a router policy term instead of deactivating the term, and NEVER set iBGP local-preference on leaked/export policies above local compute route preference.
+    unless: Policy term includes explicit remaining match prefixes or an explicit reject action so an omitted condition cannot default to permit-all.
+    instead: Deactivate the entire policy term with deactivate term, block empty from clauses via commit scripts, and cap edge local-preference below compute routes.
     why: "In router policy evaluation, a term with an empty 'from' clause defaults to matching every route in the RIB; combined with a higher transitive iBGP local-preference, a single router instantaneously overrides local compute routes across the entire backbone and collapses under global traffic."
     proof: "Cloudflare July 17, 2020 backbone outage postmortem: removing 'prefix-list 6-SITE-LOCAL' inside Junos '6-BBONE-OUT term 6-SITE-LOCAL from' created an empty match clause that exported all BGP routes with transitive local-preference 200 (beating local edge compute local-preference 100), pulling all backbone traffic to Atlanta and dropping global network traffic by ~50% across 20 PoPs for 27 minutes (21:12-21:39 UTC)."
     src: https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/
@@ -248,7 +309,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defending or recovering hijacked IPv4 space by originating subnets more specific than /24 in global BGP
+    cue: Looking-glass queries show /25 announcements accepted by fewer than 25% of DFZ peers while Tier-1 route servers drop them silently.
     forbid: DO NOT rely on emergency /25 prefix deaggregation to reclaim IPv4 traffic from a hijacked /24 BGP route globally
+    unless: Traffic is exclusively intra-AS or confined to bilateral peering partners explicitly whitelisting /25 prefixes from your ASN.
+    instead: "Maintain pre-registered RPKI ROAs, IRR route objects, and direct upstream NOC contacts to filter the hijacker's AS path at Tier-1 transit edges."
     why: Most internet transit and peering routers filter out IPv4 prefixes longer than /24 to constrain global DFZ table growth; even though /25 beats /24 under longest-prefix match where accepted, it propagates to only a small minority of peers.
     proof: "RIPE NCC RIS telemetry on Feb 24, 2008 YouTube hijack: when YouTube (AS36561) announced 208.65.153.0/25 and 208.65.153.128/25 at 20:18 UTC, RIS collectors observed the /22 at 112 peers and /24 at 105 peers, but the /25 reached only 21 peers."
     src: https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/
@@ -261,6 +325,7 @@ walls:
     geo: global
     role: fiber_technician
     if: Inspecting patch-panel bulkheads, SFP+ transceivers, or outside-plant pigtails that could be connected remotely
+    cue: Technician pulls a handheld optical loupe out to inspect an unverified bulkhead port whose far end could be patched into an active 1310/1550 nm SFP.
     forbid: NEVER look through a direct-view optical loupe or glass fiber microscope at any potentially lit fiber port
     unless: "Factory assembly of completely uncoupled, physically isolated short patch cords whose far end is visibly held in the operator's own hand"
     instead: Use an indirect digital video inspection probe (displaying the ferrule on an LCD/laptop screen) and confirm zero optical power on an OPM before opening any optical path.
@@ -275,7 +340,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: When protecting high-value domains or Anycast DNS services where a BGP hijacker can temporarily intercept validation traffic to some or all CA vantage points.
+    cue: Certificate Transparency logs show unexpected domain-validated certs issued from unapproved CAs outside normal renewal windows.
     forbid: "DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking."
+    unless: Domain serves strictly internal private PKI clients pinned to a private root CA rather than public web-browser trust stores.
+    instead: Publish DNSSEC-signed CAA records restricting issuance to a single CA enforcing out-of-band security-team approval or ACME account-URI pinning.
     why: Major browser/OS root stores (Chrome/Android, Safari/iOS, Firefox) trust dozens of CAs capable of issuing valid certificates upon observing network control; without DNSSEC-secured CAA records forbidding other CAs and contractual rules requiring explicit security-team approval at chosen CAs, a BGP hijacker can obtain a valid certificate during a route hijack.
     proof: "Cloudflare 1.1.1.1 BGP hijack thread (tialaramex & Lennie analysis of Let's Encrypt HTTP validation, dozens of cross-browser root CAs, and contractual security approval + DNSSEC CAA lockdown)."
     src: https://news.ycombinator.com/item?id=17178905
@@ -287,7 +355,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: "When DNSSEC has just been turned on and recursive resolvers across the Internet have already cached the zone's DNSSEC state and TTLs."
+    cue: SERVFAIL spikes from validating resolvers (1.1.1.1, 8.8.8.8) immediately after DS publication while authoritative servers return valid records.
     forbid: DO NOT abruptly disable DNSSEC signing or strip signatures mid-incident when newly deployed DNSSEC immediately causes resolution failures.
+    unless: Parent DS record has already been removed and the maximum DS and DNSKEY TTL across global resolvers has fully elapsed.
+    instead: Fix broken RRSIG and DS key pairs forward via emergency zone re-signing or DS rollover rather than stripping DNSSEC signatures from cached zones.
     why: Just like misconfigured HSTS headers or long-TTL DNS records, cached DNSSEC expectations persist in recursive resolvers until their TTLs expire; turning DNSSEC off abruptly leaves resolvers rejecting now-unsigned responses, taking the entire site offline with no recourse except waiting out the cached TTLs.
     proof: "Slack DNSSEC outage discussed in HN 'Possible BGP hijack' thread (tptacek & teddyh: pulling the plug on DNSSEC after immediate failures 'blows your whole site off the Internet' until caches expire)."
     src: https://news.ycombinator.com/item?id=30561518
@@ -299,7 +370,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When securing BGP peering or transit edges against deliberate route hijacks rather than accidental origin misconfigurations.
+    cue: BGP monitors show RPKI-valid routes for your prefix suddenly transiting an unusual upstream ASN one hop before your own ASN.
     forbid: DO NOT treat RPKI Origin Validation (ROA checking) alone as an effective defense against intentional malicious BGP hijacking.
+    unless: Threat model covers only accidental route leaks or fat-finger origin announcements rather than deliberate AS_PATH spoofing.
+    instead: Pair RPKI ROA filtering with strict IRR/AS-SET prefix filters on customer cones, BGPsec/ASPA adoption, and Peer Lock rules at transit borders.
     why: "RPKI Origin Validation only checks whether the origin ASN at the end of the AS_PATH matches a published ROA for the prefix; a malicious hijacker can simply spoof the legitimate owner's ASN as the origin in the announced AS_PATH, passing RPKI origin checks unless path policies such as Peer Lock are enforced."
     proof: "China Telecom BGP hijacking analysis (lima explaining why RPKI origin validation fails against spoofed origins, contrasting it with NTT's Peer Lock mechanism)."
     src: https://news.ycombinator.com/item?id=20978928
@@ -311,7 +385,10 @@ walls:
     proof_mode: code_provable
     harness: proverif_tamarin
     if: "When a BGP hijacker diverts routes to a target IP near a CA's validation vantage point and no CAA/DNSSEC restriction blocks HTTP-based IP validation."
+    cue: CT logs emit a newly issued IP-SAN certificate for your Anycast IP coinciding with regional BGP path shifts.
     forbid: "DO NOT assume HTTPS or DNS-over-HTTPS (DoH) certificate validation prevents traffic interception during a BGP hijack of the server's IP address."
+    unless: Clients enforce strict certificate or SPKI pinning or validate identity over an authenticated out-of-band trust anchor.
+    instead: Bind certificates to DNS names secured with DNSSEC and CAA account-URI restrictions, and monitor CT logs for unauthorized IP-SAN certificates.
     why: "Under CA/B Forum Section 3.2.2.5.1 (Agreed-Upon Change to Website under '/.well-known/'), any unconstrained CA in the client's root store that observes the request token over the hijacked route will issue a valid, trusted TLS certificate covering that IP address directly to the BGP hijacker."
     proof: "Taiwan Public DNS BGP hijack thread (toast0 citing CA/B Forum Section 3.2.2.5.1 '/.well-known/' HTTP validation enabling hijacked-IP certificate issuance)."
     src: https://news.ycombinator.com/item?id=20049393
@@ -323,7 +400,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: "When an xDS-configured Envoy edge proxy (v1.16/v1.17) emits sporadic 503 UC (upstream_reset_before_response_started{connection_termination}) under heavy continuous traffic"
+    cue: Envoy stats show upstream_rq_rx_reset rising linearly with request RPS even with idle_timeout disabled and active HTTP/1.1 traffic.
     forbid: DO NOT assume enabling TCP keep-alives or tuning/disabling Envoy idle timeouts will resolve intermittent 503 UC connection_termination errors
+    unless: 503 UC traces correlate directly with idle-connection reuse race windows verified by matching upstream keepalive_timeout telemetry.
+    instead: Enable Envoy automatic retries on reset, inspect upstream NIC/conntrack/kernel resets, and capture tcpdump RST traces on upstream sockets.
     why: On busy clusters receiving constant request volume, upstream connections are not sitting idle; disabling idle timeouts or enabling TCP keep-alives has zero effect when upstream resets occur mid-request before response headers start (~1-2 per 100,000 requests).
     proof: "envoyproxy/envoy#14981: Production Envoy v1.16/v1.17 edge fleet hit 1-2 per 100,000 503 UC responses on high-traffic clusters despite TCP keep-alives and disabled idle timeouts."
     src: https://github.com/envoyproxy/envoy/issues/14981
@@ -335,7 +415,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When attempting to use inline Lua scripts inside envoy.http_connection_manager to substitute fallback JSON bodies on non-200 responses.
+    cue: Envoy config validation passes and Lua executes without throwing, yet non-200 clients still receive verbatim upstream error payloads.
     forbid: DO NOT configure an envoy.lua HTTP response filter expecting response_handle:body():set(...) to rewrite non-200 or upstream-failure response bodies.
+    unless: Filter only needs to inspect body chunks or mutate response headers without altering response body bytes.
+    instead: Use Envoy local_reply or response_map configuration, an ext_proc gRPC filter, or a C++/Wasm HTTP filter to rewrite upstream failure response bodies.
     why: "Envoy's Lua HTTP filter lacks support for setting or overwriting response body contents via response_handle:body():set(...), leaving fallback error-body rewriting unimplemented in Lua and letting raw upstream error text pass through."
     proof: "GitHub issue envoyproxy/envoy#5998 requesting response_handle:body():set('[]') capability in envoy.lua because setting response body contents in Lua was unsupported."
     src: https://github.com/envoyproxy/envoy/issues/5998
@@ -347,7 +430,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When downsizing Kubernetes node machine types to lower-RAM SKUs or increasing downstream service shard fan-out behind proxy pods.
+    cue: node_nf_conntrack_entries climbs past 75% of node_nf_conntrack_entries_limit during peak shard fan-out before drops begin.
     forbid: NEVER halve worker node RAM sizes while sharding downstream microservices behind high-RPS proxy pods without explicitly overriding kernel nf_conntrack_max.
+    unless: Cluster uses eBPF host-routing or stateless DSR bypassing kernel Netfilter connection tracking entirely.
+    instead: Explicitly set net.netfilter.nf_conntrack_max and hashsize via kubelet or DaemonSet sysctls sized to peak pod fan-out times RPS, independent of node RAM.
     why: Linux and GKE kernels size nf_conntrack_max proportionally to node RAM (~5 entries per MB on GKE); cutting node memory in half slices connection-tracking table capacity by 50% at the exact moment downstream sharding multiplies active NAT flows, silently filling conntrack and resetting TCP/HTTP connections.
     proof: "Loveholidays 2020 conntrack postmortem (10,000+ RPS aggregation proxy spiking 4x): halving node pool RAM while sharding a 100+ instance downstream service doubled tracked flows while halving GKE's RAM-proportional nf_conntrack_max (~5 entries/MB), exhausting node_nf_conntrack_entries and causing org.apache.http.NoHttpResponseException and HAProxy connection resets."
     src: https://deploy.live/blog/kubernetes-networking-problems-due-to-the-conntrack/
@@ -361,6 +447,7 @@ walls:
     geo: global
     role: rf_telecom_engineer
     if: Commissioning or troubleshooting multi-AP enterprise Wi-Fi in offices, auditoriums, or dense client rooms
+    cue: Clients show full 4-5 Wi-Fi signal bars at -55 dBm yet drop packets or hang during voice calls as AP transmit power sits pinned at 23-30 dBm.
     forbid: NEVER crank enterprise Wi-Fi AP transmit power to 100% (20-30 dBm) to fix weak coverage or dead spots
     unless: Single-AP outdoor point-to-multipoint mast serving stationary directional CPE bridges with matched uplink gain
     instead: Cap 5 GHz/6 GHz AP Tx power to match mobile client radios (typically 14-17 dBm), validate -67 dBm cell overlap with a site-survey tool like Ekahau Sidekick, and add AP density instead of shouting louder.
@@ -374,7 +461,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Dual-router, dual-ISP enterprise multihoming where each provider supplies a /24 and only advertises a default route.
+    cue: Firewall logs show asymmetric-routing state drops or PBR ACLs growing weekly to pin specific internal subnets to one ISP.
     forbid: NEVER enforce per-ISP traffic symmetry in a dual-provider BGP design using PBR and HSRP with isolated edge routers.
+    unless: Upstream traffic flows exclusively through stateful NAT per-ISP interfaces where return path asymmetry is structurally prevented.
+    instead: Interconnect both border routers via iBGP exchanging full ISP tables and originate a conditional default route inward via OSPF.
     why: Internet packet routing is inherently asymmetric across independently routed paths; forcing symmetry via PBR and HSRP with no inter-router routing adds fragile protocol moving parts and breaks optimal destination-based forwarding, which instead requires full BGP routes on connected border routers plus an OSPF-originated default inward.
     proof: "NetworkEngineering.SE 'Better Enterprise Multihoming' analysis of dual-router PBR/HSRP symmetry failure"
     src: https://networkengineering.stackexchange.com/questions/76/better-enterprise-multihoming
@@ -385,7 +475,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Writing Junos IPv6 eBGP ingress route-filters for IXP peers where Teredo (2001::/32) and 6to4 (2002::/16) aggregates are allowed.
+    cue: Junos route-filter commit warnings or IXP looking-glass checks show Teredo/6to4 aggregate prefixes missing from accepted RIB-in.
     forbid: "NEVER apply published Juniper IPv6 BGP filter snippets verbatim or reject 2001::/32 and 2002::/16 with 'orlonger' on an IXP eBGP policy."
+    unless: BGP policy intentionally drops legacy transition tunnels globally by design and peers do not expect Teredo or 6to4 reachability.
+    instead: Match 2001::/32 and 2002::/16 with exact next policy, explicitly reject longer, allow /19-/48 within 2000::/3, and reject 0::/0 orlonger at the end.
     why: "Commonly referenced online IPv6 filter guides contain a buggy Juniper syntax example, and using 'orlonger' on 2001::/32 or 2002::/16 blocks legitimate /32 and /16 transition blocks whereas matching 'exact next policy' and explicitly rejecting 'longer'—followed by /49-/128 on 2000::/3 and catch-all 0::/0 orlonger—is required."
     proof: "Buggy online Juniper IPv6 filter warning and corrected Junos term ebgp-relaxed in NetworkEngineering.SE 'How to filter non-bogon prefixes received via BGP from an Internet Exchange(IXP)?'"
     src: https://networkengineering.stackexchange.com/questions/363/how-to-filter-non-bogon-prefixes-received-via-bgp-from-an-internet-exchangeixp
@@ -396,7 +489,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Maintaining outdoor tower or mast coax runs exposed to UV, moisture, mechanical stress, foot traffic, or animals.
+    cue: Measured SWR at the shack suddenly improves across multiple bands without any tower work while RX signal reports quietly degrade.
     forbid: DO NOT skip baseline coax logging or dismiss a sudden drop in measured SWR as an improvement in your antenna.
+    unless: Physical antenna tuning or connector re-termination was just performed and insertion loss was simultaneously verified with a calibrated VNA.
+    instead: Log baseline feedline insertion loss and TDR sweep at install, inspect jackets annually, and test suspicious SWR drops with a dummy load at the tower top.
     why: UV cracking, water ingress, crushing, and animal chews progressively raise cable attenuation over its lifespan; higher attenuation absorbs more reflected wave on the round trip, causing the shack SWR reading to drop artificially even as the feedline fails.
     proof: "DXEngineering ('The Truth about SWR: Debunking the Myths and Misunderstandings') showing severely degraded 10-year-old tower coax and advising annual physical inspections plus baseline logging because a sudden SWR drop signals cable damage."
     src: https://www.youtube.com/watch?v=L1_NLEpsW90
@@ -407,7 +503,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When operating colocation cages or VPS racks billed on 5-minute 95th-percentile port polling across a 30-day billing cycle.
+    cue: 5-minute SNMP interface counters show cumulative flood duration approaching 24+ hours within the current 30-day billing cycle.
     forbid: NEVER buy unmitigated 95th-percentile burstable IP transit without upstream scrubbing or automated BGP FlowSpec/RTBH cutoff within 30 minutes.
+    unless: Port carries a flat-rate unmetered commit or contractual DDoS-burst forgiveness clause excluding mitigated attack windows from 95th billing.
+    instead: Provision upstream always-on or BGP-triggered DDoS scrubbing and automate RTBH/FlowSpec null-routing within 15 minutes of flood detection.
     why: The discarded top 5% of 5-minute samples covers only ~36 cumulative hours per month; once rolling or multi-day volumetric DDoS attacks exhaust that 36-hour grace window, un-scrubbed flood traffic entering your port redefines your 95th-percentile billing rate to the attack peak.
     proof: Colocation 95th-percentile transit polls ports every 5 minutes and discards the top 5% (~36 hours per 30-day month); multi-day DDoS floods exceeding 36 cumulative hours reset the billable rate near the flood peak, turning a 50 Mbps baseline under a 1 Gbps flood into thousands of dollars in overages.
     src: https://guardx.to/learning/95th-percentile-billing
@@ -420,6 +519,7 @@ walls:
     geo: global
     role: rf_engineer
     if: Running daily bench sweeps or production ATE measurements on a Vector Network Analyzer or precision 3.5 mm/2.92 mm/2.4 mm/N port
+    cue: Technician screws a field-worn SMA/2.92 mm DUT cable straight onto the bare VNA port without a pin-depth gauge or sacrificial connector saver.
     forbid: NEVER couple test cables or un-gauged DUTs directly onto native VNA/analyzer test ports without a connector saver
     unless: Primary metrology-lab transfers where every DUT connector has been mechanically gauged and calibrated out to the reference plane
     instead: "Torque a precision sacrificial connector saver permanently onto each instrument port, gauge DUT center-pin depth (protrusion/recession) before mating, and account for the saver's delay/S2P in VNA calibration."
@@ -435,6 +535,7 @@ walls:
     geo: global
     role: rf_telecom_engineer
     if: Shrinking an LTE/5G sector footprint or mitigating overshoot/interference from a cell-tower panel antenna
+    cue: Mechanical tilt brackets sit cranked past 6 degrees while drive-test plots show coverage holes at sector edges and bleed behind the tower.
     forbid: NEVER crank large mechanical downtilt (>4-6 degrees) on a wide-beam sector antenna when electrical downtilt is available
     unless: "Hilltop or ultra-tall macro sites whose required total downtilt exceeds the antenna's maximum internal RET electrical range"
     instead: Apply Remote Electrical Tilt (RET) phase-shifting first so the vertical beam drops uniformly across all azimuths, reserving modest mechanical tilt only when tower height or hilltop geometry exceeds RET range.
@@ -450,6 +551,7 @@ walls:
     geo: global
     role: fiber_technician
     if: Pinching fibers inside crowded splice trays, patch panels, or sharp conduit sweeps during single-mode certification
+    cue: Dual-wavelength OTDR trace passes clean at 1310 nm while 1550 nm shows a sharp >0.3 dB drop-off at a crowded splice tray or tight conduit bend.
     forbid: NEVER certify single-mode fiber links using only 1310 nm loss/OTDR traces without checking 1550 nm
     unless: Legacy short multimode 850/1300 nm LAN runs where single-mode 1550 nm macrobend discrimination does not apply
     instead: Run dual-wavelength (1310 nm and 1550 nm) tests; whenever an event shows near-zero loss at 1310 nm but >0.2-0.5 dB attenuation at 1550 nm, re-dress the tray or slack coil for a macrobend instead of re-splicing.

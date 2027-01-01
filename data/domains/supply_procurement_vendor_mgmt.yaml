@@ -1,5 +1,6 @@
 domain: supply_procurement_vendor_mgmt
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Procurement & Vendor Management
 focus: Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Structuring government or enterprise first-price procurement auctions with endogenous bidder entry under high bid-preparation costs or informative cost signals.
+    cue: Tenders repeatedly close with zero or one bid submitted, forcing costly re-solicitations or sole-source emergency extensions.
     forbid: Do not use a minimum bid-count cancellation requirement (canceling unless two or more bids are received) instead of a reserve price in procurement auctions when supplier entry costs are high or signals are informative.
+    unless: Bid-preparation costs are negligible and supplier competition is thick enough that single-bidder tenders never deter qualified entry.
+    instead: Eliminate two-bid cancellation rules and instead set an explicit pre-announced reserve price calibrated to benchmark procurement costs.
     why: Requiring at least two bids or else canceling the contract reduces expected returns to entering bidders, causing zero-entry auction failures and raising procurement costs, whereas reserve prices sustain positive entry across broader conditions.
     proof: "arXiv:2503.03996v3 (\"Managing Procurement Auction Failure: Bid Requirements or Reserve Prices\") shows in a first-price procurement model with endogenous entry that bid requirements trigger zero-entry failure more often and yield higher procurement costs than reserve prices, especially under high entry costs or sufficiently informative signals."
     src: http://arxiv.org/abs/2503.03996v3
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: High-uncertainty projects where a buyer abandons fixed-price contracting for cost-plus reimbursement (cost + fee pi) but tries to preserve competitive tendering over the fee margin
+    cue: Low-reputation bidders quote near-zero management fees on complex cost-plus RFPs while tier-one firms decline to submit proposals.
     forbid: DO NOT run an open lowest-fee competitive auction to award a cost-plus contract when contractor competence drives total project cost
+    unless: "Contractors face fixed-price or tight incentive-fee caps where cost overruns directly erode the bidder's own margin."
+    instead: Award cost-plus contracts via negotiated selection among pre-vetted, reputable contractors using qualifications, past performance, and transparent open-book cost controls.
     why: Reputable, cost-efficient contractors command strong outside opportunities and refuse razor-thin management fees, whereas low-ability, inefficient firms with weak outside options bid the lowest fees—producing reverse adverse selection that awards the riskiest project to the worst contractor.
     proof: "Tadelis (2012, International Journal of Industrial Organization 30:297-302, Section 3): proves formally that competitive bidding over the 'plus' management fee selects the highest-cost, least reputable supplier, explaining why construction standards ban auctions on cost-plus work and rely on negotiated awards with vetted contractors."
     src: https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: High-complexity custom engineering or IT projects where upfront design cost scales multiplicatively with technical complexity and post-award contingencies remain likely
+    cue: Pre-bid design budgets and specification revision cycles expand for months while vendors still list broad exclusions and contingency assumptions.
     forbid: NEVER try to eliminate change orders on highly complex builds by mandating exhaustive 100% upfront blueprint completeness before vendor engagement
+    unless: Technical requirements are fully standardized, mature, and immune to field-condition surprises before fabrication begins.
+    instead: Specify core functional boundaries upfront and pair partial design with a negotiated cost-plus or incentive-fee structure governed by change-control boards.
     why: Because complexity and design completeness are complements in engineering cost, marginal pre-bid design costs explode while unforeseen field changes still force renegotiation anyway, burning engineering capital for near-zero reduction in ex-post adaptation friction.
     proof: "Tadelis (2012, International Journal of Industrial Organization 30:297-302, Proposition 1, p. 299): proves mathematically that higher project complexity reduces the marginal 'bang-for-your-buck' of upfront specification completeness, making partial design paired with negotiated cost-plus adaptation strictly superior."
     src: https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf
@@ -51,7 +61,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Supply or cargo transport engagements with the U.S. Departments of War, Navy, or Interior subject to R.S. § 3744 (Act of June 2, 1862) statutory contract rules.
+    cue: Freight or supply awards proceed solely on telegrams, letters of intent, or unsigned purchase slips without Returns Office filing receipts.
     forbid: DO NOT rely on informal or unfiled supply and freight agreements with War, Navy, or Interior bureaus governed by R.S. § 3744 written-filing mandates.
+    unless: Statutory procurement authority expressly exempts the transaction from R.S. 3744 (for example, post-repeal modern FAR contracts or emergency statutory waivers).
+    instead: Execute formal written contracts signed at the end by authorized officers and file certified copies with the designated Returns Office within 30 days where R.S. 3744 applies.
     why: R.S. § 3744 strictly requires contracts to be reduced to writing, signed by the parties at the end, and filed in the Returns Office within 30 days; failure to execute and file invites contract-invalidity defenses—historically defeating claims against the government and invoked even by defaulting carriers to deny contract formation.
     proof: "United States v. New York & P. R. S. S. Co. (S.D.N.Y. 1912): after failing to haul two Navy coal cargoes from Chesapeake Bay to San Francisco, the carrier defended against breach claims by citing noncompliance with R.S. § 3744's end-signature and 30-day Returns Office filing mandate."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -62,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Issuing a purchase order to a vendor or authorized dealer without an explicit integration clause and an express written rejection of post-PO shrinkwrap, diskette, or shipped form terms.
+    cue: Procurement issues standalone purchase orders referencing only price and SKU while vendor shipping boxes arrive sealed with license notices.
     forbid: NEVER treat a buyer purchase order as a fully integrated contract that blocks shrinkwrap or form license terms shipped later with software or goods.
+    unless: "Both parties explicitly sign and incorporate the vendor's standard license terms as an exhibit before PO issuance."
+    instead: Execute a signed master agreement with an explicit entire-agreement integration clause and express rejection of post-PO shrinkwrap or clickwrap terms.
     why: "When a buyer's purchase order is not an integrated final agreement, courts incorporate the vendor's standard form license and remedy-limitation clauses delivered with the media or goods into the binding contract, stripping the buyer of unstated warranty and damages remedies."
     proof: "M.A. Mortenson Co. v. Timberline Software Corp., 970 P.2d 803, 93 Wash. App. 819 (Wash. Ct. App. 1999): the Washington Court of Appeals affirmed summary judgment for the vendor, holding that Mortenson's purchase order was not an integrated contract and that the form license agreement shipped with the software diskettes—including its limitation-of-remedies clause—became an enforceable part of the contract."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -73,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Supplying or installing third-party manufactured parts for commercial buyers where a defect causes repair, replacement, or downtime costs without personal injury or collateral property damage.
+    cue: Sales contracts rely on general statutory seller-protection laws without conspicuous boldface UCC Section 2-316 warranty disclaimers.
     forbid: "NEVER rely on statutory products-liability seller immunity to defeat a buyer's UCC implied warranty of merchantability claim when only economic loss is claimed."
+    unless: "The buyer's claim seeks exclusively personal injury or collateral physical property damage within statutory tort immunity scope, with zero UCC warranty exposure."
+    instead: Enforce written contractual disclaimers of UCC implied warranties of merchantability and fitness, plus exclusive repair-or-replace remedy caps, rather than relying on tort immunity.
     why: Statutory products-liability immunities for non-manufacturing sellers or installers are scoped to tort claims involving personal injury or property damage; when the buyer sues strictly for economic loss (the cost of the defective part and labor), the claim stays in contract under the UCC and bypasses statutory tort immunity.
     proof: "Des Moines Flying Service, Inc. v. Aerial Services Inc., Iowa Supreme Court (Cady, C.J.): after DMFS billed $69,655.58 including $19,323.63 each for two replacement Piper Cheyenne II windshields plus $6,300 labor, the Iowa Supreme Court reversed the lower courts and held that statutory products-liability immunity applies only to personal injury or property damage claims, not pure economic-loss claims under UCC implied warranty of merchantability."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -84,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Calculating UCC 2-712(2) cover damages after a seller breaches delivery deadlines, the buyer covers elsewhere, and the seller nonetheless presents and collects on the buyer's letter of credit."
+    cue: A breaching seller presents shipping documents under an irrevocable letter of credit after the delivery deadline while the buyer has already booked cover supply.
     forbid: "NEVER assume a breaching seller can credit a buyer-trader's resale profits from late goods against UCC 2-712 cover damages after drawing on the buyer's letter of credit."
+    unless: The buyer accepts late delivery as substituted performance under an explicit accord and satisfaction waiving cover damages.
+    instead: Include explicit contract terms governing mitigation resale accounting and hold letter-of-credit draws in escrow or dishonor nonconforming late presentations immediately.
     why: "Under UCC 2-712(2), \"expenses saved in consequence of the seller's breach\" are strictly limited to costs that would have arisen had there been no breach; when a seller's draw on a letter of credit compels the buyer to retain and resell late nonconforming goods to a fourth party, any resulting resale profit is not an expense saved and does not offset cover damages."
     proof: "Fertico Belgium S.A. v. Phosphate Chemicals Export Ass'n (N.Y. Ct. App., Bellacosa, J.): Phoschem missed Nov 20 and Nov 30, 1978 fertilizer delivery deadlines for 35,000 tons, forcing Fertico to cover from Unifert for Altawreed; Phoschem presented and collected on Fertico's letter of credit anyway, and the NY Court of Appeals held Phoschem received zero credit under UCC 2-712(2) from Fertico's resale profit to Janssens."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -95,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When litigating or allocating vendor liability under Texas UCC Article 2 breach of implied warranty for death or personal injury (Tex. Civ. Prac. & Rem. Code § 33.002(a)(1)).
+    cue: Plaintiff pleads personal injury or wrongful death exclusively under UCC Article 2 implied warranty counts to sidestep contributory fault defenses.
     forbid: NEVER assume a Texas UCC Article 2 breach of implied warranty claim for injury or death is exempt from Chapter 33 fault apportionment.
+    unless: The Texas implied-warranty claim seeks purely economic or property-only contract loss outside personal injury or death.
+    instead: Preserve comparative-fault evidence, join responsible co-defendants, and plead Chapter 33 proportionate-responsibility defenses on any injury or death warranty claim.
     why: The Texas Supreme Court rejected the view that UCC Article 2 creates a self-contained remedial framework for transacting parties and held that seeking death or personal injury damages on an implied warranty claim is a tort action subject to Chapter 33 proportionate responsibility apportionment.
     proof: JCW Electronics, Inc. v. Garza, No. 05-1042 (Tex. Sup. Ct., argued Oct. 18, 2007), reversing 176 S.W.3d 618, 633 and distinguishing Garcia v. Tex. Instruments, Inc., 610 S.W.2d 456, 461 (Tex. 1980).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -106,7 +131,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When supplying physical goods on consignment to a leveraged retail or wholesale buyer with an existing asset-based credit facility
+    cue: A retail buyer requests a shift from net-term purchases to consignment while carrying an asset-based revolver secured by all-assets inventory liens.
     forbid: "NEVER ship inventory on consignment to a B2B retailer without filing UCC-1 financing statements and notifying the buyer's senior secured lenders pre-delivery"
+    unless: The buyer has zero outstanding inventory liens or consigned inventory is independently proven to be widely known as 20% or more of merchant stock.
+    instead: File a PMSI-style UCC-1 financing statement and deliver authenticated pre-shipment written notices to every existing secured inventory lender before shipping consignment goods.
     why: "Under UCC Article 9, unperfected consignment inventory is legally subordinated to the buyer's existing secured lenders' floating inventory liens unless consigned goods exceed roughly 20% of the merchant's total stock, allowing banks in Chapter 11 to seize your unsold inventory and force disgorgement of post-petition sales proceeds."
     proof: "In TSA Stores, Inc. v. Sport Dimension Inc. (Sports Authority 2016 Chapter 11), ~160 consignment vendors had ~$85M in consigned inventory; because consigned goods were only ~14% of total inventory (below the ~20% UCC exception), Judge Mary F. Walrath ruled Bank of America's floating inventory liens took priority and ordered vendors to disgorge post-petition sales proceeds."
     src: https://www.rimonlaw.com/sports-authority-and-consignments-lessons-for-lenders-and-vendors/
@@ -117,7 +145,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When extending trade credit on physical goods shipped within 45 days of a leveraged buyer's potential insolvency"
+    cue: Trade credit insurers pull coverage lines on a retailer while the buyer requests extended 60-to-90-day seasonal dating before filing.
     forbid: DO NOT rely on UCC reclamation rights as downside credit protection when shipping peak-season inventory to a distressed retail chain
+    unless: The buyer carries zero senior floating inventory liens, or shipments are strictly timed within the 20-day Section 503(b)(9) administrative window.
+    instead: Require standby letters of credit, cash-in-advance, or perfected purchase-money security interests (PMSI) before shipping peak inventory to distressed retailers.
     why: "UCC § 546(c) reclamation is legally subordinate to the buyer's pre-existing bank floating liens on inventory, yielding zero recovery unless goods strictly qualify as physical goods received inside the narrow 20-day Bankruptcy Code § 503(b)(9) administrative priority window."
     proof: "In the 2017–2018 Toys \"R\" Us Chapter 11 liquidation, major suppliers (Mattel, Hasbro, Lego, Jakks Pacific) lost hundreds of millions on pre-petition deliveries as secured/DIP floating inventory liens wiped out UCC reclamation, forcing a $200M court-approved pool solely for 20-day § 503(b)(9) administrative claims."
     src: https://www.kirkland.com/news/in-the-news/2018/07/toys-r-us-inks-200m-creditor-deal-to-ease-winddown
@@ -128,7 +159,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a dual-use SaaS or hardware vendor sells on both a GSA Schedule and commercial enterprise channels where sales reps discount commercial deals to close quarters.
+    cue: Enterprise sales reps offer end-of-quarter off-book rebates or promotional bundles to commercial accounts designated as GSA Basis-of-Award benchmarks.
     forbid: "NEVER grant an ad-hoc discount, promotional concession, or lower pricing tier to a commercial \"Basis of Award\" customer while holding an active GSA Multiple Award Schedule (MAS) contract without triggering matching federal price cuts."
+    unless: The GSA contract uses Transactional Data Reporting (TDR) with the Price Reductions Clause formally removed, or the customer sits outside the BOA category.
+    instead: Implement automated CPQ deal-desk hard blocks that prevent discounting Basis-of-Award commercial accounts without prior GSA contracting-officer modification.
     why: "The GSA Price Reductions Clause ties federal pricing to a commercial \"Basis of Award\" ratio; any unapproved commercial price drop automatically obligates retroactive discounts across federal sales, turning unadjusted government invoices into False Claims Act violations with treble damages."
     proof: CA, Inc. paid $45 million and Corning Incorporated paid $5.65 million in DOJ False Claims Act settlements resolving allegations that they failed to disclose commercial discounts and pass mandatory Price Reductions Clause cuts to GSA buyers.
     src: https://whistleblowerjustice.net/ca-inc/
@@ -139,7 +173,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a defense tech vendor takes early-stage engineering or technical-direction consulting work to build relationships with a Program Executive Office before the production RFP drops.
+    cue: Program officers invite your engineers to help draft technical performance specifications or evaluation criteria ahead of an upcoming production solicitation.
     forbid: NEVER accept a government systems-engineering (SETA), requirements-drafting, or architecture-specification advisory contract if your business model requires bidding on the downstream production Program of Record.
+    unless: "The advisory scope involves purely objective market research or strictly non-decisional testing with a contracting officer's written OCI waiver."
+    instead: Decline SETA or requirements-writing advisory tasks on target programs, or execute strict corporate firewalls/divestitures where allowed before RFP shaping begins.
     why: "Under FAR 9.505-2 (\"biased ground rules\") and 9.505-3/4, shaping specifications, statements of work, or evaluation criteria creates an unmitigable Organizational Conflict of Interest that legally disqualifies the firm from bidding on the follow-on production contract."
     proof: Under FAR Subpart 9.505-2, GAO bid-protest and agency OCI rulings routinely disqualify development or SETA contractors that helped write SOWs or design criteria from supplying the resulting production system unless narrow government-control exceptions apply.
     src: https://www.governmentcontractslaw.com/2021/09/the-gao-sustains-protest-based-on-awardees-organizational-conflicts-of-interest-an-important-lesson-for-all-contractors/
@@ -150,7 +187,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Negotiating or revising foundry and Tier-1 electronics purchase orders during an acute macro demand dip
+    cue: Foundry reps warn that canceled wafer starts cannot be rescheduled within two quarters as consumer device demand fills available fab slots.
     forbid: NEVER cancel long-lead semiconductor foundry allocations during a temporary demand downturn without binding take-or-pay re-entry rights.
+    unless: "The contract secures explicit contractual re-entry queue priority and guaranteed fab capacity restoration within the product's qualification cycle."
+    instead: Convert surplus fab allocations into banked wafer inventory, transferable credits, or reduced-run-rate minimum commitments rather than outright order cancellations.
     why: Foundries reallocate vacated wafer starts to higher-margin consumer electronics customers; because automotive-grade fab lines require multi-quarter cycle times and qualification, cancelling an allocation forfeits queue priority for 18 to 24 months even after demand snaps back.
     proof: "2020–2021 Global Automotive Semiconductor Shortage (AlixPartners, Sept 23, 2021): automakers cut 2020 chip orders, consumer electronics absorbed TSMC/foundry capacity, and auto OEMs lost an estimated 7.7 million vehicles and $210 billion in 2021 revenues."
     src: https://www.alixpartners.com/newsroom/press-release-shortages-related-to-semiconductors-to-cost-the-auto-industry-210-billion-in-revenues-this-year-says-new-alixpartners-forecast/
@@ -161,7 +201,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Unit-price public works or civil engineering tenders where bidders inspect incomplete plans prior to award and engineers later issue quantity adjustments or scope deductions
+    cue: Bidders submit suspiciously low unit prices on inflated blueprint quantities paired with exorbitant unit rates on items likely to expand.
     forbid: NEVER assume post-award quantity reductions or scope deductions save money proportionally in unit-price low-bid construction contracts
+    unless: Quantity variations stay within narrow contractual tolerance bands and the item is not subject to unbalanced front-loaded unit pricing.
+    instead: Resolve engineering ambiguities before tender, cap unit-price unbalancing via engineer-estimate variation bands, and negotiate lump-sum or fixed-overhead change adjustments.
     why: Contractors strategically hunt blueprint flaws to bid low and extract margins via unbalanced unit prices and change orders, and cutting scope triggers crew disruption and opportunistic haggling over 4x costlier per dollar than additions—all of which bidders price back into their base bids.
     proof: "Bajari, Houghton, & Tadelis (2006 / AER 2014), structural study of 414 Caltrans highway contracts ($2.2B total, 1,938 bids, 1999-2000): every $1 of downward compensation adjustment (|A-|) generates $12.07 in adaptation cost and $1 of deduction (|D|) generates $8.71—vs. $2.66 per $1 of upward adjustment (A+)—totaling $189M (median 14.6%-18.1% of project estimate, >100% of winning profit)."
     src: https://www.tse-fr.eu/sites/default/files/medias/doc/conf/ea/bajari.pdf
@@ -172,7 +215,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring or auditing parent-company completion guarantees for an EPC subsidiary with concentrated mega-project exposure
+    cue: Project finance lenders demand unconditional parent guarantees omitting liability caps and waiving all surety defenses upon subsidiary insolvency.
     forbid: DO NOT assume parent-company EPC guarantors retain termination or project-abandonment offsets once the EPC contractor enters Chapter 11 reorganization
+    unless: The parent guarantee contains an explicit liability cap and express bankruptcy-rejection or project-cancellation release clauses.
+    instead: Cap parent-company completion guarantees explicitly at a fixed dollar ceiling with survival/termination offsets rather than open-ended hell-or-high-water obligations.
     why: "Standard parent-guaranty \"hell-or-high-water\" waivers strip the guarantor of defenses tied to contract rejection in bankruptcy or owner project cancellation, accelerating billions in cash settlement obligations onto the solvent parent even when construction permanently stops."
     proof: "Toshiba Corp. Nov. 19, 2017 News Release & SEC Settlement Ex. 99.2 (2017): after Westinghouse's March 2017 Ch. 11 filing and V.C. Summer abandonment, Toshiba's parent guaranty obligations became immediately due and irrevocable—forcing $3.68B in installment payouts to Vogtle owners (Oct. 2017-Jan. 2021) and $2.168B to V.C. Summer owners regardless of whether the plant was suspended or abandoned, forcing Toshiba to exit overseas nuclear construction."
     src: https://www.global.toshiba/ww/news/corporate/2017/11/pr1901.html
@@ -183,7 +229,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an EPC contractor reports growing backlog alongside rising restricted cash for LCs, unapproved change orders, or cumulative catch-up write-downs
+    cue: Restricted cash for letters of credit climbs alongside unapproved change-order receivables while lump-sum project margins absorb sudden catch-up write-downs.
     forbid: DO NOT treat record EPC backlog as liquidity safety when fixed-price projects require heavy cash-collateralized letters of credit and immediate GAAP full-loss accruals
+    unless: Contracts are pure cost-reimbursable with zero lump-sum liquidated-damages exposure, full LC waivers, and verified milestone cash pre-funding.
+    instead: Evaluate EPC liquidity using unrestricted cash, LC-facility headroom, unbilled change-order aging, and ASC 606 loss-contract cash-burn schedules rather than headline backlog.
     why: Securing new backlog consumes cash collateral for performance letters of credit and upfront procurement while even approved change orders temporarily lower job percentage-of-completion and defer revenue, starving free cash flow at the exact moment loss contracts demand cash funding.
     proof: "McDermott International 2019 Form 10-K (Item 1, Item 7, Note 7): despite $18.6B near-record backlog at Dec. 31, 2019, Cameron and Freeport LNG cash burn combined with $393M restricted cash collateralizing LC facilities triggered a Sept. 2019 liquidity crisis—compounded because ASC 606 requires immediate full recognition of projected contract losses and cumulative catch-up revenue reversals if unapproved change orders or liquidated-damages exclusions fail."
     src: https://www.sec.gov/Archives/edgar/data/708819/000156459020007841/mdr-10k_20191231.htm
@@ -194,7 +243,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When auditing contingent liabilities of an EPC contractor whose historical portfolio relies on cost-reimbursable megaprojects
+    cue: Closed megaproject files show unresolved owner audit disallowances, unsigned final completion certificates, or reserved closeout disputes.
     forbid: NEVER treat completed cost-reimbursable EPC contracts in M&A diligence as free of catastrophic post-completion arbitration exposure
+    unless: The owner has executed an unconditional final release and settlement agreement with all statutory and contractual arbitration limitation periods expired.
+    instead: Audit final acceptance certificates, mutual claim waivers, and pending owner cost-audit disputes across closed cost-reimbursable megaprojects, and escrow for tail arbitration.
     why: Owners on cost-reimbursable megaprojects frequently pursue multi-billion-dollar post-completion ICC arbitrations alleging mismanagement, imprudent costs, and consequential delay damages, leaving unreserved off-balance-sheet claim exposure that survives project closeout for years.
     proof: "McDermott International 2019 Form 10-K (Note 23): Refineria de Cartagena S.A. commenced ICC arbitration on March 8, 2016 against CB&I over a completed cost-reimbursable Colombian refinery project, claiming total damages exceeding $4.5 billion for cost overruns, delays, and consequential damages (vs. McDermott's $250M counterclaim), despite minimal reserves on CB&I/McDermott's balance sheet."
     src: https://www.sec.gov/Archives/edgar/data/708819/000156459020007841/mdr-10k_20191231.htm
@@ -205,7 +257,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a schematic uses shorthand device names (such as \"7404\" or an un-suffixed regulator) that pass lab review and enter CM procurement quoting."
+    cue: CM quote returns show truncated generic part numbers, unexpected 3,000-piece reel MOQs, or non-RoHS lead-finish warnings on incoming parts.
     forbid: NEVER list abbreviated generic IC part numbers in a factory BOM without exact manufacturer suffixes for logic family, package, RoHS plating, and reel pack quantity.
+    unless: Engineering explicitly approves verified parametric alternates on an Approved Vendor List with matching suffix codes for packaging and RoHS compliance.
+    instead: Mandate exact full manufacturer part numbers (MPNs) including logic-family, RoHS, temperature, and tape-and-reel packaging suffixes in the master factory BOM.
     why: Omitting a single suffix character silently orders incompatible silicon input thresholds (CMOS vs. TTL), leaded solder that fails EU RoHS customs compliance, or 1,000-piece vs. 3,000-piece reels that force 2,000-unit MOQ overbuys or triple reel shipping volume.
     proof: "Bunnie Huang (2013) documented a VHC-for-VHCT substitution on a 74VHCT04AMTC shifting TTL to CMOS thresholds with asymmetric signal response, and showed omitting \"/NOPB\" or \"X\" on LM3670MFX-3.3/NOPB orders leaded parts or changes 3,000 vs. 1,000-piece reels."
     src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/
@@ -216,7 +271,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When opening direct website pre-orders alongside an unfulfilled crowdfunding queue to raise bridge cash for factory tooling and assembly.
+    cue: Payment processors place sudden 20-to-90-day rolling reserves on merchant payouts as shipment tracking numbers fail to appear after checkout.
     forbid: NEVER process long-lead hardware pre-orders through payment processors with 20-day pre-sale escrow holds without cash reserves to absorb trapped funds.
+    unless: "Units are already manufactured, tested, and staged in a fulfillment warehouse ready to ship within the payment gateway's tracking-upload window."
+    instead: Escrow or reserve working capital sufficient to cover 100% of payment-processor rolling holds, and fulfill pre-orders strictly behind backer queues using verified EVT/DVT stock.
     why: Payment gateways freeze pre-sale cash until tracking numbers show shipment within ~20 days, distorting factory priorities toward shipping uncalibrated units to late buyers ahead of early backers just to unlock escrow liquidity.
     proof: "Torquing Group took £561,794 in Zano website pre-orders mainly via PayPal (Mark Harris Kickstarter report, 2016); PayPal's 20-day pre-sale hold pressured Torquing to ship ~600 barely flying \"bunny-hopping\" drones to pre-order buyers before Kickstarter backers in Sept 2015, preceding Nov 18, 2015 liquidation with >£1M debt."
     src: https://medium.com/kickstarter/how-zano-raised-millions-on-kickstarter-and-left-backers-with-nearly-nothing-85c0abe4a6cb
@@ -227,7 +285,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Manufacturing products entirely outside the United States for an Entity List footnote-designated buyer using semiconductor or test equipment
+    cue: Upstream equipment vendors flag EAR export notices or ask for end-user certifications while compliance reviews examine only final assembly.
     forbid: NEVER evaluate BIS Foreign Direct Product Rule (FDPR) applicability solely at the final assembly stage of an overseas manufacturing line
+    unless: Every plant and major tool across all production stages is verified free of EAR-controlled U.S. technology, or BIS has granted a specific license.
+    instead: Audit every upstream manufacturing, wafer, test, and packaging stage across the entire supply chain against U.S.-origin ECCN technology triggers under the FDPR.
     why: Under the Huawei FDPR, an overseas item becomes subject to the EAR if any plant or major component of a plant used in any stage of its production is a direct product of specified U.S.-origin technology or software, rendering last-stage-only screening legally fatal.
     proof: On April 19, 2023, BIS imposed a record $300 million civil penalty (>2x estimated net profits) plus a 5-year suspended Denial Order on Seagate US and Seagate Singapore for exporting ~7,420,496 foreign-made HDDs ($1,104,732,205 across 429 transactions, Aug 17, 2020–Sept 29, 2021) to Huawei after misinterpreting the Aug 17, 2020 Huawei FDPR to require evaluating only the last manufacturing stage despite an equipment vendor warning.
     src: https://www.bis.gov/node/20250
@@ -238,7 +299,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Onboarding foreign corporate suppliers, joint ventures, or financial counterparties whose beneficial ownership includes minority state or oligarch stakes
+    cue: Counterparty KYC disclosures terminate at offshore holding companies or show two minority oligarch stakes whose combined indirect equity hits 50%.
     forbid: NEVER screen counterparties solely by exact legal name against the OFAC SDN List without aggregating multi-tier indirect equity across sanctions programs
+    unless: Independent beneficial-ownership registries and verified cap tables prove total direct and indirect SDN ownership sits strictly below 50%.
+    instead: Map full multi-tier beneficial ownership trees down to natural persons and sum direct plus indirect equity across all SDNs and sanctions programs against the 50% threshold.
     why: Name-only SDN matching misses subsidiaries automatically blocked through combined >=50% ownership across multiple SDNs or chained >=50% holding layers, exposing the transacting party to strict-liability sanctions violations without any SDN listing notice.
     proof: Per OFAC FAQ 399 and FAQ 401 (revised Aug 13, 2014), an unlisted entity owned 50% or more in the aggregate across different OFAC programs—directly or indirectly through >=50%-owned holding entities (e.g., SDN X owning 50% of A and 50% of B, each holding 25% of C)—is automatically treated as blocked by operation of law.
     src: https://ofac.treasury.gov/faqs/topic/1521
@@ -249,7 +313,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Contracting with entities controlled or managed by SDN individuals holding <50% equity, or handling U.S.-held assets after a sanctioned shareholder divests offshore
+    cue: A sanctioned executive signs contracts for a sub-50%-owned affiliate, or a blocked parent announces an emergency offshore stake sale to drop below 50%.
     forbid: DO NOT execute contracts with a non-blocked <50% SDN-owned entity when a blocked person signs, or release frozen assets after a foreign post-blocking divestment
+    unless: OFAC issues a written general or specific license authorizing the transaction or formally delists the blocked signatory and unblocks the property.
+    instead: Screen corporate signatories, officers, and authorized negotiators individually against the SDN list, and keep frozen assets blocked pending an OFAC specific license.
     why: "OFAC prohibits dealing with a blocked individual acting as corporate signatory regardless of equity share, and does not recognize unlicensed transfers of a blocked person's interest after property has been blocked in U.S. custody—permanently freezing those assets despite ownership dilution."
     proof: "Per OFAC FAQ 398, 400 (Aug 13, 2014 / Aug 11, 2020), and 402 (Aug 13, 2014), U.S. persons are barred from entering contracts signed by a blocked executive even on behalf of a non-blocked company, and once a >=50% blocked entity's property enters U.S. custody, subsequent foreign divestment below 50% does not unblock those frozen assets without OFAC authorization or SDN delisting."
     src: https://ofac.treasury.gov/faqs/topic/1521
@@ -260,7 +327,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Importing multi-material finished goods or industrial assemblies containing minor raw material fractions sourced from China
+    cue: Suppliers refuse sub-tier smelting or cotton-origin documentation while claiming trace subcomponents represent under 1% of finished product weight.
     forbid: NEVER assume a negligible trace weight or percentage of Xinjiang-sourced material qualifies for a de minimis exemption under UFLPA border enforcement
+    unless: Complete, auditable chain-of-custody records prove zero XUAR or UFLPA-Entity-List inputs at any tier, or CBP grants an explicit applicability exception.
+    instead: Trace raw materials, refining, and sub-tier suppliers down to mine or farm origin with chain-of-custody documentation before importing China-linked assemblies.
     why: "Unlike EAR content rules, UFLPA imposes a zero-de-minimis strict rebuttable presumption where even a microscopic trace of XUAR or Entity List input taints the entire shipment unless overcome by \"clear and convincing evidence.\""
     proof: "Per DHS's August 19, 2025 UFLPA Strategy Update (implementing Pub. L. No. 117-78 and 19 U.S.C. § 1307, effective June 21, 2022), the rebuttable presumption bars entry of any good produced wholly or in part in XUAR or by a listed entity with no de minimis threshold, driving >16,000 CBP shipment exams (~$3.7B value through July 2025) and a 48% denial rate on detained 2024 shipments."
     src: https://www.dhs.gov/sites/default/files/2025-08/25_0819_plcy_uflpa-strategy-2025-update-508.pdf
@@ -272,6 +342,7 @@ walls:
     proof_mode: informal_only
     geo: CN
     if: You are comparing CM/EMS quotations in Shenzhen for a hardware build of hundreds to tens of thousands of units.
+    cue: CM sends a single lump-sum unit price below realistic BOM cost and dodges requests for itemized component quotes or reel-MOQ excess math.
     forbid: NEVER accept a black-box unit quote or engage in component cost whack-a-mole without an itemized Open-BOM breakdown.
     unless: "You are purchasing a simple commoditized off-the-shelf SKU where you benchmark multiple competing vendors' landed market prices directly."
     instead: "Require an Open-BOM quotation breaking out every MPN, reel excess ('hot dogs and buns' MOQ leftovers), labor, overhead, and NRE, and walk away if savings on one line silently reappear on another."
@@ -286,7 +357,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Complex custom tenders where preparing an accurate cost estimate requires substantial upfront engineering expense and unqualified low-ballers are free to participate
+    cue: Top-tier vendors decline RFP invitations citing bid-prep cost while unknown low-overhead bidders flood in with aggressively thin pricing.
     forbid: DO NOT open complex, moderately specified RFPs to unrestricted bidder entry on the assumption that maximizing bidder count lowers final cost
+    unless: The scope is fully commoditized with unambiguous blueprints and minimal bid-engineering cost where qualified firms cannot be undercut by omissions.
+    instead: Pre-qualify a tight shortlist of 3 to 5 vetted contractors via technical screening and invite only shortlisted firms to bid on complex, moderately specified RFPs.
     why: Qualified suppliers anticipate that unqualified low-ballers will underprice flawed specs to win the award; facing negative expected returns on costly bid engineering, top-tier firms rationally refuse to bid at all, leaving the buyer with an adverse pool of opportunistic low-ballers.
     proof: "Tadelis (2012, International Journal of Industrial Organization 30:297-302, Section 3, p. 300): demonstrates why sophisticated private procurers restrict entry to 'invited bidders' shortlists rather than open tenders to preserve qualified contractors' bid-preparation ROI."
     src: https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf
@@ -297,7 +371,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When sizing bare-metal hosts for single-thread-optimized VPS workloads using 8-core or 12-core CPUs under per-core licensing.
+    cue: Software renewal quotes charge for 32 or 72 cores on dual-socket servers populated with 8-core or 12-core high-frequency processors.
     forbid: NEVER deploy low-core-count high-clock dual-socket servers under per-core hypervisor licensing without modeling the 16-core-per-socket billing floor.
+    unless: The workload uses an open-source or perpetual license model lacking per-socket minimum core billing floors.
+    instead: Normalize per-core licensing budgets against the 16-core-per-socket minimum floor—selecting >=16-core CPUs or alternative hypervisors without per-socket floors.
     why: Per-physical-core subscriptions enforce a minimum 16-core floor per CPU socket, so a dual-socket server with 8-core processors pays for 32 licensed cores while only monetizing 16 physical cores—instantly doubling hypervisor software cost per sellable vCPU.
     proof: "Broadcom's VMware Cloud Foundation (VCF) and vSphere Foundation (VVF) per-core subscription rules enforce a strict 16-core-per-CPU minimum floor regardless of actual socket core count, alongside reported 72-core minimum order controversies that priced smaller deployments out."
     src: https://getuniqcli.com/news/vmware-broadcom-pricing-audits-2026
@@ -308,7 +385,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating supplier financial skin-in-the-game, force-majeure liability caps, and disruption severity
+    cue: Single-sourced pennies-per-unit components carry force-majeure liability caps limited to 90 days of purchase-order value.
     forbid: "NEVER calibrate your business interruption risk to the upstream component supplier's own direct revenue exposure."
+    unless: "Pin-compatible second sources hold qualified production capacity and ready buffer inventory exceeding the primary fab's lead time."
+    instead: "Size business-interruption reserves and dual-source mandates to your downstream finished-product margin at risk rather than the component's BOM cost."
     why: "A component vendor's insured loss on low-ASP silicon is orders of magnitude smaller than the downstream OEM's lost system revenue; contractual damages against the vendor cannot cover the OEM's market-share collapse."
     proof: "March 2000 Philips Albuquerque Fab Fire (Stratrix): Philips lost only ~$40 million in revenue from a minor fire damaging 8 wafer trays, whereas single-sourced Ericsson fell ~7 million phones short and exited standalone handsets while dual-sourced Nokia lost zero phones."
     src: https://www.stratrix.com/vertical-integration/ericsson-philips-fab-fire
@@ -319,7 +399,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When importing discrete electronics, bare PCBs, and subassemblies for domestic final kitting or system integration while overseas competitors ship fully assembled SKUs.
+    cue: Customs brokers apply 25% Section 301 tariff lines to bare PCBs, resistors, and assembly jigs while competitor finished devices clear duty-free.
     forbid: "NEVER lock a domestic final-assembly (\"last-screw\") BOM relying on imported components and subassemblies without modeling tariff duties against finished-goods exemptions."
+    unless: Section 301/tariff exclusions or duty-drawback programs fully neutralize component duties relative to imported finished-goods competitors.
+    instead: Audit HTS tariff schedules across every BOM line item versus finished-SKU classifications before locking assembly location, shifting kitting offshore if inverted.
     why: Component-level tariff schedules levy 25% duties on individual BOM parts and assembly tools while giving finished consumer electronics a free pass, inverting landed unit costs and forcing domestic integrators either to offshore final assembly or absorb fatal margin losses.
     proof: "Bunnie Huang's June 19, 2018 analysis of USTR List 1 & List 2 25% tariffs (effective July 6, 2018) showed duties taxing imported PCBs, LEDs, capacitors, resistors, and tools (impacting Chibitronics' incoming container) while exempting finished cellular phones and TVs."
     src: https://www.bunniestudios.com/blog/category/the-factory-floor/page/2/
@@ -330,7 +413,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Storing user IP geolocation for cybersecurity or anti-fraud while onboarding online accounts via user-declared country strings
+    cue: Fraud logs record user IPs from sanctioned regions while onboarding records stay unblocked because users declared non-sanctioned countries.
     forbid: DO NOT rely on customer self-reported country fields while leaving security/fraud IP geolocation logs disconnected from OFAC sanctions blocking
+    unless: Sanctioned-jurisdiction IP access is covered by an explicit OFAC general or specific license and documented compliance controls.
+    instead: Enforce real-time IP geolocation and VPN/proxy blocking directly inside onboarding, login, and transaction-screening pipelines for all sanctioned jurisdictions.
     why: "Siloing IP telemetry inside security logs does not shield compliance: OFAC imputes knowledge of every IP address the company collects anywhere in its stack, creating strict liability and forfeiting voluntary-self-disclosure mitigation when breaches surface."
     proof: "In its Dec 30, 2020 settlement with BitGo, Inc. ($93,380/$98,830 settlement vs. >$53M statutory maximum due to no voluntary self-disclosure), OFAC found BitGo had \"reason to know\" users were in Crimea, Cuba, Iran, Sudan, and Syria across 183 transactions ($9,127.79) because BitGo logged IP geolocation for account security while relying only on self-reported location since April 2018."
     src: https://www.legal500.com/intelligence/united-states/international-law/recent-ofac-settlement-highlights-need-to-consider-ip-address-geolocation-data

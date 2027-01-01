@@ -1,5 +1,6 @@
 domain: automotive_mechanics_transport
 pillar: 02-engineering-and-physical
+env: kind
 title: Automotive Mechanics & NHTSA Recalls
 focus: Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Architecting safety-critical CAN 2.0 or CAN-FD automotive networks and bus intrusion detection systems across shared transceivers.
+    cue: Safety-critical steering or braking ECUs share a single unsegmented CAN 2.0/FD bus alongside infotainment or OBD-II diagnostic ports.
     forbid: NEVER assume CAN error confinement isolates only faulty hardware or that bus-off recovery protects critical ECUs on shared unauthenticated CAN/CAN-FD buses.
+    unless: Every ECU sits behind isolated point-to-point Automotive Ethernet or gatewayed micro-segments preventing compromised nodes from driving shared bus lines.
+    instead: Enforce physical transceiver/gateway isolation, CANsec/SecOC authentication, and physical-layer voltage/timing fingerprinting IDS for critical safety buses.
     why: "Dominant 0 bits physically overwrite recessive 1 bits, enabling any compromised node to inject synchronized bit collisions during a victim's frame transmission and drive its TEC past 255 into persistent bus-off silence without spoofing keys."
     proof: Cho & Shin (ACM CCS 2016) and WeepingCAN (NDSS AutoSec) proved that selective dominant overwrites of victim recessive bits drive Transmit Error Counters past 127 (error-passive) and 255 (bus-off) while evading rate-based IDS.
     src: https://www.ndss-symposium.org/wp-content/uploads/autosec2021_23002_paper.pdf
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: ml_eval_repro
     if: Designing multi-modal Camera-LiDAR 3D object detection fusion and cross-sensor spoofing defenses (CARLO, SVF, ShadowCatcher).
+    cue: Fusion architecture projects 3D LiDAR clusters only into 2D camera bounding boxes without verifying optical depth or background ray occlusion.
     forbid: DO NOT rely on Camera-LiDAR semantic or feature-level sensor fusion—or free-space ray defenses—to reject spoofed LiDAR clusters aligned inside a real camera frustum.
+    unless: Sensor fusion compares LiDAR range against independent stereo/monocular depth estimates or radar range-rate rather than 2D bounding-box overlap.
+    instead: Enforce depth-exclusivity checks, multi-ray frustum occupancy validation, and physical-consistency verification between stereo/optical depth and LiDAR returns.
     why: "Fusion pipelines enforce geometric consistency within the 2D camera bounding-box frustum rather than physical depth exclusivity; placing spoofed LiDAR returns inside an existing vehicle's frustum preserves camera-LiDAR semantic agreement and leaves insufficient pass-through rays for CARLO or front-view SVF rejection."
     proof: "Hallyburton et al. (USENIX Security '22): Across >75M KITTI attack traces, frustum attacks compromised all 8 tested LiDAR-only and Camera-LiDAR fusion stacks (FPN, FCN, AVOD, EPNet, Baidu Apollo) at near-100% FP attackability in 15-60 m range, remaining 57.8%-90.5% stealthy to CARLO/SVF and triggering false emergency braking in Apollo+LGSVL."
     src: https://files.usenix.org/s3fs-public/cdn/sec22fall_hallyburton.pdf
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing multi-frame object trackers and Adaptive Cruise Control (ACC) longitudinal target-selection monitors.
+    cue: Tracker relies solely on single-frame chi-squared Mahalanobis gating to accept new point-cluster births or incremental lead-vehicle range shifts.
     forbid: "DO NOT treat a Kalman filter's per-frame chi-squared innovation gate as sufficient protection against multi-frame false-track injection or velocity-drift hijacking."
+    unless: Track initiation and longitudinal target updates require independent confirmation from physics-diverse sensors (such as radar Doppler velocity).
+    instead: Add physical motion-envelope limits, multi-sensor cross-validation (radar + camera + LiDAR), and cumulative drift detectors across multi-second windows.
     why: High perception frame rates let an adversary step spoofed point clusters incrementally across 5-10 consecutive frames within the chi-squared innovation ellipsoid, either spawning a high-certainty phantom collision track or dragging an established lead-vehicle track forward so ACC accelerates into the real car.
     proof: "Hallyburton et al. (USENIX Security '22, Sec. 6.1): Injecting 10 sequential 65-point spoofs over 2 s passed 8/10 updates through the chi-squared gate to create an adversarial crash track (TTI ~1 s); 5 sequential 60-point spoofs over 1 s shifted a high-confidence highway lead-car track away, inducing dangerous ACC acceleration."
     src: https://files.usenix.org/s3fs-public/cdn/sec22fall_hallyburton.pdf
@@ -54,6 +64,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: Hunting a parasitic battery drain on a multiplexed CAN-bus vehicle after key-off
+    cue: Inline ammeter jumps to 400+ mA and resets its decay timer every time you pull and reinsert a fuse, burning another hour per circuit.
     forbid: NEVER yank and reinsert fuses one by one with a series ammeter before waiting out module sleep-cycle timers.
     unless: Pre-network analog vehicles with no timed sleep modules, or after fuse mV-drop already identifies the single live circuit requiring isolation.
     instead: Latch all door and hood switches closed, lock the vehicle, wait 20 to 60 minutes for full CAN sleep (normal <= 50 mA on a low-amp DC clamp), and probe millivolts across fuse top test pads without pulling fuses.
@@ -70,6 +81,7 @@ walls:
     geo: US
     role: master_diag_tech
     if: Troubleshooting an overnight parasitic battery drain (>50 mA steady draw) on a vehicle equipped with networked body, infotainment, or gateway modules.
+    cue: Ammeter spikes back above 300 mA and dashboard relays click awake every time a fuse is pulled and re-seated during key-off testing.
     forbid: DO NOT pull fuses one-by-one while watching an inline ammeter to hunt a parasitic battery draw on modern CAN/LIN-networked vehicles.
     unless: Checking a non-networked pre-OBD-II classic vehicle with zero sleep-state electronic control modules, or after the mV drop test has already pinpointed the single culprit fuse to verify current collapse.
     instead: Latch all door/hood/trunk switches, wait 20-45 minutes for full module sleep, and probe DC millivolts across the exposed top test pads of each installed fuse undisturbed using a fuse-rating mV-to-mA chart (e.g., 0.1 mV across a 10A ATO fuse equals ~57 mA).
@@ -86,6 +98,7 @@ walls:
     geo: US
     role: master_diag_tech
     if: Seeing multiple 5V sensor low-voltage DTCs at once, a no-start, or sudden module dropout accompanied by a collapsed ~0V reading on a sensor 5V reference pin.
+    cue: Scan tool suddenly throws simultaneous low-voltage DTCs on MAP, TPS, and A/C pressure sensors right after a harness wiggle or sensor event.
     forbid: NEVER replace multiple sensors or the ECM when scan data shows 0V across several unrelated 5-volt reference sensors (MAP, TPS, fuel pressure, A/C pressure) simultaneously.
     unless: Every shared sensor and wiring branch is unplugged and the 5V bus remains at 0V, which isolates an internal short inside the harness or a failed 5V regulator inside the ECM itself.
     instead: Consult the schematic to identify all sensors sharing that 5V reference bus, watch the 5V line on a meter or scope, and unplug shared sensors one by one until the 5V rail snaps back up to 5.0V.
@@ -99,7 +112,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When litigating rollover and occupant-ejection crashworthiness claims over an allegedly defective seatbelt restraint system under state mandatory seatbelt laws such as Oklahoma 47 O.S. 1991 § 12-420.
+    cue: Motion in limine cites a general seatbelt-nonuse mitigation statute to bar restraint testimony in a lawsuit claiming the buckle or latch failed.
     forbid: DO NOT rely on a state mandatory seatbelt-use gag statute to exclude evidence of occupant seatbelt use or nonuse in a crashworthiness products liability suit alleging a defective restraint system.
+    unless: Controlling state statute or supreme court precedent expressly bars seatbelt-use evidence even in design-defect crashworthiness actions.
+    instead: Review state-specific Supreme Court precedent distinguishing contributory-negligence seatbelt gag rules from crashworthiness restraint-defect admissibility.
     why: "Although 47 O.S. 1991 § 12-420 bars penalizing a person in a civil suit for choosing not to wear a seatbelt, the Oklahoma Supreme Court held it does not prohibit admitting seatbelt use or nonuse evidence in a manufacturer's products liability action centered on whether the seatbelt restraint itself was defective."
     proof: Bishop v. Takata Corp., 12 P.3d 459, 2000 OK 71 (Okla. Sept. 26, 2000), arising from a fatal March 4, 1997 rollover and driver ejection in a 1991 Geo Metro, holding 47 O.S. 1991 § 12-420 does not bar seatbelt use/nonuse evidence in defective-seatbelt products liability claims.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -110,7 +126,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When monitoring live cylinder misfire PIDs after startup and noticing the engine tone abruptly change before misfire counts stop climbing.
+    cue: "Engine note suddenly shifts to a steady dead-cylinder thump while the scan tool's live misfire counter freezes mid-climb."
     forbid: NEVER trust a live misfire counter that stops incrementing after a few seconds of rough running, or assume the sudden steady miss is permanent mechanical failure without an ignition reset.
+    unless: Fuel injector pulse and ignition coil waveforms remain actively firing on all cylinders while live misfire counters read zero.
+    instead: Cycle the ignition key to clear fuel-cut limp mode and inspect injector-pulse status alongside cylinder contribution and compression/spark tests.
     why: Once misfires exceed a threshold, the PCM enters self-preservation mode, disables fuel injectors to the affected cylinders, and halts the misfire counter—making active misfires disappear from live counters while the engine runs on fewer cylinders.
     proof: "South Main Auto LLC ('Other Shop Claims It Needs An Engine!') observing on a 2015 Honda Pilot 3.5L that after brief misfiring the engine abruptly changed tone, shut off fuel injectors, and froze the live misfire counter until reset."
     src: https://www.youtube.com/watch?v=gpl3IRmlMW4
@@ -121,7 +140,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When testing a Honda Valve Pause System (VPS) or similar oil-actuated solenoid while live oil pressure switch PIDs show unintended activation at startup.
+    cue: Solenoid clicks crisply on scan-tool actuation while live rocker-arm oil-pressure switches continue toggling prematurely at idle.
     forbid: NEVER declare an oil-control or cylinder-deactivation solenoid good just because it clicks and snaps during a scan-tool bi-directional actuation test.
+    unless: Regulated oil-pressure testing confirms zero bypass leakage across the closed solenoid valve port under full operating oil pressure.
+    instead: Perform bench or on-engine hydraulic leak-down and air-pressure seal checks on oil-control solenoids in addition to electrical click tests.
     why: An electrical click only confirms coil continuity and armature travel, not hydraulic sealing; a distorted, loose, or ridged pintle still bleeds pressurized oil past the tiny port and falsely actuates the valvetrain circuit.
     proof: "South Main Auto LLC ('Other Shop Claims It Needs An Engine!') commanding a new aftermarket VPS solenoid on a 2015 Honda Pilot 3.5L—it clicked loudly on bi-directional test yet leaked oil pressure because its loose pintle had a chewed ridge that failed to seal."
     src: https://www.youtube.com/watch?v=gpl3IRmlMW4
@@ -132,7 +154,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Disconnecting thermal lines to drop, open, or rebuild the 18.115 kWh underbody HV battery on a 2021+ Toyota RAV4 Prime/PHEV or 2nd-gen Prius Prime.
+    cue: HV battery pack thermal ports use flared O-ring aluminum A/C block fittings and Schrader-style service connections rather than hose-clamped rubber coolant lines.
     forbid: DO NOT open the cooling ports on a Toyota RAV4 Prime or 2nd-gen Prius Prime HV battery expecting liquid glycol coolant instead of pressurized A/C refrigerant.
+    unless: OEM service diagrams confirm the HV pack uses an isolated glycol/water loop separated from the A/C chiller outside the battery enclosure.
+    instead: Identify the battery thermal architecture in OEM service docs and evacuate the A/C refrigerant circuit with a recovery machine before opening pack lines.
     why: Toyota circulates air-conditioning refrigerant directly through aluminum cooler sheets beneath the four cell stacks rather than glycol coolant; cracking the refrigerant inlet/outlet ports without recovering the A/C system vents pressurized refrigerant and introduces moisture contamination into the A/C circuit.
     proof: "WeberAuto (Professor John Kelly) in \"Toyota RAV4 Prime/PHEV High-Voltage Battery\" explains that the RAV4 Prime and 2nd-gen Prius Prime HV batteries use A/C refrigerant flowing through dual cooler sheets inside the pack to remove cell heat."
     src: https://www.youtube.com/watch?v=XZtNHiJxPuo
@@ -143,7 +168,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Riding with CRITT-certified airbag systems whose bladders lack internal filaments or segmentation to prevent gas displacement.
+    cue: Uninflated or inflated vest feels like a single floppy balloon pouch across the chest with zero internal stitching or hard armor plate.
     forbid: NEVER rely on a CRITT-certified airbag chest or back bladder alone without a passive hard protector installed.
+    unless: The airbag bladder incorporates internal drop-stitch filaments or rigid multi-chamber baffles engineered to resist lateral gas displacement.
+    instead: Wear a CE Level 2 rigid chest and back protector layered with the airbag bladder, or select an internally filamented/segmented airbag vest.
     why: On narrow curbstone-like impacts without a rigid load-spreading protector over or under the bladder, gas inside the bladder displaces sideways on contact, letting the striker bottom out and clang directly onto the body.
     proof: Bennetts BikeSocial 50 J curbstone-striker test where a Furygan In&motion chest bladder alone transmitted 37.3 kN (dropping to 7.2 kN with a passive protector) and a Helite Turtle 2 transmitted 32 kN at the unprotected chest versus 2.5 kN under its rear passive protector.
     src: https://www.youtube.com/watch?v=C0219r4QPLs
@@ -154,7 +182,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating third-party lab chest-deflection impact scores on mechanically triggered airbags with chest-mounted hardware.
+    cue: Lab impact diagram shows the 50 J anvil drop target centered directly over the metal CO2 canister or inflator housing.
     forbid: DO NOT trust single-point 90-degree chest impact lab test results where a hard inflator or gas canister sits directly under the striker zone.
+    unless: Test protocols explicitly measure chest force across soft bladder zones offset from the canister, inflator, and buckle hardware.
+    instead: Inspect lab impact placement maps and verify perpendicular plus off-axis strike results away from rigid inflators and gas canisters.
     why: A rigid canister or inflator centered under a strict 90-degree lab drop test acts as an accidental load-spreading plate; in a real crash slightly off-angle, only the soft bladder covers the chest and lacks that rigid protection.
     proof: "Bennetts BikeSocial critique of Motorrad magazine's Autoliv Lab test, where lab technicians noted the Helite's right-chest hard inflator and canister artificially aided the perpendicular chest impact result."
     src: https://www.youtube.com/watch?v=C0219r4QPLs
@@ -165,7 +196,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Adjusting vehicle rotation cycles or designating fleet disposal groups held for sale during used-vehicle price declines
+    cue: Fleet plan cuts planned hold duration from 18 to 10 months into softening Manheim auction residuals without re-forecasting monthly DPU.
     forbid: DO NOT shorten planned fleet holding periods mid-downturn without modeling the mechanical spike in Depreciation Per Unit and impairment write-downs
+    unless: Used-vehicle wholesale prices are rising above book value such that accelerated disposals realize net gains over carrying cost.
+    instead: Run sensitivity models on monthly DPU and ASC 360 impairment triggers across shorter hold months and stressed auction residuals before accelerating rotation.
     why: Compressing the holding period shrinks the denominator of months over which cap cost minus residual is amortized, mechanically doubling monthly DPU while forcing immediate lower-of-cost-or-fair-value-less-costs-to-sell write-downs into an illiquid exit market.
     proof: "Hertz 2024 Form 10-K (Q3 2024 $1.0B non-cash impairment charge and $245M/$195M EV disposal write-downs): management explicitly attributed the 77% depreciation surge to shorter holding periods during accelerated rotation combined with lower disposal residuals."
     src: https://www.sec.gov/Archives/edgar/data/47129/000165785324000138/q32024earningsrelease.htm
@@ -176,7 +210,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When scaling a commercial rental or peer-to-peer fleet across the 35-vehicle statutory threshold or concentrating fleet mix in few OEM models.
+    cue: Fleet count crosses 35 vehicles with heavy concentration in a single model year lacking automated VIN-level dispatch holds.
     forbid: NEVER rent, loan, or sell a fleet vehicle subject to an open safety recall once your total fleet reaches 35 or more vehicles.
+    unless: Total company-wide rental fleet remains strictly at or below 34 vehicles, or the OEM recall remedy is complete before vehicle dispatch.
+    instead: Integrate automated NHTSA VIN recall alerts into dispatch locks, diversify OEM model mix, and buffer liquidity before scaling past 34 vehicles.
     why: Crossing 35 vehicles triggers a strict federal grounding mandate under 49 U.S.C. § 30120 for every open safety recall. If an OEM lacks remedy parts for months, affected vehicles generate zero rental revenue and cannot even be liquidated at auction while ABS interest, storage, and depreciation keep running.
     proof: "Raechel and Jacqueline Houck Safe Rental Car Act (FAST Act, effective June 1, 2016; 49 U.S.C. § 30120): federal statute barring rental firms with fleets of >=35 vehicles from renting, loaning, or selling open-recall vehicles until repaired, enacted after the 2004 fatal PT Cruiser crash."
     src: https://www.schumer.senate.gov/newsroom/press-releases/schumer-boxer-mccaskill-re-introduce-safe-rental-car-act-to-keep-rental-cars-under-recall-off-the-roads-and-ban-rental-car-companies-from-renting-or-selling-recalled-vehicles
@@ -187,7 +224,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Implementing multi-class object tracking and trajectory prediction in an autonomous vehicle perception pipeline.
+    cue: Perception logs show the same spatial cluster spawning fresh track IDs every 100–200 ms as classification toggles between pedestrian, bicycle, and other.
     forbid: "NEVER discard an object's accumulated spatial tracking history when its semantic perception class changes across frames."
+    unless: A confirmed sensor dropout or verified multi-second spatial occlusion forces complete track termination rather than label oscillation.
+    instead: Maintain a single continuous kinematic Kalman/particle track ID across class-label transitions using spatial association and label probability distributions.
     why: Semantic classification of boundary objects (such as a person pushing a bicycle) oscillates frame-to-frame; wiping track history on every label transition resets estimated velocity to zero, forcing the predictor to classify a fast-crossing hazard as static until it enters the minimum braking envelope.
     proof: "NTSB/HAR-19/03 (Sec. 1.5.5-1.5.6): Uber ATG ADS detected Elaine Herzberg 5.6s before impact at 44.3 mph, but LiDAR classification flickered between vehicle, other, and bicycle (-5.2s to -1.2s), discarding tracking history at each change and resetting path prediction to static."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf
@@ -198,7 +238,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing post-impact state machines, fault classification, and remote-assistance escalation for uncrewed autonomous vehicles.
+    cue: Post-collision state machine transitions directly from impact detection to an automated curb-pullover trajectory without awaiting human clearance.
     forbid: "NEVER execute an autonomous post-collision \"minimal risk condition\" pullover maneuver before human remote assistance or under-chassis verification clears entrapment."
+    unless: Independent 360-degree and underbody visual verification by remote assistance confirms zero human or obstacle contact before moving.
+    instead: Hold full wheel-lock stop immediately after any unverified collision until remote operators inspect all under-chassis and perimeter camera feeds.
     why: Impact-localization heuristics can misclassify a frontal pedestrian run-over as a minor side swipe; coupled with perception trained only on upright pedestrians, an unconfirmed pullover drives over or drags an entrapped victim until secondary wheel-slip faults halt the vehicle.
     proof: "Quinn Emanuel Report (Jan 2024, p. 1-10) & Koopman (arXiv:2406.05281): 0.05s after stopping (1.78s post-impact), the Cruise AV misclassified a frontal run-over as a side impact, initiated an MRC pullover up to 7.7 mph without awaiting CRAC confirmation, and dragged the pedestrian 20 ft until excessive wheel slip stopped it—despite legs visible in a side camera."
     src: https://assets.ctfassets.net/95kuvdv8zn1v/1mb55pLYkkXVn0nXxEXz7w/9fb0e4938a89dc5cc09bf39e86ce5b9c/2024.01.24_Quinn_Emanuel_Report_re_Cruise.pdf
@@ -211,6 +254,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: Tightening pivot bolts on rubber-bushed control arms, strut mounts, or trailing arms after suspension replacement
+    cue: Vehicle sits unusually high at one corner after control-arm service, and rubber bushings visibly bulge or squeak under initial bounce testing.
     forbid: NEVER final-torque bonded rubber control arm or trailing arm bushing bolts while the suspension hangs at full droop on a lift.
     unless: Unbonded spherical bearings, heim joints, or free-floating two-piece polyurethane sleeves that rotate freely around the inner steel crush sleeve.
     instead: Leave bushing pivot bolts finger-snug during assembly, support the hub/knuckle with a screw jack to normal curb ride height (or set wheels on alignment turnplates), and torque to spec under static weight.
@@ -226,6 +270,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: Troubleshooting a fuel leak, air-in-fuel no-start, or rail-pressure fault on a common-rail (HPCR) diesel engine
+    cue: Tech reaches toward a misting HPCR fuel rail with gloved fingers or a wrench while the engine cranks above 5,000 PSI rail pressure.
     forbid: NEVER touch high-pressure common-rail diesel lines with bare hands to feel for leaks or crack open rail/injector fittings while cranking or running.
     unless: Legacy low-pressure mechanical rotary or inline diesel injection systems (<3,000 PSI) where OEM manuals explicitly allow cracking injector union nuts while wearing eye protection.
     instead: Confirm rail pressure has bled down to 0 PSI on a scan tool before loosening any high-pressure fitting, use a strip of cardboard or white paper at safe standoff to spot pinhole jets, and prime strictly via the low-pressure lift pump or filter bleed port.
@@ -241,6 +286,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: "Replacing a common-rail diesel injector or diagnosing rhythmic chuffing and 'black death' tar buildup in the injector bore"
+    cue: Rhythmic chuffing noise under the hood, sharp exhaust smell in the cabin, or sticky black tar crusting around an injector hold-down clamp.
     forbid: NEVER reuse a crushed diesel injector copper washer or drop a new washer onto an eroded, carbon-caked cylinder head seat without resurfacing it.
     unless: Borescope inspection verifies a completely smooth, unpitted OEM seat after light nylon-brush carbon cleaning.
     instead: Clear all carbon tar, inspect the bore floor with a borescope, cut/reface the injector seat to bright flat metal with a dedicated seat-cutter tool, vacuum debris, fit a new copper washer of exact thickness, and torque the hold-down clamp to spec.
@@ -256,6 +302,7 @@ walls:
     geo: global
     role: autobody_painter
     if: Repairing dents on bare sheet metal where corrosion protection and polyester body filler are both required in the repair zone
+    cue: Feathered edges of cured polyester filler swell into visible rings after primer-surfacer hits the panel, or lifted edge flakes feel gummy underneath.
     forbid: NEVER spread 2K polyester body filler or finishing putty over 1K or 2K acid-cure self-etching primer on bare steel or aluminum repairs.
     unless: Stripping any accidentally applied etch primer completely back down to coarse-abraded bare metal before mixing and spreading body filler
     instead: Apply polyester body filler directly to clean, coarse-sanded (36-80 grit) bare metal or onto a fully cured, compatible 2K epoxy primer per TDS, and restrict self-etching primer strictly to bare metal outside the filler footprint.
@@ -271,6 +318,7 @@ walls:
     geo: global
     role: autobody_painter
     if: Priming raw, unscuffed, or newly replaced TPO, PP, or PP-EPDM olefin plastic bumpers and trim moldings
+    cue: Raw TPO bumper looks wet and glossy after spraying adhesion promoter, or paint lifts cleanly in sheets when masking tape is peeled back.
     forbid: NEVER spray chlorinated polyolefin (CPO) plastic adhesion promoter in a heavy, glossy wet coat onto raw TPO or polypropylene bumper covers.
     unless: OEM pre-primed replacement bumpers explicitly verified by solvent rub test not to be raw olefin plastic (since CPO promoter can lift pre-applied primer)
     instead: Wash with plastic cleaner until water sheets cleanly (passing the water-break test), apply a single light mist/dust coat of adhesion promoter leaving a dull matte finish, and topcoat with sealer/primer within the exact TDS flash window.
@@ -286,6 +334,7 @@ walls:
     geo: global
     role: car_detailer
     if: Evaluating deep scratches (RIDS) or performing multi-stage wet-sanding and compounding on OEM factory finishes
+    cue: Paint gauge reads 4.5 mils total while wet-sanding slurry shifts slightly clear-to-tinted, or sharp body lines start showing faint halo rings.
     forbid: NEVER treat a standard paint depth gauge reading as clearcoat thickness or polish away more than 0.3 to 0.5 mils (8 to 12 µm) of factory clearcoat.
     unless: Multi-layer custom show-car clearcoats verified via ultrasonic multi-layer gauges to carry 4+ mils of clearcoat alone prior to flow-coating/cutting
     instead: Measure multiple baseline spots across every panel to detect thin deltas or prior repaints, calculate clearcoat as roughly one-third of the total 3.5-6.0 mil stack, and stop compounding well before removing 0.3-0.5 mils so UV inhibitors remain intact.
@@ -301,6 +350,7 @@ walls:
     geo: US
     role: master_diag_tech
     if: Diagnosing U-code network communication dropouts, erratic dash gauges, or no-comm conditions on a vehicle high-speed CAN-H / CAN-L bus.
+    cue: Ohmmeter shows 60 ohms across DLC pins 6 and 14 key-off, yet oscilloscope trace shows CAN-H/L bias pegged away from 2.5V or squaring asymmetrically.
     forbid: NEVER declare a high-speed CAN bus healthy solely because a static ohmmeter reads 60 ohms across OBD-II DLC pins 6 and 14.
     unless: Initial static resistance measures 120 ohms (missing one terminator/open backbone) or near 0 ohms (dead short), which already isolates a gross physical wiring/termination fault before powering the bus.
     instead: Capture CAN-H and CAN-L simultaneously on a two-channel oscilloscope (verifying ~2.5V idle mirroring to ~3.5V CAN-H and ~1.5V CAN-L dominant bits without ringing or stuck bias) and unplug suspect modules or star-connector combs to isolate bus pull-downs.
@@ -316,7 +366,9 @@ walls:
     geo: US
     role: car_buyer
     if: "A dealer or private seller hands you a spotless vehicle history printout as reassurance that a physical inspection or lift check isn't necessary."
+    cue: Fresh mismatched overspray in door jambs, non-factory fender bolt paint, or silt trapped under seat rails despite a spotless Carfax.
     forbid: "NEVER treat a clean \"0 Accidents\" Carfax or AutoCheck report as proof a car has never been wrecked, frame-repaired, or flooded."
+    unless: An independent lift inspection confirms factory spot welds, original seam sealer, consistent paint thickness, and zero flood silt or corrosion.
     instead: Treat a clean Carfax only as a starting filter, then check fender/hood bolt paint for tool marks, panel gaps, short-term interstate title hops, and pay for a lift PPI.
     why: History reports only record events reported by participating police, insurers, and shops—cash collision fixes and multi-state title washing erase major wrecks and floods from the paper trail.
     proof: Carfax Flood & mechanic inspection guides explicitly note cash-paid body-shop repairs, non-reporting shops, and interstate title washing routinely leave wrecked or flood cars with clean reports.
@@ -330,7 +382,9 @@ walls:
     geo: global
     role: car_buyer
     if: "Your OBD-II scan tool shows no active fault codes and no dashboard warning light, but one or more emissions/system readiness monitors read \"Incomplete\" or \"Not Ready.\""
+    cue: "Scan tool displays 0 stored DTCs while Catalyst, O2 Sensor, or EVAP readiness monitors read 'Incomplete' or 'Not Ready'."
     forbid: "NEVER assume zero Check Engine lights and zero stored trouble codes mean the engine is healthy when OBD-II readiness monitors show \"Not Ready.\""
+    unless: "Every supported OBD-II continuous and non-continuous emissions readiness monitor reads 'Ready/Complete' alongside zero pending or permanent DTCs."
     instead: "Refuse to buy until the car completes a full 50-100 mile mixed drive cycle and passes a re-scan with all readiness monitors set to \"Ready,\" or walk away immediately."
     why: Sellers disconnect the battery or clear fault codes minutes before your visit so the Check Engine light stays dark until the ECU finishes its next multi-trip self-test on your drive home.
     proof: "Mechanic PPI protocols warn cleared DTCs reset OBD-II readiness monitors to \"Not Ready,\" masking $1,500+ catalytic converter, O2 sensor, and misfire faults until the buyer drives 50+ miles."
@@ -344,6 +398,7 @@ walls:
     geo: US
     role: homeowner_driver
     if: You drive in rain or highway speeds and your tire tread approaches 4/32 inch or you skip monthly cold-pressure checks
+    cue: Tread depth gauge hits 4/32 inch with choppy shoulder wear, or TPMS stays silent even as cold morning tire pressure sits 6-8 PSI below door placard.
     forbid: "NEVER wait until the 2/32-inch \"penny test\" legal minimum to replace tires or drive with pressure down 25% or more."
     unless: Dedicated dry-track competition tires use shallower tread designs intentionally for dry grip only and should never be driven on wet public highways.
     instead: "Check cold tire pressures monthly against the driver's door-jamb sticker (never the sidewall max) and start shopping for new tires at 4/32 inch using the quarter test (George Washington's head)."
@@ -359,6 +414,7 @@ walls:
     geo: global
     role: bike_moto_mechanic
     if: Changing or topping off engine oil in a four-stroke motorcycle that shares engine oil with a wet clutch
+    cue: "Clutch RPM flares briefly under hard throttle in higher gears right after a fresh oil change using 'Energy Conserving' car oil."
     forbid: NEVER pour standard automotive car engine oil or JASO MB scooter oil into a motorcycle with an oil-bathed wet clutch.
     unless: Motorcycles with dry clutches and separate transmission gearboxes follow dedicated engine and gear oil ratings rather than JASO MA.
     instead: Pour motorcycle-specific oil explicitly rated JASO MA or JASO MA2 so clutch friction plates lock cleanly without friction-modifier slip.
@@ -374,6 +430,7 @@ walls:
     geo: global
     role: bike_moto_mechanic
     if: Topping off or flushing a motorcycle brake reservoir stamped for DOT 4, DOT 5.1, or DOT 5
+    cue: Brake reservoir fluid turns cloudy or separates into purple-tinted gel globules near the master cylinder cap after a recent top-off.
     forbid: NEVER mix silicone-based DOT 5 brake fluid with glycol-based DOT 3, DOT 4, or DOT 5.1 fluid—even for a minor top-off.
     unless: Only after complete brake system disassembly, solvent flushing, and replacing every rubber seal and hose can a system convert between glycol and silicone.
     instead: Check the exact DOT rating on the reservoir cap and match glycol-to-glycol (DOT 4 or 5.1) or silicone-to-silicone (DOT 5) strictly without cross-mixing.
@@ -390,6 +447,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: Installing new spark plugs into an aluminum cylinder head during a tune-up
+    cue: Spark plug thread torque feels unusually spongy before the wrench clicks, or a faint metallic squeak turns into sudden zero-resistance spin.
     forbid: NEVER torque spark plugs into a hot aluminum cylinder head or coat plated threads with anti-seize at full dry torque specs.
     unless: OEM or spark plug manufacturer TSB explicitly mandates a specific anti-seize compound and adjusted lubricated torque value.
     instead: Wait until the aluminum head is completely cold, check for factory nickel/trivalent plating (install dry if plated), and if anti-seize is explicitly mandated, use a minimal film while reducing tightening torque by ~20%.
@@ -403,7 +461,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Performing tight low-speed turns, rapid chicanes, or late-braking V-shaped corner pivots on street, dirt, or supermoto bikes.
+    cue: Bars wobble and bike feels sluggish transitioning side-to-side through cones as rider weight lags behind each lean change.
     forbid: NEVER hang your body off to the inside of a turn during tight low-speed maneuvers or rapid side-to-side pivots.
+    unless: High-speed sweeping corners require hanging off to maximize ground clearance and reduce tire lean angle at sustained speed.
+    instead: Counterbalance tight low-speed turns and quick chicanes by keeping your torso upright over the outside peg while pushing the bike down beneath you.
     why: "Moving a rider's heavy torso from one extreme side to the other is slow and destabilizing, slowing direction changes and upsetting slow-speed balance compared to keeping the torso upright while leaning the bike underneath."
     proof: FortNine analysis of supermoto/dirt pivots and retired police instructor/crash investigator demonstration showing counterbalance keeps the torso stationary for rapid V-shaped direction changes and tight low-speed equilibrium.
     src: https://www.youtube.com/watch?v=U1mSavQ_DXs
@@ -416,6 +477,7 @@ walls:
     geo: global
     role: auto_mechanic
     if: Retracting caliper pistons during a disc brake pad replacement on an ABS/ESC-equipped vehicle
+    cue: Dark, gritty fluid sits behind a torn caliper dust boot while someone reaches for a C-clamp without cracking the bleeder screw open.
     forbid: NEVER force disc brake caliper pistons backward into an ABS/ESC hydraulic system without opening the caliper bleeder screw.
     unless: Legacy non-ABS hydraulic systems after verifying clean fluid and monitoring master cylinder reservoir level against overflow.
     instead: Connect a clear drain hose to the caliper bleeder screw, crack it open before compressing the piston with a flat-faced compression or wind-back tool (and scan-tool EPB service mode if equipped), then close the bleeder before releasing tool pressure.
@@ -431,6 +493,7 @@ walls:
     geo: global
     role: autobody_painter
     if: Mixing 2K polyester body filler or glaze putty on a mixing board, especially beneath white, silver, or bright-colored topcoats
+    cue: Body filler spreads with pink or red marbled streaks on the board, or faint pinkish-brown blush bleeds through white primer within hours.
     forbid: NEVER eyeball benzoyl peroxide (BPO) cream hardener ribbons above 2% by weight or spread streaky, under-mixed body filler under light-colored basecoats.
     unless: Using verified white BPO hardener precisely weighed to 2% and sealed beneath a dedicated stain-blocking 2K epoxy primer/isolator
     instead: Weigh filler and BPO hardener on a gram scale at the 2% by-weight ratio (2 g hardener per 100 g filler), fold and smear thoroughly until zero color streaks remain, and isolate repaired areas with a cured 2K epoxy sealer before basecoating.
@@ -446,6 +509,7 @@ walls:
     geo: global
     role: autobody_painter
     if: Prepping plastic bumpers, fascia covers, or composite fenders in low-to-moderate humidity booths prior to basecoating metallic or Xirallic colors
+    cue: Dry-wiped plastic bumper snaps with static crackles or attracts booth lint to sharp edges, and metallic test spray clouds into dark halos.
     forbid: NEVER dry-wipe or tack-rag a raw or primed plastic bumper with standard solvent wipes alone right before spraying metallic or pearl basecoat.
     unless: Solid non-metallic colors sprayed onto grounded conductive steel panels inside high-humidity booths where electrostatic charge cannot accumulate
     instead: Wipe the plastic surface with a dedicated alcoholic anti-static prep agent (such as PPG D846) and sweep the entire part with an ionizing air gun immediately before tacking and spraying.
@@ -461,6 +525,7 @@ walls:
     geo: global
     role: car_detailer
     if: Removing polishing oils prior to inspection or ceramic coating on soft Japanese clearcoats, sticky black paints, or fresh refinish jobs
+    cue: Microfiber towel suddenly grabs and drags across freshly polished soft clearcoat during an IPA wipe, leaving faint greasy haze or micro-marring.
     forbid: NEVER wipe soft, sticky, or freshly polished clearcoat with high-concentration 70-99% isopropyl alcohol (IPA) or let raw alcohol dwell under friction.
     unless: Hard, fully cured OEM German/ceramic-infused clearcoats cooled to ambient temperature using a verified mild 10-15% dilution test spot with zero towel grab
     instead: Use a dedicated lubricated, surfactant-balanced panel-prep spray (or dilute IPA down to 10-15% maximum on cooled panels only) and wipe gently with a plush short-nap microfiber towel.
@@ -476,6 +541,7 @@ walls:
     geo: US
     role: master_diag_tech
     if: Diagnosing false ABS brake pedal pulsation just before coming to a stop on dry pavement (common on Rust Belt GM trucks and SUVs) with no open-circuit WSS codes.
+    cue: Brake pedal buzzes faintly under your foot just below 5 mph on clean dry pavement while no ABS fault codes are stored in the module.
     forbid: DO NOT replace an ABS wheel speed sensor for low-speed (<5 mph) uncommanded ABS activation without grinding away rust jacking on the knuckle mounting pad.
     unless: The vehicle uses sealed unitized hub bearings with internal Hall-effect sensors bolted inside an enclosed grease cavity rather than an exposed knuckle-mounted inductive sensor.
     instead: Unbolt the wheel speed sensor, chisel and wire-brush all layered iron oxide scale off the cast-iron knuckle/hub mounting bore until bare metal is flat, check sensor AC/square-wave output at 2-3 mph on a scope, and coat the bore lightly with anti-seize/grease.
@@ -491,6 +557,7 @@ walls:
     geo: US
     role: car_buyer
     if: A dealership refuses to honor its lower internet/OTD price unless you finance through them, or adds a surcharge if you try to pay cash.
+    cue: "F&I manager refuses the quoted internet OTD price for cash buyers and quotes a 'discounted' APR loan, while contract shows no prepayment penalty."
     forbid: "NEVER accept a \"cash buyer\" price penalty or lose a below-market OTD deal over financing—when you can verify zero prepayment penalty and pay off the loan immediately."
     unless: The loan contract carries an explicit prepayment penalty, non-refundable origination fee, or precomputed (Rule of 78s) interest structure.
     instead: Confirm in writing that the simple-interest contract has zero prepayment penalty, finance to lock the lower OTD price, and pay off the entire principal balance in week 1.
@@ -506,6 +573,7 @@ walls:
     geo: global
     role: homeowner_driver
     if: You plan to keep your vehicle past the factory warranty (60,000-100,000 miles) and drive short trips, stop-and-go traffic, or extreme temperatures
+    cue: "Dipstick oil smells faintly of raw gasoline at 6,000 miles on short-trip cars, or automatic shifts hesitate slightly past 60,000 miles on 'lifetime' ATF."
     forbid: "NEVER stretch engine oil to 10,000-15,000 miles under city/short-trip driving or believe \"lifetime\" automatic transmission fluid never needs changing."
     unless: True pure-highway long-haul fleets verified by periodic used-oil analysis (UOA) can safely extend oil drains, and manual transmissions use gear oil intervals rather than ATF.
     instead: Change full-synthetic oil every 5,000 miles under real-world severe service and drain-and-fill transmission fluid every 50,000 to 60,000 miles (avoiding late aggressive flushes on already-slipping 180k-mile units).
@@ -521,6 +589,7 @@ walls:
     geo: global
     role: bike_moto_mechanic
     if: Installing an aluminum square-taper crank arm onto a steel bottom bracket spindle
+    cue: Crank arm bottoms out against the spindle shoulder with suspiciously little bolt turns, or aluminum dust sparkles in the square taper after one ride.
     forbid: NEVER apply gritty carbon assembly paste onto a square-taper bicycle crank spindle thinking it prevents loose crank arms.
     unless: Clamped carbon-to-carbon or carbon-to-alloy tubes (seatposts, handlebars) require silica assembly paste; wedged metal tapers never do.
     instead: Install either clean and dry per strict manufacturer spec or with a thin film of bearing grease per Jobst Brandt/Sheldon Brown, while greasing fixing bolt threads for accurate torque.

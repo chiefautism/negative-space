@@ -1,5 +1,6 @@
 domain: cloud_devops_sre_incidents
 pillar: 01-computing-and-math
+env: hybrid
 title: Cloud Infrastructure & SRE Outages
 focus: CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Isolating co-located virtual machines across separate CPU cores on public cloud infrastructure (demonstrated on AWS) using memory/cache partitioning alone.
+    cue: Security threat models sign off multi-tenant public-cloud VMs against covert channels solely by verifying cache-partitioning or pinned separate cores.
     forbid: Do NOT assume isolating or monitoring the memory subsystem prevents cross-core, cross-VM covert channels in public cloud multi-tenant environments.
+    unless: Workloads run on physically single-tenant hosts with SMT disabled and zero shared CPU execution units across trust boundaries.
+    instead: Enforce dedicated bare-metal hosts or single-tenant Nitro-style hardware isolation for untrusted workloads requiring side-channel confidentiality.
     why: Non-memory microarchitectural timing channels discovered via ISA fuzzing operate independently of shared caches or DRAM, sustaining 1 kbit/s cross-core, cross-VM exfiltration on live cloud instances even under background noise.
     proof: "In 'Osiris: Automated Discovery of Microarchitectural Side Channels' (arXiv:2106.03470v1), the authors demonstrate a stealthy, noise-resistant cross-core, cross-VM covert channel on the AWS cloud that does not rely on the memory subsystem and transmits up to 1 kbit/s."
     src: http://arxiv.org/abs/2106.03470v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Web or application servers running on Windows hosts that map URL segments to filesystem paths.
+    cue: Worker threads hang indefinitely with 0% CPU when HTTP logs show requests containing /aux, /con, or /nul path segments on Windows hosts.
     forbid: DO NOT route HTTP or JSP path parameters to Windows file APIs without rejecting reserved MS-DOS device names.
+    unless: Application runs exclusively on POSIX filesystems or uses object-store keys that never hit Win32 CreateFile path resolution.
+    instead: Canonicalize and reject reserved Windows DOS device names (CON, PRN, AUX, NUL, COM1-9, LPT1-9) before passing URL segments to filesystem APIs.
     why: Passing reserved device names such as AUX or CON to file handlers blocks worker I/O on character devices, hanging requests and causing denial of service.
     proof: CWE-67; CVE-2002-0106 and CVE-2002-0200 (HTTP/JSP requests with MS-DOS device names trigger DoS).
     src: https://cwe.mitre.org/data/definitions/67.html
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Adding circuit breakers to protect a service experiencing partial failures across independent clients.
+    cue: Partial 10% backend error spikes abruptly turn into 100% client-side fast-fail errors the moment client circuit breakers trip open.
     forbid: DO NOT let client-side circuit breakers block first-attempt requests instead of breaking only retries.
+    unless: Downstream dependency failure is proven 100% total and local fallback responses satisfy user intent without needing backend calls.
+    instead: Implement retry-only circuit breakers or adaptive retry token buckets so first-attempt requests always pass while excess retries shed load.
     why: Tripping a full circuit breaker drops normal first-attempt traffic, converting a partial outage where most requests could still succeed into a total self-inflicted client-side blackout.
     proof: "Marc Brooker, \"Fixing retries with token buckets and circuit breakers\", contrasting full circuit breakers that worsen partial outages with retry-only circuit breakers."
     src: https://brooker.co.za/blog/2022/02/28/retries.html
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Splitting aggregate traffic across numerous ephemeral serverless or container workers that each maintain independent token buckets.
+    cue: Total downstream RPS surges 3x during a partial outage while telemetry shows thousands of short-lived lambdas each holding near-full retry buckets.
     forbid: DO NOT rely on full-initialized local retry token buckets to throttle retries across thousands of short-lived clients.
+    unless: Client workers are long-lived pooled instances handling sufficient request volume to drain their local retry bucket within seconds.
+    instead: Enforce retry budgets per server-side endpoint or share aggregated fleet retry signals (e.g., Retry-After headers) rather than per-ephemeral-worker buckets.
     why: Because each short-lived client starts with a full token bucket and handles too few requests to drain it quickly during an outage, the fleet collectively fails to throttle and converges back to full N-retry load amplification.
     proof: "Marc Brooker, \"Fixing retries with token buckets and circuit breakers\", showing in 10/100/1000-client simulations that per-client token buckets fail to deplete fast enough at 1000 clients and converge toward N retries."
     src: https://brooker.co.za/blog/2022/02/28/retries.html
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Evaluating system health after a brief outage, deployment, or load spike backs up internal request queues past client timeouts.
+    cue: CPU sits at 100% and request-completion counters look healthy while client-visible error rates hit 100% and p99 queue wait exceeds client timeouts.
     forbid: NEVER assume a system is healthy based on high server throughput or completed requests after a transient queue spike.
+    unless: Server threads check remaining client deadline headers upon dequeue and drop expired requests in constant time before processing.
+    instead: Alert on goodput (responses completed before client deadline), enforce server-side request deadlines/LIFO queue shedding, and reject stale queued work.
     why: When queued latency exceeds client timeouts, clients abandon results before completion while continuing to send new work; the server burns 100% capacity achieving zero useful goodput, locking into a self-sustaining metastable failure even after the trigger vanishes.
     proof: "Marc Brooker, \"Metastability and Distributed Systems\", citing Bronson et al. (\"Metastable Failures in Distributed Systems\") on hyperscale outages where throughput stays high while goodput drops to zero indefinitely."
     src: https://brooker.co.za/blog/2021/05/24/metastable.html
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Operating open distributed systems under uncontrolled load that use retries, caching, slow error paths, or adaptive load balancing.
+    cue: After a brief traffic spike subsides back to baseline, latency and retry ratios stay pinned at peak levels instead of decaying naturally.
     forbid: DO NOT assume bug-free code, valid configs, and healthy hardware prevent hours-long outages from efficiency features in open systems.
+    unless: The system enforces closed-loop admission control capping total in-flight work below overload saturation with zero unbounded retry amplification.
+    instead: Add bounded queues, deadline propagation, retry-amplification caps, and slow-error-path shedding so transient spikes cannot sustain feedback loops.
     why: Reliability and efficiency mechanisms create hidden positive-feedback loops under transient perturbations, allowing a temporary spike to push the system into a stable bad state that persists for minutes or hours without any hardware fault or software bug.
     proof: "Marc Brooker, \"Metastability and Distributed Systems\", quoting Bronson et al.'s decade-long hyperscale postmortem finding that retries, caching, slow error paths, and load-balancing algorithms trigger metastable outages."
     src: https://brooker.co.za/blog/2021/05/24/metastable.html
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When tuning retry policies on distributed RPC or service calls and evaluating changes via aggregate day-to-day error-rate metrics.
+    cue: Weekly error dashboards drop after bumping max-retries from 1 to 3 while peak retry-amplified RPC traffic during brownouts quietly triples.
     forbid: NEVER add or increase client/service retries solely because weekly day-to-day error rate metrics drop during normal traffic.
+    unless: Retries are strictly bounded by a global fleet retry budget (<10% overhead) and disabled completely on overloaded backends.
+    instead: Evaluate retry policies under injected failure/latency stress tests, capping fleet retry amplification (<10% extra load) alongside error-rate metrics.
     why: Retries mask transient failures during normal load while amplifying request volume under degradation, converting small outages into sudden, self-sustaining metastable internal retry storms that hold the system down after the initial fault clears.
     proof: "Marc Brooker (\"Metastability and Distributed Systems\", drawing on AWS experience) explaining how optimizing weekly error-rate metrics with additional retries converts small outages into sudden, metastable internal retry storms."
     src: https://brooker.co.za/blog/2021/05/24/metastable.html
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When clients or intermediate caches (like CoreDNS) query a hostname moments before its DNS record finishes provisioning.
+    cue: Newly created hostnames resolve cleanly on authoritative nameservers yet recursive resolvers return NXDOMAIN for hours despite low record TTLs.
     forbid: NEVER deploy an authoritative DNS zone with a multi-hour SOA MINIMUM field when services resolve newly provisioned or blue-green hostnames.
+    unless: DNS records are pre-provisioned and propagated globally before any client or synthetic probe is permitted to query the hostname.
+    instead: Set authoritative SOA MINIMUM and SOA TTL to 30-60 seconds during active provisioning or blue-green cutovers, and warm records before publishing endpoints.
     why: "RFC 2308 specifies negative cache duration as the lower of the SOA record's own TTL and its MINIMUM field; a single premature NXDOMAIN or NODATA response is pinned in recursive caches for hours, causing persistent lookup failures long after the record is created."
     proof: RFC 2308 repurposed the SOA MINIMUM field as the negative caching ceiling (minimum of SOA TTL and SOA MINIMUM), pinning NXDOMAIN/NODATA responses for hours even a minute after the authoritative record is created.
     src: https://safeguard.sh/resources/blog/dns-negative-caching-nxdomain-delay-explained
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When glibc-based pods send simultaneous A and AAAA UDP queries over a shared source port to a Kubernetes ClusterIP DNS service.
+    cue: Pod latency logs exhibit bimodal clusters tightly pegged around 5.00 seconds or 10.00 seconds alongside rising conntrack insert_failed counters.
     forbid: DO NOT route parallel glibc A and AAAA UDP DNS lookups through iptables/IPVS ClusterIP DNAT without NodeLocal DNSCache or TCP fallback.
+    unless: Pods disable IPv6/AAAA lookups, run patched kernels (>5.0+ conntrack fixes), or route DNS over TCP rather than UDP ClusterIP NAT.
+    instead: Deploy NodeLocal DNSCache (TCP/local socket), set single-request-reopen or use-vc in resolv.conf, or upgrade to kernels with atomic conntrack race fixes.
     why: Two identical 5-tuple UDP packets hit the kernel Netfilter conntrack DNAT table simultaneously, triggering an insert race condition that silently drops one packet; glibc receives no error and blocks for its hardcoded 5.00-second retransmission timeout before retrying.
     proof: "Linux Netfilter conntrack DNAT race analyses demonstrate parallel glibc A/AAAA UDP queries sharing a source port colliding on table insertion, silently dropping one packet and triggering glibc's 5.00-second timeout (mitigated by NodeLocal DNSCache over TCP)."
     src: https://www.codewithkarani.com/blog/kubernetes-dns-timeouts-ndots-conntrack-race
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Building multi-AZ active-active automation that applies versioned DNS plans across hundreds of thousands of endpoints with garbage collection
+    cue: Enactor logs show stale plan retries succeeding minutes after initial validation while parallel garbage-collection sweeps delete recent plan versions.
     forbid: NEVER decouple distributed DNS plan generation from multi-AZ plan enactors using one-time pre-flight staleness checks combined with age-based record cleanup
+    unless: A single serialized writer holds an exclusive distributed lease with monotonic fencing tokens validated on every DNS zone mutation.
+    instead: Use compare-and-swap (CAS) optimistic locking or monotonic lease fencing tokens at the DNS apply layer, and never garbage-collect plans near active enactors.
     why: A check-then-act TOCTOU gap across slow multi-endpoint retries lets a lagging enactor overwrite newer DNS state with an obsolete plan at the exact instant another enactor deletes that obsolete generation, wiping active endpoint records and breaking automated recovery.
     proof: "AWS DynamoDB Disruption in US-EAST-1 (Oct 19–20, 2025): a delayed DNS Enactor passed its initial freshness check, stalled retrying endpoints, then overwrote dynamodb.us-east-1.amazonaws.com with a stale plan right as a fast Enactor's cleanup deleted old plans—emptying all IP records (11:48 PM–2:40 AM PDT) and wedging automated DNS updates."
     src: https://aws.amazon.com/premiumsupport/technology/pes/
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When configuring multi-signal horizontal autoscaling policies on I/O-bound web or API tiers that call remote backends over potentially degraded networks.
+    cue: Web tier CPU drops sharply during a network brownout while Apache/worker busy threads hit 95%+ and the autoscaler initiates instance termination.
     forbid: NEVER allow CPU-utilization-based autoscalers to scale in a web tier while worker thread or connection occupancy is rising due to downstream network latency.
+    unless: Workloads are strictly CPU-bound with zero blocking network I/O and scale-in policies check active connection/thread occupancy first.
+    instead: Gate autoscaling on request concurrency, worker thread saturation, and queue depth—never allowing CPU-based scale-in when busy-worker ratios rise.
     why: "Packet loss and backend timeouts stall worker threads in I/O wait, causing CPU usage to drop precisely as concurrency saturates; CPU-driven scale-in destroys healthy serving capacity first, then thread exhaustion triggers a violent scale-out stampede that exhausts the provisioning service's file descriptors and cloud quotas."
     proof: "Slack's Jan 4, 2021 outage postmortem (Feb 1, 2021): TGW packet loss stalled Apache worker threads waiting on backends, dropping CPU utilization and triggering automated downscaling (killing responders' SSH sessions) before thread saturation forced an attempted +1,200-server scale-out (7:01–7:15 AM PST) that choked `provision-service` on Linux open-file limits and AWS quotas."
     src: https://slack.engineering/slacks-outage-on-january-4th-2021/
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: When shipping dynamically interpreted detection or policy templates against a fixed-arity host runtime.
+    cue: Dynamic rule templates define 21 input slots while sensor runtime bindings push a 20-element struct that passes tests only because field 21 uses wildcards.
     forbid: NEVER deploy dynamic rule templates whose input-field arity differs from compiled sensor-supplied inputs without exercising non-wildcard matchers on every declared field in validation.
+    unless: Interpreter runtime validates template field counts against the supplied input array at load time and rejects arity mismatches before evaluation.
+    instead: Version-lock dynamic rule schemas against sensor runtime arity with strict bounds checking and test non-wildcard matchers on every field before release.
     why: Wildcard matchers in trailing fields short-circuit evaluation and never index into the runtime input array, masking an arity mismatch in tests and production for months until the first non-wildcard rule triggers an unhandled out-of-bounds read.
     proof: "CrowdStrike Channel File 291 RCA (July 19, 2024): Falcon sensor 7.11 (Feb 2024) defined an IPC Template Type with 21 input fields while sensor integration code supplied 20 values; wildcards masked the skew until a non-wildcard 21st-field rule crashed ~8.5M Windows hosts."
     src: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When running Kubernetes CNI plugins such as Cilium on Linux distributions with systemd-networkd enabled.
+    cue: Unattended apt/dnf upgrades restart systemd-networkd on live nodes, followed instantly by ip rule list dropping CNI routing entries.
     forbid: NEVER run CNI plugins that program kernel IP routes or policy rules alongside systemd-networkd v248+ without explicitly disabling foreign-rule management via ManageForeignRoutingPolicyRules=false.
+    unless: Nodes run an older systemd (<v248) or manage all CNI routing tables declaratively via systemd .network units rather than netlink daemons.
+    instead: Configure ManageForeignRoutingPolicyRules=false and ManageForeignRoutes=false in /etc/systemd/networkd.conf on all Kubernetes nodes running CNI plugins.
     why: By default in systemd v248+, restarting systemd-networkd during a routine package upgrade treats CNI-installed routing policy rules and routes as foreign and flushes them, instantaneously severing pod-to-pod and node connectivity.
     proof: "Datadog March 8, 2023 Multi-Region Outage Postmortem: An Ubuntu 22.04 (systemd v249) security patch restarted systemd-networkd at 06:00 UTC, flushing Cilium's IP routing rules and severing networking across ~50–60% of Datadog's Kubernetes worker nodes."
     src: https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/
@@ -172,7 +212,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When building high-throughput ingestion and query pipelines buffered behind queues during partial capacity loss.
+    cue: Consumer lag stays flat or grows after compute capacity doubles because workers burn 100% throughput replaying hours-old FIFO partitions.
     forbid: NEVER couple real-time user-facing telemetry pipelines to strict sequential FIFO processing without a skip-forward real-time-first recovery bypass and graceful partial degradation.
+    unless: Downstream consumers explicitly require strict total-order completeness with provisioned buffer capacity exceeding worst-case outage duration.
+    instead: Build real-time-first skip-forward bypasses into telemetry pipelines so live streams shed or defer old queue backlogs during capacity recovery.
     why: Strict ordering and completeness requirements turn partial node loss into a square-wave total outage for users, and upon compute restoration, choking on old buffered backlogs starves live real-time data for hours or days.
     proof: "Datadog March 8, 2023 Rethinking Reliability Postmortem: Strict ordering caused a square-wave user-facing outage and forced 450–750 engineers to coordinate recovery and phased product-by-product backfills until March 10, motivating live-first skip-forward redesigns."
     src: https://www.datadoghq.com/blog/engineering/rethinking-reliability/
@@ -184,7 +227,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When autoscaling consolidates high-churn ephemeral pods onto fewer nodes running kube2iam or kiam metadata proxies.
+    cue: New pods enter Running state yet fail AWS/cloud auth for minutes while kubelet logs show client-side throttling on status PATCH calls.
     forbid: "NEVER leave kubelet's default --kube-api-qps=5 unchanged on high-churn CI or autoscaling nodes where node-local IAM proxies depend on Pod IP status propagation."
+    unless: Workloads use cryptographic projected service-account tokens (IRSA/Workload Identity) independent of kubelet Pod IP status updates.
+    instead: Raise kubelet --kube-api-qps/--kube-api-burst (e.g., 50/100) on high-churn nodes and migrate from IP-based kube2iam to IRSA/Pod Identity.
     why: "Kubelet's low default 5 QPS API server rate limit queues Pod status writes behind rapid pod lifecycle churn, delaying Pod IP publication in kube-apiserver for minutes; node-local IAM proxies cannot map source Pod IPs to IAM roles during that gap, failing every newly scheduled pod's cloud API authentication despite pods being healthy."
     proof: "Zalando Continuous Delivery Platform June 11, 2019 incident (~1 hour build outage): cluster rescaling consolidated CI builder pods onto 1 node, where rapid pod creation/deletion saturated kubelet's default --kube-api-qps=5 limit, delaying Pod IP status updates for minutes and starving kube2iam AWS IAM credential lookups until QPS was raised to 50."
     src: https://k8s.af/
@@ -196,7 +242,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When rolling out Kubernetes Pod Priority and Preemption into shared clusters hosting stateful quorum services.
+    cue: "StatefulSet pods show Priority: 0 on kubectl get pods while a PR introduces a nonzero PriorityClass marked globalDefault: true."
     forbid: NEVER enable a nonzero globalDefault PriorityClass before all existing stateful production workloads have been assigned and rolled out with higher PriorityClasses.
+    unless: Every stateful quorum pod already runs with an explicitly higher PriorityClass rolled out across all replicas before globalDefault is created.
+    instead: Assign and roll out higher PriorityClasses to all stateful quorum workloads first, verifying zero priority-0 pods remain before enabling globalDefault.
     why: Pre-existing pods retain priority 0 while any newly scheduled pod—and every ReplicaSet replacement spawned after preemption—inherits the nonzero globalDefault priority and preempts remaining un-upgraded stateful pods, igniting a self-reinforcing preemption storm that destroys Dynamo/DHT write quorums.
     proof: "Grafana Labs Hosted Prometheus (Cortex) July 19, 2019 outage (26 minutes): deploying globalDefault medium priority before production Cortex Ingesters (4 cores, 15GB RAM) received high priority caused new Ingesters to preempt production Ingesters; ReplicaSet replacements inherited medium priority and preempted the remaining Ingesters in a chain reaction, breaking 3-way DHT write quorums and driving >10x auth-proxy OOM retry traffic."
     src: https://k8s.af/
@@ -208,7 +257,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When recovering multi-pod StatefulSets after persistent-volume attachment failures or storage outages leave a lower-ordinal pod stuck.
+    cue: One stuck volume attach on pod-2 leaves pods 3 through N stuck in Terminating or absent from kubectl get pods for hours during a storage incident.
     forbid: NEVER deploy quorum-based distributed databases in Kubernetes StatefulSets using the default OrderedReady podManagementPolicy.
+    unless: The application strictly requires sequential ordinal initialization (e.g., single-leader primary bootstrap) and cannot tolerate parallel startup.
+    instead: "Set podManagementPolicy: Parallel on StatefulSets for quorum-tolerant databases so healthy higher-ordinal replicas recover independently."
     why: "OrderedReady enforces sequential ordinal startup and blocks all higher-ordinal pods until pod N becomes Ready; a single unavailable volume on pod #2 permanently stalls recovery of pods #3..K, preventing a quorum-tolerant database from serving on K-1 healthy replicas."
     proof: "Grafana Labs December 7-8, 2019 outage (6-23 hours, up to 20% query failures): after GCP SSD degradation crashed Cassandra StatefulSet pods, pod #2 could not reattach its volume; OrderedReady blocked all subsequent pods from starting until the StatefulSet was deleted and recreated with Parallel podManagementPolicy."
     src: https://grafana.com/blog/how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/
@@ -220,7 +272,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When high-churn controllers, CronJobs, or OIDC AuthRequest CRDs grow etcd MVCC history toward the default 2 GiB --quota-backend-bytes cap.
+    cue: df -h shows ample disk free and /health returns true while etcdctl alarm list reports NOSPACE and control-plane writes fail.
     forbid: NEVER rely on physical disk-free alerts or etcd /health checks to catch MVCC quota exhaustion, nor skip defrag and alarm disarm after etcdctl compact.
+    unless: Automated periodic compaction keeps MVCC database size under 50% of --quota-backend-bytes and etcd_server_has_leader/alarms are actively alerted.
+    instead: Alert on etcd mvcc_db_total_size_in_bytes approaching --quota-backend-bytes, automate compaction + defrag, and disarm NOSPACE alarms after cleanup.
     why: Deleting Kubernetes objects appends new MVCC revisions rather than reclaiming BoltDB space; reaching the 2 GiB logical quota triggers NOSPACE and locks the control plane read-only despite free OS disk and historical /health true responses, and compact alone neither shrinks the DB file nor clears the write lock without sequential defrag and explicit alarm disarm.
     proof: "etcd issue #8207 (demonstrating etcd returning {\"health\": \"true\"} while rejecting writes with mvcc: database space exceeded at quota) and Fullstaq June 2019 Dex AuthRequest postmortem (0.5 GiB of Dex AuthRequests in etcd caused List/Namespace-delete reconciliation loops to spike master load to 60 and lock out authentication)."
     src: https://github.com/etcd-io/etcd/issues/8207
@@ -232,7 +287,10 @@ walls:
     proof_mode: code_provable
     harness: exploit_poc_repro
     if: Designing web framework middleware recursion guards that pass state across subrequests via HTTP headers when applications can run both behind a managed edge and self-hosted.
+    cue: Framework middleware checks a plain external HTTP header string (x-middleware-subrequest) to bypass execution without verifying cryptographic signatures.
     forbid: NEVER rely on an internal HTTP recursion-guard header inside application middleware unless the framework itself cryptographically signs it or cannot be deployed without an edge proxy stripping it.
+    unless: All network paths into the app pass strictly through an edge proxy verified to strip the internal header before reaching the server.
+    instead: Track middleware recursion depth in-process per request context, or HMAC-sign internal subrequest headers with an ephemeral per-boot secret.
     why: Assuming an upstream edge proxy always strips internal headers breaks security invariants in self-hosted topologies, letting untrusted requests forge the loop-breaker header to bypass auth middleware.
     proof: "Vercel Postmortem on Next.js Middleware Bypass (CVE-2025-29927, March 25, 2025): external clients could supply the internal x-middleware-subrequest recursion-prevention header to skip middleware execution on self-hosted Next.js standalone apps, whereas Vercel's edge proxy stripped it."
     src: https://vercel.com/blog/postmortem-on-next-js-middleware-bypass
@@ -244,7 +302,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Managing Linux container or dyno host networking stacks where CNI plugins or custom boot scripts install host routing rules outside systemd .network files.
+    cue: Overlay routes installed only by rc.local or cloud-init disappear immediately after unattended-upgrades restarts systemd-networkd.
     forbid: NEVER configure container or overlay routing rules solely via boot-time init scripts while permitting unattended OS updates to restart `systemd-networkd` mid-lifecycle.
+    unless: Routing rules are managed declaratively inside /etc/systemd/network/*.network files or an active daemon reconciles netlink rules continuously.
+    instead: Persist overlay routes in systemd .network configs or set ManageForeignRoutes=false, and hold systemd-networkd restarts out of unattended OS updates.
     why: "Newer systemd-networkd versions purge unmanaged \"foreign\" kernel routes upon daemon restart, silently blackholing pod-to-pod and outbound traffic on otherwise healthy running hosts until a full re-bootstrap or manual route re-injection occurs."
     proof: "Heroku Global Outage (June 10, 2025, 06:00 UTC): an unintended vendor OS update restarted systemd-networkd across production hosts, causing systemd to flush \"foreign\" container/dyno routing rules that were only applied on boot and severing routing for up to 24 hours."
     src: https://www.heroku.com/blog/summary-of-june-10-outage/
@@ -256,7 +317,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When configuring Raft-backed topology managers across multi-datacenter relational database clusters
+    cue: Orchestrator Raft quorum spans 3 regions while database health checks have short <30s failover timers and apps hardcode same-region read/write pools.
     forbid: NEVER place automated database-failover consensus quorums across regions where a sub-minute network partition triggers promotion before the application tier can tolerate cross-region write latency
+    unless: The application tier is architected for multi-region write latency and split-brain fencing prevents divergent writes during cross-region partitions.
+    instead: Keep automated Raft failover quorums inside single-region AZs and require explicit human operator confirmation before any cross-region promotion.
     why: Remote quorum nodes outvote an isolated primary site within seconds and promote remote primaries; once connectivity heals, both sites hold un-replicated divergent writes, making safe failback impossible and forcing multi-terabyte restores from remote blob storage.
     proof: "GitHub October 21, 2018 Post-Incident Analysis: a 43-second 100G optical outage at 22:52 UTC allowed US West and public-cloud Orchestrator nodes to form Raft quorum and fail over MySQL primaries to US West; East Coast apps could not sustain cross-country write latency and divergent writes blocked safe failback, causing 24 hours 11 minutes of degradation."
     src: https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/
@@ -268,7 +332,10 @@ walls:
     proof_mode: code_provable
     harness: sql_db_repro
     if: When rolling out fine-grained permissions across sharded databases whose catalog metadata feeds downstream proxy artifacts
+    cue: "Config-generation SQL runs 'SELECT ... FROM system.columns' without a 'WHERE database =' clause feeding a fixed-capacity array in edge proxies."
     forbid: NEVER grant read visibility on database system-catalog tables without auditing downstream config generators that query catalog metadata without explicit database or schema filters
+    unless: Every catalog query specifies an explicit schema filter and downstream config parsers fail safe on unexpected row counts by retaining last-good config.
+    instead: Always filter system-catalog metadata queries by explicit database/schema predicates, and add bounds checks or dynamic allocation in proxy parsers.
     why: Exposing underlying shard metadata causes unqualified system.columns queries to return duplicate rows; if a downstream proxy preallocates a fixed-size memory limit for that artifact, a benign permissions security improvement silently triggers global runtime panics.
     proof: "Cloudflare Outage Postmortem (November 18, 2025, 11:20-17:06 UTC): making ClickHouse r0 shard metadata explicitly visible at 11:05 UTC caused an unqualified SELECT on system.columns to double Bot Management feature rows past FL2's 200-feature preallocation limit (~60 normal), panicking fl2_worker_thread globally with HTTP 5xx."
     src: https://blog.cloudflare.com/18-november-2025-outage/
@@ -280,7 +347,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When designing edge POPs that automatically withdraw BGP anycast prefixes upon losing connectivity to backend datacenters
+    cue: Edge health monitors tie BGP route announcements directly to internal backbone reachability with zero minimum-healthy-POP floor.
     forbid: NEVER couple authoritative DNS edge BGP advertisements to full-mesh datacenter reachability without a minimum-quorum circuit breaker
+    unless: BGP withdrawal requires local POP failure plus an external peer quorum confirming central datacenters remain globally reachable.
+    instead: Add a global minimum-BGP-advertisement circuit breaker and serve cached/static authoritative DNS records locally during backend datacenter partitions.
     why: Localized health-check withdrawal logic treats a total backbone partition as isolated POP failure, causing every edge POP simultaneously to pull its DNS routes—making operational authoritative name servers unreachable worldwide and breaking all name resolution.
     proof: "Facebook (Meta) Oct 4, 2021 global outage (~6 hours): after a backbone command severed inter-DC links, healthy edge DNS servers declared themselves unhealthy and withdrew BGP routes globally, vanishing facebook.com from the internet (Meta Engineering, Oct 5, 2021)."
     src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
@@ -291,7 +361,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When deploying network configuration changes across heterogeneous data centers where a small fraction of sites carries disproportionate global traffic.
+    cue: Deployment rings group all small edge PoPs into stages 1-3 while deferring 100% of Multi-Colo spine data centers to the final batch.
     forbid: NEVER exclude high-traffic core architectural tiers (such as Multi-Colo PoP spine topologies) from early canary stages of a staggered network rollout.
+    unless: Architecture across canary and final-stage sites is strictly identical in spine topology, traffic profile, and BGP/router hardware.
+    instead: Include at least one representative of every core architectural tier (including high-traffic MCP spine PoPs) in early canary rollout rings.
     why: Omitting the core topology until the final rollout step prevents early canaries from catching spine-specific regressions; when the change finally hits all spines together, 4% of locations can knock out 50% of global HTTP requests.
     proof: Tom Strickx and Jeremy Hartman (Cloudflare June 21, 2022 outage postmortem) noting the stagger policy omitted Multi-Colo PoP (MCP) data centers until the final step, impacting 19 sites carrying 50% of global HTTP requests.
     src: https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/
@@ -302,7 +375,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Hosting private or custom PyPI-compatible wheel repositories on object storage like AWS S3
+    cue: Poetry or pip dependency resolution aborts with HTTP 403 Forbidden errors when probing optional wheel metadata files in a private S3 PyPI index.
     forbid: NEVER serve a PEP 503 Python package index from S3 with s3:ListBucket disabled such that nonexistent files return HTTP 403 instead of 404
+    unless: The bucket policy grants s3:ListBucket or an edge proxy intercepts S3 AccessDenied responses on missing keys and returns HTTP 404.
+    instead: Grant public/client s3:ListBucket permission on S3 index prefixes or front S3 with CloudFront/API rules rewriting nonexistent-key 403s to HTTP 404.
     why: Package resolvers such as Poetry expect HTTP 404 when probing nonexistent resources or optional metadata; returning HTTP 403 because s3:ListBucket is omitted causes resolution to fail instead of treating the resource as absent.
     proof: "PyTorch issue #76557 (Pip packaging and publishing improvements in pytorch wheels for better integration with poetry, item 3)"
     src: https://github.com/pytorch/pytorch/issues/76557
@@ -313,7 +389,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Cleaning up interim DNS/traffic-manager topologies or migrating hybrid-identity SSO endpoints between A and CNAME records
+    cue: Drift automation flags an SSO hostname for deletion while remediation plans swap the missing A record for a Traffic Manager CNAME.
     forbid: NEVER decommission legacy DNS records based on drift-detection checks alone or substitute a CNAME record for an A record on Kerberos-authenticated endpoints
+    unless: Endpoint uses pure bearer/OIDC tokens with zero Kerberos SPN canonicalization, and passive query logs confirm zero traffic for 30+ days.
+    instead: Verify live traffic and DNS query telemetry before deleting records, and restore Kerberos endpoints strictly as A/AAAA records rather than CNAMEs.
     why: Drift detectors can misclassify active dependencies as orphaned, and Kerberos clients canonicalize CNAME targets when constructing Service Principal Names (SPNs), causing partial 403 authentication failures even after DNS resolution appears restored.
     proof: "Microsoft Entra ID Incident TMS9-J_8 (Feb 25–26, 2025): IPv6 cleanup deleted an active Traffic Manager and DNS record for autologon.microsoftazuread-sso.com at 16:42 UTC after a drift-check defect marked it unused; restoring it via a CNAME at 18:35 UTC left 6% of Kerberos clients failing SPN construction with 403s/timeouts for 6.5 extra hours until an exact A-record rollback at 01:05 UTC."
     src: https://azure.status.microsoft/en-us/status/history/?trackingId=TMS9-J_8
@@ -324,7 +403,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running fleet-wide security assessments, telemetry probes, or diagnostic scans across storage or compute hosts guarded by fail-safe health interlocks
+    cue: Security or telemetry tooling carries an SDP bypass flag justified solely by read-only labels while touching host-agent endpoints.
     forbid: NEVER exempt read-only operational or security scans from ring-based Safe Deployment Practices when they interact with host-level agents coupled to fail-safe node eviction interlocks
+    unless: The scan targets hosts completely decoupled from fail-safe node eviction interlocks in an isolated non-production test cell.
+    instead: Route all fleet scans through regional SDP canary rings with automatic health-gate aborts before expanding beyond the pilot fault domain.
     why: Scans that do not mutate infrastructure can still exercise un-tested host-agent code paths simultaneously across every region; when paired with fail-safe node-isolation interlocks, an un-ringed global scan turns into a synchronous multi-region capacity outage.
     proof: "Azure Storage Multi-Region Incident YG6T-SK8 (Dec 13–14, 2026): an authorized internal security scan bypassed Safe Deployment Practices because it modified no infrastructure, triggering a day-one latent Host Agent defect across 57 Azure regions at 17:20 UTC; because the platform takes storage servers offline whenever Host Agent crashes, up to 10% of storage nodes per region went offline for up to 18.5 hours until 11:55 UTC Dec 14."
     src: https://azure.status.microsoft/en-us/status/history/
@@ -335,7 +417,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Pre-staging new network switches in active-active central-bank or payment backbone data centers ahead of a scheduled weekend activation.
+    cue: Pre-stage runbooks modify aggregation-capable switches across active-active pairs during normal traffic hours assuming disabled ports isolate faults.
     forbid: NEVER apply preparatory configuration parameters to live network-fabric switches—even with target ports disabled—without checking vendor defect advisories across the switch-pair aggregation protocol.
+    unless: The target switch is physically disconnected from all control-plane, management, and peer-aggregation links during pre-staging.
+    instead: Query vendor PSIRT and unpublished field defect advisories for the switch-pair firmware before staging config on any connected fabric node.
     why: Switch pairs coupled by control-plane aggregation protocols can propagate an undocumented configuration bug even when data ports are disabled, causing coupled switches to lose peer aggregation and simultaneously knocking out both primary and secondary sites within the same region.
     proof: "ECB OMG TARGET2 Postmortem (Dec 17, 2020, Slide 7) & Deloitte Review (Jul 2021, Para. 48): On Oct 23, 2020, a preparatory config parameter applied to 4CBnet-NG switches with ports logically disconnected and disabled triggered a vendor bug (known since May 2020, absent from manuals/release notes), collapsing switch aggregation across both German sites (~11h outage; intra-region failover infeasible after 4h)."
     src: https://www.ecb.europa.eu/paym/groups/pdf/omg/2020/202012/2020-12-17_item_2_3_TARGET2_incident_on_23_October_2020.pdf
@@ -346,7 +431,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When distributing dynamic signatures, heuristics, or config tables consumed before userspace networking starts.
+    cue: Content pipelines push uncompiled rule files to kernel drivers on a fast-track channel that bypasses binary release gates.
     forbid: DO NOT exempt data-only or heuristic content updates from health-gated canary rings when the payload is parsed inside an early-boot kernel driver.
+    unless: The payload is parsed strictly in userspace after network recovery services and out-of-band rollback agents are online.
+    instead: Stage early-boot kernel data updates through sequential canary rings with automated boot-success health checks and a safe-mode fallback parser.
     why: A simultaneous global push detonates the entire fleet before telemetry or rollback signals can halt distribution, and crashing during early kernel boot traps endpoints in an offline reboot loop that prevents them from fetching the server-side revert.
     proof: "CrowdStrike Channel File 291 RCA (July 19, 2024): Rapid Response Content bypassed staged ring rollouts; although CrowdStrike reverted Channel File 291 in 78 minutes (04:09 to 05:27 UTC), ~8.5M Windows machines crashed in CSAgent.sys before networking initialized."
     src: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
@@ -357,7 +445,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When hardening physical datacenters and designing BGP health-check withdrawals alongside automated backbone capacity tools
+    cue: Bastion SSH, internal DNS resolvers, and facility badge controllers all share ASN routes or SSO endpoints hosted on the core backbone.
     forbid: NEVER couple out-of-band recovery tooling, internal DNS, and physical facility access controls to the same global backbone or identity plane managed by automated maintenance commands
+    unless: The facility operates a locally cached, network-independent break-glass credential vault and hardwired serial console matrix.
+    instead: Host out-of-band console planes, emergency DNS, and badge-access auth on physically isolated circuits independent of the production BGP backbone.
     why: A buggy command-audit check disconnecting the backbone causes edge DNS servers to withdraw BGP routes as unhealthy, destroying remote access and internal debug tools while anti-intrusion hardening delays onsite remediation during accidental self-inflicted outages.
     proof: "Meta Engineering Outage Details (October 4, 2021): an audit-tool bug failed to block a backbone maintenance command that disconnected all global data centers; authoritative DNS servers withdrew BGP routes, breaking internal diagnostic tools and out-of-band access while physical/router security hardening slowed onsite engineers restoring tens-of-megawatt-dipping sites."
     src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
@@ -368,7 +459,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When retiring a production execution path or introducing a new routing flag across multi-node trading or service clusters.
+    cue: Feature-flag enums reuse old numeric slots while commented-out or unreferenced legacy switch branches still compile into production binaries.
     forbid: NEVER repurpose a production feature flag or configuration bit while dormant legacy code bound to that flag remains on any deployable binary or host.
+    unless: Every deployable host runs a manifest checksum gate that rejects startup if any deprecated handler remains linked in the binary.
+    instead: Delete dead code paths and retire legacy flag values permanently before allocating fresh, previously unused flag identifiers for new features.
     why: If any host fails to receive the updated binary during rollout, requests carrying the repurposed flag silently invoke the unmaintained legacy routine whose invariants (such as cumulative share-fill termination) have rotted across intermediate refactors.
     proof: "Knight Capital (2012, SEC Release No. 34-70694): Knight retired \"Power Peg\" in 2003 without deleting it, moved cumulative fill-tracking earlier in SMARS in 2005 without retesting Power Peg, and in July 2012 repurposed its flag for NYSE RLP; failing to deploy to 1 of 8 SMARS servers caused 212 retail orders to spawn >4M executions (397M shares, >$460M loss in 45 minutes)."
     src: https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf
@@ -379,7 +473,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When architecting datacenter remote recovery paths, SSO-gated tools, and physical security badge/console access systems
+    cue: Runbooks for backbone outages require VPN login or internal wiki lookups hosted on the same corporate domain routes they are meant to fix.
     forbid: NEVER route out-of-band router management, credential portals, or physical datacenter access controls over the production DNS or backbone plane
+    unless: Onsite engineers have verified offline hardware tokens and direct serial console access that never query internal SSO or DNS.
+    instead: Provision independent LTE or dedicated carrier out-of-band consoles and local offline emergency access keys decoupled from production DNS and BGP.
     why: A simultaneous BGP and DNS collapse severs remote out-of-band consoles and internal debugging tools at once; high-security physical access and router modification lockdowns then delay onsite recovery while emergency bypass protocols are activated.
     proof: "Facebook (Meta) Oct 4, 2021 outage: Meta confirmed primary and out-of-band network access failed and total DNS loss broke internal diagnostic tools, forcing onsite travel where physical and router hardening delayed recovery during the ~6-hour blackout."
     src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
@@ -390,7 +487,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When reconnecting hyperscale datacenters whose electrical load dropped by tens of megawatts during a prolonged network partition
+    cue: Power telemetry shows multi-megawatt load drops across isolated sites while external clients queue synchronized exponential-backoff retries.
     forbid: DO NOT restore full external BGP or DNS traffic immediately after a multi-hour global blackout without staged load-shedding and throttling
+    unless: Facility electrical switchgear and cache tiers are statically provisioned to absorb 100 percent cold-cache step load instantaneously.
+    instead: Re-advertise BGP prefixes incrementally using edge rate limiters, gradual traffic-drain weights, and cache warm-up pacing synced with power teams.
     why: Cold caches combined with synchronized client retry storms create an instantaneous multi-megawatt electrical and compute step-load when routes return, risking power infrastructure trips and cascading server crashes.
     proof: "Facebook (Meta) Oct 4, 2021 outage: individual Meta datacenters recorded power dips in the range of \"tens of megawatts,\" requiring storm-drill traffic throttling upon BGP restoration to prevent electrical and cache crashes (Meta Engineering, 2021)."
     src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
@@ -401,7 +501,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When executing multi-phase core infrastructure upgrades or config cleanups where early deployment waves complete cleanly
+    cue: Change-management tooling auto-approves high-impact core ACL edits simply because earlier leaf-node rollout waves reported zero errors.
     forbid: NEVER let automated change-risk algorithms downgrade later migration phases from High to Low based on prior phases succeeding
+    unless: The target phase alters only identical stateless leaf nodes proven structurally independent from core routing filters.
+    instead: Score risk independently per phase from the blast radius and criticality of each step, requiring lab replay before touching core routing ACLs.
     why: Success in earlier phases proves only that those specific targets lacked latent coupling, not that later steps are benign; auto-downgrading Phase 6 to Low strips mandatory lab validation right before modifying load-bearing routing filters.
     proof: "Rogers Communications July 8, 2022 outage (CRTC-commissioned Xona Partners executive summary): Phases 1–5 succeeded without incident, so Rogers' risk algorithm downgraded Phase 6 to \"Low\" risk, bypassing lab testing and high-scrutiny approvals for the ACL deletion."
     src: https://surfingcomplexity.blog/2024/07/06/quick-takes-on-rogers-network-outage-executive-summary/
@@ -412,7 +515,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing global Active Directory topology or assuming multi-region DC peering guarantees survivability against destructive malware
+    cue: Disaster-recovery architecture diagrams list multi-region domain controllers as the sole directory backup with zero offline media.
     forbid: NEVER treat synchronous multi-site Active Directory replication as disaster-recovery backup without an air-gapped golden-forest copy
+    unless: Domain controllers run strictly read-only replicas isolated behind hardware write-blockers with an uncoupled offline authority.
+    instead: Maintain an air-gapped, immutable golden-forest Active Directory backup tested regularly with isolated bare-metal forest recovery drills.
     why: Automated multi-master directory replication propagates destructive state changes across every online domain controller within minutes, turning high-availability redundancy into a single correlated failure domain unless an immutable offline copy exists.
     proof: "In June 2017, NotPetya propagated across Maersk's ~150 replicating domain controllers simultaneously, wiping 45,000 PCs, 4,000 servers, and 2,500 applications; only one offline DC in Ghana spared by a local power outage enabled a 10-day manual rebuild."
     src: https://www.cyvalent.lu/en/advent/5
@@ -423,7 +529,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating multi-tenant cloud identity planes with legacy consumer/enterprise key overlap and tiered security logging paywalls
+    cue: Key-rotation scripts publish new signing keys without actively purging expired certificates or alerting on cross-issuer validation hits.
     forbid: NEVER leave deprecated signing keys unrevoked in cloud keystores or restrict critical identity audit telemetry to premium license tiers
+    unless: Legacy keys are isolated in a hardware-enforced, tenant-scoped verification pool that rejects cross-issuer token signatures.
+    instead: Cryptographically purge expired signing keys from all keystores at rotation and include baseline identity audit logs across every tenant tier.
     why: Residual trust in expired or cross-scope signing keys allows token forgery across tenant boundaries, while paywalling essential audit logs prevents defenders from detecting forged-token access across affected tenants.
     proof: The 2024 DHS/CISA CSRB review of the Summer 2023 Microsoft Exchange Online intrusion (Storm-0558) found an unrevoked legacy MSA signing key enabled forged tokens across 22 organizations (~60,000 State Department emails), detected only because an agency held Purview Audit Premium logs.
     src: https://www.cisa.gov/resources-tools/resources/CSRB-Review-Summer-2023-MEO-Intrusion
@@ -434,7 +543,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running bulk cleanup or legacy-app deprecation scripts against multi-tenant cloud control-plane deletion endpoints.
+    cue: Maintenance scripts pass bare untyped string IDs to bulk delete APIs without displaying resource type or affected tenant counts first.
     forbid: NEVER expose maintenance deletion APIs that accept parent tenant site IDs and child application IDs interchangeably without type guards and dry-run diffs.
+    unless: Deletion endpoints enforce strongly typed UUID prefixes, explicit dry-run object-count diffs, and two-person approval above a low threshold.
     instead: Use strongly typed resource identifiers with prefix validation, enforce mandatory dry-run blast-radius previews with two-person approval, and replace immediate hard-deletes with a 14-day soft-delete quarantine.
     why: Synchronous database replication propagates unguarded control-plane hard-deletes across replicas instantaneously, and untyped ID lists allow a miscommunication between teams to escalate a per-app cleanup into mass tenant destruction.
     proof: "Atlassian April 5, 2022 outage: an Insight legacy-app deactivation script received customer site IDs instead of app IDs between 07:38–08:01 UTC, hard-deleting 883 sites belonging to 775 customers."
@@ -446,7 +557,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating multi-tenant cloud databases where automated backup restore tooling is built and tested only for isolated single-customer recoveries.
+    cue: GameDay disaster-recovery exercises always restore one synthetic sandbox customer and extrapolate fleet RTO assuming zero coordination overhead.
     forbid: DO NOT benchmark disaster-recovery RTO solely on single-tenant restore workflows when a shared script or control-plane bug can delete hundreds of tenants at once.
+    unless: Automated parallel bulk-restore pipelines are regularly load-tested to restore hundreds of concurrent tenants within the contractual RTO.
     instead: Build and stress-test automated parallel multi-tenant, multi-product orchestration tooling capable of concurrent container provisioning, DB snapshot stitching, and permission remapping under mass-outage load.
     why: Single-tenant manual recovery procedures serialize human coordination across container provisioning, database snapshots, and cross-product state stitching, causing RTO to scale linearly or worse with blast radius.
     proof: "Atlassian April 2022 Post-Incident Review: despite intact backups with <5 minutes of data loss, manual single-site DR tooling stretched recovery for 775 affected customers across 14 days (April 5 to April 18, 2022)."
@@ -458,7 +571,9 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Operating automated backup jobs whose asset corpus grows steadily toward fixed media or volume limits without independent alerting and restore tests.
+    cue: Backup logs and target archives share the same filesystem mount while restore scripts have not been run in over a quarter.
     forbid: NEVER write backup-failure alert logs to the same capacity-constrained storage system or skip periodic test restores from tape/object backups.
+    unless: Backup failures emit out-of-band alerts to an external monitoring sink and automated weekly restore drills verify file integrity.
     instead: Decouple alert/monitoring pipelines from backup storage volumes, enforce hard capacity alerts below media limits, and require automated periodic restore verification of full directory trees.
     why: Co-locating failure logs with exhausted backup volumes silences error reporting precisely when backups stop recording, leaving teams trusting stale partial archives until catastrophic data loss hits.
     proof: "Pixar Toy Story 2 (1998) incident: assets exceeded the 4 GB backup tape limit so backups quietly stalled while a full log volume suppressed error alerts; after rm -r -f * wiped ~90% of files, only Galyn Susman's home SGI copy saved the film."
@@ -471,6 +586,7 @@ walls:
     proof_mode: informal_only
     geo: global
     if: Enforcing blanket weekday deploy freezes or weekly release trains to minimize the number of production deployment events.
+    cue: Release-train PR queue tops 30+ merged commits across multiple teams while pre-deploy diff owners lose track of interactions.
     forbid: DO NOT ban Friday deployments by accumulating multi-week deployment freezes that bundle dozens of pull requests into one giant release batch.
     unless: Explicit peak-traffic commercial freeze windows (such as Black Friday retail freezes) entered only after code hardening and dedicated hotfix lanes.
     instead: Deploy tiny, incremental 1-to-2 PR batches continuously across the week with automated CI gates and feature flags decoupling deploy from user release.
@@ -486,6 +602,7 @@ walls:
     geo: global
     role: sre_dba_sysadmin
     if: Running high-throughput microservices in Kubernetes clusters making frequent external FQDN calls
+    cue: Latency histogram spikes cleanly at 5,000 ms buckets while nf_conntrack drop counters climb and CoreDNS CPU stays flat.
     forbid: NEVER scale out CoreDNS blindly during 5-second Kubernetes DNS timeout spikes or leave high-QPS pods on default ndots:5 UDP lookups.
     unless: Low-QPS clusters communicating almost exclusively with short unqualified intra-namespace Kubernetes service names.
     instead: Deploy NodeLocal DNSCache (upgrading cache misses to TCP), tune pod dnsConfig to ndots:2 or ndots:1 (or use trailing dots on FQDNs), and alert on node_nf_conntrack_entries exceeding 80% of nf_conntrack_max.
@@ -501,6 +618,7 @@ walls:
     geo: global
     role: sre_dba_sysadmin
     if: Configuring client/worker retry policies against shared databases, queues, or internal APIs
+    cue: Dependency RPS graphs show sharp periodic sawtooth spikes at exact power-of-two intervals even after the upstream fault clears.
     forbid: NEVER deploy deterministic exponential backoff without random jitter and client retry budgets on production dependencies.
     unless: Idempotent single-client offline batch jobs with zero shared contention on downstream servers.
     instead: Use Full Jitter (sleep = rand(0, min(cap, base * 2^attempt))), cap retry amplification via token-bucket retry budgets, and pair with server-side load shedding.
@@ -516,6 +634,7 @@ walls:
     geo: global
     role: backend_db_engineer
     if: enabling TLS 1.3 or QUIC 0-RTT session resumption on API gateways, load balancers, or reverse proxies
+    cue: Gateway config enables 0-RTT early_data globally on routes handling POST/PUT writes with no anti-replay or idempotency key check.
     forbid: NEVER accept TLS 1.3 or QUIC 0-RTT early data on non-idempotent state-mutating endpoints (POST/PUT/DELETE payments or writes)
     unless: the endpoint is strictly idempotent or validated against globally synchronized single-use anti-replay caches before execution
     instead: restrict 0-RTT early data strictly to safe idempotent reads (GET/HEAD) and reject non-idempotent 0-RTT requests with HTTP 425 Too Early unless guarded by single-use anti-replay tokens
@@ -530,7 +649,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Kubernetes pods run spiky workloads with small fractional CPU limits such as 100m monitored by CFS throttling alerts.
+    cue: Application p99 latency spikes every 100ms while kubectl top pod reports 0m CPU utilization on low-limit containers.
     forbid: DO NOT rely on kubectl top pod average CPU readings to dismiss CPUThrottlingHigh alerts or set tight fractional CPU limits on bursty pods.
+    unless: Workloads are strictly steady-state single-threaded loops whose 100ms CFS period usage never exceeds the fractional quota.
+    instead: Inspect container_cpu_cfs_throttled_periods_total in Prometheus and either raise limits.cpu or remove CPU limits for latency-sensitive bursty pods.
     why: Spiky workloads can exhaust a low CPU limit inside individual Linux CFS quota periods and push container_cpu_cfs_throttled_periods_total above 25% over 15m (CPUThrottlingHigh), while coarse average CPU usage in kubectl top pod still reads 0m.
     proof: "DevOps.SE #6494 (kubernetes-mixin #108): pod with limits.cpu 100m and requests.cpu 25m reported 0m CPU in kubectl top pod while tripping CPUThrottlingHigh."
     src: https://devops.stackexchange.com/questions/6494/prometheus-alert-cputhrottlinghigh-raised-but-monitoring-does-not-show-it
@@ -542,7 +664,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Using a WaitForFirstConsumer StorageClass (e.g., ebs.csi.aws.com) with Cluster Autoscaler (v1.20 on k8s v1.19 EKS) when a node is scaled down before PV provisioning and attachment finish
+    cue: Pending Pods with WaitForFirstConsumer PVCs sit unscheduled after node scale-down while Cluster Autoscaler logs no scale-up triggers.
     forbid: DO NOT leave stale volume.kubernetes.io/selected-node annotations on unbound Pending WaitForFirstConsumer PVCs after Cluster Autoscaler deletes the target node
+    unless: Using Immediate volume binding mode or a Kubernetes release containing the upstream PV binder annotation-cleanup fix.
+    instead: Clear stale volume.kubernetes.io/selected-node annotations on Pending PVCs via a controller or drain hook whenever target nodes are terminated.
     why: persistent-volume-binder annotates the unbound Pending PVC with volume.kubernetes.io/selected-node pointing to the scheduled node, and that annotation is never cleared if Cluster Autoscaler deletes the node before the PV is provisioned and attached. Cluster Autoscaler then treats the Pod/PVC as bound to a non-existent node, refuses to scale up a replacement node, and leaves the Pod permanently Pending until the annotation is manually deleted.
     proof: "kubernetes/kubernetes#100485: on AWS EKS v1.19.6 with ebs.csi.aws.com and cluster-autoscaler v1.20, deleting node ip-10-0-92-212.ec2.internal before PV provisioning completed left volume.kubernetes.io/selected-node intact on the Pending PVC, deadlocking scale-up until manual annotation removal."
     src: https://github.com/kubernetes/kubernetes/issues/100485
@@ -554,7 +679,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Protecting downstream services from retry amplification during partial or transient error spikes.
+    cue: Traffic graphs after a brief downstream blip show sharp sawtooth oscillations as clients flip simultaneously between open and half-open circuits.
     forbid: DO NOT rely on coarse client-side circuit breakers that add hard modal cutoffs when local token-bucket retry throttling can be used.
+    unless: The downstream dependency exhibits non-recoverable hard failures where fast fail-closed isolation protects stateful upstream transactions.
+    instead: Implement client-side adaptive retry token buckets that deduct tokens on retry attempts and cap retry volume smoothly once the bucket drains.
     why: Traditional circuit breakers introduce hard-to-test modal state transitions and significantly prolong outage recovery times, whereas a local retry token bucket smoothly throttles retries down to a fixed rate once tokens deplete.
     proof: "Marc Brooker, \"Timeouts, retries, and backoff with jitter\" (AWS Builders' Library), noting AWS adopted local token-bucket retry throttling in the AWS SDK in 2016 to avoid circuit-breaker modal recovery delays."
     src: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
@@ -566,7 +694,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Building retry classification logic around HTTP status codes for APIs backed by asynchronously propagating state.
+    cue: Newly created resource IDs immediately return 404 Not Found on follow-up API calls during periods of elevated replication lag.
     forbid: NEVER assume every HTTP 4xx client error is permanently non-retryable in eventually consistent distributed systems.
+    unless: The backing store provides strict linearizable read-after-write consistency across every replica serving the endpoint.
+    instead: Classify only deterministic validation errors as fatal and allow bounded jittered retries on transient 404 or precondition 4xx responses.
     why: Eventual consistency blurs the boundary between client and server errors—a request rejected as a 4xx client error before state finishes propagating can succeed moments later on retry once the state converges.
     proof: "Marc Brooker, \"Timeouts, retries, and backoff with jitter\" (AWS Builders' Library), noting eventual consistency causes apparent 4xx client errors to become valid successes after state propagation."
     src: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
@@ -578,7 +709,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Adding jitter to recurring host-level cron or timer workloads to smooth downstream load spikes.
+    cue: Downstream latency spikes hit randomly across hours with no correlation to cron logs, making root-cause reproduction impossible.
     forbid: DO NOT use purely random per-run jitter on scheduled periodic host tasks when consistent host-keyed jitter is possible.
+    unless: The periodic job deliberately tests randomized concurrency interleavings in chaos or fuzzing environments.
+    instead: Derive deterministic per-host timer offsets by hashing each host identifier so fleet load stays spread yet individual spikes remain repeatable.
     why: Fresh random offsets on every run make overload events and race conditions appear at random times, destroying the repeatable temporal patterns engineers rely on to diagnose and isolate root causes.
     proof: "Marc Brooker, \"Timeouts, retries, and backoff with jitter\" (AWS Builders' Library), explaining Amazon's practice of using consistent per-host jitter on scheduled work so overload patterns remain debuggable."
     src: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
@@ -590,7 +724,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When designing overload mitigation and backpressure policies for distributed services handling complex interdependent request graphs.
+    cue: Load tests show sudden throughput collapse or oscillation right at the queue-depth threshold where overload scheduling modes engage.
     forbid: DO NOT switch to a different request-handling or scheduling policy dynamically only when a distributed system enters overload.
+    unless: An emergency manual kill-switch sheds strictly non-essential batch traffic with hysteresis preventing rapid mode flapping.
+    instead: Use continuous, smooth backpressure mechanisms like LIFO queuing with per-request deadlines or proportional token buckets across all load levels.
     why: Changing policy only under overload introduces modal behavior whose state transitions are hard to reason about, creating abrupt regime shifts rather than predictable, smooth degradation.
     proof: "Marc Brooker (\"Metastability and Distributed Systems\") warning against changing policy during overload because \"modes are bad\" and introduce modal behavior that is hard to reason about."
     src: https://brooker.co.za/blog/2021/05/24/metastable.html
@@ -602,7 +739,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Adjusting database pool acquisition or RPC timeouts in production services with automated retry or restart loops
+    cue: Wait-queue depth on the database connection pool begins rising alongside client retry counters and pod liveness-probe restarts.
     forbid: NEVER tighten database connection acquisition timeouts during high-load periods without auditing downstream retry amplification and pool behavior
+    unless: Upstream callers disable automatic retries and liveness probes are decoupled from transient database pool wait times.
+    instead: Pair any pool-timeout reduction with exponential-backoff retry limits, load shedding, and staged rollout under realistic writer-DB contention.
     why: Shortening acquisition timeouts reduces tolerance for transient queue spikes; once latency crosses the tighter threshold, mass failures trigger retry storms and restarts that further degrade the database beyond recovery.
     proof: "PostHog Feature Flags Outage (2025-09-29): PR #38686 lowered DB connection timeout from 1s to 300ms just as writer DB load spiked from person ingestion, triggering immediate pool timeouts, crash loops, and a 108-minute outage."
     src: https://github.com/PostHog/post-mortems/blob/main/2025-09-29-flags-is-down.md
@@ -614,7 +754,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When running latency-sensitive Go services (Go 1.8–1.10+ runtimes) backed by large, long-lived in-memory LRU caches of mutable structs.
+    cue: Telemetry exhibits clockwork p99 latency and CPU spikes exactly every 120 seconds despite near-zero heap allocation rates.
     forbid: NEVER store tens of millions of heap-allocated pointer objects in an in-memory Go cache expecting low allocation rates or GOGC tuning to eliminate periodic latency spikes.
+    unless: The cache contains purely primitive non-pointer keys and values or sits on a Go runtime using zero-pointer arena segments.
+    instead: Store cache entries in flat value arrays, off-heap byte slabs, or a non-GC language like Rust to eliminate pointer-graph scanning during GC cycles.
     why: Go forces a full garbage collection at least every 2 minutes regardless of heap growth (`GOGC`) and must scan the entire live pointer graph of the LRU cache to verify reachability—producing clockwork 2-minute CPU/tail-latency cliffs that force shrinking the cache and eating database-miss latency instead.
     proof: "Discord's Feb 4, 2020 engineering post (\"Why Discord is Switching from Go to Rust\"): the Go Read States service holding tens of millions of Read States in an LRU cache hit clockwork latency and CPU spikes every ~2 minutes despite near-zero allocations and GOGC tuning, because Go's forced 2-minute GC scanned the entire live cache until rewritten in Rust (raising cache size to 8M entries with microsecond averages)."
     src: https://discord.com/blog/why-discord-is-switching-from-go-to-rust
@@ -626,7 +769,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When provisioning GKE VPC-native (Alias IP) or VPC CNI node pools with default max-pods-per-node=110 for low-pod-density memory/CPU-heavy nodes.
+    cue: Cluster Autoscaler logs ScaleUpFailed IP space exhausted errors while cluster-wide running pod count is under 10 percent of subnet size.
     forbid: NEVER size VPC-native Kubernetes Pod CIDR ranges by dividing subnet IPs by expected running pods without factoring in per-node 2x power-of-two CIDR block pre-allocation.
+    unless: The secondary Pod subnet is sized with sufficient IP space to hold 2x max-pods-per-node multiplied by peak cluster node count.
+    instead: Lower max-pods-per-node on node pools to match actual density (e.g., 16-32) so GKE allocates smaller /26 or /27 per-node Pod CIDR blocks.
     why: GKE reserves a per-node subnet mask holding at least 2x max-pods-per-node (a /24 of 256 IPs for default 110 max pods) to avoid rapid IP reuse regardless of how few pods actually run on each node; a /16 subnet exhausts at 256 nodes and freezes Cluster Autoscaler while tens of thousands of IPs sit unused.
     proof: "Loveholidays February 2020 GKE outage: a /16 secondary Pod subnet (65,536 IPs) hit hard IP exhaustion at just 256 nodes (Cluster Autoscaler ScaleUpFailed: IP space of subnetwork exhausted) because GKE's default 110 max-pods-per-node pre-allocated a /24 (256 IPs) per node (65,536 / 256 = 256)."
     src: https://deploy.live/blog/when-gke-ran-out-of-ip-addresses/
@@ -637,7 +783,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Immediately after accidentally deleting a managed cloud database instance and finding no visible backups under that deleted resource in the console.
+    cue: Cloud console UI removes backup tabs simultaneously with instance termination despite documented multi-day retention SLAs.
     forbid: "Do not assume a deleted managed database's backups are permanently erased merely because they disappear from the cloud provider's web console after instance removal."
+    unless: Automated deletion scripts explicitly invoked permanent backup-purge flags and the provider confirms physical snapshot erasure.
+    instead: Open an urgent cloud-provider support ticket immediately after accidental instance deletion to request hidden grace-period snapshot recovery.
     why: Some managed cloud providers detach or hide backup visibility in the customer console upon instance deletion while retaining the underlying snapshots for a grace period; assuming invisibility equals total loss prevents operators from escalating to cloud support for an intact backend restore.
     proof: "Speaker on the PGConf.EU 2026 panel \"Postgres On-Call Confessions: Worst Practices 101\" saw backups \"nowhere to be found\" in the console after deleting the managed instance, opened a support case, and was told by the provider: \"you still have the backups. We didn't delete them just yet. You cannot just see them,\" enabling full restoration in one hour."
     src: https://www.youtube.com/watch?v=ry2g6_aHpzw
@@ -648,7 +797,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When running Patroni-managed PostgreSQL high-availability clusters (which default to a 2-second heartbeat timeout) alongside `pg_stat_statements`.
+    cue: pg_stat_statements deallocations spike in Postgres logs right before Patroni emits heartbeat timeout warnings on healthy primaries.
     forbid: "Do not include Patroni's heartbeat query in `pg_stat_statements` tracking when running a Patroni version that supports excluding it."
+    unless: Running a Patroni version lacking heartbeat exclusion with pg_stat_statements disabled or isolated from lock-heavy workloads.
+    instead: Configure Patroni to exclude its heartbeat query from pg_stat_statements tracking or raise loop_wait and ttl safely above GC pause durations.
     why: "If Patroni's heartbeat query participates in `pg_stat_statements` recording, a hash-table garbage-collection freeze blocks the heartbeat beyond the 2-second timeout, causing Patroni to falsely declare the primary unresponsive and trigger an unnecessary mid-day failover."
     proof: "Henrietta Dombrovskaya at PGConf.EU 2026 (\"Postgres On-Call Confessions: Worst Practices 101\") notes that `pg_stat_statements` GC froze Patroni's 2-second heartbeat query and points out that later Patroni versions allow excluding the Patroni heartbeat from `pg_stat_statements`."
     src: https://www.youtube.com/watch?v=ry2g6_aHpzw
@@ -659,7 +811,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Upgrading or running Kubernetes 1.9.x (runc/libcontainer) or specifying --kernel-memory limits on Linux < 4.0 nodes experiencing pod create/delete churn
+    cue: Slab cache dentry/kmem counts climb monotonically across pod restarts until kubelet fails creating containers with ENOSPC errors.
     forbid: NEVER run Kubernetes 1.9.x or enable container kernel memory accounting on Linux kernels older than 4.0 (such as RHEL/CentOS 3.10.0-514.16.1.el7.x86_64)
+    unless: A patched distribution kernel backported the upstream cgroup kmem css_id leak fix and passed sustained pod-churn soak tests.
+    instead: Upgrade node Linux kernels to 4.18+ or run a Kubernetes and runc version that disables kernel memory accounting unless explicitly requested.
     why: "Kubernetes 1.9.0 removed the 'if d.config.KernelMemory != 0' guard in runc/libcontainer/cgroups/fs/memory.go, unconditionally calling EnableKernelMemoryAccounting(path). On unstable < 4.0 kernels like 3.10.0-514.16.1.el7.x86_64, kernel memory accounting leaks cgroup css_ids on container teardown; after > 65535/3 pod create/delete cycles, css_id exceeds 65535, kubelet reports 'cgroup no space left on device', containers/JVMs crash randomly, and the node hangs until restarted."
     proof: "kubernetes/kubernetes#61937: upgrading from k8s 1.6.4 to 1.9.0 on kernel 3.10.0-514.16.1.el7.x86_64 leaked cgroup css_ids past 65535 after >65535/3 pod cycles, triggering 'cgroup no space left on device', random JVM crashes, and node hangs requiring reboot."
     src: https://github.com/kubernetes/kubernetes/issues/61937
@@ -670,7 +825,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When copying a source directory containing both top-level files and nested subdirectories using a glob pattern in a Dockerfile COPY instruction.
+    cue: Container startup fails with missing relative path errors even though docker build logs show COPY files/* completed without warnings.
     forbid: NEVER use wildcard globs like COPY files/* /dest/ in a Dockerfile if you expect subdirectories inside the source directory to retain their folder structure.
+    unless: Flattening all subdirectory files directly into a single destination directory is the exact intended image layout.
+    instead: Pass the parent directory path directly (COPY files/ /dest/) instead of a wildcard glob so Docker preserves nested subdirectory layouts.
     why: Dockerfile COPY glob expansion descends into matched subdirectories and flattens their files directly into the destination directory (placing files/dir/dirfile1 at /test/dirfile1), silently destroying the expected directory hierarchy inside the image.
     proof: moby/moby#15858 (COPY files/* /test/ on Docker 1.8.0/1.8.1 copied files/dir/dirfile1..3 directly into /test/ alongside file1..3).
     src: https://github.com/moby/moby/issues/15858
@@ -681,7 +839,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When writing an allowlist-style .dockerignore (starting with * followed by ! negation patterns) to include files inside wildcarded subdirectories.
+    cue: Docker image builds shrink suspiciously fast and runtime tests report missing nested assets despite !*/* negation rules in .dockerignore.
     forbid: NEVER use directory wildcard exception patterns like !*/*.txt in a .dockerignore allowlist after a broad * exclusion rule.
+    unless: BuildKit or a newer Docker parser supporting double-star recursive glob exceptions (**/*.txt) is verified in CI.
+    instead: Enumerate explicit directory paths in .dockerignore exception lines (!recipes/*.txt) or switch from an allowlist to targeted exclusions.
     why: The .dockerignore parser does not support wildcard directory globs in exception rules, so !*/*.txt silently fails to re-include nested files such as ./recipes/cake.txt while explicit directory rules like !photos/*.jpeg succeed, omitting required files from the build context.
     proof: moby/moby#30018 (with * and !*/*.txt in .dockerignore, ./recipes/cake.txt is missing from the COPY . ./ image while !hi.txt and !photos/*.jpeg are preserved).
     src: https://github.com/moby/moby/issues/30018
@@ -692,7 +853,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Connecting a Linux host where systemd-resolved (e.g., systemd 232) controls /etc/resolv.conf to a VPN configured as the default gateway that pushes DNS servers via DHCP.
+    cue: resolvectl status lists the local ISP DNS server under the physical ethernet link even while default IP traffic routes through tun0.
     forbid: DO NOT assume configuring a VPN as the default IP gateway and pushing DNS via VPN DHCP prevents ISP DNS leaks under systemd-resolved.
+    unless: Systemd-resolved is disabled or a patched NetworkManager-systemd integration locks all DNS queries exclusively to the tun interface.
+    instead: Configure VPN up-scripts or NetworkManager to assign the VPN interface a higher-priority routing domain (~.) and verify via resolvectl status.
     why: Even though all IP packet traffic routes over the VPN tunnel, systemd-resolved continues sending DNS queries to the underlying ISP DNS server rather than the VPN-pushed DNS server, causing polluted, censored, or leaked resolution while operators assume full VPN isolation.
     proof: "systemd/systemd#6076 (Ubuntu 17.04, systemd 232: setting VPN as default gateway with DHCP-pushed DNS still routed domain name resolution to the ISP's polluted DNS server via systemd-resolved)."
     src: https://github.com/systemd/systemd/issues/6076
@@ -703,7 +867,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Running mount manually on a systemd host after hardware/power transitions (such as hibernation, undocking/redocking USB storage, or fstab device-timeout failures) left a .mount unit bound to an inactive .device unit.
+    cue: Manual mount exits 0 and shows in kernel logs, yet ls on the mountpoint immediately returns empty while journald logs Stopping mount unit.
     forbid: DO NOT trust a zero exit status from manual mount(8) when a stale or failed systemd .mount unit exists for that mountpoint.
+    unless: The filesystem is mounted onto a temporary directory that has no generated or fstab-derived systemd .mount unit.
+    instead: Run systemctl daemon-reload after hotplug or hibernation transitions and inspect systemctl status for the mount unit before trusting manual mounts.
     why: "The kernel mounts the filesystem and mount(8) exits 0, but systemd sees the mountpoint's generated .mount unit is BindsTo an inactive .device unit and silently unmounts the filesystem immediately afterward, leaving the mountpoint empty until systemctl daemon-reload is run."
     proof: "systemd/systemd#1741 (sudo mount /mnt/attorney/ succeeded in kernel EXT4-fs logs at 20:28:20, then systemd[1] logged 'Unit is bound to inactive unit dev-disk-by\\\\x2dlabel-attorney.device. Stopping, too.' and unmounted it until systemctl daemon-reload)."
     src: https://github.com/systemd/systemd/issues/1741
@@ -714,7 +881,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Configuring suspend-then-hibernate with any explicit HibernateDelaySec= timeout on hosts running systemd v253 or later.
+    cue: Laptops configured with HibernateDelaySec= suffer sudden cold boots and lost suspend state after long lid-closed intervals on low battery.
     forbid: NEVER set HibernateDelaySec= in systemd 253+ assuming low-battery emergency hibernation remains active as a safety net.
+    unless: The host runs on AC-only power or uses a fixed HibernateDelaySec= strictly shorter than the worst-case degraded battery suspend runtime.
+    instead: Omit HibernateDelaySec= in sleep.conf on systemd 253+ to retain automatic battery-drain estimation, or trigger hibernation via an independent UPS/ACPI daemon.
     why: "Setting HibernateDelaySec= to any value disables systemd's automated battery-drain estimate and low-battery hibernation trigger; if the configured delay exceeds remaining battery capacity during suspend, the system drains completely to power-off and loses state instead of hibernating."
     proof: "systemd/systemd#26498 (citing systemd v253 release notes: setting HibernateDelaySec= to any value disables automated battery-drain estimation and automated low-battery hibernation)."
     src: https://github.com/systemd/systemd/issues/26498
@@ -725,7 +895,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When running systemd-journald on Linux hosts where kernel auditing is intentionally disabled for performance or managed strictly by auditd.
+    cue: auditctl -s reports enabled=1 and audit messages flood dmesg or journald on hosts where auditd was deliberately stopped or masked.
     forbid: NEVER allow systemd-journald (via server_open_audit()) to enable the Linux kernel audit subsystem implicitly when auditd is disabled.
+    unless: Host security policy explicitly mandates continuous kernel syscall auditing via auditd across all workloads.
+    instead: Configure systemd-journald with Audit=no in journald.conf or mask systemd-journald-audit.socket so journald only reads audit if already active.
     why: Calling server_open_audit() activates kernel-level auditing even if the operator never enabled auditd, imposing syscall and audit overhead across the host; journald should only attach to the audit multicast group and listen when audit is already enabled.
     proof: "systemd/systemd#959 and Red Hat Bugzilla #1227379#c25 (Steve Grubb): journald's server_open_audit() forcibly enabled kernel auditing even when admins left audit off, rather than passively listening on the audit multicast group."
     src: https://github.com/systemd/systemd/issues/959
@@ -736,7 +909,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When operating high-throughput or latency-sensitive Linux nodes that require minimal kernel syscall overhead.
+    cue: Kernel perf profiles show unexpected audit_syscall_entry and audit_syscall_exit overhead on hosts without an active auditd daemon.
     forbid: DO NOT enable Linux kernel auditing even temporarily after boot on peak-performance or latency-critical production servers.
+    unless: Regulatory compliance requires full syscall audit logging and the latency budget already accounts for audit lock overhead.
+    instead: Boot latency-critical hosts with audit=0 on the kernel command line and mask systemd-journald-audit.socket to prevent runtime activation.
     why: Enabling the Linux kernel audit subsystem at runtime degrades system performance globally, and peak kernel performance cannot be guaranteed unless auditing remains disabled since boot and is never turned on.
     proof: "systemd/systemd#959 citing Red Hat Bugzilla #1227379#c25: \"enabling audit will slow the system down. If you want the highest performance of your system, audit must be disabled since boot and never turned on.\""
     src: https://github.com/systemd/systemd/issues/959
@@ -747,7 +923,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When running systemd-tmpfiles (version 256+) as root to reclaim disk space or clean up temporary directories.
+    cue: Administrators draft cleanup scripts calling systemd-tmpfiles --purge without trailing .conf file arguments to clear /tmp or /var/tmp.
     forbid: NEVER invoke sudo systemd-tmpfiles --purge without explicitly passing a target tmpfiles.d configuration file on the command line.
+    unless: Executing inside an isolated disposable build chroot specifically meant to wipe every tmpfiles-managed directory including user homes.
+    instead: Use systemd-tmpfiles --clean or --remove for routine cleanup, or pass an explicit single config path like /usr/lib/tmpfiles.d/tmp.conf to --purge.
     why: Invoking --purge without a specific config file runs across all tmpfiles.d/ definitions on the system; because tmpfiles.d also autocreates persistent data directories such as /home, unscoped --purge deletes user configs and data under /home instead of only temp files.
     proof: "systemd/systemd#33349 on systemd 256 (Debian Unstable, Linux 6.8.12-amd64): running \"sudo systemd-tmpfiles --purge\" to clean /var/tmp deleted a large portion of the user's /home directory."
     src: https://github.com/systemd/systemd/issues/33349
@@ -758,7 +937,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When manually cleaning /var/tmp or /tmp directories on systemd 256+ hosts using systemd-tmpfiles(8) CLI flags.
+    cue: Maintenance checklists confuse --purge with --clean after reading systemd-tmpfiles(8) without checking which tmpfiles.d entries create /home.
     forbid: DO NOT substitute systemd-tmpfiles --purge for --clean or --remove when attempting to prune stale files in /tmp or /var/tmp.
+    unless: Explicitly resetting an entire ephemeral container image where every C, d, v, and q tmpfiles.d entry should be erased.
+    instead: Invoke systemd-tmpfiles --clean to prune age-expired temp entries or --remove for boot-time directories rather than --purge.
     why: Unlike --clean (which enforces configured age limits) and --remove (which only clears D/R/r-marked paths lacking flock(2) locks), --purge unconditionally deletes every file and directory created by any tmpfiles.d/ entry, wiping persistent autocreated trees like /home.
     proof: "systemd/systemd#33349: user skimmed systemd-tmpfiles(8) in systemd 256 and ran --purge instead of --clean or --remove to clear /var/tmp, triggering deletion of /home configuration and data directories."
     src: https://github.com/systemd/systemd/issues/33349
@@ -769,7 +951,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Mitigating a live production failure caused by flag or protocol mismatch between newly updated servers and a subset of stale servers.
+    cue: Error telemetry originates exclusively from 1 out of N hosts running an older binary version while newly updated hosts behave normally.
     forbid: NEVER roll back healthy updated nodes to an older binary while live traffic already carries the new repurposed flags without first draining or rewriting that traffic.
+    unless: All ingress gateways actively strip or reject the repurposed flag from live requests prior to any binary rollback.
+    instead: Drain live traffic carrying the new flag or deploy the fixed new binary to the stale nodes rather than rolling back healthy nodes to old code.
     why: Removing the new binary from the healthy majority turns a localized 1/N blast radius into an N/N fleet-wide failure, because every node now interprets live incoming new-format flags through the legacy broken code path.
     proof: "SEC Release No. 34-70694 analysis (Quantt): During the Aug 1, 2012 Knight Capital outage, responders uninstalled the new RLP code from the 7 correctly updated SMARS servers, exposing all incoming flagged orders to the defective Power Peg logic across all 8 servers and compounding the >$460M loss."
     src: https://www.quantt.co.uk/resources/how-a-software-bug-destroyed-a-400m-firm-in-45-minutes
@@ -782,6 +967,7 @@ walls:
     geo: global
     role: backend_db_engineer
     if: enabling HTTP/3 (QUIC over UDP) on public internet edges or enterprise/mobile client APIs
+    cue: Mobile and enterprise clients show elevated UDP handshake timeouts and 20-second idle stream resets behind corporate NATs.
     forbid: DO NOT disable HTTP/2 TCP fallback or assume HTTP/3 QUIC eliminates all head-of-line stalls and middlebox packet drops
     unless: traffic is confined to controlled internal datacenter networks with verified UDP firewall and MTU guarantees
     instead: keep Alt-Svc fallback to HTTP/2 over TCP enabled, deploy DPLPMTUD path MTU discovery, and tune QUIC PING keep-alives shorter than 15-30s middlebox UDP timeouts

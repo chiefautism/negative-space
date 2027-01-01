@@ -1,5 +1,6 @@
 domain: maritime_naval_shipping
 pillar: 02-engineering-and-physical
+env: kind
 title: Naval Architecture & Shipping
 focus: Free surface effect, parametric rolling, bow-door capsizing & Vasa stability
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When reinforcing a Ro-Ro main deck for stacked LO-LO and electric-refrigerated containers while adding thousands of tons of iron-ore ballast.
+    cue: Draft marks sit noticeably deeper at lightship, scuppers run closer to sea level, and load-line margin shrinks after structural deck retrofits.
     forbid: DO NOT rely on massive fixed bottom ballast to offset heavy upper-deck container foundations without accounting for lost freeboard.
+    unless: Unless updated inclining experiments and Load Line calculations verify adequate remaining reserve buoyancy, freeboard, and immersion-angle margins.
+    instead: Re-run full intact and damaged stability inclining and load-line freeboard calculations after hull weight additions, adjusting deadweight limits or hull watertight closure ratings.
     why: Adding 4,875 tons of fixed bottom ballast alongside heavy main-deck steel foundations drives the hull deeper into the water, increasing maximum draft by over 2 feet, cutting freeboard, and bringing hull openings closer to the waterline.
     proof: "Brick Immortar on SS El Faro's 2006 Atlantic Marine conversion, where adding main-deck container foundations and 4,875 tons of iron-ore ballast increased draft over 2 ft and lowered hull openings closer to the waterline."
     src: https://www.youtube.com/watch?v=-BNDub3h2_I
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Deciding whether to shift ballast or flood opposite wing tanks in response to an unexplained static heel after damage or slack-tank transfer
+    cue: Vessel hangs steadily at a small unexplained list without off-center cargo shift, and sluggishly flops between port and starboard rolls in light swells.
     forbid: NEVER counterflood opposite intact compartments to level a heel before verifying that the vessel does not have negative GM at an angle of loll
+    unless: Unless stability computation confirms positive upright GM and the static list is caused strictly by off-center weight rather than negative GM.
+    instead: Eliminate free-surface effects first and lower KG by ballasting low centerline or already-low-side double-bottom tanks before attempting uprighting.
     why: At an angle of loll (KG > KM), transverse righting arm at upright is negative; shifting weight across the centerline forces the hull to snap past vertical onto its opposite loll angle or past downflooding immersion.
     proof: Naval stability analyses and damage-control engineering studies show that adding slack water to counterflood a negative-GM ship increases free-surface moment and lowers freeboard, driving violent flopping to the opposite side or immediate capsizing instead of uprighting.
     src: https://www.researchgate.net/publication/344064507_Chapter_7_Effect_of_free_surface_of_liquids_on_stability
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Designing or certifying main propulsion sump geometry and lube-oil pump intakes for vessels subject to severe storm rolling and sustained wind-induced heel
+    cue: Main lube-oil pressure fluctuates during prolonged heavy-weather rolls or sustained wind-heel headings despite normal cold-sump dipstick readings.
     forbid: NEVER place main propulsion lubricating-oil pump suction bellmouths asymmetrically off-center without baffling or dual-side pickups rated for sustained heavy heel
+    unless: "Unless dual redundant suction pickups or baffled deep-well sumps keep all intakes submerged across the vessel's full extreme-heel stability envelope."
+    instead: Locate lube-oil suction pickups on the sump centerline or install baffled dual-side suctions certified to remain submerged through maximum sustained storm heel angles.
     why: Even with full sump oil inventory, sustained list shifts the free surface laterally away from an off-center bellmouth, causing air ingestion, sudden lube-oil pressure trip, and total loss of propulsion precisely when steering into heavy seas is vital.
     proof: "NTSB/MAR-17/01 (SS El Faro, October 1, 2015): under a sustained starboard list calculated at 18 degrees or greater in Hurricane Joaquin, the starboard-biased main lube-oil pump bellmouth became unsubmerged, starving suction and tripping main steam propulsion on low oil pressure."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/spc1801.pdf
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Piloting ultra-large container vessels with towering windage stacks through confined, shallow single-lane waterways under strong crosswinds
+    cue: Increasing squat trim by the bow, sluggish rudder response, and rhythmic alternating heading swings requiring ever-larger counter-helm angles.
     forbid: NEVER exceed critical squat speed or apply reactive hard-over rudder angles to fight bank-induced yaw in narrow shallow canals under beam winds
+    unless: Unless channel depth-to-draft ratio and width safely eliminate squat and bank-suction coupling and tugs control lateral drift.
+    instead: Transit below critical squat velocity with proactive minor helm and tug escort support, using brief engine kicks for rudder authority rather than hard-over swings.
     why: High speed increases shallow-water squat (degrading rudder effectiveness) while narrow banks pair bow cushion pushing the bow away with stern suction pulling the stern in; hard-over corrections overshoot into self-amplifying yaw oscillations across the channel.
     proof: "Panama Maritime Authority (PMA) investigation into Ever Given (March 23, 2021; 400 m x 59 m): excessive Suez Canal speed in crosswinds/sandstorm amplified squat, bow cushion, and stern bank suction; reactive hard-over rudder orders drove oscillating bank-to-bank yaw culminating in wedged grounding."
     src: https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf
@@ -64,6 +77,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Navigating a steam-turbine or deep-sump vessel in storm beam seas where flooding, wind heel, or cargo shift induces a sustained list approaching 15 degrees.
+    cue: Inclinometer holds near 12-15 degrees as main turbine lube-oil suction pressure starts wavering.
     forbid: "NEVER treat a vessel's static downflooding angle as the limit of controllability when main propulsion lubricating-oil sumps are only certified for a 15-degree permanent list."
     unless: Propulsion machinery uses dry-sump tanks or dual suction bellmouths certified for extreme heel angles beyond downflooding limits.
     instead: Identify the exact heel-and-trim envelope where lube-oil pump bellmouths uncover air, treat approaching that angle as an immediate propulsion-loss boundary, and keep the bow into the seas before list builds.
@@ -78,6 +92,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Developing or following stability booklets for commercial fishing vessels carrying multi-tier stacks of steel-mesh crab pots in freezing sea spray.
+    cue: Freezing sea spray bridges outer wire mesh on stacked crab pots, turning porous cages into solid ice blocks.
     forbid: NEVER calculate freezing-spray icing stability margins for crab-pot vessels using thin uniform surface allowances (1.3 in horizontal / 0.65 in vertical) on porous mesh gear stacks.
     unless: Deck cargo consists of solid sealed containers with no open mesh cavities capable of trapping freezing spray internally.
     instead: Model mesh bridging, trapped interstitial ice mass inside pot interiors, and asymmetric windward buildup across every pot tier, and reduce deck stack heights before entering freezing-spray conditions.
@@ -92,6 +107,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Arranging wing fuel tanks, coal bunkers, or void compartments outboard of machinery spaces on passenger or cargo ships
+    cue: Damage-control plan shows sealed longitudinal wing tanks without centerline cross-flooding ducts.
     forbid: NEVER fit uncross-flooded longitudinal wing bunkers or side tanks that trap off-center floodwater after side hull damage
     unless: Where automated or passive cross-flooding arrangements equalize heel within regulatory time and angle limits under asymmetric damage
     instead: Eliminate longitudinal subdivision in wing spaces or install passive, large-bore cross-flooding ducts sized to equalize port and starboard levels before heel exceeds lifeboat-launching limits
@@ -106,6 +122,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Performing mid-voyage ballast water exchange on high-VCG vessels such as pure car and truck carriers or Ro-Ros
+    cue: Ballast exchange log lacks intermediate step-by-step GM checks while emptying low double-bottom tanks.
     forbid: NEVER conduct sequential open-ocean ballast water exchange by emptying and refilling large tanks without step-by-step intermediate GM verification
     unless: Where full flow-through ballast exchange keeps tanks 100% pressed-up with zero free surface throughout the operation
     instead: Use flow-through dilution methods or execute sequential exchange strictly within pre-computed step matrices that cap the number of simultaneous slack tanks and preserve positive GM and GZ area at every intermediate stage
@@ -120,6 +137,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: "Loading or operating a vessel with very low center of gravity or wide beam producing a 'stiff' stability condition in rough weather"
+    cue: Vessel snaps violently upright with a short 5-10 second roll period matching the oncoming wave frequency.
     forbid: NEVER assume an excessively high metacentric height (GM) guarantees safety in heavy seas without checking natural roll period against wave encounter periods
     unless: In calm waters or short coastal transits free of resonant swell periods
     instead: Monitor maximum permissible GM bounds alongside minimum GM, compute the natural roll period T_phi = 2*pi*k/sqrt(g*GM), and alter course or speed to prevent wave encounter periods from matching T_phi (synchronous rolling)
@@ -134,6 +152,7 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Navigating container ships or Ro-Ros with pronounced bow flare and transom stern overhangs in heavy longitudinal seas
+    cue: Pitch hits 3-4 degrees in steep longitudinal swells as small roll angles double within two or three cycles.
     forbid: NEVER heave-to directly into steep head or following swells of wavelength near ship length without checking parametric roll resonance criteria (T_roll ~= 2 * T_encounter)
     unless: "Where wave heights stay below the vessel's damping threshold or encounter frequency stays far from 2 * omega_roll"
     instead: Use onboard dynamic stability decision-support tools to avoid speed-heading combinations where wave encounter period is half the natural roll period, and alter heading off pure head/following seas if parametric roll onset is detected
@@ -150,6 +169,7 @@ walls:
     geo: global
     role: mariner
     if: Pushing normal sea speed through shallow approaches, dredged channels, or confined waterways where static depth looks slightly above draft
+    cue: Depth-under-keel readout narrows sharply and stern wave swells up while transiting shallow channels at speed.
     forbid: NEVER rely on static draft and charted depth alone in shallow or confined channels without cutting speed to curb V-squared hydrodynamic squat
     unless: Deep-water transits where water depth exceeds 2.5 times maximum static draft and channel width exceeds 8 times vessel beam.
     instead: Calculate dynamic UKC using Barrass squat (Cb*V^2/100 open shallow, Cb*V^2/50 confined canal) and drop speed early before entering shallow bars so bodily sinkage and bow/stern trim drop quadratically
@@ -166,6 +186,7 @@ walls:
     geo: global
     role: mariner
     if: Managing fuel, ballast, fish holds, or deck water across wide double-bottom tanks or unpartitioned compartments during heavy weather or lifting
+    cue: Multiple wide double-bottom tanks sit partially slack at once or seawater pools across an undivided cargo deck.
     forbid: NEVER leave wide unbaffled fuel/ballast tanks partially slack simultaneously or allow trapped meltwater/seawater to pool across an unpartitioned deck or hold
     unless: "Dedicated anti-roll flume tanks engineered specifically into the vessel's approved intact stability booklet."
     instead: Keep tanks either 100% pressed up or stripped dry one pair at a time, maintain centerline longitudinal divisions/baffles intact, and keep scuppers and hold bilge strums clear so free water drains immediately
@@ -182,6 +203,7 @@ walls:
     geo: global
     role: maritime_officer
     if: Transiting shallow canals or dredged channels where depth-to-draft ratio (h/T) falls below 1.5 and blockage factor is significant
+    cue: Transit speed climbs past canal limits to counter crosswind while stern draft deepens noticeably.
     forbid: "NEVER increase canal transit speed to 'power through' crosswind drift or exceed channel speed limits where under-keel clearance (UKC) is tight"
     unless: "Deep-water open-ocean transit where water depth exceeds twice the vessel's draft and seabed pressure fields vanish."
     instead: Reduce speed strictly within canal limits (e.g., <=8.64 kt in Suez) and recompute dynamic squat (delta_z proportional to C_B * V^2) before entering restricted reaches
@@ -198,6 +220,7 @@ walls:
     geo: global
     role: maritime_officer
     if: Operating a container vessel with pronounced bow flare and transom stern in head, following, or quartering swells where wave encounter period approaches half the natural roll period
+    cue: Longitudinal swells trigger rhythmic double-period roll spikes and audible container-lashing groans.
     forbid: NEVER assume calm-looking longitudinal swells (head or following seas) are safe from violent rolling simply because beam seas are absent
     unless: Short-chop waves with wavelengths far below 0.5x ship length where longitudinal GM variation averages out across multiple crests.
     instead: Run real-time parametric resonance prediction (checking T_encounter ~ T_roll / 2 and wavelength ~ ship length) and alter course or speed immediately before roll amplification exceeds loading-computer limits
@@ -214,6 +237,7 @@ walls:
     geo: EU
     role: maritime_officer
     if: Operating roll-on/roll-off ferries or vessels with wide, continuous, unpartitioned cargo decks near or below the main freeboard deck
+    cue: Bow-door closed indicator goes unverified at sailing or shallow water starts sheeting across the car deck.
     forbid: NEVER sail with unverified bow/stern door closures or allow even shallow sheets of seawater to accumulate across an undivided full-beam vehicle deck
     unless: Subdivided cargo holds with longitudinal watertight bulkheads where compartment breadth B is cut by >=2x, reducing B^3 free-surface loss by >=8x.
     instead: Verify bow/visor lock dogs visually and via physical interlocks before clearing berth, and enforce transverse/longitudinal floodable sub-compartment barriers and high-capacity deck scuppers
@@ -227,7 +251,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a recreational boater, jet-ski rider, or other person not engaged in a maritime trade is killed on navigable waters and no federal statute specifies relief.
+    cue: Defense motions seek dismissal of state punitive or society claims solely on Moragne preemption after an inshore recreational fatality.
     forbid: NEVER assume general federal maritime wrongful-death law (Moragne) displaces state wrongful-death and survival statutes for non-seafarers in territorial waters.
+    unless: Unless the decedent was a Jones Act seafarer, a longshore worker under LHWCA, or died on the high seas governed exclusively by DOHSA.
+    instead: Assess marine product and recreational-vessel wrongful-death exposure under both general maritime law and the applicable state survival and wrongful-death statutes.
     why: General federal maritime wrongful-death remedies recognized in Moragne do not preempt state survival and wrongful-death statutes in non-seafarer deaths where Congress has not prescribed relief, leaving manufacturers and vessel defendants exposed to state tort damages.
     proof: Yamaha Motor Corp., USA v. Calhoun, 516 U.S. 199 (1996) (unanimous Supreme Court holding in defective jet-ski fatality off Puerto Rico resort).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -238,7 +265,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: After a foreign vessel arrested in rem by an injured seaman is released on a surety bond and non-party family members attempt to intervene over a year later to assert loss of consortium.
+    cue: New claimants prepare intervention motions months after an arrested vessel has already sailed under a single-plaintiff release stipulation.
     forbid: "NEVER rely on a vessel's already-posted admiralty in rem release bond to secure post-release claims by intervening third parties, even immediate family members."
+    unless: Unless the claimant joined the in rem proceeding prior to bond posting or the stipulation expressly extends security to subsequent intervenors.
+    instead: File a separate in rem attachment or seek an amended/supplemental stipulation from the shipowner before the vessel departs, or pursue in personam claims directly.
     why: Under The Oregon (158 U.S. 186), an in rem release bond substitutes for the seized vessel solely for the claims of the parties before the court when the bond is given; later-intervening claimants asserting independent or newly recognized causes of action cannot reach that surety bond.
     proof: "Overstreet v. The Water Vessel \"Norkong\", 706 F.2d 641 (5th Cir. 1983) — estranged wife and children denied intervention over a year after M/V NORKONG was released from seizure on bond."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -249,7 +279,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When perishable cargo is jettisoned or lost through rehandling delay after a stranding under bills of lading incorporating US COGSA (46 U.S.C. §§ 1300–1315) or the Canadian Water Carriage of Goods Act, 1936.
+    cue: "Cargo recovery demands focus solely on the master's grounding error while ignoring pre-sail chart, watchkeeping, or equipment unseaworthiness evidence."
     forbid: NEVER expect cargo jettisoned or spoiled by delay after a vessel stranding to trigger carrier liability if the casualty resulted from navigational or ship-management neglect.
+    unless: Unless the bill of lading waives navigational-fault immunity (such as Rotterdam Rules) or cargo proves pre-voyage unseaworthiness caused the casualty.
+    instead: Secure general average contribution rights and cargo insurance coverage, or investigate unseaworthiness/failure of due diligence prior to voyage commencement.
     why: Article IV, sub. 2(a) of the statutory rules explicitly immunizes both the carrier and the ship from responsibility for loss or damage arising from any act, neglect, or default of the master, mariner, pilot, or carrier servants in the navigation or management of the ship.
     proof: Waterman v. Aakre, 122 F.2d 469 (2d Cir. 1941) — M/V Aakre stranded on Cheney Island in the Bay of Fundy, leading to potato cargo jettison and delay loss under Canadian Water Carriage of Goods Act Art. IV, sub. 2(a).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -260,7 +293,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Conducting undersea salvage on a sunken, abandoned ocean liner (~300 feet deep, ~60 miles offshore, encroaching on an international Traffic Separation Scheme) under an in rem salvage filing where a competing salvor operates.
+    cue: Weather or funding delays leave the wreck site unworked after an initial in rem filing while rival salvage vessels mobilize near the coordinates.
     forbid: DO NOT assume that discovering an abandoned deep-water shipwreck, filing an in rem admiralty action, and receiving initial court permission to salvage guarantees exclusive title against a rival salvor who recovers artifacts.
+    unless: Unless the admiralty court grants an express preliminary injunction protecting exclusive salvor-in-possession status backed by active, diligent operations.
+    instead: Seek an explicit judicial injunction barring competing salvors while maintaining continuous, productive on-site salvage presence and documented artifact custody.
     why: Neither initial discovery, commencing an in rem admiralty suit for salvage rights and title, nor obtaining an initial judicial order permitting salvage operations automatically prevents a federal court from awarding title to retrieved artifacts to a rival salvor that actually recovers them.
     proof: "Martha's Vineyard Scuba Headquarters, Inc. v. The Unidentified, Wrecked and Abandoned Steam Vessel, Etc., 833 F.2d 1059 (1st Cir. 1987): despite Mavis discovering the 1909 S.S. Republic wreck (~300 ft deep encroaching on a TSS), filing in rem in 1982, and getting 1983 salvage permission, rival Marshallton, Inc. recovered artifacts and won title affirmed on appeal."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -271,7 +307,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Defending a fatal recreational watercraft or marine product-liability wrongful-death claim occurring on navigable waters where no federal statute specifies the appropriate relief and the decedent was not a seaman, longshore worker, or maritime trade worker.
+    cue: Liability evaluations cap wrongful-death damages under general maritime rules even though the victim was a recreational guest inside state territorial waters.
     forbid: DO NOT rely on federal judge-declared maritime wrongful-death law (Moragne) to preempt or exclude state survival and wrongful-death remedies when a non-seafarer is killed on navigable waters.
+    unless: Unless DOHSA applies beyond territorial waters or the decedent held statutory seafarer or maritime worker status under federal law.
+    instead: Reserve and litigate recreational inshore fatality claims assuming full exposure to state wrongful-death and survival damages alongside maritime defenses.
     why: The federal maritime wrongful-death action recognized in Moragne v. States Marine Lines, Inc. does not displace state wrongful-death and survival statutes for non-seafarers killed in navigable waters, leaving manufacturers and vessel defendants exposed to state statutory tort remedies.
     proof: "Yamaha Motor Corp., U.S.A. v. Calhoun, 516 U.S. 199 (1996): unanimous Supreme Court held state survival and wrongful-death statutes remained applicable against a jet ski manufacturer after a 12-year-old vacationer died in navigable waters off a Puerto Rico beachfront resort."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -282,7 +321,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Contracting a towing company's licensed tug master to board and act as docking pilot for a vessel moving partially under its own power under a contract containing a pilotage clause."
+    cue: Standard harbor towage tariff confirmations contain boilerplate declaring the tug master to be the servant of the vessel while boarding to dock.
     forbid: "DO NOT assume hiring a towing company's licensed tug master as docking pilot insulates the assisted shipowner from third-party casualty liability when a pilotage clause governs the towage contract."
+    unless: Unless the towage contract omits the pilotage clause or statutory law invalidates pilotage-indemnity shifting in that jurisdiction.
+    instead: Strike or carve out pilotage-clause indemnity before signing towage tariffs, or carry P&I/hull endorsements explicitly covering docking-pilot negligence indemnity.
     why: "Even where the towing company is impleaded and held jointly and severally liable alongside the shipowner for third-party damages caused by the docking pilot's and crews' negligence, the pilotage clause entitles the towing company to cross-claim indemnification from the assisted shipowner for any damages the towing company pays."
     proof: "Pennsylvania Railroad v. Beatrice (2d Cir., Feb. 15, 1960; aff'g 161 F. Supp. 136): Dalzell Towing Co.'s docking pilot Capt. Mattisen negligently contributed to sinking a moored barge while piloting S.S. Beatrice, yet Dalzell was granted indemnification on its cross-claim against shipowner A.H. Bull Steamship Co. under the contract's pilotage clause."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -293,7 +335,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Pursuing admiralty collision damages against a commercial vessel owner following a collision in international waters near harbor approaches where the owner petitions for limitation of liability to the vessel's value."
+    cue: "Repair estimates vastly exceed the striking commercial ship's scrap/hull value while the owner's counsel prepares an early 46 U.S.C. limitation petition."
     forbid: "DO NOT budget or litigate collision recovery against a commercial vessel owner assuming damages above the vessel's value are recoverable—even for a U.S. Navy destroyer damaged in formation."
+    unless: Unless claimants prove the shipowner had privity or knowledge of the unseaworthy condition or statutory fault causing the collision.
+    instead: Assess vessel post-casualty hull value and pending freight immediately, and investigate owner privity or knowledge to break limitation rather than assuming full recovery.
     why: "Once a commercial shipowner's admiralty petition for limitation of liability is allowed, total recovery for collision damages—even by the United States for a naval destroyer steaming in formation—is legally capped at the adjudicated value of the commercial vessel ($410,000)."
     proof: "United States v. S.S. Malden, 224 F. Supp. 705 (E.D. Va. 1963): after a July 10, 1959 collision in international waters near the Norfolk Harbor entrance between USS Gearing (DD-710) steaming in naval formation and S.S. Malden, S.S. Malden's owners' petition for limitation of liability was allowed, capping liability at $410,000."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -304,7 +349,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating negligence or unseaworthiness claims without diversity of citizenship for a marine clerk struck by land-based cargo vehicles on a pier prior to shipboard crane hoisting.
+    cue: Complaint relies solely on admiralty jurisdiction for an accident involving land-based forklifts or straddle carriers on the dock apron without diversity.
     forbid: DO NOT assume an injury suffered during vessel container-loading operations on a shore-side pier qualifies for federal admiralty jurisdiction.
+    unless: Unless the injury was directly caused by a vessel on navigable water or its shipboard appurtenances under the Admiralty Extension Act.
+    instead: "Plead diversity jurisdiction or file in state court under workers' compensation/land tort law when pier-side injuries involve land vehicles prior to shipboard hoisting."
     why: "Because straddle carriers moving container vans from the pier front to the water's edge operate on land rather than navigable water, a federal district court lacking diversity jurisdiction can dismiss both the negligence and unseaworthiness claims at the threshold for want of admiralty jurisdiction."
     proof: Marvin W. Gebhard v. S.S. Hawaiian Legislator (9th Cir. 1970, 425 F.2d 1303) — District Court dismissed negligence and unseaworthiness claims for want of admiralty jurisdiction (no diversity) when a marine clerk directing straddle carriers on a Wilmington, CA pier had his leg crushed.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -315,7 +363,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When repairing or modifying an electrohydraulic controllable-pitch propeller system originally designed with one electric main pump and one engine-driven standby pump.
+    cue: Repair invoices or schematic redlines substitute an off-the-shelf motor-driven hydraulic pump on the shaft alley rather than overhauling the PTO unit.
     forbid: DO NOT replace a main-engine-driven mechanical standby hydraulic pump on a controllable-pitch propeller (CPP) with a second electric pump.
+    unless: Unless redundant independent power buses and dedicated UPS/battery backup feed the second pump and class society explicitly approves electrical-only redundancy.
+    instead: Maintain at least one independent mechanical engine-driven or emergency pneumatic/hand hydraulic standby pump alongside the primary electric CPP pump.
     why: Replacing the mechanically driven standby pump with an electric pump due to part availability or repair expense puts both primary and backup hydraulic pressure on shipboard electrical power; any loss of electrical power causes both pumps to fail and drives the propellers into full reverse pitch.
     proof: "Brick Immortar ('DEADLY DISREPAIR: The Loss of FV Alaska Ranger', part 4), citing the NTSB and a marine surveyor's report on Transmarine Propulsion Systems replacing the vessel's damaged mechanically driven standby pumps with dual electric pumps per propeller in late 1989."
     src: https://www.youtube.com/watch?v=ZK6fs-F--pk
@@ -326,7 +377,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When storing or operating production fiberglass boats built with marine plywood or wood-core stringers and transoms in coastal wet slips.
+    cue: Bilge water collects rainwater around transom motor bolts, dark stains weep from fastener heads, or a phenolic hammer tap sounds dull over stringers.
     forbid: NEVER leave a wood-core stringer or plywood-transom boat in a wet saltwater slip without strict bilge drainage maintenance, and DO NOT assume saltwater prevents fungal wood rot.
+    unless: Unless the hull uses non-organic composite stringers/transom cores (e.g., high-density urethane/Coosa) with zero structural wood laminate.
+    instead: Seal all deck/transom penetrations with epoxy bedding, keep bilge pumps and limber holes unobstructed, and haul periodically to inspect core moisture with a meter.
     why: While saltwater slightly slows fungal decay, rainwater and bilge condensation supply the freshwater that fuels fungal rot inside wood cores whenever bilge drainage backs up or a penetration leaks, destroying stringer/transom strength while the outer fiberglass shell still looks intact.
     proof: "Open Tides inspection of a wet-slipped Tampa Bay Sea Hunt Ultra 254 (wood-core stringers/transom) showed 14%–17% moisture and soft stringers, corroborated by Open Tides' breakdown of wood-core rot mechanisms noting rainwater and condensation drive fungal rot even in saltwater slips."
     src: https://www.youtube.com/watch?v=2eUqMhSjve4
@@ -337,7 +391,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Submitting or defending tanker demurrage claims under Shellvoy 5/6 or similar strict-documentation voyage charterparty time-bar clauses.
+    cue: Discharge finishes late evening UTC on a month boundary while local port time at the terminal lies behind UTC on the prior calendar day.
     forbid: "NEVER log completion-of-discharge timestamps or count 30-day/90-day charterparty demurrage claim deadlines using your trading desk's home time zone or UTC."
+    unless: Unless the charterparty explicitly defines the time-bar reference time zone as UTC or a named domicile rather than local port completion time.
+    instead: "Anchor all demurrage time-bar clocks strictly to the discharge port's local calendar date and submit complete claims at least 48 hours ahead of the earliest zone boundary."
     why: "Standard Shellvoy Clause 15 clauses completely extinguish demurrage liability if full supporting documents (NOR, time sheets, pumping logs) arrive even one day late. English High Court precedent holds that the completion-of-discharge trigger date is governed by the discharge port's local time zone, silently shifting the calendar cutoff earlier than UTC or office time."
     proof: "Euronav NV v Repsol Trading SA (The \"Maria\") [2021] EWHC 2565 (Comm): English High Court ruled completion of discharge is determined by the discharge port's local time zone (California), shifting the 30-day/90-day Shellvoy time-bar calculation."
     src: https://www.ukdefence.com/knowledge/news/october-2021-the-maria-calculating-demurrage-time-bars-and-the-applicable-time-zone/
@@ -348,7 +405,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Continuing submerged transit after disconnecting a saltwater-contaminated high-capacity storage battery section via main bus breakers
+    cue: Chlorine or acrid smoke odor from battery ventilation trunks alongside rising well-gas temperature or hydrogen sensor spikes after isolating a bank.
     forbid: DO NOT assume electrically isolating a seawater-flooded submarine battery bank and running on a split circuit eliminates delayed hydrogen explosion risk
+    unless: Unless the battery compartment is completely drained, flushed, and continuously ventilated to keep hydrogen concentration verified well below 4% LEL.
+    instead: Surface immediately to ventilate the flooded battery well and purge hydrogen below explosive limits while monitoring gas concentration and cell temperatures.
     why: Individual flooded cells remain electrochemically active internally across conductive brine paths, continuously outgassing hydrogen into the isolated, unventilated well until a local arc ignites it.
     proof: Official reporting on the 2017 loss of ARA San Juan notes snorkel seawater ingress into Battery Tank No. 3 caused a short-circuit and smoke; after isolating that bank to operate on a split circuit, continuing electrochemical hydrogen buildup is linked to the fatal internal explosion.
     src: https://www.arabnews.com/world/argentina-water-caused-battery-to-short-circuit-1200396
@@ -359,7 +419,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Routing multi-core electrical cables through watertight bulkheads or pressure-hull boundaries subject to sustained flooding head
+    cue: Water drips mysteriously from cable jacket ends inside dry switchboards on the intact side of a bulkhead during hydrotests or compartment flooding.
     forbid: DO NOT assume a bolted multi-cable transit or stuffing gland prevents progressive flooding when stranded cable conductors are unpotted on the wet side
+    unless: Unless cables are certified longitudinally waterblocked per naval/marine standards or terminated in pressure-rated dry junction boxes above flood level.
+    instead: Specify longitudinally waterblocked (filled-strand) marine cables or pot stripped conductor ends inside resin-filled barrier terminations at watertight bulkheads.
     why: External elastomeric seals only grip the outer jacket; once a jacket is breached in a flooded space, hydrostatic pressure forces water through interstitial conductor strands directly into distant dry switchboards.
     proof: The DMAIB investigation into the Emma Mærsk stern flooding and US Navy damage reports established that unsealed transits fail under hydrostatic backpressure while water wicks longitudinally inside stranded cable cores past intact bulkhead glands into dry compartments.
     src: https://cdn1.gopublic.dk/dmaib/media/8645/emma-maersk-flooding-of-engine-room-on-1-february-2013.pdf
@@ -370,7 +433,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Wiring marine switchboard undervoltage release (UVR) and breaker control circuits exposed to continuous propulsion and auxiliary diesel vibration
+    cue: Label sleeves butt directly against spring-clamp openings, or ferrules slip out under moderate hand tug despite passing static continuity probing.
     forbid: NEVER seat wire-label banding sleeves onto or adjacent to metal ferrules inside spring-clip terminal blocks for safety-critical control loops
+    unless: Unless non-contact wrap labels sit far clear of the terminal housing and the bare ferrule barrel seats fully past the spring-clamp locking gate.
+    instead: Slide wire-label sleeves well back behind the stripped insulation collar and perform tug-and-vibration pull tests on every spring-clamp UVR termination.
     why: An enlarged sleeve diameter prevents the ferrule from locking deep inside the spring-clip cage, passing static continuity checks in port until engine vibration intermittently opens the UVR holding circuit and trips primary power breakers simultaneously.
     proof: "NTSB MIR-25-40 (DCA24MM031, March 26, 2024): MV Dali lost electrical power approaching Baltimore's Francis Scott Key Bridge after improper wire-label banding on a wire ferrule prevented full seating in a spring-clip terminal block, causing vibration-induced open-circuiting of an undervoltage release (UVR) loop that tripped main supply breakers."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf
@@ -381,7 +447,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Configuring auxiliary diesel generator fuel supply lines during restricted-waterway or pilotage transits where blackout recovery seconds determine allision risk
+    cue: Engine-room logs note prolonged running on a single auxiliary or maintenance transfer pump with manual pushbutton start to bypass a tripped service pump.
     forbid: NEVER operate a maintenance fuel flushing pump lacking redundancy or automatic restart as an online service pump for propulsion or generator diesels
+    unless: Unless the flushing circuit is physically isolated from online generator supply headers and dual auto-restarting service pumps hold line pressure.
+    instead: Restore primary redundant service fuel pumps equipped with automatic restart and low-pressure standby switchover before entering restricted waters.
     why: Even after main bus power or emergency generators recover, a non-auto-restarting flushing pump remains latched off, starving recovering online generators of fuel pressure and converting a recoverable transient blackout into an unrecoverable propulsion and steering outage.
     proof: "NTSB MIR-25-40 (March 26, 2024): MV Dali crew used a low-capacity maintenance fuel flushing pump without redundancy or auto-restart to feed online diesel generators DG3 and DG4; when the initial blackout stopped the pump, fuel pressure collapse tripped the generators into a second catastrophic blackout before Pier 17 impact."
     src: https://www.ntsb.gov/investigations/Documents/Board%20Summary%20Contact%20of%20Containership%20Dali%20with%20Francis%20Scott%20Key%20Bridge.pdf
@@ -392,7 +461,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Routing vessels near intensifying tropical cyclones using graphical onboard routing software fed by asynchronous offshore email files
+    cue: Graphical storm track timestamps lag the latest Sat-C text bulletin by 6+ hours while onboard barometer pressure drops faster than forecast.
     forbid: NEVER rely on graphical third-party weather-routing overlays for storm avoidance without accounting for cumulative model-generation and satellite download latency
+    unless: Unless routing overlays display explicit advisory valid-time timestamps and reconcile identically with live text warnings just received via Sat-C.
+    instead: Compare graphical cyclone tracks directly against real-time NHC/WMO text advisories, onboard barometer trends, and radar/satellite observations before setting course.
     why: "Clean graphical tracks obscure end-to-end data staleness; compounding forecast production lag and shipboard polling delays can place a vessel across a storm's actual recurving eye wall even as stale charts project safe clearance."
     proof: "NTSB/MAR-17/01 (SS El Faro, October 1, 2015): Bon Voyage System (BVS) cyclone data carried an inherent ~6-hour generation lag plus a 5h43m download delay (emailed Sept 30 at 23:02, downloaded Oct 1 at 04:45), leaving the graphical plot ~12 hours stale while fresher NHC text advisories arrived via Sat-C."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
@@ -403,7 +475,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Operating IBNS in backup manual mode when another watchstander touches a station transfer control and active rudders snap to 0 degrees without any audible alarm.
+    cue: Watchstanders express confusion over whether steering control resides at helm or lee helm while rudder indicators suddenly jump to 0 degrees without alarm.
     forbid: DO NOT engage backup manual steering mode as a precaution on networked touchscreen bridges, or misread zeroed rudder angle as mechanical steering loss.
+    unless: Unless dual-station transfer interlocks require explicit two-person handoff confirmation and match physical rudder angles without zero-snapping.
+    instead: Keep steering in full synchronized computer-assisted mode with dual watchstanders trained on physical emergency-override-to-manual buttons and aft-steering drills.
     why: "Backup manual mode allows unilateral station takeover without handoff confirmation and snaps rudders to the gaining station's wheel—or 0° if wheel-less—emitting zero loss-of-steering alarm; misinterpreting the override-to-manual button as aft-steering transfer delays recovery for minutes."
     proof: "NTSB/MAR-19/01 (USS John S. McCain, 2019): at 05:20:39 steering shifted unilaterally from helm (3° starboard) to wheel-less lee helm in computer-assisted mode, zeroing rudders without alarm; helmsman shunned the emergency-override-to-manual button for >2 min as heading swung 13.3° port."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1901.pdf
@@ -414,7 +489,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Investigating starboard cargo-hold flooding by swinging heading 60° to port to put storm wind on the starboard beam while main lube oil sump level is ~25–26 inches.
+    cue: Sump sight-glass sits near the bottom operating mark and lube-oil discharge pressure dips momentarily at peak storm roll angles.
     forbid: NEVER induce a deliberate opposite heel by turning across storm winds or shifting ballast when main engine sump oil sits near low-end operating height.
+    unless: Unless sump inventory is verified high enough and symmetric suction baffling keeps pickups submerged across reverse-heel angles.
+    instead: Top up main lube-oil sumps to maximum safe running level ahead of heavy weather and maintain wind/sea heading that keeps suction pickups deeply submerged.
     why: When the main lube-oil pump suction bellmouth is offset laterally in the sump (e.g., 22 inches starboard of centerline, 10 inches off bottom), reversing into a sustained port list uncovers the bellmouth, inducts air, trips the low-oil-pressure steam cutoff, and kills propulsion.
     proof: "NTSB/MAR-17/01 (SS El Faro, 2017): Section 2.4.1 showed sump oil kept at 26 inches with the suction bellmouth 22 inches starboard of centerline lost suction when the captain turned ~60° port at 0552 to inspect a starboard scuttle, tripping main propulsion off around 18° port list."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
@@ -425,7 +503,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When conducting saturation or air diving operations from an IMO Class 2 or Class 3 Dynamically Positioned (DP) dive support vessel.
+    cue: Intermittent RBUS timeouts, unexplained I/O module reboots, or loose cabinet earth straps logged in DP diagnostics prior to dive deployment.
     forbid: NEVER allow a single unmonitored redundant communication bus (RBUS) hardware or earthing fault in a DP control cabinet to silently freeze I/O modules into a simultaneous zero-thrust failsafe across all redundant DP computers.
+    unless: Unless DP Class 2/3 FMEA testing proves each redundant bus and power-earth leg fails independently without freezing shared thruster I/O.
+    instead: Verify independent hardware/bus isolation, continuous shield-ground monitoring, and deterministic failsafe-hold rather than zero-thrust drop during annual DP FMEA trials.
     why: A jammed field bus coupled with ungrounded cabinet shields or loose fuses blocks gyro-ready, position-reference, and environmental inputs simultaneously across redundant controllers; modules drop into zero-thrust failsafe while the vessel drifts downwind, turning diver umbilicals into anchor tethers against seabed templates.
     proof: "IMCA SF 02/13 (Nov 29, 2013) on the Sept 18, 2012 DSV Bibby Topaz incident at 90 m depth: DPC-3 cabinet RBUS jamming (with loose fuse and missing hull/instrument earthing) dropped thrusters to zero thrust, causing a 240 m drift-off in 7 bft wind / 4 m seas that snagged and severed a diver's 27 m umbilical."
     src: https://www.imca-int.com/resources/safety/safety-flashes/0213-serious-dp-diving-incident/
@@ -436,7 +517,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When terminating high-voltage switchboard undervoltage-release (UVR) control circuits subject to shipboard vibration or infrequent transformer switching
+    cue: Ferrule collars sit slightly proud of the terminal block face or pull free with minimal tug during dead-front panel vibration checks.
     forbid: NEVER place heat-shrink wire-label banding over the insulated collar of a crimp ferrule inserted into a spring-clamp terminal block
+    unless: Unless bare ferrule sleeves match the terminal block spec with zero collar overlap and clear physical tug verification after insertion.
+    instead: Position heat-shrink wire markers well clear of ferrule collars and verify mechanical latch engagement with calibrated pull-force checks on all UVR control wiring.
     why: The label sleeve enlarges the ferrule collar circumference, preventing full seating past the spring-clamp gate; the ferrule tip rests on the outer gate face, passing continuity checks until vibration breaks the 110V DC UVR circuit and trips the breaker silently with no PMS abnormality alarm (mimicking a manual open command).
     proof: "MV Dali (2024, NTSB MIR-25-40): Wire 1's label band covered its blue ferrule collar in WAGO 280-681 Terminal Block 381, backed out under vibration after TR1 sat unused for 7+ months, de-energized HR1's 110V DC UVR, and caused the 01:25 LV blackout with zero ACONIS/PMS alarms prior to striking the Francis Scott Key Bridge."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf
@@ -447,7 +531,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When auxiliary jacket cooling-water pumps depend on an electrically fed low-voltage bus without shaft-driven backup or sub-6-second automatic power failover
+    cue: Sea-trial blackout tests require immediate manual bridge cancellation of cooling alarms within seconds to prevent full main-engine shutdown.
     forbid: DO NOT configure slow-speed main propulsion engines with a 6-second low cooling-water pressure shutdown during transient electrical blackouts
+    unless: Unless an autonomous shaft-driven or battery-backed cooling pump maintains jacket pressure continuously across main-bus blackouts.
+    instead: Provide automatic override/delay on low cooling-water trips during blackout recovery (or shaft-driven/UPS-backed cooling) so main engines ride through brief power drops.
     why: An LV blackout immediately stops electric cooling pumps; if the engine safety system initiates a low-cooling-water shutdown within 6 seconds unless overridden at the active control station, main propulsion trips before power can recover, requiring a manual stop-lever reset and sequential pump restart while drifting.
     proof: "MV Dali (2024, NTSB MIR-25-40): Built to GL rules later adapted under ABS, the 55,626-hp Hyundai-MAN B&W 9S90ME-C9.2 had a 6-second cancellable low-cooling-water pressure shutdown; when the initial LV blackout stopped cooling pumps, the bridge failed to override within 6 seconds, killing propulsion 200 feet from Pier 17."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf
@@ -458,7 +545,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing or verifying IMO Rule 43 emergency generator auto-start sequences required to energize essential navigation and steering buses within 45 seconds
+    cue: Pre-departure EDG tests show sluggish louver actuator travel or delays approaching 30+ seconds before starter motor engagement begins.
     forbid: DO NOT gate emergency diesel generator (EDG) cranking solely on an electromechanical radiator louver damper limit switch confirming full-open position
+    unless: Unless redundant fail-open mechanical latches or dual solid-state position sensors initiate cranking well within the 45-second IMO Rule 43 limit.
+    instead: Wire EDG cranking to start immediately in parallel with damper actuation using dual-channel bypass or time-delayed airflow monitoring within the 45-second rule.
     why: Any mechanical binding, sluggish actuator, or limit-switch contact delay in the radiator ventilation louver blocks the EDG start relay indefinitely before cranking begins, silently breaching the 45-second statutory recovery window during an underway blackout.
     proof: "MV Dali (2024, NTSB MIR-25-40): Although tested within 12 hours before departure, the EDG took 70 seconds to start and connect (01:26:10) after the initial blackout—exceeding the 45-second IMO Rule 43 mandate—because the radiator damper actuator limit switch failed to indicate open on time."
     src: https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf
@@ -469,7 +559,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When water on a steel Ro/Ro vehicle deck lowers tire-to-deck friction and vehicles are chained to a common cross-deck line rather than tensioned at all four corners
+    cue: Shared cross-deck chains slacken when one car shifts in swells while bare seawater suction pipes run exposed along vehicle-deck bulkheads.
     forbid: DO NOT route unprotected below-waterline sea-chest or fire-main suction piping inside Ro/Ro vehicle holds secured only by shared athwartships chains
+    unless: Unless below-waterline piping sits behind structurally rated cofferdams/trunks and every vehicle has certified four-point independent lashings.
+    instead: Lash each vehicle independently at all four corners to deck D-rings and enclose below-waterline hull piping inside heavy steel crash trunks with fail-closed hull valves.
     why: One sliding vehicle transfers load down the shared chain and breaks adjacent lashings; loose floating vehicles then strike unprotected below-waterline seawater piping, creating an unisolable ~2,600 gpm hull-side breach that cannot be stopped by a normally closed skin valve and overwhelms bilge pumps.
     proof: "SS El Faro (2015, NTSB MAR-17/01): Hold 3 automobiles were attached to shared chains rather than tensioned individually to deck D-rings; after water entered an open 2nd-deck scuttle, loose cars (\"gear adrift\" at 05:44) ruptured the unprotected 6-inch emergency fire pump suction 22 ft below the waterline, flooding ~600 long tons/hr (~2,600 gpm) vs <850 gpm bilge capacity."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
@@ -480,7 +573,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When transporting fueled vehicles in closed Ro/Ro holds where manually operated ventilation closures are labeled solely as \"fire dampers\" rather than flooding controls"
+    cue: Stability booklets assume cargo vents closed while engine-room/COI placards strictly forbid shutting hold blowers at sea for vapor dilution.
     forbid: "DO NOT exclude cargo-hold ventilation closures from intact or damage stability downflooding points if the vessel's Certificate of Inspection requires them open at sea"
+    unless: Unless operational rules allow closing the dampers prior to heavy weather and remote power actuators seal them watertight from the bridge.
+    instead: Model any COI-mandated open ventilation trunks as unrestricted downflooding points in stability booklets, or install automatic float-actuated water-tight check dampers.
     why: Stability booklets assume the dampers are closed when computing righting energy, while operational COIs prohibit closing them at sea; crews never close them in heavy weather or list, so once list and hold flooding lower freeboard, seawater pours directly down the open trunks.
     proof: "SS El Faro (2015, NTSB MAR-17/01): El Faro's COI mandated supply fans and natural exhaust dampers stay open at sea for car gasoline-vapor dilution, while stability/load-line assessments excluded them as downflooding points because manual \"fire damper–cargo spaces\" closures existed; left open throughout, submerged vents caused fatal port-side downflooding."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
@@ -491,7 +587,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a multi-screw, shallow-water Ro/Ro ferry develops a rapid 15°–30° port list while running at high combinator pitch settings
+    cue: Rapidly building heel paired with uncommanded turn toward the raised side despite applying full opposite rudder angle.
     forbid: DO NOT rely on full opposite rudder to arrest a sheer once free-surface flooding on a wide vehicle deck induces a severe (>15°–30°) heel
+    unless: Unless water ingress is prevented by watertight doors/barriers before free-surface heel lifts the high-side screw and rudder clear.
+    instead: Immediately reduce pitch/power on the deeply immersed low-side shaft (or reverse/zero combinators) and maintain strict bow/stern door closures before free-surface ingress starts.
     why: Severe heel deeply immerses the low-side propeller (continuing full thrust) while lifting the high-side propeller and rudder partially out of the water, generating an asymmetric yaw torque toward the high side that overpowers hard-over helm and whips the capsizing vessel onto a reciprocal heading.
     proof: "Herald of Free Enterprise (1987, UK Sheen Report Appendix IV): BMT simulations and 3.397 m Feltham model tests confirmed strong port-heel to starboard-yaw coupling; with the port screw deeply immersed and the starboard screw/rudder emerging, the helmsman could not check the starboard turn even with full port helm, resting on reciprocal heading 136°."
     src: https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf
@@ -502,7 +601,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When transitioning submarine main ballast tank (MBT) air banks from 3000 psi to 4500 psi through reducing valves, or testing blow lines at 500–1000 psi dockside.
+    cue: Dockside low-pressure blow tests pass effortlessly while undocumented strainer tags remain in valve bills of materials or bank dew-points drift high.
     forbid: NEVER validate high-pressure emergency ballast-blow reducers solely at reduced dockside bank pressures or leave temporary commissioning strainers upstream of orifices
+    unless: Unless valves are redesigned to eliminate small-orifice Joule-Thomson icing and proven via full-pressure 4500 psi air-bank flow tests.
+    instead: Remove commissioning strainers before sea trials, dry air banks to strict dew-point specs, and test blow reducers at full 4500 psi operating pressure.
     why: Conical debris strainers backed by 1/4-inch orifices survive low-pressure dockside tests (500–1000 psi) and routine 3000 psi service, but collapse inward under full 4500 psi emergency flow, triggering Joule-Thomson adiabatic cooling that freezes entrained moisture into solid ice plugs and chokes over 90% of deballasting airflow into intermittent bursts.
     proof: "USS Thresher (SSN-593, April 10, 1963) transmitted \"attempting to blow\" as SOSUS recorded intermittent air bursts; subsequent 4500 psi dockside blow tests on sister ship USS Tinosa by the Court of Inquiry depleted banks by only ~400 psi (to ~4100 psi) over 6 minutes—<10% of expected deballasting—because undocumented Marotta Valve Company conical strainers collapsed and iced solid, whereas earlier 500 psi and 1000 psi Tinosa tests showed only nominal ~1 psi MBT back pressure."
     src: https://archive.navalsubleague.org/2018/observations-related-to-the-loss-of-uss-thresher-ssn-693-on-10-april-1963
@@ -513,7 +615,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When saltwater piping leaks short-circuit electrical panels during deep-dive trials and trigger an automatic reactor scram while the submarine is negatively buoyant.
+    cue: Scram checklists require manual trip-latch resetting and 20-minute thermal stabilization even when ship depth exceeds neutral-buoyancy blow capacity.
     forbid: NEVER mandate automatic local main-turbine inlet trips and a 20–30 minute scram-recovery lockout that blocks immediate decay-heat propulsion during deep-submergence flooding
+    unless: Unless emergency ballast blow alone guarantees positive buoyancy within seconds from maximum test depth under worst-case flooding.
+    instead: Permit immediate emergency decay-heat steam admission to main propulsion turbines during deep-flooding recovery without awaiting full reactor restart procedures.
     why: If engine-room watchstanders must locally trip main turbine inlet valves and cannot draw steam from reactor decay heat until completing a 20–30 minute full scram recovery, the commanding officer loses dynamic Full Bell propeller drive toward the surface precisely when main ballast blow capacity is degraded or disabled.
     proof: "During USS Thresher's April 10, 1963 deep dive, an early reactor scram deprived the ship of propeller thrust while local scram rules required tripping main turbine inlet valves for 20–30 minutes; post-loss trials on sister ship USS Tinosa proved reactor decay heat could sustain several minutes of emergency propulsion, prompting Naval Reactors to change the procedure."
     src: https://archive.navalsubleague.org/2018/observations-related-to-the-loss-of-uss-thresher-ssn-693-on-10-april-1963
@@ -524,6 +629,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Terminating control-circuit signal wires with crimped metal ferrules into spring-clamp terminal blocks inside high-vibration marine switchboards.
+    cue: Plastic wire-label band sits partially over the metal ferrule collar inside a spring-clamp terminal block.
     forbid: NEVER place plastic wire-label identification bands directly over a crimped metal ferrule or within the clamping insertion depth of a spring-clamp terminal block on marine switchgear.
     unless: Screw-clamp or ring-lug terminals are used where the label sleeve sits completely outside the conductive clamping jaw.
     instead: Fit wire-identification sleeves strictly behind the ferrule shoulder on the insulated jacket, and perform tug-tests plus continuity checks under vibration on every undervoltage-release trip loop.
@@ -537,6 +643,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Carrying wheeled trailers or automobiles on exposed weather decks and lower holds prior to heavy-weather ocean transits.
+    cue: Hold access scuttles remain unfastened above wheeled cargo near exposed, unarmored pressurized fire-main pipes.
     forbid: NEVER leave cargo-hold access scuttles unfastened or route unarmored pressurized fire-main piping through wheeled-vehicle cargo holds without heavy impact guards.
     unless: Fire-main headers are routed inside protected structural trunks completely isolated from shifting cargo envelopes.
     instead: Verify watertight closure of every hold scuttle and ventilator on a pre-departure checklist, shield fire-main risers behind heavy steel guards, and inspect cargo lashings for storm accelerations.
@@ -552,6 +659,7 @@ walls:
     geo: global
     role: mariner
     if: Working near tensioned synthetic or jacketed HMPE/UHMPE mooring lines with elastic tails during berthing, surging, or 50+ knot gusts
+    cue: Jacketed HMPE mooring line feels stiff with kinked spots or white powder dust near tight bitt bends.
     forbid: NEVER step into a line bight, stand inside deck-painted safe zones beside tensioned HMPE lines with tails, or trust intact outer jackets as proof of core strength
     unless: Lines are completely slack on deck with zero winch brake load and no vessel surge or tug wash acting on the berth.
     instead: Treat the entire mooring deck around tensioned lines with tails as live snap-back territory, clear crew behind shielded bulkheads once load comes on, and track bend D:d ratios and cyclic hours for internal axial compression fatigue
@@ -567,6 +675,7 @@ walls:
     geo: global
     role: mariner
     if: "Assisting a moving vessel's stern on a conventional twin-screw tug with a towline and gob/gog rope rigged"
+    cue: Assisted ship outruns tug speed as the gob rope groans taut while watertight engine hatches stay dogged open.
     forbid: "NEVER let the assisted ship outrun the tug's astern maneuvering speed or treat a gob/gog rope as a structural guarantee against girting while leaving watertight hatches dogged open"
     unless: Tractor or ASD azimuth stern-drive tugs towing from the bow winch directly aligned with thrust, though watertight door discipline still applies.
     instead: Agree strict max speed ceilings in the pilot-tug exchange, drop back astern before weight comes onto the bridle, keep external accommodation/engine hatches dogged shut during active towing, and never exceed gob-rope SWL
@@ -582,6 +691,7 @@ walls:
     geo: global
     role: commercial_diver
     if: Using oxy-arc or ultrathermic exothermic cutting rods on hollow steel pilings, cofferdams, sunken hulls, or closed pipe voids
+    cue: Gas bubbles trap inside an unvented submerged piling top or hydrocarbon sheen rises near the cutting arc.
     forbid: NEVER strike an underwater cutting rod against an unvented enclosed void, hollow piling, or hydrocarbon-contaminated compartment
     unless: Cutting open single-plate structural steel in unobstructed open water with zero overhead cavities, hollow sections, or enclosed voids above or behind the cut path.
     instead: Drill or punch top-level vent holes at the highest point of every void to bleed trapped gas, flood and flush compartments free of fuel/oil vapors, and stay clear of overhead pockets before igniting the torch
@@ -597,6 +707,7 @@ walls:
     geo: US
     role: maritime_officer
     if: Commissioning or inspecting high-voltage/low-voltage switchboard control wiring on spring-clamp terminal blocks subject to hull and diesel-generator vibration
+    cue: Control-wire ferrule backs slightly under tug because a plastic label sleeve blocks full spring-clamp bite.
     forbid: DO NOT install wire-label banding sleeves partially over crimped ferrules seated inside spring-clamp terminal block gates
     unless: Screw-clamp or bolted ring-lug terminations verified to torque spec where insulation or label sleeves cannot enter the contact barrel.
     instead: Verify during build and tug-test PM that label sleeves sit exclusively on wire insulation clear of the ferrule and verify every undervoltage-release (UVR) control wire
@@ -612,6 +723,7 @@ walls:
     geo: US
     role: maritime_officer
     if: Operating auxiliary diesel generators on low-sulfur MGO inside an Emissions Control Area (ECA) after scrubber or fuel-system modifications
+    cue: Online generators pull fuel from a manual-start flushing pump with primary booster pumps bypassed.
     forbid: NEVER bypass redundant service/booster pumps to feed online generators continuously via a utility fuel oil flushing pump lacking auto-restart
     unless: Stationary dockside line flushing alongside a berth with standby generators isolated on an independent service loop.
     instead: Keep generators on dedicated, redundant service/booster pumps with automatic blackout restart, or restore standard HFO/MGO changeover lineups before restricted-water transit
@@ -627,6 +739,7 @@ walls:
     geo: global
     role: maritime_officer
     if: Navigating an off-center large-beam vessel near a sloped canal bank under strong beam winds
+    cue: Bow shears away from the near bank while rapid hard-over rudder reversals stop producing restoring yaw.
     forbid: DO NOT swing the rudder repeatedly between hard-over port and hard-over starboard while surging engine RPMs to fight bank-induced yaw
     unless: Open-water turning maneuvers with unrestricted lateral clearance and steady propulsive inflow over the rudder.
     instead: Hold steady, measured helm angles with consistent propeller wash over the rudder and use controlled speed reduction plus early centerline alignment before asymmetric flow locks in
@@ -642,6 +755,7 @@ walls:
     geo: global
     role: maritime_officer
     if: Bunkering HSFO or VLSFO at major hub ports and transferring fresh stem directly into active auxiliary-engine service tanks
+    cue: Purifier sludge spikes and fuel-pump plungers feel sticky days after burning an unsegregated bunker stem.
     forbid: DO NOT burn newly bunkered fuel solely on the strength of a passing standard ISO 8217 lab certificate without segregation or advanced screening
     unless: Distillate MGO stems verified clean by GC-MS and isolated in dedicated flushed service tanks.
     instead: Segregate new bunkers in empty storage tanks until GC-MS screening clears chlorinated hydrocarbons, phenolics, and DCPD isomers, and retain clean MGO switchover readiness during pilotage
@@ -655,7 +769,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating offshore safety and reserve buoyancy claims on center-console and sportfishing hulls over 20 feet LOA.
+    cue: Inspection hatches reveal hollow fiberglass hull voids around fuel tanks and stringers with no closed-cell foam visible above the bilge.
     forbid: DO NOT assume boats longer than 20 feet have full below-deck closed-cell flotation foam, because USCG flotation regulations do not require it above 20 feet and most builders omit it.
+    unless: Unless the manufacturer explicitly certifies in writing full level-flotation closed-cell foam filling for that exact >20-foot model.
+    instead: Inspect builder build sheets and compartment void hatches directly, and install redundant high-water alarms, dual battery bilge pumps, and sea-cock inspection schedules.
     why: Buyers routinely assume all modern offshore hulls are unsinkable like smaller USCG-regulated craft, when in reality hulls over 20 feet often contain large empty unfoamed void compartments that flood rapidly and sink if a through-hull or bilge pump fails.
     proof: Open Tides quotes Grady-White factory documentation confirming that Coast Guard flotation above 20 feet is not legally required and most production manufacturers skip filling non-mandated hull voids with closed-cell foam.
     src: https://www.youtube.com/watch?v=0zn8Wjn5z9Q
@@ -666,7 +783,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a vessel loses speed unexpectedly in gale-force winds or rough seas while transiting coastal cable or pipeline corridors.
+    cue: Sudden shaft-RPM torque rise, mysterious speed drop disproportionate to sea state, or metallic clanking near the forecastle deck.
     forbid: DO NOT attribute unexplained vessel speed loss during heavy weather solely to wind resistance without immediately checking anchor windlass brakes, chain stoppers, and draft/hawsepipe status.
+    unless: Unless visual/camera confirmation verifies both anchors remain fully housed in hawsepipes with chain stoppers locked in place.
+    instead: "Engage mechanical chain stoppers and devil's claws securely before departure, and immediately inspect hawsepipes, chain tension, and engine torque if speed drops unexpectedly."
     why: An anchor held only by its windlass brake (without an engaged chain stopper) can pay out and drag along the seabed, mimicking headwind speed loss while carving a multi-hundred-kilometer trench that severs multiple transoceanic telecom and power cables simultaneously and overwhelms regional cable-ship repair queues.
     proof: "ICPC Viewpoint (Feb 24, 2025): container ship Aconcagua cut 3 of 4 US-Europe cables in 2002 (captain blamed gale wind for speed drop; chain stopper was unused), a 2008 Sicily drag severed 6 cables over 300 km, and a Great Lakes drag ran 36 hours over ~600 km damaging pipelines and 5 cables; power cable repairs cost £10M-£100M."
     src: https://www.iscpc.org/publications/icpc-viewpoints/damage-to-submarine-cables-from-dragged-anchors/

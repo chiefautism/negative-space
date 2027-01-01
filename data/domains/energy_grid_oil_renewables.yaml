@@ -1,5 +1,6 @@
 domain: energy_grid_oil_renewables
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Power Grids, Blackouts & Dams
 focus: Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When assessing transmission grid vulnerability to deliberate attacks or optimizing grid topology for cascading-failure robustness (e.g., IEEE 118-bus scale).
+    cue: Graph resilience models score robustness solely by degree distribution or shortest paths without loading line impedances or generator dispatch.
     forbid: Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
+    unless: The network carries purely uncoupled packet-routed flows rather than Kirchhoff-constrained alternating or direct current electricity.
+    instead: Evaluate and optimize grid robustness using physics-aware metrics such as effective graph resistance, PTDF line-outage distribution factors, or AC/DC optimal power flow.
     why: "Purely topological metrics fail to capture how electric power flow reallocates across lines according to Kirchhoff's Laws after component loss, mispredicting actual overload propagation and cascading robustness."
     proof: "arXiv:1401.4473v1 ('The Impact of the Topology on Cascading Failures in Electric Power Grids') shows purely topological approaches fail to capture electric power flow, whereas effective graph resistance—incorporating power flow allocation per Kirchhoff's Laws—accurately anticipates robustness against deliberate attacks and optimizes IEEE 118-bus grid topology."
     src: http://arxiv.org/abs/1401.4473v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When planning network capacity expansions by adding transmission lines near topologies containing Braess-prone sub-structures.
+    cue: Adding a new parallel line decreases effective graph resistance in some cutsets while raising post-contingency thermal loading on adjacent bottleneck lines.
     forbid: DO NOT assume adding a new transmission line to an existing power grid strictly increases its robustness against cascading failures.
+    unless: The added corridor connects parallel HVDC controllable links whose active power flow is explicitly scheduled rather than governed passively by Kirchhoff loops.
+    instead: Simulate full N-1 and N-2 Kirchhoff contingency redistributions and effective graph resistance shifts before approving any new transmission line addition.
     why: "Because electric currents redistribute according to Kirchhoff's laws rather than free routing, inserting an additional transmission line can alter effective graph resistance unfavorably and trigger Braess's paradox, actively decreasing overall grid robustness against cascades."
     proof: "'A network approach for power grid robustness against cascading failures' experimental demonstration of Braess's paradox and specific Braess-inducing sub-structures in power grid expansion."
     src: http://arxiv.org/abs/1505.06312v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When predicting post-contingency line flow increases, failure propagation paths, or minimum-yield critical line sets in transmission grids.
+    cue: Contingency simulators fail to predict overloaded lines three substations away from an initial trip because failure rules propagate only to adjacent buses.
     forbid: DO NOT model power grid cascading line failures using local percolation or epidemic-spreading approximations.
+    unless: The simulation explicitly applies only to non-electrical radial or packet-switched networks lacking global Kirchhoff voltage-loop constraints.
+    instead: Compute post-contingency flow redistributions globally using the DC or AC admittance matrix pseudo-inverse (LODF/PTDF matrices) rather than local neighbor-only cascades.
     why: Unlike epidemics that spread strictly to adjacent neighbors, linearized power flow redistribution after a single line failure is governed globally by resistance distance and the Moore-Penrose pseudo-inverse of the admittance matrix, causing flow surges and subsequent trips far from the initial fault.
     proof: "'Cascading Failures in Power Grids - Analysis and Algorithms' derivation using the Moore-Penrose pseudo-inverse of the admittance matrix and resistance distance, plus NP-hardness of minimum-yield line removal."
     src: http://arxiv.org/abs/1402.1780v1
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Operating bulk AC transmission networks across poorly conductive bedrock shields during solar flares and coronal mass ejections
+    cue: Space-weather alerts coincide with rising transformer neutral quasi-DC currents, elevated 2nd-4th harmonics, and SVC reactive-output oscillations.
     forbid: DO NOT assume high-voltage transmission lines and static compensators are immune to earth-surface currents over hard-rock geology
+    unless: Transmission corridors run entirely over high-conductivity sedimentary basins with ungrounded delta transformer windings blocking quasi-DC neutral paths.
+    instead: Install neutral-blocking capacitors or resistors on grounded-wye EHV transformers, harden SVC harmonic ride-through settings, and pre-position reactive reserves ahead of CME alerts.
     why: Rapidly compressed geomagnetic fields induce surface electric currents that cannot dissipate into resistive hard rock, forcing them onto transmission lines where they first trip static compensators offline and trigger cascading regional blackouts.
     proof: "Practical Engineering (\"The Most Confusing Part of the Power Grid\") citing the March 1989 geomagnetic storm over Quebec's hard-rock shield, where induced currents tripped seven static compensators first and blacked out much of Hydro-Quebec for nine hours."
     src: https://www.youtube.com/watch?v=ZwkNTwWJP5k
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Operating grids where inverter-based solar and battery plants supply substantial peak share (16% to over 33% of generation) during routine line or plant faults
+    cue: Routine sub-second transmission lightning faults trigger hundreds of megawatts of distant inverter dropouts unrelated to fault proximity.
     forbid: NEVER allow utility-scale solar and inverter-based resources to run uncoordinated power-conversion trip algorithms across a transmission grid
+    unless: Inverter-based generation represents <5% of instantaneous regional inertia and capacity so simultaneous trips remain well inside spinning-reserve margins.
+    instead: Enforce IEEE 2800 and NERC PRC-024 ride-through standards across all utility-scale inverters, disable hair-trigger momentary cessation, and coordinate OEM trip thresholds.
     why: Even without physical damage at the solar plants, disparate inverter algorithms and configuration settings react unexpectedly to a single localized grid disturbance and trip en masse, magnifying a minor 300 MW fault into a multi-gigawatt generation loss within seconds.
     proof: "Practical Engineering (\"Connecting Solar to the Grid is Harder Than You Think\") detailing the June 4, 2022 Odessa, Texas disturbance, where a single 300 MW lightning arrestor fault caused distant solar inverters to trip simultaneously, losing 2,500 MW and dropping frequency to 59.7 Hz."
     src: https://www.youtube.com/watch?v=7G4ipM2qjfw
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Supplying heavy inductive motor loads (such as millions of air conditioners) on hot summer peak afternoons.
+    cue: EHV line currents climb rapidly during summer peak imports while receiving-end bus voltages continue sagging despite healthy distant MW reserves.
     forbid: NEVER attempt to solve a local voltage collapse by importing reactive power (VARs) over long-distance transmission lines.
+    unless: Lines are lightly loaded well below Surge Impedance Loading (SIL) so natural shunt line capacitance generates net surplus VARs.
+    instead: Dispatch local shunt capacitor banks, synchronous condensers, SVCs, or nearby generator excitation to inject reactive power directly at the depressed load bus.
     why: High-voltage transmission lines possess inherent series inductance that consumes reactive power as current travels along them; trying to wheel VARs from distant generators compounds line current and losses while failing to support local bus voltage, requiring local capacitor banks or local excitation instead.
     proof: "Practical Engineering (Grady, 'What Really Happened During the 2003 Blackout?') explaining why FirstEnergy suffered low voltages in Cleveland despite heavy real-power imports from the south while at least four local capacitor banks were out of service."
     src: https://www.youtube.com/watch?v=KciAzYfXNwU
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: During severe transmission contingencies when tripping a major corridor forces massive current onto parallel lines and drags bus voltage down.
+    cue: Adjacent tie-line trips drive apparent R-X trajectories steadily toward Zone 3 relay reach circles even with zero fault current asymmetry.
     forbid: DO NOT leave Zone 3 impedance relays set so that heavy power surges paired with depressed voltage are misclassified as local short circuits.
+    unless: Relays employ differential current (87L) or directional comparison blocking schemes immune to balanced high-load apparent impedance dips.
+    instead: Configure Zone 3 and backup distance relays with load-encroachment blinders (NERC PRC-023) so heavy emergency power swings at depressed voltages cannot trigger false trips.
     why: Low voltage divided by high load current mimics fault impedance to Zone 3 relays, causing healthy parallel lines and generators to false-trip; in 2003 this mechanism knocked 531 generating units across 263 power plants offline in roughly three minutes.
     proof: Scale & What If citing the DOE/FERC/NERC investigation of the August 14, 2003 Northeast blackout following the Sammis-Star 345 kV line trip.
     src: https://www.youtube.com/watch?v=YxJkhaVNFYE
@@ -100,7 +122,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: After a continental or regional grid hits 0 Hz and dispatchers begin restoring power from a dead interconnection.
+    cue: Black-start plans close multiple unloaded EHV transformers at once or try cranking a steam boiler without dedicated auxiliary cranking power.
     forbid: NEVER attempt to restart large coal, gas, or nuclear steam plants directly or energize multiple unloaded high-voltage lines simultaneously during a black start.
+    unless: A standalone grid-forming battery or synchronous-condenser island already sustains stable voltage and cranking MW capacity before closing breakers.
+    instead: Crank hydro or battery-backed aero-derivative gas turbines first, then energize one unloaded EHV line and incremental load block at a time while matching excitation to prevent inrush.
     why: Steam plants suffer the black start paradox—requiring hundreds of MW of external AC for boiler feedwater pumps, ID fans, circulators, and exciters—so hydro or battery-cranked aero-derivative gas turbines must energize one unloaded HV line at a time in strict sequence to prevent transformer magnetizing inrush currents and voltage spikes.
     proof: Scale & What If explaining the black start paradox, hydro/aero-derivative cranking, and sequential single-line energization, reinforced by Practical Engineering on black start unisolation order.
     src: https://www.youtube.com/watch?v=YxJkhaVNFYE
@@ -112,7 +137,10 @@ walls:
     proof_mode: code_provable
     harness: monte_carlo_quant
     if: Operating public DC fast-charging (DCFC) stations on standard commercial/industrial utility tariffs with monthly peak-demand charges ($20-$30/kW+) during early-stage or spiky EV adoption.
+    cue: Monthly utility bills show >80% of total cost coming from a single 15-minute peak-kW demand spike despite low total kWh dispensed.
     forbid: NEVER deploy unbuffered 150kW-350kW+ DC fast chargers under commercial peak-kW demand tariffs without either guaranteed >10%-15% utilization or behind-the-meter battery peak shaving.
+    unless: Site utilization consistently exceeds 15% across peak windows or utility tariffs waive monthly $/kW demand ratchets for public EV charging.
+    instead: Pair low-utilization DCFC sites with behind-the-meter battery peak shaving, automated power-limiting firmware, or EV-specific volumetric commercial tariffs.
     why: "A single high-power charging session during a billing window sets the entire month's peak kW watermark; at 5%-8% utilization, fixed $/kW demand charges are amortized over too few kWh sold—consuming up to 90% of the utility bill and making every kWh dispensed loss-making."
     proof: RMI and EVgo tariff analyses show $20-$30/kW monthly demand charges at low utilization comprise up to 90% of electricity bills (~$2/kWh effective cost), whereas standalone DCFC breakeven requires 10%-15% utilization versus 5%-8% typical portfolio averages.
     src: https://rmi.org/app/uploads/2017/04/eLab_EVgo_Fleet_and_Tariff_Analysis_2017.pdf
@@ -124,7 +152,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When configuring under-frequency (81U) and over-frequency (81O) protective trip logic inside grid-following PV or battery inverters connected to transmission networks.
+    cue: Inverter event logs show instantaneous <57 Hz frequency trips lasting <2 cycles while transmission PMUs record steady 59.9 Hz system frequency.
     forbid: NEVER trip utility-scale inverters on raw sub-cycle PLL frequency derivatives without multi-cycle filtering and wide-area frequency validation.
+    unless: Protection uses wide-area synchrophasor or verified mechanical-inertia frequency measurements rather than local sub-cycle PLL differentiation.
+    instead: Filter inverter frequency measurement (81U/81O) over multi-cycle windows (>=100 ms), block trips during fault transients, and verify rides against phase-angle step tests.
     why: Transmission faults cause near-instantaneous voltage phase-angle jumps as network impedance shifts; a fast PLL differentiates this step phase jump as an extreme transient frequency spike (<57 Hz) even while actual bulk-grid frequency barely moves (59.867 Hz), causing massive simultaneous inverter trips on normally cleared faults.
     proof: "NERC/WECC \"1200 MW Fault Induced Solar Photovoltaic Resource Interruption Disturbance Report\" (Blue Cut Fire, Aug 16 2016): ~700 MW of solar PV tripped when inverter PLLs falsely calculated frequency <57 Hz during 500 kV/220 kV fault phase jumps while actual Western Interconnection FNET frequency only dipped to 59.867 Hz."
     src: https://www.edf.org/sites/default/files/content/second_partial_production.pdf
@@ -136,7 +167,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When tuning inverter OEM inner current limits, phase-jump anti-islanding thresholds, and DC-bus overvoltage protection for transmission-connected solar and wind plants.
+    cue: EMT fault simulations or field oscillography show DC-bus overvoltage alarms and phase-jump lockouts firing within 1-3 cycles of remote line faults.
     forbid: NEVER enable rigid 10-degree phase-jump islanding lockouts or allow uncoordinated LVRT reactive current prioritization to starve active power evacuation without DC-link overvoltage headroom.
+    unless: The inverter sits on a radial distribution feeder requiring strict anti-islanding detection with zero bulk-system stability impact.
+    instead: Disable 10-degree phase-jump lockouts on transmission-connected IBRs, coordinate active and reactive current priority with DC-bus chopper headroom, and enforce IEEE 2800 EMT testing.
     why: During a 3-cycle transmission fault and clearing, voltage phase angles jump >10 degrees at plants up to 200 miles away while DC-side PV arrays keep feeding power during AC sags; if AC current limits saturate on reactive injection or phase-jump logic triggers, DC-bus voltage spikes and sub-cycle AC overcurrent trips knock GW offline.
     proof: "NERC/Texas RE Odessa Disturbance Reports (May 9, 2021: 1,112 MW solar / 1,340 MW total; June 4, 2022: 1,712 MW solar / 2,552 MW total on a normally cleared 3-cycle fault) and San Fernando Disturbance (July 7, 2020: ~1,000 MW loss) traced trips to 10-degree phase-jump thresholds, instantaneous AC overcurrent, and DC-bus overvoltage/unbalance."
     src: https://www.ercot.com/files/docs/2022/11/10/Odessa_Disturbance_JanuaryMeeting.pdf
@@ -148,7 +182,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When planning or operating N-1 transmission topologies where line trips can isolate converter-interfaced wind or solar plants radially through series capacitors.
+    cue: EMT impedance scans reveal negative real-part resistance across 10-45 Hz or field PMUs show growing 20-30 Hz voltage oscillations after switching.
     forbid: NEVER allow Type-3 DFIG wind farms to become radially connected into fixed series-compensated lines without sub-synchronous damping controls, automatic series-capacitor bypass, and EMT impedance-scan verification.
+    unless: Transmission topology guarantees zero N-1 or N-2 contingencies can leave the Type-3 DFIG plant radially connected through series-compensated lines.
+    instead: Install active sub-synchronous damping controllers (SSDC), automatic series-capacitor bypass protection on radial N-1 contingencies, and pass EMT impedance-scan screening.
     why: Unlike slow mechanical shaft SSR, fast converter current-control loops exhibit negative resistance at sub-synchronous LC resonant frequencies (20-30 Hz on 60 Hz grids); once a fault clearing leaves the plant radial to a series capacitor, electrical oscillations grow exponentially within cycles to ~2 pu voltage, blowing converter crowbar circuits and destroying hardware.
     proof: "2009 & 2017 AEP/ERCOT South Texas (Zorillo) SSCI events: fault clearing left ~485 MW (~300 DFIG turbines) radial through an 80-mile, 50% series-compensated 345 kV line, exciting undamped 20-30 Hz oscillations that hit ~195% (2 pu) voltage, tripped crowbars, and physically damaged turbine converters."
     src: https://cigre-usnc.org/wp-content/uploads/2018/10/5C_2_C4_OKeefe-1.pdf
@@ -160,7 +197,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When designing protection coordination and NERC TPL-007 GMD mitigation for EHV grids over high-resistivity bedrock with grounded-wye transformers and shunt reactive banks.
+    cue: Geomagnetic storm precursors trigger sudden 2nd- and 4th-order harmonic spikes and neutral-current alarms alongside dropping EHV bus voltages.
     forbid: NEVER set Static Var Compensator (SVC), capacitor bank, or V/Hz harmonic protections with fast uncoordinated thresholds that trip reactive support during GIC-induced transformer half-cycle saturation.
+    unless: Shunt banks sit in ungrounded or low-GIC areas verified via TPL-007 modeling to keep harmonic distortion and VAR absorption within hardware thermal limits.
+    instead: Tune SVC and shunt capacitor harmonic and V/Hz protections for GIC half-cycle saturation ride-through, deploy neutral blocking devices, and model NERC TPL-007 thermal and VAR impacts.
     why: Quasi-DC geomagnetically induced currents (<0.1 Hz) bias transformer cores into asymmetric half-cycle saturation, simultaneously turning transformers into massive reactive power sinks while flooding the grid with even and odd harmonics (2nd, 3rd, 4th, 5th); if SVCs and capacitor banks trip on harmonic distortion, reactive support vanishes right as VAR demand explodes.
     proof: "1989 Hydro-Quebec Geomagnetic Storm Blackout: GIC-saturated transformers flooded 735 kV lines with harmonics and VAR deficits, tripping 7 SVCs in 92 seconds and collapsing ~9,500 MW from James Bay into a system-wide blackout."
     src: https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html
@@ -172,7 +212,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: Multiple transmission line trips and voltage drops occur concurrently in an EMS control room during peak transfer conditions
+    cue: HMI displays look frozen on stale non-critical alerts during active storms while incoming SCADA event queue depth climbs silently without audible chimes.
     forbid: NEVER deploy EMS alarm subsystems without independent queue-drain heartbeats that trigger automatic failover when alarm processing stalls silently
+    unless: The alarm engine uses stateless lock-free event streaming with external hardware watchdogs that reset stalled processes within seconds.
+    instead: Instrument EMS alarm processors with independent queue-depth watchdogs and end-to-end synthetic heartbeat alarms that auto-failover whenever processing stalls.
     why: A race condition can lock the alarm-processing daemon in an infinite loop while leaving the HMI visually normal, queuing unprocessed events until both primary and backup servers exhaust memory and crash without triggering a failover alarm.
     proof: U.S.-Canada Power System Outage Task Force Final Report (2003 Northeast Blackout, FirstEnergy GE XA/21 EMS stalled after 14:14 EDT on Aug 14, 2003, primary crashed 14:41 EDT, backup 14:54 EDT; Implementation Report R15.A.10)
     src: https://www.energy.gov/oe/articles/blackout-2003-blackout-final-implementation-report
@@ -184,7 +227,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Adjacent lines trip and power flows redistribute onto parallel corridors under depressed bus voltages and heavy reactive demand
+    cue: Relay coordination audits flag Zone 3 reach circles intersecting emergency thermal MVA ratings under 0.85 pu post-contingency voltage.
     forbid: NEVER set Zone 3 or Zone-3-like Zone 2 backup distance relays below emergency thermal loadability limits across EHV or key 100-138 kV flow-gate circuits
+    unless: Circuits are protected strictly by current-differential or pilot-channel schemes with zero non-supervised impedance-zone trip paths.
+    instead: Audit and reset all Zone 3 and backup Zone 2 relays above NERC PRC-023 emergency thermal loadability thresholds at depressed 0.85 pu voltage, adding load-encroachment blinders.
     why: High line current combined with depressed voltage lowers apparent impedance Z=V/I into the Zone 3 reach circle even with zero electrical fault on the line, causing healthy transmission corridors to trip and accelerate a wide-area cascade.
     proof: U.S.-Canada Power System Outage Task Force Final Implementation Report (Aug 14, 2003 Northeast Blackout; Recommendation R21.A triggered NERC SPCTF review of ~11,000 >=230 kV terminals by July 1, 2005 and 20,000-30,000 >=100 kV terminals)
     src: https://www.energy.gov/oe/articles/blackout-2003-blackout-final-implementation-report
@@ -196,7 +242,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: An overloaded transmission corridor nears protection limits and operators face regulatory pressure to exhaust non-cost switching before paid redispatch
+    cue: "Operators plan an unsimulated 'zero-cost' busbar split or coupling maneuver to relieve a tie line already sitting within 5% of protection limits."
     forbid: NEVER execute substation busbar-coupling topology maneuvers under regulatory zero-cost merit-order rules without running a numerical load-flow and N-1 check first
+    unless: Real-time contingency analysis confirms post-switching flows on all parallel branches remain strictly below emergency relay trip margins.
+    instead: Run a real-time EMS state-estimator power-flow and N-1 contingency check before executing any busbar-coupling or topology switching maneuver near thermal limits.
     why: Intuition about parallel substation impedance is unreliable in meshed EHV grids; coupling busbars can redirect current onto the already-overloaded tie line instead of relieving it, instantaneously tripping distance protection.
     proof: UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; German Energy Industry Act § 13(1) prioritized zero-cost switching over 15-min redispatch; E.ON Netz empirically coupled Landesbergen busbars at 22:10:11, adding 50 MW / 67 A to 1,274 MW and tripping Landesbergen-Wehrendorf, splitting Europe into 3 islands affecting >15M households)
     src: https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf
@@ -208,7 +257,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Geologic mapping shows dip-slope limestone strata interlayered with thin clay or bentonite seams or prehistoric slide debris along steep reservoir walls.
+    cue: Reservoir filling triggers deep creep acceleration, fresh crest tension cracks, and erratic piezometer spikes tracking pool level.
     forbid: DO NOT impound a deep canyon reservoir above dip-slope carbonate strata containing clay interbeds using peak intact-rock shear strength instead of residual friction angles.
+    unless: Dip-slope clay interbeds are absent or completely stabilized with deep drainage and rock anchors proven against residual-friction artesian uplift.
+    instead: Evaluate dip-slope reservoirs using residual shear-strength angles (~15-18 deg) under full transient reservoir pore pressures, installing deep drainage galleries or abandoning unsafe sites.
     why: Prehistoric sliding polishes clay interbeds down to residual shear strength (~18 deg complete failure vs ~26 deg creep onset); rising reservoir water saturates the low-permeability clay membrane, trapping artesian pore pressure that drops effective normal stress and mobilizes the entire rock block en masse.
     proof: "Vajont Dam, Oct 9, 1963 (SADE/ENEL, Italy; ASDSO): 200-300 million m3 (350 million yd3) of Monte Toc slid at 20-30 m/s in under 45 s into an 860-ft arch dam reservoir, driving a >330-ft wave over the intact dam crest that killed ~2,056 people (94% fatality rate among 1,328 residents in Longarone)."
     src: https://damfailures.org/case-study/vajont-dam-italy-1963
@@ -220,7 +272,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: As-built sections show 6-in underdrain pipes protruding into a 15-in slab (leaving <=7 in cover) and collector outfalls surge whenever chute gates open or leak.
+    cue: Underdrain outfall pipes surge violently with muddy water whenever chute gates open while shallow slab contraction joints show spalling or offsets.
     forbid: DO NOT embed herringbone underdrain pipes upward into a concrete spillway chute slab without contraction-joint waterstops and high-capacity collector drains.
+    unless: Flow velocities stay strictly subcritical with zero joint offsets and continuous full-depth foundation anchoring designed for full uplift pressure.
+    instead: Place collector underdrains strictly inside deep foundation rock trenches below full-thickness chute slabs with intact PVC waterstops on all contraction joints.
     why: Thin concrete over drains develops reflection cracks; high-velocity chute flow injects water through unsealed joints and cracks at stagnation pressures exceeding collector drain capacity, backing water up around the drains to jack panels upward off shallow weathered-rock anchors—a failure mode commonly misdiagnosed as cavitation.
     proof: "Oroville Dam Service Spillway, Feb 7, 2017 (FERC/DWR Independent Forensic Team Report Jan 2018): initial chute blowout near Sta. 33+50 at ~52,500 cfs was caused by hydrodynamic stagnation uplift over 6-in VCP herringbone drains intruding into a 15-in slab (<=7 in concrete cover, 5-ft anchors), whereas cavitation was proven insignificant below 100,000 cfs."
     src: http://npdp.stanford.edu/sites/default/files/other_materials/independent_forensic_team_report_final_01-05-18_-_copy.pdf
@@ -232,7 +287,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Foundation slush grouting stops above a key-trench cutoff elevation across fissured rhyolite or basalt and no sand-gravel filter zones backstop the fine core.
+    cue: First reservoir filling produces rapidly escalating downstream toe seepage turning from clear to muddy within hours.
     forbid: DO NOT place an erodible silty-sand embankment core inside a narrow steep-walled key trench over open-jointed volcanic rock without internal filter zones and continuous grouting.
+    unless: The core uses non-erodible plastic clay compacted wet of optimum over unjointed impervious bedrock backed by full-height engineered filter zones.
+    instead: Design wide-sloped core trenches with multi-stage sand-gravel filter and drainage zones downstream and continuous multi-row curtain and slush grouting to rock refusal.
     why: Differential settlement arches the stiff silty-sand core across steep trench walls, reducing vertical effective stress below reservoir water pressure and causing hydraulic fracturing; open rock joints channel high-velocity flow that pipes the unprotected core to crest collapse within hours.
     proof: "Teton Dam, June 5, 1976 (USBR / Independent Panel 1976; ASDSO): slush grouting stopped above El. 5200 in fissured rhyolite on the 305-ft zoned earthfill dam; seepage jumped from <0.25 cfs (June 3) to 20-30 cfs (June 5), turned muddy, and piped to full crest breach at 11:55 a.m. (11 dead, $400M damage, 300 sq mi flooded)."
     src: https://damfailures.org/case-study/teton-dam-idaho-1976
@@ -243,7 +301,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Responding to unexplained high pressure in an overfilled hydrocarbon tower where bottom liquid is significantly hotter than incoming feed and shares a heat exchanger with the feed line.
+    cue: Level transmitter reads flat or steadily below expected fill rate while pump amps stay low and overhead pressure climbs unexpectedly.
     forbid: Do not open bottom-outlet flow through a feed preheat exchanger during an unexplained tower high-pressure event before confirming liquid inventory inside the tower.
+    unless: An independent level gauge confirms normal low inventory and the feed inlet valve is already positively isolated and blocked closed.
+    instead: Verify actual tower liquid level using independent sight glasses, manual strapping, or DP leg blowdowns and stop feed flow before routing hot bottoms through the feed exchanger.
     why: Superheating the upper incoming feed flashes and swells the trapped liquid column, rapidly filling the overhead vapor line and imposing hydraulic head that pops emergency relief valves.
     proof: "US CSB safety video \"Anatomy of a Disaster\" (BP Texas City Refinery): after high-pressure alarms sounded at 12:41 p.m., operators opened the bottom valve to send hot liquid to storage through the feed heat exchanger, suddenly heating incoming tower feed by 141 °F; within minutes the tower liquid boiled and swelled into the overhead vapor line, opening three emergency relief valves 150 feet below at 1:14 p.m."
     src: https://www.youtube.com/watch?v=XuJtdQOU_Z4
@@ -254,7 +315,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A local distribution company prohibited by PSC order from interrupting ~14,000 firm residential and small-business gas customers contracts for December-March gas diversion credits with an industrial cogeneration facility.
+    cue: "The cogeneration counterparty's power-purchase agreement expires before winter or summer spark spreads turn negative without backup supply riders."
     forbid: "NEVER rely on a merchant cogeneration plant's flowing pipeline gas as the peak winter diversion backstop for non-interruptible firm gas customers without supply obligations independent of power plant dispatch."
+    unless: "The cogeneration unit's power offtake agreement is coterminous with the gas diversion period and includes must-run winter dispatch covenants."
+    instead: Require unconditional winter physical supply obligations backed by firm upstream pipeline capacity, storage rights, or standby fuel-switching guarantees.
     why: "If the cogeneration plant's electricity offtake agreement terminates during the off-peak summer months, the plant halts generation and sharply reduces gas flowing through the utility's pipeline, stranding the utility's winter curtailment reserve months before December peak demand hits."
     proof: St. Lawrence Gas Co. v. Power City Partners, L.P. (N.Y. App. Div., 2000-04-06), where the Massena cogeneration facility stopped generating after its Niagara Mohawk power sale ended in June 1998, cutting pipeline gas flow ahead of December 1998 winter diversion demand despite a $375,000/yr reservation credit.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -265,7 +329,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A take-or-pay Gas Purchase Agreement at a fixed Commodity Charge grants the buyer discretion either to burn gas in its cogeneration plant or to resell the gas to third parties, and spot gas spikes 5x-10x during supplier curtailment.
+    cue: Buyer inserts language allowing consumption or third-party remarketing of nominated gas while seller relies only on boilerplate consequential-damages waivers.
     forbid: NEVER rely on a contractual consequential or lost-profits damages disclaimer to block market-spread recovery when shorting a take-or-pay gas buyer that holds contractual resale rights.
+    unless: The contract expressly limits buyer use solely to on-site plant consumption and includes a liquidated-damages exclusive-remedy cap.
+    instead: Negotiate an explicit dollar-per-MMBtu liquidated damages cap or remove buyer third-party resale rights from take-or-pay gas supply contracts.
     why: Because the buyer holds an express contractual right to resell the contracted commodity, the lost market value of undelivered gas during a 5x-10x price spike constitutes compensable direct benefit-of-the-bargain damages rather than barred consequential lost profits.
     proof: "Cherokee County Cogeneration Partners, L.P. v. Dynegy Marketing & Trade, 305 S.W.3d 309 (Tex. App.—Houston [14th Dist.] 2009-12-22), reversing summary judgment for Dynegy after gas prices rose 5x-10x above the Commodity Charge during Aug 29-Oct 3, 2005 hurricane curtailments."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -276,7 +343,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A regulated gas distribution utility purchases wholesale gas at FERC-approved interstate rates instead of cheaper available alternative sources and seeks automatic retail cost pass-through from a state commission.
+    cue: Affiliate or higher-priced FERC-tariffed pipeline nominations displace cheaper local production without documented competitive-bid comparisons.
     forbid: "NEVER assume FERC approval of a wholesale natural gas supplier's tariff rate federally preempts a state PUC from disallowing retail pass-through based on imprudent supplier selection."
+    unless: State statutes explicitly grant a binding pre-approval safe harbor for the specific supply contract prior to wholesale execution.
+    instead: Document competitive least-cost RFP procurement across competing interstate and local gas suppliers before filing for retail rate recovery.
     why: "While FERC sets wholesale rates, evaluating the prudence of a utility's purchasing choice between competing gas sources is exclusively reserved to state regulation, so state disallowance of imprudent pass-throughs survives federal preemption, Commerce Clause, and takings challenges."
     proof: Kentucky West Virginia Gas Co. v. Pennsylvania Public Utility Commission (3d Cir., 1988-01-19), upholding Pa. Act 74 (66 Pa.C.S.A. §§ 1307(f), 1317-18) against Supremacy Clause, Commerce Clause, and Due Process taking challenges by Equitable Gas.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -287,7 +357,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Regulating or modeling transportation tariff adjustments on an affiliate-owned crude trunkline where downstream delivery prices are unaffected by transport charges.
+    cue: "Downstream refinery gate prices remain flat across tariff hikes while independent producers' wellhead netbacks and state royalty checks drop proportionally."
     forbid: NEVER evaluate an affiliate-owned crude oil pipeline tariff reduction solely by downstream delivered or retail fuel prices while ignoring wellhead netback and royalty incidence.
+    unless: Crude sales contracts price strictly FOB origin with no netback adjustment and royalties are fixed-dollar per barrel rather than value-based.
+    instead: Model tariff changes using wellhead netback pricing, non-affiliated shipper margins, and state ad valorem royalty sensitivity analyses.
     why: Transportation tariff adjustments pass directly backward into the wellhead price of crude rather than consumer prices, distorting netbacks for non-affiliated shippers and directly reducing ad valorem royalty revenues owed to states and mineral owners.
     proof: Mobil Alaska Pipeline Co. v. United States (5th Cir., 1977-07-29) (Roney, J., dissenting), noting that TAPS interim transportation rate adjustments left delivery and consumer prices unchanged while directly altering wellhead oil prices and royalties to the State of Alaska and property owners.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -298,7 +371,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A gas utility recovers fuel or pipeline transportation capacity costs through an automatic purchased-gas adjustment clause while retiring legacy peaking assets such as a propane plant.
+    cue: Utility retires a peaking propane facility right before winter without commission docket sign-off, relying solely on automatic fuel-clause pass-through.
     forbid: NEVER treat an automatic purchased-gas adjustment tariff that passes fuel costs through without prior commission approval as immune from retroactive prudence disallowance.
+    unless: The governing state statute expressly precludes retroactive prudence review once purchased-gas adjustment tariffs take effect.
+    instead: Obtain explicit prior commission approval for peaking-asset retirements and document multi-year replacement capacity cost-benefit studies for annual reconciliation.
     why: Automatic rate adjustments remain subject to mandatory annual reconciliation hearings in which the utility bears the statutory burden of proof, allowing regulators to attack prior asset-retirement decisions and disallow replacement pipeline capacity costs long after rates took effect.
     proof: Illinois Power Co. v. Illinois Commerce Commission, 339 Ill. App. 3d 425, 790 N.E.2d 377 (2003-05-09), detailing mandatory annual 220 ILCS 5/9-220(a) prudence reconciliations where the ICC found Freeburg propane plant retirement imprudent and disallowed pipeline capacity costs (reversed on appeal).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -309,7 +385,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a long-lived hardware-lease operator finances deployments via bankruptcy-remote Special Purpose Entities, tax equity partnerships, and asset-backed securitizations.
+    cue: ABS debt-service coverage ratios tighten as inverter failures rise while sponsor unrestricted cash falls below upcoming O&M truck-roll commitments.
     forbid: NEVER assume off-balance-sheet securitizations and tax-equity partnerships insulate a HaaS sponsor from O&M truck-roll costs or cash-trap waterfalls.
+    unless: Securitization indentures pay senior O&M servicing fees at the top of the waterfall ahead of debt service and fund full inverter-replacement reserves.
+    instead: Ring-fence 20-year O&M servicing obligations inside funded reserve accounts backed by a third-party servicer rather than relying on residual ABS distributions.
     why: Securitized debt waterfalls trap residual tail cash flows for senior noteholders while the parent sponsor remains on the hook for 20-25 year O&M truck rolls and component replacements to meet availability guarantees, driving the sponsor into Chapter 11.
     proof: SunPower filed Chapter 11 in August 2024 (transitioning lease servicing to SunStrong) and Sunnova filed Chapter 11 in June 2025 listing ~$10.67B in total debt after tax-equity/ABS debt waterfalls and ongoing O&M servicing obligations strained sponsor liquidity.
     src: https://bondoro.com/sunnova/
@@ -320,7 +399,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Originating long-term (20-25 year) residential solar loans through point-of-sale contractor networks during elevated benchmark interest-rate regimes.
+    cue: Installer cash quote sits 20% to 35% below the financed loan principal for an identical system advertised at a 1.99% or 2.99% nominal APR.
     forbid: NEVER bury interest-rate buydown dealer fees inside inflated solar loan principal balances while marketing sub-3% nominal APRs and claiming the 30% ITC on the grossed-up balance.
+    unless: The lender offers an identical cash-equivalent price to installers with zero dealer fee and quotes the unsubsidized market APR transparently.
+    instead: Disclose dealer buydown fees separately as prepaid finance charges under TILA and exclude financing-buydown markups from the 30% ITC cost basis.
     why: Rolling 15%-30%+ upfront lender dealer fees into loan principal inflates homeowner debt above cash price, triggers state AG usury and deceptive-practice lawsuits plus federal TILA MDL claims, wipes out promised customer savings, and exposes lenders to restitution orders.
     proof: In March 2024, Minnesota AG Keith Ellison sued GoodLeap, Sunlight Financial, Solar Mosaic, and Dividend Solar Finance alleging hidden 15%-30%+ dealer fees added ~$35M across 5,000+ loans; federal MDL No. 3128 also challenges these fees as undisclosed finance charges under TILA.
     src: https://www.ag.state.mn.us/Office/Communications/2024/03/08_SolarLending.asp
@@ -331,7 +413,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Developing or financing merchant Battery Energy Storage Systems (BESS) or residential VPP aggregations in deregulated ISO markets like ERCOT where ancillary procurement caps are fixed.
+    cue: Interconnection queue BESS capacity exceeds total ISO ancillary-service MW procurement caps by more than 2x within an 18-month COD window.
     forbid: NEVER underwrite multi-year merchant battery storage debt or VPP cash flows on peak launch-year ancillary service (AS) clearing prices in finite-procurement grid markets.
+    unless: At least 70% of debt service is backed by long-term fixed-price capacity tolls or floor-swap hedges with investment-grade offtakers.
+    instead: Underwrite merchant BESS debt using scarcity-adjusted energy arbitrage curves and queue-saturation models assuming >70% ancillary clearing-price compression.
     why: Grid ancillary services (ECRS, RRS, Regulation) have rigid, finite MW procurement ceilings; rapid fleet doubling saturates the order book within 12-18 months, collapsing clearing prices >70% and pushing assets into lower-margin energy arbitrage where midday solar also compresses spreads.
     proof: Modo Energy benchmarks show ERCOT fleet-average BESS revenues collapsed >71% YoY from ~$192/kW-year ($16/kW-month) in 2023—shortly after June 2023 ECRS launch—to ~$55/kW-year ($4.63/kW-month) in 2024 as AS (~70-80%+ of prior income) saturated.
     src: https://modoenergy.com/research/en/ercot-battery-energy-storage-revenues-energy-markets-ancillary-services-capacity-location-owners-operators-annual-report-2024
@@ -342,7 +427,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating investor-owned electric transmission or distribution grids in jurisdictions enforcing inverse condemnation without cost-recovery safe harbors.
+    cue: Commission opens an Order Instituting Investigation questioning pre-fire inspection records while credit agencies flag inverse-condemnation exposure.
     forbid: NEVER assume constitutional strict liability for utility wildfires guarantees rate-case recovery from captive ratepayers.
+    unless: The jurisdiction provides an explicit statutory strict-liability carve-out or an approved wildfire cost-recovery presumption for certified utilities.
+    instead: Secure statutory wildfire fund participation, maintain verified vegetation-clearance logs, and build liquidity buffers assuming disallowance of uninsured claims.
     why: Under California Article I, Section 19 and Barham v. Southern California Edison, courts impose strict liability on IOUs for equipment-sparked wildfires regardless of negligence. Yet utility commissions independently apply strict hindsight prudence tests to block passing those billions into customer rates, creating a fatal solvency pincer.
     proof: "After the 2007 Witch, Guejito, and Rice fires ($2.4B claims), the CPUC denied SDG&E's $379M rate-recovery request under Public Utilities Code § 451's prudent-manager standard—upheld on appeal—while the same inverse-condemnation pincer drove PG&E into Jan 2019 Chapter 11 over >$30B in wildfire liabilities and a $25.5B settlement."
     src: https://www.utilitydive.com/news/sdge-urges-quick-action-by-california-supreme-court-on-wildfire-cost-recov/543288/
@@ -353,7 +441,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Evaluating recovery risk on cancelled or indefinitely delayed regulated generation and transmission projects in US jurisdictions.
+    cue: Project schedule slips beyond election cycles while state statutory language ties rate-base eligibility strictly to used-and-useful property.
     forbid: DO NOT assume the Fifth Amendment Takings Clause bars regulators from disallowing sunk costs of cancelled utility plants.
+    unless: State law expressly guarantees prudent-investment recovery for cancelled utility plant or the commission issues a binding abandonment order.
+    instead: Secure statutory CWIP recovery riders or regulatory abandonment assurances before committing major capital to long-lead generation or transmission builds.
     why: "Under Duquesne Light v. Barasch, regulators are not constitutionally required to use a prudent-investment formula; they may apply strict \"used and useful\" statutes to deny both return on and amortization of cancelled assets that never render public service."
     proof: "In Duquesne Light Co. v. Barasch, 488 U.S. 299 (1989), the U.S. Supreme Court upheld Pennsylvania's statutory \"used and useful\" exclusion barring recovery of abandoned nuclear plant CapEx so long as the utility's overall rate structure remains just and reasonable."
     src: https://www.eba-net.org/wp-content/uploads/2023/02/25_8EnergyLJ3031987.pdf
@@ -364,7 +455,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring utility interruptible-load tariffs, demand-response enrollment eligibility, and emergency curtailment contracts
+    cue: Demand-response enrollment rosters list midstream gas compressors alongside discretionary factory loads without critical-fuel flags.
     forbid: NEVER allow natural-gas production, gathering, or compression meters feeding power generators to enroll in electric demand-response or interruptible-load curtailment programs.
+    unless: The gas compressor station is powered by isolated on-site backup generation or gas-fired turbines completely independent of the electric grid.
+    instead: Cross-check utility meter registries against gas pipeline, compressor, and gathering facility lists and reclassify critical fuel-chain meters as non-curtailable.
     why: Demand-response curtailment triggers precisely during extreme grid capacity stress—the exact window when thermal generators require maximum fuel throughput—causing fuel-supply infrastructure to actively power itself down when the grid needs fuel most.
     proof: "FERC-NERC February 2021 Winter Storm Uri joint report (ERCOT): investigations uncovered natural-gas supply meters directly linked to generator fuel chains enrolled in demand-response and emergency load-reduction programs, shutting down right at peak gas demand."
     src: https://www.ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations
@@ -375,7 +469,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing fire protection, gas detection, and emergency responder entry protocols for containerized lithium-ion BESS units
+    cue: Clean-agent discharge alarm clears visible smoke while rack thermistors stay elevated and white vapor pulses around cabinet door gaskets.
     forbid: NEVER deploy clean-agent gaseous suppression (e.g., Novec 1230) in walk-in lithium-ion battery containers without forced deflagration venting and thermal-runaway cooling.
+    unless: Confirmed thermal imaging and multi-gas telemetry outside the enclosure verify ambient cell temperatures and zero flammable pyrolysis gases.
+    instead: Install NFPA 855 compliant deflagration venting panels, early off-gas LEL/H2 detectors, water deluge cooling, and remote-monitored ventilation before entry.
     why: Clean-agent gases extinguish open flame by oxygen/heat displacement without cooling the cells, allowing silent thermal runaway to pump flammable pyrolysis gas into a sealed enclosure that detonates as a backdraft deflagration the moment responders open the door.
     proof: "DNV GL & UL FSRI reports on the April 19, 2019 APS McMicken BESS explosion (Surprise, AZ): Novec 1230 failed to halt cell thermal runaway; combustible gases accumulated for ~3 hours until opening the door admitted oxygen and triggered a violent deflagration injuring firefighters."
     src: https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess
@@ -386,7 +483,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Connecting utility-scale wind or inverter-based generation where storm corridors can produce multiple auto-reclose faults within 2-30 minutes
+    cue: "Turbine vendor firmware manuals list cumulative voltage-dip counters or 2-minute lockouts omitted from the grid operator's RMS dynamic model."
     forbid: NEVER approve inverter-based wind farm grid registrations with undisclosed repetitive Low-Voltage Ride-Through (LVRT) fault-count trip thresholds
+    unless: EMT and dynamic registration models explicitly include every inverter fault-count counter and protection reset timer verified by commissioning tests.
+    instead: Audit inverter firmware for repetitive LVRT ride-through counters, disclose trip counts in dynamic grid models, and require multi-fault ride-through verification.
     why: Turbines successfully ride through individual voltage dips and then simultaneously disconnect or zero output once an unmodeled rolling LVRT counter expires, converting a credible line fault into an unmodeled multi-hundred-MW generation loss.
     proof: AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; 5 faults in 88s caused 6 voltage dips; 9 of 13 wind farms dropped 445 MW; Group A 507 MW tripped at 16:18:08.8 on 2-in-2-min limit, Group B 372 MW at 16:18:15.1 on 5-in-30-min limit; settings omitted from NEM models)
     src: http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf
@@ -397,7 +497,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Submerged HDPE transducer conduits detach after liner work and operators apply PLC level offsets while mounting two backup Warrick probes in series above rim low spots.
+    cue: Pump-stop level readings jump erratically after maintenance, prompting operators to enter software zero-offsets rather than inspect submerged conduits.
     forbid: DO NOT apply PLC software offsets to mask displaced level-sensor readings or wire backup overfill probes in dual-sensor AND logic above the lowest settled parapet elevation.
+    unless: Redundant independent level sensors are physically anchored, calibrated against surveyed staff gauges, and wired in fail-safe 1-out-of-2 OR trip logic.
+    instead: Replace dislodged level conduits mechanically, wire redundant high-level shutoff probes in OR logic below the lowest rim elevation, and verify with physical survey.
     why: Dislodged pressure conduits under-read hydrostatic head, while wiring backup probes in AND logic above settled parapet points ensures pumps keep running past actual overtopping—turning a sensor-mounting defect into an unarrested perimeter dike failure.
     proof: "Taum Sauk Upper Reservoir, Dec 14, 2005 (FERC No. P-2277 Investigation 2006; ASDSO): after a Sept 25 near-overtopping from detached HDPE conduits, AmerenUE programmed a PLC level offset and set backup Warrick probes above the northwest rim low point requiring both probes to trip, causing a 05:09 AM breach dumping 4,300 acre-ft in 25 min at 273,000 cfs ($1B damage)."
     src: https://damfailures.org/case-study/taum-sauk-dam-missouri-2005
@@ -410,6 +513,7 @@ walls:
     geo: global
     role: power_grid_operator
     if: Dispatching a heavily loaded transmission corridor where local bus voltages are being held near nominal by energized shunt capacitor banks.
+    cue: Bus voltage stays near 1.00 pu only because all switched shunt capacitor banks are maxed out while dynamic VAR reserves drop.
     forbid: NEVER treat healthy bus voltages propped up by switched static shunt capacitor banks as evidence of adequate dynamic reactive power (VAR) stability margin during peak load.
     unless: Light-load off-peak regimes where dynamic reactive reserves (generators, SVCs, STATCOMs) remain well below 50% of ceiling and all N-1 contingencies stay above collapse limits.
     instead: Track dynamic generator MVAR reserves, voltage-stability PV/QV margin, and N-1 contingency post-contingency voltage drops separately from flat pre-contingency kV readings, and shed load or commit synchronous VAR support before dynamic reserves deplete.
@@ -425,6 +529,7 @@ walls:
     geo: global
     role: power_grid_operator
     if: Synchronizing a spinning turbine-generator to the live grid or closing a generator breaker after PT, relay, or breaker-mechanism maintenance.
+    cue: Synchroscope advances smoothly yet breaker closing-time drift exceeds baseline or post-maintenance PT phase test was skipped.
     forbid: NEVER bypass an ANSI 25 synchrocheck permissive or assume a synchroscope close command guarantees in-phase closure without verifying breaker close-time drift and post-maintenance PT polarity.
     unless: Dead-bus closing onto a verified zero-voltage isolated bus where no second source exists across the breaker.
     instead: Verify cold-weather/mechanical breaker close-time compensation inside the auto-synchronizer, confirm PT secondary phase angles with a live phase-angle check after any wiring touch, and abort closure if slip or mechanical sluggishness threatens angle drift mid-stroke.
@@ -440,6 +545,7 @@ walls:
     geo: US
     role: nuclear_operator
     if: Managing a pressurized-water reactor transient where pressurizer water level rises rapidly after a pressure relief valve has lifted and been commanded closed.
+    cue: Pressurizer water level climbs rapidly while tailpipe temperature stays hot and core subcooling margin drops toward zero.
     forbid: NEVER throttle or shut off Emergency Core Cooling / High-Pressure Injection based on a single rising pressurizer level or a valve control-command light without verifying physical flow, tailpipe temperature, and core subcooling.
     unless: Confirmed subcooled RCS conditions meeting explicit EOP termination criteria across diverse, independent pressure, temperature, and level channels.
     instead: Verify valve closure via downstream tailpipe acoustic/temperature sensors and quench-tank pressure/level, monitor core-exit thermocouples and RCS subcooling margin directly, and follow symptom-based Emergency Operating Procedures rather than assuming high pressurizer level means a solid core.
@@ -455,6 +561,7 @@ walls:
     geo: US
     role: nuclear_operator
     if: Draining the reactor coolant system or refueling cavity to mid-loop inventory with Residual Heat Removal (RHR) pumps providing decay-heat removal.
+    cue: Temporary Tygon sight glass disagrees with fixed level sensors or RHR pump amp readings start oscillating during draindown.
     forbid: DO NOT rely on temporary sight glasses, Tygon level tubes, or unverified RCS level instruments alone while draining down to mid-loop or reduced-inventory shutdown cooling.
     unless: Refueling cavity fully flooded above the vessel flange with verified wide-range level margin and redundant shutdown cooling trains available.
     instead: Maintain at least two independent, calibrated RCS level indications (including hot-leg ultrasonic/differential pressure), vent/isolate non-qualified hoses or filter ducts that distort static pressure, and monitor RHR pump motor amps and flow noise continuously for vortexing.
@@ -469,7 +576,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When assessing expected blackout size across varying load regimes in transmission systems that already satisfy N-1 security criteria.
+    cue: Simulated cascading blackout size spikes at intermediate 70%-85% load levels where security-constrained economic dispatch concentrates corridor flows.
     forbid: DO NOT assume large-blackout cascading failure risk increases monotonically with system load level, even in N-1 secure grids.
+    unless: Uniform dispatch scaling is proven mathematically to preserve identical post-contingency flow ratios on every monitored corridor.
+    instead: Run Monte Carlo cascading-outage simulations across the full load-duration curve and multiple generation dispatch patterns rather than only peak demand.
     why: Cascading risk depends heavily on pre-contingency dispatch states and multi-branch outage interactions, causing expected large-blackout risk to vary non-monotonically with system load rather than simply rising at peak demand.
     proof: "'Changes in Cascading Failure Risk with Generator Dispatch Method and System Load Level' Monte Carlo outage studies on N-1 secure IEEE RTS and 2383-bus cases."
     src: http://arxiv.org/abs/1308.5474v2
@@ -481,7 +591,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: When operating transmission grids with line maximal-to-initial load tolerance ratio 1 < alpha < 2 under single-line failure contingencies.
+    cue: Single-line N-1 contingencies leave adjacent parallel circuits running at 60%-90% of emergency thermal trip limits with tight voltage margins.
     forbid: DO NOT expect gradual or linear load-loss degradation when transmission line tolerance alpha lies in the 1 < alpha < 2 regime.
+    unless: Every line in the subnetwork maintains thermal headroom alpha >= 2 or fast SPS schemes shed load faster than thermal trip timers.
+    instead: Enforce minimum line-loading headroom (alpha >= 2) or pre-arm fast remedial action schemes and automated load-shedding relays on critical transfer corridors.
     why: "Blackout yield follows a bimodal distribution characteristic of a first-order phase transition: a single random line trip either causes negligible current loss or escalates with high probability into a massive cascade leaving final consumed yield below 80%."
     proof: "'A study of cascading failures in real and synthetic power grid topologies using DC power flows' on the US Western Interconnect (USWI) and DADA topologies showing bimodal first-order collapse to <80% yield for 1 < alpha < 2."
     src: http://arxiv.org/abs/1609.07395v1
@@ -493,7 +606,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Calculating contingency reserves and N-1 protection margins in grids with high penetrations of inverter-based generation
+    cue: Previous sub-transmission faults trigger simultaneous 50-200 MW active-power drops across distant solar feeders not directly connected to the faulted bus.
     forbid: DO NOT size system redundancy and Resource Loss Protection Criteria solely around the capacity of the single largest physical plant fault
+    unless: All area inverters are IEEE 2800 compliant with verified ride-through settings and post-fault momentary cessation disabled across the pocket.
+    instead: Model inverter ride-through under unbalanced faults and size contingency reserves to cover correlated multi-plant solar/wind trips within the electrical pocket.
     why: Correlated inverter-control responses across geographically dispersed solar plants can multiply a single localized fault by more than 8x within seconds, exhausting conventional single-contingency reserves and forcing emergency customer load shedding if a second fault occurs.
     proof: "Practical Engineering (\"Connecting Solar to the Grid is Harder Than You Think\") showing how the 300 MW Odessa lightning arrestor failure multiplied into a 2,500 MW loss (~5% of Texas demand) that nearly breached ERCOT's Resource Loss Protection Criteria."
     src: https://www.youtube.com/watch?v=7G4ipM2qjfw
@@ -505,7 +621,10 @@ walls:
     proof_mode: code_provable
     harness: spice_ee_sim
     if: Severe solar-induced geomagnetic storms drive quasi-DC geomagnetically induced currents through grounded EHV transformer neutrals on long lines
+    cue: Real-time transformer neutral DC current climbs above 20 A while 2nd- and 4th-harmonic distortion and MVAR consumption surge on EHV buses.
     forbid: NEVER expose Static Var Compensators (SVCs) with harmonic-sensitive protection to unmitigated GIC half-cycle saturation on long EHV transmission corridors
+    unless: All EHV transformers on the corridor are blocked against geomagnetically induced DC current or SVC harmonic filters are rated for saturated waveform loads.
+    instead: Install neutral-ground DC blocking devices or series capacitors and configure SVC protection to tolerate even-harmonic distortion during GMD alerts.
     why: Half-cycle transformer core saturation injects harmonics and absorbs massive reactive power, tripping the very SVCs relied upon to hold corridor voltage and causing rapid voltage collapse and angular instability across parallel lines.
     proof: Australian Bureau of Meteorology Space Weather Services - Power Failure in Canada During 1989 (March 13, 1989 Hydro-Québec storm at 2:45 a.m.; transformer saturation tripped SVCs at Chibougamau and La Vérendrye, triggering voltage oscillations that tripped 5 James Bay 735 kV lines, losing 9,450 MW of 21,350 MW load in seconds)
     src: https://www.sws.bom.gov.au/Educational/1/3/12
@@ -518,6 +637,7 @@ walls:
     geo: global
     role: power_grid_operator
     if: Taking a synchronous generator offline onto turning gear or coastdown while its high-voltage bus or breaker compartments remain energized.
+    cue: Generator sits on turning gear next to an energized HV bus with protection bypassed solely via breaker 52a auxiliary contacts.
     forbid: DO NOT rely on breaker 52a auxiliary contacts to disable generator protection while a machine is offline or on turning gear without an active 50/27 inadvertent-energization scheme.
     unless: Generator physically isolated from the switchyard by a racked-out breaker AND an open visible-break disconnect with protective grounds applied.
     instead: Keep a dedicated 50/27 inadvertent-energization scheme (instantaneous overcurrent supervised by undervoltage set around 40-50% nominal) armed whenever the machine is offline, and verify 52a wiring never defeats backup fault clearing.
@@ -533,6 +653,7 @@ walls:
     geo: US
     role: power_grid_operator
     if: Operating outdoor SF6 high-voltage circuit breakers during severe sub-zero cold waves when Stage-1 alarms or Stage-2 lockouts appear.
+    cue: Ambient temperature drops below -30 C and breaker SF6 Stage-1 low-pressure alarm triggers without any audible gas leak.
     forbid: DO NOT assume an SF6 circuit breaker Stage-2 low-pressure lockout during an extreme cold snap is a false gauge error or bypass the close-coil lockout to re-close the breaker.
     unless: Heated indoor GIS bays or mixed SF6/CF4 cold-weather breakers verified well above their liquefaction temperature curve with calibrated densimeters.
     instead: Verify tank heater status and temperature-compensated gas-density curves, treat locked-out breakers as incapable of interrupting fault current, and switch around the bay using intact breakers rather than bypassing close-coil lockouts.

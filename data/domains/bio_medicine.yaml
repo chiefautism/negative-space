@@ -1,5 +1,6 @@
 domain: bio_medicine
 pillar: 06-biology-and-human
+env: hybrid
 title: Clinical Trials & Medicine
 focus: Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When estimating unconditional treatment effects via g-computation in randomized clinical trials or subgroup analyses with small sample sizes or sparse events relative to covariate dimensionality.
+    cue: GLM fitting throws non-convergence warnings, quasi-separation notices, or absurdly large log-odds coefficients during bootstrap iterations.
     forbid: Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
+    unless: Events per covariate exceed 15 to 20 across every treatment arm with zero quasi-complete separation in diagnostic checks.
+    instead: Replace canonical GLM MLE in g-computation with Firth penalized maximum likelihood or generalized Oaxaca-Blinder estimators using modified MLE to guarantee bounded nuisance fits.
     why: Under small sample sizes or low event counts relative to covariates, canonical GLM maximum likelihood estimators may fail to exist or produce unbounded/biased nuisance estimates, causing regression model fitting to fail entirely.
     proof: "arXiv paper \"Bias reduction in g-computation for covariate adjustment in randomized clinical trials\" (2509.07369v2) shows standard g-computation fails to fit a regression model in a small RCT subgroup reanalysis due to MLE nonexistence, whereas generalized Oaxaca-Blinder estimators with modified MLE or Firth correction guarantee bounded estimates."
     src: http://arxiv.org/abs/2509.07369v2
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Cluster randomized trials where patients are recruited after cluster randomization and recruiters or patients are unblinded to treatment assignment.
+    cue: Enrolled participant counts or baseline disease severity diverge noticeably between intervention and control clusters after arm allocation.
     forbid: Do NOT run an intention-to-treat (ITT) analysis on the recruited sample of a cluster randomized trial to estimate either the overall-population ATE or the recruited-population ATE when recruitment is post-randomization and unblinded.
+    unless: All trial participants are identified and consented strictly prior to cluster randomization or recruiters remain strictly blinded.
+    instead: Estimate causal effects within principal strata using baseline covariates plus non-recruited cluster-level census data, or conduct pre-randomization recruitment before revealing cluster arm.
     why: Unblinded post-randomization recruitment causes differential enrollment and systematic baseline differences between intervention and control arms, inducing post-randomization selection bias that invalidates ITT estimates for both the overall-population and recruited-population ATEs.
     proof: "arXiv paper 'Clarifying Selection Bias in Cluster Randomized Trials: Estimands and Estimation' (arXiv:2107.07967v3) proves via principal stratification and simulation studies that ITT on the recruited sample yields biased estimates of both ATE estimands under post-randomization selection."
     src: http://arxiv.org/abs/2107.07967v3
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Analyzing cluster randomized trials with post-randomization selection bias when no additional data on non-recruited subjects are available.
+    cue: Protocol reports an ITT effect on enrolled subjects while claiming population-wide cluster effectiveness without non-recruited denominator data.
     forbid: Do NOT treat the recruited-population ATE and overall-population ATE as equal—or attempt to estimate the overall-population ATE without non-recruited subject data—when treatment effects are heterogeneous across principal strata.
+    unless: Treatment effects are empirically verified homogeneous across recruitment principal strata or recruitment rates match identically across arms.
+    instead: Collect denominator counts and baseline covariates on non-recruited cluster members to bound overall ATE, and explicitly separate recruited-stratum vs population estimands in the protocol.
     why: When treatment effects vary across principal strata, the recruited-population ATE differs from the overall-population ATE; without data on non-recruited individuals, the overall-population ATE is generally non-estimable and even the recruited-population ATE cannot be identified unless effects are homogeneous across principal strata.
     proof: "arXiv paper 'Clarifying Selection Bias in Cluster Randomized Trials: Estimands and Estimation' (arXiv:2107.07967v3) derives analytical principal-stratum formulas showing the two ATEs diverge under effect heterogeneity and that without non-recruited subject data, the overall ATE is generally not estimable and the recruited ATE requires effect homogeneity."
     src: http://arxiv.org/abs/2107.07967v3
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: Applying standard multivariable covariate adjustment to recruited-sample data in cluster randomized trials experiencing differential post-randomization recruitment.
+    cue: Propensity or regression adjustment barely shifts the point estimate despite large arm-to-arm imbalances in post-randomization enrollment rates.
     forbid: Do NOT rely on multivariable regression covariate adjustment to eliminate post-randomization selection bias in cluster randomized trials under heterogeneous treatment effects across principal strata.
+    unless: Treatment effects are truly homogeneous across principal strata and all differential selection predictors are fully measured at baseline.
+    instead: Apply principal-stratification sensitivity bounds or collect auxiliary non-recruited cluster data rather than relying solely on regression adjustment of enrolled-subject covariates.
     why: Standard covariate adjustment only removes selection bias to the extent that treatment effects are homogeneous across principal strata; when strata-specific treatment effects are heterogeneous, multivariable adjustment leaves residual selection bias.
     proof: "arXiv paper 'Clarifying Selection Bias in Cluster Randomized Trials: Estimands and Estimation' (arXiv:2107.07967v3) demonstrates across simulated data-generating processes that the bias removed by multivariable regression adjustment depends inversely on effect heterogeneity across principal strata."
     src: http://arxiv.org/abs/2107.07967v3
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When comparing assessment-dependent time-to-event endpoints like PFS between a randomized trial arm and non-randomized real-world or historical external control cohorts assessed on different schedules.
+    cue: Kaplan-Meier PFS curves show sharp artificial step drops at fixed 6-week or 12-week trial scan landmarks absent in the real-world arm.
     forbid: Do not compare time-to-event endpoints such as progression-free survival (PFS) between clinical trial cohorts and external real-world or historical controls using only baseline covariate balancing without harmonizing disease assessment schedules (DAS).
+    unless: Both randomized and external cohorts undergo identical, strictly synchronized imaging assessment intervals from index date.
+    instead: "Apply multiple imputation or interval-censoring models keyed to each cohort's exact Disease Assessment Schedule (DAS) after baseline propensity-score weighting."
     why: Baseline covariate balancing (such as propensity-score weighting) removes measured baseline confounding but leaves systematic timing discrepancies in disease assessment schedules unadjusted, shifting observed progression times and biasing comparative survival metrics.
     proof: "arXiv paper \"A Flexible Multiple Imputation Approach to Reduce Assessment Schedule Bias in Clinical Trial and Real-World Progression-Free Survival Data\" (2612.45143v1) demonstrates in simulations and two case studies that unadjusted DAS mismatches bias RMST differences, hazard ratios, and landmark probability differences even when baseline covariates are balanced."
     src: http://arxiv.org/abs/2612.45143v1
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When evaluating medical product efficacy and controlling false-positive rates across a high-volume portfolio of Phase III randomized clinical trials.
+    cue: Portfolio shows clustering of borderline p-values between 0.03 and 0.049 across modestly powered trials in low-prior therapeutic classes.
     forbid: Do not rely solely on fixed per-trial statistical hypothesis-testing thresholds to claim efficacy across a large volume of Phase III randomized clinical trials without accounting for the population distribution of trial effect sizes.
+    unless: Trials test strictly independent hypotheses in a single isolated program where portfolio-level false-positive accumulation is irrelevant.
+    instead: Calibrate Phase III success thresholds using empirical Bayesian or frequentist FDR/FWER models informed by historical trial effect-size distributions across the portfolio.
     why: Standard single-trial hypothesis testing uses rigid significance thresholds and ignores the underlying population effect-size distribution, leaving no mechanism to control the total cumulative number of false positives generated across many trials.
     proof: "arXiv paper \"Towards More Flexible False Positive Control in Phase III Randomized Clinical Trials\" (1902.08229v1) shows standard hypothesis testing cannot adapt success thresholds or bound aggregate false positives across large trial volumes, and derives frequentist and Bayesian frameworks using clinicaltrials.gov effect-size distributions."
     src: http://arxiv.org/abs/1902.08229v1
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: In pragmatic clinical trials deployed in real-world care settings where intervention and comparison patients compete for the same finite staff, monitoring, or procedural capacity.
+    cue: Control-arm time-to-treatment or monitoring compliance worsens compared with pre-trial baseline right after the intervention arm launches.
     forbid: Do not treat intervention and control arms as independent in a pragmatic clinical trial when the intervention alters the allocation of shared scarce clinical resources.
+    unless: Intervention resources are supplied via completely dedicated external staff and equipment that never draw from control-arm capacity.
+    instead: Measure resource utilization and wait-time delays in the control arm, or randomize at the facility/shift level with protected capacity buffers to isolate negative spillover.
     why: Diverting scarce resources toward the intervention group degrades care or timeliness for control-group patients (negative spillover), directly harming the control arm and inflating the apparent treatment effect.
     proof: "arXiv paper \"Negative Spillover: A Potential Source of Bias in Pragmatic Clinical Trials\" (2309.10978v4) documents how negative spillover from scarce resource reallocation may have caused treatment-effect overestimation in trials of patient navigation, AI-based physiological alarms, and elective induction of labor."
     src: http://arxiv.org/abs/2309.10978v4
@@ -99,7 +121,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defending or evaluating failure-to-warn claims involving prescription copper intrauterine contraceptive devices such as the Searle CU-7.
+    cue: Defense summary judgment relies solely on physician deposition testimony while the patient received no direct perforation-risk brochure.
     forbid: NEVER rely solely on physician-directed warnings under the learned intermediary rule to defeat failure-to-warn liability for a prescription copper IUD.
+    unless: Controlling state law strictly applies the learned intermediary doctrine to all prescription devices without a contraceptive patient-warning exception.
+    instead: Deliver clear direct-to-patient risk disclosures and FDA-approved patient package inserts alongside physician warnings, documenting signed patient comprehension before insertion.
     why: Even when the prescribing physician received an adequate warning of uterine perforation risk, the Eighth Circuit reversed summary judgment for the manufacturer and held that the patient herself was entitled to be personally warned, creating a triable dispute over whether personal warning occurred.
     proof: Connie Hill, William Hill v. Searle Laboratories, 884 F.2d 1064 (8th Cir. 1989) (reversing summary judgment at 686 F. Supp. 720).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -110,7 +135,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a pharmaceutical manufacturer and treating physician are co-defendants in a failure-to-warn trial arising from mistaken or off-label route administration.
+    cue: "Co-defendant manufacturer relies on physician's clean verdict despite company reps circulating off-label route papers without warning updates."
     forbid: NEVER assume a jury verdict exonerating the injecting physician insulates the drug manufacturer from compensatory or punitive liability for off-label or mistaken intraocular injection.
+    unless: Manufacturer label explicitly contraindicated the off-label route and manufacturer gave zero off-label dosing support or reprints.
+    instead: Issue explicit bolded contraindication warnings against unintended anatomical routes (e.g., intraocular) and audit medical-liaison support that promotes off-label use.
     why: "After a five-week trial over Dr. Davis's mistaken intraocular Depo-Medrol injection, the jury found in favor of the physician yet awarded $3,047,819.76 in compensatory damages and $124,573,750 in punitive damages (remitted to $35 million) against manufacturer Upjohn, which the appellate court affirmed."
     proof: Proctor v. Davis, 275 Ill. App. 3d 593, 656 N.E.2d 23 (Ill. App. Ct. 1995) (affirming judgment for Dr. Davis and judgment against Upjohn).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -121,7 +149,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating unexplained 15-lb weight loss, GI discomfort, walking into walls, near-miss driving errors, slurred speech, finger paresthesias, visual flashes, and background-noise hearing loss.
+    cue: Patient presents with unexplained weight loss, slurred speech, dysmetria, and constricted visual fields months after handling lab alkylmercury.
     forbid: DO NOT exclude organomercury poisoning or dismiss progressive ataxia, dysmetria, and constricted vision because the patient looks healthy externally or the exposure occurred up to 5 months earlier.
+    unless: Complete laboratory and environmental investigation definitively excludes heavy-metal exposure and identifies a clear non-toxic etiology.
+    instead: Obtain a detailed 6-month occupational and chemical-exposure history and immediately order blood or urine organic mercury speciation on unexplained progressive ataxia with visual tunneling.
     why: Organic mercury has a deceptive multi-month silent latency (~5 months) before overt cerebellar and sensory neurodegeneration appears; patients look externally healthy early on and attributing initial balance slips to fatigue misses the critical link to remote laboratory exposures.
     proof: "Chubbyemu / NEJM 1998 ('A Scientist Spilled 2 Drops Organic Mercury On Her Hand'): Dr. Karen Wetterhahn had to actively recall a 5-month-old 2-drop dimethylmercury spill after presenting looking \"skin-deep healthy\" with 15-lb weight loss, upper-extremity dysmetria, ataxic gait, slurred speech, visual tunneling, and >4,000 mcg/L blood mercury."
     src: https://www.youtube.com/watch?v=NJ7M01jV058
@@ -132,7 +163,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Non-clinician management entities contracting with physician or dental PCs in fee-splitting states or serving federal healthcare program beneficiaries.
+    cue: "Draft MSA calculates the management company's compensation as a sliding percentage of gross clinic collections or per-patient encounters."
     forbid: "NEVER price MSO or DSO management fees as a percentage of a professional clinic's gross clinical collections or patient volume."
+    unless: Jurisdiction explicitly permits percentage-based billing/management fees and zero federal healthcare program claims are submitted.
+    instead: Structure MSO management fees as flat fixed monthly retainers or verifiable cost-plus Fair Market Value (FMV) rates certified by independent healthcare valuation experts.
     why: Revenue-percentage take rates tie non-licensed investors directly to clinical billing volume, violating state fee-splitting bans (voiding the management contract) and triggering federal Anti-Kickback Statute exposure that turns Medicare or Medicaid claims into qui tam False Claims Act liabilities.
     proof: Healthcare compliance enforcement across NY OMIG and state medical and dental boards invalidates percentage-of-revenue MSAs as illegal fee-splitting or volume-based kickbacks unless fees are structured as flat Fair Market Value or fixed cost-plus models.
     src: https://www.scoperesearch.co/insights/corporate-practice-of-medicine-mso
@@ -143,7 +177,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Cash-pay Direct Primary Care practices selling flat monthly membership subscriptions to employers or individuals paired with High-Deductible Health Plans (HDHPs).
+    cue: "Benefits broker asks whether employees enrolled in the company's HDHP can keep contributing pre-tax payroll dollars to HSAs alongside DPC."
     forbid: "NEVER build a Direct Primary Care clinic's B2B employer growth plan around HSA-enrolled workforces without solving IRS health-plan disqualification."
+    unless: Enacted IRS rules or statutory safe harbors explicitly classify flat-fee DPC service agreements as HSA-compatible medical care.
+    instead: Structure employer DPC arrangements as fee-for-service primary care access or ensure qualifying statutory HSA-compatibility rules (e.g., preventive carve-outs or post-deductible funding) apply.
     why: Under IRS classifications, flat-fee DPC memberships are frequently treated as disqualifying health plan coverage rather than qualified medical expenses, legally barring members from contributing pre-tax dollars to HSAs and locking DPC out of mainstream corporate benefits.
     proof: Society of Actuaries analyses document that IRS classification of DPC memberships as health plans legally prohibits HDHP-enrolled individuals from making pre-tax Health Savings Account contributions, imposing a structural tax penalty that stalls mainstream employer adoption.
     src: https://www.soa.org/globalassets/assets/files/resources/research-report/2020/direct-primary-care-eval-model.pdf
@@ -154,7 +191,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When allocating discovery R&D or pricing licensing deals for small-molecule drugs in oncology, cardiovascular, or neurodegenerative diseases.
+    cue: Valuation model assumes peak small-molecule pricing and sequential indication expansion extending into years 10 to 14 post-NDA approval.
     forbid: DO NOT underwrite a small-molecule oral drug targeting Medicare-heavy aging indications using a traditional 12-to-14-year peak-revenue lifecycle curve.
+    unless: The molecule is an orphan-designated drug with a single orphan indication or targets non-Medicare populations below threshold spend.
+    instead: Model small-molecule commercial NPV using a 9-year Medicare Maximum Fair Price cliff, launch largest indications first, or prioritize biologic modalities where a 13-year window applies.
     why: "Under the Inflation Reduction Act, small molecules become eligible for Medicare price selection at year 7 with Maximum Fair Price taking effect at year 9—4 years earlier than biologics' 13-year window—truncating peak commercial years and destroying post-approval indication expansion NPV."
     proof: Industry tracking post-IRA shows early-stage VC funding for small molecules fell up to 70% (with biologics outpacing small molecules 10x in tracked cohorts), years 10–13 account for roughly one-third of lifetime small-molecule revenue, and ~78% of surveyed biotech executives/VCs reported delaying or canceling early small-molecule projects.
     src: https://cahc.net/wp-content/uploads/2025/04/CAHC-Understanding-the-Inflation-Reduction-Acts-Pill-Penalty.pdf
@@ -165,7 +205,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modeling working capital or debt covenants for independent or retail pharmacies dispensing Medicare Part D prescriptions across regulatory cutovers.
+    cue: PBM remits drastically lower upfront Part D reimbursements in Q1 while simultaneously deducting prior-year retroactive DIR clawbacks from checks.
     forbid: NEVER forecast pharmacy liquidity across a PBM fee-reform transition without modeling overlapping retroactive clawback settlements and lower upfront POS pay.
+    unless: Pharmacy holds zero Part D receivables subject to lagged retroactive clawbacks or holds fully funded working-capital reserves.
+    instead: Stress-test pharmacy cash covenants for overlapping 4-to-6-month retroactive DIR clawbacks alongside reduced point-of-sale margins, securing dedicated bridge credit lines pre-cutover.
     why: "Eliminating future retroactive DIR fees on Jan 1, 2024 forced pharmacies into a cash-flow 'double dip'—paying off retroactive 2023 DIR clawbacks simultaneously while receiving sharply reduced upfront 2024 point-of-sale reimbursements, draining operating cash overnight."
     proof: "CMS reported retroactive Part D DIR fees surged >100,000% (2010–2020) before shifting concessions to point-of-sale on Jan 1, 2024; the resulting 2024 'DIR hangover / double dip' squeezed pharmacy cash reserves and contributed to Rite Aid's Chapter 11 store closures."
     src: https://www.benefitsblake.com/articles/dir-fees-employers-never-see
@@ -176,7 +219,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting novel longevity, cannabinoid, or amino-acid derivative ingredients for dietary supplement commercialization
+    cue: Regulatory team relies solely on a 75-day NDIN acknowledgment letter while a pharma company holds an older clinical trial IND on the same molecule.
     forbid: DO NOT formulate a supplement around a trendy active ingredient assuming a filed 75-day NDIN protects against drug preclusion
+    unless: Documentary sales records prove the exact ingredient was legally marketed as a food or supplement in the U.S. prior to any IND filing.
+    instead: Audit FDA IND filing histories and prior U.S. food/supplement marketing dates before ingredient selection, using only compounds marketed as dietary ingredients before any public IND.
     why: An FDA NDIN acknowledgment letter is not a safety approval; if a pharmaceutical sponsor filed an IND before documented U.S. supplement sales, 21 U.S.C. § 321(ff)(3)(B) retroactively renders the entire inventory an illegal adulterated food or unapproved drug.
     proof: Under 21 U.S.C. § 321(ff)(3)(B), the FDA excludes articles approved as new drugs (e.g., CBD via Epidiolex) or studied under public IND clinical trials prior to food/supplement marketing, even if an NDIN is submitted under 21 CFR 190.6.
     src: https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd
@@ -187,7 +233,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Continuing aggressive weight-loss, cognitive, or performance claims after an FTC consent decree or rule violation
+    cue: Marketing team cites AMG Capital to dismiss compliance review on weight-loss ads while the company remains subject to an active FTC order.
     forbid: "NEVER assume the Supreme Court's AMG Capital ruling protects supplement executives from multi-million-dollar FTC monetary judgments"
+    unless: Company operates under zero prior injunctions or consent decrees and makes strictly substantiated claims with compliant billing disclosures.
+    instead: Audit every product claim against active FTC injunctions, ROSCA negative-option rules, and Section 19 trade regulations using independent legal review before publication.
     why: Founders misread AMG Capital as ending FTC financial claws, yet contempt proceedings, ROSCA, and Section 19 rule enforcement bypass Section 13(b) entirely and impose tens of millions in personal and corporate sanctions.
     proof: Even after AMG Capital curbed FTC Section 13(b) equitable disgorgement, the 11th Circuit and Supreme Court upheld a $40 million contempt sanction against Hi-Tech Pharmaceuticals and CEO Jared Wheat for violating an existing federal injunction.
     src: https://www.ftc.gov/news-events/news/press-releases/2017/10/us-district-court-rules-ftcs-favor-imposes-40-million-judgment-against-weight-loss-supplement
@@ -198,7 +247,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selling zinc/titanium mineral sunscreens, pigmented cosmetics, or botanical/plant-protein supplements nationwide without state-level toxicology screens
+    cue: Plant-protein or mineral-pigment certificates of analysis meet relaxed USP/FDA limits while calculating well over 0.5 mcg/day of lead at serving size.
     forbid: "NEVER ship mineral cosmetics or herbal/protein supplements into California without lot-level heavy-metal assays against Prop 65's 0.5 mcg/day lead limit"
+    unless: Independent ICP-MS testing across multiple production lots verifies daily exposure remains safely below 0.5 mcg/day with zero exceedance risk.
+    instead: "Run ICP-MS lot-level heavy-metal testing per finished-good SKU against California Prop 65's 0.5 mcg/day lead MADL and either reformulate, apply compliant warnings, or geo-block CA."
     why: Natural soil-derived botanicals and mineral pigments routinely exceed 0.5 µg/day of lead; because Prop 65 reverses the litigation economics onto defendants, 60-day notices routinely force five-to-six-figure settlements and reformulations.
     proof: "California Proposition 65 sets a 0.5 micrograms/day lead MADL and empowers private \"bounty hunter\" plaintiffs via 60-day notices carrying up to $2,500/day per-violation civil penalties plus plaintiff attorney fees, shifting safe-exposure proof onto the brand."
     src: https://www.khlaw.com/insights/november-2025-bounty-hunter-plaintiff-claims
@@ -209,7 +261,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing pivotal Phase 3 clinical trials or clinical practice guidelines that rely on electrophysiological or biochemical surrogate endpoints in high-risk cardiovascular populations.
+    cue: Early-phase ECG telemetry shows dramatic PVC suppression while treated patients exhibit subtle QRS widening or excess ischemic pump failure.
     forbid: NEVER infer survival or clinical-event benefit for an anti-arrhythmic or disease-modifying therapy solely from suppression of a pathophysiologic biomarker such as ventricular ectopy.
+    unless: An established validated surrogate directly proven in randomized trials to track mortality reduction in the exact target population applies.
+    instead: Require randomized clinical outcome trials powered for all-cause mortality and major cardiac events before prescribing or approving anti-arrhythmic therapy based on ectopy suppression.
     why: Pharmacologic suppression of an electrical marker (premature ventricular contractions) via sodium-channel blockade can simultaneously destabilize ischemic myocardium, slow conduction, and induce lethal pro-arrhythmic reentry or cardiogenic shock during recurrent ischemia, inverting a presumed protective biomarker response into excess mortality.
     proof: In the Cardiac Arrhythmia Suppression Trial (CAST, NEJM 1991, PMID 1900101), among 1,498 post-MI patients whose ventricular ectopy was suppressed by encainide or flecainide, active drug caused 43 arrhythmic deaths vs 16 on placebo (P=0.0004) and 17 nonarrhythmic cardiac deaths (11 vs 3 from acute MI with shock) vs 5 on placebo (P=0.01) over 10 months mean follow-up.
     src: https://pubmed.ncbi.nlm.nih.gov/1900101/
@@ -220,7 +275,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating cardiometabolic candidates in Phase 2/3 that achieve strong lipid-profile shifts while exhibiting modest blood pressure increases or subtle serum electrolyte drift.
+    cue: Phase 2 lab panels show sharp HDL-C gains paired with +3 to +5 mm Hg systolic BP creep, slight potassium dips, and rising bicarbonate.
     forbid: NEVER assume large concordant improvements in validated epidemiologic lipid biomarkers (raising HDL-C and lowering LDL-C) guarantee net mortality reduction when off-target hemodynamic or electrolyte shifts appear.
+    unless: Dedicated mechanism and ambulatory BP studies conclusively prove the candidate causes zero mineralocorticoid or pressor off-target activity.
+    instead: Halt development or resolve off-target pressor and aldosterone/electrolyte toxicity before Phase 3 launch rather than trusting lipid surrogate shifts to outrun hemodynamic harm.
     why: Even seemingly modest mean blood pressure elevation (+5.4 mm Hg) coupled with aldosterone-mediated hypokalemia can completely overwhelm massive improvements in HDL-C and LDL-C, turning an ostensibly protective lipoprotein shift into a 58% increase in all-cause mortality.
     proof: In ILLUMINATE (NEJM 2007, PMID 17984165, N=15,067), torcetrapib + atorvastatin raised HDL-C by 72.1% and lowered LDL-C by 24.9% at 12 months (P<0.001), yet increased major cardiovascular events (HR 1.25, 95% CI 1.09-1.44, P=0.001) and all-cause death (HR 1.58, 95% CI 1.14-2.19, P=0.006), alongside +5.4 mm Hg systolic BP, lower potassium, and elevated sodium, bicarbonate, and aldosterone.
     src: https://pubmed.ncbi.nlm.nih.gov/17984165/
@@ -231,7 +289,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing first-in-human Phase 1 dosing schedules for novel immunomodulatory monoclonal antibodies, superagonists, or high-risk biologics.
+    cue: Phase 1 protocol schedules all cohort volunteers for sequential IV infusions separated by 10 to 30 minutes on day one.
     forbid: NEVER dose an entire healthy-volunteer Phase 1 cohort concurrently (within minutes) with a first-in-human receptor-activating biologic without an observation-gated sentinel staggering interval.
+    unless: Target biology is strictly non-agonistic, carries zero cytokine-release mechanism, and has validated human whole-blood safety assays.
+    instead: Enforce single-subject sentinel dosing with mandatory 24-to-48-hour clinical and cytokine observation gates before dosing each subsequent volunteer in first-in-human cohorts.
     why: Because acute cytokine release syndrome erupts over 60-90 minutes and escalates to multi-organ failure within hours, spacing infusions by minutes delivers the full active dose to every subject before the index subject manifests clinical distress, converting a single preventable SAE into a simultaneous ICU catastrophe.
     proof: In the March 2006 Northwick Park TGN1412 trial (NEJM 2006, PMID 16908486; MedCrave 2016), six volunteers received 0.1 mg/kg IV spaced only 10 minutes apart; all six suffered cytokine storm within 90 minutes and pulmonary infiltrates, renal failure, and DIC by 12-16 hours, with two requiring 8 and 16 days of intensive organ support.
     src: https://pubmed.ncbi.nlm.nih.gov/16908486/
@@ -242,7 +303,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When advancing nucleoside or nucleotide analogues from short-duration Phase 1/2 safety cohorts into 12-to-24-week chronic dosing studies.
+    cue: Serum transaminases and lactate remain flat through Week 8 before climbing steeply alongside steatosis and lactic acidosis around Week 12.
     forbid: NEVER extrapolate multi-month clinical safety from 2-to-4-week Phase 1/2 trials for nucleoside analogues capable of mitochondrial DNA incorporation without long-horizon mtDNA-depletion testing.
+    unless: In vitro human hepatocyte and multi-month mammalian assays demonstrate zero mitochondrial polymerase-gamma incorporation or mtDNA depletion.
+    instead: Run dedicated 6-to-12-month preclinical mitochondrial DNA depletion and electron-microscopy toxicity studies plus weekly lactate and liver monitoring before chronic human dosing.
     why: "Mitochondrial DNA incorporation acts as a delayed cumulative threshold bomb: hepatic and muscle oxidative phosphorylation collapses abruptly after months of silent mtDNA depletion and continues progressing fatally even after immediate drug cessation."
     proof: In the fialuridine (FIAU) chronic hepatitis B trial (NEJM 1995, PMID 7565947, N=15 at 0.10 or 0.25 mg/kg/day), short-term Phase 1/2 trials appeared safe, but sudden lactic acidosis and hepatic failure erupted at Week 13; despite emergency drug withdrawal, 7 developed severe hepatotoxicity, 5 died, and 2 required liver transplants, with EM confirming widespread mitochondrial injury.
     src: https://pubmed.ncbi.nlm.nih.gov/7565947/
@@ -253,7 +317,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Infant aged 4–10 months presents with severe eczema, egg allergy, or both without known prior peanut reaction.
+    cue: "Parents of a 5-month-old with severe eczema eliminate all peanut from the infant's diet while household members eat peanut around the child."
     forbid: NEVER enforce strict dietary peanut avoidance through infancy in high-risk infants with severe eczema or egg allergy who pass screening.
+    unless: Confirmed positive allergy testing or prior clinical anaphylaxis contraindicates oral peanut introduction outside supervised desensitization.
+    instead: Screen high-risk infants with severe eczema or egg allergy via skin-prick or specific IgE testing at 4 to 6 months and introduce age-appropriate peanut protein early under medical guidance.
     why: Delaying oral peanut exposure leaves the infant vulnerable to transcutaneous epicutaneous sensitization through inflamed skin and household dust before gut-associated lymphoid tissue can establish oral tolerance, multiplying clinical allergy risk.
     proof: "LEAP randomized trial (Du Toit et al., NEJM 2015, as summarized by FARE): among >600 high-risk infants enrolled at 4–10 months with severe eczema or egg allergy, regular peanut consumption reduced age-5 peanut allergy by >80% compared with avoidance (mirroring the 10-fold higher peanut allergy rate in UK avoiders vs Israeli infants)."
     src: https://www.foodallergy.org/resources/learning-early-about-peanut-allergy-leap
@@ -264,7 +331,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Solid-organ transplant recipient on cyclosporine or HIV patient on indinavir initiates an OTC herbal mood supplement or shows unexplained subtherapeutic trough concentrations.
+    cue: Stable transplant or HIV patient develops sudden subtherapeutic cyclosporine or protease-inhibitor troughs after starting an OTC mood supplement.
     forbid: "NEVER co-administer St. John's wort with narrow-therapeutic-index CYP3A4 and P-glycoprotein substrates such as cyclosporine or HIV protease inhibitors like indinavir."
+    unless: Patient takes zero drugs metabolized by CYP3A4 or transported by P-glycoprotein and has documented pharmacist reconciliation.
+    instead: "Screen every medication list for St. John's wort at each clinic visit, mandate immediate discontinuation, and increase therapeutic drug monitoring until trough levels stabilize."
     why: "In vitro CYP3A4 induction models underestimate real-world trough collapse because St. John's wort simultaneously upregulates P-glycoprotein (P-gp) drug-efflux expression and transport in vivo, creating a synergistic intestinal-absorption barrier and clearance sink that even P-gp inhibitors like ritonavir fail to fully reverse."
     proof: "Hennessy et al. (Br J Clin Pharmacol, Jan 2002; healthy-volunteer RCT n=22: 600 mg SJW 3x/day x16 days vs placebo) showed PBMC P-gp expression rose 4.2-fold (MFI 7.0±1.9 to 29.5±14.3, p<0.05) and ritonavir-mediated efflux inhibition fell from 75.4±16.4% to 23.9±15.3% (p<0.05), explaining steep clinical trough drops in cyclosporine and indinavir."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC1874544/
@@ -275,7 +345,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Patient taking an oral CYP3A4 substrate with low-to-intermediate baseline bioavailability (<10–30%, e.g., felodipine, colchicine, simvastatin, amiodarone, verapamil) drinks even 200–250 mL of grapefruit juice hours apart from dosing.
+    cue: Patient separates morning grapefruit juice from evening pills yet presents with supratherapeutic drug toxicity or acute creatinine rise.
     forbid: DO NOT attempt to bypass grapefruit-drug toxicity by separating morning grapefruit juice from an evening oral dose of a low-bioavailability CYP3A4 substrate.
+    unless: The prescribed medication has near-complete oral bioavailability with negligible intestinal CYP3A4 first-pass metabolism.
+    instead: Prohibit grapefruit, Seville orange, and pomelo products completely during therapy with low-bioavailability CYP3A4 substrates or switch to a non-CYP3A4 therapeutic alternative.
     why: Grapefruit furanocoumarins undergo CYP3A4 metabolism into reactive intermediates that covalently suicide-inactivate intestinal enterocyte CYP3A4 and trigger rapid protein degradation; restoring first-pass metabolism requires de novo enzyme synthesis over 24–72 hours, and repeated daily intake compounds systemic overdose.
     proof: University of Calgary CPT Pearl (2024/2025, citing Bailey et al. CMAJ 2013 & Lundahl et al. Eur J Clin Pharmacol 1995) notes a single 200 mL serving elevates felodipine XR Cmax for >=24 hours, Lown et al. (1997) found 0–8-fold inter-individual variability from baseline gut CYP3A4 levels, and a 50-year-old woman on 0.6 mg/day colchicine drinking 400–500 mL/day developed pancytopenia and AKI (creatinine doubled from 60s to 120).
     src: https://cumming.ucalgary.ca/sites/default/files/teams/127/CPT%20Pearl%20Grapefruit%20Juice.pdf
@@ -286,7 +359,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Collapsed athlete presents to a race medical tent or ED with confusion, vomiting, seizures, or blood sodium <135 mmol/L and standard dehydration protocols call for 0.9% saline.
+    cue: Endurance runner shows altered mental status, vomiting, and weight gain/edema at finish line while serum sodium reads below 135 mmol/L.
     forbid: DO NOT administer IV isotonic (0.9%) normal saline as empiric resuscitation for symptomatic exercise-associated hyponatremic encephalopathy unless clear volume depletion is confirmed.
+    unless: Point-of-care sodium is normal/elevated or overt hemorrhagic/orthostatic hypovolemia is confirmed alongside clear dehydration history.
+    instead: Administer 100 mL IV boluses of 3% hypertonic saline every 10 minutes (up to three doses) for symptomatic EAH encephalopathy, reserving 0.9% saline for proven hypovolemia.
     why: In the presence of persistent exercise-induced non-osmotic AVP secretion, infusing 0.9% saline triggers urinary sodium excretion while the distal nephron retains the infused free water—paradoxically worsening fluid retention and driving serum sodium even lower instead of correcting cerebral edema.
     proof: Hew-Butler et al. (Frontiers in Medicine, 2017) warn that IV isotonic saline exacerbates fluid retention and urinary sodium excretion during non-osmotic AVP secretion, whereas 100 mL IV boluses of 3% hypertonic saline every 10 min (up to 950 mL in severe encephalopathy) reversed symptoms with zero reported central pontine myelinolysis complications.
     src: https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf
@@ -297,7 +373,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When seizures, ventricular arrhythmias, severe hypotension, or cardiac arrest follow regional nerve block or local anesthetic administration
+    cue: Tinnitus, metallic taste, agitation, or sudden QRS widening/seizure erupts immediately after regional nerve block or high-volume local injection.
     forbid: NEVER treat Local Anesthetic Systemic Toxicity (LAST) cardiac arrest with standard 1 mg epinephrine doses, vasopressin, lidocaine, beta-blockers, or calcium channel blockers
+    unless: Arrest etiology is conclusively proven unrelated to local anesthetic systemic toxicity after differential review.
+    instead: Infuse 20% lipid emulsion immediately (1.5 mL/kg bolus plus 0.25 mL/kg/min), cap epinephrine below 1 mcg/kg, and avoid vasopressin, lidocaine, beta-blockers, and CCBs per ASRA LAST guidelines.
     why: Standard-dose epinephrine (>=1 mcg/kg) and vasopressin elevate afterload, worsen myocardial ischemia, and counteract lipid rescue; lidocaine compounds sodium-channel blockade, while beta-blockers and calcium channel blockers deepen local-anesthetic myocardial depression.
     proof: "2020 ASRA LAST Checklist v1.1 (Neal, Neal & Weinberg): explicitly warns \"LAST Resuscitation is DIFFERENT from Standard ACLS,\" capping epinephrine at <1 mcg/kg, banning vasopressin, lidocaine, beta-blockers, and calcium channel blockers, and mandating immediate 20% lipid emulsion (1.5 mL/kg bolus + 0.25 mL/kg/min infusion, max 12 mL/kg)."
     src: https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf?sfvrsn=33b348e_2
@@ -308,7 +387,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When treating LAST-induced seizures or cardiovascular instability and 20% Intralipid is not yet at the bedside
+    cue: Team grabs a propofol bottle from the anesthesia cart to use as a lipid source while treating local-anesthetic hypotension or arrest.
     forbid: DO NOT substitute propofol for 20% intravenous lipid emulsion in LAST cardiovascular collapse, and restrict propofol to 20 mg increments only if benzodiazepines are unavailable for seizures
+    unless: Benzodiazepines are completely unavailable and propofol is restricted solely to 20 mg increments for seizure control with intact circulation.
+    instead: Stock dedicated 20% intravenous lipid emulsion bags inside every regional anesthesia cart and treat LAST seizures first-line with small-dose benzodiazepines until lipid arrives.
     why: Propofol is formulated in only a 10% lipid carrier alongside a potent myocardial depressant; administering large volumes to match a 1.5 mL/kg 20% lipid-sink dose triggers severe hypotension, bradycardia, and refractory cardiac arrest.
     proof: "2020 ASRA LAST Checklist v1.1 (Neal et al., ASRA Pain Medicine): specifies 20% lipid emulsion (~100 mL bolus over 2–3 min plus ~250 mL over 15–20 min if >70 kg; max 12 mL/kg), designates benzodiazepines as first-line for seizures, and warns that if only propofol is available it must be restricted to low 20 mg increments."
     src: https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity
@@ -319,7 +401,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Translating first-in-human agonistic or superagonistic biologics from cynomolgus or rhesus macaque safety studies into healthy volunteers.
+    cue: Soluble PBMC assays look flat and macaque toxicology shows clean NOAELs even though the target receptor is absent on NHP effector memory T cells.
     forbid: "NEVER rely on equal target-binding affinity or non-human primate NOAEL (even at 50 mg/kg/week) to clear an immunomodulatory mAb when the target receptor is absent on the animal model's CD4+ effector memory T-cell subset."
+    unless: Single-cell phenotyping proves identical receptor density and signaling sensitivity on human and NHP CCR7- CD4+ effector memory T cells.
+    instead: Confirm target expression across all human and NHP effector memory T-cell subsets and validate cytokine release in immobilized solid-phase human PBMC assays before setting FIH MABEL doses.
     why: Macaque naive and central memory CD4+ T cells express CD28, creating false reassurance in binding and proliferation assays, while their CCR7- CD4+ effector memory T cells lose CD28 expression—blinding the primate model to massive human CCR7- CD28+ effector memory cytokine release.
     proof: In the 2006 TGN1412 disaster (6 healthy recipients critically ill in 12-16 h), cynomolgus macaques tolerated up to 50 mg/kg/week despite equal CD28 affinity; Eastwood et al. (Br J Pharmacol 2010) proved macaque CCR7- CD4+ effector memory T cells lack CD28, whereas human Tem-enriched PBMCs yielded 14.3-16.3% IFN-gamma+ and 49.4-55.4% IL-2+ CD4+ cells vs 0.8-0.9% IFN-gamma+ when Tem-depleted.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2990151/
@@ -330,7 +415,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Using physiological or electrophysiologic surrogate endpoints to justify chronic preventive pharmacotherapy in post-myocardial infarction or structural heart disease patients.
+    cue: Guideline draft recommends chronic preventive therapy based on post-MI Holter ectopy suppression without survival trial data.
     forbid: NEVER approve or prescribe a chronic therapy for mortality reduction solely because it normalizes an observational risk biomarker (such as suppressing post-MI premature ventricular complexes) without randomized hard-endpoint survival proof.
+    unless: Large randomized outcome trials have already proven that changes in the exact surrogate directly predict survival benefit for that drug class.
+    instead: Require randomized clinical outcome trials demonstrating reduced mortality or reinfarction before adopting preventive anti-arrhythmic or biomarker-normalizing drugs post-MI.
     why: An observational risk marker can be an epiphenomenon of damaged myocardium rather than its causal driver; pharmacologically suppressing the marker with Class IC sodium-channel blockers leaves the reentrant scar intact while inducing lethal proarrhythmia and negative inotropy.
     proof: In the NHLBI CAST trial (1989 NEJM preliminary report; Ruskin 1990), encainide and flecainide successfully suppressed >=80% of asymptomatic/mildly symptomatic ventricular premature complexes during open-label titration in post-MI survivors, yet produced a 3.6-fold increase in arrhythmic death compared with placebo across 725 active patients over 10 months.
     src: https://pubmed.ncbi.nlm.nih.gov/2105049/
@@ -341,7 +429,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Advancing CETP inhibitors or dual-lipid-modulating small molecules into mega-scale Phase 3 cardiovascular outcome trials.
+    cue: Phase 2 summary celebrates +70% HDL-C while relegating a +5 mm Hg systolic BP rise and mild hypokalemia to an appendix safety table.
     forbid: NEVER treat massive favorable shifts in dual lipid surrogates (+72% HDL-C and -25% LDL-C) as de-risking a Phase 3 cardiovascular outcomes trial when the drug elevates systolic blood pressure and perturbs serum electrolytes.
+    unless: Pre-specified mechanistic trials rule out off-target pressor, renal, or adrenal toxicity and confirm functional vascular protection.
+    instead: Terminate or redesign candidates exhibiting off-target blood pressure elevation or electrolyte perturbation in Phase 2 regardless of favorable HDL-C or LDL-C shifts.
     why: Pharmacologically elevating circulating HDL-C via CETP inhibition does not ensure functional atheroprotection, while off-target mineralocorticoid and pressor toxicities simultaneously drive fatal cardiovascular and non-cardiovascular events that overwhelm any lipid benefit.
     proof: "In Pfizer's 15,067-patient ILLUMINATE Phase 3 trial (Barter et al., NEJM 2007), torcetrapib + atorvastatin raised HDL-C by 72.1% and lowered LDL-C by 24.9% at 12 months (P<0.001), yet increased systolic BP by 5.4 mm Hg, raised aldosterone/sodium/bicarbonate, lowered potassium (P<0.001), and was halted early for 25% higher major CV events (HR 1.25, P=0.001) and 58% higher all-cause death (HR 1.58, P=0.006)."
     src: https://pubmed.ncbi.nlm.nih.gov/17984165/
@@ -352,7 +443,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Triaging blood pressure and basic metabolic panel electrolyte shifts in Phase 2/3 cardiovascular trials.
+    cue: Pooled trial chemistry shows -0.1 mmol/L potassium and +0.7 mmol/L bicarbonate drift across arms alongside slightly higher non-CV mortality.
     forbid: "DO NOT assume that a drug's mortality hazard scales monotonically with its average systolic blood pressure increase (+5.4 mm Hg) or treat small potassium drops (>=0.1 mmol/L) and bicarbonate rises (>0.7 mmol/L) as clinically trivial."
+    unless: Dedicated endocrine panels confirm normal aldosterone/cortisol axes and rule out off-target mineralocorticoid activation.
+    instead: Assay plasma aldosterone, renin, and adrenal steroidogenesis whenever mild potassium drops or bicarbonate rises appear in Phase 2 rather than treating small shifts as benign.
     why: When a molecule triggers off-target adrenal steroidogenesis (hyperaldosteronism), mild hypokalemia and metabolic alkalosis mark intracellular and neurohormonal toxicity that drives both CV and non-CV deaths even in patients without large cuff blood-pressure spikes.
     proof: In ILLUMINATE (ACC/AHA 2007 summary, N=15,067, median 550 days; CV events 6.2% vs 5.0%, all-cause death 1.2% vs 0.8%, CV death 49 vs 35, non-CV death 40 vs 20), post-hoc analysis showed torcetrapib mortality was paradoxically higher when SBP rose <=2.5 mm Hg than >2.5 mm Hg (1.5% vs 0.9%), and higher with K+ drop >=0.1 mmol/L (1.5% vs 1.0%) or HCO3- rise >0.7 mmol/L (1.5% vs 0.9%).
     src: https://www.acc.org/latest-in-cardiology/clinical-trials/2010/02/23/19/09/illuminate--presented-at-aha-2007
@@ -363,7 +457,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Scaling systemic or liver-directed adenoviral vector doses into human Phase 1 cohorts based on attenuated vector genomes and non-human primate tolerability.
+    cue: Safety package relies on E1/E4 genome deletions to claim benign tolerability while skipping acute capsid-triggered IL-6/complement cascades.
     forbid: NEVER assume that genome-deleted (second- or third-generation E1/E4-deleted) adenoviral vectors eliminate acute systemic immune lethality or guarantee a safety margin by scaling 17-fold below first-generation primate lethal doses.
+    unless: Route is strictly localized low-volume injection with zero systemic vascular spillover and verified low-capsid innate reactivity.
+    instead: Measure dose-dependent human innate dendritic/macrophage cytokine and complement responses to intact vector capsids and mandate staggered sentinel dosing at low starting vg/kg.
     why: Genome deletions reduce late adaptive T-cell hepatotoxicity in mice, but structural vector capsid proteins alone directly trigger host dendritic cells and macrophages to unleash a fulminant innate inflammatory cytokine cascade within hours of high-dose intravascular delivery.
     proof: "In Penn's Phase 1 OTCD gene therapy trial (Wilson, Mol Genet Metab 2009), a third-generation adenoviral vector was dosed 17-fold below the first-generation rhesus macaque lethal dose after baboon safety studies showed only transient lab abnormalities, yet subject OTC019 (Jesse Gelsinger) suffered capsid-driven innate immune activation and died of multiorgan failure 98 hours after dosing on Sept 13, 1999."
     src: https://genetics.ucsd.edu/_files/WIlsonOTC.pdf
@@ -374,7 +471,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When blood establishments source plasma-rich components (FFP or platelets, carrying 7-8x higher TRALI risk than RBCs) from previously pregnant donors.
+    cue: Recipient develops acute hypoxemia and bilateral pulmonary infiltrates within 6 hours of FFP or pooled platelet transfusion without fluid overload.
     forbid: NEVER manufacture FFP or suspend pooled platelet concentrates from untested multiparous female donors without screening for anti-HLA and anti-HNA antibodies.
+    unless: Donors are exclusively untransfused males or tested negative for anti-HLA and anti-HNA antibodies via validated screening.
+    instead: Source plasma-rich FFP and platelet suspension plasma exclusively from male donors or screen all previously pregnant female donors for anti-HLA and anti-HNA antibodies.
     why: Pregnancy alloimmunizes donors against paternal leukocyte antigens; passively transfused anti-HLA and anti-HNA antibodies bind neutrophils sequestered in recipient pulmonary capillaries, triggering lethal non-cardiogenic pulmonary edema (TRALI).
     proof: Bolton-Maggs & Cohen (2013, PMC3935404) cite FDA reporting 74 TRALI deaths (37% of 198 deaths, 2008-2012), whereas UK adoption of male-only FFP and platelet-pool plasma (2003) plus female HLA/HNA screening cut suspected TRALI from 36 cases (7 deaths) in 2003 to 11 cases (0 deaths) in 2012.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3935404/
@@ -385,7 +485,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When multiple recipients from one donor (even a presumed stroke/ICH donor) develop fever, diarrhea, altered mental status, or multiorgan failure early post-transplant.
+    cue: Multiple solid-organ recipients from one presumed-ICH donor develop unexplained fever, diarrhea, and altered mental status while cornea recipients stay healthy.
     forbid: NEVER exclude occult viral encephalitis such as LCMV in organ donors solely because neuroimaging shows intracerebral hemorrhage without overt systemic infection.
+    unless: Donor stroke etiology is definitively explained by trauma, ruptured berry aneurysm, or hypertensive bleed with negative infectious workup.
+    instead: Screen organ donors dying of unexplained stroke or encephalitis for rodent contact and viral pathogens (including LCMV PCR/serology) and investigate clustered recipient fevers immediately.
     why: Lymphocytic choriomeningitis virus (LCMV) causes mild or subclinical rodent-borne illness in donors and mimics spontaneous intracranial hemorrhage, yet replicates fulminantly under transplant immunosuppression while leaving avascular cornea recipients uninfected.
     proof: "CDC MMWR (Mar 21, 2014; mm6311a6) reported the fifth US transplant-associated LCMV cluster (14 prior infected recipients, 11 deaths): an Iowa donor declared brain dead from a large intracerebral hemorrhage on March 24, 2013 transmitted LCMV to liver and both kidney recipients (1 death, 1 graft failure)."
     src: https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6311a6.htm
@@ -396,7 +499,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a soil-exposed donor dies unexpectedly of presumed cerebral infarction or encephalitis alongside a persistent cutaneous plaque.
+    cue: Donor history notes a soil-exposed occupation, an atypical stroke or ADEM diagnosis, and a months-old non-healing back or facial skin plaque.
     forbid: "NEVER clear an organ donor dying of presumed stroke or ADEM without investigating chronic non-healing skin plaques or \"insect bite\" lesions for Balamuthia mandrillaris."
+    unless: Donor has zero unexplained skin lesions and definitive non-infectious pathology explains the intracranial event.
+    instead: Biopsy chronic non-healing skin plaques and examine CSF/brain tissue for free-living amebae before clearing soil-exposed donors dying of atypical stroke or encephalitis.
     why: Free-living soil amebae (Balamuthia mandrillaris) disseminate hematogenously from chronic skin lesions into brain and solid organs, mimicking stroke in the donor and causing nearly universally fatal granulomatous amebic encephalitis in immunosuppressed recipients.
     proof: CDC MMWR (Sep 17, 2010; mm5936a1) reported a 27-year-old Arizona landscaper who died July 21, 2010 of presumed stroke with a 6-month back skin lesion attributed to an insect bite; his liver (age 56) and kidney-pancreas (age 24) recipients developed Balamuthia encephalitis with MRI ring-enhancing lesions.
     src: https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5936a1.htm
@@ -409,6 +515,7 @@ walls:
     geo: global
     role: pharmacist
     if: Dosing vancomycin, aminoglycosides, enoxaparin, or DOACs in an acute sepsis patient or a frail, muscle-wasted elder whose morning SCr reads 0.6 to 0.9 mg/dL
+    cue: Morning SCr sits at 0.7 mg/dL in a septic or cachectic 85-year-old while Foley output drops below 0.5 mL/kg/hr over consecutive hours.
     forbid: "NEVER trust a single 'normal' serum creatinine or automated EHR CrCl readout in acute kidney injury or frail sarcopenic elderly patients without checking urine output and SCr trajectory."
     unless: Confirmed stable chronic kidney disease with steady-state creatinine over multiple days and normal muscle mass
     instead: Trend 24 to 48 hours of serum creatinine alongside urine output to detect evolving AKI, and avoid trusting automated CrCl in severe sarcopenia without cystatin C or clinical dose capping.
@@ -424,6 +531,7 @@ walls:
     geo: global
     role: pharmacist
     if: Verifying emergent IV calcium orders for hyperkalemia, hypocalcemia, or calcium-channel blocker toxicity, or substituting products during a calcium gluconate shortage
+    cue: Pharmacy substitutes 10% calcium chloride ampules into a peripheral line order written for calcium gluconate without adjusting elemental dosing.
     forbid: NEVER treat calcium chloride 10% and calcium gluconate 10% as 1:1 milligram-for-milligram or ampule-for-ampule interchangeable products during verification or code-cart replenishment.
     unless: Immediate life-threatening cardiac arrest with only peripheral IV access where CaCl2 is explicitly ordered and dose-adjusted for elemental calcium
     instead: Verify exact salt and elemental calcium load (1 g CaCl2 = 272 mg / 13.6 mEq elemental Ca vs. 1 g Ca gluconate = 93 mg / 4.65 mEq), and flag CaCl2 for central line administration whenever peripheral access is non-emergent.
@@ -439,6 +547,7 @@ walls:
     geo: global
     role: pharmacist
     if: Processing dabigatran (Pradaxa) for a patient with dysphagia, an enteral feeding tube, or a long-term care facility requesting multi-dose blister packaging
+    cue: Nursing or LTC pharmacy request asks to open Pradaxa capsules for a PEG tube or repackage loose capsules into weekly plastic pillboxes.
     forbid: NEVER allow dabigatran capsules to be opened, emptied into food or a PEG tube, or repackaged into standard retail amber vials or weekly compliance blister packs.
     unless: None; dabigatran capsules must never be opened or repackaged out of original manufacturer blister/bottle packaging
     instead: Dispense dabigatran strictly in its original desiccant-sealed manufacturer bottle (discarding 4 months after opening) and recommend switching tube-fed or blister-pack patients to apixaban or rivaroxaban.
@@ -454,6 +563,7 @@ walls:
     geo: global
     role: pharmacist
     if: "Verifying IV ceftriaxone for an ICU, ED, surgical, or neonatal patient receiving maintenance Lactated Ringer's, parenteral nutrition, or IV calcium supplementation"
+    cue: "MAR schedules IV ceftriaxone through a peripheral or central line already infusing Lactated Ringer's, TPN, or calcium maintenance fluids."
     forbid: "NEVER clear IV ceftriaxone to co-infuse or share a Y-site or infusion line with any calcium-containing IV fluid, including Lactated Ringer's, Hartmann's, TPN, or IV calcium salts."
     unless: Patients > 28 days old when ceftriaxone and calcium fluids are administered sequentially with thorough compatible-fluid line flushing between infusions
     instead: Verify separate dedicated IV lumens or strict sequential flushing between infusions in patients > 28 days old, and enforce an absolute contraindication against ceftriaxone plus IV calcium in neonates <= 28 days old.
@@ -469,6 +579,7 @@ walls:
     geo: UK
     role: clinical_trial_scientist
     if: Cleaning trailing eCRF discrepancies or running exploratory statistical cuts near database lock (DBL) on a blinded trial
+    cue: Team sends new data queries on primary-endpoint CRFs or requests an unfreeze/re-lock cycle after interim unblinded tables have already circulated.
     forbid: NEVER initiate post-unblinding data queries on primary endpoint fields or unfreeze and re-lock the database after unblinded results have been reviewed.
     unless: Unless a formal post-DBL unlock SOP is triggered with documented QA impact assessment, regulator notification, and pre-specified sensitivity analysis on the pre-unlock snapshot.
     instead: Complete all primary-endpoint queries, audit-trail reviews, and Investigator sign-offs before breaking the blind, lock the database once under versioned freeze logs, and ban temporary hardcoding in statistical extract scripts.
@@ -484,6 +595,7 @@ walls:
     geo: UK
     role: clinical_trial_scientist
     if: Preparing interim PK exposure summaries from a First-in-Human (FIH) cohort ahead of a scheduled Dose Escalation Committee meeting
+    cue: Bioanalytical QC flags failed IS/calibrator runs on PK batches headed to the DEC packet with no documented notification sent to the PI.
     forbid: NEVER forward pharmacokinetic (PK) concentration data from failed bioanalytical runs to a Dose Escalation Committee (DEC) without explicit Principal Investigator notification and documented bioanalytical justification.
     unless: Unless the run failed solely on an unrelated internal control outside the reportable calibration curve and the QA-approved repeat assay confirms validity before the DEC vote.
     instead: Establish a mandatory Lab-to-Medical-Monitor/PI escalation SOP requiring failed analytical runs to be flagged in writing to the PI before DEC review, with formal documented rationale if any non-validated result is cited.
@@ -499,6 +611,7 @@ walls:
     geo: global
     role: clinical_trial_scientist
     if: Managing ongoing pharmacovigilance alerts, protocol-mandated dose modifications, and SUSAR expectedness assessments across multi-country trials
+    cue: IRT logs show skipped safety-lab triggers leaving scheduled dose reductions unexecuted, or an updated RSI rolled out before country approval.
     forbid: NEVER let automated IRT dose-reduction rules stall silently on missing baseline safety labs or allow unapproved Reference Safety Information (RSI) versions to govern SUSAR expectedness.
     unless: Unless an emergency urgent safety measure (USM) is documented immediately to protect subject safety with concurrent regulatory notification.
     instead: "Enforce hard SLAs in the Medical Monitoring Plan for missing-baseline and central-lab alerts with PI sign-off, track RSI/SmPC effective dates at the trial-level CTA approval milestone (never product-wide), and never group distinct SAE episodes or 'lack of efficacy' as expected."
@@ -512,7 +625,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: During post-publication literature auditing or citation verification of biomedical articles carrying prior correction notices alongside image-integrity flags.
+    cue: Publisher issued an erratum replacing western-blot panels years after publication while an author appears in an active ORI misconduct docket.
     forbid: DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
+    unless: Independent post-publication raw-data verification confirms full image integrity with zero pending institutional or ORI inquiries.
+    instead: Cross-check author names against ORI Federal Register notices, Retraction Watch, and institutional investigation registries before citing corrected papers with image flags.
     why: "Journals often issue an interim correction first and only escalate the action ('Updated to Retraction') years later once institutional or ORI misconduct findings establish that the underlying image errors invalidate the published conclusions."
     proof: "'The anticancer drug sunitinib promotes autophagyand protects from neurotoxicity in an HIV-1 Tat model of neurodegeneration' (Journal of NeuroVirology, published 2017-01-19, retracted 2023-10-09; Exact Retraction Reasons: Error in Image; Updated to Retraction; Federal Register ORI finding 2023-09355)."
     src: https://doi.org/10.1007/s13365-016-0502-z
@@ -523,7 +639,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When extracting grey literature or epidemiology baselines from journal conference-proceeding supplements (e.g., numbered poster abstracts like PP01.04).
+    cue: Citation carries a poster-session supplement numbering like PP01.04 and shares the same issue date as a notice reading Not Presented at Conference.
     forbid: DO NOT ingest or cite published conference-supplement abstracts into clinical systematic reviews or meta-analyses without verifying live conference presentation.
+    unless: The full study is independently published as a peer-reviewed primary article with verified methods and presentation confirmation.
+    instead: Verify live conference presentation and exclude journal supplement abstracts lacking full peer-reviewed data before incorporating estimates into systematic reviews.
     why: Journals routinely typeset and assign DOIs to conference-supplement abstracts prior to the meeting, then immediately retract and remove records that were never presented, severing DOI provenance and polluting meta-analyses with unvetted, withdrawn estimates.
     proof: "\"PP01.04: Lung Cancer Risk Factors in Singapore: A Systematic Review and Meta-analysis With Comparative Insights From Across Asia\" in Journal of Thoracic Oncology was published and retracted on the same day (1/15/2026 -> 1/15/2026) with reasons \"Not Presented at Conference;Removed;\"."
     src: https://doi.org/10.1016/J.JTHO.2025.12.022
@@ -534,7 +653,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a patient suspects a pharmacy dispensed the wrong drug, prescription, or dosage.
+    cue: Pharmacy staff offers an immediate swap asking you to bring the wrong pills and original bottle back to the counter right away.
     forbid: DO NOT return a misfilled medication, its packaging, bag, or receipt to the pharmacy under any circumstance.
+    unless: Signed written admission and complete forensic chain-of-custody documentation have already been secured by retained legal counsel.
+    instead: Photograph the pills, bottle label, bag, and receipt immediately, preserve all physical contents intact, and contact the prescriber or poison control for replacement therapy.
     why: Handing back the misfilled medication, packaging, bag, or receipt destroys the physical proof of what the pharmacy actually dispensed, leaving the patient unable to substantiate the error to doctors or in a malpractice case.
     proof: "MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): warns patients never to give back misfilled medication under any circumstance and to save the unused medication, packaging, bag, and receipt."
     src: https://www.youtube.com/watch?v=weEusW_AZhI
@@ -545,7 +667,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When performing rapid sequence re-intubation in an ICU patient immobilized or septic beyond 48 hours (or with burns >24–48 h or denervation)
+    cue: ICU patient immobile or septic for days requires urgent re-intubation and succinylcholine is drawn up because day-one intubation went smoothly.
     forbid: NEVER administer succinylcholine for ICU re-intubation after prolonged immobilization or sepsis—even if admission intubation was uneventful or pancuronium precurarization is given
+    unless: Patient has been immobilized or septic under 24 hours with zero burns, denervation, trauma, or neuromuscular pathology.
+    instead: Use a non-depolarizing neuromuscular blocker such as rocuronium (with sugammadex available for reversal) for all ICU re-intubations beyond 48 hours of immobility or sepsis.
     why: Prolonged ICU immobility and sepsis induce pan-sarcolemmal upregulation of immature extrajunctional nicotinic acetylcholine receptors; succinylcholine depolarizes the entire muscle membrane at once, causing massive potassium efflux (>8.6 mmol/L within 2 min) that precurarization with non-depolarizers fails to prevent.
     proof: "2007 pediatric ICU sepsis report (PMID 17273116): a 16-year-old boy with Klebsiella sepsis had uneventful succinylcholine intubation on Day 1, then on Day 15 re-intubation—despite pancuronium precurarization—developed VF cardiac arrest 2 minutes after succinylcholine as serum K+ surged from 3.19 to 8.64 mmol/L."
     src: https://pubmed.ncbi.nlm.nih.gov/17273116/
@@ -556,7 +681,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Interpreting preclinical efficacy and cytokine data for T-cell costimulatory antibodies tested in rodents or non-human primates.
+    cue: Preclinical dossier shows safe NHP expansion of Tregs despite amino-acid mismatches in the human binding loop and absent human T-cell siglecs.
     forbid: NEVER extrapolate rodent or non-human primate T-cell activation thresholds and CD4+CD25+FoxP3+ Treg expansion to human dosing when human T cells lack inhibitory CD33-related siglecs or differ in the target binding loop.
+    unless: Sequence alignment and functional human-vs-NHP co-signaling assays prove identical binding loops and inhibitory-receptor braking.
+    instead: Align target binding epitopes between human and NHP receptors, account for missing inhibitory CD33-related siglecs on human T cells, and use human solid-phase PBMC assays for MABEL dosing.
     why: Human T cells lost inhibitory CD33-related siglecs during evolution, lowering their activation threshold relative to macaques, while rat CD28 superagonist JJ316 induces an asymptomatic first wave of T-cell trapping before a second Treg wave—hiding the lethal human first-wave cytokine secretion.
     proof: "St. Clair (JCI 2008), reviewing Müller et al. (2008) and Nguyen et al. (2006), notes human CD28 differs from macaque CD28 by 4 amino acids including G68E in the C''D superagonist binding loop, human T cells lack inhibitory CD33-related siglecs abundant on NHP T cells, and rat JJ316 triggered 8-24 h lymphopenia via EDG-1 downregulation without cytokine storm."
     src: https://dm5migu4zj3pb.cloudfront.net/manuscripts/35000/35382/cache/35382.2-20201218131322-covered-e0fd13ba177f913fd3156f593ead4cfd.pdf
@@ -567,7 +695,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Setting inclusion criteria, neutralizing antibody thresholds, and disease-severity risk-benefit gates for first-in-human systemic viral vector trials.
+    cue: Inclusion criteria accept stable mild-phenotype adults relying on higher pre-existing neutralizing antibody titers as a perceived safety buffer.
     forbid: NEVER assume pre-existing neutralizing antibody titers (e.g., 1/80 vs 1/20) protect against systemic viral-vector toxicity or enroll minimally symptomatic partial-phenotype adults into high-dose Phase 1 escalation without modeling innate immune amplification.
+    unless: Vector dose and route are confirmed strictly non-systemic with zero innate complement or cytokine amplification across seropositive cohorts.
+    instead: Enroll only severe or late-stage disease cohorts matching vector risk-benefit in high-dose FIH viral trials and never treat pre-existing antibody titers as protective against acute innate SIRS.
     why: Pre-existing humoral immunity against natural viral serotypes does not prevent acute bolus capsid toxicity and may amplify innate immune activation in humans, exposing stable adult partial-deficiency volunteers to catastrophic mortality risk absent in preclinical animal models.
     proof: "Wilson (Mol Genet Metab 2009) documents that in cohort 6 of Penn's OTCD trial, subject OTC018 (19F) had neutralizing antibody (NAB) titer at the 1/20 detection limit and experienced transient fever, whereas OTC019 (18M Jesse Gelsinger, mild adult OTCD) had a 4-fold higher NAB titer (1/80) yet suffered fatal SIRS 98 h post-vector—a disparity NHP and mouse pre-immunization models failed to reproduce."
     src: https://genetics.ucsd.edu/_files/WIlsonOTC.pdf
@@ -580,6 +711,7 @@ walls:
     geo: global
     role: pharmacist
     if: Verifying enteral phenytoin (or divalent-cation-chelating agents such as fluoroquinolones or levothyroxine) for a patient receiving continuous enteral nutrition via NG or PEG tube
+    cue: MAR orders phenytoin suspension through an NG/PEG tube running continuous enteral feeds with no 1-to-2-hour pre/post-dose feed hold ordered.
     forbid: NEVER verify enteral phenytoin suspension or capsules for a patient on continuous tube feeds without scheduling a mandatory pre- and post-dose feeding hold.
     unless: Bolus-fed patients whose enteral phenytoin dose is explicitly timed >= 2 hours away from feeding boluses with confirmed therapeutic trough monitoring
     instead: Build a MAR hold protocol stopping tube feeds for 1 to 2 hours before and after enteral phenytoin with vigorous water flushes before and after, or convert to IV fosphenytoin/alternative antiepileptic when continuous feeds cannot pause.
@@ -595,6 +727,7 @@ walls:
     geo: global
     role: clinical_trial_scientist
     if: Configuring IRT/RTSM kit packaging, pharmacy shipping manifests, and automated site dispensing emails for a randomized blinded trial
+    cue: Site dispensing emails print shared batch/lot links or multi-vial kits arrive identically coded so coordinators can group AEs by arm.
     forbid: NEVER pack multiple identically-coded vials into one site kit or print batch/consignment numbers that link kits to treatment arms in IRT site emails.
     unless: Unless the trial is explicitly open-label or uses an accredited unblinded site pharmacist completely firewalled from patient assessment and clinical teams.
     instead: Use single-subject randomized kit IDs with scrambled, non-sequential numbering, scrub material-type and dose-level metadata from site shipment papers and IRT alerts, and enforce discrete blinded vs unblinded pharmacy workflows.
@@ -610,6 +743,7 @@ walls:
     geo: global
     role: clinical_trial_scientist
     if: Operating an oncology trial where local treating clinicians assess RECIST 1.1 scans for patient care while BICR adjudicates the primary PFS endpoint
+    cue: Local investigator calls early progression and stops protocol scans on a borderline lesion before central BICR confirms PD.
     forbid: NEVER let a site PI declare radiographic progression and halt protocol imaging without immediate Blinded Independent Central Review (BICR) confirmation when BICR PFS is the primary endpoint.
     unless: Unless the patient exhibits unequivocal clinical deterioration requiring immediate rescue therapy, in which case pre-specified sensitivity rules govern censoring.
     instead: Mandate real-time rapid central imaging read turnarounds before local treatment discontinuation, train site radiologists specifically on trial RECIST target-lesion rules, and keep capturing follow-up scans if local progression is not centrally confirmed.

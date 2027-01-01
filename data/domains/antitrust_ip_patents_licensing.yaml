@@ -1,5 +1,6 @@
 domain: antitrust_ip_patents_licensing
 pillar: 03-business-and-markets
+env: hybrid
 title: Antitrust, Patents & Trademarks
 focus: Pre-filing disclosure destroying patents, genericide, naked licensing & GPL
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: A brand pharmaceutical patentee sues a generic applicant for artificial infringement under 35 U.S.C. § 271(e)(2) triggered by an ANDA submission and seeks a finding of willful infringement based on that filing.
+    cue: "Hatch-Waxman complaint pleads enhanced treble damages solely by citing the generic's Paragraph IV certification and FDA ANDA filing date."
     forbid: "NEVER predicate a claim or finding of willful patent infringement under 35 U.S.C. § 271(e)(2) solely on a generic drugmaker's filing of an Abbreviated New Drug Application (ANDA)."
+    unless: The generic applicant launches at risk commercially or commits egregious litigation misconduct independent of the statutory ANDA filing.
+    instead: Anchor willfulness pleadings in post-filing commercial misconduct or bad-faith litigation abuse beyond the statutory ANDA submission itself.
     why: Although submitting an ANDA creates statutory infringement jurisdiction under 35 U.S.C. § 271(e)(2) if the patents are valid and infringed, the mere act of filing an ANDA is a statutory trigger rather than culpable commercial misconduct and cannot support a willful infringement judgment on appeal.
     proof: "Glaxo Group Limited and SmithKline Beecham Corp. v. Apotex, Inc., 376 F.3d 1339 (Fed. Cir. July 27, 2004; reh'g denied Sept. 10, 2004): while affirming patent validity and infringement of U.S. Patent Nos. 4,562,181 and 4,820,833 under 35 U.S.C. § 271(e)(2), the Federal Circuit reversed the district court's finding that Apotex's ANDA filing constituted willful infringement."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a related or expanding business operates as a licensee of a trade name or service mark (such as JOHN C. FLOOD and FLOOD) and later litigates against the licensor over mark ownership.
+    cue: "Affiliate entity signs a brand-licensing agreement 'just to formalize family paperwork' while verbally believing it still owns underlying common-law mark rights."
     forbid: "DO NOT accept or operate under a trademark license if you intend to preserve a claim challenging the licensor's underlying ownership of those licensed marks."
+    unless: The challenge targets strictly post-license abandonment, genericness arising after license termination, or facts expressly carved out by contract.
+    instead: Assert ownership via co-ownership, concurrent-use, or prior-use agreements before signing any trademark license—never execute a licensee agreement over contested marks.
     why: "Under trademark licensee estoppel, operating as a licensee bars the licensee from contesting the licensor's ownership of the licensed marks in subsequent litigation, defeating ownership claims or defenses as a matter of law regardless of intertwined business histories."
     proof: "John C. Flood of Virginia, Inc. v. John C. Flood, Inc., 642 F.3d 1105 (D.C. Cir. 2011) (affirming that Virginia Flood, as licensee of the JOHN C. FLOOD and FLOOD marks, was estopped from challenging licensor 1996 Flood's ownership)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a regional affiliate or spin-off entity licenses service marks (e.g., JOHN C. FLOOD and FLOOD) from a related or successor corporation and later asserts superior title.
+    cue: "Spin-off entity pays nominal royalties or signs a 'licensed user' schedule while planning to assert shared founder history in a future mark dispute."
     forbid: NEVER base a trademark ownership claim on intertwined corporate history once your entity has operated as a licensee of the disputed marks.
+    unless: The entity never executed or operated under a trademark license for the disputed marks and holds uninterrupted independent prior-use title.
+    instead: Resolve mark ownership via written assignment or co-ownership before entering any license, or disclaim licensee status if asserting superior historical title.
     why: "Under trademark licensee estoppel, a licensee is barred as a matter of law from contesting the licensor's ownership of the licensed marks, defeating ownership counterclaims regardless of prior shared founder or corporate lineage."
     proof: "John C. Flood of Virginia, Inc. v. John C. Flood, Inc., 642 F.3d 1105 (D.C. Cir. 2011), affirming 700 F. Supp. 2d 90, 98-99 (D.D.C. 2010) (holding Virginia Flood, as licensee of JOHN C. FLOOD and FLOOD, was estopped from challenging 1996 Flood's ownership)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When separately owned horizontal competitors (such as 32 sports teams) delegate licensing of their individual names, colors, and logos to a jointly formed licensing corporation (such as NFLP).
+    cue: "Competitor trade association or league forms an LLC to grant single-bidder exclusive IP licenses while claiming 'single entity' antitrust immunity."
     forbid: NEVER rely on forming a separate corporate IP licensing vehicle to obtain Sherman Act § 1 single-entity immunity for collective licensing.
+    unless: The participating entities represent genuinely unified single-owner corporate affiliates lacking independent economic decision-making centers (Copperweld).
+    instead: Subject joint IP-licensing ventures among horizontal competitors to Sherman Act § 1 Rule of Reason procompetitive justification and non-exclusive licensing options.
     why: Pooling separately owned intellectual property into a distinct corporate agent does not fuse competing member owners into a single economic entity; their collective authorization of exclusive licenses remains concerted action covered by Sherman Act § 1.
     proof: "American Needle, Inc. v. National Football League, 560 U.S. 186 (2010) (holding the 32 NFL teams' IP licensing via National Football League Properties constitutes concerted action not categorically immune from Sherman Act § 1)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a trademark owner settles a fee-collection lawsuit by assigning its registered mark to opposing and defense counsel as \"escrowees\" for collateral security paired with multi-year net-profit payouts."
+    cue: "Fee-settlement agreement assigns a federal trademark registration outright to 'escrowee counsel' tied to a multi-year net-profits collection schedule."
     forbid: NEVER assign a registered trademark to attorney escrowees as collateral security for unpaid legal fees under a net-profits deal without risking registration cancellation.
+    unless: The transaction transfers the entire underlying business and goodwill along with the mark under a bona fide asset assignment rather than a naked debt escrow.
+    instead: Secure unpaid legal fees via traditional security-interest perfection (UCC Article 9 + USPTO security recordation) without transferring legal title or goodwill to attorney escrowees.
     why: Encumbering a registered mark through an attorney-escrowee collateral assignment tied to debt collection exposes the registration to third-party cancellation petitions, where even a partial TTAB denial of cancellation can be reversed on appeal.
     proof: "Haymaker Sports, Inc. v. Turian (C.C.P.A. Aug. 3, 1978), reversing 197 U.S.P.Q. 32 (T.T.A.B. 1977) (reversing TTAB's partial denial of Haymaker Sports' petition to cancel HAYMAKERS after Avon assigned the mark to attorney escrowees Max Block and Eugene Moran as collateral security for unpaid fees)."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When competitors or independent service organizations sue a bankrupt OEM or IP licensor (e.g., an OEM controlling ~90% of its aftermarket service market) for copyright and antitrust violations.
+    cue: "Litigation counsel drops monetary damages from an IP/antitrust complaint against a Chapter 11 debtor assuming 'injunctive-only' claims bypass § 362(a)."
     forbid: "NEVER try to evade a debtor's bankruptcy automatic stay in a copyright or antitrust lawsuit by waiving damages and seeking solely declaratory and injunctive relief."
+    unless: The bankruptcy court enters an explicit lift-stay order under § 362(d), or the claim targets exclusively post-petition new conduct outside stay scope.
+    instead: Petition the bankruptcy court for formal stay relief under 11 U.S.C. § 362(d) before filing or continuing any copyright or antitrust action—even one seeking purely injunctive relief.
     why: "The Bankruptcy Code's automatic stay under 11 U.S.C. § 362(a) bars claims for declaratory and injunctive relief just as it bars monetary claims, halting non-monetary IP and antitrust litigation unless stay relief is obtained from the bankruptcy court."
     proof: Advanced Computer Services of Michigan, Inc. v. MAI Systems Corp., 161 B.R. 771 (E.D. Va. 1993) (holding 11 U.S.C. § 362(a) automatic stay bars copyright and antitrust claims by independent service organizations seeking only declaratory and injunctive relief against debtor MAI).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When bringing state monopolization damages or restitution claims (e.g., Ind.Code § 24-1-2-2) after buying a computer with preloaded OS software from a third-party retailer.
+    cue: "Retail PC buyer's antitrust complaint relies on clicking an OS EULA during initial bootup to claim direct-purchaser standing against the upstream software vendor."
     forbid: NEVER assume a post-purchase end-user licensing agreement (EULA) with an upstream software licensor converts an OEM-hardware retail buyer into a direct purchaser for antitrust standing.
+    unless: Applicable state antitrust law contains an explicit Illinois Brick repealer statute granting indirect purchasers statutory standing to sue.
+    instead: Plead antitrust damages strictly from direct-purchaser transactions (or pursue state Illinois Brick repealer statutes where enacted) rather than relying on downstream EULAs.
     why: Because the software is licensed to and loaded by the computer manufacturer before retail sale, entering a downstream EULA with the OS vendor does not cure indirect-purchaser status, resulting in Rule 12(b)(6) dismissal affirmed on appeal.
     proof: Berghausen v. Microsoft Corp., 765 N.E.2d 592 (Ind. Ct. App. 2002)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: After USPTO reexamination invalidates key asserted patent claims and the patentee executes a stipulation of covenant not to sue to withdraw its infringement suit.
+    cue: Patentee serves a unilateral covenant not to sue right after USPTO reexamination cancels asserted claims, assuming the entire docket closes automatically.
     forbid: NEVER assume a post-reexamination covenant not to sue moots 35 U.S.C. § 285 fee claims or fraud-conspiracy counterclaims.
+    unless: The defendants execute a binding bilateral stipulation explicitly dismissing all § 285 fee requests and fraud counterclaims with prejudice.
+    instead: Conduct thorough prior-art validity and inventorship diligence before filing suit, and negotiate mutual releases of § 285 fee and fraud claims rather than unilateral covenants.
     why: "While a stipulation of covenant not to sue eliminates the infringement controversy and moots counterclaims for patent invalidity, patent misuse, and inequitable conduct, it does not extinguish plausible counterclaims for 35 U.S.C. § 285 attorney's fees or conspiracy to commit fraud against the plaintiffs and the named inventor."
     proof: "Tadayon v. DATTCO, Inc. (D. Conn.): after USPTO reexamination invalidated key claims of the Tadayons' wi-fi radiation patent, their Stipulation of Covenant mooted invalidity, misuse, and inequitable conduct counterclaims, but the court held that counterclaims for conspiracy to commit fraud and 35 U.S.C. § 285 attorney's fees survived."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "Filing or asserting patent claims where a third party or accused infringer commercially sold products containing all claimed elements more than one year before the patent's initial filing date."
+    cue: "Infringement target's catalog shows commercial units on sale >12 months before the patent's filing date that inherently perform the claimed physical function."
     forbid: "NEVER treat the 35 U.S.C. § 102(b) on-sale bar as limited to the inventor's or patentee's own pre-filing commercial offers."
+    unless: Third-party sales occurred strictly less than one year prior to the effective filing date or lacked an element/inherent feature of the asserted claim.
+    instead: Run pre-filing commercial-prior-art searches covering competitor product sales (including physical teardowns for inherent features) more than one year before the priority date.
     why: "A third party's pre-critical-date commercial sales of devices embodying every element of the claimed invention—including structural features that inherently achieve claimed functional effects like chip clearance and bearing heat dissipation—trigger the 35 U.S.C. § 102(b) on-sale bar and invalidate the patent on summary judgment."
     proof: "Rock Bit International, Inc. v. Smith International, Inc., 82 F. Supp. 2d 667 (S.D. Tex. 1999): Smith won summary judgment invalidating U.S. Patent No. 5,145,016 under § 102(b) because Smith itself had sold roller cone drill bits containing all claimed elements more than one year before RBI filed its initial application."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: An inventor commercially offered to lease a network and software program more than one year before the patent filing date and the remaining claim differences are evaluated under Graham v. John Deere obviousness factors.
+    cue: "Inventor's pre-filing commercial software lease missed one minor claim element, yet every missing difference appears in standard textbook prior art."
     forbid: NEVER assume a pre-critical-date leased system escapes invalidity merely because it omits a claim limitation and avoids strict § 102(b) anticipation.
+    unless: The pre-filing use was strictly non-commercial experimental testing under inventor control with zero commercial lease or offer for sale >1 year pre-filing.
+    instead: File provisional or non-provisional patent applications before offering any commercial lease, license, or sale of the system—or within the 1-year grace period of first offer.
     why: "Under a combined 35 U.S.C. §§ 102(b)/103 bar, the inventor's own pre-critical-date leased network and software program enters the prior art; adding that leased system to existing prior art can render the claimed invention obvious and invalid on summary judgment."
     proof: "Minton v. National Ass'n of Securities Dealers, Inc., 226 F. Supp. 2d 845 (E.D. Tex. 2002): after ordering briefing on the four Graham v. John Deere factual inquiries, the court independently granted summary judgment of invalidity under the § 102(b)/103 bar because Minton's invention was rendered obvious by adding his leased network and software program to the prior art."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating Hatch-Waxman patent infringement after a generic drugmaker submits an Abbreviated New Drug Application (ANDA) for a patented drug product.
+    cue: "Branded pharma trial brief seeks treble damages or § 285 fees citing the generic's ANDA submission itself as 'willful infringement.'"
     forbid: "NEVER predicate a willful infringement finding or attorney's fee award solely on a generic manufacturer's filing of an ANDA under 35 U.S.C. § 271(e)(2)."
+    unless: The generic manufacturer launches commercial product at risk prior to patent expiry or pursues objectively frivolous litigation tactics beyond filing the ANDA.
+    instead: Seek § 285 exceptional-case fees or enhanced damages only by proving objective litigation misconduct, baseless Paragraph IV positions, or at-risk commercial launch.
     why: "Even when the accused ANDA product infringes valid patents under 35 U.S.C. § 271(e)(2), the mere act of filing an ANDA is a statutory trigger for pre-market litigation that cannot legally constitute willful infringement compensable by attorney's fees, causing any willfulness award resting on the filing alone to be reversed."
     proof: Glaxo Group Ltd. v. Apotex, Inc., 376 F.3d 1339 (Fed. Cir. 2004) (reversing N.D. Ill., 268 F.Supp.2d 1013 willfulness ruling despite affirming § 271(e)(2) infringement and validity of U.S. Patent Nos. 4,562,181 and 4,820,833).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -136,7 +170,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting between exclusive, sole, and non-exclusive license structures while monetizing a patented invention.
+    cue: "Draft license agreement uses standard 'exclusive worldwide license' boilerplate while the patent-holder's R&D team plans to keep selling the same product line."
     forbid: NEVER grant an exclusive patent license if you as the patent holder still intend to manufacture, use, or sell the patented invention yourself.
+    unless: The exclusive license explicitly carves out a field-of-use, territory, or retained co-practice right for the licensor, or the licensor is exiting commercialization.
+    instead: "Grant a 'sole' license (explicitly reserving licensor's own right to make, use, and sell) or a field-of-use/non-exclusive license whenever you intend to keep practicing."
     why: An exclusive license grants the licensee the only right to practice the patent and legally excludes everyone else—including the patent holder; retaining your own right to practice alongside one partner requires a sole license instead.
     proof: "Jeff Schell (Schell IP, 'Patent Licensing 101'): distinguishes exclusive licenses (excluding everyone including the patent holder) from sole licenses (allowing both the patent holder and one licensee to use the invention)."
     src: https://www.youtube.com/watch?v=cfPpWt8cw64
@@ -147,7 +184,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a dev shop uses independent 1099 contractors or external freelancers to build code conveyed under client IP-transfer warranties.
+    cue: "Freelancer MSA contains only a 'Work Made for Hire' paragraph with no 'hereby assigns' sentence while the agency signs client IP-transfer warranties."
     forbid: "NEVER rely solely on a \"Work Made for Hire\" clause when hiring 1099 contractors or subcontractors to write client software."
+    unless: The developer is a bona fide W-2 employee writing software strictly within the scope of employment, or executed a written present-tense IP assignment.
+    instead: "Include an explicit written present-tense IP assignment clause ('Contractor hereby assigns all right, title, and interest') in every 1099 contractor agreement before work starts."
     why: "Custom software is excluded from the nine statutory WFH categories for non-employees; without a signed written present-tense assignment (\"hereby assigns\"), the freelancer retains copyright ownership and the agency breaches its client MSA IP warranty."
     proof: Under 17 U.S.C. Sections 101 and 204(a) and Supreme Court ruling CCNV v. Reid (490 U.S. 730), custom software by non-employees falls outside the nine WFH categories, leaving hiring firms without copyright ownership absent a signed written assignment.
     src: https://www.kolmogorovlaw.com/copyright-ownership-contractor-work-made-for-hire-california
@@ -158,7 +198,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When licensing a therapeutic asset likely to be co-formulated or bundled with standard-of-care agents in oncology or immunology.
+    cue: Draft pharma license allows Net Sales pro-rata combination division followed by un-capped third-party royalty stacking with no minimum royalty floor.
     forbid: DO NOT allow a licensee to stack Combination-Product Net Sales adjustments sequentially with third-party Anti-Stacking royalty deductions without a hard floor.
+    unless: The license restricts anti-stacking credits strictly to third-party IP covering the licensed compound itself and enforces a binding minimum net royalty floor.
+    instead: Cap combined Combination-Product and Anti-Stacking reductions with a hard absolute royalty floor (e.g., 50% max cumulative cut) and bar offsets for non-licensed combo agents.
     why: "First, the Combination Product divisor cuts the Net Sales royalty base (often by 50% or via standalone price ratios); second, the Anti-Stacking clause deducts third-party FTO royalties—potentially triggered by IP covering the second active ingredient or delivery wrapper—effectively compounding discounts and collapsing the licensor's net royalty toward zero unless sequential double-dipping is barred."
     proof: SEC Form 10-K and 8-K Exhibit 10 license agreements regularly enforce anti-stacking caps (typically 50% maximum reduction) and absolute royalty floors (e.g., 2%–4% of Net Sales) plus explicit exclusions blocking anti-stacking offsets for non-licensed combination components.
     src: https://www.sec.gov/Archives/edgar/data/1787297/000114036126037256/ny20077915x5_ex10-36.htm
@@ -169,7 +212,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When a brand drug's composition-of-matter patent expires while secondary indication patents remain listed in the FDA Orange Book."
+    cue: Brand valuation deck projects multi-year exclusivity past composition-of-matter expiry solely on secondary Orange Book method-of-use patents.
     forbid: DO NOT underwrite late-stage product NPV on post-composition method-of-use patents assuming generic AB-rated substitution will be blocked by Section viii carve-outs.
+    unless: The generic manufacturer affirmatively markets, labels, or promotes the carved-out patented indication to prescribers, establishing active induced infringement.
+    instead: Underwrite post-composition-patent cash flows using rapid AB-generic erosion curves regardless of Orange Book method-of-use patents, unless active promotion drives inducement.
     why: Under 21 U.S.C. § 355(j)(2)(A)(viii), generics launch with a skinny label omitting the patented use, and state pharmacy substitution laws plus PBM formularies automatically substitute the AB-rated generic across all prescriptions—including the patented indication—while routine FDA-compliant generic equivalence statements do not trigger induced infringement liability.
     proof: "In Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., the U.S. Supreme Court unanimously (9-0) shielded Hikma's skinny-label generic of Vascepa (carving out the patented cardiovascular risk reduction indication) from induced infringement claims absent affirmative active encouragement."
     src: https://patentcourt.org/cases/hikma-v-amarin/
@@ -180,7 +226,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When patenting monoclonal antibodies or biologics defined by binding target or biological function rather than narrow CDR sequences.
+    cue: "Biologic patent application claims 'all antibodies binding target X' while disclosing only a small cluster of example sequences from a single immunization campaign."
     forbid: DO NOT rely on functional antibody or biologic genus claims without structurally enabling the full claimed scope in the patent specification.
+    unless: The specification discloses a common structural quality across the genus or a roadmap enabling a skilled artisan to make all claimed variants without undue experimentation.
+    instead: Anchor biologic claims to structurally defined CDR sequences, crystal-structure paratopes, or broad representative sub-genus panels backed by functional testing across variants.
     why: If a patent claims an entire functional genus covering millions of candidate molecules while disclosing only a few dozen working examples, courts invalidate the entire genus under 35 U.S.C. § 112(a) for lack of enablement, stripping exclusivity against fast-follower biologics targeting the exact same epitope.
     proof: "In Amgen Inc. v. Sanofi (U.S. Supreme Court, 2023), the Court unanimously invalidated Amgen's PCSK9 antibody genus patents under 35 U.S.C. § 112(a) because disclosing 26 example antibodies did not enable a skilled artisan to make and use the entire claimed functional class without undue experimentation."
     src: https://www.scotusblog.com/2023/05/supreme-court-rules-invalid-amgens-patent-on-cholesterol-lowering-drug/
@@ -191,7 +240,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When defending inhalers, auto-injectors, or GLP-1 delivery pens after primary active-ingredient patents expire.
+    cue: Orange Book patent portfolio protecting an inhaler or auto-injector post-API-expiry recites purely mechanical springs, cams, and housings with no active drug claim.
     forbid: DO NOT model a guaranteed 30-month Hatch-Waxman automatic litigation stay based on device-only patents listed in the FDA Orange Book.
+    unless: The listed patent explicitly claims both the active pharmaceutical ingredient (drug substance or drug product formulation) and the delivery mechanism together.
+    instead: Exclude device-only patents from Orange Book stay assumptions and build post-LOE defense on formulation/active-ingredient patents or competitive device differentiation.
     why: Both the FTC and federal courts reject Orange Book listings that claim only mechanical device components without reciting the active pharmaceutical ingredient; forced or voluntary delisting eliminates the statutory 30-month stay mechanism and accelerates generic and 505(b)(2) entry.
     proof: "Following FTC warning letters targeting inhaler and GLP-1 pen device listings (including GSK, Teva, Boehringer Ingelheim, and Novo Nordisk's Ozempic, Saxenda, and Victoza), manufacturers delisted dozens of Orange Book device patents and federal courts affirmed device-only patents fail statutory listing criteria."
     src: https://www.drugpatentwatch.com/blog/how-to-bypass-the-glp-1-patent-lock/
@@ -202,7 +254,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a defense tech vendor delivers software or technical data as a prime or subcontractor under DoD contracts governed by DFARS Part 227.
+    cue: "Prime's subcontract draft deletes the DFARS 252.227-7017 assertions attachment or substitutes commercial FAR 12.212 language for SBIR deliverables."
     forbid: NEVER deliver SBIR-funded or privately developed technical data and software through a prime contractor without asserting DFARS 252.227-7018/7013/7014 restrictive legends at delivery or verifying commercial-item vs. noncommercial rights.
+    unless: All delivered software and data were developed strictly at government expense under a non-SBIR contract granting Unlimited Rights.
+    instead: Submit a DFARS 252.227-7017 assertions table pre-award and stamp compliant 252.227-7018 SBIR or Restricted Rights legends on every deliverable file.
     why: "Primes routinely pressure startups into accepting \"Unlimited Rights\" or commercial-item clauses that strip 20-year SBIR Data Rights protections; unmarked or non-conforming legends forfeit proprietary IP to the government and competitors, while disputed markings trigger costly ASBCA/Federal Circuit litigation."
     proof: DFARS 252.227-7018 protects SBIR data/software for 20 years and bars primes from using contract leverage to extract IP; The Boeing Co. v. Secretary of the Air Force litigated whether protective/copyright legends can remain on data delivered with Unlimited Rights under DFARS 252.227-7013.
     src: https://www.insidegovernmentcontracts.com/2020/12/technically-still-yours-court-holds-that-contractors-may-mark-unlimited-rights-data-with-a-proprietary-legend/
@@ -213,7 +268,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Licensing a registered trademark to any third-party manufacturer, distributor, or affiliate under U.S. Lanham Act Section 45
+    cue: "License agreement contains generic 'standards satisfactory to Licensor' wording with no sample-submission cadence, audit rights, or QA records."
     forbid: NEVER rely on a boilerplate quality-control clause in a trademark license without actively exercising real operational inspection and enforcement
+    unless: A long-standing, closely affiliated licensee already maintains verifiable internal QA standards the licensor actively knows and relies upon.
+    instead: Pair contractual quality specs with scheduled batch audits, pre-market sample approvals, and documented corrective-action logs under a QA checklist.
     why: "Courts treat paper-only quality-control language as legally void if the licensor never actually monitors or enforces product standards; once deemed a 'naked license,' the mark loses its source-identifying function and is permanently abandoned, stripping the owner of all exclusive rights against both the licensee and unrelated infringers."
     proof: "In Barcamerica International USA Trust v. Tyfield Importers, Inc. (9th Cir. 2002), Barcamerica included a nominal quality-control clause in its wine trademark license to Renaissance Vineyards but never inspected the winery or enforced production standards beyond informal tastings, causing the Ninth Circuit to rule the 'Leonardo Da Vinci' mark abandoned via naked licensing and cancel its federal registration."
     src: https://www.finnegan.com/en/insights/articles/teaching-foreign-companies-the-language-of-u-s-trademark.html
@@ -224,7 +282,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Structuring patent or mixed-IP royalty terms that amortize upfront value across periods extending past the last-to-expire licensed patent
+    cue: Term sheet proposes a flat running percentage on net sales extending past the latest patent expiry with zero step-down clause.
     forbid: "NEVER extend pure patent-royalty payments beyond the patent's expiration date even to smooth licensee cash flows or at the licensee's request"
+    unless: The post-expiration payment strictly amortizes an unpaid fixed purchase price or accrued pre-expiration royalty balance independent of future sales.
+    instead: Amortize an agreed fixed upfront or minimum sum across fixed post-expiration installments tied to pre-expiration value, or step down to know-how rates.
     why: Under the per se Brulotte rule, charging a running patent royalty past expiration constitutes patent misuse and renders the post-expiration royalty obligation legally uncollectible unless payments are explicitly amortized solely from pre-expiration sales or separately allocated to non-expired trade secrets/know-how with a clear step-down.
     proof: In Kimble v. Marvel Entertainment, LLC (2015), reaffirming Brulotte v. Thys Co. (1964), Marvel agreed to pay 3% net-sales royalties on Spider-Man Web Blaster patent rights with no expiration step-down, and the Supreme Court held all post-expiration patent royalties per se unenforceable as patent misuse.
     src: https://www.freshfields.com/en/our-thinking/blogs/a-fresh-take/post-patent-expiry-royalties-for-research-collaborations-and-licenses-the-third-102jjec
@@ -235,7 +296,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Acquiring, funding, or licensing patents originated by university researchers, employees, or contractors who later collaborate with outside entities
+    cue: "Employment or contractor IP clause reads 'agrees to assign' or 'will assign' while the researcher signs external lab visitor forms."
     forbid: "NEVER rely on 'agrees to assign' phrasing in inventor, employee, or contractor IP agreements instead of a present assignment ('does hereby assign')"
+    unless: The employee has executed a confirmatory present assignment post-invention and signed no prior or conflicting third-party assignment instrument.
+    instead: "Execute present-tense 'does hereby assign' invention clauses at onboarding and audit third-party collaborator visitor agreements before joint lab work."
     why: "U.S. patent title vests initially in the human inventor; a mere contractual promise ('agrees to assign') transfers no legal title when an invention is created, so a subsequent third-party contract using present-tense 'hereby assigns' language automatically captures title and defeats the original employer's exclusive ownership and standing."
     proof: "In Stanford v. Roche Molecular Systems, Inc. (2011), a Stanford researcher signed an 'agrees to assign' promise with Stanford before signing a 'does hereby assign' visitor agreement with Cetus (later Roche), vesting actual patent co-ownership in Roche and stripping Stanford of standing to sue even under the Bayh-Dole Act."
     src: https://www.arnoldporter.com/en/perspectives/publications/2011/06/inside-stanford-v-roche
@@ -246,7 +310,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Operating parallel-import arbitrage or cross-border brand licensing across regions with distinct formulations, warranties, or labeling regulations
+    cue: Parallel-import manifest lists foreign-language cartons, metric-only labels, or different OEM warranty cards at unusually steep wholesale discounts.
     forbid: NEVER import or resell genuine foreign-affiliate-manufactured branded goods into a licensed territory without auditing for material physical, warranty, or packaging differences
+    unless: The imported goods are physically, chemically, warranty-wise, and label-wise identical to domestic versions or bear explicit brand-owner consent.
+    instead: Compare foreign-affiliate SKUs against domestic specs for formula, warranty, packaging, and regulatory markings, and obtain written domestic mark-owner consent.
     why: "Trademark exhaustion fails whenever imported goods exhibit any 'material difference' likely to affect a consumer's purchase decision—even non-physical differences like warranty coverage or foreign-language packaging—allowing the domestic mark owner to block genuine affiliate goods under Lanham Act § 42 and Tariff Act § 526."
     proof: "In Lever Brothers Co. v. United States (D.C. Cir. 1993), the court invalidated the Customs 'affiliate exception' for genuine UK-made 'Shield' soap and 'Sunlight' detergent differing in scent and FDA colorants from U.S. versions; in Casa Helvetia (1st Cir. 1992), authentic Venezuelan Perugina chocolates were blocked over ingredient and packaging differences."
     src: https://www.mayerbrown.com/en/insights/publications/2025/10/navigating-the-gray-market-landscape
@@ -257,7 +324,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Executing patent licenses where royalty cash flows depend on avoiding validity challenges through the deterrent of infringement treble damages
+    cue: "Licensee begins accompanying routine quarterly royalty checks with reservation-of-rights letters or 'paid under protest' cover memos."
     forbid: NEVER assume a paying patent licensee is barred from suing to invalidate your patent unless they first breach or terminate the agreement
+    unless: The royalty obligation arises from a court-entered consent judgment or formal litigation settlement containing an explicit validity release.
+    instead: Substitute upfront lump-sum or milestone payments, or add step-up royalties, validity-challenge fee-shifting, and termination-on-challenge clauses where enforceable.
     why: "Under MedImmune, a licensee can eliminate existential infringement downside by paying royalties 'under protest' while simultaneously attacking the patent in court, converting a supposedly settled royalty stream into an asymmetric free option to void future payments."
     proof: "In MedImmune, Inc. v. Genentech, Inc., 549 U.S. 118 (2007), MedImmune continued paying royalties under protest on Genentech's Cabilly II patent (used for Synagis) to avoid treble damages and an injunction while filing a declaratory judgment action; the Supreme Court held 8–1 that non-breaching licensees retain Article III standing to challenge validity."
     src: https://www.law.uh.edu/faculty/gvetter3/fcplc/CaseSummaries/2005/Medimmune,%20Inc.%20v.%20Genentech,%20Inc.,%2004-1300%20(Fed.%20Cir.%20Oct.%2018,%202005)%20%5BSUMMARY%5D.pdf
@@ -268,7 +338,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Monetizing or enforcing exclusively licensed patents against third-party infringers without holding outright legal assignment
+    cue: Exclusive license draft gives the patentee prior-approval veto over target selection, settlement terms, or sublicensing while omitting a joinder clause.
     forbid: NEVER acquire an exclusive patent license for enforcement if the licensor retains veto rights over litigation, sublicensing, or settlement without a mandatory joinder covenant
+    unless: The exclusive license transfers all substantial patent rights—including unrestricted enforcement, settlement, and sublicensing—leaving zero owner vetoes.
+    instead: Take full legal title via recorded assignment or require an irrevocable power-of-attorney and mandatory licensor-joinder covenant in the license.
     why: "Courts ignore 'magic words' like 'all right, title and interest' and look at the retained bundle of rights; if the licensor retains enforcement vetoes or reversion controls, the exclusive licensee lacks statutory standing under 35 U.S.C. § 281 and cannot litigate unless the licensor joins as co-plaintiff."
     proof: "In Lone Star Silicon Innovations LLC v. Nanya Technology Corp. (Fed. Cir. 2019), despite contract terms purporting to transfer 'all right, title and interest' to AMD patents, AMD's retained veto rights over litigation and sublicensing meant Lone Star lacked 'all substantial rights' under Waterman v. Mackenzie and could not sue infringers in its own name."
     src: https://www.quinnemanuel.com/the-firm/publications/using-special-purpose-vehicles-to-monetize-patents/
@@ -279,7 +352,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Acquiring custom CPU/GPU design houses or negotiating semiconductor ISA Architecture License Agreements (ALAs)
+    cue: "Target's ALA contains a change-of-control termination trigger and requires periodic Architecture Compliance Kit updates from the licensor."
     forbid: NEVER acquire a silicon design startup expecting its Architecture License Agreement (ALA) to survive change-of-control or shield against deliverable withholding without pre-closing licensor alignment
+    unless: "The target's ALA explicitly permits assignment upon change of control without licensor consent and all required verification kits are already escrowed."
+    instead: Make licensor written consent to ALA transfer, clean-room IP separation, and delivery of current verification kits explicit closing conditions.
     why: IP licensors weaponize change-of-control termination notices, royalty-rate renegotiation demands, and withholding of mandatory verification deliverables (such as Compliance Kits and patches) to stall tape-outs and scare off OEM design-win partners years before a jury resolves breach claims.
     proof: "In Arm Ltd. v. Qualcomm (Nuvia acquisition), Arm sued to terminate/block Oryon cores under Nuvia's ALA; though a late-2024 jury cleared Qualcomm and an Oct 2026 Delaware federal jury found Arm breached Qualcomm's ALA and interfered with Meta talks by withholding Compliance Kit (ACK) verification files/patches ($2 nominal damages, pending 5-year multi-billion royalty suspension remedy), multi-year litigation threatened flagship launches."
     src: https://www.techpowerup.com/353776/qualcomm-legally-proves-arm-breached-its-license-wins-usd-2
@@ -290,7 +366,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Commercializing a generic drug via FDA Section viii carve-out while method-of-use patents remain active on other indications.
+    cue: "Marketing draft describes the skinny-label generic as 'a generic equivalent for Brand X' or cites total brand sales spanning patented uses."
     forbid: "NEVER launch an ANDA Section viii 'skinny label' generic while referencing brand equivalence or broad therapeutic claims in press releases or marketing."
+    unless: Every remaining method-of-use patent listed in the Orange Book for the reference drug has expired, been invalidated, or been designed around.
+    instead: Confine launch press releases, sales decks, and formulary pitches strictly to the unpatented carved-out indication and AB-rating without broad brand claims.
     why: A compliant FDA skinny label no longer shields a generic manufacturer from induced-infringement jury liability; routine launch press releases and promotional communications can be cited as active inducement across the carved-out patented use.
     proof: "In GlaxoSmithKline LLC v. Teva Pharmaceuticals USA, Inc., the Federal Circuit held that Teva's broader marketing, press releases, and communications around a Section viii carved-out generic provided evidence of induced patent infringement."
     src: https://www.drugpatentwatch.com/blog/skinny-labels-are-now-a-liability-how-gsk-v-teva-rewrote-generic-drug-strategy/
@@ -301,7 +380,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Executing regional veterinary specialty, emergency, or GP roll-up acquisitions across overlapping metro areas
+    cue: Roll-up pipeline adds a second or third specialty/emergency clinic within a 30-minute drive time of an existing platform clinic.
     forbid: NEVER assume sub-HSR veterinary clinic acquisitions stay exempt from federal antitrust divestitures and prior-approval consent decrees
+    unless: The target clinic operates in a distinct metro catchment with zero specialty or emergency overlap against existing portfolio clinics.
+    instead: Model HHI and drive-time overlap across specialty/ER clinics per metro before LOI, and budget pre-closing divestiture packages for overlapping sites.
     why: While individual clinic purchases fall below Hart-Scott-Rodino reporting thresholds, cumulative local concentration in specialty and emergency care triggers retroactive FTC challenges. Settlements impose forced divestitures at fire-sale terms plus long-term prior-approval clauses that kill the speed advantage of future tuck-in M&A.
     proof: "In 2022, FTC consent orders targeting JAB Consumer Partners' acquisitions of SAGE Veterinary Partners and Ethos Veterinary Health forced clinic divestitures across overlapping markets in California, Texas, Colorado, Virginia, and Washington, D.C., plus strict fencing-in prior-notice and prior-approval mandates on future regional deals."
     src: https://www.ftc.gov/news-events/news/press-releases/2022/10/ftc-approves-final-order-against-jab-consumer-partners-protect-pet-owners-private-equity-firms
@@ -312,7 +394,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When underwriting counterfeit risk, escrow or authentication SLAs, and brand-litigation exposure on a sneaker or luxury resale exchange.
+    cue: "Resale platform's marketing highlights '100% Authentic Verified' badges while mystery-shopping audits reveal occasional leaked superfakes."
     forbid: "NEVER rely on \"99.9%+ authentication accuracy\" at marketplace scale as a legal defense against direct Lanham Act counterfeiting liability."
+    unless: "The marketplace holds a direct trademark license or authorized secondary-resale agreement covering the authenticated brand's goods."
+    instead: Replace absolute authenticity guarantees with explicit brand-authorized sourcing, verified chain-of-custody, and rapid-recall escrow protocols.
     why: Direct trademark counterfeiting under the Lanham Act attaches per verified counterfeit sale regardless of intent or statistical rarity across millions of orders; a few dozen leaked superfakes establish strict civil liability at summary judgment even when willfulness fails as a matter of law.
     proof: "In Nike, Inc. v. StockX LLC (Case No. 1:22-cv-00983, SDNY), Judge Valerie Caproni granted Nike partial summary judgment for direct Lanham Act counterfeiting over 37 verified counterfeit pairs (4 bought by Nike investigators and 33 sold to customer Roy Kim), rejecting StockX's de minimis scale defense before the parties settled with prejudice."
     src: https://www.thefashionlaw.com/nike-v-stockx-a-timeline-behind-the-trademark-lawsuit/
@@ -323,7 +408,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring fractionalized custody, vaulted digital receipts, or Web3 authentication twins for trademarked physical goods.
+    cue: Product spec prices digital tokens independently of physical shipping or displays brand logos on mintable ERC-721 metadata thumbnails.
     forbid: "NEVER mint or sell tokenized \"vault receipts\" or NFTs pegged to branded physical sneakers or watches without explicit brand licensing."
+    unless: The brand owner has executed a written trademark and digital-twin license covering the NFT design, minting, and secondary royalties.
+    instead: Issue non-transferable, non-branded electronic warehouse bailment receipts referencing generic SKU numbers under an explicit license or plain descriptive text.
     why: Courts treat factual disputes over whether a digital token functions as an independent branded product versus a mere storage receipt as triable consumer-confusion and trademark-dilution questions under the Lanham Act, preventing early dismissal at summary judgment and forcing costly jury-trial exposure.
     proof: "In Nike, Inc. v. StockX LLC (Case No. 1:22-cv-00983, SDNY), Judge Caproni denied StockX's summary judgment motion in full and sent Nike's trademark infringement, dilution, and false-advertising claims over StockX's \"Vault NFTs\" to a jury trial, prompting a pre-trial dismissal with prejudice."
     src: https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv00983/574411/250/
@@ -334,7 +422,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When sourcing, restoring, or listing modified pre-owned luxury watches or jewelry containing non-factory components.
+    cue: "Inventory sheet lists vintage watch heads paired with 'custom diamond bezel' or 'refinished dial' while listing titles read 'Genuine OEM'."
     forbid: "DO NOT sell customized or refurbished vintage watches fitted with non-OEM dials, bezels, bracelets, or aftermarket diamonds as \"Genuine\" under the First Sale Doctrine."
+    unless: The watch retains 100% original factory parts or the brand owner provides written authorization for the specific aftermarket customization.
+    instead: "Remove original brand marks or disclose every non-OEM modification prominently on permanent markings and invoices without calling the modified piece 'Genuine'."
     why: "Under the \"material difference\" exception to the trademark First Sale Doctrine, physically altering a genuine product (such as drilling dials, adding aftermarket stones, or swapping non-OEM bezels) while retaining the brand's trademark destroys first-sale immunity and transforms the item into an infringing or counterfeit good."
     proof: "In Rolex Watch USA, Inc. v. BeckerTime, LLC (5th Cir. 2024), the Fifth Circuit affirmed trademark infringement and a permanent injunction against BeckerTime for selling pre-owned Rolex watches altered with non-OEM bezels, refinished dials, and aftermarket diamond markers as \"Genuine Rolex\" (though laches barred profit disgorgement)."
     src: https://law.justia.com/cases/federal/appellate-courts/ca5/22-10866/22-10866-2024-01-26.html
@@ -345,7 +436,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When underwriting U.S. interactive streaming mechanical cash flows for publishing catalogs or negotiating DSP direct licenses under 17 U.S.C. § 115
+    cue: DSP product roadmap adds a fixed quota of audiobook hours or non-music perks into its standard music subscription tier without raising price.
     forbid: DO NOT model DSP statutory mechanical royalties on standalone music subscription ARPU without pricing in the Phonorecords IV bundle-allocation haircut
+    unless: The DSP tier includes strictly music-only streaming with zero bundled audiobooks, podcasts, or non-music perks carrying standalone retail value.
+    instead: Model statutory mechanicals using Phonorecords IV bundled-offering allocation ratios when DSPs add non-music tiers, or negotiate floor-protected direct deals.
     why: "Under the Phonorecords IV regulatory formula, pairing music with any non-music feature carrying 'more than token value' lets the DSP reclassify the entire tier as a bundle and allocate revenue away from the music mechanical pool, cutting publisher royalties nearly in half overnight."
     proof: "The MLC v. Spotify USA Inc. (S.D.N.Y. No. 1:24-cv-03809; Jan 29, 2025 dismissal with prejudice & Sept 1, 2026 denial of interlocutory appeal): Judge Analisa Torres held Spotify's inclusion of 15 audiobook hours in Premium qualified as a 'Bundled Subscription Offering' under 37 C.F.R. Part 385, shrinking the mechanical revenue base (NMPA estimated >$500M lost mechanicals; Spotify's contingent liability note grew to €538M / ~$619M)."
     src: https://shrumdisney.com/2026/10/28/mlc-v-spotify-the-bundling-fight-isnt-over-and-the-number-keeps-growing/
@@ -356,7 +450,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When onboarding a publishing catalog, releasing co-written tracks, or administering U.S. interactive streaming mechanicals
+    cue: "Catalog due diligence shows 'pending split' placeholders, missing ISWCs, or large unmatched suspense balances aging past 24 months at The MLC."
     forbid: NEVER distribute or acquire publishing rights without locking complete ISWC/ISRC/split metadata before the MLC 3-year unclaimed holding clock expires
+    unless: Every track already carries confirmed 100% matched ISWC-to-ISRC linkages and clean MLC pay-through statements before acquisition closing.
+    instead: Register complete CWR work files with verified ISWCs, ISRCs, and signed writer split sheets at The MLC before release and reconcile unmatched reports quarterly.
     why: Unmatched mechanicals caused by missing ISWCs, unverified writer splits, or ISRC-to-work mismatches sit in escrow for 3 years and are then legally swept pro rata by market share to major publishers, permanently forfeiting independent catalog revenue.
     proof: "The MLC / Music Modernization Act (17 U.S.C. § 115): 21 DSPs transferred over $424M in historical unmatched 'black box' streaming mechanicals to The MLC; unclaimed funds held past the 3-year statutory holding period are redistributed by market share rather than returned to unregistered creators."
     src: https://www.themlc.com/news/billboard-mlc-receives-over-424m-unmatched-black-box-streaming-royalties
@@ -367,7 +464,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When buying sound-recording (master) catalogs separately from the underlying musical composition publishing rights
+    cue: Master catalog cash flows are concentrated in sync licensing while the underlying songwriter retains publishing control and the blackout nears expiry.
     forbid: NEVER acquire master recordings without simultaneous publishing control or an active re-recording restriction window if sync licensing drives your underwriting thesis
+    unless: The master seller simultaneously transfers controlling composition sync rights or the recording artist is deceased or contractually barred indefinitely.
+    instead: "Acquire matching publishing rights alongside masters, or price sync cash flows to zero past the contract's re-recording restriction expiration date."
     why: Synchronization licensing requires dual clearance of both master and composition; once the short contractual re-recording blackout expires, the artist creates legally non-infringing re-records and steers 100% of lucrative film/TV/ad sync fees to the new masters, stranding the legacy master buyer.
     proof: "Taylor Swift / Big Machine re-recording bypass analysis (IPWatchdog, Jan 2025): under 17 U.S.C. §§ 114 and 115, once a label's contractual re-recording blackout (typically 2-5 years post-term/release) lapses, the songwriter-artist can re-record new masters and unilaterally withhold publishing consent for sync licenses on the original masters."
     src: https://ipwatchdog.com/2025/01/07/no-infringement-intended-taylor-swift-re-record-albums-look-music-copyright-contractual-rights/
@@ -378,7 +478,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When modeling perpetual terminal values on post-1977 U.S. sound recording or publishing catalog acquisitions
+    cue: "Recording contract relies on standard 'work made for hire' boilerplate for an independent artist whose grant execution date approaches 25-33 years."
     forbid: "NEVER rely on boilerplate 'work made for hire' clauses in post-1977 recording contracts to extinguish an artist's 35-year statutory termination right"
+    unless: The creator was a bona fide W-2 employee creating the recording within scope of employment, or the grant was executed in a pre-1978 will.
+    instead: Truncate U.S. DCF cash flows at year 35 from grant execution and budget post-termination recapture buybacks unless employee WMFH payroll records exist.
     why: Federal copyright termination under 17 U.S.C. § 203 is non-waivable notwithstanding any agreement to the contrary; catalogs approaching year 35 from grant execution face abrupt U.S. title reversion back to the artist or statutory heirs, collapsing perpetual DCF terminal values.
     proof: "Waite v. UMG Recordings, Inc., 450 F. Supp. 3d 430 (S.D.N.Y. 2020): Judge Lewis A. Kaplan denied UMG's motion to dismiss artist Section 203 termination claims, holding that 17 U.S.C. § 203 grants an inalienable 35-year termination right and sound recordings are not an enumerated 'work made for hire' category under § 101."
     src: https://law.ucla.edu/sites/default/files/PDFs/ITLP_General/Waite%20v.%20UMG%20Recordings%2C%20Inc.pdf
@@ -389,7 +492,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When valuing terminated U.S. catalogs or underwriting global sync/administration deals spanning the 35-year termination window
+    cue: Chain-of-title schedule shows a served U.S. § 203 termination notice alongside an unexpired worldwide distribution or sub-publishing agreement.
     forbid: NEVER assume a 17 U.S.C. § 203 or § 304 copyright termination notice cleanly recaptures worldwide catalog rights into a single unencumbered global chain of title
+    unless: Both the U.S. grant and all foreign territory sub-publishing agreements have expired or been consolidated via post-termination settlement.
+    instead: Audit U.S. § 203/304 notice dates alongside foreign sub-publishing reversion terms separately, and secure dual-territory clearances or buybacks before global syncs.
     why: Statutory termination splits U.S. rights back to the creator while leaving foreign sub-publishing and collection rights with the original grantee (or in circuit-split litigation after Vetter), paralyzing global sync clearances and forcing costly buy-back settlements.
     proof: "17 U.S.C. § 203(b)(5) & Vetter v. Resnik analysis (Wolters Kluwer Copyright Blog): § 203(b)(5) states termination affects only rights arising under U.S. Title 17 and 'in no way affects rights arising under any other... foreign laws,' creating a U.S.-vs-foreign rights split further destabilized by the Fifth Circuit's conflicting Vetter v. Resnik worldwide-recapture ruling."
     src: https://legalblogs.wolterskluwer.com/copyright-blog/us-copyright-transfer-termination-provisions-as-internationally-mandatory-rules-reconciling-vetter-with-morricone/
@@ -400,7 +506,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When clearing public performance rights for live venues, digital platforms, or co-written syncs where writers belong to different PROs
+    cue: Cue sheet or split table lists co-writers affiliated with multiple PROs while compliance holds only a single ASCAP or BMI blanket license.
     forbid: DO NOT treat a single PRO blanket license (ASCAP or BMI) as 100% full-work performance clearance for venues, streamers, or broadcasters playing multi-writer songs
+    unless: Every credited songwriter of the performed work is 100% affiliated with the single PRO whose blanket license you hold.
+    instead: Hold active blanket licenses from all relevant PROs (ASCAP, BMI, SESAC, GMR) and verify co-writer split affiliations before clearing multi-writer works.
     why: "Because PROs only license the fractional percentage controlled by their own affiliated writers, omitting even a minority co-writer's separate PRO or direct publisher license leaves the user exposed to strict-liability statutory copyright infringement."
     proof: "United States v. Broadcast Music, Inc. (2d Cir. Dec 19, 2017; Loeb & Loeb case update): the Second Circuit affirmed Judge Stanton's ruling against the DOJ, holding that BMI's antitrust consent decree permits fractional licensing rather than mandating 100% full-work licensing."
     src: https://www.loeb.com/en/insights/publications/2017/12/united-states-v-bmi
@@ -411,7 +520,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When acquiring long-dated backlist catalogs or commissioning ghostwritten, anthology, and packaged books under U.S. copyright law
+    cue: "Publishing agreement grants rights 'for the full term of copyright' on a solo monograph with no W-2 employment and no § 101(2) WMFH qualification."
     forbid: "DO NOT assume 'life of copyright' publishing grants are immune to statutory 35-year clawback unless the work validly qualifies as a work made for hire under 17 U.S.C. § 203"
+    unless: The book was written by a W-2 employee within employment scope or under a signed written WMFH contract fitting an enumerated § 101(2) category.
+    instead: Verify statutory 17 U.S.C. § 101 W-2 employment or signed collective-work WMFH agreements upfront, and haircut U.S. book cash flows at year 35.
     why: "17 U.S.C. § 203 overrides contractual 'for the full term of copyright' assignments by giving authors or heirs an unwaivable termination window after 35 years—whereas misclassified or valid work-made-for-hire status extinguishes that termination right entirely."
     proof: 17 U.S.C. § 203 (U.S. Copyright Office guidance) granting authors and statutory heirs an inalienable right to terminate post-1977 copyright grants after 35 years (up to 40 years from execution), while expressly carving out valid works made for hire.
     src: https://www.copyright.gov/docs/203.html
@@ -422,7 +534,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When warehousing, parking, or offering for sale domain portfolios resembling existing distinctive or famous trademarks.
+    cue: Domain acquisition list includes misspelled trademark variants, brand-plus-keyword combos, or pay-per-click parked pages referencing competitor marks.
     forbid: NEVER assume domain-speculation downside is capped at losing the domain in a UDRP proceeding when acquiring typo or brand-adjacent names.
+    unless: The domain consists strictly of generic or descriptive dictionary terms used for bona fide non-competing content with zero brand-targeting.
+    instead: Run federal trademark clearance across USPTO and major common-law marks before domain acquisition, and drop any brand-confusing or typo domains.
     why: "While ICANN UDRP panels cannot award money damages, trademark plaintiffs can file in federal court under the Anticybersquatting Consumer Protection Act (15 U.S.C. § 1125(d)) and elect $1,000–$100,000 per domain in statutory damages under § 1117(d), wiping out an entire portfolio's equity."
     proof: "Under 15 U.S.C. § 1125(d) and 15 U.S.C. § 1117(d), federal courts—unlike ICANN UDRP panels that only order transfer or cancellation—can award statutory damages from $1,000 to $100,000 per domain name plus attorneys' fees upon finding bad-faith intent to profit."
     src: https://fasthofflawfirm.com/blog/acpa-cybersquatting-federal-court
@@ -433,7 +548,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Drafting employee, founder, faculty, or contractor invention-assignment agreements governing future patentable discoveries
+    cue: "Template PIIA uses 'agrees to assign', 'shall assign', or 'will assign' rather than present-tense 'hereby assigns' for future inventions."
     forbid: "NEVER use prospective promise language such as 'agrees to assign' or 'will assign' instead of present conveyance 'hereby assigns' in IP assignment agreements"
+    unless: The jurisdiction strictly bars pre-invention present assignments of employee inventions by statute, requiring post-invention assignment deeds.
+    instead: "Draft every employee, founder, and contractor PIIA with present-tense 'does hereby assign' language paired with power-of-attorney to record assignments."
     why: "Under Federal Circuit FilmTec precedent affirmed in Stanford v. Roche, 'agrees to assign' creates only an equitable promise to transfer rights later, leaving legal title with the inventor—so any subsequent present-tense 'hereby assigns' instrument immediately conveys ownership to a third party and leaves nothing left for the original employer."
     proof: "Board of Trustees of the Leland Stanford Junior University v. Roche Molecular Systems, Inc., 563 U.S. 776 (2011): Dr. Mark Holodniy's Stanford agreement used 'agree[s] to assign', whereas his Cetus access agreement used 'will assign and do[es] hereby assign', vesting legal title in Cetus (acquired by Roche) and stripping Stanford of standing on three HIV-assay patents."
     src: https://supreme.justia.com/cases/federal/us/563/776/
@@ -444,7 +562,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a competition authority opens a formal Phase II or call-in merger investigation and triggers a statutory standstill obligation, even below turnover thresholds
+    cue: "Deal counsel proposes closing over an active EU Article 22 or call-in notice because 'the court will eventually strike down jurisdiction'."
     forbid: "NEVER close an M&A transaction on the unilateral legal conclusion that a regulator's asserted call-in jurisdiction is ultra vires while an in-depth review and standstill obligation remain active"
+    unless: The competition authority has issued an unconditional written clearance decision or formally lifted the statutory standstill obligation.
+    instead: Halt closing mechanics immediately upon a competition call-in or Phase II notice and seek judicial annulment of jurisdiction before closing.
     why: Closing before clearance constitutes an intentional standstill breach that immediately triggers interim hold-separate orders, mandatory structural divestment upon prohibition, and penalties up to 10% of worldwide group turnover regardless of whether the underlying jurisdictional theory is ultimately overturned years later.
     proof: "Illumina/GRAIL (2021–2023): Illumina closed its acquisition of GRAIL in August 2021 during an active EU Merger Regulation Article 22 review; on July 12, 2023, the European Commission fined Illumina the statutory 10% maximum of €432 million ($480M) after prohibiting the deal in September 2022 and ordering divestment."
     src: https://www.davispolk.com/insights/client-update/european-commission-imposes-highest-ever-gun-jumping-fine-may-2026
@@ -455,7 +576,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When configuring machine-learning training pipelines and geographic feature engineering for multi-tenant B2B pricing or revenue-management software
+    cue: Feature pipeline ingests competitor PMS lease feeds <12 months old or encodes ZIP-code and submarket-level cross-tenant pricing coefficients.
     forbid: NEVER train shared commercial pricing models on active or under-12-month-old nonpublic competitor data or model sub-state geographic pricing effects
+    unless: "The pricing model trains solely on a single tenant's own historical transactions or genuinely public list-price data with zero rival private feeds."
+    instead: Train pricing models exclusively on customer-specific data or public/12-month-aged benchmarks, and restrict geographic features to state-level or broader.
     why: Training ML models on fresh nonpublic competitor transaction feeds or hyper-local submarket parameters bakes live rival pricing signals directly into model weights, perpetuating illegal price alignment even after runtime competitor data sharing is disabled.
     proof: "U.S. v. RealPage DOJ Proposed Consent Judgment (Nov. 24, 2025): Required RealPage to cease training models on active lease data, age backward-looking nonpublic training data by at least 12 months, prohibit geographic effect modeling narrower than state level, and accept a court-appointed compliance monitor."
     src: https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and
@@ -466,7 +590,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a company negotiates upfront-payment licensing, exclusive supply, or distribution agreements during clinical or prototype development prior to provisional patent filing.
+    cue: Term sheet includes commercial supply pricing, minimum order quantities, or upfront license fees for an unpatented formulation before provisional filing.
     forbid: NEVER execute a confidential commercial supply, license, or distribution contract for a drug or product formulation more than one year before filing a patent application on the assumption that NDA secrecy or SEC redactions shield it from the AIA on-sale bar.
+    unless: The pre-filing agreement is strictly an experimental-use testing contract or non-commercial R&D collaboration with zero unit sale or transfer.
+    instead: File a full enabling U.S. provisional or non-provisional patent application covering all claimable doses and specs before signing any commercial deal.
     why: "The Supreme Court held that adding \"or otherwise available to the public\" in the 2011 America Invents Act (35 U.S.C. §102(a)(1)) did not alter the settled meaning of \"on sale\"; a commercial sale to a third party bound by confidentiality still invalidates patents filed over one year later even when press releases and SEC Form 8-K exhibits redact the claimed dosage or formulation."
     proof: In Helsinn Healthcare S.A. v. Teva Pharmaceuticals USA, Inc., 586 U.S. 123 (Jan. 22, 2019), Helsinn signed 2001 license and supply-and-purchase agreements with MGI Pharma (disclosed via a redacted Form 8-K) for 0.25 mg and 0.75 mg palonosetron nearly two years before its Jan. 30, 2003 provisional filing; a unanimous 9-0 Supreme Court affirmed the Federal Circuit (855 F.3d 1356) invalidating U.S. Patent No. 8,598,219 (filed May 2013 for 0.25 mg in 5 ml).
     src: https://www.law.cornell.edu/supremecourt/text/17-1229
@@ -477,7 +604,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When engineers circulate detailed CAD or engineering drawings to vendors or customers for quoting or purchase orders before a working physical unit is built.
+    cue: Engineers attach full-tolerance STEP/CAD packages to commercial RFQ emails or purchase orders months before any patent filing.
     forbid: "NEVER treat physical prototype fabrication or actual \"reduction to practice\" as the start of the one-year U.S. patent filing grace period once engineering drawings are specific enough to enable manufacture and a commercial offer is made."
+    unless: The circulated drawings omit critical enabling details such that a skilled artisan could not yet build or practice the invention.
+    instead: File a provisional patent application before sending enabling CAD files, bills of materials, or technical specs to vendors or customers for commercial quotes.
     why: "Under Pfaff's two-prong §102 test, an invention is \"on sale\" without physical reduction to practice as soon as it is (1) the subject of a commercial offer for sale and (2) \"ready for patenting\" via drawings or descriptions sufficiently specific to enable a person skilled in the art to practice the invention."
     proof: "In Pfaff v. Wells Electronics, Inc., 525 U.S. 55, 67-68 (1998), as reaffirmed in Helsinn Healthcare S.A. v. Teva Pharmaceuticals USA, Inc., 586 U.S. 123 (2019), the Supreme Court held that a commercial offer for sale paired with enabling engineering drawings—before physical reduction to practice—placed the invention \"on sale\" under §102 and invalidated patent rights filed more than one year later."
     src: https://www.law.cornell.edu/supremecourt/text/17-1229
@@ -488,7 +618,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When an inventing company orders pre-launch inventory builds or stockpiles custom-tooled units from a contract manufacturer more than 12 months before patent filing.
+    cue: Operations issues a commercial tooling PO or pre-launch stockpile build order to a contract manufacturer before legal confirms patent filing.
     forbid: NEVER contract with a third-party manufacturer for secret commercial stockpiling of a newly designed component more than one year before filing a patent application under the belief that upstream supplier sales are exempt.
+    unless: The contract manufacturer order is solely for non-commercial laboratory prototyping or genuine experimental testing with zero stockpiling intent.
+    instead: File patent applications prior to issuing commercial CM purchase orders or inventory builds, even under strict supplier NDAs.
     why: "Federal Circuit precedent recognizes no \"supplier exception\" to §102: secret sales to a commercial stockpiler and an inventor's own prior commercial use kept secret from the public both trigger the statutory bar once the one-year critical date passes, permanently destroying patent rights."
     proof: "Cited in Helsinn v. Teva, 586 U.S. 123, 130 (2019), Special Devices, Inc. v. OEA, Inc., 270 F.3d 1353, 1357 (Fed. Cir. 2001) invalidated patent claims based on secret sales for commercial stockpiling, and Woodland Trust v. Flowertree Nursery, Inc., 148 F.3d 1368, 1370 (Fed. Cir. 1998) held an inventor's secret prior commercial use bars patentability."
     src: https://www.law.cornell.edu/supremecourt/text/17-1229
@@ -499,7 +632,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a patent family sharing a common priority ancestor includes one member with zero USPTO Patent Term Adjustment (PTA) and later continuation members awarded PTA days.
+    cue: Patent family chart shows a zero-PTA parent/sibling expiring earlier than a PTA-extended continuation lacking a terminal disclaimer.
     forbid: NEVER allow patentably indistinct continuation patents carrying Patent Term Adjustment (PTA) to expire after a zero-PTA family member without filing terminal disclaimers or securing §121 safe harbor.
+    unless: The later-expiring continuation claims are patentably distinct from the zero-PTA reference or strictly protected under a 35 U.S.C. § 121 divisional.
+    instead: Audit PTA days across all family members at issuance, file terminal disclaimers where claims overlap, or preserve § 121 divisional restriction safe harbors.
     why: Unlike §156 Patent Term Extensions (PTE) for regulatory delay, Obviousness-Type Double Patenting (ODP) is measured *after* adding §154(b) PTA; an un-adjusted sibling or parent therefore becomes an invalidating ODP reference against every later-expiring, patentably indistinct PTA-extended family member unless a terminal disclaimer was filed.
     proof: "In In re Cellect, LLC, 81 F.4th 1216 (Fed. Cir. 2023) (rehearing denied Jan. 2024), the Federal Circuit affirmed PTAB ex parte reexamination invalidation of four PTA-extended Cellect patents for obviousness-type double patenting over Cellect's earlier-expiring, zero-PTA '036 reference patent in the same family."
     src: https://www.sternekessler.com/app/uploads/2024/02/In-re-Cellect.pdf
@@ -510,7 +646,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a patented drug or specialty material is sold to compounders or OEMs under a chemical name while downstream packages reach consumers bearing only the brand name.
+    cue: Retail labels display only the coined brand name in bold without a generic descriptor while B2B technical sheets use the chemical name.
     forbid: NEVER market a patented compound to B2B intermediaries under its technical name while allowing retail consumers to learn only the trademarked brand name without a plain generic descriptor.
+    unless: The product is already sold under an established generic chemical or common descriptive name prominently visible on all consumer packaging.
+    instead: Print a short generic name alongside the trademark on all retail consumer labels, ads, and packaging from launch so buyers associate the brand with a single source.
     why: "Courts divide the market between trade professionals and end buyers: even when chemists, druggists, and physicians still recognize the trademark as a single source, failing to educate retail consumers on a generic alternative forfeits retail exclusivity once the underlying patent expires."
     proof: "In Bayer Co. v. United Drug Co., 272 F. 505 (S.D.N.Y. 1921), Judge Learned Hand ruled that \"Aspirin\" (registered May 5, 1899; patent issued Feb. 27, 1900 and expired Feb. 27, 1917) entered the public domain at retail—allowing competitors to sell bottles of 50 or fewer tablets directly to consumers labeled \"Aspirin\" while enjoining B2B sales to chemists and physicians."
     src: https://cyber.harvard.edu/metaschool/fisher/domain/tmcases/bayer.htm
@@ -521,6 +660,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Embedding dual-licensed GPLv3 libraries such as Ghostscript inside proprietary commercial desktop or server software
+    cue: SBOM or binary strings scan flags a GPLv3 dual-licensed library bundled in a closed-source installer without source offer.
     forbid: NEVER ship dual-licensed GPLv3 dependencies without releasing source code on the assumption that $0 open-source pricing caps monetary damages at zero
     unless: Distributing the entire work under compliant GPLv3 terms with complete corresponding source code and installation information
     instead: Purchase a commercial license prior to distribution or isolate and replace copyleft dependencies via automated CI/CD license gating
@@ -534,7 +674,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Distributing consumer hardware, smart appliances, or embedded firmware containing Linux kernel or GPL-licensed binaries
+    cue: Firmware build includes BusyBox or Linux kernel images while the product manual omits a written source-code offer and build scripts.
     forbid: DO NOT withhold complete corresponding source code and build scripts from end customers assuming only upstream copyright holders can sue
+    unless: Every GPL-licensed binary in the firmware has been replaced with permissively licensed or proprietary code, or complete CCS is already hosted.
     instead: Publish complete corresponding source code, build scripts, and written offers matching every shipped firmware binary version at product launch
     why: Because GPL source-disclosure obligations operate as an enforceable contract benefiting downstream recipients, ordinary end-user buyers have standing as third-party beneficiaries to compel source release
     proof: "Software Freedom Conservancy v. Vizio (Cal. Super. / C.D. Cal.): court allowed SFC to pursue third-party-beneficiary breach-of-contract claims over GPL smart-TV firmware lacking source code"
@@ -546,7 +688,9 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Commercializing goods produced using an undisclosed internal manufacturing or chemical process prior to filing process patent applications
+    cue: "R&D delays process patent filing past 12 months post-launch because 'nobody can reverse-engineer our manufacturing process from the output'."
     forbid: DO NOT sell products manufactured via a secret internal process for more than one year before filing process patent claims assuming secrecy preserves patentability
+    unless: The patent application was filed within one year of the first commercial sale or offer of products made by the secret process.
     instead: Commit upfront to either perpetual trade-secret retention or patent filing within 12 months of the first commercial sale of the process output
     why: "The Federal Circuit held that post-AIA 35 U.S.C. § 102 retains pre-AIA on-sale bar doctrine: commercial sales of an unpatented product made by a secret process invalidate subsequent process patents even when the product hides the process"
     proof: "Celanese Int'l Corp. v. ITC (Fed. Cir. 2024; cert. denied Apr 2025): invalidated later-filed process patents because products made by the secret process were sold >1 year before the critical date"
@@ -558,7 +702,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When negotiating standard-essential patent (SEP) licenses or challenging an offered percentage rate (such as Motorola's 2.25% rate) on FRAND grounds."
+    cue: "Outside counsel drafts a FRAND discrimination claim comparing your unoffset cash quote directly against a cross-licensed competitor's net fee."
     forbid: DO NOT allege a FRAND non-discrimination violation solely because your quoted cash royalty rate exceeds what other licensees pay net after cross-licensing.
+    unless: You possess verified comparable license agreements showing lower net effective rates granted to similarly situated licensees without offsetting value.
+    instead: "Audit comparable licensees' total value exchanges—including cross-licenses and lump sums—before alleging FRAND discrimination on cash-only headline rates."
     why: Licensors routinely offer the same starting rate (e.g., 2.25%) to everyone while reducing net cash royalties via bilateral patent cross-licenses; refusing to cross-license while claiming discrimination based on net cash rates produces a weak FRAND claim.
     proof: "HN veteran fkdjs in \"Federal judge tosses Apple patent lawsuit against Motorola\" explaining why Apple's FRAND complaint against Motorola's 2.25% initial rate was tenuous when other licensees cross-licensed patents to lower their rate."
     src: https://news.ycombinator.com/item?id=4745544
@@ -569,7 +716,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When setting hardware SKU tiers and pricing under percentage-of-retail-price SEP licenses (e.g., 2.25% across $35 vs $650 vs $850 devices).
+    cue: SKU margin model treats a 2.25% full-device SEP royalty as fixed per unit while pricing $100-$200 flash storage upgrade tiers.
     forbid: DO NOT bundle high-margin unpatented upgrades (such as larger flash storage tiers) into an integrated device SKU under a full-retail-price percentage royalty without pricing in the royalty surcharge.
+    unless: The SEP license agreement sets a fixed per-unit dollar cap or excludes non-essential memory/storage upgrades from the royalty base.
+    instead: Negotiate fixed per-unit SEP caps or smallest-salable-unit (SSPPU) royalty bases, or price percentage-royalty drag directly into high-tier SKU margins.
     why: Charging a premium on bundled memory under a full-device percentage royalty forces you to pay the licensor a matching percentage on that memory markup ($19.13 vs $14.63 for 64GB vs 16GB at 2.25%), unless you unbundle the component and face third-party competition.
     proof: "HN veteran atakan_gurkan in \"Federal judge tosses Apple patent lawsuit against Motorola\" showing how Motorola's 2.25% full-retail-price model scales from $0.79 ($35 dumbphone) to $14.63 (16GB iPhone 5) and $19.13 (64GB iPhone 5)."
     src: https://news.ycombinator.com/item?id=4745544
@@ -580,7 +730,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Managing patent ownership and commercialization rights for university or corporate R&D supported by government grants
+    cue: "Tech-transfer due diligence checks only Bayh-Dole iEdison election filings without reading the inventors' underlying employment and visitor agreements."
     forbid: DO NOT rely on statutory public-funding IP retention frameworks like the Bayh-Dole Act to override a defective private invention-assignment chain
+    unless: Every named inventor held zero conflicting external assignment obligations and executed a valid present-tense assignment to the grantee.
+    instead: Verify unbroken present-tense inventor assignment chains and obtain confirmatory assignments from all researchers before relying on Bayh-Dole elections.
     why: Statutory retention regimes only allow institutional contractors to retain title they have already validly acquired from the human inventor; because patent rights originate in the individual inventor by default, federal funding never retroactively strips title away from a third party who obtained a prior present assignment.
     proof: "Stanford v. Roche, 563 U.S. 776 (2011): In a 7-2 decision, the U.S. Supreme Court rejected Stanford's claim that federal funding under the Bayh-Dole Act automatically vested title to Dr. Holodniy's PCR HIV-assay inventions in the university, leaving Roche a co-owner immune from Stanford's 2005 patent infringement suit."
     src: https://natlawreview.com/article/agree-to-assign-vs-hereby-assign-stanford-v-roche-wording-assignment-agreements-determines-p
@@ -591,7 +744,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a target company is asked by an acquirer to execute closing mechanics, transfer shares, or integrate operations prior to merger clearance
+    cue: "Buyer's integration team demands target sign-off on pre-closing customer pricing, capex freezes, or share-transfer mechanics under a unilateral waiver."
     forbid: NEVER assume that pre-clearance standstill liability falls exclusively on the acquirer while allowing the target company to cooperate in closing or integration
+    unless: All applicable merger control authorities have granted formal clearance or explicitly waived the statutory standstill obligation.
+    instead: Maintain strict target operational independence until final merger clearance, declining acquirer requests to execute closing steps or joint commercial directives.
     why: Regulators treat a complicit target as a co-perpetrator of a standstill breach, exposing the seller/target directly to gun-jumping sanctions and shattering transaction assumptions that regulatory closing risk rests solely on the buyer.
     proof: "Illumina/GRAIL (July 12, 2023): Alongside Illumina's €432M gun-jumping fine, the European Commission fined target GRAIL a symbolic €1,000—marking the first time in EU merger control history that a target company was directly penalized for gun-jumping."
     src: https://www.davispolk.com/insights/client-update/european-commission-imposes-highest-ever-gun-jumping-fine-may-2026
@@ -602,6 +758,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Forking or redistributing source-available software distributed by its original copyright holder under AGPLv3 combined with a Commons Clause restriction
+    cue: "Fork PR strips upstream Commons Clause text under Section 7 while marketing docs retain the original vendor's trademarks."
     forbid: "NEVER strip a copyright owner's commercial restriction under AGPLv3 Section 7 and market the modified fork using the upstream owner's trademarks"
     unless: Removing further restrictions added by an intermediate downstream licensee rather than the original copyright holder
     instead: Obtain written permission from the copyright owner, fork an earlier unmodified OSI-approved release, or rebrand cleanly without altering copyright management notices

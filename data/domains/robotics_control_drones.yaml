@@ -1,5 +1,6 @@
 domain: robotics_control_drones
 pillar: 02-engineering-and-physical
+env: kind
 title: Robotics, Control & Autonomous Vehicles
 focus: Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Synthesizing torque-optimizing CBF obstacle-avoidance controllers directly over full 6-DoF nonlinear rigid-body quadrotor dynamics.
+    cue: QP barrier constraints lose torque coefficients when evaluating Lie derivatives of first- or second-order position functions.
     forbid: NEVER formulate a torque-level quadrotor Control Barrier Function (CBF) without resolving the fourth-order mixed-relative-degree coupling between position safety constraints and body torques.
+    unless: Unless the quadrotor operates strictly in quasi-static hover where attitude-to-thrust lag is negligible relative to obstacle clearance margins.
+    instead: Formulate integral high-order CBFs or dynamic extensions that propagate position constraints to the fourth time derivative where body torques appear explicitly.
     why: Position-space obstacle constraints exhibit fourth-order and mixed relative degree with respect to thrust and rotational torque inputs; naive low-order CBF derivatives fail to expose control torques cleanly, requiring integral high-order CBFs to retain direct torque authority and guarantee constraint satisfaction.
     proof: Integral high-order fourth-order CBF formulation validated on full nonlinear quadrotor dynamics in simulation and real flight (arXiv:2610.14522v1).
     src: http://arxiv.org/abs/2610.14522v1
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Navigating cluttered environments under full nonlinear rigid-body quadrotor dynamics and torque-level actuation.
+    cue: Simulation shows the position safety filter commanding sharp evasion points while the sluggish attitude loop still drifts toward obstacles.
     forbid: NEVER decouple a high-level position safety filter from low-level attitude/torque control via reference modification in agile obstacle-rich quadrotor navigation.
+    unless: Unless trajectory speeds and obstacle clearances keep required tilt angles well below attitude-controller bandwidth limits.
+    instead: Couple translational safety and rotational dynamics inside a unified torque-level high-order CBF-QP controller rather than filtering position setpoints alone.
     why: A hierarchical safety filter that only alters position setpoints for an independent attitude tracker creates a dynamical mismatch between translational safety objectives and actual attitude evolution, leaving the safety layer without direct authority over body torques and allowing obstacle collisions.
     proof: Fourth-order Control Barrier Function (CBF) quadrotor flight experiments demonstrating reference-tracking hierarchical mismatch vs. torque-level CBF safety (arXiv:2610.14522v1).
     src: http://arxiv.org/abs/2610.14522v1
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Transforming a 6x6 covariance matrix for (x, y, z, roll, pitch, yaw) between coordinate frames G1 and G2.
+    cue: Transforming pose uncertainty by a 90-degree yaw rotates roll variance into pitch even though sensor axes remained body-aligned.
     forbid: DO NOT rotate the Euler-angle covariance block using the same global rotation matrix used for Cartesian position.
+    unless: Unless both translation and orientation perturbations are already expressed in the same global or body frame with zero rotational offset.
+    instead: "Build the 6x6 block-diagonal Jacobian mapping local Euler perturbations to the target frame's attitude parameterization, or convert to SO(3) tangent space first."
     why: In robotics, position is typically defined in the global coordinate system while Euler angles are defined in the local coordinate system and behave non-intuitively under frame rotations, so applying the global position rotation matrix directly to Euler-angle variances corrupts orientation uncertainty.
     proof: "6-DoF pose covariance frame caveat for local Euler angles vs. global position (Robotics StackExchange #2557)"
     src: https://robotics.stackexchange.com/a/2557
@@ -52,7 +62,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating force-controlled syringe actuation or compliant finger pushes on a plunger stabilized by static liquid-column added mass (inertance rho*L*A^2/a).
+    cue: Simulated plunger speed spikes during early stroke under constant force before slamming into a sharp high-frequency pressure oscillation.
     forbid: DO NOT drive a fluid-coupled syringe plunger with a bare constant force when air or a cap can occupy the needle while the plunger carries liquid-column armature.
+    unless: Unless the fluid path is verified 100% air-free from priming through full stroke or inertance scales dynamically with liquid-fill fraction.
+    instead: Cap plunger velocity with viscous damping or volume-dependent inertance switching when gas occupies the needle before meniscus contact occurs.
     why: Because the liquid-column armature is fixed in the model to prevent <8 us explicit instability, the plunger carries ~1 kg of phantom mass while air escapes unresisted, gathering momentum to slam the liquid meniscus, rebound below 101 kPa, and aspirate air back through the needle.
     proof: "alloy docs/known_gaps/syringe-force-push-air-phase.md: a 2 N push on a 3 mL barrel with 0.3 mL air and 1.01 kg armature accelerated to 0.11 m/s in 60 ms, rammed the liquid, oscillated 50-205 kPa, and drew air back in below 101 kPa."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/syringe-force-push-air-phase.md
@@ -64,7 +77,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating necklaces, bead chains, or multi-link rigid ropes loaded via MJCF/URDF/USD on MuJoCo Warp (GPU or CPU warp route).
+    cue: Ball-jointed chain simulates cleanly in free fall on GPU Warp and immediately throws NONFINITE_Q/QD on the exact timestep of first floor contact.
     forbid: "NEVER step long chains of light ball-jointed bodies (>=6-10 links) on float32 GPU Newton solvers at default impratio, and NEVER override automatic CG fallback with explicit <option solver=\"Newton\">."
+    unless: Unless chain links have substantial rotational inertia and total link count stays below 6 with tuned soft contact compliance.
+    instead: Use the CG solver, raise impratio/solref compliance, or run double-precision CPU MuJoCo when simulating >=6-link light ball-jointed chains on Warp.
     why: Ill-conditioned mass matrices of long nested chains of tiny inertias under impact impulse blow up the single-precision Newton solver upon first contact, whereas double-precision CPU MuJoCo C or the CG solver remains finite unless <option solver=...> blocks screening.
     proof: "alloy docs/known_gaps/robot-long-chain-first-contact.md: 10-30 8 mm steel beads on ball joints stayed finite in air and on CPU MuJoCo C, but went NONFINITE_Q/QD (INVALID) immediately at ground contact (t=0.047 s) on MuJoCo Warp Newton solver."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/robot-long-chain-first-contact.md
@@ -76,7 +92,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When impulsive aerodynamic or mechanical torques push gyroscope rotation rates past full-scale limits and trigger IMU saturation flags
+    cue: Gyro output flatlines at exact full-scale rail values during high-frequency parachute or impact oscillation while the saturation timer stays latched.
     forbid: NEVER integrate raw angular-rate outputs from a saturated IMU into attitude quaternions without saturation-flag gating and attitude re-acquisition logic
+    unless: Unless angular rates remain strictly within the gyro full-scale bandwidth with hardware anti-aliasing filtering out oscillatory spikes.
+    instead: Gate attitude quaternion integration on IMU saturation flags with a safety buffer, holding attitude or switching to magnetometer/star-tracker re-acquisition.
     why: Integrating a clipped constant threshold rate across an unverified IMU software saturation-flag persistence (~1 s instead of an assumed 15 ms) causes rapid unbounded drift in propagated orientation, flipping the estimated vehicle attitude (~165 degrees) nearly upside down.
     proof: "ExoMars Schiaparelli EDM (Oct 19, 2016, ESA): ESA Inquiry Board (May 2017, DG-I/2017/546/TTN) confirmed parachute inflation triggered 2.5 Hz oscillations that saturated the IMU pitch axis; GNC integrated the clipped constant rate over the saturation-flag persistence time (assumed 15 ms, actually ~1 s), inducing a ~165-deg attitude error."
     src: https://www.esa.int/articles/schiaparelli-landing-investigation-completed
@@ -88,7 +107,10 @@ walls:
     proof_mode: code_provable
     harness: tla_dst_chaos
     if: When radar altimeter slant-range updates are forced into a navigation filter after a consistency-check timeout alongside a corrupted attitude estimate
+    cue: Navigation filter logs show negative AGL altitude estimates right after a radar consistency timeout alongside an inverted attitude quaternion.
     forbid: NEVER allow sensor-fused altitude estimates below terrain level (negative AGL) to satisfy landing state-machine transitions without velocity/time plausibility guards
+    unless: Unless altitude predicates require independent confirmation from barometric, optical, or elapsed-time envelopes showing non-negative terrain distance.
+    instead: Enforce physical plausibility bounds (AGL >= 0, vertical velocity and elapsed-time checks) on radar-derived state before enabling landing/shutdown predicates.
     why: Projecting valid radar ranges through an inverted (>90 deg) attitude cosine outputs a physically impossible negative altitude; if the energy/altitude landing predicate lacks lower bounds or time/velocity cross-checks, negative potential energy overwhelms kinetic energy and triggers surface-mode shutdown kilometers above ground.
     proof: "ExoMars Schiaparelli EDM (Oct 19, 2016, ESA): ESA Inquiry Board (May 24, 2017) found the ~165-deg attitude error combined with radar Doppler measurements forced after a >5 s consistency timeout yielded negative altitude, causing chute release and 3 s (vs. 30 s) thruster shutoff at 3.7 km and a 540 km/h (~150 m/s) crash."
     src: https://www.esa.int/articles/schiaparelli-landing-investigation-completed
@@ -99,7 +121,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When litigating or defending strict malfunction liability claims arising from an intra-operative robotic system failure followed by medical complications
+    cue: Case file relies exclusively on fault-code printouts and patient injury records without an engineering root-cause teardown or causal expert report.
     forbid: NEVER rely solely on mid-surgery robotic error messages and post-operative patient complications to survive summary judgment on strict malfunction liability
+    unless: Unless res ipsa loquitur applies under state law with expert testimony ruling out all plausible secondary non-defect causes.
+    instead: Retain qualified biomedical engineering experts to analyze system error logs, hardware telemetry, and surgical video to establish a specific defect and causation chain.
     why: Merely showing that a surgical robot displayed error messages, failed to restart, forced laparoscopic conversion, and preceded post-operative harm (such as gross hematuria, hospitalization, erectile dysfunction, and groin pain) does not establish the defect elements required to defeat summary judgment.
     proof: "Mracek v. Bryn Mawr Hospital (3d Cir. Jan. 28, 2010, aff'g 610 F. Supp. 2d 401) — Third Circuit affirmed summary judgment for Intuitive Surgical on strict malfunction liability despite mid-prostatectomy da Vinci error lockup and post-op complications"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -110,7 +135,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When transferring ownership of a specialized robotic system design in exchange for an upfront payment plus contingent per-unit sales royalties
+    cue: Draft IP assignment includes an entire-agreement integration clause and per-unit royalty schedule with zero minimum sales or diligence milestones.
     forbid: NEVER assign industrial robot IP under a fully integrated royalty-contingent purchase contract without explicit covenants to patent, manufacture, and market
+    unless: Unless the upfront payment fully compensates the seller regardless of future commercialization or unit sales.
+    instead: Draft explicit commercially-reasonable-efforts covenants, minimum annual royalty floors, development milestones, and IP reversion clauses into the purchase agreement.
     why: A fully integrated Design Purchase Agreement that conditions additional compensation on unit sales imposes no implied obligation on the buyer to patent, manufacture, or market the robot, allowing the buyer to sell zero units for years with zero royalty liability.
     proof: "Oliver v. Flow International Corp., 155 P.3d 140 (Wash. Ct. App. Dec. 18, 2006) — summary judgment affirmed for buyer who paid $150,000 upfront for Hydrogear's ultra-high-pressure water-jet tank-cleaning Robot and owed no royalties after selling zero units over three years"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -121,7 +149,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When litigating transparency or statutory compliance disputes arising from FAA advisory bodies integrating drones into the National Airspace System
+    cue: Complaint caption names the FACA advisory committee directly as sole defendant under FACA or the Declaratory Judgment Act.
     forbid: NEVER plead direct FACA claims, Declaratory Judgment Act claims, or direct APA claims against the FAA Drone Advisory Committee entity itself
+    unless: Unless an explicit statutory waiver grants independent corporate or sue-and-be-sued capacity to the specific advisory body.
+    instead: Name the parent federal agency (e.g., FAA or DOT) and responsible officials as defendants under APA Section 706 rather than suing the advisory committee entity.
     why: Federal courts lack subject-matter jurisdiction over standalone FACA claims, DJA claims, and APA claims brought directly against the Drone Advisory Committee itself, resulting in threshold jurisdictional dismissal.
     proof: "Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court dismissed EPIC's FACA claims, DJA claim, and APA claims against the DAC for lack of subject-matter jurisdiction"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -132,7 +163,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When seeking judicial review of secret or non-public meetings held by Drone Advisory Committee subcommittees (DACSC) or task groups
+    cue: Pleading challenges closed subcommittee or working-group calls using APA open-meetings counts without showing full-committee statutory delegation.
     forbid: DO NOT rely on APA open-meetings claims to challenge closed-door deliberations of FAA Drone Advisory Committee subcommittees or task groups
+    unless: Unless the subcommittee itself exercises de facto final decision-making authority directly delegated by statute as a full FACA committee.
+    instead: Target parent-committee charter compliance and agency-level FACA oversight under APA review rather than pleading open-meetings jurisdiction over subcommittees.
     why: Federal courts dismiss APA open-meetings claims targeting closed-door meetings of DAC subcommittees and task groups for lack of subject-matter jurisdiction, blocking litigation aimed at forcing open attendance.
     proof: "Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court held it lacked subject-matter jurisdiction over EPIC's APA open-meetings claims challenging secret meetings of the DACSC and three 2017–2018 DAC task groups"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -143,7 +177,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When demanding records under FACA transparency rules from subordinate working bodies of an FAA UAS airspace-integration advisory committee
+    cue: "Records demand cites FACA Section 10(b) solely against task-group working drafts without routing through the parent committee's official docket."
     forbid: DO NOT use APA public-records claims to compel document disclosures from Drone Advisory Committee subcommittees (DACSC) or task groups
+    unless: Unless the subcommittee independently qualifies as a full chartered FACA committee with separate statutory records obligations.
+    instead: Direct FACA Section 10(b) and APA public-records demands to the parent advisory committee and sponsoring agency records custodian rather than subcommittees.
     why: "Unlike claims targeting the parent Drone Advisory Committee's public-records duties, APA claims aimed at the public-records obligations of the DAC Subcommittee and DAC task groups fail to state a cognizable claim and are dismissed."
     proof: "Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court held EPIC's complaint failed to state a claim as to the public-records obligations of the DACSC and the three DAC task groups"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -154,7 +191,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When FAA or DOT officials govern parent-level UAS National Airspace System advisory committees (such as the DAC) and withhold committee records
+    cue: Parent committee posts meeting notices without publishing underlying briefing slides, draft reports, or participant submissions to the public docket.
     forbid: "NEVER assume FACA jurisdictional bars shield the parent FAA Drone Advisory Committee's public-records obligations from APA judicial review"
+    unless: Unless the specific documents fall within an explicit FOIA exemption invoked properly at the parent-committee level.
+    instead: Maintain proactive FACA Section 10(b) public dockets—charters, agendas, minutes, and working papers—at the parent agency level to withstand APA record-disclosure suits.
     why: "Even though direct FACA, DJA, open-meetings, and subcommittee claims are dismissed, federal courts recognize a cognizable APA claim against agency defendants for the parent Drone Advisory Committee's failure to satisfy public-records obligations."
     proof: "Elec. Privacy Info. Ctr. v. Drone Advisory Comm. (Feb. 25, 2019, Judge Rudolph Contreras) — court denied dismissal in part, holding EPIC stated a cognizable APA claim regarding the parent DAC's alleged failure to comply with public-records obligations"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -165,7 +205,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Configuring the Power and Battery tab for automatic cell-count detection on multi-cell packs, especially right after hot-off-the-charger plug-in.
+    cue: Freshly charged 4S pack reads ~3.3V per cell in OSD immediately after plug-in and triggers premature low-battery warnings on the bench.
     forbid: "NEVER set Betaflight's Maximum Cell Voltage to 4.2V or lower on standard LiPos, or leave it below 4.4V when plugging in 4.35V LiHV packs."
+    unless: Unless a fixed cell-count override is configured via battery profile or smart-battery telemetry (ESC/SMBus) reports exact cell count.
+    instead: Set Betaflight Maximum Cell Voltage to 4.25-4.30V for standard LiPos and 4.40V for 4.35V LiHV packs, or manually specify cell count in CLI/OSD profiles.
     why: Betaflight guesses cell count solely by dividing total pack voltage at plug-in by Maximum Cell Voltage; plug-in voltage spikes or 4.35V LiHV cells exceed a tight limit and misidentify a 4S pack as 5S, corrupting per-cell OSD voltage and triggering false alarms.
     proof: "Joshua Bardwell ('Betaflight 4.3 Power and Battery Tab | COMPLETE WALKTHROUGH PART 7') demonstrates live on the bench that changing Maximum Cell Voltage to 4.1V causes a 16.6V 4S battery (4.15V/cell) to be misread as a 5S battery at 3.3V/cell, recommending 4.25-4.3V for LiPo and 4.4V for LiHV."
     src: https://www.youtube.com/watch?v=Je6eFQKbPBw
@@ -176,7 +219,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When shipping over-the-air perception/planner fixes or filing crash updates for Level 3-5 ADS fleets.
+    cue: Engineering release notes label a collision-avoidance or edge-case perception patch as a minor bugfix to skip legal/compliance review.
     forbid: DO NOT treat autonomous driving software hotfixes for crash-related edge cases as routine silent OTA patches outside NHTSA recall and SGO reporting regimes.
+    unless: Unless the OTA change is strictly non-safety UX/infotainment with zero impact on perception, planning, control, or crash-mitigation logic.
+    instead: Route every safety- or crash-linked ADS software update through formal NHTSA defect evaluation, SGO 2021-01 amended crash filings, and Part 573 recall review.
     why: NHTSA classifies ADS software defects tied to edge-case hazards (such as flooded roads or construction zones) as formal vehicle recalls and enforces strict timelines under Standing General Order 2021-01; incomplete crash updates trigger federal consent orders, civil fines, and multi-year VMT/OTA audits.
     proof: NHTSA hit Cruise with a $1.5M civil penalty and multi-year corrective action plan (mandating VMT and software-update reporting) for incomplete Standing General Order 2021-01 crash filings after its Oct 2, 2023 pedestrian-dragging incident.
     src: https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting
@@ -187,7 +233,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When planning manufacturing scale-up and fleet capex for purpose-built autonomous vehicles lacking traditional driver controls.
+    cue: Financial projections amortize custom steering-wheel-less tooling across >2,500 annual US deliveries before FMVSS exemption reform is enacted.
     forbid: NEVER build a commercial robotaxi unit-economics model around steering-wheel-less custom vehicles exceeding 2,500 units/year before securing FMVSS rulemaking changes.
+    unless: Unless NHTSA finalizes FMVSS amendments removing manual-control requirements or Congress raises the statutory Part 555 annual cap.
+    instead: Include traditional FMVSS-compliant dual-mode vehicles or cap Part 555 non-traditional fleet unit-economics at 2,500 vehicles/year until FMVSS rulemaking passes.
     why: Vehicles without steering wheels or pedals require temporary exemptions from Federal Motor Vehicle Safety Standards under 49 U.S.C. § 30114 and 49 CFR Part 555, which legally caps exempted deployment at 2,500 vehicles per year, capping fixed-cost amortization across the fleet.
     proof: "Under 49 U.S.C. § 30114 and 49 CFR Part 555 (and NHTSA's Automated Vehicle Exemption Program used by operators like Zoox), commercial deployment of FMVSS-exempt non-traditional autonomous vehicles is capped at up to 2,500 vehicles annually."
     src: https://environmentalhealthsafetybrief.sidley.com/2026/08/04/nhtsa-announces-a-host-of-actions-on-autonomous-vehicles/
@@ -200,6 +249,7 @@ walls:
     geo: global
     role: robotics_drone_engineer
     if: Inspecting IMU FFT spectrograms after a flight and spotting large low-frequency amplitude peaks below ~35 Hz alongside motor blade-pass peaks
+    cue: FFT plot shows a 5-25 Hz airframe resonance peak while attitude step response displays growing phase lag.
     forbid: NEVER place an IMU gyro notch filter at very low frequencies (<10-35 Hz) to erase hover wobble or airframe sway peaks from an FFT plot.
     unless: Bench-identified rigid structural bending mode with explicit Bode phase-margin verification showing >45 deg margin across the crossover band.
     instead: Leave frequencies below the attitude control bandwidth untouched by notch filters, fix the low-frequency oscillation with PID tuning or frame stiffening, and place dynamic harmonic notches strictly on motor/propeller harmonics (typically >40-80 Hz).
@@ -215,6 +265,7 @@ walls:
     geo: global
     role: robotics_drone_engineer
     if: Flashing or configuring BLHeli, AM32, or commercial multirotor ESCs (such as T-Motor Flame or Hobbywing) on any multi-motor aerial platform
+    cue: "ESC telemetry or configurator shows LVC enabled while a high-throttle punch dips one motor's voltage first."
     forbid: "NEVER leave ESC Low-Voltage Cutoff (LVC) enabled on a multirotor aircraft to 'protect the battery' during flight."
     unless: Single-motor fixed-wing aircraft where an ESC motor cutoff leaves full aerodynamic glide and control-surface authority intact.
     instead: "Disable ESC hardware LVC completely and delegate all low-battery protection to the flight controller's coordinated failsafe actions (e.g., ArduPilot BATT_FS_LOW_ACT RTL and BATT_FS_CRT_ACT Land)."
@@ -230,6 +281,7 @@ walls:
     geo: global
     role: robotics_drone_engineer
     if: Descending vertically with a heavy or high-disk-loading multirotor when the aircraft begins wobbling violently and sinking faster despite rising throttle
+    cue: Multirotor shudders violently in descent while vertical speed climbs past 2 m/s despite rising motor PWM.
     forbid: DO NOT slam full vertical throttle upward to arrest an accelerating uncommanded descent (>1.5-2 m/s) during straight-down multirotor flight.
     unless: Coaxial/variable-pitch helicopter executing collective autorotation flare within certified airspeed envelope.
     instead: Limit automated vertical descent rates below ~1.5 m/s with angled/spiraling approaches, and if VRS wobble hits, immediately pitch forward or roll laterally to fly horizontally out of your own downwash vortex before adding power.
@@ -245,6 +297,7 @@ walls:
     geo: global
     role: robotics_drone_engineer
     if: Building ROS 2 perception-to-control pipelines over Wi-Fi, Ethernet, or multi-node DDS graphs driving physical velocity or manipulation commands
+    cue: Message header timestamps lag wall-clock by hundreds of milliseconds right before subscriber callbacks burst.
     forbid: DO NOT assume ROS 2 RELIABLE QoS or KEEP_LAST delivery guarantees fresh control data without explicit message-age and deadline watchdogs.
     unless: Strictly static configuration topics (e.g., URDF robot_description) latched once at startup via Transient Local QoS outside real-time control loops.
     instead: Enforce strict ROS 2 deadline/lifespan QoS policies, validate header.stamp age inside the actuator controller against monotonic clocks, and command an immediate ramp-to-zero safe stop whenever message freshness expires.

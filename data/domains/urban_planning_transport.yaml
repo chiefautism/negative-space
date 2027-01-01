@@ -1,5 +1,6 @@
 domain: urban_planning_transport
 pillar: 02-engineering-and-physical
+env: hybrid
 title: Urban Planning & Civic Transit
 focus: Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects
 stats:
@@ -15,7 +16,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When a city requires a multifamily developer to pay road construction costs for a future master-planned arterial extension crossing the parcel and a floodplain as a permit condition.
+    cue: "Permit condition mandates funding an unrelated master-plan corridor crossing unbuildable floodplain outside the project's trip-generation footprint."
     forbid: NEVER condition a subdivision or building permit on developer funding for a planned thoroughfare extension across a floodplain and assume developer compliance waives exaction claims.
+    unless: Required road improvement directly and proportionally mitigates traffic generated exclusively by the proposed development itself.
+    instead: Verify rough proportionality and essential nexus via an individualized traffic impact study before imposing off-site arterial exactions or pay fair-market compensation.
     why: "Imposing thoroughfare-extension construction payments unrelated to serving the project as a condition on building or subdivision approval exposes the municipality to state constitutional exaction liability that cannot be defeated on summary judgment by claiming waiver or estoppel from the developer's permit compliance."
     proof: "Sefzik v. City of McKinney (Court of Appeals of Texas, 2006-08-15): McKinney conditioned a 15-acre apartment development permit on paying road costs for a planned 'New Wilmeth Road' extension across the parcel's southwest corner and floodplain; appellate court reversed summary judgment for the City on waiver and estoppel and remanded the Texas Const. art. I, § 17 exaction claim."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -26,7 +30,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring ownership of an expensive, storm-vulnerable structure (such as a 900-foot Atlantic Ocean fishing pier) under a horizontal property act alongside residential condo units.
+    cue: Draft condominium master deed lists an exposed pier or seawall as an undivided general common element alongside residential units.
     forbid: "DO NOT fold exposed coastal or high-risk marine infrastructure into a condominium's master-deed common elements if standalone takings protection is needed."
+    unless: Owners intentionally accept shared assessment risk and waive standalone regulatory-takings claims on the ancillary structure.
+    instead: Title high-risk coastal piers or standalone revenue structures in a separate legal entity and parcel distinct from the residential condominium master deed.
     why: "Including the pier in the association's common elements under a master deed (S.C.Code Ann. §§ 27-31-10 to -420) merges it into the larger condominium parcel for takings analysis, defeating a $900,000 temporary-taking award when municipal actions block only the pier while the remaining property retains economically viable use."
     proof: "Sea Cabins on the Ocean IV Homeowners Ass'n v. City of North Myrtle Beach, Supreme Court of South Carolina (2001-06-11)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -37,7 +44,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When planning multi-billion-dollar capacity expansions on congested metropolitan highway corridors serving a downtown core.
+    cue: Environmental impact study assumes fixed regional trip totals while justifying billions in lane widening via peak-minute time savings.
     forbid: NEVER spend billions widening urban freeways to 20+ lanes expecting to relieve commuter traffic congestion.
+    unless: Corridor carries isolated rural freight bottlenecks with zero parallel induced residential land-use elasticity and active toll pricing.
+    instead: Implement dynamic congestion pricing, dedicated bus/rail right-of-way, and modal traffic filtering instead of adding general-purpose highway lanes.
     why: Induced demand rapidly fills every added lane with new car trips, causing outbound travel times to worsen (rising up to 30% on the Katy Freeway) while starving public transit of capital.
     proof: "Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') citing Houston's 2011 $2.2 billion Katy Freeway expansion to over 20 lanes, after which travel times out of downtown increased by up to 30%."
     src: https://www.youtube.com/watch?v=uxykI30fS54
@@ -48,7 +58,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When structuring two-stage target-cost construction partner contracts where the contractor helps develop the design before setting the construction baseline.
+    cue: Early-contractor-involvement estimates escalate sharply right before target-cost consolidation while contractor pushes high gainshare percentages.
     forbid: NEVER embed post-consolidation cost-savings gainshare incentives in early-contractor-involvement contracts before independent should-cost baselines lock the target price.
+    unless: Target price is competitively tendered against fixed unit rates or validated by an independent quantity-surveyor cost audit prior to execution.
+    instead: Establish an independent should-cost baseline before Phase 2 target-cost lock-in and exclude contractor-padded estimate reductions from gainshare.
     why: "Sharing \"savings\" below a contractor-negotiated target price gives the contractor a direct financial incentive to pad the consolidation-point estimate during design development so it can later harvest easy gainshare bonuses during construction."
     proof: "HS2 Euston & Reset audits (UK NAO HC 1201, Mar 2023; HC 52, Jun 2026): HS2 Ltd's 2019/2022 Mace Dragados Euston contract retained a construction-phase savings share that incentivized agreeing a high delivery cost at the consolidation point (requiring an independent \"should cost\" team), while HS2 Ltd's 2025 commercial reset identified ~£500M in disallowable supply-chain costs."
     src: https://www.nao.org.uk/wp-content/uploads/2023/03/high-speed-two-euston.pdf
@@ -59,7 +72,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating mid-programme continuance of a frontier-spec transport megaproject after massive sunk spend and site-remediation liabilities accumulate.
+    cue: Appraisal updates drop sunk capital and credit massive cancellation penalties so forward BCR climbs even as total project budget balloons.
     forbid: NEVER lock civil engineering geometries to unproven maximum-speed or bespoke automation targets before proving signalling feasibility, nor mistake rising avoided-cancellation BCRs for original value for money.
+    unless: Rail alignment geometry is standard interoperable speed-class already proven in commercial revenue service elsewhere.
+    instead: Prove signalling and ATO readiness before pouring speed-locked civil geometry and publish full-life-cost all-in BCR alongside incremental forward BCR.
     why: Excluding sunk spend and crediting massive site-remediation avoidance creates a perverse appraisal ratchet where the worse a project overruns, the higher its forward BCR appears—masking poor whole-life value while leaving permanent civil works over-engineered for downgraded train operations.
     proof: "HS2 Reset audit (UK NAO HC 52, June 2026): in May 2026 DfT cut HS2 speed from 360 to 320 km/h and dropped unproven ATO to save £1-2.5B (losing £1.3B benefits) after civils were built to 360 km/h specs; meanwhile DfT's BCR jumped from 1.2 (2020) to 1.5-6.4 (2026) by excluding £40.9B sunk costs and deducting £33-58B avoided cancellation costs despite an all-in 2020-equivalent BCR of 0.3-0.4."
     src: https://www.nao.org.uk/wp-content/uploads/2026/06/high-speed-two-reset.pdf
@@ -70,7 +86,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When host cities submit binding Candidature Files promising to cover all capital and organizing-committee shortfalls for fixed-date global events.
+    cue: Candidature File omits contingency reserves above 10-15% while signing an unconditional host-government deficit guarantee.
     forbid: NEVER sign an open-ended sovereign overrun guarantee for a mega-event with a non-negotiable opening deadline without anchoring public accountability to the original bid-book baseline via reference-class forecasting.
+    unless: Host uses 100% existing venues and independent private insurers or organizers assume uncapped construction overrun liability.
+    instead: Benchmark bid budgets against reference-class Olympic overrun distributions (+156% avg) and cap sovereign backstops before signing Host City Contracts.
     why: "An immovable opening ceremony eliminates schedule-vs-cost trade-offs so managers can only throw unlimited money at delays, turning bid budgets into fictitious \"down payments\" under a legally binding blank check that hosts later obscure by resetting post-award baselines."
     proof: "Oxford Olympics Study (Flyvbjerg, Stewart & Budzier, July 2016, arXiv:1607.04484): across 1960-2016, 100% of Games had real cost overruns (the only megaproject class with 0% on-budget rate), averaging 156% real overrun (176% Summer, 142% Winter; Montreal 1976 +720% taking 30 years to pay off; Sochi 2014 +289% at $21.9B; London 2012 +76% at $15.0B), while 11 of 30 Games lacked valid data due to post-award baseline resets."
     src: https://arxiv.org/pdf/1607.04484
@@ -81,7 +100,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating cost-benefit studies, environmental impact reports, or congestion-relief bonds for urban interstate widening
+    cue: Benefit-cost report holds post-build VKT identical to the no-build baseline across a 20-year forecast horizon.
     forbid: NEVER justify urban highway lane-widening projects using fixed-demand travel-time savings models that assume vehicle-kilometers traveled remain constant after expansion
+    unless: Added capacity is strictly tolled at dynamic congestion-clearing prices keeping corridor demand below saturation.
+    instead: Require dynamic elasticity-adjusted VKT demand models incorporating induced trips, freight diversion, and land-use shift in all highway appraisals.
     why: "Adding road supply lowers peak travel time-cost below latent drivers' thresholds, inducing new resident trips, freight volume, and in-migration until VKT expands proportionally with lanes—exhausting congestion relief while locking in permanent maintenance liabilities."
     proof: "Duranton & Turner (2011, American Economic Review 101(6): 2616–52) proved across U.S. cities that interstate vehicle-kilometers traveled (VKT) rises 1:1 proportionately with added lane-kilometers—driven by increased resident driving, commercial traffic, and migration—while diverting almost no traffic from other road types."
     src: https://www.aeaweb.org/articles?id=10.1257/aer.101.6.2616
@@ -92,7 +114,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing regional transportation investment packages that fund new rail or bus lines to decongest parallel unpriced freeways
+    cue: Transit funding justification claims freeway speeds will recover permanently without any companion road-pricing or lane-reduction measure.
     forbid: NEVER assume expanding public transit supply alone will reduce regional highway vehicle-kilometers traveled without pairing it with congestion pricing or road-space reduction
+    unless: Transit corridor is simultaneously accompanied by physical highway lane removal or cordon/congestion tolling.
+    instead: Pair transit capital investments with congestion pricing, parking cash-outs, or lane conversions to prevent latent drivers from refilling vacated freeway space.
     why: Any road capacity vacated by riders shifting to new transit momentarily lowers driving time-cost, immediately pulling latent motorists from off-peak hours or side streets back onto the highway and leaving total regional VKT unchanged.
     proof: "Duranton & Turner (2011, American Economic Review 101(6): 2616–52) econometrically evaluated U.S. metropolitan road and transit supply and found \"no evidence that the provision of public transportation affects VKT,\" concluding that neither added roads nor unpriced public transit alone relieves congestion."
     src: https://www.aeaweb.org/articles?id=10.1257/aer.101.6.2616
@@ -103,7 +128,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Housing mobility programs relocate low-income families with teenagers (ages 13–18) out of public housing into unfamiliar low-poverty neighborhoods.
+    cue: Program metrics report high voucher lease-up rates among families with 14-17-year-olds alongside rising mid-year high-school transfers.
     forbid: NEVER expect residential relocation vouchers from high-poverty projects to low-poverty tracts to boost adult earnings or adolescent income without accounting for teenage disruption effects.
+    unless: Relocating teenagers opt in voluntarily with continuous access to their existing school, peer network, or dedicated transition support.
+    instead: Target opportunity-area mobility vouchers toward families with children under age 13 and invest in place-based school and mentoring stability for teens.
     why: While neighborhood quality acts linearly through cumulative childhood exposure before adolescence, uprooting teenagers mid-secondary school severs established peer, school, and family support networks—producing disruption losses that outweigh remaining exposure years.
     proof: "Chetty, Hendren & Katz (2016, American Economic Review 106(4): 855–902) evaluated HUD's 1994–1998 Moving to Opportunity RCT (~4,600 families, 5 US cities): experimental vouchers (<10% poverty tracts) raised adult earnings 31% ($99k PV at age 8; ~$302k lifetime) for children moved before age 13, but yielded insignificant or slightly negative impacts for ages 13–18 (ITT income -$967) and zero adult earnings gain."
     src: https://www.aeaweb.org/articles?id=10.1257/aer.20150572
@@ -114,7 +142,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Cities enact multi-year odd-even or digit-based weekday driving bans in markets with abundant cheap used cars and high-income vehicle ownership.
+    cue: Used-car registrations and older-model imports spike within months of enactment while gasoline consumption ticks upward.
     forbid: DO NOT impose permanent weekday license-plate driving bans to cut urban air pollution without blocking household purchases of cheap older second vehicles.
+    unless: Bans are strictly temporary (<2 weeks) acute smog emergencies or paired with strict vehicle-quota caps preventing second-car acquisition.
+    instead: Replace plate-based weekday bans with direct mileage or congestion charges, low-emission zone age bans, and scrappage subsidies for high-emitters.
     why: A car needed only one day a week is rational to buy used and uninspected rather than new; adding 325,000 older high-emitting vehicles kept on the road across non-banned days and weekends fully offsets the restricted 20% weekday share and raises aggregate emissions.
     proof: "Lucas W. Davis (2008, Journal of Political Economy 116(1): 38–81) studied Mexico City's Nov 1989 Hoy No Circula ban (1/5 of 2.3M vehicles barred 5 a.m.–10 p.m. one weekday/week): registered vehicles jumped ~19 log points (~21%, ~325,000 extra cars, at most 5% new), shifting the fleet toward older high-emitters (24% of fleet produced 50% of CO; +16% CO/year of age), yielding zero air-quality gain (+3.7% pooled, insignificant), +1.8% gasoline sales, and >$300M/yr ($342M/yr) cost."
     src: https://ideas.repec.org/a/ucp/jpolec/v116y2008i1p38-81.html
@@ -125,7 +156,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Metropolitan transport authorities fund multi-billion-dollar freeway lane additions to eliminate urban traffic bottlenecks.
+    cue: Forecasts project permanent level-of-service improvements on unpriced urban freeways beyond year 3 post-opening.
     forbid: NEVER widen metropolitan interstate highways or major urban roads expecting long-run congestion relief without congestion pricing.
+    unless: Lanes are permanently restricted as dynamically tolled express lanes priced to maintain free-flow >=45 mph.
+    instead: Deploy variable congestion pricing, managed HOT lanes, and demand-management pricing rather than unpriced general-purpose lane expansion.
     why: "Aggregate metropolitan demand for vehicle-kilometers is highly elastic: added lane capacity lowers marginal travel-time cost, immediately inducing more trips by existing residents, freight rerouting, and long-run household/firm relocation until peak speeds return to pre-expansion congestion."
     proof: "Duranton & Turner (2011, American Economic Review 101(6): 2616–2652), analyzing US HPMS data across 228 MSAs (1983, 1993, 2003), established the Fundamental Law of Road Congestion: interstate VKT increases one-for-one with lane-kilometers (IV elasticity ~1.0; preferred OLS 0.86), driven by extra resident driving, commercial traffic, and migration."
     src: https://matthewturner.org/papers/published/Duranton_Turner_AER_2011.pdf
@@ -136,7 +170,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Public health or municipal agencies outsource pest eradication using piece-rate bounties redeemed via tails, pelts, or proxy tokens.
+    cue: Submitted tail/pelt counts surge exponentially month-over-month while field trap catches and local sighting complaints fail to decline.
     forbid: NEVER pay per-unit bounties on detachable pest body parts rather than verifying net population reduction in the target area.
+    unless: Bounty requires verifiable whole intact carcasses collected under strict geographic perimeter control preventing breeding or import.
+    instead: Contract pest eradication against independently audited before-and-after population density metrics (traps, camera counts, burrow clearances), not body-part tallies.
     why: When payment tracks a renewable or importable proxy rather than verified pest mortality, rational collectors maximize yield by amputating and releasing breeding adults, smuggling outside stock, and farming the pest—expanding the very hazard the bounty aimed to eliminate.
     proof: "Michael G. Vann (2003, French Colonial History 4: 191–203): after >19 km of new Hanoi sewers proliferated rats (paid crews peaked at 20,112 rats/day on June 21, 1902), French officials offered 1 cent per rat tail; hunters clipped tails and released live rats to breed, smuggled Tonkin rats, and operated rat farms, leaving more rats and >=263 plague deaths around 1906."
     src: https://www.weirdsciencehistory.com/articles/the-rat-tail-bounty-that-turned-hanoi-into-a-rat-farm
@@ -148,7 +185,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: During hazardous high-demand pedestrian evacuations in large public venues where occupants have limited rather than complete network knowledge.
+    cue: Evacuation drills or simulations show bottleneck queues forming at newly added cross-corridor merges while primary exits sit underutilized.
     forbid: "DO NOT add shortcut corridors to large public venues under the assumption that high-demand pedestrian evacuations are inherently immune to Braess' paradox."
+    unless: Occupants receive real-time directed guidance or possess complete congestion visibility across all parallel exit paths.
+    instead: Simulate venue evacuation graphs under realistic partial-information routing before adding cross-corridors, and deploy dynamic wayfinding signage.
     why: "While autonomous high-demand pedestrian evacuations with complete network knowledge avoided Braess' paradox in studied cases, realistic incomplete network knowledge causes pedestrians to misallocate across added links and lengthens evacuation times."
     proof: "\"Exploring Braess' paradox in pedestrian evacuation traffic: experiment and modeling\" (2025) — supervised evacuation experiments and traffic assignment models show Braess' paradox emerges under limited network knowledge despite disappearing under complete knowledge."
     src: http://arxiv.org/abs/2509.11736v1
@@ -160,7 +200,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When modifying or expanding congested network topologies governed by nonatomic equilibrium routing (congestion games).
+    cue: Adding a zero-cost or high-capacity shortcut edge shifts Nash equilibrium flow onto shared bottleneck links, raising total latency.
     forbid: NEVER expect resource upgrades or added links in general nonatomic congestion networks to guarantee non-increasing equilibrium costs unless strategy spaces are matroid bases.
+    unless: Network routing strategy spaces form bases of a matroid or flows are centrally routed to system-optimum rather than Wardrop equilibrium.
+    instead: Verify whether route strategy sets satisfy matroid base structure or introduce marginal-cost edge tolls before adding capacity to selfish-routing networks.
     why: "Sensitivity analysis of convex separable optimization over polymatroid base polyhedra proves that bases of matroids form the exact maximal combinatorial strategy-space structure immune to Braess' paradox; any non-matroidal network topology remains structurally susceptible to higher equilibrium costs."
     proof: "\"Matroids are Immune to Braess Paradox\" (2015) — proves bases of matroids are the maximal combinatorial structure of strategy spaces immune to Braess' paradox in general nonatomic congestion games via convex separable optimization sensitivity over polymatroid base polyhedra."
     src: http://arxiv.org/abs/1504.07545v2
@@ -172,7 +215,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When modeling or expanding road networks governed by nonlinear Lighthill-Whitham-Richards (LWR) flow dynamics without active control-theoretic regulation.
+    cue: Steady-state LWR network models display higher total travel time after adding an uncongested connector between two parallel links.
     forbid: "DO NOT assume nonlinear Lighthill-Whitham-Richards macroscopic traffic flow prevents Braess' paradox even on uncongested, time-independent road networks."
+    unless: Active feedback flow-control actuators enforce system-optimal split ratios at network divergence nodes.
+    instead: Apply closed-loop ramp metering, dynamic routing control, or variable speed limits to steer LWR flows away from Braess-inducing merges.
     why: "Nonlinear LWR traffic flow equations still admit Braess' paradox in time-independent, uncongested network regimes; avoiding the paradox requires explicitly applying control theory to regulate network flows rather than relying on nonlinear flow physics alone."
     proof: "\"On the Braess Paradox with Nonlinear Dynamics and Control Theory\" (2017) — proves Braess' paradox exists under nonlinear Lighthill-Whitham-Richards traffic flow and demonstrates control-theoretic intervention is required to avoid it in time-independent uncongested networks."
     src: http://arxiv.org/abs/1703.09803v1
@@ -183,7 +229,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When diagnosing schedule-driven budget escalation or targeting overrun mitigation across the implementation lifecycle of transport projects
+    cue: Pre-construction decision phases drag past 3-5 years while budget estimates remain unindexed and unchallenged.
     forbid: NEVER treat construction-phase duration as the primary predictor or root cause of transport infrastructure cost overruns
+    unless: Project has already cleared design/permitting freezes and faces verified physical geotechnical or labor-strike delays during construction.
+    instead: Focus governance audits and schedule-compression controls on the pre-construction planning, permitting, and procurement window.
     why: In Dutch transportation infrastructure projects, the length of the construction phase has hardly any influence on cost overruns, whereas pre-construction length drives +5 percentage points per year; focusing cost-control interventions solely on construction duration misses the primary overrun window.
     proof: "Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): construction-phase length has hardly any influence on cost overruns."
     src: http://arxiv.org/abs/1307.2179v2
@@ -194,7 +243,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When prioritizing cost-governance audits across mixed portfolios of small and large transportation infrastructure investments
+    cue: Audit dashboard flags small projects in red while large megaprojects showing a modest 15% overrun consume 80% of capital contingency.
     forbid: DO NOT rank portfolio financial exposure solely by average percentage cost overrun or assume small projects overrun less proportionally
+    unless: Portfolio consists exclusively of homogeneous single-size projects with uniform capital commitments.
+    instead: Score infrastructure portfolios jointly on expected absolute dollar or euro overrun exposure and tail-percentage blowout risk across project size tiers.
     why: Small Dutch projects exhibit the largest average percentage cost overruns, whereas large projects account for the larger share of total overrun amount; percentage-only ranking underprotects total capital exposure while total-amount-only screening misses severe proportional blowouts on small works.
     proof: "Different Cost Performance: Different Determinants? The Case of Cost Overruns in Dutch Transportation Infrastructure Projects (arXiv:1307.2179v2): small projects have the largest average percentage cost overruns while large projects hold the larger share of total overrun."
     src: http://arxiv.org/abs/1307.2179v2
@@ -205,7 +257,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When laying out neighborhood street grids and modal filters connecting residential blocks to commercial streets and transit stops.
+    cue: Navigation apps route peak-hour commuters down narrow residential side streets to bypass backed-up arterial intersections.
     forbid: NEVER leave neighborhood destination streets connected as direct shortcuts for through-driving motor traffic while forcing active modes onto detours.
+    unless: Street is an explicit arterial distributor engineered with separated bike tracks, wide sidewalks, and signalized crossings.
+    instead: Install modal filters (bollards, planters, bus gates) blocking motor through-traffic while keeping direct, continuous walkways and cycleways open.
     why: Leaving local streets permeable to through-cars invites drivers to bypass arterial roads, flooding pedestrian-heavy residential blocks with fast cut-through traffic; cities must block or calm car through-routes while preserving direct connectivity exclusively for walking, cycling, and public transit.
     proof: "Not Just Bikes ('Stroads are Ugly, Expensive, and Dangerous') explaining how Dutch street networks block car through-traffic via calming and modal barriers while giving walking, cycling, and transit the most direct routes."
     src: https://www.youtube.com/watch?v=ORzNZUeUHAM
@@ -216,7 +271,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When city councils approve edge-of-town big-box retail developments to expand commercial property tax collections.
+    cue: Fiscal impact study totals gross project property tax without dividing by acreage or deducting long-term municipal road/pipe replacement liability.
     forbid: DO NOT zone or subsidize 15-to-20-acre single-tenant big-box retail on the urban edge expecting it to match downtown tax productivity.
+    unless: Developer guarantees full infrastructure self-funding, long-term adaptive-reuse bonds, and zero municipal tax incentives.
+    instead: Infill existing fine-grained downtown parcels with flexible multi-tenant mixed-use buildings that maintain high tax yield per acre across tenant cycles.
     why: Even when a traditional downtown has mostly empty upper floors, 19 acres of fine-grained blocks still yield nearly 80% more tax revenue than 19 acres of double big-box retail; moreover, big-box chains like Walmart typically vacate buildings after ~15 years, stranding the city with a massive, inflexible empty site.
     proof: "Not Just Bikes / Strong Towns ('How Suburban Development Makes American Cities Poorer') citing a 19-acre double big-box vs. 19-acre downtown comparison (+80% higher downtown tax revenue even with empty upper floors) and Walmart's typical 15-year building occupancy."
     src: https://www.youtube.com/watch?v=VVUeqxXwCA0
@@ -227,7 +285,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When establishing or revising speed limits on city streets lined with houses, businesses, driveways, pedestrians, or cyclists rather than rural highways.
+    cue: Traffic engineering memo justifies raising a downtown limit because radar surveys show 85% of drivers currently speed on overly wide lanes.
     forbid: DO NOT use the 1960s 85th percentile speed survey rule to set speed limits on urban or neighborhood streets.
+    unless: Roadway is a fully grade-separated, access-controlled rural expressway with zero pedestrians, cyclists, or driveway conflict points.
+    instead: Set urban speed limits using Safe System target-speed principles (20-30 km/h) and physically narrow lanes, tighten curb radii, and raise crosswalks to enforce them.
     why: Surveying free-flow driver speeds in good weather ignores pedestrians and cyclists entirely, guarantees 15% of drivers exceed the limit, and ratchets posted speeds up to match car-oriented geometry, driving up pedestrian fatalities and killing downtown retail.
     proof: "Not Just Bikes (\"The Wrong Way to Set Speed Limits [ST06]\") citing Strong Towns' Chuck Marohn on misapplying 1960s US rural-road 85th-percentile radar surveys to complex city centers."
     src: https://www.youtube.com/watch?v=bglWCuCMSWc
@@ -238,7 +299,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: "When reforming municipal development codes to enable compact mixed-use neighborhoods or analyzing supposedly \"unzoned\" cities."
+    cue: Zoning map shows no use restrictions yet new infill projects still dedicate >50% of parcel area to surface parking lots.
     forbid: DO NOT assume abolishing formal zoning yields walkable mixed-use urbanism while minimum parking, minimum lot sizes, and deed restrictions remain.
+    unless: Reforms explicitly eliminate parking minimums, lot-size floors, and city-enforced restrictive covenants alongside use-zoning repeal.
+    instead: Repeal off-street parking minimums, slash minimum lot-size/setback rules, and bar municipal enforcement of private single-family deed covenants.
     why: Minimum parking mandates, oversized lot minimums, and city-enforced single-family deed restrictions replicate the worst exclusionary sprawl effects of Euclidean zoning unless explicitly repealed neighborhood by neighborhood.
     proof: "Not Just Bikes ('Why This Channel Exists (and why I hate Houston)') debunking Houston's \"no zoning\" myth by pointing to minimum parking rules, minimum lot sizes, and city-enforced single-family deed restrictions."
     src: https://www.youtube.com/watch?v=uxykI30fS54
@@ -249,7 +313,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When stepping down a high-speed rural highway (such as 90 km/h) into a town center speed limit (70 km/h then 50 km/h).
+    cue: Gateway stretch adds striped parking bays or wide paved shoulders right where speed-limit signs drop from 90 to 50 km/h.
     forbid: DO NOT widen the paved roadway—even to accommodate street parking—inside a rural-to-town speed transition zone.
+    unless: Transition occurs before a physical tollbooth, roundabout, or hard chicane forcing complete physical deceleration.
+    instead: Place visual gateway narrowing, street trees close to the curb, raised tables, and single-lane chicanes starting right at the town speed-drop sign.
     why: Widening the asphalt sends a subconscious visual cue of open highway capacity, overriding lower posted signs so drivers maintain dangerous speeds into town instead of decelerating as they would with visual narrowing, close trees, speed bumps, and single-car chicanes.
     proof: "Not Just Bikes (\"The Wrong Way to Set Speed Limits [ST06]\") contrasting North American town gateways that widen for parking at 90-to-70-to-50 km/h drops against Dutch town entrances with dotted-line narrowing, close trees, speed bumps, and single-car pinch points."
     src: https://www.youtube.com/watch?v=bglWCuCMSWc
@@ -260,7 +327,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When designing compact residential or mixed-use streets roughly 5 meters wide building-to-building.
+    cue: Pedestrians step sideways into gutters or squeeze against building walls whenever a single car enters the 5m block.
     forbid: DO NOT carve narrow (~5m) neighborhood streets into dedicated car lanes with cramped edge sidewalks that signal vehicle ownership.
+    unless: Vehicle volumes exceed shared-space thresholds (>100-200 vph) requiring full grade separation and closure to through cars.
+    instead: Design 5m streets as flush, curb-free shared spaces with subtle edge-drain pavers and tactile surface cues that assign pedestrian priority.
     why: Designating the center of a narrow street as exclusive car space encourages drivers to honk at and bully walkers out of the way, whereas curb-free shared surfaces with simple edge lines make drivers yield and let pedestrians walk comfortably down the middle.
     proof: "Not Just Bikes (\"The Secret to Japan's Great Cities\") contrasting curb-free 5m Japanese shared streets where luxury car drivers yield against dedicated car roads where drivers honk at pedestrians in the lane."
     src: https://www.youtube.com/watch?v=jlwQ2Y4By0U

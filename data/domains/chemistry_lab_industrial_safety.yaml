@@ -1,5 +1,6 @@
 domain: chemistry_lab_industrial_safety
 pillar: 02-engineering-and-physical
+env: kind
 title: Chemistry & Industrial Process Safety
 focus: US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Transferring exothermic synthesis recipes from 1 L laboratory glassware or high-thermal-inertia bomb calorimeters to multi-thousand-liter plant vessels.
+    cue: Scale-up memos quote raw ARC onset temperatures and T_MRad times directly without listing calorimeter phi-factor or plant jacket A/V ratios.
     forbid: NEVER extrapolate lab-scale stability or raw Accelerating Rate Calorimetry (ARC) self-heating rates directly to plant reactors without phi-factor and A/V Semenov correction.
+    unless: Calorimetry uses a low-thermal-inertia vessel (phi <= 1.05) and full-scale reactor jacket U*A/V exceeds maximum adiabatic heat generation rate.
+    instead: Measure onset kinetics in low-phi adiabatic calorimeters (VSP2 or Phi-Tec), correct ARC data for phi-factor, and scale cooling via plant A/V Semenov balances.
     why: Heat generation scales with reactor volume (R^3) while jacket cooling scales with surface area (R^2), and high calorimeter thermal inertia (phi = 1 + m_b*Cp_b / m_s*Cp_s) artificially dampens dT/dt and stretches apparent Time to Maximum Rate (T_MRad), hiding detonable adiabatic runaways on plant scale.
     proof: "Semenov heat-balance and DIERS/ARC calorimetry physics (TUV SUD / Fauske DIERS guidance): a 1-5 g sample in a ~10 cm3 ARC bomb with phi > 2 absorbs >50% of reaction heat into the bomb walls, masking plant adiabaticity (phi ~ 1.0) and distorting T_MRad, while scaling from 1 L to 10,000 L shrinks jacket A/V proportional to 1/R."
     src: https://www.tuvsud.com/en-gb/country/switzerland/laboratory-testing/thermal-safety
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Sizing emergency pressure relief valves or rupture discs for exothermic runaway reactors, overfilled columns, or flashing liquid-vapor vessels.
+    cue: Relief datasheets list a single-phase gas mass flux or ideal-gas k value on a reactor handling boiling, gassy, or viscous foaming reaction mixtures.
     forbid: NEVER size pressure relief valves on boiling, foaming, or reactive runaway vessels using all-vapor orifice equations instead of two-phase DIERS Omega-method sizing.
+    unless: Calorimetric venting tests prove non-foaming, non-flashing single-phase vapor flow at the relief set pressure with ample vapor disengagement headroom.
+    instead: Model flashing or foaming relief flow using DIERS two-phase Omega-method equations and verify vessel disengagement height before sizing the PSV orifice.
     why: Level swell entrains liquid into the relief nozzle so flashing two-phase froth chokes at far lower mass flux and carries far less latent heat per unit mass than dry vapor, grossly undersizing an all-vapor orifice and allowing catastrophic vessel overpressure.
     proof: "API 520 Annex C / AIChE DIERS two-phase methodology (ChemProCal / Allied Valve technical standards): flashing and frothy two-phase mixtures choke at critical mass fluxes predicted by the Omega (omega) expansion parameter that require substantially larger relief areas than single-phase vapor calculations."
     src: https://chemprocal.com/blog/two-phase-relief-omega-method-api-520/
@@ -42,6 +49,7 @@ walls:
     geo: global
     role: wetlab_scientist
     if: Scaling an exothermic organic or organometallic reaction from a 50 mL-1 L laboratory flask up to multi-liter or pilot batch vessels
+    cue: Jacket coolant return temperature rises toward feed-side temperature or batch temperature climbs steadily after addition pauses.
     forbid: NEVER scale an exothermic bench synthesis 50x-100x into a larger batch flask or pilot reactor using the bench-scale addition rate or assuming cooling capacity scales linearly with volume.
     unless: Confirmed thermally neutral or endothermic transformations verified by DSC/RC1 calorimetry with adiabatic temperature rise < 10°C.
     instead: Run reaction calorimetry (RC1/ARC/DSC) to quantify heat of reaction and secondary decomposition thresholds, convert all-in batch addition to controlled semi-batch dosing or continuous flow reactors, and calculate jacket heat-transfer limits explicitly.
@@ -55,7 +63,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When pumping low-conductivity flammable solvents (such as VM&P naphtha) into bulk storage tanks.
+    cue: Transfer SOPs specify grounding clamps alone for naphtha or heptane splash-filling while conductivity meters or nitrogen purge headers are absent.
     forbid: DO NOT rely solely on standard equipment bonding and grounding without inerting, anti-static additives, or reduced flow rates when transferring nonconductive flammable liquids.
+    unless: Solvent electrical conductivity is verified above 50 pS/m with grounded dip-pipe bottom filling and continuous headspace nitrogen blanketing.
+    instead: Inert tank headspaces with nitrogen below LOC, dose conductivity improvers above 50 pS/m, and restrict fill velocities below 1 m/s until dip-leg submergence.
     why: Nonconductive liquids accumulate static electricity faster than it can dissipate through grounded tank walls, allowing a static spark discharge from the liquid or internals to ignite the explosive headspace vapor-air mixture.
     proof: USCSB investigation of the July 17, 2007 Barton Solvents explosion in Valley Center, Kansas (McClure, Holmstrom, Wark), where bonded and grounded transfer equipment still exploded while pumping VM&P naphtha.
     src: https://www.youtube.com/watch?v=tVZzdtnZaJk
@@ -66,7 +77,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When storing or transferring intermediate-volatility flammable liquids at normal ambient storage tank temperatures.
+    cue: "Risk assessments rank toluene or VM&P naphtha storage tanks as low hazard solely because their flash points exceed gasoline's -40 C rating."
     forbid: DO NOT treat less-volatile solvents like VM&P naphtha, hexane, heptane, toluene, xylene, or benzene as lower tank-explosion hazards than gasoline.
+    unless: "Storage tank temperature is kept continuously below the liquid's flash point minus 10 C or headspace oxygen is maintained below LOC via nitrogen purge."
+    instead: Check vapor pressure against ambient tank temperature to confirm whether headspace sits inside the UEL-LEL window, and apply nitrogen inerting accordingly.
     why: Unlike highly volatile gasoline—which typically makes tank headspaces too rich to burn—less-volatile solvents form vapor-air mixtures right inside the explosive flammable range at normal tank temperatures.
     proof: USCSB investigator Holmstrom and case study on the Barton Solvents Valley Center explosion contrasting gasoline (headspace normally too rich) against intermediate-volatility solvents.
     src: https://www.youtube.com/watch?v=tVZzdtnZaJk
@@ -77,7 +91,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Relieving high tower pressure or lack of outflow by opening bottom-to-storage rundown valves coupled to a feed/bottoms heat exchanger.
+    cue: Overhead pressure stalls or climbs immediately after operators crack the bottoms rundown valve while upper-tower feed temperatures spike rapidly.
     forbid: DO NOT route hot tower bottoms through a feed heat exchanger during an overpressure upset without accounting for feed preheat thermal swell.
+    unless: The bottoms rundown line bypasses the feed preheater completely or routes directly through dedicated quench coolers to flare/slops.
+    instead: Bypass or cool the feed/bottoms exchanger before opening emergency bottoms rundown during an overpressure event, and verify feed temperature trend limits.
     why: Hot bottom liquid flowing through the exchanger suddenly spikes incoming upper-tower feed temperature (e.g., by 141 degrees F), causing liquid inside the tower to boil and swell into the overhead vapor line and pop emergency relief valves.
     proof: "USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): opening bottom rundown to storage sent hot liquid through the heat exchanger, jumping upper-tower feed temperature by 141 degrees Fahrenheit and boiling the tower over."
     src: https://www.youtube.com/watch?v=XuJtdQOU_Z4
@@ -88,7 +105,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Responding to a high-pressure alarm on a liquid-packed hydrocarbon tower by cutting furnace firing while manipulating rundown flows.
+    cue: Furnace firing drops to zero yet tower skin and feed-tray temperatures continue climbing as bottoms-rundown flow enters the preheater.
     forbid: NEVER assume turning off furnace burners will arrest tower overpressure while hot rundown continues preheating incoming tower feed.
+    unless: Feed preheat exchangers are bypassed or cooled to ambient before rundown begins, eliminating internal heat recuperation into the column.
+    instead: Isolate hot bottoms-to-feed heat exchange or initiate cold reflux/quench and controlled vapor venting rather than relying solely on furnace trip.
     why: Turning off burners does not eliminate heat transfer across a bottoms-to-feed exchanger; once hot bottoms flow starts, the 141-degree-F feed temperature surge boils and swells the trapped inventory faster than furnace cooldown acts.
     proof: "USCSB (Anatomy of a Disaster, BP Texas City Refinery ISOM Unit explosion): operators shut off two furnace burners to lower pressure, yet opening hot bottoms rundown still spiked feed temperature by 141 degrees F and triggered three relief valves 150 feet below."
     src: https://www.youtube.com/watch?v=XuJtdQOU_Z4
@@ -99,7 +119,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When heating, drying, or holding thermally unstable solids or chlorinating agents under vacuum or steam-jacketed conditions.
+    cue: Thermal operating limits cite only an SDS decomposition point or open-pan TGA onset without adiabatic induction-time or isothermal hold test data.
     forbid: NEVER rely on the decomposition temperature printed on a Safety Data Sheet (SDS) as a safe thermal operating limit without running reactive hazard screening such as DSC or ARC.
+    unless: Validated ARC or isothermal aging tests on the exact bulk formulation confirm zero self-heating exotherm at least 50 C above max jacket temperature.
+    instead: Run DSC and adiabatic ARC screening with prolonged isothermal holds on the exact process mixture before setting dryer or jacket temperature limits.
     why: An SDS can report a high rapid-decomposition figure (e.g., 240–250°C) while self-accelerating decomposition begins over 150°C lower under prolonged bulk heating, silently initiating an unstoppable exothermic runaway inside an uncooled vessel.
     proof: "USCSB (\"Outsourcing Responsibility: Explosion at Optima Belle\"): Clearon's SDS listed CDB56 decomposition at 240–250°C, but post-incident testing proved CDB56 begins runaway decomposition at just 81°C, causing a steam-heated dryer to explode and kill 1 worker."
     src: https://www.youtube.com/watch?v=_ZkOLxHTo1c
@@ -110,7 +133,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Routing non-vacuum-jacketed LN2 transfer piping or operating open cryogenic traps in ambient air near organic substrates.
+    cue: Pale-blue condensate drips off frost-covered uninsulated LN2 transfer lines or forms crackling puddles on oil-stained concrete below.
     forbid: NEVER run uninsulated liquid nitrogen (LN2) lines or open LN2 dewars over oil, grease, or organics without air-condensation containment.
+    unless: Cryogenic lines are vacuum-jacketed or enclosed in dry nitrogen-purged shrouds that prevent ambient air from contacting sub-80 K metal.
+    instead: Use vacuum-jacketed LN2 transfer piping and closed drip pans routed away from hydrocarbons, degreasing any cryogenic surface before cool-down.
     why: "Because nitrogen's normal boiling point lies 13°C below oxygen's, exposed LN2 surfaces selectively liquefy atmospheric oxygen and then distill off nitrogen first, silently generating near-pure LOX drips and organic gels that ignite or detonate unexpectedly."
     proof: "NASA / EIGA / University of Regina cryogenic oxygen-enrichment guidance: LN2 (-196°C) is colder than O2's boiling point (-183°C), condensing ambient air at ~50% O2 onto bare pipes; preferential N2 boil-off enriches dripping pools and unvented dewar condensates to 80%-90% liquid oxygen."
     src: https://www.uregina.ca/health-safety/assets/documents/forms-procedures/chemical/guidelines-safe-use-liquid-nitrogen-cryogenic-liquids.pdf
@@ -121,7 +147,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Selecting structural and trim metals for high-pressure gaseous oxygen or liquid oxygen valves, seats, filters, and impingement elbows.
+    cue: Oxygen piping BOMs list 6061 aluminum regulator bodies, check-valve poppets, or strainer housings directly downstream of carbon-steel headers.
     forbid: "DO NOT specify aluminum alloys for dynamic oxygen valves, regulators, or high-velocity particle-impingement zones despite aluminum's static LOX tank compatibility."
+    unless: Component service is strictly static, clean, low-pressure (<0.7 MPa) liquid or gas verified by NASA-STD-6001 particle-impact and friction tests.
+    instead: Specify Monel 400, nickel alloys, copper-nickel, or brass for dynamic oxygen valve stems, seats, strainers, and high-velocity impingement elbows.
     why: "Aluminum's static passivity vanishes the instant rubbing, galling, or entrained-particle impact breaches the brittle Al2O3 film; bare aluminum exhibits a massive heat of combustion and low promoted-combustion threshold, consuming entire components in oxygen fires."
     proof: "NASA-STD-6001 / NSS 1740.15 oxygen compatibility standards (Everyspec / NASA O2 manual): while static Al tanks resist ignition via a 2342°C Al2O3 film, friction or particle impact strips that oxide skin and triggers violent promoted combustion, mandating Monel, nickel, or bronze in dynamic/filter zones."
     src: https://everyspec.com/NASA/NASA-NSS-PUBS/download.php?spec=NSS_1740x15.033322.pdf
@@ -132,7 +161,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Specifying vessel level instrumentation, control-room HMI indicators, and startup alarm logic for hydrocarbon distillation columns
+    cue: Level trend flatlines near 95-100% of transmitter span during startup charge while calculated mass-balance inventory continues rising steadily.
     forbid: NEVER rely on a single narrow-range level transmitter without full-column redundancy and out-of-range saturation latching during distillation or splitter startup.
+    unless: The vessel uses dual independent full-column level sensors plus a separate SIL-rated high-high level trip that locks out feed pumps.
+    instead: Install independent full-height redundant level transmitters (radar/DP), calibrate for heated specific gravity, and alarm on flatlined out-of-range taps.
     why: "Once liquid floods past a linear level transmitter's upper tap, the sensor pegs or stops tracking column height—and specific-gravity shifts during heating can make the panel trace appear stationary or falling while liquid floods overhead lines into relief valves."
     proof: "CSB BP Texas City refinery report (March 23, 2005): ISOM raffinate splitter level transmitter LT-5100 maxed out and became flooded above its measurement range, giving operators deceptive panel readings that the level was dropping while the tower catastrophically overfilled."
     src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
@@ -143,7 +175,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Isolating idle piping circuits or managing stagnant dead legs in 1,3-butadiene and reactive-monomer petrochemical units
+    cue: Isolated butadiene spools develop localized pipe-wall bulging, stuck check valves, or warm spots weeks after being closed off with only block valves.
     forbid: DO NOT leave valved-off or inactive piping dead legs filled with uninhibited butadiene-process liquids instead of mechanically blinding, draining, and purging them.
+    unless: The isolated spool is drained, purged free of diene vapor, and positively blinded off from active process headers per turnaround LOTO.
+    instead: Mechanically disconnect or install slip-blinds on inactive butadiene dead legs, then drain, steam-purge, and verify zero monomer residual.
     why: Even with zero external heating or flow, stagnant monomer trapped in a closed dead leg undergoes autonomous solid popcorn-polymer growth that expands relentlessly until internal mechanical stresses burst heavy-wall steel piping.
     proof: "CSB TPC Group Port Neches report (Nov 27, 2019, \"The Danger of Popcorn Polymer\"): self-propagating popcorn polymer grew unchecked inside an inactive piping dead leg for 114 days until internal solid expansion overpressurized and ruptured the pipe, causing major explosions."
     src: https://www.csb.gov/csb-releases-final-tpc-report-/
@@ -154,7 +189,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Setting mechanical-integrity inspection programs for carbon-steel piping exposed to high-temperature sulfidation or HF alkylation service
+    cue: Thickness inspection logs record readings on straight pipe runs only while skipping unmarked field-welded elbows in >230 C sulfidation service.
     forbid: DO NOT rely on sample-based thickness checks instead of 100% component positive-material-identification and ultrasonic inspection on carbon-steel HF alkylation piping.
+    unless: Piping is verified 100% silicon-rich (>0.10% Si) killed carbon steel or upgraded to Monel/alloy steel across every individual fitting and weld.
+    instead: Perform 100% component positive material identification (PMI) for silicon content and full-grid ultrasonic thickness mapping on every spool and elbow.
     why: Trace silicon-content variations across individual fittings cause localized corrosion rates orders of magnitude higher than adjacent spool pieces, allowing a single uninspected elbow to thin to paper thickness and rupture under normal operating pressure.
     proof: "CSB Philadelphia Energy Solutions (PES) HF Alkylation Unit report (June 21, 2019): accelerated sulfidation corrosion thinned an uninspected pipe elbow to a fraction of a card's thickness, rupturing and causing explosions that hurled a 38-ton fragment across the Schuylkill River."
     src: https://www.csb.gov/assets/1/6/pes_final_report_published_october_2022.pdf
@@ -165,7 +203,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When starting up tall hydrocarbon fractionation columns where liquid inventory can rise above normal operating spans.
+    cue: Board level reading holds flat or drifts slightly downward while operators continuously pump cold feed into a blocked-in distillation column.
     forbid: NEVER rely on a distillation column level transmitter whose physical range covers less than the full tower or uses unverified fluid specific-gravity sheets.
+    unless: Multiple independent level technologies cover 0-100% of vessel height and mass-balance tracking reconciles feed versus bottoms draw continuously.
+    instead: Span column level transmitters across the entire floodable height, verify fluid specific gravity at startup temperature, and cross-check mass balance.
     why: A narrow-span transmitter calibrated to the wrong fluid specific gravity pins or under-reads once liquid exceeds its tap height, displaying a reassuringly low level on the board screen even as boiling liquid floods the overhead vapor lines and blows open relief valves.
     proof: "CSB Final Report on BP Texas City (March 23, 2005, published March 2007, 15 killed, 180 injured): ISOM raffinate splitter level transmitter was miscalibrated to 0.8 specific gravity from outdated sheets and had limited span, showing low level while the tower flooded overhead."
     src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
@@ -176,7 +217,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When restarting solvent-recovery and crystallization loops after maintenance outages or instrument drip-system faults.
+    cue: Downstream centrifuges run unusually empty despite normal reactor feed while lab sample logs show skipped or overdue solvent-ratio checks.
     forbid: DO NOT infer reactor non-conversion from empty downstream crystallizer centrifuges without verifying flasher-bottoms composition prior to feeding waste treaters.
+    unless: Online composition analyzers verify reactive species remain below relief-design limits before any bottoms transfer valve can open.
+    instead: Hold waste-treater transfers behind mandatory analytical GC/HPLC confirmation of flasher-bottoms concentration whenever solvent ratios or centrifuges deviate.
     why: Excess solvent shifts crystallization solubility so active product passes straight through centrifuges into waste bottoms; feeding this uncrystallized concentrate into a relief system sized for <2 wt% reactive content causes catastrophic overpressure.
     proof: "Bayer CropScience (2008, Institute, WV): a missing instrument-drip valve and broken condenser cooling valve skewed the MIBK-hexane ratio, keeping methomyl dissolved past centrifuges; operators missed 4 flasher-feed lab samples and fed >=40 wt% methomyl + 7 wt% MSAO into a 50-psig treater sized for <2 wt% (280 lb)."
     src: https://www.csb.gov/assets/1/20/final_report1.pdf?16377
@@ -187,7 +231,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When fighting or assessing oxidizer warehouse fires involving asphalt roofing, PVC drop pipes, and wooden storage bins.
+    cue: Dense black soot smoke over an ammonium nitrate building suddenly thins and brightens into intense roaring orange flame as roof vents breach.
     forbid: DO NOT assume opaque black smoke over an ammonium nitrate fire indicates benign burning once structural breaches admit fresh oxygen into the building.
+    unless: Ammonium nitrate inventory is confirmed fully isolated from carbon, asphalt, and molten combustibles with verified low pile temperatures.
+    instead: Treat soot-heavy ammonium nitrate fires as imminent detonation hazards; establish immediate evacuation perimeters and flood only from unmanned monitors.
     why: Early ventilation-limited smoke coats FGAN prills with carbon soot while temporarily shielding the pile from flame radiation; when doors or roofs burn through, air rushes in, clears the smoke, spikes radiant heat onto soot-blackened AN, and triggers rapid foaming and gas-phase DDT.
     proof: "West Fertilizer Company (2013, West, TX): 5–6 minutes before the 7:51 pm detonation, dark soot-rich smoke shifted to lighter smoke and intense flame as airflow rose; CSB Scenario 1 showed soot and molten asphalt on the FGAN absorbed radiant heat, forming a sensitized foam/oxidizer-smoke cloud that transitioned to detonation."
     src: https://www.csb.gov/chemical-safety-board-releases-new-safety-video-dangerously-close-explosion-in-west-texas-detailing-report-findings-and-recommendations-on-2013-fatal-west-fertilizer-company-explosion-and-fire/
@@ -198,7 +245,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When conducting Dust Hazard Analyses (DHA) or explosibility calculations for pneumatic conveying and pulse-jet dust collectors.
+    cue: DHA reports exempt dust collectors using inlet bulk flow dilution ratios or screen out >425-micron fractions without testing baghouse cake fines.
     forbid: NEVER declare a baghouse or cartridge dust collector non-explosible by dividing inlet airflow into inlet solids flowrate and excluding particles >425 microns.
+    unless: ASTM E1226 testing of collected baghouse fines (<75 microns) proves non-combustibility (KSt = 0) across worst-case moisture and particle distributions.
+    instead: Classify pulse-jet dust collectors as explosible whenever handled solids form combustible fines, installing deflagration venting or suppression per NFPA 652.
     why: Filter media strip and accumulate the finest dust fraction—which carries lower MIE and higher KSt—into filter cakes; periodic compressed-air pulse-jet cleaning dislodges transient clouds inside the collector well above MEC even when duct concentration is well below MEC.
     proof: "Didion Milling (2017, Cambria, WI): Didion's 2013 calculations excluded particles >425 microns and computed a maximum supply-duct concentration of 12% of MEC for the Dry Grit Filter; during the May 31 blast, the Dry Grit Filter overpressured and vented a fireball seconds after the 1B explosion, killing 5 and injuring 14."
     src: https://www.csb.gov/didion-milling-company-explosion-and-fire-/
@@ -209,7 +259,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When ambient temperatures drop below 55°F (hydrate formation <=52°F) in un-heat-traced toxic sulfur-chemical piping.
+    cue: Un-traced wet methyl mercaptan lines plug during sub-52 F cold snaps and operators drag hot-water hoses onto process manifolds without isolating vents.
     forbid: NEVER clear suspected winter pipe blockages in wet methyl mercaptan service with hot water while feed headers remain aligned to indoor waste-gas vent headers.
+    unless: Piping is positively blinded from indoor vent headers and drained to an enclosed thermal oxidizer or caustic scrubber sized for liquid slugs.
+    instead: Isolate suspected hydrate-plugged lines with double-block-and-bleed valves, drain safely to closed flare/scrubber headers, and apply trace heat steadily.
     why: Water and methyl mercaptan form solid clathrate hydrates at <=52°F that mimic mechanical plugs; warming the line above 52°F suddenly dissociates the solid hydrate back into liquid methyl mercaptan, flooding open cross-connected vent headers that lack liquid-handling or toxic containment.
     proof: "DuPont La Porte (2014, La Porte, TX): ambient temperatures were <55°F (avg ~40°F), forming methyl mercaptan clathrate hydrate plugs; hot water hosing dissociated the hydrate past 52°F while feed piping stayed aligned to the indoor waste-gas vent header, and draining the pressurized header released ~24,000 lb inside the Lannate building, killing 4."
     src: https://www.csb.gov/dupont-la-porte-facility-toxic-chemical-release-/
@@ -220,7 +273,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When evaluating HVAC, local exhaust, and open-trench floor drains for enclosed chemical process buildings handling acute toxics.
+    cue: HVAC design specs size building air changes to 25% LEL (thousands of ppm) while toxic gas monitors sit offline or rooftop exhaust fans carry open work orders.
     forbid: NEVER design enclosed manufacturing building dilution ventilation solely to stay below 25% LEL when toxic gases like methyl mercaptan or chlorine are piped indoors.
+    unless: Continuous local exhaust and redundant toxic gas interlocks isolate upstream sources within seconds before room concentration reaches AEGL-2/IDLH.
+    instead: Eliminate indoor toxic piping runs or enclose them in continuously exhausted ventilated enclosures rated to keep fugitive releases below IDLH/TLV limits.
     why: Flammable lower explosive limits (39,000 ppm for methyl mercaptan) sit orders of magnitude above acute toxic lethality and OSHA PEL (10 ppm), so LEL-sized dilution airflows—especially with inoperable fans—cannot prevent fatal inhalation atmospheres during liquid drain events.
     proof: "DuPont La Porte (2014, La Porte, TX): Lannate building ventilation was designed only to hold flammables below 25% of LEL (methyl mercaptan LEL is 3.9% = 39,000 ppm), auditors flagged the flaw 5 years earlier without closure, and both rooftop fans were broken despite an urgent work order a month prior—resulting in 4 fatal asphyxiations/poisonings."
     src: https://www.csb.gov/dupont-la-porte-facility-toxic-chemical-release-/
@@ -231,7 +287,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When isolating pumps or taking piping sections offline for repair in high-purity (>80–95%) 1,3-butadiene or conjugated-diene service.
+    cue: A primary conjugated-diene pump stays tagged out of service for weeks while its suction header remains valved to an active column without inhibitor flushing.
     forbid: NEVER restrict dead-leg flushing and inspection procedures to spare pumps without flagging active piping isolated by an out-of-service primary pump.
+    unless: The isolated header is continuously flushed with fresh inhibitor-dosed monomer or completely drained, purged, and blinded off.
+    instead: Register every idled primary or spare pump suction/discharge header in an active dead-leg log, blinding and purging lines within 24 hours of outage.
     why: An offline primary pump dead-ends its entire suction header up to the column; trapped high-purity butadiene depletes volatile inhibitor and grows cross-linked popcorn polymer exponentially—rupturing chain bonds into more active seeds—generating unlimited mechanical pressure that bursts steel pipe.
     proof: "TPC Group Port Neches (2019, Port Neches, TX): after the Final Fractionator A/B Primary Pump failed to restart on Aug 4, 2019, its 16-inch x 35-foot suction line sat un-flushed for 114 days because TPC's dead-leg procedure only tracked spare pumps; popcorn polymer ruptured the line at 12:54 am on Nov 27, dumping ~6,000 gal of butadiene in <60 seconds and causing $450M onsite + $153M offsite damage."
     src: https://www.csb.gov/tpc-port-neches-explosions-and-fire/
@@ -242,7 +301,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When clearing fouled reflux lines or restarting high-purity conjugated-diene columns following steam/power outages or turnarounds.
+    cue: Post-turnaround restart procedures call for fire-water hydro-flushing of plugged diene lines or skip iron-oxide passivation after open-air maintenance.
     forbid: NEVER inject untreated fire-protection water to clear butadiene plugging or defer carbon-steel equipment passivation after air exposure.
+    unless: Piping is de-inventoried to zero hydrocarbon, inspected free of iron-oxide scales, and passivated with sodium nitrite before re-introducing monomer.
+    instead: Flush fouled diene units only with oxygen-free, inhibitor-treated hydrocarbon solvents and chemically passivate rusted carbon steel after air exposure.
     why: Untreated water carries dissolved oxygen and unpassivated rust (iron oxide) catalyzes the initiation of thermally unstable butadiene peroxide radicals, turning localized line-clearing attempts into plant-wide popcorn polymer seed proliferation.
     proof: "TPC Group Port Neches (2019, Port Neches, TX): Final Fractionator A/B had not been passivated in >25 years (heavy rust documented in 2017 turnaround photos), and after September 2019 outages operators used untreated fire-protection water to clear Final Fractionator A reflux plugging—accelerating unit-wide polymer fouling before the Nov 27 rupture."
     src: https://www.csb.gov/tpc-port-neches-explosions-and-fire/
@@ -253,7 +315,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When workers lean over, clean flanges, or install piping within the breathing zone of an open manway or pipe mouth on nitrogen-purged equipment.
+    cue: "Confined-space permits check 'N/A' for purge gas because technicians plan to reach only arms-length over an open manway without entering."
     forbid: "NEVER mark nitrogen purge as \"N/A\" or omit perimeter O2 monitors and barricades when working outside an unsealed manway or open pipe end of an inert-purged vessel."
+    unless: Upstream nitrogen supply is positively disconnected or blinded off and calibrated O2 meters confirm >=20.9% oxygen across the external work envelope.
+    instead: Treat open manways and pipe ends on nitrogen-purged vessels as hazardous IDLH zones; erect barricades, exhaust blowers, and continuous O2 area monitors.
     why: Low-flow nitrogen venting out of an unsealed opening pools into an oxygen-deficient IDLH plume outside the entry plane, causing coma in 40 seconds below 6% O2 without tripping confined-space entry permits.
     proof: "CSB Report No. 2006-02-I-DE (Valero Delaware City Refinery, Nov 5, 2005): two Matrix Service Industrial Contractors workers died at Hydrocracker Reactor R1 after leaning over an unsealed 24-inch manway during a 1-to-2-turn N2 purge where the permit marked purge \"N/A\" and O2 measured near 0%."
     src: https://www.csb.gov/assets/1/20/valero_case_study.pdf?13836
@@ -264,7 +329,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When a dropped object or collapsed coworker lies inside an oxygen-depleted tank, reactor, or manhole and responders lack SCBA or supplied-air respirators.
+    cue: A coworker slumps silently inside an open manway or pit without coughing or yelling while bystanders reach for a ladder instead of SCBA gear.
     forbid: "DO NOT attempt a \"hold-your-breath\" dip or unprotected rescue entry into an inert-gas space even for five seconds to grab a tool or pull out a fallen coworker."
+    unless: Rescuers are equipped with positive-pressure SCBA or supplied-air respirators and trained standby attendants secure an external retrieval line.
+    instead: Sound the emergency alarm, summon an SCBA-equipped rescue team, and attempt retrieval only via pre-rigged external harnesses and mechanical winches.
     why: Human respiratory drive triggers on blood CO2 rise rather than O2 drop; inhaling 1 to 2 breaths of odorless pure nitrogen strips alveolar O2 without triggering suffocation panic or cough, causing coma within 40 seconds and 100% death in 8 minutes at 6-8% O2.
     proof: "CSB Report No. 2006-02-I-DE (Nov 2, 2006) & NIOSH Pub. 86-110: >60% of confined-space fatalities are would-be rescuers; in the 2005 Valero incident, a Matrix foreman with >25 years refinery experience climbed a ladder into Reactor R1 without SCBA and collapsed within seconds."
     src: https://www.csb.gov/assets/1/20/valero_case_study.pdf?13836
@@ -275,7 +343,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When technicians erect temporary tarps or black-light/TIG enclosures over open process piping during turnaround maintenance.
+    cue: Technicians tape black plastic or welding blankets over a large flange or pipe mouth while nitrogen purge rotameters remain flowing upstream.
     forbid: DO NOT drape plastic sheeting, tarps, or dark enclosures over open pipe ends or flanges downstream of any active inert-gas purge line.
+    unless: Upstream process piping is double-blocked and blinded with zero purge gas connected, and continuous personal O2 alarms monitor inside the tarp.
+    instead: Verify all upstream inert-gas valves are positively blinded before erecting weld/inspection tents, or monitor continuous O2 with local forced air.
     why: An open-air pipe mouth instantly becomes an unventilated confined space under a tarp, trapping upstream nitrogen purge gas and displacing ambient oxygen to lethal levels outside any formal vessel boundary.
     proof: "USCSB Report No. 1998-05-I-LA (cited in CSB 2006-02-I-DE, Sec. 4.0): at a chemical plant near New Orleans in 1998, two workers draped black plastic over a 48-inch pipe end for black-light inspection while nitrogen purged upstream, killing one worker and seriously injuring the second."
     src: https://www.csb.gov/assets/1/20/valero_case_study.pdf?13836
@@ -286,7 +357,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When stored grain was harvested wet, stored long-term, or ceases flowing despite previous partial bottom unloading.
+    cue: Grain surface shows a concave crust, vertical wall cliffs, or stops flowing out of the bottom sump despite half the bin volume remaining inside.
     forbid: DO NOT step onto a grain surface or enter from below—even with the unloading auger locked out—when wet or spoiled grain may have bridged or caked.
+    unless: All overhead crusted grain has been knocked down externally and a harnessed entrant with continuous standby uses lifelines on verified solid footing.
+    instead: Break grain bridges externally from above using long poles or mechanical bin whips from a safe exterior platform, with zero worker entry inside the bin.
     why: Moisture forms a rigid surface crust concealing an empty cavity beneath; body weight fractures the bridge, plunging workers into loose grain while caked walls avalanche and spoiling grain emits CO2 that displaces O2 above the surface.
     proof: "NIOSH Update Pub. No. 93-116 (April 28, 1993): documents 9 grain suffocations in 1992-1993, including Jan 25, 1993 in Scotch Grove, IA where two men (aged 22 and 23) fell through a hollow corn bridge and died in a 30,000-bushel bin while the auger was turned OFF."
     src: https://archive.cdc.gov/www_cdc_gov/niosh/updates/93-116.html
@@ -297,7 +371,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When disconnecting hoses or replacing seals on vertical hydraulic cylinders or circuits containing counterbalance, pilot-check, or subplate valves.
+    cue: Pressure gauge reads zero at the main pump manifold while hydraulic hoses downstream of a counterbalance valve remain stiff and unyielding to touch.
     forbid: NEVER assume lowering a hydraulic cylinder to rest and locking out the pump puts lines at zero energy, and NEVER crack connectors to bleed hydraulic pressure.
+    unless: All suspended mechanical energy is pinned, every line branch between load-holding valves is bled via gauge ports, and pressure reads verified 0 psi.
+    instead: Mechanically block elevated loads, bleed accumulators and trapped pilot/counterbalance lines through dedicated test ports, and verify 0 psi on gauges.
     why: A counterbalance valve locks line pressure at its cracking setting; pliable hydraulic hose expansion plus slight oil compressibility turns the hose itself into a pressurized accumulator that blasts a high-velocity oil jet upon loosening.
     proof: "Fluid Power Safety Institute Safety Alert #10 (SA-010): a sawmill technician lowered a vertical cylinder, locked out the power unit, and loosened the cylinder hose—receiving a 1,200 PSI (83 bar) facial pinhole injection from a counterbalance valve 75 ft away; <1% of hydraulic systems meet OSHA LOTO verification."
     src: https://www.fluidpowersafety.com/fpsi_alert-10.html
@@ -308,7 +385,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When rebuilding, resealing, or removing hydraulic accumulators—even after the hydraulic oil pump is locked out and oil pressure is drained.
+    cue: Maintenance checklist covers only hydraulic pump LOTO and oil drain valves while omitting the top nitrogen pre-charge Schrader valve.
     forbid: NEVER unthread or disassemble a hydraulic accumulator end cap without first bleeding and gauging the pre-charge nitrogen gas chamber to zero.
+    unless: The gas pre-charge valve core is removed or vented through a calibrated charging rig reading 0 psi after hydraulic oil pressure is fully bled.
+    instead: Verify 0 psi on both the hydraulic oil drain port and the nitrogen gas charging valve with calibrated gauges before loosening any accumulator end cap.
     why: Hydraulic accumulators store two separate pressurized media; draining hydraulic fluid leaves high-pressure nitrogen gas trapped behind the bladder or piston, which launches the unthreaded steel end cap like an artillery shell.
     proof: "OR-FACE Toolbox Talk (Millwright Fatality Involving a Hydraulic Accumulator): a 61-year-old senior millwright with 32 years experience died of severe blood loss and 2 coworkers were injured when skipped disassembly left pressurized nitrogen inside an accumulator, launching the end cap into his abdomen and pelvis."
     src: https://www.ohsu.edu/sites/default/files/2018-12/ORFACE-TBT-Other-MillwrightHydraulic-eng.pdf
@@ -319,7 +399,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When hydraulic oil, grease, paint, or solvent at >=100 psi (7 bar) leaves a tiny, nearly painless punctiform mark—especially on the non-dominant index finger pulp.
+    cue: Patient presents with an innocent pinpoint dot on the index finger pulp from a grease gun or sprayer that turns throbbing and pale over 2 hours.
     forbid: NEVER discharge a >=100 psi pinhole injection wound on NSAIDs or apply digital blocks or Esmarch exsanguination; perform wide surgical decompression within 6 hours.
+    unless: Confirmed zero-pressure surface abrasion with verified intact subcutaneous tissue on urgent imaging and zero pressurized gun/hose discharge.
+    instead: Treat any >=100 psi fluid injection as a surgical emergency requiring immediate hand-surgery consult, broad-spectrum antibiotics, and open debridement.
     why: High-velocity fluid dissects invisibly along tendon sheaths and fascial planes causing delayed acute compartment syndrome and cytolytic necrosis; digital blocks worsen vasospasm/edema while Esmarch bandages squeeze toxic injectate proximally.
     proof: "Pertea et al., J Clin Med 14(1):72 (Dec 27, 2024; 16 patients 2014-2023 at Sf. Spiridon Emergency Hospital): 9 of 16 diagnosed >6 hours (3 sent home on NSAIDs by clinicians); Case 3 (paint + thinner, 22h delay) developed compartment syndrome and arm lymphangitis requiring P2F2 amputation; literature amputation rate is 30-48% (up to 80% for oil-based paint/solvent)."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11721198/
@@ -330,7 +413,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When retrofitting dust covers or steel shrouds onto open conveyors handling friable organic solids like granulated sugar or grain
+    cue: Retrofitted sheet-metal conveyor covers accumulate fine powder on internal ledges with no dust-collector pickup ducts or rupture panels installed.
     forbid: NEVER enclose a previously open bulk-solids belt conveyor with steel panels without adding dust extraction and explosion venting
+    unless: Handled bulk solids are verified non-combustible by ASTM testing or continuous inert gas/wet suppression prevents dust clouds from reaching MEC.
+    instead: Equip any newly enclosed bulk-solids conveyor with engineered dust extraction, explosion venting/suppression per NFPA 61/652, and bearing temp sensors.
     why: While shrouding seems to contain fugitive dust on the plant floor, confining sifted fines inside an unventilated steel housing pushes internal concentrations past the Minimum Explosive Concentration (MEC) so a single overheated bearing produces a confined primary detonation rather than an open smolder.
     proof: "Imperial Sugar Port Wentworth refinery explosion (February 7, 2008, CSB Report No. 2008-05-I-GA): enclosing the steel belt conveyor beneath the sugar silos trapped leaking fine sugar dust above MEC, where an overheated bearing ignited a primary blast that cascaded into secondary explosions killing 14 workers and severely injuring 36."
     src: https://www.csb.gov/final-csb-report-on-imperial-sugar-disaster-concludes-inadequate-equipment-design-maintenance-and-housekeeping-led-to-massive-sugar-dust-explosions/
@@ -341,7 +427,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Halting a batch distillation early (e.g., 15% solvent removed) at a seemingly safe bulk reading (158–185 °C vs 220 °C onset) with one-third fill (1.25 m in a 10,000 L vessel).
+    cue: Reactor jacket steam stays valved in on a partially filled vessel after the agitator shuts off while bulk thermowells read steady sub-onset temps.
     forbid: NEVER stop agitation and leave an unquenched exothermic reaction mass standing in a partially filled vessel heated by superheated steam
+    unless: Vessel contents are fully neutralized/quenched, jacket steam is isolated and cooled below 100 C, and continuous stirring maintains uniform bulk temp.
+    instead: Cool and quench the reaction mass below thermal stability limits before halting agitation, and isolate superheated steam from upper dry vessel walls.
     why: Without stirring, thermal radiation from dry upper vessel walls (~300 °C from superheated steam) superheats a thin stagnant liquid surface layer by >=31 °C above bulk temperature to the 220–230 °C onset, triggering runaway self-heating (450–500 °C) hours after shutdown.
     proof: "IChemE Loss Prevention Bulletin 251 (2016) & Theofanous (1981) analysis of the July 10, 1976 ICMESA Seveso 10,000 L reactor accident: stopped at 158–185 °C with 1.25 m fill (~1/3 full) and no quench; ~300 °C upper walls initiated 220 °C exotherm 6.5 h later, rupturing the bursting disc and contaminating ~1,800 ha."
     src: https://www.icheme.org/media/2078/lpb251_pg14.pdf
@@ -352,7 +441,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Modifying a patented batch recipe to boost throughput by raising NaOH concentration (17.5% to 31.6%) and distilling ethylene glycol/xylene before HCl neutralization.
+    cue: Throughput optimization proposals increase NaOH concentration or strip high-boiling glycols ahead of acid quench without new MOC calorimetry.
     forbid: NEVER reverse acidification and solvent distillation order or cut the glycol-to-caustic molar ratio in alkaline chloroaromatic hydrolyses
+    unless: Adiabatic ARC testing of the exact modified caustic-to-solvent ratio proves onset temperature stays >=100 C above maximum heating medium temperature.
+    instead: Neutralize alkaline mixtures prior to solvent stripping and preserve validated solvent-to-caustic thermal mass ratios vetted through formal MOC calorimetry.
     why: "Distilling solvent in a basic medium shrinks the liquid heat sink (\"thermal wheel\") while prolonging high-temperature contact between NaOH and ethylene glycol, dropping exothermic decomposition onset to 180–200 °C (reaching 410–500 °C) and driving TCDD condensation."
     proof: "French Ministry of Environment BARPI Report N°5620 (2008) on ICMESA Seveso (July 10, 1976): reversing the Givaudan patent steps, raising NaOH, and changing TCB/NaOH/ethylene glycol molar ratio from 1:2:11.5 to 1:3:5.5 triggered Milnes caustic-glycol decomposition (180–200 °C onset), releasing 0.2–40 kg TCDD and costing >240 M$ in indemnities."
     src: https://www.aria.developpement-durable.gouv.fr/wp-content/files_mf/FD_5620_meda_Seveso_1976_ang.pdf
@@ -363,6 +455,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Taking a process pump or parallel piping branch offline for extended maintenance in high-purity 1,3-butadiene or reactive monomer service
+    cue: Isolated monomer line stays blocked in beyond a week without inhibitor circulation while pipe-wall pressure or temp creeps up.
     forbid: NEVER leave an out-of-service piping branch open to active high-purity monomer service as an unmonitored, uninhibited temporary dead leg
     unless: Equipment is continuously circulated with active polymerization inhibitor or positively isolated, drained, and nitrogen-purged
     instead: Physically blind, drain, purge, and chemically inhibit offline branches—or track every temporary dead leg in an active mechanical-integrity register with scheduled flushing and teardown
@@ -376,6 +469,7 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Removing an actuator or gearbox from a pressurized plug valve during live piping troubleshooting or leak isolation
+    cue: Actuator bracket sits directly over a pressure-retaining bonnet with matching hex-head bolts and no lockwire or tag.
     forbid: NEVER unbolt fasteners on an in-service pressurized plug valve without positive mechanical differentiation between actuator bracket bolts and pressure-retaining cover bolts
     unless: Valve is positively isolated via double-block-and-bleed or line-blinded and verified at zero pressure before loosening any fastener
     instead: Eliminate ambiguous adjacent bolting via Prevention-through-Design (distinct bolt patterns, permanent warnings, captive covers), depressurize and isolate first, and enforce valve-specific actuator removal procedures
@@ -389,6 +483,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Warehousing bulk trichloroisocyanuric acid (TCCA) or chlorinated isocyanurates in woven polypropylene super sacks inside sprinklered buildings
+    cue: Sharp chlorine odor hits on entry and overhead steel sprinkler pipes show greenish rust scale or weeping moisture droplets.
     forbid: NEVER store chlorine-off-gassing water-reactive oxidizers in permeable sacks beneath unprotected carbon-steel wet-pipe fire sprinkler lines
     unless: Chemicals are hermetically sealed in vapor-barrier containers with verified corrosion-immune fire protection systems
     instead: Store TCCA in moisture-tight packaging under NFPA 400 compartmentation with corrosion-resistant, non-water or engineered suppression per NFPA 13 and documented corrosion inspections
@@ -402,6 +497,7 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Designing warehouse envelopes, storm resistance, and fire-suppression strategies for bulk solid trichloroisocyanuric acid (TCCA) storage
+    cue: Dampened TCCA sacks release acrid chlorine/HCl fumes and feel warm to the touch before any open flame appears.
     forbid: NEVER expose bulk solid TCCA oxidizers to limited or intermittent water ingress (roof leaks, damaged pipes, or low-flow spray) without massive flooding capacity
     unless: Bulk oxidizer is rapidly submerged in massive excess water specifically engineered to dissolve the solid and absorb exothermic decomposition heat
     instead: Engineer hurricane-rated roofs/walls, positive moisture isolation barriers, and NFPA 400-compliant emergency response separating dry oxidizers from incidental rainwater or sprinkler leakage
@@ -417,6 +513,7 @@ walls:
     geo: global
     role: wetlab_scientist
     if: Running supposedly metal-free organic cross-couplings, mechanistic screens, or sub-ppm catalytic reactions in glassware containing previously used PTFE magnetic stir bars
+    cue: Used white PTFE stir bar shows faint gray/dark speckling or micro-scratches under oblique light despite aqua regia washes.
     forbid: "NEVER reuse standard PTFE-coated magnetic stir bars from transition-metal catalysis in subsequent 'metal-free' or ultra-low-loading cross-coupling experiments, even after aggressive acid/solvent washing."
     unless: Routine preparative stoichiometric reactions where trace ppb transition metals cannot catalyze or poison any pathway in the vessel.
     instead: Open brand-new, unused PTFE stir bars (or switch to overhead mechanical glass/PEEK stirring) for metal-free control runs and verify baseline metal content by ICP-MS.
@@ -432,6 +529,7 @@ walls:
     geo: US
     role: process_plant_operator
     if: When troubleshooting, thawing, or warming up an offline shell-and-tube reboiler or heat exchanger that has been isolated on the process side
+    cue: Process-side block valves on the cold exchanger are closed and locked out from its relief valve before heating medium opens.
     forbid: NEVER introduce steam, hot quench water, or external heating medium to an idle, blocked-in heat exchanger or reboiler without first confirming its process side is open to an active pressure-relief device.
     unless: Unless the process side has been purged, drained, verified vapor-free at atmospheric pressure, and open to a continuous vent.
     instead: Trace the entire process-side line-up on the P&ID and in the field to verify an unblocked path to a relief valve or flare header before cracking any heating-medium valve, and drain/vent trapped volatile inventory first.
@@ -447,6 +545,7 @@ walls:
     geo: US
     role: process_plant_operator
     if: When taking a pump, exchanger, or bypass loop out of service for extended maintenance in monomer, peroxide, or self-reactive chemical service
+    cue: Spare monomer pump loop shows zero purge flow on logsheets for weeks or abnormal torque/resistance when turning the shaft.
     forbid: NEVER isolate a spare pump or piping branch containing polymerizable monomers such as 1,3-butadiene and leave it stagnant and unpurged as a long-term dead leg.
     unless: Unless the monomer is completely removed, displaced with nitrogen/solvent, and verified inhibitor-free of reactive pockets via a documented MOC.
     instead: Flush, purge with inert gas, and physically disconnect or blind the idle branch immediately, or maintain verified inhibitor circulation rather than leaving stagnant monomer behind closed valves.
@@ -462,6 +561,7 @@ walls:
     geo: US
     role: process_plant_operator
     if: When working on or near open nozzles, manways, or vents of equipment currently or recently purged with nitrogen or other inert gases
+    cue: Continuous purge hose feeds an open manway while no portable O2 clip alarm or barrier ribbon marks the exterior plume.
     forbid: NEVER lean your head over an open manway, nozzle, or flange on a nitrogen-purged vessel to inspect internals or retrieve dropped tools, and NEVER enter to rescue a collapsed coworker without supplied air.
     unless: Unless all nitrogen supply lines are physically blinded, the vessel is purged with fresh air, and continuous multi-point O2 readings confirm 20.9% oxygen inside and at the opening.
     instead: Enforce a Permit-Required Confined Space exclusion zone around open purge nozzles, positively blind nitrogen headers prior to opening, wear continuous calibrated O2 monitors, and call trained SCBA rescue rather than attempting breath-hold entry.
@@ -477,6 +577,7 @@ walls:
     geo: US
     role: process_plant_operator
     if: When bringing an exothermic or ethylene/olefin reactor through transient startup conditions where temperature or pressure deviates from normal steady-state bounds
+    cue: "Ops bypasses low-temperature trips as 'startup noise' or requires supervisor sign-off before cracking an emergency flare valve."
     forbid: NEVER silence or disable low-temperature/high-pressure startup alarms or restrict access to emergency flare-vent valves to avoid nuisance flaring during abnormal unit startup.
     unless: Unless an approved MOC explicitly sets startup alarm suppression only for pre-authorized non-safety indicator points while keeping SIL-rated trips and flare paths unobstructed.
     instead: Keep all safety-critical low-temp and high-pressure alarms active, authorize board operators to open emergency flare-vent valves immediately on rising pressure without waiting for management approval, and abort startup/hold feed if cooling or reaction stability degrades.
@@ -490,7 +591,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When assessing fire and ignition risks from NFPA 704 diamonds for hypergolic or powerful oxidizers such as ClF3, F2, or perchloric acid.
+    cue: Facility hazard matrices classify ClF3 or fluorine as low fire risk because automated inventory parsers filter solely on NFPA Red = 0.
     forbid: NEVER interpret an NFPA 704 red flammability rating of 0 on a strong oxidizer as indicating low fire hazard.
+    unless: The chemical is verified non-oxidizing with a yellow reactivity rating of 0 and no OX or W special hazard designations.
+    instead: Inspect the yellow instability/reactivity (3-4), white special-hazard (OX / W), and SDS hypergolic reactivity sections rather than the red fuel rating.
     why: The NFPA red flammability diamond exclusively scores flash point as a fuel forming an ignitable mixture with air; powerful oxidizers cannot burn in air so they score 0 despite violently igniting other materials on contact, requiring inspection of the yellow reactivity and white special-hazard diamonds instead.
     proof: NFPA 704 Fire Diamond and MSDS evaluation of chlorine trifluoride (ClF3, Flammability 0 / Reactivity 3), fluorine, and perchloric acid.
     src: https://chemistry.stackexchange.com/questions/698/flammability-nfpa-how-is-it-defined
@@ -501,7 +605,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: During fire response to spills or ignitions involving chlorine trifluoride (ClF3).
+    cue: First responders stage standard water fog lines or sand buckets near a fuming, brick-etching fluorinating-agent leak that ignites concrete on contact.
     forbid: NEVER attempt to extinguish a chlorine trifluoride (ClF3) fire with water or sand.
+    unless: No exceptions exist for water or sand on ClF3 fires; dry inert gas blanketing or specialized metal-fluoride powders apply only per vendor emergency protocol.
+    instead: Evacuate upwind immediately, isolate upstream supply valves remotely, and let small ClF3 spills burn out under dry inert containment or specialized dry powder.
     why: ClF3 reacts exothermically with water to generate steam clouds laced with HCl, HF, chlorates, and fluorides; it also sets sand on fire and, because ClF3 vapor/liquid is denser than air, pools underneath sand and continues oxidizing fuels without needing atmospheric oxygen.
     proof: "Dr. Derek Lowe's 'Sand Won't Save You This Time' analysis and ClF3 MSDS reactivity/density behavior."
     src: https://chemistry.stackexchange.com/questions/698/flammability-nfpa-how-is-it-defined
@@ -512,7 +619,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Immediately following skin or eye exposure to concentrated mineral acids in a lab or industrial setting.
+    cue: First-aid cabinets near concentrated mineral acid benches stock sodium bicarbonate wash bottles next to or in place of tepid emergency showers.
     forbid: NEVER apply a base such as sodium bicarbonate to neutralize a concentrated acid spill on human skin.
+    unless: Decontamination of hard non-living lab bench surfaces or floor spills after personnel are clear, using controlled weak-base sorbents.
+    instead: Flush immediately under a high-flow 15-20 C emergency drench shower or eyewash for at least 15-20 minutes while removing contaminated clothing.
     why: Direct acid-base neutralization on tissue releases large amounts of exothermic reaction heat, compounding chemical corrosion with severe thermal burns; immediate high-flow flushing with 15-20 °C running water for 10-20 minutes is required to wash away acid and dissipate heat faster than tissue damage occurs.
     proof: "R. Rossi, 'Erste hilfe bei akuten Notfällen - Begleitheft zu Jander - Blasius' (2005, p. 11f) and concentrated sulfuric acid beaker-failure emergency shower case."
     src: https://chemistry.stackexchange.com/questions/35016/acid-accident-treatment
@@ -523,7 +633,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When maintenance leaves open piping sealed only by temporary blind flanges across a shift-change handover.
+    cue: Maintenance hangs a loose hand-tightened blind flange at shift end and leaves a paper permit suspended on the control-room clip without an MCC lock.
     forbid: DO NOT suspend an incomplete Permit-to-Work at shift end without placing a physical lockout tag on the equipment starter.
+    unless: The piping is fitted with a full-pressure-rated engineered blind flange torqued to spec and verified leak-tight prior to re-energizing.
+    instead: Apply personal lockout/tagout locks directly onto motor/pump electrical isolators and cross-reference suspended permits in central control-room boards.
     why: Verbal handovers routinely drop uncompleted sub-tasks under shift-end fatigue; when an active backup unit trips, incoming operators desperate to restore output default to partial control-panel state and energize equipment sealed only with loosely secured temporary blanks.
     proof: "Piper Alpha disaster (July 6, 1988, 167 fatalities): a fitter suspended the PSV recertification permit at shift end leaving a loosely secured blind flange and no physical tag on Pump A's starter; when Pump B tripped, the night shift restarted Pump A, triggering fatal explosions."
     src: https://risk-engineering.org/concept/PiperAlpha
@@ -534,7 +647,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When specifying or maintaining Independent High-Level Switches (IHLS) wired to shut down incoming pipeline supply valves.
+    cue: Proof-test procedures rely on an unlatched padlock or manual test-lever pin that can be left in the defeated position without triggering a panel alarm.
     forbid: NEVER deploy an ultimate high-level safety switch whose test linkage or override keyswitch can fail silently into an inoperable state.
+    unless: An independent continuous tank-gauge alarm and automated SIS trip verify loop integrity continuously with hardwired bypass annunciators.
+    instead: Deploy fail-safe, self-monitoring SIL-rated level switches with locked-return spring test levers that alarm immediately in the control room when bypassed.
     why: Periodic proof-testing mechanisms that physically decouple or override the trip path without generating an unmistakable control-room fault alarm turn safety testing itself into a common cause of dormant failure, leaving the last line of defense dead during a real overfill.
     proof: "Buncefield MIIB investigation & HSE Safety Alert (July 2006 following Dec 11, 2005 Tank 912 explosion): revealed hidden vulnerabilities where override keyswitches or physical test linkages left ultimate high-level alarm/trip switches unverified or inoperable."
     src: https://www.fabig.com/media/tpuaseey/buncefield-incident-miib-final-report-volume-1-dec2008.pdf
@@ -545,7 +661,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: When manually draining aqueous bottom layers through a two-valve vertical leg on pressurized propane or light-hydrocarbon storage vessels
+    cue: Operators crack the bottom drain valve halfway before opening the top valve and watch frost bloom rapidly across the drain elbow as flow sputters.
     forbid: NEVER open the lower series isolation valve before the upper valve when draining water condensate from pressurized LPG spheres
+    unless: The drain leg is equipped with a closed sight-pot dehydrator or heated enclosed drain drum isolating operators from open atmospheric throttling.
+    instead: Open the upper isolation valve fully first, throttle water gently with the lower deadman spring-return valve, and install heat tracing on drain legs.
     why: Throttling across the downstream valve while the upstream valve is pinched causes rapid expansion and Joule-Thomson cooling below 0 C, freezing water into propane hydrates that temporarily plug the line before blowing out and seizing the partially open valve stem.
     proof: "Feyzin refinery disaster (January 4, 1966, near Lyon, France, BARPI/ARIA & IChemE): opening the lower drain valve halfway first and then manipulating the upper valve on a 1,200 m3 propane sphere caused Joule-Thomson cooling and ice/hydrate blockage; when the plug cleared, the upper handle broke and the lower valve froze half-open, unleashing an unstoppable propane leak."
     src: https://www.icheme.org/media/15094/feyzin-incident-summary-04-jan-66.pdf
@@ -556,7 +675,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Charging two reactive feeds with stirring off, observing flat temperature/no initiation for ~2 hours, and applying external heat to the reactant being added.
+    cue: Batch logs show zero exotherm temperature rise during 2 hours of reactant addition while agitator amp draw reads zero and jacket heating climbs.
     forbid: NEVER engage the agitator on a heated, unstirred two-reactant batch after an expected exothermic reaction fails to initiate during charging
+    unless: Calorimetry proves the total accumulated adiabatic temperature rise stays safely below solvent boiling point and vessel relief rating.
+    instead: Abort heating immediately when an unstirred batch fails to initiate; cool the vessel down before cautiously pulsing agitation under emergency relief readiness.
     why: Unmixed reactants stratify and accumulate full chemical potential while external heating raises enthalpy; switching on the stirrer instantaneously mixes the entire accumulated inventory at elevated temperature, releasing heat faster than relief or cooling capacity.
     proof: "IChemE Loss Prevention Bulletin 251 (2016) documenting the February 22, 1993 Hoechst Frankfurt-Griesheim accident: starting the stirrer 2 hours after unstirred, heated charging triggered a spontaneous exothermic runaway that vented ~10 tonnes of ortho-nitroanisol across a 1.2 km x 300 m area affecting 1,000 residents (40 treated)."
     src: https://www.icheme.org/media/2078/lpb251_pg14.pdf
@@ -567,7 +689,10 @@ walls:
     scope: craft
     proof_mode: informal_only
     if: Seeing stagnant or falling lower-zone temperature ~70 minutes into a steam-loss shutdown and releasing nitrogen/agitation interlocks to revert to normal cooling water.
+    cue: Lower-zone thermowells cool steadily after an agitator trip while upper-zone pressure slowly creeps up without any corresponding jacket heat rise.
     forbid: NEVER deactivate an emergency agitation interlock or trust a lower-phase temperature drop in a stratified organic peroxide oxidation reactor
+    unless: Both upper organic and lower aqueous phase thermowells confirm uniform cooling below self-accelerating decomposition temperature after mixing.
+    instead: Maintain continuous emergency agitation or inert gas sparging until the entire stratified peroxide batch is verified cooled and chemically quenched.
     why: Stopping agitation allows the upper organic peroxide phase to stratify above submerged cooling coils and lower-phase sensors; uncooled peroxide decomposition accelerates unseen in the upper layer until gas generation bursts the reactor minutes after relief lift.
     proof: "IChemE Loss Prevention Bulletin 251 (2016) on the April 22, 2012 Mitsui Chemical Iwakuni-Ohtake resorcinol plant explosion (1 killed, 21 injured, 2 seriously): releasing the interlock and stopping agitation after 70 min left the upper peroxide phase uncooled; 90 min later decomposition accelerated and burst the reactor 5 min after relief valve lift."
     src: https://www.icheme.org/media/2078/lpb251_pg14.pdf

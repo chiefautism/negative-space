@@ -1,5 +1,6 @@
 domain: optics_lasers_photonics
 pillar: 02-engineering-and-physical
+env: kind
 title: Optics, Lasers & Photonics
 focus: Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing
 stats:
@@ -16,7 +17,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When estimating autocorrelation functions or spectral moments of a second-order stationary signal embedded in white noise.
+    cue: Autocorrelation lag estimates show D-fold higher variance than expected when compared against full-rate lag slices.
     forbid: DO NOT decimate a noisy time series by factor D before computing its autocorrelation, even if you only need lags spaced by D.
+    unless: Signal has zero additive white noise and zero high-frequency aliasing energy above the decimated Nyquist band.
+    instead: Compute the full-rate autocorrelation at lag kD directly from the undecimated time series and retain only every D-th lag.
     why: Decimating the input sequence reduces the number of lagged products averaged from (N - kD) to (N - k)/D, throwing away D-fold sample averaging; while the expected value matches, variance from white noise increases and degrades autocorrelation SNR.
     proof: "dsp.SE mathematical derivation in \"What is the effect of aliasing on the magnitude of the autocorrelation?\" comparing A_x[kD] against A_{x_d}[k]."
     src: https://dsp.stackexchange.com/questions/238/what-is-the-effect-of-aliasing-on-the-magnitude-of-the-autocorrelation
@@ -28,7 +32,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When verifying whether an acquisition pipeline is free of Nyquist foldover or sub-Nyquist modulation artifacts.
+    cue: Single-tone test shows a crisp clean spectral peak at Q Hz that gives zero indication whether its true analog source sits at 2*fs - Q.
     forbid: DO NOT test an ADC or optical/RF sampling chain for aliasing using a single fixed-frequency sinusoid.
+    unless: You already know the exact input frequency band within a single Nyquist zone and only need static amplitude/phase calibration.
+    instead: Sweep a broadband linear chirp or multi-tone stimulus across fs/2 while inspecting the spectrogram for inverted foldover trajectories.
     why: An aliased stationary sinusoid at 2*fs - Q Hz produces discrete samples mathematically indistinguishable from an unaliased Q Hz sinusoid; only a time-varying frequency sweep (chirp) or multi-component waveform reveals spectral folding at fs/2.
     proof: "dsp.SE question \"Demonstrating the effect of aliasing\" showing 8 kHz chirp spectrogram foldover vs fixed-tone ambiguity."
     src: https://dsp.stackexchange.com/questions/2326/demonstrating-the-effect-of-aliasing
@@ -40,7 +47,10 @@ walls:
     proof_mode: code_provable
     harness: python_math_sim
     if: When synthesizing or calibrating a linearly swept chirp signal up to the Nyquist frequency at constant sample rate.
+    cue: Chirp spectrogram folds back down from Nyquist at exactly half the intended sweep duration.
     forbid: NEVER parameterize a linear frequency sweep as sin(2*pi*(a + b*t)*t) expecting instantaneous frequency to equal a + b*t.
+    unless: Zero sweep rate (b = 0), where phase simplifies to a pure constant-frequency tone.
+    instead: Integrate instantaneous frequency f(t) = a + b*t analytically to set phase phi(t) = 2*pi*(a*t + 0.5*b*t^2), or use a cumulative-sum phase accumulator.
     why: Instantaneous frequency is the time derivative (1/(2*pi)) * d(phi)/dt, not phase divided by time; setting phi(t) = 2*pi*(a*t + b*t^2) produces instantaneous frequency a + 2*b*t, hitting Nyquist twice as early (e.g., at t = (0.5 - a)/(2b) = 300 instead of 600).
     proof: "dsp.SE question \"Nyquist frequency isn't working\" debugging a chirp with a = 0.2, b = 0.0005, fs = 1 Hz hitting Nyquist at t = 300 instead of t = 600."
     src: https://dsp.stackexchange.com/questions/76101/nyquist-frequency-isnt-working
@@ -51,7 +61,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating or defending cosmetic IPL or medical laser thermal-burn claims under health-care liability statutes requiring early expert reports.
+    cue: Complaint frames IPL burn purely as negligent staff training while omitting statutory physician/medical expert-report filings.
     forbid: NEVER plead or litigate injuries from Intense Pulsed Light (IPL) laser treatments—even when framed solely as negligent employee training or supervision—as ordinary negligence exempt from statutory medical expert-report deadlines.
+    unless: Applicable state statutory framework expressly excludes cosmetic laser/IPL supervision claims from health-care liability expert mandates.
+    instead: Serve a compliant statutory medical expert report within the mandatory 120-day deadline whenever claims involve IPL or aesthetic laser injuries.
     why: Claims alleging negligent training or supervision of clinic employees operating Intense Pulsed Light (IPL) lasers constitute health care liability claims rather than ordinary negligence, so omitting the mandatory 120-day expert report triggers compulsory dismissal.
     proof: Padmaneel B. Kanase, M.D., d/b/a America Laser Centers and Laser Physicians, PA v. Shelley Dodson, No. 07-08-0472-CV (Tex. App. Amarillo Oct. 26, 2009) (reversing denial of dismissal where IPL burns caused severe permanent arm damage and plaintiff omitted 120-day expert report under Tex. Civ. Prac. & Rem. Code § 74.351(a)).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -62,7 +75,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Litigating eye-injury claims arising from recreational projectile or contact games where a co-participant supplied defective or fogging goggles.
+    cue: Plaintiff proves defendant knew goggles fogged during play but offers zero evidence of reckless disregard for safety.
     forbid: DO NOT rely on an ordinary-negligence theory when seeking tort recovery for failure to warn about fog-prone protective goggles in a contact sport.
+    unless: Jurisdiction rejects the contact-sports exception or defendant is a commercial equipment vendor rather than a sport co-participant.
+    instead: Plead and prove reckless disregard or intentional safety-rule violation, or pursue strict product-defect claims against the goggle manufacturer rather than co-participants.
     why: The contact-sports exception displaces ordinary negligence with a recklessness threshold, so evidence that a supplier knew goggles tended to fog without proving reckless disregard results in a directed verdict against the injured plaintiff.
     proof: Leonard Ex Rel. Meyer v. Behrens, 601 N.W.2d 76 (Iowa 1999) (affirming directed verdict dismissing ordinary negligence and failure-to-warn claims over fogging paintball goggles under the contact-sports recklessness standard).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -73,7 +89,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: Prosecuting or defending an improper laser hair-removal suit against a clinic or physician where the claimant has not rebutted the health care liability claim presumption.
+    cue: Defense files interlocutory appeal on missed 120-day expert-report deadline after trial court denies initial dismissal.
     forbid: DO NOT rely on trial-court or intermediate appellate denials of dismissal to skip serving a statutory medical expert report in an aesthetic-laser injury suit governed by medical-liability rules.
+    unless: Controlling appellate precedent has definitively adjudicated that the specific non-medical procedure falls outside health-care liability statutes.
+    instead: Serve a timely statutory medical expert report upfront before expiry rather than gambling on trial-court denials of dismissal motions.
     why: An unrebutted medical-liability presumption combined with failure to serve the mandatory expert report is fatal as a matter of law, forcing appellate reversal of lower-court denials and mandatory dismissal of the claim.
     proof: "Rio Grande Valley Vein Clinic, P.A. v. Yvette Guerrero, No. 12-0843 (Tex. 2014): although the trial court denied dismissal and the Thirteenth Court of Appeals affirmed, the Texas Supreme Court reversed and remanded for dismissal because no expert report was served."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -84,7 +103,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: specifying PPE or viewing windows for 532 nm Nd:YAG or Nd:YVO4 DPSS harmonic-doubled laser systems
+    cue: Eyewear frame is stamped solely for 532 nm while servicing an open-cavity or aging 532 nm DPSS laser module.
     forbid: DO NOT select laser safety eyewear solely for the 532 nm green output of a frequency-doubled DPSS laser without verifying high Optical Density at 808 nm and 1064 nm
+    unless: Continuous optical spectrum analyzer verification confirms zero collinear 808 nm and 1064 nm emission behind locked dual IR-blocking optics.
+    instead: Specify multi-band laser safety eyewear certified for high OD across 532 nm, 808 nm, and 1064 nm simultaneously and verify internal IR-cut filter integrity.
     why: Single-band 532 nm eyewear transmits 808 nm pump and 1064 nm fundamental IR leakage unimpeded, causing operators who perceive a dim or low-power green spot to suffer silent, unmitigated macular thermal burns from invisible collinear infrared radiation.
     proof: FDA CDRH multi-wavelength regulatory evaluations of 532 nm DPSS lasers demonstrating that omitted or degraded internal IR-cut filters allow simultaneous emission of unattenuated 808 nm pump diode and 1064 nm fundamental beams alongside the visible green beam.
     src: https://www.fda.gov/medical-devices/regulatory-science-tools-catalog/multifunctional-method-quantitative-evaluation-time-dependent-eye-hazard-multiwavelength-laser
@@ -95,7 +117,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: selecting laser safety goggles or viewing barriers for mode-locked picosecond or femtosecond laser systems
+    cue: Plastic dye goggles show only CW OD ratings with no peak-irradiance or pulsed mode-locked rating on a ps/fs laser bench.
     forbid: NEVER rely on CW spectrophotometer Optical Density ratings of organic-dye polymer eyewear for ultrafast picosecond or femtosecond high-peak-irradiance 1064 nm beams
+    unless: "Peak pulse irradiance stays strictly below the dye's verified saturation threshold across the entire pulse spectral bandwidth."
+    instead: Use certified absorbing colored-glass or dielectric-reflective eyewear rated specifically for peak irradiance (W/cm2) and ultrafast pulse durations under EN 207/ANSI Z136.
     why: Extreme peak irradiance saturates upper-state populations in organic absorber dyes (photobleaching) so effective OD collapses instantaneously during the pulse, while ultrashort pulse bandwidth extends past narrow dye absorption peaks and transmits lethal energy.
     proof: NIST and NIH PMC ultrafast eyewear studies proving that terawatt-to-petawatt/cm2 fs and ps pulses induce saturable absorption (ground-state bleaching) and broadband spectral-wing leakage in organic-dye polymers, whereas colored-glass filters resist saturation and substrate breakdown.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5772908/
@@ -108,6 +133,7 @@ walls:
     geo: global
     role: optics_laser_engineer
     if: Launching continuous-wave or high-repetition-rate laser light (~1 W or higher) into a standard single-mode optical fiber through an uninspected output facet or splice.
+    cue: Fiber-scope inspection shows a dust speck on the output ferrule or a tiny blue-white glow at the tip.
     forbid: DO NOT assume sub-watt or ~1 W single-mode fiber power is too low to trigger catastrophic core destruction from the far output end.
     unless: Ultra-low-power mW telecom signals far below silica plasma ignition thresholds in sealed, pre-inspected fusion-spliced links.
     instead: Inspect and solvent-clean every fiber connector end-face under a fiberscope before energizing, and use expanded-beam end-caps or reduced-cladding fuse stoppers on high-power delivery fibers.
@@ -122,7 +148,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When designing or operating periodic gold nanobar metasurfaces for high-power SHG where both nonlinear conversion efficiency and laser-induced damage threshold (LIDT) are constrained.
+    cue: Angle-resolved SHG tuning peaks right where fundamental pump absorption spikes and single-shot damage scars appear at modest pulse energy.
     forbid: NEVER excite a surface lattice resonance (SLR) at the fundamental pump wavelength to boost second-harmonic generation (SHG) in high-power periodic plasmonic metasurfaces.
+    unless: Pump fluence operates orders of magnitude below the metasurface laser-induced damage threshold across all beam hot spots.
+    instead: Tune the periodic metasurface lattice geometry so the surface lattice resonance (SLR) aligns with the second-harmonic wavelength rather than the fundamental pump.
     why: Angle-resolved measurements and simulations show that exciting an SLR at the fundamental pump wavelength intensifies sub-wavelength field confinement at the driving frequency, simultaneously enhancing SHG and lowering the metasurface LIDT, whereas exciting an SLR at the second-harmonic wavelength maximizes SHG without reducing LIDT.
     proof: Laser-induced damage threshold of periodic plasmonic metasurfaces (angle-resolved SHG and LIDT measurements on periodic gold nanobar metasurfaces)
     src: http://arxiv.org/abs/2611.15590v1
@@ -134,7 +163,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When stepping repetition rate down from 40 MHz to 1 MHz to scale 11-ps, 1063-nm diode seed pulses up to 5.7 uJ (>0.6 MW peak power) in cladding-pumped LMA and rod-type fibers.
+    cue: OSA shows a broad ~1030 nm ASE pedestal rising against the 1063 nm signal peak and increasing pulse-to-pulse energy jitter after the first stage.
     forbid: DO NOT insert the repetition-rate pulse-picker before the core-pumped preamplifier when seeding a high-energy Yb-fiber MOPA with a 13-uW, 40-MHz gain-switched laser diode.
+    unless: "The seed diode delivers enough single-pulse energy (hundreds of pJ to nJ) that post-picker average power stays well above the preamplifier's ASE saturation threshold."
+    instead: Preamplify the full 40-MHz diode train in core-pumped single-clad Yb stages to raise pulse energy and SNR before inserting the pulse-picker ahead of LMA and rod final stages.
     why: Cutting repetition rate from 40 MHz to 1 MHz reduces the already tiny 13 uW average seed power by 40x before amplification, starving the preamplifier and letting ASE dominate; preamplifying the full 40-MHz train in core-pumped single-clad Yb stages first preserves SNR before picking down to 1 MHz for high-energy LMA/rod amplification.
     proof: "Gain-switched laser diode seeded Yb-doped fiber amplifier delivering 11-ps pulses at repetition rates up to 40-MHz (arXiv:1412.3737v1): the fiber-coupled pulse-picker reducing 40 MHz to 1 MHz had to be placed after the multi-stage core-pumped single-clad Yb preamplifier and before the cladding-pumped Yb-LMA and rod-type final stages."
     src: http://arxiv.org/abs/1412.3737v1
@@ -146,7 +178,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Imaging a distant target past an out-of-focus foreground edge located between the object and a finite-aperture lens.
+    cue: Apparent target displacement reverses direction when racking focus from near to far past the target plane and vanishes at pinhole apertures.
     forbid: DO NOT attribute apparent lateral shifts of a background image near a close foreground occluder to diffraction or thermal refraction before ruling out defocused partial-aperture clipping.
+    unless: The target and occluder sit in a collimated beam or at infinity focus where no conjugate defocus cone separates pupil rays at the obstacle plane.
+    instead: Rack lens focus onto the background plane or step down the aperture with a symmetric iris to test whether the apparent lateral shift vanishes before invoking diffraction or refraction.
     why: Under defocus, rays forming the blurred image traverse distinct regions of the lens pupil; an intermediate obstacle blocks rays on only one side, asymmetrically stopping down the aperture and shifting the blur centroid laterally (away from the occluder under near-focus defocus).
     proof: Physics.SE practitioner dissection of a 5 cm fingertip occluding a grid target, showing lateral background displacement opposite the obstacle when focus is too close.
     src: https://physics.stackexchange.com/questions/111006/how-does-light-bend-around-my-finger-tip
@@ -158,7 +193,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Computing d->s transition energies and visible-spectrum optical reflectivity for heavy transition and noble metals.
+    cue: Calculated reflectance spectra for 5d metals show a flat ~95% visible plateau with an interband edge stranded above 3.5 eV in the UV instead of near 2.4 eV.
     forbid: NEVER use non-relativistic electronic band-structure models to predict visible interband absorption edges and reflectance colors of high-Z metals such as gold (Z = 79).
+    unless: The simulated metal has low atomic number (Z <= 47, such as aluminum or silver) where relativistic s-orbital contraction shifts interband edges by under ~0.2 eV.
+    instead: Compute band structures using fully relativistic Dirac-Kohn-Sham DFT (or scalar-relativistic plus spin-orbit coupling) to capture s-orbital contraction and d-band upward shift.
     why: "Neglecting relativistic contraction of nuclear-penetrating s orbitals in high-Z atoms leaves the 5d->6s gap in the ultraviolet like silver's 4d->5s transition, falsely predicting broadband silvery reflection instead of the blue-band absorption (400-500 nm) that makes gold yellow."
     proof: Comparison of relativistic 5d->6s blue absorption (400-500 nm) in gold (Z = 79) versus non-relativistic UV 4d->5s absorption in silver.
     src: https://physics.stackexchange.com/questions/72368/why-are-most-metals-gray-silver
@@ -170,7 +208,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Simulating observable surface fractions or emission maps of ultra-compact astrophysical bodies such as neutron stars.
+    cue: Simulated neutron-star pulse profiles display hard zero-flux eclipses and sharp Euclidean limb cutoffs that vanish once compactness drops below 3 R_s.
     forbid: NEVER hardcode the Euclidean 50% single-viewpoint surface-visibility limit in ray-tracing or light-curve inversion models for compact objects with radius R < 1.76 R_s.
+    unless: Compactness R/R_s exceeds ~10 (e.g., white dwarfs or main-sequence stars) where deflection angles stay below a few arcminutes and flat-space horizon clipping holds.
+    instead: Integrate null geodesics in Schwarzschild or Hartle-Thorne spacetime to compute ray bending angles, visibility maps, and multiple-image contributions beyond 180 degrees.
     why: At R < 1.76 Schwarzschild radii, gravitational deflection bends rays emitted tangentially from the far-side antipodal point by 90 degrees toward a distant observer, making 100% of the surface visible at once—and below critical R/R_s, multiple photon paths image the same surface patch repeatedly.
     proof: General Relativistic light-bending threshold R < 1.76 Schwarzschild radii established in Pechenik et al. (1983) and Kraus (1998) for neutron stars.
     src: https://physics.stackexchange.com/questions/350805/seeing-something-from-only-one-angle-means-you-have-only-seen-what-of-its-su
@@ -182,7 +223,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Monitoring photon occupation in high-Q optical or microwave cavities where preserving the photonic state is required.
+    cue: Protocol block diagrams show an inline avalanche photodiode or absorber directly terminating the cavity mode where continuous Fock-state tracking is specified.
     forbid: "NEVER design quantum optical measurement protocols on the assumption that detecting a photon's presence inherently requires absorbing and destroying it."
+    unless: The protocol only needs a terminal destructive photon count at the end of the experiment and no downstream state preservation or repeated sampling is required.
+    instead: Couple the cavity dispersively to an off-resonant ancilla qubit or Rydberg atom via Ramsey interferometry so photon occupation shifts atomic phase without energy absorption.
     why: In QND Ramsey interferometry, a cavity photon imparts a measurable relative phase shift to one component of an atomic probe superposition without energy exchange, allowing projective measurement solely on the atoms while leaving the photon intact inside the cavity.
     proof: "Serge Haroche's 1999 quantum non-demolition (QND) Ramsey interferometry experiment detecting cavity photons via atomic superposition phase shifts."
     src: https://physics.stackexchange.com/questions/353142/can-photons-be-detected-without-being-absorbed
@@ -194,7 +238,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Measuring optical absorption, transmittance, or color consistency of pigment-loaded translucent elastomers under mechanical elongation.
+    cue: Lightening reverses instantaneously and completely upon elastic unloading, while CIE L* tracks cross-sectional necking rather than chemical exposure time.
     forbid: "NEVER assume constant optical density or blame dye degradation when a pigment-doped incompressible elastomer (Poisson's ratio nu = 1/2) lightens under tensile strain."
+    unless: Strain remains strictly below ~1% in the small-deformation regime or the matrix is compressible foam whose lateral contraction does not follow nu = 0.5 volume conservation.
+    instead: Normalize optical transmission against instantaneous thickness h(epsilon) = h_0 * (1 + epsilon)^(-1/2) and areal pigment dilution when measuring elastomer absorbance under strain.
     why: Inelastic pigment particles maintain fixed size while separating laterally along the stretch axis, and volume conservation (nu = 1/2) thins the transverse optical path length—jointly reducing pigment absorption per unit projected area and increasing apparent lightness and translucency.
     proof: Strain-dilution and cross-sectional thinning analysis of a stretched pink rubber band containing rigid pigment particles in a nu = 1/2 matrix.
     src: https://physics.stackexchange.com/questions/544445/why-does-a-rubber-band-become-a-lighter-color-when-stretched
@@ -206,7 +253,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: Evaluating apparent color or opacity changes in thin fibrous sheets (textiles, paper) infiltrated by water or oil over an unlit opaque backing.
+    cue: Holding the wetted spot up to a bright backlight reveals a translucent bright window right where the front-lit surface appears darkest.
     forbid: DO NOT interpret front-lit darkening of a soaked thin fabric or oiled paper sheet as increased optical absorption without verifying backlit transmission.
+    unless: The fibrous sample is optically thick enough (>10 scattering mean free paths) or backed by a known air-gap mirror so zero incident light reaches an absorbing substrate.
+    instead: Measure total diffuse reflectance and direct transmittance with an integrating sphere over both white and black calibrated backings using Kubelka-Munk analysis.
     why: Replacing interfiber air with closer-index water or oil suppresses internal multiple scattering and increases straight-through light transmission; the sheet looks darker in reflection only because incident light passes into an unlit dark backing (such as skin) instead of scattering back to the viewer.
     proof: Transmission-versus-reflection dissection of water-soaked fabric and oil-stained paper plates showing higher forward transmission masked by unlit backing.
     src: https://physics.stackexchange.com/questions/408432/why-does-soaking-a-fabric-make-it-more-transparent
@@ -218,7 +268,10 @@ walls:
     proof_mode: code_provable
     harness: physics_fea_sim
     if: When diagnosing surface flatness from moire patterns observed in handheld or off-axis camera images of a pixel grid
+    cue: Rotating or slightly tilting the handheld camera shifts the hyperbolic saddle center across the screen without touching the panel.
     forbid: DO NOT attribute hyperbolic or saddle-shaped moire fringes in a screen image solely to display non-planarity
+    unless: The imaging system is telecentric, calibrated for lens distortion, and mechanically fixed perpendicular to the display plane via a rigid alignment jig.
+    instead: Mount the camera squarely on a rigid optical tripod aligned normal to the display and apply gentle controlled screen flex to verify whether moire contours move.
     why: Perspective projection of straight grids at an angle and camera lens optical distortion both bend straight moire fringes into identical hyperbolic saddle contours; separating true surface non-planarity requires fixing the camera on a tripod and flexing the screen to verify fringe shift.
     proof: "Physics.SE #417927 tripod-and-screen-flex isolation test and off-axis straight-grid hyperbolae comparison, referencing T. Inoue et al., SID Digest of Technical Papers 33, 256 (2012)."
     src: https://physics.stackexchange.com/questions/417927/why-do-i-see-a-saddle-in-this-picture-of-a-computer-screen
@@ -229,7 +282,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When delivering sub-nanosecond, 532-nm Q-switched DPSS pulses into end-capped PM fiber patchcords for extended nonlinear conversion runs such as stimulated Raman scattering (SRS).
+    cue: Slow monotonic drop in output coupling efficiency or PER over tens of minutes at constant pump power before any visible facet burn appears.
     forbid: NEVER certify an end-capped polarization-maintaining (PM) fiber for prolonged 532-nm sub-nanosecond operation at ~24 GW/cm^2 based on the absence of instantaneous damage above 10 GW/cm^2.
+    unless: Operating peak intensity is derated below ~13 GW/cm^2 with verified >5-hour stability and constant coupling efficiency on the exact fiber batch.
+    instead: Run multi-hour endurance qualification at the target peak fluence and pulse duration while logging throughput and polarization extinction ratio (PER) before certifying.
     why: "Short-term survivability above 10 GW/cm^2 without instantaneous catastrophic failure masks cumulative optical degradation: extended sub-nanosecond 532-nm illumination at ~24 GW/cm^2 peak power density gradually degrades the end-capped PM fiber even though ~13 GW/cm^2 survives >5 hours."
     proof: "Coupling Efficiency and Laser-Induced Damage Threshold Characterization of an End-Capped Optical Fiber with a Sub-Nanosecond Pulsed Laser (arXiv:2606.29383v1): no instantaneous damage occurred above 10 GW/cm^2 and 30 kHz sustained >5 h at ~13 GW/cm^2, yet prolonged 1 kHz operation at ~24 GW/cm^2 caused gradual fiber degradation."
     src: http://arxiv.org/abs/2606.29383v1
@@ -240,7 +296,10 @@ walls:
     scope: spec
     proof_mode: informal_only
     if: When trading off pulse repetition rate against higher peak intensity during prolonged sub-nanosecond 532-nm pulse delivery into end-capped PM fibers.
+    cue: Output transmission drifts downward at 1 kHz even though fiber jacket and end-cap temperatures remain near ambient.
     forbid: DO NOT assume reducing pulse repetition rate from 30 kHz to 1 kHz prevents optical degradation in end-capped 532-nm PM fibers once peak power density reaches ~24 GW/cm^2.
+    unless: The degradation mechanism is confirmed thermally limited (e.g., cw or long-pulse heating in an uncoated splice) rather than peak-intensity-driven multiphoton/color-center damage.
+    instead: Expand the beam waist or lengthen pulse duration to keep peak power density below ~13 GW/cm^2 rather than cutting repetition rate to chase higher pulse energy.
     why: "Degradation in this sub-nanosecond 532-nm regime is driven by peak power density rather than average thermal power: dropping the repetition rate 30x from 30 kHz (stable >5 h at ~13 GW/cm^2) to 1 kHz substantially reduces duty cycle and average power, yet ~24 GW/cm^2 peak intensity still triggers gradual degradation over prolonged runs."
     proof: "Coupling Efficiency and Laser-Induced Damage Threshold Characterization of an End-Capped Optical Fiber with a Sub-Nanosecond Pulsed Laser (arXiv:2606.29383v1): sustained 30 kHz operation (>5 h) succeeded at ~13 GW/cm^2, whereas prolonged 1 kHz operation suffered gradual degradation at ~24 GW/cm^2."
     src: http://arxiv.org/abs/2606.29383v1
@@ -253,6 +312,7 @@ walls:
     geo: global
     role: optics_laser_engineer
     if: Actively aligning a lens, laser diode, or fiber array to sub-micron tolerance and locking it in place with UV-curable optical adhesive.
+    cue: Coupled optical power reads peak during active alignment, then drifts sharply within seconds after UV cure.
     forbid: NEVER apply a thick asymmetric UV-epoxy gap or blast full UV cure intensity all at once while expecting sub-micron active alignment to hold.
     unless: Coarse macro-mechanical mounts with >= 50 um alignment tolerance or zero-shrinkage laser-welded/soldered hermetic packages.
     instead: Minimize bondline thickness, apply symmetric adhesive fillets around the perimeter, tack symmetrically with controlled low-intensity pulses, and actively monitor and bias-compensate alignment during final cure.
@@ -268,6 +328,7 @@ walls:
     geo: global
     role: optics_laser_engineer
     if: Folding a broadband femtosecond pulse train or combining pump and seed beams at a 45-degree angle of incidence using dielectric chirped mirrors or dichroics.
+    cue: Rotating an upstream half-waveplate changes autocorrelator pulse duration or splits the transmitted spectrum edge between S and P.
     forbid: DO NOT route an unverified or arbitrarily polarized broadband ultrafast beam onto a 45-degree chirped or dichroic mirror assuming S and P see identical phase.
     unless: Narrowband CW lasers or specially engineered polarization-insensitive near-normal (0-5 degree) dispersive mirror pairs.
     instead: "Align the incident linear polarization strictly to the coating's specified S or P design axis (verified with a waveplate and polarizer), or keep chirped mirrors at near-normal incidence (0-5 degrees) in matched pairs."
@@ -283,6 +344,7 @@ walls:
     geo: global
     role: optics_laser_engineer
     if: Securing precision kinematic mirror mounts or interferometric posts onto a honeycomb optical table using standard single-screw clamping forks.
+    cue: Adjacent interferometric fringes drift smoothly as you torque a nearby fork, or a feeler gauge slips under the rear fork heel.
     forbid: NEVER crank down standard bridging clamping forks with excessive torque or ball-driver extensions on a honeycomb optical table.
     unless: Solid granite or thick monolithic aluminum breadboards without a thin 5 mm bonded top skin, though over-torquing still stresses post bases.
     instead: Tighten standard clamping forks only finger-snug plus a quarter-turn, or swap to continuous-contact clamping arms (like Polaris-style tracks) that clamp internally without bridging.
@@ -298,6 +360,7 @@ walls:
     geo: global
     role: optics_laser_engineer
     if: Securing precision lenses, windows, or waveplates inside threaded metal barrels using rigid retaining rings.
+    cue: Crossed-polarizer transmission shows a four-leaf Maltese cross pattern near the lens edge or interferogram shows sudden astigmatism.
     forbid: NEVER torque a metal retaining ring tightly against an optical lens, window, or waveplate in polarization-sensitive or interferometric beam paths.
     unless: High-vibration aerospace/field housings explicitly engineered with kinematic flexures or elastomeric bond pads sized for thermal expansion.
     instead: Thread the retaining ring gently until the optic just stops rattling (zero preload torque), use compliant PTFE/Delrin spacers where appropriate, and verify transmitted Polarization Extinction Ratio (PER) and wavefront after mounting.
