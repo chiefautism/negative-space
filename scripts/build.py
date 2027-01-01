@@ -498,7 +498,7 @@ def main() -> None:
     idx_lines = [
         "# negative-space — Compact Always-On Domain Index (<170 lines)",
         "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
-        "version: 5.0.0",
+        "version: 5.1.0",
         "stats:",
         f"  total_walls: {total}",
         f"  code_provable: {cp_count}",

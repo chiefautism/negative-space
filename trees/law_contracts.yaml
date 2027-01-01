@@ -3,17 +3,17 @@ title: Corporate Law, Contracts, Equity, IP & Liability
 regime: Regime A — Informal-Only Precedent & Statute (Delaware Chancery, Federal Courts, IRS, FTC)
 backbone: Entity & Equity -> IP & Employment -> Commercial Contracts -> Liability & Indemnity -> Regulatory & Tax Traps -> Litigation & Veil Piercing
 stats:
-  total: 396
-  diamond_s3: 129
-  code_provable: 1
-  informal_only: 395
-  stpa: {omitted: 142, wrong_regime: 171, bad_timing: 35, overdone: 48}
+  total: 437
+  diamond_s3: 154
+  code_provable: 5
+  informal_only: 432
+  stpa: {omitted: 156, wrong_regime: 183, bad_timing: 39, overdone: 59}
 stages:
   - stage: 01_entity_equity_83b
     title: 1. Incorporation, 83(b), Cap Tables, Vesting & Governance
     criterion: Zero Unvested Dead Equity, Clean Tax Elections
-    count: 16
-    diamond_s3: 6
+    count: 30
+    diamond_s3: 16
     walls:
       - id: LAW-373
         subdomain: corporate_governance_141a
@@ -22,7 +22,7 @@ stages:
         scope: spec
         proof_mode: informal_only
         stpa: omitted
-        confirmations: 2
+        confirmations: 3
         if: When drafting IPO, PE, or venture stockholder agreements granting a founder or investor prior consent over debt, equity, officer hiring, or board seats.
         forbid: NEVER embed sweeping board pre-approval vetoes or committee-composition controls in a stockholder agreement without charter or statutory § 122(18) authority.
         unless: The governance vetoes are housed in the certificate of incorporation under DGCL Section 141(a), or the stockholder agreement qualifies prospectively under DGCL Section 122(18) outside pending litigation.
@@ -32,6 +32,7 @@ stages:
         src: https://www.potteranderson.com/insights/cases/firefighters-pension-fund-v-moelis
         extra_src:
           - https://www.rlf.com/emwest-palm-beach-firefighters-pension-fund-v-moelis-co-em-chancery-court-invalidates-common-provisions-contained-in-a-stockholders-agreement/
+          - https://www.cooleygo.com/consider-control-and-voting-rights-when-making-venture-capital-deals/
       - id: LAW-374
         subdomain: void_vs_voidable_laches
         tier: S
@@ -47,20 +48,109 @@ stages:
         why: Because governance controls achievable via charter amendment are merely voidable rather than void, the facial claim accrues upon contract signing and does not constitute a continuing wrong, barring delayed suits under equitable laches.
         proof: "On January 20, 2026, the Delaware Supreme Court reversed West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 311 A.3d 809 (Del. Ch. 2024), holding the 2014 stockholder agreement was voidable rather than void and dismissing the ~10-year-delayed suit on laches."
         src: https://www.dlapiper.com/en/insights/publications/2026/02/delaware-supreme-court-reverses-moelis-decisions
-      - id: LAW-435
-        subdomain: tax_83b_election
+      - id: LAW-455
+        subdomain: equity_tax_structuring
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: bad_timing
+        confirmations: 2
+        if: Issuing restricted founder shares or imposing new reverse-vesting restrictions on founder stock under a Stock Purchase or Restriction Agreement.
+        forbid: NEVER miss the strict 30-calendar-day post-grant statutory deadline to file an IRS Section 83(b) election (via IRS Form 15620 or certified mail).
+        unless: The equity is fully vested upon grant, is an unexercised option or RSU ineligible for Section 83(b), or is an early-exercised high-spread ISO where non-refundable AMT exposure on forfeiture exceeds the expected capital-gains benefit.
+        instead: File IRS Form 15620 (or certified mail with return receipt) within 30 days of share transfer, retain proof of timely postmark, and deliver a copy to the company.
+        why: Without a timely 83(b) election under IRC § 83(b)(2) and Treas. Reg. § 1.83-2(b), IRC § 83(a) taxes each monthly vest at future round 409A fair market value as ordinary income on illiquid paper shares—turning a $0.0001/share grant into a catastrophic cash tax bill with zero IRS extension relief.
+        proof: "IRS Form 15620 / IRC § 83(b)(2) and Cooley GO (\"What is a Section 83(b) Election?\") establish the absolute 30-day statutory cutoff with no retroactive cure if missed. | Also confirmed by: In Alves v. Commissioner, 734 F.2d 478 (9th Cir. 1984), Lawrence Alves bought 40,000 restricted shares of General Digital Corporation at full FMV ($0."
+        src: https://www.irs.gov/pub/irs-pdf/f15620.pdf
+        extra_src:
+          - https://law.justia.com/cases/federal/appellate-courts/F2/734/478/365497/
+      - id: LAW-447
+        subdomain: liquidation_preference_overhang
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        if: Converting low-cap SAFEs or convertible notes into the same standard Series A preferred share class as new institutional money
+        forbid: NEVER convert capped SAFEs or notes into Series A shares carrying the full Series A Original Issue Price liquidation preference
+        unless: The Series A valuation equals or falls below the SAFE cap so there is zero price spread between SAFE conversion and new money
+        instead: "Create a Shadow Preferred (Series A-1 / Safe Preferred) sub-series whose Original Issue Price and 1x liquidation preference equal the SAFE's actual conversion price rather than the Series A cash price"
+        why: If an angel converts at $0.50/share via a cap while Series A investors pay $1.00/share, issuing identical Series A stock grants the angel $1.00 of senior liquidation preference per $0.50 invested—an unintended 2x-5x phantom preference draining modest exits before common stock sees a dollar
+        proof: "Cooley GO (\"Understanding The Valuation Cap\") & Mark Suster (\"One Simple Paragraph\", warning of silent 3x-5x liquidation windfalls from capped notes/SAFEs) documenting Shadow Preferred Series A-1 remediation"
+        src: https://www.cooleygo.com/understanding-the-valuation-cap/
+      - id: LAW-452
+        subdomain: board_governance
         tier: S
         surprisal: 3
         scope: spec
         proof_mode: informal_only
         stpa: omitted
-        if: A founder or early employee buys restricted stock subject to reverse vesting at its full current Fair Market Value (e.g., par value or 409A FMV) with zero discount.
-        forbid: NEVER skip filing an IRS Section 83(b) election within 30 days on the belief that paying full fair market value exempts restricted stock from Section 83(a) ordinary income tax.
-        unless: The equity is fully vested upon grant, is an unexercised option or RSU ineligible for Section 83(b), or is an early-exercised high-spread ISO where non-refundable AMT exposure on forfeiture exceeds the expected capital-gains benefit.
-        instead: File a signed Section 83(b) election with the IRS via USPS Certified Mail (return receipt) within 30 calendar days of the stock purchase date—even when paying 100% of current FMV—and archive the stamped proof permanently.
-        why: Under IRC Section 83(a) and Ninth Circuit precedent, any stock transferred in connection with services that carries a substantial risk of forfeiture (vesting) is taxed as ordinary income on the appreciation spread at each vesting date unless an 83(b) election is filed within 30 days.
-        proof: In Alves v. Commissioner, 734 F.2d 478 (9th Cir. 1984), Lawrence Alves bought 40,000 restricted shares of General Digital Corporation at full FMV ($0.10/share) without filing an 83(b) election; the court held Section 83 still applied, taxing all subsequent appreciation at vesting as ordinary income.
-        src: https://law.justia.com/cases/federal/appellate-courts/F2/734/478/365497/
+        if: Drafting the NVCA Voting Agreement and Certificate of Incorporation clauses governing board size increases and seat designation rights.
+        forbid: NEVER permit board size expansion or new seat creation by simple majority vote without separate common-stock and preferred-class consent plus clear dispute-resolution alignment.
+        unless: Charter protective provisions explicitly freeze board size at an odd number and mandate joint common-plus-preferred approval for every newly created seat.
+        instead: Lock the authorized board size in the corporate charter requiring both majority preferred and majority common consent to expand, and require full disclosure of any side voting agreements.
+        why: Unconstrained board-expansion mechanics enable sudden seat-packing coups or post-CEO-exit entrenchment where one faction creates new seats and appoints allies, triggering existential governance litigation that stalls operations and forces distressed secondary restructurings.
+        proof: In Benchmark Capital Partners VII, L.P. v. Travis Kalanick (Del. Ch. No. 2017-0613, Aug 2017), Benchmark (13% equity, 20% voting power) sued over a June 2016 expansion creating 3 new Uber board seats that Kalanick used to appoint himself, stalling in arbitration until the 2018 SoftBank restructuring.
+        src: https://techcrunch.com/2017/08/10/benchmark-sues-former-uber-ceo-travis-kalanick/
+      - id: LAW-458
+        subdomain: option_repricing
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: Structuring a voluntary option exchange or an underwater option repricing that requires employee consent due to added vesting or reduced share counts
+        forbid: DO NOT run an employee option exchange or vesting-linked repricing outside the narrow 20-business-day to 29-calendar-day window
+        unless: All underwater options being exchanged are strictly Non-Qualified Stock Options (NSOs) with zero ISOs in the eligible pool, or participation is limited to a small executive group (<10 people) exempt from tender offer rules
+        instead: Either execute a unilateral straight price reduction (requiring no consent) or time voluntary exchange offers strictly between 20 business days and 29 calendar days with no holidays or amendments extending past day 29
+        why: Federal tender offer rules require an exchange offer to stay open at least 20 business days, whereas IRS regulations treat any ISO modification offer open 30 or more calendar days as a deemed new grant even for non-participating holders—creating a razor-thin compliance corridor where one SEC amendment or holiday can disqualify ISOs company-wide.
+        proof: "Kyle Westaway (Westaway FAQ, Oct 15, 2026) explains that SEC tender offer rules mandate >=20 business days for exchange offers while IRS ISO rules deem offers open >=30 calendar days to modify ISOs even for employees who decline; Broc Romanek and Cooley (The Governance Beat, May 14, 2026) confirm the SEC's 10-business-day relief is limited to cash self-tenders and excludes option repricings and exchanges."
+        src: https://www.westaway.com/faq/underwater-stock-options-can-a-startup-reprice-them
+      - id: LAW-473
+        subdomain: founder_secondary_liquidity
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: A late-stage startup carries heavy preferred liquidation preferences alongside a high 409A valuation and later enters an M&A sale below peak private valuation.
+        forbid: DO NOT pressure or induce employees to pay cash and taxes to exercise high-409A options without disclosing liquidation-preference waterfalls and downside M&A wipeout scenarios.
+        unless: The company completes an IPO converting preferred shares 1:1 to common or achieves an M&A exit well above the aggregate liquidation preference stack.
+        instead: Provide transparent liquidation-preference waterfall modeling across bear/base/bull exits, extend punitive 90-day post-termination exercise windows, and ensure board-independent fiduciary review in distressed M&A processes.
+        why: Preferred liquidation preferences absorb exit proceeds first; at Good Technology, employees paid real cash and taxes off inflated 409A valuations before a $425M BlackBerry fire sale wiped out common shares, sparking Delaware fiduciary litigation and >$50M in settlements.
+        proof: In re Good Technology Corp. Stockholder Litigation (>$50M total settlements—$35M from J.P. Morgan and $17M from directors/VC funds—after $1.1B peak valuation sold to BlackBerry for $425M, wiping out taxed common stockholders).
+        src: https://friedlandergorris.com/practice/prosecuting-stakeholder-actions
+      - id: LAW-483
+        subdomain: fee_waiver_tax_compliance
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Using a management-fee waiver to satisfy the GP commitment on a cashless basis
+        forbid: NEVER draft a cashless management-fee waiver in the LPA with guaranteed priority allocations or make-whole mechanics that insulate the GP from fund losses.
+        instead: Engage specialized fund tax counsel to draft any fee waiver with irrevocable timing prior to fee accrual and full entrepreneurial risk tied solely to net fund profits under IRC Section 707(a)(2)(A).
+        why: If the waived fee converts into a profits interest backed by a virtually certain income stream (such as gross-income priority allocations or mid-life valuation locks), the IRS treats it as a sham deferral of ordinary compensation rather than capital-gains-eligible carry.
+        proof: "EisnerAmper and Manning Fulton tax analyses of IRS Proposed Regulations under IRC Section 707(a)(2)(A) show fee waivers lacking significant \"entrepreneurial risk\" are recharacterized as disguised ordinary-income fees, triggering back taxes, penalties, and interest."
+        src: https://www.eisneramper.com/insights/tax/management-fee-waivers-0815/
+      - id: LAW-493
+        subdomain: ma_tax_280g
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: overdone
+        if: Founders or key executives hold unvested equity acceleration, severance, or deal bonuses triggered by an acquisition of a C-corporation
+        forbid: "NEVER close a private C-corp M&A transaction with single/double-trigger equity acceleration or change-in-control bonuses exceeding 3x an executive's base amount without a Section 280G cleansing vote."
+        unless: "Unless the target qualifies for the small-business corporation (S-corp eligible) exception or total parachute payments remain strictly below 3x minus $1 of each individual's base amount."
+        instead: Run a Section 280G calculation early, have affected executives sign paring-back waivers, and obtain >75% disinterested stockholder approval prior to closing.
+        why: Crossing the 3x safe harbor by even $1 retroactively subjects the entire excess above 1x (not 3x) to a 20% non-deductible excise tax atop ordinary income tax, often forcing buyers to escrow extra indemnity or slash net founder proceeds.
+        proof: "Under 26 CFR § 1.280G-1 and Fenwick's Change-in-Control guidance, if change-in-control parachute payments equal or exceed 3x a disqualified individual's 5-year average 'base amount', every dollar above 1x base amount incurs a punitive 20% employee excise tax and loses corporate tax deductibility unless >75% disinterested shareholders approve."
+        src: https://www.law.cornell.edu/cfr/text/26/1.280G-1
       - id: LAW-384
         subdomain: iso_repricing_409a
         tier: A
@@ -86,6 +176,63 @@ stages:
         why: Chancery rejected post-trial common-law ratification as procedurally barred once an entire-fairness merits opinion is issued and ruled that late re-votes cannot retroactively cleanse an adjudicated fiduciary breach.
         proof: "Tornetta v. Musk II (Del. Ch. Dec. 2024): Chancery rejected Tesla's post-trial stockholder re-ratification vote and maintained full rescission of the $55.8B equity plan."
         src: https://corpgov.law.harvard.edu/2025/02/15/implications-of-tornetta-v-musk-ii-for-executive-compensation-and-for-stockholder-ratification/
+      - id: LAW-448
+        subdomain: mfn_side_letter_traps
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Drafting or negotiating MFN clauses inside bespoke side letters or mixing MFN SAFEs with custom side-letter rights
+        forbid: "NEVER sign custom MFN side letters that omit YC v1.2's side-letter carve-out or allow selective term cherry-picking"
+        unless: Institutional legal counsel explicitly restricts any bespoke MFN in writing to economic conversion caps/discounts with strict time and dollar thresholds
+        instead: "Use YC's unmodified MFN SAFE form (which restricts MFN to a one-time whole-instrument swap of subsequent SAFEs and excludes side letters) and reject bespoke super-MFN side letters"
+        why: "Bespoke super-MFNs lacking YC v1.2's side-letter exclusion allow tiny early checks to retroactively inherit board observer seats, information rights, or pro-rata side letters granted later to major leads, whereas YC's form enforces an all-or-nothing whole-SAFE election"
+        proof: Y Combinator Post-Money SAFE User Guide (Carolynn Levy, v1.2 update) explicitly carving out side letters from MFN triggers and mandating a one-time whole-SAFE election without cherry-picking
+        src: https://www.ycombinator.com/documents
+      - id: LAW-451
+        subdomain: liquidation_preference
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: "Negotiating the charter's Deemed Liquidation definition at fundraising or entering an exclusive IP license, joint venture, or major asset sale post-investment."
+        forbid: "NEVER overlook the 'Deemed Liquidation Event' definition—especially exclusive IP licensing or asset-transfer triggers—when structuring strategic deals or M&A."
+        unless: The preferred majority explicitly waives Deemed Liquidation treatment in writing prior to closing the asset or licensing deal.
+        instead: Carve out ordinary-course commercial and non-exclusive IP licenses from the Deemed Liquidation definition, and model every strategic asset transaction against the preferred waterfall.
+        why: Founders often assume liquidation preferences apply only to bankruptcy or outright company sales, only to discover an exclusive IP monetization deal or stock-for-stock merger legally activates the preference waterfall and drains proceeds to preferred holders.
+        proof: "Brad Feld & Jason Mendelson (Feld Thoughts, Term Sheet: Liquidation Preference) explain that VC charters define 'liquidation' to include mergers, sales of voting control, and the sale or exclusive license of substantially all assets—meaning non-bankruptcy M&A and major IP transfers immediately trigger preferred payouts ahead of common."
+        src: https://feld.com/archives/2005/01/term-sheet-liquidation-preference/
+      - id: LAW-461
+        subdomain: option_repricing
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        if: Repricing employee Incentive Stock Options (ISOs) after a down-round 409A valuation drop
+        forbid: DO NOT reprice underwater ISOs without first modeling the $100,000 annual exercisability cap and SEC Rule 701 12-month sales limit
+        unless: The company only issues NSOs or grants fresh options on top of existing underwater options without amending or canceling the prior ISO agreements
+        instead: Run a grant-by-grant tax and securities model for the $100k annual ISO threshold, notify employees of the reset 2-year/1-year holding clocks, and verify Rule 701 12-month aggregate caps and $10M disclosure triggers before board approval
+        why: Because tax and securities rules treat a repricing as a cancellation and brand-new grant, stacking newly repriced vesting schedules in the same calendar year silently busts the $100,000 ISO ceiling—converting tax-advantaged ISOs into NSOs—and can trigger mandatory Rule 701 financial statement disclosures.
+        proof: "Latham & Watkins (Feb 2024) and Kyle Westaway (Oct 2026) document that repricing is legally a new grant date under IRC §422(d) (recalculating the $100,000/year ISO cap and often converting vested tranches into NSOs, plus restarting the 2-year-from-grant / 1-year-from-exercise tax clocks) and counts as a new sale at the repriced strike under SEC Rule 701's 12-month and $10M disclosure thresholds."
+        src: https://www.lw.com/admin/upload/SiteAttachments/Paying-the-Premium-An-Alternate-Approach-to-Repricing-Underwater-Options.pdf
+      - id: LAW-482
+        subdomain: token_tax_83b_409a
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: Compensating U.S. founders, employees, or advisors with vesting restricted token awards or low-strike compensatory token warrants without timely tax elections or independent valuations
+        forbid: NEVER grant vesting restricted tokens to U.S. personnel without a 30-day Section 83(b) filing, and NEVER issue compensatory token warrants below FMV without a 409A valuation
+        unless: Grants restricted solely to non-U.S. taxpayers in jurisdictions with no Section 83(b) or 409A tax equivalents after local counsel sign-off
+        instead: Grant Restricted Token Awards early at nominal pre-TGE value backed by an independent valuation and file IRS Section 83(b) elections within 30 days, or set warrant strikes >=409A FMV
+        why: Missing the non-extendable 30-day Section 83(b) window forces U.S. recipients to pay ordinary income tax on live post-TGE spot value at every vest regardless of liquidity, while discounted compensatory warrants trigger Section 409A acceleration and a 20% surtax.
+        proof: "Teknos Associates' Web3 token-compensation tax analysis confirms the IRS Section 83(b) 30-day deadline is strictly non-extendable and compensatory warrants failing Section 409A incur immediate income acceleration plus a 20% federal penalty tax."
+        src: https://www.teknosassociates.com/the-power-of-the-83b-election-for-token-compensation-in-web3/
       - id: LAW-436
         subdomain: tax_83b_amt_forfeiture
         tier: B
@@ -217,6 +364,47 @@ stages:
         why: Under Unocal enhanced scrutiny, hypothetical fear of activist campaigns or depressed stock prices is not a legally cognizable threat justifying a 5% trigger and vague wolfpack rules that chill routine stockholder communication.
         proof: "In re The Williams Cos. S'holder Litig. (Del. Ch. 2021): Chancery permanently enjoined a COVID-era poison pill with a 5% trigger and sweeping \"acting in concert\" wolfpack features as a disproportionate response under Unocal."
         src: https://www.jonesday.com/en/insights/2021/03/delaware-chancery-court-strikes-5-poison-pill-with-extreme-features
+      - id: LAW-449
+        subdomain: convertible_note_maturity
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Issuing convertible notes to multiple angels or micro-funds with a fixed maturity date and no collective amendment provision
+        forbid: DO NOT execute multi-investor convertible notes lacking a majority-in-interest (>50% principal) amendment and maturity-extension clause
+        unless: The convertible note is issued to a single investor holding 100% of the principal anyway
+        instead: Include an explicit majority-in-interest (>50% of aggregate principal) amendment provision in every convertible note so lead noteholders can bind the syndicate to extensions or conversions
+        why: When a note matures before Series A, a single disgruntled 5% angel without a majority-in-interest override can refuse to extend and demand immediate cash repayment, holding the entire company and major investors hostage
+        proof: "Cooley GO (\"Primer on Convertible Debt\") highlighting majority-in-interest amendment provisions as essential protection against minority maturity-date holdouts"
+        src: https://www.cooleygo.com/primer-on-convertible-debt/
+      - id: LAW-462
+        subdomain: option_repricing
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Adjusting employee option strike prices downward following a down round, bridge cram-down, or material valuation decline
+        forbid: NEVER reprice underwater employee stock options below the current Fair Market Value established by an updated post-down-round 409A valuation
+        instead: Commission a fresh 409A valuation immediately after closing the down round (a material event) and set the new strike price at or above the updated 409A common FMV on the board approval date
+        why: "Under IRC Section 409A, lowering an option's exercise price is treated as a brand-new grant; pricing it below the current fair market value destroys the option's statutory exemption and imposes immediate taxation plus a 20% federal penalty directly on employees."
+        proof: Latham & Watkins (Feb 2024) and Kyle Westaway (Oct 2026) confirm that a down round is a material event invalidating prior 409A marks and that IRC §409A treats any repriced option with a strike below grant-date FMV as non-compliant deferred compensation, triggering immediate income tax at vesting plus a 20% federal penalty tax (plus interest and state penalties) on option holders.
+        src: https://www.westaway.com/faq/underwater-stock-options-can-a-startup-reprice-them
+      - id: LAW-468
+        subdomain: secondary_rofr_deadlock
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Drafting or inheriting a Right of First Refusal (ROFR) and Co-Sale Agreement in a priced round or strategic investment where a corporate holder has matching windows.
+        forbid: NEVER sign an NVCA-style or corporate ROFR/ROFO clause without strict short deadlines, a silence-equals-pass rule, an all-or-nothing exercise requirement, and a 1-year sunset for any M&A match right.
+        unless: The ROFR is strictly limited to standard founder/employee secondary stock transfers with an automatic termination upon a Change of Control or IPO.
+        instead: Cap notice periods tightly (e.g., 10–15 days total with silence treated as a waiver), require all-or-nothing matching in cash-equivalent terms, explicitly carve out sales of the entire company and IPOs, and insert a 1-year sunset on any corporate sale notice or match right.
+        why: Sequential 15- and 10-day calendar/business-day exercise windows delay liquidity over six weeks even when insiders pass, partial exercises leave residual blocks too small for outside buyers, and missing a closing window forces a full restart of the ROFR clock.
+        proof: "CRV ('Right of First Refusal: How It Works in Startup Deals') documents that NVCA defaults create a 45-day notice cycle (15 days company + 10 days investors + 10 days oversubscription) that resets if closing misses the deadline, and urges a 1-year sunset on any corporate M&A ROFR."
+        src: https://www.crv.com/content/right-of-first-refusal
       - id: LAW-434
         subdomain: cofounder_incorporation
         tier: S
@@ -230,11 +418,25 @@ stages:
         why: Unpapered early collaborators retain credible claims of oral partnership, implied equity, or IP co-authorship that gain massive settlement leverage right before an IPO or M&A diligence event.
         proof: "Frank \"Reggie\" Brown helped create Snapchat's predecessor Picaboo with Evan Spiegel and Bobby Murphy without a formalized equity or release agreement; his 2013 lawsuit ended in a September 2014 settlement disclosed in Snap Inc.'s 2017 IPO filing to cost $157.5 million in cash."
         src: https://techcrunch.com/2017/02/02/snapchat-reggie-brown/
+      - id: LAW-494
+        subdomain: drag_along_governance
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Negotiating protective provisions and voting agreements in a Series A or later equity financing
+        forbid: NEVER sign a venture financing drag-along provision triggered solely by a majority of Preferred Stock without requiring Common Stock majority approval or a minimum exit-price floor.
+        unless: Unless the transaction exceeds a contractually specified valuation multiple (e.g., 3x+ the last round post-money) where common stock participates meaningfully.
+        instead: Require dual approval from both Preferred and Common majorities (or a disinterested board supermajority) to trigger drag-along rights, and preserve fiduciary-out protections.
+        why: An investor-only drag-along strips founders and common employees of voting leverage and statutory appraisal rights, allowing preferred shareholders to force a fire-sale that recovers their liquidation preference while wiping out common.
+        proof: "Brad Feld's 'Term Sheet: Drag-Along' (Feld Thoughts) warns that standard VC drag-along language lets a majority of Series A Preferred force Common holders to consent to any sale—a mechanism later weaponized in distressed exits like FanDuel ($465M sale vs $559M preference stack) where common holders received $0."
+        src: https://feld.com/archives/2005/02/term-sheet-drag-along.html
   - stage: 02_ip_employment_contractors
     title: 2. IP Assignment, Open Source, Contractors & Non-Competes
     criterion: Unencumbered Chain of Title, Zero Misclassification
-    count: 45
-    diamond_s3: 10
+    count: 50
+    diamond_s3: 12
     walls:
       - id: LAW-437
         subdomain: ip_assignment_contamination
@@ -243,16 +445,17 @@ stages:
         scope: spec
         proof_mode: informal_only
         stpa: omitted
-        confirmations: 2
+        confirmations: 3
         if: A startup incorporates or hires founders, university researchers, or contractors using PIIAs/CIIAAs to capture core patentable inventions and source code.
         forbid: "NEVER use future-promise phrasing like \"agrees to assign\" or \"shall assign\" without an immediate present-tense conveyance (\"hereby assigns\") in founder, employee, or contractor IP agreements."
         unless: The contributor is a W-2 employee creating copyrightable works strictly within employment scope under work-made-for-hire (which still does not transfer U.S. patent title).
         instead: "Use explicit present-tense assignment phrasing (\"hereby assigns\") in all PIIAs/CIIAAs (as enforced by Cooley GO and Clerky templates) and audit every founder's prior university or corporate agreements for conflicting \"hereby assigns\" clauses."
         why: "Under U.S. Supreme Court precedent, \"agrees to assign\" creates only a future contractual promise, not an immediate title transfer—meaning any subsequent third-party visitor or consulting agreement containing \"hereby assigns\" automatically captures legal title at conception."
-        proof: "In Board of Trustees of Leland Stanford Junior Univ. v. Roche Molecular Systems, Inc. (563 U.S. 776, 2011), a researcher signed Stanford's \"agree to assign\" and later Cetus's \"does hereby assign\"; the Supreme Court held Cetus/Roche automatically acquired co-ownership on conception, stripping Stanford of exclusive patent rights."
+        proof: "In Board of Trustees of Leland Stanford Junior Univ. v. Roche Molecular Systems, Inc. (563 U.S. 776, 2011), a researcher signed Stanford's \"agree to assign\" and later Cetus's \"does hereby assign\"; the Supreme Court held Cetus/Roche automatically acquired co-ownership on conception, stripping Stanford of exclusive patent rights. | Also confirmed by: In Board of Trustees of the Leland Stanford Junior Univ. v. Roche Molecular Systems, Inc., 563 U.S. 776 (2011) (7-2 Supreme Court ruling), Stanford's"
         src: https://www.law.cornell.edu/supct/html/09-1159.ZO.html
         extra_src:
           - https://www.law.cornell.edu/supremecourt/text/09-1159
+          - https://jolt.law.harvard.edu/digest/bd-of-tr-of-leland-stanford-junior-univ-v-roche-molecular-sys-inc
       - id: LAW-027
         subdomain: intellectual-property
         tier: S
@@ -327,6 +530,34 @@ stages:
         why: "A non-commercial-use prohibition governs business purpose rather than service quality, and nonprofit status confers no exemption from Lanham Act quality-control duties; omitting contractual inspection, supervision, and termination rights creates a \"naked license\" that permanently forfeits trademark rights."
         proof: "In FreecycleSunnyvale v. The Freecycle Network, 626 F.3d 509 (9th Cir. Nov. 24, 2010), an Oct. 2003 email instructing a member group to take the logo from freecycle.org and \"just don't use it for commercial purposes\" lacked inspection or termination rights, resulting in summary judgment that TFN abandoned its Freecycle, The Freecycle Network, and logo marks."
         src: https://ktslaw.com/~/media/The%20Perils%20of%20Naked%20Licensing%20Freecyclesunnyvale%20v%20%20The%20Freecycle%20Network%20IP%20Strategist.pdf
+      - id: LAW-469
+        subdomain: source_code_coc_poison_pill
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: A large incumbent partner offers upfront cash or distribution in exchange for a Change-of-Control source-code escrow or IP transfer clause if a rival acquires your startup.
+        forbid: NEVER grant a strategic partner or corporate investor rights or a license to your source code triggered upon a Change of Control (CoC) or acquisition by a competitor.
+        unless: "Source code escrow is strictly limited to uncured bankruptcy/cessation of business for non-competitive internal maintenance only, as advised by AppDynamics GC Dan Wright in a16z's '16 Sales Contract Clauses'."
+        instead: "Limit the partner's Change-of-Control remedy strictly to terminating the commercial agreement with a reasonable wind-down period, and never grant source-code access upon CoC or acquisition."
+        why: "In software M&A, proprietary source code is the core asset; a CoC source-code transfer turns any competitive bid into a self-defeating subsidy that hands the target's core IP to the acquirer's chief rival, permanently depressing or eliminating M&A bids."
+        proof: "Andreessen Horowitz ('What Now: Deal or No Deal?', SpiderNet case) warns that granting a $100B+ partner source-code rights on Change of Control alongside a $5M prepayment creates a 'box car acquisition' that destroys exit value because no competing acquirer will pay full price if its rival gets the IP for free."
+        src: https://a16z.com/what-now-deal-or-no-deal/
+      - id: LAW-475
+        subdomain: state_piia_enforceability
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Hiring employees or onboarding founders in California, Washington, Minnesota, Utah, or Illinois with a standard PIIA template
+        forbid: NEVER reuse a generic PIIA across states without statutory invention-exclusion carve-outs (such as California Labor Code § 2870) and a carefully audited Prior Inventions Schedule.
+        unless: The worker resides exclusively in a jurisdiction with no statutory personal-time invention carve-out and no remote nexus to those states.
+        instead: Include state-specific statutory carve-out notices (e.g., CA Labor Code § 2870) and require founders to list only unrelated pre-existing IP on the Prior Inventions Schedule rather than company MVP work.
+        why: "State labor statutes void overbroad assignment clauses that purport to capture off-hours inventions built without company resources; without the mandatory statutory notice, an entire PIIA can be held unenforceable on its face during Series A legal diligence, or an overpopulated Prior Inventions Schedule can accidentally carve out the startup's core product."
+        proof: "Promise Legal's diligence review notes that omitting statutory carve-outs under CA Labor Code § 2870 (and WA/MN/UT/IL equivalents) can render the PIIA unenforceable on its face, while Cooley GO Partner Joshua Mates stresses state-specific CIIAA language to pass VC counsel review."
+        src: https://blog.promise.legal/startup-central/founder-ip-assignment-startup/
       - id: LAW-059
         subdomain: non-compete
         tier: A
@@ -765,6 +996,48 @@ stages:
         why: "Ambiguous PIIA terms (\"inventions\" versus ideas and sketches) and moonlighting timelines ignite years of existential IP ownership battles, injunctions, and massive initial jury verdicts even when appellate courts later narrow the contract text."
         proof: "In Mattel, Inc. v. MGA Entertainment, Inc. (9th Cir. 2010), Barbie designer Carter Bryant sketched Bratz while employed at Mattel; ambiguous \"inventions\" phrasing in Mattel's employment agreement triggered years of litigation, an initial $100M+ judgment, and a temporary brand transfer before the Ninth Circuit reversed."
         src: https://cdn.ca9.uscourts.gov/datastore/opinions/2010/07/28/09-55673.pdf
+      - id: LAW-457
+        subdomain: security_liens
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Structuring the collateral package of an early- or growth-stage venture debt security agreement
+        forbid: NEVER grant a direct first-priority UCC-1 lien over your core Intellectual Property when a negative pledge or springing lien can be negotiated instead.
+        unless: Specialized late-stage IP-monetization or royalty-backed credit facility where IP is the explicit underwritten hard collateral and the borrower has no strategic licensing conflicts.
+        instead: Carve IP out of the UCC-1 collateral grant in favor of a negative pledge (or double negative pledge) with explicit carve-outs for non-exclusive customer licenses, pharma/BD collaborations, and M&A asset transfers, and run an upfront lien search for conflicting prior filings.
+        why: "A direct perfected lien on IP lets a defaulted lender foreclose on or block licensing and sale of the startup's core technology, killing strategic M&A, commercial partnerships, and asset-backed working-capital lines."
+        proof: "Western Alliance MD Larry Sherman (Osage University Partners YouTube) confirms banks routinely accept a senior lien on cash/AR/fixed assets paired with a 'double negative pledge on IP' so IP isn't locked up against pharma BD deals; Cooley GO advises carving out IP via negative pledge and checking prior liens early to avoid subordination conflicts."
+        src: https://www.youtube.com/watch?v=ujUOsv0R3Lk
+      - id: LAW-476
+        subdomain: open_source_license_diligence
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: "Preparing a software startup's codebase for Series A/B technical diligence or an M&A exit"
+        forbid: NEVER ship GPL-2.0/3.0, AGPL-3.0, or unlicensed GitHub dependencies in proprietary or SaaS backends without running a Software Composition Analysis (SCA) audit before technical diligence.
+        unless: The startup intentionally distributes its product under a matching copyleft license and holds a commercial dual-license copyright waiver from every contributor.
+        instead: "Run a full dependency-tree SCA scan to strip or replace copyleft (GPL/AGPL) and 'no-license' libraries with permissive (MIT/Apache 2.0) alternatives and generate a clean bill of materials for counsel."
+        why: Statically linking GPL code or running AGPL packages in a SaaS network service can legally obligate the startup to open-source its proprietary code, forcing last-minute re-architectures, deal-price reductions, or escrow holdbacks during technical diligence.
+        proof: "Safeguard's M&A diligence analysis citing Synopsys's OSSRA/Black Duck audits finds roughly 50% of audited codebases carry open-source license conflicts and ~30% contain unidentifiable/custom licenses, while the 2024 California appellate ruling in Software Freedom Conservancy v. Vizio affirmed GPL terms are enforceable as third-party beneficiary contract rights."
+        src: https://safeguard.sh/resources/blog/open-source-license-risk-in-ma-due-diligence
+      - id: LAW-490
+        subdomain: spinout_grant_ip_lockup
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        if: An academic or deep-tech founder spins IP out of a non-US university or accepts regional government R&D grants before planning to raise US institutional VC.
+        forbid: NEVER sign university spinout terms giving the university >10% software equity or government grants that restrict cross-border IP transfer to a US parent.
+        unless: The startup is capitalizing via non-dilutive academic/grant paths permanently and does not seek US venture capital or a Delaware flip.
+        instead: Benchmark software spinout terms to 5–10% university equity and 0–2% royalties (per TenU USIT guidelines) with full IP assignment/exclusive sub-licensable rights, and confirm government grants permit Delaware-parent IP ownership before signing.
+        why: Oversized passive university equity creates permanent dead equity that starves founder motivation and the employee option pool, while domestic-only IP covenants in local government grants legally prevent assigning core IP to a US TopCo during a Series A flip.
+        proof: "Orbital Global Group citing Royal Academy of Engineering 'Spotlight on Spinouts 2026' & Oxford/Erasmus study + Cooley Issue #9: software spinouts average ~17% university equity (vs 5–10% TenU USIT guidance), and each +10 pp higher university stake cuts annual first-VC probability by ~5.9 pp from an ~8.5% baseline, while grant IP export restrictions block Delaware flips."
+        src: https://orbitalglobalgroup.com/insights/university-spinout-equity/
       - id: LAW-101
         subdomain: employee_ip_side_projects
         tier: B
@@ -793,9 +1066,37 @@ stages:
   - stage: 03_commercial_contracts_clauses
     title: 3. Commercial Agreements, Renewals, Ambiguity & Oral Deals
     criterion: Enforceable Terms, Zero Unintended Commitment
-    count: 118
-    diamond_s3: 44
+    count: 120
+    diamond_s3: 43
     walls:
+      - id: LAW-214
+        subdomain: hell_or_high_water_unenforceability
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        confirmations: 2
+        if: Purchasing, factoring, or securitizing vendor-originated small-ticket commercial equipment leases
+        forbid: "NEVER price third-party equipment lease assignments on unconditional \"hell or high water\" enforceability when origination breaches UCC § 2A-407 finance-lease rules"
+        why: Assignees assume UCC § 2A-407 bars all borrower equipment/service defenses; if the vendor bundled non-goods services or unconscionable boilerplate stripping true finance-lease qualification, courts pierce the clause and wipe out the payment stream.
+        proof: "In re NorVergence litigation & UCC § 2A-407 / § 1-304: assignees lost hell-or-high-water protection where contracts failed statutory finance-lease status, contained unconscionable waivers, or breached good-faith duties, opening assignees to rescission. | Also confirmed by: Under New York Executive Law § 63(12), NY AG enforcement against Northern Leasing Systems and affiliates led courts to vacate tens of thousands of def"
+        src: https://via.library.depaul.edu/cgi/viewcontent.cgi?article=1232&context=bclj
+        extra_src:
+          - https://ag.ny.gov/resources/individuals/consumer-issues/northern-leasing-systems-lawsuit
+      - id: LAW-349
+        subdomain: good_faith_negotiation_duties
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        confirmations: 2
+        if: Incorporating unsigned term sheets as exhibits into interim bridge financing or M&A agreements to govern fallback licensing deals
+        forbid: "NEVER attach a 'Non-Binding Terms' term sheet to a signed bridge loan or merger agreement with an uncapped covenant to negotiate in good faith in accordance with it"
+        why: "Under Delaware law, a separate signed obligation to 'negotiate in good faith in accordance with' an attached term sheet overrides the exhibit's 'Non-Binding Terms' footer—exposing a party that walks away when asset values surge to full lost-profit expectation damages rather than mere reliance costs."
+        proof: "SIGA Technologies, Inc. v. PharmAthene, Inc., No. 20, 2015 (Del. Dec. 23, 2015): After PharmAthene's bridge loan helped smallpox drug ST-246 win a $16.5 million NIH grant, SIGA exited the merger and proposed radical LLC terms relying on the term sheet's 'Non-Binding Terms' footer; Delaware affirmed $113 million in expectation damages for bad-faith negotiation. | Also confirmed by: In PharmAthene, Inc. v. SIGA Technologies, Inc., C.A. No. 2627-VCP (Del. Ch.) / Del. Sup. Ct. (2015), after ST-246 won a $16.5M NIH grant and SIGA aba"
+        src: https://www.potteranderson.com/insights/cases/PharmAthene-Inc-v-SIGA-Technologies-Inc-C-A-No-2627-VCP
       - id: LAW-410
         subdomain: seller_note_confession_of_judgment
         tier: S
@@ -854,18 +1155,6 @@ stages:
         why: Withholding a fixed slice of every settlement without a rolling balance cap causes the non-interest-bearing reserve to grow monotonically as GPV compounds, silently draining working capital and leaving funds exposed to seizure or misappropriation if the acquirer/processor becomes distressed.
         proof: Legal practitioner Adam Atlas (The Green Sheet) documents acquirer contracts withholding 3% of all settlements rather than maintaining 3% of monthly settlements, causing non-interest-bearing reserves to grow indefinitely and exposing withheld cash to loss if distressed processors misappropriate reserve balances.
         src: https://greensheet.com/emagazine.php?article_id=4465
-      - id: LAW-144
-        subdomain: noncancellable_equipment_lease_fraud
-        tier: S
-        surprisal: 3
-        scope: spec
-        proof_mode: informal_only
-        stpa: omitted
-        if: When small-business hardware (such as payment terminals) is financed via multi-year non-cancellable leases priced far above standalone hardware cost through independent sales agents.
-        forbid: "NEVER underwrite HaaS unit economics on \"non-cancellable\" hell-or-high-water SMB equipment leases originated by third-party dealers without price-to-value caps and transparent cancellation terms."
-        why: Dealer misrepresentation and unconscionable multi-year payment totals for cheap terminals invite state Attorney General parens patriae suits that void contracts, vacate tens of thousands of collection judgments, and impose catastrophic restitution.
-        proof: "Under New York Executive Law § 63(12), NY AG enforcement against Northern Leasing Systems and affiliates led courts to vacate tens of thousands of default judgments and order over $680M in monetary relief over deceptive \"non-cancellable\" payment-terminal leases."
-        src: https://ag.ny.gov/resources/individuals/consumer-issues/northern-leasing-systems-lawsuit
       - id: LAW-162
         subdomain: on_demand_bond_call_injunction
         tier: S
@@ -1058,18 +1347,6 @@ stages:
         why: "If a bankruptcy court recharacterizes a \"true lease\" as a disguised secured loan under UCC § 1-203, the lessor loses ownership and § 365 cure rights—and without a filed UCC-1, the trustee avoids the unperfected lien entirely, leaving a general unsecured claim."
         proof: "UCC § 1-203 bright-line test: non-terminable leases with nominal purchase options or terms covering remaining economic life are recharacterized per se as disguised security interests in Chapter 11, stripping Bankruptcy Code § 365 lease protections."
         src: https://mclaw.io/blog/equipment-leasing-and-ucc-article-2a--true-leases-disguised-security-interests-and-hell-or-high-water
-      - id: LAW-214
-        subdomain: hell_or_high_water_unenforceability
-        tier: S
-        surprisal: 3
-        scope: spec
-        proof_mode: informal_only
-        stpa: wrong_regime
-        if: Purchasing, factoring, or securitizing vendor-originated small-ticket commercial equipment leases
-        forbid: "NEVER price third-party equipment lease assignments on unconditional \"hell or high water\" enforceability when origination breaches UCC § 2A-407 finance-lease rules"
-        why: Assignees assume UCC § 2A-407 bars all borrower equipment/service defenses; if the vendor bundled non-goods services or unconscionable boilerplate stripping true finance-lease qualification, courts pierce the clause and wipe out the payment stream.
-        proof: "In re NorVergence litigation & UCC § 2A-407 / § 1-304: assignees lost hell-or-high-water protection where contracts failed statutory finance-lease status, contained unconscionable waivers, or breached good-faith duties, opening assignees to rescission."
-        src: https://via.library.depaul.edu/cgi/viewcontent.cgi?article=1232&context=bclj
       - id: LAW-268
         subdomain: digital_license_vs_sale_royalty
         tier: S
@@ -1332,18 +1609,6 @@ stages:
         why: "Deferring scheduled compliance audits or remediation specifically because of a pending acquisition violates the seller's covenant to operate in the ordinary course in all material respects—forfeiting closing certainty even independently of whether financial losses meet the steep General MAE threshold."
         proof: "Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018): Immediately after signing the $4.75 billion Fresenius merger, Akorn canceled regular audits at four sites, failed to investigate FDA whistleblower letters, and submitted fabricated regulatory data—breaching its Ordinary Course Condition and giving Fresenius an independent ground to terminate."
         src: https://www.potteranderson.com/insights/cases/Akorn-v-Fresenius-October-1-2018
-      - id: LAW-349
-        subdomain: good_faith_negotiation_duties
-        tier: A
-        surprisal: 3
-        scope: spec
-        proof_mode: informal_only
-        stpa: overdone
-        if: Incorporating unsigned term sheets as exhibits into interim bridge financing or M&A agreements to govern fallback licensing deals
-        forbid: "NEVER attach a 'Non-Binding Terms' term sheet to a signed bridge loan or merger agreement with an uncapped covenant to negotiate in good faith in accordance with it"
-        why: "Under Delaware law, a separate signed obligation to 'negotiate in good faith in accordance with' an attached term sheet overrides the exhibit's 'Non-Binding Terms' footer—exposing a party that walks away when asset values surge to full lost-profit expectation damages rather than mere reliance costs."
-        proof: "SIGA Technologies, Inc. v. PharmAthene, Inc., No. 20, 2015 (Del. Dec. 23, 2015): After PharmAthene's bridge loan helped smallpox drug ST-246 win a $16.5 million NIH grant, SIGA exited the merger and proposed radical LLC terms relying on the term sheet's 'Non-Binding Terms' footer; Delaware affirmed $113 million in expectation damages for bad-faith negotiation."
-        src: https://www.potteranderson.com/insights/cases/PharmAthene-Inc-v-SIGA-Technologies-Inc-C-A-No-2627-VCP
       - id: LAW-422
         subdomain: baas_vendor_insolvency_continuity
         tier: A
@@ -1935,18 +2200,6 @@ stages:
         why: Ipso facto clauses terminating upon bankruptcy are void under § 365(e)(1) and unilaterally terminating or seizing estate property violates the § 362(a) automatic stay; meanwhile, standard bans on decompilation and hiring vendor engineers—plus lack of Copyright Act § 117 owner-modification rights—render released source code legally and practically unmaintainable.
         proof: Pillsbury/Finnegan (2010) pp. 5–6, 18, 22–24 cites 11 U.S.C. §§ 362(a), 365(e)(1) and Computer Communications, Inc. v. Codex Corp., 824 F.2d 725 (9th Cir. 1985), affirming a $4,750,000 damages award for terminating a contract in violation of the automatic stay, plus In re Centura Software, 281 B.R. 660 (Bankr. N.D. Cal. 2002) excluding trademarks from § 365(n).
         src: https://www.pillsburylaw.com/a/web/317/317.pdf
-      - id: LAW-333
-        subdomain: enterprise_poc_preliminary_agreements
-        tier: S
-        surprisal: 2
-        scope: spec
-        proof_mode: informal_only
-        stpa: omitted
-        if: Executing enterprise POCs, pilot MOAs, or bridge collaborations prior to a definitive license or enterprise MSA
-        forbid: "NEVER attach a \"non-binding\" term sheet or pricing framework to a POC/bridge agreement containing a duty to \"negotiate in good faith\" without explicit walk-away criteria"
-        why: "Under Delaware law, pairing a \"non-binding\" term sheet with an express covenant to negotiate in good faith creates a binding Type II preliminary obligation: if the startup's valuation or product milestones surge during the POC and it walks away or demands materially different terms, courts can award full expectation damages rather than reliance costs."
-        proof: In PharmAthene, Inc. v. SIGA Technologies, Inc., C.A. No. 2627-VCP (Del. Ch.) / Del. Sup. Ct. (2015), after ST-246 won a $16.5M NIH grant and SIGA abandoned the non-binding LATS term sheet referenced in a good-faith negotiation clause, Delaware Chancery awarded an equitable lien of 50% of net profits above $40M for 10 years.
-        src: https://www.potteranderson.com/insights/cases/PharmAthene-Inc-v-SIGA-Technologies-Inc-C-A-No-2627-VCP
       - id: LAW-337
         subdomain: reasonable_reliance_override
         tier: S
@@ -2242,6 +2495,48 @@ stages:
         why: "Fixed-price long-cycle quotes act as a short call option on commodity prices: when steel or material costs surge 2x+, every completed project in backlog converts fixed SBA-leveraged capacity into guaranteed cash losses."
         proof: "At SBA-financed F&M Tool and Die ($3.6M purchase price, 80% SBA 7(a)), Scott Duncan had to fulfill injection-mold tooling projects quoted 18 months earlier at old pricing when steel prices jumped 240% over 12 months in 2021–2022, wiping out project margins during long-cycle deliveries and contributing to the shop's March 2024 shutdown and personal bankruptcy."
         src: https://acquiringminds.co/articles/scott-duncan-f-m-tool-and-die
+      - id: LAW-456
+        subdomain: term_sheet_negotiation
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: Receiving a short 2-to-3 page venture debt term sheet from a bank or private credit lender
+        forbid: "NEVER sign a venture debt term sheet that defers covenants, events of default, or prepayment rules to 'usual and customary' loan documentation without outside counsel review."
+        unless: Using a standardized, counsel-pre-vetted credit facility with zero financial covenants and zero subjective default clauses.
+        instead: Engage specialized startup debt counsel before signing the term sheet to explicitly specify financial covenants, cure periods, IP lien exclusions, and subjective default boundaries directly in the term sheet.
+        why: "Once a founder signs the term sheet and pays the diligence deposit (entering 6-8 weeks of legal drafting per Marshall Hawks), switching lenders costs months of runway—giving the lender total leverage to insert aggressive covenants under 'customary' boilerplate."
+        proof: "Orrick partner Dolph Hellman states that borrower leverage is highest *before* signing the term sheet and spending 30 minutes with debt counsel catches 'usual and customary' traps hiding subjective MAC defaults; Cooley GO warns loan agreements are 'merely elaborate manifestations of what the parties have agreed in the term sheet stage.'"
+        src: https://www.cooleygo.com/negotiating-the-venture-debt-term-sheet/
+      - id: LAW-470
+        subdomain: strategic_exclusivity
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: A strategic investor or corporate BD team offers a multimillion-dollar upfront payment and net-revenue share tied to a 5-year exclusive distribution deal covering future products.
+        forbid: DO NOT accept an upfront corporate prepayment or 50/50 net-revenue split bundled with multi-year channel exclusivity and all-future-products obligations.
+        unless: Exclusivity is narrow (single vertical/territory), expires automatically in <=6 months unless binding minimum revenue/purchase thresholds are met, and excludes future unbuilt products.
+        instead: Decouple any prepayment from control concessions, require a guaranteed minimum annual or per-unit floor payment, limit scope strictly to the existing product line, cap contract length at 2–3 years, and limit any channel exclusivity to at most 6 months.
+        why: "Upfront cash masks asymmetric lock-in: the corporate partner controls pricing and account relationships, can give away your product as a free bundle add-on to starve net-revenue splits, and prevents you from selling to the rest of the market for 5 years."
+        proof: "Andreessen Horowitz ('What Now: Deal or No Deal?') breaks down a $5M upfront / 50-50 net revenue split / 5-year / all-future-products / exclusive channel term sheet, showing that if the partner bundles the software for free, 50% of $0 net revenue is zero while exclusivity blocks direct customer access."
+        src: https://a16z.com/what-now-deal-or-no-deal/
+      - id: LAW-484
+        subdomain: side_letter_mfn_contagion
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Negotiating side letters for anchor LPs, strategic corporates, or early close incentives in Fund I
+        forbid: NEVER grant an unrestricted Most Favored Nation (MFN) side-letter clause to small LPs without an equal-or-lesser commitment tier and strategic carve-outs.
+        unless: All LPs are admitted on uniform standard LPA economics with zero fee, carry, or governance side-letter concessions.
+        instead: "Restrict MFN elections via a \"schoolyard MFN\" (only terms granted to LPs with equal or smaller commitments) and carve out anchor-size discounts, LPAC seats, and strategic/regulatory rights."
+        why: "An uncapped MFN acts as a one-way ratchet across every subsequent close: a single fee discount given to land a critical anchor becomes electable by every other MFN holder, destroying the management company's revenue base."
+        proof: Archstone side-letter templates and institutional LP norms document how uncapped MFN clauses let smaller LPs ($250K-$500K) retroactively elect anchor-tier fee/carry reductions (e.g., 1.5%/15%), collapsing fund economics across the entire close.
+        src: https://www.archstone.app/templates/side-letter
       - id: LAW-348
         subdomain: tortious_interference_deals
         tier: B
@@ -2270,11 +2565,25 @@ stages:
         why: Guideline 3.1.1 treats digital functionality unlocked inside an iOS binary as App Store commerce; blocking new users behind a pay-on-web wall triggers immediate review holds or update freezes even after an initial build slipped through.
         proof: "In June 2020, Apple rejected bug-fix updates for Basecamp's HEY email app ($99/year web subscription) under Guideline 3.1.1, with Phil Schiller stating apps cannot ship if they do not work out of the box without IAP."
         src: https://techcrunch.com/2020/06/18/interview-apples-schiller-says-position-on-hey-app-is-unchanged-and-no-rules-changes-are-imminent/
+      - id: LAW-472
+        subdomain: milestone_and_mfn_traps
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: A major corporate customer/investor demands MFN pricing, termination for convenience, or payment conditioned on internal IT rollout milestones as part of a flagship strategic contract.
+        forbid: DO NOT accept uncapped Most Favored Customer (MFN), Termination for Convenience, or unreciprocated Milestone-Based Payment clauses inside a bundled strategic customer-investor pilot contract.
+        unless: The corporate customer commits to substantial non-refundable minimum annual commitments that cover implementation burn regardless of internal corporate IT delays.
+        instead: Flatly refuse MFN (or restrict strictly to identical size/industry/geo/liability peers), replace Termination for Convenience with shorter fixed terms and no-refund prepayments, and add reciprocal customer milestones with automatic fee triggers if the corporate stalls deployment.
+        why: Flagship corporate investor-customers use procurement leverage to embed terms that block ASC 606 revenue recognition, freeze enterprise pricing power across all future buyers, and let the corporate stall IT rollout indefinitely without paying a dime—crippling Series A ARR metrics.
+        proof: "Andreessen Horowitz ('16 Sales Contract Clauses to Balance Risk and Reward', citing PagerDuty GC Stacey Giamalis, AGC Sowmya Bala, and Patty Downey) details how Termination for Convenience breaks FASB ASC 606 revenue recognition and cuts M&A valuation, MFN blocks differentiated pricing, and unreciprocated rollout milestones disincentivize corporate IT deployment."
+        src: https://a16z.com/16-sales-contract-clauses-to-balance-risk-and-reward/
   - stage: 04_liability_warranties_indemnity
     title: 4. Liability Caps, Warranties, Indemnities & Consequentials
     criterion: Bounded Downside, Valid Carve-Outs
-    count: 20
-    diamond_s3: 6
+    count: 21
+    diamond_s3: 7
     walls:
       - id: LAW-098
         subdomain: direct_vs_consequential_damages
@@ -2314,6 +2623,20 @@ stages:
         why: When the buyer supplies raw material, courts apply the predominant-factor test to treat the job as a service contract plus common-law bailment rather than a UCC Article 2 sale of goods; without explicit contract shifts, the shop as bailee faces replacement-value liability for damaged stock while risking uncompensated spindle downtime and shattered cutters from hidden casting voids.
         proof: Common-law bailment risk-of-loss & title-marking frameworks and UCC Article 2 predominant-factor service classification for Customer-Supplied Material (CSM/CFM) manufacturing contracts.
         src: https://www.lawinsider.com/clause/customer-owned-tooling
+      - id: LAW-454
+        subdomain: drag_along_exits
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Reviewing the NVCA Voting Agreement drag-along covenants defining stockholder obligations in a forced M&A sale.
+        forbid: DO NOT sign a drag-along clause that omits explicit caps on founder indemnification, non-compete mandates, and joint-and-several liability for company-level reps.
+        unless: A founder voluntarily accepts separate executive employment and consideration packages conditioned on tailored founder reps or non-competes outside the baseline drag-along.
+        instead: "Require Cooley GO / NVCA standard drag-along protections: liability strictly pro-rata and several (never joint), capped at proceeds actually received, and exempting stockholders from involuntary non-competes."
+        why: Without explicit drag-along liability guardrails, dragged founders can be forced into signing buyer purchase agreements carrying uncapped indemnification, broad non-competes, or joint liability for breaches they did not commit—even when liquidation preferences leave them with minimal or zero cash proceeds.
+        proof: "Cooley GO (\"What is a 'Drag-Along'?\") specifies that properly negotiated drag-along clauses limit selling stockholder liability to pro-rata, several (not joint) obligations capped at net sale proceeds and exclude forced operational covenants."
+        src: https://www.cooleygo.com/what-is-a-drag-along/
       - id: LAW-323
         subdomain: limitation_of_liability
         tier: A
@@ -2529,9 +2852,26 @@ stages:
   - stage: 05_fiduciary_veil_piercing
     title: 5. Fiduciary Duties, Personal Guarantees & Veil Piercing
     criterion: Zero Personal Asset Exposure
-    count: 28
-    diamond_s3: 5
+    count: 32
+    diamond_s3: 9
     walls:
+      - id: LAW-491
+        subdomain: fiduciary_duty_entire_fairness
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        confirmations: 2
+        if: A venture-backed board with preferred-designated directors evaluates a sale where preferred liquidation preferences and executive bonuses consume 100% of merger proceeds
+        forbid: NEVER let conflicted VC-appointed directors approve an underwater M&A exit that pays preferred liquidation preferences and a management carve-out while wiping out common stock without an independent committee process.
+        unless: Unless an unconflicted majority of disinterested directors independently determines that common stock truly has zero economic value as a standalone going concern.
+        instead: Form an independent special committee of disinterested directors, obtain an independent fairness opinion evaluating standalone alternatives, and document common stockholder protections.
+        why: Under Delaware law, directors owe fiduciary duties to common stockholders rather than preferred contractual rights; when preferred-aligned directors force a sale that extinguishes common upside without fair process, the board loses business judgment protection and faces entire fairness litigation.
+        proof: "In re Trados Inc. Shareholder Litigation (Del. Ch. 2013): SDL plc acquired Trados for $60M, where $57.9M in preferred liquidation preferences and a $7.8M Management Incentive Plan left common stockholders with $0, triggering Delaware's stringent entire fairness standard due to dual-fiduciary conflicts. | Also confirmed by: In In re Trados Inc. Shareholder Litigation (Del. Ch. 2013, Benesch summary), Trados was acquired for $60M with $57.9M in preferred liquidation prefer"
+        src: https://courts.delaware.gov/opinions/download.aspx?id=194389
+        extra_src:
+          - https://www.beneschlaw.com/insight/recent-court-decision-in-re-trados-has-implications-for-venture-capital-or-private-equity-funded-companies-contemplating-sale/
       - id: LAW-196
         subdomain: paca_preference_and_discharge_trap
         tier: S
@@ -2568,6 +2908,48 @@ stages:
         why: Under the internal affairs doctrine, US courts apply the law of the jurisdiction of incorporation to board and shareholder fiduciary claims—where directors traditionally owe duties to the company rather than individual shareholders absent special circumstances.
         proof: "Eccles v. Shamrock Capital Advisors LLC (NY Ct. App. May 2024): despite FanDuel's NY HQ, NY board meetings, and NY-negotiated merger, Judge Singas held Scots law governed under the internal affairs doctrine, only surviving dismissal on extreme drag-along/waterfall facts."
         src: https://www.scottishlegal.com/articles/new-york-appeal-court-reverses-decision-dismissing-action-based-on-scots-company-law
+      - id: LAW-450
+        subdomain: fiduciary_duty_exits
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Evaluating an acquisition offer below or near the total preferred liquidation preference stack where VC-appointed directors control the board.
+        forbid: DO NOT rely on board fiduciary duties to block a below-preference-stack M&A exit that pays common shareholders $0.
+        unless: Common stock can prove positive standalone enterprise value above the preference stack at trial, which is rare in distressed sales.
+        instead: "Form an independent special committee, obtain an independent valuation of common stock's standalone prospects, and negotiate Management Incentive Plan / common carve-outs before distress sets in."
+        why: Although Delaware directors owe fiduciary duties to common stockholders rather than preferred contract rights, a court applying Entire Fairness will uphold a $0 payout to common whenever the company lacks a viable higher-value standalone path.
+        proof: "In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), SDL acquired Trados for $60M against a $57.9M preference stack plus a $7.8M Management Incentive Plan—paying preferred $52.2M and common $0. Despite criticizing the conflicted board's process under Entire Fairness, the Delaware Court of Chancery held $0 was a fair price because common had zero standalone value."
+        src: https://courts.delaware.gov/opinions/download.aspx?ID=193520
+      - id: LAW-459
+        subdomain: cram_down_recap
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Structuring an insider-led pay-to-play cram-down financing that strips liquidation preferences or anti-dilution rights from non-participating stockholders
+        forbid: NEVER rely on nominal equal-access pay-to-play notices after pre-allocating the round to insiders or gating data rooms on prior funding
+        unless: Every preferred holder genuinely receives unrestricted pro-rata allocation, full pre-decision data-room access, and unbiased terms as validated under Watchmark Corp. v. ARGO Global Capital
+        instead: Guarantee genuine open pro-rata allocation without insider pre-allocation, provide full financial/data-room disclosure before commitment, give reasonable decision time, and empower an independent special committee with veto authority
+        why: "Pre-allocating the round, gating diligence on signing, or rushing minority holders destroys Watchmark's \"self-imposed consequence\" defense, flipping judicial review from Business Judgment to Entire Fairness and imputing director fiduciary breaches directly onto sponsor VC funds as aiding and abetting."
+        proof: "In Guilbeau v. Footprint International Holdco, Inc. (Del. Ch., Troutman Pepper Locke analysis, July 8, 2026), insiders pre-allocated 90% of a $500M Class F cram-down (wiping out $90M Class A's 1.4x liquidation preference), gave minority holders 3 weeks, gated data-room access on prior subscription, and used a $500M valuation after rejecting $670M/$1B proposals; 5 of 10 directors were ruled conflicted (including the CTO), triggering Entire Fairness and sustaining aiding-and-abetting claims against the sponsor Funds."
+        src: https://www.troutman.com/insights/delaware-court-of-chancery-addresses-cram-down-financing-and-fiduciary-duties-in-challenge-to-dilutive-preferred-stock-round/
+      - id: LAW-460
+        subdomain: cram_down_recap
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Executing a down-round recapitalization led by conflicted inside investors or debt holders when common equity appears underwater
+        forbid: DO NOT skip an independent valuation or independent board process in a distressed recap merely because common stock is currently worth $0
+        unless: "The board has a genuinely disinterested, independent majority with no ties to participating lenders or preferred funds and documents arm's-length market checks"
+        instead: Retain an independent financial advisor for a formal valuation, document the derivation of the recap price, and delegate negotiation and approval to disinterested directors or a fully empowered special committee
+        why: "Under Delaware's Entire Fairness test, fair price alone does not cure an unfair process; even if common stock had zero value at the distressed recap date, a subsequent high-value exit lets diluted minority holders win fee-shifting judgments over flawed governance."
+        proof: "In In re Nine Systems Corp. Shareholders Litigation (Del. Ch., Sept 4, 2014, Morris Nichols alert), investors holding 54% of equity and >90% of senior debt (4 of 5 board seats) executed a recap using a \"back-of-the-envelope\" $4M valuation without an advisor or input from the 1 independent director; when Nine Systems sold 4 years later for ~$175M, the court ruled the $4M price was fair ($0 common value) yet found a fiduciary breach for unfair process and imposed substantial attorneys' fee-shifting."
+        src: https://www.morrisnichols.com/insights-court-of-chancery-finds-breach-of-fiduciary-duty-in-private-company-recapitalization-based-on-inadequate-process-despite-fair-price
       - id: LAW-377
         subdomain: caremark_loyalty_unexculpable
         tier: A
@@ -2603,13 +2985,15 @@ stages:
         scope: spec
         proof_mode: informal_only
         stpa: omitted
-        confirmations: 2
+        confirmations: 3
         if: When a company faces a single-point existential operational or safety hazard (e.g., food safety in a single-product manufacturer) with no board committee or protocol.
         forbid: NEVER substitute general management-level regulatory compliance for a dedicated board-level monitoring and reporting system on mission-critical risks.
         instead: Charter a board-level safety/compliance committee or formal protocol mandating periodic, documented reporting of regulatory warnings, test failures, and remediation directly to directors.
         why: Under Marchand, delegating mission-critical compliance exclusively to management without dedicated board committees, routine agenda items, or upward reporting protocols pleads a bad-faith Caremark oversight failure that survives dismissal.
-        proof: "In Marchand v. Barnhill, 212 A.3d 805 (Del. 2019), after a Blue Bell Creameries listeria outbreak killed three people and ruined the business, the Delaware Supreme Court reversed dismissal because the board had no food-safety committee, routine agenda items, or reporting protocol. | Also confirmed by: Marchand v. Barnhill (Del. 2019): After a fatal Listeria outbreak at Blue Bell Creameries, the Delaware Supreme Court reversed dismissal of Caremark claims beca"
+        proof: "In Marchand v. Barnhill, 212 A.3d 805 (Del. 2019), after a Blue Bell Creameries listeria outbreak killed three people and ruined the business, the Delaware Supreme Court reversed dismissal because the board had no food-safety committee, routine agenda items, or reporting protocol. | Also confirmed by: Marchand v. Barnhill (Del. 2019): After a fatal Listeria outbreak at Blue Bell Creameries, the Delaware Supreme Court reversed dismissal of Caremark claims beca | Also confirmed by: Marchand v. Barnhill, 2019 WL 2509617 (Del. June 18, 2019) (reversing dismissal despite FDA/state inspections after listeria outbreak killed 3 people"
         src: https://www.mayerbrown.com/-/media/files/perspectives-events/publications/2019/07/delaware-decisionnew.pdf
+        extra_src:
+          - https://www.rlf.com/wp-content/uploads/2020/05/17651_IISG_0719_Zeberkiewicz-Greco.pdf
       - id: LAW-064
         subdomain: erisa_cba_corporate_officer_liability
         tier: S
@@ -2754,18 +3138,6 @@ stages:
         why: "Once a sale of control becomes inevitable, directors' fiduciary mandate shifts from preserving the corporate enterprise to maximizing immediate value for common stockholders; regard for other constituencies is unlawful unless rationally tied to stockholder benefit."
         proof: "Revlon, Inc. v. MacAndrews & Forbes Holdings, Inc., 506 A.2d 173, 182 (Del. 1986) (\"A board may have regard for various constituencies in discharging its responsibilities, provided there are rationally related benefits accruing to the stockholders.\")."
         src: https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/
-      - id: LAW-318
-        subdomain: board_oversight_caremark
-        tier: S
-        surprisal: 2
-        scope: spec
-        proof_mode: informal_only
-        stpa: omitted
-        if: When designing board committee charters, management escalation protocols, and meeting minutes for enterprises with mission-critical operational hazards.
-        forbid: "DO NOT rely on management-level safety manuals, FDA/state regulatory inspections, or generic \"operational matters\" board minutes as a Caremark defense for a company's mission-critical safety or compliance risk."
-        why: Under Marchand and Boeing, operational regulatory compliance does not substitute for a board-level monitoring system; lacking a dedicated board committee, scheduled risk reporting, and detailed minutes documenting board review of red flags exposes directors personally to non-exculpated Caremark duty-of-loyalty claims.
-        proof: Marchand v. Barnhill, 2019 WL 2509617 (Del. June 18, 2019) (reversing dismissal despite FDA/state inspections after listeria outbreak killed 3 people because Blue Bell had no board-level food-safety committee, regular reporting schedule, or minute records) and In re The Boeing Co. Deriv. Litig. (Del. Ch. 2021) (no board safety committee + ignored Lion Air red flags).
-        src: https://www.rlf.com/wp-content/uploads/2020/05/17651_IISG_0719_Zeberkiewicz-Greco.pdf
       - id: LAW-319
         subdomain: board_oversight_caremark
         tier: S
@@ -2877,11 +3249,25 @@ stages:
         why: DGCL § 102(b)(7) was enacted post-Van Gorkom only to shield monetary damages for pure duty-of-care breaches; unexculpated loyalty, bad-faith, or disclosure claims still expose directors and derail deal certainty.
         proof: Following Smith v. Van Gorkom, 488 A.2d 858 (Del. 1985), where Trans Union directors faced personal liability for approving a $55/share LBO in 2 hours without valuation, Delaware added DGCL § 102(b)(7) solely for duty-of-care monetary damages, leaving bad-faith and loyalty claims unexculpated.
         src: https://opencasebook.org/casebooks/451-corporations/resources/2.2.2.1-smith-v-van-gorkom/
+      - id: LAW-464
+        subdomain: cram_down_recap
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Structuring a heavily dilutive down-round or cram-down financing led by existing board-represented funds where minority holders are wiped out or decline to participate
+        forbid: NEVER execute an insider-led cram-down financing without disinterested director and disinterested stockholder approvals to prevent a dormant exit-time lawsuit
+        unless: All existing stockholders participate pro rata on identical economic terms with zero non-ratable side benefits or forced conversions
+        instead: Recuse all participating investor and management-beneficiary directors, empower a disinterested special committee to negotiate terms, and solicit informed approval from a majority of non-participating stockholders
+        why: Diluted minority holders often stay silent during distress because suing an insolvent company yields nothing, then file breach-of-fiduciary-duty suits years later during M&A or IPO diligence when the company has cash and exit leverage.
+        proof: Gibson Dunn partners (Weirick & Goldman, IFLR, Summer 2020) warn that heavily diluted minority holders have little downside to waiting quietly after a cram-down and suing years later right when the company turns around and approaches an exit, casting a litigation shadow that can block M&A or IPO unless mitigated by recusal, a disinterested special committee, and non-participating stockholder approval.
+        src: https://www.gibsondunn.com/wp-content/uploads/2020/07/Weirick-Goldman-Down-round-and-cramdown-financings-a-guide-IFLR-06-25-2020.pdf
   - stage: 06_regulatory_disputes_evidence
     title: 6. Regulatory Enforcement, Discovery, Privilege & Settlements
     criterion: Preserved Privilege, Zero Statutory Strict Liability
-    count: 169
-    diamond_s3: 58
+    count: 184
+    diamond_s3: 67
     walls:
       - id: LAW-146
         subdomain: rosca_state_arl_enforcement_continuity
@@ -3594,6 +3980,101 @@ stages:
         why: When rating distributions are forced downward to hit headcount targets, termination paper trails contradict prior performance records and expose the company to wrongful-termination and WARN-evasion class actions
         proof: "Yahoo QPR (2012–2016): Marissa Mayer's 1-to-5 bell-curve QPR was used to fire hundreds (amid 1,100+ cuts), triggering the Anderson v. Yahoo! federal class action alleging fabricated low ratings to evade labor notice laws"
         src: https://fortune.com/2016/02/01/yahoo-rating-system-lawsuit/
+      - id: LAW-465
+        subdomain: securities_compliance
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Running a publicly marketed startup round or SPV where you pivot from Rule 506(b) to Rule 506(c) after public tweets or podcast mentions
+        forbid: NEVER fall into the gap between Rule 506(b) and Rule 506(c) by soliciting investors publicly while relying on check-the-box self-certification questionnaires.
+        instead: Enforce Rule 506(c) objective verification (W-2s/1040s, bank/brokerage statements, CPA/attorney letter valid 90 days) for 100% of investors, or enforce the March 12, 2025 SEC no-action letter minimum commitment of >=$200,000 for natural persons and >=$1,000,000 for entities with non-financed representations.
+        why: "Founders assume switching Form D from 506(b) to 506(c) cures a public tweet, but 506(c) requires affirmative third-party verification for every purchaser; failing both leaves zero exemption under Section 5 of the Securities Act and voids Section 3(c)(1)/3(c)(7) 'no public offering' protection under JOBS Act Section 201(b)."
+        proof: "Cooley LLP's analysis of SEC v. Spaventa (Aug 2026) and Allied Venture Partners' 506(b) vs 506(c) guide (noting March 12, 2025 SEC NAL thresholds of $200k individual / $1M entity and ~5% LP conversion drop on <$200k 506(c) SPVs) show check-the-box questionnaires fail 506(c) while public marketing kills 506(b)."
+        src: https://thefundlawyer.cooley.com/sec-staff-takes-steps-to-allow-funds-to-more-comfortably-fundraise-under-rule-506c/
+      - id: LAW-467
+        subdomain: securities_compliance
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Structuring an SPV or feeder vehicle under Section 3(c)(1) of the Investment Company Act of 1940 with dozens of small LPs or institutional SPV feeders
+        forbid: NEVER exceed 99-100 beneficial owners in a Section 3(c)(1) SPV or allow another 3(c)(1) SPV to hold >=10% of its voting securities without look-through counting.
+        unless: "If the feeder SPV holds strictly <10% of the master SPV's voting securities and avoids integration across parallel same-deal SPVs."
+        instead: Hard-cap Section 3(c)(1) SPVs at 99 accredited beneficial owners (as enforced by Carta and AngelList), restrict any 3(c)(1) entity investor to <10% of voting securities, or qualify under Section 3(c)(7) (up to 2,000 Qualified Purchasers with >=$5M/$25M investments) or the Qualifying Venture Capital Fund exemption (up to 250 investors if <=$12M).
+        why: "Under Section 3(c)(1)(A)'s look-through test, if an investing SPV owns 10% or more of the target SPV's voting securities, every underlying LP inside the feeder counts individually toward the 100-owner cap—silently blowing the 1940 Act exemption and triggering Section 7(a) enforcement."
+        proof: "Sydecar's 3(c)(1) vs 3(c)(7) guide, Carta's SPV Scope of Services (hard 99-member limit), Mayer Brown's multi-layer SPV series (10% voting-security look-through rule), and Cooley's Vestech Partners (April 2026 SEC order finding Section 7(a) Investment Company Act violations) show breaching the 100-owner ceiling renders the SPV an illegal unregistered investment company."
+        src: https://www.freewritings.law/the-spv-series-practical-and-structuring-considerations-for-multi-layer-spvs/
+      - id: LAW-477
+        subdomain: sec_howey_saft
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Selling pre-launch SAFTs to U.S. accredited investors under Reg D and offshore buyers under Reg S with the expectation that buyers will resell liquid tokens onto public exchanges after launch
+        forbid: NEVER treat a Reg D / Reg S SAFT purchase agreement as legally separate from the subsequent delivery and public resale of the underlying tokens under Section 5
+        unless: The delivered network token independently satisfies non-security decentralization criteria at delivery with no ongoing managerial control or conduit resale intent
+        instead: Achieve full functional decentralization with zero managerial reliance before any public token delivery, or register/qualify the distribution with enforceable transfer locks preventing conduit resales
+        why: "Under Howey's economic-reality test, federal courts collapse the private SAFT contract, token delivery, and anticipated secondary resale into one scheme; if Reg D/Reg S buyers act as conduits to public markets, they become illegal statutory underwriters under Section 2(a)(11)."
+        proof: "In SEC v. Telegram Group Inc. (1:19-cv-09439, SDNY 2020), Judge Castel enjoined Telegram's $1.7B Gram raise (2.9B Grams under Reg D/Reg S), holding initial buyers were statutory underwriters in an integrated unregistered offering, leading to an $18M penalty."
+        src: https://www.cooley.com/news/insight/2020/2020-05-07-sec-v-telegram-key-takeaways-implications
+      - id: LAW-479
+        subdomain: reg_s_flowback
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: Issuing tokens offshore under Regulation S from a U.S.-managed team or issuer with substantial U.S. market interest without technical on-chain transfer locks for the first year
+        forbid: NEVER allow Regulation S tokens issued by a U.S. or Category 3 issuer to trade on permissionless AMMs or flow back to U.S. persons during the 1-year distribution compliance period
+        unless: Non-U.S. issuer with zero Substantial U.S. Market Interest (SUSMI) qualifying for Category 1, or non-security tokens outside any capital-raising transaction
+        instead: Enforce smart-contract transfer locks or whitelisted custody for the full 1-year Rule 903 Category 3 / Rule 905 period alongside stop-transfer legends and non-U.S. purchaser certifications
+        why: Under Rule 903 Category 3 and Rule 905, tokens of U.S. issuers are restricted securities subject to a 1-year distribution compliance lock; immediate permissionless DEX/AMM liquidity lets tokens flow back to U.S. retail buyers and retroactively voids the Reg S safe harbor.
+        proof: "Cleary Gottlieb's Regulation S guide confirms Category 3 equity-like securities of U.S./non-reporting issuers carry a mandatory 1-year Rule 903 distribution compliance period and Rule 144 restricted status under Rule 905, voided by U.S. flowback."
+        src: https://www.clearygottlieb.com/-/media/organize-archive/cgsh/files/publication-pdfs/regulation-s-selling-transfer-restrictions-a-basic-users-guide.pdf
+      - id: LAW-485
+        subdomain: sec_qualifying_vc_traps
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Admitting 101-250 small accredited angel LPs into a Fund I relying on the SEC Qualifying Venture Capital Fund exemption or pursuing secondary/crypto deals
+        forbid: NEVER cross $12M in aggregate commitments with >100 beneficial owners under Section 3(c)(1), or put >20% of commitments into non-qualifying assets like secondaries or crypto.
+        instead: Hard-cap Qualifying VC Funds at <=$12M total commitments and <=250 owners (or split into a 3(c)(7) Qualified Purchaser parallel fund + <=100-owner 3(c)(1) fund) while tracking the <=20% non-qualifying basket continuously.
+        why: "Both statutory thresholds are bright-line cliff rules: a $12.1M final close with 130 angel LPs or a 21% secondary purchase instantly renders the fund out of compliance with its Investment Company Act and Advisers Act exemptions."
+        proof: Carta Policy Brief and Cooley Securities Laws Fundamentals show crossing the inflation-adjusted $12M ceiling (up from $10M) immediately strips the 250-owner 3(c)(1) carve-out (dropping the cap to 100), and exceeding 20% non-qualifying assets voids Section 203(l) VC fund status.
+        src: https://carta.com/policy/issue-brief-qualifying-vc-fund/
+      - id: LAW-486
+        subdomain: erisa_25_percent_vcoc_cliff
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        if: Onboarding self-directed IRAs, corporate pension plans, or ERISA fund-of-funds into Fund I/II closes
+        forbid: "NEVER allow IRAs, private corporate pensions, and other ERISA \"benefit plan investors\" to reach >=25% of any equity class without structuring and maintaining VCOC management rights."
+        instead: Track Benefit Plan Investor ownership below 24.9% of every equity class in subscription docs (blocking excess transfers), or obtain contractual board/observer management rights in >=50% of assets (at cost) to qualify as a VCOC.
+        why: Even a single late-close IRA or private pension check that nudges the class from 24% to 25.1% triggers full ERISA fiduciary status retroactively if VCOC management-rights side letters were not executed from the very first investment.
+        proof: "Proskauer and Cooley ERISA/VCOC guidance confirms hitting >=25% Benefit Plan Investor ownership converts all fund assets into ERISA \"plan assets,\" making standard 20% GP carry and fees prohibited transactions unless >=50% of assets hold exercised VCOC management rights during annual valuation periods."
+        src: https://www.proskauer.com/blog/its-november-11th-do-you-know-when-your-private-investment-funds-vcoc-annual-valuation-period-is
+      - id: LAW-487
+        subdomain: securities_law_12g
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Scaling a Reg CF-backed startup toward $25 million in total assets with 500+ non-accredited investors (or 2,000+ total holders) who originally invested under Reg CF
+        forbid: NEVER let Form C-AR filings lapse or skip retaining an SEC-registered transfer agent once your Reg CF round closes with over 500 non-accredited holders.
+        unless: Total assets remain strictly below $25 million at fiscal year-end or total shareholders of record remain under 500 non-accredited and 2,000 total across all classes.
+        instead: Maintain uninterrupted timely Form C-AR compliance and appoint an SEC-registered transfer agent from closing so your Reg CF securities continuously qualify for the Rule 12g6-1 statutory exemption.
+        why: The Section 12(g) exclusion for Reg CF investors is conditional rather than permanent; a delinquent Form C-AR or missing registered transfer agent strips the exemption and can force premature Exchange Act public-company registration once assets reach $25M.
+        proof: SEC Final Rule (17 CFR §240.12g6-1, 80 FR 71388) and SEC Small Entity Compliance Guide specify the Section 12(g) registration exemption (500 non-accredited / 2,000 total holders at $25M assets) strictly requires current Form C-AR reporting, a registered transfer agent, and <$25M assets.
+        src: https://www.federalregister.gov/documents/2015/11/16/2015-28220/crowdfunding
       - id: LAW-413
         subdomain: post_close_litigation_roi
         tier: A
@@ -3608,6 +4089,33 @@ stages:
         why: Chasing a fraudulent or fleeing seller drains scarce cash and founder bandwidth during the critical first 90 days of crisis stabilization, turning a salvageable turnaround into a fatal liquidity spiral even if you win a paper judgment
         proof: After uncovering Medicaid fraud at Unified Dental Care (-$500k/yr reality vs $1.5M SDE), investor David Dodson walked Jason Jackson through recovery math showing litigation would yield minimal net cash versus turnaround (the seller fled to the Dominican Republic before extradition); focusing on operations grew EBITDA to $2.5M by December 2023.
         src: https://acquiringminds.co/articles/jason-jackson-futaleufu-partners
+      - id: LAW-471
+        subdomain: regulatory_hsr_cfius
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Closing a minority strategic investment from a foreign-parented CVC in critical tech/data/infrastructure or a large late-stage strategic check exceeding HSR size-of-transaction thresholds.
+        forbid: NEVER grant board seats, special information rights, or strategic governance hooks to a foreign-parented CVC or large strategic investor without pre-screening CFIUS and Hart-Scott-Rodino (HSR) filing triggers.
+        unless: Regulatory counsel has cleared HSR/CFIUS applicability in writing and your startup has sufficient cash runway to absorb a multi-month regulatory waiting period before wire close.
+        instead: Keep foreign-parented strategic checks strictly passive (zero board seats, zero special non-public technical data, zero governance/veto rights) to stay outside CFIUS jurisdiction, screen overlapping board seats for Section 8 interlocking-directorate risks, and verify HSR filing timelines before setting closing cash dates.
+        why: Founders treat minority VC checks as frictionless closes, but strategic intent and board governance strip away passive-investor exemptions—triggering statutory waiting periods and mandatory filings that freeze wire disbursement while payroll burns.
+        proof: "Cooley's CVC Primer ('TheFundLawyer') warns that unlike passive financial VCs, strategic investors taking board seats or investing with strategic intent lose the HSR 'solely for investment purposes' exemption above transaction thresholds, trigger interlocking-directorate issues, and expose critical tech/data/infrastructure startups to mandatory CFIUS filings."
+        src: https://thefundlawyer.cooley.com/primer-corporate-venture-capital-funds/
+      - id: LAW-492
+        subdomain: spac_securities_liability
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Preparing registration statements, investor decks, and financial forecasts for a SPAC business combination
+        forbid: DO NOT publish aggressive multi-year revenue projections in a de-SPAC merger filing assuming the Private Securities Litigation Reform Act (PSLRA) safe harbor shields management from securities fraud suits.
+        instead: Subject all de-SPAC financial projections to traditional IPO-grade audit diligence, disclose full underlying growth assumptions and conflicts, and publish standardized tabular net-cash dilution schedules.
+        why: Removing the PSLRA safe harbor places de-SPAC projections under the same strict Section 11/12 liability regime as traditional IPOs, making speculative hockey-stick forecasts an immediate magnet for shareholder class actions and SEC enforcement.
+        proof: "On January 24, 2024, the SEC adopted Final SPAC Rules (Release No. 33-11265, Press Release 2024-8) explicitly amending the 'blank check company' definition to strip the PSLRA safe harbor from SPAC forward-looking statements, mandating tabular dilution disclosures and exposing advisors to statutory underwriter liability."
+        src: https://www.sec.gov/newsroom/press-releases/2024-8
       - id: LAW-113
         subdomain: trial_cross_examination
         tier: A
@@ -4755,6 +5263,48 @@ stages:
         why: US federal injunctions and EU DMA/€1.84B antitrust orders apply only within their respective jurisdictions; shipping un-fenced web checkout flows globally triggers Guideline 3.1.1 rejections and forced 30% margin compression abroad.
         proof: "In November 2024, Apple forced Patreon to implement IAP with a 30% fee on international iOS transactions while allowing mobile web checkout only in the US, even after Judge Gonzalez Rogers found Apple's 27% US link fee in contempt."
         src: https://news.patreon.com/articles/understanding-apple-requirements-for-patreon
+      - id: LAW-466
+        subdomain: securities_compliance
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        if: Accepting a small check from an unaccredited relative, early customer, or advisor during a Regulation D Rule 506(b) or 506(c) raise
+        forbid: DO NOT accept even $1 from an unaccredited friend-and-family investor in a Rule 506(b) SAFE or note round without delivering full Rule 502(b) audited financial disclosures.
+        unless: If the offering qualifies under Regulation CF through an SEC/FINRA-registered portal or Rule 504 with full state-by-state Blue Sky compliance.
+        instead: Keep all Rule 506(b) and 506(c) rounds strictly 100% accredited (or use Regulation CF via a registered funding portal for unaccredited community investors), and if an unaccredited check already cleared, execute a formal state-compliant rescission offer with securities counsel rather than wiring a casual refund.
+        why: "Founders misread Rule 506(b)'s allowance of 'up to 35 sophisticated non-accredited investors' as a free pass for friends and family, overlooking Rule 502(b)'s audited disclosure mandate; an uncured Section 5 violation hands every investor in the round a 1-year federal (2-3+ year state) put option that kills Series A and M&A diligence."
+        proof: "Caunsel's US startup securities guide and Pillsbury Winthrop's rescission treatise document that omitting Rule 502(b) Reg-A-grade audited financials for even 1 non-accredited purchaser in a 506(b) round (or 1 in 506(c)) triggers Section 12(a)(1) absolute rescission rights (100% refund + statutory interest + attorney fees) plus personal 'control person' liability, and an informal refund without a statutory release fails to extinguish claims."
+        src: https://www.caunsel.com/guides/took-money-from-unaccredited-investor-startup-us
+      - id: LAW-478
+        subdomain: sec_howey_integration
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Conducting a private Reg D token pre-sale shortly before or alongside a public ICO or TGE sale whose pooled proceeds fund a common digital ecosystem
+        forbid: DO NOT rely on a Reg D Form D filing for a discounted private token pre-sale when running a contemporaneous or follow-on public token sale for the same asset
+        unless: Private equity financing is strictly separated from a non-fundraising decentralized token distribution where no capital proceeds are solicited from public recipients
+        instead: Separate private equity/SAFE capital raises cleanly in time, instrument, and purpose from decentralized token launches, or restrict token sales strictly to verified exempt channels with full integration separation
+        why: Courts apply the five-factor integration doctrine to merge discounted private pre-sales and public token sales into one unexempted public offering when both finance a single common enterprise and deliver identical fungible tokens, retroactively invalidating Reg D.
+        proof: In SEC v. Kik Interactive Inc. (1:19-cv-05244, SDNY Oct 2020), Kik raised $100M across a Reg D pre-sale and public Kin ICO; the court granted SEC summary judgment ruling both tranches were a single integrated unregistered offering and imposed a $5M civil penalty.
+        src: https://www.sec.gov/newsroom/press-releases/2020-262
+      - id: LAW-488
+        subdomain: reg_a_compliance
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Operating an ongoing Regulation A+ Tier 1 or Tier 2 offering after the SEC has qualified the initial Form 1-A
+        forbid: NEVER alter share prices, increase offered share counts, run delayed/at-the-market sales, or skip annual financial updates during an active Reg A+ offering without SEC post-qualification amendment approval.
+        unless: The change qualifies under narrow Rule 253(g)(2) offering circular supplement rules (e.g., minor non-fundamental updates) verified in writing by SEC securities counsel.
+        instead: Pause sales and file a Form 1-A post-qualification amendment (POS) for SEC review before changing share price or offering size, and calendar ongoing Form 1-K, 1-SA, and 1-U filings from day one.
+        why: A Reg A+ qualification is strictly tied to the exact offering terms and financial vintage approved in Form 1-A; unilateral price/size tweaks or stale >12-month financials void the exemption and trigger direct SEC enforcement penalties.
+        proof: On May 16, 2023 (reported by Crowell & Moring LLP, May 30, 2023), the SEC levied civil penalties of $5,000 to $90,000 against 10 microcap Reg A+ issuers for altering share prices/counts, conducting prohibited delayed/at-the-market offerings, or failing to update annual financials post-qualification.
+        src: https://www.crowell.com/en/insights/client-alerts/sec-levies-civil-penalties-against-10-microcap-companies-for-regulation-a-violations
       - id: LAW-051
         subdomain: debt_collection_disputes
         tier: A
@@ -4955,3 +5505,44 @@ stages:
         why: Skipping the 60-day statutory notice and unilaterally repudiating severance policies converts predictable restructuring costs into multi-year class-action defense fees, back-pay liability, and appellate settlement risk
         proof: "Twitter/X (2022–2025): abruptly laying off ~6,000 employees (>50% of staff) sparked federal/CA WARN Act suits and a $500M severance class action (McMillian v. Musk), ending in an Aug 2025 tentative settlement after a 9th Cir. appeal"
         src: https://www.theguardian.com/technology/2025/aug/22/elon-musk-x-settlement-twitter-employees
+      - id: LAW-481
+        subdomain: market_maker_wash_trading
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Contracting a liquidity provider or market maker to hit exchange daily volume minimums or create artificial chart activity using automated self-trading bots
+        forbid: DO NOT hire or tolerate market makers that execute self-trades or wash trades to fabricate CEX listing volume or CoinMarketCap liquidity metrics
+        instead: Include explicit anti-wash-trading and anti-self-matching covenants in all market-making agreements, audit fills via read-only APIs, and build organic liquidity through legitimate two-sided quoting
+        why: Automated wash trading to fake organic demand constitutes federal wire fraud and market manipulation conspiracy, exposing both the market maker and complicit token issuers to criminal prosecution, asset forfeiture, and exchange delisting.
+        proof: In Oct 2024–2025, DOJ and SEC charged Gotbit and CEO Aleksei Andriunin for millions in automated wash trading (e.g., Saitama, Robo Inu); Gotbit pleaded guilty, forfeited ~$23M in crypto, and Andriunin received a federal prison sentence.
+        src: https://www.justice.gov/usao-ma/pr/cryptocurrency-financial-services-firm-gotbit-and-founder-sentenced-market-manipulation
+      - id: LAW-489
+        subdomain: reg_cf_compliance
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: Preparing Form C disclosures with an early cap table that includes passive 20%+ seed holders, co-founders, or paid crowdfunding marketing agencies/solicitors
+        forbid: "NEVER file Form C for a Reg CF campaign before running formal Rule 503 \"Bad Actor\" background checks on every 20%+ voting shareholder, promoter, and compensated marketer."
+        unless: No exemption exists—Rule 503 disqualification applies strictly unless an explicit SEC waiver is granted prior to offering commencement.
+        instead: Obtain signed Rule 503 Bad Actor Questionnaires and run independent third-party FINRA/SEC/criminal checks (e.g., CrowdCheck) on all officers, directors, 20%+ voting equity holders (as-converted), and paid promoters before launch.
+        why: Rule 503 covers far more than executives; a single undisclosed disqualifying conviction or regulatory bar held by a 20%+ stockholder or paid promoter strips the entire Reg CF safe harbor, turning the raise into an illegal unregistered securities sale.
+        proof: "In its first Reg CF enforcement action (Press Release 2021-182, Sept 20, 2021: Transatlantic Real Estate LLC, 420 Real Estate LLC, TruCrowd Inc.), the SEC charged Robert Shumake and portal CEO Vincent Petrescu after nearly $2M was raised while concealing Shumake's prior mortgage fraud conviction."
+        src: https://www.sec.gov/newsroom/press-releases/2021-182
+      - id: LAW-480
+        subdomain: reg_d_solicitation
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Raising a private SAFT or SAFE + Token Warrant under Regulation D Rule 506(b) while announcing round terms publicly online or delaying Form D filing past 15 days after first sale
+        forbid: NEVER promote a Rule 506(b) private placement on public social channels (X, Telegram, Discord) and DO NOT miss the mandatory 15-calendar-day EDGAR Form D filing deadline
+        unless: Issuer elects Rule 506(c) prior to any solicitation and obtains documented independent verification of accredited status for every purchaser
+        instead: Enforce strict quiet-period rules limiting 506(b) offers to pre-existing substantive relationships and file Form D on EDGAR within 15 days of first sale—or formally elect Rule 506(c) with third-party accreditation verification for 100% of buyers
+        why: Public Discord, Telegram, or X fundraising hype constitutes general solicitation that immediately destroys the Rule 506(b) exemption, while late or omitted Form D filings trigger SEC enforcement penalties and state Blue Sky compliance defaults.
+        proof: SEC Rule 506(b) (17 CFR § 230.506(b)) strictly prohibits general solicitation and Rule 503 mandates EDGAR Form D filing within 15 calendar days of first sale, enforced through SEC Form D failure-to-file penalty sweeps.
+        src: https://www.sec.gov/resources-small-businesses/exempt-offerings/private-placements-rule-506b

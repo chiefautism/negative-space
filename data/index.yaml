@@ -1,49 +1,49 @@
 # negative-space — Compact Always-On Domain Index (<170 lines)
 # Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).
-version: 5.0.0
+version: 5.1.0
 stats:
-  total_walls: 12750
-  code_provable: 3582
-  informal_only: 9168
-  diamond_s3: 2952
-  practitioner_s2: 9708
-  foundational_s1: 90
-  with_unless_boundary: 1104
-  with_instead_escape: 1244
-  multi_source_confirmed: 137
+  total_walls: 13101
+  code_provable: 3674
+  informal_only: 9427
+  diamond_s3: 3107
+  practitioner_s2: 9850
+  foundational_s1: 144
+  with_unless_boundary: 1436
+  with_instead_escape: 1603
+  multi_source_confirmed: 169
   layer0_oracles: 509
   oracle_tools: 36
   domains: 85
   trees: 15
-  unique_urls: 7301
+  unique_urls: 7625
   purged_obvious: 6074
   purged_wikipedia: 1392
 trees:
   - trees/sales.yaml  # 320 walls (60 S3)
-  - trees/fundraising_vc_ma.yaml  # 232 walls (62 S3)
+  - trees/fundraising_vc_ma.yaml  # 490 walls (163 S3)
   - trees/cryptography_math_protocols.yaml  # 444 walls (127 S3)
   - trees/dating_social.yaml  # 112 walls (15 S3)
-  - trees/marketing.yaml  # 206 walls (41 S3)
+  - trees/marketing.yaml  # 208 walls (42 S3)
   - trees/product_ux_design.yaml  # 163 walls (47 S3)
-  - trees/defi_web3_smart_contracts.yaml  # 221 walls (66 S3)
+  - trees/defi_web3_smart_contracts.yaml  # 230 walls (72 S3)
   - trees/databases_storage_internals.yaml  # 322 walls (100 S3)
   - trees/ai_ml_data.yaml  # 276 walls (40 S3)
   - trees/security_opsec.yaml  # 387 walls (89 S3)
-  - trees/law_contracts.yaml  # 396 walls (129 S3)
+  - trees/law_contracts.yaml  # 437 walls (154 S3)
   - trees/investing_trading.yaml  # 212 walls (59 S3)
-  - trees/business_bankruptcy.yaml  # 345 walls (79 S3)
-  - trees/hiring_management.yaml  # 182 walls (36 S3)
+  - trees/business_bankruptcy.yaml  # 349 walls (80 S3)
+  - trees/hiring_management.yaml  # 186 walls (37 S3)
   - trees/programming.yaml  # 249 walls (46 S3)
 oracles: data/oracles.yaml
 pillars:
-  01-computing-and-math:  # Computing, Math & Security (3346 walls | CP:2330 | INF:1016 | S3:871)
+  01-computing-and-math:  # Computing, Math & Security (3355 walls | CP:2333 | INF:1022 | S3:877)
     ai_ml_data: {file: data/domains/ai_ml_data.yaml, n: 276, cp: 175, s3: 40}
     cloud_devops_sre_incidents: {file: data/domains/cloud_devops_sre_incidents.yaml, n: 228, cp: 107, s3: 61}
     compilers_pl_formal_verification: {file: data/domains/compilers_pl_formal_verification.yaml, n: 301, cp: 212, s3: 88}
     cryptography_math_protocols: {file: data/domains/cryptography_math_protocols.yaml, n: 444, cp: 424, s3: 127}
     cyber_social_engineering_fraud: {file: data/domains/cyber_social_engineering_fraud.yaml, n: 91, cp: 11, s3: 24}
     databases_storage_internals: {file: data/domains/databases_storage_internals.yaml, n: 322, cp: 277, s3: 100}
-    defi_web3_smart_contracts: {file: data/domains/defi_web3_smart_contracts.yaml, n: 221, cp: 191, s3: 66}
+    defi_web3_smart_contracts: {file: data/domains/defi_web3_smart_contracts.yaml, n: 230, cp: 194, s3: 72}
     gpu_hpc_distributed_ml_infra: {file: data/domains/gpu_hpc_distributed_ml_infra.yaml, n: 117, cp: 78, s3: 22}
     hardware_embedded_firmware: {file: data/domains/hardware_embedded_firmware.yaml, n: 99, cp: 53, s3: 17}
     math: {file: data/domains/math.yaml, n: 317, cp: 302, s3: 122}
@@ -76,20 +76,20 @@ pillars:
     supply_chain_logistics: {file: data/domains/supply_chain_logistics.yaml, n: 173, cp: 19, s3: 45}
     supply_procurement_vendor_mgmt: {file: data/domains/supply_procurement_vendor_mgmt.yaml, n: 103, cp: 4, s3: 28}
     urban_planning_transport: {file: data/domains/urban_planning_transport.yaml, n: 105, cp: 13, s3: 23}
-  03-business-and-markets:  # Business, Finance, Sales & Law (3142 walls | CP:233 | INF:2909 | S3:795)
-    accounting_audit_forensics_tax: {file: data/domains/accounting_audit_forensics_tax.yaml, n: 207, cp: 8, s3: 69}
+  03-business-and-markets:  # Business, Finance, Sales & Law (3484 walls | CP:322 | INF:3162 | S3:944)
+    accounting_audit_forensics_tax: {file: data/domains/accounting_audit_forensics_tax.yaml, n: 227, cp: 15, s3: 80}
     antitrust_ip_patents_licensing: {file: data/domains/antitrust_ip_patents_licensing.yaml, n: 144, cp: 0, s3: 54}
-    business_bankruptcy: {file: data/domains/business_bankruptcy.yaml, n: 345, cp: 30, s3: 79}
+    business_bankruptcy: {file: data/domains/business_bankruptcy.yaml, n: 349, cp: 31, s3: 80}
     ecommerce_marketplaces_networks: {file: data/domains/ecommerce_marketplaces_networks.yaml, n: 127, cp: 22, s3: 30}
     fashion_textiles_apparel_consumer: {file: data/domains/fashion_textiles_apparel_consumer.yaml, n: 122, cp: 14, s3: 18}
-    fundraising_vc_ma: {file: data/domains/fundraising_vc_ma.yaml, n: 232, cp: 16, s3: 62}
-    hiring_management: {file: data/domains/hiring_management.yaml, n: 182, cp: 5, s3: 36}
+    fundraising_vc_ma: {file: data/domains/fundraising_vc_ma.yaml, n: 490, cp: 93, s3: 163}
+    hiring_management: {file: data/domains/hiring_management.yaml, n: 186, cp: 5, s3: 37}
     hospitality_retail_restaurants: {file: data/domains/hospitality_retail_restaurants.yaml, n: 125, cp: 1, s3: 16}
-    immigration_global_tax_mobility: {file: data/domains/immigration_global_tax_mobility.yaml, n: 93, cp: 0, s3: 35}
+    immigration_global_tax_mobility: {file: data/domains/immigration_global_tax_mobility.yaml, n: 106, cp: 0, s3: 44}
     insurance_actuarial_underwriting: {file: data/domains/insurance_actuarial_underwriting.yaml, n: 150, cp: 30, s3: 43}
     investing_trading: {file: data/domains/investing_trading.yaml, n: 212, cp: 72, s3: 59}
-    law_contracts: {file: data/domains/law_contracts.yaml, n: 396, cp: 1, s3: 129}
-    marketing: {file: data/domains/marketing.yaml, n: 206, cp: 4, s3: 41}
+    law_contracts: {file: data/domains/law_contracts.yaml, n: 437, cp: 5, s3: 154}
+    marketing: {file: data/domains/marketing.yaml, n: 208, cp: 4, s3: 42}
     personal_finance_career: {file: data/domains/personal_finance_career.yaml, n: 118, cp: 7, s3: 17}
     product_ux_design: {file: data/domains/product_ux_design.yaml, n: 163, cp: 4, s3: 47}
     sales: {file: data/domains/sales.yaml, n: 320, cp: 19, s3: 60}

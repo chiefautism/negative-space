@@ -3,11 +3,11 @@ title: Business Models, Unit Economics, Cash Flow & Bankruptcy
 regime: Regime A — Cash Survival & Unit Economics (Contribution Margin, Cash Conversion Cycle, Solvency)
 backbone: Business Model & Margins -> Working Capital & Cash -> Scaling & Expansion -> Debt & Covenants -> Turnaround & Crisis -> Restructuring & Chapter 11
 stats:
-  total: 345
-  diamond_s3: 79
-  code_provable: 30
-  informal_only: 315
-  stpa: {omitted: 110, wrong_regime: 147, bad_timing: 62, overdone: 26}
+  total: 349
+  diamond_s3: 80
+  code_provable: 31
+  informal_only: 318
+  stpa: {omitted: 111, wrong_regime: 149, bad_timing: 63, overdone: 26}
 stages:
   - stage: 01_unit_economics_margins
     title: 1. Unit Economics, Subsidy Illusions & Negative Gross Margin
@@ -786,7 +786,7 @@ stages:
   - stage: 02_working_capital_cash_crunch
     title: 2. Working Capital, Receivables, Inventory & Cash Conversion
     criterion: Minimum 6-12mo Liquidity Runway
-    count: 67
+    count: 68
     diamond_s3: 15
     walls:
       - id: BIZ-196
@@ -1357,6 +1357,20 @@ stages:
         why: Removing rate hedges locks in full downward duration convexity as central banks hike rates, while hyper-connected, uninsured corporate depositors share coordinated communication channels that turn an ordinary capital-raise announcement into an instantaneous electronic run outpacing physical collateral mobilization.
         proof: "Federal Reserve OIG Material Loss Review of SVB (Sep 2023): SVB carried >94% uninsured deposits at year-end 2022 and removed its interest-rate hedges as rates rose; after announcing a $1.8B AFS loss and $2B capital raise on March 8, 2023, customers pulled $42B on March 9 (~25% of $166B deposits) and requested $100B more on March 10, causing FDIC receivership."
         src: https://oig.federalreserve.gov/reports/board-material-loss-review-silicon-valley-bank-sep2023.pdf
+      - id: BIZ-424
+        subdomain: tranche_covenant_cliffs
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: A hardware or EV startup signs a tranched DOE loan or split-tranche late-stage equity round conditioned on strict manufacturing or certification dates.
+        forbid: NEVER rely on milestone-tranched government loans or split-tranche mega-rounds as sole working capital without contingency reserves for schedule slips.
+        unless: All capital tranches are unconditionally committed at closing or backstopped by a binding, non-cancellable credit facility from an anchor strategic.
+        instead: Negotiate cure periods and objective technical buffers into milestone covenants and maintain parallel unencumbered cash or bridge commitments before committing factory OpEx.
+        why: Physical manufacturing and regulatory certification schedules are inherently lumpy; a single 60-day supplier or engineering delay freezes the next cash tranche while fixed factory payroll and tooling burn continue unabated.
+        proof: Fisker Automotive was approved for a $529M DOE ATVM loan, drew $192M, and collapsed into 2013 Chapter 11 after the DOE froze remaining tranches in June 2011 over missed production milestones; Veev similarly collapsed in Nov 2023 after raising $600M when the second tranche of its $400M round fell through.
+        src: https://publicintegrity.org/environment/energy-department-bet-on-fisker-automotive-ends-in-bankruptcy/
       - id: BIZ-056
         subdomain: capex_working_capital_death_spiral
         tier: A
@@ -1659,7 +1673,7 @@ stages:
   - stage: 03_premature_scaling_expansion
     title: 3. Premature Scaling, Geo/Retail Rollout & Overhead Bloat
     criterion: Verified Repeatable Economics Per Cohort/Store
-    count: 34
+    count: 36
     diamond_s3: 6
     walls:
       - id: BIZ-135
@@ -2060,6 +2074,20 @@ stages:
         why: Full vertical integration multiplies fixed overhead and perishable write-offs; raising prices later to repair gross margins collapses retention among customers acquired on subsidized convenience
         proof: Sprig (founded by Gagan Biyani) raised $56.7M from Greylock and Accel to cook and deliver its own meals, failed to make full-stack unit economics work, and shut down in May 2017
         src: https://techcrunch.com/2017/05/26/on-demand-food-startup-sprig-is-shutting-down-today/
+      - id: BIZ-426
+        subdomain: burn_rate_asymmetry
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Running a profitable services business and funneling 80%-90% of free cash flow into a standalone SaaS competing head-on with mega-funded VC rivals
+        forbid: NEVER engage in a feature-parity and paid-ad war against a heavily VC-funded competitor using bootstrapped agency cash flow
+        unless: Your SaaS unit economics achieve self-sustaining organic CAC payback (<3 months) without draining parent-company payroll reserves
+        instead: Carve out a defensible micro-niche the VC giant ignores, set a hard monthly stop-loss cap (<20% of agency profit), or merge/sell early when the funded rival offers to join forces
+        why: Bootstrapped profits cannot match a massive VC war chest in multi-platform engineering and paid acquisition; escalating burn ($20k to $150k/month) starves engineering quality, risks missed payrolls, and compounds opportunity cost into millions lost.
+        proof: "Andrew Wilkinson (MetaLab / Tiny) poured 80%-90% of MetaLab's free cash flow into task app Flow (burn escalating from $20k to $150k/month) to fight VC-backed Asana after declining Dustin Moskovitz's offer to join forces, burning over $10M before shutting Flow down."
+        src: https://www.neverenough.com/essays/i-lit-ten-million-dollars-on-fire-trying-to-compete-with-asana
       - id: BIZ-170
         subdomain: startup_hiring_personal_network
         tier: B
@@ -2084,6 +2112,20 @@ stages:
         why: Interviewers who do not know the hiring manager, role name, or immediate 5 deliverables expose a chaotic, uncoordinated organization with no coherent onboarding or execution plan for your seat.
         proof: "Starfighter co-founder Thomas Ptacek (elptacek) in the Ask HN: Starfighter postmortem thread, recounting interview loops where nobody could answer \"What are the first 5 things you'll have me work on?\" or name the hiring manager."
         src: https://news.ycombinator.com/item?id=37985450
+      - id: BIZ-425
+        subdomain: equity_factory_capex
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: A battery, clean-power, or industrial hard-tech startup wins large customer LOIs and raises capital to build full-scale commercial factories.
+        forbid: NEVER commit commercial-scale gigafactory CapEx or multi-hundred-million-dollar fleet manufacturing before stabilizing pilot-line yield and unit economics.
+        unless: The production process relies entirely on proven, off-the-shelf contract manufacturing lines with verified historical yields.
+        instead: "Prove target yield, scrap rate, and continuous uptime on a modular pilot line ('process is the product') before locking in multi-billion-dollar factory debt and customer delivery penalties."
+        why: Scaling an uncalibrated physical process multiplies scrap costs and fixed depreciation while missed delivery milestones trigger OEM contract cancellations and immediate liquidity exhaustion.
+        proof: Northvolt filed Chapter 11 in Nov 2024 listing ~$5.84B in debt against ~$30M cash after scaling Northvolt Ett amid severe scrap rates and yield misses; Moxion Power burned $110M+ scaling mobile battery fleets and filed Chapter 7 liquidation in 2024.
+        src: https://www.businessinsider.com/ev-battery-maker-northvolt-files-bankruptcy-protection-electric-vehicles-2024-11
       - id: BIZ-415
         subdomain: premature_geographic_scaling
         tier: A
@@ -2101,8 +2143,8 @@ stages:
   - stage: 04_debt_covenants_lbo
     title: 4. Leverage, Floating-Rate Debt, Covenants & Personal Guarantees
     criterion: Interest Coverage > 3x Under Downside
-    count: 61
-    diamond_s3: 16
+    count: 62
+    diamond_s3: 17
     walls:
       - id: BIZ-183
         subdomain: gpu_depreciation_debt_mismatch
@@ -2304,6 +2346,21 @@ stages:
         why: When all acquired brands share a single distribution platform (Amazon FBA) and common inventory/ad systems, platform fee hikes and demand shocks correlate to 1.0 across the portfolio, turning supposed asset diversification into simultaneous collateral impairment.
         proof: Perch accumulated ~$400M in debt ($425M Victory Park Capital facility with Apollo/BlackRock slices) across acquired Amazon brands before a distressed sale to Razor Group wiped out $775M in SoftBank-led equity and impaired senior debt.
         src: https://www.businesstimes.com.sg/companies-markets/banking-finance/apollo-took-loss-zeroed-out-asset-backed-loan-deemed-safe
+      - id: BIZ-427
+        subdomain: rbf_cash_sweep_insolvency
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        if: Funding inventory, ad spend, or operating burn with an RBF or MCA facility that sweeps 8%-20% (or up to 30% weekly cap) of gross top-line sales
+        forbid: DO NOT take top-line revenue-sweep RBF when gross margins are below 50% or use RBF to cover ongoing operating losses
+        unless: Contribution margin after COGS, fulfillment, and CAC comfortably exceeds 3x the top-line sweep percentage even under a 30% ROAS compression stress test
+        instead: Model 180-day cash conversion cycles separately for inventory (60-120 days) vs. ad spend (14-30 days) and restrict RBF strictly to self-liquidating, high-margin (>50% GM) short-cycle deployments
+        why: RBF sweeps deduct a fixed percentage of gross top-line revenue starting day one, blind to bottom-line profit; if COGS or Meta CAC spikes compress net margin to 10%, a 12% top-line sweep consumes 120% of operating cash flow and accelerates cash exhaustion.
+        proof: "Ask-Luca's audit of 148 verified merchant reviews across Clearco, Wayflyer, 8fig, and Uncapped shows 8%-20% top-line sweeps (and Clearco sample offers up to 30% of weekly revenue) wipe out operating cash when ROAS dips or inventory takes 90 days to turn."
+        src: https://ask-luca.com/blogs/revenue-based-financing
       - id: BIZ-330
         subdomain: non_recourse_carveouts
         tier: A

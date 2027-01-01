@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Marketing, Branding & Growth
 focus: Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution
 stats:
-  total: 206
+  total: 208
   code_provable: 4
-  informal_only: 202
-  diamond_s3: 41
+  informal_only: 204
+  diamond_s3: 42
 walls:
   - id: MKT-202
     subdomain: pricing_psychology
@@ -385,6 +385,21 @@ walls:
     why: Top-of-funnel install quality and willingness to enter a paywall differ nearly 3x between iOS and Android, so blended CPI targets systematically overpay for Android installs; yet once an Android user starts a trial, their ~32.5% conversion matches iOS.
     proof: "RevenueCat's State of Subscription Apps shows iOS converts D35 downloads to paid at 2.6% vs 0.9% on Google Play (~2.9x higher), with 66-75% of apps deriving >80% revenue from iOS—yet trial-to-paid conversion is nearly identical (32.6% iOS vs 32.5% Android)."
     src: https://www.revenuecat.com/state-of-subscription-apps
+  - id: MKT-289
+    subdomain: reg_cf_advertising
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_funnels_email_conversion
+    stpa: wrong_regime
+    if: Marketing a live Regulation Crowdfunding campaign on your company homepage, blog, Meta ads, or email newsletters
+    forbid: "NEVER mention your Reg CF raise target, security type, share price, or closing date in promotional website copy or social posts outside the funding portal's communication channel."
+    unless: "The communication occurs strictly inside the registered funding portal's own Q&A/updates channel, or is a pre-filing Rule 206 \"Testing the Waters\" post carrying the mandatory SEC disclaimer before Form C is filed."
+    instead: "Keep promotional ads strictly within SEC Rule 204(b) \"tombstone\" limits (factual company blurb + bare terms + link to portal) and isolate any offering mention to a dedicated landing page linking straight to the portal rather than your main product website."
+    why: "Congress mandated that all Reg CF offering pitches and hype live solely on the registered intermediary's portal; adding enticing investment claims (\"buy stock in our rocket ship\") alongside offering terms outside the portal violates Rule 204 and risks halting the raise."
+    proof: CrowdCheck attorney Andrew Stephenson (https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/) and Fourscore Business Law explain that mentioning any of the 4 Rule 204(b) triggers outside the portal turns your entire product website into an illegal non-compliant securities offer.
+    src: https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/
   - id: MKT-016
     subdomain: early-stage positioning & segmentation
     tier: A
@@ -1463,6 +1478,21 @@ walls:
     why: EU regulators treat professional emails like name@company.com as personal data; scraping visibility-restricted profiles and endlessly resetting retention clocks creates direct statutory fine exposure.
     proof: "France's CNIL fined B2B contact-enrichment provider Kaspr €240,000 for scraping restricted LinkedIn contact data without valid GDPR Art. 6 legal basis ('public availability does not equal free use'), missing transparency notices, and auto-renewing 5-year retention periods."
     src: https://aphaia.co.uk/cnil-imposed-a-fine-of-e240000-on-kaspr-for-multiple-gdpr-violations/
+  - id: MKT-288
+    subdomain: crowdfunding_marketing_cac
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_paid_ads_creative_unit_econ
+    stpa: bad_timing
+    if: Launching paid Meta, Google, or TikTok investor acquisition ads for a live equity crowdfunding campaign with zero prior social proof or founder-led outreach
+    forbid: DO NOT pump cold paid-social ad spend into an empty Reg CF or Reg A+ campaign page assuming e-commerce funnels will convert stranger retail investors.
+    unless: You have verified historical campaign ROAS >5:1 from an identical prior investor cohort and existing social proof on the portal page.
+    instead: Pre-build a reservation waitlist and warm customer/network commitments for 60-90 days so Day 1 closes >20%-30% of your minimum target organically, then scale paid ads only while incremental ROAS stays well above 4x-5x net of portal fees.
+    why: Retail investors will not invest into illiquid private stock on an empty campaign page solely from cold ads; paying 3.5% CTR ad prices without social proof or founder selling drives investor CAC above net capital raised.
+    proof: "Shane Liddell (Smart Crowdfunding, 3,000+ founders advised: https://cfwatchdog.com/why-most-equity-crowdfunding-campaigns-fail-before-they-start/) documented 1,700 paid-ad visitors at 3.5% CTR yielding ZERO conversions without founder outreach; Atlas Rd ($150M raised) and Miso Robotics Form 1-K ($4.13M-$4.99M/yr marketing spend) highlight severe ROAS compression."
+    src: https://atlas-rd.com/blog/part-2-ad-spend/
   - id: MKT-268
     subdomain: pricing_localization
     tier: A

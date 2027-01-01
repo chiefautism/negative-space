@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Hiring, Management & Org Design
 focus: Broken incentives, interview traps, retention killers & org pathologies
 stats:
-  total: 182
+  total: 186
   code_provable: 5
-  informal_only: 177
-  diamond_s3: 36
+  informal_only: 181
+  diamond_s3: 37
 walls:
   - id: ORG-201
     subdomain: stack_ranking_pips
@@ -372,6 +372,21 @@ walls:
     why: Toxic performers impose asymmetric negative externalities—driving quiet quitting and high-performer departures across neighboring teammates—that outweigh their solo output by more than 2-to-1 before legal or PR liabilities even hit
     proof: "Housman & Minor (HBS, 2015) studied 50,000–60,000 workers across 11 firms: avoiding/removing 1 toxic worker saves $12,489 vs. $5,303 gained from hiring a top-1% superstar (>2.3x asymmetry, excluding lawsuits)"
     src: https://news.harvard.edu/gazette/story/2015/11/those-toxic-co-workers/
+  - id: ORG-264
+    subdomain: post_raise_burn_hiring
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
+    if: Executing a reduction in force after post-fundraise overhiring or a market downturn slows revenue growth below plan
+    forbid: NEVER default to mimetic 10-15% headcount cuts when post-raise burn threatens runway instead of modeling a deep single reset to reach default alive or default fundable
+    unless: "A rigorous bottom-up financial model with a true downside 'recession scenario' proves that a 10-15% reduction genuinely achieves cash-flow break-even or >=24 months of runway."
+    instead: "Model a 25-50% cut scenario up front and execute one decisive cut deep enough to secure 24-36 months of runway ('default alive' or 'default fundable') so you can rehire selectively rather than running multiple sequential layoffs"
+    why: Small 10-15% cuts are driven by psychological avoidance rather than unit-economics math. Waiting 6-12 months between sequential layoffs drains the cash buffer needed to survive a market freeze and traps surviving employees in perpetual layoff anxiety, destroying execution velocity.
+    proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com; and Mercury interview, mercury.com/blog/elad-gil) documents how startups copy a mimetic 10-15% layoff band to avoid hard conversations, end up doing 2-3 sequential cuts anyway to reach the real 40-50% adjustment, and burn critical cash between rounds—contrasting this with Airbnb's decisive 25% single COVID cut."
+    src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
   - id: ORG-075
     subdomain: hiring_fairness_metrics
     tier: A
@@ -1049,6 +1064,21 @@ walls:
     why: Executive pattern-matching from an iconic prior employer (Apple luxury retail to discount department stores) fails when customer psychology differs; unpiloted chain-wide rollouts destroy the core cash engine before feedback arrives
     proof: "Ron Johnson at JCPenney (2011–2013): ex-Apple Retail chief eliminated coupons/sales chain-wide without testing; in 17 months he wiped $4.3B–$4.9B in value, lost ~11M customers, cut revenue ~25% (~$1B loss), and triggered a ~20% 1-day stock crash before being fired"
     src: https://repub.eur.nl/pub/77956/
+  - id: ORG-263
+    subdomain: post_raise_burn_hiring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
+    if: Closing a large Seed, Series A, or Series B financing and immediately scaling headcount across sales, marketing, and specialized executives
+    forbid: DO NOT rapidly expand headcount or hire big-company specialists immediately after closing a Seed, Series A, or Series B round ahead of proven product-market fit and repeatable revenue
+    unless: Core unit economics are strongly ROI-positive and proven across multiple cohorts, or contractual enterprise demand already signed requires immediate delivery capacity.
+    instead: "Keep teams lean with high-agency generalists ('gap fillers') until product-market fit and repeatable customer acquisition are proven, matching headcount to historical efficiency benchmarks (5-20 employees per $1M ARR early on) and hiring executives only for the next 12-18 months of scale"
+    why: A large bank balance creates organizational pressure to hire across every function before the business model works. Fixed payroll (e.g., ~$20M/year at 100 staff) cannot be unwound smoothly when revenue growth lags or market multiples contract, converting multi-year runway into forced layoffs and an unfundable burn multiple.
+    proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com) contrasts historical norms of 5-20 employees at $1M ARR with post-raise bubble overhiring where startups with $1M-$2M revenue raised $100M at $1B valuations and hired 100-150 people—citing one startup that reached nearly 400 employees on <$1M revenue before shutting down in 2022—and notes in his Mercury interview that 100 employees drives ~$20M/yr in fixed burn."
+    src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
   - id: ORG-072
     subdomain: llm_resume_screening
     tier: A
@@ -2452,6 +2482,21 @@ walls:
     why: Without continuous transparent feedback and generous severance cushions, a purely subjective retention test convinces employees they are one bad week from termination, suppressing long-term risk-taking
     proof: "Netflix Keeper Test: applied even to 18-year veteran CPO Neil Hunt, the subjective \"fight to keep\" standard drives chronic anxiety and self-protective conformity whenever continuous radical candor breaks down"
     src: https://www.businessinsider.com/netflix-ceo-reed-hastings-used-keeper-test-to-fire-product-chief-2018-10
+  - id: ORG-265
+    subdomain: option_repricing
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
+    if: Deciding how to remediate deeply underwater employee stock options after a down round while preserving founder/investor equity and talent retention
+    forbid: DO NOT execute a straight no-strings option repricing without modeling value transfer or adding retention conditions when valuation may still fall
+    unless: Options are only slightly underwater and imminent growth or a scheduled refresh grant cycle resolves retention without triggering accounting modification charges
+    instead: "Compare straight repricing against an option exchange or a \"premium exercise price\" vesting structure (charging the old higher strike on early exercises until a retention period lapses) to secure retention without re-underwater risk"
+    why: A unilateral strike cut immediately transfers exit proceeds from common and preferred holders to employees without extending vesting, and if the company needs a second down round later, a second repricing severely damages morale and investor trust.
+    proof: "Kyle Westaway (Oct 2026) models 40 employees holding 1,200,000 ISOs repriced from $2.00 to $0.80, showing a $1.50/share sale transfers $840,000 away from founders and investors with zero added lock-in; Latham & Watkins (Feb 2024) notes straight repricings lack retention teeth and details the \"premium approach\" delaying the lower strike until a new service period is met while avoiding tender-offer rules."
+    src: https://www.lw.com/admin/upload/SiteAttachments/Paying-the-Premium-An-Alternate-Approach-to-Repricing-Underwater-Options.pdf
   - id: ORG-242
     subdomain: labor_antitrust
     tier: S
@@ -2540,3 +2585,18 @@ walls:
     why: "Following an unexpected sale announcement with two weeks of invisible absence behind a closed office door reinforces every technician's fear that an aloof outsider took over, forfeiting the critical window to build crew trust before office politics or key-manager exits hit."
     proof: "In Chris Jones's $6M, 35-employee Charlotte foundation repair acquisition, sellers announced the sale abruptly after denying it a month prior; Chris then spent his first two weeks locked in the office transferring fuel cards, alarms, and vendor credit for his new EIN—missing early rapport building before his GM resigned in October 2022 and sales collapsed."
     src: https://acquiringminds.co/articles/chris-jones-foundation-repair
+  - id: ORG-262
+    subdomain: founder_vesting
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
+    if: Incorporating a multi-founder startup and issuing common stock to co-founders prior to raising institutional Venture Capital.
+    forbid: NEVER issue outright unvested-free founder equity without a 4-year vesting schedule and 1-year cliff applied uniformly to every co-founder including the CEO.
+    unless: "A co-founder contributed verifiable, standalone cash capital or hard IP assets valued separately via a distinct arm's-length purchase rather than ongoing sweat equity."
+    instead: Execute Founder Stock Purchase Agreements with standard 4-year monthly vesting and a 1-year cliff for 100% of co-founders at incorporation, paired with timely 83(b) filings.
+    why: "If a co-founder departs in month 6 holding 30%–50% fully vested common stock, the remaining team works for years to enrich a \"dead equity\" holder who can still exercise common voting/information rights and kill future VC interest—causing fatal cap-table paralysis and co-founder lawsuits."
+    proof: "Mark Suster (Both Sides of the Table, \"Why Lawsuits Are On the Rise at Startups\") mandates a 4-year/1-year-cliff schedule for every founder with zero \"special deals,\" echoed by YC Lecture 18 (Kirsty Nathoo & Carolynn Levy) as mandatory pre-VC hygiene."
+    src: https://startupclass.samaltman.com/courses/lec18/

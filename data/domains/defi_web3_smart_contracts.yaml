@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: DeFi, Smart Contracts & MEV
 focus: Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges
 stats:
-  total: 221
-  code_provable: 191
-  informal_only: 30
-  diamond_s3: 66
+  total: 230
+  code_provable: 194
+  informal_only: 36
+  diamond_s3: 72
 walls:
   - id: DEFI-182
     subdomain: evm_lowlevel_call_empty_code
@@ -816,6 +816,54 @@ walls:
     why: Non-atomic manual migrations create a high-noise cover window where insiders can skim reserves, dump tokens, and recycle stolen base-pair liquidity (BNB) into the new shallow pool to manufacture an artificial price spike that lures retail inflows.
     proof: "SEC v. SafeMoon LLC (1:23-cv-08138, paras. 77-87): On May 12, 2021, Smith and Karony removed 14,800 BNB + 963B SFM from LPV1 but added only 13,500 BNB + 867B SFM to LPV2, later withdrew 3.8T SFM + 56,940 BNB (~$68.6M), sold 4.1T SFM for $8.83M, and used 58,221 BNB from LPV1 in timed drips (\"50bnb buy every 5 minutes\") to artificially pump LPV2."
     src: https://www.sec.gov/files/litigation/complaints/2023/comp-pr2023-229.pdf
+  - id: DEFI-383
+    subdomain: token_warrant_dilution
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
+    if: "Issuing token warrants alongside pre-seed or seed SAFEs using a non-dilutable \"Fixed Percentage\" of Total Network Tokens or a 1:1 equity-to-token ratio across multiple financing rounds"
+    forbid: "NEVER grant \"Fixed Percentage\" (non-dilutable) token warrants or 1:1 equity-to-token ratio warrants across multiple pre-TGE SAFE or equity rounds"
+    unless: Single final pre-TGE bridge round where all prior insider, team, and community token pools are already locked and capped
+    instead: "Negotiate a dilutive pro-rata \"Ratio\" warrant of 2:1 or 3:1 (or a bounded Company Reserve finalized pre-TGE) so early investor token shares dilute proportionally as subsequent rounds close"
+    why: A Fixed Percentage warrant acts as a permanent anti-dilution ratchet on the token supply; across Seed and Series A, if DevCo equity dilutes 40% under a 1:1 ratio or fixed-percent warrants, investors consume 40%+ of total tokens, leaving founders, hires, and community incentives squeezed and triggering TGE stalemates.
+    proof: "Hashed Emergent (\"SAFE + Token Warrant: Understanding the Meta, Part 2\", Sep 2025) and a16z Crypto warn Fixed Percentage warrants are predatory: 40% DevCo dilution at a 1:1 ratio leaves ~60% TNT for team and ecosystem vs ~80% TNT under a 2:1 ratio."
+    src: https://hashedem.substack.com/p/safe-token-warrant-understanding
+  - id: DEFI-387
+    subdomain: market_maker_call_options
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
+    if: Lending 1%-5% of token supply to a market maker paired with at-the-money (100% spot) or low-strike call options and no bilateral order-book depth or spread KPIs
+    forbid: NEVER sign a market-maker token loan + low-strike call option deal without strict two-sided quoting SLAs, wallet transparency, and out-of-the-money tiered strike ladders
+    unless: Pure cash-retainer market-making agreement with zero token inventory loan and zero embedded call options
+    instead: Cap loaned inventory tightly, mandate verifiable 2-sided bid/ask depth via read-only exchange APIs, require staggered out-of-the-money call strikes (150%-250%+), or pay transparent monthly cash retainers
+    why: "A market maker holding loaned tokens plus a low-strike call option faces an asymmetric payoff: they can dump borrowed tokens at launch to crash the price and repurchase cheaper to repay the loan, or exercise cheap calls on any pump, wrecking token liquidity."
+    proof: "Movement Labs' Dec 2024 deal via shell Rentech/Web3Port gave control of 66M MOVE (~5% supply), which was dumped within 24 hours for ~$38M profit—triggering Binance offboarding/freeze, Coinbase delisting, and co-founder Rushi Manche's suspension."
+    src: https://decrypt.co/317524/movement-labs-suspends-co-founder-amid-market-maker-controversy
+  - id: DEFI-389
+    subdomain: tokenomics_unlock_overhang
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
+    if: Designing TGE tokenomics with 5%-12% initial circulating supply at a multi-billion FDV derived from escalated private seed/Series A rounds and a 1-year insider cliff
+    forbid: NEVER launch a token at an inflated multi-billion FDV with sub-15% circulating float while back-loading 80%+ of supply into 1-year cliff and linear insider unlocks
+    unless: Protocol generates verified net revenue and programmatic token buybacks large enough to absorb scheduled unlock emissions without net market sell pressure
+    instead: Price private rounds conservatively relative to organic demand, release higher initial float or tie unlocks to price/adoption milestones, and avoid artificial TGE scarcity built to mark up paper FDVs
+    why: Thin initial float produces phantom pricing on tiny order books; launching at 12.3% MC/FDV mathematically requires ~7x the current market cap in fresh net buy inflows just to hold price flat as cliffs expire, causing prolonged post-unlock drawdowns.
+    proof: "Binance Research (\"Low Float & High FDV\", May 2024) found 2024 launches averaged 12.3% MC/FDV with ~$155B in 2024–2030 unlocks requiring ~$80B in fresh demand; Cobie (\"New launches\", May 2024) showed STRK seed up 138x while all public buyers were underwater."
+    src: https://www.binance.com/en/research/analysis/low-float-and-high-fdv-how-did-we-get-here
   - id: DEFI-024
     subdomain: erc20_blocklists
     tier: S
@@ -870,6 +918,36 @@ walls:
     why: An attacker can attach EIP-7702 delegator code to their EOA to batch-loop unlock and withdrawal calls across 1,400+ pools in a single atomic transaction flow, leaving zero block-interval window for manual intervention.
     proof: "DxSale Legacy Locker Exploit (DxSale-20260528): attacker deployed EIP-7702 delegator contracts and executed batch-drain tx 0x16a932b7... at 03:45:50 UTC on May 28, unlocking and draining 1,400+ LP pools in a single transaction flow."
     src: https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20260528-DxSale.json
+  - id: DEFI-384
+    subdomain: saft_vs_safe_warrant
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: bad_timing
+    if: Structuring a pre-seed or seed fundraise as a pure SAFT (Simple Agreement for Future Tokens) without DevCo equity or a token warrant while the product and token design may pivot
+    forbid: DO NOT raise early pre-product seed capital on a standalone SAFT before protocol architecture, tokenomics, and TGE timing are finalized
+    unless: Mature pre-TGE protocol with audited code, finalized tokenomics, and a committed launch timeline priced at an explicit FDV
+    instead: Raise early rounds via a SAFE + Token Warrant with a side letter separating DevCo equity from conditional token rights, reserving standalone SAFTs for mature pre-TGE rounds priced at an explicit FDV
+    why: Standalone SAFTs convey zero DevCo equity and zero corporate governance rights; if the team pivots away from a token or launches a second protocol, SAFT holders have no claim on corporate equity or M&A proceeds, while fixed SAFT allocations compress team and airdrop supply.
+    proof: "Lattice Fund's retrospective study of the 2022 seed cohort (cited in Hashed Emergent Part 2, Sep 2025) found 72% launched on mainnet by 2024 but only 15% launched a token, stranding pure-SAFT structures vs SAFE + Token Warrant hedges."
+    src: https://hashedem.substack.com/p/safe-token-warrant-understanding
+  - id: DEFI-385
+    subdomain: equity_token_value_capture
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: wrong_regime
+    if: Operating a dual DevCo-equity and protocol-token structure where the VC-backed C-Corp extracts interface or wallet fees while the native token receives zero programmatic value accrual
+    forbid: NEVER route core protocol monetization exclusively into DevCo equity via proprietary frontend or API fees while leaving the native token as a fee-less governance asset
+    unless: Time-bounded bootstrap phase where frontend fees strictly fund core security audits under a binding sunset and governance transition plan
+    instead: Eliminate corporate frontend rent extraction and align equity and tokenholders via protocol-level programmatic value sinks (such as fee switches feeding automated token burns) under a DUNA or foundation mandate
+    why: When a corporate DevCo monetizes proprietary interfaces for private equity shareholders while public tokenholders bear market risk with zero cash-flow or burn capture, it creates an irreconcilable fiduciary split that depresses token multiples and triggers community revolt.
+    proof: "Uniswap Labs' proprietary frontend fees vs a fee-less UNI token sparked years of DeFi equity-vs-token value-capture backlash until the Nov 2025 UNIfication proposal cut interface/wallet/API fees to 0%, burned 100M UNI, and turned on 0.05% v2 / 1/4-1/6 v3 protocol fee burns."
+    src: https://blog.uniswap.org/unification
   - id: DEFI-250
     subdomain: liquidation_frontrun_griefing
     tier: A
@@ -1009,6 +1087,21 @@ walls:
     why: Honeypot authors deploy test contracts on mainnet containing intentional compiler/language traps that receive zero real user transactions, skewing false-positive/detection-rate benchmarks if treated as organic contracts.
     proof: Trail of Bits honeypot research found a large minority of mainnet honeypot contracts had zero interactions and likely served as developer testing environments that can skew academic tool effectiveness metrics.
     src: https://github.com/crytic/not-so-smart-contracts/blob/master/honeypots/README.md
+  - id: DEFI-386
+    subdomain: token_warrant_governance
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: overdone
+    if: Drafting a Company Reserve token warrant clause (e.g., 30%-50% of supply) that defers the exact percentage to be set pre-TGE with the consent of lead or top-N equity investors
+    forbid: "DO NOT grant top early equity investors a consent or sign-off right to finalize an unspecified \"Company Reserve\" token percentage prior to TGE"
+    unless: Late-stage Series B/C infrastructure round where institutional leads hold board seats and negotiate explicit launch-gate protective provisions in priced equity charters
+    instead: Define a deterministic allocation formula or let the DevCo board set the Company Reserve within a bounded range unilaterally, limiting investor side letters to MFN parity with strategic CEX carve-outs
+    why: Making TGE tokenomics contingent on top-investor sign-off gives a small subset of early investors legal leverage to block the token launch unless founders shrink community airdrops or expand investor allocations.
+    proof: "Hashed Emergent (\"SAFE + Token Warrant: Understanding the Meta, Part 2\", Sep 2025) documents that requiring top-2 equity investor consent to finalize a 30%-50% Company Reserve legally grants those 2 investors a de facto veto over the TGE."
+    src: https://hashedem.substack.com/p/safe-token-warrant-understanding
   - id: DEFI-180
     subdomain: amm_spot_reserve_flashloan
     tier: S
@@ -2430,6 +2523,36 @@ walls:
     why: Small or expired committees lack full slashable stake guarantees; compromised or stale committee keys can sign arbitrary state roots to a trusting light client.
     proof: "arXiv \"Unconditionally Safe Light Client\" and Ethereum weak-subjectivity analyses detailing sync-committee and stale-checkpoint corruption risks."
     src: https://arxiv.org/html/2405.01459v1
+  - id: DEFI-390
+    subdomain: dao_legal_wrapper_duna
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
+    if: Operating a DAO with token-weighted treasury voting, structured yield products, or service-provider contracting as an unwrapped unincorporated group
+    forbid: NEVER launch an active governance DAO that collects protocol revenue or executes off-chain contracts without wrapping it in a recognized legal entity such as a DUNA
+    unless: Purely immutable, governance-minimized smart contracts with zero upgrade keys, zero treasury, and zero off-chain contracting
+    instead: "Wrap the DAO in a recognized decentralized legal structure (such as Wyoming's DUNA) so the protocol can contract, file taxes, and shield governance participants from personal liability"
+    why: Without an entity wrapper, courts and regulators treat coordinated token-holder governance over commercial protocol revenues as an unincorporated general partnership—exposing founders and active voters to joint-and-several personal liability and SEC enforcement.
+    proof: "Miles Jennings (a16z Crypto, \"Planning for token launches\" / DUNA talks) warns unwrapped DAOs risk general-partnership liability, underscored by the SEC's Dec 2023 $1.7M+ enforcement settlement against BarnBridge DAO and its founders."
+    src: https://www.youtube.com/watch?v=KfdiHHerb1M
+  - id: DEFI-391
+    subdomain: control_based_decentralization
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: bad_timing
+    if: Distributing a token to public users while core founders or a DevCo retain upgrade keys, control protocol parameters, and market ecosystem growth driven by team engineering
+    forbid: "NEVER launch a token publicly claiming \"utility\" while a centralized DevCo retains unilateral admin keys, treasury control, or a team-driven appreciation narrative"
+    unless: Token distribution remains strictly confined to exempt accredited/non-U.S. private placements or SEC registration until operational decentralization is complete
+    instead: Execute verifiable control-based decentralization (renouncing unilateral admin keys, transferring governance to a DUNA-wrapped DAO, and removing central managerial trust dependencies) before public token launch
+    why: "Courts reject \"consumptive utility\" defenses under Howey whenever token buyers depend on a centralized team's ongoing managerial efforts or retainable admin control; public launches prior to decentralization invite fatal Section 5 enforcement."
+    proof: "Miles Jennings (a16z Crypto, \"Launching compliant tokens\") emphasizes eliminating centralized control dependencies before launch, reinforced by SEC v. LBRY (2023), where LBRY lost summary judgment despite token utility and faced a $111,614 penalty (down from $22M sought)."
+    src: https://www.youtube.com/watch?v=hWo5o0_HjGs
   - id: DEFI-091
     subdomain: llm_vulnerability_detection
     tier: A
@@ -3162,6 +3285,21 @@ walls:
     why: Solidity >=0.8.20 emits the Shanghai `PUSH0` (`0x5f`) opcode by default, causing deployment or execution to revert as an invalid opcode on EVM-compatible chains that have not yet activated Shanghai.
     proof: kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsupported-opcodes.md (PUSH0 0x5f Shapella compatibility matrix and cast call --create 0x5f test)
     src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsupported-opcodes.md
+  - id: DEFI-388
+    subdomain: custody_l2_deployment
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
+    if: Sending foundation token loans or TGE tranches to a Gnosis Safe or multi-sig address supplied by a market maker or VC on a new L2 using an Ethereum L1 address string
+    forbid: NEVER disburse token loans or investor allocations to a smart-contract multi-sig address without verifying on-chain bytecode deployment on the exact destination network
+    unless: Transfers directed solely to verified hardware-backed EOAs or multi-sig contracts already deployed and confirmed via on-chain transaction on the target chain
+    instead: Verify non-empty contract bytecode and signer configuration on the target chain and require a signed $1 test-transfer round-trip before transmitting the full token tranche
+    why: Multi-sig wallet addresses generated on L1 do not automatically exist on an L2; sending tokens to an undeployed deterministic CREATE2 address lets an attacker deploy the contract on the destination chain first and seize 100% of the funds.
+    proof: In June 2022, Optimism Foundation transferred a 20M OP market-maker loan to an Ethereum L1 Gnosis Safe address supplied by Wintermute before it was deployed on Optimism L2; an attacker deployed the Safe on L2 first and stole all 20M OP.
+    src: https://forklog.com/en/unknown-hacker-steals-20-million-op-tokens-due-to-wintermutes-market-maker-error/
   - id: DEFI-372
     subdomain: inheritance_storage_layout
     tier: B

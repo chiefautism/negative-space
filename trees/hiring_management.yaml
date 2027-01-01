@@ -3,16 +3,16 @@ title: Hiring, Incentives, Org Design & Executive Management
 regime: Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)
 backbone: Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations
 stats:
-  total: 182
-  diamond_s3: 36
+  total: 186
+  diamond_s3: 37
   code_provable: 5
-  informal_only: 177
-  stpa: {omitted: 62, wrong_regime: 62, bad_timing: 37, overdone: 21}
+  informal_only: 181
+  stpa: {omitted: 64, wrong_regime: 63, bad_timing: 38, overdone: 21}
 stages:
   - stage: 01_hiring_interviews_selection
     title: 1. Hiring Signals, Interviews, References & Executive Hires
     criterion: 90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius
-    count: 44
+    count: 45
     diamond_s3: 6
     walls:
       - id: ORG-216
@@ -150,6 +150,20 @@ stages:
         why: "A major share of apparent individual stardom is actually firm-specific infrastructure—proprietary tooling, brand distribution, and deep specialist support—which fails to port, creating a multi-year performance collapse and a winner's-curse overpayment."
         proof: "Groysberg & Nanda (2004, Econometric Society) / Groysberg, Lee, & Nanda (2008, Management Science; panel of Wall Street analysts 1988–1996): star performers who switch employers experience an immediate decline in performance persisting for at least 5 years, steepest when moving downward to lower-capability firms."
         src: https://ideas.repec.org/p/ecm/nawm04/465.html
+      - id: ORG-263
+        subdomain: post_raise_burn_hiring
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: Closing a large Seed, Series A, or Series B financing and immediately scaling headcount across sales, marketing, and specialized executives
+        forbid: DO NOT rapidly expand headcount or hire big-company specialists immediately after closing a Seed, Series A, or Series B round ahead of proven product-market fit and repeatable revenue
+        unless: Core unit economics are strongly ROI-positive and proven across multiple cohorts, or contractual enterprise demand already signed requires immediate delivery capacity.
+        instead: "Keep teams lean with high-agency generalists ('gap fillers') until product-market fit and repeatable customer acquisition are proven, matching headcount to historical efficiency benchmarks (5-20 employees per $1M ARR early on) and hiring executives only for the next 12-18 months of scale"
+        why: A large bank balance creates organizational pressure to hire across every function before the business model works. Fixed payroll (e.g., ~$20M/year at 100 staff) cannot be unwound smoothly when revenue growth lags or market multiples contract, converting multi-year runway into forced layoffs and an unfundable burn multiple.
+        proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com) contrasts historical norms of 5-20 employees at $1M ARR with post-raise bubble overhiring where startups with $1M-$2M revenue raised $100M at $1B valuations and hired 100-150 people—citing one startup that reached nearly 400 employees on <$1M revenue before shutting down in 2022—and notes in his Mercury interview that 100 employees drives ~$20M/yr in fixed burn."
+        src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
       - id: ORG-005
         subdomain: cofounder_matching_vetting
         tier: A
@@ -573,7 +587,7 @@ stages:
   - stage: 02_incentives_comp_metrics
     title: 2. Incentives, Comp Plans, Goodharting & Cobra Effects
     criterion: Aligned Metric-Outcome Incentives
-    count: 28
+    count: 29
     diamond_s3: 11
     walls:
       - id: ORG-201
@@ -944,6 +958,20 @@ stages:
         why: "Under Goodhart's Law, linking survival-level penalties to an unverified proxy metric guarantees employees will manufacture the metric rather than real value once quotas exceed natural customer demand"
         proof: "Wells Fargo (\"Gr-Eight\" cross-selling program): unachievable daily account quotas led frontline bankers to open >3 million unauthorized fake accounts using forged signatures, resulting in 5,300+ employee firings and senior executive ousters"
         src: https://corpgov.law.harvard.edu/2019/02/06/the-wells-fargo-cross-selling-scandal-2/
+      - id: ORG-262
+        subdomain: founder_vesting
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: Incorporating a multi-founder startup and issuing common stock to co-founders prior to raising institutional Venture Capital.
+        forbid: NEVER issue outright unvested-free founder equity without a 4-year vesting schedule and 1-year cliff applied uniformly to every co-founder including the CEO.
+        unless: "A co-founder contributed verifiable, standalone cash capital or hard IP assets valued separately via a distinct arm's-length purchase rather than ongoing sweat equity."
+        instead: Execute Founder Stock Purchase Agreements with standard 4-year monthly vesting and a 1-year cliff for 100% of co-founders at incorporation, paired with timely 83(b) filings.
+        why: "If a co-founder departs in month 6 holding 30%–50% fully vested common stock, the remaining team works for years to enrich a \"dead equity\" holder who can still exercise common voting/information rights and kill future VC interest—causing fatal cap-table paralysis and co-founder lawsuits."
+        proof: "Mark Suster (Both Sides of the Table, \"Why Lawsuits Are On the Rise at Startups\") mandates a 4-year/1-year-cliff schedule for every founder with zero \"special deals,\" echoed by YC Lecture 18 (Kirsty Nathoo & Carolynn Levy) as mandatory pre-VC hygiene."
+        src: https://startupclass.samaltman.com/courses/lec18/
   - stage: 03_org_design_conway_scale
     title: "3. Org Design, Span of Control, Conway's Law & Reorgs"
     criterion: Decision Latency, Zero Bureaucratic Gridlock
@@ -1827,7 +1855,7 @@ stages:
   - stage: 05_retention_burnout_attrition
     title: 5. Key-Person Retention, Equity Refresh & Toxic High-Performers
     criterion: Regrettable Attrition < 5%
-    count: 17
+    count: 18
     diamond_s3: 5
     walls:
       - id: ORG-198
@@ -2040,6 +2068,20 @@ stages:
         why: Even among VC-backed startups that survive early screening, co-founder attrition accelerates sharply between years 1 and 7, leaving untracked cap tables exposed to dead-weight equity precisely during Series A/B dilution.
         proof: "Carta's longitudinal dataset tracking VC-backed startups shows 23%-25% experience a co-founder departure by year 3-4 and 30%-35%+ by years 5-7, while median founding team ownership dilutes to 56% at Seed and 36% by Series A, leaving zero margin for dead equity."
         src: https://community.carta.com/c/blogs-thought-leadership/will-your-cofounder-leave
+      - id: ORG-265
+        subdomain: option_repricing
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        if: Deciding how to remediate deeply underwater employee stock options after a down round while preserving founder/investor equity and talent retention
+        forbid: DO NOT execute a straight no-strings option repricing without modeling value transfer or adding retention conditions when valuation may still fall
+        unless: Options are only slightly underwater and imminent growth or a scheduled refresh grant cycle resolves retention without triggering accounting modification charges
+        instead: "Compare straight repricing against an option exchange or a \"premium exercise price\" vesting structure (charging the old higher strike on early exercises until a retention period lapses) to secure retention without re-underwater risk"
+        why: A unilateral strike cut immediately transfers exit proceeds from common and preferred holders to employees without extending vesting, and if the company needs a second down round later, a second repricing severely damages morale and investor trust.
+        proof: "Kyle Westaway (Oct 2026) models 40 employees holding 1,200,000 ISOs repriced from $2.00 to $0.80, showing a $1.50/share sale transfers $840,000 away from founders and investors with zero added lock-in; Latham & Watkins (Feb 2024) notes straight repricings lack retention teeth and details the \"premium approach\" delaying the lower strike until a new service period is met while avoiding tender-offer rules."
+        src: https://www.lw.com/admin/upload/SiteAttachments/Paying-the-Premium-An-Alternate-Approach-to-Repricing-Underwater-Options.pdf
       - id: ORG-250
         subdomain: conduct_immunity
         tier: S
@@ -2056,8 +2098,8 @@ stages:
   - stage: 06_firing_pip_layoffs
     title: 6. Underperformance, Firing Delays, Layoffs & Legal Hygiene
     criterion: Fast Clean Exits, Zero Morale Contagion
-    count: 26
-    diamond_s3: 6
+    count: 27
+    diamond_s3: 7
     walls:
       - id: ORG-194
         subdomain: contract_loss_warn_act_trap
@@ -2115,6 +2157,20 @@ stages:
         why: Sellers who abruptly demand the removal of a specific bookkeeper or accounting clerk post-close are frequently attempting to silence the one insider who witnessed pre-close WIP manipulation, off-book payouts, or revenue padding.
         proof: "One month into Justin Willess's $8.5M Northern Virginia construction acquisition, the sellers demanded he fire a specific accounting employee and copy them on all emails; Justin refused, and that employee later revealed she had been instructed pre-sale to strip losing jobs from the WIP report—confirming gross margins were 30% vs. 39% pro forma (~$1M lost profit)—while becoming one of his best workers."
         src: https://acquiringminds.co/articles/justin-willess-construction-business
+      - id: ORG-264
+        subdomain: post_raise_burn_hiring
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Executing a reduction in force after post-fundraise overhiring or a market downturn slows revenue growth below plan
+        forbid: NEVER default to mimetic 10-15% headcount cuts when post-raise burn threatens runway instead of modeling a deep single reset to reach default alive or default fundable
+        unless: "A rigorous bottom-up financial model with a true downside 'recession scenario' proves that a 10-15% reduction genuinely achieves cash-flow break-even or >=24 months of runway."
+        instead: "Model a 25-50% cut scenario up front and execute one decisive cut deep enough to secure 24-36 months of runway ('default alive' or 'default fundable') so you can rehire selectively rather than running multiple sequential layoffs"
+        why: Small 10-15% cuts are driven by psychological avoidance rather than unit-economics math. Waiting 6-12 months between sequential layoffs drains the cash buffer needed to survive a market freeze and traps surviving employees in perpetual layoff anxiety, destroying execution velocity.
+        proof: "Elad Gil ('Changing Times, Or Why Is Every Layoff 10-15%?', blog.eladgil.com; and Mercury interview, mercury.com/blog/elad-gil) documents how startups copy a mimetic 10-15% layoff band to avoid hard conversations, end up doing 2-3 sequential cuts anyway to reach the real 40-50% adjustment, and burn critical cash between rounds—contrasting this with Airbnb's decisive 25% single COVID cut."
+        src: https://blog.eladgil.com/p/changing-times-or-why-is-every-layoff
       - id: ORG-065
         subdomain: erisa_plan_request_penalty_trap
         tier: A

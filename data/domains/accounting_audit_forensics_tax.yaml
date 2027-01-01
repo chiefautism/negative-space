@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 207
-  code_provable: 8
-  informal_only: 199
-  diamond_s3: 69
+  total: 227
+  code_provable: 15
+  informal_only: 212
+  diamond_s3: 80
 walls:
   - id: ACCT-263
     subdomain: venture_debt_service_solvency
@@ -22,6 +22,62 @@ walls:
     why: Unlike equity, venture debt carries hard amortization schedules, MAC clauses, and senior liquidation priority—so when equity markets freeze, debt service drains remaining cash and forces an abrupt creditor-driven shutdown or asset seizure.
     proof: Both Bench Accounting ($65.4M in liabilities, >$51M owed to National Bank of Canada vs. $2.8M cash at Dec 2024 collapse) and Plastiq (missed interest on $43M debt leading to May 2023 Chapter 11) collapsed rapidly once equity raises stalled under senior debt obligations.
     src: https://techcrunch.com/2025/02/05/bench-burned-through-135-million-before-shutting-down/
+  - id: ACCT-268
+    subdomain: qsbs_irc_1202
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A C-corporation conducts a company-funded tender offer, founder buyback, or share repurchase around a primary equity issuance.
+    forbid: "DO NOT execute company-funded share redemptions exceeding >2% of a shareholder's stock (and >$10,000) within 2 years before or after their issuance, or >5% of total corporate stock value within 1 year before or after any new QSBS issuance."
+    unless: "The repurchase falls under Treas. Reg. §1.1202-2(d) disregarded exceptions (termination of an employee/director's services, death, disability, mental incompetency, or divorce) or remains at or below $10,000 / 2%."
+    instead: Structure founder and employee liquidity as direct third-party stock purchases by investors rather than corporate redemptions, or restrict company buybacks to Treas. Reg. §1.1202-2(d) disregarded terminations, death, disability, or divorce.
+    why: Under IRC §1202(c)(3) and Treas. Reg. §1.1202-2, redemptions crossing the 2%/$10,000 individual 4-year window or 5% corporate-wide 2-year window retroactively disqualify newly issued shares as disguised bailouts, wiping out the 100% federal capital gains exclusion.
+    proof: IRC §1202(c)(3) and Treas. Reg. §1.1202-2 statutory thresholds (2%/$10,000 individual 4-year test and 5% corporate-wide 2-year blackout window) documented by M. Baker Tax Law and Holland & Knight.
+    src: https://www.law.cornell.edu/cfr/text/26/1.1202-2
+  - id: ACCT-269
+    subdomain: qsbs_irc_1202
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A startup with significant prior cash or tax-basis assets raises a large Series B/C equity round that pushes aggregate gross assets past the statutory QSBS threshold at closing.
+    forbid: DO NOT close a single-tranche equity financing whose incoming cash plus existing adjusted tax-basis assets exceeds the $50M historical (or $75M post-OBBBA 2025) IRC §1202(d)(1) gross-asset ceiling immediately after issuance.
+    unless: The company raises non-equity debt that does not constitute a stock issuance, or the equity tranche closes before aggregate cash plus tax-basis assets exceed the statutory $50M/$75M cap.
+    instead: Split the equity financing so an initial tranche closes strictly below the $50M/$75M aggregate gross-asset limit and obtain a pre-closing adjusted tax-basis balance sheet certification before wiring the mega-round.
+    why: IRC §1202(d)(1)(B) tests aggregate gross assets both before and immediately after the stock issuance using cash plus adjusted tax basis; once a closing wire pushes assets over $50M ($75M post-OBBBA 2025), that entire round and all future issuances permanently lose QSBS status.
+    proof: IRC §1202(d)(1) before-and-immediately-after aggregate gross-assets test ($50M historical cap; $75M cap enacted July 2025 under the One Big Beautiful Bill Act) analyzed by Cooley LLP and Cooley GO.
+    src: https://www.cooley.com/news/insight/2025/2025-07-11-the-one-big-beautiful-bill-act-expands-qsbs-benefits
+  - id: ACCT-278
+    subdomain: early_exercise_83b_amt
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: An employee exercises Incentive Stock Options (early or vested) after the 409A FMV has climbed substantially above the strike price without simultaneous cash liquidity.
+    forbid: DO NOT exercise ISOs carrying a large 409A-to-strike spread and hold illiquid shares across December 31 without modeling your cash AMT liability and downside bankruptcy risk.
+    unless: The exercised ISO shares are sold in a disqualifying disposition within the same calendar year, eliminating the AMT preference adjustment, or the spread stays within the annual AMT exemption.
+    instead: Exercise ISOs only when the spread is near zero or inside modeled AMT exemption headroom (Compound / Secfi), or execute a same-calendar-year disqualifying disposition or tender sale to cover taxes.
+    why: "An 83(b) election does not prevent Alternative Minimum Tax on ISOs; the exercise spread is taxed immediately as AMT income in cash, and if the stock later crashes—as in Merlo v. Commissioner—the capital loss cannot be carried back to refund the prior year's AMT bill."
+    proof: "Merlo v. Commissioner, 126 T.C. 205, aff'd 492 F.3d 618 (5th Cir. 2007) ($9,225 exercise on $1.07M Exodus Communications FMV triggered unrefundable AMT after bankruptcy) and Carta / Compound AMT guides."
+    src: https://caselaw.findlaw.com/court/us-5th-circuit/1311045.html
+  - id: ACCT-282
+    subdomain: delaware_franchise_tax
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A Delaware C-corp startup has authorized millions of shares (e.g., 10,000,000) and receives its annual franchise tax notice due March 1
+    forbid: "NEVER pay Delaware's default Authorized Shares Method franchise tax bill or miss the March 1 annual report deadline ahead of a financing."
+    unless: The corporation has an unusually high ratio of total gross assets to issued shares where Authorized Shares actually yields a lower bill than Assumed Par Value Capital.
+    instead: "Recalculate the tax online using Delaware's Assumed Par Value Capital Method using IRS Form 1120 Schedule L gross assets and issued shares before paying by March 1 to preserve Delaware Good Standing."
+    why: Delaware defaults to taxing authorized share count ($250 for the first 10,000 plus $85 per additional 10,000 shares, up to $200,000), generating $85,000+ shock bills for cash-poor startups; leaving it unpaid or late strips Good Standing, which blocks Series A closing certificates.
+    proof: "Clerky and Kruze Consulting document that for a startup with 10,000,000 authorized shares, 5,000,000 issued shares, and $50,000 gross assets, Delaware's default Authorized Shares Method bills $85,165 ($250 + 999 x $85), whereas the Assumed Par Value Capital Method drops the tax to the $400 minimum."
+    src: https://help.clerky.com/article/2796-calculate-delaware-franchise-tax
   - id: ACCT-043
     subdomain: litigation_contingency_footnote_bankruptcy_lag
     tier: S
@@ -725,6 +781,20 @@ walls:
     why: Landing an anchor enterprise customer often pushes that single buyer above the 30% concentration ceiling, causing every dollar above the cap to be excluded from the eligible borrowing base. The supplier must fund raw materials and fulfillment costs for the large order upfront while receiving zero incremental factoring liquidity, inducing a cash crunch during rapid top-line expansion.
     proof: Standard commercial factoring agreements enforce single-debtor concentration caps (e.g., 30% of ledger), automatically stripping excess exposure (such as 20% of total AR when one customer reaches 50% of sales) as ineligible for cash advances.
     src: https://fundingsolutions.co.uk/finance-guides/guides/invoice-finance-concentration-limit/
+  - id: ACCT-279
+    subdomain: early_exercise_83b_amt
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A startup issues a large ISO grant whose aggregate grant-date FMV exceeds $100,000 and makes the entire unvested grant early-exercisable on Day 1.
+    forbid: DO NOT structure a >$100,000-FMV ISO grant as 100% immediately early-exercisable in Year 1 without splitting the excess into NSOs or warning the grantee of immediate tax conversion.
+    unless: The company intentionally splits the excess over $100,000 into NSOs and notifies the grantee of immediate ordinary-income and payroll-withholding exposure upon exercise.
+    instead: Cap early-exercisable ISOs at $100,000 of grant-date FMV per calendar year (splitting any excess into explicit NSOs with clear tax disclosures) so employees do not trigger unintended ordinary-income withholding.
+    why: Under IRC §422(d), at most $100,000 of grant-date FMV of ISOs can become first exercisable in a calendar year; allowing Day-1 early exercise on the full grant accelerates exercisability into Year 1, automatically converting the excess over $100,000 into NSOs subject to immediate ordinary income and payroll tax on any spread.
+    proof: "IRC §422(d) $100,000 annual exercisability limit analyzed by Cooley GO (\"Early-Exercisable Stock Options: What You Need to Know\") and Legal 500 (\"Early ISO Exercise: Not the Incentive You Think It Is\")."
+    src: https://www.cooleygo.com/early-exercisable-stock-options-what-you-need-to-know/
   - id: ACCT-108
     subdomain: irs_transcript_reconciliation
     tier: A
@@ -782,6 +852,84 @@ walls:
     why: Free-option token loans let market makers act as undisclosed distribution conduits to retail buyers while carrying zero downside risk, dumping supply into hyped markets and triggering statutory underwriter liability.
     proof: "SEC Order 33-11349 (Dec 20, 2024): From Nov 2019 to May 2022, Tai Mo Shan took LUNA token loans from Terraform with options to return at no cost or buy at a discount, then rapidly resold LUNA on U.S. platforms—acting as an unregistered statutory underwriter under Sections 5(a)/(c) and paying $73.45M disgorgement plus $36.73M penalty."
     src: https://www.sec.gov/files/litigation/admin/2024/33-11349.pdf
+  - id: ACCT-270
+    subdomain: qsbs_irc_1202
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A venture-backed C-corporation older than 2 years holds a large unspent cash balance from prior rounds or parks treasury funds in non-working-capital assets.
+    forbid: DO NOT allow cash and investment reserves held beyond 2 years of corporate existence to exceed 50% of total assets without qualifying R&D/working-capital needs, nor hold >10% in non-subsidiary portfolio stock or real estate.
+    unless: The corporation is still within its first 2 years of existence, during which IRC §1202(e)(6) does not cap working capital at 50% of assets.
+    instead: Maintain board-documented 2-year working capital and R&D deployment budgets and audit the IRC §1202(e)(1) 80% active-business asset ratio quarterly with startup tax counsel.
+    why: Under IRC §1202(e)(1) and §1202(e)(6), at least 80% of corporate assets must be used in an active qualified business; after 2 years of existence, working capital counting as active is capped at 50% of total assets, so excess idle cash silently breaks QSBS eligibility.
+    proof: "IRC §1202(e)(1) 80% active-business test and §1202(e)(6) post-2-year 50% working-capital cap detailed in Cooley LLP's QSBS Cheat Sheet."
+    src: https://www.cooley.com/-/media/cooley/pdf/qualified-small-business-stock-cheat-sheet.pdf?rev=58148a401a7a4942860bbd68c6d3c52e&hash=E630353EB2DEE8D3E090EE98ACB34148
+  - id: ACCT-274
+    subdomain: irc_409a_valuation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Founders or early employees sell common shares to secondary buyers at or near preferred-round pricing while the company still relies on low-strike options to recruit.
+    forbid: DO NOT execute direct common-stock secondary sales at preferred-like prices without modeling the mandatory 409A market-transaction weighting impact on employee option strike prices.
+    unless: The company is late-stage and transitioning employee compensation from stock options to RSUs, or the secondary is a one-off de minimis transfer appropriately discounted by appraisers.
+    instead: Model the secondary price impact with your 409A provider (Carta) and counsel before closing, and use structured tender offers or pre-established FF Preferred rather than ad-hoc common sales near preferred price.
+    why: Under AICPA valuation standards and IRC §409A, orderly secondary sales in common stock serve as direct market evidence of common FMV that appraisers must weight heavily against the OPM backsolve, spiking the 409A strike price and destroying recruiting equity upside.
+    proof: "Carta (\"The impact of a secondary transaction on your next 409A valuation is changing\") and Cooley GO / ASL CPA analyses showing 25%–80% common-to-preferred OPM discounts collapse when common trades near preferred pricing."
+    src: https://carta.com/blog/the-impact-of-a-secondary-transaction-on-your-next-409a-valuation-is-changing/
+  - id: ACCT-275
+    subdomain: irc_409a_valuation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A pre-IPO startup grants options in the 12–18 months before filing an S-1 using low 409A strike prices that diverge sharply from secondary trades or expected IPO pricing.
+    forbid: DO NOT rely solely on aggressive tax-oriented 409A valuations for GAAP ASC 718 equity expensing during the 12–18 months preceding an IPO without bridging to IPO probability models.
+    unless: The company has no IPO or public merger planned within 18–24 months and no active secondary pricing exists above 409A FMV.
+    instead: Transition to Probability-Weighted Expected Return Method (PWERM) appraisals and contemporaneous ASC 718 vs. 409A audit-bridge memos with Big 4 auditors 12–18 months before S-1 filing.
+    why: "SEC examiners scrutinize pre-IPO \"cheap stock\" grants made below the S-1 filing range; if auditors disallow the low 409A for GAAP ASC 718 expense, the company must record massive retroactive non-cash compensation charges, restate earnings, and stall its IPO."
+    proof: "Cooley GO (\"25 Considerations in Preparing for an IPO\") documenting SEC \"cheap stock\" review triggers that force retroactive stock-based compensation restatements when pre-IPO grants underprice IPO trajectories."
+    src: https://www.cooleygo.com/25-considerations-preparing-ipo/
+  - id: ACCT-280
+    subdomain: early_exercise_83b_amt
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: An employee early-exercises unvested options with a positive spread, pays cash strike plus AMT or income tax, and later departs or is terminated before vesting completes.
+    forbid: DO NOT early-exercise unvested options carrying material cash tax liabilities unless you have high conviction you will remain at the company through the vesting cliff and schedule.
+    unless: The spread at early exercise is $0.00 (zero tax triggered) and the strike price outlay is negligible relative to personal savings.
+    instead: Early-exercise only vested tranches or near-zero-spread grants, and verify repurchase pricing (lower of original cost or current FMV) and non-refundable tax rules before wiring exercise funds.
+    why: Upon departure before vesting completes, the company repurchases unvested early-exercised shares at the original exercise price (or lower FMV), forfeiting all upside while the IRS issues zero refund for AMT or income taxes already paid on the unvested shares.
+    proof: Carta 2022 Employee Stock Options Report (showing 11.8% vs. 2.2% cliff exercise rates, 23% citing unaffordable exercise/tax costs, 18% citing high financial risk, and 85% using 90-day PTEPs) and Carta Early Exercise Guide.
+    src: https://carta.com/data/2022-employee-stock-options-report/
+  - id: ACCT-281
+    subdomain: founder_secondary_liquidity
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: A founder wants to sell early shares at the incoming VC preferred stock price during a financing round without pre-existing Founders Preferred (FF) stock.
+    forbid: "DO NOT have the corporation repurchase a founder's vanilla common stock at the preferred VC round price without proper tax/charter structuring, nor assume standard Clerky charters include FF Preferred conversion mechanics."
+    unless: The founder sells standard common stock in a formal company-administered tender offer with pre-modeled 409A impact and tax counsel sign-off.
+    instead: Establish Series FF (Founders Preferred) stock at incorporation via specialized counsel (Cooley) if planned, or structure direct investor-to-founder common sales with pre-cleared 409A and compensation-tax review.
+    why: "If a company buys back a founder's regular common stock above 409A FMV at the VC preferred price, the IRS can recharacterize the spread as ordinary wage compensation subject to payroll tax and §409A scrutiny, while direct common sales at preferred prices spike the employee 409A strike price."
+    proof: "Clerky Handbook (\"FF Preferred\") and ASL CPA / M. Baker Tax Law analyses explaining why Sean Parker's Founders Fund FF Stock avoids IRS wage-spread recharacterization and 409A disruption that hits vanilla common buybacks."
+    src: https://handbooks.clerky.com/startup-incorporation/notes/ff-preferred
+  - id: ACCT-287
+    subdomain: section_280g_parachute_payments
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Structuring executive severance, transaction bonuses, or single/double-trigger equity acceleration ahead of a startup acquisition
+    forbid: DO NOT wait until final M&A closing week to model IRC Section 280G change-of-control acceleration or skip the >75% private-company stockholder cleansing vote.
+    unless: "All executives' total change-of-control compensatory payments remain strictly below 3x their 5-year average base compensation (or the company has no change-in-control acceleration/bonuses)."
+    instead: Run a Section 280G golden-parachute calculation at the M&A term-sheet stage and obtain a Section 280G(b)(5) cleansing vote (>75% of disinterested voting shares with full disclosure) before closing.
+    why: Founders assume golden-parachute rules apply only to public-company CEOs; in reality, accelerated option/stock vesting in a startup exit easily crosses the 3x base-amount cliff on low founder salaries, triggering a 20% excise tax and lost corporate deductions that force closing delays or purchase-price cuts.
+    proof: "ABA Business Law Today (and Cooley GO's M&A Term Sheet guide) details that change-of-control payments equaling or exceeding 3x a disqualified individual's 5-year average compensation ('base amount') trigger a 20% personal excise tax under Section 4999 and disallow the corporation's tax deduction under Section 280G unless cleansed by a >75% private-company shareholder vote."
+    src: https://businesslawtoday.org/2021/09/code-section-280g-issues-in-private-and-public-company-deals-pitfalls-in-practice/
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -832,6 +980,34 @@ walls:
     why: If per-customer human labor and onboarding costs approach or exceed flat subscription fees, adding new ARR linearly expands operating losses and debt load rather than generating operating leverage.
     proof: Bench Accounting grew revenue to ~$49M but burned ~$135M from 2012 to December 2024 because human bookkeeper costs crushed unit economics; Canadian insolvency filings revealed $65.4M in liabilities (including >$51M owed to National Bank of Canada) against only $2.8M in cash.
     src: https://techcrunch.com/2025/01/16/failed-fintech-startup-bench-racked-up-over-65-million-in-debt-documents-reveal/
+  - id: ACCT-283
+    subdomain: cash_vs_accrual_gaap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A subscription or invoiced startup collecting multi-month upfront contracts or billing on Net 30 terms prepares financials for VC due diligence
+    forbid: NEVER present cash-basis P&L statements as GAAP financials or recognize upfront annual SaaS cash receipts as single-month revenue in an investor data room.
+    unless: The company is pre-revenue or strictly bootstrapped with instantaneous point-of-sale transactions and zero subscriptions, deferred revenue, or Net-terms invoicing.
+    instead: Transition to accrual-basis GAAP accounting before diligence, recognizing subscription revenue ratably over the contract term and booking unearned prepayments as deferred revenue on the balance sheet.
+    why: Cash-basis accounting ties revenue and expenses to bank-account timing rather than economic delivery, manufacturing artificial spikes and troughs in MoM growth, ARR, and burn that immediately fail institutional GAAP diligence checks.
+    proof: "Kruze Consulting demonstrates that booking a $12,000 upfront 12-month SaaS contract (Jan 1) on cash-basis creates a false $12,000 January revenue spike and $0 in Feb-Dec, distorting ARR and growth rates versus GAAP accrual's $1,000/month plus $11,000 deferred revenue liability."
+    src: https://kruzeconsulting.com/blog/switch-from-cash-to-accrual-accounting/
+  - id: ACCT-285
+    subdomain: section_83b_tax_bomb
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Founders or early team members receive restricted stock subject to a vesting schedule at incorporation or early formation
+    forbid: NEVER miss the strict 30-day IRS post-grant deadline to mail a Section 83(b) election for unvested restricted founder stock.
+    unless: The stock is 100% vested on the grant date or is an unexercised stock option (unless early-exercised into restricted stock, which again triggers the 30-day 83(b) window).
+    instead: Mail the signed Section 83(b) election to the IRS via certified mail with return receipt within 30 calendar days of the grant date and archive proof in the data room.
+    why: There are zero IRS extensions past 30 days; without an 83(b) election, each vesting tranche triggers ordinary income tax at its then-current FMV (up to 37% federal plus payroll/state taxes) even when shares are completely illiquid, creating personal tax crises that derail Series A founder stability.
+    proof: Cooley GO Partner Matthew Bartus (and YC Lecture 18 with Kirsty Nathoo and Carolynn Levy) shows on 100,000 shares granted at $0.01, vesting at $1.00, and sold >1 year later at $5.00 (37% ordinary vs 20% LTCG), filing 83(b) yields $100,170 total tax ($399,830 net) vs $117,000 tax ($383,000 net) without 83(b)—plus avoids cash tax on illiquid vesting.
+    src: https://www.cooleygo.com/what-is-a-section-83b-election/
   - id: ACCT-041
     subdomain: securitization_lease_model_validation
     tier: S
@@ -1889,6 +2065,45 @@ walls:
     why: Because M&A prices multiply earnings by 3x–5x, every $1 of understated expense or recurring cost misclassified as a one-time add-back inflates enterprise value by $3–$5, turning minor spreadsheet errors into 30–50% valuation haircuts.
     proof: On a $3.5M e-commerce acquisition priced at ~4x reported $900K TTM EBITDA, Ex-PwC QoE diligence uncovered a hidden formula error pulling prior-year expense data into recent high-cost months, cutting true EBITDA by 50% to $450K and reducing purchase price by ~$1.5M.
     src: https://theaccountingway.com/case-studies/ma-due-diligence-saved-buyer-1-5m
+  - id: ACCT-271
+    subdomain: qsbs_irc_1202
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Founders form an S-corporation or operate as a multi-year LLC before converting to a Delaware C-corporation ahead of institutional venture fundraising.
+    forbid: DO NOT incorporate as an S-corporation expecting IRC §1202 exclusion, nor assume pre-conversion LLC operating years count toward the QSBS holding clock or shield pre-conversion built-in appreciation.
+    unless: The company is built as a permanent cash-distributing pass-through business with zero intention of raising institutional VC or chasing a §1202 capital-gains exit.
+    instead: Incorporate directly as a Delaware C-corporation from Day 1 before equity value accrues, or execute a Rev. Rul. 84-111 conversion immediately while resetting holding-period expectations to the C-corp stock issuance date.
+    why: S-corporations are statutorily ineligible to issue QSBS, and when a partnership LLC converts to a C-corporation, the QSBS holding clock begins only upon C-corp stock issuance while pre-conversion built-in gain up to conversion FMV is generally excluded from §1202 tax-free treatment.
+    proof: IRC §1202(c)(1)/(d)(1) C-corp exclusivity and Rev. Rul. 84-111 LLC-to-C-corp conversion analyses by Bonadio Group and Carta (noting 5-year historical clock and OBBBA 3/4/5-year tiers start only at C-corp issuance).
+    src: https://www.bonadio.com/article/qsbs-%C2%A71202-after-the-obbba-part-2-entity-restructuring-conversions/
+  - id: ACCT-273
+    subdomain: irc_409a_valuation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A startup receives a priced-round term sheet, acquisition LOI, or material secondary trade while its prior 409A valuation is still less than 12 months old.
+    forbid: DO NOT grant stock options at an older 409A strike price after receiving an actionable term sheet, signing an LOI, or closing a material secondary transaction—even within the 12-month window.
+    unless: The board formally suspends all equity grants during financing negotiations and defers grant approvals until the refreshed post-round 409A valuation is finalized.
+    instead: Immediately freeze all board option grants upon receiving a term sheet or material business inflection and commission an updated independent 409A appraisal before approving new grants.
+    why: Under IRC §409A, any material intervening event terminates the 12-month safe harbor immediately; options granted below true FMV become noncompliant discounted options, triggering immediate ordinary income at vesting, a 20% federal excise penalty plus interest, an extra 5% California tax, and employer withholding liability.
+    proof: "Ashurst / Perkins Coie (\"The Human Capitalist Series P8: Q&A on Section 409A Valuations\") detailing immediate invalidation of the 12-month safe harbor on material events, triggering immediate vesting tax + 20% federal + 5% California penalties."
+    src: https://www.ashurstperkinscoie.com/en/insights/the-human-capitalist-series-p8-qa-on-section-409a-valuations/
+  - id: ACCT-286
+    subdomain: section_409a_cheap_stock
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Issuing stock options to employees, executives, or advisors more than 12 months after the last 409A appraisal or after receiving a priced-round term sheet
+    forbid: DO NOT grant employee or advisor stock options without a current independent 409A valuation (<12 months old and updated after any material financing or term sheet).
+    unless: The company is issuing restricted stock at formation for cash/services at true par/FMV prior to any outside financing or material value inflection (though counsel still documents FMV).
+    instead: Obtain a fresh independent third-party 409A valuation annually and immediately after any material business milestone or financing round before board option-grant approval.
+    why: Board-guessed strike prices lack IRC 409A safe-harbor presumption; during confirmatory diligence, cheap-stock option grants force costly retroactive repricing, tax gross-ups, or closing indemnities to shield incoming investors and acquirers from IRS payroll penalties.
+    proof: "Carta's 409A guidance and Cooley GO warn that granting options below FMV without a valid independent 409A safe harbor exposes recipients to immediate ordinary income inclusion plus a 20% federal IRC Section 409A penalty tax and interest, stalling M&A and priced-round diligence."
+    src: https://carta.com/learn/startups/equity-management/409a-valuation/
   - id: ACCT-143
     subdomain: factoring_dilution_contra_setoff
     tier: A
@@ -2226,6 +2441,19 @@ walls:
     why: "Auditors blindly mapping answers to checklist wording (such as \"MFA\") can fail to recognize equivalent technical implementations (such as describing TOTP and WebAuthn as \"2FA\"), creating unnecessary follow-up friction or mislogged gaps."
     proof: "HN veteran atonse in \"Our security auditor is an idiot (2011)\" (id=36382456), recounting a SOC 2 auditor re-asking \"do you have any MFA configured\" after hearing a minute-long explanation of TOTP and WebAuthn referred to as \"2FA\"."
     src: https://news.ycombinator.com/item?id=36382456
+  - id: ACCT-276
+    subdomain: irc_409a_valuation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Market valuation multiples drop or a startup misses growth targets while continuing to grant new-hire options off a peak-cycle 409A appraisal.
+    forbid: DO NOT wait a full 12 months to refresh a 409A valuation after public-market multiples compress or company revenue materially underperforms prior plan.
+    unless: The startup is pre-seed/pre-priced-round and already granting options at minimal par-value strike prices.
+    instead: Commission an immediate off-cycle downward 409A refresh when multiples or performance fall materially (and evaluate option repricing for deeply underwater existing employee grants).
+    why: Granting options off a stale peak-cycle 409A forces new hires to take underwater strike prices with inflated exercise costs and zero equity gain until the company surpasses the old valuation, eroding retention and morale.
+    proof: Carta Q1 2023 409A Trends Report (Peter Walker) showing 23% of all 409As—and 45% of Series D 409As—dropped relative to prior valuations, nearly 4x the early-2021 rate.
+    src: https://carta.com/data/trends-409a-valuations-2023/
   - id: ACCT-254
     subdomain: erp_master_data_integrity
     tier: S
@@ -2316,6 +2544,19 @@ walls:
     why: Without technical wallet isolation and real-time reconciliation, liquidity shortages in yield pools silently bleed into purported custody accounts, destroying legal asset title and leaving customers facing bankruptcy shortfalls.
     proof: "Celsius Examiner Interim Report (Case No. 22-10964 MG): Launched April 15, 2022 under New Jersey regulatory pressure, Celsius Custody and Withhold accounts were commingled in Main wallets without controls, leaving Custody wallets underfunded by $50.5M by June 24, 2022 (a further 24% drop after the June 12 freeze)."
     src: https://tw.tradingview.com/news/cointelegraph:1ff68dd3f:0-celsius-had-insufficient-accounting-and-operational-controls-says-examiner/
+  - id: ACCT-277
+    subdomain: early_exercise_83b_amt
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: A founder purchases restricted stock subject to vesting or an employee early-exercises unvested options—even at full fair market value.
+    forbid: DO NOT miss the strict, unextendable 30-calendar-day post-grant or post-exercise deadline to file an IRS Section 83(b) election, even when 100% of fair market value was paid.
+    unless: The acquired shares are 100% vested upon issuance with no repurchase right or substantial risk of forfeiture.
+    instead: Mail the signed 83(b) election (IRS Form 15620) via USPS Certified Mail with return receipt within days of purchase or early exercise and save the postmarked proof with counsel and Carta.
+    why: Under IRC §83(b) and Alves v. Commissioner, Section 83 governs all restricted stock even when full FMV was paid upfront; the 30-day statutory clock permits zero extensions or hardship relief, converting future vesting appreciation into recurring ordinary income tax on illiquid shares.
+    proof: Alves v. Commissioner, 734 F.2d 478 (9th Cir. 1984) (full $0.10/share FMV paid without 83(b) still triggered ordinary income at vesting) and Kruze Consulting / Clerky 83(b) compliance guides.
+    src: https://www.woodllp.com/Publications/Articles/ma/100201a.htm
   - id: ACCT-244
     subdomain: owner_labor_deferred_capex_sde_inflation
     tier: A
@@ -2342,3 +2583,28 @@ walls:
     why: Post-cutover master-data and workflow glitches inevitably reduce throughput during the first 4-8 weeks; hitting peak order volume during that ramp multiplies stockouts, penalty chargebacks, and manual overtime.
     proof: Haribo executed an SAP S/4HANA cutover across 16 factories in 10 countries in October 2018—right before the Q4 holiday rush—resulting in stalled supermarket deliveries, empty shelves, and a 25% YoY core sales decline.
     src: https://www.panorama-consulting.com/haribo-erp-failure/
+  - id: ACCT-284
+    subdomain: accrual_expenses_reconciliation
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Preparing monthly books and historical burn-rate reports for Series Seed or Series A financial due diligence
+    forbid: NEVER enter a fundraise data room with unreconciled monthly bank/card accounts, unrecorded expense accruals, or personal expenses commingled on company cards.
+    instead: Have an independent reviewer reconcile every bank and credit-card statement monthly, accrue incurred-but-unbilled expenses (e.g., December contractor work or deferred wages), and strip/reimburse any personal charges.
+    why: Unreconciled accounts leave cash balances mismatched against bank statements, while missing expense accruals understate true monthly burn rate right before a raise, signaling weak financial controls that halt investor momentum.
+    proof: "Kruze Consulting's diligence postmortem notes that stale bank reconciliations, missing accruals (which artificially depress burn right before a raise), and commingled personal card charges raise more diligence questions per dollar than any other bookkeeping error."
+    src: https://kruzeconsulting.com/blog/bookkeeping-mistakes-due-diligence/
+  - id: ACCT-272
+    subdomain: qsbs_irc_1202
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: A startup raises multiple priced rounds or pivots business models without maintaining contemporaneous §1202 tax-basis and active-business records.
+    forbid: DO NOT wait until an M&A exit to reconstruct QSBS eligibility, and DO NOT pivot core revenue or assets into IRC §1202(e)(3) excluded service, finance, or hospitality categories without tax sign-off.
+    unless: The company is already permanently disqualified from IRC §1202 (e.g., foreign corporation or prior gross assets above the statutory limit).
+    instead: Archive formal QSBS attestations and adjusted tax-basis gross-asset schedules at every priced equity closing and review §1202(e)(3) business-activity compliance annually with a startup CPA.
+    why: Claiming IRC §1202 exclusions at exit requires proving that gross assets were under the statutory cap at issuance and that the 80% active qualified business test held during substantially all of the holding period; missing historical records during buyer diligence forfeits millions in tax-free gains.
+    proof: Kruze Consulting (Vanessa Kruze & Healy Jones) QSBS compliance guidance detailing failed M&A due-diligence claims when startups lack contemporaneous gross-asset and active-business documentation across rounds.
+    src: https://kruzeconsulting.com/blog/qualified-small-business-stock/qsbs/

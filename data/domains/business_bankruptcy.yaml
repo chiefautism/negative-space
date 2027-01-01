@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 345
-  code_provable: 30
-  informal_only: 315
-  diamond_s3: 79
+  total: 349
+  code_provable: 31
+  informal_only: 318
+  diamond_s3: 80
 walls:
   - id: BIZ-135
     subdomain: startup_corp_dev_ma
@@ -106,6 +106,22 @@ walls:
     why: Under fixed capitation, revenue is capped per member while acute medical utilization has heavy right-tail variance; an unhedged spike in MLR turns every incremental billion in revenue into hundreds of millions in guaranteed cash losses.
     proof: After a ~$4.2B SPAC merger in Oct 2021, Babylon Health scaled 2022 revenue to $1.11B via U.S. value-based care contracts but posted a ~$370M operating loss from soaring care costs, leading to U.S. Chapter 7 bankruptcy in August 2023 and a ~£500,000 ($620,000) sale of UK assets.
     src: https://wrightcfo.co.uk/2026/11/07/babylon-health-client-profitability/
+  - id: BIZ-427
+    subdomain: rbf_cash_sweep_insolvency
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    if: Funding inventory, ad spend, or operating burn with an RBF or MCA facility that sweeps 8%-20% (or up to 30% weekly cap) of gross top-line sales
+    forbid: DO NOT take top-line revenue-sweep RBF when gross margins are below 50% or use RBF to cover ongoing operating losses
+    unless: Contribution margin after COGS, fulfillment, and CAC comfortably exceeds 3x the top-line sweep percentage even under a 30% ROAS compression stress test
+    instead: Model 180-day cash conversion cycles separately for inventory (60-120 days) vs. ad spend (14-30 days) and restrict RBF strictly to self-liquidating, high-margin (>50% GM) short-cycle deployments
+    why: RBF sweeps deduct a fixed percentage of gross top-line revenue starting day one, blind to bottom-line profit; if COGS or Meta CAC spikes compress net margin to 10%, a 12% top-line sweep consumes 120% of operating cash flow and accelerates cash exhaustion.
+    proof: "Ask-Luca's audit of 148 verified merchant reviews across Clearco, Wayflyer, 8fig, and Uncapped shows 8%-20% top-line sweeps (and Clearco sample offers up to 30% of weekly revenue) wipe out operating cash when ROAS dips or inventory takes 90 days to turn."
+    src: https://ask-luca.com/blogs/revenue-based-financing
   - id: BIZ-004
     subdomain: bank_holding_company_ring_fencing
     tier: S
@@ -3293,6 +3309,21 @@ walls:
     why: Removing rate hedges locks in full downward duration convexity as central banks hike rates, while hyper-connected, uninsured corporate depositors share coordinated communication channels that turn an ordinary capital-raise announcement into an instantaneous electronic run outpacing physical collateral mobilization.
     proof: "Federal Reserve OIG Material Loss Review of SVB (Sep 2023): SVB carried >94% uninsured deposits at year-end 2022 and removed its interest-rate hedges as rates rose; after announcing a $1.8B AFS loss and $2B capital raise on March 8, 2023, customers pulled $42B on March 9 (~25% of $166B deposits) and requested $100B more on March 10, causing FDIC receivership."
     src: https://oig.federalreserve.gov/reports/board-material-loss-review-silicon-valley-bank-sep2023.pdf
+  - id: BIZ-424
+    subdomain: tranche_covenant_cliffs
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    if: A hardware or EV startup signs a tranched DOE loan or split-tranche late-stage equity round conditioned on strict manufacturing or certification dates.
+    forbid: NEVER rely on milestone-tranched government loans or split-tranche mega-rounds as sole working capital without contingency reserves for schedule slips.
+    unless: All capital tranches are unconditionally committed at closing or backstopped by a binding, non-cancellable credit facility from an anchor strategic.
+    instead: Negotiate cure periods and objective technical buffers into milestone covenants and maintain parallel unencumbered cash or bridge commitments before committing factory OpEx.
+    why: Physical manufacturing and regulatory certification schedules are inherently lumpy; a single 60-day supplier or engineering delay freezes the next cash tranche while fixed factory payroll and tooling burn continue unabated.
+    proof: Fisker Automotive was approved for a $529M DOE ATVM loan, drew $192M, and collapsed into 2013 Chapter 11 after the DOE froze remaining tranches in June 2011 over missed production milestones; Veev similarly collapsed in Nov 2023 after raising $600M when the second tranche of its $400M round fell through.
+    src: https://publicintegrity.org/environment/energy-department-bet-on-fisker-automotive-ends-in-bankruptcy/
   - id: BIZ-056
     subdomain: capex_working_capital_death_spiral
     tier: A
@@ -4388,6 +4419,21 @@ walls:
     why: "When revenue-incentivized units can repeatedly waive or postpone risk-limit remediations without independent Executive Board escalation, counterparty exposures compound silently across business silos until a market shock overwhelms the bank's loss-absorbing capacity and reputation."
     proof: "FINMA Archegos Enforcement Release (July 2023): FINMA found Credit Suisse's risk monitoring repeatedly flagged Archegos limit overruns on a $24B exposure without informing responsible Executive Board members or enforcing remediation, resulting in >$5B loss and mandatory structural remedies imposed on successor UBS."
     src: https://www.finma.ch/en/news/2023/07/20230724-mm-archegos/
+  - id: BIZ-426
+    subdomain: burn_rate_asymmetry
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: wrong_regime
+    if: Running a profitable services business and funneling 80%-90% of free cash flow into a standalone SaaS competing head-on with mega-funded VC rivals
+    forbid: NEVER engage in a feature-parity and paid-ad war against a heavily VC-funded competitor using bootstrapped agency cash flow
+    unless: Your SaaS unit economics achieve self-sustaining organic CAC payback (<3 months) without draining parent-company payroll reserves
+    instead: Carve out a defensible micro-niche the VC giant ignores, set a hard monthly stop-loss cap (<20% of agency profit), or merge/sell early when the funded rival offers to join forces
+    why: Bootstrapped profits cannot match a massive VC war chest in multi-platform engineering and paid acquisition; escalating burn ($20k to $150k/month) starves engineering quality, risks missed payrolls, and compounds opportunity cost into millions lost.
+    proof: "Andrew Wilkinson (MetaLab / Tiny) poured 80%-90% of MetaLab's free cash flow into task app Flow (burn escalating from $20k to $150k/month) to fight VC-backed Asana after declining Dustin Moskovitz's offer to join forces, burning over $10M before shutting Flow down."
+    src: https://www.neverenough.com/essays/i-lit-ten-million-dollars-on-fire-trying-to-compete-with-asana
   - id: BIZ-091
     subdomain: customer_discovery
     tier: B
@@ -4669,6 +4715,21 @@ walls:
     why: Deceptive capability demos attract pre-order and VC commitments calibrated to nonexistent TRL maturity, converting normal engineering delays into deceptive-advertising lawsuits and criminal exposure
     proof: Lily Robotics filmed its viral May 2015 launch video using a $2,000 DJI Inspire drone and a GoPro strapped to a non-autonomous shell (with CEO Antoine Balaresque emailing filmmakers about hiding the GoPro lens footprint), taking $34M in pre-orders and $15M VC before shutting down Jan 2017 amid an SF DA fraud suit and law enforcement raid
     src: https://www.businessinsider.com/lily-robotics-drone-criminal-investigation-2017-1
+  - id: BIZ-425
+    subdomain: equity_factory_capex
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    if: A battery, clean-power, or industrial hard-tech startup wins large customer LOIs and raises capital to build full-scale commercial factories.
+    forbid: NEVER commit commercial-scale gigafactory CapEx or multi-hundred-million-dollar fleet manufacturing before stabilizing pilot-line yield and unit economics.
+    unless: The production process relies entirely on proven, off-the-shelf contract manufacturing lines with verified historical yields.
+    instead: "Prove target yield, scrap rate, and continuous uptime on a modular pilot line ('process is the product') before locking in multi-billion-dollar factory debt and customer delivery penalties."
+    why: Scaling an uncalibrated physical process multiplies scrap costs and fixed depreciation while missed delivery milestones trigger OEM contract cancellations and immediate liquidity exhaustion.
+    proof: Northvolt filed Chapter 11 in Nov 2024 listing ~$5.84B in debt against ~$30M cash after scaling Northvolt Ett amid severe scrap rates and yield misses; Moxion Power burned $110M+ scaling mobile battery fleets and filed Chapter 7 liquidation in 2024.
+    src: https://www.businessinsider.com/ev-battery-maker-northvolt-files-bankruptcy-protection-electric-vehicles-2024-11
   - id: BIZ-368
     subdomain: shoulder_season_capex_squeeze
     tier: A

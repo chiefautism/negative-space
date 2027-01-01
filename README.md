@@ -3,7 +3,7 @@
 > **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  
 > Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · **[`data/index.yaml`](data/index.yaml)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)
 
-**`12,750`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,582` `code_provable` [28.1%] + `9,168` `informal_only` [71.9%] · **`2,952` Diamond S3** · **`137`** multi-source confirmed · **`1,104`** `unless:` regime boundaries · **`1,244`** `instead:` structural escapes) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`7,301`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
+**`13,101`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,674` `code_provable` [28.0%] + `9,427` `informal_only` [72.0%] · **`3,107` Diamond S3** · **`169`** multi-source confirmed · **`1,436`** `unless:` regime boundaries · **`1,603`** `instead:` structural escapes) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`7,625`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
 
 ---
 
@@ -14,27 +14,27 @@ Every single failure mode in the corpus is classified by **whether code can prov
 | Layer | Where It Lives | Count | What Breaks | Right Primitive |
 | :--- | :--- | ---: | :--- | :--- |
 | **Layer 0 — Static Tool Oracles** | [`data/oracles.yaml`](data/oracles.yaml) | **`509`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |
-| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` in [`data/domains/*.yaml`](data/index.yaml) | **`3,582` (`28.1%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: code_provable` + exact `harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
-| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` in [`data/domains/*.yaml`](data/index.yaml) | **`9,168` (`71.9%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + project-local `.negspace/local.yaml` CEGIS memory. |
+| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` in [`data/domains/*.yaml`](data/index.yaml) | **`3,674` (`28.0%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: code_provable` + exact `harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
+| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` in [`data/domains/*.yaml`](data/index.yaml) | **`9,427` (`72.0%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + project-local `.negspace/local.yaml` CEGIS memory. |
 
 ## 15 Flagship Domain Experience Trees in Native YAML ([Browse `trees/` →](trees/README.md))
 
 Native nested YAML trees (`stage -> criterion -> walls[]`) hanging every verified wall onto its real decision/metrics backbone + STPA failure mode (`omitted` / `wrong_regime` / `bad_timing` / `overdone`), covering both **Regime A (Metric Exists)** and **Regime B (No Scalar Metric / Minimal Criterion)**:
 
 - [**`trees/sales.yaml`**](trees/sales.yaml) (`320` walls · `60` Diamond S3) — B2B Sales, Pricing & Revenue Architecture
-- [**`trees/fundraising_vc_ma.yaml`**](trees/fundraising_vc_ma.yaml) (`232` walls · `62` Diamond S3) — Venture Capital, Cap Tables, Governance & M&A
+- [**`trees/fundraising_vc_ma.yaml`**](trees/fundraising_vc_ma.yaml) (`490` walls · `163` Diamond S3) — Venture Capital, Cap Tables, Governance & M&A
 - [**`trees/cryptography_math_protocols.yaml`**](trees/cryptography_math_protocols.yaml) (`444` walls · `127` Diamond S3) — Cryptographic Protocols, ZK Circuits, FHE & Implementation Security
 - [**`trees/dating_social.yaml`**](trees/dating_social.yaml) (`112` walls · `15` Diamond S3) — Social Dynamics, Attraction, Trust & Relationship Calibration
-- [**`trees/marketing.yaml`**](trees/marketing.yaml) (`206` walls · `41` Diamond S3) — Marketing, Distribution, Brand & Growth Loops
+- [**`trees/marketing.yaml`**](trees/marketing.yaml) (`208` walls · `42` Diamond S3) — Marketing, Distribution, Brand & Growth Loops
 - [**`trees/product_ux_design.yaml`**](trees/product_ux_design.yaml) (`163` walls · `47` Diamond S3) — Product Architecture, UX, Paywalls & Human Factors
-- [**`trees/defi_web3_smart_contracts.yaml`**](trees/defi_web3_smart_contracts.yaml) (`221` walls · `66` Diamond S3) — DeFi Protocols, Smart Contracts, Oracles & Bridges
+- [**`trees/defi_web3_smart_contracts.yaml`**](trees/defi_web3_smart_contracts.yaml) (`230` walls · `72` Diamond S3) — DeFi Protocols, Smart Contracts, Oracles & Bridges
 - [**`trees/databases_storage_internals.yaml`**](trees/databases_storage_internals.yaml) (`322` walls · `100` Diamond S3) — Database Internals, Transactions, WAL, Replication & Storage
 - [**`trees/ai_ml_data.yaml`**](trees/ai_ml_data.yaml) (`276` walls · `40` Diamond S3) — AI, Machine Learning, Evals & Production ML Systems
 - [**`trees/security_opsec.yaml`**](trees/security_opsec.yaml) (`387` walls · `89` Diamond S3) — Cybersecurity, AppSec, Auth, Infra & OpSec
-- [**`trees/law_contracts.yaml`**](trees/law_contracts.yaml) (`396` walls · `129` Diamond S3) — Corporate Law, Contracts, Equity, IP & Liability
+- [**`trees/law_contracts.yaml`**](trees/law_contracts.yaml) (`437` walls · `154` Diamond S3) — Corporate Law, Contracts, Equity, IP & Liability
 - [**`trees/investing_trading.yaml`**](trees/investing_trading.yaml) (`212` walls · `59` Diamond S3) — Investing, Trading, Leverage & Tail-Risk Management
-- [**`trees/business_bankruptcy.yaml`**](trees/business_bankruptcy.yaml) (`345` walls · `79` Diamond S3) — Business Models, Unit Economics, Cash Flow & Bankruptcy
-- [**`trees/hiring_management.yaml`**](trees/hiring_management.yaml) (`182` walls · `36` Diamond S3) — Hiring, Incentives, Org Design & Executive Management
+- [**`trees/business_bankruptcy.yaml`**](trees/business_bankruptcy.yaml) (`349` walls · `80` Diamond S3) — Business Models, Unit Economics, Cash Flow & Bankruptcy
+- [**`trees/hiring_management.yaml`**](trees/hiring_management.yaml) (`186` walls · `37` Diamond S3) — Hiring, Incentives, Org Design & Executive Management
 - [**`trees/programming.yaml`**](trees/programming.yaml) (`249` walls · `46` Diamond S3) — Software Engineering, Distributed Systems & Production Reliability
 
 ## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))
@@ -76,15 +76,15 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 
 | Pillar | Slug | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Computing, Math & Security** | `01-computing-and-math` | 15 | **3,346** | 2,330 (69.6%) | 1,016 | 871 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
+| **Computing, Math & Security** | `01-computing-and-math` | 15 | **3,355** | 2,333 (69.5%) | 1,022 | 877 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
 | **Engineering, Hardware & Physical World** | `02-engineering-and-physical` | 23 | **2,996** | 626 (20.9%) | 2,370 | 662 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
-| **Business, Finance, Sales & Law** | `03-business-and-markets` | 16 | **3,142** | 233 (7.4%) | 2,909 | 795 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
+| **Business, Finance, Sales & Law** | `03-business-and-markets` | 16 | **3,484** | 322 (9.2%) | 3,162 | 944 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
 | **Strategy, Game Theory & Institutions** | `04-strategy-and-institutions` | 8 | **720** | 219 (30.4%) | 501 | 194 | Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic |
 | **Media, Communication & Craft** | `05-media-and-craft` | 10 | **934** | 147 (15.7%) | 787 | 159 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
 | **Biology, Medicine & Human Dynamics** | `06-biology-and-human` | 13 | **1,612** | 27 (1.7%) | 1,585 | 271 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
 
 <details>
-<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,346 walls (2,330 code-provable · 1,016 informal · 871 Diamond S3)</summary>
+<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,355 walls (2,333 code-provable · 1,022 informal · 877 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -94,7 +94,7 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 | **Cryptographic Protocols, ZK & MPC** | [`cryptography_math_protocols.yaml`](data/domains/cryptography_math_protocols.yaml) | 444 | 424 | 20 | 127 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
 | **Social Engineering & Corporate Fraud** | [`cyber_social_engineering_fraud.yaml`](data/domains/cyber_social_engineering_fraud.yaml) | 91 | 11 | 80 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
 | **Database Internals & Storage** | [`databases_storage_internals.yaml`](data/domains/databases_storage_internals.yaml) | 322 | 277 | 45 | 100 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
-| **DeFi, Smart Contracts & MEV** | [`defi_web3_smart_contracts.yaml`](data/domains/defi_web3_smart_contracts.yaml) | 221 | 191 | 30 | 66 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
+| **DeFi, Smart Contracts & MEV** | [`defi_web3_smart_contracts.yaml`](data/domains/defi_web3_smart_contracts.yaml) | 230 | 194 | 36 | 72 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
 | **GPU Kernels, HPC & ML Infra** | [`gpu_hpc_distributed_ml_infra.yaml`](data/domains/gpu_hpc_distributed_ml_infra.yaml) | 117 | 78 | 39 | 22 | Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption |
 | **Embedded Systems, RTOS & IoT** | [`hardware_embedded_firmware.yaml`](data/domains/hardware_embedded_firmware.yaml) | 99 | 53 | 46 | 17 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
 | **Mathematics, Statistics & Optimization** | [`math.yaml`](data/domains/math.yaml) | 317 | 302 | 15 | 122 | Counterexamples, paradoxes, false-proof obstructions & numerical traps |
@@ -138,23 +138,23 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 </details>
 
 <details>
-<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 3,142 walls (233 code-provable · 2,909 informal · 795 Diamond S3)</summary>
+<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 3,484 walls (322 code-provable · 3,162 informal · 944 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 207 | 8 | 199 | 69 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
+| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 227 | 15 | 212 | 80 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
 | **Antitrust, Patents & Trademarks** | [`antitrust_ip_patents_licensing.yaml`](data/domains/antitrust_ip_patents_licensing.yaml) | 144 | 0 | 144 | 54 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 345 | 30 | 315 | 79 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
+| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 349 | 31 | 318 | 80 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
 | **E-Commerce & Marketplaces** | [`ecommerce_marketplaces_networks.yaml`](data/domains/ecommerce_marketplaces_networks.yaml) | 127 | 22 | 105 | 30 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
 | **Apparel, Textiles & Consumer Goods** | [`fashion_textiles_apparel_consumer.yaml`](data/domains/fashion_textiles_apparel_consumer.yaml) | 122 | 14 | 108 | 18 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
-| **Venture Capital, Boards & M&A** | [`fundraising_vc_ma.yaml`](data/domains/fundraising_vc_ma.yaml) | 232 | 16 | 216 | 62 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 182 | 5 | 177 | 36 | Broken incentives, interview traps, retention killers & org pathologies |
+| **Venture Capital, Boards & M&A** | [`fundraising_vc_ma.yaml`](data/domains/fundraising_vc_ma.yaml) | 490 | 93 | 397 | 163 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
+| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 186 | 5 | 181 | 37 | Broken incentives, interview traps, retention killers & org pathologies |
 | **Restaurants, Retail & Franchising** | [`hospitality_retail_restaurants.yaml`](data/domains/hospitality_retail_restaurants.yaml) | 125 | 1 | 124 | 16 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
-| **Immigration, Visas & Global Taxes** | [`immigration_global_tax_mobility.yaml`](data/domains/immigration_global_tax_mobility.yaml) | 93 | 0 | 93 | 35 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
+| **Immigration, Visas & Global Taxes** | [`immigration_global_tax_mobility.yaml`](data/domains/immigration_global_tax_mobility.yaml) | 106 | 0 | 106 | 44 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
 | **Insurance & Actuarial Risk** | [`insurance_actuarial_underwriting.yaml`](data/domains/insurance_actuarial_underwriting.yaml) | 150 | 30 | 120 | 43 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
 | **Investing, Trading & Financial Risk** | [`investing_trading.yaml`](data/domains/investing_trading.yaml) | 212 | 72 | 140 | 59 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
-| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 396 | 1 | 395 | 129 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
-| **Marketing, Branding & Growth** | [`marketing.yaml`](data/domains/marketing.yaml) | 206 | 4 | 202 | 41 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
+| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 437 | 5 | 432 | 154 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| **Marketing, Branding & Growth** | [`marketing.yaml`](data/domains/marketing.yaml) | 208 | 4 | 204 | 42 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
 | **Personal Finance, Scams & Freelancing** | [`personal_finance_career.yaml`](data/domains/personal_finance_career.yaml) | 118 | 7 | 111 | 17 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
 | **Product Design, UX & Human Factors** | [`product_ux_design.yaml`](data/domains/product_ux_design.yaml) | 163 | 4 | 159 | 47 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
 | **Sales, Pricing & Negotiations** | [`sales.yaml`](data/domains/sales.yaml) | 320 | 19 | 301 | 60 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
@@ -221,7 +221,7 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 ```text
 negative-space/
 ├── data/
-│   ├── domains/*.yaml       # 85 canonical domain YAML files (12,750 primary-blood walls, Diamond S3 sorted first)
+│   ├── domains/*.yaml       # 85 canonical domain YAML files (13,101 primary-blood walls, Diamond S3 sorted first)
 │   ├── oracles.yaml         # 509 offloaded static-analyzer rules grouped by 36 deterministic CLI tools
 │   └── index.yaml           # Compact always-on map (<170 lines) of every domain, tree & count
 ├── trees/                   # 15 flagship Experience Trees in native nested YAML (stage -> criterion -> walls[])

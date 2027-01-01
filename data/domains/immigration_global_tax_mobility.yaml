@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Immigration, Visas & Global Taxes
 focus: Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE
 stats:
-  total: 93
+  total: 106
   code_provable: 0
-  informal_only: 93
-  diamond_s3: 35
+  informal_only: 106
+  diamond_s3: 44
 walls:
   - id: TAX-003
     subdomain: citizenship_and_expatriation
@@ -327,6 +327,84 @@ walls:
     why: Unlike IRC §6038(b), IRC §6677 explicitly authorizes the IRS to assess and collect Form 3520/3520-A penalties directly as an assessable tax without deficiency procedures, enabling immediate multi-million-dollar administrative collection even where Form 5471 penalties were temporarily stayed in the same Tax Court proceeding.
     proof: "In Mukhi v. Commissioner (U.S. Tax Court, Apr. & Nov. 2024), even as the Tax Court blocked administrative assessment of $120,000 in §6038(b) Form 5471 penalties pending Eighth Circuit appeal, it simultaneously upheld multi-million-dollar Form 3520/3520-A foreign-trust penalties under IRC §6677's explicit assessment grant."
     src: https://hntaxlaw.com/court-upholds-form-3520-and-form-3520-a-penalties/
+  - id: TAX-126
+    subdomain: delaware_reverse_flip_tax
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: An international startup incorporates a Delaware C-Corp TopCo early for US VC or accelerator access while 100% of operations, users, and domestic IPO eligibility remain in the home country.
+    forbid: NEVER delay a reverse flip out of a Delaware C-Corp until late-stage unicorn valuations when all revenue, users, and future IPO plans sit in your home country.
+    unless: The startup genuinely intends a US commercial footprint, US customer base, and US M&A or Nasdaq/NYSE IPO rather than a home-country public listing.
+    instead: Audit domicile alignment before Series B and execute any required reverse flip at low pre-profit valuations, or structure dual-market expansion before equity FMV compounds into nine-figure §367 exit tax.
+    why: Under IRC §367, an outbound restructuring where a US parent ceases US tax residency is treated as a deemed sale of all corporate assets at fair market value minus tax basis, taxing unrealized appreciation at the federal corporate rate with no deferral or US-India treaty relief while also risking forfeiture of accumulated domestic tax losses.
+    proof: "Treelife case study on Groww's Sep 2025 SEBI DRHP: Groww Inc. (Delaware, founded 2016 for YC) paid $159.4M (Rs. 1,340 crore) in US federal IRC §367 exit taxes in March 2024 to reverse-flip to India despite being >30% below its $3B Oct 2021 valuation, turning Rs. 545 cr operating profit into an Rs. 805 cr FY24 net loss; Meesho reportedly paid $288M and PhonePe ~$1B (Rs. 8,000 cr)."
+    src: https://treelife.in/case-studies/how-growws-160-million-delaware-tax-bill-became-indias-most-expensive-startup-lesson/
+  - id: TAX-127
+    subdomain: german_wegzugsteuer_exit_tax
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Founders with 10+ years of aggregate German tax residency hold ≥1% shares (directly or via a German UG/GmbH) and relocate to the US or swap shares in an inbound US inversion.
+    forbid: NEVER execute a Delaware flip or relocate German-resident founders to the US after 10+ years of German tax residency without modeling §6 AStG exit tax first.
+    unless: The founder moves only within the EU/EEA under qualifying deferral rules or has not met the 10-year aggregate German residency and substantial participation thresholds.
+    instead: Obtain cross-border German and US tax counsel structuring prior to crossing threshold valuations or moving personal tax residency out of Germany to the US, and verify whether personal holding structures or pre-growth flips mitigate deemed realization.
+    why: "Germany's Wegzugsteuer (§6 AStG) taxes unrealized capital gains on a founder's shares as a deemed sale upon departure outside the EU/EEA, creating an immediate personal cash tax bill with zero liquidity from a paper Delaware flip or US relocation."
+    proof: "Orrick Düsseldorf/NY partners Stefan Schultes-Schnitzlein and Peter Connors (\"Inbound Inversions for German Technology Companies\", 43 TMIJ 743): under §6(1) of the German Foreign Tax Act (AStG/GFTA), individuals tax-resident in Germany for ≥10 aggregate years face immediate German exit tax on appreciated corporate participations, and §6(5) unconditional tax deferral applies only to EU/EEA moves, not US relocations."
+    src: https://media.orrick.com/Media%20Library/public/files/i/inbound-inversions-for-german-tech-companies.pdf
+  - id: TAX-128
+    subdomain: uk_flip_hmrc_clearance
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A UK-incorporated startup with SEIS/EIS angel investors or meaningful equity value flips its parent entity to a Delaware C-Corp via a share-for-share exchange.
+    forbid: DO NOT sign or close a UK-to-Delaware share-for-share flip before obtaining advance HMRC §138 clearance and mapping FA 1986 §77 stamp duty relief.
+    unless: The UK entity has zero SEIS/EIS shareholders, negligible fair market value, and no non-mirroring share classes that forfeit FA 1986 s 77 relief.
+    instead: Submit an advance TCGA 1992 s 138 and ITA 2007 s 701 clearance application to HMRC (allowing 30 days for response) with full SEIS/EIS disclosure before closing the exchange, and separately claim FA 1986 s 77 acquisition relief within 30 days of execution.
+    why: Founders mistakenly assume HMRC s 138 clearance covers stamp duty or SEIS/EIS automatically; in reality, closing the flip before s 138 clearance permanently disqualifies SEIS/EIS continuity, and mismatched shareholdings void s 77 stamp duty relief at 0.5% of total consideration.
+    proof: "NorthArc Advisory & Orrick UK Founder Series: s 138 advance clearance is a mandatory statutory condition for UK SEIS/EIS tax-relief continuity on a Delaware flip, and failing FA 1986 s 77 relief triggers 0.5% UK stamp duty on share consideration (£10,000 on £2M, £50,000 on £10M, £200,000 on £40M) payable within 30 days."
+    src: https://www.northarcadvisory.co.uk/insights/delaware-flip-uk-tax
+  - id: TAX-131
+    subdomain: india_fema_odi_incorporation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Founders residing in India (>182 days in the prior financial year under FEMA) incorporate a Delaware C-Corp intending to raise US VC while operating or owning an Indian subsidiary.
+    forbid: NEVER incorporate a Delaware C-Corp directly as an Indian FEMA resident to own an Indian subsidiary without pre-clearing RBI ODI rules and AD Bank UIN.
+    unless: The founder is a non-resident Indian (NRI) / non-FEMA resident or is setting up a US LLC strictly for non-VC small business with under $250,000 annual LRS remittances and no Indian subsidiary.
+    instead: Consult cross-border Indian FEMA counsel before purchasing US shares; use a compliant Indian entity (such as an LLP) to obtain an Authorized Dealer (AD) Bank Unique Identification Number (UIN) in advance and file annual APR (Dec 31) and RBI Form FLA (July 15) returns.
+    why: "Self-serve Delaware incorporation tools do not satisfy India's Overseas Direct Investment (ODI) framework; unauthorized personal share acquisitions or round-tripping structures create severe FEMA compounding violations that block future institutional VC diligence and exit approvals."
+    proof: "Stripe Atlas Indian Founder Guide & Clerky Help Center ('Founders Located Outside the US'): Indian FEMA/ODI rules prohibit resident individuals from personally controlling a foreign entity with an Indian subsidiary; bypassing AD Bank UIN pre-reporting and annual Dec 31 APR / July 15 FLA filings violates FEMA."
+    src: https://docs.stripe.com/atlas/indian-founder-guide
+  - id: TAX-136
+    subdomain: cfius_non_notified_divestiture
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A foreign investor or strategic acquirer buys into or acquires a US startup that collects or stores sensitive personal data (health, financial, geolocation, or user profiles) without submitting a voluntary CFIUS filing.
+    forbid: NEVER close a foreign acquisition or data-access investment in a US startup handling sensitive personal data without CFIUS clearance screening just because no mandatory filing triggered.
+    unless: The US startup holds zero sensitive personal data, critical technology, or critical infrastructure and the investor is an excepted foreign state / passive LP with zero governance or non-public technical access rights.
+    instead: Run pre-closing CFIUS jurisdiction screening under 31 CFR Part 800 and file a joint voluntary notice or declaration for safe-harbor clearance whenever sensitive US user data or foreign state-linked capital is involved.
+    why: Under FIRRMA, CFIUS retains indefinite jurisdiction to hunt down non-notified closed deals and force retroactive fire-sale divestitures of equity, IP, and customer contracts years after the money was spent.
+    proof: "White House Presidential Order (March 6, 2020) & Cooley CFIUS Overview: President Trump ordered Beijing Shiji Information Technology to fully divest US hotel-PMS startup StayNTouch within 120 days—two years after its unnotified 2018 acquisition—over US guest data risks, mirroring forced divestitures in Grindr and PatientsLikeMe."
+    src: https://trumpwhitehouse.archives.gov/presidential-actions/order-regarding-acquisition-stayntouch-inc-beijing-shiji-information-technology-co-ltd/
+  - id: TAX-138
+    subdomain: ofac_50_percent_proxy_lp
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A startup or US venture fund raises from foreign family offices, offshore Delaware/Cayman trusts, or multi-investor SPVs whose underlying LPs include nationals from high-risk or sanctioned jurisdictions.
+    forbid: "NEVER accept capital from foreign SPVs, offshore trusts, or multi-LP funds without tracing ultimate beneficial owners (UBOs) against OFAC's 50 Percent Rule and proxy nominees."
+    unless: Every direct and indirect UBO and controlling person has been verified clear of OFAC SDN lists and aggregate ≥50% blocked-person ownership thresholds.
+    instead: Perform full UBO KYC/KYB verification tracing ownership chains past trusts and holding entities, monitor aggregate SDN ownership (<50%), and reject capital controlled via relatives or proxy intermediaries of designated persons.
+    why: "Under OFAC's 50 Percent Rule, any SPV or trust ≥50% owned in aggregate by blocked persons is automatically blocked even if unnamed on the SDN list, and routing funds through non-designated relatives or offshore trusts triggers strict-liability enforcement and asset freezes."
+    proof: "U.S. Treasury OFAC Enforcement Release (June 12, 2025): OFAC imposed the statutory maximum $215,988,868 civil monetary penalty on San Francisco VC firm GVA Capital Ltd. for knowingly managing investments for sanctioned Russian oligarch Suleiman Kerimov via Delaware Heritage Trust (~$1.3B blocked in 2022) and his nephew/proxy Nariman Gadzhiev, plus subpoena non-compliance."
+    src: https://ofac.treasury.gov/media/934366/download?inline
   - id: TAX-062
     subdomain: consular_and_civil_documentation
     tier: A
@@ -371,6 +449,45 @@ walls:
     why: Under SuperValu, private doubts or conscious failure to check longstanding AD/CVD orders satisfy FCA knowledge regardless of after-the-fact legal defenses, CBP liquidation does not extinguish past-due duty fraud, and post-import resale of savings can trigger money-laundering or RICO charges.
     proof: "Applying Schutte v. SuperValu Inc. (598 U.S. 739, 2023), the Ninth Circuit in Island Industries (2025) held FCA scienter turns on subjective belief and deliberate ignorance (Sigma's import VP never checked the 1992 China Order or Sprink Ruling), rejected liquidation as a defense, and Legal 500 notes customs false-entry statutes are predicate offenses for criminal smuggling, money laundering, and RICO."
     src: https://www.legal500.com/intelligence/united-states/criminal-law/how-a-customs-error-becomes-a-fraud-case
+  - id: TAX-129
+    subdomain: uk_flip_emi_s431
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: UK-tax-resident founders or employees receive restricted Delaware TopCo shares (with reverse vesting or leaver provisions) or hold UK EMI options during a Delaware flip.
+    forbid: NEVER miss the 14-day UK ITEPA §431 joint election or the 6-month EMI option replacement window when swapping UK founder and employee equity into Delaware TopCo.
+    unless: Founders and employees are neither UK tax-resident nor holding UK employment-related securities or EMI options.
+    instead: Execute joint ITEPA 2003 s 431 elections within 14 days of acquiring restricted Delaware shares and grant qualifying replacement options under ITEPA 2003 Schedule 5 within 6 months of Delaware TopCo acquiring control.
+    why: Without a timely 14-day s 431 election, UK HMRC taxes future growth on reverse-vested US shares as ordinary employment income subject to PAYE and National Insurance instead of Capital Gains Tax; missing the 6-month EMI window triggers a disqualifying event destroying tax-advantaged employee option treatment.
+    proof: "NorthArc Advisory UK Delaware Flip tax checklist: ITEPA 2003 s 431 joint elections carry a strict 14-day statutory deadline from acquisition, while EMI option replacements under Schedule 5 must occur within 6 months of change of control (with HMRC Shares and Assets Valuation valid for 90 days)."
+    src: https://www.northarcadvisory.co.uk/insights/delaware-flip-uk-tax
+  - id: TAX-134
+    subdomain: irs_367a_gra_outbound
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A US-taxpayer founder, angel, or VC holding ≥5% post-transfer voting power or value participates in an outbound stock transfer into a foreign acquiring corporation (such as a reverse flip or foreign holdco insertion).
+    forbid: NEVER allow a ≥5% US-taxpayer shareholder to transfer stock outbound to a foreign parent corporation without filing a 60-month IRC §367(a) Gain Recognition Agreement.
+    unless: The US transferor owns <5% of total voting power and value of the foreign transferee immediately after the exchange (applying attribution rules), or the transaction qualifies under another §367(a) exception.
+    instead: Model §367(a)(1) exposure before signing and timely file a Gain Recognition Agreement (GRA) under Regs. Sec. 1.367(a)-3(b)(1) and -8 (60-month monitoring term with Form 8838 statute extension and annual certifications) where eligible.
+    why: US founders or early US angels on a foreign cap table often assume share swaps are automatically tax-free reorganizations, only to discover §367(a)(1) overrides deferral and taxes paper gains immediately unless strict GRA procedures and 5-year tracking are observed.
+    proof: "AICPA The Tax Adviser ('Gain Recognition Agreements'): under IRC §367(a)(1) and Regs. Sec. 1.367(a)-3(b)(1), US transferors owning ≥5% of a foreign transferee lose tax-free §351/§354 deferral and trigger immediate taxable gain unless a 60-month GRA is properly executed and maintained."
+    src: https://www.thetaxadviser.com/issues/2022/jul/gain-recognition-agreements/
+  - id: TAX-135
+    subdomain: qsbs_section_1202_flip
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A high-growth startup operates as a foreign corporation or LLC for years before flipping into a Delaware C-Corp while aiming for IRC §1202 Qualified Small Business Stock tax exclusion.
+    forbid: NEVER delay incorporating or flipping into a domestic US C-Corp until aggregate gross assets exceed $50M ($75M post-July 4, 2025) if US founders or investors rely on §1202 QSBS.
+    unless: All founders and investors are permanently non-US taxpayers with zero US capital-gains tax exposure and zero need for US VC QSBS eligibility.
+    instead: Form the Delaware C-Corp early (or flip well below the $50M/$75M gross-asset threshold) and issue original-issue C-Corp stock early so the mandatory 5-year QSBS holding clock starts immediately.
+    why: Years spent operating as a foreign company or LLC count for zero days toward the 5-year §1202 clock, and flipping after aggregate gross assets breach the $50M/$75M cap permanently disqualifies all newly issued Delaware stock from QSBS.
+    proof: "Stripe QSBS Guide: IRC §1202 excludes up to 100% of federal capital gains (capped at the greater of $10M—or $15M for stock issued after July 4, 2025—or 10x basis) ONLY on original-issue domestic US C-Corp stock held ≥5 years when gross assets never exceeded $50M ($75M post-July 4, 2025)."
+    src: https://stripe.com/en-sg/resources/more/qualified-small-business-stock-for-founders-explained
   - id: TAX-069
     subdomain: border_inspection_risk
     tier: B
@@ -932,6 +1049,45 @@ walls:
     why: "Missing Form 5471 triggers $10,000 per foreign corporation per year plus up to $50,000 in continuation penalties ($10,000 per 30 days post-notice); two appellate circuits (D.C. Cir. in Farhy and 2d Cir. in Safdieh) have overturned the Tax Court's brief bar on administrative assessment, restoring immediate IRS levy and lien powers."
     proof: "After the D.C. Circuit reversed Farhy v. Commissioner (160 T.C. No. 6, 2023) in 2024, the Second Circuit in Safdieh v. Commissioner, No. 25-501 (Feb. 27, 2026) likewise held the IRS may administratively assess §6038(b) Form 5471 penalties ($10,000 per corp/year + up to $50,000 continuation), leaving Mukhi's $120,000 Tax Court relief isolated to undecided circuits."
     src: https://optimizetax.io/blog/form-5471-penalties/
+  - id: TAX-130
+    subdomain: irs_83b_non_us_itin
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A non-US founder without a US Social Security Number (SSN) or Individual Taxpayer Identification Number (ITIN) acquires vesting restricted stock in a Delaware C-Corp.
+    forbid: DO NOT wait to obtain a US SSN or ITIN before mailing an IRC §83(b) election past the 30-day statutory deadline on restricted Delaware founder stock.
+    unless: Founder stock is issued 100% vested with zero repurchase/forfeiture restrictions or the founder permanently remains outside US tax jurisdiction with zero US relocation plans.
+    instead: "Mail the signed §83(b) election to the IRS via certified/trackable mail within 30 days of stock issuance—entering 'Applied For' (if applying for an ITIN) or 'N/A' per cross-border tax counsel—and retain proof of timely mailing."
+    why: The 30-day §83(b) clock is absolute under US tax law; if a non-US founder delays filing while waiting for an ITIN and later moves to the US on an O-1/L-1/H-1B/green card while shares are still vesting, every future vesting tranche is taxed as ordinary US compensation income at appreciated fair market value.
+    proof: "Clerky Help Center ('How does a non-US taxpayer make an 83(b) election?') & Stripe Atlas Docs: §83(b) has a non-extendable 30-day IRS deadline, whereas ITIN processing exceeds 30 days and non-US founders often are not yet eligible for an ITIN at incorporation."
+    src: https://help.clerky.com/article/2830-non-us-taxpayer-83b-election
+  - id: TAX-132
+    subdomain: irs_form_5472_penalty
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A Delaware C-Corp is ≥25% owned (directly or indirectly) by foreign persons, or a US single-member LLC is wholly owned by a foreign founder/entity, and has any formation funding, founder-paid fees, or intercompany transfers.
+    forbid: DO NOT skip filing IRS Form 5472 for a 25%-foreign-owned Delaware C-Corp or foreign-owned US SMLLC simply because the company had zero revenue.
+    unless: The US entity is a multi-member LLC taxed as a partnership (Form 1065) or has <25% foreign ownership and zero foreign related-party reportable transactions.
+    instead: "Track every related-party transfer from Day 1 (capital deposits, personal card payments for incorporation/software, loans) and file Form 5472 annually with Form 1120 (or pro forma Form 1120 labeled 'Foreign-owned U.S. DE' for SMLLCs)."
+    why: Many international founders treat dormant or pre-revenue Delaware entities created via Stripe Atlas or Clerky as tax-exempt, yet even initial bank deposits or founder-paid registered agent fees are reportable Part IV/V transactions triggering strict $25,000 annual IRS penalties.
+    proof: "IRS Instructions for Form 5472 & Stripe Form 5472 Guide: failing to file Form 5472 when due, failing to maintain §1.6038A-3 records, or filing a substantially incomplete return triggers an automatic $25,000 civil penalty per form per year regardless of zero US taxable income."
+    src: https://www.irs.gov/instructions/i5472
+  - id: TAX-137
+    subdomain: cfius_mandatory_tid_penalty
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A US startup involved in Critical Technologies, Critical Infrastructure, or Sensitive Personal Data (TID US business) takes minority foreign VC or corporate VC investment with governance or information rights.
+    forbid: DO NOT grant a foreign investor board seats, observer rights, or non-public technical data access in a US TID business without checking mandatory CFIUS filing rules.
+    unless: "The startup is not a TID US business and the foreign investor's rights are strictly passive under 31 CFR §800.211 without board, observer, or material non-public technical access."
+    instead: Screen export-control classifications (ECCN/ITAR) and TID thresholds pre-term-sheet; either file a mandatory CFIUS declaration/notice pre-closing or contractually strip board/observer/technical-information rights into a compliant passive structure.
+    why: Even a small minority seed or Series A check triggers CFIUS jurisdiction and mandatory pre-closing filing duties in critical-tech startups if accompanied by an observer seat or technical roadmap access, exposing both startup and investor to 100%-of-deal penalties.
+    proof: "CFIUS Enforcement (cfius.gov) & Cooley CFIUS Overview: failing to submit a mandatory FIRRMA filing carries civil monetary penalties up to $250,000 or 100% of transaction value (whichever is greater), and breaching CFIUS National Security Agreement data-access/reporting duties yielded a record $60M civil penalty against T-Mobile US in August 2024."
+    src: https://www.cfius.gov/monitoring-enforcement/enforcement/
   - id: TAX-063
     subdomain: consular_and_civil_documentation
     tier: A
@@ -1009,6 +1165,19 @@ walls:
     why: While Bittner limits non-willful penalties to $10,000 per annual FBAR regardless of account count, any finding of willfulness—including reckless blindness via Schedule B—flips exposure to 31 U.S.C. § 5321(a)(5)(C)–(D), imposing up to the greater of $100,000 or 50% of every individual account balance.
     proof: "Bittner v. United States, 598 U.S. 85 (Feb. 28, 2023): 5–4 ruling cut $2.72M in non-willful penalties across 272 unreported accounts (2007–2011) to $10,000 per annual report, while contrasting 31 U.S.C. § 5321(a)(5)(C)–(D)'s per-account $100,000 or 50%-balance willful sanction."
     src: https://www.supremecourt.gov/opinions/22pdf/21-1195_h3ci.pdf
+  - id: TAX-133
+    subdomain: post_flip_cfc_form_5471
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A Delaware C-Corp owns a foreign operating subsidiary (CFC) post-flip or pays the overseas team for R&D, engineering, or IP development.
+    forbid: NEVER leave post-flip foreign subsidiaries or cross-border IP/engineering services undocumented without IRS Form 5471 filings and IRC §482 transfer-pricing agreements.
+    unless: The startup operates solely through a domestic US entity with contractors/EORs and owns zero foreign corporate subsidiaries.
+    instead: "Execute written arm's-length intercompany service/IP agreements compliant with IRC §482 at flip closing and retain a cross-border CPA to file annual IRS Form 5471 for every Controlled Foreign Corporation."
+    why: "Once a Delaware parent acquires 100% of a foreign OpCo, the OpCo becomes a CFC subject to US Subpart F/GILTI reporting and arm's-length IP pricing rules; undocumented cross-border cash sweeps or unpriced IP migrations create multi-year tax penalties that surface during Series A/B diligence."
+    proof: "Cooley ('10 Key Issues for US Flip Transactions', Issues #1 & #10) & IRS Form 5471 Instructions: post-flip foreign subsidiaries become US Controlled Foreign Corporations (CFCs), where failing to file Form 5471 carries a $10,000 base penalty per form/year (escalating up to $50,000 after IRS notice) plus IRC §482 IP transfer-pricing audit exposure."
+    src: https://www.cooley.com/news/insight/2022/2022-12-31-10-key-issues-for-us-flip-transactions
   - id: TAX-070
     subdomain: consular_and_civil_documentation
     tier: B

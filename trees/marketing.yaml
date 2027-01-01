@@ -3,11 +3,11 @@ title: Marketing, Distribution, Brand & Growth Loops
 regime: Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)
 backbone: Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity
 stats:
-  total: 206
-  diamond_s3: 41
+  total: 208
+  diamond_s3: 42
   code_provable: 4
-  informal_only: 202
-  stpa: {omitted: 64, wrong_regime: 86, bad_timing: 26, overdone: 30}
+  informal_only: 204
+  stpa: {omitted: 64, wrong_regime: 87, bad_timing: 27, overdone: 30}
 stages:
   - stage: 01_positioning_category_brand
     title: 1. Positioning, Brand Architecture & Rebrands
@@ -743,7 +743,7 @@ stages:
   - stage: 03_paid_ads_creative_unit_econ
     title: 3. Paid Acquisition, Ad Fraud, Creative & ROAS
     criterion: Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %
-    count: 42
+    count: 43
     diamond_s3: 12
     walls:
       - id: MKT-195
@@ -1044,6 +1044,20 @@ stages:
         why: Bootstrapped SaaS lacks venture capital to finance 12-18 month CAC payback windows; when monthly churn erodes accounts before payback completes, every paid acquisition actually accelerates cash burn.
         proof: "Rob Walling's SaaS Playbook math notes $10-$15/month plans (~$120/yr ARPA) face $150-$400+ CAC (12-15+ months payback assuming zero churn), while Jason Cohen's MicroConf 2013 rule caps max CPC at ARPU / 25 ($2 CPC for $50/month ARPU)."
         src: https://www.youtube.com/watch?v=otbnC2zE2rw
+      - id: MKT-288
+        subdomain: crowdfunding_marketing_cac
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        if: Launching paid Meta, Google, or TikTok investor acquisition ads for a live equity crowdfunding campaign with zero prior social proof or founder-led outreach
+        forbid: DO NOT pump cold paid-social ad spend into an empty Reg CF or Reg A+ campaign page assuming e-commerce funnels will convert stranger retail investors.
+        unless: You have verified historical campaign ROAS >5:1 from an identical prior investor cohort and existing social proof on the portal page.
+        instead: Pre-build a reservation waitlist and warm customer/network commitments for 60-90 days so Day 1 closes >20%-30% of your minimum target organically, then scale paid ads only while incremental ROAS stays well above 4x-5x net of portal fees.
+        why: Retail investors will not invest into illiquid private stock on an empty campaign page solely from cold ads; paying 3.5% CTR ad prices without social proof or founder selling drives investor CAC above net capital raised.
+        proof: "Shane Liddell (Smart Crowdfunding, 3,000+ founders advised: https://cfwatchdog.com/why-most-equity-crowdfunding-campaigns-fail-before-they-start/) documented 1,700 paid-ad visitors at 3.5% CTR yielding ZERO conversions without founder outreach; Atlas Rd ($150M raised) and Miso Robotics Form 1-K ($4.13M-$4.99M/yr marketing spend) highlight severe ROAS compression."
+        src: https://atlas-rd.com/blog/part-2-ad-spend/
       - id: MKT-042
         subdomain: unit economics & retention-adjusted CAC
         tier: A
@@ -1834,8 +1848,8 @@ stages:
   - stage: 05_funnels_email_conversion
     title: 5. Landing Pages, Email Deliverability, Launches & Scarcity
     criterion: Opt-In->Paid %, Inbox Placement, Spam/Phishing Risk
-    count: 41
-    diamond_s3: 3
+    count: 42
+    diamond_s3: 4
     walls:
       - id: MKT-216
         subdomain: email_deliverability_and_trust
@@ -1865,6 +1879,20 @@ stages:
         why: Free trials let non-committal visitors consume LLM API credits without converting, starving ad algorithms of purchase signals and trapping monthly revenue near zero despite ongoing traffic.
         proof: "Bogdan Dragomir's GetEbook.ai stalled at $133/month (~$249 MRR) for nearly a year with a free trial and weak positioning; killing the free trial and rebuilding the funnel helped scale revenue to ~$180,000 in five months."
         src: https://www.youtube.com/watch?v=P3RVeg8YCg0
+      - id: MKT-289
+        subdomain: reg_cf_advertising
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        if: Marketing a live Regulation Crowdfunding campaign on your company homepage, blog, Meta ads, or email newsletters
+        forbid: "NEVER mention your Reg CF raise target, security type, share price, or closing date in promotional website copy or social posts outside the funding portal's communication channel."
+        unless: "The communication occurs strictly inside the registered funding portal's own Q&A/updates channel, or is a pre-filing Rule 206 \"Testing the Waters\" post carrying the mandatory SEC disclaimer before Form C is filed."
+        instead: "Keep promotional ads strictly within SEC Rule 204(b) \"tombstone\" limits (factual company blurb + bare terms + link to portal) and isolate any offering mention to a dedicated landing page linking straight to the portal rather than your main product website."
+        why: "Congress mandated that all Reg CF offering pitches and hype live solely on the registered intermediary's portal; adding enticing investment claims (\"buy stock in our rocket ship\") alongside offering terms outside the portal violates Rule 204 and risks halting the raise."
+        proof: CrowdCheck attorney Andrew Stephenson (https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/) and Fourscore Business Law explain that mentioning any of the 4 Rule 204(b) triggers outside the portal turns your entire product website into an illegal non-compliant securities offer.
+        src: https://crowdcheck.com/blog/understanding-reg-cf-know-your-advertising-limits/
       - id: MKT-266
         subdomain: checkout_economics
         tier: A

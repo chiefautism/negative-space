@@ -7,22 +7,22 @@
 | Layer | Where It Lives | Count | Share | What Lives Here | Right Action |
 | :--- | :--- | ---: | ---: | :--- | :--- |
 | **Layer 0 — Static Tool Oracles** | [`data/oracles.yaml`](data/oracles.yaml) | **509** | — (offloaded) | Off-the-shelf static-analyzer, linter, sanitizer, and proof-checker rules across `36` tools (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`) | **STOP mining these.** Run the free deterministic CLI tool directly. |
-| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` across [`data/domains/*.yaml`](data/index.yaml) | **3,582** | **28.1%** | Deep protocol, math, ZK, crypto, physics, VLSI, DB concurrency, distributed consensus, ML eval, and quant-ruin walls missed by linters — **but** provable via a targeted PoC, formal proof, or physics/Monte-Carlo sim | **Prove / reproduce in code.** Tagged `proof_mode: code_provable` + exact `harness`. |
-| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` across [`data/domains/*.yaml`](data/index.yaml) | **9,168** | **71.9%** | Open-world reality: court rulings & contract clauses, SEC Chapter 11 / LBO dockets, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB / NASA / CSB org drift, sales/pricing/board breakups & human dynamics | **Must be mined from primary texts & postmortems.** No closed-form compiler exists. |
+| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` across [`data/domains/*.yaml`](data/index.yaml) | **3,674** | **28.0%** | Deep protocol, math, ZK, crypto, physics, VLSI, DB concurrency, distributed consensus, ML eval, and quant-ruin walls missed by linters — **but** provable via a targeted PoC, formal proof, or physics/Monte-Carlo sim | **Prove / reproduce in code.** Tagged `proof_mode: code_provable` + exact `harness`. |
+| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` across [`data/domains/*.yaml`](data/index.yaml) | **9,427** | **72.0%** | Open-world reality: court rulings & contract clauses, SEC Chapter 11 / LBO dockets, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB / NASA / CSB org drift, sales/pricing/board breakups & human dynamics | **Must be mined from primary texts & postmortems.** No closed-form compiler exists. |
 
 ## 2. All 13 Executable Proof / Simulation Harnesses (`proof_mode: code_provable`)
 
 | `harness` | Label | Walls | Diamond S3 | What You Prove / Falsify | Suggested CLI / Sim Stack (`agent-primitives`) |
 | :--- | :--- | ---: | ---: | :--- | :--- |
 | `exploit_poc_repro` | **Exploit / Security / Fuzz PoC** | **734** | 230 | Executable smart-contract fork exploit, auth/web/memory reproducer, or differential fuzz harness | `foundry`, `pwntools`, `cargo-fuzz`, `atheris`, `pytest` |
-| `python_math_sim` | **Numerical / Algorithmic Sim** | **487** | 190 | Executable counterexample for IEEE-754 precision, optimization, ODEs, graphs, or DSP | `numpy`, `scipy`, `mpmath`, `sympy` |
+| `python_math_sim` | **Numerical / Algorithmic Sim** | **576** | 241 | Executable counterexample for IEEE-754 precision, optimization, ODEs, graphs, or DSP | `numpy`, `scipy`, `mpmath`, `sympy` |
 | `ml_eval_repro` | **ML / Statistical Eval Repro** | **376** | 50 | Synthetic data-leakage, reward-hacking, covariate-shift, or calibration stress harness | `pytorch`, `scikit-learn`, `numpy`, `scipy` |
 | `physics_fea_sim` | **Physics / FEA / CFD / Robotics Sim** | **342** | 113 | Continuum mechanics, structural/thermal FEA, orbital mechanics, optics, or MuJoCo/control sim | `alloy`, `mujoco`, `openfoam`, `calculix`, `fenics`, `poliastro` |
 | `lean4_math` | **Formal Theorem / Proof Kernel** | **322** | 129 | Machine-checked theorem, counterexample, or proof-obstruction verification | `lean4`, `lake`, `rocq` |
 | `tla_dst_chaos` | **TLA+ / DST / Chaos Simulation** | **268** | 90 | Distributed consensus, split-brain, crash-recovery, or deterministic fault-injection sim | `tla+`, `apalache`, `jepsen`, `antithesis`, `madsim`, `turmoil` |
 | `crypto_poc_script` | **Cryptographic Attack Script** | **266** | 91 | Executable lattice/LLL, padding/CPAD oracle, invalid-curve, or nonce/timing break | `sagemath`, `fpylll`, `wycheproof`, `python-cryptography` |
 | `sql_db_repro` | **Concurrent SQL / Storage Repro** | **209** | 64 | Multi-session MVCC write-skew, WAL/fsync durability, or query-planner reproducer | `postgres`, `sqlite`, `sqlancer`, `jepsen` |
-| `monte_carlo_quant` | **Monte Carlo / Quant / Game Theory** | **179** | 65 | Stochastic ruin, non-ergodicity, options tail-risk, actuarial, or equilibrium solver | `numpy`, `scipy`, `quantlib`, `gambit` |
+| `monte_carlo_quant` | **Monte Carlo / Quant / Game Theory** | **182** | 67 | Stochastic ruin, non-ergodicity, options tail-risk, actuarial, or equilibrium solver | `numpy`, `scipy`, `quantlib`, `gambit` |
 | `spice_ee_sim` | **SPICE / VLSI / RF Circuit Sim** | **168** | 45 | Analog/power electronics, thermal-runaway, CDC metastability, or static timing simulation | `ngspice`, `xyce`, `verilator`, `opensta` |
 | `zk_circuit_poc` | **ZK Circuit / Witness Forgery PoC** | **109** | 28 | Under-constrained circuit witness forgery, Fiat-Shamir transcript, or soundness break | `circom`, `halo2`, `picus`, `zkfuzz`, `foundry` |
 | `z3_smt` | **SMT / SAT / Model Checking** | **72** | 21 | Automated counterexample synthesis for logic, bitvectors, protocols, or compiler passes | `z3`, `cvc5`, `cbmc`, `kani` |
@@ -37,15 +37,15 @@ In these domains, build formal models, exploit PoCs, fuzzers, SMT checks, or phy
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | **Cryptographic Protocols, ZK & MPC** | [`cryptography_math_protocols.yaml`](data/domains/cryptography_math_protocols.yaml) | 444 | **424 (95.5%)** | 20 | 127 | `crypto_poc_script` (219), `zk_circuit_poc` (91) |
 | **Mathematics, Statistics & Optimization** | [`math.yaml`](data/domains/math.yaml) | 317 | **302 (95.3%)** | 15 | 122 | `lean4_math` (219), `python_math_sim` (68) |
-| **DeFi, Smart Contracts & MEV** | [`defi_web3_smart_contracts.yaml`](data/domains/defi_web3_smart_contracts.yaml) | 221 | **191 (86.4%)** | 30 | 66 | `exploit_poc_repro` (168), `zk_circuit_poc` (10) |
 | **Database Internals & Storage** | [`databases_storage_internals.yaml`](data/domains/databases_storage_internals.yaml) | 322 | **277 (86.0%)** | 45 | 100 | `sql_db_repro` (163), `tla_dst_chaos` (106) |
+| **DeFi, Smart Contracts & MEV** | [`defi_web3_smart_contracts.yaml`](data/domains/defi_web3_smart_contracts.yaml) | 230 | **194 (84.3%)** | 36 | 72 | `exploit_poc_repro` (168), `zk_circuit_poc` (10) |
 | **Compilers, UB & Formal Verification** | [`compilers_pl_formal_verification.yaml`](data/domains/compilers_pl_formal_verification.yaml) | 301 | **212 (70.4%)** | 89 | 88 | `exploit_poc_repro` (107), `lean4_math` (61) |
 | **Semiconductors, VLSI & ASIC Tape-Out** | [`semiconductors_vlsi_asic.yaml`](data/domains/semiconductors_vlsi_asic.yaml) | 110 | **74 (67.3%)** | 36 | 25 | `spice_ee_sim` (36), `exploit_poc_repro` (35) |
 | **GPU Kernels, HPC & ML Infra** | [`gpu_hpc_distributed_ml_infra.yaml`](data/domains/gpu_hpc_distributed_ml_infra.yaml) | 117 | **78 (66.7%)** | 39 | 22 | `ml_eval_repro` (56), `exploit_poc_repro` (12) |
 | **AI, Machine Learning & Data Science** | [`ai_ml_data.yaml`](data/domains/ai_ml_data.yaml) | 276 | **175 (63.4%)** | 101 | 40 | `ml_eval_repro` (141), `python_math_sim` (22) |
 | **Cybersecurity, AppSec & OpSec** | [`security_opsec.yaml`](data/domains/security_opsec.yaml) | 387 | **241 (62.3%)** | 146 | 89 | `exploit_poc_repro` (199), `crypto_poc_script` (23) |
 
-### B. Hybrid Domains (`15%–59% code_provable` — 30 domains)
+### B. Hybrid Domains (`15%–59% code_provable` — 31 domains)
 Physical/mathematical/protocol mechanisms are code-provable (`code_provable`), while regulatory, maintenance, human-factors, and operational drift live in `informal_only`.
 
 | Domain | YAML File | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |
@@ -76,26 +76,26 @@ Physical/mathematical/protocol mechanisms are code-provable (`code_provable`), w
 | **Game Dev, Film & Virtual Economies** | [`gamedev_media_creator.yaml`](data/domains/gamedev_media_creator.yaml) | 129 | **29 (22.5%)** | 100 | 26 | `python_math_sim` (14), `tla_dst_chaos` (5) |
 | **Naval Architecture & Shipping** | [`maritime_naval_shipping.yaml`](data/domains/maritime_naval_shipping.yaml) | 147 | **30 (20.4%)** | 117 | 41 | `physics_fea_sim` (17), `python_math_sim` (13) |
 | **Insurance & Actuarial Risk** | [`insurance_actuarial_underwriting.yaml`](data/domains/insurance_actuarial_underwriting.yaml) | 150 | **30 (20.0%)** | 120 | 43 | `monte_carlo_quant` (23), `python_math_sim` (5) |
+| **Venture Capital, Boards & M&A** | [`fundraising_vc_ma.yaml`](data/domains/fundraising_vc_ma.yaml) | 490 | **93 (19.0%)** | 397 | 163 | `python_math_sim` (83), `monte_carlo_quant` (10) |
 | **Academic Research & Peer Review** | [`publishing_journalism_academic_research.yaml`](data/domains/publishing_journalism_academic_research.yaml) | 88 | **16 (18.2%)** | 72 | 19 | `python_math_sim` (16) |
 | **Real Estate & Construction** | [`real_estate_construction.yaml`](data/domains/real_estate_construction.yaml) | 238 | **42 (17.6%)** | 196 | 41 | `physics_fea_sim` (28), `monte_carlo_quant` (10) |
 | **E-Commerce & Marketplaces** | [`ecommerce_marketplaces_networks.yaml`](data/domains/ecommerce_marketplaces_networks.yaml) | 127 | **22 (17.3%)** | 105 | 30 | `ml_eval_repro` (13), `python_math_sim` (6) |
 | **Building Physics, Acoustics & HVAC** | [`architecture_acoustics_hvac.yaml`](data/domains/architecture_acoustics_hvac.yaml) | 110 | **17 (15.5%)** | 93 | 12 | `physics_fea_sim` (9), `ml_eval_repro` (6) |
 
-### C. Irreducible Informal-Only Domains (`< 15% code_provable` — 46 domains)
+### C. Irreducible Informal-Only Domains (`< 15% code_provable` — 45 domains)
 No compiler, theorem prover, or closed-form simulator captures these failure modes. Mining primary-blood postmortems, court dockets, filings, and practitioner autopsies is the **only** way to map this negative space.
 
 | Domain | YAML File | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 396 | 1 (0.3%) | **395** | 129 | `python_math_sim` (1) |
-| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 345 | 30 (8.7%) | **315** | 79 | `monte_carlo_quant` (16), `python_math_sim` (14) |
+| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 437 | 5 (1.1%) | **432** | 154 | `python_math_sim` (5) |
+| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 349 | 31 (8.9%) | **318** | 80 | `monte_carlo_quant` (16), `python_math_sim` (15) |
 | **Sales, Pricing & Negotiations** | [`sales.yaml`](data/domains/sales.yaml) | 320 | 19 (5.9%) | **301** | 60 | `python_math_sim` (15), `ml_eval_repro` (4) |
 | **Piloting, IFR/IMC & ATC** | [`aviation_piloting_atc.yaml`](data/domains/aviation_piloting_atc.yaml) | 283 | 37 (13.1%) | **246** | 54 | `physics_fea_sim` (27), `z3_smt` (5) |
 | **Manufacturing & Medical Devices** | [`manufacturing.yaml`](data/domains/manufacturing.yaml) | 248 | 10 (4.0%) | **238** | 37 | `python_math_sim` (5), `physics_fea_sim` (3) |
 | **Surgery, Anesthesia & Diagnostics** | [`surgery_clinical_diagnostics.yaml`](data/domains/surgery_clinical_diagnostics.yaml) | 220 | 2 (0.9%) | **218** | 31 | `python_math_sim` (1), `tla_dst_chaos` (1) |
-| **Venture Capital, Boards & M&A** | [`fundraising_vc_ma.yaml`](data/domains/fundraising_vc_ma.yaml) | 232 | 16 (6.9%) | **216** | 62 | `python_math_sim` (9), `monte_carlo_quant` (7) |
-| **Marketing, Branding & Growth** | [`marketing.yaml`](data/domains/marketing.yaml) | 206 | 4 (1.9%) | **202** | 41 | `python_math_sim` (4) |
-| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 207 | 8 (3.9%) | **199** | 69 | `monte_carlo_quant` (4), `python_math_sim` (3) |
-| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 182 | 5 (2.7%) | **177** | 36 | `ml_eval_repro` (4), `python_math_sim` (1) |
+| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 227 | 15 (6.6%) | **212** | 80 | `python_math_sim` (10), `monte_carlo_quant` (4) |
+| **Marketing, Branding & Growth** | [`marketing.yaml`](data/domains/marketing.yaml) | 208 | 4 (1.9%) | **204** | 42 | `python_math_sim` (4) |
+| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 186 | 5 (2.7%) | **181** | 37 | `ml_eval_repro` (4), `python_math_sim` (1) |
 | **Food Safety, Agriculture & Ecology** | [`agriculture_food_ecology.yaml`](data/domains/agriculture_food_ecology.yaml) | 164 | 1 (0.6%) | **163** | 18 | `python_math_sim` (1) |
 | **Product Design, UX & Human Factors** | [`product_ux_design.yaml`](data/domains/product_ux_design.yaml) | 163 | 4 (2.5%) | **159** | 47 | `tla_dst_chaos` (3), `python_math_sim` (1) |
 | **Film, Photography & Data Viz** | [`photography_film_visual_design.yaml`](data/domains/photography_film_visual_design.yaml) | 163 | 9 (5.5%) | **154** | 16 | `python_math_sim` (5), `ml_eval_repro` (3) |
@@ -113,12 +113,12 @@ No compiler, theorem prover, or closed-form simulator captures these failure mod
 | **Apparel, Textiles & Consumer Goods** | [`fashion_textiles_apparel_consumer.yaml`](data/domains/fashion_textiles_apparel_consumer.yaml) | 122 | 14 (11.5%) | **108** | 18 | `ml_eval_repro` (8), `python_math_sim` (4) |
 | **Pharma Manufacturing & Wet-Lab** | [`pharma_wetlab_bioprocessing.yaml`](data/domains/pharma_wetlab_bioprocessing.yaml) | 108 | 0 (0.0%) | **108** | 25 | — |
 | **Sports Science & Biomechanics** | [`sports_athletics_biomechanics.yaml`](data/domains/sports_athletics_biomechanics.yaml) | 110 | 2 (1.8%) | **108** | 17 | `physics_fea_sim` (2) |
+| **Immigration, Visas & Global Taxes** | [`immigration_global_tax_mobility.yaml`](data/domains/immigration_global_tax_mobility.yaml) | 106 | 0 (0.0%) | **106** | 44 | — |
 | **Dentistry, Ophthalmology & Derm** | [`dentistry_ophthalmology_derm.yaml`](data/domains/dentistry_ophthalmology_derm.yaml) | 101 | 0 (0.0%) | **101** | 16 | — |
 | **Metallurgy, Welding & CNC Machining** | [`metallurgy_welding_machining_cnc.yaml`](data/domains/metallurgy_welding_machining_cnc.yaml) | 116 | 16 (13.8%) | **100** | 23 | `physics_fea_sim` (14), `ml_eval_repro` (2) |
 | **Procurement & Vendor Management** | [`supply_procurement_vendor_mgmt.yaml`](data/domains/supply_procurement_vendor_mgmt.yaml) | 103 | 4 (3.9%) | **99** | 28 | `python_math_sim` (4) |
 | **Live Events, Festivals & Venues** | [`real_world_ops_events_venues.yaml`](data/domains/real_world_ops_events_venues.yaml) | 102 | 4 (3.9%) | **98** | 15 | `physics_fea_sim` (3), `python_math_sim` (1) |
 | **Emergency Response & Crowd Physics** | [`crisis_emergency_disaster_response.yaml`](data/domains/crisis_emergency_disaster_response.yaml) | 106 | 13 (12.3%) | **93** | 26 | `physics_fea_sim` (6), `python_math_sim` (5) |
-| **Immigration, Visas & Global Taxes** | [`immigration_global_tax_mobility.yaml`](data/domains/immigration_global_tax_mobility.yaml) | 93 | 0 (0.0%) | **93** | 35 | — |
 | **Urban Planning & Civic Transit** | [`urban_planning_transport.yaml`](data/domains/urban_planning_transport.yaml) | 105 | 13 (12.4%) | **92** | 23 | `python_math_sim` (13) |
 | **Parenting & Child Development** | [`parenting_pedagogy_child_dev.yaml`](data/domains/parenting_pedagogy_child_dev.yaml) | 93 | 3 (3.2%) | **90** | 12 | `monte_carlo_quant` (1), `python_math_sim` (1) |
 | **Archival Decay & Conservation** | [`archaeology_museums_archival_preservation.yaml`](data/domains/archaeology_museums_archival_preservation.yaml) | 97 | 12 (12.4%) | **85** | 16 | `ml_eval_repro` (11), `tla_dst_chaos` (1) |
