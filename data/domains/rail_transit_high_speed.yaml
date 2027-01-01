@@ -3,11 +3,27 @@ pillar: 02-engineering-and-physical
 title: Railways, Signaling & Freight
 focus: Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD
 stats:
-  total: 71
+  total: 86
   code_provable: 28
-  informal_only: 43
-  diamond_s3: 17
+  informal_only: 58
+  diamond_s3: 21
 walls:
+  - id: RAIL-134
+    subdomain: train_securement_braking
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    role: locomotive_engineer
+    confirmations: 2
+    if: Securing an unattended freight or hazmat consist on a descending grade before crew departure
+    forbid: NEVER perform a handbrake holding-effectiveness test on a parked train while the locomotive independent air brakes or car air brakes remain applied
+    instead: Apply the full table-calculated number of handbrakes, release ALL locomotive independent and automatic air brakes completely, wait at least 1 minute for zero roll, and test slight tractive push/pull against handbrakes alone before cutting off or shutting down
+    why: Applied air brakes carry the primary holding load during the push/pull test and mask an insufficient number of set handbrakes; once pneumatic pressure leaks down, the mechanical handbrakes alone cannot hold the consist tonnage on the grade
+    proof: "TSB Railway Investigation Report R13D0054 (Lac-Mégantic) established that at Nantes, Quebec, the engineer tested handbrake effectiveness with the locomotive's independent air brakes still applied, giving the false impression that handbrakes alone could hold the train on the descending grade."
+    src: https://www.tsb.gc.ca/eng/rapports-reports/rail/2013/r13d0054/r13d0054.html
+    extra_src:
+      - https://www.tsb.gc.ca/eng/rapports-reports/rail/2013/r13d0054/r13d0054-r-es.html
   - id: RAIL-087
     subdomain: track_gauge_spreading_consist
     tier: S
@@ -158,17 +174,6 @@ walls:
     why: "Moisture inverts the failure mode of the exact same crushed organic deposit: wet film kills mechanical adhesion (causing SPADs and slides), whereas drying turns that film into electrical insulation (making trains invisible to track circuits), so passing one regime masks exposure to the other"
     proof: Network Rail NR/L2/OPS/095 and RAIB analyses (Salisbury Report 12/2023 context) explicitly group seasonal leaf-fall zones as dual-hazard sites where wet crushed leaves create slippery low-adhesion films and dried leaf films insulate railheads to cause wrong-side track circuit detection failures.
     src: https://www.orr.gov.uk/sites/default/files/2024-10/2024-10-23-salisbury-tunnel-junction-response-to-raib.pdf
-  - id: RAIL-134
-    subdomain: train_securement_braking
-    tier: S
-    surprisal: 3
-    scope: craft
-    proof_mode: informal_only
-    if: Securing an unattended freight or hazmat consist on a descending grade before crew departure
-    forbid: NEVER perform a handbrake holding-effectiveness test on a parked train while the locomotive independent air brakes or car air brakes remain applied
-    why: Applied air brakes carry the primary holding load during the push/pull test and mask an insufficient number of set handbrakes; once pneumatic pressure leaks down, the mechanical handbrakes alone cannot hold the consist tonnage on the grade
-    proof: "TSB Railway Investigation Report R13D0054 (Lac-Mégantic) established that at Nantes, Quebec, the engineer tested handbrake effectiveness with the locomotive's independent air brakes still applied, giving the false impression that handbrakes alone could hold the train on the descending grade."
-    src: https://www.tsb.gc.ca/eng/rapports-reports/rail/2013/r13d0054/r13d0054.html
   - id: RAIL-135
     subdomain: rail_ndt_ultrasonic
     tier: S
@@ -180,6 +185,35 @@ walls:
     why: Dense arrays of shallow surface head checks and spalling scatter and attenuate ultrasonic waves before they can interrogate deeper fractures, creating an acoustic shadow that hides downward-propagating fatigue cracks until catastrophic rail failure
     proof: Following the October 17, 2000 Hatfield derailment (4 fatalities, >100 injuries), investigations found heavy surface spalling and closely spaced shallow gauge-corner head checks masked ultrasonic signals, blinding standard ultrasonic test vehicles to internal crack depth.
     src: https://www.railengineer.co.uk/rail-management-improvements-and-the-reduction-in-broken-rails-since-2000/
+  - id: RAIL-141
+    subdomain: switching_air_brakes
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: locomotive_engineer
+    if: Cutting locomotives away from a standing block of freight cars on a yard lead or grade after an automatic brake application
+    forbid: "NEVER close both angle cocks to \"bottle the air\" inside the brake pipe as a shortcut to hold a standing cut of cars without handbrakes"
+    unless: Performing a brief locomotive runaround on level track under continuous crew attendance with manual handbrakes already applied per carrier rules
+    instead: Exhaust/bleed the brake pipe to atmosphere (or leave in emergency) and secure the cut exclusively with verified manual handbrakes before uncoupling
+    why: Modern ABD/ABDX control valves have an accelerated-release feature; a minor pressure fluctuation or valve leak in a bottled trainline dumps emergency-reservoir air back into the brake pipe, silently releasing brakes down the entire cut
+    proof: FRA 49 CFR Part 232 Brake System Safety Standards preamble and veteran railroader reports on TrainOrders documenting silent accelerated-release rollaways on bottled cuts
+    src: https://www.trainorders.com/discussion/read.php?1,982046
+  - id: RAIL-150
+    subdomain: broken_rail_track_circuits
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_signal_tech
+    if: Responding to a sudden red/occupied track circuit fault during winter or sharp temperature drops when no train is visible in the block
+    forbid: "NEVER jump or strap around an unexplained \"occupied\" track circuit in cold weather assuming a broken bond wire without physically inspecting every foot of rail in the block"
+    instead: Walk or hi-rail the entire track circuit length checking every weld, bolted joint, and insulated rail joint for a rail pull-apart or transverse break before touching any relay rack wiring
+    why: A cold-weather rail pull-apart opens the exact same electrical path as a snapped bond wire; bridging the track circuit restores a green clear signal directly over a fractured rail, routing the next train onto a broken track at speed
+    proof: RAIB Summary of Learning 09 (Wrong-side failures of signalling, May 2024) and FRA Part 236 signal maintenance rules on broken-rail detection integrity
+    src: https://assets.publishing.service.gov.uk/media/662f920824347c67e8e3cb6f/240501_-_Summary_of_Learning_-_09._Wrong_side_failures_of_signalling_-_v2_May_2024.pdf
   - id: RAIL-069
     subdomain: double_track_breakage_current_sensing
     tier: A
@@ -204,6 +238,36 @@ walls:
     why: While ECP transmits brake commands electrically so every car brakes nearly simultaneously instead of waiting for a 900–950 ft/s pneumatic signal wave, it cannot reduce the millions of pounds of train mass or add grip at the dime-sized steel wheel contact patch.
     proof: "The Why Express ('Why Can't a Train Stop? (It Needs a Mile)') analysis of 2008/2015/2018 ECP braking rules noting ECP removes propagation delay but cannot remove mass or add wheel-rail grip."
     src: https://www.youtube.com/watch?v=D3myrwCg4ik
+  - id: RAIL-143
+    subdomain: train_dynamics_buff_draft
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: Experiencing an undesired emergency (UDE) or heavy service brake application on a long freight train with empty cars ahead of heavy trailing tonnage
+    forbid: NEVER leave the locomotive independent brake applied (un-bailed) during an automatic or emergency brake application on a mixed empty-load consist
+    unless: Operating light locomotives or short solid cuts where trailing compressive buff forces are negligible
+    instead: "Continuously actuate (\"bail off\") the locomotive independent brake immediately as train air sets so head-end locomotives roll freely while braking propagates rearward"
+    why: Keeping locomotive independent brakes set pins the heavy head end while heavy rear loads surge forward faster than empty cars can resist, spiking longitudinal buff compression past 300-440 kips and causing lateral-to-vertical (L/V) wheel climb and coupler jackknifing
+    proof: "TSB R07D0009 (CN M-31031-10, Feb 12, 2007): independent brakes stayed applied 13 seconds after a 75th-car knuckle break UDE, driving buff forces to 311 kips behind power and 444 kips at cars 30-31 and jackknifing 8 cars"
+    src: https://www.tsb.gc.ca/eng/rapports-reports/rail/2007/r07d0009/r07d0009.html
+  - id: RAIL-145
+    subdomain: track_circuit_shunting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: Braking or accelerating a single locomotive, hi-rail unit, or short 1-to-3 car train across interlocked turnouts or grade-crossing approach circuits
+    forbid: NEVER dump heavy locomotive sand continuously across switch points, insulated joints, or road-crossing island circuits, especially on light-engine or short consists
+    unless: Emergency braking where stopping distance overrides signal preservation, provided the dispatcher is immediately alerted to potential loss of shunt
+    instead: Cut off sanders before entering turnouts and crossing approaches (or use minimal intermittent bursts only when essential) and report heavy sanding on track circuits to the dispatcher/signaller immediately
+    why: Silica sand is an electrical insulator; packed sand on the railhead breaks the low-resistance wheel-to-rail electrical shunt, causing track relays to pick up and falsely show an occupied block or crossing approach as clear
+    proof: "ONRSR Safety Message on wheel-rail interface loss of shunt: silica sand contamination raises contact resistance on short consists with few scrubbing axles, causing short warning times and premature signal clearings"
+    src: https://www.onrsr.com.au/safety-essentials/safety-messages/safety-message-short-warning-times-wheel-rail-interface-issues
   - id: RAIL-059
     subdomain: curve_geometry_superelevation
     tier: S
@@ -723,6 +787,49 @@ walls:
     why: CWR relies on lateral ballast-and-sleeper friction to resist massive thermal compression; tamping loosens crib and shoulder ballast, dropping lateral restraint so abruptly that moderate heat plus dynamic train loads cause explosive lateral sun-kink buckling
     proof: DOT/FRA and railway CWR stability analyses establish that when rail temperatures rise above neutral temperature (~27°C / 80°F typical baseline) and maintenance such as tamping disturbs ballast lateral resistance, longitudinal compressive forces trigger sudden lateral rail buckling (sun kinks).
     src: https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3036/TR_Track_Buckling_Prevention_Theory_Safety_Concepts_Applications_20130321_final.pdf
+  - id: RAIL-142
+    subdomain: cold_weather_braking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: Stopping a heavy freight train in emergency on a steep grade (>1.5%) during sub-zero ambient temperatures (below -20 C)
+    forbid: NEVER leave a heavy freight train standing on emergency air brakes alone during cold-weather holds or crew relief without immediately setting manual handbrakes
+    instead: Immediately tie down the full required complement of manual handbrakes (and set retaining valves per mountain grade rules) across the consist before awaiting relief crews or attempting air recharge
+    why: Sub-zero cold stiffens rubber brake-cylinder packings and O-rings, multiplying air leakage (1 psi/min or worse); over 1 to 3 hours, brake-cylinder pressure bleeds down silently until gravity overcomes holding force on the slope
+    proof: "TSB R19C0015 (Field Hill CP 301-349, Feb 4, 2019, -25 C to -28 C on 2.2% grade): ~50% of grain cars had cold-compromised brake cylinders; while sitting in emergency during crew changeover, air leaked off and the train rolled away, killing 3 crew members"
+    src: https://www.tsb.gc.ca/eng/medias-media/fiches-facts/R19C0015/r19c0015-20220331-2.html
+  - id: RAIL-149
+    subdomain: signal_relay_troubleshooting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_signal_tech
+    if: Troubleshooting a faulted track circuit, switch indication circuit, or grade-crossing warning system using temporary test leads or terminal jumpers
+    forbid: NEVER attach a temporary jumper or bypass strap across vital signal relays, track circuits, or crossing predictors without dispatcher protection, locked turnouts, and physical strap tracking
+    unless: Testing completely isolated, de-energized spare relay racks inside an off-track signal shop
+    instead: Obtain formal disconnection/track authority from the dispatcher, clamp/spike affected turnouts, use long high-visibility jumpers that prevent cabinet doors from latching (never storing spares inside relay cases), and verify removal via independent wire-count and correspondence testing
+    why: "A forgotten jumper artificially holds vital track or indication relays energized even when a train occupies the block or a switch is out of correspondence, creating a wrong-side \"false proceed\" clear aspect or allowing turnouts to move under trains"
+    proof: "ONRSR Safety Message on Temporary Jumpers and Bridges & FRA Safety Advisory 2002-01 / 2013-02: forgotten temporary bypass leads inside signal housings defeat fail-safe circuitry and cause false-proceed collisions and unwarned crossing movements"
+    src: https://www.onrsr.com.au/safety-essentials/safety-messages/safety-message-temporary-jumpers-and-bridges
+  - id: RAIL-151
+    subdomain: relay_room_wiring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_signal_tech
+    if: Replacing, renewing, or modifying relay wiring inside wayside signal bungalows or interlocking relay rooms
+    forbid: NEVER disconnect one end of a redundant wire and leave its bare conductor dangling or still connected at the opposite terminal inside a live signal relay rack
+    instead: Remove redundant wires completely from both ends immediately (or physically cut back, insulate, and lace back per test plan) and complete an independent wire-count and out-of-correspondence test before handback
+    why: Way-side vibration from passing trains gradually swings an un-cut, live-at-one-end redundant wire into contact with adjacent relay terminals weeks later, injecting an unmonitored false feed directly into vital signal logic
+    proof: "1988 Clapham Junction crash (35 dead, 484 injured; CIRAS corporate memory briefing & RAIB Summary of Learning 09): a disconnected redundant wire left live at one end brushed an adjacent terminal under train vibration, causing a false-proceed on signal WF138"
+    src: https://www.ciras.org.uk/whats-new/articles/watching-the-weak-signals-clapham-and-the-corporate-memory
   - id: RAIL-067
     subdomain: rail_track_perception_evaluation
     tier: A
@@ -817,3 +924,120 @@ walls:
     why: Conventional ultrasonic probes have near-surface dead zones and lose penetration beneath tight clusters of head checks; without complementary eddy-current profiling and preventive grinding, surface RCF remains unquantified until subsurface cracks coalesce
     proof: Post-Hatfield UK parliamentary and rail-engineering reviews mandated combining standard ultrasonic testing with eddy-current testing (for surface and near-surface RCF) and automated visual inspection alongside preventive grinding to catch gauge-corner cracks before downward transverse propagation.
     src: https://publications.parliament.uk/pa/cm200001/cmselect/cmenvtra/18/18ap53.htm
+  - id: RAIL-148
+    subdomain: thermite_field_welding
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_signal_tech
+    if: Performing an alumino-thermic (thermite) field weld on mainline Continuous Welded Rail between train windows
+    forbid: NEVER pour an in-track thermite rail weld with shortened preheat times, damp luting/molds, or a mismatched rail-section mold kit under track-window pressure
+    instead: Verify exact rail profile and head-wear step, thoroughly dry rail ends and molds, complete the full timed torch preheat to cherry-red target, seat the slag basin cleanly, and ultrasonically inspect the cooled weld before releasing high-tonnage speed
+    why: Moisture or under-preheating traps hydrogen porosity, cold shuts, and slag inclusions in the rail web and foot; cold-weather tensile contraction and heavy axle loads fracture the brittle weld vertically under traffic
+    proof: NTSB RRD24FR001 (BNSF coal train derailment and fatal I-25 bridge collapse, Pueblo CO, Oct 15, 2023) and FRA thermite-weld failure bulletins documenting brittle web/foot fractures from porosity and slag entrapment
+    src: https://www.ntsb.gov/investigations/Pages/RRD24FR001.aspx
+  - id: RAIL-153
+    subdomain: dark_territory_dispatch
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: rail_engineer_signal_tech
+    if: "Operating or dispatching opposing trains in non-signaled (\"dark\") single-track Track Warrant Control (TWC) territory with conditional after-arrival authority"
+    forbid: "NEVER depart a siding on an \"after-arrival\" track warrant based on radio chatter, horn sound, or assumption without positive visual locomotive-number ID of the opposing train passing clear"
+    unless: Territory protected by active, initialized Positive Train Control (PTC) enforcing track warrant limits and switch alignment onboard
+    instead: Remain locked inside the siding until you visually verify the exact lead locomotive number and rear EOT/marker of the named opposing train passing your switch, or have the dispatcher issue an unrestricted warrant only after opposing clearance
+    why: In dark territory without track circuits, conditional warrants lack automated interlock protection; misidentifying a work train or misreading an after-arrival stipulation puts two trains head-on on single track at full speed
+    proof: "NTSB RAR-06-02 / DCA04FR009 (Gunter TX, May 19, 2004): two BNSF freight trains collided head-on in dark TWC territory after failing to adhere to an after-arrival track warrant stipulation"
+    src: https://www.ntsb.gov/investigations/Pages/DCA04FR009.aspx
+  - id: RAIL-140
+    subdomain: air_brake_grade_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: Descending a steep mountain grade (1.5% to 3.0%) with a heavy freight train using automatic pneumatic brakes
+    forbid: "NEVER repeatedly apply and release (\"fan\") the automatic air-brake valve to fine-tune speed while descending a steep grade"
+    unless: Train is equipped with Electronically Controlled Pneumatic (ECP) brakes providing continuous brake-pipe reservoir charging during graduated release
+    instead: Make a single calculated initial reduction (6 to 10 psi) paired with maximum dynamic braking, holding steady-state speed or using retaining valves until reaching a flatter segment for full recharge
+    why: Each release-and-reapply cycle vents brake-pipe air faster than the locomotive compressor can recharge car auxiliary reservoirs (normally 90 psi), depleting stored air until an emergency dump produces zero brake-cylinder force
+    proof: NTSB/RAR-90/02 (May 12, 1989 San Bernardino 3% Cajon Pass runaway exceeding 100 mph) and veteran engineer air-management reports on TrainOrders detailing 90 psi reservoir exhaustion
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/RAR9002.pdf
+  - id: RAIL-144
+    subdomain: brake_pipe_continuity
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: Re-coupling locomotives or adding/cutting cars back into a train after switching, helper cut-out, or air-hose replacement
+    forbid: NEVER depart onto mainline or descending grade territory based solely on cab air-flow gauges without verifying rear-car brake-pipe continuity and two-way EOT operation
+    unless: Performing a verified Class III application-and-release test on an intact pre-tested block where continuity at the rear marker is explicitly confirmed
+    instead: Verify a 15-20 psi brake-pipe set-and-release directly at the rear car gauge or End-of-Train (EOT) telemetry unit and execute a two-way EOT emergency-dump verification before departure
+    why: A closed or partially obstructed angle cock anywhere in the train isolates all trailing cars from locomotive brake commands while cab gauges still display normal 90 psi pressure up to the blockage
+    proof: "NTSB RSR-19-02 (UP runaway near Cheyenne WY, Oct 2018) and NTSB RAR-95/04 (Cajon Pass, Dec 14, 1994): interrupted brake-pipe continuity and unverified two-way EOT communication left trains without rear braking authority"
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/RSR1902.pdf
+  - id: RAIL-146
+    subdomain: switch_turnout_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: locomotive_engineer
+    if: "Discovering a locomotive or railcar has moved trailing-point through a misaligned manual or spring switch (\"run-through switch\")"
+    forbid: NEVER reverse direction back over a hand-throw or spring switch after trailing through points that were lined against the movement
+    unless: Switch is a verified spring switch rated for trailing run-throughs AND the entire consist has pulled completely clear so the points have visibly seated flush against the stock rail
+    instead: Stop immediately without reversing, protect the train, leave equipment clear, and require a track or signal maintainer to inspect, gauge, and repair or spike the switch rods and points before any reverse move
+    why: Trailing through a rigid switch bends connecting rods, shears throw latches, and leaves the switch points gapped open; reversing back over gapped points forces wheel flanges to pick the open point and derail
+    proof: "NTSB RIR-26-16 (Browns IL, July 18, 2025): train derailed 24 cars into an adjacent siding train over a gapped spring switch; FRA/NTSB switch advisories document split-switch derailments when crews reverse over damaged run-through points"
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/RIR2616.pdf
+  - id: RAIL-147
+    subdomain: cwr_thermal_destressing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_signal_tech
+    if: Cutting, thermite-welding, or mechanically tamping Continuous Welded Rail (CWR) outside the territory Target Rail Neutral Temperature (TRNT) or during high summer ambient temperatures
+    forbid: NEVER weld in a CWR rail plug without pulling/heating to target Rail Neutral Temperature (RNT), or release freshly tamped CWR to full speed in hot weather without consolidation slow orders
+    unless: Emergency cold-weather temporary repair protected by a mandatory heat-speed restriction and logged for mandatory pre-summer destressing
+    instead: Measure rail temperature, cut exact gap and stretch/heat rail to territory TRNT before final welding or clipping, log net rail added/removed, and enforce post-tamping heat slow orders until dynamic track stabilization or required tonnage reconsolidates ballast
+    why: Disturbing ballast drops lateral track restraint drastically while adding extra steel lowers RNT; when sun-heated rail reaches 120 F+, locked-in compressive stress snaps the track laterally into a sudden sun kink under moving trains
+    proof: "NTSB RAB-04-05 (Amtrak Train 30 Capitol Limited, Kensington MD, July 29, 2002): 96 F day produced a ~30-inch lateral sun kink on recently disturbed CSX CWR, derailing passenger cars at 60 mph"
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/RAB0405.pdf
+  - id: RAIL-152
+    subdomain: signal_suspension_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: rail_signal_tech
+    if: Dispatching or operating trains under Track Warrant Control during a temporary signal suspension (e.g., PTC cutover or signal outage)
+    forbid: NEVER authorize or resume mainline train movements during a signal suspension without independent physical verification and locking/blocking of every main-track hand-throw switch
+    instead: Enforce mandatory dispatcher switch-position logs, require explicit two-person read-back verification when restoring main-track switches to normal, and spike or lock out unused siding switches for the duration of the suspension
+    why: With wayside signals dark or suspended, nothing warns an approaching train crew if a local crew left a manual switch lined for a siding, diverting a mainline train at full track speed into standing equipment or an opposing train
+    proof: NTSB RRD18MR003 (Cayce SC, Feb 4, 2018, Amtrak/CSX head-on collision during signal suspension) and NTSB RAR-05/04 (Graniteville SC, Jan 6, 2005, 9 dead after misaligned hand-throw switch)
+    src: https://www.ntsb.gov/investigations/Pages/RRD18MR003.aspx
+  - id: RAIL-154
+    subdomain: clearance_fouling_ops
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rail_engineer_signal_tech
+    if: Setting out railcars in a siding/yard or working near an adjacent active main track during switching or derailment recovery
+    forbid: "NEVER report a set-out cut of cars or track-maintenance equipment \"clear of the main\" by eyeballing switch points instead of verifying the true physical fouling point"
+    instead: Shove equipment well past the painted clearance point / insulated joint (where standing outside the rail safely clears adjacent rolling stock) and immediately protect adjacent main tracks whenever derailed or wide equipment could infringe neighboring dynamic gauge
+    why: Turnouts diverge gradually; equipment standing clear of the switch points but short of the true fouling point still overhangs the adjacent track dynamic envelope, causing high-speed sideswipe or cornering collisions
+    proof: "NTSB RRD24FR009 / RIR-25-06 (Easton / Lehigh Line PA, March 2, 2024): derailed cars from Track 2 fouled adjacent Main Track 1 and were struck by a passing train; standard railroad fouling-point clearance rules"
+    src: https://www.ntsb.gov/investigations/Pages/RRD24FR009.aspx

@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Power Grids, Blackouts & Dams
 focus: Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures
 stats:
-  total: 145
+  total: 161
   code_provable: 71
-  informal_only: 74
-  diamond_s3: 38
+  informal_only: 90
+  diamond_s3: 44
 walls:
   - id: GRID-013
     subdomain: grid_topology_robustness
@@ -401,6 +401,66 @@ walls:
     why: Dislodged pressure conduits under-read hydrostatic head, while wiring backup probes in AND logic above settled parapet points ensures pumps keep running past actual overtopping—turning a sensor-mounting defect into an unarrested perimeter dike failure.
     proof: "Taum Sauk Upper Reservoir, Dec 14, 2005 (FERC No. P-2277 Investigation 2006; ASDSO): after a Sept 25 near-overtopping from detached HDPE conduits, AmerenUE programmed a PLC level offset and set backup Warrick probes above the northwest rim low point requiring both probes to trip, causing a 05:09 AM breach dumping 4,300 acre-ft in 25 min at 273,000 cfs ($1B damage)."
     src: https://damfailures.org/case-study/taum-sauk-dam-missouri-2005
+  - id: GRID-210
+    subdomain: reactive_voltage_stability
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Dispatching a heavily loaded transmission corridor where local bus voltages are being held near nominal by energized shunt capacitor banks.
+    forbid: NEVER treat healthy bus voltages propped up by switched static shunt capacitor banks as evidence of adequate dynamic reactive power (VAR) stability margin during peak load.
+    unless: Light-load off-peak regimes where dynamic reactive reserves (generators, SVCs, STATCOMs) remain well below 50% of ceiling and all N-1 contingencies stay above collapse limits.
+    instead: Track dynamic generator MVAR reserves, voltage-stability PV/QV margin, and N-1 contingency post-contingency voltage drops separately from flat pre-contingency kV readings, and shed load or commit synchronous VAR support before dynamic reserves deplete.
+    why: Capacitor VAR output drops with the square of voltage (V^2); once a line trips and bus voltage dips, static capacitors suddenly supply far less reactive power just when inductive motor/AC loads demand more, causing an unrecoverable nose-point collapse.
+    proof: Power-system stability analyses of major blackouts (Simpson-Porco et al., Univ. of Toronto) show static capacitor banks mask declining voltage-stability margins, pushing operating points close to the PV nose point where a single contingency triggers instant voltage collapse.
+    src: https://www.control.utoronto.ca/~jwsimpson/papers/2014c.pdf
+  - id: GRID-212
+    subdomain: generator_synchronization
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Synchronizing a spinning turbine-generator to the live grid or closing a generator breaker after PT, relay, or breaker-mechanism maintenance.
+    forbid: NEVER bypass an ANSI 25 synchrocheck permissive or assume a synchroscope close command guarantees in-phase closure without verifying breaker close-time drift and post-maintenance PT polarity.
+    unless: Dead-bus closing onto a verified zero-voltage isolated bus where no second source exists across the breaker.
+    instead: Verify cold-weather/mechanical breaker close-time compensation inside the auto-synchronizer, confirm PT secondary phase angles with a live phase-angle check after any wiring touch, and abort closure if slip or mechanical sluggishness threatens angle drift mid-stroke.
+    why: Standard differential and overcurrent relays trip too slowly to protect the mechanical shaft train from the first sub-synchronous torsional torque impulse; even non-catastrophic out-of-phase closures accumulate irreversible shaft-coupling fatigue.
+    proof: SEL Technical Paper 6062 and IEEE PSRC WG J20 Report 119 show sluggish breaker closing times cause the rotor phase angle to drift outside safe limits mid-stroke, generating transient air-gap torques 2-3x a 3-phase terminal short circuit (up to 5-10x rated torque) that twist or shear turbine shafts.
+    src: https://cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6062_AvoidGenerator_LG-SA_20070524_Web.pdf
+  - id: GRID-220
+    subdomain: nuclear_control_room
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: nuclear_operator
+    if: Managing a pressurized-water reactor transient where pressurizer water level rises rapidly after a pressure relief valve has lifted and been commanded closed.
+    forbid: NEVER throttle or shut off Emergency Core Cooling / High-Pressure Injection based on a single rising pressurizer level or a valve control-command light without verifying physical flow, tailpipe temperature, and core subcooling.
+    unless: Confirmed subcooled RCS conditions meeting explicit EOP termination criteria across diverse, independent pressure, temperature, and level channels.
+    instead: Verify valve closure via downstream tailpipe acoustic/temperature sensors and quench-tank pressure/level, monitor core-exit thermocouples and RCS subcooling margin directly, and follow symptom-based Emergency Operating Procedures rather than assuming high pressurizer level means a solid core.
+    why: Solenoid-command indicators lie when a valve sticks mechanically open, and boiling in the reactor vessel displaces water into the pressurizer—making rising pressurizer level look like overfill while the reactor core is actually uncovering.
+    proof: In the March 28, 1979 Three Mile Island Unit 2 accident (NRC Fact Sheet / NUREG), the PORV light indicated only solenoid power removal rather than actual valve closure; steam voids forming in the core pushed pressurizer level up, tricking operators into throttling ECCS.
+    src: https://www.nrc.gov/docs/ML0402/ML040280573.pdf
+  - id: GRID-221
+    subdomain: shutdown_cooling_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: nuclear_operator
+    if: Draining the reactor coolant system or refueling cavity to mid-loop inventory with Residual Heat Removal (RHR) pumps providing decay-heat removal.
+    forbid: DO NOT rely on temporary sight glasses, Tygon level tubes, or unverified RCS level instruments alone while draining down to mid-loop or reduced-inventory shutdown cooling.
+    unless: Refueling cavity fully flooded above the vessel flange with verified wide-range level margin and redundant shutdown cooling trains available.
+    instead: Maintain at least two independent, calibrated RCS level indications (including hot-leg ultrasonic/differential pressure), vent/isolate non-qualified hoses or filter ducts that distort static pressure, and monitor RHR pump motor amps and flow noise continuously for vortexing.
+    why: At mid-loop, only inches separate normal RHR suction from air-entraining vortices at the hot-leg nozzle; even a slight differential-pressure bias in a makeshift level tube causes pump air-binding and rapid core heatup.
+    proof: NRC Information Notice 92-16 (Vogtle Unit 1, Oct 26, 1991) documents loss of RHR flow during Mode 6 refueling draindown caused by misleading Tygon sight-glass/level indication and an attached HEPA filter duct skewing static pressure; NUREG-1410 also details the 1990 Vogtle mid-loop RHR loss.
+    src: https://www.nrc.gov/docs/ML0312/ML031200625.pdf
   - id: GRID-061
     subdomain: n_minus_1_load_monotonicity
     tier: A
@@ -449,6 +509,36 @@ walls:
     why: Half-cycle transformer core saturation injects harmonics and absorbs massive reactive power, tripping the very SVCs relied upon to hold corridor voltage and causing rapid voltage collapse and angular instability across parallel lines.
     proof: Australian Bureau of Meteorology Space Weather Services - Power Failure in Canada During 1989 (March 13, 1989 Hydro-Québec storm at 2:45 a.m.; transformer saturation tripped SVCs at Chibougamau and La Vérendrye, triggering voltage oscillations that tripped 5 James Bay 735 kV lines, losing 9,450 MW of 21,350 MW load in seconds)
     src: https://www.sws.bom.gov.au/Educational/1/3/12
+  - id: GRID-213
+    subdomain: generator_synchronization
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Taking a synchronous generator offline onto turning gear or coastdown while its high-voltage bus or breaker compartments remain energized.
+    forbid: DO NOT rely on breaker 52a auxiliary contacts to disable generator protection while a machine is offline or on turning gear without an active 50/27 inadvertent-energization scheme.
+    unless: Generator physically isolated from the switchyard by a racked-out breaker AND an open visible-break disconnect with protective grounds applied.
+    instead: Keep a dedicated 50/27 inadvertent-energization scheme (instantaneous overcurrent supervised by undervoltage set around 40-50% nominal) armed whenever the machine is offline, and verify 52a wiring never defeats backup fault clearing.
+    why: An energized stationary or turning-gear rotor behaves like a locked-rotor induction motor, inducing intense currents in rotor wedges and retaining rings that cause thermal bowing and structural failure before slow thermal or PT-dependent relays react.
+    proof: IEEE PSRC / EnergyCentral engineering analyses document offline generators destroyed within seconds when flashovers or switching errors energized stationary rotors as induction motors while standard reverse-power or 52a-disabled relays failed to clear.
+    src: https://www.energycentral.com/energy-biz/post/optimizing-5027-inadvertent-energization-protection-generators-Q7eTSWxZvNhcCxT
+  - id: GRID-217
+    subdomain: sf6_breaker_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: power_grid_operator
+    if: Operating outdoor SF6 high-voltage circuit breakers during severe sub-zero cold waves when Stage-1 alarms or Stage-2 lockouts appear.
+    forbid: DO NOT assume an SF6 circuit breaker Stage-2 low-pressure lockout during an extreme cold snap is a false gauge error or bypass the close-coil lockout to re-close the breaker.
+    unless: Heated indoor GIS bays or mixed SF6/CF4 cold-weather breakers verified well above their liquefaction temperature curve with calibrated densimeters.
+    instead: Verify tank heater status and temperature-compensated gas-density curves, treat locked-out breakers as incapable of interrupting fault current, and switch around the bay using intact breakers rather than bypassing close-coil lockouts.
+    why: Even with zero gas leak, SF6 liquefaction collapses gaseous molecular density inside the interrupter chamber; commanding a faulted or energized close/open in that state risks catastrophic interrupter tank rupture.
+    proof: NERC Lesson Learned LL20201101 (Cold Weather Operation of SF6 Circuit Breakers) documents that extreme cold contracts and liquefies SF6 gas without any physical leak, legitimately stripping dielectric/arc-quenching density and triggering Stage-2 lockouts.
+    src: https://www.westernpowerpool.org/news/nerc-lessons-learned-episode-10
   - id: GRID-002
     subdomain: cascading_failure_interaction_graphs
     tier: S
@@ -1442,6 +1532,66 @@ walls:
     why: As overtopping head rises over the broad-crested parapet, the falling water nappe trajectory shifts outward beyond the narrow 3-ft footing directly onto exposed uncompacted rockfill, rapidly eroding and breaching the entire dike wall.
     proof: "Taum Sauk Upper Reservoir, Dec 14, 2005 (FERC Report 2006; ASDSO): built of dumped uncompacted rockfill (90-ft dike + 10-ft parapet, 6,562-ft perimeter, zero spillway), differential settlement at the northwest rim let rising nappe flow clear the 3-ft outboard footing at 05:09 AM, unzipping a 656-ft breach in 25 minutes."
     src: https://damsafety.org/reference/taum-sauk-upper-dam-breach-ferc-no-p-2277-technical-reasons-breach-december-14-2005
+  - id: GRID-208
+    subdomain: transmission_grounding
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Working on or removing temporary protective grounds from a tagged-out transmission line sharing a right-of-way or double-circuit tower with an energized line.
+    forbid: NEVER lift or break a temporary protective ground connection with bare hands or place your body in series between two ground points on a de-energized line paralleling an energized circuit.
+    unless: Single-point grounding inside an isolated substation bay with zero parallel high-voltage corridor coupling and verified zero potential across the clamp gap.
+    instead: Establish an equipotential zone (EPZ) bonding worker footing and structure to the conductor, attach the earth/structure clamp first and line clamp last using insulated hot sticks, and remove in strict reverse order (line end first, ground end last).
+    why: Adjacent energized lines induce thousands of volts capacitively and drive heavy continuous circulating currents magnetically into a grounded dead line; opening a ground path puts the technician directly in series with full induced current.
+    proof: OSHA 29 CFR 1910.269 grounding guidance and utility field postmortems document lethal electrocutions and arc flashes on isolated parallel corridors where magnetic induction drove continuous circulating currents across opened ground jumpers.
+    src: https://incident-prevention.com/blog/system-grounding-for-worker-protection-against-induced-voltages/
+  - id: GRID-211
+    subdomain: reactive_voltage_stability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: power_grid_operator
+    if: Operating a synchronized thermal, hydro, or nuclear generating unit connected to the bulk electric system.
+    forbid: DO NOT allow online synchronous generators to remain in manual excitation, fixed-VAR, or fixed power-factor mode during normal grid dispatch without explicit transmission-operator authorization.
+    unless: Authorized AVR maintenance/testing windows or equipment-protection limiters (over/under-excitation) where the transmission operator has been notified and compensated for lost dynamic VARs.
+    instead: "Keep the Automatic Voltage Regulator (AVR) engaged in automatic voltage-control mode tracking the transmission operator's voltage schedule, and immediately notify the grid dispatcher if any limiter forces manual or fixed-VAR operation."
+    why: A generator in fixed-VAR or manual mode refuses to inject emergency reactive current when nearby bus voltage sags, shifting the reactive burden onto distant lines and accelerating local voltage collapse.
+    proof: The U.S.-Canada 2003 Blackout Task Force report and NERC VAR-002 compliance reviews documented units running in fixed-VAR/manual excitation modes (plus the 680 MW Eastlake Unit 5 trip on reactive power issues at 1:31 PM EDT), depriving Ohio of dynamic voltage support before cascading collapse.
+    src: https://www.naes.com/nerc-spy-insiders-guide-to-var-002-for-generators/
+  - id: GRID-218
+    subdomain: switchgear_racking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: power_grid_operator
+    if: Racking a medium-voltage or low-voltage draw-out circuit breaker between Connected, Test, and Disconnected positions in metal-clad switchgear.
+    forbid: NEVER manually rack a draw-out switchgear breaker without verifying open contacts and discharged springs, force a binding racking shutter, or leave a racked-out breaker in an unlatched intermediate position.
+    unless: Fully de-energized, locked-out, and grounded switchgear lineups where incident energy is verified at zero.
+    instead: Rack dead whenever possible or use a remote racking operator from outside the arc-flash boundary, confirm mechanical open and spring-discharged flags first, never force binding shutters, and latch the breaker fully into a qualified Disconnected or Test stop.
+    why: Racking a closed or misaligned breaker stabs live busbars under load or bridges phase barriers if jammed shutters are forced, placing an operator standing at the cubicle door directly inside the lethal arc-blast zone.
+    proof: NRC Information Notice 2016-08 documents faulted breaker connections caused by poor racking alignment practices, while NRC IN 97-53 warns that leaving breakers in intermediate non-latched positions invalidates seismic qualification and risks inadvertent bus contact.
+    src: https://www.nrc.gov/docs/ML1610/ML16104A214.pdf
+  - id: GRID-219
+    subdomain: control_room_alarms
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: power_grid_operator
+    if: Monitoring a grid EMS console or power-plant control-room annunciator board during a major disturbance or after an unexpected lull in alarm traffic.
+    forbid: DO NOT silence or acknowledge an alarm flood without isolating the first-out primary trip flag, and NEVER assume a quiet EMS/annunciator console means the grid or plant is stable.
+    unless: Single isolated maintenance nuisance alarms already verified against redundant process sensors and documented under an active operator workaround.
+    instead: Check the first-out trip panel and Sequence of Events (SOE) log to anchor on the initiating event, and immediately cross-check live telemetry, breaker statuses, and annunciator power-supply health to verify the alarm processor has not silently crashed.
+    why: Alarm avalanches (~750 alarms at Three Mile Island) saturate human working memory, while a silently frozen alarm queue or blown annunciator fuse creates the deadly illusion of steady-state operation during cascading trips.
+    proof: "In the Aug 14, 2003 blackout, FirstEnergy's GE XA/21 Alarm and Event Processing Routine silently stalled at 1:41 PM EDT without alerting dispatchers, blinding them for over an hour; NRC IN 93-47 likewise documents unrecognized losses of nuclear control-room annunciators."
+    src: https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/BlackoutFinal-Web.pdf
   - id: GRID-056
     subdomain: adversarial_substation_hardening
     tier: A
@@ -1674,3 +1824,93 @@ walls:
     why: Without non-performance penalties or capacity obligations, extreme scarcity price spikes reward surviving capacity during shortages rather than funding pre-event capital winterization, leaving aggregate generation vulnerable to correlated weather collapse.
     proof: McCullough Research Review of FERC/NERC Feb 2021 ERCOT Blackouts (Oct 18, 2021; ERCOT administratively held $9,000/MWh scarcity pricing ~300x normal on Feb 15, 2021 during rolling blackouts; Granger causality showed rolling blackouts caused gas production & gas-plant drops at 99% significance)
     src: https://www.mresearch.com/wp-content/uploads/FERC-NERC-Feb-2021-Grid-Operations-Presentation-38-RM.pdf
+  - id: GRID-215
+    subdomain: transformer_energization
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Switching or clearing a single blown primary fuse on an ungrounded or delta-connected substation or pad-mount transformer fed through underground cable or long line capacitance.
+    forbid: DO NOT single-phase switch or leave single-pole cutouts closed on lightly loaded, cable-fed ungrounded-wye or delta power transformers.
+    unless: Solidly grounded wye-wye transformer banks or short overhead feeds where zero-sequence path and cable capacitance cannot sustain core-saturation resonance.
+    instead: Use gang-operated three-phase switching devices, isolate all three phases immediately upon a single-phase fuse blow, or apply resistive load/damping burden before energizing or de-energizing cable-fed ungrounded banks.
+    why: "Disconnecting one or two phases places the cable's shunt capacitance in series with the transformer's nonlinear saturable magnetizing inductance, driving chaotic sub-harmonic core saturation and 2.5-4.0 p.u. overvoltages."
+    proof: IEEE ferroresonance working-group literature and protection checklists document sustained overvoltages of 2.5 to 4.0 p.u. during single-phase switching of cable-fed ungrounded-wye/delta banks, violently rupturing arresters, PT fuses, and transformer insulation.
+    src: https://xbrele.com/ferroresonance-damage-prevention-checklist/
+  - id: GRID-222
+    subdomain: shutdown_cooling_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: nuclear_operator
+    if: Restarting Residual Heat Removal, feedwater, or emergency cooling pumps after a loss-of-offsite-power transfer, system drain, or prolonged hot-standby idle period.
+    forbid: NEVER start an idle high-capacity pump or open isolation valves into an unvented, drained, or potentially steam-voided line during post-trip or shutdown system restoration.
+    unless: Systems continuously pressurized by verified operating keep-fill pumps with high-point vents confirmed water-solid immediately prior to start.
+    instead: Confirm positive water-solid status via high-point vents and discharge pressure before pump start, verify keep-fill/jockey pumps are maintaining line pressure, and crack bypass/warmup valves slowly rather than slamming main motor-operated valves open.
+    why: Pushing subcooled water into a steam pocket triggers instantaneous steam-bubble collapse (condensation-induced water hammer), accelerating a dense water slug at supersonic acoustic shock velocities into elbows, valves, and supports.
+    proof: NRC Information Notice 91-50 Supplement 1 and IN 87-10 Supplement 1 document severe water-hammer events when RHR or ECCS pumps restarted into voided piping or stagnant steam-filled headers, creating acoustic pressure spikes that fractured pipe hangers and check valves.
+    src: https://www.nrc.gov/documents-reports/generic-communications/information-notices/1991/in91050s1
+  - id: GRID-207
+    subdomain: substation_switching
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: power_grid_operator
+    if: Executing a substation switching order to isolate a transmission line, bus, or transformer bay for maintenance grounding.
+    forbid: NEVER execute a switching order step, release a clearance, or apply protective grounds using abbreviated shorthand or SCADA status alone without verbatim three-way repeat-back and physical three-phase blade verification.
+    unless: Closed-compartment GIS switchgear without external viewports where positive mechanical flag position plus dual-verified dead-bus metering substitutes for bare-blade visual inspection.
+    instead: Mandate strict three-part communication (sender states full step, receiver repeats verbatim, sender confirms) and physically walk the bay to visually confirm all three phases of every gang-operated or motor-operated disconnect have opened before releasing clearance or applying grounds.
+    why: Auxiliary switch contacts (52a/52b) and linkage arms can shear or bind so one pole remains closed while the control board displays open; closing a ground switch or applying portable grounds onto that live pole initiates a full bus-fault arc flash.
+    proof: NERC Lesson Learned LL-10 (Dec 2014) documents switchyard events where unverified motor-operated or gang-operated disconnects left one phase closed despite control-room indication, causing unintended trips and near-misses when switching or grounding followed.
+    src: https://cdn.prod.website-files.com/67229043316834b1a60feba3/67229043316834b1a6100668_ll-10-lesson-learned-template-verification-of-apparatus-state-within-switching-procedures-final-20141212.pdf
+  - id: GRID-209
+    subdomain: substation_switching
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: De-energizing a loaded substation feeder, transformer bank, or tie circuit that is fitted with an air-break disconnect in series with a circuit breaker.
+    forbid: NEVER pull open an unrated air-break disconnect switch or knife isolator to interrupt load current or transformer magnetizing/charging current above its nameplate rating.
+    unless: Switches explicitly equipped and rated with SF6, vacuum, or whip interrupter heads operating strictly within their documented load-break or line-charging ampacity.
+    instead: Verify zero current on the bay ammeter and confirm the series circuit breaker or load-break interrupter is physically open before pulling the air-break disconnect, or use a rated load-buster/interrupter whip within its current limit.
+    why: Plain air-break disconnects have no arc chutes, vacuum bottles, or SF6 blast to extinguish an AC arc; stretching load current across open air ionizes a conductive plasma bridge that escalates rapidly into a phase-to-phase substation fault.
+    proof: OSHA flash-hazard bulletins warn that pulling non-load-break disconnects under load produces sustained open-air arcs exceeding 35,000 deg F with molten metal shrapnel and blast waves capable of flashing across adjacent phases.
+    src: https://www.osha.gov/electrical/flash-hazards
+  - id: GRID-214
+    subdomain: instrument_transformers
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Testing, swapping, or troubleshooting protection relays, meters, or terminal blocks wired to an energized Current Transformer secondary.
+    forbid: NEVER open-circuit, lift a wire from, or pull a test paddle on a Current Transformer (CT) secondary circuit while primary current is flowing in the switchgear or bus.
+    unless: Primary bus is completely de-energized, locked out, and visibly grounded so zero primary current can flow.
+    instead: Apply and verify a dedicated CT shorting bar or shorting test switch directly across the CT secondary terminals upstream of the work point, and check with a clamp-on ammeter that zero current flows in the leg being lifted.
+    why: Unlike a voltage transformer, a CT forces constant secondary current proportional to primary load; removing the low-impedance burden forces peak magnetic saturation on every half-cycle, generating multi-kilovolt transient spikes.
+    proof: Megger field engineering guides document that opening a live CT secondary drives all primary ampere-turns into core magnetizing flux, saturating the iron and producing lethal kilovolt spikes across open terminals that puncture insulation and trigger cabinet fires.
+    src: https://www.megger.com/en/et-online/july-2009/current-transformers
+  - id: GRID-216
+    subdomain: transformer_energization
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: power_grid_operator
+    if: Closing a normally open substation bus-tie breaker to parallel two power transformers for load transfer or maintenance switching.
+    forbid: NEVER close a bus-tie or secondary breaker to parallel two power transformers without matching Load Tap Changer (LTC) positions, voltage ratios, and vector group phase shifts.
+    unless: Break-before-make open-transition transfers where one transformer is fully de-energized on the secondary before the alternate source closes.
+    instead: Verify identical nameplate vector groups and impedance compatibility, equalize LTC tap steps manually or confirm circulating-current paralleling controls are active, and verify post-close fault duty remains within downstream breaker ratings.
+    why: Even a modest turns-ratio or tap mismatch drives destructive circulating currents through the low-impedance transformer loop, heating windings and tripping differential or overcurrent protection mid-transfer.
+    proof: IEEE C57.153 paralleling guidelines and substation switching reviews warn that mismatching LTC taps or delta-wye 30-degree vector shifts across a closed tie creates massive circulating currents and doubles downstream fault duty beyond breaker interrupting ratings.
+    src: https://grouper.ieee.org/groups/transformers/meetings/F2025-BonitaSprings/Minutes/F25-MainMinutes-R1.pdf

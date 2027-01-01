@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Chemistry & Industrial Process Safety
 focus: US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
 stats:
-  total: 162
+  total: 176
   code_provable: 8
-  informal_only: 154
-  diamond_s3: 44
+  informal_only: 168
+  diamond_s3: 48
 walls:
   - id: CHEM-138
     subdomain: calorimetry_scale_up
@@ -423,6 +423,66 @@ walls:
     why: "Polytetrafluoroethylene coatings develop microscopic scratches, dents, and polymer filaments during normal stirring that physically embed catalyst nanoparticles; those embedded metals leach back into fresh reaction mixtures and generate false-positive 'metal-free' reactivity."
     proof: Pentsak, Eremin, Gordeev & Ananikov (ACS Catalysis 2019, 9(4):3070-3081) showed by FE-SEM that routine lab wear creates micro-cracks in PTFE stir bars that trap Pd, Pt, Au, Fe, and Co residues resistant to standard washing, driving phantom Suzuki-Miyaura cross-couplings.
     src: https://axial.acs.org/multidisciplinary/stir-bar-contamination-may-inadvertently-catalyze-reactions
+  - id: CHEM-232
+    subdomain: thermal_expansion_blocked_in
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When troubleshooting, thawing, or warming up an offline shell-and-tube reboiler or heat exchanger that has been isolated on the process side
+    forbid: NEVER introduce steam, hot quench water, or external heating medium to an idle, blocked-in heat exchanger or reboiler without first confirming its process side is open to an active pressure-relief device.
+    unless: Unless the process side has been purged, drained, verified vapor-free at atmospheric pressure, and open to a continuous vent.
+    instead: Trace the entire process-side line-up on the P&ID and in the field to verify an unblocked path to a relief valve or flare header before cracking any heating-medium valve, and drain/vent trapped volatile inventory first.
+    why: Trapped liquefied gases or hydrocarbons expand violently when heated without vapor space or relief access, turning an ordinary shell-and-tube exchanger into an unvented pressure bomb within minutes.
+    proof: "CSB Williams Olefins case study (Geismar, LA, June 13, 2013): Operators introduced hot quench water into offline reboiler EA-425B while its process side was blocked in and isolated from its pressure relief valve; trapped liquid propane/propylene thermally expanded and BLEVE'd, killing 2 and injuring >160."
+    src: https://www.csb.gov/assets/1/6/williams_case_study_2016-10-19.pdf?15713
+  - id: CHEM-234
+    subdomain: polymer_dead_leg_isolation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When taking a pump, exchanger, or bypass loop out of service for extended maintenance in monomer, peroxide, or self-reactive chemical service
+    forbid: NEVER isolate a spare pump or piping branch containing polymerizable monomers such as 1,3-butadiene and leave it stagnant and unpurged as a long-term dead leg.
+    unless: Unless the monomer is completely removed, displaced with nitrogen/solvent, and verified inhibitor-free of reactive pockets via a documented MOC.
+    instead: Flush, purge with inert gas, and physically disconnect or blind the idle branch immediately, or maintain verified inhibitor circulation rather than leaving stagnant monomer behind closed valves.
+    why: Popcorn polymer grows exponentially from trace initiators inside stagnant monomer pockets, generating mechanical forces far exceeding Schedule 40/80 pipe yield strength without any external heat input.
+    proof: "CSB TPC Group final report (Port Neches, TX, Nov 27, 2019): Taking a pump offline created a dead leg in South Unit 1,3-butadiene piping; over 114 days stagnant monomer grew expansive popcorn polymer that ruptured the pipe, releasing thousands of gallons of butadiene and causing massive explosions."
+    src: https://www.csb.gov/csb-releases-final-tpc-report-/
+  - id: CHEM-240
+    subdomain: inert_gas_asphyxiation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When working on or near open nozzles, manways, or vents of equipment currently or recently purged with nitrogen or other inert gases
+    forbid: NEVER lean your head over an open manway, nozzle, or flange on a nitrogen-purged vessel to inspect internals or retrieve dropped tools, and NEVER enter to rescue a collapsed coworker without supplied air.
+    unless: Unless all nitrogen supply lines are physically blinded, the vessel is purged with fresh air, and continuous multi-point O2 readings confirm 20.9% oxygen inside and at the opening.
+    instead: Enforce a Permit-Required Confined Space exclusion zone around open purge nozzles, positively blind nitrogen headers prior to opening, wear continuous calibrated O2 monitors, and call trained SCBA rescue rather than attempting breath-hold entry.
+    why: Nitrogen is odorless and invisible; breathing an atmosphere below 10% oxygen causes unconsciousness on the first one or two breaths without any sensation of choking or air hunger.
+    proof: "CSB Valero Refinery case study (Delaware City, DE, Nov 5, 2005): nitrogen purging out of a 24-inch open hydrocracker reactor nozzle pooled outside the opening; 1 contractor collapsed leaning in to grab duct tape and a second worker died attempting rescue because O2 <10% incapacitates within seconds without warning."
+    src: https://www.csb.gov/csb-issues-case-study-in-2005-valero-refinery-delaware-city-de-accident-report-notes-inadequate-nitrogen-asphyxiation-hazard-awareness-training-and-improper-confined-space-rescue-actions/
+  - id: CHEM-243
+    subdomain: startup_alarm_suppression
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When bringing an exothermic or ethylene/olefin reactor through transient startup conditions where temperature or pressure deviates from normal steady-state bounds
+    forbid: NEVER silence or disable low-temperature/high-pressure startup alarms or restrict access to emergency flare-vent valves to avoid nuisance flaring during abnormal unit startup.
+    unless: Unless an approved MOC explicitly sets startup alarm suppression only for pre-authorized non-safety indicator points while keeping SIL-rated trips and flare paths unobstructed.
+    instead: Keep all safety-critical low-temp and high-pressure alarms active, authorize board operators to open emergency flare-vent valves immediately on rising pressure without waiting for management approval, and abort startup/hold feed if cooling or reaction stability degrades.
+    why: Abnormal startups create the highest runaway risk; suppressing alarms and shaming flare use blinds operators to early excursions until relief valves pop or vessels rupture.
+    proof: "CSB Kuraray America EVAL Plant final report (Pasadena, TX, May 19, 2018): disabled low-temperature alarms and restrictions discouraging emergency venting of Reactor 2 to the flare delayed pressure relief during ethylene startup until the relief device blew open, injuring 21 workers."
+    src: https://www.csb.gov/assets/1/20/kuraray_america_inc_final_report_2022-12-16.pdf?16876
   - id: CHEM-078
     subdomain: nfpa_oxidizer_flammability_misreading
     tier: A
@@ -1480,6 +1540,21 @@ walls:
     why: Post-turnaround startups carry peak risk of valve lineup errors, bypassed interlocks, and relief discharges; nearby hot work guarantees an immediate ignition source if flammable vapor is released
     proof: "Kuraray America EVAL Plant (Pasadena, TX, May 19 2018; CSB Dec 2022 report): 266 employees and contractors were onsite with active hot work during post-turnaround startup when vented ethylene ignited, injuring 23 workers"
     src: https://www.csb.gov/kuraray-america/
+  - id: CHEM-239
+    subdomain: interlock_override_human_factors
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When cleaning, washing, or draining one batch reactor in a multi-reactor bay where adjacent reactors remain active under pressure
+    forbid: "NEVER override or bypass a pressurized vessel's valve-opening safety interlock based solely on verbal supervisor approval or without independent physical verification of zero pressure on that exact vessel."
+    unless: Unless performing an engineered, key-locked proof test on a fully de-inventoried, atmospheric, and locked-out vessel.
+    instead: Require a documented interlock-bypass permit, physically trace the reactor tag number from the field manway/bottom valve to the local pressure gauge, and confirm zero psig locally before disabling any pressure interlock.
+    why: Batch reactor bays have near-identical rows of valves; bypassing the pressure interlock removes the last physical barrier against opening a live reactor under tens of psi of liquefied gas.
+    proof: "CSB Formosa Plastics final report (Illiopolis, IL, April 23, 2004): an operator cleaning one PVC reactor bypassed a pressure interlock using only verbal permission and opened the bottom valve on adjacent active Reactor D310 at ~70 psig, releasing superheated vinyl chloride monomer that exploded and killed 5 workers."
+    src: https://www.csb.gov/csb-issues-final-report-and-safety-video-on-formosa-plastics-explosion-in-illinois-concludes-that-company-and-previous-owner-did-not-adequately-plan-for-consequences-of-human-error/
   - id: CHEM-071
     subdomain: hra_skos_ontology_omission
     tier: A
@@ -1800,6 +1875,66 @@ walls:
     why: "Relying on bottle-label molarity under-delivers active base in sensitive lithium-halogen exchanges or deprotonations, leaving unreacted electrophiles or forcing late blind 'top-up' additions that trigger side reactions and runaway exotherms on quench."
     proof: ACS RAMP organometallic handling guides note that opened n-BuLi bottles steadily lose titer via septum moisture/oxygen ingress, turning nominal 1.6 M or 2.5 M stocks into weaker solutions and causing stalled metalations or dangerous excess quench errors.
     src: https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/safety-in-academic-chemistry-laboratories-students.pdf
+  - id: CHEM-233
+    subdomain: thermal_expansion_blocked_in
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When isolating pumps, strainers, or short piping spools full of liquefied gas or sub-ambient process liquid between two closed block valves
+    forbid: NEVER block in both sides of a liquid-full piping segment, filter housing, or Y-strainer containing volatile or cryogenic liquids without leaving a thermal relief path open.
+    unless: Unless the trapped fluid is non-volatile at temperatures guaranteed to stay below its freezing/boiling range and protected by a verified thermal relief valve.
+    instead: Depressurize and drain the isolated segment immediately to a safe closed header or confirm an active, un-isolated thermal relief valve protects the trapped volume before leaving the area.
+    why: Liquids are nearly incompressible, so even modest solar heating or ambient warming in a blocked-in strainer creates thousands of psi of hydraulic pressure that snaps cast or flanged housings.
+    proof: "CSB KMCO LLC final report (Crosby, TX, April 2, 2019): Liquid isobutylene trapped inside a blocked-in Y-strainer segment expanded thermally until the strainer fractured, releasing a flammable vapor cloud that exploded, fatally injuring 1 worker and injuring dozens."
+    src: https://www.csb.gov/csb-releases-final-report-into-fatal-2019-explosion-and-fire/
+  - id: CHEM-236
+    subdomain: positive_isolation_line_breaking
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When cracking open any bolted flange or manway during line breaking after isolation, draining, and venting
+    forbid: NEVER loosen the flange bolts closest to your body first when breaking a process line or installing a slip blind.
+    unless: Unless the piping spool has already been unbolted downstream and visually confirmed dry and open to atmosphere at both ends.
+    instead: Loosen the far-side bolts (away from your body) first while keeping the near-side bolts snug, stand out of the line of fire, and gently wedge the far edge to let any trapped pocket spray away from your face and chest.
+    why: Even after bleed valves show zero psi, plugged vents, viscous heels, or solids bridging can trap pressurized fluid right behind the gasket until the flange separates.
+    proof: "DVS / CCPS Line Breaking craft protocol: residual trapped pressure or pockets of hazardous fluid trapped behind solids/plugs eject toward the side that opens first; cracking the far-side bolts deflects any spray away from the operator."
+    src: https://www.dvsvalve.com/line-blind-valve-vs-double-block-and-bleed-choosing-positive-isolation-for-refinery-shutdowns_n390
+  - id: CHEM-241
+    subdomain: inert_gas_asphyxiation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When hooking up temporary pneumatic tools, supplied-air respirators, or inert-gas purge hoses from plant utility drops
+    forbid: NEVER adapt, force, or improvise fittings to connect utility, breathing-air, or transfer hoses where nitrogen and plant/breathing air headers share the same manifold area.
+    unless: Unless the drop is a dedicated, tested, Grade-D breathing air manifold equipped with continuous CO/O2 monitoring and unique keyed couplings.
+    instead: Use physically incompatible, non-interchangeable couplings dedicated exclusively to breathing air versus nitrogen/process headers, trace every hose end-to-end back to the source placard, and verify gas identity with a calibrated O2 analyzer before breathing or purging.
+    why: Because nitrogen makes up 78% of ambient air and has zero smell or taste, hooking a respirator or vessel purge hose to the wrong quick-disconnect gives zero sensory warning before fatal asphyxiation or overpressurization.
+    proof: "CSB Safety Bulletin on Nitrogen Asphyxiation Hazards: CSB review of a decade of incidents showed scores of deaths/injuries where workers mistook nitrogen for breathing air or inadvertently connected supplied-air respirators directly to nitrogen supply lines using compatible fittings."
+    src: https://www.csb.gov/board-releases-safety-bulletin-on-nitrogen-asphyxiation-hazards-underscores-need-for-good-safety-practices/
+  - id: CHEM-244
+    subdomain: shift_handover_pid_integrity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: At shift turnover or before executing any valve line-up, maintenance isolation, or return-to-service walkdown
+    forbid: NEVER assume a P&ID matches field piping or rely on hurried verbal shift handover for active bypasses, open drain/vent plugs, or blind-list status.
+    unless: Unless an as-built field walkdown has already been signed off by the current shift immediately prior to the line-up.
+    instead: Conduct a structured face-to-face handover walking through active permits, bypassed interlocks, installed blinds, and open bleed/vent caps, and physically walk down the field line rather than trusting outdated P&ID drawings alone.
+    why: A control-room board or paper P&ID will never show a missing drain cap, a left-in slip blind, or a manual bypass cracked open by the previous crew.
+    proof: "JOIFF / CCPS Process Safety Beacon (\"Are your P&IDs up-to-date?\"): undocumented field changes, missing drain/vent plugs, and uncommunicated maintenance configurations across shift handovers repeatedly cause unexpected releases when incoming crews line up equipment blindly."
+    src: https://www.joiff.com/process-safety-beacon-are-your-pids-up-to-date/
   - id: CHEM-083
     subdomain: food_grade_reagent_bench_exposure
     tier: B
@@ -1824,6 +1959,81 @@ walls:
     why: Without remote actuation from a protected control room, personnel must enter an active flammable vapor cloud to close manual valves, turning an equipment leak into a fatal explosion
     proof: "KMCO LLC (Crosby, TX, Apr 2 2019; CSB Dec 2023 report): an actuated block valve upstream of the ruptured Y-strainer lacked remote isolation integration despite a 2010 insurance warning, contributing to 1 fatality and 29+ injuries"
     src: https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/
+  - id: CHEM-231
+    subdomain: isocyanate_respiratory_protection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Mixing or spraying 2K polyurethane clearcoats, sealers, primers, or activators containing HDI or other diisocyanates inside or outside a spray booth
+    forbid: NEVER spray 2K isocyanate clearcoats, primers, or hardeners wearing only an N95 dust mask or an air-purifying organic-vapor cartridge respirator without supplied air, or leave wrists and neck exposed.
+    unless: Non-isocyanate 1K waterborne basecoat touch-ups explicitly verified free of HDI/MDI/TDI hardeners under local exhaust ventilation
+    instead: Wear a positive-pressure continuous-flow supplied-air respirator (SAR) fed with Grade D breathing air inside a ventilated downdraft/crossdraft spray booth, paired with chemical-resistant nitrile gloves and a full spray suit/hood.
+    why: Diisocyanate aerosols (such as HDI) sensitize the immune system via both inhalation and dermal absorption; once sensitized, even trace future exposure triggers severe, potentially life-threatening bronchospasm and permanent loss of career employability.
+    proof: British Safety Council (2026) and NIOSH/HSE motor-vehicle-repair guidance document that HDI aerosol mists lack odor warning below exposure limits and break through charcoal OV cartridges unpredictably, triggering irreversible occupational asthma with delayed chest tightness up to 12 hours post-shift and cross-sensitization via skin contact.
+    src: https://www.britsafe.org/safety-management/2026/paint-spraying-why-motor-vehicle-repair-workshops-need-to-tackle-the-asthma-risk
+  - id: CHEM-235
+    subdomain: positive_isolation_line_breaking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When preparing hazardous, flammable, toxic, or pressurized process piping for line breaking, valve removal, or vessel entry
+    forbid: NEVER break open a process flange or equipment cover relying on a single closed block valve—even a brand-new soft-seated ball or gate valve—without double-block-and-bleed verification or positive slip-blind isolation.
+    unless: Unless the system is low-hazard utility water/air proven completely drained at atmospheric pressure where site PTW permits single-valve isolation.
+    instead: Close two independent block valves with an open bleed valve between them to prove zero leak-by, depressurize and drain, and install a rated slip blind or spectacle blind with a logged blind tag before starting invasive work.
+    why: Process valves are designed to throttle or stop bulk flow, not guarantee bubble-tight zero leakage; scale, coke, or seat wear can hold back full line pressure until the flange bolts come loose.
+    proof: "UK HSE HSG253 / SRAG Technical Measures on Safe Isolation: single valves frequently pass due to scale, seat scoring, or thermal distortion; proving zero leak-by via a bleed cavity and installing a physical spade/slip blind is mandatory for positive isolation in high-hazard service."
+    src: https://www.hse.gov.uk/comah/sragtech/techmeasisolatio.htm
+  - id: CHEM-237
+    subdomain: centrifugal_pump_deadhead
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When starting up, swapping, or troubleshooting a centrifugal pump and confirming forward flow in the field
+    forbid: NEVER leave a centrifugal pump running with its discharge block valve closed, check valve stuck shut, or minimum-flow recirculation line blocked (dead-heading).
+    unless: "Unless operating within the manufacturer's short-duration shutoff-head test window (<30 seconds) with live casing temperature and minimum-flow interlock protection active."
+    instead: Verify the suction valve is fully open and either the discharge or minimum-flow bypass path is open before starting, feel/check discharge pipe flow and amp draw (dead-headed amps drop low while discharge pressure stays high), and shut down immediately if zero-flow persists beyond brief startup seconds.
+    why: A running motor and high discharge pressure gauge fool junior operators into assuming the pump is pumping, while stagnant fluid inside the volute superheats past seal elastomer limits in minutes.
+    proof: "CCPS / Global Pumps dead-head failure mechanics: with zero forward flow, 100% of motor brake horsepower converts to friction heat in the small casing volume, rapidly flashing trapped liquid to vapor, destroying mechanical seals, and causing flammable/toxic seal blowouts or casing rupture."
+    src: https://www.globalpumps.com/blog/whatisdeadhead
+  - id: CHEM-238
+    subdomain: moc_temporary_bypass
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: UK
+    role: process_plant_operator
+    if: When tempted to rig a temporary bypass, hose jumper, or field modification to keep a process unit running around a faulty reactor, valve, or exchanger
+    forbid: NEVER install a temporary jumper hose, improvised bypass pipe, or non-standard spool around leaking or plugged equipment without an approved Temporary Management of Change (MOC).
+    unless: Unless the bypass is already permanently engineered, P&ID-documented, hydrotested, and operated strictly within its rated design envelope.
+    instead: Initiate a formal Temporary MOC with engineering stress, metallurgy, pressure-rating, and support calculations, assign a hard expiration date, and shut down the unit safely if temporary routing cannot be engineered to full operating envelope.
+    why: Improvised temporary jumpers bypass pipe-stress, thermal-expansion, and chemical-compatibility reviews and routinely survive across shifts as undocumented permanent hazards.
+    proof: "HSE Flixborough investigation (June 1, 1974): after a 28-inch cyclohexane reactor leaked, staff fabricated an improvised 20-inch dog-leg bypass pipe without full stress/support design review; it ruptured under operating conditions, killing 28 workers and injuring 89."
+    src: https://www.hse.gov.uk/comah/sragtech/caseflixboroug74.htm
+  - id: CHEM-242
+    subdomain: chemical_unloading_cross_connection
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When unloading chemical tank trucks at multi-line racks or pumping raw materials from drums/totes into batch mixing tanks
+    forbid: NEVER unlock, uncap, or connect a bulk unloading hose or batch transfer pump based only on adjacent port order, identical container shape, or memory without dual-verified line tracing and chemical-identity confirmation.
+    unless: Unless the transfer line is hard-piped, permanently dedicated, and equipped with automated barcode/RFID or physical key-lock interlocks tied to tank inventory.
+    instead: Require unique, incompatible connection fittings per chemical family, keep incompatible fill ports locked under operator key control, and perform a two-person sign-off matching SDS, tank placard, and line tag before opening any valve.
+    why: Identical camlock couplings, adjacent unlocked fill pipes, and look-alike totes turn a single distracted hookup under delivery time pressure into an instant exothermic gas or explosive runaway.
+    proof: "CSB MGPI Processing case study (Atchison, KS, Oct 21, 2016) & AB Specialty Silicones report (Waukegan, IL, May 3, 2019): unloading sulfuric acid into an adjacent sodium hypochlorite tank sent >140 people to hospitals with a chlorine gas cloud; pumping an identically packaged incompatible drum at AB Specialty exploded and killed 4 workers."
+    src: https://www.csb.gov/assets/1/17/csb_safety_spotlight_mgpi.pdf?16372
   - id: CHEM-226
     subdomain: pha_recommendation_governance
     tier: A

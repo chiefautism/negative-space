@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Networking, BGP, DNS, TCP & RF
 focus: BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading
 stats:
-  total: 105
-  code_provable: 59
-  informal_only: 46
-  diamond_s3: 32
+  total: 123
+  code_provable: 63
+  informal_only: 60
+  diamond_s3: 37
 walls:
   - id: NET-006
     subdomain: bgp_hijack_bounty_verification
@@ -252,6 +252,21 @@ walls:
     why: Most internet transit and peering routers filter out IPv4 prefixes longer than /24 to constrain global DFZ table growth; even though /25 beats /24 under longest-prefix match where accepted, it propagates to only a small minority of peers.
     proof: "RIPE NCC RIS telemetry on Feb 24, 2008 YouTube hijack: when YouTube (AS36561) announced 208.65.153.0/25 and 208.65.153.128/25 at 20:18 UTC, RIS collectors observed the /22 at 112 peers and /24 at 105 peers, but the /25 reached only 21 peers."
     src: https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/
+  - id: NET-166
+    subdomain: fiber_laser_eye_safety
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Inspecting patch-panel bulkheads, SFP+ transceivers, or outside-plant pigtails that could be connected remotely
+    forbid: NEVER look through a direct-view optical loupe or glass fiber microscope at any potentially lit fiber port
+    unless: "Factory assembly of completely uncoupled, physically isolated short patch cords whose far end is visibly held in the operator's own hand"
+    instead: Use an indirect digital video inspection probe (displaying the ferrule on an LCD/laptop screen) and confirm zero optical power on an OPM before opening any optical path.
+    why: 1310 nm and 1550 nm telecom lasers are invisible infrared, so they trigger zero blink reflex; a direct-view optical microscope collects diverging core light and focuses even low-power (-5 to +2 dBm) SFP output into a retinal-burning spot before you feel anything.
+    proof: "Cular Technologies / radiation safety guides on 1310/1550 nm laser hazards: invisible IR bypasses the human blink reflex and direct-view microscopes concentrate diverging fiber beams onto the retina, mandating digital video scopes."
+    src: https://culartechnologies.com/electrical-metrology/laser-safety
   - id: NET-048
     subdomain: ca_issuance_bgp_hijack_lockdown
     tier: A
@@ -336,6 +351,22 @@ walls:
     why: Linux and GKE kernels size nf_conntrack_max proportionally to node RAM (~5 entries per MB on GKE); cutting node memory in half slices connection-tracking table capacity by 50% at the exact moment downstream sharding multiplies active NAT flows, silently filling conntrack and resetting TCP/HTTP connections.
     proof: "Loveholidays 2020 conntrack postmortem (10,000+ RPS aggregation proxy spiking 4x): halving node pool RAM while sharding a 100+ instance downstream service doubled tracked flows while halving GKE's RAM-proportional nf_conntrack_max (~5 entries/MB), exhausting node_nf_conntrack_entries and causing org.apache.http.NoHttpResponseException and HAProxy connection resets."
     src: https://deploy.live/blog/kubernetes-networking-problems-due-to-the-conntrack/
+  - id: NET-159
+    subdomain: enterprise_wlan_rf
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: rf_telecom_engineer
+    if: Commissioning or troubleshooting multi-AP enterprise Wi-Fi in offices, auditoriums, or dense client rooms
+    forbid: NEVER crank enterprise Wi-Fi AP transmit power to 100% (20-30 dBm) to fix weak coverage or dead spots
+    unless: Single-AP outdoor point-to-multipoint mast serving stationary directional CPE bridges with matched uplink gain
+    instead: Cap 5 GHz/6 GHz AP Tx power to match mobile client radios (typically 14-17 dBm), validate -67 dBm cell overlap with a site-survey tool like Ekahau Sidekick, and add AP density instead of shouting louder.
+    why: Smartphones and IoT clients transmit at only 11-14 dBm; blasting an AP at 23-30 dBm creates asymmetric links where clients see strong beacons and cling sticky down to -82 dBm while their weak uplink packets drop, alongside severe co-channel contention across neighboring APs.
+    proof: "Ekahau / Cisco Catalyst enterprise WLAN design guides: typical smartphone/IoT clients cap around 11-14 dBm while APs reach 20-30 dBm, producing asymmetric uplink failures and sticky roaming past -82 dBm unless TPC is bounded near 14-17 dBm."
+    src: https://www.ekahau.com/rsc/optimizing-your-primary-coverage-with-ekahau-optimizer/
   - id: NET-061
     subdomain: enterprise_bgp_multihoming
     tier: A
@@ -380,6 +411,51 @@ walls:
     why: The discarded top 5% of 5-minute samples covers only ~36 cumulative hours per month; once rolling or multi-day volumetric DDoS attacks exhaust that 36-hour grace window, un-scrubbed flood traffic entering your port redefines your 95th-percentile billing rate to the attack peak.
     proof: Colocation 95th-percentile transit polls ports every 5 minutes and discards the top 5% (~36 hours per 30-day month); multi-day DDoS floods exceeding 36 cumulative hours reset the billable rate near the flood peak, turning a 50 Mbps baseline under a 1 Gbps flood into thousands of dollars in overages.
     src: https://guardx.to/learning/95th-percentile-billing
+  - id: NET-169
+    subdomain: vna_port_metrology
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_engineer
+    if: Running daily bench sweeps or production ATE measurements on a Vector Network Analyzer or precision 3.5 mm/2.92 mm/2.4 mm/N port
+    forbid: NEVER couple test cables or un-gauged DUTs directly onto native VNA/analyzer test ports without a connector saver
+    unless: Primary metrology-lab transfers where every DUT connector has been mechanically gauged and calibrated out to the reference plane
+    instead: "Torque a precision sacrificial connector saver permanently onto each instrument port, gauge DUT center-pin depth (protrusion/recession) before mating, and account for the saver's delay/S2P in VNA calibration."
+    why: "Repeated cable mating wears threads and pins, while a single positive-protrusion center pin axially crushes the analyzer's delicate spring fingers or cracks its glass-to-metal bead seal—turning a $200 sacrificial adapter swap into a multi-thousand-dollar factory rebuild."
+    proof: "Keysight calibration standards app note & Spinner/Mini-Circuits connector-saver bulletins: protruding pin depth cracks internal glass-to-metal bead seals and ruins VNA ports; permanent port savers absorb wear and can be replaced or characterized via .s2p."
+    src: https://spinner-group.com/en/protect-your-vna-measurement-port-with-a-port-saver/
+  - id: NET-171
+    subdomain: cell_antenna_tilt
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_telecom_engineer
+    if: Shrinking an LTE/5G sector footprint or mitigating overshoot/interference from a cell-tower panel antenna
+    forbid: NEVER crank large mechanical downtilt (>4-6 degrees) on a wide-beam sector antenna when electrical downtilt is available
+    unless: "Hilltop or ultra-tall macro sites whose required total downtilt exceeds the antenna's maximum internal RET electrical range"
+    instead: Apply Remote Electrical Tilt (RET) phase-shifting first so the vertical beam drops uniformly across all azimuths, reserving modest mechanical tilt only when tower height or hilltop geometry exceeds RET range.
+    why: Mechanical tilt only tilts the beam down at boresight while leaving +/-60-degree sector edges nearly horizontal and lifting the back-lobe—warping the sector footprint into a distorted egg/peanut pattern that causes side-lobe overshoot and back-interference.
+    proof: "CommScope / TechPlayon LTE/5G antenna tilt analyses: mechanical downtilt compresses boresight range while distorting horizontal azimuth width into asymmetrical lobes and elevating back-lobes, whereas RET shrinks coverage symmetrically."
+    src: https://www.techplayon.com/antenna-tilt-mechanical-vs-electrical/
+  - id: NET-167
+    subdomain: fiber_macrobend_diagnostics
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Pinching fibers inside crowded splice trays, patch panels, or sharp conduit sweeps during single-mode certification
+    forbid: NEVER certify single-mode fiber links using only 1310 nm loss/OTDR traces without checking 1550 nm
+    unless: Legacy short multimode 850/1300 nm LAN runs where single-mode 1550 nm macrobend discrimination does not apply
+    instead: Run dual-wavelength (1310 nm and 1550 nm) tests; whenever an event shows near-zero loss at 1310 nm but >0.2-0.5 dB attenuation at 1550 nm, re-dress the tray or slack coil for a macrobend instead of re-splicing.
+    why: Longer 1550 nm wavelengths have wider mode-field diameters and are far less tightly bound to the 9-micron core than 1310 nm; a pinched bend in a splice tray passes 1310 nm almost invisibly while leaking massive light at 1550 nm and 1625 nm.
+    proof: "Tarluz / KMR Network Solutions dual-wavelength OTDR diagnostics: 1550 nm leaks into the cladding much faster than 1310 nm under tight bends, making high 1550 nm vs clean 1310 nm loss (>0.2-0.5 dB delta) the definitive signature of a macrobend."
+    src: https://www.tarluz.com/test-equipment/macro-bending-detection-using-an-otdr/
   - id: NET-001
     subdomain: 5g_fuzz_testing
     tier: S
@@ -845,6 +921,66 @@ walls:
     why: Deleting a single route filter floods full external internet routing tables into core routers never dimensioned for that scale, exhausting control-plane CPU and memory within minutes and causing continuous BGP session flapping.
     proof: "Rogers Communications (AS812) July 8, 2022 outage (Cloudflare Radar): after BGP update spikes at 08:15–08:45 UTC and prefix withdrawals, core sessions flapped for >17 hours until partial recovery around July 9, 01:00 UTC due to missing router overload protection."
     src: https://blog.cloudflare.com/cloudflares-view-of-the-rogers-communications-outage-in-canada/
+  - id: NET-161
+    subdomain: spectrum_analyzer_protection
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_engineer
+    if: Connecting a spectrum analyzer to a live transmitter, active antenna bias-tee feed, or unknown RF cable
+    forbid: NEVER plug a live RF feed or unknown coax straight into a spectrum analyzer port without an external attenuator and DC block
+    unless: Verified isolated passive antenna sweeps using an unpowered VNA/tracking source where DC bias and >0 dBm external transmitters are proven absent
+    instead: "Insert an external 10-20 dB power-rated attenuator plus an inline DC block on the input cable, measure power first with a power meter/sensor, and confirm total input stays safely below the analyzer's +20 to +28 dBm / 0 V DC ceiling."
+    why: "A spectrum analyzer's first mixer uses microscopic Schottky diodes directly behind the step attenuator; exceeding ~+20 dBm or applying bias-tee DC voltage destroys the mixer diodes and input resistors in microseconds, causing multi-thousand-dollar front-end burnout."
+    proof: "Siglent / Anritsu / EEVblog front-end protection notes: ports labeled '+28 dBm max, 0 V DC' route directly through the step attenuator to delicate first-mixer Schottky diodes, making external 10-20 dB attenuators and inline DC blocks mandatory cheap insurance."
+    src: https://www.siglenteu.com/application-note/diy-spectrum-analyzer-input-protection/
+  - id: NET-162
+    subdomain: fiber_connector_geometry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Patching single-mode fiber jumpers, FTTH splitters, or OTDR launch leads across mixed optical distribution frames
+    forbid: NEVER mate a green 8-degree APC ferrule into a blue 0-degree UPC bulkhead or vice versa
+    unless: Non-physical-contact air-gap diagnostic adapters explicitly manufactured as hybrid polish converters
+    instead: Strictly match polish geometry (green-to-green APC, blue-to-blue UPC) and use dedicated APC-to-UPC hybrid patch cords when transitioning between angled PON/CATV ports and flat transceiver bulkheads.
+    why: Mating an 8-degree angled APC ferrule against a flat UPC face concentrates spring force onto a razor-thin glass edge with a wedge air gap, shattering or pitting both cores, spiking loss into double digits, and collapsing return loss from -60 dB to -20 dB.
+    proof: "Fluke Networks / FOA / Fiberoptic.is connector polish guidelines: cross-mating 8-degree APC with 0-degree UPC causes single-edge ceramic/glass crushing and degrades optical return loss from ~-60 dB to worse than -20 dB, threatening active laser stability."
+    src: https://fiberoptic.is/why-fiber-optic-patch-cords-fail/
+  - id: NET-163
+    subdomain: coax_impedance_connectors
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_engineer
+    if: Testing broadcast, CATV, or legacy telecom 75-ohm coax gear alongside standard 50-ohm RF lab/field instruments
+    forbid: NEVER force or screw a 50-ohm Type-N male plug into a 75-ohm Type-N female receptacle
+    unless: True IEC/MIL-compliant 50-ohm and 75-ohm BNC pairs whose mating dimensions share ~1.32-1.37 mm pins (though legacy non-compliant 75-ohm BNCs still require caution)
+    instead: Inspect center-pin diameters visually before coupling (1.65 mm thick 50-ohm vs 0.90 mm thin 75-ohm), stop immediately on any mechanical resistance, and bridge systems exclusively with a 50-to-75 ohm minimum-loss matching pad.
+    why: A 50-ohm Type-N male pin (1.65 mm / 0.065 in) is nearly double the diameter of a 75-ohm Type-N pin (0.90 mm / 0.035 in); screwing it in permanently splays, bends, and crushes the 75-ohm female socket spring fingers, destroying the port.
+    proof: "Keysight / Anritsu connector care guides & Type-N mechanical specs: 50-ohm Type-N 1.65 mm (0.065 in) male pin mechanically spreads and ruins 75-ohm 0.90 mm (0.035 in) female fingers on first mating; minimum-loss pads are required for impedance bridging."
+    src: https://zh-zong.com/type-n-connector-engineering-guide/
+  - id: NET-165
+    subdomain: optical_receiver_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Testing a single strand in a live GPON/XGS-PON splitter, WDM mux, or carrier distribution cabinet
+    forbid: NEVER connect or fire a standard 1310/1550 nm OTDR into an unverified or live traffic-carrying fiber
+    unless: Using a purpose-built live/active 1625/1650 nm OTDR port equipped with internal WDM blocking filters behind a verified pass-band splitter
+    instead: Always sweep the strand with an Optical Power Meter (OPM) first to prove it is dark, or use a dedicated live-fiber filtered OTDR operating at 1625/1650 nm with in-band traffic isolation.
+    why: "High-peak-power OTDR laser pulses corrupt active traffic, flood the OTDR's own detector with 1490/1550 nm OLT/DWDM light, and can permanently saturate or burn out sensitive far-end APD/PIN photodiode receivers."
+    proof: "FS.com / EXFO live-fiber testing warnings: standard 1310/1550 nm OTDR pulses overwhelm active PON/DWDM photodiodes and active downstream lasers blind the OTDR detector; OPM dark verification or 1625/1650 nm filtered ports are mandatory."
+    src: https://www.fs.com/blog/working-principle-and-characteristics-of-otdr-458.html
   - id: NET-054
     subdomain: bgp_direct_peer_only_filtering
     tier: A
@@ -1013,6 +1149,22 @@ walls:
     why: Kubernetes issues SIGTERM/preStop concurrently with EndpointSlice removal rather than waiting for load-balancer convergence; slow cloud Ingress controllers continue routing new requests to the terminating pod IP for seconds after SIGTERM, converting immediate graceful listener shutdown into client-facing 502 errors.
     proof: "Ravelin July 2019 GKE Ingress postmortem (\"Kubernetes' dirty endpoint secret and Ingress\"): rolling deployments and integration tests produced intermittent 502 Bad Gateway errors because GCE Ingress removed endpoints slower than parallel SIGTERM delivery, resolved only by sleeping in preStop while continuing to serve requests."
     src: https://philpearl.github.io/post/k8s_ingress/
+  - id: NET-170
+    subdomain: wlan_channel_bonding
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: rf_telecom_engineer
+    if: Configuring 5 GHz enterprise WLAN channel plans across offices, campuses, hospitals, or hotels
+    forbid: NEVER enable 80 MHz or 160 MHz channel bonding across multi-AP enterprise 5 GHz floor plans
+    unless: Isolated 6 GHz ultra-wide spectrum floors with abundant non-overlapping 80 MHz channels or shielded RF test chambers
+    instead: Use 20 MHz (or 40 MHz only where non-overlapping DFS/UNII channel reuse allows) to preserve SNR, isolate cells, and prevent co-channel contention across adjacent APs.
+    why: Doubling channel width raises the thermal noise floor by +3 dB (so 80 MHz loses 6 dB SNR vs 20 MHz) while exhausting non-overlapping 5 GHz channels; edge clients suffer low MCS rates and adjacent APs contend on the same primary/secondary channels, slashing aggregate throughput.
+    proof: "Cisco Live / Ekahau enterprise Wi-Fi channel-planning sessions: thermal noise (-174 dBm/Hz + 10*log10(BW)) rises 6 dB from 20 to 80 MHz while collapsing reusable non-overlapping channels and amplifying co-channel interference."
+    src: https://www.ciscolive.com/c/dam/r/ciscolive/apjc/docs/2024/pdf/BRKEWN-2024.pdf
   - id: NET-051
     subdomain: rir_geography_route_filtering
     tier: A
@@ -1222,3 +1374,125 @@ walls:
     why: "Shared IP core convergence eliminates cross-medium failure isolation: a single control-plane crash simultaneously knocks out wireless voice/data, wired broadband, emergency 911 calling, and payment clearing nationwide."
     proof: "Rogers Communications July 8, 2022 outage (CRTC/Xona Partners review, CBC 2024): wireless and wireline sharing a common IP core caused a 26-hour outage cutting 12 million Canadians off from mobile, home internet, and 911, prompting Rogers to build a separate wireless core."
     src: https://www.cbc.ca/news/politics/rogers-outage-human-error-system-deficiencies-1.7255641
+  - id: NET-160
+    subdomain: cell_site_pim_torque
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_telecom_engineer
+    if: Mating 7/16 DIN, 4.3-10, Type-N, or SMA RF connectors on a cellular tower, DAS, or PIM test path
+    forbid: NEVER hand-tighten, over-torque by feel, or apply unapproved anti-seize on cell-site RF coaxial connectors
+    unless: Finger-only knurled inspection adapters explicitly engineered for low-power bench continuity checks (<1 W, non-PIM)
+    instead: Clean mating faces with 99% IPA and non-metallic swabs, inspect threads/pins for burrs, and tighten with a calibrated break-over torque wrench to exact spec (e.g., 25-30 N·m / ~20 ft-lbs for 7/16 DIN, 12-15 in-lbs for Type-N, 5-8 in-lbs for SMA) while holding the body with a backup wrench.
+    why: Microscopic metal shavings, finger oils, or under-torqued outer conductors create non-linear diode-like junctions that generate massive Passive Intermodulation (PIM) under multi-carrier power; over-torquing crushes the dielectric or twists internal solder joints.
+    proof: "Anritsu PIM Master / NI RF connector torque guides: non-linear contact gaps or debris spike PIM; calibrated break-over wrenches (e.g., Anritsu 01-512-R for 7/16 DIN, 22 mm 4.3-10 wrench, 12-15 in-lbs Type-N) + backup wrench prevent both loose-gap PIM and dielectric crushing."
+    src: https://www.anritsu.com/en-au/GlobalWeb/Layouts/MainLayout.aspx
+  - id: NET-164
+    subdomain: otdr_fiber_testing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Certifying or troubleshooting fiber trunks and patch-panel terminations with an Optical Time-Domain Reflectometer
+    forbid: NEVER plug an OTDR straight into the link under test without a matched launch cable (and receive tail for end-to-end)
+    unless: "Rough mid-span break localization kilometers away where the near-end panel connector's insertion loss and reflectance are out of scope"
+    instead: Insert a 100-500 m launch spool matching the fiber type and connector polish (APC vs UPC), enable launch compensation (manual for low-reflectance APC), and protect the instrument port with a sacrificial jumper.
+    why: "The OTDR's initial connector Fresnel reflection saturates its photodiode receiver, creating an Event and Attenuation Dead Zone that completely blinds the trace over the first tens of meters—hiding cracked or dirty near-end panel connectors."
+    proof: "Fluke Networks OptiFiber Pro & EXFO OTDR testing procedures: initial Fresnel spike blinds the photodiode across the Event/Attenuation Dead Zone; a 100-500 m matched launch fiber moves the first link connector clear of receiver recovery blindness."
+    src: https://www.flukenetworks.com/blog/cabling-chronicles/otdr-apc-connect-at-end-of-link
+  - id: NET-172
+    subdomain: tower_galvanic_corrosion
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_telecom_engineer
+    if: Bonding grounding straps, coax ground kits, stainless brackets, and aluminum/galvanized hardware on outdoor telecom towers
+    forbid: NEVER bolt unplated copper lugs directly to galvanized steel/aluminum or mix bare stainless hardware without galvanic isolation and sealing
+    unless: Dry, climate-controlled indoor equipment-shelter Master Ground Bar (MGB) interiors explicitly rated for direct dry bonding
+    instead: Use tinned-copper lugs, matched hardware or isolation washers/gaskets, approved antioxidant paste where permitted, and proper weatherproofing (butyl + UV vinyl tape or cold-shrink) on every exterior RF and ground junction.
+    why: Moisture and salt air turn unisolated dissimilar metals into a galvanic battery; white/red oxide runoff creeps across connector seams and loose ground joints, creating non-linear diode junctions that spike PIM and elevate lightning surge impedance.
+    proof: "Cell-site PIM & galvanic corrosion engineering notes (Spinner / Delmet / RF Essentials): electrochemical cells between stainless steel, galvanized steel, aluminum, and bare copper generate oxide layers that act as non-linear PIM diodes and degrade lightning ground paths."
+    src: https://www.delmet.it/en/galvanic-corrosion-of-stainless-steel-what-it-is-and-how-to-prevent-it/
+  - id: NET-173
+    subdomain: tower_grounding_weatherproofing
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rf_telecom_engineer
+    if: Routing Heliax coax feeders and copper grounding conductors from the tower base into an equipment shelter bulkhead
+    forbid: NEVER bend tower grounding straps tighter than an 8-inch radius (<90-degree angle) or enter a wall port without an exterior drip loop after the EGB ground
+    unless: Low-frequency (<60 Hz) interior AC safety-ground pigtails inside sheltered cabinets not carrying high-di/dt lightning surge currents
+    instead: Route ground leads straight downward with >=8-inch (203 mm) minimum sweeping bend radii to the External Ground Bus (EGB), and form a coax drip loop after the final exterior ground kit before the wall feed-through while honoring Heliax bend limits.
+    why: Lightning surge currents carry high-frequency di/dt edges that see sharp ground bends as high inductive reactance, causing the strike to flash over sideways into shelter gear; skipping the drip loop funnels rainwater straight into bulkhead surge arrestors.
+    proof: "Motorola R56 Standards & Guidelines for Communication Sites / CommScope Heliax guidelines: R56 mandates >=8-inch (203 mm) bend radius and >=90-degree angles on ground conductors to prevent surge inductive choking, plus exterior ground kits before a coax drip loop."
+    src: https://docs.motorolasolutions.com/bundle/74779/page/b77a21fd.html
+  - id: NET-157
+    subdomain: rf_power_amplifiers
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: rf_engineer
+    if: Powering up, keying, or bench-tuning an RF power amplifier or cellular/land-mobile transmitter
+    forbid: NEVER key up or drive an RF power amplifier into an open coax port, disconnected feeder, or unverified antenna
+    unless: Low-power (<100 mW) driver stages or transmitters explicitly rated and verified for infinite-VSWR open-circuit survival at the tested duty cycle
+    instead: Terminate the PA output directly into a rated 50-ohm high-power dummy load (or verify feeder return loss first at low drive), and keep a circulator/isolator or fast directional-coupler VSWR foldback trip active.
+    why: At an open port (VSWR -> infinity, |Gamma| = 1), 100% of forward power reflects back into the PA, creating standing-wave voltage/current antinodes that double peak drain voltage past LDMOS/GaN BV_DSS and punch through the transistor die in milliseconds—faster than thermal trips can react.
+    proof: "RF engineering transmission-line physics & PA reliability notes (RF Essentials): open termination yields |Gamma|=1 total reflection and 2x voltage standing waves, exceeding LDMOS/GaN breakdown voltage before slow thermal protection trips (VSWR trip threshold typically 3:1)."
+    src: https://rfessentials.com/rf-knowledge-base/how-do-i-protect-a-power-amplifier-from-damage-due-to-antenna-vswr-mismatch/
+  - id: NET-158
+    subdomain: fiber_endface_hygiene
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Opening a factory-sealed fiber-optic patch cord or optical transceiver port fitted with protective dust caps
+    forbid: NEVER mate a brand-new fiber connector straight out of its factory dust cap without video-scope inspection and cleaning
+    unless: Emergency dark-fiber continuity check at <0 dBm using disposable test jumpers scheduled for re-termination, never on production DWDM/EDFA ports
+    instead: "Follow the Inspect-Clean-Inspect (ICI) workflow per IEC 61300-3-35: inspect both the jumper ferrule and inside the transceiver bulkhead with a >=200x video probe, dry-clean (or wet-to-dry for oils), and re-inspect before mating."
+    why: Molded plastic dust caps shed mold-release residue, outgassing film, and static-attracted dust onto the 9-micron single-mode core; mating dirty connectors cross-contaminates both ferrules and under high-power transceivers burns/carbonizes debris into permanent glass pits or triggers a fiber fuse.
+    proof: "Viavi Solutions 'Inspect Before You Connect' (IBYC) & IEC 61300-3-35 / FOA bulletins: factory caps carry mold-release chemical films and debris across the 9-micron core; high-power DWDM/EDFA energy carbonizes trapped particles and initiates destructive fiber-fuse waves."
+    src: https://www.viavisolutions.com/en-us/literature/transceiver-fiber-inspection-and-cleaning-application-notes-en.pdf
+  - id: NET-174
+    subdomain: microwave_backhaul_propagation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: rf_telecom_engineer
+    if: Surveying and aligning point-to-point microwave or E-band (6-80 GHz) backhaul links over vegetated terrain
+    forbid: NEVER sign off a microwave path based on bare visual line-of-sight without clearing >=60% of the first Fresnel zone (F1) plus future foliage growth
+    unless: Short temporary event links explicitly designed with verified seasonal winter clearance and automated failover
+    instead: Compute the F1 ellipsoid radius at the link midpoint and critical terrain ridges, add 10-year canopy growth margin, and verify >=60% F1 clearance alongside ITU-R P.530/P.838 rain-fade AMC/ATPC budgets.
+    why: RF energy travels in an ellipsoid rather than a laser pencil; even when visual LoS looks clear, foliage or roofs intruding into the inner 60% of the first Fresnel zone cause severe diffraction fading and multipath dropouts as spring leaves grow.
+    proof: "Microwave backhaul link engineering & ITU-R P.530/P.838 guidelines: >=60% first Fresnel zone (F1) clearance is required to prevent diffraction loss, and narrow-beam 6-80 GHz links suffer rapid outages when seasonal tree growth enters F1."
+    src: https://tizagrp.com/en/guides/microwave-link-scada-teleprotection/
+  - id: NET-168
+    subdomain: fusion_splicing
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: fiber_technician
+    if: Cleaving stripped single-mode fibers for fusion splicing on DWDM, EDFA, or long-haul outside-plant trunks
+    forbid: NEVER ignore fusion splicer cleave-angle warnings or arc-splice a fiber end cleaved past 1.0 degree
+    unless: Temporary mechanical emergency restoration splices explicitly slated for permanent re-work within the maintenance window
+    instead: Re-strip, clean with 99% IPA, re-cleave using a rotated/maintained diamond blade until the splicer reports <=0.5-1.0 degree cleave angle, and run arc calibration whenever altitude, humidity, or temperature shifts.
+    why: A >1-degree tilted face forces asymmetrical arc melting, trapping microscopic air voids and core offsets; on low-power links it merely adds loss, but on Watt-level EDFA/DWDM links that void becomes a thermal nucleation point for splice failure or fiber fuse.
+    proof: "FOA / ConnectorSupplier fusion splicing notes: precision single-mode splicing requires <=1.0 deg (ideally <=0.5 deg) cleave angles; tilted faces trap micro-voids that nucleate connector/splice burns under high-power EDFA/DWDM loads."
+    src: https://www.hobbite.net/news/optical-fiber-splicers-principles-types-and-application-guide/

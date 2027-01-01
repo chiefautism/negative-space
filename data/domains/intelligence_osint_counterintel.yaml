@@ -3,10 +3,10 @@ pillar: 04-strategy-and-institutions
 title: Intelligence, OSINT & Counterintel
 focus: Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse
 stats:
-  total: 87
+  total: 101
   code_provable: 29
-  informal_only: 58
-  diamond_s3: 22
+  informal_only: 72
+  diamond_s3: 27
 walls:
   - id: INTEL-044
     subdomain: comsec_qkd_side_channels
@@ -120,6 +120,66 @@ walls:
     why: Adversaries exploit agency-level gaps in pre-employment polygraph coverage to place penetrations at softer targets, where an analyst who memorizes classified briefings and types notes at home leaves zero print, USB, or network egress trace.
     proof: "DOD OIG Report 05-INTEL-18 on Ana Montes (June 16, 2005, Findings 5-6): Recruited by Cuba in late 1984, Montes applied to DIA in 1985 specifically knowing DIA lacked CIA/NSA pre-employment TS polygraphs; she spied 16 years (1985-2001) by memorizing secrets rather than removing docs, and beat a 1994 CSP polygraph whose charts DIA did not retain in perpetuity."
     src: https://nsarchive.gwu.edu/media/15951/ocr
+  - id: INTEL-153
+    subdomain: surveillance_video_evidence
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Preparing a modern digital handheld camcorder to record evidentiary surveillance footage for litigation or client delivery
+    forbid: "DO NOT assume a digital camcorder's on-screen time and date stamp is burned into exported evidentiary video files without running a test export first."
+    unless: Dedicated fixed CCTV/bodycam units with hardware-level OSD burn-in enabled and verified on exported MP4/AVI files.
+    instead: Verify an exported file on a computer before deployment, record raw time-and-date metadata streams or GPS-synced timestamps, and burn subtitle tracks into a working copy via validated timestamping software (such as Time Stamp It or NLE subtitle extraction) while archiving the untouched native file.
+    why: Unlike legacy analog 8mm tapes, modern digital camcorders store date/time as a separate metadata subtitle track shown only in on-device playback; handing over unstamped exported video fails evidentiary authentication and undermines timeline credibility under cross-examination.
+    proof: "Rod Thompson (Pursuit Magazine, 'How to Authenticate Surveillance Video Time and Date Stamps', Sept 2021) documents that after the shift from analog Hi8/Video8 to digital camcorders, manufacturers removed native burned-in stamps—displaying timestamps only during on-camera playback and leaving exported files completely unstamped unless extracted via third-party software."
+    src: https://pursuitmag.com/how-to-authenticate-surveillance-video-time-and-date-stamps/
+  - id: INTEL-159
+    subdomain: digital_evidence_chain
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: private_investigator
+    if: Acquiring digital photographs, dashcam footage, or files from physical storage media intended for civil or criminal evidentiary admission
+    forbid: NEVER plug a seized or evidentiary SD card, USB drive, or suspect storage medium directly into a live Windows or host OS without a hardware write-blocker.
+    unless: Live volatile RAM acquisition or powered-on mobile logical extraction where physical drive removal is impossible, executed under documented SWGDE live-acquisition protocols.
+    instead: Connect source media exclusively through a validated hardware write-blocker (e.g., Tableau or WiebeTech), acquire a bit-stream forensic image (E01 or raw dd) preserving unallocated/slack space, immediately verify matching SHA-256 or SHA-512 hashes between source and image, and perform all review strictly on working copies.
+    why: Modern operating systems automatically mount and write metadata, thumbnail caches, or volume-indexing artifacts on connection; changing even a single byte alters the entire SHA-256 digest and gives opposing counsel grounds to exclude the evidence for tampering.
+    proof: "Forensic Notes ('Digital Evidence Collection & Preservation') and SWGDE 18-F-002-2.0 ('Best Practices for Digital Evidence Collection') establish that mounting media on Windows immediately writes index/temp files and alters filesystem timestamps, breaking source-to-court hash parity and risking FRE 901 exclusion."
+    src: https://www.forensicnotes.com/digital-evidence-guide/
+  - id: INTEL-161
+    subdomain: ep_medical_advance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: "Building the medical advance plan for an executive protection detail ahead of a principal's travel or public appearance"
+    forbid: NEVER designate the closest GPS clinic or community emergency room as an executive protection medical evacuation destination based solely on shortest drive time.
+    unless: Immediate catastrophic hemorrhage or airway collapse where a pre-briefed stabilization stop is required en route solely for damage-control resuscitation before trauma transfer.
+    instead: "Identify and vet the nearest 24/7 Level 1 Trauma Center (or highest-capability regional trauma, stroke, and cardiac catheterization facility), physically drive the evacuation route during the principal's movement window, verify dedicated ambulance/emergency bay entrances, and pre-clear patient intake, insurance, or foreign-national documentation protocols."
+    why: Distance-only routing mistakes urgent-care capability for definitive trauma surgery; arriving at an unequipped ER wastes critical minutes on triage and forces a second ambulance transfer under unstable physiological conditions.
+    proof: "Dr. Michael Guirguis ('Executive Protection Medical Advance') and AdvanceWork ('Executive Protection Advance Work') warn that local clinics or low-tier ERs handle minor fractures but cannot manage ballistic trauma, acute stroke, or cardiac arrest—forcing a delayed, potentially fatal secondary transfer during the golden hour."
+    src: https://michaelguirguismd.com/executive-protection-medical-advance/
+  - id: INTEL-162
+    subdomain: ep_aviation_advance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: Executing an airport and Fixed-Based Operator (FBO) advance for a principal arriving or departing via private aircraft
+    forbid: "DO NOT rely on the principal's personal itinerary to identify a private aviation arrival FBO or assume planeside motorcade pickup is permitted without verifying with aircrew and FBO staff."
+    unless: Commercial terminal arrivals handled through pre-cleared airport authority VIP tarmac-escort programs with written gate confirmation.
+    instead: "Obtain the aircrew's official Trip Sheet and join crew-to-FBO email threads, reconcile time-zone conversions, meet General Aviation staff on-site to verify tarmac escort vs terminal parking-lot transfer rules (such as Teterboro, NJ FBOs that shuttle passengers straight to parking lots), confirm driver airfield licensure, and stage vehicles at least 60 minutes prior to ETA."
+    why: Major metro airports host multiple FBOs and enforce strict tarmac access rules; assuming planeside pickup from a calendar note leaves the protective detail stranded at a locked flightline door while the protectee walks out unescorted into a public lot.
+    proof: "Kevin Dye (EP Wired, 'Operational Guidelines for Executive Protection Agents at Fixed-Based Operators (FBOs)', 2024) documents cases where the confirmed FBO handled flight operations while the actual passenger arrival area sat nearly a mile away, and warns that tailwinds/early departures require staging drivers 1 hour ahead."
+    src: https://epwired.com/executive-protection-agents-at-fixed-based-operators/
   - id: INTEL-051
     subdomain: ew_irs_antenna_phase_tradeoff
     tier: A
@@ -260,6 +320,21 @@ walls:
     why: Analysts accustomed to a legacy adversary standard (e.g., Soviet rockets) assume strict tolerances prove exotic nuclear end-use, overlooking mundane domestic drivers such as bureaucratic fear of rejected batches, storage corrosion, or reversion to non-Soviet foreign blueprints.
     proof: "The Silberman-Robb Commission (2005, Conclusion 14 & Nuclear Case Study) found that U.S. Army NGIC \"rocket experts\" judged Iraq's 7075-T6 aluminum tube tolerances \"excessive\" for rockets while admitting to Commission staff they did not know the specs of Iraq's Nasser 81 rocket, its Italian Medusa parent, or comparable U.S. rockets—whereas ISG found Iraqi engineers tightened specs to fix rocket scatter and storage corrosion under Dr. Huwaysh's punitive pressure."
     src: https://govinfo.library.unt.edu/wmd/report/report.html
+  - id: INTEL-163
+    subdomain: counter_surveillance
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: Designing a vehicle counter-surveillance detection route to determine whether a principal is under hostile mobile surveillance
+    forbid: "NEVER place Surveillance Detection Route (SDR) Checkpoint 1 immediately outside the principal's departure gate or on high-speed highways and congested roundabouts."
+    unless: High-security fixed-perimeter exit sweeps specifically hunting static eyeball spotters staged directly outside a compound gate.
+    instead: Place Checkpoint 1 far enough down a natural, logical route (e.g., past a signal-controlled turn) so trailing surveillance units settle into formation and complete initial handovers, then cross-reference 8-10 trailing vehicles across 3-4 forced-funnel choke points (narrow bridges, single-lane turns) and designate an Emergency RV if surveillance is confirmed.
+    why: A surveillance team departing behind a target needs distance to organize its follow formation; checking too early misses staggered second-wave cars, whereas fast multi-lane junctions defeat the 4-point visual correlation required to prove surveillance beyond coincidence.
+    proof: "Circuit Magazine ('The Key Elements of Counter Surveillance') explains that hostile surveillance teams are disjointed right at departure exits—so an overly close Checkpoint 1 misses trailing cars—while busy roundabouts and fast roads prevent accurate recording of vehicle color, make, and registration across four non-coincidental choke points."
+    src: https://www.circuit-magazine.com/p/counter-surveillance
   - id: INTEL-045
     subdomain: comsec_qkd_loss_misalignment
     tier: S
@@ -594,6 +669,51 @@ walls:
     why: A time-of-check-to-time-of-use gap between pre-resignation clearance verification and post-resignation derogatory entry leaves the gaining agency ignorant of behavioral flags that later cause the originating agency itself to deny access.
     proof: "HPSCI Snowden Review (Sept 2016, pp. 6-7): NSA checked Scattered Castles on Mar 31, 2009 and approved Snowden on Apr 7; Snowden resigned from CIA Apr 16 and CIA posted derogatory flags Apr 20 without push alerts, leaving NSA blind even after CIA denied Snowden access in Sept 2010."
     src: https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_declassified.pdf
+  - id: INTEL-154
+    subdomain: stationary_surveillance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Conducting multi-hour stationary vehicle surveillance in a residential neighborhood or quiet parking lot
+    forbid: "NEVER idle a surveillance vehicle continuously for climate control or rest your foot on the brake pedal while parked facing or near a subject's residence."
+    unless: High-traffic commercial arterial zones during daytime where brief engine cycles blend with normal idling delivery traffic and DRLs are physically disabled.
+    instead: Shut off the engine, physically disable or override daytime running lights (DRLs) and interior dome lights, keep feet away from the brake pedal, power cameras/laptops from a dedicated auxiliary battery pack rather than idling or draining the starter battery via cheap inverters, and position the vehicle to observe via mirrors rather than pointing headlights at the target.
+    why: "Illuminated brake lights or DRLs on a stationary car immediately signal an alert human occupant inside, while prolonged engine idling produces audible drone and exhaust plumes in quiet neighborhoods and can drain the vehicle's starter battery if electronics run off unisolated 12V inverters."
+    proof: "LaSorsa & Associates surveillance tradecraft and Pursuit Magazine ('20 Things You Should Have in Your Surveillance Vehicle Right Now') document that brake-light illumination, active DRLs, exhaust plumes, and low-frequency engine hum alert neighbors and Ring-doorbell watch groups, while cheap cigarette-lighter inverters kill starter batteries mid-shift right before subject departure."
+    src: https://pursuitmag.com/20-things-you-should-have-in-your-surveillance-vehicle-right-now/
+  - id: INTEL-164
+    subdomain: ep_motorcade_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: Conducting protective ground transport or multi-vehicle motorcade movements in urban or high-risk environments
+    forbid: DO NOT drive motorcade vehicles bumper-to-bumper, entrust protective movements to unvetted local drivers, or put untrained drivers into heavy armored vehicles.
+    unless: Police-escorted rolling roadblock motorcades in fully closed intersections where uniformed traffic units physically control lateral lanes.
+    instead: "Maintain deliberate following intervals and lateral 'fend and bend' escape space to pull around a disabled lead vehicle, physically drive primary, alternate, and least-predictable emergency egress routes at actual movement hours, require specialized armored-chassis evasive training, and verify local driver vetting via prior EP details or trusted local support during recce."
+    why: Zero following gap guarantees that if the lead vehicle is blocked, crashed, or ambushed, trailing cars pile in with no room to steer out, turning a mobile convoy into a stationary kill box—compounded by armored suspension/weight lag in untrained hands.
+    proof: "Robert Currie (EP Wired, 'High-Risk Environments', Aug 2021) and AdvanceWork highlight unvetted local drivers as a primary high-risk failure vector, while EP defensive-driving standards warn that bumper-to-bumper intervals collapse lateral 'fend and bend' egress and heavy armor alters braking and pit-maneuver physics."
+    src: https://epwired.com/high-risk-environments-with-robert-currie/
+  - id: INTEL-165
+    subdomain: ep_site_advance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: Advancing and executing hotel check-in, vertical transit, and venue arrivals for a protectee
+    forbid: "NEVER allow a principal to wait at a hotel front desk to check in, trust a venue's 'private entrance' brochure without walking it, or share elevators with unvetted strangers."
+    unless: Low-profile covert protective accompaniment where overt elevator lockouts would attract more attention than discreet solo-car timing.
+    instead: Pre-register and hold room keys ahead of arrival for direct vehicle-to-elevator movement, physically walk the exact path including loading docks, shared kitchen/vendor corridors, stairwells, and adjacent/above/below rooms, secure closed-door elevator control with an advance agent holding the cleared destination floor, and keep agents facing the elevator doors rather than the principal.
+    why: "Front-desk check-in creates a predictable stationary exposure window, unwalked 'private' corridors frequently share keys and access with unvetted delivery contractors, and an uncleared elevator delivers the principal blind into an uncontrolled hallway bottleneck."
+    proof: "Secure Options Consulting ('Conducting the Proper Executive Protection Advance') stresses walking the real path—not sales diagrams—because 'private' hotel entrances routinely intersect unchecked vendor/delivery docks, while front-desk queues and mixed-occupant elevators trap principals in stationary bottlenecks with zero comms or cover."
+    src: https://www.secureoptionsconsulting.com/post/conducting-the-proper-executive-protection-advance
   - id: INTEL-052
     subdomain: osint_nlp_latent_coref_bias
     tier: A
@@ -972,6 +1092,36 @@ walls:
     why: Volume metrics crowd out deep strategic research and force senior analysts to outsource raw traffic screening to novices, while headline-driven brevity strips caveats and repeated Q&A responses to executive curiosity turn single-source reporting into an illusion of mounting proof.
     proof: The Silberman-Robb Commission (2005, Conclusion 22 & Chapter 8) found that relentless PDB production pressure forced an Iraq WMD analyst to delegate daily raw-inbox triage to a junior analyst lacking Iraq WMD expertise, while PDB follow-ups to policymaker questions generated a daily drumbeat of alarmist-headlined articles from the same thin source stream—creating unearned executive certainty.
     src: https://govinfo.library.unt.edu/wmd/report/report.html
+  - id: INTEL-155
+    subdomain: stationary_surveillance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Recording high-definition telephoto video from inside a stationary surveillance vehicle across street distances
+    forbid: NEVER shoot telephoto surveillance video directly through heavy 5% limo tint or sit inside a vehicle with unshaded rear glass creating interior silhouettes and lens reflections.
+    unless: Using an external covert dash/roof-pod housing or shooting open-window in bright daylight from a standoff distance where telephoto compression obscures the lens.
+    instead: Use removable interior foam-core blackout panels with small, recessed lens ports or crack a non-target-side/shaded window slightly when filming, install a dark dash mat and rear blackout curtain behind the seat to absorb stray interior light, and keep exterior glass spotless at shooting zones.
+    why: "Heavy dark tint cuts incoming photons and degrades contrast-detection autofocus at long focal lengths (e.g., 3000mm super-telephoto), while light entering from rear or side windows reflects the operator's face and camera barrel off the inside of the windshield to anyone looking toward the car."
+    proof: "Rod Thompson (Pursuit Magazine, 'The Three Essential Components of Successful Surveillance', 2021) and PI optics guides show that heavy 5% tint starves camera sensors of light, grays out color fidelity, and breaks autofocus—especially in low light—while unbaffled interior light turns angled glass into a mirror exposing the lens and operator's face."
+    src: https://pursuitmag.com/the-three-essential-components-of-successful-surveillance/
+  - id: INTEL-156
+    subdomain: stationary_surveillance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Maintaining long-duration stationary observation on a residence, clinic, or workplace entrance where the subject may appear for only seconds
+    forbid: DO NOT leave your surveillance camera loose on the passenger seat or lap while waiting hours for a target to exit, nor look down at a phone screen below window level.
+    unless: A two-person surveillance team where a dedicated camera operator maintains continuous hands-on viewfinder coverage while the partner manages communications and navigation.
+    instead: Pre-mount the primary telephoto camera on a stabilized tripod or window/dash mount pointed at the exit choke point so a single thumb press starts recording, hold any secondary reference device at eye level to keep the target in peripheral vision, or use a smartphone held to the ear with volume-button shutter trigger in close foot proximity.
+    why: "Human vigilance decays across 8-10 hour static watches, and actionable physical behavior (lifting heavy loads, boarding a companion's car) often lasts under 10 seconds; fumbling to grab, power on, and focus a loose camera forfeits the only admissible proof of the shift."
+    proof: "Kim Green (Pursuit Magazine, 'Are You Making These 12 Surveillance Mistakes?', March 2017) and LaSorsa & Associates warn that 25 seconds scrolling a feed or groping for a dropped camcorder on the floorboard after an 8-hour wait routinely causes investigators to witness an actionable event with zero recorded frames."
+    src: https://pursuitmag.com/are-you-making-these-12-surveillance-mistakes/
   - id: INTEL-112
     subdomain: polygraph_interrogation_tactics
     tier: B
@@ -994,3 +1144,63 @@ walls:
     why: "Interviewers intentionally suppress feedback and cut off rehearsed pauses to observe your uncalibrated 'raw state'; rushing to chatter, justify answers, or improvise rapport distorts your baseline and hurts your evaluation."
     proof: "John Kiriakou on Dalton Fischer Podcast describing his 15-minute Vienna panel (psychologist, psychiatrist, anthropologist) that cut him off mid-thought and four HQ interviews with zero feedback, which HR Director 'Bob' explained was meant to keep him in his 'raw state'."
     src: https://www.youtube.com/watch?v=FN_F1CSvqac
+  - id: INTEL-158
+    subdomain: field_tradecraft
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Observing or photographing a subject at close or medium range on foot or through vehicle mirrors during active surveillance
+    forbid: NEVER make direct eye contact with a surveillance subject or visibly flinch, duck, or drive away abruptly if the subject glances toward your vehicle or mirror.
+    unless: Immediate physical safety threat or hostile confrontation requiring overt disengagement and departure.
+    instead: "Track the subject obliquely through side and rearview mirrors or peripheral vision rather than turning your head, maintain a relaxed, unhurried posture (e.g., appearing to talk on a phone while triggering volume-button camera capture), and continue normal mundane behavior if the subject's gaze sweeps past you."
+    why: Human threat detection is acutely tuned to direct gaze and sudden defensive movement; locking eyes or jerking a camera down converts an ambiguous glance from a passerby into immediate confirmation that they are being watched and photographed.
+    proof: "LaSorsa & Associates ('Surveillance Tips for Investigations & Protective Intelligence') emphasizes that eyes reveal intent faster than posture, and that a subject looking directly at an operative often has not consciously registered surveillance—unless the operative panics, flinches, or locks eyes."
+    src: https://www.lasorsa.com/surveillance-tips-for-private-investigators/
+  - id: INTEL-160
+    subdomain: digital_evidence_chain
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Preserving and transmitting investigator-captured photographs or video from the field to an evidence vault, attorney, or forensic lab
+    forbid: DO NOT transfer evidentiary field photos over WhatsApp, Telegram, or compressed email, nor rely on legacy MD5/SHA-1 hashes or retroactively reconstructed chain-of-custody logs.
+    unless: Informal non-evidentiary operational situational updates sent strictly to coordinate team positioning, while the intact raw master remains untouched on the primary card.
+    instead: Transfer raw native files via direct lossless copy off dedicated capture media so EXIF timestamps and camera serial data remain intact, compute a SHA-256 (minimum) hash immediately at collection and again before trial, and log full handler name/ID, device serial number, exact timestamps, storage state, and transfer purpose contemporaneously at every handoff.
+    why: Consumer messaging platforms strip EXIF geolocation/camera metadata and alter pixel hashes via transcoding, while missing handoff entries or deprecated MD5 hashes destroy the continuous cryptographic and custody proof required to authenticate photos in court.
+    proof: "SWGDE 18-F-002-2.0 and Forensic Notes ('Digital Evidence Collection & Preservation') emphasize that messaging apps strip EXIF metadata and recompress images, courts reject MD5/SHA-1 collision weaknesses, and a 24-hour unlogged custody gap invites motions to suppress the entire investigation."
+    src: https://www.swgde.org/documents/published-complete-listing/18-f-002-2-0/
+  - id: INTEL-166
+    subdomain: ep_principal_opsec
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: executive_protection
+    if: "Managing operational security (OPSEC) around a protectee's schedule, travel movements, and public appearances"
+    forbid: NEVER permit the principal, accompanying staff, family, or detail agents to post real-time photos, venue check-ins, or geotagged social stories while still on site.
+    unless: Pre-announced public press appearances or live-broadcast keynotes where physical venue hardening, standoff perimeters, and local law-enforcement coordination are already scaled for known hostile crowds.
+    instead: Enforce strict delayed-posting rules (publishing only after departing a venue or city) with EXIF/location tags disabled across principals, executive assistants, and detail personnel, and pair advance planning with real-time geofenced protective-intelligence monitoring (e.g., OSAC, Dataminr, SamDesk) to spot emerging protests or threats early.
+    why: Hostile actors and fixated stalkers monitor social media in real time; a single live story or background landmark photo instantly collapses route unpredictability, hotel anonymity, and advance standoff buffers.
+    proof: "Kevin Dye (EP Wired, '360 Site Advance Planning for Executive Protection', Sept 2022) and Global Guardian ('EP Strategies & Emerging Threats', Feb 2025) document how live social media posts and agent discretion leaks broadcast exact coordinates to hostile OSINT monitors, nullifying physical advances and unannounced schedules."
+    src: https://epwired.com/360-site-advance-planning-for-executive-protection/
+  - id: INTEL-157
+    subdomain: stationary_surveillance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: private_investigator
+    if: Setting up residential or rural stationary surveillance in a neighborhood with active residents, Ring cameras, or tight community networks
+    forbid: "NEVER drive past a subject's residence more than once per day, reposition a stationary vehicle mid-watch, or deploy in an attention-grabbing vehicle or tactical clothing."
+    unless: Active rolling mobile pickup where a multi-unit team uses staggered parallel-street leapfrogging and brief single-pass handover windows.
+    instead: "Pre-scout approach roads, cul-de-sacs, and local vehicle norms via Google Earth imagery, rent a common blended vehicle (e.g., Camry, Civic, suburban SUV, or rural pickup), insert before dawn or via drop-off so the car appears parked overnight, place ordinary 'peepers' (car seat, laundry basket) in view while hiding gear, and if a position is compromised, leave completely and return later in a different vehicle."
+    why: Residents and suspicious subjects notice repeated passes and moving unfamiliar vehicles far more than a mundane sedan that appears to have been parked overnight; repositioning once noticed confirms surveillance intent and burns the residence permanently.
+    proof: "LaSorsa & Associates and Kim Green (Pursuit Magazine, 2017) emphasize that movement—not static presence—burns surveillance: changing spots mid-watch, wearing 5.11 tactical clothing, or driving a van/sports car triggers neighborhood crime-watch posts and police calls, whereas pre-dawn insertion in a $20-$30/day common rental blends into baseline traffic."
+    src: https://www.lasorsa.com/surveillance-tips-for-private-investigators/

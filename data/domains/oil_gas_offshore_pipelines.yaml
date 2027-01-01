@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Oil & Gas, Offshore & Pipelines
 focus: Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates
 stats:
-  total: 78
+  total: 101
   code_provable: 9
-  informal_only: 69
-  diamond_s3: 23
+  informal_only: 92
+  diamond_s3: 31
 walls:
   - id: OIL-001
     subdomain: blowout_preventer_mechanics
@@ -255,6 +255,96 @@ walls:
     why: A dP level transmitter measures hydrostatic head (density x height) strictly between its bottom and 9-ft upper tap; once flooded above 9 ft and heated, thermal expansion lowers fluid density below the 0.8 calibration, making the displayed percentage drop steadily while the 170-ft tower fills to its overhead vapor line and silently lifts PSVs via liquid head.
     proof: "CSB BP Texas City Final Report (March 20, 2007, Sec. 2.5.6 & Table 4): LT-5100 spanned only the bottom 9 ft at 0.8 SG; as actual liquid in the 170-ft raffinate splitter rose from 67 ft to 158 ft and reboiler return hit 307 F, LT-5100 fell steadily from 97% to 78%, blinding operators until relief valves lifted silently with liquid head."
     src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
+  - id: OIL-117
+    subdomain: level_instrumentation_overfill
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When starting up or heating a distillation column or hydrocarbon tower equipped with a torque-tube displacer level transmitter
+    forbid: NEVER trust a stationary or mid-span reading on a buoyancy/displacer level transmitter during unit heat-up or feed density changes without cross-checking mass balance and overhead pressure.
+    unless: Unless the column uses redundant density-compensated radar or multi-point differential pressure transmitters independently verified against tank/unit mass balance.
+    instead: Track feed-in versus bottoms-out flow totalizers, check differential pressure across the column height, and verify level transmitter calibration specific gravity matches actual operating temperature density.
+    why: A buoyancy displacer is not broken when fluid warms up—it accurately reports lower buoyant force as specific gravity falls, creating a deceptive flat or falling level trend while the tower rapidly floods overhead.
+    proof: "CSB BP Texas City final report (March 23, 2005): LT-5100 on the 170-foot raffinate splitter was calibrated for 0.80 SG, but heating dropped bottoms SG to ~0.67; the working transmitter read below 100% while liquid flooded to 67–100 ft and erupted out the blowdown stack, killing 15 and injuring 180."
+    src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
+  - id: OIL-122
+    subdomain: well_integrity_testing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: petroleum_driller_offshore
+    if: Running a negative-pressure well-integrity inflow test and observing conflicting pressures—such as high pressure building on the drill pipe while the kill line reads zero or goes dead.
+    forbid: "NEVER rationalize away an unexplained drill-pipe pressure buildup as a \"bladder effect,\" annular elastomer compression, or gauge drift just because the kill line reads zero."
+    unless: Only after independent bleed-down, line flush confirmation, and mechanical isolation checks prove an upstream surface check-valve/rig pump leak rather than wellbore pressure, with a fully repeated clean zero-pressure test.
+    instead: Treat any unverified positive pressure or flow anomaly on either line as a failed cement or casing barrier, bleed and flush lines to verify zero plugging by viscous spacer, and re-test until zero pressure and zero flow hold across all paths.
+    why: Dense, viscous lost-circulation spacer can plug the narrow kill line so it reads 0 psi even while reservoir hydrocarbons feed up the drill pipe; rationalizing away conflicting gauges leaves an unisolated pay zone live behind a failed barrier.
+    proof: "CSB Macondo Investigation Report Vol. 2 (Report No. 2010-10-I-OS, June 2014): on April 20, 2010, drill-pipe pressure stabilized at 1,400-1,500 psi while the kill line read 0 psi after pumping a 16 ppg LCM spacer; crew rationalized the anomaly via an erroneous \"bladder effect\" theory hours before the 11-fatality blowout."
+    src: https://www.csb.gov/assets/1/6/20140605_macondo_vol2_(0605v1).pdf
+  - id: OIL-123
+    subdomain: shallow_gas_well_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Encountering an unexpected, high-rate gas kick while drilling shallow top-hole marine intervals before deep surface or intermediate casing is cemented in place.
+    forbid: NEVER shut in the Blowout Preventer (BOP) to trap pressure on a shallow gas kick when surface casing is not yet set deep enough to withstand formation fracture pressure.
+    unless: When surface/intermediate casing has been set and leak-off tested to a fracture gradient sufficient to contain full shut-in wellhead pressure safely underground without broaching.
+    instead: Immediately open the large-bore overboard diverter line downwind, close the diverter packing element, pump mud at maximum rate if feasible, and prepare personnel for evacuation rather than sealing the wellbore.
+    why: Unconsolidated shallow marine sediments cannot hold shut-in pressure; closing the BOP fractures the shallow shoe and drives gas outside the conductor to the seabed, liquefying sediments into a crater that can tilt or sink a bottom-supported rig.
+    proof: "BSEE Technical Assessment Program Report 008ds (A. T. Bourgoyne, LSU, \"Review of Recent Diverter Performance during Well Control Emergencies\"): documents that shutting in shallow gas before sufficient casing is set causes hydraulic fracture at the shoe, upward fluid migration outside the conductor, seabed cratering, and rig collapse."
+    src: https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/008ds.pdf
+  - id: OIL-124
+    subdomain: tripping_well_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Observing an anomalous trip-tank or pit-volume gain while tripping drill pipe out or back in, pausing for a flow check, and seeing zero active flow at the bell nipple.
+    forbid: NEVER treat a negative flow check as proof that no kick was swabbed into the wellbore and blindly resume tripping or full-rate circulating without reconciling cumulative trip-tank displacement.
+    unless: When cumulative trip-tank volume matches theoretical pipe displacement within calibrated rig tolerances across multiple consecutive stands and bottoms-up returns show zero gas cut.
+    instead: Reconcile stand-by-stand trip-tank fill volumes against theoretical steel displacement, treat unexplained gains as an active trapped influx, and circulate bottoms-up slowly through the choke and mud-gas separator while tracking pit totals.
+    why: A negative flow check only proves no fluid is entering at that instant; when mud overbalance holds a swabbed gas bubble downhole, it appears static until upward migration and expansion unload enough mud to drop bottomhole pressure below pore pressure.
+    proof: "BSEE Technical Assessment Program Report 008du (Smith, Bourgoyne, Waly & Hoff, LSU, Module 1): documents a swabbed-in gas kick that yielded negative/inconclusive flow checks until tripping past 18,400 ft, because mud overbalance masked the bubble until it migrated and expanded to ~55 barrels, flipping the well underbalanced into an underground blowout."
+    src: https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program//008du.pdf
+  - id: OIL-125
+    subdomain: deepwater_riser_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Drilling deepwater wells with non-aqueous mud (OBM/SBM) where high subsea hydrostatic pressure allows formation gas to dissolve directly into the mud phase.
+    forbid: NEVER rely solely on large surface pit-volume gains to detect a gas kick in oil-based or synthetic-based mud (OBM/SBM) or circulate suspected gas-cut mud up an open marine riser without backpressure control.
+    unless: When drilling with water-based mud (WBM) where methane has negligible solubility and expands directly as free gas bubbles, or on surface-BOP land/platform rigs without a marine riser.
+    instead: Track subtle flow-out, PWD annular pressure, and compressibility trends continuously, and route suspected bottoms-up through a Riser Gas Handling (RGH) or MPD closed-loop backpressure and mud-gas separator system before gas reaches the slip joint.
+    why: Because gas dissolves into the continuous oil/synthetic phase at depth without forming free bubbles, a kick can ride silently past the subsea BOP into the riser; as pressure drops near surface, dissolved gas flashes exponentially and violently unloads mud onto the rig floor.
+    proof: "Offshore Magazine (\"Avoiding explosive unloading of gas in a deepwater riser\", Leach & Roche, Jan 1998) & SLB SPE-185179: show that hydrocarbon gas dissolves into OBM/SBM under high bottomhole pressure with minimal initial pit gain, slipping past the subsea BOP before flashing violently out of solution above the bubble point in the upper riser."
+    src: https://www.offshore-mag.com/business-briefs/equipment-engineering/article/16756522/avoiding-explosive-unloading-of-gas-in-a-deepwater-riser
+  - id: OIL-126
+    subdomain: kick_diagnosis
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Seeing unexpected return flow and pit gains immediately after shutting off mud pumps for a connection in a tight-margin hole section that showed minor losses while circulating.
+    forbid: "NEVER assume post-pump-off flowback or pit gain is harmless \"wellbore ballooning\" (wellbore breathing) and keep drilling ahead without shutting in to confirm pressure stabilization and fluid identity."
+    unless: When real-time MPD Coriolis mass-balance metering and downhole PWD data have already fingerprinted an exact, repeatable pump-on loss / pump-off return signature with zero hydrocarbon indicators under formal well-control supervision.
+    instead: Shut in the well first, track whether shut-in drill-pipe and casing pressures stabilize cleanly without rising, verify whether flowback rate decays toward zero, and check bottoms-up for gas, oil sheen, or chloride spikes before calling it ballooning.
+    why: Both wellbore ballooning and a true reservoir kick manifest as return flow when ECD drops at pumps-off; dismissing a kick as ballooning delays shut-in until gas expansion overwhelms the annulus, while weighting up mud for ballooning fractures weak formations.
+    proof: "American Oil & Gas Reporter (\"Ballooning Perception May Be Flawed\") & Drilling Manual: note that wellbore ballooning bleeds back previously lost rig mud at a decaying rate until pressures equalize, whereas an active kick sustains or accelerates with formation fluids—making \"shut in first, diagnose second\" essential to avoid delayed blowouts or unnecessary mud-weight increases that fracture the shoe."
+    src: https://www.aogr.com/magazine/sneak-peek-preview/ballooning-perception-may-be-flawed
   - id: OIL-096
     subdomain: flow_assurance_hydrates
     tier: A
@@ -267,6 +357,36 @@ walls:
     why: Dissociating hydrate liberates massive volumes of gas per unit solid; if heating occurs internally or mid-plug while impermeable hydrate end caps remain frozen to the pipe wall, the trapped pocket of liberated gas builds extreme localized pressure and bursts the pipe wall from within.
     proof: "GATE Energy Flow Assurance Technical Analysis (\"Hydrates: Prediction, Mitigation & Remediation Techniques\"): external heating liberates large volumes of gas inside the center of a non-porous hydrate plug while both ends remain sealed, overpressurizing and bursting the pipeline locally."
     src: https://www.gate.energy/viking/insights/hydrates-prediction-mitigation-amp-remediation-techniques
+  - id: OIL-121
+    subdomain: pyrophoric_scale_turnaround
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When breaking vacuum, pulling manways, or ventilating distillation towers, drums, or trays after shutdown in H2S-bearing process service
+    forbid: NEVER open a tower, vessel, or filter in sour (H2S) or sulfur-bearing hydrocarbon service to atmospheric air without first wetting down or chemically passivating internal iron sulfide (FeS) scale.
+    unless: Unless the vessel is kept under positive nitrogen purge throughout opening/inspection by supplied-air specialists with zero hydrocarbon residue present.
+    instead: Chemically wash or steam-strip hydrocarbons first, keep internal trays and scale continuously wet with water or oxidizing/passivating wash during air introduction, and monitor vessel skin/internal temperatures for hot spots before entry.
+    why: Dry pyrophoric iron sulfide looks like harmless dark rust while purged, then spontaneously glows white-hot within minutes of hitting air, igniting residual hydrocarbon pockets or warping tower trays.
+    proof: "CSB Incident Reports Volume One (extractive distillation tower fire): water-driven corrosion and H2S formed pyrophoric iron sulfide (FeS) scale inside the column; opening the vessel to atmospheric oxygen triggered rapid exothermic oxidation, igniting localized high-temperature fires and structural failure."
+    src: https://www.csb.gov/assets/1/6/csb_incident_reports_volume_one_2025-01-14_rev_1.pdf
+  - id: OIL-127
+    subdomain: plug_and_abandonment
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: petroleum_driller_offshore
+    if: Milling out a bridge plug or downhole mechanical barrier during offshore workover or plug-and-abandonment (P&A) operations where trapped pressure may sit beneath the plug.
+    forbid: NEVER mill through a downhole bridge plug assuming hydrostatic mud column weight alone will contain trapped below-plug pressure, or ignore upward thrust risk when only inches of plug remain.
+    unless: When a verified pressure-equalizing prong has been shifted and confirmed static at zero differential across the plug prior to milling.
+    instead: Equalize or bleed pressure across the plug if ported, confirm containment and mud density for worst-case trapped below-plug pressure, keep personnel clear of the rotary ejection line, and stage final inches under snubbing/BOP control.
+    why: Milling thins the bridge plug body until the last 2-3 inches fail abruptly under trapped differential pressure, turning the plug into a piston that rockets the entire work string upward out of the rotary table.
+    proof: "BSEE Safety Alert No. 335 (May 14, 2018): on Nov 12, 2017, while milling a 9-5/8\" bridge plug with a mud motor and closed annular, trapped pressure below the plug ejected the plug and drill string 15 ft out of the hole after milling just 3 inches, buckling pipe against the rotary table and damaging the top drive and derrick."
+    src: https://www.bsee.gov/sites/bsee.gov/files/safety-alerts/safety-alert-335-failure-to-mitigate-known-hazards-leads-to-kick.pdf
   - id: OIL-093
     subdomain: bop_control_electronics
     tier: S
@@ -797,6 +917,94 @@ walls:
     why: Pushing a float up with a metal rod verifies only the microswitch linkage while failing to detect a punctured, liquid-filled float that sinks permanently to the bottom of its chamber; when an overfill hits an un-flared atmospheric blowdown drum, flammable liquid erupts out the stack onto nearby trailers.
     proof: "CSB BP Texas City Final Report (March 20, 2007, Sec. 1.3 & S.2.5): technicians tested blowdown drum critical alarm LSH-5020 every 6 months by \"rodding,\" masking a corroded hole that sank its float; on March 23, 2005, hydrocarbon geysering from the 119-ft blowdown stack ignited and killed 15 contractors in trailers parked 121 ft away."
     src: https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf
+  - id: OIL-118
+    subdomain: tank_overfill_protection
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: process_plant_operator
+    if: When receiving pipeline transfers into atmospheric fuel or chemical storage tanks equipped with servo gauges and independent high-level trips
+    forbid: NEVER leave an Independent High-Level Switch (IHLS) test lever out of its normal run position or unpadlocked, and NEVER assume a frozen tank gauge means pipeline delivery has stopped.
+    unless: Unless the tank is completely isolated by locked-closed/blinded inlet valves and verified empty with zero incoming transfer.
+    instead: Confirm the IHLS check lever is padlocked in the operating position after every proof test, verify tank gauge movement against pipeline flow-meter totals every 15–30 minutes, and physically check high-level alarm logs.
+    why: Primary servo gauges jam mechanically on tank walls or tape guides, so a padlocked independent high-level trip and continuous volumetric reconciliation are the only barriers stopping silent roof-vent overflow.
+    proof: "HSE/MIIB Buncefield investigation (Dec 11, 2005): Tank 912's sticking ATG servo gauge froze at ~2/3 full while the IHLS test lever had been left in test mode without its padlock; ~250,000 litres (~300 tonnes) of petrol overflowed roof vents into a 360 m vapor cloud that detonated at 2.4 Richter."
+    src: https://www.hse.gov.uk/comah/buncefield/index.htm
+  - id: OIL-120
+    subdomain: alarm_flood_drainage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: process_plant_operator
+    if: When a fuel-gas mix drum, flare knockout drum, or vapor separator fills with liquid hydrocarbon during an upstream unit upset or control-room alarm flood
+    forbid: NEVER drain liquid hydrocarbon carryover from a fuel-gas drum or pressurized process vessel directly onto the ground or open sewer to manage high level during an upset.
+    unless: Unless draining small, confirmed non-volatile aqueous samples (<1 litre) into a grounded, enclosed sample pot under continuous operator attendance.
+    instead: Route liquid exclusively to a closed slop, flare, or pressurized recovery system, pause secondary troubleshooting to isolate the source of liquid carryover, and shed non-critical nuisance alarms so level/pressure alarms remain visible.
+    why: Flashing volatile naphtha or light hydrocarbons to atmospheric pressure at ground level creates a dense, rapidly spreading vapor cloud right at operator breathing height and ignition sources.
+    proof: "CSB BP-Husky Toledo Refinery final report (Oregon, OH, Sept 20, 2022): amid an alarm flood of >3,700 alarms in 12 hours, liquid naphtha overfilled the Fuel Gas Mix Drum; operators drained naphtha directly to the ground where it vaporized and ignited, killing 2 workers and causing $597M in damage."
+    src: https://www.csb.gov/us-chemical-safety-board-issues-final-report-into-fatal-2022-fire-at-bp-husky-refinery-near-toledo-ohio/
+  - id: OIL-128
+    subdomain: surface_well_control
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Circulating a large gas kick out through the choke manifold into an atmospheric Mud-Gas Separator (MGS) while bringing kill-pump strokes up to speed.
+    forbid: NEVER pump a gas kick through an atmospheric Mud-Gas Separator (poor-boy degasser) faster than vent-line friction allows or ignore rising separator backpressure relative to the liquid seal leg height.
+    unless: When routing returns through a pressurized closed-loop MPD separation system rated for full choke backpressure rather than an atmospheric U-tube poor-boy degasser.
+    instead: Watch the MGS vessel pressure gauge continuously against the hydrostatic head of the U-tube mud seal leg (typically 10-18 ft of mud), throttle pump rate or open choke bypass before vessel pressure nears seal-leg pressure, and divert overboard if blow-through threatens.
+    why: An atmospheric MGS relies solely on the mud weight in its U-tube leg to hold back internal gas pressure; overdriving the vent line breaks the liquid seal and blows flammable methane and H2S straight onto the shaker house and rig floor.
+    proof: "Drilling Manual (\"Mud Gas Separators\") & Wild Well Control: document that when gas-vent friction pressure exceeds the hydrostatic head of the MGS liquid seal leg (P_vessel > rho * g * h), the mud seal blows out and discharges raw gas directly to the shale shakers and active pits, requiring 10-18 ft seal height margins and continuous backpressure monitoring."
+    src: https://www.drillingmanual.com/mud-gas-separator-poorboy-buster/
+  - id: OIL-129
+    subdomain: sour_gas_confined_space
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: "Entering offshore cellars, mud pits, ballast tanks, bilges, or opening shaker/flow-back tanks—including on facilities designated \"H2S-absent\" where seawater or organic spacer fluids sat stagnant."
+    forbid: "NEVER rely on your sense of smell to detect hydrogen sulfide (H2S), assume a \"sweet\" or decommissioned seawater line is H2S-free, or enter an enclosed tank or cellar to rescue a collapsed coworker without SCBA."
+    instead: Wear a calibrated personal H2S monitor (10 ppm alarm), sample confined-space atmospheres from outside before entry, treat stagnant seawater/spacer pockets with biocide, and enforce SCBA-only rescue with standby air.
+    why: Above ~100 ppm, H2S rapidly deadens the olfactory nerve so workers think the gas cleared right as it reaches knockdown levels; meanwhile, anaerobic sulfate-reducing bacteria generate lethal H2S in stagnant seawater tanks and spacer fluids on non-sour rigs.
+    proof: "BSEE Safety Alert No. 464 (May 22, 2023) & Safety Alert No. 366 (Sept 24, 2019): documented 124 ppm H2S (above 100 ppm IDLH) at a floatation-cell vacuum breaker on an \"H2S-absent\" facility from microbial sulfate reduction, plus 100 ppm H2S during seawater pipeline flushing; OSHA/NIOSH warn that >100 ppm H2S paralyzes olfactory nerves so smell vanishes at lethal levels."
+    src: https://www.bsee.gov/sites/bsee.gov/files/2023-05/BSEE%20Safety%20Alert%20464%20-%20Unexpected%20H2S%20Detection%20at%20Offshore%20Facilities.pdf
+  - id: OIL-130
+    subdomain: high_pressure_piping
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Rigging up, pressure-testing, tightening, or breaking out 2-inch high-pressure Chicksan/treating iron, mud-pump pressure sensors, or cementing lines using hammer unions.
+    forbid: NEVER hammer on a hammer-union wing nut or clamp while the line is under pressure, and NEVER assemble mismatched figure-number hammer unions (such as a Fig. 1502 wing nut onto a Fig. 602 female sub).
+    instead: Verify zero trapped pressure on an independent bleed valve before striking or unthreading any union, inspect stamped figure numbers and thread profiles on both halves to confirm an exact match, and install certified whip checks.
+    why: "Mismatched 2\" Fig. 1502 and Fig. 602 hammer unions can thread together and hold low test pressure, creating a deceptive false pass before stripping violently under working pressure; hammering any pressurized union can fracture stressed metal instantly."
+    proof: "IADC Safety Alert 00-15 (May 5, 2000) & Alert 03-16 (April 7, 2003): documented a 2\" Fig. 1502 wing nut made up to a Fig. 602 female half that held initial pump-up before stripping out and blowing off at 1,300 psi (during a 1,500 psi casing test), seriously injuring a service hand, plus a fatality from hammering pressurized unions."
+    src: https://iadc.org/safety-alerts/alert-00-15-additional-serious-incidents-mismatched-hammer-unions/
+  - id: OIL-131
+    subdomain: trapped_pressure_isolation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Breaking out cement stinger joints, servicing process control valves on gas lines, or retrieving a back-pressure valve (BPV) where solids, setting cement, or debris are present.
+    forbid: NEVER assume a single closed valve or a dead bleed/relief port proves zero trapped pressure when cement, scale, nitrogen, or debris could plug the port or isolate pressurized pockets.
+    unless: When full bore venting is visually confirmed unobstructed end-to-end across all isolated chambers with zero pressure rise over a stabilized hold period.
+    instead: Verify positive double-block-and-bleed isolation, physically probe bleed ports/relief grooves for plugging, circulate stingers clean before cement sets, kill the well before BPV retrieval, and keep out of the flange/bonnet line of fire on first release.
+    why: Debris-choked relief grooves, leaking cementing-head valves ahead of a wiper ball, or trapped gas behind a control-valve seat mask full line or wellbore pressure behind a seemingly dead vent, violently launching heavy bonnets, bushings, or cement plugs upon breakout.
+    proof: "BSEE Safety Alert No. 509 (Dec 3, 2025: 128 psi trapped in a 6-in. gas line ejected a ~50-lb control-valve bonnet into a technician), BSEE Safety Alert No. 167 (June 17, 1996: debris-plugged BPV relief groove caused 1 fatality & 2 injuries), and IADC Alert 99-31 (set cement trapped nitrogen in a deepwater stinger)."
+    src: https://www.bsee.gov/sites/bsee.gov/files/2025-12/BSEE%20Safety%20Alert%20-%20509%20-%20Miscommunication%20and%20Trapped%20Pressure%20Causes%20Injury.pdf
   - id: OIL-095
     subdomain: flow_assurance_hydrates
     tier: A
@@ -864,6 +1072,64 @@ walls:
     why: Contamination by synthetic oil-based mud, spacer, or un-tested lost-circulation additives destabilizes surfactant-held nitrogen bubbles, causing nitrogen breakout and gas channeling that leaves a permeable pathway from the reservoir to the casing shoe.
     proof: "BP Deepwater Horizon Report (SEC Ex. 99.3, 2010, Analysis 5A): a 14.5 ppg nitrified foam cement slurry (lightened from 16.74 ppg base with 0.11 gal/sack Zoneseal 2000 and un-tested 1 lb/bbl WellLife 734 LCM) experienced nitrogen breakout, failing to isolate Macondo pay sands before the April 20, 2010 blowout."
     src: https://www.sec.gov/Archives/edgar/data/313807/000119312510216268/dex993.htm
+  - id: OIL-132
+    subdomain: drilling_fluids_hydraulics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Drilling or tripping in deviated or HTHP hole sections with weighted mud (typically >12-15 ppg) following logging runs, directional surveys, or pump-off downtime.
+    forbid: NEVER resume full-rate drilling or pull pipe out of a weighted deviated wellbore (>12 ppg) after static periods without staging circulation and checking bottoms-up mud weight for barite sag.
+    unless: When drilling shallow vertical sections with unweighted water-based spud mud where barite concentration is minimal.
+    instead: Stage pump rates while rotating pipe to re-suspend settled solids, monitor mud weight in vs. mud weight out closely across bottoms-up, maintain target low-shear-rate viscosity (LSRV), and condition mud before density stratification worsens.
+    why: "Settled barite creates simultaneous opposite hazards in the same hole: a light mud column overhead drops hydrostatic pressure into a kick, while the heavy viscous barite bed below spikes ECD and breaks down the shoe."
+    proof: "Drilling Manual (\"Barite Sag Causes, Indications & Prevention Methods\"): documents that in deviated wells with weighted mud (>12-15 ppg), barite (SG ~4.2) settles to the low side under low-shear/static conditions, creating a light upper layer that triggers kicks alongside a migrating heavy bottom slug that fractures formations and causes lost circulation."
+    src: https://www.drillingmanual.com/barite-sag-prevention-causes-indications/
+  - id: OIL-133
+    subdomain: bop_maintenance_testing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Closing BOP bonnets/doors after inspecting or replacing pipe rams and preparing to run a low- and high-pressure BOP stack test.
+    forbid: NEVER ramp a Blowout Preventer (BOP) pressure test into high pressure after ram maintenance on the assumption that a low-pressure 250-300 psi hold proves the bonnet anti-rotation locking bars are engaged.
+    instead: Conduct a mandatory second-person physical and visual verification that every BOP door anti-rotation locking bar is seated in its locked position and torque-marked before pressurizing, and clear personnel from the BOP door line of fire.
+    why: Friction and elastomer packing can hold a 290 psi low-pressure test for several minutes even with unlocked anti-rotation bars, masking a latent failure until pressure climbs above ~1,500 psi and blows the steel BOP door off the stack.
+    proof: "IADC Safety Alert 7-21 (\"Blind Shear Door Blown Off BOP Body\", April 2021): after replacing middle pipe rams, crew held 20 bar (290 psi) for 5 minutes before the BSR door blew off at 109 bar (1,580 psi) en route to 570 bar, landing 5 m (16 ft) away because anti-rotation bars were left unlocked without second verification."
+    src: https://iadc.org/wp-content/uploads/2021/04/Safety-Alert-7-21.pdf
+  - id: OIL-134
+    subdomain: bop_space_out
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: petroleum_driller_offshore
+    if: Testing or actuating Blind Shear Rams (BSRs) with a test tool, drill string, or bottomhole assembly positioned near or inside the BOP stack.
+    forbid: NEVER fire Blind Shear Rams (BSRs) without verifying clean tubular space-out across the ram cavity, and NEVER keep operating after an abnormal BSR closing gallon count assuming no harm was done because pipe was not cut.
+    unless: In an active emergency blowout where sacrificing a non-shearable string or attempting partial shear/seal is the sole remaining barrier action under emergency well-control rules.
+    instead: Verify exact pipe-tally space-out and confirm the test tool did not back off before closing BSRs, check closing fluid gallon count against OEM nominal volume, and immediately report and pull/inspect BSR blades after any abnormal volume or obstruction.
+    why: "BSRs are rated to shear drill-pipe bodies rather than heavy test tools or tool joints; impacting a non-shearable obstruction gouges and jams the shear blades, silently crippling the rig's last-resort well-control barrier while left in service."
+    proof: "BSEE Safety Alert No. 405 (Nov 27, 2020): in a June 2020 Gulf of Mexico BSR test, drill pipe inadvertently backed off above the test tool; closing BSRs gave an abnormal gallon count and damaged both the test tool and BSR blades, yet operations continued for days because crew reasoned the pipe had not been sheared."
+    src: https://www.bsee.gov/sites/bsee.gov/files/safety-alerts/bsee-safety-alert-405-blind-shear-rams-damaged-after-inadvertently-closing-on-tool-string-category.pdf
+  - id: OIL-136
+    subdomain: rig_floor_makeup_testing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Rigging up a side-entry sub and lo-torque valves for BOP or surface pressure testing after backing out the top drive (TDS) connection to align an IBOP key slot.
+    forbid: NEVER attach a pressure-testing assembly to a side-entry sub before all drill-string and top-drive connections are made up to full torque, or rely on manual backup tongs to hold un-torqued assemblies under rotation.
+    instead: Remove or keep disconnected all side-entry test hoses and manifolds until every drill-string and TDS connection is torqued to full specification, verify tong die bite and clear the rotary swing radius before applying make-up torque.
+    why: Protruding side-entry subs and lo-torque valves turn a drill string into an eccentric flail; if backup tong dies slip while torquing up an unseated TDS connection, stored rotary torque whips the protruding manifold across the rig floor at lethal speed.
+    proof: "IADC Safety Alert 04-37 (\"Test Assembly Makeup Results in a Fatality\"): after backing out the TDS connection to align a manual lower IBOP key slot during BOP testing, tongs were placed on the TIW valve above an attached side-entry sub; tong bite broke during make-up torque, whipping the side-entry lo-torque valve into a crewmember's abdomen and killing him."
+    src: https://iadc.org/wp-content/uploads/2014/03/sa04-37.pdf
   - id: OIL-078
     subdomain: contractor_well_control_governance
     tier: B
@@ -875,3 +1141,75 @@ walls:
     why: Without explicit written failure thresholds in the doghouse and an enforced pause when lines disagree, confirmation bias and intense day-rate schedule pressure push crews to invent physical rationalizations rather than halt operations.
     proof: "Failure Point Docs & Fractograph Macondo postmortem: 38-43 days behind schedule (~$1M/day burn rate), late BP abandonment edits left no written anomaly criteria in the doghouse, letting Donald Vidrine and the night crew rationalize 1,400 psi and start pumping seawater."
     src: https://www.youtube.com/watch?v=IEmQOz4967U
+  - id: OIL-135
+    subdomain: solids_control_loto
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Clearing gumbo or swapping torn screens on the shale shaker deck directly adjacent to an open cuttings-discharge slide and screw auger trough.
+    forbid: NEVER change shale shaker screens or step onto the cuttings slide after isolating only the shale shaker motor without locking out and guarding the adjacent cuttings-discharge auger drive.
+    instead: Lock out and tag out (LOTO) BOTH the shale shaker bank and the separate third-party cuttings auger/conveyor circuit, verify zero energy, and install physical grating over the open shaker-to-auger drop chute.
+    why: Third-party cuttings augers are routinely wired to separate control panels from the shaker bank and sit directly beneath an unguarded mud-slick chute where a single slip feeds a limb straight into the rotating screw.
+    proof: "IADC Safety Alert 10-11 (\"Cuttings Auger Amputates Leg of Rig Crewmember\"): a worker isolated the shale shaker to change a screen, placed one foot on the shaker and one in the cuttings slide, slipped into an unguarded, separately powered third-party cuttings auger below the chute, and suffered right-leg amputation at the knee."
+    src: https://iadc.org/wp-content/uploads/2014/03/SA-10-11.pdf
+  - id: OIL-119
+    subdomain: steam_condensate_boilover
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: process_plant_operator
+    if: When transferring hot viscous oil/bitumen (>100°C) into a receiving tank or starting heating coils after a shutdown or rain event
+    forbid: NEVER pump hot heavy oil, asphalt, bitumen, or heat-transfer fluid above 100°C into a tank or line that may contain free water or un-drained steam condensate.
+    unless: Unless the vessel is rated as a pressure steam-stripping drum explicitly engineered to flash entrained water safely overhead.
+    instead: Drain all low-point water draws and condensate pockets dry, heat tanks slowly from the top down or circulate below 95°C first to drive off moisture gently, and keep tank roof vents clear before introducing hot >120°C product.
+    why: One gallon of trapped water flashing inside hot viscous oil instantaneously generates over 1,600 gallons of steam bubbles that cannot rise freely, violently ejecting scalding or burning hydrocarbon out of vents and hatches.
+    proof: "SafeQuarry / IChemE bitumen frothover guidance: liquid water flashing to steam above 100°C expands 1,500–1,600+ times in volume; trapped under viscous asphalt/heavy oil (120–200°C), it creates buoyant hot foam that spikes tank pressure and ruptures atmospheric tank seams and vents."
+    src: https://www.safequarry.com/IncidentReports/IncidentView.aspx?kincident=3623
+  - id: OIL-137
+    subdomain: mud_displacement_monitoring
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: petroleum_driller_offshore
+    if: Displacing drilling mud with lighter seawater or completion brine while deck crews perform simultaneous overboard sheen tests, pit transfers, or crane lifts.
+    forbid: NEVER ignore small pit-volume gains, slight return-flow ticks, or pump-pressure anomalies during mud-to-seawater displacement, or route returns overboard where pit totalizers lose mass-balance tracking.
+    unless: Only after displacement returns are verified dead against calibrated trip-tank/flow-meter mass balance and the well has passed an unambiguous negative-pressure test.
+    instead: Suspend non-essential pit transfers and deck distractions during displacement, keep returns routed through calibrated pit-volume and flow-out sensors, and shut in immediately to flow-check at the first unexplained gain or flow tick.
+    why: "Routing returns overboard or transferring pits mid-displacement destroys the rig's closed-loop volume balance, hiding small initial flow ticks while exponential gas expansion turns a 9 bpm influx into an unstoppable blowout in minutes."
+    proof: "CSB Macondo Investigation Report Vol. 2 (Report No. 2010-10-I-OS, June 2014): during final mud-to-seawater displacement around 9:08 p.m. on April 20, 2010, crew diverted returns overboard for a sheen test while pit gain climbed ~60 barrels over 16 minutes (~9 bpm influx), remaining undetected until hydrocarbons unloaded the riser."
+    src: https://www.csb.gov/assets/1/6/20140605_macondo_vol2_(0605v1).pdf
+  - id: OIL-138
+    subdomain: hoisting_drawworks_ops
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Performing a ton-mile slip-and-cut of the drilling line at the drawworks drum, or resuming hoisting right after anchoring the newly cut line length.
+    forbid: NEVER leave the Crown-O-Matic live while hands or feet are inside the drawworks drum guard during slip-and-cut, and NEVER hoist the traveling block afterward without resetting and test-tripping the crown saver.
+    instead: "Isolate the Crown-O-Matic air supply per JSA while crew guide line around the drum, place a red warning flag on the driller's clutch lever while bypassed, and immediately reset, test-trip, and log the crown saver on the DDR before moving blocks."
+    why: Bumping a live crown-saver toggle during line feeding instantly dumps the clutch and slams the mechanical brake shaft onto crew limbs, while failing to re-index the shortened line length leaves the driller blind to a crown-block collision.
+    proof: "IADC Safety Alert 01-07 (\"Foot Caught in Drawworks Braking System\") & IADC Traveling Block Safety Control (Feb 20, 2015): a floorman reaching over the drum bumped an unisolated Crown-O-Matic, dumping the air clutch and slamming the brake cam onto a motorman's foot; IADC also cites repeated crown-out collisions from unreset or bypassed crown savers after slip-and-cut."
+    src: https://iadc.org/wp-content/uploads/2014/03/sa01-07.pdf
+  - id: OIL-139
+    subdomain: mud_chemical_handling
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: petroleum_driller_offshore
+    if: Mixing sodium hydroxide (caustic soda) to raise mud pH, servicing seized chemical-barrel paddles, or responding to an alkaline splash on skin or eyes.
+    forbid: NEVER pour water onto dry or caked caustic soda, perform hot work on a caustic barrel without scraping below drain-valve height, or walk a splashed worker away from immediate water to reach a medic.
+    instead: Add dry caustic slowly into circulating water inside an enclosed mixing unit wearing chemical goggles/face shield, inspect below the raised drain valve for hardened cake before repairs, and irrigate any splash immediately on the spot with water for 20-30+ minutes.
+    why: Caustic soda dissolves violently exothermically and cakes below raised barrel drain valves where flushing cannot reach; meanwhile, strong alkalis saponify fats and penetrate deeper into eye and skin tissue every second irrigation is delayed.
+    proof: "IADC Safety Alert 07-26 (\"Caustic Barrel Steam / Acetylene Cutting Results in an Injury\"): a caustic barrel flushed 30 min still hid a 2\" hardened cake below its 1\"-high drain valve; steam burned the welder's face when prying paddles, and walking to the rig eyewash added 2 extra minutes of severe alkali tissue contact."
+    src: https://www.iadc.org/wp-content/uploads/2007/07/sa-07-26.pdf

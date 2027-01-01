@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Dentistry, Ophthalmology & Derm
 focus: Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal
 stats:
-  total: 119
+  total: 137
   code_provable: 0
-  informal_only: 119
-  diamond_s3: 21
+  informal_only: 137
+  diamond_s3: 26
 walls:
   - id: CLIN-064
     subdomain: optometry_continuing_service_limitations
@@ -182,6 +182,51 @@ walls:
     why: Numbing eliminates protective proprioception during jaw closure, and unlike ductile gold or amalgam that self-burnish, rigid ceramics transmit unyielding excursive premature forces directly into brittle porcelain (causing chipping/fracture) and the PDL (causing acute traumatic pulpitis).
     proof: "Dental Economics ('New restoration types make occlusion knowledge mandatory' & 'Getting the bite right: 7 tips to achieving proper occlusion'): skipping pre-anesthesia bite mapping and excursive verification on rigid ceramics leads to hyperocclusion, acute post-op pulpitis, TMD pain, and porcelain fracture."
     src: https://www.dentaleconomics.com/science-tech/restorative-dentistry/article/55242813/new-restoration-types-make-occlusion-knowledge-mandatory
+  - id: CLIN-215
+    subdomain: ocular_trauma_pharmacology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Managing elevated intraocular pressure in a patient presenting with traumatic hyphema (blood in the anterior chamber)
+    forbid: NEVER administer carbonic anhydrase inhibitors (acetazolamide, methazolamide, dorzolamide, or brinzolamide) or aggressive systemic hyperosmotics to lower IOP in a traumatic hyphema patient before ruling out sickle cell disease or sickle cell trait.
+    unless: Confirmed negative sickle cell status in a patient without hemoglobinopathy risk.
+    instead: Order a rapid sickle cell screen (and hemoglobin electrophoresis if positive) immediately; use topical beta-blockers or alpha-2 agonists (in patients >2 years) first, and intervene with surgical washout earlier (even IOP >24 mmHg for 24 hours) in sickle-positive patients.
+    why: "Standard glaucoma rescue with acetazolamide backfires catastrophically in sickle trait: aqueous acidosis forces trapped red blood cells to sickle, permanently clogging outflow channels and choking optic nerve perfusion at pressures normally tolerated."
+    proof: AAO ophthalmic pharmacology guidance notes CAIs lower anterior chamber pH and induce localized acidosis/hemoconcentration, triggering rigid erythrocyte sickling that plugs the trabecular meshwork and causes CRAO/optic atrophy even at modest IOPs.
+    src: https://www.aao.org/young-ophthalmologists/yo-info/article/ophthalmic-drops-101
+  - id: CLIN-216
+    subdomain: pediatric_ophthalmic_pharmacology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Treating congenital glaucoma, infantile ocular hypertension, or post-pediatric-cataract IOP spikes in patients under 2 years old
+    forbid: NEVER prescribe or instill topical brimonidine tartrate (alone or in fixed combinations) in neonates, infants, or young children under 2 years of age.
+    unless: Older pediatric patients (>2-6 years and >20 kg per regional labeling) monitored closely when first-line therapies fail.
+    instead: Use topical beta-blockers with nasolacrimal punctal occlusion, topical carbonic anhydrase inhibitors, or prompt angle surgery (goniotomy/trabeculotomy) rather than alpha-2 agonists in infants.
+    why: Brimonidine is highly lipophilic and crosses the immature infant blood-brain barrier via nasal mucosal absorption, activating central alpha-2 receptors to precipitate life-threatening apnea and coma from a single drop.
+    proof: Case series (PMC7332996) document severe CNS depression, bradycardia, hypotension, hypothermia, and prolonged apnea requiring NICU respiratory support lasting 24-48 hours within 2 hours of ophthalmic brimonidine exposure in infants.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7332996/
+  - id: CLIN-217
+    subdomain: neuro_ophthalmology_vasculitis
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Evaluating an older adult (>50 years) with sudden monocular vision loss, arteritic AION, jaw claudication, scalp tenderness, or elevated ESR/CRP
+    forbid: NEVER withhold or delay high-dose systemic corticosteroids while waiting to schedule or obtain pathology results from a temporal artery biopsy when Giant Cell Arteritis is clinically suspected.
+    unless: An alternative non-ischemic etiology definitively proven before steroid administration.
+    instead: Administer high-dose IV methylprednisolone (or high-dose oral prednisone) immediately the same day GCA is suspected, then perform the temporal artery biopsy within 1-2 weeks while inflammatory histology remains readable.
+    why: The myth that steroids immediately erase temporal artery biopsy histology causes fatal hesitation; delaying steroids lets arteritic ischemia cross to the fellow eye within days, causing permanent bilateral blindness.
+    proof: Prospective clinical study (PMC1771122) showed 82% overall biopsy positivity and 86% (6/7) positive temporal artery biopsies even after 4 or more weeks of prior corticosteroid therapy.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC1771122/
   - id: CLIN-049
     subdomain: pigment_dispersion_iop_spikes
     tier: A
@@ -259,6 +304,36 @@ walls:
     why: Systemic corticosteroids suppress psoriatic plaques transiently while destabilizing IL-36/neutrophil inflammatory control; tapering or withdrawing prednisone triggers violent rebound into life-threatening Generalized Pustular Psoriasis (von Zumbusch) with lakes of pus and systemic toxicity, tempting clinicians to re-escalate steroids in a vicious cycle.
     proof: Westphal et al. (An Bras Dermatol, Sep 2016;91(5):664–666, PMC5087232) documented a 70-year-old woman with prior palmoplantar psoriasis misdiagnosed with AGEP and treated with pulse steroids then oral prednisone up to 80 mg/day who suffered severe GPP rebound with lakes of pus on every taper until steroids were stopped and acitretin 30 mg/day induced complete regression.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5087232/
+  - id: CLIN-220
+    subdomain: cataract_anterior_segment_surgery
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Conducting preoperative cataract assessment or preparing the operating tray for phacoemulsification
+    forbid: NEVER schedule or start cataract phacoemulsification without specifically screening for both current and historical lifetime exposure to tamsulosin (Flomax) or other alpha-1A adrenergic antagonists.
+    unless: Patients confirmed never exposed to systemic alpha-1 adrenergic antagonists or similar atypical antipsychotics.
+    instead: Ask patients directly by brand/generic name about prostate or urinary medications taken even years prior (since stopping tamsulosin does NOT reverse dilator muscle atrophy), and pre-stage intracameral phenylephrine/epinephrine, cohesive OVD, iris hooks, or pupil expansion rings.
+    why: Surgeons often rely on current medication lists or tell patients to stop Flomax before surgery—neither prevents IFIS; unprepared eyes suffer iris prolapse through incisions, posterior capsule rupture, and vitreous loss.
+    proof: Review of tamsulosin-induced IFIS (PMC8270016) shows selective alpha-1A blockade causes irreversible iris dilator atrophy, yielding billowing iris prolapse and progressive intraoperative miosis even after prolonged drug discontinuation.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC8270016/
+  - id: CLIN-223
+    subdomain: dermatologic_surgery_anesthesia
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Infiltrating lidocaine with epinephrine prior to delicate facial dermatologic surgery, blepharoplasty, or Mohs reconstruction
+    forbid: NEVER incise at 2-3 minutes just because lidocaine analgesia has set in—or assume maximal epinephrine vasoconstriction has already peaked by 7 minutes—when performing facial flaps, Mohs stages, or excisions needing a bloodless field.
+    unless: Rapid minor punch biopsies or urgent hemostatic procedures where surgical delay outweighs field visualization.
+    instead: "Inject local anesthetic 15-25 minutes before incising (e.g., before prepping/draping or while completing another room's check) so cutaneous hemoglobin drops to its true vasoconstriction nadir before the first cut."
+    why: Rookies cut as soon as numbness hits at 3 minutes, encounter heavy capillary oozing, waste time cauterizing, and inject extra lidocaine-epinephrine boluses toward systemic toxicity when simple patience gives a bloodless field.
+    proof: Prospective spectroscopy study (McKee et al., Plast Reconstr Surg, PMID 23249984) proved maximal epinephrine vasoconstriction occurs at a mean of 25.9 minutes (+/- 5.1 min), far later than the 7-10 minute textbook dogma.
+    src: https://pubmed.ncbi.nlm.nih.gov/23249984/
   - id: CLIN-055
     subdomain: strabismus_wrong_eye_hospital_liability
     tier: S
@@ -854,6 +929,51 @@ walls:
     why: A wedged needle blocks coronal escape and turns the root canal into a pressurized hydraulic piston, driving caustic NaOCl into periapical tissues and bone (hypochlorite accident) with devastating soft-tissue necrosis and ecchymosis.
     proof: "PMC5897092 and AAE endodontic safety standards: binding the irrigation needle or irrigating under pressure past open apices/perforations extrudes NaOCl periapically, triggering immediate severe burning pain, rapid edema, ecchymosis, and potential necrosis or paresthesia."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5897092/
+  - id: CLIN-212
+    subdomain: glaucoma_emergency_diagnostics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Triaging or examining a patient over 40 presenting with acute unilateral frontal/periocular headache, nausea, vomiting, or halos around lights
+    forbid: DO NOT diagnose acute unilateral headache accompanied by nausea and vomiting as migraine, sinusitis, or gastroenteritis without first checking pupil reactivity, corneal clarity, conjunctival injection, and intraocular pressure.
+    unless: Normal, equal, briskly reactive pupils, crystal-clear corneas, white conjunctiva, and normal measured IOP bilaterally.
+    instead: Check both pupils with a penlight, inspect for ciliary flush and steamy corneal edema, and measure IOP immediately; when a mid-dilated unreactive pupil and IOP >40-60 mmHg are found, start urgent IOP-lowering therapy and arrange laser peripheral iridotomy.
+    why: Sudden IOP spikes trigger intense trigeminal-vagal reflexes that mimic migraine or acute abdomen; prescribing anti-migraine triptans or antiemetics with anticholinergic activity can worsen pupillary block and blind the eye within hours.
+    proof: Review of Optometry & clinical ophthalmology series document acute angle-closure crisis is frequently misdiagnosed as migraine or GI illness due to vagally mediated nausea/vomiting, causing irreversible optic nerve ischemia during workup delays.
+    src: https://www.reviewofoptometry.com/article/acute-angleclosure-crisis-often-missed-study-says
+  - id: CLIN-213
+    subdomain: glaucoma_emergency_diagnostics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Preparing a hyperopic, elderly, or narrow-angle suspect patient for a routine dilated fundus examination
+    forbid: NEVER instill mydriatic or cycloplegic dilating drops (tropicamide, phenylephrine, or cyclopentolate) without first screening anterior chamber depth via slit-lamp Van Herick grading or penlight oblique shadow test.
+    unless: Pseudophakic eyes with a well-positioned posterior chamber IOL or eyes with a confirmed patent laser peripheral iridotomy.
+    instead: Project a narrow oblique slit beam at the temporal limbus; if the peripheral anterior chamber gap is less than 1/4 of corneal thickness (Van Herick Grade 1 or 0), perform dark-room gonioscopy before considering dilation or prophylactic laser peripheral iridotomy.
+    why: In anatomically shallow eyes, mid-dilation bunches the peripheral iris against the trabecular meshwork and maximizes iris-lens contact, precipitating acute pupillary block right after the patient leaves the clinic.
+    proof: Ophthalmic screening studies on Van Herick grading (PMC4741174) establish that Grade <=1 peripheral chamber depth strongly flags occludable angles prone to iatrogenic acute angle-closure crisis upon pharmacologic mydriasis.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4741174/
+  - id: CLIN-219
+    subdomain: vitreoretinal_triage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Examining any patient presenting with acute photopsias (flashes), a sudden shower of new floaters, or suspected acute posterior vitreous detachment (PVD)
+    forbid: "NEVER reassure a patient with acute-onset floaters or light flashes as having a benign vitreous floater without inspecting the anterior vitreous for pigment (\"tobacco dust\") and performing dilated 360-degree peripheral retinal examination."
+    unless: Chronic, stable, unchanged floaters previously cleared by full dilated scleral-depressed peripheral retinal exam without new flashes or visual field changes.
+    instead: "Examine the anterior vitreous behind the lens at high slit-lamp magnification for Shafer's sign (RPE pigment clumps), then perform dilated indirect ophthalmoscopy with scleral depression—or same-day B-scan ultrasound if hemorrhage blocks the view."
+    why: Direct undilated ophthalmoscopy misses peripheral horseshoe tears entirely; checking for tobacco dust takes 10 seconds at the slit lamp and catches retinal tears before fluid detaches the macula.
+    proof: "AAO retinal detachment clinical guidance underscores Shafer's sign (\"tobacco dust\") in the anterior vitreous indicates a full-thickness retinal break allowing RPE cells to migrate forward, requiring prompt laser retinopexy before macula-off detachment."
+    src: https://www.aao.org/young-ophthalmologists/yo-info/article/yo-need-to-know-retinal-detachment-what-to-know
   - id: CLIN-046
     subdomain: contact_lens_solution_compatibility
     tier: A
@@ -1329,6 +1449,66 @@ walls:
     why: Acidic and sulfur-bearing hemostatic residues contaminate the impression interface, poison PVS surface polymerization, and obliterate fine finish-line detail—causing open or short crown margins from the lab.
     proof: "PMC10404152 ('Effect of Gingival Hemostatic Agents on the Surface Detail Reproduction and Dimension Stability of Three Elastomeric Impression Materials'): residual low-pH and sulfate-containing hemostatic agents degrade elastomeric surface detail reproduction and dimensional stability unless thoroughly rinsed."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10404152/
+  - id: CLIN-218
+    subdomain: corneal_external_disease
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Examining an acute painful eye with foreign-body sensation where fluorescein shows vertical or curvilinear parallel corneal staining lines
+    forbid: DO NOT diagnose a simple corneal abrasion and discharge a patient with eye pain without everting the upper eyelid to inspect the subtarsal conjunctiva when vertical linear corneal scratches are seen.
+    unless: Suspected full-thickness globe rupture or open-globe laceration where eyelid manipulation risks intraocular extrusion.
+    instead: Place a cotton-tipped applicator at the superior tarsal crease, flip the upper eyelid completely (double-everting into the fornix if needed), sweep out the hidden particulate foreign body, and re-stain to verify clearance.
+    why: A tiny glass, metal, or plant speck tucked under the upper tarsus acts like sandpaper across the cornea 15+ times a minute; prescribing antibiotic ointment alone leaves the mechanical blade in place.
+    proof: "AAO Anterior Segment Injuries clinical guidance highlights vertical linear fluorescein staining (\"ice-rink\" tracks) as pathognomonic for a subtarsal foreign body mechanically abrading the cornea with every blink."
+    src: https://www.aao.org/education/disease-review/anterior-segment-injuries
+  - id: CLIN-224
+    subdomain: cryosurgery_pigment_physics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Treating lentigines, seborrheic keratoses, or verrucae with liquid nitrogen (-196 C) on pigmented skin or thin cosmetic facial zones
+    forbid: NEVER apply aggressive liquid-nitrogen freeze-thaw cycles or wide cryo-halos to benign cosmetic lesions on Fitzpatrick III-VI skin without appreciating that melanocytes die at much warmer temperatures than keratinocytes.
+    unless: Biopsy-proven non-melanoma skin cancers or thick hypertrophic actinic keratoses where destructive clearance outweighs permanent hypopigmentation risk.
+    instead: Account for selective melanocyte cold necrosis at -4 C to -7 C (versus -20 C for keratinocytes); use feather-light frosts, topical/shave/curettage alternatives, or calibrated pigment lasers in darker phototypes, and avoid deep freezes over superficial nerves.
+    why: A freeze barely strong enough to blister a seborrheic keratosis (-10 C to -20 C) completely wipes out every basal melanocyte in the freeze zone, trading a harmless tan bump for a permanent bright-white macule on dark skin.
+    proof: Dermatologic cryobiology research (PMC9455088) demonstrates melanocytes undergo lethal damage at -4 C to -7 C while keratinocytes survive down to -20 C, explaining frequent permanent white-spot depigmentation after routine benign cryotherapy.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9455088/
+  - id: CLIN-225
+    subdomain: dermatologic_surgery_hemostasis
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Controlling post-shave or post-punch bleeding after biopsying a pigmented lesion or suspected melanocytic neoplasm
+    forbid: "NEVER apply Monsel's solution (ferric subsulfate) to achieve hemostasis on a biopsy site of a pigmented lesion, atypical nevus, or suspected melanoma."
+    unless: Biopsy of unambiguously non-melanocytic lesions (e.g., hyperkeratotic verrucae or non-pigmented basal/squamous lesions) in non-cosmetic areas.
+    instead: "Use 20-35% aluminum chloride, firm direct gauze pressure, oxidized cellulose, or targeted electrocautery/suture for hemostasis on pigmented biopsies, reserving Monsel's for non-melanocytic keratoses in non-cosmetic sites."
+    why: Ferric subsulfate precipitates iron pigment deep into healing dermis; at follow-up, a dark brown spot appears at the scar, triggering false melanoma-recurrence alarms and confusing the pathologist reading the re-excision specimen.
+    proof: "Dermatopathology reports (PMC4808712) document Monsel's solution causes permanent dermal iron-macrophage tattooing (\"ferrugination\") that clinically mimics recurrent melanoma and histologically obscures residual tumor cells and Breslow depth on re-excision."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4808712/
+  - id: CLIN-226
+    subdomain: medical_dermatology_mycology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Evaluating an erythematous, scaly, or asymmetrical annular plaque on the trunk, groin, face, or extremities presumed to be eczema or dermatitis
+    forbid: NEVER prescribe a potent topical corticosteroid (or steroid-antifungal combination like betamethasone-clotrimazole) for an asymmetrical, expanding, or recalcitrant scaly plaque without first ruling out dermatophyte infection via KOH scraping.
+    unless: Biopsy-proven or clinically unequivocal non-infectious dermatitis (e.g., classic linear allergic contact dermatitis vesicles) with negative KOH.
+    instead: Scrape the active leading border onto a slide for 10-20% KOH microscopy (or fungal culture/PAS) prior to prescribing steroids; if hyphae are seen, treat strictly with targeted antifungals and stop all topical steroids.
+    why: "Steroids temporarily quiet the itch and erase the classic ring-shaped scaly edge, tricking clinician and patient into thinking the \"eczema\" is improving while the fungus invades deeper hair follicles."
+    proof: DermNet NZ clinical reference on tinea incognito details how topical corticosteroids blunt inflammatory borders while enabling fungal proliferation into atypical eczematous plaques or deep follicular Majocchi granulomas.
+    src: https://dermnetnz.org/topics/tinea-incognito
   - id: CLIN-206
     subdomain: restorative_dentistry
     tier: S
@@ -1374,6 +1554,96 @@ walls:
     why: The pterygomandibular space and pterygoid plexus are richly vascular; un-aspirated intravascular deposition of lidocaine and epinephrine triggers immediate tachycardia, hypertensive spikes, CNS excitation/seizures, or facial blanching ischemia.
     proof: "PMC3533637 ('The Incidence of Intravascular Needle Entrance during Inferior Alveolar Nerve Block Injection'): recorded a ~15.3% incidence of positive intravascular needle entrance during standard IANB injections, underscoring mandatory aspiration before drug deposition."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3533637/
+  - id: CLIN-210
+    subdomain: corneal_external_disease
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Evaluating an acute unilateral red eye, foreign-body sensation, or presumed conjunctivitis before fluorescein staining
+    forbid: NEVER prescribe or continue topical corticosteroid eye drops (including steroid-antibiotic combinations) for an undiagnosed red eye without first performing corneal fluorescein staining under cobalt-blue light to exclude HSV dendritic keratitis.
+    unless: Immune-mediated HSV stromal or disciform keratitis with an intact corneal epithelium AND simultaneous therapeutic antiviral coverage.
+    instead: Stain the cornea with fluorescein first at the slit lamp to rule out branching dendritic ulcers with terminal bulbs; treat active epithelial HSV with topical ganciclovir or oral antivirals (valacyclovir/acyclovir), reserving steroids strictly for non-ulcerated stromal or endothelial disease under concurrent antiviral cover.
+    why: Topical steroids suppress local corneal immune clearance, allowing HSV to replicate unchecked across the epithelium, rapidly enlarging a dendritic lesion into a deep geographic ulcer that melts stroma and risks globe perforation.
+    proof: AAO Herpes Simplex Virus Keratitis Treatment Guideline & HEDS findings confirm topical corticosteroids accelerate epithelial viral replication, converting focal dendrites into geographic ulcers with stromal melting and corneal perforation.
+    src: https://www.aao.org/education/clinical-statement/herpes-simplex-virus-keratitis-treatment-guideline
+  - id: CLIN-211
+    subdomain: corneal_external_disease
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: "Discharging a patient with severe pain from a corneal abrasion, welder's arc keratitis, or post-foreign-body removal"
+    forbid: NEVER dispense, prescribe, or allow a patient to take home an exam-room bottle of topical ocular anesthetic (proparacaine or tetracaine) to manage eye pain after discharge.
+    unless: Strictly controlled inpatient or post-PRK study protocols using ultra-dilute, quantity-capped drops with daily slit-lamp exams.
+    instead: Instill a single diagnostic drop in-clinic only to complete the exam, then control home pain with oral analgesics, preservative-free artificial tears, short-acting cycloplegia when indicated, or a monitored short-course topical NSAID with 24-hour epithelial follow-up.
+    why: Topical anesthetics abolish protective blink reflexes and directly poison corneal epithelial mitosis and migration; patients re-dose every time pain returns, silently melting the cornea until it perforates.
+    proof: AAO Topical Anesthetics clinical safety guidance documents that unsupervised repeated instillation blocks epithelial mitosis and migration, producing toxic ring keratitis, stromal melt, and spontaneous corneal perforation.
+    src: https://www.aao.org/eye-health/drugs/topical-anesthetics
+  - id: CLIN-214
+    subdomain: contact_lens_microbiology
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ophthalmologist
+    if: Fitting, troubleshooting, or evaluating a contact-lens wearer with acute eye pain, photophobia, or prolonged redness
+    forbid: NEVER dispense or renew contact lenses without explicitly warning against tap-water rinsing, showering, or swimming in lenses—and DO NOT dismiss severe ocular pain with minimal early slit-lamp signs in a lens wearer as simple dry eye or routine abrasion.
+    unless: Strict single-use daily disposable wear with zero water contact (even single shower/swim exposures carry cyst attachment risk).
+    instead: Mandate sterile multipurpose or hydrogen-peroxide solutions only, air-drying cases face-down, and zero water exposure; evaluate disproportionate pain or radial perineuritis early with corneal scraping, culture, and confocal microscopy for Acanthamoeba.
+    why: Municipal tap water harbors Acanthamoeba trophozoites and chlorine-resistant cysts that bind to hydrogel lenses and burrow along corneal nerves, causing excruciating pain weeks before classic ring infiltrates appear.
+    proof: AAO EyeNet reports Acanthamoeba keratitis is overwhelmingly driven by contact-lens water/tap exposure; hardy cysts resist chlorine and standard multipurpose cleaners, making delayed diagnosis (often initially misread as HSV) a leading cause of corneal transplantation.
+    src: https://www.aao.org/eyenet/article/risk-of-acanthamoeba-keratitis-in-contact-lens-use
+  - id: CLIN-221
+    subdomain: aesthetic_injectables_vascular_rescue
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Injecting HA dermal fillers in the glabella, nasal dorsum/tip, forehead, or nasolabial fold and observing skin blanching, delayed capillary refill (>2-3 s), livedo reticularis, or disproportionate pain
+    forbid: NEVER inject hyaluronic acid dermal fillers in facial danger zones without immediate chairside multiple-vial hyaluronidase readiness—and DO NOT manage suspected vascular occlusion with warm compresses alone or timid low-dose spot injections.
+    unless: Non-HA fillers (CaHA, PLLA, PMMA) which are unaffected by hyaluronidase and require immediate alternative vasodilator/anti-inflammatory/specialist protocols.
+    instead: "Halt injection immediately and flood the entire ischemic angiosome using DeLorenzi's high-dose pulsed hyaluronidase protocol (500 IU per affected area, scaling to 1,500+ IU for multi-area ischemia) repeated every 60-90 minutes until CRT <3 s and color normalize—and trigger emergency ophthalmology transfer if any vision change occurs."
+    why: External-to-internal carotid anastomoses around the nose and glabella can drive HA retrograde into the ophthalmic artery, while tissue half-life limits mean low single doses fail to penetrate arterial walls and dissolve the embolus in time.
+    proof: DeLorenzi (2017, PMID 28333326) established high-dose pulsed hyaluronidase (500-1,500+ IU hourly across the entire ischemic zone) as essential to hydrolyze intra-arterial HA emboli before tissue necrosis or retrograde ophthalmic-artery blindness becomes permanent.
+    src: https://pubmed.ncbi.nlm.nih.gov/28333326/
+  - id: CLIN-222
+    subdomain: laser_peel_pigmentary_dermatology
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Planning medium/deep chemical peels (TCA >=20%, phenol) or ablative/fractional laser resurfacing on patients with Fitzpatrick IV-VI skin tones
+    forbid: NEVER perform aggressive ablative laser resurfacing, high-density thermal passes, or unprimed medium-to-deep chemical peels on Fitzpatrick skin types IV-VI without 4-6 weeks of melanocyte pre-conditioning and conservative parameter reductions.
+    unless: Superficial low-concentration peels or non-ablative long-pulse 1064-nm Nd:YAG protocols specifically calibrated and test-spotted for darker skin types.
+    instead: Pre-condition skin for 4-6 weeks with topical tyrosinase inhibitors (2-4% hydroquinone, azelaic acid, or cysteamine) plus broad-spectrum SPF >=30-50 containing iron oxides (blocking visible light), lower fluence and density, extend inter-pass cooling intervals, and avoid unbuffered phenol peels.
+    why: Melanin absorbs collateral energy and hyper-reactive melanocytes overproduce melanosomes in response to dermal inflammation; skipping pre-conditioning turns a cosmetic resurfacing into months or years of disfiguring rebound hyperpigmentation.
+    proof: Dermatology consensus literature (PMC10889290) shows hyper-reactive melanocytes in Fitzpatrick IV-VI skin mount severe rebound PIH, permanent dyschromia, and hypertrophic scarring from unprimed bulk thermal or chemical injury.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10889290/
+  - id: CLIN-227
+    subdomain: electrosurgery_fire_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: dermatologist
+    if: Prepping skin with 70% isopropyl alcohol or alcohol-chlorhexidine prior to office electrosurgery, electrocautery, or oculoplastic cautery
+    forbid: NEVER activate an electrocautery pen, hyfrecator, or Bovie over alcohol-based or chlorhexidine-alcohol skin prep before waiting at least 3 full minutes for total evaporation and confirming zero liquid pooling in drapes, hair, or skin folds.
+    unless: Cold-steel-only excisions using suture hemostasis with zero electrosurgical, laser, or thermal cautery energy in the field.
+    instead: Switch to non-flammable aqueous antiseptic (aqueous chlorhexidine or povidone-iodine) near hair, facial oxygen delivery, or body folds—or if using alcohol prep, blot excess immediately, allow >=3 minutes dry time until visibly dry, and avoid vapor-trapping drapes.
+    why: "Alcohol vapors are invisible and pool under surgical drapes or matted facial hair; a single microscopic spark from a hyfrecator ignites a flash flame directly across the patient's face or neck."
+    proof: "NORCAL Group malpractice alert (\"Surgical Never Event: Electrocautery Ignites Alcohol-Based Surgical Prep\") documents flash fires and severe patient burns when electrosurgical sparks ignite unevaporated alcohol vapors trapped under drapes or hair."
+    src: https://www.norcal-group.com/library/surgical-never-event-electrocautery-ignites-alcohol-based-surgical-prep
   - id: CLIN-209
     subdomain: restorative_dentistry
     tier: A

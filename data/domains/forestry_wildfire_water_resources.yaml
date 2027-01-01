@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Wildfire, Forestry & Hydrology
 focus: Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence
 stats:
-  total: 89
+  total: 106
   code_provable: 22
-  informal_only: 67
-  diamond_s3: 22
+  informal_only: 84
+  diamond_s3: 27
 walls:
   - id: HYDRO-123
     subdomain: levee_geotechnical_piping
@@ -221,6 +221,64 @@ walls:
     why: Leaving zero-fuel burned ground trades guaranteed thermal survivability for an unverified transit window through 45-year decadent chaparral; a single thunderstorm outflow reverses spread direction faster than a foot crew can cover 1 mile.
     proof: "Yarnell Hill Fire (June 30, 2013, Serious Accident Investigation Report): after 1604, the 19-member Granite Mountain IHC left a cold >400-acre black safety zone to travel ~1 mile southeast toward Boulder Springs Ranch despite a 1526 NWS warning of 40-50 mph N/NE thunderstorm outflows; outflows arrived at 1630, driving the open flank south and overrunning the crew at 1642 ~600 yards short of the ranch."
     src: https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013
+  - id: HYDRO-151
+    subdomain: climbing_systems
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Climbing on a basal-anchored SRS/SRT line in a declining, hollow, or marginally rated canopy branch union
+    forbid: DO NOT assume a basal-anchored Stationary Rope System (SRS/SRT) loads the upper canopy tie-in crotch with only 1x your body weight
+    unless: Trunk-wrapped basal anchors routed through a thick, healthy primary main-stem union rated far above 2x dynamic climbing loads.
+    instead: Account for the 2:1 pulley-effect resultant force (~2x climber + gear weight plus bounce) on the upper crotch, and switch to an isolated canopy anchor on questionable unions.
+    why: Because one rope leg runs down to the trunk base anchor and the other carries the climber, both legs pull downward across the canopy crotch simultaneously, doubling static and dynamic loads onto a potentially weak union.
+    proof: TCIA Canopy Anchors technical series and JRB Tree Climbing SRS force-vector analysis confirm basal anchors pull downward on both rope legs at the upper union, applying ~2x climber weight vs. 1x on a canopy anchor.
+    src: https://tcimag.tcia.org/training/canopy-anchors-part-1/
+  - id: HYDRO-154
+    subdomain: tree_biology_pruning
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: arborist_tree_climber
+    if: Finishing routine structural or crown-cleaning pruning cuts on landscape shade and ornamental trees
+    forbid: NEVER coat routine pruning wounds with asphalt tar, shellac, or wound paint under the myth that sealing cuts stops decay
+    unless: Emergency or storm-damage cuts on oaks (Quercus spp.) during active oak-wilt nitidulid beetle flight (typically spring through mid-summer in endemic regions), which require immediate sealing.
+    instead: Leave routine cuts bare to dry and form natural woundwood—EXCEPT when emergency storm cuts on oaks in oak-wilt regions must happen during active spring/summer sap-beetle season, where latex/wound paint is applied immediately.
+    why: Routine pruning tar seals in moisture and fungal spores while slowing callus closure; inversely, on oaks during active beetle flight, bare fresh sap lures spore-carrying beetles that transmit lethal oak wilt within hours.
+    proof: Shigo (ISA) proved routine wound dressings trap moisture and worsen decay, while Iowa State Extension & Ohio Chapter ISA enforce immediate paint strictly as a physical barrier against nitidulid beetles carrying Bretziella fagacearum on warm-season oak wounds.
+    src: https://yardandgarden.extension.iastate.edu/how-to/pruning-oak-trees-avoid-oak-wilt
+  - id: HYDRO-157
+    subdomain: aerial_chainsaw_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Chunking down a bare spar on climbing spurs with a wire-core flipline wrapped around the stem
+    forbid: NEVER cut near your steel-core flipline assuming the wire cable inside makes it chainsaw-proof, or operate a saw on a single lanyard tie-in
+    instead: Maintain a second independent climbing line choked or anchored below the cut zone while cutting aloft, and visually verify clear bar-tip travel away from the flipline before every cut.
+    why: Wire-core fliplines resist minor hand-saw nicks and aid flipping up rough bark, but a running chainsaw severs the steel cable instantaneously; without a secondary climbing line below the cut, severing it causes an immediate unarrested fall.
+    proof: WorkSafeBC two-point attachment rules and arborist gear evaluations (TreeClimbing.com) confirm running chainsaw teeth slice cleanly through braided jackets and steel wire cores in milliseconds.
+    src: https://treeclimbing.com/lanyard-positioning-devices
+  - id: HYDRO-162
+    subdomain: ground_chipper_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: arborist_tree_climber
+    if: "Using a wood chipper's integrated hydraulic winch line to drag heavy logs or tangled brush piles up to the chipper"
+    forbid: NEVER run the chipper feed rollers or feed brush simultaneously while a slack hydraulic winch line or chain choker sits near the infeed tray
+    instead: Disengage the chipper feed wheels and clear the infeed chute completely before paying out or winching in the cable, and keep all personnel clear of tensioned winch lines and chokers.
+    why: Any slack bight of winch cable snagged by brush entering the rotating cutter drum converts the steel cable and heavy chain choker into a high-velocity whip that strikes handlers fatally even through hard hats.
+    proof: OSHA Safety and Health Information Bulletin (SHIB 04-16-08, Boise, Idaho fatality) documents a lethal skull fracture when slack chipper winch line entangled in brush entering the cutter drum and snapped the choker chain backward.
+    src: https://www.osha.gov/sites/default/files/publications/SHIB041608.pdf
   - id: HYDRO-062
     subdomain: flood_uncertainty_quantification
     tier: A
@@ -256,6 +314,21 @@ walls:
     why: Pixel-level indicators evaluate each cell independently and fail to capture the physical threat propagated by neighboring runoff-contributing source cells within the same drainage unit; constraining stream-distance and slope via Multiple Flow Direction (MFD) sub-watershed maximum zonal statistics captures upstream convergence and sharply increases flood-extent accuracy.
     proof: "\"An extended watershed-based zonal statistical AHP model for flood risk estimation: Constraining runoff converging related indicators by sub-watersheds\" (arXiv:2107.02043v1) showed MFD sub-watershed maximum zonal statistics improved correct ratio from 67% to 83% (validation 1) and 23% to 60% (validation 2) over pixel-based AHP in the Chaohu basin."
     src: http://arxiv.org/abs/2107.02043v1
+  - id: HYDRO-152
+    subdomain: rigging_dynamics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Lowering heavy limb or trunk sections with synthetic braided rigging rope aloft
+    forbid: NEVER run heavy dynamic rigging loads over tight natural crotches or undersized pulley sheaves below a 4:1 D:d bend-radius ratio
+    unless: Light tip-lowering or speed-line cuts under ~10% of rope working load limit on thick rough-barked removal limbs where cambium damage does not matter.
+    instead: Hang a wide-sheave arborist rigging block sized to at least a 4:1 (ideally 8:1) sheave-to-rope diameter ratio and take all braking friction on a ground-level port-a-wrap bollard.
+    why: Sharp bends crush inner rope cores while over-tensioning outer strands, slashing breaking strength, and high-speed natural-crotch friction glazes synthetic fibers with heat while stripping live bark cambium.
+    proof: Arborist rigging engineering specifications establish a 4:1 minimum (8:1 ideal) D:d bend-radius ratio for braided synthetic rope to avoid severe strength loss, alongside ISA Journal of Arboriculture block-vs-natural-crotch friction studies.
+    src: https://arborist.com/blogs/news/rigging-pulleys-and-blocks-part-ii
   - id: HYDRO-046
     subdomain: flood_control_hydraulics
     tier: S
@@ -742,6 +815,81 @@ walls:
     why: Mismatched CTCSS tone guards silently drop simplex/repeater transmissions so crews believe they have transmitted location changes when supervisors and adjacent divisions hear nothing, creating fatal 30+ minute situational blind spots.
     proof: "Yarnell Hill Fire (June 30, 2013, ADOSH WFA Report): late COML arrival prevented morning radio cloning and left mismatched tone guards across tactical channels, while no mandatory LCES check-in protocol existed; during the critical 1604-1637 repositioning, other resources did not know Granite Mountain IHC had left the black or entered the box canyon."
     src: https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013
+  - id: HYDRO-149
+    subdomain: directional_felling
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Cutting a directional face notch on a tall tree that must stay steered on its hinge past targets all the way toward the ground
+    forbid: "DO NOT use a narrow 45-degree conventional notch or leave a misaligned bypass kerf (\"Dutchman\") when full-arc felling control is required"
+    unless: Intentional deep-Humboldt or stepped-cut timber extractions on steep slopes specifically engineered to keep butts from sliding off stumps.
+    instead: Saw a clean 70-to-90-degree open-face notch with zero kerf bypass and leave a uniform parallel-sided hinge 7-10% of DBH thick and ~80% of trunk diameter wide.
+    why: A 45-degree notch closes before the tree falls halfway, snapping the hinge early or pinching a Dutchman wedge so the stem jumps backward off the stump or twists off the intended lay.
+    proof: Game of Logging Level 1 open-face geometry (70-90 deg opening, 7-10% DBH hinge thickness, 80% diameter width) keeps the hinge active near ground contact; documented in Incident Prevention chainsaw training guides.
+    src: https://incident-prevention.com/blog/measuring-planning-and-cutting-methods-for-chainsaw-operators/
+  - id: HYDRO-156
+    subdomain: aerial_chainsaw_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Making pruning or piece-removal cuts aloft with a compact top-handle chainsaw inside tight crown geometry
+    forbid: NEVER one-hand a top-handle climbing chainsaw while reaching out with your free hand to steady, hold, or push a cut branch
+    unless: Rare life-saving aerial rescue cuts where two-handed access is physically impossible per ANSI Z133 exceptions.
+    instead: Lock into a balanced two-point work position, use a three-part or clean snap/bypass cut so the limb releases safely on its own, and keep both hands wrapped completely around both saw handles.
+    why: "Holding a running top-handle saw with one hand strips the leverage needed to arrest rotational bar-tip kickback, driving the spinning chain into the climber's face, neck, or forearm arteries high above rapid EMS access."
+    proof: "TCIA accident statistics (\"Tree Worker Safety Update: By the Numbers\") and ANSI Z133 two-handed mandates identify one-handed top-handle kickback lacerations to the neck/arm aloft as a leading cause of fatal bleeding before aerial rescue."
+    src: https://tcimag.tcia.org/safety/tree-worker-safety-update-by-the-numbers-another-us-vs-them/
+  - id: HYDRO-159
+    subdomain: palm_work
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: arborist_tree_climber
+    if: Removing a thick, heavy skirt of dead interlocking brown fronds on tall fan or date palms (e.g., Washingtonia spp.)
+    forbid: NEVER climb underneath a dense dead palm frond skirt and trim fronds from the bottom upward while strapped below the skirt mass
+    unless: Thin, non-interlocking green frond pruning on short palms cut cleanly from the ground or a bucket outside the fall path.
+    instead: Work from an aerial lift positioned outside the frond drop arc, or climb above the skirt crown and shave dead fronds progressively from the top downward and outside-in.
+    why: "Interlocked dead palm skirts weigh hundreds of pounds; cutting the bottom supporting fronds releases the entire upper ring as one deadweight sleeve that slides down and pins the climber's chest until they suffocate."
+    proof: California/NIOSH FACE Reports 23CA001, 16CA007, 12CA011, and 10CA002 document multiple fatal palm-skirt collapses crushing trimmers strapped underneath via rapid thoracic compression and positional asphyxia.
+    src: https://stacks.cdc.gov/view/cdc/164829/cdc_164829_DS1.pdf
+  - id: HYDRO-160
+    subdomain: utility_line_clearance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: arborist_tree_climber
+    if: Pruning, rigging, or removing tree crowns near overhead electrical distribution conductors or residential service drops
+    forbid: "NEVER assume green branches won't conduct deadly voltage onto the trunk, climbing spurs, or wet rope if they touch an overhead power line"
+    unless: Qualified line-clearance arborists certified under OSHA 29 CFR 1910.269 using voltage-rated insulated tools, dynamic MAD tables, and a second qualified watcher on site.
+    instead: Enforce a strict 10-foot Minimum Approach Distance (higher above 50 kV) for unqualified arborists, have the utility de-energize or cover lines, and keep cut limbs from hinging toward conductors.
+    why: Moisture-rich green wood bridging a 7,200V line conducts lethal fault current straight down the limb into the trunk, wet climbing lines, and steel spurs, electrocuting the climber yards away from the conductor.
+    proof: "NIOSH Alert 92-106 (\"Preventing Falls and Electrocutions During Tree Trimming\") and OSHA 29 CFR 1910.333/1910.269 show roughly half of tree-care electrocutions occur via indirect branch or tool contact rather than touching wires directly."
+    src: https://archive.cdc.gov/www_cdc_gov/niosh/docs/92-106/default.html
+  - id: HYDRO-164
+    subdomain: storm_cleanup_bucking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: "Clearing bent saplings, pinned limbs, or storm blowdowns storing heavy elastic bending tension (\"spring poles\")"
+    forbid: NEVER saw straight through a bent storm-loaded spring pole from the tension side in a single pass
+    unless: Light twigs under ~1 inch diameter that can be pulled or relieved safely with a pole pruner outside the spring arc.
+    instead: Identify the compression side versus the tension side, anchor/brace yourself outside the whip arc, and gradually shave fibers on the inside compression/tension-relief face as taught in Game of Logging Level 2 so stored energy bleeds slowly.
+    why: "Bent spring poles act like loaded leaf springs; cutting straight into the stretched outer fibers causes sudden longitudinal splitting that whips the trunk violently upward or sideways into the sawyer's torso and head."
+    proof: Game of Logging Level 2 storm-damage and spring-pole curriculum demonstrates straight single-pass cuts on tensioned stems trigger explosive fiber splitting and violent upward/lateral whip trauma.
+    src: https://gameoflogging.com/training/
   - id: HYDRO-057
     subdomain: urban_flood_bgi_optimization
     tier: A
@@ -1009,3 +1157,106 @@ walls:
     why: Foil-fiberglass shelters reflect ~95% of radiant heat only while an internal air gap and intact foil-laminate adhesive survive; above ~500°F adhesive delaminates, and direct flame contact (>1,400-2,000°F) destroys the foil barrier and causes fatal superheated-gas inhalation.
     proof: "Thirtymile Fire (2001, USFS Factual Report): temperatures >500°F on the rock scree caused rapid adhesive delamination and loss of the reflective aluminum layer (4 fatalities). IAWF Fire Shelter Project Review notes 21 lives lost in shelters (including 19 at Yarnell Hill in 2013 where >2,000°F direct flame contact in chaparral overwhelmed all shelters), prompting NASA LaRC convective-heating shelter redesigns."
     src: https://www.iawfonline.org/article/developing-a-more-effective-fire-shelter/
+  - id: HYDRO-163
+    subdomain: climbing_systems
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Ascending a live landscape tree that is being pruned and preserved rather than removed
+    forbid: NEVER climb retained live shade trees using climbing spikes (gaffs) for routine pruning, or rely on shallow gaff placement on thin-barked species
+    unless: Trees scheduled for full removal, or urgent aerial rescues where rapid ascent justifies bark puncture damage.
+    instead: Use throwline-installed SRS or MRS climbing lines with a cambium/friction saver for live-tree pruning, and reserve climbing spikes strictly for tree removals and emergency aerial rescues.
+    why: "Every gaff step punches open wounds through protective bark directly into active cambium—spreading decay and pathogens like oak wilt—while thin or sloughing bark causes gaffs to kick out (\"cut-out\") and drop the climber."
+    proof: "TCIA safety investigations and ANSI Z133 / ISA pruning standards restrict spikes to removals because gaff punctures breach cambium defenses to disease and shallow bark \"cut-outs\" cause severe climber falls."
+    src: https://tcimag.tcia.org/news/accident-investigation-sharing-lessons-from-a-tragic-experience/
+  - id: HYDRO-148
+    subdomain: directional_felling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Felling a tree with heavy forward lean, asymmetrical crown weight, or split-prone hardwood grain (ash, hickory, oak)
+    forbid: NEVER make a straight flat back-cut from the rear toward the hinge on a heavy forward-leaning tree without relieving internal tension first
+    unless: Very small-diameter saplings under ~4 inches DBH where bar width precludes safe tip boring and hand-guided relief cuts apply.
+    instead: Cut a 70-degree open-face notch, bore-cut (plunge-cut) directly behind the hinge leaving a 7-10% DBH hinge and an uncut rear holding strap, then step onto the escape route and sever the strap last.
+    why: "A flat back-cut severs rear fibers while full bending tension remains active, causing the trunk to split vertically up the grain (\"barber-chair\") and kick backward into the sawyer in a fraction of a second."
+    proof: Game of Logging (Soren Eriksson) Level 1/3 curriculum and OSHA 29 CFR 1910.266 directional felling mechanics establish that bore-cutting with a rear holding strap prevents tension-induced barber-chair vertical splits on forward leaners.
+    src: https://incident-prevention.com/blog/measuring-planning-and-cutting-methods-for-chainsaw-operators/
+  - id: HYDRO-150
+    subdomain: rigging_dynamics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Setting a lowering rigging anchor aloft for heavy limbs or stem sections during sectional dismantling or storm removals
+    forbid: NEVER rig heavy shock-loaded wood off the same tie-in limb supporting the climber or through an uninspected dead/decayed crotch
+    unless: Light hand-tossed pruning cuts under ~15 lbs dropped clear by hand with zero rigging ropes or mechanical friction.
+    instead: Isolate rigging hardware on a separate sound structural union below or independent of your life-support tie-in, pre-tension the line to eliminate slack drop, and position outside the swing and rebound arc.
+    why: "Slack-line drops multiply static piece weight several-fold into violent shock loads; if the shared or decayed crotch fails or peels, it either rips out the climber's life support or slams the falling load into the climber."
+    proof: NIOSH FACE Michigan fatality report (CDC Stacks 164934) and WorkSafeBC fatal investigation document climbers killed when natural-crotch rigging limbs snapped under dynamic shock or side loading, collapsing the anchor or striking the climber.
+    src: https://stacks.cdc.gov/view/cdc/164934
+  - id: HYDRO-158
+    subdomain: aerial_chainsaw_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Accessing lower or mid-canopy branches from an orchard or extension ladder during pruning or removal setup
+    forbid: NEVER operate a chainsaw above shoulder height off an unsecured portable ladder or lean sideways off ladder rails to reach limbs
+    unless: Using a ladder strictly as a short ascent bridge to reach a pre-installed overhead tie-in line with the saw shut off and stowed.
+    instead: Trim from the ground with a pole saw, install and tie into an overhead climbing anchor before leaving the ladder, or deploy an aerial lift / bucket truck for out-of-reach limbs.
+    why: Severed branches routinely swing back into ladder rails or drop onto the ladder base while the sawyer has no overhead tie-in, turning a 10-foot trim into a fall onto a running chainsaw.
+    proof: "TCIA analysis of tree-care ladder accidents (\"Nonfatal Incidents Involving Aerial Lifts and Ladders\") documents hundreds of annual injuries caused by cut branches knocking ladders out or rails slipping off bark while workers are untied."
+    src: https://tcimag.tcia.org/safety/nonfatal-incidents-involving-aerial-lifts-and-ladders-us-versus-them/
+  - id: HYDRO-161
+    subdomain: ground_chipper_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: arborist_tree_climber
+    if: Feeding brush, tangled forks, and short limb sections into a high-RPM drum or disc wood chipper on the ground crew
+    forbid: DO NOT wear loose cuffs, gauntlet gloves, or hoodie drawstrings, and NEVER stand directly behind the wood chipper infeed or push short stubs by hand
+    instead: Wear snug cuffless gloves and tucked-in close-fitting clothing, stand to the side of the hopper within reach of the panic bar, feed butt-end first, and push short pieces with a long branch or push-paddle.
+    why: "Chipper feed wheels and 1,000-2,000 RPM knives accelerate snagged branches faster than human reaction time; a hooked glove cuff or loose sleeve drags the ground worker's arm and body into the hopper before anyone can trip the stop bar."
+    proof: NIOSH Wood Chipper Safety Bulletin and FACE ground-crew investigations document fatal whole-body pull-ins at 1,000-2,000 RPM triggered when gauntlet cuffs or loose sleeves snagged brush forks entering feed rollers.
+    src: https://www.cdc.gov/niosh/bulletin/2015/wood-chipper.html
+  - id: HYDRO-153
+    subdomain: tree_biology_pruning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: Making final collar pruning cuts where a lateral limb attaches to the main trunk or parent stem on a retained tree
+    forbid: NEVER make flush pruning cuts tight against the trunk wall that slice into or remove the swollen branch collar and branch bark ridge
+    instead: "Cut just outside the branch bark ridge and swollen branch collar following Dr. Alex Shigo's natural target pruning angle without leaving long dead stubs."
+    why: Trees do not heal like animal tissue—they compartmentalize (CODIT); the branch collar houses specialized chemical defense zones that wall off fungi, so slicing it away opens trunk heartwood directly to column rot.
+    proof: "Dr. Alex Shigo's USFS/ISA CODIT research and Penn State Extension decay studies prove flush cuts destroy the branch protection zone and induce vertical trunk decay columns and cambial dieback."
+    src: https://extension.psu.edu/understanding-the-spread-of-decay-in-trees
+  - id: HYDRO-155
+    subdomain: tree_biology_pruning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: arborist_tree_climber
+    if: "Reducing crown height, spread, or clearance on mature landscape trees at a property owner's or utility client's request"
+    forbid: DO NOT top or hat-rack mature shade trees back to indiscriminate internodal stubs or undersized twigs to reduce canopy height
+    unless: Formal historic pollarding initiated on juvenile trees and maintained on a strict annual or biennial knuckle-pruning cycle.
+    instead: Execute selective drop-crotch reduction cuts back to lateral branches at least one-third the diameter of the cut stem, or advise removal and replacement when species scale conflicts with the site.
+    why: Massive stub cuts cannot compartmentalize, inducing deep scaffold rot while starving roots and triggering fast-growing epicormic sprouts anchored only in outer bark that tear off in subsequent windstorms.
+    proof: ISA standards and Penn State Extension decay analyses show internodal stub topping exceeds tree CODIT capacity, producing hollow stem decay and weakly attached epicormic watersprouts prone to storm failure.
+    src: https://extension.psu.edu/understanding-the-spread-of-decay-in-trees

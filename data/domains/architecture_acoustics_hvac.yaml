@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Building Physics, Acoustics & HVAC
 focus: Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 stats:
-  total: 123
+  total: 142
   code_provable: 17
-  informal_only: 106
-  diamond_s3: 17
+  informal_only: 125
+  diamond_s3: 22
 walls:
   - id: ARCH-157
     subdomain: partition_sound_transmission
@@ -157,6 +157,51 @@ walls:
     why: A 1/4-in/ft nominal slope loses pitch as beams deflect downward at mid-span and as minor camber tolerances vanish in field erection, creating flat basins where ponding water induces extra sag that holds still more water in a runaway collapse loop.
     proof: Dr. Stephen Patterson and Dr. Madan Mehta (IIBEC, 2018) documented several dozen roof collapses over 40 years; STRUCTURE Magazine notes cambers under 1/4 in. fall inside field tolerances and water adds 5.2 psf per inch (39.0 psf at 7.5 in. depth), triggering progressive collapse.
     src: https://www.structuremag.org/article/%C2%BC-in-12-design-slope-and-water-drainage/
+  - id: ARCH-185
+    subdomain: compressor_oil_management
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Commissioning or troubleshooting a commercial refrigeration, rack, or chiller compressor suspected of silent oil dilution or intermittent floodback.
+    forbid: NEVER declare a compressor safe from liquid floodback based solely on suction superheat without checking crankcase-to-suction temperature differential.
+    unless: During brief transient events such as hot-gas defrost or ice-harvest cycles the differential may dip momentarily, provided it recovers above 50°F in steady continuous operation.
+    instead: Insulate a thermocouple on the bottom center of the compressor oil sump shell and verify a minimum 50°F (27°C) differential above the suction line temperature alongside >=20°F suction superheat 6 inches from the suction valve.
+    why: Liquid droplets entrained in vapor or intermittent floodback can leave a suction-line sensor reading normal superheat while liquid refrigerant continuously condenses into and dilutes crankcase oil viscosity, wiping out bearings and thrust surfaces.
+    proof: Copeland Application Engineering Bulletin AE22-1182 explicitly specifies that a minimum 50°F (27°C) oil-crankcase-to-suction differential supersedes the 20°F suction superheat guideline because superheat readings alone can miss liquid refrigerant washing through the oil sump.
+    src: https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=AEB&PDF=1182
+  - id: ARCH-187
+    subdomain: compressor_oil_management
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Designing or piping split refrigeration linesets or supermarket parallel compressor racks where compressors sit above evaporators or modulate to low part-load capacity.
+    forbid: "NEVER oversize horizontal suction lines or omit vertical riser P-traps and horizontal pipe slope to \"reduce pressure drop\" on variable-load refrigeration systems."
+    unless: Zero-oil magnetic-bearing centrifugal chillers have no circulating lubricant in the refrigerant loop; all oil-lubricated DX and rack systems depend on vapor velocity and piping geometry to return oil.
+    instead: Size suction risers for minimum oil-entrainment gas velocity at minimum load (using double risers if turn-down exceeds single-pipe velocity limits), slope horizontal runs 1/2 inch per 10 ft toward the compressor, and install P-traps at riser bases.
+    why: Oil relies on refrigerant vapor shear velocity to climb vertical risers; oversizing a suction line drops gas velocity below entrainment thresholds during low-load hours, trapping oil inside evaporators and starving the compressor crankcase until mechanical seizure.
+    proof: "Don Gillis (Chemours) on HVAC School specifies 1/2-inch per 10 ft horizontal slope and riser P-traps for oil return, and ACHR News ('Parallel Compressor Rack Oil Systems') details how oversized headers at winter/nighttime part-load lose gas velocity and strand oil in coils."
+    src: https://www.hvacrschool.com/understanding-p-traps-in-refrigerant-lines/
+  - id: ARCH-192
+    subdomain: chiller_hydronics_heat_transfer
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Charging, topping off, or maintaining closed-loop process chillers, outdoor air-cooled chillers, or secondary supermarket glycol refrigeration loops.
+    forbid: "NEVER dump excess glycol above 40–50% concentration \"for extra freeze margin\" or top off chiller loops with raw water without refractometer testing."
+    unless: Sub-zero industrial brine/glycol process chillers engineered specifically for -20°F to -40°F fluid setpoints require >50% glycol with oversized pumps and heat exchangers explicitly rated for the higher viscosity.
+    instead: Test fluid freeze point and inhibitor health annually with a calibrated refractometer and pH strip, holding ethylene or propylene glycol strictly at the engineered target concentration (typically 25–40%) rather than guessing.
+    why: Over-concentrated glycol thickens sharply and loses specific heat capacity, starving evaporator flow and risking localized laminar freezing; conversely, blind water makeup dilutes freeze protection and inhibitor buffers, causing acidic pitting or catastrophic barrel tube rupture.
+    proof: "ACHR News ('A Practical Guide to Glycol in HVAC' and 'How to inspect, maintain chiller barrels') documents that exceeding 40–50% glycol spikes viscosity, degrades heat transfer, and overloads pumps, whereas unmeasured water top-offs raise freeze point and burst barrel tubes."
+    src: https://www.achrnews.com/articles/166878-a-practical-guide-to-glycol-in-hvac
   - id: ARCH-048
     subdomain: hvac_split_phase_leg_backfeed
     tier: A
@@ -219,6 +264,36 @@ walls:
     why: Hollow aluminum mullions act as rigid acoustic wave-guides across the partition line; even a 1-inch unsealed gap or unstuffed mullion cavity flanking a glass facade bypasses the entire gypsum wall mass and fails occupant speech privacy tests.
     proof: Field acoustic diagnostics (Acous Plan & MCS Consulting) show unbaffled hollow curtain-wall mullions transmit flanking sound laterally and vertically past high-STC drywall partitions, dragging field ASTM E336 ratings down from lab STC 50-55 to ASTC 38-45.
     src: https://acousplan.com/blog/what-is-flanking-transmission
+  - id: ARCH-177
+    subdomain: brazing_piping_hygiene
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Brazing long commercial or split-system copper refrigerant linesets where the nitrogen tank was just hooked up to the service port.
+    forbid: NEVER start brazing immediately on a 2–5 SCFH nitrogen trickle without first running a high-velocity purge to displace air from the lineset.
+    unless: Short bench manifolds or single-fitting stubs under ~2 ft clear almost instantaneously; long commercial risers and rack headers require calculated purge volume time before heating.
+    instead: Push a higher-velocity burst of dry nitrogen through the open circuit long enough to flush trapped ambient air pockets out of the far end, then dial the regulator down to a 2–5 SCFH trickle before lighting the torch.
+    why: A low 2–5 SCFH trickle takes minutes to displace stagnant air in long commercial linesets and mixes lazily at bends, leaving enough oxygen trapped around the joint to bake internal black scale even while the nitrogen regulator is open.
+    proof: Kalos Services field postmortems documented on HVAC School found heavy internal copper-oxide scale in linesets where technicians had nitrogen flowing at 2–5 SCFH, traced directly to skipping the initial purge time needed to clear oxygen from long pipe runs.
+    src: https://www.hvacrschool.com/flowing-nitrogen-purge-first/
+  - id: ARCH-181
+    subdomain: refrigerant_charging
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Interpreting manifold gauge pressures and line temperatures on high-glide blends (such as R-407C, R-448A, or R-449A) to diagnose TXV superheat or condenser subcooling.
+    forbid: NEVER calculate superheat from Bubble Point or subcooling from Dew Point on high-glide zeotropic 400-series blends.
+    unless: Single-component refrigerants and near-azeotropes like R-410A have negligible temperature glide (<0.3°F), so bubble and dew point temperatures effectively coincide.
+    instead: Use the Dew Point saturation temperature column to calculate evaporator/suction superheat, and use the Bubble Point saturation temperature column to calculate liquid-line subcooling.
+    why: "A zeotropic blend does not boil or condense at one flat temperature for a given pressure: superheated vapor exists only above Dew Point (where the last liquid droplet boils), while subcooled liquid exists only below Bubble Point (where the last vapor bubble condenses)."
+    proof: "HVAC School ('The Pressures Look Good') and RSES/Sporlan P/T protocols show high-glide 400-series blends span several degrees between bubble and dew point; reversing the columns injects 5°F–10°F of phantom error into superheat and subcooling diagnostics."
+    src: https://www.hvacrschool.com/the-pressures-look-good/
   - id: ARCH-160
     subdomain: thermal_bridging_and_condensation
     tier: S
@@ -621,6 +696,36 @@ walls:
     why: Revit models render zero-tolerance geometry that hides field formwork drift, camber scatter, and multi-stage slab deflections; window walls wedged between slabs without pre-calculated head/sill movement clearances crush mullions and void glazing warranties.
     proof: "STRUCTURE Magazine (\"Structure and Facade Coordination\" & high-rise deformation studies) documents that machine-fabricated curtain walls (+-1-2 mm) routinely buckle or shatter glass against field-poured concrete slabs drifting +-3/4 in. and columns shortening up to 1/8 in. per floor when vague ACI 117/AISC 303 notes replace explicit joint stack heights."
     src: https://www.structuremag.org/article/structure-and-facade-coordination/
+  - id: ARCH-186
+    subdomain: compressor_oil_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Restarting a compressor rack, rooftop unit, or chiller after a prolonged power outage, seasonal shutoff, or tripped breaker in cool ambient conditions.
+    forbid: NEVER bump or start a cold commercial or chiller compressor that sat idle off-cycle without verifying the crankcase heater has warmed the oil sump first.
+    unless: Systems equipped with a true single-pumpdown solenoid control that isolates and evacuates the evaporator before every off-cycle prevent bulk off-cycle migration, though crankcase heaters remain mandatory on many commercial compressors.
+    instead: Energize the crankcase heater and wait several hours (feeling that the bottom compressor shell is distinctly warmer than the suction line) before enabling the compressor contactor, and verify heater amp draw during PMs.
+    why: During off-cycles, refrigerant naturally migrates to the coldest vessel and dissolves into compressor oil; sudden suction pressure drop at startup flashes that dissolved refrigerant into violent foam, starving bearings of lubrication and hydraulically slugging incompressible liquid into cylinders or scrolls.
+    proof: "John Tomczyk ('The Professor: Refrigerant Migration', ACHR News) and HVAC School ('Field Guide to Crankcase Heaters') document off-cycle vapor migrating into cold compressor oil, foaming violently on startup pressure drop and slugging liquid/oil mixtures that snap valves and shatter scrolls."
+    src: https://www.achrnews.com/articles/113991-the-professor-refrigerant-migration
+  - id: ARCH-191
+    subdomain: chiller_hydronics_heat_transfer
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Performing daily rounds or preventive maintenance on water-cooled centrifugal or screw chillers (including low-pressure vacuum chillers like R-123 or R-514A).
+    forbid: NEVER ignore creeping chiller condenser approach temperatures or rising purge-unit run hours until a high-head or freeze lockout trips.
+    unless: Air-cooled chillers lack condenser water tubes and purge units, though logging condenser TD (saturated condensing minus entering ambient dry-bulb) serves the identical early-warning role for fin fouling.
+    instead: Keep a daily operating log comparing saturated condensing temperature minus leaving condenser water temperature (approach) and purge runtime against baseline, scheduling mechanical tube brushing or vacuum-leak repair as soon as approach drifts upward.
+    why: Mineral scale, biological slime, and trapped non-condensable air act as thermal insulators inside chiller tubes, quietly driving up compression ratios, power draw, and bearing stress long before high-pressure cutouts shut the machine down.
+    proof: "ACHR News ('Keep Chillers Operating at Peak Efficiency' and 'Lunch Time Session on Chiller Service') emphasizes daily logging of approach temperatures and purge hours: biofilm/scale fouling or air leakage into vacuum shells sharply elevates head pressure and energy draw before tripping safeties."
+    src: https://www.achrnews.com/articles/88756-keep-chillers-operating-at-peak-efficiency
   - id: ARCH-040
     subdomain: building_solar_gain_envelope
     tier: A
@@ -1374,6 +1479,96 @@ walls:
     why: Gravity sanitary/storm pipes cannot bend around steel beams, and high-aspect-ratio ductwork forced under beams steals ceiling height or pushes pressure drop above fan limits; uncoordinated risers force late slab coring and disruptive soffit drops.
     proof: MEP coordination postmortems (Seinzen & AISC/structural coordination guides) document that deferring duct-vs-beam depth and slope checks until field shop drawings triggers structural web-opening RFIs, low dropped drywall soffits that cut window heads, and expensive change orders.
     src: https://www.seinzen.com/expertise/mep-coordination
+  - id: ARCH-178
+    subdomain: brazing_piping_hygiene
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Installing or replacing a thermostatic expansion valve (TXV), solenoid valve, or four-way reversing valve on a refrigerant circuit.
+    forbid: NEVER braze directly onto or adjacent to a brass TXV, solenoid, or reversing valve body without heat-blocking putty or wet thermal protection.
+    unless: Removable-powerhead or flare/bolt-on flanged TXVs allow mechanical removal of internal cartridges/power elements before brazing, eliminating internal seat damage if disassembled first.
+    instead: Pack reusable heat-blocking putty (or securely wrapped wet rags with zero dripping onto electronics) around the valve body, point the torch flame away from the valve, and flow dry nitrogen throughout.
+    why: Copper conducts torch heat (>1,100°F) rapidly into adjacent brass valve bodies that contain low-melting-point polymer seats, diaphragms, and O-rings, silently ruining a brand-new valve before the system is ever pressurized.
+    proof: Joe Shearer, Matthew Taylor, and Corey Cruz (HVAC School) and ACHR News detail how torch heat conducted into brass valve bodies melts internal Teflon/nylon seats and O-rings above brazed copper stubs, causing immediate internal bypass or seized pins on startup.
+    src: https://www.hvacrschool.com/brazing-in-txvs-best-practices/
+  - id: ARCH-183
+    subdomain: vacuum_dehydration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Setting up vacuum instrumentation on a service port or breaking vacuum with refrigerant after a successful decay test.
+    forbid: NEVER mount a micron gauge on the vacuum pump/manifold side or leave it exposed when opening refrigerant into the circuit.
+    unless: Systems with only a single service port still require mounting the gauge on the side port of a tee/VCRT isolated from the pump path and shutting its valve prior to charging.
+    instead: Attach the micron gauge directly to a dedicated, isolated VCRT port on the system side (furthest from the pump if possible) and close its isolation ball valve before breaking vacuum with refrigerant.
+    why: Measuring vacuum near the pump only reflects hose conductance and pump capacity rather than deep system dehydration, and oil contamination on the delicate heated sensor element permanently shifts its thermal conductivity curve.
+    proof: Craig Migliaccio (AC Service Tech) documents that pump-side micron gauges read pump/hose blank-off rather than true system pressure, while refrigerant oil splashing onto thermistor or thermocouple sensors fouls calibration and produces false low-micron readings on future jobs.
+    src: https://www.acservicetech.com/post/an-additional-valve-core-removal-tool-for-your-vacuum-gauge-quick-tip
+  - id: ARCH-188
+    subdomain: compressor_oil_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Piping or auditing a refrigeration box or split air handler where the evaporator coil sits physically higher than the condensing unit or compressor rack below.
+    forbid: NEVER run a suction line straight down from an elevated evaporator to a lower compressor without an inverted trap rising above the coil top.
+    unless: Systems utilizing a positive liquid-line pumpdown cycle with a tight solenoid valve that pulls the elevated evaporator dry before compressor shutoff prevent off-cycle liquid gravity drainage.
+    instead: Install an inverted suction trap (looping the suction pipe above the top edge of the evaporator coil before dropping down to the compressor) so condensed off-cycle liquid stays in the coil instead of gravity-draining into the crankcase.
+    why: Without an inverted trap extending above the evaporator, liquid refrigerant condensed inside the cold elevated coil during off-cycles drains by gravity directly down the suction drop into the compressor, causing a hydraulic flooded start on the next call.
+    proof: "Bryan Orr on HVAC School ('Suction Line Traps') documents how elevated evaporators condense liquid refrigerant during off-cycles that gravity-siphons straight down untrapped suction drops into the compressor sump, triggering violent flooded starts and broken valves."
+    src: https://www.hvacrschool.com/podcasts/suction-line-traps-short-97-2/
+  - id: ARCH-189
+    subdomain: compressor_oil_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Returning after a compressor burnout cleanup where a high-acid-capacity suction-line filter drier was installed to protect the replacement compressor.
+    forbid: NEVER leave a post-burnout suction-line filter drier installed indefinitely without measuring pressure or temperature drop across its access ports.
+    unless: Permanent low-pressure-drop pleated replaceable-core suction shells are designed to stay piped in long-term on supermarket racks, provided their core ΔP is logged regularly and cartridges are changed before exceeding manufacturer limits.
+    instead: Measure pressure differential across the suction drier inlet and outlet access valves after 24–72 hours of runtime (and during follow-up PMs), and replace clogged cores or remove temporary burnout driers once acid tests clean and ΔP rises.
+    why: Unlike dense liquid lines, low-density suction vapor suffers massive mass-flow and capacity penalties from small flow restrictions; a suction drier loaded with burnout sludge silently starves the new compressor of cooling vapor and spikes compression ratio.
+    proof: "Contracting Business ('Installation Tips: Suction Line Filter-Drier') warns that because suction vapor density is low, even minor debris/acid loading across a suction drier creates severe pressure drop, starving mass flow and overheating the replacement compressor."
+    src: https://www.contractingbusiness.com/refrigeration/article/20865896/installation-tips-suction-line-filter-drier
+  - id: ARCH-190
+    subdomain: expansion_valve_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Installing or inspecting a Thermostatic Expansion Valve (TXV) sensing bulb on an evaporator suction header or exit line.
+    forbid: "NEVER clamp a TXV sensing bulb to the 6 o'clock bottom of a suction pipe, downstream of the external equalizer, or without full insulation."
+    unless: "If only a vertical suction riser is available, mount the bulb with the capillary tube pointing upward per the valve manufacturer's manual, never trapped inside an oil pocket or elbow."
+    instead: "Strap the bulb tightly onto a sanded, clean horizontal pipe section at the 4 or 8 o'clock position (or 10/2 on small tubing), upstream of the external equalizer line, and wrap it completely in closed-cell insulation."
+    why: "Oil pooling at the 6 o'clock bottom of a horizontal pipe insulates the bulb from true vapor temperature, while warm ambient air on an uninsulated or loosely strapped bulb raises bulb pressure, causing erratic valve hunting and compressor floodback."
+    proof: "HVAC School ('TXV Bulb Placement') documents that poor thermal contact or missing insulation keeps the bulb warmer than the suction gas, forcing the TXV open and driving liquid floodback, while 6 o'clock mounting reads pooled oil instead of true vapor superheat."
+    src: https://www.hvacrschool.com/txv-bulb-placement/
+  - id: ARCH-193
+    subdomain: coil_maintenance_chemistry
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Cleaning commercial rooftop condenser coils, evaporator coils, or aluminum microchannel heat exchangers during seasonal maintenance.
+    forbid: NEVER apply undiluted acid or aggressive caustic foaming coil cleaners to aluminum finned or microchannel coils.
+    unless: Heavy grease on bare copper-tube/copper-fin kitchen condensers or coated coils may require a specific manufacturer-approved alkaline degreaser, strictly diluted and neutralized per the coil OEM sheet.
+    instead: Verify coil metallurgy first, use manufacturer-approved pH-neutral or properly diluted non-corrosive detergents, spray bottom-to-top to prevent streaking, respect dwell limits, and flush thoroughly with low-pressure fresh water.
+    why: Aluminum survives outdoor exposure only because of a microscopic surface oxide film; strong acids and high-caustic brighteners dissolve that passivation layer on contact, turning bright fins chalky brittle and perforating thin microchannel walls.
+    proof: "HVAC School ('Careful with Cleaners') documents firsthand field damage where concentrated foaming coil cleaners stripped aluminum's natural oxide passivation layer, eating away fragile fin stock and causing rapid pinhole refrigerant leaks in microchannel coils."
+    src: https://www.hvacrschool.com/careful-with-cleaners/
   - id: ARCH-143
     subdomain: plumbing_client_expectations
     tier: B
@@ -1400,6 +1595,81 @@ walls:
     why: Leaves, ice, tennis balls, or construction debris routinely plug primary drains during peak storms; without an unobstructed secondary overflow below parapet flashing height, water accumulates rapidly until structural framing collapses.
     proof: Dr. Stephen Patterson and Dr. Madan Mehta (IIBEC, 2018) and FM Global Data Sheet 1-54 attribute dozens of parapet roof collapses to clogged primary drains or reroofed/elevated scuppers where ponding water at 5.2 psf/in quickly exceeds roof structural capacity.
     src: https://iibec.org/publication-post/2018-cts-patterson-mehta/
+  - id: ARCH-176
+    subdomain: brazing_piping_hygiene
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Joining or repairing copper refrigerant tubing with an oxy-acetylene or air-acetylene brazing torch on commercial HVAC or refrigeration systems.
+    forbid: NEVER braze copper refrigerant lines without continuously flowing low-pressure dry nitrogen inside the piping.
+    unless: Only applies to brazed/high-temperature copper joints; mechanical flare, press, or low-temperature soft-solder fittings below ~500°F do not form cupric oxide scale, though dry nitrogen pressure testing still applies.
+    instead: Purge air out of the line first, then maintain a gentle 2–5 SCFH dry nitrogen trickle through the pipe during brazing and until the joint cools below oxidation temperature.
+    why: Above ~500°F, ambient oxygen inside copper tubing reacts with copper to form brittle black cupric oxide scale inside the bore; reactive synthetic POE and PVE lubricants detach and circulate this abrasive debris directly into tight-tolerance TXV orifices and compressor bearings.
+    proof: Dave Garvin (Nortek Global HVAC) in ACHR News and Bryan Orr on HVAC School document copper oxidizing rapidly above ~500°F–1,100°F; POE/PVE oils aggressively scrub loose cupric oxide scale off pipe walls, plugging TXV inlet screens and scoring scroll bearings.
+    src: https://www.achrnews.com/articles/153112-ignoring-advice-on-nitrogen-purging-can-mean-more-headaches-for-hvacr-contractors
+  - id: ARCH-180
+    subdomain: refrigerant_charging
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Adding or charging any multi-component zeotropic 400-series (or glide-bearing) refrigerant blend into an HVAC or supermarket refrigeration system.
+    forbid: NEVER vapor-charge zeotropic 400-series refrigerant blends (such as R-404A, R-407C, R-448A, or R-449A) out of the upright vapor port of a cylinder.
+    unless: Pure single-component refrigerants (e.g., R-22, R-32, R-134a) and true azeotropes do not fractionate during vapor withdrawal; near-azeotrope R-410A has <0.3°F glide but manufacturers still mandate liquid withdrawal as standard practice.
+    instead: Invert the cylinder (or use its liquid dip-tube port) to draw 100% liquid refrigerant onto a calibrated scale, flashing it safely through a charging throttler/restrictor into the low side when topping off a running compressor.
+    why: Components inside a zeotropic blend have different boiling points and vapor pressures; withdrawing vapor preferentially vents the lowest-boiling component, leaving behind an off-spec chemical mixture that cannot achieve design capacity or saturation curves.
+    proof: HVAC School and RSES/Sporlan training guidelines show that bleeding vapor from a 400-series cylinder boils off higher-volatility components first (fractionation), permanently shifting the blend ratio, P/T curve, glide, and capacity of both the tank and system.
+    src: https://www.hvacrschool.com/videos/refrigerant-101-glide-blends-why-you-cant-mix-refrigerants/
+  - id: ARCH-182
+    subdomain: vacuum_dehydration
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Evacuating a newly installed or opened refrigerant circuit after brazing, component swap, or leak repair.
+    forbid: NEVER pull a deep vacuum through installed Schrader valve cores or skip an isolated micron-gauge decay test before releasing refrigerant.
+    unless: Hermetic factory-sealed capillary systems lacking service ports rely on pierced/brazed process stubs rather than Schrader cores, though isolated micron decay verification still governs dehydration completeness.
+    instead: Extract Schrader cores with vacuum-rated Valve Core Removal Tools (VCRTs), pull below 500 microns via wide-bore vacuum hoses, close the VCRT isolation valve, and verify the micron gauge holds steady without climbing into moisture-plateau or leak territory.
+    why: Schrader cores create a severe bottleneck that makes the pump pull a fast, deceptive vacuum in the hoses while moisture remains trapped under compressor oil; once sealed, remaining water reacts with hot POE oil and halogenated refrigerants to form corrosive acids.
+    proof: Don Gillis (Chemours) on HVAC School and TruTech Tools evacuation guides show Schrader cores choke evacuation conductance and rubber manifold hoses outgas; residual moisture hydrolyzes POE oil into hydrofluoric/hydrochloric/organic acids that attack motor windings and cause copper plating.
+    src: https://www.hvacrschool.com/vacuum-moisture-vs-system-leak/
+  - id: ARCH-184
+    subdomain: system_sizing_psychrometrics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: hvac_refrigeration_tech
+    if: Selecting replacement or new-construction DX cooling tonnage for commercial offices, retail spaces, or residential buildings.
+    forbid: "NEVER oversize single-stage or fixed-capacity AC tonnage \"just to be safe\" without running a real room/building load calculation."
+    unless: True variable-speed inverter chillers or VRF systems capable of deep turndown (e.g., 20–25% capacity) with coil-temp dehumidification control tolerate higher peak headroom without short-cycling, provided minimum turndown sits below part-load sensible gain.
+    instead: Size equipment to calculated sensible and latent loads (Manual J/N) or deploy true variable-capacity inverter modulation with dedicated dehumidification staging so runtime remains long enough to pull moisture out of the airstream.
+    why: An oversized coil cools dry-bulb air past the thermostat setpoint before the coil surface can condense and drain moisture from the airstream, creating a cold, clammy, >60% RH building envelope where mold thrives on cellulose surfaces.
+    proof: "ACHR News ('Oversizing, Overcharging Chief Concerns' and 'Mold and HVACR Systems') documents oversized DX units satisfying thermostat sensible setpoints in 2–3 minutes of short-cycling, leaving indoor RH above 55–60% and breeding Stachybotrys chartarum mold in ducts and drywall."
+    src: https://www.achrnews.com/articles/153869-oversizing-overcharging-chief-concerns-among-hvac-heat-pump-installs
+  - id: ARCH-194
+    subdomain: three_phase_commissioning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Commissioning a new 3-phase rooftop unit, chiller, or supermarket scroll compressor, or after any upstream utility/disconnect/contactor re-termination.
+    forbid: NEVER energize and walk away from a newly wired or serviced three-phase scroll compressor without confirming proper phase rotation.
+    unless: Single-phase compressors and inverter-driven VFD/ECM compressors whose DC bus rectifies AC input before synthesizing 3-phase output cannot reverse-rotate from line-side phase swaps, though VFD output U-V-W wiring still dictates motor direction.
+    instead: Verify incoming L1-L2-L3 sequence with a phase-rotation meter before startup (and confirm immediate pressure differential build and quiet sound at bump-start); if reversed, lock out power and swap any two incoming phase legs.
+    why: Scroll flanks only seal and compress refrigerant when orbiting in one direction; reverse phase sequence spins the scroll backward at full speed, generating deafening noise, zero mass flow, no motor cooling, and rapid mechanical overheating.
+    proof: "ACHR News ('The Art of Troubleshooting Compressors') explains that unlike reciprocating compressors, a 3-phase scroll wired backward orbits in reverse—producing extreme metallic screeching, zero pressure differential, and rapid thermal/scroll destruction."
+    src: https://www.achrnews.com/articles/146692-the-art-of-troubleshooting-compressors
   - id: ARCH-174
     subdomain: acoustic_flanking_isolation
     tier: A
@@ -1430,3 +1700,18 @@ walls:
     why: "2D lines have zero thickness, whereas actual deformed #11 bars, hooks, and double lap splices take up substantial volume; concrete that cannot flow through the steel cage traps air pockets that destroy bond strength and invite corrosion."
     proof: STRUCTURE Magazine rebar constructability and high-strength reinforcement guides warn that 2D zero-thickness CAD drafting routinely hides congestion that blocks 3/4-in. aggregate consolidation, causing hidden voids, honeycombing, and lost concrete cover when forms strip.
     src: https://www.structuremag.org/article/a-practical-guide-to-reviewing-rebar-shop-drawings/
+  - id: ARCH-179
+    subdomain: refrigerant_charging
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hvac_refrigeration_tech
+    if: Checking or adjusting refrigerant charge on any air conditioner, heat pump, or commercial refrigeration unit equipped with a Thermostatic Expansion Valve (TXV) or EXV.
+    forbid: NEVER charge or trim a TXV-metered HVAC or refrigeration system strictly by suction pressure or evaporator superheat.
+    unless: Fixed-orifice (piston or capillary tube) systems without receivers must be charged by target superheat (not subcooling), and receiver-equipped commercial racks are charged to receiver level/sight glass rather than condenser subcooling alone.
+    instead: Charge to the manufacturer nameplate liquid-line subcooling target (adding ~5°F subcooling per 30 ft of vertical liquid-line lift), while using suction pressure and superheat only to verify valve health and airflow/load.
+    why: Because a TXV actively throttles its pin to keep evaporator superheat constant, excess or missing refrigerant accumulates or depletes in the condenser coil instead, making suction pressure and superheat blind to severe under- or overcharging until the liquid seal collapses.
+    proof: "ACHR News ('Charging Methods for Metering Devices') documents that TXVs mechanically modulate to hold evaporator superheat parked at 8°F–12°F across large charge errors, and notes each 1°F subcooling adds ~0.5% capacity at constant head pressure while requiring +5°F per 30 ft lift."
+    src: https://www.achrnews.com/articles/83383-charging-methods-for-metering-devices

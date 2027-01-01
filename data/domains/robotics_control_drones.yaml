@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Robotics, Control & Autonomous Vehicles
 focus: Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real
 stats:
-  total: 89
-  code_provable: 45
-  informal_only: 44
-  diamond_s3: 16
+  total: 102
+  code_provable: 47
+  informal_only: 55
+  diamond_s3: 20
 walls:
   - id: ROBO-008
     subdomain: control_barrier_functions
@@ -191,6 +191,66 @@ walls:
     why: Vehicles without steering wheels or pedals require temporary exemptions from Federal Motor Vehicle Safety Standards under 49 U.S.C. § 30114 and 49 CFR Part 555, which legally caps exempted deployment at 2,500 vehicles per year, capping fixed-cost amortization across the fleet.
     proof: "Under 49 U.S.C. § 30114 and 49 CFR Part 555 (and NHTSA's Automated Vehicle Exemption Program used by operators like Zoox), commercial deployment of FMVSS-exempt non-traditional autonomous vehicles is capped at up to 2,500 vehicles annually."
     src: https://environmentalhealthsafetybrief.sidley.com/2026/08/04/nhtsa-announces-a-host-of-actions-on-autonomous-vehicles/
+  - id: ROBO-150
+    subdomain: gyro_notch_phase_lag
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Inspecting IMU FFT spectrograms after a flight and spotting large low-frequency amplitude peaks below ~35 Hz alongside motor blade-pass peaks
+    forbid: NEVER place an IMU gyro notch filter at very low frequencies (<10-35 Hz) to erase hover wobble or airframe sway peaks from an FFT plot.
+    unless: Bench-identified rigid structural bending mode with explicit Bode phase-margin verification showing >45 deg margin across the crossover band.
+    instead: Leave frequencies below the attitude control bandwidth untouched by notch filters, fix the low-frequency oscillation with PID tuning or frame stiffening, and place dynamic harmonic notches strictly on motor/propeller harmonics (typically >40-80 Hz).
+    why: "Unlike high-frequency motor noise, a 3-35 Hz notch filter creates massive phase shift right inside the aircraft's attitude control crossover band, turning stabilizing gyro feedback into delayed positive feedback that flips the drone on lift-off."
+    proof: "ArduPilot Harmonic Notch docs warn low-frequency filter setpoints induce severe phase lag; documented crash thread #126007 proved placing INS_HNTCH_FREQ at 2.93/3.91 Hz flipped the quadcopter immediately on takeoff, and 35.16 Hz caused crashes in simple turns."
+    src: https://discuss.ardupilot.org/t/losing-control-after-applying-notch-filter-at-very-low-frequencies/126007
+  - id: ROBO-151
+    subdomain: esc_failsafe_coordination
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Flashing or configuring BLHeli, AM32, or commercial multirotor ESCs (such as T-Motor Flame or Hobbywing) on any multi-motor aerial platform
+    forbid: "NEVER leave ESC Low-Voltage Cutoff (LVC) enabled on a multirotor aircraft to 'protect the battery' during flight."
+    unless: Single-motor fixed-wing aircraft where an ESC motor cutoff leaves full aerodynamic glide and control-surface authority intact.
+    instead: "Disable ESC hardware LVC completely and delegate all low-battery protection to the flight controller's coordinated failsafe actions (e.g., ArduPilot BATT_FS_LOW_ACT RTL and BATT_FS_CRT_ACT Land)."
+    why: "On a single-motor plane an ESC cutoff forces a safe glide, but on a multirotor, slight cell/wire resistance differences cause one ESC's LVC to trip a fraction of a second before the others, guaranteeing an asymmetric-thrust invert and total crash."
+    proof: "ArduPilot crash analysis #132566 of a 22-inch H-frame quadcopter crashing at 12 m/s traced sudden Motor 1/2 oscillation to ESC low-voltage cut-out tripping on dynamic sag while battery failsafes were unset, prompting veteran guidance to disable ESC LVC immediately."
+    src: https://discuss.ardupilot.org/t/drone-crashed-after-notch-filter-setting/132566
+  - id: ROBO-152
+    subdomain: vortex_ring_state_recovery
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Descending vertically with a heavy or high-disk-loading multirotor when the aircraft begins wobbling violently and sinking faster despite rising throttle
+    forbid: DO NOT slam full vertical throttle upward to arrest an accelerating uncommanded descent (>1.5-2 m/s) during straight-down multirotor flight.
+    unless: Coaxial/variable-pitch helicopter executing collective autorotation flare within certified airspeed envelope.
+    instead: Limit automated vertical descent rates below ~1.5 m/s with angled/spiraling approaches, and if VRS wobble hits, immediately pitch forward or roll laterally to fly horizontally out of your own downwash vortex before adding power.
+    why: Pilot instinct and naive altitude-hold PID loops both demand 100% throttle to stop a sink, but higher RPM drives faster downward airflow into the recirculating toroidal vortex, starving the inner blades of lift and accelerating impact.
+    proof: Libdrone Vortex Ring State aerodynamic reference documents that vertical descents approaching induced downwash velocity (>1.5-2 m/s) cause rotors to ingest turbulent wake, cutting thrust 30-50%; increasing throttle accelerates downwash and deepens stall until lateral escape.
+    src: https://libdrone.eu/reference/vortex-ring-state/
+  - id: ROBO-153
+    subdomain: ros2_qos_freshness
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Building ROS 2 perception-to-control pipelines over Wi-Fi, Ethernet, or multi-node DDS graphs driving physical velocity or manipulation commands
+    forbid: DO NOT assume ROS 2 RELIABLE QoS or KEEP_LAST delivery guarantees fresh control data without explicit message-age and deadline watchdogs.
+    unless: Strictly static configuration topics (e.g., URDF robot_description) latched once at startup via Transient Local QoS outside real-time control loops.
+    instead: Enforce strict ROS 2 deadline/lifespan QoS policies, validate header.stamp age inside the actuator controller against monotonic clocks, and command an immediate ramp-to-zero safe stop whenever message freshness expires.
+    why: RELIABLE QoS can induce head-of-line retransmission stalls and then burst-deliver seconds-old velocity commands or frozen camera frames that look healthy to subscribers while commanding collisions based on past world state.
+    proof: Physical AI Guide ROS 2 Jazzy network analysis demonstrates that delivery success coexists with stale decisions—paused camera feeds, transient-local latched state, or queued commands arriving post-cancellation drive robots on obsolete data unless bounded by deadline watchdogs.
+    src: https://physicalaiguide.com/guides/robot-network-qos-stale-data-watchdogs/
   - id: ROBO-003
     subdomain: adaptive_control
     tier: S
@@ -467,6 +527,38 @@ walls:
     why: When each pad bears on a single mesh vertex per ply, high normal force (100 N) collapses the multi-ply stack to a quarter of its free thickness (0.31 mm vs 1.22 mm) unless self-contact radius keeps plies separated, causing the closing pads to rise empty while reporting valid world health.
     proof: "alloy docs/known_gaps/sewing-pinch-heavy-press.md (alloy.tasks.sew_ply_pinch): pressing two 16x6.4 mm pads at 100 N on 2-3 muslin plies (10 mm cells) yielded -0.93 to -0.80 mm carry (left on table) with no health flag, whereas a 1 mm self-contact radius lifted 9.81 mm (99%)."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/sewing-pinch-heavy-press.md
+  - id: ROBO-144
+    subdomain: pid_control_loops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: robotics_drone_engineer
+    if: Tuning attitude rate, altitude, or joint trajectory PID controllers where motors, ESCs, or control surfaces can hit physical PWM/torque saturation limits
+    forbid: DO NOT enable high PID integral gain (Ki) on rate, velocity, or position loops without implementing anti-windup clamping or back-calculation tracking when actuators saturate.
+    unless: Pure PD or feed-forward controller with Ki = 0 where steady-state offset is compensated externally.
+    instead: Bind the integrator state via conditional integration clamping (freeze I-term when output is saturated and error matches saturation sign) or back-calculation feedback (Tt tracking bleed of u_sat - u).
+    why: While an actuator is pinned at 100% effort, the integral accumulator keeps summing error unchecked; when the vehicle finally reaches the setpoint, the bloated I-term holds maximum output in the wrong direction, whipping the airframe or arm past target into violent oscillation.
+    proof: Control literature and UAV anti-windup benchmarks (arXiv:2606.01959v1) demonstrate that unbounded integral accumulation during actuator saturation causes massive delayed overshoot and sustained limit-cycle oscillation once error crosses zero, requiring slow negative-error drain to recover.
+    src: https://arxiv.org/html/2606.01959v1
+  - id: ROBO-145
+    subdomain: sim_to_real_transfer
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: robotics_drone_engineer
+    if: Transferring a controller or learned policy validated at 100% real-time factor in MuJoCo/Gazebo onto physical quadrotors, legged robots, or manipulators
+    forbid: NEVER deploy MuJoCo or Gazebo simulated PID gains or RL locomotion/flight policies zero-shot onto physical hardware without empirically measuring loop transport latency, actuator bandwidth, and gearbox backlash.
+    unless: Quasi-static trajectory execution (<0.05 rad/s) where phase lag at control bandwidth is negligible (<5 degrees) and torque limits are capped below structural limits.
+    instead: Measure physical round-trip sensor-to-actuator delay (typically 15-40 ms across USB/CAN/DDS), inject randomized FIFO delay buffers and actuator first-order low-pass lags into sim, model backlash deadbands, and halve Kd before first hardware spin.
+    why: A 25 ms transport delay injects 90 degrees of phase lag at just 10 Hz; paired with zero-backlash rigid-body sim assumptions and aggressive D-gains, physical motors slam through mechanical free-play and self-excite destructive chatter within seconds of enablement.
+    proof: Sim-to-real reality-gap analysis (arXiv:2510.20808v1) and Open Robotics latency simulation discussions show idealized zero-delay simulation ignores 15-40 ms compute/bus phase lag and gearbox deadbands, pushing physical phase margin past -180 degrees into violent mechanical resonance on deployment.
+    src: https://arxiv.org/html/2510.20808v1
   - id: ROBO-007
     subdomain: collaborative_manipulation
     tier: S
@@ -654,6 +746,21 @@ walls:
     why: Software state anomalies during mode transitions or console hand-control synchronization can inject unexpected torques into master controllers that directly couple into slave instrument tip trajectories inside constrained patient anatomy before a surgeon can clutch out.
     proof: "FDA Class II Recall Z-0315-2017 (Event ID 75473, 677 da Vinci Xi IS4000 systems with P5 software): Software design anomaly in da Vinci Xi P5 software caused unexpected master hand-control movement and potential uncommanded instrument tip movement under specific clinical circumstances."
     src: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=150460
+  - id: ROBO-146
+    subdomain: state_estimation_ekf
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Configuring compass hardware on high-current multirotors or launching autonomous drones from reinforced concrete pads, steel roofs, or near power lines
+    forbid: NEVER ignore throttle-correlated magnetometer interference or launch near steel rebar expecting EKF errors to stay confined to yaw heading.
+    unless: Dual-antenna RTK GNSS yaw or vision-inertial odometry navigation where magnetometer fusion is explicitly disabled (EK3_MAG_CAL = 5 or EKF2_MAG_TYPE = None).
+    instead: Mount the compass/GPS on an elevated mast away from PDB/battery leads, check tlog mag_field fluctuation vs throttle stays under 30%, and configure EKF yaw-source fallback (GPS heading / GSF) when TestRatio approaches 1.
+    why: Juniors assume bad compass data only spins the nose; in reality, persistent yaw innovation spikes poison the EKF cross-covariance matrix, corrupting horizontal velocity and tilt estimates until the drone violently pitches over or flies away.
+    proof: "ArduPilot log diagnostics show >60% mag_field jumps with throttle cause 'toilet bowling', and ArduPilot Copter 4.6 incident #142531 proved compass ErrSc > 1.0 and magnetometer TestRatio (SM) > 1 corrupt EKF covariance matrices, cascading from yaw drift into total roll/pitch attitude loss."
+    src: https://discuss.ardupilot.org/t/compass-interference-causing-ekf-crash-on-copter/142531
   - id: ROBO-051
     subdomain: damage_aware_simulation
     tier: A
@@ -1021,6 +1128,36 @@ walls:
     why: A conventional 24V DC output lacks timed off-pulse readback circuitry; if an external 24V line shorts onto the signal wire or an output transistor fails shorted-high, neither the sensor nor a downstream safety relay can distinguish the fault from an active safe-to-run signal.
     proof: "Safety-Products OSSD Engineering Note: Explains that conventional 24V DC outputs cannot detect external 24V short circuits; dual-channel OSSDs switch off out-of-phase while an internal readback input checks that voltage drops to 0V, faulting both outputs via dual processors if 24V persists."
     src: https://www.safety-products.de/ossd-outputs/
+  - id: ROBO-147
+    subdomain: uav_baro_altitude
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Installing a flight controller in an open frame, poorly sealed canopy, or fast-forward multirotor/VTOL where airspeed exceeds hover conditions
+    forbid: DO NOT fly a multirotor or VTOL with an uncovered barometer vent exposed to propwash, canopy leaks, or high-speed airflow streams.
+    unless: Vehicle altitude hold relies exclusively on a downward laser rangefinder / RTK height source in indoor low-speed flight with barometer weight zeroed.
+    instead: Shield the barometer port with breathable open-cell acoustic foam inside a baffled enclosure isolated from propwash and high-velocity Venturi drafts, and cross-check Baro Alt vs GPS/EKF Alt in forward flight logs.
+    why: "Airflow across a bare MEMS pressure sensor creates Bernoulli suction that mimics rapid altitude gain; in Altitude or Position mode, the controller noses down or cuts thrust to 'descend' back to target height, slamming the aircraft into terrain."
+    proof: PX4 Static Pressure Buildup guide and ArduPilot altitude diagnostics document localized Venturi pressure drops across unshielded barometer vents during fast horizontal flight, fooling the autopilot into perceiving sudden climbs and commanding aggressive ground dives.
+    src: https://docs.px4.io/main/en/advanced_config/static_pressure_buildup
+  - id: ROBO-148
+    subdomain: imu_vibration_filtering
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Observing noisy attitude hold, hot motors after short hovers, or elevated IMU VIBE/accelerometer clipping traces in PX4 or ArduPilot flight logs
+    forbid: DO NOT try to mask >30 m/s^2 frame vibrations by cranking down gyro low-pass cutoffs or pushing high D-term gains without fixing mechanical balance and mounting.
+    unless: Emergency field diagnostic flight strictly to capture raw IMU BatchSampler FFT data for notch placement at low hover.
+    instead: Balance propellers and motor bells, stiffen loose carbon arms, isolate the FC with tuned silicone grommets/gel tape so VIBE stays below 30 m/s^2, and inspect Flight Review FFTs before lowering D-gain or IMU_DGYRO_CUTOFF.
+    why: Excessive vibration aliases high-frequency prop energy into the IMU passband and saturates accelerometers; trying to suppress it via aggressive low-pass filters adds fatal phase lag while leaving high D-gains to thrash ESCs until motor windings burn.
+    proof: PX4 Filter Tuning docs warn never to fix high-vibration airframes with filters alone due to added phase delay and D-term motor thermal runaway; ArduPilot log thresholds show >30 m/s^2 vibration degrades estimation and >60 m/s^2 almost always breaks position/altitude hold.
+    src: https://docs.px4.io/main/en/config_mc/filter_tuning
   - id: ROBO-118
     subdomain: fpv_radio_audible_arm_cue
     tier: B
@@ -1032,3 +1169,63 @@ walls:
     why: Relying on silent switch positions leaves no immediate auditory warning if you accidentally bump or toggle the arm switch while handling the controller or wearing goggles, risking unexpected prop spin-up.
     proof: "Alec Searle (\"How I Set Up My First FPV Drone (Beginner Guide)\") configures Page 10 Special Functions on his RadioMaster Pocket to `Play Track` (\"armed\") on switch `SA` down so the radio speaks \"Armed\" whenever the quad arms."
     src: https://www.youtube.com/watch?v=r8WMn2OeP4Q
+  - id: ROBO-149
+    subdomain: fieldbus_timing_jitter
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Integrating multi-axis robot arms or mobile bases over CAN/CANopen using ros2_canopen and ros2_control at kHz or 100+ Hz update rates
+    forbid: "NEVER run ros2_control's controller_manager loop asynchronously against a separate CANopen SYNC timer without clock-coupled synchronization on high-rate manipulators."
+    unless: Open-loop point-to-point position trajectories at <10 Hz update rates where 2-cycle sampling jitter cannot excite joint resonance.
+    instead: Couple the controller_manager update() cycle directly to the CANopen SYNC/lely timer interrupt (or hardware EtherCAT DC clock) and prioritize control PDOs over diagnostic SDO/telemetry traffic so bus timestamps stay coherent.
+    why: Unsynchronized fieldbus timers cause the controller to differentiate position feedback across irregular 0-to-2-cycle sampling gaps, injecting artificial velocity spikes into torque/velocity loops and inducing bus-induced joint chatter.
+    proof: "Open Robotics ros2_canopen maintainer postmortem (#52647) documents that running ros2_control's timer independently of the lely CANopen SYNC timer induces 0 to 2 SYNC cycles of uncontrolled phase drift and non-deterministic timestamp jitter under OS scheduling."
+    src: https://discourse.openrobotics.org/t/ros2-canopen-shortcomings-and-improvements/52647
+  - id: ROBO-141
+    subdomain: uav_bench_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Performing initial flight-controller power-up, ESC calibration, parameter flashing, or GCS motor-direction testing on an indoor bench
+    forbid: NEVER power up an untuned flight controller, connect a flight battery for ESC/GCS calibration, or run a motor-direction test on the bench with propellers bolted to the motors.
+    unless: Airframe is bolted inside an enclosed polycarbonate blast cage with physical blade-tip clearance barriers and interlocked external power cutoff.
+    instead: "Physically unbolt and remove every propeller before connecting USB or LiPo power, mark shaft/bell spin direction with a piece of painter's tape, and run GCS Motor Test sliders at bare-bell low throttle."
+    why: Autopilot initialization glitches, stray RC stick bumps, inverted PWM signals, or parameter rewrites can command 100% ESC throttle in milliseconds; bare motor bells only graze skin, whereas carbon propellers store lethal rotational kinetic energy.
+    proof: ArduPilot Copter Motor Setup guide mandates removing all propellers before using Mission Planner Motor Test; PX4 QGroundControl Motor Test incidents document unexpected full-throttle or 1.5-2.5s uncommanded spin bursts on calibration/arming glitches, producing severe hand/face lacerations in <0.2s from carbon blades.
+    src: https://ardupilot.org/copter/docs/connect-escs-and-motors.html
+  - id: ROBO-142
+    subdomain: robot_safety_architecture
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Designing or commissioning the emergency-stop architecture for a wheeled mobile robot, legged platform, or industrial robotic arm
+    forbid: DO NOT rely on a ROS topic (/cmd_vel zeroing, /e_stop boolean, or Wi-Fi/DDS cancel message) as the primary emergency stop on any mobile robot or manipulator cell.
+    unless: Sub-100g educational bench micro-bot whose maximum stalled joint torque and kinetic energy cannot pinch fingers or propel hardware beyond safe bench bounds.
+    instead: Wire dual-channel normally-closed (NC) E-stop pushbuttons in series through a dedicated hardwired safety relay (or Safe Torque Off drive input) with contact monitoring and deliberate manual reset at the panel.
+    why: Software E-stop nodes fail precisely during the failure modes that demand an E-stop—OS lockups, CPU starvation, node crashes, or dropped wireless packets—leaving actuators executing their last non-zero velocity command into personnel or hard stops.
+    proof: Robotics in Manufacturing E-stop relay integration standards and ISO 10218/13850 architectures require dual-channel hardwired safety relays independent of PLC/ROS software logic because a single hung kernel, DDS stall, or welded relay contact prevents software stop topics from cutting actuator energy.
+    src: https://roboticsinmfg.com/integrations/e-stop-relays
+  - id: ROBO-143
+    subdomain: uav_power_failsafe
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Flying multirotors in cold ambient temperatures or configuring BATT_LOW_VOLT / BATT_CRT_VOLT failsafe thresholds for heavy-lift or high-C maneuvers
+    forbid: NEVER set multirotor battery failsafes from resting open-circuit cell voltage alone or launch cold LiPo packs at full climb power without pre-warming.
+    unless: Ground-tethered UAV powered by a regulated ground DC supply with local bus capacitance sized for transient peaks.
+    instead: Pre-warm LiPo packs before launch, enable voltage-sag compensation (or track mAh consumed alongside loaded voltage), and verify worst-case punch-out sag stays safely above FC/receiver brownout voltage.
+    why: Cold electrolyte dramatically raises LiPo internal resistance; a pack showing a healthy 3.85 V/cell at hover can plummet below 3.2 V/cell during a wind gust or climb, triggering unrecoverable FC brownout or late RTL initiation with insufficient energy to return.
+    proof: FPVTune crash postmortem analysis and ArduPilot log reviews show cold or high-internal-resistance packs suffer sudden mid-flight voltage cliffs under high throttle spikes, browning out the flight controller or starving ESC MOSFET gate drive and causing instantaneous power loss or flip.
+    src: https://fpvtune.com/crash-analyzer

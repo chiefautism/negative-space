@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Food Safety, Agriculture & Ecology
 focus: Monoculture collapse, FDA food recalls, botulism & invasive species
 stats:
-  total: 182
+  total: 212
   code_provable: 1
-  informal_only: 181
-  diamond_s3: 24
+  informal_only: 211
+  diamond_s3: 33
 walls:
   - id: AGRI-252
     subdomain: fisheries_stock_assessment
@@ -223,6 +223,36 @@ walls:
     why: Agitation releases massive bursts of heavier-than-air hydrogen sulfide (H2S) that paralyzes the human olfactory nerve above ~100 ppm—making the rotten-egg odor vanish right before instant respiratory collapse—and turning unequipped rescuers into multiple-fatality victims.
     proof: CDC/NIOSH Alert (93-114) and Ohio State Ag Safety bulletins report H2S >100 ppm causes instant olfactory paralysis and rapid unconsciousness, with most manure-pit fatalities involving multiple would-be rescuers overcome in seconds.
     src: https://agsafety.osu.edu/newsletter/ag-safety-stat/safety-through-seasons-2021/manure-pit-safety
+  - id: AGRI-287
+    subdomain: greenhouse_microclimate
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Managing sunset-to-sunrise greenhouse climate transitions in dense vegetable, ornamental, or cannabis canopies
+    forbid: NEVER control overnight greenhouse humidity by tracking Relative Humidity (RH) percent alone without calculating Vapor Pressure Deficit (VPD) and leaf dew point
+    unless: Unless growing strictly arid succulents/cacti in an unheated open-ridge structure during dry desert nights where ambient dew point remains >10°C below leaf temperature
+    instead: Run perimeter/under-bench heat while cracking ridge vents (heat-and-vent cycle) at dusk and pre-dawn alongside continuous HAF fan mixing to maintain nighttime VPD >0.2–0.4 kPa and keep leaf temperatures safely above dew point
+    why: Air cooling from 25°C to 15°C sheds moisture even if absolute water stays constant; holding a fixed RH setpoint as temperature falls traps canopies at dew point, condensing liquid water films on buds and leaves where Botrytis spores germinate overnight
+    proof: Ceres Greenhouse Solutions and GrowerTalks climate control bulletins explain that RH shifts sharply with air temperature; allowing night temperatures to drop without heating/venting drives VPD toward 0 kPa (dew point), forming the free-water leaf film required for Botrytis cinerea germination and fueling powdery mildew
+    src: https://ceresgs.com/an-introduction-to-vapor-pressure-deficit/
+  - id: AGRI-296
+    subdomain: meat_butchery
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Chilling freshly dressed, unstimulated beef or lamb sides immediately after slaughter in a high-capacity blast cooler
+    forbid: NEVER plunge freshly slaughtered beef or lamb carcasses below 10°C (50°F) deep muscle temperature during the first 10 hours before rigor mortis sets in (pH above 6.0–6.2).
+    unless: Carcasses that have undergone effective electrical stimulation immediately post-slaughter to exhaust ATP and drive pH below 6.0 within 1–3 hours, or pork carcasses whose faster post-mortem glycolysis resists cold shortening.
+    instead: Stage carcasses in an initial conditioning chill keeping deep muscle above 10°C for the first 10 hours until glycolysis drops muscle pH below 6.0 (or apply low-voltage electrical stimulation post-bleeding to deplete ATP early), then pull down to 0–4°C.
+    why: Junior operators assume colder-faster is always safer; in pre-rigor red meat, freezing-cold air floods sarcoplasmic calcium while ATP is still abundant, locking sarcomeres into permanent hyper-contraction that no amount of subsequent dry-aging can tenderize.
+    proof: Meat & Livestock Australia (MLA) Carcass Chilling Principles (Ref 39) establishes that chilling pre-rigor muscle below 10°C while pH exceeds 6.0–6.2 triggers calcium release from the sarcoplasmic reticulum in the presence of residual ATP, causing irreversible cold-shortening contraction up to 40% of resting length.
+    src: https://www.mla.com.au/contentassets/365f8182b32048519e1fcbc0096d38c9/ref39_carcass_chilling_principles.pdf
   - id: AGRI-097
     subdomain: detritivore_bed_management
     tier: A
@@ -297,6 +327,111 @@ walls:
     why: Oxygen converts reactive -SH mercaptans into disulfides that will NOT react with copper sulfate, so blind aeration locks in the fault while blind copper overdosing leaves residual copper that triggers metallic haze, oxidation, and light-struck off-flavors.
     proof: AWRI sensory diagnostic protocols explain that aerating mercaptans forms copper-unreactive disulfides, requiring ascorbic acid + SO2 reduction back to R-SH before controlled CuSO4 bench fining to avoid copper casse and premature oxidation.
     src: https://www.awri.com.au/industry_support/winemaking_resources/sensory_assessment/diagnostic_test/
+  - id: AGRI-281
+    subdomain: apiculture_varroa_ipm
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Planning an oxalic acid (OA) Varroa knockdown in colonies that still hold sealed worker or drone brood
+    forbid: NEVER rely on a single flash oxalic acid dribble or vaporization to knock down Varroa while the colony is actively rearing capped brood
+    unless: Unless executing a deliberate multi-round vaporization protocol spaced every 5–7 days across 3 weeks specifically designed to catch newly emerging phoretic mites
+    instead: Reserve single-pass OA dribble or vaporization for natural winter broodless breaks or caged-queen/swarm brood breaks, or run repeated applications across a full 21-day brood cycle (or extended-release OA-glycerin pads) paired with post-treatment alcohol washes
+    why: Because most Varroa mites reproduce sealed inside capped brood during active rearing, a single OA pass kills only the exposed phoretic minority and creates a false sense of security while mite populations rebound within days of emergence
+    proof: "Honey Bee Health Coalition Varroa Guide and Randy Oliver's Scientific Beekeeping field trials show oxalic acid is strictly a contact miticide against phoretic mites and does not penetrate wax cappings, yielding >90% efficacy only when broodless while leaving ~80%+ of mites protected inside brood cells during peak rearing"
+    src: https://honeybeehealthcoalition.org/wp-content/uploads/2022/08/HBHC-Guide_Varroa-Mgmt_8thEd-082422.pdf
+  - id: AGRI-289
+    subdomain: greenhouse_fertigation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Fertigating greenhouse crops through proportioning injectors (Dosatron, Anderson, etc.) using dyed water-soluble concentrates
+    forbid: NEVER assume a fertilizer injector is delivering target nutrient ppm just because the irrigation water looks strongly colored with blue fertilizer dye
+    unless: Unless running an inline automated EC/pH feedback controller with dual-sensor verification and daily alarm logs
+    instead: Measure raw source-water EC first, verify delivered hose-end EC with a calibrated meter weekly (Target EC = Source EC + Fertilizer EC), and inspect/rebuild injector piston seals and check valves on schedule
+    why: Fertilizer dye intensity has no linear relationship to actual electrical conductivity; a drifting injector seal can double or halve nutrient delivery for weeks before foliar chlorosis or root salt burn becomes visible
+    proof: "Greenhouse Grower ('8 Tips From a Leading Grower on Solving Your Plant Fertilizer Problem') and GrowerTalks injector diagnostics warn that worn seals or miscalculated stock tanks alter actual ppm dramatically while dye still colors the water blue, and failing to subtract baseline source EC causes salt toxicity or starvation"
+    src: https://www.greenhousegrower.com/production/8-ways-to-solve-your-plant-fertilizer-problem/
+  - id: AGRI-303
+    subdomain: artisan_cheesemaking
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Preparing or maintaining a reusable saturated salt brine tank for salting semi-hard, alpine, or pasta filata cheeses
+    forbid: "NEVER submerge freshly pressed cheese wheels into a brine bath whose pH deviates sharply from the cheese's 5.2–5.4 pH or whose temperature drifts outside 10–12°C (50–54°F)."
+    unless: Dry-salted milled-curd cheddars or soft lactic cheeses salted directly on the curd or by dry surface application without brine immersion.
+    instead: Measure and adjust brine pH to match the target cheese (~5.2–5.4) with food-grade lactic/citric acid, maintain calcium concentration (~0.1–0.2% CaCl2 in fresh brine), and hold brine temperature strictly at 10–12°C.
+    why: Rookies treat brine as inert saltwater; chemically, fresh brine without matching acidity and calcium pulls structural calcium out of the rind casein network, permanently turning the exterior into a slippery, un-ageable mush.
+    proof: "NIH/PMC dairy brining study (PMC10771476) documents that fresh unbuffered or high-pH brine leaches colloidal calcium out of the casein matrix, causing 'welting'—a soft, slimy, sloughing cheese rind—whereas warm brine swells/softens the body and overly cold brine stalls salt diffusion."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10771476/
+  - id: AGRI-307
+    subdomain: specialty_coffee_roasting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coffee_roaster
+    if: Approaching First Crack (around 193–198°C bean temp) while monitoring a live Rate of Rise (RoR) telemetry curve in Cropster or Artisan
+    forbid: NEVER wait until First Crack to slash gas sharply, and DO NOT panic-crank gas back upward when the Rate of Rise (RoR) drops into a mid-crack crash.
+    unless: Automated fluid-bed convective machines running PID-regulated outlet air curves where the controller modulates burner output continuously to track a target bean-temperature trajectory.
+    instead: Execute smooth, proactive small gas reductions 30–60 seconds ahead of First Crack based on declining RoR momentum so energy eases cleanly through the exothermic crack release without stalling or rebounding.
+    why: First Crack releases internal steam exothermically while changing bean heat capacity; reactive knob-twisting chases delayed thermocouple readings and locks in a flat, hollow core followed by burnt, bitter surface edges.
+    proof: "Scott Rao's consistency guide documents that slashing gas too late causes a steep RoR 'crash' (leaving flat, baked flavors), and reactively cranking gas back up triggers a late 'flick' spike that scorches outer bean cell walls with roasty, ashy notes."
+    src: https://www.scottrao.com/blog/2023/9/20/consistency-in-roasting
+  - id: AGRI-286
+    subdomain: ras_biofiltration
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Managing geosmin and 2-methylisoborneol (MIB) earthy off-flavor risk in market-ready RAS salmonids, tilapia, or percids
+    forbid: NEVER sanitize or aggressively strip mature RAS biofilter media right before harvest assuming cleaner media yields better-tasting fish
+    unless: Unless a biofilter has suffered catastrophic pathogen contamination or chemical poisoning requiring full media sterilization and a fresh 4–6 week fishless cycle
+    instead: Preserve established mature biofilter microbial communities, remove solid waste rapidly via mechanical drum filters, and finish fish in a clean-water depuration/purging loop (with ozonation or AOP) rather than resetting the biofilter
+    why: Stripping mature biofilms destabilizes microbial competition and triggers opportunistic actinomycete/cyanobacterial blooms that spike geosmin and MIB, tainting fillets while simultaneously risking ammonia and nitrite crashes
+    proof: "Aquaculture France's RAS off-flavor review ('Understanding the off-flavor phenomenon in RAS systems') notes that geosmin/MIB are detectable below 1 ng/g flesh and that Atlantic salmon studies showed mature microbial communities had significantly lower geosmin/MIB levels than newly started systems"
+    src: https://aquaculturefrance.com/en/blog/understanding-the-off-flavor-phenomenon-in-ras-systems-b77.html
+  - id: AGRI-298
+    subdomain: meat_butchery
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Receiving or breaking down pork loins that appear pale and weep excessive purge, or beef primals that stay dark purple-black and sticky without blooming cherry-red
+    forbid: DO NOT put Pale, Soft, Exudative (PSE) pork or high-pH (>6.0) Dark, Firm, and Dry (DFD) beef cuts straight into the fresh retail display case as standard chops or steaks.
+    unless: Dry-aged or vacuum-packaged dark cutters explicitly sold as value-added marinated or foodservice items with accelerated turn-over tracking and microbiological validation.
+    instead: Sort PSE pork directly into salt/phosphate-bound sausages or cooked hams to compensate for denatured water-binding proteins, and divert high-pH DFD dark-cutter beef (which spoils fast due to pH >6.0) into ground beef, marinades, or cooked jerky/stews with shortened shelf life.
+    why: "Placing PSE chops in the case loses margin to tray purge and produces dry meat, while putting DFD steaks out looks spoiled to buyers and actually spoils faster because high ultimate pH (>6.0) removes lactic acid's natural antimicrobial barrier."
+    proof: AHDB Meat Quality guidance documents that acute pre-slaughter stress causes rapid pH drop while hot (PSE, high drip loss and dry cooked chops), whereas chronic 24–48h glycogen depletion leaves ultimate pH >6.0 (DFD dark cutters that fail to bloom and spoil rapidly in vacuum or retail display).
+    src: https://ahdb.org.uk/knowledge-library/post-slaughter-factors-affecting-red-meat-quality
+  - id: AGRI-309
+    subdomain: specialty_coffee_roasting
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coffee_roaster
+    if: Transitioning a drum roaster between consecutive production batches over a multi-hour roasting shift
+    forbid: NEVER start Batch 2+ solely when the bean-temperature probe hits your target charge number without running a timed, standardized Between-Batch Protocol (BBP).
+    unless: Single-batch sample runs separated by >20 minutes of full ambient cooldown, though a uniform pre-heat soak before Batch 1 remains essential.
+    instead: Execute a fixed-duration, fixed-gas, fixed-airflow Between-Batch Protocol (typically 3–5 minutes resetting drum thermal mass to an identical baseline curve) so both the cast-iron metal and the air—not just the laggy BT probe tip—start identically on every batch.
+    why: A bean thermocouple measures air-plus-metal conduction at one small point and lags behind the massive thermal reservoir of the drum shell; identical BT readings at different soak histories deliver completely different conductive heat flux at charge.
+    proof: "Roast Magazine's Batch Protocols technical report documents that charging solely by idle BT probe readings masks accumulated thermal soak in the drum wall across batches, causing Batch 3–6 turning points and Maillard pacing to drift wildly faster than Batch 1."
+    src: https://www.roastmagazine.com/roastsummit/events/batch-protocols-and-other-tools-to-manage-consistency
   - id: AGRI-003
     subdomain: baking-chemistry
     tier: S
@@ -1006,6 +1141,96 @@ walls:
     why: Forage fermentation releases heavier-than-air nitrogen dioxide (NO2) peaking at 12-60 hours that pools on the silage and spills down chutes; inhaled NO2 reacts with lung moisture to form nitric acid, causing fatal delayed pulmonary edema hours after exposure.
     proof: CDC/NIOSH Alert (93-114) documents nitrogen dioxide silo gas peaking within 12-60 hours and remaining hazardous for weeks, forming nitric acid in the lungs and causing lethal delayed pulmonary edema.
     src: https://archive.cdc.gov/www_cdc_gov/niosh/updates/93-114.html
+  - id: AGRI-285
+    subdomain: ras_life_support
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Dosing ozone (O3) into RAS side-streams or foam fractionators to oxidize fine organics, nitrite, and off-flavor compounds
+    forbid: NEVER rely solely on an uncalibrated or biofilm-fouled ORP probe to drive automated ozone injection into a recirculating aquaculture loop
+    unless: Unless ozone is generated strictly at sub-stoichiometric manual batch rates into an off-line depuration/makeup reservoir isolated from fish tanks until residual O3 decays to zero
+    instead: Clean and calibrate ORP electrodes on a strict weekly schedule, place redundant ORP probes downstream before tank return with hard high-mV interlock cutoffs, and verify zero residual ozone entering fish culture tanks via UV destruct or retention chambers
+    why: Biofilm coating an ORP sensor insulates the electrode and falsely signals low oxidation potential, driving the ozone generator to 100% output and flooding culture tanks with gill-destroying oxidant
+    proof: "Global Seafood Alliance ('Ozone increases productivity in RAS systems') highlights that ozone is ~5x more oxidizing than O2 and controlled via mV ORP feedback; probe fouling causes low-mV drift that tricks controllers into continuous overdosing, releasing toxic residual ozone that burns fish gills"
+    src: https://www.globalseafood.org/advocate/ozone-increases-productivity-in-ras-systems/
+  - id: AGRI-290
+    subdomain: greenhouse_pathology_ipm
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Managing substrate dryback, nutrient EC, and ebb-and-flow/NFT irrigation schedules in commercial greenhouses
+    forbid: "NEVER let high root-zone soluble salts (EC) or chronic over-saturation sit around greenhouse seedlings and hydroponic roots as a 'harmless' buffer"
+    unless: Unless executing a brief, timed leaching flush with oxygenated, low-EC water specifically to wash out accumulated salts followed by immediate drainage
+    instead: Enforce proper wet-to-dry cycles to keep root-zone oxygen high, flush media before leachate EC exceeds crop ceilings, and eliminate standing puddles, algae, and fungus gnats/shore flies that vector water-mold spores
+    why: High salt EC plasmolyzes tender root tips while waterlogged media starves roots of oxygen; Pythium zoospores swim directly toward exudates leaking from these stressed, burned roots and colonize the vascular crown before wilting appears
+    proof: "Greenhouse Grower ('Managing Pythium in Greenhouse Hydroponic Systems') and GrowerTalks Pythium guides document that anaerobic overwatered media and high-EC root-tip burn create direct entry wounds for motile Pythium zoospores, turning mild stress into rapid root-rot collapse"
+    src: https://www.greenhousegrower.com/production/managing-pythium-in-greenhouse-hydroponic-systems/
+  - id: AGRI-295
+    subdomain: meat_butchery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Setting up a coarse-grind or fine-emulsion sausage batch on a mechanical grinder or bowl chopper
+    forbid: DO NOT run a sausage grinder with a dull knife/plate pair or add fat into an emulsified batter before lean meat and salt have formed a sticky primary protein paste.
+    unless: Dry-fermented salumi recipes using frozen diced fatback folded gently at the very end without mechanical bowl chopping, where clean particle definition rather than myosin emulsion is the target.
+    instead: Inspect and surface-grind/sharpen the matched knife and plate together before every heavy run, tighten the retaining ring only finger-snug plus a quarter-turn, and chop/mix lean muscle with salt and ice-water first until a tacky myosin paste forms before folding in cold fat.
+    why: Mechanical mashing heats fat right at the plate interface—invisible to a bulk thermometer—while premature fat addition coats lean fibers in lipid before salt can extract myosin, causing catastrophic fat-out in the smokehouse.
+    proof: Earthworm Express meat-science analysis documents that a dull knife mashes meat against the plate rather than shearing cleanly, generating localized friction spikes that smear fat even when hopper meat enters at 0°C, while failing to extract myosin below 12°C prevents fat encapsulation during cooking at 54–58°C.
+    src: https://earthwormexpress.com/the-meat-factory/meat-science-research/two-systems-two-binding-mechanisms/
+  - id: AGRI-297
+    subdomain: meat_butchery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Hanging heavy hindquarters or whole hogs straight from the kill floor into the walk-in cooler and later breaking down the round/ham
+    forbid: NEVER pack warm heavy beef or hog carcasses tight enough to touch in the chill cooler or skip deep-joint olfactory checks around the femur and hip ball during seam butchery.
+    unless: Hot-boned primal cuts broken down immediately after slaughter and chilled individually on racks, which dissipate core heat rapidly without bone-insulated thermal mass.
+    instead: Leave clear air-circulation gaps between every side, chine/split heavy carcasses promptly, verify deep-round core temperature drop curves, and sniff the meat immediately adjacent to the hip (coxofemoral) and stifle joints when opening the seam.
+    why: The thick musculature over the femur acts as thermal insulation; if airflow between carcasses is blocked, surface meat feels ice-cold while the deep joint stays near body temperature for 24+ hours, incubating anaerobic clostridial rot unseen from outside.
+    proof: "CSIRO Meat Research Newsletter 89-5 documents that delayed deep chilling around the insulated hip joint allows anaerobic Clostridia and Enterobacteriaceae present in deep tissue to multiply before heat dissipates, producing 'bone taint'—a sour, putrid greenish spoilage around the femur bone requiring full-trim condemnation."
+    src: https://meatupdate.csiro.au/data/MEAT_RESEARCH_NEWS_LETTER_89-5.pdf
+  - id: AGRI-299
+    subdomain: artisan_cheesemaking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Inoculating cheese vats daily in a creamery or plant handling open whey drainage, whey separation, or shared milk-handling tools
+    forbid: NEVER run the exact same lactic starter culture strain continuously across consecutive make days without a strict bacteriophage rotation schedule and whey-aerosol control.
+    unless: Single-vat farmhouse raw-milk operations relying exclusively on native milk microflora without commercial DVS/bulk starter cultures, though whey-drain sanitation remains mandatory.
+    instead: Operate a formal 3-to-5-step phage rotation across genetically unrelated starter culture blends, strictly separate raw/whey handling traffic from make-room air, and sanitize floors/drains with rotating virucidal sanitizers because standard pasteurization does not destroy heat-resistant phages.
+    why: "A single surviving phage reproduces exponentially inside starter cells; running the same host strain two or three days in a row builds ambient phage titers in whey mist until an entire day's milk volume fails to acidify, creating an unsafe high-pH cheese mass."
+    proof: "Novonesis and Dairy Foods technical bulletins document that lytic bacteriophages survive routine pasteurization, spread rapidly via whey aerosols and floor drains, and lyse starter bacteria mid-make—causing 'dead vats' where pH stalls above target and curds fail to knit or expel whey."
+    src: https://www.novonesis.com/en/biosolutions/food-and-beverages/insights/dairy/cheese/faq-bacteriophage-cheesemaking
+  - id: AGRI-302
+    subdomain: artisan_cheesemaking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Sourcing winter or year-round milk from dairy herds fed grass or corn silage for cheeses aged longer than 4–6 weeks
+    forbid: NEVER make aged semi-hard or hard pressed cheeses (Gouda, Alpine, Grana) from fermented-silage-fed milk without bactofugation, microfiltration, or validated spore inhibition.
+    unless: Fresh unaged acid/rennet cheeses consumed within 1–2 weeks or low-pH, high-salt cheeses whose water activity and acidity prevent clostridial spore germination before consumption.
+    instead: Contract strictly for dry-hay/pasture-only milk (like Parmigiano/Comte rules) or pass milk through a centrifugal bactofuge or 1.4-micron microfiltration unit—and where permitted, apply lysozyme or protective anti-clostridial cultures—to strip out heat-resistant anaerobic spores.
+    why: Because Clostridia spores survive HTST pasteurization (72°C/15s) completely intact, a clean vat and clean make sheet give zero warning—the wheels blow apart and reek of butyric acid 6–12 weeks into aging after storage costs are already sunk.
+    proof: "MDPI Foods review (2023) documents that Clostridium tyrobutyricum spores from poorly fermented silage survive pasteurization unaffected, germinate weeks later in low-acid interior paste, and ferment lactate into butyric acid, CO2, and hydrogen gas—causing catastrophic 'late blowing' splits and vomit/rancid odors."
+    src: https://www.mdpi.com/2304-8158/12/9/1880
   - id: AGRI-029
     subdomain: cookware-maintenance
     tier: A
@@ -1953,6 +2178,66 @@ walls:
     why: Rain triggers Eutypa lata and trunk-canker fruiting bodies to eject airborne ascospores that land directly on fresh xylem pruning wounds and get drawn into vascular tissue, killing spurs and cordons progressively over years.
     proof: UC ANR / UC IPM Eutypa Dieback guidelines document that rain releases airborne spores that infect fresh pruning wounds (most vulnerable immediately after cutting, declining over 2-4 weeks) and recommend late pruning or double pruning.
     src: https://ipm.ucanr.edu/agriculture/grape/eutypa-dieback/
+  - id: AGRI-288
+    subdomain: greenhouse_microclimate
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Deploying overhead thermal blankets at night to cut greenhouse heating fuel costs
+    forbid: NEVER close non-breathable greenhouse energy/thermal curtains 100% tight overnight over an actively transpiring crop without leaving a moisture-purge gap
+    unless: Unless the crop is dormant/dry with zero evening irrigation and active mechanical dehumidification maintains VPD >0.5 kPa beneath the curtain
+    instead: "Leave a 2%–5% curtain gap ('cracking' the screen) or use porous breathable textiles combined with under-bench HAF circulation so warm humid canopy air chimneys upward instead of condensing on cold curtain undersides and dripping onto foliage"
+    why: Closing a vapor-tight curtain isolates warm humid canopy air beneath a radiative cold sink; moisture condenses on the underside of the fabric and drips directly onto flowers and crowns as free water for fungal infection
+    proof: GrowerTalks environmental management guides warn that sealing solid thermal screens traps transpirational moisture inside the crop zone while supercooling the trapped air layer against the cold glazing zone, causing condensate drip that triggers severe Botrytis outbreaks
+    src: https://www.growertalks.com/Article/?articleid=26085
+  - id: AGRI-292
+    subdomain: greenhouse_pathology_ipm
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Applying foliar crop-protection sprays, PGRs, or transitioning between chemical sprays and beneficial insect releases in a greenhouse
+    forbid: NEVER spray chemical pesticides or high-pressure drenches onto heat-stressed, wilted, or open-bloom greenhouse crops, or release biologicals without checking residual half-life compatibility
+    unless: Unless applying a lab-verified compatible biological or soft-chemistry spot spray tested on a small sacrificial block 48 hours prior to full-house release
+    instead: Irrigate crops thoroughly hours before spraying, apply during cool early-morning or cloudy windows with calibrated boom pressure/speed, and verify pesticide residual persistence intervals (DT50) before releasing beneficial mites or parasitic wasps
+    why: Stressed foliage absorbs and concentrates spray droplets unevenly under high heat, scorching marketable blooms, while un-cleared chemical residues kill expensive beneficial insects within hours of release and leave the crop defenseless
+    proof: "UConn IPM ('Preventing and Diagnosing Spray Damage in the Greenhouse') and GrowerTalks application guides note that wilted foliage, high greenhouse temperatures, and pooling from uneven boom speed cause severe phytotoxicity, while residual bactericides/insecticides wipe out newly released beneficials"
+    src: https://ipm.cahnr.uconn.edu/preventing-and-diagnosing-spray-damage-in-the-greenhouse/
+  - id: AGRI-301
+    subdomain: artisan_cheesemaking
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Positioning cheese racks inside a humidified affinage room equipped with evaporator blowers or circulation fans
+    forbid: DO NOT aim cooling-fan or evaporator air streams directly across aging cheese shelves, even when cave relative humidity reads 80–85% RH.
+    unless: Initial 24–48 hour post-brine surface-drying step specifically intended to wick free surface moisture before moving wheels into the high-humidity aging rack.
+    instead: Baffle evaporator outlets and route gentle indirect air circulation (barely perceptible draft) around room perimeters, and flip wheels on a fixed schedule so moisture migrates evenly without localized surface desiccation.
+    why: "Relying solely on a wall hygrometer creates a classic blind spot: stagnant corners grow slime and ammonia while wheels directly in an evaporator draft suffer case hardening, sealing whey inside the wheel while the outside cracks."
+    proof: "Charcuterie Lab cave-management engineering analysis documents that high air velocity accelerates boundary-layer evaporation even at 85% RH, causing 'case hardening'—a leathery, impermeable outer shell that traps excess whey inside and triggers bitter, unevenly fermented, or rotting cores."
+    src: https://charcuterielab.com/blog/aging-caves/
+  - id: AGRI-308
+    subdomain: specialty_coffee_roasting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coffee_roaster
+    if: Dropping a finished batch at 200–225°C from the roasting drum into the perforated cooling tray
+    forbid: NEVER leave freshly dropped coffee roasting in an under-ventilated or overfilled cooling tray for longer than 4–5 minutes before dropping below 35–40°C.
+    unless: Intentional micro-batch sample cooling on high-airflow perforated sieves where ambient draw cools <200g charges to room temperature in under 90 seconds.
+    instead: Confirm full cooling-fan draw, clean perforated tray screens of chaff/oils daily, keep stir-arm sweepers level, and verify via IR/probe check that the entire bean bed drops below 35–40°C within 4 minutes of drop.
+    why: At 205°C, Maillard and caramelization reactions are still running furiously; clogged cooling-tray perforations choke airflow and turn a well-profiled drop into an over-developed, flat cup while the roaster is already prepping the next charge.
+    proof: "Eager Beaver Roasters defect guide and SCA cooling benchmarks establish that slow cooling exceeding 5–8 minutes lets internal pyrolysis 'coast' unchecked—muffling bright origin acidity, baking sweetness flat, and drifting drop-to-bag color well past target."
+    src: https://eagerbeaverroasters.com/blogs/news/understanding-coffee-roast-defects
   - id: AGRI-056
     subdomain: ground_meat_color_vs_temp
     tier: B
@@ -2008,6 +2293,21 @@ walls:
     why: "A 3-week window is too short to finish or market livestock (which requires ~5 months) yet legally disqualifies farmers from Livestock Welfare Disposal compensation, while recommending high-fibre ruminant feeds like brewers' grain for monogastric pigs creates nutritional failure and bank-credit paralysis."
     proof: "UK Parliamentary Ombudsman HC 165 (2007): Defra's 3 May 2001 swill ban (effective 24 May 2001, 3-week phase-in) excluded ~93 swill feeders (82,000-130,000 pigs) from the Livestock (Welfare) Disposal Scheme while suggesting ruminant-only brewers' grain; by mid-2002, 42 of 92 tracked operators had exited pig keeping."
     src: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/250386/0165.pdf
+  - id: AGRI-304
+    subdomain: artisan_cheesemaking
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Checking flocculation/set firmness and initiating curd cutting and healing in the cheese vat
+    forbid: NEVER cut coagulated milk curd before verifying a clean break or rush into vigorous stirring immediately after cutting.
+    unless: Lactic-set chèvre or fromage blanc styles where fragile acid curds are intentionally ladled directly into draining bags/forms without traditional wire-harp cutting or mechanical stirring.
+    instead: "Verify a clean, sharp curd fracture over a thermometer or finger with clear whey pooling in the split, cut smoothly in one pass without overlapping double-cuts, and let the cut curds 'heal' undisturbed for 5–10 minutes before gentle slow-speed stirring."
+    why: Freshly cut curd cubes lack a protective skin; immediate mechanical shear shatters the fragile casein network into milk-fat dust, starving the final wheel of both yield and moisture-retention structure.
+    proof: "Bixa Products cheesemaking troubleshooting guide documents that cutting premature soft gel or over-agitating fresh cut faces causes 'curd shatter'—shredding curds into fine dust that bleeds butterfat and casein solids into the whey, slashing yield and yielding dry, mealy paste."
+    src: https://bixaproducts.com/troubleshooting
   - id: AGRI-264
     subdomain: grain_storage_safety
     tier: S
@@ -2053,6 +2353,96 @@ walls:
     why: Each liter of fermenting must produces dozens of liters of odorless, heavier-than-air CO2 that pools silently in low cellars, sumps, and tank bottoms, displacing oxygen and causing sudden unconsciousness in under a minute without warning.
     proof: Ontario Ministry of Labour hazard alert on wine-making establishments warns that odorless, heavier-than-air fermentation CO2 accumulates in low cellars and tank pits, causing rapid asphyxiation above the 5,000 ppm TWA / high short-term limits and fatal rescue chains.
     src: https://www.ontario.ca/page/alert-brew-premise-wine-making-establishments-hazardous-carbon-dioxide-concentrations
+  - id: AGRI-280
+    subdomain: apiculture_varroa_ipm
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Inspecting honeybee colonies during the summer-to-autumn build-up and winter-bee rearing window
+    forbid: NEVER judge colony Varroa pressure by visual hive strength or sticky-board drop alone without running monthly alcohol or Dawn-detergent washes of ~300 brood-nest adult bees
+    unless: Unless colony population is too small (<3 frames of bees) to sacrifice 300 workers, in which case sample gently with powdered sugar shake or treat preventively as part of yard-wide IPM
+    instead: Shake a measured half-cup sample (~300 adult bees, after confirming the queen is not on the frame) in 90% isopropyl alcohol or Dawn Ultra detergent (2 tsp/quart) monthly and treat any yard crossing the 2%–3% threshold (6–9 mites per 300 bees) before winter bees emerge
+    why: By the time brood frames look spotty or bees show crumpled wings, Varroa mites have already fed on the fat bodies of the long-lived winter bee cohort and vectored lethal Deformed Wing Virus titres that no late-autumn treatment can reverse
+    proof: "Honey Bee Health Coalition 'Tools for Varroa Management' (8th ed.) and Randy Oliver's Scientific Beekeeping wash trials show alcohol/detergent washes recover 95%–100% of phoretic mites, whereas visual inspection misses exponential late-summer spikes until Deformed Wing Virus causes autumn/winter collapse"
+    src: https://scientificbeekeeping.com/how-to-perform-a-mite-wash-to-monitor-the-varroa-infestation-rate/
+  - id: AGRI-282
+    subdomain: apiculture_apiary_feeding
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Supplementing colony carbohydrate stores in late summer or autumn when natural nectar flow has stopped
+    forbid: NEVER open-feed sugar syrup in communal troughs or barrels in an apiary yard during a nectar dearth near weak colonies or nucleus hives
+    unless: Unless feeding occurs during a strong spring nectar flow in an isolated yard with uniform full-strength colonies and no neighboring apiaries within flight range
+    instead: Feed 2:1 sugar syrup strictly inside individual hives using top-feeders, division-board frame feeders, or inverted pails inside an empty super, and fit entrance reducers or robber screens on all weak colonies and nucs
+    why: Open syrup triggers frantic recruitment dances and aggressive scouting; once the communal source runs dry, crazed foragers immediately assault weak hives, killing queens, spreading American foulbrood spores, and flooding strong colonies with Varroa mites
+    proof: "University extension and HBHC Varroa IPM bulletins document that open-feeding during dearth triggers robbing frenzies in which strong colonies slaughter weak hives and carry hitchhiking Varroa ('mite bombs') back into clean production colonies, causing sudden late-season mite spikes"
+    src: https://scientificbeekeeping.com/the-varroa-problem-part-13/
+  - id: AGRI-284
+    subdomain: ras_life_support
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Running intensive RAS fish culture tanks where biomass relies on pumped flow and on-site oxygen generation
+    forbid: NEVER operate high-density recirculating aquaculture tanks without automatic backup power and fail-safe liquid oxygen (LOX) emergency diffusers tied directly to tank dissolved-oxygen alarms
+    unless: Unless operating ultra-low-density flow-through raceways (<5 kg/m³) where ambient gravity water exchange alone sustains >5 mg/L DO indefinitely without electricity
+    instead: Install an automatic transfer switch (ATS) generator sized with a 25%–30% motor-surge margin plus a gravity/solenoid-actuated LOX backup bank feeding dedicated in-tank emergency diffusers that open automatically on power loss or low-DO threshold
+    why: On-site PSA oxygen generators stop producing the instant grid power drops, and recently fed fish plus aerobic biofilters strip remaining DO within 10–30 minutes, causing 100% stock suffocation before manual intervention can arrive
+    proof: "Global Seafood Alliance ('A look at unit processes in RAS systems') and Aqua-Rings / AquaMaof RAS engineering briefs report that intensive RAS tanks have near-zero buffer capacity, with active fish respiration and biofilter BOD depleting dissolved oxygen to lethal levels in 10–30 minutes after circulation or O2 generator failure"
+    src: https://aqua-rings.com/blog/ras-backup-emergency-systems/
+  - id: AGRI-291
+    subdomain: greenhouse_biosecurity
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: greenhouse_grower
+    if: Receiving external plant propagules/clones in a greenhouse or fingerlings/broodstock in a RAS facility
+    forbid: NEVER move incoming liners, rooted cuttings, or new fish stock straight into main production bays or shared RAS loops without an isolated quarantine bay
+    unless: Unless starting exclusively from certified tissue-culture/clean seed or SPF eggs disinfected on-site inside a strict all-in/all-out single-batch house with zero prior crop carryover
+    instead: Hold all incoming lots in a physically separate quarantine bay/independent single-pass loop for 14–30 days with dedicated boots, tools, and yellow sticky traps/diagnostic screening before clearing them into main production
+    why: Latent pathogens and hidden mites inside shoot tips show zero symptoms on arrival dock inspection; mixing one infected shipment into a warm, monoculture greenhouse or shared RAS loop seeds a facility-wide epidemic within days
+    proof: "GrowerTalks ('Plant Pest & Disease Management') and RAS biosecurity guides warn that latent bacterial soft rot, pesticide-resistant thrips/mites, and asymptomatic fish parasites (Ich, flukes) enter visually clean and wipe out entire closed-loop houses or farms once mixed into main recirculation or benches"
+    src: https://www.growertalks.com/Article/?articleid=25739
+  - id: AGRI-294
+    subdomain: meat_butchery
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Grinding pork or beef trim and fatback or mixing seasoned sausage force-meat in the prep room or bowl chopper
+    forbid: NEVER grind, mix, or bowl-chop sausage meat and backfat when the batter or grinder head warms above 2–4°C (35–40°F).
+    unless: Hot-boned pre-rigor pork sausage emulsions formulated with sodium tripolyphosphate and crushed ice specifically engineered to bind before chilling, though total batter temperature must still stay below 10–12°C.
+    instead: Pre-chill grinder plates, knives, auger, mixing tubs, and diced meat/fat in the freezer or blast chiller to 0–2°C (32–35°F) until slightly crusty at the edges, and immediately return any batch feeling tacky or warm to the walk-in freezer for 20 minutes before continuing.
+    why: Sausage bind depends on salt-soluble myofibrillar protein (myosin) forming a heat-setting web around discrete solid fat granules; once fat smears over lean muscle fibers, salt cannot reach and solubilize the myosin, destroying the emulsion irreversibly.
+    proof: "The Curesmith emulsion technical codex records that pork fat begins softening past 1–4°C (35–40°F) and liquefies above 7–10°C, causing 'fat smear' where greased lean particles block salt-soluble myosin extraction and cook out into dry, grainy crumbles sitting in liquid grease pockets."
+    src: https://www.thecuresmith.com/codex/fat-separation/
+  - id: AGRI-306
+    subdomain: specialty_coffee_roasting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coffee_roaster
+    if: Running multi-batch daily production roasts (especially dark roasts, decafs, or high-chaff naturals) on a commercial coffee roaster
+    forbid: NEVER skip scheduled cleanouts of the chaff collector/cyclone and exhaust ducting or operate a commercial drum roaster without cyclone high-temperature alarms and hard-plumbed quench water.
+    unless: Sample roasters under 200g batch capacity operating under continuous arms-reach observation with dedicated dry-chemical/CO2 suppression, though daily chaff tray emptying remains mandatory.
+    instead: Empty the chaff bin per shift/batch budget, brush and inspect exhaust elbows and afterburner transitions on a logged cleaning cadence, install cyclone high-limit temp alarms, and hard-plumb ball-valve water spray lines into both the chaff cyclone and roaster faceplate.
+    why: Dry chaff mixed with condensed coffee oils in horizontal duct runs forms a flash-fuel layer; once exhaust heat exceeds ignition temperature, opening the drum or starving airflow wrongly can feed a duct flash fire.
+    proof: "Scott Rao's roaster fire postmortem guide documents that most roastery fires start inside neglected chaff cyclones when glowing embers or exhaust spikes ignite dry silverskin and creosote buildup, turning a localized smolder into a runaway duct fire within seconds."
+    src: https://www.scottrao.com/blog/fire
   - id: AGRI-266
     subdomain: cellar_aging_management
     tier: A
@@ -2068,6 +2458,66 @@ walls:
     why: Even a thin air interface at the bung feeds aerobic Acetobacter and film yeasts, rapidly oxidizing ethanol into acetic acid (volatile acidity) and ethyl acetate while stripping free SO2 and opening the door to Brettanomyces blooms.
     proof: Australian Wine Research Institute (AWRI) barrel management guidance (s2117) notes that oxygen ingress across ullage headspace depletes free SO2 buffering and directly drives Acetobacter acetic acid (VA) spikes and Brettanomyces proliferation.
     src: https://www.awri.com.au/s2117/
+  - id: AGRI-283
+    subdomain: apiculture_queen_management
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Requeening a queenless production hive or making up splits in a commercial apiary yard
+    forbid: NEVER direct-release a newly purchased or grafted queen straight onto unfamiliar combs without a slow-release candy-plugged introduction cage
+    unless: Unless introducing into a freshly shaken package or a split composed exclusively of newly emerged nurse bees within hours of setup using a proven push-in cage protocol
+    instead: Verify the colony has no hidden queen cells or laying workers, wedge the queen cage (candy end oriented up so dead attendants do not block exit) between brood frames, and leave the hive undisturbed for 5–7 days while workers chew through the fondant plug over 2–4 days
+    why: Opening a hive too early or skipping slow-release pheromone equilibration causes guard bees to attack the new queen as an intruder, leaving the colony hopelessly queenless or triggering a costly laying-worker collapse
+    proof: Apiculture extension queen-introduction guides document that workers reject and ball foreign queens lacking colony-matched pheromone profiles; candy-plug slow release over 2–4 days allows queen mandibular pheromone equilibration and prevents immediate execution
+    src: https://www.ontariobee.com/sites/ontariobee.com/files/Treatment%20Recommendations%202017-11-02.pdf
+  - id: AGRI-293
+    subdomain: meat_butchery
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: butcher
+    if: Portioning high-connective-tissue or long-fibered cuts such as flank steak, skirt steak, or brisket flat for retail steaks or service slicing
+    forbid: NEVER slice or portion flank, skirt, bavette, or brisket parallel to the visible muscle fiber bundles during fabrication or counter cutting.
+    unless: Cutting long flank strips intentionally into thin strips for stir-fry or jerky that will subsequently be cross-cut into short bite-sized pieces against the grain before serving.
+    instead: Identify the primary muscle fiber axis on the cut surface and slice strictly perpendicular (90 degrees) across the grain, or leave whole-muscle cuts clearly oriented and marked so the line cook or customer cuts across the grain.
+    why: Muscle fibers behave like bundled rope cables; shearing perpendicular to the fiber axis mechanically pre-shortens the contractile sarcomeres and connective-tissue sheaths so minimal jaw force separates the fibers.
+    proof: "Butcher's Handbook fabrication guide documents that slicing parallel leaves full-length collagen-bound muscle fibers intact, forcing teeth to shear lengthwise rather than across shortened 6–12 mm segments, turning tender-capable flank and skirt into chewy leather."
+    src: https://butchershandbook.com/guides/how-to-cut-against-the-grain/
+  - id: AGRI-300
+    subdomain: artisan_cheesemaking
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cheesemaker
+    if: Affining pressed hard, semi-hard, or bloomy-rind cheeses in an aging cave, converted cooler, or walk-in fridge
+    forbid: NEVER allow aging-cave relative humidity to drop below 80% RH for natural-rind cheeses or place unprotected fresh wheels directly into a standard 45–60% RH walk-in refrigerator.
+    unless: Vacuum-sealed, waxed, or Cryovac-packaged cheeses whose moisture barrier prevents evaporative rind loss regardless of ambient cooler humidity.
+    instead: Maintain calibrated cave relative humidity at 80–85% RH for natural-rind/Alpine styles (and 90–95% RH for washed/bloomy rinds) using ultrasonic humidifiers and digital hygrometers, or enclose wheels inside vented plastic ripening boxes when using dry refrigeration.
+    why: A dried-out rind loses elasticity while the moist interior continues shifting and contracting; once the rigid crust cracks, anaerobic pockets and fissures admit unwanted mites and black Mucor/Aspergillus molds deep into the paste.
+    proof: New England Cheesemaking Supply affinage guidance documents that refrigeration coils strip ambient humidity to ~50% RH; below 80% RH, rind moisture evaporates faster than core moisture diffuses outward, shrinking the rind until it splits into deep cracks colonized by wild black mold and cheese mites.
+    src: https://help.cheesemaking.com/article/25-humidity-while-aging-cheese
+  - id: AGRI-305
+    subdomain: specialty_coffee_roasting
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coffee_roaster
+    if: Charging high-density washed Ethiopian, Kenyan, or high-altitude Central American lots into a cast-iron or steel drum roaster
+    forbid: NEVER drop dense, high-grown washed green coffee into an excessively hot drum or run slow drum RPM at charge without matching thermal momentum.
+    unless: Ultra-light convective fluid-bed air roasters lacking hot conductive drum walls, where excessive initial inlet air temperature still risks tipping even without drum contact.
+    instead: Calibrate charge temperature to the batch size (60–80% drum capacity) and bean moisture/density, maintain proper drum RPM so beans tumble rather than dwell on hot metal, and use a brief low-gas soak on high-mass cast-iron drums if needed to prevent conductive burns while building core heat.
+    why: Dense washed green seeds have low initial thermal conductivity; blasting the outside with an overheated drum sears the surface cellulose while the dense center lags behind, creating simultaneous burnt and raw flavors in the same cup.
+    proof: "Besca Roasters defect analysis shows excessive conductive heat at charge chars the flat bean face ('scorching') and burns the fragile germ tips ('tipping') before moisture migrates out of the dense core, producing acrid bitterness over a raw, grassy, underdeveloped center."
+    src: https://bescaroasters.co.uk/the-most-common-roast-defects-scorching-and-tipping/
   - id: AGRI-276
     subdomain: spray_tank_chemistry
     tier: B

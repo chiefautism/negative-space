@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Veterinary, Pets & Livestock
 focus: Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity
 stats:
-  total: 133
+  total: 155
   code_provable: 0
-  informal_only: 133
-  diamond_s3: 20
+  informal_only: 155
+  diamond_s3: 27
 walls:
   - id: VET-061
     subdomain: feed_ingredient_insurance
@@ -178,6 +178,66 @@ walls:
     why: Feline CHF frequently presents without a heart murmur and mimics asthma on auscultation; treating a hidden hypertrophic cardiomyopathy cat with standard shock fluids or pinning it laterally for X-rays drowns its alveoli in minutes.
     proof: Cave Vet Specialists and JVIM POCUS studies (Ward et al. 2018) warn that restraining dyspneic cats for radiographs precipitates acute respiratory arrest, while empiric IV fluid boluses in occult HCM/CHF cats trigger fatal flash pulmonary edema.
     src: https://www.cave-vet-specialists.co.uk/veterinary-professionals/tips-from-our-experts/the-approach-to-a-dyspnoeic-cat
+  - id: VET-252
+    subdomain: canine_behavior_training
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer
+    if: A dog growls when approached near food, resting spots, veterinary handling, or unfamiliar dogs/strangers.
+    forbid: NEVER punish, scold, leash-jerk, or apply aversive collar corrections to stop a dog from growling.
+    unless: Never exempt — only emergency physical separation to prevent imminent bite contact takes precedence over calm retreat, without punishing the vocalization itself.
+    instead: Freeze, immediately increase distance to drop the dog below threshold, honor the warning, and run structured desensitization and counter-conditioning (DS/CC) at sub-threshold distance.
+    why: Growling is an early distance-increasing communication signal on the canine ladder of aggression, not disobedience; punishing the growl does not reduce underlying fear or defensive arousal, it only punishes the vocal warning while leaving the threat response intact—producing a silent dog that escalates straight from freeze to an unannounced bite.
+    proof: AVSAB Position Statement on Humane Dog Training and IAABC Foundation Journal guidance document that aversive suppression of warning signals extinguishes the vocal cue while preserving fear or defensive motivation, driving unwarned bites.
+    src: https://avsab.org/resources/position-statements/
+  - id: VET-253
+    subdomain: canine_grooming
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: A long-coated or double-coated dog arrives with tight tangles, mats, or pelted fur close to the skin.
+    forbid: NEVER wet, shampoo, or blast a high-velocity forced-air dryer onto a matted coat before the mats are removed or brushed out.
+    unless: Only exception is an emergency veterinary decontamination bath for a topical toxin, after which the wet matted coat must be clipped rather than forced-air packed.
+    instead: "Perform pre-bath line brushing with detangler for minor tangles or execute a dry pre-clip shave-down beneath the mats using a clean #10 blade before the dog ever enters the tub."
+    why: Water swells keratin fibers and causes entangled mats to shrink and cinch tightly like wet wool felt directly against the dermis; hitting wet mats with a high-velocity jet stream drives the felted mass tighter onto the skin, tearing capillaries, trapping moisture that breeds acute moist dermatitis, and causing clipper teeth to snag skin folds.
+    proof: GroomBoard high-velocity drying guides and Canine To Five grooming safety reports document that water shrinks and hardens mats like wet felt while high-velocity air packs tangles tighter against the skin, causing painful skin tearing and dermatitis.
+    src: https://groomboard.com/blog/high-velocity-drying-guide-for-groomers
+  - id: VET-256
+    subdomain: canine_behavior_training
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer
+    if: A dog stiffens, hovers, freezes, or growls over a food bowl, chew, toy, or stolen household item.
+    forbid: "NEVER reach straight in to pry a guarded item out of a dog's mouth or corner and scold the dog to assert dominance."
+    unless: Emergency rapid extraction using a barrier or distraction toss is warranted only if the dog has an immediately lethal toxin, sharp object, or active choking hazard.
+    instead: Toss a handful of higher-value treats several feet away to move the dog voluntarily off the object, retrieve it only after the dog clears the space, and build a reliable Trade/Drop cue.
+    why: Confronting a guarding dog head-on confirms the exact threat prediction—that approaching human hands equal loss of a prized resource—which classically conditions faster, harder defensive bites on future approaches and escalates guarding from mild freeze to serious injury bites.
+    proof: "Dogs Trust resource-guarding protocols warn that forcible item confiscation confirms the dog's fear of loss and escalates bite severity, whereas trade-up reinforcement removes the threat contingency."
+    src: https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/resource-guarding-food-and-toys
+  - id: VET-271
+    subdomain: ras_water_chemistry
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Observing fish surfacing, flared opercula, or chronic nephrocalcinosis in high-recirculation aquaculture tanks despite normal-to-high DO readings
+    forbid: NEVER attempt to fix fish gasping or respiratory distress in a RAS tank solely by cranking up pure oxygen injection without verifying dissolved CO2 stripping efficiency
+    unless: Unless dissolved CO2 has been verified <10 mg/L and the hypoxia is strictly due to clogged oxygen cone lines or low DO saturation
+    instead: Measure dissolved CO2 directly, inspect packed-column/forced-draft degassing air-to-water ratios and media fouling, and restore dedicated CO2 stripping independent of the oxygen cone
+    why: Pure oxygen cones operate in pressurized closed loops with zero atmospheric gas-exchange surface; increasing O2 masks neither CO2 buildup nor respiratory acidosis, allowing hypercapnia to suffocate fish internally via the Root effect
+    proof: "Aquaculture France ('Carbon Dioxide in Aquaculture: The Silent Killer') and Global Seafood Alliance RAS unit-process analyses document that pure oxygen injection does not strip dissolved CO2; fish die of hypercapnia (Root-effect hemoglobin impairment) and nephrocalcinosis above 15–20 mg/L CO2 even at 120% DO saturation"
+    src: https://aquaculturefrance.com/en/blog/carbon-dioxide-in-aquaculture-the-silent-killer-b144.html
   - id: VET-133
     subdomain: invisible_fence_collateral_conditioning
     tier: A
@@ -241,6 +301,51 @@ walls:
     why: Wait-and-see attitudes on normokalemic dogs miss ~10-30% of Addisonian patients with isolated cortisol deficiency, while giving prednisone in the ER cross-reacts on cortisol assays and delays definitive diagnosis for days.
     proof: "Clinician's Brief (ABCs of Addison's) notes that atypical (glucocorticoid-only deficient) hypoadrenocorticism presents with normal sodium and potassium yet fatal shock, and that dexamethasone sodium phosphate allows accurate ACTH stimulation testing within 24-48 hours without false assay elevation."
     src: https://www.cliniciansbrief.com/column/category/column/capsules/abcs-addisons
+  - id: VET-254
+    subdomain: canine_grooming
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: An owner requests a close summer shave-down on an intact, unpelted double-coated breed such as a Husky, Pomeranian, Malamute, or Golden Retriever.
+    forbid: NEVER shave a healthy double-coated breed down to the skin with a short blade on the theory that removing fur cools the dog.
+    unless: Only clip a double-coated breed to the skin when veterinary surgery or ultrasound requires a sterile window, or when severe skin-tight pelting prevents humane dematting without tearing skin.
+    instead: Deshed and thin out dead, impacted undercoat using a warm conditioning soak, high-velocity blowout, and undercoat rakes while leaving protective outer guard hairs intact.
+    why: "Double coats function as bidirectional thermal insulation and UV armor: once impacted dead undercoat is blown out, air circulates beneath intact guard hairs to block solar radiant heat and sunburn, whereas close-clipping strips UV protection and shocks hair follicles into prolonged telogen arrest (post-clipping alopecia) with patchy or permanently ruined regrowth."
+    proof: University of Minnesota Veterinary Dermatology (Canine Post-Clipping Alopecia) documents prolonged telogen hair-cycle arrest lasting 6 months to 2+ years after close clipping in plush and double-coated breeds due to acute skin temperature shifts and follicular shock.
+    src: https://open.lib.umn.edu/animaldermatology2/chapter/canine-post-clipping-alopecia/
+  - id: VET-255
+    subdomain: canine_behavior_training
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer
+    if: Walking a reactive, fearful, or overly aroused dog on leash when another dog, stranger, or trigger approaches within visual range.
+    forbid: NEVER hold taut, continuous backward tension on the leash or force a nose-to-nose greeting while trying to keep control.
+    unless: Brief physical check on a secondary handle is justified only as an emergency stop to prevent an imminent bite or traffic collision when escape distance was already lost.
+    instead: Create lateral distance immediately with a wide arc or U-turn, keep the leash in a loose J-curve via a front-clip harness, and reinforce calm disengagement below threshold.
+    why: "Intuitively pulling the leash tight blocks the dog's natural flight option and interrupts appeasement body language (head turns, curved approach, shake-offs), spiking adrenaline while classically pairing neck or harness pressure directly with the approaching dog—turning mild unease into explosive leash reactivity."
+    proof: AVSAB management guidance for fearful dogs and IAABC Foundation Journal case studies show that tight leashes block natural flight and calming shake-off/turning signals, spiking sympathetic arousal and worsening barrier frustration over threshold.
+    src: https://avsab.org/staying-safe-management-for-fearful-dogs/
+  - id: VET-257
+    subdomain: canine_behavior_training
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer_groomer
+    if: A dog has already endured multiple consecutive mild stressors in the same day (car ride, vet check, nail trim, barking lobby) without recovery time.
+    forbid: NEVER push forward into demanding training drills, full grooming, or close-quarters handling simply because the dog seemed calm after each isolated stressor.
+    unless: Urgent medical stabilization cannot be deferred; when urgent care is unavoidable, transition immediately to Fear Free minimal-restraint handling or veterinary sedation.
+    instead: Track the cumulative stress bucket, split non-urgent grooming or training into short multi-day sessions, and insert decompression rest periods before asking for emotional control.
+    why: "Canine stress hormones clear much more slowly than triggering events pass; consecutive sub-threshold annoyances stack additively until the dog's cognitive ceiling collapses, turning a normally tolerant dog into an over-threshold biter over a trivial final touch near a paw or collar."
+    proof: "AKC Expert Advice and Battersea Dogs & Cats Home behavior protocols describe cumulative trigger stacking (\"stress bucket\"), where sub-threshold stressors add cortisol until coping capacity overflows on a minor final stimulus."
+    src: https://www.akc.org/expert-advice/training/how-to-avoid-trigger-stacking-in-dogs/
   - id: VET-105
     subdomain: feline_nocturnal_behavior_deterrence
     tier: B
@@ -936,6 +1041,111 @@ walls:
     why: A single adult or pediatric Fleet enema across the feline colon precipitates massive fluid shifts into the lumen and binds serum ionized calcium via phosphate load, killing the cat from hypocalcemic tetany and cardiovascular collapse within hours.
     proof: Merck Veterinary Manual (Constipation, Obstipation, and Megacolon in Small Animals) documents that feline colonic mucosa rapidly absorbs sodium and phosphate from hypertonic sodium phosphate enemas, triggering fatal hyperphosphatemia, severe hypocalcemia (tetany/seizures), hypernatremia, and shock.
     src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-large-intestine-in-small-animals/constipation-obstipation-and-megacolon-in-small-animals
+  - id: VET-258
+    subdomain: canine_grooming
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: Clipping a full body coat, dense undercoat, or sanitary region with detachable metal A5 clipper blades for more than 90–120 seconds continuously.
+    forbid: NEVER keep running the same metal clipper blade continuously without pausing every 1–2 minutes to press the flat back of the blade against your inner wrist.
+    unless: Never exempt — even ceramic cutters sit on steel comb plates that accumulate friction heat and require periodic wrist verification.
+    instead: Rotate between 3–4 identical blades on a cooling slab, apply and wipe blade coolant/oil cleanly off the teeth, and test the flat blade back on your bare inner wrist before touching thin skin.
+    why: High-speed metal-on-metal cutter friction drives blade temperatures past 104–110°F within two minutes, inflicting acute thermal clipper burn and micro-blisters on thin flank, belly, and inner-thigh skin that dogs lick into painful secondary hot spots.
+    proof: Groom & Kind thermal guides and PetEdge safety standards document rapid friction heating of metal clipper blades past 104–110°F (above canine 100–102.5°F baseline), requiring frequent wrist checks and multi-blade rotation.
+    src: https://groomandkind.com/blogs/the_groomers_guide/why-do-dog-clipper-blades-overheat
+  - id: VET-259
+    subdomain: canine_grooming
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: Clipping delicate high-mobility transitions such as the armpit fold, groin tuck-up, flank crease, sanitary zone, or ear leather pinna edge.
+    forbid: "NEVER use a #40 surgical blade on loose skin folds, tuck-ups, or ear margins, and never run clippers across unstretched skin."
+    unless: "A #40 blade may be used strictly inside recessed paw-pad hollows (with pads spread flat) or for veterinary surgical prep, never across loose body folds or ear edges."
+    instead: "Switch to a sharp #10 blade held flat (never teeth-down), pull the loose hide taut with your non-dominant thumb and index finger, and shield the ear margin with your fingers as a bumper."
+    why: "A #40 blade cuts at roughly 0.25 mm with narrow tooth spacing that pulls slack skin folds, flank tuck-ups, Achilles tendon webbing, and thin ear leather directly between reciprocating cutter teeth, causing instant flap lacerations or ear-edge nicks that trigger violent head-shaking hematomas."
+    proof: "PetEdge Seven Safety Tips restrict ultra-close #40 surgical blades to recessed paw pads and surgical prep, requiring #10 blades plus active skin stretching on tuck-ups, armpits, and ear leather to prevent lacerations."
+    src: https://www.petedge.com/blog/seven-safety-tips/
+  - id: VET-261
+    subdomain: equine_ground_handling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer_groomer
+    if: "Applying standing bandages, shipping wraps, or support wraps around a horse's lower cannon bone and flexor tendons."
+    forbid: NEVER apply equine standing bandages or elastic wraps directly over bare skin, wrinkled quilts, or with uneven pull tension across the tendons.
+    unless: Purpose-built fleece polo wraps for brief supervised flatwork may omit separate quilt pads, provided the leg is clean, wraps lie completely flat, and tension never tightens unevenly over the flexor tendons.
+    instead: Clean and dry the leg, lay smooth lump-free quilt padding flat without creases, wrap front-to-back from inside to outside with even tension across the flat cannon bone (never jerking tight over the back tendons), and verify two-finger clearance top and bottom.
+    why: A wrinkle in the quilt, trapped shavings, or a single tighter wrap spiral acts as a focal tourniquet compressing the superficial digital flexor tendon against the cannon bone, cutting off microcirculation and inducing painful ischemia and permanent tendon damage known as a bandage bow.
+    proof: "The Horse (\"Horse Bandaging Fundamentals\") documents \"bandage bows\"—ischemic strain and necrosis of the superficial digital flexor tendon—caused by insufficient padding, wrinkled quilts, or uneven tension spikes."
+    src: https://thehorse.com/115469/horse-bandaging-fundamentals/
+  - id: VET-269
+    subdomain: apiculture_mite_treatment
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Scheduling a formic acid Varroa treatment in late summer while hives still hold capped brood
+    forbid: NEVER apply formic acid gel strips or pads when daytime highs exceed 85°F (30°C) during the critical first 72 hours of volatilization
+    unless: Unless using a non-temperature-volatile miticide or waiting for a cool front where daytime highs remain reliably below 85°F for the first 3 days
+    instead: Check the 3-day temperature forecast to keep highs within the 50°F–85°F (10°C–29.5°C) label window, maintain full bottom-board/entrance ventilation per product specs, and delay application or switch miticides if a heatwave or nectar dearth coincides
+    why: Formic acid vapor pressure rises steeply with temperature; heat-driven flash evaporation overwhelms hive ventilation, killing uncapped brood and causing workers to ball or supersede queens right before winter cluster formation
+    proof: "Manufacturer SPC and beekeeping veterinary extension guides (e.g., FormicPro / DEFRA VMD SPC and Joshua Ivars's formic acid safety review) warn that temperatures above 85°F–92°F trigger flash off-gassing that causes brood kill, adult absconding, and disproportionate loss or supersedure of older (>2 yr) queens"
+    src: https://www.latiendadelapicultor.com/blog/en/formic-acid-varroa-safe-authorised-use/
+  - id: VET-270
+    subdomain: apiculture_varroa_ipm
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: beekeeper
+    if: Managing Varroa infestations across multi-hive commercial apiaries in late summer and early fall
+    forbid: NEVER treat individual colonies selectively with oxalic or synthetic miticides inside an outyard while leaving collapsing neighboring hives untreated in the same flight radius
+    unless: Unless the treated colonies are immediately moved to an isolated quarantine yard >3 km away from untreated hives
+    instead: Synchronize mite treatments across every colony in the yard simultaneously and remove or euthanize hopelessly dwindling hives before robbing starts so clean colonies do not re-infest from collapsing neighbors
+    why: Treating only high-count hives turns them into clean targets when untreated neighbors collapse a month later; foragers rob the dying hives and carry thousands of phoretic mites straight back into the previously cleared colonies
+    proof: "Randy Oliver's Scientific Beekeeping multi-part Varroa modeling ('The Varroa Problem: Part 13') and Honey Bee Health Coalition IPM guides show that drifting and robbing from untreated high-mite colonies ('mite bombs') re-infest treated hives within weeks, erasing treatment gains"
+    src: https://scientificbeekeeping.com/the-varroa-problem-part-13/
+  - id: VET-272
+    subdomain: ras_biofiltration
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Running heavily fed recirculating aquaculture biofilters with active nitrification of total ammonia nitrogen (TAN)
+    forbid: NEVER allow RAS biofilter alkalinity to drop below 100 mg/L as CaCO3 or ignore rising nitrite while waiting for ammonia readings to normalize
+    unless: Unless operating a saltwater RAS with naturally buffered seawater alkalinity (>120 mg/L CaCO3) where chloride ions are already abundant, though pH and nitrite must still be tracked daily
+    instead: "Test total alkalinity, pH, TAN, and nitrite daily, dose sodium bicarbonate (NaHCO3) proactively to keep alkalinity ≥100 mg/L CaCO3, and add emergency chloride ions (NaCl) during nitrite spikes to block methemoglobin ('brown blood disease') uptake across the gills"
+    why: Nitrification acidifies the loop by consuming carbonate alkalinity; once pH falls, second-stage nitrite oxidizers stall first, turning ammonia into lethal nitrite that oxidizes fish hemoglobin to non-oxygen-carrying methemoglobin
+    proof: SRAC Publication No. 452 (Masser, Rakocy & Losordo) shows nitrification consumes alkalinity and drives down pH until Nitrobacter stalls before Nitrosomonas, spiking toxic nitrite; maintaining >100 mg/L CaCO3 and adding chloride blocks gill nitrite uptake and prevents internal asphyxiation
+    src: https://www.ncrac.org/files/inline-files/SRAC0452.pdf
+  - id: VET-273
+    subdomain: ras_water_chemistry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aquaculture_farmer
+    if: Operating brackish or seawater RAS loops or restarting stagnant pumps, sludge drains, and sumps after maintenance
+    forbid: NEVER allow uneaten feed, organic sludge, or anoxic dead-zones to sit in sump corners, swirl separators, or marine/brackish RAS biofilters
+    unless: Unless a sump leg has been drained, disinfected, and aerobically flushed to waste prior to re-connecting to the live culture loop
+    instead: Optimize drum-filter backwash and daily sludge-trap purging, keep >2 mg/L DO and positive circulation through every pipe leg and biofilter bed, and flush dead-leg piping to waste rather than back into fish tanks after downtime
+    why: Hydrogen sulfide inhibits cellular respiration on contact at microgram-per-liter concentrations; even brief restart of a stagnant anaerobic sludge pipe flushes a lethal gas plume straight into the culture tank before generalized ORP probes react
+    proof: "Global Seafood Alliance ('Hydrogen sulfide: toxic, but manageable') and Nofima CtrlAQUA/H2Salar findings show Desulfovibrio sulfate-reducing bacteria thrive in anoxic feed-sludge pockets (especially in sulfate-rich 2,700 mg/L seawater), generating microgram-per-liter H2S spikes that cause sudden mass mortality"
+    src: https://www.globalseafood.org/advocate/hydrogen-sulfide-toxic-but-manageable/
   - id: VET-044
     subdomain: feline_purring_pathology_triage
     tier: A
@@ -1402,6 +1612,36 @@ walls:
     why: Purulent exudate and canal swelling frequently hide a perforated eardrum; flushing a routine chlorhexidine ear wash straight into the middle ear leaves the patient permanently deaf or spinning with iatrogenic peripheral vestibular syndrome.
     proof: Peer-reviewed veterinary ototoxicity studies (PMID 30113566) show that even dilute chlorhexidine crossing a ruptured tympanic membrane and round window causes irreversible cochlear hair-cell death and vestibular damage (deafness, head tilt, nystagmus, ataxia).
     src: https://pubmed.ncbi.nlm.nih.gov/30113566/
+  - id: VET-260
+    subdomain: canine_grooming
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: "Using a high-velocity forced-air dryer near a dog's neck, head, or ears after bathing."
+    forbid: "NEVER aim high-velocity forced air into open ear canals or blast around a dog's head without covering and stabilizing the ears."
+    unless: If a dog panics under a head wrap, shut off the high-velocity dryer for the head entirely and dry the face/ears with an absorbent microfiber towel and gentle ambient air.
+    instead: Fit a snug compression ear wrap (Happy Hoodie), turn airflow down around the head, direct the nozzle downward away from ear openings and eyes, or finish the face by towel and hand-diffused low air.
+    why: High-velocity dryers produce intense decibel roar and high-pressure air jets capable of rupturing eardrums, driving water and shampoo residue deep into the vertical ear canal, and provoking frantic head-shaking that ruptures blood vessels inside the ear pinna into a painful aural hematoma.
+    proof: Lynn Professional and Happy Hoodie grooming safety guides document tympanic membrane trauma, hearing stress, fluid-driven otitis, and violent head-shaking aural hematomas when unshielded ears take high-velocity air blasts.
+    src: https://lynnprofessional.com/blog/happy-hoodie-a-must-have-grooming-aid
+  - id: VET-262
+    subdomain: canine_behavior_training
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer
+    if: Preparing a reactive or bite-risk dog that requires muzzle protection for veterinary exams, nail trims, or transit.
+    forbid: NEVER strap a muzzle onto an unconditioned dog for the first time at the clinic or salon door, and never leave a tight cloth sleeve muzzle on during heat, panting, or extended grooming.
+    unless: A tight nylon occlusion muzzle may be used strictly for brief (<10-minute) emergency veterinary triage under continuous monitoring of airway and temperature.
+    instead: Fit a deep basket muzzle with full panting and drinking clearance and run 1–2 weeks of positive reinforcement conditioning where the dog voluntarily inserts its nose for rewards before buckling the strap.
+    why: Forcing a strange muzzle onto a panicked dog pairs the gear directly with fear and restraint, creating lifelong muzzle avoidance, while snug cloth muzzles clamp the jaws shut—blocking evaporative panting and risking rapid hyperthermia or aspiration during stress.
+    proof: "Cornell Riney Canine Health Center (\"Basket Muzzle Training\") specifies pant-clearance basket muzzles and incremental positive-reinforcement nose-targeting so dogs neither fight the gear nor overheat during restraint."
+    src: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/basket-muzzle-training
   - id: VET-056
     subdomain: feline_purring_distress_masking
     tier: B
@@ -1490,6 +1730,21 @@ walls:
     why: To an attention-seeking dog, negative attention still satisfies the desire for social engagement, reinforcing and repeating the feces-eating behavior.
     proof: "StackExchange Pets Q&A (\"Why is my dog eating poop?\", 18-vote answer) warning that negative attention still functions as attention for coprophagic dogs."
     src: https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop
+  - id: VET-263
+    subdomain: canine_grooming
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: Bathing a dog in a salon, kennel, or home wash when pet shampoo runs short or a client supplies human/baby shampoo.
+    forbid: "NEVER substitute human shampoo (including baby shampoo) for pH-balanced canine shampoo on a dog's skin and coat."
+    unless: If canine shampoo is unavailable and immediate washing is needed for mud or non-greasy debris, rinse with plain lukewarm water only rather than applying human surfactants.
+    instead: Use a species-specific canine shampoo formulated near pH 6.5–7.5 (or veterinarian-prescribed medicated wash) and rinse completely until zero slick residue remains.
+    why: "Human skin is acidic (pH 4.5–5.5) while canine skin is nearly neutral (pH 6.2–7.8); acidic human detergents strip the dog's thinner stratum corneum lipid barrier, triggering dry flaking, rebound seborrhea, pruritus, and susceptibility to bacterial and yeast dermatitis."
+    proof: VCA Animal Hospitals dermatology guidance details the pH mismatch between acidic human skin (4.5–5.5) and near-neutral canine skin (6.2–7.8), noting human shampoos strip the protective acid mantle and invite secondary infections.
+    src: https://vcahospitals.com/resources/lifestyle-dog/supplies/true-or-false-it-s-okay-to-use-human-shampoo-on-pets
   - id: VET-236
     subdomain: feline_toxicology
     tier: S
@@ -1520,6 +1775,81 @@ walls:
     why: Flunixin suppresses behavioral signs of colic for hours without restoring mesenteric blood flow; a deceptively comfortable horse with a strangulating lesion misses the surgical window until irreversible bowel devitalization and endotoxic shock set in.
     proof: "The Horse (Severe Colic and New Treatments) and AAEP colic triage standards warn that flunixin's potent visceral analgesia masks pain from strangulating lipomas or volvulus while bowel necrosis and endotoxemia progress, and emphasize the rule of one dose before surgical referral."
     src: https://thehorse.com/123332/severe-colic-and-new-treatments/
+  - id: VET-264
+    subdomain: canine_grooming
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: Drying flat-faced brachycephalic breeds (Pugs, French Bulldogs, English Bulldogs, Shih Tzus, Boxers) during a busy salon shift.
+    forbid: NEVER place a brachycephalic dog inside an enclosed or heated cage dryer, even for a few minutes on a low heat setting.
+    unless: Never exempt — unheated open-room circulation fans outside an open-wire kennel require continuous visual monitoring of respiratory effort and zero enclosure heat.
+    instead: Towel-dry thoroughly, dry gently with cool or ambient-temperature hand airflow held low away from the face under continuous breathing observation, and schedule express straight-through slots.
+    why: Dogs rely almost entirely on evaporative panting to shed heat; brachycephalic obstructive airway syndrome (stenotic nares, elongated soft palate) chokes airflow so warm humid cage air triggers laryngeal swelling, respiratory distress, brain damage, and fatal heatstroke within minutes.
+    proof: "PetEdge safety bulletin (\"Brachycephalic Pets: Safe Drying Techniques\") prohibits heated or enclosed cage dryers for short-muzzled breeds because compromised airways prevent evaporative heat dissipation, causing rapid fatal heatstroke."
+    src: https://www.petedge.com/blog/brachycephalic-pets-safe-drying-techniques/
+  - id: VET-265
+    subdomain: canine_grooming
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pet_groomer
+    if: A dog is secured by a neck grooming loop on an elevated table and you need to grab supplies, answer a door, or step to another station.
+    forbid: "NEVER turn your back or step out of arm's reach while a dog remains attached to a grooming table loop, even for two seconds."
+    unless: Never exempt — even calm, elderly, or cooperative dogs bolt off table edges when clippers drop or phones ring.
+    instead: "Unclip the grooming loop immediately and move the dog down into a secure floor pen or crate, or keep one steady hand anchored on the dog while reaching strictly within arm's length."
+    why: "Dogs do not judge elevated table drop-offs when startled; stepping off a 36-inch table while tethered by a neck loop instantly suspends the dog's body weight on the trachea and cervical spine, causing choking, tracheal collapse, or fatal hanging within seconds."
+    proof: ABK Grooming table safety standards mandate zero unattended table time and constant one-hand contact because sudden startle jumps off elevated tables turn neck loops into fatal strangulation nooses within seconds.
+    src: https://www.abkgrooming.com/blogs/grooming/dog-grooming-table-safety-checklist
+  - id: VET-266
+    subdomain: equine_ground_handling
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer_groomer
+    if: Securing a horse temporarily for tacking, grooming, resting on a trail, or veterinary/farrier care.
+    forbid: NEVER tie a horse to a post, fence, or trailer by its bridle reins, and never use a fixed non-releasing knot on a lead rope.
+    unless: A horse wearing a bridle may only be held in-hand by a handler actively holding the reins, never tied unattended or fixed to an immovable anchor.
+    instead: Put on a properly fitted halter over or instead of the bridle, tie the lead rope at or above wither height with moderate slack using a true quick-release slip knot or breakaway panic snap/twine loop.
+    why: If a horse spooks and sits back with 1,000+ lbs of force while tied by the bridle, the metal bit acts as a fulcrum against the fragile mandibular bars, tongue, and poll—lacerating the mouth or fracturing the jaw—while a jammed hard knot traps a panicking horse in a catastrophic flip.
+    proof: "Mississippi State Extension (\"Basic Horse Safety\") warns that tying by bridle reins causes severe mouth, tongue, jaw, and poll fractures on pullback and mandates wither-height halter tying with quick-release knots."
+    src: https://4h.extension.msstate.edu/resources/publications/basic-horse-safety
+  - id: VET-267
+    subdomain: equine_ground_handling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer_groomer
+    if: Approaching a horse in a stall or pasture, or crossing behind its hindquarters during grooming, hoof care, or loading.
+    forbid: "NEVER walk silently directly behind a horse's hindquarters or step straight into the blind cone right in front of its nose, and never duck under a tied lead rope."
+    unless: When veterinary or farrier tasks require standing near the rear legs, position to the side at a 45° angle with continuous shoulder-to-hip contact so a push cannot develop full kick acceleration.
+    instead: Speak calmly before approaching toward the shoulder/neck (30–45° off center) where monocular vision is clear, and keep a steady flat hand sliding across the hip when crossing close behind—or stay >10 feet outside full kick range.
+    why: Equine laterally set eyes cover ~350° horizontally but leave true blind zones directly ahead of the muzzle and directly behind the tail; silently startling a horse inside either blind spot triggers an instant prey-animal strike or full-extension hind kick capable of fatal human chest or skull trauma.
+    proof: "Penn State Extension (\"Safe Ground Handling of Horses\") maps the equine direct-front nose and direct-rear hindquarter blind spots and requires vocal shoulder-angle approaches and close-contact or wide-arc rear clearance."
+    src: https://extension.psu.edu/building-from-the-ground-up-safe-ground-handling-of-horses
+  - id: VET-268
+    subdomain: working_dog_handling
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: dog_trainer
+    if: Scheduling feeding and high-intensity work or play for deep-chested working and sporting dogs (German Shepherds, Malinois, Dobermans, Great Danes, Setters).
+    forbid: NEVER run strenuous fieldwork, heavy bitework, agility, or hard fetch within 60 minutes before or 60–90 minutes after a full meal or rapid water gulping.
+    unless: Calm, slow leash bathroom walks and stationary low-arousal nosework using tiny training kibble crumbs (<5% daily ration) are safe; heavy aerobic exertion and full meals must stay strictly separated.
+    instead: Feed smaller split meals, wait at least 60 minutes post-exercise for panting and heart rate to settle before feeding, and enforce 60–90 minutes of calm crate rest after full meals before intense exertion.
+    why: Vigorous twisting, jumping, and heavy panting on a stomach distended with kibble, water, and swallowed air destabilizes gastrohepatic ligaments, allowing the gas-filled stomach to twist 180–360° (GDV/bloat), strangling portal venous return and splenic perfusion into fatal shock within hours.
+    proof: "Cornell Riney Canine Health Center (\"Gastric Dilatation-Volvulus (GDV) or Bloat\") identifies deep-chested conformation and vigorous exercise around large meals as primary GDV risk factors and advises strict pre/post-meal rest windows."
+    src: https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat
   - id: VET-238
     subdomain: feline_handling
     tier: A

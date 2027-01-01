@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Archival Decay & Conservation
 focus: Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot
 stats:
-  total: 97
+  total: 115
   code_provable: 12
-  informal_only: 85
-  diamond_s3: 16
+  informal_only: 103
+  diamond_s3: 21
 walls:
   - id: ARCHIVE-058
     subdomain: provenance_forced_sale_chain
@@ -129,6 +129,51 @@ walls:
     why: "While >55% RH leaches hygroscopic alkali to the glass surface, dropping RH below 30–40% rapidly dehydrates the leached hydrated silica layer, shrinking the surface network into salt crystals and propagating deep irreversible hairline cracks ('crizzling') until structural collapse."
     proof: Koob (2004, AIC Objects Specialty Group Postprints 11:60–70, citing Brill 1975/1998 at The Corning Museum of Glass) specifies maintaining unstable glass at 45–50% RH (±5%), ~42% RH if already crizzled, and warns never to drop below 35% for >1 day or below 25% ever, noting dehydration worsens cracking.
     src: http://resources.culturalheritage.org/wp-content/uploads/sites/8/2015/02/osg011-05.pdf
+  - id: ARCHIVE-175
+    subdomain: magnetic_audio_preservation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Handling a squealing, stiff, or shedding magnetic audio reel from the 1930s-1970s where an archivist assumes baking fixes all tape playback failures
+    forbid: NEVER thermally bake magnetic tape reels before confirming the base film is polyester rather than cellulose acetate or an unbacked Loss-of-Lubricant tape.
+    unless: Only confirmed polyester-backed, polyurethane-binder tapes exhibiting true hygroscopic Sticky-Shed Syndrome receive 49-54°C baking.
+    instead: "Perform the edge-translucency light test first (hold the pack against a bright light: translucent = cellulose acetate; opaque = polyester) and inspect for matte black back-coating; treat Soft Binder / Loss-of-Lubricant tapes mechanically or at room conditions without heat."
+    why: "Rookies treat 'baking at 130°F' as a universal cure for tape squeal, but heat irreversibly cups and shrinks acetate bases and cooks away residual fatty-ester lubricants on non-backcoated formulations."
+    proof: Audio preservation engineer Richard Hess documented that baking cellulose acetate tapes (used 1930s-early 1970s) drives off plasticizer and accelerates shrinkage, warping, and delamination, while baking unbacked Loss-of-Lubricant tapes (e.g., Scotch 175, Sony PR-150) evaporates remaining lubricant and worsens stiction.
+    src: https://richardhess.com/notes/formats/magnetic-media/magnetic-tapes/analog-audio/degrading-tapes/
+  - id: ARCHIVE-179
+    subdomain: paper_conservation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: art_conservator
+    if: Flattening creases or mending tears on 15th-19th century iron gall ink letters, musical scores, or drawings that look structurally intact
+    forbid: NEVER apply localized steam, humidification, or wet water-based paste mends to iron gall ink manuscripts without performing full chemical stabilization.
+    unless: Micro-spot solubility testing (<1 mm droplet on margin) before deciding between dry-only conservation and full phytate immersion is required.
+    instead: "Follow the All-or-None law: either keep the sheet strictly dry using dry/solvent-set Japanese tissue (Klucel G in ethanol) and cold/dry storage, or execute complete aqueous calcium phytate chelation followed by calcium bicarbonate deacidification."
+    why: Even brief moisture from a blotter or wheat-starch mend dissolves dormant Fe2+ salts and spreads catalytic ink corrosion into previously undamaged cellulose fibers.
+    proof: IronGallInk.org & ICN researcher Han Neevel proved that partial aqueous wetting or humidification mobilizes free ferrous (Fe2+) ions and sulfuric acid laterally out of ink strokes into clean paper margins, creating corrosive brown halos and accelerating Fenton-reaction cellulose cleavage.
+    src: https://www.irongallink.org/conservation-aqeous-treatment-all-or-none-law.html
+  - id: ARCHIVE-189
+    subdomain: sculpture_conservation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Inspecting antique bronze sculptures, vessels, or ancient bronze coins showing surface oxidation or localized green crust.
+    forbid: NEVER polish stable dark brown or green patina off antique bronze sculptures, or confuse active powdery bright-green chloride rot with noble patina.
+    unless: Modern decorative outdoor bronzes expressly commissioned for periodic commercial re-patination and hot-waxing maintenance.
+    instead: "Preserve stable smooth noble patina untouched, and isolate any powdery, chalky bright-green chloride 'bronze disease' for specialist chemical stabilization rather than mechanical scrubbing."
+    why: Rookies make both opposite errors—scrubbing off centuries-old protective cuprite/malachite patina to reveal raw metal, while leaving destructive cyclic chloride corrosion untreated under display humidity.
+    proof: Numis-Lens and Patina-App conservation guides explain that stripping stable oxidation patina erases tool marks and slashes market value by 50% or more, while untreated powdery bright-green chloride bronze disease actively eats into the metal core.
+    src: https://numis-lens.com/care/cleaning-ancient-coins
   - id: ARCHIVE-051
     subdomain: rl_model_failure_disclosure_drift
     tier: A
@@ -187,6 +232,36 @@ walls:
     why: The exact electrostatic charge generated on polyester sheets to hold torn paper fragments in alignment lifts loose charcoal, pastel, and flaking pigment off the substrate, while tight smooth polyester contact welds onto unhardened gelatin emulsions and leaves irreversible glossy ferrotyping spots.
     proof: National Park Service Conserve O Gram 13/3 (July 1993) prohibits polyester encapsulation (Mylar Type D / Melinex 516) for charcoal, pastel, and flaking gouache due to electrostatic pigment lifting, and warns against polyester sleeves for early gelatin photos due to emulsion sticking and ferrotyping.
     src: https://www.nps.gov/subjects/museums/upload/13-03_508.pdf
+  - id: ARCHIVE-180
+    subdomain: photographic_preservation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: "Rehousing photographic collections, blueprints, or historic silk/wool garments using standard 'archival acid-free buffered' museum folders and tissue"
+    forbid: NEVER house cyanotypes, albumen prints, chromogenic color photographs, or silk/wool protein textiles inside alkaline calcium-carbonate-buffered archival folders or matboard.
+    unless: Acidic wood-pulp papers and black-and-white silver gelatin prints on fiber-base paper benefit from 2-3% CaCO3 buffered enclosures to neutralize migrating acids.
+    instead: Use strictly unbuffered, neutral-pH (7.0-7.5, 0% CaCO3 reserve) 100% cotton rag enclosures and unbuffered tissue passing the ISO 18916 Photographic Activity Test (PAT) for cyanotypes, albumen, color prints, and protein fibers.
+    why: "Rookies treat 'acid-free buffered' as universally safer than neutral paper, unknowingly bleaching priceless Prussian blue cyanotypes and weakening historic silk fibers through alkaline hydrolysis."
+    proof: AIC Photographic Materials Group (Held et al., PMG Topics Vol. 14) & NPS Conserve O Gram 4/9 document that alkaline-buffered board (pH 8.5-9.5) hydrolyzes ferric ferrocyanide (Prussian blue) in cyanotypes into pale yellow-brown ferric oxide, yellows albumen egg-white binders, and degrades silk/wool peptide chains.
+    src: https://resources.culturalheritage.org/pmgtopics/2011-volume-fourteen/14-39_Held_etal.pdf
+  - id: ARCHIVE-185
+    subdomain: microclimate_conservation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: Stabilizing relative humidity inside vitrines housing moisture-sensitive wood, ivory, crizzled glass, or panel paintings using ProSorb or Art Sorb cassettes
+    forbid: NEVER place unconditioned oven-dried silica gel into a museum display case or size buffer mass without measuring the case air-exchange rate (ACH/ACD).
+    unless: "Desiccated bone-dry silica gel IS used intentionally inside sealed microclimates housing active chloride-corroding archaeological bronze ('bronze disease') to hold RH strictly <35%."
+    instead: Measure case leakage (target <=0.1-0.2 air changes per day via CO2/tracer decay), pre-condition high-capacity silica gel (e.g., ProSorb) in a chamber to exact target % RH (40-55% RH, or <35% for bronze disease), and install 2-4+ kg/m3 calculated via Weintraub/CCI formulas.
+    why: Dropping raw dry silica gel into a vitrine shocks hygroscopic materials past fracture strain, while under-sizing gel for an unsealed case wastes maintenance cycles and produces worse RH swings than ambient air.
+    proof: Steven Weintraub & CCI (WAAC Newsletter Vol. 23, No. 2) show unconditioned dry desiccant crashes vitrine RH below 20% cracking panel paintings/ivory, while leaky cases (>1 ACD, Thomson baseline) exhaust undersized silica gel in days, causing rapid RH cycling that accelerates glass crizzling.
+    src: https://cool.culturalheritage.org/waac/wn/wn23/wn23-2/wn23-206.html
   - id: ARCHIVE-057
     subdomain: provenance_nazi_era_screening
     tier: S
@@ -825,6 +900,36 @@ walls:
     why: Aqueous immersion alters inherent chemical/material evidence and causes differential swelling between intact cellulose fibers and brittle acid-corroded ink lines, fracturing letters directly out of the sheet during wet handling and causing irreversible substrate loss.
     proof: "Guild, Tse, and Trojan-Bedynski (2012, J.CAC 37, Canadian Conservation Institute & Library and Archives Canada) state that while Neevel's 1995 aqueous calcium phytate method stabilizes sound sheets, ICN Condition 4 brittle manuscripts with substrate loss face severe mechanical damage from wet treatment and require dry mechanical stabilization and cool dry storage instead."
     src: https://www.cac-accr.ca/wp-content/uploads/2018/12/Vol37_doc2.pdf
+  - id: ARCHIVE-182
+    subdomain: magnetic_audio_preservation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Cleaning surface grime or mold off early 20th-century 78 rpm shellac discs or attempting to silence friction squeal on vintage magnetic audio reels
+    forbid: NEVER clean shellac 78 rpm phonograph records with isopropyl alcohol, ethanol, or acetone, and NEVER spray silicone/WD-40 onto squealing magnetic tape.
+    unless: Modern PVC LP vinyl records (1948+) resist brief dilute alcohol-free or ultra-low surfactant washes, unlike shellac, Edison Diamond Discs, or acetate lacquer dubs which craze or dissolve.
+    instead: Clean shellac 78s exclusively with a 0.05% non-ionic surfactant (Tergitol 15-S-7 or 15-S-3/15-S-9) in deionized water followed by pure deionized water rinse; diagnose squealing tape for SSS vs Loss-of-Lubricant before intervention.
+    why: "Applying a standard 'vinyl record cleaner' containing alcohol to a pre-1948 shellac 78 softens and dissolves the groove modulation on contact, permanently wiping the audio signal."
+    proof: Library of Congress National Jukebox & St-Laurent (CCI/AIC) preservation protocols warn shellac is an alcohol-soluble natural resin that dissolves instantly in IPA/ethanol (destroying groove walls), while silicone oils smear across heads causing permanent spacing loss and migrate across tape packs.
+    src: https://cool.culturalheritage.org/byauth/st-laurent/care.html
+  - id: ARCHIVE-184
+    subdomain: paintings_conservation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: art_conservator
+    if: Removing yellowed dammar, mastic, or synthetic varnish layers from easel oil paintings during cleaning treatment
+    forbid: NEVER swab aged natural resin varnish off an oil painting using unbuffered pure polar solvents (acetone, ethanol) without testing paint swelling and fatty-acid leaching.
+    unless: Very old (>150-year) heavily cross-linked lead-white oil films tolerate brief controlled solvent exposures far better than 20th-century alkyd, zinc-soap, or poorly dried modern oil glazes.
+    instead: Perform UV fluorescence and cross-section stratigraphy checks, map solvent parameters via Feller/Teas testing, and use controlled low-swelling solvent mixtures, Wolbers aqueous surfactant solutions, or solvent-gels to restrict dwell time and penetration depth.
+    why: "A cotton swab that looks 'clean' may be silently stripping unpolymerized plasticizing fatty acids out of the oil paint matrix, leaving a chalky, brittle, skinned surface years after treatment."
+    proof: Nathan Stolow (JAIC 2002 / 1950s-70s studies) and Richard Wolbers (JAIC 1992) proved pure polar organic solvents rapidly swell oil paint binders—softening pigments to mechanical swab abrasion—and leach low-molecular-weight fatty acids, causing permanent film embrittlement and blanching.
+    src: https://cool.culturalheritage.org/jaic/articles/jaic41-01-005.html
   - id: ARCHIVE-045
     subdomain: archival_memory_prerequisite_eviction
     tier: A
@@ -1087,3 +1192,168 @@ walls:
     why: Moving spinning-disk hardware in a passenger vehicle exposes the sole remaining copy of a multi-year cultural asset to catastrophic mechanical shock, theft, or traffic collision before any redundant copy exists.
     proof: After the 1998 Toy Story 2 deletion wiped central servers and tape backups, Galyn Susman and Oren Jacob wrapped her home computer in blankets, strapped it into the back seat of a Volvo with seatbelts, and drove it across town with hazard lights flashing to restore the studio.
     src: https://www.independent.co.uk/arts-entertainment/films/news/lightyear-toy-story-2-deleted-b2017238.html
+  - id: ARCHIVE-176
+    subdomain: magnetic_audio_preservation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Thermally conditioning confirmed back-coated polyester magnetic tape for transfer using shop or studio heating equipment
+    forbid: NEVER bake sticky-shed magnetic tape in a kitchen oven or play the reel immediately while still warm out of the incubator.
+    unless: Emergency high-density 2-inch quad video reels may require stepped 12-24h cycles verified with an independent thermocouple inside the pack, but still require full 24h cool-down.
+    instead: Use a calibrated laboratory incubator (e.g., Fisher Isotemp) or PID-regulated dehydrator held strictly at 49-54°C (120-130°F), and allow the reel to cool slowly inside/at ambient for 24 hours before tensioning on a transport.
+    why: Thermal hysteresis in household ovens melts or blocks polyester packs, while playing a warm reel stretches the softened plastic and transfers magnetic flux between adjacent winds.
+    proof: "Richard Hess's Soft Binder Syndrome & Sticky-Shed field notes warn residential ovens overshoot setpoints by 20-40°C (causing layer-to-layer blocking and print-through), and winding warm tape stretches the softened polyester pack and locks permanent cinching stresses upon cooling."
+    src: https://richardhess.com/notes/2007/03/21/soft-binder-syndrome-and-sticky-shed-syndrome/
+  - id: ARCHIVE-181
+    subdomain: photographic_preservation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: Rehousing slides, prints, or small metal artifacts using commercial clear binder pages, vinyl pockets, or elastic office bands
+    forbid: NEVER store photographs, film negatives, or silver/copper artifacts in plasticized PVC sleeves or bundle them with vulcanized rubber bands.
+    unless: Unplasticized rigid PVC (uPVC) is marginally less volatile than soft vinyl but is still banned in contact with PAT-sensitive photographic or metallic collections.
+    instead: Select uncoated polyester (Mylar D / Melinex 516), polypropylene, or high-density polyethylene sleeves verified to pass the ISO 18916 Photographic Activity Test (PAT), and tie enclosures with unbleached cotton twill tape.
+    why: Soft vinyl sleeves turn tacky and peel away gelatin emulsions after a few years, while sulfur outgassing from a single rubber band leaves permanent yellow-brown sulfide stains across entire stacks of photographs.
+    proof: NPS Conserve O Gram 8/4 & AICCM Rubber Conservation guidelines show flexible PVC leaches phthalate plasticizers and HCl gas that fuse sleeves to emulsions, while vulcanized rubber bands release sulfur compounds that permanently tarnish silver/bronze and cause silver-mirroring on gelatin prints.
+    src: https://www.nps.gov/subjects/museums/upload/08-04_508.pdf
+  - id: ARCHIVE-183
+    subdomain: mold_remediation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: Responding to a water leak or active mold outbreak on books, archival documents, or textile collections
+    forbid: NEVER spray bleach or household fungicides on moldy paper/textiles, leave damp items sealed in plastic bags at room temperature, or assume freezing kills mold spores.
+    unless: Short-term (<4 hours) bagged containment during immediate cold-truck transit to a commercial freeze-dryer is required to stop airborne spore spread.
+    instead: Wear N95/P100 PPE and nitrile gloves, seal items in polyethylene ONLY for immediate transport to a freezer or drying station, freeze-dry or air-dry to force dormancy (<50% RH), then dry-brush and HEPA-vacuum spores inside a containment hood.
+    why: Sealing wet paper in plastic at room temperature triggers explosive fungal bloom overnight, while household bleach permanently weakens cellulose and leaves reactive salts that yellow paper years later.
+    proof: NARA & CCI Mold Remediation guidelines establish that freezing stops mycelial growth solely by forcing dormancy without killing spores (which reactivate upon warming if damp), bleach oxidizes cellulose leaving corrosive chlorides, and warm sealed bags turn into 100% RH incubators within 24-48h.
+    src: https://www.archives.gov/preservation/holdings-maintenance/mold.html
+  - id: ARCHIVE-187
+    subdomain: horological_conservation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Receiving a scratched vintage sports or dress watch (such as a vintage Rolex, Omega, or Grand Seiko) for retail display or auction cataloging.
+    forbid: NEVER buff, machine-polish, or round off vintage watch lugs, bezel edges, or between-lug serial engravings during pre-sale prep.
+    unless: Modern mass-production watches within current warranty/service cycles where factory cosmetic refurbishment does not carry a vintage unpolished premium.
+    instead: Leave original honest case metal untouched, clean grime ultrasonically only on disassembled unmounted cases, and preserve sharp factory lug chamfers and crisp circular lug holes.
+    why: Every buffing wheel pass permanently removes original steel or gold, destroying the crisp geometric transition between brushed tops and mirror chamfers that vintage collectors prize above cosmetic shininess.
+    proof: OldLuxWatch horological grading guides document that over-polishing rounds factory lug bevels into toothpick profiles, ovals lug holes, and ghosts between-lug serial numbers, cutting collector value by 30% to 50% or more.
+    src: https://oldluxwatch.com/vintage-watch-case-polishing-lugs-bevels-grading.html
+  - id: ARCHIVE-186
+    subdomain: paintings_conservation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: art_conservator
+    if: Surface-cleaning soot, finger oils, or accretions off matte paint films, historic wallpaper, gilded frames, or paper artifacts
+    forbid: "NEVER scrub unvarnished paintings, historic paper, fragile gilding, or soft stone surfaces with melamine foam ('Magic Eraser') sponges."
+    unless: Controlled micro-testing on robust modern non-porous glazed ceramic or unpainted stone substrates under magnification may evaluate suitability, never on matte paint, paper, or metal leaf.
+    instead: Use dry vulcanized rubber soot sponges (Absorene), grated vinyl erasers (Mars Plastic) rolled gently without friction over non-friable areas, or conservation-grade dry brushing away from fugitive pigments.
+    why: Melamine foam feels soft like a sponge to bare fingers, but its cured resin struts act as ultra-fine sandpaper that strips original matte sheen, abrades fragile sizing, and sheds resin residue into porous heritage surfaces.
+    proof: AIC Conservation DistList reports & materials testing confirm melamine-formaldehyde resin foam acts as a rigid micro-abrasive (~Mohs 4+ cellular network) that microscopically scratches matte paint, removes paper sizing, burnishes surfaces, and leaves formaldehyde-melamine polymer fragments embedded in pores.
+    src: https://cool.culturalheritage.org/byform/mailing-lists/cdl/2007/0235.html
+  - id: ARCHIVE-173
+    subdomain: paper_conservation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: art_conservator
+    if: Repairing torn edges, detached leaves, or weak hinges on historic paper, manuscripts, prints, or rare book bindings
+    forbid: NEVER apply household or office pressure-sensitive tape (Scotch, masking, duct) or irreversible synthetic white PVA/epoxy glues to mend historic paper, book hinges, or works on paper.
+    unless: Use heat-set or solvent-reactivated archival tissue (e.g., Klucel G in ethanol) only when water-sensitive inks or iron gall ink prohibit aqueous wheat starch paste.
+    instead: Mend tears with thin long-fiber Japanese kozo tissue feathered at the edges and reversible wheat starch paste (or dry heat-set archival tissue where aqueous paste would bleed soluble media).
+    why: Pressure-sensitive adhesives migrate into paper pores and cross-link into dark, brittle, acid-catalyzed stains that require hazardous organic solvents to remove, while cured PVA permanently fuses fibers and tears adjacent paper on flexing.
+    proof: Archives Canada Preservation Chapter 4 & CCI Notes warn rubber/acrylic PSA adhesives oxidize, cross-link, migrate deep into cellulose fibers leaving permanent translucent brown stains, and become insoluble while backing peels off; PVA cross-links into irreversible polymer films.
+    src: https://archivescanada.ca/wp-content/uploads/2022/08/RBch4_en.pdf
+  - id: ARCHIVE-174
+    subdomain: magnetic_audio_preservation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Preparing back-coated polyester magnetic tape (e.g., Ampex 406/456, Scotch 226/227, Agfa PEM 468) from the late 1960s-1990s that squeals, drags, or sheds gummy residue on guides
+    forbid: NEVER play, fast-wind, or run 1970s-1990s back-coated polyester magnetic audio or video reels suffering Sticky-Shed Syndrome BEFORE controlled thermal baking.
+    unless: Skip baking and use wet-cleaning/lubrication or tensioned cold transfer if the tape base is cellulose acetate or an unbacked Loss-of-Lubricant formulation.
+    instead: Bake verified polyester back-coated reels in a precision-calibrated lab convection oven or dehydrator at 120-130°F (49-54°C) for 4-8 hours (longer for wide/dense packs), cool 24 hours to ambient, then capture in one pass.
+    why: Hydrolyzed polyurethane binder absorbs ambient moisture and softens into an adhesive paste under capstan pressure; a single unbaked pass strips the recording layer irreversibly from the backing.
+    proof: CLIR Publication 148 & AES/Richard Hess sticky-shed protocols document that unbaked hydrolyzed polyurethane binder turns gummy at friction points, fouling tape heads/guides within seconds and permanently ripping magnetic oxide off the polyester carrier on the first pass.
+    src: https://www.loc.gov/static/programs/national-recording-preservation-plan/publications-and-reports/documents/pub148.pdf
+  - id: ARCHIVE-177
+    subdomain: exhibition_materials_chemistry
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: Building or retrofitting museum vitrines, storage cabinetry, or exhibition mounts for historic metals, archaeological alloys, shells, or silver-gelatin prints
+    forbid: NEVER house silver, lead, pewter, copper, or bronze artifacts inside unsealed raw oak, birch, or urea-formaldehyde MDF/particleboard display cases without passing Oddy testing.
+    unless: Temporary short-term loans (<2 weeks) in well-ventilated open rooms do not accumulate sealed-vitrine VOC concentrations, though barrier films (Marvelseal 360) are still used under mounts.
+    instead: Construct cases from powder-coated steel, anodized aluminum, or tempered glass with silicone-free gaskets, or screen every paint, sealant, fabric, and composite board via the 28-day 60°C Oddy Test with silver, copper, and lead coupons.
+    why: Wood acids and resin formaldehyde build to corrosive partial pressures inside closed museum vitrines, eating through metallic lead, bronze, and silver within weeks of exhibition opening.
+    proof: "British Museum / Klug Conservation Oddy Test standards (60°C, 100% RH, 28 days on Ag/Cu/Pb coupons) show unsealed oak emits high-flux acetic acid and MDF off-gasses formaldehyde/formic acid, rapidly forming powdery white basic lead carbonate ('lead disease') on lead/pewter and severe tarnish on silver."
+    src: https://www.klug-conservation.com/news/the-oddy-test-what-works-and-what-doesn-t
+  - id: ARCHIVE-188
+    subdomain: numismatic_preservation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Handling tarnished, toned, or grime-covered numismatic coins prior to third-party slabbing or auction sale.
+    forbid: NEVER wipe, polish, dip, brush, or whiz dirty or toned vintage and rare coins before submitting them for grading or appraisal.
+    unless: Low-value common bullion rounds traded strictly at melt weight with zero numismatic collector premium.
+    instead: Leave surfaces completely untouched in archival inert holders, or refer active PVC residue exclusively to professional numismatic conservation services.
+    why: Even gentle wiping with a soft cloth scores microscopic hairlines across silver and gold surfaces that grading microscopes catch instantly, permanently disqualifying the coin from straight numeric grades.
+    proof: "PCGS and Coincraft preservation standards document that cleaning creates microscopic parallel hairlines and strips original cartwheel mint luster, resulting in a 'Details / Genuine—Cleaned' designation and a 30% to 90% drop in market value."
+    src: https://www.pcgs.com/news/come-clean-about-your-coins
+  - id: ARCHIVE-178
+    subdomain: preventive_lighting_conservation
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: conservator_archivist
+    if: Installing gallery lighting or running continuous exhibition schedules for works on paper, historic textiles, botanicals, or fugitive organic pigments
+    forbid: NEVER illuminate fugitive watercolors, gouache, pastels, dyed textiles, or early color photographs above 50 lux or expose them to unfiltered UV >75 microwatts per lumen.
+    unless: Brief <5-minute high-lux photography or multispectral imaging sessions with UV/IR-filtered strobes are acceptable when logged against the annual lux-hour budget.
+    instead: Cap illuminance at <=50 lux, filter all UV below 75 uW/lm (using museum-grade UV acrylic/film), use occupancy-switched LEDs, and enforce annual exposure budgets (~50,000-150,000 lux-hours/year via 3-month rotation).
+    why: Light damage obeys total cumulative dose rather than intensity alone; leaving a 50-lux gallery dark-roomed to 200 lux burns through a 10-year fading budget in 2.5 years.
+    proof: "CCI Notes 11/2 (Storing Works on Paper) & Garry Thomson's Reciprocity Law establish that photochemical fading is cumulative and irreversible (lux x hours): fugitive dyes (cochineal, gamboge, Prussian blue, silk) show measurable delta-E color shift above 50 lux and >75 uW/lm UV."
+    src: https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/storing-works-paper.html
+  - id: ARCHIVE-190
+    subdomain: furniture_preservation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Preparing inherited or estate antique wooden furniture with aged, alligatoring, or scuffed finishes for auction or insurance appraisal.
+    forbid: NEVER strip, sand, or chemically refinish antique wood furniture to remove surface scuffs, crazing, or darkened patina before appraisal or sale.
+    unless: Twentieth-century utility or non-collectible painted DIY pieces lacking period originality where resale depends purely on functional household use.
+    instead: "Dust gently with a dry soft cloth, preserve the original accumulated 'skin' and patina intact, and consult a conservator only for structural stabilization."
+    why: Sanding removes the oxidized surface color, tool marks, and historic resin buildup that authenticate age, turning a museum-quality period piece into an uncompelling, freshly stained commodity.
+    proof: Patina-App and antique trade appraisal guides confirm that stripping original antique furniture finish down to bare wood destroys the historical surface collectors pay for, routinely wiping out more than 50% of auction value.
+    src: https://www.patina-app.com/learn/what-patina-means

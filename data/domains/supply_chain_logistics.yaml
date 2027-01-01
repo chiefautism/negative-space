@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 216
+  total: 234
   code_provable: 21
-  informal_only: 195
-  diamond_s3: 59
+  informal_only: 213
+  diamond_s3: 66
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -428,6 +428,66 @@ walls:
     why: Road crews routinely lay 2 to 4 inches of new asphalt directly over old pavement without re-surveying or re-signing the overpass above, and suspension bounce or crowned road dips reduce effective vertical clearance even further.
     proof: "FleetWorks bridge clearance analysis explains that posted signs reflect original as-built heights and rarely update after asphalt repaving overlays, turning nominal '13'8\\\"' clearances into fatal roof-peel strikes for 13'6\\\" vans."
     src: https://www.fleetworks.ai/resources/bridge-height-clearance
+  - id: OPS-265
+    subdomain: freight_brokerage_vetting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Dispatching high-value electronics, data center gear, metals, or target commodities on a brokered truckload
+    forbid: NEVER trust a green vetting-platform status alone or allow a shipper dock to load a driver whose company name, tractor markings, or CDL does not match the exact carrier on the rate confirmation.
+    unless: Drop-trailer pool program with pre-registered yard-access credentials and closed-loop dedicated fleet tractors
+    instead: Check what equipment the carrier actually operates (not just authority active status) and mandate a dock-gate match of carrier name on the BOL, driver CDL, and tractor door placards before releasing freight.
+    why: "Fraudsters buy clean authorities from non-van operators (e.g., car haulers or tow fleets) and send \"partner\" or Trojan drivers to the dock; once the dock loads a mismatched truck, the cargo disappears before a broker notices."
+    proof: In FreightWaves, TAPA Americas chair Scott Cornell linked two cases in a $110.6 million wave of reported cargo thefts to carrier verification failures where vetted carriers turned out to haul wrecked cars or unverified drivers arrived at the dock.
+    src: https://www.freightwaves.com/news/110-6-million-in-cargo-thefts-and-what-two-cases-reveal-about-carrier-vetting
+  - id: OPS-267
+    subdomain: ocean_incoterms_release
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Coordinating less-than-container-load (LCL) ocean imports from Asia or Europe where the seller offers CIF freight at $0 to $20/CBM
+    forbid: "NEVER accept an overseas supplier's suspiciously cheap or \"$0 ocean freight\" CIF quote on an LCL shipment without a binding written cap on all destination NVOCC release and CFS charges."
+    unless: "Established FCL contract where seller's CIF agreement explicitly caps DTHC at carrier tariff, bans CISF, and specifies destination free days in writing"
+    instead: "Switch the purchase order to FOB or FCA so you nominate your own destination forwarder with pre-agreed local charges, or audit the destination NVOCC agent's full D/O, DTHC, and CISF tariff before booking."
+    why: Origin forwarders subsidize the shipper with zero-margin ocean freight and split inflated destination release fees with their destination agent; once cargo sits in their CFS warehouse, the consignee has zero leverage to refuse payment.
+    proof: "FobCalc's Ningbo-to-LA LCL case arithmetic shows a $0-$20/CBM CIF quote saves ~$150-$300 at origin while the destination agent shifts kickbacks into $900-$1,600 in mandatory release/CISF/D/O fees (+$545 net loss on 2.5 CBM) before releasing cargo."
+    src: https://fobcalc.com/fob-vs-cif-hidden-destination-charges
+  - id: OPS-271
+    subdomain: reefer_cold_chain
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Preparing and loading a refrigerated container (reefer) with chilled produce or frozen goods at an ambient packing facility
+    forbid: NEVER pre-cool an empty ocean reefer container at an open warehouse dock or stuff warm field cargo with the refrigeration unit running unless docked to a sealed cold tunnel.
+    unless: Facility equipped with an inflatable airtight cold-dock seal matching warehouse temperature to container set point
+    instead: Pre-cool the cargo in cold storage to within ±1°C–2°C of the set point first, stuff rapidly with the reefer unit turned OFF (unless sealed in a cold tunnel), leave 10–15 cm below the Red Load Line, and power on only after doors seal.
+    why: Running the reefer fan while doors are open sucks warm, moist dock air straight onto the evaporator coils, frosting them solid before the container even leaves the yard and starving the T-bar floor of return airflow.
+    proof: Qingdao port 26-year reefer ops records show pre-cooling an empty box or running the unit at an open dock pulls humid ambient air across sub-zero coils, causing rapid ice buildup that chokes airflow and turns the unit into a warm box because ocean reefers only maintain temperature rather than blast-chilling.
+    src: https://www.mightyshipping.com/en/guides/reefer-container-export-guide
+  - id: OPS-273
+    subdomain: drayage_demurrage_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Drayage team recommends pre-pulling an import container off a marine terminal to beat port demurrage on Last Free Day
+    forbid: NEVER trigger a port pre-pull before Last Free Day without an already-confirmed warehouse unload appointment and a verified empty-return plan in hand.
+    unless: Port demurrage tier has escalated above combined daily yard storage + detention + chassis per diem and warehouse space opens within 48 hours
+    instead: "Check carrier per-diem detention free days and chassis daily rates against terminal demurrage tiers, and pre-pull only when warehouse receiving and empty-return capacity are scheduled within the carrier's equipment free-time window."
+    why: "Rookies reflexively pre-pull to avoid $300+/day port demurrage, only to let the box sit on a trucker's yard for two weeks racking up pre-pull fees, yard storage, chassis rental, and steamship line detention simultaneously."
+    proof: "ALS International's analysis of FMC D&D data ($15.4B collected by 9 carriers from 2020–2025) highlights that pulling a box off the terminal immediately stops demurrage but starts the detention/per-diem and chassis clocks, converting port storage into yard + equipment penalties if unloading or empty return stalls."
+    src: https://www.als-int.com/insights/posts/demurrage-detention-fmc-invoice-rules-practical-guide-2026/
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -717,6 +777,51 @@ walls:
     why: A trailer reefer unit lacks the BTU capacity to remove latent field heat from 40,000 lbs of warm freight or radiant 85°F aluminum walls, causing violent cycling, frozen top boxes, and warm core decay that receivers automatically bill to the carrier.
     proof: Astel Corp reefer ops & White and Williams refrigerated cargo claim postmortems show reefers only maintain heat equilibrium and cannot pull down 40,000 lbs of field-hot produce; without BOL pulp exceptions, carriers absorb full spoilage rejections.
     src: https://astelcorp.com/how-to-run-a-reefer-unit/
+  - id: OPS-269
+    subdomain: nvocc_lcl_consolidation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Screening new shipper bookings or preparing House/Master Bills of Lading for electronics, power tools, e-mobility, or scrap returns
+    forbid: "DO NOT pass vague commercial-invoice descriptions like \"hand tools,\" \"computer parts,\" \"plastic toys,\" or \"mobile phone accessories\" into LCL or FCL manifests without verifying whether lithium cells are packed inside."
+    unless: Repeat audited manufacturer with verified BOMs and zero lithium-cell SKUs across its product catalog
+    instead: Run keyword and HS-code screening on generic hardware descriptions, require a signed non-DG/battery-content attestation from the shipper, and pull suspect cartons for CFS visual/X-ray inspection before container stuffing.
+    why: Generic descriptions bypass carrier dangerous-goods stowage segregation and blind ship crews during fire-fighting; catching disguised batteries at the booking desk prevents thermal runaway in transit and carrier blacklisting.
+    proof: "USCG Marine Safety Alert 01-22 (cited by Steamship Mutual) documented a port-bound container of discarded lithium-ion batteries catching fire after being declared as \"computer parts,\" and WSC's Cargo Safety Program flagged \"hand tools\" hiding Li-ion batteries amid Allianz 2026 stats of a ship fire every 17 days."
+    src: https://www.worldshipping.org/news/misdeclared-dangerous-goods-remain-a-persistent-threat-to-shipping-and-supply-chainsnbsp
+  - id: OPS-275
+    subdomain: drayage_demurrage_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Receiving a demurrage or detention invoice from an ocean carrier, MTO, or NVOCC—especially following terminal shutouts, appointment shortages, or empty-return rejections
+    forbid: NEVER blindly pay an ocean carrier or marine terminal demurrage/detention invoice without auditing its issuance date and mandatory FMC 46 CFR Part 541 billing elements.
+    unless: Uncontested charge issued within 30 days containing complete Part 541 data and certifications where consignee/trucker delay caused the overstay
+    instead: Verify the invoice was issued within 30 calendar days of the last incurred charge, includes all required container/LFD/tariff-rule fields and FMC compliance certifications, and file a formal documented dispute within 30 days with terminal screenshot evidence.
+    why: Many carriers still blast incomplete or late D&D bills hoping forwarders auto-pay and pass them to importers; enforcing the 30-day rule and screenshot-backed incentive-principle disputes eliminates unlawful charges before cash leaves the account.
+    proof: "Under FMC 46 CFR Part 541 (effective 2024, detailed in ALS International's 2026 guide), carriers must issue D&D invoices within 30 calendar days with specific itemized data and a compliance certification that their own performance did not cause the delay—missing either voids the legal obligation to pay."
+    src: https://www.als-int.com/insights/posts/demurrage-detention-fmc-invoice-rules-practical-guide-2026/
+  - id: OPS-280
+    subdomain: ltl_claims_classification
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Tendering or dispatching drop-trailer or pre-sealed FTL/intermodal shipments where the driver does not count pieces at the dock
+    forbid: "NEVER release a pre-loaded \"Shipper Load and Count\" (SL&C) trailer or container without recording the bolt-seal serial number on the BOL and capturing timestamped interior load photos before doors close."
+    unless: Live-load driver-assist freight where the carrier driver physically counts every piece and signs a clean BOL without SL&C notation
+    instead: Photograph the open loaded pallet configuration, photograph the locked high-security seal number on the doors, and retain dock tally sheets and weight tickets alongside the signed BOL.
+    why: "Brokers routinely lose $20,000+ shortage disputes when a consignee opens an SL&C trailer missing two pallets because an intact seal shifts the burden of proof 100% back onto the shipper's dock records."
+    proof: "Under 49 U.S.C. § 80113 (detailed in DockSnap's SL&C guide), when cargo moves under \"Shipper Load and Count\" and arrives with an intact seal, the carrier is legally shielded from shortage claims unless the shipper proves pre-seal loading counts via dock logs and visual evidence."
+    src: https://docksnap.io/guides/shipper-load-and-count/
   - id: OPS-045
     subdomain: aviation_human_factors
     tier: B
@@ -1516,6 +1621,66 @@ walls:
     why: Double-brokering rings spoof legitimate carrier/broker MC numbers and alter pickup details; once a truck signs the BOL and rolls under a fraudulent rate con, the carrier loses legal recourse to collect from the actual shipper or master broker.
     proof: DAT Fraud & Double-Brokering bulletins document how identity-hijacked scammers re-broker spot loads using spoofed rate confirmations, leaving the hauling carrier unpaid while the legitimate broker pays the thief.
     src: https://www.dat.com/blog/fighting-together-our-mission-to-end-fraud-in-transportation-and-logistics
+  - id: OPS-268
+    subdomain: nvocc_lcl_consolidation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Accepting LCL bookings for consumer electronics, water-treatment chemicals, charcoal, or aerosols into a shared ocean consolidation box
+    forbid: NEVER consolidate LCL cargo containing batteries, oxidizers, or pool chemicals without verified IMDG declarations, UN 38.3 test summaries, and heat-dissipation stowage checks.
+    unless: Verified non-hazardous solid commodities inspected at an NVOCC CFS dock with zero battery or chemical sub-components
+    instead: Demand SDS sheets, UN 38.3 lithium test summaries, and exact chemical names pre-stuffing, and segregate or reject suspect uncertified lots before loading them into a multi-shipper master container.
+    why: To the ocean carrier, the NVOCC is the shipper of record on the Master B/L; if one fly-by-night LCL shipper hides self-heating or thermal-runaway cargo inside your box, the NVOCC eats General Average and vessel-damage claims.
+    proof: "Gard Insurance's analysis of 13 major container ship fires (12 from misdeclared cargo) documented calcium hypochlorite misdeclared as \"whitening agent\" and Li-ion cells as \"mobile phone accessories,\" generating $10M+ European waste disposal and unlimited charterer/NVOCC liability."
+    src: https://gard.no/en/insights/tackling-cargo-misdeclaration-first-line-defence-against-container-fires/
+  - id: OPS-270
+    subdomain: ocean_incoterms_release
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: "Releasing ocean cargo under Original Bills of Lading (3/3 set) or processing a shipper's request to convert an OB/L to a Telex Release"
+    forbid: NEVER issue a Telex Release or surrender Original Bills of Lading based on an unverified email instruction, and NEVER ship under Original B/L on short transit lanes without courier tracking and consignee payment alignment.
+    unless: Bank-governed Letter of Credit transaction where the negotiating bank controls physical OB/L endorsement and surrender
+    instead: Collect all 3 stamped Original Bills of Lading before authorizing a Telex Release, verify release changes via out-of-band phone call to the shipper of record, or use a non-negotiable Sea Waybill for trusted open-account moves.
+    why: Whoever holds a negotiable Original B/L holds title to the goods; releasing cargo on a spoofed email or losing paper OB/Ls in a courier bag triggers ruinous port demurrage and multi-year bank indemnity locks.
+    proof: Maritime release postmortems show lost OB/Ls freeze port pickup until the consignee posts a Letter of Indemnity backed by a Bank Guarantee of 150% to 300% of cargo value, while spoofed Telex Release emails expose the NVOCC to strict misdelivery conversion liability.
+    src: https://impresship.com/blog/telex-release
+  - id: OPS-272
+    subdomain: reefer_cold_chain
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Submitting reefer booking instructions, checking depot Pre-Trip Inspection (PTI) sheets, or reviewing driver gate-out display photos
+    forbid: DO NOT leave the fresh-air vent open on frozen cargo (≤ -18°C) or closed on respiring chilled produce (≥ -5°C), and NEVER omit explicit + or - signs and °C units on booking and depot orders.
+    unless: Controlled-Atmosphere (CA) specialized reefer unit operating under active gas-injection protocol per carrier CA instructions
+    instead: Set fresh-air vents 100% CLOSED for frozen seafood/meat and OPEN to exact CMH for chilled fruit/vegetables, and cross-verify explicit +/- signs and °C across booking, depot order, unit display photo, and B/L draft.
+    why: In chilled mode (> -5°C) the microprocessor regulates Supply Air to prevent freezing injury, while in frozen mode (< -5°C) it switches to Return Air; a single missing minus sign or inverted vent setting destroys an entire container silently mid-ocean.
+    proof: "Mighty Shipping's cold-chain claim forensics document that over one-third of ocean reefer claims stem from booking/setting errors: open vents on frozen loads ice evaporator coils and thaw cargo, while closed vents on chilled produce trap CO2 and ethylene causing asphyxiation spoilage."
+    src: https://www.mightyshipping.com/en/guides/reefer-container-export-guide
+  - id: OPS-278
+    subdomain: customs_entry_compliance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Managing US import programs experiencing tariff rate increases, AD/CVD exposure, or rising entry-summary duty volume
+    forbid: DO NOT leave a $50,000 minimum continuous customs bond unchanged after new tariffs, Section 301/232 surcharges, or volume spikes push trailing duties past $500,000.
+    unless: Low-duty importer whose trailing 12-month plus projected 12-month duties, taxes, and fees remain comfortably below $500,000
+    instead: Track trailing 12-month duties, taxes, and fees by entry summary date monthly (sizing the bond at 10% rounded up), and proactively stack a larger continuous bond with your surety before CBP issues a 15-day insufficiency notice.
+    why: "Importers mistakenly assume bonds reset cleanly on anniversary dates, but CBP's monthly rolling audit catches sudden tariff spikes mid-year; waiting for the notice leaves only 15 days to underwrite a new bond before cargo freezes at port."
+    proof: Diaz Trade Law (citing Roanoke SVP Colleen Clarke at GTE 2025) notes CBP runs monthly rolling sufficiency checks on 12-month duties/taxes/fees by entry summary date; missing the 15-day cure window after an insufficiency notice freezes ACE entries and forces costly Single Transaction Bonds on every shipment.
+    src: https://diaztradelaw.com/bond-insufficiency-notices-are-at-an-all-time-high-dont-let-this-happen-to-you/
   - id: OPS-068
     subdomain: multi_tier_material_consolidation
     tier: A
@@ -2340,6 +2505,66 @@ walls:
     why: Timber dunnage compresses, steel bundles nest deeper, and webbing stretches immediately once exposed to suspension bounce and 65 mph wind buffeting; dock-tight tie-downs routinely turn dangerously slack within 30 minutes of leaving the yard.
     proof: GhostDog Trucker field guides and 49 CFR § 392.9 load-securement rules confirm initial road vibration settles dunnage and stretches straps within miles, making the 50-mile stop essential to catch slack chains before a hard brake shifts cargo into the cab.
     src: https://www.ghostdogtrucker.com/post/first-50-miles-load-check
+  - id: OPS-266
+    subdomain: freight_brokerage_vetting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Tendered truckload requires in-transit visibility or carrier resists sharing live ELD tracking links
+    forbid: "DO NOT accept manual driver \"check-calls\" as proof of dispatch or skip matching the physical truck VIN against the carrier's Certificate of Insurance and live ELD telemetry."
+    unless: ELD-exempt pre-2000 model-year owner-operator verified in person with title/registration and direct shipper gate sign-off
+    instead: "Require direct ELD feed integration via your carrier identity platform and cross-check the active tractor VIN against the scheduled equipment on the carrier's COI prior to pickup."
+    why: Double-brokers refuse ELD links because they do not own the truck actually moving the load; verifying VIN-to-COI and live ELD pings confirms the asset at the dock belongs to the insured motor carrier.
+    proof: Highway carrier-identity postmortems show double-brokering rings mask virtual offices and shared phone/email footprints behind manual check-calls, whereas VIN-to-COI and live ELD telemetry expose unauthorized handoffs before pickup.
+    src: https://highway.com/posts/the-future-of-carrier-identity-combating-fraud-and-double-brokering-in-the-freight-industry
+  - id: OPS-274
+    subdomain: drayage_demurrage_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Managing ocean imports moving via inland rail (IPI) to Chicago, Dallas, Memphis, or other inland rail ramps
+    forbid: DO NOT assume an IPI (Interior Point Intermodal) inland rail container gets the same 4-to-5-day free time window or weekend grace rules as a coastal marine terminal.
+    unless: Store-door carrier-haulage contract with explicitly negotiated extended inland rail free days in the service contract
+    instead: "Alert the drayage carrier before vessel discharge at the port, clear customs and steamship release prior to train arrival, and dispatch pickup within the rail ramp's ~48-hour storage clock."
+    why: Inland rail ramps are built for velocity, not buffer storage; missing the 48-hour notification-to-pickup window because customs or freight release lagged at the coast traps the box under punishing daily rail storage.
+    proof: "SHIPIT's split-terminal and rail-move playbook documents that inland rail ramps enforce dramatically shorter free time (typically ~48 hours) than marine terminals and apply separate ramp storage rules, so treating rail moves as an extension of the port clock triggers immediate compounding fees."
+    src: https://www.shipit.com/post/demurrage-charges-calculation-for-split-terminal-and-rail-moves
+  - id: OPS-276
+    subdomain: drayage_demurrage_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Scheduling port drayage pickup and empty container return at congested US marine terminals
+    forbid: NEVER dispatch a drayage driver on vessel berth arrival alone or without verifying terminal yard placement, customs/carrier releases, chassis pool availability, and empty-return dual-transaction rules.
+    unless: Private wheeled-terminal operation with live API appointment sync and guaranteed bare-chassis pool on-dock
+    instead: Track actual container yard-mount availability (not vessel ETA/berth), confirm CBP/PGA + SSL release, pre-verify whether the move requires an off-site chassis split, and lock in an empty-return depot appointment or dual-transaction slot before dispatching.
+    why: "Sending a driver when the ship docks—before customs/SSL release or chassis confirmation—wastes a $250–$450 dry-run fee, burns the trucker's hours of service, and leaves you scrambling as LFD expires."
+    proof: "MoveAFreight's US drayage breakdown notes vessel berthing does not equal pickup availability—boxes require discharge, yard stacking, CBP/FDA/USDA and steamship release, and terminal gate appointments, while unverified chassis splits and empty-return shutouts generate dry-run charges and runaway per diem."
+    src: https://moveafreight.com/shipping-guides/demurrage-detention-per-diem-lfd/
+  - id: OPS-281
+    subdomain: air_cargo_hazmat
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: freight_customs_broker
+    if: Booking urgent air cargo containing standalone lithium-ion cells/packs or battery-equipped electronics through an Indirect Air Carrier (IAC) or airline cargo desk
+    forbid: "NEVER tender lithium-ion batteries (UN 3480) for air freight without verifying <=30% State of Charge, 5 kg net package weight limits, and attaching the manufacturer's UN 38.3 Test Summary before IAC drop-off."
+    unless: Non-battery mechanical cargo verified free of coin cells, backup batteries, and power banks in the packing list
+    instead: Audit IATA DGR Section IB/II thresholds, obtain the UN 38.3 Test Summary and 30% SoC declaration from the shipper before booking space, and confirm cargo-aircraft-only (CAO) routing for standalone UN 3480 cells.
+    why: Airlines physically inspect lithium shipments at the airport acceptance desk; a missing UN 38.3 PDF or >30% SoC causes an instant hard rejection, burning non-refundable air-charter/cutoff windows and airport storage fees.
+    proof: "Interworld Freight's IATA air-lithium compliance guide documents high rejection rates at IAC and airline acceptance checkpoints for missing UN 38.3 test summaries, exceeding 30% State of Charge on UN 3480, or breaching per-package net weight caps, stranding urgent shipments at airport warehouses."
+    src: https://interwf.com/blog/shipping-lithium-batteries-by-air/
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -2472,6 +2697,36 @@ walls:
     why: Drivers inside a noisy cab feel forklift impacts that mimic a final dock-plate drop; pulling forward even three feet while a 9,000-lb forklift crosses the lip sends machine and operator plunging into the dock pit.
     proof: "Dockstar Industrial and Pentalift loading-dock safety studies document fatal premature pull-away crashes where drivers misread dock thumps as 'all clear' while a forklift operator was still bridging the dock leveler."
     src: https://dockstarindustrial.com/glossary/truck-trailer-chock/
+  - id: OPS-264
+    subdomain: freight_brokerage_vetting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Onboarding a new motor carrier or tendering a spot-market truckload to an unfamiliar MC/DOT number
+    forbid: "NEVER book or tender a truckload shipment using the phone number or email domain on a dispatcher's rate confirmation or load-board reply without calling the primary telephone number on the FMCSA SAFER snapshot."
+    unless: Established contract carrier with verified EDI/API tender integration and unchanged SAFER/MCS-150 profile over 90+ days
+    instead: "Look up the carrier's MC/DOT number on FMCSA SAFER, verify no recent MCS-150 contact or address edits occurred, and place a live callback to the SAFER-listed primary phone to confirm dispatch authority."
+    why: "Hijackers and double-brokers use typosquatted domains and burner numbers while piggybacking on a clean MC's SAFER history; calling the SAFER-listed line breaks the spoof before freight leaves the dock."
+    proof: FMCSA Fraud and Identity Theft guidance documents criminals hijacking dormant or legitimate MC numbers via MCS-150 portal edits, spoofed emails, and burner VoIP dispatch lines to execute strategic cargo theft.
+    src: https://www.fmcsa.dot.gov/mission/help/broker-and-carrier-fraud-and-identity-theft
+  - id: OPS-277
+    subdomain: customs_entry_compliance
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Coordinating ocean imports bound for the United States where the overseas supplier or origin consolidator delays sending final packing/stuffing details
+    forbid: "NEVER allow an ocean container to load onto a US-bound vessel before submitting ISF \"10+2\" data, even if the supplier has not yet finalized container stuffing location and consolidator details."
+    unless: Cargo moving by air, truck, or rail, or vessel cargo exempt as Freight Remaining on Board (FROB) subject to separate carrier rules
+    instead: "Transmit the mandatory ISF \"10+2\" at least 24 hours prior to vessel lading using confirmed buyer/seller/manufacturer/HTS/B/L data, and update the final 2 elements (stuffing location and consolidator) no later than 24 hours before US arrival."
+    why: Waiting for perfect consolidator data past the 24-hour pre-lading cutoff guarantees a technical ISF violation and raises ATS inspection scores, turning a minor paperwork delay into a $5,000 claim plus a multi-thousand-dollar port exam hold.
+    proof: "CBP enforces 19 CFR Part 149 with liquidated damages up to $5,000 per violation (up to $10,000 per shipment) against the importer's bond, and late or mismatched ISFs trigger Automated Targeting System (ATS) exam holds where port demurrage continues accruing."
+    src: https://www.customsgenius.com/articles/isf-filing-penalties-cbp-late-filings-violations-enforcement
   - id: OPS-222
     subdomain: amazon_fba_replenishment_lead_time
     tier: A
@@ -2514,6 +2769,21 @@ walls:
     why: Once loose cartons are stacked onto house pallets and pushed into deep racking, it is impossible to prove whether crush damage, wet boxes, or unit shortages occurred inside the ocean container or on the 3PL warehouse floor
     proof: WarehousingCosts devanning benchmarks show a 40ft floor-loaded container takes 2-3 workers 3-6 hours ($600-$1,200+ labor, 24-48h dock-to-WMS vs WERC <3.1-3.5h best-in-class palletized); discovering shortages or crush damage days later in deep rack voids ocean/factory insurance claims
     src: https://warehousingcosts.com/guides/container-devanning-cost
+  - id: OPS-279
+    subdomain: customs_entry_compliance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: freight_customs_broker
+    if: Coordinating overseas factory packing or cross-border drayage using solid wood pallets, crates, skids, or blocking/bracing dunnage
+    forbid: NEVER load international cargo onto unmarked wooden pallets, untreated dunnage, or wood showing residual bark without verifying clear, legible IPPC ISPM-15 HT/MB stamps on two opposite sides.
+    unless: Packaging constructed exclusively of exempt manufactured wood (plywood, particleboard, OSB, veneer) or plastic/metal with zero solid wood dunnage
+    instead: Mandate factory pre-shipment photos showing legible IPPC wheat-stalk ISPM-15 stamps (country, producer ID, HT/MB code) on solid wood—or switch to exempt plywood/OSB/plastic pallets—before container sealing.
+    why: "Even a single unmarked wooden brace wedged behind compliant pallets triggers an agricultural Emergency Action Notice that forces the entire container out of the country at the importer's expense."
+    proof: CBP and USDA/APHIS (7 CFR Part 319) issue immediate Emergency Action Notices forcing full container re-exportation for non-compliant WPM or pests, plus liquidated damages up to merchandise value; FreightWaves notes CBP caps mitigation at 1–10% on 1st violation, 10–25% on 2nd, and zero mitigation for repeat offenders.
+    src: https://www.freightwaves.com/news/cbp-issues-penalty-mitigation-guidelines-for-wood-packaging-violations
   - id: OPS-225
     subdomain: 3pl_dim_weight_packaging
     tier: B

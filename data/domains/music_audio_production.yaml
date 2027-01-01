@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Music Production & Audio Mastering
 focus: Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals
 stats:
-  total: 104
+  total: 110
   code_provable: 25
-  informal_only: 79
-  diamond_s3: 23
+  informal_only: 85
+  diamond_s3: 26
 walls:
   - id: AUDIO-115
     subdomain: parallel_eq_pass_filters
@@ -165,6 +165,21 @@ walls:
     why: Even catastrophic destruction of 100k+ master tapes fails class certification when bailment duties, royalty triggers, and ownership clauses differ across thousands of bespoke contracts—forcing each artist or estate into prohibitive individual suits while leaving systemic custodial negligence unpunished.
     proof: In Soundgarden et al. v. UMG Recordings, Inc. (Case No. 2:19-cv-05449-JAK-JPR, filed June 21, 2019 for >$100 million after the 2008 UMG vault fire), U.S. District Judge John Kronstadt dismissed the class action in April 2020 because vastly different individual recording contracts prevented generalized collective claims.
     src: https://www.courthousenews.com/wp-content/uploads/2020/04/UMGsuit.pdf
+  - id: AUDIO-164
+    subdomain: violin_restoration
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Fitting or resetting a friction-wedged spruce soundpost inside an arched bowed string instrument
+    forbid: NEVER cut or wedge a violin, viola, or cello soundpost tightly during peak summer humidity without leaving seasonal winter clearance.
+    unless: Unless the instrument is kept year-round in a strictly climate-controlled 45%–50% RH studio or museum case.
+    instead: Fit the soundpost in controlled 45% RH conditions with light vertical slip tension so it stays upright under string load without distorting the arch, and keep separate slightly shorter winter vs. summer posts for players in extreme seasonal climates.
+    why: "As winter heating shrinks the instrument's ribs and drops the belly arch, an unyielding post concentrates massive downward bridge pressure onto a tiny end-grain contact circle, punching a structural crack straight through the top plate."
+    proof: Aitchison Cellos and The Strad restoration records document summer-fitted posts turning into rigid jacks as winter drying drops the spruce arch, splitting longitudinal soundpost cracks along the treble f-hole that require plate removal and an inlaid spruce soundpost patch.
+    src: https://www.aitchisoncellos.com/sound-post-cracks/
   - id: AUDIO-083
     subdomain: clipping_waveform_forensics
     tier: A
@@ -274,6 +289,36 @@ walls:
     why: Out-of-phase stereo bass drives severe vertical stylus deflection on a stereo cutting lathe, either forcing groove spacing so wide it slashes side length/level or making consumer turntable needles skip out of the record groove.
     proof: Green Lakes Pressing vinyl mastering specifications mandate mono low-end summing below 150-300 Hz because out-of-phase stereo bass causes violent vertical groove excursions that physically kick playback styli out of the groove.
     src: https://greenlakespressing.com/resources/vinyl-mastering/
+  - id: AUDIO-163
+    subdomain: fretwork_neck_geometry
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Fretting or refretting a guitar or mandolin fingerboard, especially on dense ebony or unreinforced vintage necks
+    forbid: DO NOT hammer standard barbed fretwire into tight or dense ebony/maple fret slots without gauging slot kerf and tang compression.
+    unless: Unless deliberately applying controlled tang compression to pull a forward-bowed, truss-rod-less vintage neck straight.
+    instead: Test-fit a sample fret tang in the saw kerf, open overly tight slots to match the tang width, or shave/trim fret tang barbs with a fret barber tool before seating so each fret drops in without wedging the fingerboard lengthwise.
+    why: Each oversized fret barb acts like a wedge driven into the top surface of the neck beam; summed over two octaves, the accumulated compressive stress bends the neck backward into unplayable fret buzz.
+    proof: Master luthier Dan Erlewine and StewMac fret-compression diagnostics show cumulative barbed tang wedging across 20–24 slots expands the fingerboard face lengthwise, forcing severe neck backbow that even a fully loosened single-action truss rod cannot counteract.
+    src: https://www.stewmac.com/luthier-tools-and-supplies/tools-by-job/tools-for-fretting/pullers-nippers-sizing/fret-tang-tool-set/
+  - id: AUDIO-165
+    subdomain: acoustic_lutherie
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Installing or re-attaching a pickguard onto a steel-string acoustic guitar top
+    forbid: DO NOT glue celluloid or shrink-prone plastic pickguards directly onto a bare or freshly finished acoustic spruce soundboard.
+    unless: Unless building a period-authentic museum replica where historical celluloid is specifically commissioned and isolated with removable barrier tape.
+    instead: Use dimensionally stable acrylic, polycarbonate, or Mylar-backed self-adhesive pickguards applied over cured top finish (not bare spruce), or replace curling vintage celluloid guards before they deform the soundboard.
+    why: Unlike wood, celluloid shrinks isotropically over decades; bonded directly to spruce, its contraction acts like a shrinking clamp across the grain until the softer spruce splits along the pickguard perimeter.
+    proof: StewMac and Dan Erlewine repair case studies on vintage Martin D-35 guitars show aging celluloid pickguards shrink as plasticizers off-gas, gripping the top fibers and pulling open characteristic spruce top cracks between the soundhole and bridge.
+    src: https://www.stewmac.com/video-and-ideas/online-resources/learn-about-pickguard-making-and-repair/a-shrinking-pickguard-cracks-the-guitar-top/
   - id: AUDIO-155
     subdomain: subsonic_headroom_management
     tier: B
@@ -1117,6 +1162,36 @@ walls:
     why: Small-room early reflections and close monitor proximity accelerate auditory cortex fatigue and upper-mid desensitization, causing exhausted engineers to over-brighten 3-8 kHz and over-compress dynamics.
     proof: "Bob Katz's K-System standard sanctions scaling down from 83 dB SPL (SMPTE large-room reference) to 78-79 dB SPL in small rooms, and iZotope's ear-fatigue guide confirms >80 dB SPL exposure skews treble judgment within an hour."
     src: https://www.sonorissoftware.com/the-k-system/
+  - id: AUDIO-166
+    subdomain: adhesives_joinery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Gluing acoustic guitar braces, bridges, fingerboards, or structural cleats using 192-gram strength hot hide glue
+    forbid: NEVER apply 192-gram hot hide glue to room-temperature tonewood parts or begin gluing without a rehearsed dry-run clamp sequence.
+    unless: Unless using lower-gram liquid hide glue or urea-modified hide glue specifically formulated for extended open assembly times.
+    instead: Keep the glue pot at 140°F–145°F, pre-warm wood mating faces and cauls with a heat lamp or heating pad, and rehearse every clamp placement dry so the joint closes completely within 60 seconds.
+    why: Once hot hide glue cools below its gel point, clamping simply crushes gelatinized clumps rather than pulling wood fibers into intimate protein-bond contact, guaranteeing joint failure under string tension.
+    proof: StewMac and Milligan & Higgins technical data establish that 192-gram hot hide glue has an open working time of roughly 1 to 2 minutes and gels rapidly on cool wood, causing brittle, gap-ridden cold joints if clamped after gelation begins.
+    src: https://www.stewmac.com/video-and-ideas/trade-secrets/whats-so-great-about-hide-glue/
+  - id: AUDIO-167
+    subdomain: acoustic_lutherie
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Reinforcing a repaired longitudinal spruce top or back plate crack inside an acoustic guitar or mandolin
+    forbid: NEVER glue internal crack-reinforcement cleats with the cleat grain running parallel to the acoustic soundboard crack.
+    unless: Unless executing an inlaid spline or full soundpost patch where grain must match the surrounding plate orientation.
+    instead: Re-humidify until the crack closes seamlessly, glue with hot hide glue, and orient small beveled spruce diamond cleats with their grain running perpendicular (or ~15° off-perpendicular) across the crack line.
+    why: Wood has virtually zero cross-grain tensile strength compared to longitudinal fiber strength; a parallel cleat aligns its weakest cleavage plane directly with the repaired fault line.
+    proof: Frank Ford (Frets.com) structural repair documentation demonstrates that parallel-grain cleats split right along the same stress line as the top crack, whereas perpendicular-grain cleats bridge cross-grain tension without stiffening lengthwise top vibration.
+    src: https://www.frets.com/FretsPages/Luthier/Technique/Guitar/Structural/Cracks/LG2TopCrack/lg2topcrack.html
   - id: AUDIO-037
     subdomain: loud_monitoring_ear_fatigue_bias
     tier: B
@@ -1203,6 +1278,21 @@ walls:
     why: A bumped USB cable, macOS thermal throttle, or audio buffer freeze halts a single-laptop show in dead silence; hardware failover switchers detect missed pilot tones and swap to the backup machine transparently mid-bar.
     proof: MultiTracks Playback Redundancy engineering documentation details dual-machine mirrored rigs using PlayAudio12/SW8 automatic switchers with pilot-tone / BLDS detection that hot-swap within milliseconds on any main-rig drop or crash.
     src: https://helpcenter.multitracks.com/en/articles/5413358-how-to-playback-redundancy
+  - id: AUDIO-162
+    subdomain: acoustic_lutherie
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: luthier
+    if: Gluing braces onto quarter-sawn spruce soundboards or closing an acoustic instrument body box in the lutherie shop
+    forbid: NEVER brace, box, or glue acoustic guitar or violin spruce soundboards outside a climate-controlled 40%–50% RH shop.
+    unless: Unless assembling laminated plywood student tops or carbon-fiber composite soundboards unaffected by hygroscopic shrinkage.
+    instead: Condition tonewood plates and perform all bracing and box-closing glue-ups strictly inside a dehumidified/humidified room held at 45%–47% RH (40%–50% safe window) verified by calibrated hygrometers.
+    why: Braces and linings lock the thin quarter-sawn spruce top rigidly across its width; if closed at high ambient humidity and shipped to a drier climate, cross-grain shrinkage exceeds tensile strength and splits the soundboard.
+    proof: Taylor Guitars factory build standards and StewMac repair logs document builds controlled at ~45%–47% RH (healthy range 45%–55% RH); instruments built above 55% RH routinely crack along the spruce grain near the bridge or fingerboard when exposed to <35% indoor winter heating.
+    src: https://www.taylorguitars.com/support/maintenance/using-guitar-humidifier
   - id: AUDIO-157
     subdomain: reference_track_comparison
     tier: B

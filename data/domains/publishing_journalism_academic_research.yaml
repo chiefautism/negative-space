@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Academic Research & Peer Review
 focus: HARKing, predatory journals, salami slicing, paper mills & replication crises
 stats:
-  total: 91
-  code_provable: 16
-  informal_only: 75
-  diamond_s3: 21
+  total: 109
+  code_provable: 22
+  informal_only: 87
+  diamond_s3: 25
 walls:
   - id: ACAD-095
     subdomain: statistical_inference_hypothesis_testing
@@ -80,6 +80,22 @@ walls:
     why: Over-sensitive deletion preferentially strips legitimate high-variance tails alongside any true error, artificially shrinking the residual-variance denominator and tightening confidence intervals—which makes truly parallel curves appear significantly non-parallel under an F-test.
     proof: Bryan & Segall (Quantics Biostatistics, 1,000 simulated truly parallel 6-dose × 3-replicate bioassays with one ±5σ outlier) found Studentised Residuals (|ESR|>3) deleted D>1 points in 34.1% of assays (vs 3.41% for Grubbs p<0.05), compressing Geomean(PF) from 1.81 to 1.73 and inflating F-test parallelism failures from the nominal 1% to ~6% (94.1% pass) for SR and ~12% (88.2% pass) for Grubbs.
     src: https://www.quantics.co.uk/blog/outliers-2/
+  - id: ACAD-175
+    subdomain: statistical_inference
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: academic_researcher_pi
+    if: When comparing a treatment effect across two subgroups (such as male vs. female, wild-type vs. mutant, or drug A vs. drug B) where separate within-group tests cross the 0.05 boundary differently
+    forbid: DO NOT claim two experimental groups, sexes, or conditions differ from each other merely because one achieved p < 0.05 and the other yielded p > 0.05.
+    unless: Only descriptive within-group estimates are reported with explicit disclaimers that no between-group difference was tested or claimed.
+    instead: Fit a formal interaction term (Group x Treatment) or directly compute the difference between the two estimates along with the standard error and confidence interval of that difference.
+    why: This fallacy is ubiquitous in sex-difference and genotype-interaction claims in top journals; treating dichotomous p-value crossings as proof of an interaction invents non-existent subgroup specificity.
+    proof: Gelman and Stern (2006, The American Statistician) proved algebraically and with applied examples that a swing from p = 0.03 in one group to p = 0.08 in another can occur when the difference between the two effects is statistically indistinguishable from zero (p > 0.50).
+    src: https://doi.org/10.1198/000313006X152649
   - id: ACAD-070
     subdomain: misconduct_investigation_disclosure
     tier: S
@@ -187,6 +203,21 @@ walls:
     why: "Counter-intuitively, adding a \"second source\" raises false certainty when both officials read from the same planted dossier or cite press coverage back to reporters, creating a closed feedback loop that simulates broad consensus."
     proof: "Ahead of the 2003 Iraq invasion, NYT reporter Judith Miller and officials cited defectors linked to Ahmad Chalabi's INC, then officials cited NYT articles on Sunday TV as independent WMD proof; NYT's May 2004 Editors' Note acknowledged this flawed circular reporting loop."
     src: https://universityofleeds.github.io/philtaylorpapers/pmt/exhibits/2658/boydbarret.pdf
+  - id: ACAD-171
+    subdomain: experimental_design
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When scoping a multi-year PhD dissertation or postdoc project whose viability depends on an unvalidated core biological or physical mechanism
+    forbid: DO NOT spend 12 to 18 months building custom apparatus, transgenic lines, or software pipelines before running a fast killer pilot test on the single riskiest scientific assumption.
+    unless: The infrastructure itself is the primary deliverable (e.g., a dedicated beamline or tool-building grant with independently validated physical specs).
+    instead: "Design and execute a 1-to-4 week 'crucial experiment' (Platt's strong inference) using off-the-shelf or simplified proxies to falsify the riskiest core assumption before committing to full infrastructure buildout."
+    why: Junior researchers naturally gravitate toward safe, visible engineering work like building rigs or pipelines because it feels productive, only to discover in year two that the underlying biological effect does not exist or cannot be measured at the required signal-to-noise ratio.
+    proof: "John R. Platt (1964, Science, 'Strong Inference') documented why high-velocity labs systematically enumerate alternative hypotheses and run the fastest decisive exclusion test first, rather than spending years polishing instrumentation around an unverified single hypothesis."
+    src: https://doi.org/10.1126/science.146.3642.347
   - id: ACAD-101
     subdomain: experimental_power_replication
     tier: A
@@ -244,6 +275,36 @@ walls:
     why: Restricting involuntary retractions solely to proven fabrication, falsification, or plagiarism leaves demonstrably false flagship papers—and the public myths built around them—un-retracted in the citation graph for over a decade until guidelines expand to cover fatal scientific error.
     proof: "GFAJ-1 Arsenic-Life Science Retraction (2010–2025, Little Big Science Sept 2, 2025): although two 2012 Science papers proved GFAJ-1 DNA contained phosphorus rather than arsenic, the 2010 NASA-press-conference study lacked proven intentional fraud and was only retracted 15 years later after 2019 guideline reforms permitted retraction for 'flawed science.'"
     src: https://www.lbscience.org/en/2025/09/02/the-new-life-form-that-never-was/
+  - id: ACAD-182
+    subdomain: scientific_writing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: At the start of a project and at every major quarterly lab milestone once initial pilot data exist
+    forbid: "DO NOT wait until all experimental data collection is finished in year 3 or 4 to outline the manuscript's figures, key claims, and control logic."
+    unless: Purely exploratory instrumentation debugging before any coherent experimental claim or biological/physical question has stabilized.
+    instead: "Draft and maintain a living 'Whitesides outline' containing the exact target figure panels (even as empty boxes with axes labeled) and paper claims, updating it continuously so every experiment maps directly to a needed figure or control."
+    why: Waiting until data collection ends to write the paper almost always reveals a missing control or mismatched condition after the reagents, animal cohort, or graduating student are long gone, turning a finished project into an unpublishable orphan.
+    proof: "George M. Whitesides (2004, Advanced Materials, 'Whitesides' Group: Writing a Paper') codifies building a paper outline of figures and claims before doing the bulk of the experiments—stopping labs from collecting huge piles of unpublishable data missing critical matched controls."
+    src: https://doi.org/10.1002/adma.200400767
+  - id: ACAD-183
+    subdomain: lab_management
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When a project remains trapped in persistent negative controls, unexplainable variance, or repeated falsification of its core premise across multiple rigorous attempts
+    forbid: NEVER keep a PhD student or postdoc grinding past 12 to 18 months on a stalled hypothesis solely out of sunk-cost attachment to grant aims or equipment already purchased.
+    unless: A clear, verifiable technical bug in an instrument or reagent has just been isolated and a single targeted test resolves whether the underlying biology works.
+    instead: "Establish pre-agreed go/no-go kill-switch criteria with the trainee early, and pivot decisively to either the surprising anomaly ('Point C' discovered in the cloud) or a fresh high-feasibility aim while documenting the null result."
+    why: "Trainee careers operate on rigid 2-to-5 year funding clocks; a PI who refuses to kill a dead hypothesis burns a postdoc's entire fellowship or forces a PhD student into endless extension without a first-author paper."
+    proof: "Uri Alon (2009, Molecular Cell, 'How to Choose a Good Scientific Problem') warns that clinging to the original 'Point B' despite repeated experimental barriers traps labs in unproductive misery, whereas recognizing the 'cloud' allows pivoting to the more fertile 'Point C'."
+    src: https://doi.org/10.1016/j.molcel.2009.09.013
   - id: ACAD-088
     subdomain: blind_review_anonymity
     tier: B
@@ -327,6 +388,70 @@ walls:
     why: "Because patients cannot experience the endpoint (death, or readmission before discharge) during the waiting period before qualifying as \"exposed,\" crediting that guaranteed event-free \"immortal time\" to the treated group mechanically depresses treated event rates regardless of true drug efficacy."
     proof: "Oxford CEBM (\"Immortal time bias\", citing Gail 1972 heart transplants; Suissa 2007 Pharmacoepidemiology & Drug Safety 16:241–249; Lucas et al. 2014 JAMA Surgery 149:875–877) documents how misclassifying pre-transplant wait time, pre-prescription intervals, or inpatient stays (where a 4-week stay leaves only ~2 days at risk for 30-day readmission) manufactures illusory survival and readmission benefits."
     src: https://ora.ox.ac.uk/objects/uuid:c468ddee-de0d-4f92-b5d1-21086f213444/files/r3r074v35p
+  - id: ACAD-170
+    subdomain: experimental_design
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: academic_researcher_pi
+    if: When designing a confirmatory experiment or animal/human cohort study before collecting primary data
+    forbid: NEVER run a full experimental study using legacy lab sample sizes (e.g., N = 6 to 10) without performing an a priori statistical power calculation for the smallest meaningful effect.
+    unless: The run is strictly an unpowered technical feasibility or assay-calibration pilot whose sole output is variance/protocol estimation rather than hypothesis testing.
+    instead: Run an a priori power analysis targeting at least 80% to 90% power for a realistic minimum effect size of interest, or switch to a sequential/multi-lab design if single-lab N is budget-constrained.
+    why: Underpowered studies do not merely produce false negatives; due to publication filtering at p < 0.05, any positive result that emerges from a 20%-powered study is disproportionately likely to be a false positive or a wildly exaggerated effect size that collapses on replication.
+    proof: "Button et al. (2013, Nature Reviews Neuroscience) audited 48 neuroscience meta-analyses (730 primary studies) and found a median statistical power of ~21%, demonstrating that low power both misses real effects and mathematically guarantees that 'significant' hits have severely inflated effect sizes (Winner's Curse)."
+    src: https://doi.org/10.1038/nrn3475
+  - id: ACAD-174
+    subdomain: statistical_inference
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: academic_researcher_pi
+    if: When analyzing high-dimensional neuroimaging, electrophysiology, omics, or behavioral time-series data where a subset of features or voxels must be selected for statistical testing
+    forbid: "NEVER use the same dataset both to select regions of interest, features, or event thresholds and then to run inferential hypothesis tests on that selected subset ('double dipping')."
+    unless: Selection criteria are mathematically proven to be strictly statistically independent of the test statistic under the null hypothesis (e.g., orthogonal contrasts with zero covariance).
+    instead: Define the ROI, cluster, or feature mask using an independent anatomical atlas, a separate localizer scan, or split-half / cross-validated data splits completely orthogonal to the test contrast.
+    why: Selecting variables because they pass a noise-correlated threshold in the same sample guarantees that random positive fluctuations are baked into the subsequent p-value, turning null noise into seemingly clean publication figures.
+    proof: Kriegeskorte et al. (2009, Nature Neuroscience) demonstrated that circular selection-then-testing in fMRI and electrophysiology papers produces massive false-positive significance and distorted effect sizes even when the underlying data contain pure Gaussian noise.
+    src: https://doi.org/10.1038/nn.2303
+  - id: ACAD-176
+    subdomain: statistical_inference
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: academic_researcher_pi
+    if: When collecting hierarchical or nested measurements (e.g., 40 neurons or 20 histological fields per mouse across 3 mice per group)
+    forbid: NEVER pool multiple cells, brain slices, technical wells, or repeated trials from a handful of animals or patients as independent N in a t-test or ANOVA (pseudoreplication).
+    unless: The biological unit of randomization is genuinely the individual dish or well with zero shared upstream treatment or animal origin.
+    instead: Aggregate summary statistics per independent biological unit (mouse/patient/flask) or fit a hierarchical linear mixed-effects model with biological unit as a random intercept/slope.
+    why: Cells or slices from the same animal share genetic, surgical, and physiological variance; treating technical subsamples as independent replicates fabricates statistical power out of thin air and yields irreproducible p-values.
+    proof: Stanley E. Lazic (2010, BMC Neuroscience) audited a full issue of Nature Neuroscience and found that 12% of papers definitively committed pseudoreplication and another 36% were suspected of it, inflating apparent sample size from true N=3-4 animals to N=100+ cells and collapsing p-values spuriously.
+    src: https://doi.org/10.1186/1471-2202-11-5
+  - id: ACAD-181
+    subdomain: ml_methodology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    geo: global
+    role: academic_researcher_pi
+    if: When training or benchmarking machine-learning models on scientific, clinical, genomics, or tabular cohorts
+    forbid: NEVER perform feature selection, normalization, imputation, or hyperparameter tuning across the combined dataset before splitting out the held-out test set or cross-validation folds.
+    unless: Applying strictly sample-independent transformations (such as fixed physical unit conversions or single-image deterministic resizing) that compute zero cross-sample statistics.
+    instead: Isolate the held-out test set (and group/patient/site splits so correlated samples never straddle train and test) as step zero, and fit all scalers, imputers, and feature selectors strictly inside each training fold via a pipeline object.
+    why: Computing means, variances, or top predictive genes across the whole dataset leaks test-set distribution information into training, creating illusory breakthroughs that fail catastrophically when deployed on new hospitals or future samples.
+    proof: Kapoor and Narayanan (2023, Patterns) documented data leakage across 17 scientific disciplines affecting 294 peer-reviewed ML papers, where pre-split preprocessing or non-grouped splits inflated apparent predictive accuracy before collapsing on genuine out-of-sample cohorts.
+    src: https://doi.org/10.1016/j.patter.2023.100804
   - id: ACAD-065
     subdomain: retraction_public_records_exposure
     tier: S
@@ -584,6 +709,66 @@ walls:
     why: Speed pressure during breaking news traps desks into recycling old conflict footage or amplifying crowd-sourced witch hunts that defame innocent bystanders before official forensics catch up.
     proof: "Following the April 15, 2013 Boston Marathon bombing, the New York Post ran an April 18 front-page \"BAG MEN\" cover using swept photos of 2 innocent spectators (ages 16 and 24) circulated on Reddit/4chan; both sued in June 2013, forcing an Oct 2014 settlement."
     src: https://apnews.com/general-news-07a5aa08005d49b389ad52ed611ca22f
+  - id: ACAD-166
+    subdomain: drafting_revision
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: book_editor
+    if: Drafting a full-length novel or feature screenplay and feeling dissatisfied with the opening pages while Acts 2 and 3 remain unwritten
+    forbid: NEVER endlessly rewrite and line-polish Chapter 1 or the first 15 pages twenty times before completing a messy, full first draft through to the ending.
+    unless: Delivering a commissioned studio step-outline or a contractual 10-page pilot cold-open pitch packet required before full-script greenlight.
+    instead: "Push straight through to \"The End\" on an imperfect discovery draft—leaving bracketed placeholders for broken setups—then run macro structural triage with a reverse outline before polishing sentences."
+    why: You rarely know what the story is truly arguing—or which opening scenes will become redundant once Act 3 crystallizes—until you reach the final page, making repeated Page-1 polishing both wasted labor and an avoidance trap.
+    proof: "Emma Coats (Pixar Rule #3 and #8) warns writers do not discover what a story is actually about until reaching the end and must finish before rewriting; Sol Stein (Stein on Writing) mandates macro structural triage before touching commas because polished Chapter 1 scenes often get cut entirely."
+    src: https://janefriedman.com/a-framework-for-moving-beyond-your-first-draft/
+  - id: ACAD-172
+    subdomain: mentorship_selection
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When evaluating a prospective graduate advisor or postdoctoral mentor before signing a lab rotation or offer letter
+    forbid: "NEVER accept a PhD or postdoc offer in a prestigious PI's lab based solely on publication prestige and the PI's recruitment pitch without privately interviewing current and recently departed trainees."
+    unless: "The advisor is brand-new with zero prior trainees, in which case interview trainees from the PI's own PhD/postdoc mentor lab and junior faculty peers in the same department."
+    instead: "Hold private 1-on-1 conversations (outside the PI's earshot) with at least three current trainees and one departed alum to audit real 1-on-1 meeting cadence, median time-to-graduation, first-author bottlenecks, and how failed projects are handled."
+    why: An absentee or toxic prestigious PI often delegates all day-to-day guidance, hoards manuscript sign-offs for years, or pits postdocs against each other on identical aims, trapping trainees in 7-to-8 year PhDs or zero-paper postdocs.
+    proof: "Bourne and Friedberg (2006, PLOS Computational Biology, 'Ten Simple Rules for Selecting a Postdoctoral Position') explicitly warn trainees to verify mentorship style and lab culture directly with current and former postdocs, because high-profile PIs frequently run absentee or hyper-competitive labs that stall careers."
+    src: https://doi.org/10.1371/journal.pcbi.0020121
+  - id: ACAD-178
+    subdomain: reagent_authentication
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When onboarding any cell line into the lab, expanding frozen stocks, or before starting multi-month phenotypic/drug screens
+    forbid: NEVER propagate cell lines received from a collaborator or pulled from old liquid-nitrogen dewars without running STR authentication against ICLAC/ATCC baselines and mycoplasma screening first.
+    unless: Using freshly isolated primary cells directly from a genotyped donor animal in a single-passage acute assay where cross-line passaging cannot occur.
+    instead: Quarantine incoming lines, run Short Tandem Repeat (STR) DNA profiling plus PCR mycoplasma testing upon receipt and before freezing master stocks, and cross-check line names against the ICLAC Register.
+    why: Fast-growing contaminants like HeLa silently overtake slower cultures within passages, and mycoplasma alters gene expression and drug sensitivity without clouding media, ruining entire PhD theses and forcing high-profile retractions.
+    proof: The International Cell Line Authentication Committee (ICLAC) Register v14 catalogs 608 misidentified or cross-contaminated cell lines (560 with no known authentic stock), representing decades of invalidated cancer and biomedical papers built unknowingly on HeLa or wrong-species cells.
+    src: https://www.iclac.org
+  - id: ACAD-180
+    subdomain: reagent_authentication
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When adopting a commercial antibody, small-molecule probe, or custom assay before ordering full experimental cohorts or expensive sequencing
+    forbid: DO NOT scale up a full multi-month experimental cohort on the basis of an unvalidated reagent or a pilot assay lacking knockout/siRNA specificity controls and same-plate positive/negative blanks.
+    unless: The exact antibody lot and assay kit have already been orthogonally validated (e.g., KO blot + mass-spec) in the lab for the identical tissue and fixation protocol.
+    instead: Verify antibody/probe specificity using genetic knockout or knockdown controls, confirm linear dynamic range, and lock mandatory positive controls and vehicle/reagent blanks onto every single assay plate.
+    why: Commercial antibodies frequently bind off-target proteins or vary dramatically across lot numbers; scaling up before proving specificity and plate-level control fidelity produces pristine-looking artifacts that fail external validation.
+    proof: "Begley and Ellis (2012, Nature) reported that Amgen scientists could reproduce only 6 of 53 (11%) 'landmark' preclinical cancer papers, repeatedly tracing failures to unvalidated antibodies, missing negative/positive controls, and selective 'best-run' data presentation."
+    src: https://doi.org/10.1038/483531a
   - id: ACAD-111
     subdomain: publication_bias_diagnostics
     tier: A
@@ -1004,6 +1189,36 @@ walls:
     why: Audit costs are prohibitive—reviewers rarely load raw files to rediscover which covariate swung p from 0.33 to 0.040—and without binding provenance or exhaustive variable/condition statements, dropped arms and pilot runs vanish silently from the public repository too.
     proof: "Simmons, Nelson & Simonsohn (2011, Table 3 & p. 1365) show that in Study 2, 34 undergraduates were actually assigned across three songs (\"When I'm Sixty-Four\", \"Kalimba\", and \"Hot Potato\") and answered 11 survey items, yet any norm allowing authors to redact a failed condition from the paper equally allows redacting it from the posted \"original\" dataset and materials."
     src: https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf
+  - id: ACAD-167
+    subdomain: pov_immediacy
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: book_editor
+    if: Drafting or editing third-person limited scenes containing two or more characters in the same room
+    forbid: "NEVER drift randomly between multiple characters' private thoughts within the same scene (\"head-hopping\") or leave a close-POV opening unanchored in \"default omniscience.\""
+    unless: Executing a deliberate, authoritative third-person omniscient narrator voice established consistently from Page 1 with clear transitional signals.
+    instead: "Lock every scene strictly inside one character's subjective filter until a formal scene break or chapter boundary, revealing other characters only through external behavior and dialogue."
+    why: "Mid-scene head-hopping jolts readers out of emotional immersion and destroys dramatic suspense, because tension collapses when the reader already knows every character's hidden motive simultaneously."
+    proof: "Peter Selgin on Jane Friedman's blog calls \"default omniscience\" the deadliest first-page sin (\"no point of view = no story\"); Writer's Digest and K.M. Weiland (Helping Writers Become Authors) enforce strict single-POV boundaries per scene to stop head-hopping."
+    src: https://janefriedman.com/deadliest-first-page-sin/
+  - id: ACAD-177
+    subdomain: experimental_design
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When preparing plates, RNA-seq/proteomics runs, imaging sessions, or behavioral cohorts that span multiple batches, technicians, or reagent kits
+    forbid: DO NOT process all treatment or case samples in one sequencing flow-cell, reagent lot, or run day and all controls in another.
+    unless: A fully automated single-run capacity holds the entire balanced cohort simultaneously with identical reagent lots and zero time-of-day drift.
+    instead: Randomize and balance experimental groups across every plate, batch, day, and technician in a blocked design, and record batch metadata explicitly for downstream adjustment (e.g., ComBat/SVA or mixed-model covariates).
+    why: No post-hoc normalization algorithm can rescue a study where 100% of cases were processed in Batch 1 and 100% of controls in Batch 2; the technical artifact and biological hypothesis become algebraically confounded.
+    proof: Leek et al. (2010, Nature Reviews Genetics) showed across major genomic datasets that when biological condition is collinear with processing date or reagent lot, systematic technical batch variance becomes mathematically unrecoverable from true biological signal.
+    src: https://doi.org/10.1038/nrg2825
   - id: ACAD-084
     subdomain: dual_use_ethics_review
     tier: B
@@ -1037,3 +1252,64 @@ walls:
     why: Reviewers often belong to the same elite social circles where trust is the default, while internal university committees face strong institutional incentives to protect reputation and grant funding—resulting in ignored or silenced whistleblowers until external automated audits force action.
     proof: "台灣民政府影片 (\"orz.35.The Algorithm's Mirror: How a Dropout Hacked the Academic Black Box\") detailing how PhD dropout Gang bypassed closed peer review and university committees to expose fabricated papers at elite Chinese institutions including Tongji University."
     src: https://www.youtube.com/watch?v=AKxEGNcH7n0
+  - id: ACAD-169
+    subdomain: statistical_inference
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: academic_researcher_pi
+    if: When collecting or analyzing experimental data with multiple candidate covariates, outlier definitions, or flexible sample sizes
+    forbid: DO NOT flex sample stopping rules, drop outliers ad hoc, swap covariates, or test multiple outcome metrics until a result crosses p < 0.05 without disclosing every branch.
+    unless: Every analytical choice is preregistered before data collection or all multiverse specifications are reported transparently alongside adjusted error rates.
+    instead: Lock sample-size stopping rules, outlier exclusion criteria, covariate sets, and primary endpoints in a time-stamped preregistration or Registered Report prior to unblinding data, and report all tested specifications if exploratory.
+    why: "Undisclosed researcher degrees of freedom convert pure random variation into publishable p < 0.05 results over half the time, filling a lab's pipeline with non-existent effects that waste follow-up grant years."
+    proof: Simmons, Nelson, and Simonsohn (2011, Psychological Science) proved via simulation that combining just four common undisclosed analytical freedoms (optional stopping, covariate selection, outlier removal, and outcome switching) inflates the false-positive rate from 5% to 60.7%.
+    src: https://doi.org/10.1177/0956797611417632
+  - id: ACAD-168
+    subdomain: statistical_inference
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When exploratory subgroup analyses or unexpected patterns yield p < 0.05 during data exploration
+    forbid: NEVER rewrite the introduction of a manuscript to present an exploratory post-hoc finding as an a priori prediction (HARKing) after inspecting the p-values.
+    unless: The study explicitly presents the analysis as hypothesis-generating exploratory work with an independent confirmatory replication cohort in the same paper.
+    instead: Report the confirmatory pre-registered hypothesis test separately with its exact null or mixed outcome, and label any newly discovered pattern explicitly as an exploratory post-hoc finding requiring independent replication.
+    why: Retrofitting an introduction around noise-driven discoveries hides multiple comparisons from readers and reviewers, turning Type I errors into false-positive literature claims that fail replication and trigger retractions or corrections.
+    proof: Norbert L. Kerr (1998, Personality and Social Psychology Review) formalized HARKing and showed how turning post-hoc observations into a priori hypotheses hides the true family-wise search space and renders nominal p < 0.05 thresholds statistically invalid.
+    src: https://doi.org/10.1207/s15327957pspr0203_4
+  - id: ACAD-173
+    subdomain: lab_management
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: During ongoing lab data collection, computational analysis, and especially 6 months before any trainee graduates or leaves the lab
+    forbid: DO NOT allow a PhD student, postdoc, or technician to keep primary raw data, instrument parameter files, or analysis scripts solely on a personal laptop without automated lab-server backup and runnable documentation.
+    unless: Strictly personal scratch notes that contain no primary measurements, parameter logs, or analytical transformations used in manuscripts.
+    instead: "Enforce version-controlled code repositories, immutable raw-data storage on institutional servers with standardized metadata, and a mandatory 'exit reproducibility check' where another lab member reruns the pipeline from raw files before degree sign-off."
+    why: Once a trainee defends and leaves for industry or another institution, undocumented laptop scripts break under OS/package updates and unindexed hard drives vanish, making it impossible to answer reviewer revisions or defend against misconduct inquiries.
+    proof: Wilson et al. (2017, PLOS Computational Biology) and Hassenstein and Jung (2025, PLOS Computational Biology) establish that institutional off-laptop raw data preservation, README-backed folder trees, and versioned analysis scripts are required to prevent permanent data loss when trainees depart.
+    src: https://doi.org/10.1371/journal.pcbi.1005510
+  - id: ACAD-179
+    subdomain: preclinical_rigor
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: academic_researcher_pi
+    if: When executing preclinical animal trials, pathology grading, behavioral coding, or manual microscopy quantification
+    forbid: NEVER allow the researcher who knows treatment or genotype assignments to score animal behavior, histology, tumor burden, or manual cell counts unblinded.
+    unless: Outcome extraction is 100% automated by a deterministic, locked script run uniformly across raw instrument files with zero manual ROI tuning or visual inspection.
+    instead: Use an independent colleague or coded cage/slide labels (kept in a sealed key until analysis completes) for randomized group allocation, outcome scoring, and outlier decisions.
+    why: "Even conscientious scientists unconsciously nudge ambiguous behavioral scores, adjust microscope gain, or exclude 'sick-looking' animals in ways aligned with their hypothesis, inflating apparent drug efficacy by 30% to 50% in unblinded studies."
+    proof: Landis et al. (2012, Nature, NINDS consensus) highlighted that baseline reporting of randomization and investigator blinding in preclinical animal studies hovered near single-digit percentages, directly driving systematic experimenter bias and failed clinical translation.
+    src: https://doi.org/10.1038/nature11556

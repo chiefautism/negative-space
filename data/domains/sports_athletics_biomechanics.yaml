@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Sports Science & Biomechanics
 focus: ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 stats:
-  total: 125
+  total: 129
   code_provable: 2
-  informal_only: 123
+  informal_only: 127
   diamond_s3: 22
 walls:
   - id: SPORT-051
@@ -520,6 +520,51 @@ walls:
     why: High-risk tension-side bone stress injuries worsen silently under continued impact and can progress abruptly to catastrophic displaced fracture or avascular necrosis.
     proof: "Warden et al. (JOSPT, 2014) classify femoral neck, navicular, and anterior tibial (\"dreaded black line\") injuries as high-risk tension/hypovascular BSIs prone to nonunion or complete displaced fracture, while early plain X-rays miss up to ~85% of early stress injuries."
     src: https://doi.org/10.2519/jospt.2014.5334
+  - id: SPORT-179
+    subdomain: combat_sports_nutrition
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sports_nutritionist
+    if: Guiding a wrestler, MMA fighter, boxer, or weight-class athlete through fight-week weight management
+    forbid: NEVER prescribe or permit vapor-impermeable rubber suits, prolonged sauna dehydration (>4-5% acute water loss), or diuretics to drop a weight class
+    unless: Weight management stays within gradual chronic fat loss weeks out plus modest <2-3% controlled glycogen/gut-content taper under sports-medicine oversight
+    instead: Establish a sustainable competition weight class weeks ahead via body-composition assessment, use a 48-72 hour low-residue/sodium-taper protocol without extreme thermal dehydration, and run structured post-weigh-in fluid-electrolyte-carb restoration
+    why: Extreme thermal dehydration slashes plasma volume and renal perfusion—triggering rhabdomyolysis, acute kidney injury, and hyperthermic collapse—while impairing neurocognitive baseline and cerebral cushioning, amplifying concussion severity
+    proof: CDC MMWR and PubMed (PMID 9480411) documented three 1997 US collegiate wrestler deaths from hyperthermia, acute kidney injury, and cardiac arrest using saunas and vapor-impermeable suits, prompting NCAA bans
+    src: https://pubmed.ncbi.nlm.nih.gov/9480411/
+  - id: SPORT-180
+    subdomain: sports_endocrinology
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sports_nutritionist
+    if: Managing daily fueling and body-composition targets for high-volume endurance, aesthetic, or anti-gravity athletes (male or female)
+    forbid: NEVER keep high-volume endurance or aesthetic athletes in chronic Low Energy Availability (<30 kcal/kg FFM/day) or persistent low-carbohydrate deficits to chase leanness
+    unless: Short-term, carefully periodized mild caloric deficits (<300-500 kcal/day) under sports-medicine REDs CAT-v2 monitoring with preserved peri-workout carbohydrate availability
+    instead: Periodize carbohydrate intake around training volume to match glycogen demand, screen routinely with IOC REDs CAT-v2 markers (menstrual/libido, T3/testosterone, bone stress injury), and reverse LEA by raising intake before attempting leanness
+    why: Chronic LEA—compounded specifically by low carbohydrate availability—suppresses hypothalamic-pituitary-gonadal and thyroid axes, drops bone mineral density into recurrent stress fractures, and causes progressive performance regression in both males and females
+    proof: 2023 IOC Consensus Statement on REDs (Mountjoy et al., BJSM, PMID 37752011) synthesizes >170 studies proving LEA and low carbohydrate availability impair endocrine, bone, metabolic, and performance axes in both sexes via REDs CAT-v2
+    src: https://pubmed.ncbi.nlm.nih.gov/37752011/
+  - id: SPORT-182
+    subdomain: endurance_sports_nutrition
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sports_nutritionist
+    if: Writing race-day hydration plans or evaluating a collapsed, nauseous, or confused endurance athlete post-marathon/ultra-endurance event
+    forbid: "NEVER instruct endurance athletes to \"drink as much fluid as possible\" ahead of thirst or give hypotonic fluids to a collapsed athlete without checking serum sodium"
+    unless: Confirmed hypernatremia or measurable acute body-mass loss >2-3% with intact mental status and low urine output
+    instead: Guide athletes to drink to thirst (targeting slight body-mass loss <=1-2%, never weight gain) calibrated to sweat rate, and treat symptomatic EAH encephalopathy immediately with 100 mL boluses of 3% hypertonic saline
+    why: Non-osmotic arginine vasopressin (AVP) secretion during prolonged racing impairs free-water excretion; forcing plain water or hypotonic sports drinks dilutes serum sodium <135 mmol/L, driving fatal cerebral and pulmonary edema that mimics dehydration
+    proof: 3rd International EAH Consensus Statement (Hew-Butler et al., Clin J Sport Med 2015, PMID 26102445) documents fluid overload plus non-osmotic AVP driving fatal EAH encephalopathy and mandates thirst-guided drinking and 100 mL 3% hypertonic saline boluses
+    src: https://pubmed.ncbi.nlm.nih.gov/26102445/
   - id: SPORT-047
     subdomain: impact_biomechanics_instrumentation_audit
     tier: A
@@ -1445,3 +1490,18 @@ walls:
     why: "Repetitive single-plane loading on open apophyses and immature growth plates without cross-sport neuromuscular variety causes Osgood-Schlatter, Sever's, spondylolysis, and burnout."
     proof: Jayanthi et al. (Am J Sports Med, 2015) found youth athletes training more hours per week than their age had an odds ratio of 1.59 for any injury and 2.07 for serious overuse injury, while single-sport specialization independently elevated overuse risk.
     src: https://doi.org/10.1177/1941738115598747
+  - id: SPORT-181
+    subdomain: endurance_sports_nutrition
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sports_nutritionist
+    if: Preparing an endurance athlete to consume 60-120 g/h carbohydrates (glucose:fructose hydrogels/gels), high sodium, or caffeine during competition
+    forbid: NEVER introduce high-dose carbohydrate gels (90-120 g/h), unfamiliar osmolarity mixes, or new caffeine/sodium doses for the first time on race morning
+    unless: The athlete has already systematically tested and tolerated the exact product brand, osmolarity, and hourly intake rate at race intensity in training
+    instead: "Run progressive 4-10 week \"gut training\" blocks during long race-pace sessions starting at 40-60 g/h and building to target 90-120 g/h (using 2:1 or 1:0.8 glucose:fructose blends) to upregulate SGLT1/GLUT5 transporters and gastric emptying"
+    why: During hard racing, splanchnic blood flow drops sharply; unadapted intestinal SGLT1/GLUT5 transporters cannot absorb sudden 90-120 g/h sugar loads, leaving hyperosmolar carbohydrates in the lumen to draw water and trigger cramping, vomiting, and DNF diarrhea
+    proof: Jeukendrup (Sports Med 2017, PMID 28332114) proves progressive gut training upregulates SGLT1/GLUT5 intestinal transporters, accelerates gastric emptying, and slashes race-day GI distress at 90+ g/h carbohydrate intake
+    src: https://pubmed.ncbi.nlm.nih.gov/28332114/

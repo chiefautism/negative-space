@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Pharma Manufacturing & Wet-Lab
 focus: Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain
 stats:
-  total: 121
+  total: 123
   code_provable: 1
-  informal_only: 120
+  informal_only: 122
   diamond_s3: 28
 walls:
   - id: LAB-069
@@ -1332,6 +1332,36 @@ walls:
     why: Detergent micelles compete directly with protein residues for Coomassie G-250 dye binding and raise blank absorbance nonlinearly, causing massive over- or under-loading of downstream gels and enzyme assays.
     proof: Protein assay interference studies (MDPI 2413-4155/8/7/145) document that common lysis detergents (SDS, Triton X-100, Tween-20) bind Coomassie Brilliant Blue G-250 dye, cause dye-protein precipitation/turbidity, and severely skew apparent concentrations unless BCA or matched detergent dilution is used.
     src: https://www.mdpi.com/2413-4155/8/7/145
+  - id: LAB-194
+    subdomain: bioanalytical_pk
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Collecting, centrifuging, and shipping pharmacokinetic (PK) or unstable biomarker blood draws from clinical sites to central bioanalytical labs
+    forbid: NEVER allow site phlebotomists to bypass exact time-to-centrifuge windows, excessive needle-draw vacuum, or undocumented freeze-thaw cycles on PK/biomarker specimens—or let bioanalytical labs unblind samples prematurely.
+    unless: Unless validated hemolysis-interference and benchtop-stability assays explicitly establish tolerance across the observed hemolysis index and processing delay.
+    instead: Verify site centrifuge RPM/temperature calibration and exact draw-to-freeze timestamps at SIV and early monitoring visits, reject/flag hemolyzed tubes via pre-analytical indices, and restrict bioanalytical sample unblinding solely to documented, protocol-justified cases.
+    why: Hemolysis and unlogged benchtop delays release intracellular enzymes and degrade parent drug or metabolites before freezing, distorting PK curves and dose-exposure models without triggering eCRF edit checks.
+    proof: "MDPI Pre-analytical Hemolysis Study (2023) & MHRA Bioanalysis Workshop (April 2016): pre-analytical hemolysis from improper draw/centrifugation physically interferes with bioanalytical assays and skews exposure profiles, while MHRA inspectors flag bioanalytical labs that unblind PK samples without documented protocol rationale."
+    src: https://www.mdpi.com/2075-4426/13/4/651
+  - id: LAB-193
+    subdomain: cold_chain_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_cra
+    if: Receiving, storing, or packing 2-8C biologics or refrigerated IMP shipments across depots, third-party couriers, and site pharmacies
+    forbid: NEVER dispense or administer biologic or refrigerated Investigational Medicinal Product (IMP) after a temperature excursion or allow direct contact between vials and cold-chain gel/ice packs.
+    unless: Unless pre-approved, batch-specific stability data and Mean Kinetic Temperature (MKT) / freeze-thaw tolerance studies explicitly authorize release in writing within the IRT quarantine module.
+    instead: Quarantine any excursion kit immediately in IRT until QA/stability data clear it, wrap or buffer ice/gel packs (e.g., bubble wrap or compartment dividers) to prevent freezing damage, and verify 24/7 calibrated min-max alarms before dispensing.
+    why: Both heat excursions (>48h ambient) and inadvertent freezing from direct ice-pack contact denature monoclonal antibodies and biologics, destroying potency and generating immunogenic aggregates that endanger patients and corrupt trial efficacy.
+    proof: "MHRA GCP Inspection Metrics (2011-2012, Critical IMP Finding) & MHRA Inspectorate Cold-Chain Guidance (2016): refrigerated IMP stored at room temperature beyond its 48-hour stability limit was dosed twice to a subject who deteriorated and died, while direct gel-pack contact during courier transit causes localized freezing and protein denaturation."
+    src: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/377797/GCP_INSPECTIONS_METRICS_2011-2012__final_24-03-14_.pdf
   - id: LAB-189
     subdomain: cryopreservation_tracking
     tier: B

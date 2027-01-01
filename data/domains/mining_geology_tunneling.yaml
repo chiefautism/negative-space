@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Mining, Tailings Dams & Geotech
 focus: Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence
 stats:
-  total: 70
+  total: 88
   code_provable: 21
-  informal_only: 49
-  diamond_s3: 17
+  informal_only: 67
+  diamond_s3: 23
 walls:
   - id: GEO-086
     subdomain: embankment_piping
@@ -133,6 +133,66 @@ walls:
     why: Steep drawdown cones reverse regional hydraulic gradients, pulling brackish bedrock subcrop water miles into previously potable aquifers while depressurization exsolves microbial methane from groundwater, channeling explosive gas through dewatered well casings into dwellings.
     proof: "Retsof Salt Mine, 1994-1996 (USGS OFR 2013-1174): aquifer drawdowns of 400 ft at the collapse, 110 ft at Sonyea, and 50 ft at Fowlerville (8 miles north) reversed the gradient across the Bertie Limestone subcrop, salinizing 5 Fowlerville wells (2,600-13,000 uS/cm vs 1,300 uS/cm background) and venting microbial methane into homes while thermogenic gas burned 20-ft flames until Jan 1996."
     src: https://pubs.usgs.gov/of/2013/1174/pdf/ofr2013-1174.pdf
+  - id: GEO-125
+    subdomain: gnss_rtk_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Setting GNSS base stations or shooting rover check points adjacent to steel-clad mine buildings, heavy equipment, or urban glass canyons
+    forbid: "NEVER trust an RTK GNSS \"FIXED\" indicator near reflective metal roofs, chain-link fences, glass facades, water, or haul trucks without re-observing after satellite geometry shifts."
+    unless: Open-sky static occupation post-processed with multi-hour carrier-phase baselines and inspected loop closures.
+    instead: Keep base and rover antennas clear of reflective planes, inspect PDOP and repeatability across two independent observations separated by 20–30 minutes (or reset ambiguities between shots), and verify against an optical total-station control tie.
+    why: "Multipath reflections fool the receiver's integer-ambiguity resolver into locking onto a false cycle phase, stubbornly displaying a confident \"FIXED\" green status while coordinates sit off by centimeters to meters."
+    proof: "RTKSurvey & Fixposition GNSS field guides: reflected signals off metal roofs, fences, or glass corrupt carrier-phase integer ambiguity resolution, locking a false \"FIXED\" status shifted by centimeters to meters."
+    src: https://www.rtksurvey.com/blog/gnss-rtk-multipath-error/
+  - id: GEO-132
+    subdomain: borehole_instrumentation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Tremie-grouting deep instrumentation boreholes or attempting to kill flowing artesian water pressure through weak confining clays or fractured rock
+    forbid: NEVER pump dense cement-bentonite tremie grout at excessive head or pressure when sealing piezometers or controlling artesian boreholes without checking formation overburden gradient.
+    unless: Shallow boreholes in competent unfractured rock where full-column grout hydrostatic pressure sits safely below minimum principal rock stress.
+    instead: Stage-grout in controlled lifts, limit grout slurry density and pump pressure below minimum overburden/fracture stress, and use inflatable packers or polymer-weighted kill fluids before cementing artesian zones.
+    why: A tall column of wet grout weighs far more than water; blasting it down a tremie to fight artesian flow splits the formation sideways, permanently ruining the seal and creating an uncontrolled surface blowout.
+    proof: "BCGWA artesian well control & Mikkelsen/Green fully-grouted piezometer papers: excessive hydrostatic grout head or pump pressure hydraulically fractures (\"fracs out\") weak strata, blowing grout and pressurized water around the casing or into adjacent aquifers."
+    src: https://www.bcgwa.org/flowing-artesian-water-well-control-methods/
+  - id: GEO-136
+    subdomain: underground_ground_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mining_engineer
+    if: Installing resin-grouted rebar bolts in wet, oversized, or fractured roof strata, or using cold/aged resin cartridges
+    forbid: NEVER assume a spun resin roof bolt is properly anchored solely because the nut torqued up cleanly without verifying spin/hold times, cartridge condition, annulus size, and pull-test capacity.
+    unless: Mechanical expansion-shell or frictional split-set bolts that do not use plastic-encapsulated resin cartridges (still subject to pull-test verification).
+    instead: Enforce exact manufacturer spin-and-hold timing, match bit-to-bolt annulus tolerance, discard stiff/expired cartridges, and run systematic hydraulic pull tests (plus overcore/borescope checks where gloving is suspected) to confirm rated anchorage.
+    why: Because friction at the plate or partial resin at the collar still lets the nut torque up, a gloved bolt looks completely installed on the face while hanging almost zero load in the roof strata.
+    proof: "Jennmar / Coal2012 paper & NIOSH/CDC roof support research: incomplete plastic-film shredding wraps the rebar in an unmixed sheath (\"gloving\"), slashing load-transfer capacity by up to 90% even when initial nut torque reads normal."
+    src: https://www.jennmar.com.au/assets/Uploads/Documents/Technical-Papers/P-Craig-Addressing-Resin-Loss-and-Gloving-in-Coal-Roof-Coal2012.pdf
+  - id: GEO-137
+    subdomain: underground_ground_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mining_engineer
+    if: Drilling advance probe holes or relief holes to drain flooded shafts, old goaf workings, or blocked raisebores prior to mining breakthrough
+    forbid: NEVER assume a drainage or relief borehole into flooded workings has emptied the hazard merely because water flow at the collar suddenly stops.
+    unless: Direct physical survey or verified pressure-zero measurement from multiple spaced probe holes confirming the entire void is dry and open to atmosphere.
+    instead: Track cumulative drained water volume against surveyed void volume, verify pressure via calibrated collar gauges/borehole cameras, and maintain strict down-gradient exclusion zones until physical void verification confirms full drainage.
+    why: A plugged drain hole mimics a drained void at the collar; once miners cut or blast into the rock face, the mud plug blows out and unleashes a fatal high-pressure mud and water inrush.
+    proof: "Queensland RSHQ Safety Alert (Inrush from Raisebore Hole / Ventilation Shaft): clay, mud, or rockfall frequently plugs drainage holes mid-drain, halting collar flow while trapping massive pressurized water heads behind a false sense of security."
+    src: https://www.rshq.qld.gov.au/safety-and-health-alerts/mines/inrush-from-raisebore-hole
   - id: GEO-068
     subdomain: seismic_soil_liquefaction_mechanisms
     tier: A
@@ -203,6 +263,36 @@ walls:
     why: Drilling water circulation across the transition from low-permeability berm fill into loose contractive tailings can lose return pressure, wash out fines, collapse the borehole around drill rods, and trigger localized mudflow piping that destabilizes the exact toe zone intended for reinforcement.
     proof: "Feijao Dam I Expert Panel Report (Dec 2019): on June 11, 2018, drilling Deep Horizontal Drain DHP 15 to 83 m through the Starter Dam toe caused borehole pressure loss across the berm-tailings interface, loss of water recirculation, borehole collapse trapping the drill rod, mudflow of fines, and seepage 15 m away near the spillway, forcing grouting and abandonment."
     src: https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf
+  - id: GEO-131
+    subdomain: borehole_instrumentation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Preparing vibrating wire piezometers for installation in low-permeability clay, dam cores, or slope-stability boreholes
+    forbid: NEVER lower a vibrating wire piezometer (VWP) downhole with a dry or hand-wetted porous filter stone or allow air pockets inside the diaphragm cavity.
+    unless: High-air-entry ceramic tips specifically installed dry by manufacturer protocol to measure negative matric suction in unsaturated vadose soils.
+    instead: Submerge and de-air the filter tip and sensor cavity in boiled or vacuum-chambered de-aired water, keep the tip submerged in a water-filled bag until borehole insertion, and verify rapid pressure response before grouting.
+    why: A single trapped air bubble inside the porous stone delays real pore-pressure spikes during rapid drawdown or embankment loading and expands/contracts with ambient temperature to fake piezometric drift.
+    proof: "Geokon Model 4500 Installation Manual & Monitel VWP guide: trapped air is compressible while pore water is incompressible, creating a pneumatic cushion that dampens transient pressure spikes and causes temperature/barometric drift."
+    src: https://www.geokon.com/content/manuals/4500/topics/04_installation.htm
+  - id: GEO-134
+    subdomain: borehole_trajectory
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Measuring downhole borehole trajectory (dip and azimuth) for ore-reserve modeling, raisebore pilot holes, or freeze-pipe alignment in magnetic geology or steel-supported mines
+    forbid: NEVER accept compass-based magnetic downhole borehole survey azimuths inside steel drill rods, near underground steel mesh/rails, or inside magnetite-bearing ore.
+    unless: Open uncased hole in verified non-magnetic host rock surveyed at least 15–20 m away from steel rods and infrastructure with magnetometer total-field QC passing.
+    instead: Run a True North-seeking gyroscopic survey tool (or pull magnetic cameras well into certified non-magnetic rods outside magnetic anomalies) and cross-check collar azimuth against surface/underground optical control.
+    why: Downhole magnetic tools can log smooth, plausible-looking dogleg curves that are systematically pulled off-azimuth by nearby steel or magnetite, misplacing million-dollar stope intersections or freeze curtains.
+    proof: "SPTAB gyro survey QC technical guide: iron-rich ore (magnetite/BIF), underground steel arches/rails, and steel drill strings warp Earth's magnetic vector, corrupting magnetic compass azimuths and causing missed targets or raisebore breakthroughs."
+    src: https://sptab.com/importance-of-using-the-right-gyro-survey-tools-for-quality-control/
   - id: GEO-090
     subdomain: tailings_static_liquefaction
     tier: S
@@ -579,6 +669,51 @@ walls:
     why: Viscous halite creeps plastically into flooded cavities for centuries, displacing 1.20-density saturated brine (10x seawater salinity) upward through rubble chimneys and carbonate fracture zones into potable aquifers; density stratification in unpurged wells masks rising plumes for years.
     proof: "Retsof Salt Mine, 1996-2013 (USGS OFR 2013-1174): after flooding finished Jan 15, 1996 with 16 billion gal of saturated brine, plastic halite \"mine squeeze\" pushed ~25-70 gpm of brine upward through rubble chimneys; early salinity spikes were dismissed until improved 2002 sampling confirmed upward migration, requiring $1M/yr desalination pumping to mitigate up to 13 billion gal of displaced brine risk."
     src: https://pubs.usgs.gov/of/2013/1174/pdf/ofr2013-1174.pdf
+  - id: GEO-121
+    subdomain: construction_staking
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Establishing construction layout control for spans exceeding ~100 m using GNSS grid coordinates alongside total-station ground measurements
+    forbid: NEVER stake large bridges, steel anchor bolts, or building footprints using raw State Plane or UTM grid coordinates without applying the project Combined Scale Factor around a local control origin.
+    unless: Local tangent plane or flat-site coordinate systems already reduced to ground at site elevation with CSF = 1.000000 documented.
+    instead: Compute and lock the project Combined Scale Factor (grid scale factor x elevation factor) anchored to a designated local control monument, and explicitly stamp Grid vs Ground on every control sheet and CAD file.
+    why: Map projections flatten the ellipsoid onto a mathematical grid that differs systematically from physical surface distances by 10 to 100+ ppm; ignoring CSF causes prefabricated steel and precast girders to miss anchor bolts by decimeters.
+    proof: "xyHt / EJ Surveying scale-factor technical notes: a 300 ppm CSF offset (CSF = 0.99970) over a 1,000-ft bridge shifts layout by 0.30 ft (~3.6 in / ~0.9 dm), while scaling around (0,0) instead of a site monument shifts coordinates by hundreds of feet."
+    src: https://www.xyht.com/surveying/transformation-of-observations-part-3/
+  - id: GEO-129
+    subdomain: geotechnical_drilling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Advancing cased boreholes below the phreatic surface in cohesionless or soft cohesive soils prior to driving an SPT split-spoon or Shelby tube
+    forbid: NEVER bail water out of drill casing below the groundwater table in saturated sands, silts, or soft clays before taking a Standard Penetration Test (SPT) or undisturbed sample.
+    unless: Dry unsaturated formations well above the regional and perched water tables verified during drilling.
+    instead: Keep the borehole and casing topped up with water or weighted drilling mud above the external groundwater level at all times (especially while pulling rods), and use mud rotary cleaning rather than dry bailing.
+    why: Swabbing or bailing lowers pressure at the bit below external groundwater head, sucking disturbed quick-sand up into the casing and fooling geotechnical designers into over-designing or misjudging liquefaction risk.
+    proof: "FERC Engineering Guidelines for Geotechnical Investigations: dropping internal fluid head below external pore pressure triggers upward base/casing heave (\"quick\" boiling), loosening in-situ soil so SPT N-values read artificially low."
+    src: https://www.ferc.gov/sites/default/files/2020-04/guidelines.pdf
+  - id: GEO-133
+    subdomain: diamond_core_drilling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Observing mud/water return suddenly drop or vanish at the collar while diamond core drilling through faulted, vuggy, or fractured ground
+    forbid: NEVER keep pushing bit weight and rotation after sudden drilling-fluid circulation loss in fractured rock without pulling off bottom and conditioning the hole.
+    unless: Intentional air-flush or dry-auger sampling above the water table designed without liquid circulation.
+    instead: Immediately stop advancing, lift the bit off bottom while maintaining rotation/circulation, pump lost-circulation polymer pills or cement plugs to seal the thief zone, and never drill dry.
+    why: Cuttings suspended in the borehole drop instantaneously around the coupling shoulders the moment upward fluid velocity ceases, locking hundreds of meters of rods before the driller realizes the bit is running dry.
+    proof: "CQTopGeo fractured-ground diamond drilling guide: without fluid return, cuttings settle and pack around the slim wireline annulus while the bit overheats/burns and fractured walls cave, permanently sticking the drill string."
+    src: https://www.cqtopgeo.com/info/how-fractured-ground-conditions-affect-diamond-37023729.html
   - id: GEO-061
     subdomain: hybrid_fem_mpm_tailings_runout
     tier: A
@@ -788,6 +923,36 @@ walls:
     why: Freshwater lake inflow through even a 14-in borehole rapidly dissolves surrounding halite walls exponentially, converting the puncture into a widening vortex that swallows surface rigs, barges, and lakeside land while reversing connecting canals.
     proof: "Lake Peigneur / Jefferson Island Salt Mine, Nov 20, 1980 (Louisiana Endowment for the Humanities / 64 Parishes): Texaco and Wilson Brothers mis-triangulated a State Lease 124 rig and punctured the Diamond Crystal salt mine, draining the 10-ft freshwater lake into a 150-ft waterfall, reversing the Delcambre Canal, swallowing 65 acres, and driving $45M + $12M legal settlements."
     src: https://64parishes.org/entry/lake-peigneur-drilling-accident
+  - id: GEO-123
+    subdomain: edm_optical_survey
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Swapping prism poles, mini-prisms, or 360-degree targets between different total-station brands or crews on an active jobsite
+    forbid: NEVER mix corner-cube prisms across manufacturers or accept default EDM prism constants without verifying both the glass housing offset and data-collector settings.
+    unless: Reflectorless (DR) shots taken directly to a flat surface where prism constant is explicitly set to 0 mm.
+    instead: Standardize one prism brand per crew or tape-label the exact absolute offset onto every target, and verify over a known calibrated baseline that the total station and data collector are not double-applying or mismatching the constant.
+    why: Light slows and refracts inside corner-cube glass so the optical reflection plane does not match the plumb center; a wrong constant looks like clean repeatable precision while shifting every radial distance by centimeters.
+    proof: "Geomatics.cc prism-constant technical reference: standard Seco/Trimble offsets use 0 mm or -30 mm whereas Leica's absolute convention equates to +34.4 mm; mismatching them injects a systematic 30 mm to 64.4 mm distance error on every shot."
+    src: https://geomatics.cc/articles/prism-constants-in-survey-targets-explained-259
+  - id: GEO-130
+    subdomain: geotechnical_drilling
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: surveyor_mining_driller
+    if: Logging SPT N-values from different drill rigs or hammer mechanisms for bearing capacity, pile design, or liquefaction evaluation
+    forbid: NEVER equate raw SPT blow counts across uncalibrated donut, safety, or automatic trip hammers without applying measured Energy Transfer Ratio (N60) corrections.
+    unless: Exploratory grab sampling where SPT N-values are not used for structural or liquefaction engineering correlations.
+    instead: "Calibrate each rig's hammer annually with an instrumented rod (strain gauges + accelerometers via PDA) to measure actual delivered kinetic energy ratio (ER) and normalize all blow counts to N60."
+    why: An efficient automatic hammer drives the split-spoon with far more energy per blow than a rope-and-cathead safety hammer, producing lower raw N-counts in the exact same soil stratum.
+    proof: "DiamondDrillGeo SPT N60 technical guide: hammer efficiencies vary widely across safety, donut, and automatic hammers relative to theoretical mgh energy, skewing raw blow counts by 30% to over 50% if uncalibrated."
+    src: https://www.diamonddrillgeo.com/en/post/spt-energy-n60-and-hammer-efficiency
   - id: GEO-104
     subdomain: deep_excavation_support
     tier: B
@@ -799,3 +964,108 @@ walls:
     why: Bypassing an obstructed grab panel leaves a localized unsealed hydraulic window in the diaphragm wall; under dewatering gradients, groundwater jets through the gap and progressively pipes fine sand out from beneath adjacent foundations until an unseen subterranean cavity triggers sudden building collapse.
     proof: "ENR Forensic Trial Report on Cologne Historical Archive Collapse (March 3, 2009): Prosecutors linked the collapse into the 26 m deep North-South subway excavation pit to faulty construction of a diaphragm wall panel allowing groundwater piping beneath the 6-story archive, killing 2 and causing ~$1.1 billion in structural and archival damage."
     src: https://www.enr.com/articles/43934-trial-begins-in-2009-fatal-collapse-in-cologne-germany
+  - id: GEO-124
+    subdomain: edm_optical_survey
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Observing long-range EDM baselines (>300 m) inside heated/ventilated tunnels, shafts, or across steep portal-to-heading elevation and thermal gradients
+    forbid: NEVER run long underground tunnel or deep-excavation EDM traverses using morning portal atmospheric settings without updating temperature and barometric pressure ppm corrections at the heading.
+    unless: Short non-control detail shots under 50 m where 10–20 ppm equates to sub-millimeter error well below stake tolerance.
+    instead: Measure true air temperature and unadjusted station barometric pressure at both instrument and prism ends, average them, and update the instrument atmospheric ppm correction before recording precision control shots.
+    why: EDM carrier-wave velocity depends on air refractive index; pressurized tunnel ventilation, diesel exhaust heat, and elevation drops shift air density enough to skew breakthrough alignments over multi-kilometer drives.
+    proof: "EDM surveying physics standard (StenoTest technical reference): every +/-1 deg C temperature error or +/-3 hPa (~2.5 mmHg) barometric pressure error introduces ~1 ppm distance error (~1 mm per km), which compounds in hot/pressurized headings."
+    src: https://stenotest.com/wbpsc-sub-surveyor/study/modern-surveying/electromagnetic-distance-measurement-edm
+  - id: GEO-127
+    subdomain: gnss_rtk_control
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Capturing control points, curb lines, or anchor-bolt checks with a GNSS rover pole or total-station prism rod in gusty wind or uneven terrain
+    forbid: NEVER hand-hold an unbraced 2 m survey pole in wind or rely on an uninitialized IMU tilt sensor when shooting control monuments or tight concrete forms.
+    unless: Rough topographic ground-shot grids where 15 cm horizontal tolerance is explicitly acceptable.
+    instead: Use a bipod/tripod for control shots, verify circular level bubble calibration daily, and run the full IMU figure-eight/walk initialization check before trusting tilt-compensated measurements.
+    why: The antenna measures its own phase center two meters in the air rather than the rod tip on the ground; rushed single-hand holds or drifted IMU bias turn sub-centimeter GNSS precision into decimeter error.
+    proof: "OTI CGS RTK troubleshooting guide: leaning a standard 2 m survey pole by just 2 to 3 degrees off vertical introduces a 10 cm to 30 cm horizontal positional shift at the pole tip even under a clean RTK fix."
+    src: https://www.oticgs.com/blog/why-does-my-coordinates-keep-shifting-even-with-rtk-fix
+  - id: GEO-122
+    subdomain: construction_staking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Setting up a total station over an occupied control hub and sighting a backsight monument before laying out structural points
+    forbid: NEVER begin production stakeout or traverse foresights from a total-station backsight setup without shooting an independent check point, especially off a short (<30 m) backsight.
+    unless: Resection setup using three or more geometrically well-distributed known control targets with inspected residuals within tolerance.
+    instead: Select the longest stable backsight sightline available, turn an immediate check-shot onto a third independent control monument (and measure Face 1 / Face 2 for tight control), and verify zero horizontal/vertical closure blunder before driving stakes.
+    why: A single backsight offers zero geometric redundancy; a disturbed pin, transposed point ID, or small centering error over a short baseline silently rotates every downstream layout point on site.
+    proof: "SkipperTech & MTMPRE total-station field guides: even a few arcseconds of angular or centering error on a 20–30 m short backsight, or occupying/sighting a disturbed pin, propagates linearly downrange and rotates the entire survey network."
+    src: https://www.skippertech.com/increase-accuracy-total-station-survey/
+  - id: GEO-126
+    subdomain: gnss_rtk_control
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: land_surveyor
+    if: Creating a new GNSS survey job or importing control elevations for drainage, pipe invert, or foundation excavation grading
+    forbid: NEVER deliver or grade-stake RTK GNSS elevations without confirming that the exact project geoid model (not raw ellipsoidal height or a superseded geoid version) is active in the job file.
+    unless: Site-calibrated localized vertical plane tied directly to leveled site benchmarks across a small flat pad where geoid slope is absorbed.
+    instead: Explicitly load the specified local geoid file (e.g., GEOID18/CGVD2013), verify vertical residuals on at least two published benchmarks with known orthometric elevations, and check that residual offsets match millimeter-to-centimeter tolerance.
+    why: Horizontal X/Y coordinates look completely normal when the geoid is missing or mismatched, allowing an operator to grade an entire sewer invert or foundation pad to the wrong datum before anyone checks a benchmark.
+    proof: "Bench Mark GNSS field error guide: raw GNSS yields mathematical ellipsoidal height (h) rather than mean-sea-level orthometric height (H); omitting the geoid shifts elevations by tens of meters of local undulation while horizontal X/Y stays clean."
+    src: https://bench-mark.ca/common-gnss-mistakes/
+  - id: GEO-128
+    subdomain: utility_daylighting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: surveyor_mining_driller
+    if: Positioning a geotechnical drill rig or excavator within 24 inches of the outer edges of painted or flagged 811 utility marks
+    forbid: NEVER spin a hollow-stem auger, solid-flight auger, or core bit inside the 18-to-24-inch 811 painted utility tolerance zone without physically exposing the line first.
+    unless: Written utility-owner confirmation that the line is de-energized, abandoned, and physically severed outside the borehole footprint.
+    instead: Require non-destructive hydrovac potholing or careful hand-digging to visually daylight the exact horizontal alignment and depth of every marked conduit before advancing mechanical augers.
+    why: Surface paint marks only approximate the center of an underground pipe or cable; an auger touching the outer edge of a pressurized gas main or trunk fiber inside the tolerance zone causes catastrophic rupture.
+    proof: "Prieto Engineering & Miss Utility 811 tolerance-zone standards: locate paint carries a statutory 18 to 24 inch buffer on each side of the utility's outer wall because EM toning and GPR depth estimates drift near parallel pipes and conductive soils."
+    src: https://www.prietoengineering.com/blog/hydrovac-potholing-24-inch-tolerance-zone-california
+  - id: GEO-135
+    subdomain: underground_ground_control
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mining_engineer
+    if: "Examining and scaling (\"barring down\") fractured roof, face, and rib rock after blasting or wet freeze-thaw shifts in an underground mine or tunnel"
+    forbid: NEVER step past the last row of permanent roof bolts or unset ATRS canopy to bar down loose slabs or sound the back in a freshly blasted underground heading.
+    unless: Fully automated remote-controlled mechanical scaler operating with all personnel outside the unsupported fall-line zone.
+    instead: Stand firmly under permanently supported ground (or inside a certified mechanical scaler cab / set ATRS), use a properly sized scaling bar to work from supported toward unsupported rock, and maintain clear unobstructed footing to retreat.
+    why: "Fresh blast vibrations and groundwater seepage detach cantilevered wedges that break silently or pull adjacent slabs down along unseen joint planes right over the scaler's head."
+    proof: "WorkSafe WA Underground Barring Down & Scaling Guideline & MSHA Roof/Rib Safety Alerts: roof and rib falls remain a top cause of underground fatalities, frequently striking miners who advance under unbolted backs to reach loose drummy slabs."
+    src: https://www.worksafe.wa.gov.au/system/files/documents/2025-02/MSH_G_UGBarringDownAndScaling.pdf
+  - id: GEO-138
+    subdomain: drill_and_blast
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mining_engineer
+    if: Marking and collaring the next round of development blast holes on an underground rock face after mucking and scaling
+    forbid: NEVER drill into blast-hole bootlegs (butt remnants) on a newly scaled underground face or spray shotcrete over an unwashed face before mapping and clearing every bootleg.
+    unless: Open-cut surface bench drilling on virgin unblasted rock where no prior blast round was ever fired.
+    instead: High-pressure wash the entire face, visually inspect and plug/paint-circle every bootleg remnant, check for unexploded emulsion/detonators, and collar every new hole safely clear of any bootleg trajectory.
+    why: Cut-off holes and wet emulsion misfires frequently leave live explosive in the bottom few decimeters of a bootleg; drilling into or parallel to an unwashed bootleg causes sympathetic detonation at the jumbo face.
+    proof: "Queensland RSHQ Explosives Safety Alert (\"Drill rig bored into explosives\"): undetected unexploded charges left inside blast-hole bootlegs or concealed behind rock/shotcrete detonate violently on drill-bit impact."
+    src: https://www.rshq.qld.gov.au/safety-and-health-alerts/explosives/drill-rig-bored-into-explosives

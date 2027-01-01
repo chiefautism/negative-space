@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Nutrition & Drug Interactions
 focus: Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals
 stats:
-  total: 79
+  total: 91
   code_provable: 0
-  informal_only: 79
-  diamond_s3: 17
+  informal_only: 91
+  diamond_s3: 22
 walls:
   - id: NUTR-050
     subdomain: topical_miconazole_warfarin_cyp2c9
@@ -184,6 +184,36 @@ walls:
     why: Exercise-generated reactive oxygen species (ROS) act as mandatory upstream redox signaling triggers for MAPK1 and PGC-1alpha transcription; scavenging them with high-dose exogenous vitamins silences cellular mitochondrial biogenesis while masking the molecular deficit behind normal short-term VO2max tests.
     proof: Paulsen et al. (2014, J Physiol 11-wk double-blind RCT, n=54, PMID 24492839) found daily 1,000 mg Vitamin C + 235 mg Vitamin E blunted vastus lateralis mitochondrial biogenesis markers COX4 (-13% vs +59% placebo) and PGC-1alpha (-13% vs +19% placebo, p<=0.03) plus MAPK1 and CDC42 mRNA, even though short-term VO2max rose similarly (+8% vs +8%).
     src: https://pubmed.ncbi.nlm.nih.gov/24492839/
+  - id: NUTR-159
+    subdomain: gastrointestinal_nutrition
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Managing dehydration and high stoma output (>1.5-2.0 L/day) in a patient with Short Bowel Syndrome (SBS) or an end-jejunostomy/high-output ileostomy
+    forbid: NEVER tell a high-output short-bowel or end-jejunostomy patient to drink more plain water, tea, coffee, or juice to fix dehydration
+    unless: Patient retains an intact colon in continuity capable of net free-water absorption and stoma/stool output is <1 L/day
+    instead: "Restrict hypotonic plain fluids to <500-1000 mL/day and have the patient sip isotonic glucose-sodium Oral Rehydration Solution (WHO or St. Mark's ORS) steadily throughout the day"
+    why: Without a colon, drinking hypotonic fluid pulls plasma sodium and water into the gut lumen down an osmotic gradient, paradoxically accelerating stoma losses, hypovolemia, and hypomagnesemia; ORS exploits SGLT1 sodium-glucose cotransport to drive net absorption
+    proof: AGA Patient Center guidance on Short Bowel Syndrome ORS establishes that hypotonic fluids worsen jejunostomy output via luminal sodium efflux while isotonic glucose-sodium ORS drives active SGLT1 cotransport absorption
+    src: https://patient.gastro.org/short-bowel-syndrome-sbs-oral-rehydration-solutions/
+  - id: NUTR-165
+    subdomain: micronutrient_diagnostics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: clinical_dietitian
+    if: Taking a nutrition/supplement history or clearing supplements for a patient undergoing cardiac troponin or thyroid lab evaluation
+    forbid: NEVER ignore over-the-counter hair/skin/nail or B-complex biotin supplements (>5-10 mg/day) when reviewing labs or clearing supplements during cardiac/endocrine workups
+    unless: The hospital clinical laboratory has formally confirmed its troponin and TSH immunoassays use non-biotin-streptavidin chemistry
+    instead: Explicitly ask about OTC beauty/B-vitamin biotin intake during nutrition assessment, hold non-essential high-dose biotin 48-72 hours prior to elective labs, and alert the lab and medical team immediately if acute chest pain occurs on biotin
+    why: High circulating biotin saturates streptavidin-biotin capture sites in clinical immunoassays, producing falsely low cardiac troponin readings that cause missed myocardial infarctions and skewed TSH/free T4 results
+    proof: FDA Safety Communication on Biotin Interference documents falsely low cardiac troponin results leading to missed acute myocardial infarctions in patients taking high-dose OTC biotin on streptavidin-biotin assays
+    src: https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference
   - id: NUTR-132
     subdomain: longevity_epidemiology_interpretation
     tier: A
@@ -195,6 +225,51 @@ walls:
     why: Even with 20+ years of caged intake control in rhesus monkeys—an experiment impossible to replicate easily—differences between the Wisconsin and Bethesda (NIA) study protocols produced seemingly contradictory answers on whether caloric restriction extends life unless the underlying study design nuances are properly dissected.
     proof: Peter Attia MD critique of the 20+ year NIA (Bethesda, Maryland) vs. Wisconsin rhesus monkey caloric restriction studies from the late 1980s.
     src: https://www.youtube.com/watch?v=lImvn5_Bzpg
+  - id: NUTR-156
+    subdomain: critical_care_nutrition
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Calculating enteral or parenteral regimens for a mechanically ventilated ICU patient receiving continuous propofol sedation
+    forbid: "NEVER ignore propofol's 1.1 kcal/mL lipid calories—and DO NOT blindly slash enteral tube-feed rates to offset propofol without adding modular protein"
+    unless: Propofol infusion is brief procedural sedation (<12 hours) or serum triglycerides and modular protein targets are already compensated
+    instead: Count propofol at 1.1 kcal/mL (0.1 g lipid/mL) toward total energy and lipid limits, omit or reduce IV lipids, and if reducing enteral feed rate to offset propofol calories, add modular protein boluses to preserve 1.2-2.0 g/kg/day protein delivery
+    why: Ignoring propofol causes caloric overfeeding, hypertriglyceridemia, hepatic steatosis, and excess CO2 delaying ventilator weaning—yet blindly cutting enteral volume to compensate strips away formula protein and accelerates ICU lean-mass wasting
+    proof: Critical care ICU nutrition studies (PMC7243598; PMID 34287346) document 1.1 kcal/mL lipid load from 10% propofol emulsion causing hypertriglyceridemia (>400 mg/dL) and unintended protein starvation when enteral rates are cut without modular protein
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7243598/
+  - id: NUTR-158
+    subdomain: renal_critical_care
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Prescribing nutrition support for an ICU patient with acute kidney injury on Continuous Renal Replacement Therapy (CRRT)
+    forbid: NEVER apply non-dialyzed CKD protein restriction (0.6-0.8 g/kg/day) to a critically ill patient actively undergoing Continuous Renal Replacement Therapy (CRRT)
+    unless: Patient has been weaned off renal replacement therapy and is non-catabolic under conservative stage-3/4 CKD management
+    instead: Increase protein targets to 1.5-2.0+ g/kg/day (up to 2.5 g/kg/day for high effluent rates) and supplement water-soluble vitamins and trace elements cleared across the hemofilter
+    why: Applying chronic renal protein restriction during CRRT ignores continuous clearance of circulating amino acids and water-soluble micronutrients into the dialysate/effluent, causing severe negative nitrogen balance and muscle catabolism
+    proof: Clinical critical care nutrition guidance on AKI and CRRT (PMC10391575) documents substantial continuous convective/diffusive amino acid and water-soluble micronutrient losses into CRRT effluent requiring 1.5-2.0+ g/kg/day protein targets
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10391575/
+  - id: NUTR-166
+    subdomain: sports_micronutrition
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sports_nutritionist
+    if: Prescribing oral iron supplementation or ergogenic supplements (creatine, electrolytes, pre-workouts) for a tested endurance or team-sport athlete
+    forbid: NEVER schedule oral iron supplements 3-6 hours post-workout or in the evening—and DO NOT clear uncertified supplements lacking third-party batch testing
+    unless: Intravenous iron is administered under sports-medicine supervision for severe deficiency or an alternate-day morning dosing protocol is already established
+    instead: Dose oral iron in the morning (ideally within ~30 min after morning training, away from tea/coffee/calcium) before the IL-6-driven hepcidin peak, and restrict every supplement strictly to NSF Certified for Sport or Informed-Sport tested batches
+    why: Strenuous exercise spikes IL-6 and elevates hepcidin 3-6 hours post-session (on top of evening diurnal elevation), blocking gut ferroportin iron absorption—while uncertified commercial supplements carry high rates of undeclared SARMs or stimulants causing WADA/USADA bans
+    proof: McCormick & Peeling (Med Sci Sports Exerc 2019, PMID 31058762) show morning post-exercise (~30 min) iron bypasses the 3-6 h IL-6/hepcidin surge, while NSF Certified for Sport screens batches for ~300 WADA-banned contaminants
+    src: https://pubmed.ncbi.nlm.nih.gov/31058762/
   - id: NUTR-047
     subdomain: pgp_inhibitor_dabigatran_hemorrhage
     tier: S
@@ -749,6 +824,21 @@ walls:
     why: Adding training stress onto an energy-depleted endocrine state accelerates bone mineral loss and catabolism rather than eliciting positive supercompensation.
     proof: Mountjoy et al. (2023 IOC Consensus Statement, BJSM) established that problematic Low Energy Availability suppresses sex hormones, IGF-1, and T3, driving bone resorption, impaired glycogen synthesis, immune suppression, and recalcitrant stress fractures in both female and male athletes.
     src: https://doi.org/10.1136/bjsports-2023-106994
+  - id: NUTR-157
+    subdomain: parenteral_nutrition
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Compounding or administering Total Parenteral Nutrition (TPN) or Total Nutrient Admixtures (TNA) containing both calcium and phosphate
+    forbid: NEVER infuse a calcium-and-phosphate TPN/TNA bag without validating solubility curves and using a 1.2-micron in-line air-eliminating filter
+    unless: Calcium and phosphate are run in separate verified compatible lines or a lipid-free 2-in-1 PN runs via a 0.22-micron filter per ASPEN protocol
+    instead: Add phosphate to amino acids first, keep calcium near final compounding, verify concentrations against ASPEN/manufacturer amino-acid and pH solubility curves, and infuse all lipid-containing TNAs through a 1.2-micron in-line filter (0.22-micron for lipid-free 2-in-1 PN)
+    why: High pH, low amino-acid concentration, or warm ambient temperatures cause invisible calcium-phosphate microcrystals to precipitate and embolize pulmonary capillaries, causing acute respiratory distress and fatal cardiopulmonary arrest
+    proof: 1994 FDA Safety Alert and UIC Drug Information Group / ASPEN PN filter guidelines document fatal pulmonary microvascular emboli from unfiltered Ca-PO4 precipitates and mandate 1.2-micron filters for TNAs and 0.22-micron filters for 2-in-1 PN
+    src: https://dig.pharmacy.uic.edu/faqs/2021-2/august-2021-faqs/what-are-current-recommendations-for-filtering-parenteral-nutrition-pn-admixtures/
   - id: NUTR-124
     subdomain: nutrigenomics_clinical_translation
     tier: A
@@ -859,6 +949,21 @@ walls:
     why: Dark green vegetables are not consumed daily in many Western diets, yet significant phylloquinone enters unnoticed through plant oils used in baking, margarines, and salad dressings—delivering erratic vitamin K loads that antagonize warfarin despite strict leafy-green avoidance.
     proof: Booth & Centurelli (Nutr Rev, 1999; PMID 10568341) showed via food-composition analysis that phylloquinone-rich plant oils and prepared foods made with them (baked goods, margarines, salad dressings) are major unrecognized contributors to dietary warfarin resistance in U.S. diets.
     src: https://pubmed.ncbi.nlm.nih.gov/10568341/
+  - id: NUTR-162
+    subdomain: medication_nutrient_safety
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Administering narrow-therapeutic-index oral medications—specifically phenytoin or levothyroxine—through a continuous enteral feeding tube
+    forbid: NEVER administer phenytoin or levothyroxine into an active continuous enteral feed or mix medications directly into the feeding bag
+    unless: Medication is converted to an intravenous route or therapeutic drug levels are titrated under continuous-feed steady state per pharmacy protocol
+    instead: Hold continuous EN for 1-2 hours before and 2 hours after phenytoin (at least 1 hour before/after levothyroxine), flush the tube with 15-30 mL water pre- and post-dose, and adjust infusion rate upward to preserve 24-hour nutrient delivery
+    why: Phenytoin binds to enteral formula proteins and tube plastic while levothyroxine chelates divalent cations, slashing bioavailability and precipitating breakthrough seizures or severe hypothyroidism unless held and flushed
+    proof: NHS Specialist Pharmacy Service (SPS) enteral-medicine interaction guidance documents steep drops in phenytoin and levothyroxine bioavailability with continuous EN, requiring 1-2 hour pre/post holds and 15-30 mL water flushes
+    src: https://sps.nhs.uk/articles/managing-interactions-between-medicines-and-enteral-feeds/
   - id: NUTR-123
     subdomain: dietary_adherence_psychology
     tier: B
@@ -881,3 +986,78 @@ walls:
     why: Kratom simultaneously inflicts direct herb-induced liver injury and inhibits hepatic CYP enzymes, so titrating down the prescription drug neither resolves the ongoing hepatocellular/cholestatic injury nor eliminates variable alkaloid inhibition without complete kratom cessation.
     proof: "2026 Cureus case report (PMID 42051846): 45-year-old male taking 2 tbsp/day raw kratom leaf developed AST 33, ALT 70, ALP 136, GGT 141 U/L and toxic nortriptyline of 350 mcg/L; lowering nortriptyline partially reduced drug levels but LFTs remained elevated until kratom cessation normalized both within 3 weeks."
     src: https://pubmed.ncbi.nlm.nih.gov/42051846/
+  - id: NUTR-161
+    subdomain: critical_care_nutrition
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Monitoring enteral feeding tolerance in a hemodynamically stable adult medical/surgical ICU patient on continuous tube feeds
+    forbid: NEVER hold enteral nutrition automatically every 4-6 hours for isolated Gastric Residual Volumes under 500 mL without overt clinical intolerance
+    unless: Patient exhibits vomiting, severe abdominal distension, unexplained abdominal pain, or suspected acute mesenteric ischemia
+    instead: Omit routine GRV checks per ASPEN/SCCM ICU guidelines and assess physical exam, abdominal distension, bowel function, and emesis—holding feeds only for GRV >500 mL if checked or overt GI intolerance
+    why: Routine GRV aspiration correlates poorly with aspiration or ventilator-associated pneumonia yet triggers frequent pump stops that leave critically ill patients chronically underfed in calories and protein
+    proof: 2016 ASPEN/SCCM Critical Care Nutrition Guidelines (PMC13190358 review) recommend against routine GRV monitoring because arbitrary 200-250 mL holds cause avoidable ICU underfeeding without reducing ventilator-associated pneumonia
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC13190358/
+  - id: NUTR-155
+    subdomain: critical_care_nutrition
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Initiating enteral or parenteral nutrition on a severely malnourished, alcoholic, or >5-7 day starved patient
+    forbid: NEVER start full-goal calories or infuse dextrose before administering prophylactic thiamine and checking baseline phosphate, potassium, and magnesium
+    unless: Patient is adequately nourished with normal oral intake up to admission and zero ASPEN refeeding risk criteria
+    instead: Administer 100-300 mg IV/PO thiamine at least 30 min prior to first calories, start at 10-20 kcal/kg/day (or 100-150 g dextrose max on day 1), advance by ~33% of goal every 1-2 days, and check/replete K/Mg/PO4 daily for 3-5 days
+    why: Sudden carbohydrate-driven insulin surges drive extracellular phosphate, potassium, and magnesium into cells while depleting thiamine cofactors for pyruvate dehydrogenase, triggering fatal arrhythmias, respiratory failure, lactic acidosis, or Wernicke encephalopathy
+    proof: ASPEN Refeeding Syndrome Consensus (da Silva et al., Nutr Clin Pract 2020, PMID 32115791) defines refeeding syndrome within 5 days as >=10-30% electrolyte drops or thiamine organ dysfunction, mandating pre-feed thiamine and 10-20 kcal/kg/day initiation
+    src: https://pubmed.ncbi.nlm.nih.gov/32115791/
+  - id: NUTR-160
+    subdomain: enteral_nutrition
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: UK
+    role: clinical_dietitian
+    if: Verifying nasogastric or orogastric feeding tube position before initiating enteral feeds, flushes, or medications
+    forbid: "NEVER confirm nasogastric feeding tube placement by injecting air and listening over the stomach with a stethoscope (\"whoosh test\")"
+    unless: Tip position is already confirmed by competency-verified X-ray or documented gastric aspirate pH <=5.5 immediately prior to use
+    instead: Test gastric aspirate with CE-marked enteral pH strips first-line (confirming pH 1.0-5.5), and obtain a competency-verified chest/abdominal X-ray showing the tip below the diaphragm crossing the midline whenever aspirate is absent or pH >5.5
+    why: Auscultated air sounds transmit readily through the pleura, bronchus, and diaphragm even when a tube sits inside the lung, leading to fatal pulmonary or pleural infusion of enteral formula
+    proof: "NHS England Stage 2 Patient Safety Alert classifies feeding through a misplaced NG tube as a Never Event, explicitly banning auscultation (\"whoosh test\") and mandating pH 1.0-5.5 or competency-verified X-ray"
+    src: https://www.england.nhs.uk/wp-content/uploads/2019/12/Patient_Safety_Alert_Stage_2_-_NG_tube_resource_set.pdf
+  - id: NUTR-163
+    subdomain: enteral_nutrition
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: clinical_dietitian
+    if: Preparing or connecting enteral feeding sets, oral/enteral medication syringes, or hydration flushes in a patient with concurrent IV access
+    forbid: NEVER use standard Luer-compatible syringes or universal connectors for enteral feeds, flushes, or liquid enteral medications
+    unless: Verified emergency legacy transition adapter is strictly locked to an enteral-only line during an institutional ENFit cutover
+    instead: Use ISO 80369-3 (ENFit) dedicated enteral connectors and ENFit syringes across every feeding port, extension set, and bedside medication administration
+    why: Universal Luer connectors allow fatigued clinicians or home caregivers to attach enteral formula or crushed oral suspensions into intravenous lines, causing fatal pulmonary embolism, sepsis, and multi-organ failure
+    proof: ISMP Safety Newsletter (Oct 31, 2024) and ISO 80369-3 standards document fatal wrong-route IV infusions of enteral feeds via Luer connectors and mandate physically incompatible ENFit hardware
+    src: https://www.ismp.org/sites/default/files/newsletter-issues/20241031.pdf
+  - id: NUTR-164
+    subdomain: enteral_nutrition
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: clinical_dietitian
+    if: Hanging reconstituted powdered enteral formulas, modular additives, or open-system feeds at room temperature
+    forbid: NEVER allow reconstituted powdered enteral formula or expressed human milk to hang at room temperature beyond 4 hours (or open canned liquid beyond 8-12 hours)
+    unless: Using a commercially sterile, sealed Ready-to-Hang closed system validated for 24-48 hour hang time with aseptic spike technique
+    instead: Limit reconstituted powdered feeds and expressed breast milk to <=4 hours hang time (<=8 hours inpatient for open canned liquids), date-label every bag/set, and switch high-risk patients to sterile closed Ready-to-Hang (24-48 h) systems
+    why: Powdered enteral products cannot be commercially sterilized and frequently harbor trace pathogens like Cronobacter; prolonged ambient hang times trigger logarithmic bacterial growth and nosocomial sepsis
+    proof: ASPEN Enteral Nutrition Practice Recommendations (PMC7519612) mandate a strict 4-hour maximum hang time for reconstituted powdered formulas and human milk versus 24-48 hours for closed sterile Ready-to-Hang systems
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7519612/

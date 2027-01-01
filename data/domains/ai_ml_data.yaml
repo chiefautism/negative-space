@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: AI, Machine Learning & Data Science
 focus: Data leakage, reward hacking, benchmark Goodharting, model collapse & drift
 stats:
-  total: 276
-  code_provable: 175
-  informal_only: 101
-  diamond_s3: 40
+  total: 291
+  code_provable: 184
+  informal_only: 107
+  diamond_s3: 44
 walls:
   - id: AIML-092
     subdomain: rlvr_verifier_design
@@ -476,6 +476,60 @@ walls:
     why: Unlike deterministic code that crashes on null/type errors, statistical ML models gracefully absorb out-of-distribution sentinels like -1 and emit plausible scores; when serving feature logs are recycled into automated daily retraining, the model learns that -1 is the dominant distribution and permanently overwrites real signal weights.
     proof: "Google Cloud Vertex AI blog (July 31, 2021, citing 'Data Validation for Machine Learning'): a serving refactor pinned a feature to -1; because the model produced valid-looking predictions without throwing errors, the corrupted serving logs fed daily retraining and compounded accuracy loss until caught."
     src: https://cloud.google.com/blog/topics/developers-practitioners/monitor-models-training-serving-skew-vertex-ai
+  - id: AIML-407
+    subdomain: dataloader_rng_bugs
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_training_optimization_collapse
+    stpa: omitted
+    geo: global
+    role: ml_data_scientist
+    if: Implementing randomized data augmentations (random crop, noise injection, mixup, subsampling) inside __getitem__ when scaling PyTorch DataLoader workers beyond zero
+    forbid: NEVER use numpy.random inside a PyTorch Dataset with DataLoader(num_workers > 0) without explicitly re-seeding NumPy per worker in worker_init_fn.
+    unless: "Using spawn multiprocessing start method everywhere or exclusively using PyTorch's native per-worker seeded RNG generators without NumPy/Python stdlib random."
+    instead: Pass a worker_init_fn that seeds np.random using torch.utils.data.get_worker_info().seed % (2**32), or replace np.random calls entirely with torch.randint/torch.rand or torchvision.transforms.v2.
+    why: "Forked worker subprocesses inherit identical copies of NumPy's PRNG state from the parent process, silently feeding repeated augmentation sequences across parallel workers and degrading generalization without raising any error."
+    proof: "Tanel Pärnamaa (\"A bug that plagues thousands of open-source ML projects\") and PyTorch Issue #5059 demonstrated that Linux fork() clones the parent NumPy PRNG state identically into every worker, producing duplicated augmentations across workers and epochs."
+    src: https://tanelp.github.io/posts/a-bug-that-plagues-thousands-of-open-source-ml-projects/
+  - id: AIML-408
+    subdomain: llm_tokenization_sft
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 03_training_optimization_collapse
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Configuring Hugging Face tokenizers for models without a default pad token (e.g., Llama, Mistral base models) prior to SFT or instruction tuning
+    forbid: NEVER set tokenizer.pad_token = tokenizer.eos_token during causal LLM supervised fine-tuning when padding tokens are masked to -100 in the loss collator.
+    unless: Training with sequence packing where padding tokens are absent and labels explicitly preserve the separating EOS token before masking any trailing pad IDs.
+    instead: Assign an unused reserved special token (e.g., <|finetune_right_pad_id|> or unk_token) as pad_token, or add a distinct <|pad|> token and resize embeddings, leaving eos_token unmasked so the model learns when to stop.
+    why: Standard SFT data collators mask all positions matching pad_token_id to ignore_index=-100; aliasing pad_token to eos_token erases all EOS supervision, rendering the model incapable of terminating generation.
+    proof: "Documented in Hugging Face / mlabonne LLM-course Issue #33 and TRL SFTTrainer bug reports: conflating pad_token with eos_token sets every EOS label to -100, causing fine-tuned models to ramble infinitely until max_new_tokens."
+    src: https://github.com/mlabonne/llm-course/issues/33
+  - id: AIML-409
+    subdomain: chat_template_tokenization
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 05_agents_rag_prompt_security
+    stpa: overdone
+    geo: global
+    role: ml_data_scientist
+    if: Serving or running RLHF/GRPO rollouts on chat models (Llama-3, Mistral, Qwen) across Hugging Face transformers and vLLM offline/online endpoints
+    forbid: NEVER feed a string produced by tokenizer.apply_chat_template(..., tokenize=False) into a tokenizer or completion endpoint that defaults to add_special_tokens=True.
+    unless: Verified custom Jinja chat templates that explicitly omit any BOS token so the downstream tokenizer adds it once.
+    instead: "Call apply_chat_template(..., tokenize=True) atomically, pass structured messages directly to vLLM's llm.chat() / /v1/chat/completions, or explicitly pass add_special_tokens=False and assert prompt_token_ids[0] != prompt_token_ids[1]."
+    why: Modern Jinja chat templates already embed <|begin_of_text|>; re-tokenizing the rendered string with add_special_tokens=True silently injects a duplicate BOS token, shifting positional embeddings and breaking instruction alignment.
+    proof: "TRL Issue #3853 and Hugging Face chat_templating docs show double-BOS prepending ([128000, 128000, ...] on Llama-3) shifts all positional indices by 1 and triggers silent benchmark accuracy and RLHF reward collapse."
+    src: https://github.com/huggingface/trl/issues/3853
   - id: AIML-167
     subdomain: ai_screening_vendor_direct_liability
     tier: S
@@ -647,6 +701,23 @@ walls:
     why: Next-generation silicon slashes cost-per-token by an order of magnitude, undercutting the inference rate ceiling on older GPUs and letting customers fulfill dollar take-or-pay commitments with far fewer GPU-hours, stranding legacy hardware even as AI adoption grows.
     proof: Luminix notes NVIDIA claims Vera Rubin cuts cost-per-token up to 10x with 5x inference performance vs Blackwell, while H100 spot rates fell ~64% from peaks and multiyear Blackwell leases dropped 30-40% in weeks; 10% annual price declines drive illustrative 5-year H100 IRRs from ~12.4% down toward zero.
     src: https://www.useluminix.com/reports/industry-analysis/deep-dive-on-the-neocloud-gpu-rental-industry-coreweave-lambda-crusoe
+  - id: AIML-413
+    subdomain: prompt_format_sensitivity
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_evals_goodhart_benchmarks
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Benchmarking open or proprietary LLMs on tasks like MMLU, classification, or structured extraction where delimiters, whitespace, or choice labels can vary
+    forbid: NEVER declare a model winner or regression from a single arbitrary prompt template on multiple-choice or few-shot LLM benchmarks without measuring sensitivity across plausible formatting variants.
+    unless: Evaluating a fixed, production-locked API prompt where the exact character-for-character template is itself the permanent system artifact under test.
+    instead: Sample a diverse distribution of meaning-preserving prompt formats (e.g., FormatSpread) and report the performance quantile interval alongside cross-model correlation rather than a single point score.
+    why: Models latch onto spurious formatting tokens (colons, newlines, casing, bullet style), so a single lucky template often reverses true model capability rankings across architectures.
+    proof: Sclar et al. (arXiv:2310.11324) measured accuracy swings up to 76 percentage points on LLaMA-2-13B across meaning-preserving prompt format changes, with weak rank correlation across models even after scaling and instruction tuning.
+    src: https://arxiv.org/abs/2310.11324
   - id: AIML-025
     subdomain: differential_privacy_utility_tradeoff
     tier: S
@@ -1991,6 +2062,42 @@ walls:
     why: Supply-chain and labor bottlenecks stretch physical holding times in volatile markets, exposing stale entry valuations to compounding carrying costs and macro regime drift.
     proof: "In Q3 2021, Zillow's $304.4M inventory write-down (SEC filing / Q3 shareholder letter) was compounded by renovation labor shortages and supply-chain backlogs that stalled flipping velocity beyond its 3–6 month forecast window."
     src: https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm
+  - id: AIML-401
+    subdomain: imbalanced_resampling_leakage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 01_data_leakage_splits
+    stpa: bad_timing
+    geo: global
+    role: ml_data_scientist
+    if: Handling severe class imbalance in tabular classification pipelines using synthetic oversampling techniques like SMOTE before model evaluation
+    forbid: NEVER apply SMOTE, ADASYN, or synthetic minority oversampling to the entire dataset before running k-fold cross-validation or train/test splitting.
+    unless: Generating synthetic data strictly inside an isolated training partition after the final holdout test set has already been carved out and sealed.
+    instead: Wrap SMOTE inside an imbalanced-learn Pipeline (imblearn.pipeline.Pipeline) so synthetic interpolation runs strictly inside each training fold while validation folds remain 100% original untouched samples.
+    why: SMOTE synthesizes new points along line segments between nearest minority neighbors; running it globally blends validation rows into training points and places near-duplicate correlated samples into validation folds.
+    proof: Blagus & Lusa and Santos et al. (PLOS ONE) proved global SMOTE interpolates synthetic minority points across future validation records, creating synthetic overlap that artificially inflates F1 and AUC proportional to the class imbalance ratio.
+    src: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0353226
+  - id: AIML-410
+    subdomain: imbalanced_metrics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 04_evals_goodhart_benchmarks
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Evaluating binary classifiers where the negative class outnumbers positives by 20:1, 100:1, or 1000:1 and false-alarm cost matters operationally
+    forbid: NEVER rely on ROC-AUC or raw accuracy as the primary model-selection metric on heavily imbalanced classification datasets (fraud, rare disease, churn).
+    unless: Balanced ~50/50 datasets or cost-symmetric detection tasks where true negatives and false positives have verified equal operational weight.
+    instead: Evaluate with Precision-Recall curves (PR-AUC / Average Precision), precision at fixed operational recall/alert-budget thresholds, and calibrated Brier score or expected calibration error.
+    why: Because FPR divides false positives by the massive total negative count, a model generating 10x more false alarms than true positives can still post a >0.95 ROC-AUC while being unusable in production.
+    proof: "Saito & Rehmsmeier (PLOS ONE 2015, \"The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets\") proved huge true-negative pools keep FPR deceptively low even when false positives swamp precision."
+    src: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432
   - id: AIML-021
     subdomain: cuda_build_and_deployment
     tier: S
@@ -2324,6 +2431,74 @@ walls:
     why: Non-paying trial users consume expensive multi-turn LLM tokens on every generated blueprint or spec, turning viral traffic spikes into immediate negative gross margins.
     proof: CJ Zafir (CodeGuide, $42K MRR in 90 days) enforced a strict no-free-trial pricing policy from day one because heavy AI PRD/tech-spec generation created high underlying API token costs unsustainable for a bootstrapped team.
     src: https://www.youtube.com/watch?v=0T55DRYqeeA
+  - id: AIML-403
+    subdomain: point_in_time_joins
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_data_leakage_splits
+    stpa: omitted
+    geo: global
+    role: ml_data_scientist
+    if: Assembling offline training datasets for delayed-label domains (30-day chargeback fraud, credit default, or subscription churn) from mutating relational tables or warehouse snapshots
+    forbid: NEVER join historical entity feature tables to label spines with a plain SQL equality join on entity_id without an event-time inequality and ingestion-lag guard.
+    unless: Truly immutable entity attributes (e.g., immutable birth year or static SKU taxonomy) verified never to backfill or mutate after creation.
+    instead: Execute point-in-time ASOF joins enforcing feature_event_time <= observation_timestamp minus pipeline ingestion lag, or use a feature store time-travel API grounded on immutable event logs.
+    why: Plain entity joins pull the latest mutated column value or post-event updates computed after the prediction timestamp, giving the offline model future hindsight unavailable at inference time.
+    proof: "Databricks Feature Store time-series documentation and Chip Huyen's production ML postmortems detail naive entity joins pulling post-transaction credit score or account-status updates into training rows, breaking real-time parity."
+    src: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+  - id: AIML-404
+    subdomain: entity_proxy_leakage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_data_leakage_splits
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Training tabular or medical classifiers on datasets compiled from multiple cohorts, clinics, or repeated entity observations before checking feature-importance leakage proxies
+    forbid: NEVER split multi-record entities (patients, users, devices, sessions) at the row level or leave raw sequential database IDs and ingestion batch keys un-audited in training features.
+    unless: Explicitly deploying a stateful per-entity model where every future test entity already has historical labeled records in production serving.
+    instead: Group all records per entity into the same split via GroupKFold or StratifiedGroupKFold, strip surrogate IDs/batch metadata, and audit top SHAP/permutation features for spurious cohort proxies.
+    why: Row-level splits allow models to memorize individual subject idiosyncrasies across train and test, while sequential IDs encode upstream clinic/cohort selection bias that vanishes on new unseen subjects.
+    proof: In KDD Cup 2008 breast cancer prediction (analyzed by Kaufman et al., Leakage in Data Mining), Patient ID was a top predictor because IDs encoded source-hospital risk cohorts rather than clinical pathology.
+    src: https://www.cs.umb.edu/~ding/history/470_670_fall_2011/papers/cs670_Tran_PreferredPaper_LeakingInDataMining.pdf
+  - id: AIML-412
+    subdomain: llm_eval_calibration
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_evals_goodhart_benchmarks
+    stpa: bad_timing
+    geo: global
+    role: ml_data_scientist
+    if: Designing automated LLM evaluation suites for domain-specific agents, summarization, or customer-facing generative workflows
+    forbid: "NEVER write an LLM judge rubric on a 1-5 Likert scale before inspecting real failure traces, or ship the judge without measuring Cohen's kappa and TPR/TNR against >=100 labeled human gold examples."
+    unless: Throwaway exploratory brainstorming where no release gate, prompt optimization, or model comparison depends on the score.
+    instead: Perform open-coding error analysis on real production traces first, convert criteria into atomic binary Pass/Fail checks requiring written critiques before verdicts, and calibrate TPR/TNR (e.g., Rogan-Gladen correction) against >=100 human-labeled test examples.
+    why: Subjective 1-5 scales drift wildly across prompt edits and miss real failure modes discovered only by reading traces; without measuring TPR/TNR on a held-out human gold set, judge scores measure prompt noise rather than product quality.
+    proof: "Hamel Husain (\"Your AI Product Needs Evals\") and Shankar et al. (EvalGen, arXiv:2404.12272) documented \"criteria drift\"—human standards only crystallize while grading real outputs, and uncalibrated Likert judges hide systematic false-positive skew."
+    src: https://hamel.dev/blog/posts/llm-judge/index.html
+  - id: AIML-414
+    subdomain: training_serving_skew
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_production_drift_unit_econ
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Building production ranking, fraud, or recommendation pipelines where low-latency online inference computes dynamic aggregations, text normalizations, or stateful lookups
+    forbid: NEVER re-implement feature computation logic separately in offline batch pipelines (SQL/Spark) and online serving code (C++/Python/Triton) without logging and training on serving-time features.
+    unless: Cold-start v0 prototypes with zero production traffic yet, provided a single shared serialized preprocessing pipeline is packaged with the model artifact before launch.
+    instead: Log the exact feature vectors produced at serving time alongside request IDs and join delayed labels back onto those serving logs for training (or enforce a single shared transformation artifact/feature store).
+    why: Subtle differences in null handling, float rounding, timezone boundaries, or mutable table backfills create silent distribution shifts between offline training and live inference that never trigger HTTP or schema errors.
+    proof: "Martin Zinkevich's Google \"Rules of Machine Learning\" (Rule #29 & Rule #31) documents that duplicating offline/online feature logic and joining mutable tables causes silent training-serving skew that disappears once teams train directly on logged serving features."
+    src: https://martin.zinkevich.org/rules_of_ml/rules_of_ml.pdf
   - id: AIML-124
     subdomain: causal_inference
     tier: A
@@ -2956,6 +3131,24 @@ walls:
     why: Without context-aware window locking and monotonic (event_timestamp, creation_timestamp) upsert comparisons, late-finishing older jobs overwrite newer online keys in Redis while appending duplicate history in offline Delta tables, silently desynchronizing training features from live serving state.
     proof: "Microsoft AzureML Feature Store paper (arXiv:2305.20077, May 2023, Sec. 4.3 & 4.5.4): overlapping backfill/scheduled windows cause nondeterministic overwrites, and partial merges (offline Delta succeeding while online Redis fails) break eventual consistency without monotonic (event_timestamp, creation_timestamp) merge ordering."
     src: https://arxiv.org/pdf/2305.20077
+  - id: AIML-405
+    subdomain: target_encoding_leakage
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 02_labels_features_bias
+    stpa: bad_timing
+    geo: global
+    role: ml_data_scientist
+    if: Encoding high-cardinality categoricals (ZIP codes, merchant IDs, user agents) with target averages for gradient-boosted trees or linear models
+    forbid: NEVER compute in-sample target mean encodings on high-cardinality categorical columns before CV splitting or without out-of-fold regularization smoothing.
+    unless: Low-cardinality features encoded purely from feature frequencies (count/one-hot encoding) without touching target labels y.
+    instead: Use scikit-learn TargetEncoder (which computes internal cross-fitted out-of-fold encodings with empirical-Bayes shrinkage) inside the CV Pipeline, or compute expanding-window lagged target stats for time-ordered data.
+    why: Rare categories with 1-3 rows receive target encodings equal or nearly equal to their own ground-truth label, turning the feature into a direct label echo during training that collapses on unseen categories.
+    proof: "Kaufman et al. (Leakage in Data Mining) document how direct target-mean encoding leaks a row's own label directly into its feature vector, causing decision trees to split greedily on the encoded column and fail out-of-sample."
+    src: https://www.semanticscholar.org/paper/Leakage-in-data-mining%3A-formulation%2C-detection%2C-and-Kaufman-Rosset/381de4becac0910d1a74c905a3d579dda3571dbd
   - id: AIML-123
     subdomain: bi_dashboard_adoption
     tier: A
@@ -3910,3 +4103,74 @@ walls:
     why: Proportional re-aggregation across misaligned partitions assumes uniform sub-unit density across overlapping boundaries, an assumption that frequently fails in real populations and injects unquantified margin-of-error that cannot be mathematically resolved without more granular source records.
     proof: Quartz Bad Data Guide failure case of proportionally re-aggregating ZIP-code level data into non-nested city neighborhood boundaries.
     src: https://github.com/Quartz/bad-data-guide#data-are-aggregated-to-the-wrong-categories-or-geographies
+  - id: AIML-400
+    subdomain: preprocessing_leakage
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 01_data_leakage_splits
+    stpa: bad_timing
+    geo: global
+    role: ml_data_scientist
+    if: Preprocessing tabular or time-series features (scaling, missing-value imputation, dimensionality reduction, or variance thresholding) prior to cross-validation or holdout evaluation
+    forbid: NEVER call fit() or fit_transform() on StandardScaler, SimpleImputer, PCA, or feature selectors on the full dataset before splitting train, validation, and test sets.
+    unless: Stateless row-independent deterministic transforms (e.g., log1p, unit conversion, or fixed domain clipping) that compute zero cross-row population statistics.
+    instead: Split raw data first, encapsulate every stateful transformer inside a scikit-learn Pipeline, and call fit_transform() strictly inside each training fold before calling transform() on validation or test folds.
+    why: Global scalers and imputers compute means, standard deviations, and medians across holdout rows, leaking test-set distribution parameters into training features and inflating offline validation metrics that collapse in production.
+    proof: Chip Huyen (Designing Machine Learning Systems) and DASCA data-leakage postmortems document offline accuracy collapsing from ~98% to ~70% in production when global mean/variance statistics leak test distributions into training folds.
+    src: https://www.dasca.org/world-of-data-science/article/data-leakage-in-machine-learning-why-your-best-model-fails-in-production
+  - id: AIML-402
+    subdomain: temporal_validation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 01_data_leakage_splits
+    stpa: wrong_regime
+    geo: global
+    role: ml_data_scientist
+    if: Validating predictive models on chronologically ordered events, transaction streams, sensor logs, or behavioral panels where future regimes drift or lag features span windows
+    forbid: NEVER evaluate time-series forecasting, fraud, churn, or user-event models with random K-Fold or randomly shuffled StratifiedKFold cross-validation.
+    unless: Purely i.i.d. static cross-sectional snapshots with zero temporal ordering, no autocorrelated residuals, and no rolling or lag features.
+    instead: Use expanding or sliding chronological walk-forward splits (TimeSeriesSplit) with an explicit purge/embargo gap matching the longest feature-aggregation window and label horizon.
+    why: Random splitting scatters future outcomes and macro shocks into training folds, letting the model memorize future state to predict the past while masking concept drift and temporal decay.
+    proof: Chip Huyen and CrossValidated/TensorTonic temporal-leakage audits show random shuffling lets Tuesday observations train models evaluated on Monday, creating look-ahead bias that disappears immediately upon live deployment.
+    src: https://stats.stackexchange.com/questions/467396/data-leakage-when-scaling-time-series
+  - id: AIML-406
+    subdomain: training_diagnostics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: ml_eval_repro
+    stage: 03_training_optimization_collapse
+    stpa: omitted
+    geo: global
+    role: ml_data_scientist
+    if: Writing or modifying a neural network architecture, custom loss, dataloader, or training loop prior to scaling up compute or dataset size
+    forbid: NEVER launch an expensive multi-GPU or multi-day training run before first verifying that your model can overfit a single tiny batch to near-zero loss.
+    unless: Re-running an already-verified, bit-for-bit frozen training recipe where only random seed or learning rate sweep varies.
+    instead: Disable regularization (dropout, weight decay), freeze a 2-to-16-example batch, train until loss approaches zero and training accuracy hits 100%, and visually inspect predictions against ground truth.
+    why: Neural nets fail silently without crashing; if a model cannot memorize 2-16 samples with regularization disabled, a gradient-flow, label-alignment, or loss-scaling bug is guaranteed to waste the full cluster run.
+    proof: "Andrej Karpathy's \"A Recipe for Training Neural Networks\" highlights silent failures (softmax passed to CrossEntropyLoss, off-by-one autoregressive shifts, missing .zero_grad(), shuffled labels) that still yield plausible-looking loss curves at scale."
+    src: http://karpathy.github.io/2019/04/25/recipe/
+  - id: AIML-411
+    subdomain: llm_judge_biases
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_evals_goodhart_benchmarks
+    stpa: omitted
+    geo: global
+    role: ml_data_scientist
+    if: Using LLM-as-a-Judge to score model variants, RAG answers, or prompt iterations in offline evals or online guardrails
+    forbid: NEVER deploy a pairwise or Likert LLM-as-a-Judge evaluator without running two-way position-swap tests and auditing for verbosity-padding bias.
+    unless: Deterministic programmatic unit-test assertions (regex, JSON schema, exact SQL/code execution) that do not invoke an LLM grader.
+    instead: Run every pairwise comparison twice with A/B positions swapped (counting wins only when preferences hold both ways) and audit judge agreement on length-padded vs concise ground-truth pairs.
+    why: Uncalibrated LLM judges mistake candidate slot order and bloated filler text for quality, causing offline eval leaderboards to reward verbose hallucinations and invert true human preferences.
+    proof: Zheng et al. (MT-Bench, arXiv:2306.05685 Table 2) measured Claude-v1 at only 23.8% swap consistency (75.0% biased toward first), GPT-4 at 65.0% consistency (30.0% first-bias), and >90% verbosity-padding attack success on GPT-3.5 and Claude-v1.
+    src: https://arxiv.org/pdf/2306.05685

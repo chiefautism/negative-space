@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Localization, Unicode & Culture
 focus: Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms
 stats:
-  total: 82
+  total: 100
   code_provable: 43
-  informal_only: 39
-  diamond_s3: 11
+  informal_only: 57
+  diamond_s3: 16
 walls:
   - id: LOC-130
     subdomain: unicode_case_folding
@@ -71,6 +71,51 @@ walls:
     why: Two overlapping professional cultures coexist in the UAE; expat teams move fast and transactionally, while Emirati leadership preserves explicit hierarchy where challenging a senior decision-maker publicly kills trust.
     proof: CultureFlow (Mar 2026) documents that despite an 88%+ non-Emirati workforce, Gulf Arabic World Values Survey power distance governs senior Emirati rooms where public counter-arguments against leaders are unacceptable.
     src: https://cultureflow.no/blog/cross-cultural-meeting-uae/
+  - id: LOC-156
+    subdomain: medical_interpreting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: interpreter_translator
+    if: Interpreting a face-to-face clinical consultation in a three-point triangle seating arrangement.
+    forbid: DO NOT maintain direct eye contact with the clinician or patient while listening and rendering in a triadic seating setup.
+    unless: The patient has visual/hearing impairments or is a young child requiring direct visual line-of-sight to read lips or signs.
+    instead: Sit slightly behind or beside the patient and cast your gaze slightly downward toward a neutral spot, keeping the speaker in peripheral vision so clinician and patient maintain direct eye contact.
+    why: "Holding direct eye contact in a classic triangle hijacks the clinical dyad—both parties begin addressing the interpreter (\"Ask him if...\") instead of each other, eroding diagnostic rapport and pulling the interpreter out of the transparent conduit role."
+    proof: NCIHC Guide to Interpreter Positioning in Health Care Settings (Ambar Interpreting Research Report) documents how eye contact in equilateral triadic seating diverts clinician-patient gaze and triggers third-person drift.
+    src: https://www.ambarinterpreting.com/resources/interpreter-positioning-research-report.pdf
+  - id: LOC-157
+    subdomain: conference_simultaneous
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Interpreting simultaneous conference speech from a verb-final (SOV) language such as German or Japanese into an SVO language like English.
+    forbid: DO NOT wait passively in silence for a speaker to utter the final clause verb before beginning your target-language sentence.
+    unless: The clause is a short 3-5 word statement where the main verb arrives within two seconds without memory load.
+    instead: "Deploy active structural anticipation, neutral padding phrases, and clause slicing (\"salami technique\") to open self-contained target chunks early while preserving ear-voice span capacity."
+    why: Holding nested subordinate clauses in short-term memory until a delayed verb arrives triggers Gile Effort Model saturation—recall capacity overflows, ear-voice span collapses, and the interpreter drops entire subsequent clauses.
+    proof: "Daniel Gile's Effort Models and Robin Setton's cognitive-pragmatic studies (CAJLPC) show passive waiting past 4-6 seconds for delayed SOV predicates saturates working memory and causes cascading omissions."
+    src: https://cajlpc.casjournal.org/index.php/CAJLPC/article/view/792/868
+  - id: LOC-159
+    subdomain: conference_simultaneous
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Serving as the passive (off-mic) boothmate during a fast technical, financial, or legislative simultaneous interpreting session.
+    forbid: "DO NOT treat your off-mic turn as break time or whisper spoken corrections into your active boothmate's ear while they are on air."
+    unless: An urgent technical equipment failure requires an immediate brief tap or hand signal to switch consoles.
+    instead: Stay plugged into the floor channel and silently write every number, unit, proper name, and acronym large on a shared pad or tablet in real time, and queue the exact glossary hit visibly before the active partner reaches it.
+    why: Numbers carry zero linguistic redundancy—recalling a multi-digit figure while decoding the next clause drains working memory immediately, whereas whispering to an active interpreter creates dual-channel auditory interference that crashes both tracks.
+    proof: Interpreter Training Resources simultaneous booth standards and AIIC team protocols establish silent visual notation of numbers and proper nouns by the passive partner to prevent recall overload without dual-channel auditory collision.
+    src: https://interpretertrainingresources.eu/simultaneous/booth-manners/
   - id: LOC-066
     subdomain: mt_stale_preference_dpo
     tier: A
@@ -144,6 +189,36 @@ walls:
     why: French and German buyers treat jumping straight to practical conclusions without proving the theoretical foundation as intellectually sloppy, prompting them to pick apart your premise mid-pitch.
     proof: Erin Meyer (The Culture Map / Corporate Mapping Tool) places France and Germany firmly on the Principles-First persuasion side, contrasting sharply with US Applications-First buyers who want bottom-line examples before theory.
     src: https://erinmeyer.com/corporate-mapping-tool-report/
+  - id: LOC-158
+    subdomain: post_editing_mtpe
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Performing Machine Translation Post-Editing (MTPE) on dense technical, medical, or legal copy with complex syntax or domain jargon.
+    forbid: DO NOT force-edit a structurally mangled or low-quality neural machine translation draft segment-by-segment assuming editing is always faster than translating fresh.
+    unless: Light MTPE is explicitly contracted for low-risk internal gisting where stylistic accuracy is secondary.
+    instead: Clear the segment and translate fresh from the source whenever untangling the MT draft takes more than one pass, and run targeted audits specifically for dropped negations and fluent AI hallucinations.
+    why: "Machine output induces strong cognitive priming—the editor anchors to the plausible surface fluency of the MT draft, missing silent polarity flips (such as dropped \"non-\" prefixes) and spending more time repairing bad syntax than fresh human translation takes."
+    proof: "Translated.com and Seprotec MTPE production analyses document the \"post-editing cost trap,\" where cognitive effort on flawed technical MT drafts exceeds zero-draft human translation while missing latent negation and hallucination errors."
+    src: https://translated.com/resources/post-editing-machine-translation-cost-trap
+  - id: LOC-160
+    subdomain: conference_simultaneous
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Needing to cough, clear your throat, or briefly signal your boothmate while live on a simultaneous interpreting console.
+    forbid: DO NOT toggle the main microphone ON/OFF switch during an active turn instead of holding the momentary cough/mute button.
+    unless: "You are completing a full scheduled turn handoff where the incoming partner's mic activates seamlessly on the relay console."
+    instead: Hold down the spring-loaded cough button for the exact second needed—or execute a clean boothmate handoff—while keeping rustling paper, noisy jewelry, and vibrating phones away from the console mic.
+    why: Switching the main mic off mid-turn drops the interpreter feed abruptly or blasts delegate headsets and downstream relay booths with raw, unattenuated floor audio at mismatched volume levels.
+    proof: Interpreter Training Resources simultaneous booth standards warn that toggling main console mic switches mid-turn exposes listeners to jarring floor-channel gain spikes, whereas momentary cough buttons cleanly mute output.
+    src: https://interpretertrainingresources.eu/simultaneous/booth-manners/
   - id: LOC-128
     subdomain: database_collation_locale
     tier: S
@@ -408,6 +483,81 @@ walls:
     why: "Non-British reps consistently misread polite British dismissal as cautious interest, keeping dead deals in 'Commit' for quarters while the buyer has mentally moved on."
     proof: "The Anglo-EU Translation Guide (reported by The Independent, 2015) documents that British 'I hear what you say' means 'I disagree and will not discuss further', 'Very interesting' means 'clearly nonsense', and 'With the greatest respect' means 'you are wrong'."
     src: https://www.independent.co.uk/news/uk/home-news/chart-shows-what-british-people-say-what-they-really-mean-and-what-others-understand-a6730046.html
+  - id: LOC-161
+    subdomain: software_localization
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Translating pre-populated 100% Translation Memory matches in a CAT tool across fragmented software UI strings or modular engineering manuals.
+    forbid: DO NOT bulk-confirm 100% Translation Memory (TM) matches without inspecting part of speech, variable placement, and UI pixel/character budgets.
+    unless: You are reviewing verified 101%/102% in-context matches within an unchanged revision of the exact same screen or manual.
+    instead: "Inspect string keys, visual screenshots, or surrounding segments to verify whether polysemous words like \"Mount\" or \"Run\" are nouns or imperative verbs, confirm variable ({0}, %s) grammar placement, and check length limits."
+    why: String tables strip syntactic and visual context; blindly trusting a legacy 100% match from a hardware parts list silently injects static nouns into imperative instructions or overflows narrow mobile buttons, causing runtime or layout defects.
+    proof: "Smartling and Pairaphrase localization guides document 100% TM match polysemy (e.g., \"Mount\" as bracket noun vs. imperative verb) and variable/character truncation failures as leading causes of broken UI builds and ungrammatical manuals."
+    src: https://help.smartling.com/en-us/articles/16965795-cat-tool-overview
+  - id: LOC-162
+    subdomain: sight_translation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Asked to perform oral sight translation of a medical consent form, discharge summary, or legal affidavit on the spot.
+    forbid: DO NOT begin sight-translating aloud from the first sentence the moment a document is handed to you.
+    unless: A long multi-page document is explicitly handed over only for a pre-agreed summary of one flagged paragraph after scanning that entire section.
+    instead: Pause and silently read the entire document from top to bottom first—flagging embedded clauses, late negation exceptions, and unfamiliar terms—before delivering it in clean logical chunks.
+    why: Starting cold locks you into source-language sentence order; when a closing exception, modifier, or delayed verb at the end of a paragraph flips the opening meaning, you are forced to backtrack or misstate binding medical or legal terms.
+    proof: AUSIT Sight Translation guidelines mandate scanning the full text prior to oral delivery to avoid grammatical dead-ends, false starts, and late-clause reversals on legal and medical forms.
+    src: https://ausit.org/wp-content/uploads/2024/05/Sight-translation.pdf
+  - id: LOC-163
+    subdomain: remote_simultaneous
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Working a Remote Simultaneous Interpreting (RSI) assignment over compressed internet audio feeds outside a physical ISO booth.
+    forbid: DO NOT schedule standard 30-to-45-minute booth turns or work Remote Simultaneous Interpreting (RSI) without acoustic peak-limiting protection.
+    unless: The session is a short consecutive or sub-15-minute briefing using studio-grade uncompressed local audio feeds.
+    instead: Enforce shorter 15-to-20-minute rotation turns, use wired headsets equipped with hardware/software acoustic shock limiters, and require speakers to use dedicated external microphones rather than laptop mics.
+    why: "Compressed RSI audio forces extra neural decoding effort (\"cognitive tunnel vision\"), accelerating mental burnout to under 20 minutes while digital feedback loops and line spikes can inflict permanent inner-ear acoustic shock."
+    proof: University of Surrey RSI studies and Barbara Moser-Mercer / AIIC Distance Interpreting reports (Constable 2015) show cognitive fatigue and error rates spike at 15-18 minutes in remote conditions vs. ~30 minutes on-site, with heightened acoustic shock risk.
+    src: https://openresearch.surrey.ac.uk/view/pdfCoverPage?instCode=44SUR_INST&filePid=13208679620002346&download=true
+  - id: LOC-165
+    subdomain: technical_translation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Translating engineering load specifications, manufacturing tolerances, or clinical dosages between period-decimal (US/UK) and comma-decimal (EU/LatAm) locales.
+    forbid: DO NOT trust standard spellcheckers or run blind global find-and-replace on commas and periods when localizing technical specs or drug dosages.
+    unless: The target system explicitly mandates ISO-80000 / raw unlocalized ASCII float formatting inside code literals or CSV machine schemas.
+    instead: Audit every decimal separator, thousand delimiter, and unit conversion manually against the target locale standard and run dedicated numeric-consistency QA rules across all source and target segments.
+    why: Standard spellcheckers ignore digits and punctuation inside numbers; silently dropping or inverting a decimal vs. thousand separator shifts a dosage or structural load limit by 10x to 1000x while passing visual skim-reading.
+    proof: Seprotec technical and medical translation QA bulletins document inverted decimal/thousand separators (e.g., 1,234 vs 1.234 or 5.5 mg becoming 55 mg) bypassing spellcheckers as a critical cause of 10x-1000x dosage and engineering spec failures.
+    src: https://seprotec.com/blog/machine-translation-post-editing-mtpe-how-businesses-turn-ai-translation-into-reliable-content/
+  - id: LOC-166
+    subdomain: medical_interpreting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: interpreter_translator
+    if: "Interpreting medical intakes or legal proceedings involving high-risk false friends across dialects (such as Spanish \"intoxicado\", \"prejuicio\", or French \"appointé\")."
+    forbid: "DO NOT translate high-stakes cognate false friends literally or assume textbook definitions match a speaker's regional dialect without checking."
+    unless: "The cognate's exact technical definition has already been explicitly established in the session glossary or medical chart."
+    instead: "Verify the speaker's intended meaning in context—and if any clinical or legal cognate is ambiguous, pause transparently in the third person (\"The interpreter needs to clarify what the patient means by...\") rather than guessing."
+    why: "Surface cognates mask dangerous semantic inversions: Cuban Spanish \"intoxicado\" means poisoned or ill from food/illness rather than intoxicated on drugs, and Spanish \"prejuicio\" means personal bias rather than legal \"prejudice.\""
+    proof: "The 1980 Willie Ramirez malpractice case (Harvard SPH case review) left a teenager quadriplegic with a $71M settlement after staff misunderstood Cuban Spanish \"intoxicado\" (poisoned/sickened) as English \"intoxicated\" and missed a cerebellar hemorrhage."
+    src: https://alumni.sph.harvard.edu/show_module_fw2.aspx?sid=1319&gid=2&ecid=2297&control_id=644&nologo=1&cvprint=1&page_id=252&crid=0&scontid=-1&viewas=user
   - id: LOC-063
     subdomain: nmt_beam_search_decoding
     tier: A
@@ -854,6 +1004,21 @@ walls:
     why: Modern OS/runtime Intl libraries automatically convert Gregorian years to Buddhist Era (CE + 543) under th-TH; layering a manual +543 conversion in application logic or round-trip state handlers compounds the shift (+1,086 or more) on each user interaction, corrupting stored dates centuries into the future.
     proof: "Esri Calcite Design System Issue #6636 (March 23, 2023) documented that Thailand's Buddhist Era calendar is AD + 543 (e.g., 2023 CE = 2566 BE) and that repeatedly applying the +543 offset in a th-TH DatePicker compounded the year by +543 on every date selection."
     src: https://github.com/Esri/calcite-design-system/issues/6636
+  - id: LOC-164
+    subdomain: conference_simultaneous
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Serving as the intermediate pivot booth (or relaying off a pivot booth) at a multilingual conference where other booths depend on your channel.
+    forbid: DO NOT hold a long ear-voice span or use ornate, nested syntax when acting as the pivot booth in a relay setup.
+    unless: All audience booths are interpreting directly from the floor language with zero relay dependencies.
+    instead: Stay tightly anchored to the floor speaker with crisp, explicit, structurally simple sentences, announce speaker transitions clearly, and leave extra turn-handoff margin for downstream target booths.
+    why: Every second of pivot booth lag multiplies downstream; if the pivot meanders or delays verbs, target booths relaying off the pivot fall 8-12 seconds behind the speaker and drop questions, numbers, or speaker switches.
+    proof: VoxVent conference booth relay analyses show pivot décalage compounds across chained booths, causing 8-12 second cumulative lag and downstream omission cascades unless the pivot prioritizes tight pacing and syntactic clarity.
+    src: https://voxvent.it/en/blog/relay-ab-interpreter-booth/
   - id: LOC-141
     subdomain: cross_script_search_collation
     tier: B
@@ -899,6 +1064,111 @@ walls:
     why: "An idiom that is benign in Iberian and most LatAm Spanish can be a vulgar slang double entendre in one country—translating 'find a time' as 'encontrar un hueco' meant 'sexually find a hole' in Chile, sparking 'Google porn' blog backlash."
     proof: "Luke Schwartz (Google TechTalks IMUG Meetup) on Google Calendar's 'find a time' feature being translated as 'encontrar un hueco' and triggering backlash in Chile."
     src: https://www.youtube.com/watch?v=GmGOXQSFDqQ
+  - id: LOC-167
+    subdomain: medical_interpreting
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Asked to deliver whispered simultaneous interpreting (chuchotage) for a client or patient in a tight clinical room or counsel table.
+    forbid: DO NOT perform forced, breathy whispered interpreting (chuchotage) continuously past brief intervals or while hunched in awkward bedside postures.
+    unless: The exchange lasts under 5-10 minutes and requires uninterrupted real-time privacy where a bidule or consecutive pause is infeasible.
+    instead: Switch to consecutive interpreting, deploy a portable whisper-mic/bidule tour-guide system so you can speak softly in a normal voiced register, or restrict chuchotage to brief sensitive exchanges.
+    why: Forced whispering adducts the vocal folds under high laryngeal tension without normal airflow support—combined with neck and shoulder strain in tight rooms, prolonged chuchotage rapidly causes acute vocal fatigue and chronic laryngeal injury.
+    proof: Healthcare interpreter positioning and occupational voice reports (Ambar Interpreting / NCIHC) document how forced whispering adducts vocal folds under high laryngeal tension, spiking acute dysphonia and chronic vocal injury risk.
+    src: https://www.ambarinterpreting.com/resources/interpreter-positioning-research-report.pdf
+  - id: LOC-168
+    subdomain: conference_simultaneous
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Staffing or interpreting a simultaneous conference session exceeding 30 minutes of continuous speech.
+    forbid: DO NOT accept or perform continuous simultaneous conference interpreting solo past 20-30 minutes without a boothmate switch.
+    unless: The entire event is a single short ceremony or Q&A strictly bounded under 30-40 minutes total with contractual agreement.
+    instead: Mandate a two-interpreter booth team (or three for dense all-day/pivot sessions) with disciplined 20-to-30-minute active/passive handoffs.
+    why: Continuous simultaneous decoding and reformulation depletes working memory rapidly; past 20-30 minutes, error rates and omissions spike exponentially even when the interpreter subjectively feels alert.
+    proof: Barbara Moser-Mercer et al. (AIIC cognitive fatigue study, Constable 2015 AIIC Assembly report) proved cortisol levels, omissions, and semantic distortions surge exponentially past 20-30 minutes of solo simultaneous interpreting.
+    src: https://aiic.org/document/9692/Constable_Distance%20Interpreting_A%20Nuremberg%20Moment%20for%20our%20Time_AIIC%202015%20Assembly_%20Day%203_Debate%20on%20Remote_01.18.2015.pdf
+  - id: LOC-169
+    subdomain: conference_simultaneous
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Contracted for a technical, scientific, medical, or policy conference where speakers present slides or read prepared papers.
+    forbid: DO NOT accept technical or policy conference assignments without demanding slide decks, speaker scripts, and terminology glossaries beforehand.
+    unless: The session consists exclusively of spontaneous, non-technical conversational dialogue with zero prepared papers or slide decks.
+    instead: Include advance-document clauses requiring final decks, scripts, and glossaries 48-72 hours prior, annotate dense acronyms before entering the booth, and notify the chair if a speaker reads an unshared script at high speed.
+    why: Read scripts run 150-180+ WPM devoid of spoken hesitations or redundancy; without advance slides and scripts to pre-load acronyms and structure, ear-voice span collapses under dense information load.
+    proof: AIIC Code of Professional Ethics (2022) and JoSTrans speech-rate studies show written papers read aloud reach 150-180+ WPM with zero redundancy—far exceeding the ~100 WPM AIIC ceiling for unprepared simultaneous rendering.
+    src: https://aiic.org/document/10277/CODE_2022_E&F_final.pdf
+  - id: LOC-171
+    subdomain: court_interpreting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: interpreter_translator
+    if: Interpreting a patient, witness, or defendant who uses profanity, slang, repetitions, false starts, or confused phrasing in a medical or judicial setting.
+    forbid: DO NOT add personal explanations, polish grammar, sanitize profanity, shift to third person, or omit hesitations in medical or court interpreting.
+    unless: A sudden life-safety clinical emergency or explicit judicial instruction requires pausing verbatim flow to flag a critical cultural/sensory barrier.
+    instead: "Render strictly in the first person (\"I\"), matching exact lexical register, tone, hesitations, and repetitions—and step out transparently in the third person (\"The interpreter asks...\") only when necessary to flag confusion or request repetition."
+    why: In court, hesitations, contradictions, and raw register are direct evidence of witness credibility and intent; in medicine, colloquial symptom descriptions and repetition guide differential diagnosis—editing alters the record.
+    proof: NCIHC National Code of Ethics (Accuracy) and NAJIT Canons prohibit omissions, embellishments, register upgrades/downgrades, and third-person paraphrasing in medical and courtroom proceedings.
+    src: https://www.ncihc.org/assets/z2021Images/NCIHC%20National%20Code%20of%20Ethics.pdf
+  - id: LOC-170
+    subdomain: literary_cultural_translation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Translating or interpreting idiomatic expressions, humor, wordplay, or culturally bound metaphors in speeches, dialogues, or marketing copy.
+    forbid: DO NOT translate idioms, jokes, puns, or cultural metaphors literally word-for-word when the source imagery fails in the target culture.
+    unless: Translating a strict legal or philological quote where the literal source wording itself is being analyzed as evidence and requires a bracketed gloss.
+    instead: Extract the underlying communicative intent, register, and emotional/comedic impact, and substitute a functionally equivalent target-language idiom or pragmatic turn of phrase that evokes the equivalent audience response.
+    why: Literal word-for-word translation of culture-bound idioms or jokes strips their pragmatic point, stalls listener comprehension mid-flow, or produces unintended absurdity that undermines the speaker.
+    proof: "Eugene Nida's Functional/Dynamic Equivalence framework (SKASE Journal of Translation and Interpretation Vol. 9) demonstrates response equivalence over formal word-for-word correspondence for idioms, humor, and cultural metaphors."
+    src: https://www.skase.sk/Volumes/JTI09/pdf_doc/03.pdf
+  - id: LOC-172
+    subdomain: conference_simultaneous
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Interpreting a panel discussion, cross-examination, or hybrid meeting where multiple speakers talk simultaneously or speak away from live microphones.
+    forbid: DO NOT silently attempt to interpret simultaneous overlapping voices or let panelists talk off-mic without enforcing microphone protocol.
+    unless: "A brief 1-2 second polite interjection resolves cleanly on its own without masking the primary speaker's clause."
+    instead: "Establish a hard \"one mic live at a time\" rule with the moderator beforehand, and immediately pause or signal the chair via booth protocol when overlap or off-mic audio prevents faithful decoding."
+    why: Human auditory processing cannot decode two competing semantic streams concurrently; guessing through crosstalk risks inventing statements on the record, whereas halting cleanly forces the chair to restore turn order.
+    proof: JoSTrans speech-delivery and conference booth technical protocols establish that overlapping audio streams and off-mic crosstalk drop speech intelligibility below decodable thresholds, requiring immediate chair intervention.
+    src: https://www.jostrans.org/article/view/7402/6821
+  - id: LOC-173
+    subdomain: consecutive_interpreting
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: interpreter_translator
+    if: Taking consecutive interpreting notes during a 2-to-5-minute diplomatic, legal, or clinical statement before delivering the target rendering.
+    forbid: DO NOT try to write full words verbatim in the source language or scribble dense horizontal shorthand during consecutive interpreting.
+    unless: Recording an exact verbatim proper name, street address, statutory citation, or numeric sequence that cannot be paraphrased.
+    instead: "Note core concepts and logical links using Jean-François Rozan's 7 principles—vertical diagonal Subject/Verb/Object staggering, consistent symbols, negation slashes, and left-margin link words."
+    why: Verbatim note-taking reduces the interpreter to a lagging stenographer, overflowing short-term memory on modifiers and locking delivery into unnatural source-language syntax during playback.
+    proof: "Jean-François Rozan's 1956 Note-taking in Consecutive Interpreting (Principle 1: noting the idea rather than the word, verticality, and shift) remains the standard master technique across AIIC and institutional consecutive exams."
+    src: http://interpretertrainingresources.eu/wp-content/uploads/2020/07/rozan7principles.pdf
   - id: LOC-146
     subdomain: korean_credibility_and_myeongham
     tier: B

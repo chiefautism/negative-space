@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Optics, Lasers & Photonics
 focus: Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing
 stats:
-  total: 72
-  code_provable: 38
-  informal_only: 34
-  diamond_s3: 19
+  total: 89
+  code_provable: 40
+  informal_only: 49
+  diamond_s3: 24
 walls:
   - id: OPT-062
     subdomain: decimated_autocorrelation_snr
@@ -99,6 +99,21 @@ walls:
     why: Extreme peak irradiance saturates upper-state populations in organic absorber dyes (photobleaching) so effective OD collapses instantaneously during the pulse, while ultrashort pulse bandwidth extends past narrow dye absorption peaks and transmits lethal energy.
     proof: NIST and NIH PMC ultrafast eyewear studies proving that terawatt-to-petawatt/cm2 fs and ps pulses induce saturable absorption (ground-state bleaching) and broadband spectral-wing leakage in organic-dye polymers, whereas colored-glass filters resist saturation and substrate breakdown.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5772908/
+  - id: OPT-139
+    subdomain: fiber_optics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Launching continuous-wave or high-repetition-rate laser light (~1 W or higher) into a standard single-mode optical fiber through an uninspected output facet or splice.
+    forbid: DO NOT assume sub-watt or ~1 W single-mode fiber power is too low to trigger catastrophic core destruction from the far output end.
+    unless: Ultra-low-power mW telecom signals far below silica plasma ignition thresholds in sealed, pre-inspected fusion-spliced links.
+    instead: Inspect and solvent-clean every fiber connector end-face under a fiberscope before energizing, and use expanded-beam end-caps or reduced-cladding fuse stoppers on high-power delivery fibers.
+    why: Silica absorption spikes sharply above 1000 C; a single dust speck heating at the fiber output creates a hot micro-plasma that eats backward toward the laser source at meters per second, leaving a continuous trail of melted core voids.
+    proof: "Dr. Rudiger Paschotta (RP Photonics Encyclopedia, 'Fiber Fuse', DOI: 10.61835/nqz) documents that in standard single-mode fibers, a burning dust particle at the output facet can ignite a self-propagating fiber fuse even below 1 W, racing backward at several meters per second."
+    src: https://www.rp-photonics.com/fiber_fuse.html
   - id: OPT-047
     subdomain: plasmonic_metasurface_slr_lidt
     tier: A
@@ -229,6 +244,66 @@ walls:
     why: "Degradation in this sub-nanosecond 532-nm regime is driven by peak power density rather than average thermal power: dropping the repetition rate 30x from 30 kHz (stable >5 h at ~13 GW/cm^2) to 1 kHz substantially reduces duty cycle and average power, yet ~24 GW/cm^2 peak intensity still triggers gradual degradation over prolonged runs."
     proof: "Coupling Efficiency and Laser-Induced Damage Threshold Characterization of an End-Capped Optical Fiber with a Sub-Nanosecond Pulsed Laser (arXiv:2606.29383v1): sustained 30 kHz operation (>5 h) succeeded at ~13 GW/cm^2, whereas prolonged 1 kHz operation suffered gradual degradation at ~24 GW/cm^2."
     src: http://arxiv.org/abs/2606.29383v1
+  - id: OPT-140
+    subdomain: optical_assembly
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Actively aligning a lens, laser diode, or fiber array to sub-micron tolerance and locking it in place with UV-curable optical adhesive.
+    forbid: NEVER apply a thick asymmetric UV-epoxy gap or blast full UV cure intensity all at once while expecting sub-micron active alignment to hold.
+    unless: Coarse macro-mechanical mounts with >= 50 um alignment tolerance or zero-shrinkage laser-welded/soldered hermetic packages.
+    instead: Minimize bondline thickness, apply symmetric adhesive fillets around the perimeter, tack symmetrically with controlled low-intensity pulses, and actively monitor and bias-compensate alignment during final cure.
+    why: Monomer-to-polymer crosslinking contracts adhesive volume by 1%-3%; across an asymmetric or thick bondline, cure contraction exerts uneven mechanical pull that drags coupled optics microns off-axis after the UV wand turns off.
+    proof: Photonics Integration & Packaging process literature (PIC Magazine) and Dymax/Gluespec cure-shrinkage specs show UV-curable optical polymers undergo 1%-3% volumetric shrinkage during polymerization, pulling sub-micron alignments out of spec.
+    src: https://picmagazine.net/article/125598/From_process_development_to_high-volume_manufacturing
+  - id: OPT-141
+    subdomain: ultrafast_optics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Folding a broadband femtosecond pulse train or combining pump and seed beams at a 45-degree angle of incidence using dielectric chirped mirrors or dichroics.
+    forbid: DO NOT route an unverified or arbitrarily polarized broadband ultrafast beam onto a 45-degree chirped or dichroic mirror assuming S and P see identical phase.
+    unless: Narrowband CW lasers or specially engineered polarization-insensitive near-normal (0-5 degree) dispersive mirror pairs.
+    instead: "Align the incident linear polarization strictly to the coating's specified S or P design axis (verified with a waveplate and polarizer), or keep chirped mirrors at near-normal incidence (0-5 degrees) in matched pairs."
+    why: At 45-degree incidence, S- and P-polarized electric fields penetrate to different effective depths inside a multilayer dielectric stack, splitting GDD and spectral phase and severely stretching or distorting femtosecond pulses.
+    proof: Laseroptik Dispersive Coatings engineering guidelines note that at 45-degree incidence, dielectric chirped mirrors exhibit pronounced S- vs. P-polarization splitting in both reflectivity edge and Group Delay Dispersion (GDD).
+    src: https://www.laseroptik.com/en/coatings/dispersive-coatings/chirped-mirrors-and-matched-pairs
+  - id: OPT-138
+    subdomain: optomechanics
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Securing precision kinematic mirror mounts or interferometric posts onto a honeycomb optical table using standard single-screw clamping forks.
+    forbid: NEVER crank down standard bridging clamping forks with excessive torque or ball-driver extensions on a honeycomb optical table.
+    unless: Solid granite or thick monolithic aluminum breadboards without a thin 5 mm bonded top skin, though over-torquing still stresses post bases.
+    instead: Tighten standard clamping forks only finger-snug plus a quarter-turn, or swap to continuous-contact clamping arms (like Polaris-style tracks) that clamp internally without bridging.
+    why: "A standard clamping fork bridges between its rear foot and the post base; because the fork is stiffer than the table's 5 mm stainless steel top skin, over-tightening pulls the skin upward, bowing the table locally and tilting adjacent optics out of alignment."
+    proof: "Thorlabs Optomechanics Application Note ('Clamping Forks Can Cause Bowing of the Optical Table Surface') documents how bridging leverage lifts the 5 mm stainless honeycomb top skin out of flat, inducing angular misalignment and permanent surface stress."
+    src: https://www.thorlabs.com/clamping-forks-can-cause-bowing-of-the-optical-table-surface
+  - id: OPT-142
+    subdomain: polarization_optics
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Securing precision lenses, windows, or waveplates inside threaded metal barrels using rigid retaining rings.
+    forbid: NEVER torque a metal retaining ring tightly against an optical lens, window, or waveplate in polarization-sensitive or interferometric beam paths.
+    unless: High-vibration aerospace/field housings explicitly engineered with kinematic flexures or elastomeric bond pads sized for thermal expansion.
+    instead: Thread the retaining ring gently until the optic just stops rattling (zero preload torque), use compliant PTFE/Delrin spacers where appropriate, and verify transmitted Polarization Extinction Ratio (PER) and wavefront after mounting.
+    why: Mechanical clamping stress transfers into isotropic glass via the photoelastic effect, creating localized stress birefringence and surface-figure warping that scramble linear polarization and introduce wavefront astigmatism.
+    proof: Photoelastic mounting studies (PMC9622912) and Meadowlark Optics retarder analyses show clamping-ring pressure and mount CTE mismatch induce spatial refractive-index anisotropy (n_x != n_y) that degrades PER and distorts wavefronts.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9622912/
   - id: OPT-059
     subdomain: nonlinear_clipping_aliasing
     tier: S
@@ -337,6 +412,22 @@ walls:
     why: Retroreflective light must travel twice the gap (emitter to reflector and back to receiver) with a less focused beam than a one-way through-beam emitter-receiver pair, cutting effective optical margin and causing dropouts across wide spans.
     proof: "RealPars ('Photoelectric Sensor Explained, 3 Types and How They Work') explains that through-beam sensors achieve longer detection ranges and a more focused beam than retroreflective sensors because light travels one-way rather than round-trip to a reflector."
     src: https://www.youtube.com/watch?v=l1rjErRvbgw
+  - id: OPT-144
+    subdomain: laser_damage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: optics_laser_engineer
+    if: Evaluating whether mirrors, windows, or lenses will survive a Q-switched nanosecond, picosecond, or femtosecond pulsed laser beam.
+    forbid: DO NOT qualify optical coatings or substrates for pulsed lasers using average watts alone without calculating single-pulse peak fluence (J/cm^2).
+    unless: Pure continuous-wave (CW) lasers with no mode-locking or Q-switching, where linear W/cm or W/cm^2 thermal damage ratings govern.
+    instead: Calculate Gaussian peak fluence (2 * E_pulse / (pi * w^2)) at the actual spot size on every optic, scale coating LIDT to your exact pulse width and rep rate per ISO 21254, and inspect beam profiles for hot spots before full energy.
+    why: A beam averaging only 10 mW at 10 Hz carries 1 mJ per pulse; compressed into 10 ns or 100 fs on a small focus, peak irradiance reaches GW/cm^2 to TW/cm^2, causing instantaneous dielectric breakdown and coating craters on optics rated for high CW power.
+    proof: "Gentec-EO Fluence Engineering Guidelines and RP Photonics ('Laser Optics', rp-photonics.com/laser_optics.html) establish that short-pulse damage is governed by single-pulse peak fluence (J/cm^2) and dielectric breakdown rather than average CW thermal load."
+    src: https://www.gentec-eo.com/laser-calculators/energy-density-fluence
   - id: OPT-084
     subdomain: eyewear_duty_of_adequacy
     tier: S
@@ -491,6 +582,21 @@ walls:
     why: "Ultra-short pulses deposit energy faster than tissue thermal relaxation time, driving explosive micro-cavitation and acoustic pressure waves that mechanically rupture retinal layers and Bruch's membrane rather than causing slow thermal coagulation."
     proof: OSTI Q-switched Nd:YAG retinal injury threshold experiments and NIH PMC macular-hole case reports demonstrating that nanosecond/picosecond 1064 nm pulses generate acoustic/plasma shockwaves causing vitreous hemorrhage and full-thickness macular holes at energies far below CW thermal thresholds.
     src: https://www.osti.gov/biblio/5113932
+  - id: OPT-143
+    subdomain: fiber_optics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Patching a single-mode fiber laser or optical amplifier output into an inline adapter, photodiode, or coupler without verifying ferrule polish geometry.
+    forbid: NEVER mate an 8-degree angled APC fiber connector into a flat or domed UPC connector or adapter, even briefly for a quick power check.
+    unless: Purpose-built APC-to-UPC hybrid patch cables or non-contact free-space collimated couplers designed for mismatched polish termination.
+    instead: Confirm both mating ferrules share identical polish geometry (APC-to-APC or UPC-to-UPC, verifying ferrule angle rather than trusting boot color alone) and use an APC-to-UPC hybrid patch cord when bridging interfaces.
+    why: The sharp outer rim of an 8-degree APC ferrule physically crushes and scratches the soft domed apex of a UPC ferrule while leaving a wedge-shaped air gap that causes 3 to >5 dB loss and sparks end-face burning under laser power.
+    proof: "Wolontek Fiber Engineering Guide ('UPC vs. APC Fiber Connector Difference') documents permanent mechanical gouging of domed UPC end-faces by 8-degree APC rims plus 3 to >5 dB insertion loss and severe return-loss failure."
+    src: https://www.wolontek.com/upc-vs-apc-fiber-connector-difference/
   - id: OPT-048
     subdomain: silica_fiber_fuse_defect_absorption
     tier: A
@@ -805,6 +911,66 @@ walls:
     why: "Factory sights are regulated for either bisecting the bullseye (center), covering point of impact (combat), or sitting beneath the bullseye (6 o'clock); applying the wrong sight picture shifts point of impact vertically despite clean alignment."
     proof: "TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') notes that guns are often factory-zeroed for a specific hold and if rounds are landing low, the shooter is likely using the wrong hold for that setup."
     src: https://www.youtube.com/watch?v=neUQXRJa7F4
+  - id: OPT-145
+    subdomain: optics_cleaning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Cleaning a cemented achromatic doublet, polarized beamsplitter cube, or lens mounted in a polymer/plastic barrel or coated rim.
+    forbid: NEVER immerse a cemented doublet or beamsplitter cube in acetone, flood its edges with solvent, or clean plastic-housed optics with acetone.
+    unless: Monolithic unmounted uncoated or hard-oxide-coated single fused-silica/BK7 substrates with zero optical cement or adjacent polymers.
+    instead: Use reagent-grade isopropyl alcohol or methanol on a barely dampened lens-tissue brush swept across the face without letting liquid pool at prism or doublet seams, and use only deionized water or IPA near plastics.
+    why: Optical cements and UV adhesives bonding doublets and beamsplitter cubes dissolve in acetone; capillary wicking into the seam clouds or delaminates the bondline permanently, while acetone rapidly crazes and smears plastic housings onto the glass.
+    proof: "Newport Technical Note ('How to Clean Optics') explicitly warns that getting solvent into the gap between beamsplitter cube prisms breaks the optical bond and forbids acetone on plastic optics or plastic housings."
+    src: https://www.newport.com/n/how-to-clean-optics
+  - id: OPT-146
+    subdomain: vacuum_optics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Assembling laser mirrors, nonlinear crystals, or UV/high-power optics inside a vacuum chamber or sealed laser head cavity.
+    forbid: NEVER install standard Buna-N O-rings, unbaked plastics, conventional greases, or unvented blind-tapped screws inside an optical vacuum chamber.
+    unless: Rough-vacuum (<10^-2 Torr) non-optical mechanical enclosures without UV or high-power laser beams traversing the chamber.
+    instead: Use baked Viton or metal seals (copper/indium), vented vacuum screws on all blind holes, ultra-low-outgassing epoxies (e.g., Torr Seal), and solvent-cleaned baked hardware to eliminate volatile hydrocarbons.
+    why: Outgassed hydrocarbon vapors and air trapped in blind screw holes (virtual leaks) migrate onto irradiated optics and photochemically crack into absorbing carbon films under UV or high-fluence beams, destroying AR coatings.
+    proof: "Acktar Technical Library ('Outgassing Standards for Low-Contamination Vacuum Coatings') documents that non-vacuum elastomers and volatiles outgas hydrocarbons that condense onto optical surfaces under vacuum, causing scatter, absorption, and LIDT collapse."
+    src: https://acktar.com/resources/technical-library/fundamentals/outgassing-standards-low-contamination-vacuum-coatings/
+  - id: OPT-147
+    subdomain: high_power_optics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Aligning a multi-hundred-watt or kilowatt CW laser through transmissive lenses, protective cover windows, or multi-order quartz waveplates.
+    forbid: NEVER assume a focal spot position or polarization retardation aligned at 5% pilot power stays locked once a CW laser ramps to full power.
+    unless: Low-power (<1 W) beams in reflective all-mirror focusing paths using ultra-low-expansion substrates.
+    instead: Re-measure beam waist location and Polarization Extinction Ratio at full-power thermal equilibrium using a high-power profiler/dump, specify low-OH fused silica or zero-order air-spaced waveplates, and keep cover windows spotless.
+    why: Even ppm-level absorption heats the Gaussian beam center hotter than the perimeter; positive dn/dT and radial expansion turn flat windows into positive thermal lenses while drifting crystal retardance, shifting the focus upstream.
+    proof: "Meadowlark Optics ('Performance Limitations in Optical Retarders') and Opsytec thermal optics studies demonstrate that laser-induced center-to-edge thermal gradients shift quartz waveplate retardance and create dynamic focal shift via dn/dT."
+    src: https://www.meadowlark.com/wp-content/uploads/2022/04/Performance-Limitations-in-Optical-Retarders_21.pdf
+  - id: OPT-148
+    subdomain: fiber_optics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Launching high-power laser or pump diodes into a double-clad or bare-terminated optical fiber without active thermal monitoring.
+    forbid: NEVER ramp a high-power fiber launch coupler or unstripped splice to full wattage before confirming zero cladding-mode leakage onto polymer jackets.
+    unless: Low-power (<0.5 W) single-mode fiber patch systems where minor cladding leakage dissipates harmlessly without heating the acrylate buffer.
+    instead: Walk in launch alignment at milliwatt power while inspecting output mode purity and fiber temperature with a thermal camera, strip low-index polymer buffer back from launch facets, and dump stray cladding light into a heatsinked Cladding Power Stripper (CPS).
+    why: Angular or lateral launch misalignment injects light into the fiber cladding; when unstripped cladding modes strike the absorbing acrylate polymer jacket, rapid localized heating chars the buffer and triggers catastrophic connector failure or fiber fuse.
+    proof: "DK Photonics ('How Cladding Power Strippers Handle Heat in High-Power Fiber Systems') details how unstripped cladding light from misaligned launches or splices rapidly overheats and burns organic acrylate fiber coatings unless routed through a heatsinked CPS."
+    src: https://www.dkphotonics.com/product/how-cladding-power-strippers-handle-heat-in-high-power-fiber-systems.html
   - id: OPT-131
     subdomain: reflex_sight_focal_plane_discipline
     tier: B
@@ -838,3 +1004,94 @@ walls:
     why: Because miniature pistol reflex windows have a narrow field of view, minor angular wrist deviations project the collimated dot outside the glass boundary, forcing the shooter to hunt and fish for the dot instead of firing cleanly.
     proof: "TriggerSmart ('How To Aim A Pistol Using Iron Sights Or A Red Dot... And Why You Miss') warns that a sloppy draw makes the red dot 'ghost you', calling 'fishing for the dot' and poor presentation top red-dot failures unless trained via daily dryfire."
     src: https://www.youtube.com/watch?v=neUQXRJa7F4
+  - id: OPT-149
+    subdomain: laser_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Performing beam alignment on an open-beam Class 3B or Class 4 near-infrared (e.g., 1064 nm) or telecom IR (1550 nm) laser table.
+    forbid: NEVER align an active invisible 1064 nm or 1550 nm IR beam wearing gapped/ill-fitting OD eyewear, holding optics by hand, or using a damaged IR viewing card.
+    unless: Fully interlocked Class 1 enclosed laser systems with hardware beam shutters locked closed during mechanical adjustments.
+    instead: Bolt all optics securely in mounts before unblocking the beam, wear tight-fitting wavelength- and pulse-certified OD goggles with zero cheek gaps, follow a written alignment SOP at reduced power, and track spots using undamaged IR cards or remote CMOS/IR viewers.
+    why: Near-IR wavelengths (400-1400 nm) focus onto the retina with ~100,000x irradiance amplification and trigger zero blink reflex; peeking through a cheek gap while hand-tilting an optic causes instant, silent, permanent macular destruction.
+    proof: "Georgia Tech EHS Laser Eye Injury Investigation (Aug 28, 2020): during a rushed 1064 nm alignment without a written SOP, a researcher wearing smaller non-fogging eyewear with a cheek gap held an optic by hand against a damaged beam card, taking ~6100x MPE through retina to choroid and losing a baseball-sized central blind spot."
+    src: https://ehs.gatech.edu/laser-eye-injury
+  - id: OPT-150
+    subdomain: optics_handling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Unpacking, cleaning, or installing quartz flashlamps, high-power laser mirrors, protective cover slides, or nonlinear crystals.
+    forbid: NEVER touch optical faces of high-power laser windows, crystals, or quartz flashlamp envelopes with bare skin, even momentarily.
+    unless: Low-power (<5 mW) visible educational glass optics handled on ground bevels where post-mount cleaning is immediately performed prior to use.
+    instead: Wear powder-free nitrile or acetone-resistant gloves or finger cots, handle optics strictly by ground non-optical bevels/edges, and solvent-clean any accidental skin touch thoroughly before firing the lamp or laser.
+    why: Human fingerprints deposit sebum lipids and sodium salts; under intense laser or lamp flux, oils carbonize into black absorbing defects while sodium fluxes into hot quartz, creating milky devitrification and severe thermal shock cracks.
+    proof: Zaferoglu Elektrik Quartz Lamp Handling Bulletin and Newport Optics Care Guide document that bare-skin sebum oils carbonize into absorbing hot spots while skin sodium salts devitrify heated quartz, causing cloudy crystallization and thermal fracture.
+    src: https://zaferogluelektrik.com/en/news/halogen-kapsula-elle-toxunmaq
+  - id: OPT-151
+    subdomain: laser_protection
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Coupling a sensitive semiconductor diode laser, external-cavity seed, or fiber amplifier into downstream cavities, fibers, or specular metallic targets.
+    forbid: NEVER fire a diode laser, seed source, or fiber amplifier into flat reflective optics or cleaved fibers without an appropriately rated Faraday optical isolator.
+    unless: Heavily attenuated diagnostic beams or non-laser incoherent broadband lamps insensitive to optical feedback.
+    instead: Install a wavelength- and power-rated Faraday isolator (typically 30-40+ dB isolation) immediately after the laser output, and tilt flat downstream windows slightly off-normal so Fresnel reflections miss the core/cavity.
+    why: Single-mode cores and collimated paths guide even <1% Fresnel or target reflections straight back into the semiconductor gain facet, driving spiking cavity feedback and instantaneous Catastrophic Optical Damage (COD).
+    proof: "Conoptics Fiber Laser Isolation Engineering Note and RP Photonics ('Optical Isolators', DOI: 10.61835/bcn) document that sub-percent back-reflections guided back into small fiber/diode modes cause power instability, mode hopping, and premature COD facet failure."
+    src: https://www.conoptics.com/optical-isolators-for-fiber-laser-systems-preventing-damage/
+  - id: OPT-154
+    subdomain: laser_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Working on an open-beam Class 3B or Class 4 optical table during alignment, diagnostics, or optomechanical component swaps.
+    forbid: NEVER wear rings, watches, metal bracelets, or shiny accessories near an active open laser beam, or leave unshielded beams running without rated beam dumps.
+    unless: Class 1 enclosed laser systems with interlocked housings preventing human access to any beam path.
+    instead: Remove all rings, watches, and reflective jewelry prior to entering the laser bench area, keep every beam on a fixed horizontal plane (e.g., 2-4 in above table), and terminate all pick-offs and stray reflections in certified opaque beam dumps.
+    why: "Curved polished metal jewelry intercepts stray beams and sprays focused specular reflections upward into the operator's face or across the lab, while uncontained beams outside the horizontal plane defeat eye-level safety zones."
+    proof: UC Berkeley EH&S Laser Safety Guidelines warn that curved metallic rings and watchbands act as convex mirrors creating unpredictable eye-level specular reflections, mandating jewelry removal, bench hygiene, and rated beam terminations.
+    src: https://ehs.berkeley.edu/news/laser-safety-research-laboratories
+  - id: OPT-152
+    subdomain: optics_cleaning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: optics_laser_engineer
+    if: Inspecting or cleaning coated lenses, mirrors, holographic/ruled diffraction gratings, unprotected metallic mirrors, or pellicle beamsplitters.
+    forbid: NEVER dry-wipe a dusty optic, blow on optical surfaces with your mouth, or physically touch diffraction gratings, bare metal mirrors, or pellicles.
+    unless: Dedicated ultrasonic or immersion cleaning protocols explicitly qualified by the grating or substrate manufacturer.
+    instead: "Inspect under grazing light first ('if it is not dirty, do not clean it'), blow loose dust off with filtered oil-free nitrogen or canned air, and clean coated glass only via slow solvent-wetted drop-and-drag lens tissue wipes—leaving gratings and pellicles untouched."
+    why: Dragging ambient silicate dust across an AR coating with dry tissue gouges permanent scratches, mouth-blowing coats surfaces with acidic saliva droplets, and mechanical touch crushes micron-thin pellicles or soft ruled grooves.
+    proof: "Newport Technical Note ('How to Clean Optics') equates wiping an undusted optic to 'cleaning your windshield with sandpaper,' warns mouth-blowing deposits corrosive saliva droplets, and notes any contact destroys gratings, pellicles, and bare metallic coatings."
+    src: https://www.newport.com/n/how-to-clean-optics
+  - id: OPT-153
+    subdomain: polarization_optics
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: optics_laser_engineer
+    if: Routing a linearly polarized laser beam through an uncoated Brewster-angle cavity window, gas cell, or vacuum viewport.
+    forbid: NEVER pass S-polarized or elliptically rotated laser light through a Brewster-angle cavity or chamber window without verifying strict P-polarization alignment.
+    unless: Unpolarized broadband light sources intentionally using a Brewster stack as a polarizer with dedicated beam dumps on the S-reflected ports.
+    instead: "Verify P-polarization alignment relative to the window's plane of incidence with a half-waveplate and polarizer at low pilot power, confirming minimum reflected ghost beam power before ramping up."
+    why: "At Brewster's angle, only P-polarized light experiences zero Fresnel reflection; rotating into S-polarization dumps ~13%-15% per surface out of the beam path, extinguishing laser cavity gain and blasting intense stray beams onto uncooled mounts."
+    proof: "RP Photonics Encyclopedia ('Brewster Windows') and Fresnel equations show that at Brewster's angle (~55.4 deg for fused silica at 1064 nm, n=1.45), P-polarization transmits at ~0% loss while orthogonal S-polarization suffers ~12.6%-15.2% reflection loss per surface in silica/BK7."
+    src: https://www.rp-photonics.com/brewster_windows.html

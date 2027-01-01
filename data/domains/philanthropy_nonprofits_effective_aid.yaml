@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Philanthropy, NGOs & Foreign Aid
 focus: PlayPump, Scared Straight backfire, free-goods market crush & overhead myths
 stats:
-  total: 71
+  total: 88
   code_provable: 1
-  informal_only: 70
-  diamond_s3: 17
+  informal_only: 87
+  diamond_s3: 23
 walls:
   - id: AID-029
     subdomain: nonprofit_director_standing
@@ -118,6 +118,66 @@ walls:
     why: Bulk, easily lootable food aid acts as a contestable rent and logistical subsidy that armed factions steal, tax at checkpoints, or sell to finance fighters—prolonging ongoing civil wars rather than stabilizing civilian welfare.
     proof: "Nunn & Qian (2014, American Economic Review 104(6): 1630–1666) instrumented U.S. food aid via U.S. wheat production shocks and recipient eligibility, finding that increased U.S. food aid significantly increased the incidence and duration of civil conflicts in recipient countries (most pronounced where recent conflict existed), with no robust effect on inter-state war."
     src: https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630
+  - id: AID-114
+    subdomain: grants_and_reserves
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Structuring annual operating budgets around 1-year restricted program grants to cover permanent staff payroll, office rent, and core utilities
+    forbid: NEVER fund permanent multi-year payroll or fixed facility leases strictly off 1-year restricted project grants without an unrestricted operating reserve
+    unless: Time-bounded pilot or emergency relief project staffed exclusively by fixed-term contractors explicitly matching the grant window
+    instead: Price full indirect overhead into every grant budget, cap core fixed-payroll reliance on single-year restricted grants, and build 3 to 6 months of liquid unrestricted operating reserves
+    why: Restricted grants forbid building surpluses or paying non-project staff during renewal gaps, creating annual cliff layoffs and technical insolvency when a single renewal slips
+    proof: "Bridgespan Group & Stanford Social Innovation Review ('The Nonprofit Starvation Cycle', 2009 & 'Momentum for Change'): restricted grants with 10-15% indirect caps leave many nonprofits with under 3 months or negative operating reserves, trapping organizations in chronic deficit cycles."
+    src: https://www.bridgespan.org/getmedia/dd379084-1e28-4b34-9dba-1b619d19ba8c/momentum-for-change-ending-the-nonprofit-starvation-cycle.pdf
+  - id: AID-115
+    subdomain: overhead_and_finance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Preparing annual donor reports, grant budgets, or board scorecards under pressure to showcase a low administrative and fundraising ratio
+    forbid: NEVER starve fundraising operations, CRM infrastructure, staff training, or outcome evaluation just to advertise an under-10% overhead ratio
+    unless: Statutory or contractually mandated indirect cost cap on a specific government reimbursement line item where unrecovered overhead is explicitly backfilled by unrestricted revenue
+    instead: Budget and transparently report true full-cost program delivery—including IT, evaluation, compliance, and development capacity—and educate donors on impact-per-dollar rather than overhead-per-dollar
+    why: Artificially suppressing overhead starves the fundraising engine and data systems, causing donor retention to collapse, staff burnout, and inaccurate cost reporting that trains funders to expect impossible economics
+    proof: "2013 'Overhead Myth' Open Letter by GuideStar (Jacob Harold), Charity Navigator (Ken Berger), and BBB Wise Giving Alliance (Art Taylor) explicitly repudiated the overhead ratio as a misleading measure of performance and stated infrastructure investment is vital for results."
+    src: https://nonprofitquarterly.org/the-overhead-myth/
+  - id: AID-120
+    subdomain: donor_retention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Allocating annual fundraising budgets between new-donor acquisition campaigns and first-year donor onboarding/stewardship
+    forbid: NEVER pour budget into new-donor acquisition while treating first-time donor onboarding as an automated tax-receipt email sent weeks later
+    unless: One-off peer-to-peer micro-donations under $10 where manual phone calls are replaced by segmented automated video/SMS onboarding
+    instead: Trigger a 24-to-48-hour personal thank-you (call, handwritten note, or personal video) plus a 90-day non-ask welcome impact sequence for every first-time donor
+    why: "Nonprofits lose money on initial acquisition; failing to retain new givers traps the team on an expensive 'leaky bucket' treadmill where 4 out of 5 acquired donors vanish before breaking even"
+    proof: AFP Fundraising Effectiveness Project (FEP) data cited by Donor Relations Guru shows national first-time donor retention averages ~18% (vs 40-50% overall), while acquisition costs up to $1.50 per $1 raised compared to <=$0.20 per $1 for retention.
+    src: https://www.donorrelations.com/post/4-key-metrics-for-donor-relations-success
+  - id: AID-123
+    subdomain: gift_acceptance
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Negotiating a major restricted gift for a new facility, named wing, equipment, or non-cash asset like real estate or closely held stock
+    forbid: NEVER accept a restricted capital building gift or complex non-cash asset without a Gift Acceptance Policy review covering 20-year operating/maintenance costs and a liquidation exit path
+    unless: Gift is unrestricted liquid cash or immediately marketable public securities settled through an existing brokerage liquidation workflow
+    instead: Require a companion maintenance/operating endowment (or explicit operating budget absorption plan) for capital gifts, establish minimum endowment thresholds, and enforce board committee sign-off on non-cash assets
+    why: Unfunded capital assets spike utilities, insurance, and depreciation while construction restrictions lock out operating use—siphoning core unrestricted cash into building upkeep for decades
+    proof: "NonprofitPRO and LiftBridge CFO Gift Acceptance Policy standards document how brick-and-mortar gifts lacking companion maintenance endowments and liquidation clauses turn into 'phantom wealth' and structural operating deficits."
+    src: https://www.nonprofitpro.com/post/build-a-gift-acceptance-policy-before-saying-yes-to-your-next-big-gift/
   - id: AID-059
     subdomain: rct_usage_log_causal_inversion
     tier: A
@@ -174,6 +234,36 @@ walls:
     why: When principals and teachers face unindemnified bureaucratic or personal liability for broken equipment, rational self-preservation drives them to ban take-home use and lock devices in cabinets, severing the off-campus learning channel the deployment relied upon.
     proof: "IDB OLPC Peru Evaluation (Dec 2011): although the program expected daily take-home use, nearly half of students did not bring XO laptops home—43% because their school prohibited it, 27% for fear of damage, and 5% for fear of theft—leaving 16.2% of students not using the laptop at all in the prior week and only 17% of teachers using it daily."
     src: https://edutechdebate.org/wp-content/uploads/2012/03/OLPC_Peru_IDB_Report_Synopsis.pdf
+  - id: AID-118
+    subdomain: major_gifts_stewardship
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Assigning major-gift portfolios during annual planning or after a donor makes a single large event, tribute, or windfall contribution
+    forbid: "NEVER load a Major Gift Officer's active portfolio past 150 donors or auto-assign a donor solely because they wrote one large check without relational qualification"
+    unless: Temporary 60-to-90-day qualification queue strictly used to test responsiveness before promoting or returning donors to mid-level automation
+    instead: Run a formal qualification outreach cadence to confirm the donor actually wants a personal relationship, cap active caseloads at <=150 qualified donors, and tier them A/B/C for time allocation
+    why: "Bloated portfolios filled with unqualified one-time windfall givers dilute an MGO's attention across hundreds of non-responsive records, starving genuinely engaged Tier-A partners who drive 80%+ of major revenue"
+    proof: "Veritus Group (Richard Perry & Jeff Schreifels, 'The Ideal Composition of a Caseload') establishes a hard 150-qualified-donor ceiling per full-time MGO and warns that entropy pulls un-audited portfolios toward unresponsive high-dollar one-offs."
+    src: https://veritusgroup.com/blog/the-ideal-composition-of-a-caseload/
+  - id: AID-127
+    subdomain: planned_giving
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Securing a verbal or documented revocable bequest intention or beneficiary designation from a loyal supporter
+    forbid: "NEVER treat a signed bequest commitment as 'closed' and drop the donor into silence or stop regular legacy-society stewardship"
+    unless: Donor explicitly requests complete anonymity and zero ongoing communication upon submitting legacy documentation
+    instead: Enroll confirmed bequestors into an active Legacy Society cadence with annual personal check-ins, insider mission updates, and proper CRM documentation of gift type and advisor/executor notes
+    why: Nearly all bequests are revocable until death; post-commitment silence makes donors feel taken for granted, causing them to quietly rewrite their wills and remove the charity years before probate
+    proof: "PG Calc ('Best Practices for Stewarding Bequest Donors') and Bloomerang planned-giving stewardship analyses document that post-pledge silence routinely causes donors to revoke estate provisions or drop charities from wills without notifying the organization."
+    src: https://www.pgcalc.com/support/knowledge-base/pg-calc-feature-articles/best-practices-stewarding-bequest-donors
   - id: AID-073
     subdomain: disaster_relief_capital_deployment
     tier: B
@@ -526,6 +616,36 @@ walls:
     why: Play does not coincide with peak household water draw or rainy days, so tanks remain empty and every liter must be pumped by stooped adults fighting piston resistance plus 7 m of extra gravitational head for zero storage buffer—exhausting women and excluding elderly or pregnant users.
     proof: "SKAT (2008) & UNICEF (2007): 0% of inspected Mozambique PlayPump tanks stored excess water and 75% of Zambia/Mozambique communities pumped solely to fill containers directly—forcing women to bend over a 60 cm wheel and lift water 7 m (20 ft) vertically into empty tanks only to drop back down; 26/26 Mozambique adult communities disliked operation and 15/26 reported back pain."
     src: https://objectsindevelopment.net/wp-content/uploads/2011/04/10-problems-with-the-PlayPump.pdf
+  - id: AID-116
+    subdomain: grant_prospecting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Scanning foundation databases or open RFP portals when facing a budget shortfall and spotting large six- or seven-figure grant announcements outside core programs
+    forbid: NEVER twist your program design or burn weeks drafting a massive cold RFP proposal outside your core mission just to chase available foundation dollars
+    unless: Board-approved strategic expansion where the new capability is core to the multi-year theory of change and full-cost funded beyond the initial seed grant
+    instead: Run a strict mission-fit and 990-giving-history screen first, secure a pre-LOI conversation with a program officer, and decline or refer misaligned RFPs to better-suited peers
+    why: "Contorting programs to match a funder's jargon fractures delivery, bloats uncompensated admin burden, and yields single-digit cold win rates—killing more nonprofits via mission drift than drought"
+    proof: Grants Plus & GrantBoost sector benchmarks show overall grant success averages ~10% (1 in 10), dropping below 5% for cold unsolicited proposals where 60-80% of cold LOIs are screened out, whereas cultivated pre-LOI relationships lift win rates to 50-80%.
+    src: https://grantsplus.com/insights/blog/grant-prospect-research/top-reasons-grant-proposals-are-rejected-and-how-to-improve-your-odds/
+  - id: AID-121
+    subdomain: grants_and_reserves
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Evaluating a large government or institutional cost-reimbursement grant award that pays only after expenses are incurred, invoiced, and audited
+    forbid: NEVER sign a cost-reimbursement grant contract without verifying liquid cash reserves or a dedicated credit line able to float 60 to 120+ days of payroll and vendor bills
+    unless: Grant contract explicitly provides upfront working-capital advances sufficient to cover the full quarterly burn rate
+    instead: Run pre-acceptance cash-flow stress tests modeling worst-case reimbursement lags, negotiate partial upfront advances where permitted, and pre-arrange working capital lines before hiring grant staff
+    why: "Paper grant awards do not pay Friday's payroll; reimbursement delays routinely force cash-strapped NGOs into emergency high-interest borrowing, vendor defaults, or sudden mid-program furloughs"
+    proof: "FundsforNGOs financial management guidelines ('4 Cash-Flow Tests Before a Small NGO Accepts a Grant That Reimburses Expenses') document how unmodeled reimbursement lags create acute liquidity crunches even in fully funded organizations."
+    src: https://www2.fundsforngos.org/articles-searching-grants-and-donors/4-cash-flow-tests-before-a-small-ngo-accepts-a-grant-that-reimburses-expenses/
   - id: AID-050
     subdomain: post_disaster_aid_governance
     tier: A
@@ -757,6 +877,81 @@ walls:
     why: Didactic lecture formats delivered by authority figures fail to alter peer social norms or refusal-skill self-efficacy under real peer pressure, consuming school instructional hours and prevention budgets with near-zero behavioral effect.
     proof: "West & O'Neal (2004, American Journal of Public Health 94(6): \"Project D.A.R.E. Outcome Effectiveness Revisited\") meta-analyzed longitudinal D.A.R.E. evaluations and found overall weighted effect sizes across alcohol, tobacco, and illicit drug use were extremely small and statistically nonsignificant."
     src: https://pubmed.ncbi.nlm.nih.gov/15249310/
+  - id: AID-119
+    subdomain: major_gifts_stewardship
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Preparing for an in-person cultivation lunch or Zoom call with a qualified major-gift prospect to advance a specific program proposal
+    forbid: NEVER ambush a major donor with an unannounced dollar ask or surprise pitch deck during a routine check-in meeting
+    unless: Donor explicitly initiates the meeting by stating they want to decide on a specific year-end gift amount on the spot
+    instead: "Practice Permission-Based Asking: ask permission to explore their giving passions, permission to share a tailored project concept, and explicit permission to present a specific gift amount at a follow-up meeting"
+    why: Surprise asks trigger defensive social friction, force premature rejections, and reduce the MGO to a high-pressure salesperson instead of a trusted philanthropic advisor
+    proof: "Veritus Group's 6-step Permission-Based Asking model demonstrates that securing explicit consent at each stage (discovery, proposal sharing, dollar presentation) eliminates guesswork and lifts close rates while preserving donor trust."
+    src: https://veritusgroup.com/blog/the-six-steps-to-using-the-asking-model
+  - id: AID-122
+    subdomain: capital_campaigns
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Planning a multi-year capital campaign for a new building, renovation, or major endowment and facing board pressure to announce publicly early
+    forbid: NEVER launch the public phase of a capital campaign before locking in at least 50% to 70% of the total goal in quiet-phase lead commitments
+    unless: Grassroots community matching challenge explicitly structured around a small, fast public crowdfunding goal with an anchor match already committed
+    instead: Complete a feasibility study, build a gift-range chart, and quietly close lead gifts from board members, insiders, and anchor foundations until 50%–70% is signed before any public rollout
+    why: Going public at 15%–25% makes the campaign look stalled to mid-level donors and institutional funders, eroding social proof and burning out staff on low-dollar events that cannot close a multi-million gap
+    proof: Capital Campaign Pro and Winkler Group capital campaign benchmarks establish the 50%–70% quiet-phase commitment threshold before public launch, noting institutional grantmakers often require baseline committed percentages prior to review.
+    src: https://capitalcampaignpro.com/capital-campaign-quiet-phase/
+  - id: AID-124
+    subdomain: donor_advised_funds
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: nonprofit_fundraiser
+    if: Processing incoming checks or ACH wires from Donor-Advised Fund sponsors such as Fidelity Charitable, Schwab Charitable, or community foundations
+    forbid: "NEVER log a DAF grant solely under the institutional sponsor's name or issue a tax-deductible receipt to the individual advisor who recommended the grant"
+    unless: Truly anonymous DAF distribution where the sponsor withholds all recommender identity and contact details by donor instruction
+    instead: Record the DAF sponsor as the legal hard-credit donor (without sending a tax receipt, since the donor already claimed the deduction on contribution), soft-credit the recommending individual in the CRM, and send the individual a personal impact acknowledgment
+    why: Treating the sponsor as the relationship hides your fastest-growing major-gift pipeline behind corporate bank names, while issuing a duplicate tax receipt to the advisor violates IRS substantiation rules
+    proof: M+R Benchmarks 2026 reports DAF revenue surged 44% year-over-year, while GiveChariot and Philanthropy.org DAF guides show failing to separate hard-credit sponsor from soft-credit advisor blinds pipeline tracking and retention analytics.
+    src: https://www.givechariot.com/resources/insights/curing-your-daf-data-best-practices-for-everyone-to-follow
+  - id: AID-125
+    subdomain: fundraising_events
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: nonprofit_fundraiser
+    if: Reviewing post-gala profitability and recording $250–$1,000 gala ticket purchases in the donor CRM
+    forbid: "NEVER judge a gala's ROI solely by gross cash minus catering invoices, or log the full ticket price as a 100% tax-deductible charitable gift in your CRM"
+    unless: Zero-benefit virtual event or pure sponsorship underwriting with zero goods or services provided in exchange
+    instead: Deduct Fair Market Value (meal/entertainment) from the charitable portion in CRM gift splits, log full staff hours in true Cost-to-Raise-a-Dollar, and measure gala success by post-event major-gift and monthly-donor conversions
+    why: Uncounted staff labor often cuts a nominal 3:1 gross gala return below break-even, while logging gross ticket prices as charitable giving inflates donor LTV and creates non-compliant IRS tax receipts
+    proof: "Bloomerang's Fundraising Event ROI analysis and CharityEngine CRM hygiene benchmarks show a standard 3:1 gross target (33% direct cost) masks hundreds of development hours, and failing to split FMV (e.g., $50 meal on a $250 ticket) corrupts LTV and tax compliance."
+    src: https://bloomerang.com/blog/fundraising-event-roi
+  - id: AID-126
+    subdomain: donor_retention
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Managing the mid-level donor tier ($500 to $10,000 annually)—too large for mass direct-mail blasts yet below major-gift officer thresholds
+    forbid: "NEVER leave loyal mid-level donors stranded in generic 'welcome/who we are' mass mailings or attach an upgrade ask to every recognition touchpoint"
+    unless: Donor explicitly requests entry-level background materials or asks how to step up into a capital/major campaign
+    instead: "Segment mid-level supporters into a dedicated 'insider concierge' track celebrating consecutive giving milestones (3, 5, 10 years) with behind-the-scenes outcome depth free of immediate asks"
+    why: Over half of mid-level donors have supported the mission for a decade or more; generic newbie copy insults their loyalty while constant upgrade pressure erodes trust in your future major-gift pipeline
+    proof: "AFP Global ('The Overlooked Power of Mid-Level Donors') and NonprofitPRO report that more than half of mid-level donors have been loyal for 10+ years, and forcing immediate upgrade agendas on every touchpoint drives preventable mid-tier churn."
+    src: https://afpglobal.org/overlooked-power-mid-level-donors
   - id: AID-069
     subdomain: philanthropic_leverage_calibration
     tier: B
@@ -790,3 +985,63 @@ walls:
     why: "Treating low overhead as a proxy for impact—the \"overhead myth\"—starves charities of skilled talent and reliable infrastructure, lowering total effectiveness; organizations that invest strategically in overhead can save more lives per dollar than low-overhead peers."
     proof: "Giving What We Can (\"How to find the highest impact charities\"), debunking the \"overhead myth\" via the Charity E vs Charity F example where higher-overhead Charity F saves lives more cost-effectively."
     src: https://www.youtube.com/watch?v=rgZssMf18eM
+  - id: AID-117
+    subdomain: major_gifts_stewardship
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Managing major-gift prospects across the annual fundraising calendar when Q4 year-end revenue targets loom
+    forbid: NEVER treat major donors as end-of-year ATM targets with silence between asks and zero concrete impact reporting before the next solicitation
+    unless: Emergency disaster-response appeals where an active humanitarian crisis requires immediate rapid-deployment funding from pre-qualified emergency partners
+    instead: "Deliver a dedicated impact 'report back' showing exactly how their prior gift changed outcomes—with zero ask attached—months before initiating a Permission-Based Asking conversation"
+    why: Major donors rarely lapse from lost financial capacity; they lapse when treated as transactional cash dispensers rather than mission partners, destroying multi-year upgrade pipelines
+    proof: "Penelope Burk ('Donor-Centered Fundraising') and EverTrue's study of 9,600 major donors ($50k+ gifts) cited by Donor Relations Guru found 58.1% took 6+ years from first gift to first major gift; M+R Benchmarks 2026 shows 37% of online revenue lands in December, amplifying Q4 transactional fatigue."
+    src: https://www.donorrelations.com/post/4-key-metrics-for-donor-relations-success
+  - id: AID-129
+    subdomain: donor_retention
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Designing digital donation forms, email series, and post-event conversion funnels for grassroots and annual-fund supporters
+    forbid: NEVER treat recurring monthly giving as a hidden checkbox buried at the bottom of a one-time donation form while betting the budget on December spikes
+    unless: Time-limited emergency relief or matching-gift sprint explicitly structured around single-gift disaster mobilization
+    instead: Lead acquisition and post-event conversion funnels with a named monthly-giving community, automated failed-card/updater recovery, and recurring-specific impact updates
+    why: One-time digital donors churn at ~80% in year one and concentrate 37% of revenue into a risky December sprint, whereas monthly sustainers stabilize cash flow and yield multiples higher multi-year lifetime value
+    proof: M+R Benchmarks 2026 reports monthly giving generated 27% of all online nonprofit revenue in 2025 (with 37% of annual online revenue compressed into December and 4% on Dec 31 alone), stabilizing retention over volatile year-end spikes.
+    src: https://mrbenchmarks.com/fundraising/
+  - id: AID-128
+    subdomain: crm_data_hygiene
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: nonprofit_fundraiser
+    if: Reconciling development CRM dashboards against finance general-ledger totals or preparing quarterly direct-mail appeal lists
+    forbid: NEVER include soft credits in raw cash-accounting revenue reports or skip quarterly NCOA address and household deduplication sweeps before major appeals
+    unless: "Deliberate portfolio-influence report explicitly labeled 'Credit + Influence' for MGO performance tracking outside GL reconciliation"
+    instead: Strictly isolate Hard Credit (legal source/tax receipt) from Soft Credit (influence/recognition) in financial queries, and run scheduled quarterly NCOA plus manual spouse/household merge checks
+    why: Summing hard and soft credits double-counts DAF, corporate, and spousal gifts—sparking finance-vs-development wars—while ~30% annual address/contact decay wastes mail budget and sends duplicate asks to spouses
+    proof: Glue Up and CharityEngine CRM data-hygiene benchmarks report donor data decays roughly 30% per year and mixing hard/soft credits in revenue rollups causes audit discrepancies and duplicate household solicitations.
+    src: https://www.glueup.com/blog/donor-data-hygiene
+  - id: AID-130
+    subdomain: gift_acceptance
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: nonprofit_fundraiser
+    if: Being approached by a controversial corporate or individual donor offering a transformative multi-year gift while the organization faces tight budgets
+    forbid: NEVER make ad-hoc, unvetted acceptance decisions on controversial or reputationally risky major gifts under immediate payroll or budget pressure
+    unless: Routine small-dollar anonymous or standard unrestricted online gifts processed automatically under standard payment terms
+    instead: Route every non-standard or high-visibility gift through a pre-adopted Gift Acceptance Policy ethics committee using written reputational, legal, and mission-alignment criteria before public announcement
+    why: Tainted money triggers staff and board resignations, alienates community beneficiaries, and drives away loyal grassroots supporters—erasing short-term cash gains with long-term institutional damage
+    proof: "LiftBridge CFO and NonprofitPRO Gift Acceptance Policy frameworks show boards without pre-established ethical screening and 'right to say no' clauses suffer severe internal dissent and donor backlash when vetting gifts ad hoc."
+    src: https://liftbridgecfo.com/nonprofit-gift-acceptance-policy/

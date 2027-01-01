@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Film, Photography & Data Viz
 focus: 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts
 stats:
-  total: 186
+  total: 204
   code_provable: 12
-  informal_only: 174
-  diamond_s3: 24
+  informal_only: 192
+  diamond_s3: 30
 walls:
   - id: VIS-080
     subdomain: copyright_claim_assignment_standing
@@ -108,6 +108,66 @@ walls:
     why: Press plates misregister by tenths of a millimeter across 4 units, fringing small Rich Black type in cyan/magenta halos, while 400% Registration Black dumps maximum ink onto all four plates and smears in the delivery stack.
     proof: VSL Print and Printing.org prepress guides show multi-plate Rich Black creates colored registration halos around fine type while 400% Registration Black causes wet-ink smudging and sheet sticking.
     src: https://www.vslprint.com/blog/what-are-common-offset-printing-mistakes-8-expert-tips-to-avoid
+  - id: VIS-277
+    subdomain: motion_picture_film_preservation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Housing 1930s-1980s cellulose acetate motion picture film or sheet negatives in warm ambient rooms (~20°C / 50% RH) or sealing early vinegar-smelling reels airtight to contain the odor
+    forbid: NEVER store mildly degrading cellulose acetate film sealed tightly inside airtight cans or Ziploc bags at room temperature without acid scavengers.
+    unless: Hermetic vapor-barrier bagging is required ONLY when transferring reels into sub-freezing vaults to control moisture condensation, paired with molecular sieves and cold temperatures that arrest hydrolysis.
+    instead: Screen collections with IPI A-D Strips, segregate actively off-gassing reels (A-D >=1.5), house in vented polypropylene/metal cans (or add molecular sieve acid scavengers only inside cold storage), and move immediately to cold/frozen vaults (<4°C / 20-30% RH).
+    why: "Trying to 'seal in' the vinegar smell traps acetic acid vapor directly against the triacetate base, driving exponential autocatalytic shrinkage, buckling, and crystalline plasticizer exudation."
+    proof: CCI Note 16/3 & IPI Vinegar Syndrome studies show acetic acid released by hydrolysis cannot escape airtight cans, turning decay autocatalytic once free acidity passes ~0.5% (A-D level 1.5); fresh acetate reaches onset in ~40-50 years at 21°C/50% RH, whereas dropping 15°F (>8°C) doubles to quadruples remaining life.
+    src: https://www.canada.ca/content/dam/cci-icc/documents/services/conservation-preservation-publications/canadian-conservation-institute-notes/16-3-eng.pdf
+  - id: VIS-286
+    subdomain: high_falls
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: Rigging lighting and power distribution for a night-exterior high fall onto a pneumatic stunt airbag or box catch system
+    forbid: "DO NOT aim high-output night set lights into a falling stunt performer's sightline or power airbag inflation blowers from shared house or main-set circuits"
+    unless: Controlled daytime studio falls onto passive dry cardboard box catchers with zero powered blowers
+    instead: "Illuminate the airbag target from the side or perimeter without glare into the jumper's eyes, and run inflation fans from an independent dedicated generator with secured cables"
+    why: Upward-aimed movie lights cause flash-blindness mid-fall so the performer cannot spot the landing zone, while shared generator circuits risk sudden bag deflation if another department trips a breaker
+    proof: "CSATF Safety Bulletin #18 (Air Bags) explicitly requires independent fan power sources and night lighting positioned so the performer clearly sees the target without set lights obscuring vision"
+    src: https://website-test2-aws.csatf.org/wp-content/uploads/2018/05/18AIR_BAGS.pdf
+  - id: VIS-287
+    subdomain: high_falls
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: Setting up cardboard stunt box catchers or outdoor high-fall airbags in humid, rainy, or breezy conditions
+    forbid: DO NOT build high-fall catchers from damp, crushed, or stuffed cardboard boxes, and never release an outdoor fall without ground spotters reading wind drift
+    unless: Low-height tumble mats under 6 feet inside an enclosed climate-controlled soundstage with zero wind load
+    instead: Use only dry, empty, structurally intact cartons oriented by the stunt coordinator, and station wind-watching spotters around airbags with explicit abort signals to hold jumps during gusts
+    why: Damp corrugated walls lose buckling resistance and collapse like a solid slab instead of absorbing energy progressively, while crosswinds drift a falling body off the airbag footprint
+    proof: "CSATF Safety Bulletin #18 specifies stunt boxes must be 'dry, structural integrity for the application, empty' and tasks ground spotters around airbags to monitor wind and effects debris mid-fall"
+    src: https://website-test2-aws.csatf.org/wp-content/uploads/2018/05/18AIR_BAGS.pdf
+  - id: VIS-289
+    subdomain: vehicle_stunts
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: Shooting precision driving stunts where SFX wets asphalt for night sheen or mounts rain, camera, or light rigs near the windshield
+    forbid: DO NOT add street wet-downs, water/mud spray, blinding set lights, or windshield obstructions after dry-pavement rehearsals without re-running speed-matched test passes
+    unless: "Picture vehicle is bolted onto a towed process trailer per CSATF SB #8A with zero self-propelled steering or braking"
+    instead: "Re-measure braking and cornering thresholds on the exact wet surface, clear windshield sightlines per CSATF SB #4 Addendum A, and lock speed limits to measured wet grip before positioning cameras or crew"
+    why: Wetting asphalt drops tire-to-road friction unevenly—turning a rehearsed dry slide into an unrecoverable snap-spin or lengthening stopping distances directly into camera positions
+    proof: "CSATF Safety Bulletin #4 Addendum A (March 27, 2025) specifically cites water/mud spray, blinding lights, restrictive windshield coverings, and wet driving surfaces as conditions requiring dedicated control measures and rehearsal"
+    src: https://www.csatf.org/04a_safety_bltn_stunts/
   - id: VIS-123
     subdomain: color_management
     tier: A
@@ -295,6 +355,36 @@ walls:
     why: Paper thickness stacks cumulatively at the folded spine, shoving center spreads outward so the guillotine trims innermost pages narrower and shears off page numbers or bleeds designed with uniform margins.
     proof: Smartpress and Adobe InDesign booklet guidelines show a 48-page booklet on 70# offset stock (0.005 in caliper) pushes inner spreads outward by 0.055 in, clipping outer folios and borders at trim.
     src: https://smartpress.com/support/printing-basics/page-creep
+  - id: VIS-285
+    subdomain: fight_choreography
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: stunt_coordinator
+    if: Swapping between wide lenses (24-35mm) and telephoto lenses (85-200mm) while covering close-quarters fight choreography
+    forbid: "DO NOT change lens focal length or camera axis on a staged fight without re-blocking performer marks and sightline 'stacking' planes to the new lens"
+    unless: Purely non-contact reaction inserts or wide silhouettes framed well outside any contact-illusion miss plane
+    instead: Lock focal lengths in fight previs, inspect every rehearsal through the camera finder on the actual shooting lens, and adjust performer miss-plane marks whenever the DP switches focal length
+    why: Staged hits rely on stacking the fist over the target along the lens axis; telephoto compression flattens 3D depth buffers so safe lateral misses suddenly read as obvious air-punches on screen
+    proof: "STUNT.BLOG's Fight Previs briefing (citing David Leitch on Bullet Train) and ScreenWeaver's Telephoto Compression analysis show long-lens depth flattening breaks axis-stacked punches blocked for wider optics"
+    src: https://stunt.blog/articles/fight-previs-production-cheat-code
+  - id: VIS-293
+    subdomain: crew_fatigue
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: Executing extended continuous takes or rapid-fire resets where operators bear heavy handheld cameras, Steadicams, or overhead booms
+    forbid: "DO NOT demand back-to-back multi-minute 'oners' or 10-plus successive handheld takes without scheduled recovery rests, support rigs, or operator rotation"
+    unless: Camera is locked on a static tripod, remote head, or dolly crane requiring zero body-borne weight from operators
+    instead: Plan heavy-load coverage in prep with camera and sound heads, deploy body-weight transfer rigs (Easyrig/Steadicam), build mandatory 3-to-5-minute rest resets between takes, or rotate A/B operators
+    why: Sustained static muscular loading causes microtrauma, hand tremors, and sudden grip failure that can drop a 20-kg camera package onto performers or trip operators mid-move
+    proof: "CSATF Safety Bulletin #45 (Guidelines for Long or Successive Takes) documents permanent musculoskeletal disorders, nerve microtrauma, and equipment-drop injuries from sustained weighted holds without recovery pauses"
+    src: https://www.csatf.org/safety-bulletin-45/
   - id: VIS-131
     subdomain: perceptual_color
     tier: B
@@ -589,6 +679,66 @@ walls:
     why: Unlike human eyes with blink reflexes and MPE limits, camera lenses focus coherent laser energy directly onto silicon photodiodes, vaporizing Bayer filters and readout traces permanently in microseconds—including during mirrorless live-view readout when no shutter is even pressed.
     proof: Fstoppers and PetaPixel (May 2023) documented photographers and Sony warnings where a single momentary direct or reflected laser hit permanently burned purple/white dead pixel lines across CMOS sensors—requiring hours of manual retouching per wedding photo and full sensor replacement.
     src: https://fstoppers.com/social-media/photographer-forced-spend-hours-photoshopping-lines-wedding-photos-issues-425923
+  - id: VIS-279
+    subdomain: cold_storage_acclimation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: av_archivist
+    if: Retrieving motion picture reels, color transparencies, or magnetic tapes from a 0-4°C or -18°C preservation vault for inspection or digitization
+    forbid: NEVER open cold- or freezer-stored photographic film, prints, or magnetic tape packages directly into warm ambient lab air before thermal equilibration.
+    unless: "Emergency inspection of frozen wet-salvage paper can occur inside a dehumidified cold room held below the object's surface dew point."
+    instead: Leave the artifact inside its sealed multi-layer vapor-proof moisture barrier (or insulated cooler) at room temperature for 12-24 hours until internal core temperature exceeds ambient dew point before breaking the seal.
+    why: Condensation forms silently on cold gelatin emulsions within seconds of opening a vapor barrier in a 50% RH room, gluing adjacent film wraps or Mylar sleeves irreversibly to the image layer.
+    proof: NARA Holdings Maintenance & IPI cold-storage acclimation guidelines document that unbagging below-dew-point gelatin emulsions flashes ambient water vapor onto the cold film surface, causing immediate ferrotyping (emulsion fusing permanently to sleeves/layers), dye bleed, and mold germination.
+    src: https://www.archives.gov/preservation/holdings-maintenance/film-based/motion/stability
+  - id: VIS-282
+    subdomain: stunt_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: "Being asked for 'one more faster take' or tweaking timing, marks, or rigs on a stunt late in a 12-to-14-hour shoot day"
+    forbid: DO NOT run an accelerated or altered stunt take late in a fatigued 14-hour day without resetting a half-speed rehearsal and holding a fresh safety briefing
+    unless: Only camera framing or lens filtration changes with zero alteration to performer speed, path, props, lighting glare, or rigging loads
+    instead: "Stop the clock, run a walk-through and half-speed dry rehearsal per CSATF Safety Bulletin #4, re-verify marks and abort signals with all departments, or push the extra take to a fresh call day"
+    why: Late-day neuromuscular fatigue degrades reaction time while un-rehearsed speed increases alter trajectories, braking distances, and landing margins calibrated strictly to the rehearsed pace
+    proof: "CSATF Safety Bulletin #4 (revised March 27, 2025) mandates a new safety meeting before rolling whenever any substantive change occurs and recommends half-speed rehearsals after timing or mark edits"
+    src: https://www.csatf.org/04_safety_bltn_stunts/
+  - id: VIS-288
+    subdomain: firearms_props
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: stunt_coordinator
+    if: Handling, rehearsing, or filming scenes involving blank-firing guns or inert dummy cartridges on set
+    forbid: "DO NOT roll on a blank-firearm take without Property Master bore inspection before and after every firing, or use dummy rounds lacking audible 'BB' verification"
+    unless: Solid non-firing rubber or plastic replica props with zero chamber, firing pin, or barrel bore capacity
+    instead: "Load only the exact round count needed immediately before the take, shake-check audible-BB dummy rounds, inspect the barrel bore before and after every firing, and hold crew behind perimeter until 'All Clear'"
+    why: Blanks still project supersonic gas and wadding, and any uninspected wax plug or squib fragment lodged in a barrel turns the next blank shot into a lethal projectile
+    proof: "CSATF Safety Bulletin #1 (revised April 29, 2024) mandates before-and-after barrel checks, audible-BB dummy rounds, loading only required rounds pre-take, and holding crew clear until 'all clear' (post-1993 Brandon Lee squib tragedy)"
+    src: https://www.csatf.org/01_safety_bltn_firearms/
+  - id: VIS-290
+    subdomain: vehicle_stunts
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: CA
+    role: stunt_coordinator
+    if: Doubling an unhelmeted lead actor on a motorcycle, ATV, or open-cockpit vehicle stunt sequence
+    forbid: "DO NOT strip a stunt performer's helmet, spine protector, or impact PPE on vehicle stunts simply because the scripted character is unhelmeted"
+    unless: Stationary motorcycle mounted on a towed process trailer or hydraulic gimbal at zero independent ground velocity
+    instead: Keep certified headgear and concealed armor on for all rehearsals and high-speed passes, hiding protection via wide-lens framing, lookalike helmet shells, or VFX head replacement
+    why: Wardrobe-driven PPE removal eliminates cranial and cervical impact protection so a routine low-speed tip-over or curb strike becomes an immediately fatal head trauma
+    proof: "WorkSafeBC fined Deadpool 2's production company nearly $290,000 after instructing stunt driver Joi 'SJ' Harris not to wear safety headgear on a 2017 Vancouver motorcycle stunt in which she crashed fatally through plate glass"
+    src: https://www.cbc.ca/news/canada/british-columbia/deadpool-2-production-company-fined-nearly-290k-by-b-c-agency-after-woman-s-death-1.5560876
   - id: VIS-059
     subdomain: vlm_misleader_detection
     tier: A
@@ -1943,6 +2093,66 @@ walls:
     why: Pantone C and U chips represent identical ink pigments on radically different paper surfaces; quoting a Coated swatch for an uncoated carton leads to jarring brand color drift between packaging and stationery.
     proof: Pantone official graphics guidance explains porous uncoated fibers absorb ink and expand halftone dot gain, shifting bright Coated reds and blues noticeably darker, flatter, and muddier on Uncoated stock.
     src: https://support.pantone.com/en/what-does-the-terms-coated-and-uncoated-mean-in-the-pantone-graphics-system
+  - id: VIS-284
+    subdomain: production_sound
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director
+    if: Directing rapid naturalistic overlapping dialogue during tight over-the-shoulder or clean single close-ups
+    forbid: "DO NOT let off-camera actors overlap or step on the on-camera speaker's dialogue lines during tight singles and close-up coverage"
+    unless: Multi-camera isolation with actors spaced clear of cross-bleed on discrete lavaliers, or a locked one-take theatrical shot requiring no reverse cuts
+    instead: "Capture natural overlap in the wide two-shot master for energy, then direct off-camera actors to leave clean half-second gaps ('clean starts and ends') on singles so editorial builds overlaps via L/J-cuts"
+    why: "When voices collide on a tight single, the off-camera actor's voice bleeds into the on-camera mic while their mouth is unseen, locking the editor out of trimming pauses or cutting to reactions"
+    proof: "Post Super's Dialogue Editing guide and STUDIO25 Production Sound guidance show off-camera vocal bleed during tight singles blocks clean cuts and forces studio ADR to isolate lines"
+    src: https://post-super.com/blog/introduction-to-dialogue-editing
+  - id: VIS-291
+    subdomain: set_scheduling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director_stunt_coord
+    if: Transitioning into a new scene or major camera setup with full production departments waiting on stage
+    forbid: DO NOT keep Grip, Electric, and Sound idle during sprawling private actor rehearsals, or send lighting crews onto set before a locked crew-blocking pass
+    unless: 360-degree overhead-lit documentary or improv sets rigged entirely off grid with zero floor stands or marks
+    instead: "Hold a tight 5-minute private actor block while crew stages outside, immediately run a crisp 'Crew Blocking' walkthrough so DP, Gaffer, Boom Op, and Script Supervisor mark positions, then light while actors go to HMU"
+    why: Lighting blind before crew blocking places stands, flags, and mics directly in actor paths and sightlines, forcing double-rigging and burning 45-plus minutes per setup
+    proof: "No Film School's Five-Step Method ('Block, Light, Rehearse, Tweak, Shoot') shows locking marks in a crew-blocking pass before lighting eliminates idle crew bottlenecks and double-rigging stands"
+    src: https://nofilmschool.com/five-step-method-to-filming-scene
+  - id: VIS-292
+    subdomain: set_scheduling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director_stunt_coord
+    if: Building the production stripboard and shoot order during pre-production
+    forbid: DO NOT balance a shooting schedule by script page count or put the heaviest stunt, SFX, or company-move day on Day 1
+    unless: Single-day commercial shoots consisting solely of one pre-rigged stunt built during a dedicated prior prep day
+    instead: Weight each scene by setup count, stunt/SFX reset cycles, rigging pre-calls, and daylight windows—treating a 1/8-page vehicle/pyro beat as a half- or full-day block—and open Day 1 with controlled dialogue to gel crew rhythm
+    why: A 1/8-page action line takes hours of rigging, safety meetings, and resets, while scheduling the hardest day first guarantees crew bottlenecks before departments calibrate communications
+    proof: "Storiara's Shooting Schedule Mistakes audit shows a 1/8-page fire-truck stunt inside a '4 4/8-page' day breaks the schedule, and explains why placing the hardest day on Day 1 triggers cascading overtime"
+    src: https://storiara.com/blog/shooting-schedule-mistakes
+  - id: VIS-294
+    subdomain: continuity_supervision
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director
+    if: Covering an outdoor daylight scene expected to span more than 90 minutes of shooting
+    forbid: DO NOT shoot day-exterior reverse close-ups before locking the wide sun-exposed master or let the sun flip from backlight to direct front-key across opposing angles
+    unless: Uniform heavy overcast sky or full overhead 20x20/40x40 silk tenting where large HMIs control 100% of key light
+    instead: Block actors in prep with a sun-path tool so sunlight stays a consistent three-quarter backlight/sidelight, shoot the wide sun-dependent master first, and save tight shaded/diffused singles for shifting afternoon light
+    why: Solar azimuth shifts roughly 15 degrees per hour; shooting reverses hours apart turns crisp rim-light into harsh front-lit squinting in opposing cuts that color grading cannot match
+    proof: "Storiara's Shooting Schedule Mistakes guide and Production Slate's continuity workflow show failing to shoot wide sun-exposed coverage before solar shift forces costly HMI overpowering or unmatchable lighting jumps across cuts"
+    src: https://storiara.com/blog/shooting-schedule-mistakes
   - id: VIS-061
     subdomain: chart_multilingual_localization
     tier: B
@@ -2128,6 +2338,21 @@ walls:
     why: Additive screen light displays neon blues, oranges, and greens physically impossible with subtractive cyan-magenta-yellow inks; unguided RIP auto-conversion ruins brand colors without a chance to compensate curves.
     proof: VSL Print and commercial offset prepress standards warn that automatic RIP conversion of luminous RGB blues and greens collapses out-of-gamut colors into dull, muddy CMYK on press.
     src: https://www.vslprint.com/blog/what-are-common-offset-printing-mistakes-8-expert-tips-to-avoid
+  - id: VIS-278
+    subdomain: motion_picture_film_preservation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: av_archivist
+    if: Receiving, inspecting, or shelving pre-1952 motion picture reels or early sheet negatives suspected of having a cellulose nitrate base
+    forbid: NEVER store cellulose nitrate film in unvented airtight containers, warm rooms (>10°C), or general archival stacks lacking NFPA 40 fire-rated isolation.
+    unless: Small-quantity (<25 lb) still nitrate negatives may be kept in dedicated vented freezer units per local fire-marshal/NFPA 40 variance, never in general vaults.
+    instead: Verify base by float/burn/polarized-light or edge-code test, limit reels to <=1,000 ft in vented non-airtight NFPA 40 metal cans inside explosion-vented cold vaults (<=2°C / 35°F, 20-30% RH), and immediately isolate sticky/frothing Stage 4-5 reels for cold-water immersion disposal or emergency copying.
+    why: Degrading cellulose nitrate generates its own oxygen and heat; trapped heat inside unvented cans or warm closets triggers spontaneous ignition at summer ambient temperatures and burns even underwater.
+    proof: CCI Nitrate Notes & the landmark 1950 Cummings-Hutton-Silfin SMPTE study (and the 1978 National Archives Suitland vault fire) proved decomposing nitrate undergoes exothermic autocatalysis releasing NOx/nitric acid, dropping self-ignition temperature from ~150-170°C down to 38-41°C (100-106°F) in packed cans.
+    src: https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/display-storage-objects-cellulose-nitrate.html
   - id: VIS-272
     subdomain: commercial_print_prepress
     tier: A
@@ -2158,3 +2383,48 @@ walls:
     why: Uncalibrated eyedropper blacks or stacked transparency shadows easily hit 340–380% ink, flooding paper fibers faster than spray powder or IR dryers can cure and ruining the backs of every sheet in the pile.
     proof: "Printing.org's ink-limit engineering guidance (April 2024) documents that exceeding 240–300% TAC saturates paper fibers, triggering wet-ink offsetting onto stacked sheets, smearing, and drying failures."
     src: https://www.printing.org/content/2024/04/23/adjustinginklimits.april2024
+  - id: VIS-280
+    subdomain: camera_blocking
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director
+    if: Covering a two-person dialogue or confrontation scene across multiple single-camera setups
+    forbid: DO NOT cross the 180-degree axis of action between cuts without an intervening neutral on-axis shot or a visible onscreen camera move
+    unless: Deliberate psychological disorientation bridged by a motivated actor cross or visible tracking shot across the line
+    instead: Mark the axis on the floor with tape or sandbags, warn the script supervisor before moving near it, and bridge any side-flip with a head-on neutral shot or continuous dolly cross
+    why: Jumping the axis reverses screen direction and eyelines on the cut, making two facing actors suddenly appear to look in the same direction or trade seats
+    proof: "Lowerated's 180-Degree Rule guide and script-lining practice document how jumping the 180-degree semicircle swaps frame sides and flips left-looking-right into parallel eyelines"
+    src: https://www.lowerated.com/post/180-degree-rule
+  - id: VIS-281
+    subdomain: production_sound
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director_stunt_coord
+    if: Calling picture wrap on a practical location or interior scene before departments begin gear strike
+    forbid: DO NOT release the crew or power down HVAC, lighting ballasts, or generators before recording 30 to 60 seconds of clean room tone
+    unless: Scene is confirmed 100% MOS with zero production dialogue or planned location sound bed
+    instead: Have the 1st AD call absolute floor silence for 60 seconds immediately after the last take while boom and lavs stay at scene gain with all ambient machinery running as shot
+    why: Dialogue edits between wide and tight angles drop to digital silence or shift noise-floor timbre in micro-gaps, turning clean lines into choppy cuts that force expensive studio ADR
+    proof: "STUDIO25 Academy Production Sound Basics and Post Super's Dialogue Editing guide note 30 to 60 seconds of matched room tone is required under cuts to prevent audible dropouts and ADR"
+    src: https://studio25audio.com/academy/sound-editing/dialogue-editing/02-production-sound-basics/
+  - id: VIS-283
+    subdomain: continuity_supervision
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: film_director
+    if: Turning the camera 180 degrees to shoot reverse singles after a lighting turnaround or after the off-camera actor leaves set
+    forbid: DO NOT shoot single-camera reverse close-ups using a generic stand-in or bare C-stand flag without matching exact eye-height and lens-side offset
+    unless: Characters are intentionally averting eye contact or looking together at a shared offscreen object
+    instead: Keep the off-camera scene partner in matching seated or standing posture right beside the matte box, or place tape at their exact eye elevation and horizontal offset from the lens axis
+    why: Shifting eye height by even 10 to 15 cm or swapping the eyeline side of the lens breaks reciprocal gaze in the cut, making tall and short characters appear to stare past each other into empty space
+    proof: "Production Slate's Continuity guide warns that lighting turnarounds and stand-in swaps silently shift vertical eye angle and lens-side eyeline, ruining shot-reverse-shot matching in editorial"
+    src: https://www.prodslate.com/blog/continuity-mistakes-and-how-to-avoid-them

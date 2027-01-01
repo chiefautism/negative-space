@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 316
+  total: 363
   code_provable: 45
-  informal_only: 271
-  diamond_s3: 62
+  informal_only: 318
+  diamond_s3: 76
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -519,6 +519,171 @@ walls:
     why: "Low monthly dues frequently reflect artificially starved capital reserves; under post-Surfside Full Review underwriting, the entire building's non-warrantable status kills an otherwise pre-approved buyer's loan late in escrow."
     proof: Fannie Mae condo project standards and MortgageReports underwriting guides show associations allocating <15% of budget to reserves, carrying >=15% 60-day delinquencies, or holding >$10,000/unit uncompleted critical repairs become non-warrantable, killing conventional loans days before closing.
     src: https://themortgagereports.com/140757/condo-loans-15-percent-hoa-reserves-jan-4-2027
+  - id: REAL-521
+    subdomain: veneer_lamination
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Laying up wood veneer onto cabinet doors, tabletop cores, or architectural millwork panels using water-based or rigid adhesives
+    forbid: NEVER veneer only the show face of an MDF, particleboard, or plywood panel without applying a balancing backer veneer on the reverse side.
+    unless: Unless the single-sided veneered panel is permanently glued or mechanically screwed flat across its entire back surface onto a rigid structural torsion box or frame.
+    instead: Always press a matching balance veneer (same thickness and comparable species/stiffness, or a dedicated phenolic/kraft backer sheet) onto the back face simultaneously with the show face.
+    why: The show veneer swells with glue moisture during pressing and contracts forcefully as it dries and seasons, generating an asymmetric bending moment across the neutral axis that warps the core uncontrollably.
+    proof: "Oakwood Veneer and Woodweb panel engineering guidelines confirm that even dimensionally stable MDF cores bow into a severe \"potato chip\" cup when unilateral veneer moisture absorption and adhesive cure shrink only one face."
+    src: https://oakwoodveneer.com/wood-veneer-blog.html/beyond-mdf-is-backing-veneer-always-necessary-for-panel-stability/
+  - id: REAL-522
+    subdomain: adhesives_joinery
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Gluing multiple thin wood plies over a curved form to make arched chair rails, curved cabinet aprons, or instrument rims
+    forbid: NEVER assemble spring-loaded bent laminations with standard thermoplastic PVA (yellow or white wood glue).
+    unless: Unless steam-bending solid wood first so internal spring-back stress is relaxed before minimal-load secondary gluing, or laminating negligible-radius veneers over a rigid core.
+    instead: Use a rigid thermosetting adhesive—such as urea-formaldehyde resin glue (e.g., Unibond 850) or slow-cure structural epoxy—that cross-links into a non-creeping glass-hard bondline.
+    why: Bent plies store permanent elastic spring-back energy across every glue line; thermoplastic PVA polymers slowly flow under sustained shear load even after full cure, ruining curved tolerances over time.
+    proof: Woodwork Science adhesive failure testing proves standard PVA remains thermoplastic and exhibits continuous cold creep under constant shear stress, causing curved bent-laminations to relax and spring back open weeks or months after un-clamping.
+    src: https://woodworkscience.com/adhesive-failures-woodworking-diagnosis-prevention/
+  - id: REAL-532
+    subdomain: short_jacking_stability
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: crane_operator
+    if: Working in tight quarters where one or more outrigger beams are short-jacked at intermediate extension while configured with heavy counterweight
+    forbid: NEVER swing a high-angle, unloaded boom with heavy counterweight over a short-jacked outrigger quadrant or run on full-outrigger charts when beams are pinned partway.
+    unless: Crane is explicitly engineered and charted for asymmetric single-side short-jacking with electronic outrigger position interlocks verified active.
+    instead: Select the exact intermediate/short-jack LMI chart for the worst-case beam, calculate corner outrigger reactions across every slew quadrant, and confirm backward stability before slewing unloaded.
+    why: Counterweights sized to balance heavy forward lifts create a constant rear overturning moment when the hook is empty; shrinking the geometric tipping line on one side lets the counterweight flip the crane backward or over the corner with zero load on the hook.
+    proof: Outrigger reaction engineering guidance (OutriggerPlan) and crane stability analyses show heavy rear counterweight shifts superstructure CG backward so swinging an unloaded high boom toward a retracted outrigger can cross the reduced tipping axis and tip backward.
+    src: https://outriggerplan.com/guides/outrigger-reactions
+  - id: REAL-533
+    subdomain: boom_deflection_geometry
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: crane_operator
+    if: Planning or initiating a heavy lift near the upper edge of the crane load chart at a long boom length or wide radius
+    forbid: DO NOT assume unloaded tape-measured radius equals loaded radius when picking near chart capacity—never snatch a max-chart pick straight into the air.
+    unless: Working on short, stiff boom configurations with >25% chart margin where boom deflection changes radius negligibly.
+    instead: "Calculate capacity against the expected loaded radius, take slack gently, pause just inches off cribbing to \"weigh\" the load and read boom-deflection radius creep before committing."
+    why: Long telescopic and lattice booms deflect downward and pendants stretch under full load, drifting the hook tip outward by feet; if the lift was planned on the unloaded radius at 98% chart, liftoff immediately pushes the crane past 100% capacity into a tip-over.
+    proof: NCCCO and ITI training curricula (summarized by The Crane School) emphasize that boom flex and wire/pendant stretch push the hook outward from unloaded to loaded radius, slashing rated capacity the moment cribbing stops supporting the load.
+    src: https://thecraneschool.com/blog/crane-safety-importance-of-load-calculations-revealed
+  - id: REAL-536
+    subdomain: anti_two_block_systems
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: crane_operator
+    if: An Anti-Two-Block alarm sounds or the A2B sensor weight drops onto the headache ball during lifting or inspection maneuvers
+    forbid: NEVER switch the Anti-Two-Block (A2B) system into bypass to finish a pick or reposition a boom after an A2B alarm or sensor-weight drop.
+    unless: Authorized rigging/maintenance troubleshooting under a documented lockout procedure with a dedicated boom-tip spotter watching the block directly.
+    instead: Lower the load immediately, lock out lifting operations, inspect both the A2B lanyard/sensor and the full length of hoist wire for broken strands, and repair the system before moving the hook.
+    why: Bypassing A2B after a nuisance trip masks real mechanical hazards like broken outer wire strands catching the A2B weight and hauling it into the upper sheaves, turning a minor sensor fault into parted wire and dropped blocks.
+    proof: BSEE Safety Alert No. 433 (March 16, 2022) documented two same-day Gulf of Mexico incidents where an operator bypassed an alarming A2B system; a protruding broken wire strand snagged the A2B weight and dragged it into the boom-tip sheave, damaging cable and sheave.
+    src: https://www.bsee.gov/sites/bsee.gov/files/safety-alerts/bsee-safety-alert-433-crane-anti-two-block-weight-pulled-into-boom-tip-causing-damages-to-auxiliary.pdf
+  - id: REAL-537
+    subdomain: multi_leg_rigging
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rigger
+    if: Sizing a 3-leg or 4-leg wire rope, chain, or synthetic bridle sling for a rigid steel fabrication, chiller, or precast concrete panel
+    forbid: "NEVER divide a rigid load's weight across four legs when sizing a 4-leg bridle sling—do not assume four legs double the capacity of a 2-leg bridle."
+    unless: Lifting truly flexible bundles that conform under load or rigging through verified load-equalizing sheaves/turnbuckles with measured leg tensions.
+    instead: Size every leg so that just two diagonally opposite legs (at the actual horizontal sling angle) can safely support the entire load weight, using the other legs strictly for balance, or add calibrated load-sharing equalizers.
+    why: Even a few millimeters of length difference across rigid sling legs unloads one diagonal pair and dumps virtually the entire pick onto the other two legs, snapping slings that looked 2x oversized on paper.
+    proof: "ASME B30.9 / ITI / Nelson Wire Rope guidance demonstrates the \"four-legged table\" effect: tiny leg-length tolerances and rigid load geometry cause a rigid load to teeter on two diagonal legs carrying nearly 100% of the weight."
+    src: https://nelsonwirerope.com/products/wire-rope-slings-4leg
+  - id: REAL-552
+    subdomain: tenant_onboarding
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: "Onboarding a new residential or commercial tenant paying security deposit and first month's rent shortly before the lease start date."
+    forbid: NEVER hand over physical keys, smart-lock PINs, or move-in access when an ACH or check payment merely shows pending or recently settled in portal software.
+    unless: "Tenant has paid initial move-in funds via irrevocable bank wire verified as final credit by the property's depository bank."
+    instead: "Require certified funds (wire or verified cashier's check confirmed with issuing bank) for initial move-in monies, or enforce a settlement hold exceeding both the 1-2 business day ACH settlement and 2-business-day bank-level return window before releasing keys."
+    why: "Portal \"paid\" indicators reflect submission, not final bank settlement; once keys cross the counter during the clearing/return gap, an NSF or fraud reversal leaves the operator with an uncollected balance and a legally entrenched occupant requiring formal eviction."
+    proof: "Property management operator Peter Lohmann's NACHA/Reg E analysis documents that tenant ACH rent takes 1-2 business days to settle plus a 2-business-day bank return window, while unauthorized-debit claims remain open 60 days under NACHA and up to ~91 days from settlement under Regulation E (60 days from monthly statement mailing)."
+    src: https://www.peterlohmann.com/blog/ach-rules-every-property-manager-should-understand
+  - id: REAL-555
+    subdomain: vendor_risk_insurance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Onboarding or dispatching a contractor for roofing, plumbing, excavation, facade, or major mechanical work on managed premises.
+    forbid: NEVER accept an ACORD Certificate of Insurance (COI) PDF on its face as proof that the property owner and manager are protected as Additional Insureds.
+    unless: Emergency life-safety mitigation where an already-vetted MSA vendor with pre-verified endorsements on file is dispatched.
+    instead: "Collect and read the actual Additional Insured endorsement pages (e.g., CG 20 10 / CG 20 26), verify Primary & Non-Contributory, Waiver of Subrogation, active Workers' Comp, and trade exclusions, and hard-block work orders in software the instant coverage expires."
+    why: "An ACORD COI is an informational snapshot with zero policy-amending force; missing direct contractual privity under \"with whom\" wording, residential/height exclusions, or lapsed Workers' Comp shifts third-party injury and structural lawsuits directly onto the owner and management firm."
+    proof: "In Gilbane Building Co. v. Liberty Insurance Underwriters (15-story NYC Bellevue Hospital DNA lab project), the construction manager lost Additional Insured coverage for expensive adjacent-building structural damage solely because the GC's blanket endorsement covered organizations \"with whom\" the GC contracted directly rather than \"for whom\" it performed work."
+    src: https://www.hirschlerlaw.com/construction-law-blog/a-cautionary-tale-involving-additional-insured-coverage
+  - id: REAL-557
+    subdomain: fire_life_safety
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Managing parking garages, loading docks, unconditioned attics, or canopies protected by dry-pipe sprinkler zones heading into autumn/winter.
+    forbid: NEVER treat a dry-pipe fire sprinkler system as freeze-proof or let technicians bleed low-point drum drips without following the strict two-valve isolation sequence before freezing weather.
+    unless: Space is fully converted to a monitored heated wet-pipe zone or an approved listed antifreeze loop tested for specific gravity.
+    instead: Map and label every auxiliary low-point drain, verify pipe pitch toward drains, drain condensation by closing the upper valve before opening the lower drain valve (and never opening both simultaneously), and verify compressor air-dryer moisture traps before first frost.
+    why: Accumulated compressor moisture in unpitched low spots creates ice plugs that shatter cast-iron fittings or trip the dry-pipe valve into cold air, dumping thousands of gallons of stagnant black sprinkler water across garages and lower floors upon thaw.
+    proof: NFPA winterization guidance and fire-protection loss bulletins show that undrained condensation pools at low points freeze and split fittings, while opening both drum-drip valves at once vents supervisory air pressure, tripping the clapper and flooding unheated piping in sub-freezing air.
+    src: https://www.nfpa.org/news-blogs-and-articles/blogs/2019/10/10/winter-is-coming-how-will-your-sprinkler-system-survive
+  - id: REAL-558
+    subdomain: electrical_power
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Operating emergency standby diesel generators for high-rise life-safety systems, elevators, fire pumps, or healthcare/commercial facilities where normal building transfer load stays low.
+    forbid: "DO NOT rely solely on weekly unloaded or light-load (<30% nameplate) run tests to assume a building's standby diesel generator will hold critical loads during a grid blackout."
+    unless: Real building emergency transfer load reliably exceeds 30-40% of generator nameplate kW for the full monthly exercise duration.
+    instead: Log actual kW load during every exercise test and schedule periodic resistive load-bank testing (stepping 50%/75%/100% nameplate load under NFPA 110) alongside fuel polishing to burn off unburned hydrocarbons and verify governor stability.
+    why: A generator that cranks, runs cleanly at 15% load, and passes visual checks can still suffer glazed cylinders and carbon-fouled injectors that lose compression and droop voltage/frequency the moment fire pumps, chillers, and elevators transfer during a real outage.
+    proof: "Healthcare Facility Hub's NFPA 110 engineering analysis shows repeated generator runs below ~30% rated load prevent combustion chambers from reaching 450-550C, causing piston-ring blow-by, cylinder liner glazing, and wet-stacking sludge that triggers engine stumble or exhaust-stack fires when real emergency load hits."
+    src: https://healthcarefacilityhub.org/hospital-generator-wet-stacking-load-bank-testing/
+  - id: REAL-559
+    subdomain: electrical_power
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Coordinating planned power shutdowns, re-energization, or routine electrical room maintenance on aging 480V/277V switchboards and bolted-pressure disconnects.
+    forbid: NEVER assume a clean infrared thermography scan means main switchgear breakers are safe to switch or re-close live without prior mechanical exercising and arc-rated PPE.
+    unless: Equipment is racked out to an electrically safe work condition verified zero-energy under NFPA 70E LOTO before any mechanical actuation.
+    instead: Pair annual NFPA 70B infrared thermography (ideally via IR viewports) with de-energized mechanical cleaning, lubrication, and breaker/switch exercising every 1-3 years, and mandate updated arc-flash studies plus arc-rated PPE for every switching operation.
+    why: "IR cameras catch thermal hotspots (+40C loose lugs) under load, but a cold, de-energized disconnect with dried grease or bound latching springs can jam mid-close under full fault current and detonate in the operator's face during routine power restoration."
+    proof: Forensic electrical engineer Jim Phillips, P.E. documented an Arizona 277Y/480V facility arc-flash where a contractor safely de-energized the main switchboard via the utility, completed work, and was re-closing a downstream distribution disconnect when a faulty latching mechanism caused an arc-flash explosion that destroyed his face shield and hard hat.
+    src: https://brainfiller.com/electrical-safety-codes-and-standards/case-study-arc-flash-while-switching-normal-operation/
   - id: REAL-261
     subdomain: value_add_revenue_vs_capex_risk
     tier: A
@@ -767,6 +932,51 @@ walls:
     why: Judges evaluate the totality of text, email chains, and part performance (like taking a building off-market or starting diligence); sloppy broker wording can legally lock a principal into unvetted terms.
     proof: "Taft Law commercial real estate bulletins document courts enforcing detailed LOIs and broker email chains (\"accepted/agreed\") as binding contracts or triggering good-faith negotiation damages when part-performance or definitive wording overrides informal intent."
     src: https://www.taftlaw.com/news-events/law-bulletins/letters-of-intent-in-commercial-real-estate-transactions-the-fine-line-between-good-intentions-and-legal-obligations/
+  - id: REAL-535
+    subdomain: anti_two_block_systems
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: crane_operator
+    if: Extending telescopic boom sections on a hydraulic mobile crane while a hook block or overhaul ball hangs near the boom nose
+    forbid: NEVER telescope a hydraulic boom outward or boom down toward minimum clearance without simultaneously paying out hoist line to maintain block-to-tip distance.
+    unless: Hoist drum is mechanically slaved or electronically synchronized with boom extension by OEM auto-payout interlocks.
+    instead: Pay out load hoist line synchronously as you extend boom sections, keeping at least several feet of vertical clearance below the Anti-Two-Block weight and boom-tip sheaves.
+    why: Because the hoist drum remains stationary while telescoping cylinders push the boom tip away from the chassis, the fixed wire length pulls the hook block straight up into the boom nose sheaves until the rope parts.
+    proof: NIOSH Alert Pub. No. 2006-142 warns that extending a telescoping boom without paying out the load line rapidly closes hook-to-tip clearance, causing two-blocking that snaps hoist wire rope and drops blocks or loads without touching hoist-up.
+    src: https://stacks.cdc.gov/view/cdc/11419
+  - id: REAL-562
+    subdomain: plumbing_hydronics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Operating master-metered multifamily properties where monthly municipal water/sewer bills climb unpredictably or eat into NOI.
+    forbid: NEVER swallow master-meter water spikes or rely on RUBS formula splits to mask running toilets and slab leaks across multifamily units.
+    unless: Local rent-control or utility regulations explicitly prohibit submetering or third-party water billing, in which case install non-billing flow telemetry solely for leak detection.
+    instead: Install daily-reporting smart submeters on unit or cluster risers and set automated 24-hour continuous-flow alerts so maintenance dispatches to fix leaking flappers and supply lines within days rather than months.
+    why: On a master meter, a single silent flapper leak or under-slab pinhole wastes tens of thousands of gallons per month disguised inside aggregate billing, while formula-split RUBS tenants have zero price signal to report dripping fixtures.
+    proof: "Fourplex's guide cites a national multifamily billing study showing actual-use submetering cut water usage ~15% (~8,000 gallons/unit/year) whereas formula-based RUBS splits produced zero measurable savings; Renew's 530+ unit late-1970s multifamily case study used cluster submeters to pinpoint leaks and slash usage from 130,000 GPD (234 GPD/unit) down to 93 GPD/unit."
+    src: https://www.getfourplex.com/guides/property-manager-submetering
+  - id: REAL-563
+    subdomain: lease_administration
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Closing annual Common Area Maintenance (CAM) operating expense books for multi-tenant retail, office, or industrial NNN/modified-gross leases.
+    forbid: "DO NOT blow past commercial lease CAM reconciliation delivery deadlines or apply uniform gross-up percentages without checking each tenant's specific base-year and audit clauses."
+    unless: All leases in the asset are strictly single-tenant absolute NNN with tenant-direct payment of all operating, tax, and insurance bills.
+    instead: "Maintain a lease-abstract calendar tracking every tenant's exact reconciliation window (often 90-120 days post-year-end), cap rules, exclusions, and occupancy gross-up formulas, and issue audited true-up statements with backup invoices ahead of cutoff."
+    why: Commercial retail and office leases frequently make timely statement delivery a condition precedent to recovery; one late accounting close or misapplied 95% gross-up on fixed costs forfeits legitimate pass-throughs and invites multi-year tenant audit clawbacks.
+    proof: "Karma Global's CAM reconciliation audit review documents that missing contractual true-up deadlines (typically 90-120 days after fiscal year-end) can legally forfeit the landlord's right to collect unbilled shortfalls, forcing ownership to absorb tens of thousands in unrecovered OpEx."
+    src: https://karmags.com/blog/10-cam-reconciliation-mistakes-that-can-lead-to-tenant-disputes/
   - id: REAL-480
     subdomain: valve_winterization
     tier: B
@@ -2496,6 +2706,141 @@ walls:
     why: Waiting until general contractor buyout to submit long-lead electrical gear or custom thermally broken curtain-wall dies puts power-on and building dry-in past structural completion, stalling commissioning and forcing costly temporary generators or winter enclosures.
     proof: 2026 procurement data from Terrapin Construction Group and Dextall show medium-voltage switchgear running 52-80 weeks, substation transformers 75-110 weeks, and factory-assembled unitized facade systems 20-34 weeks total (4-8 weeks shop drawings plus 16-26 weeks fabrication).
     src: https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026
+  - id: REAL-519
+    subdomain: solid_wood_joinery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Attaching a wide solid hardwood tabletop onto a table apron or stretcher frame across the grain direction
+    forbid: NEVER screw solid hardwood tabletops rigidly through unslotted apron holes or pocket-screw straight across the grain without slotted clearance.
+    unless: Unless the tabletop is dimensionally stable veneered plywood/MDF core or under ~6 inches wide along the cross-grain span.
+    instead: Mount the top using figure-8 desk clips, Z-clips, wooden buttons in apron grooves, or oversized slotted screw holes oriented perpendicular to the grain, with screws centered in the slots.
+    why: Wood expands and shrinks tangentially/radially across its width while remaining virtually static along its length; rigid cross-grain screws lock the slab and force seasonal shrinkage to split the glue lines or rip the board apart.
+    proof: "USDA Forest Products Laboratory Wood Handbook & Stumpy Nubs tabletop bracket engineering show hardwoods expand/contract ~1%–2% across the grain (3/16\"–1/4\" per foot, or 3/8\"–1/2\" on a 40\" wide table) between winter and summer RH swings."
+    src: https://www.stumpynubs.com/shop-vlog/table-top-brackets
+  - id: REAL-520
+    subdomain: solid_wood_joinery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Joining perpendicular breadboard ends across the ends of a solid wood dining table or workbench slab
+    forbid: NEVER glue the full shoulder length or round-pin the outer tenons when fitting breadboard ends onto a solid wood panel.
+    unless: Unless building with quarter-sawn narrow stiles under 4 inches total cross-grain width where net movement is negligible.
+    instead: Glue and pin only the central tenon rigidly to anchor the centerline, leave the remaining haunched shoulders dry, and elongate the outer dowel/drawbore pin holes horizontally across the tenons so the panel slides freely.
+    why: Gluing the entire cross-grain shoulder creates an immovable clamp across the panel width; as winter dryness shrinks the tabletop, either the breadboard tenons shear off or the panel cracks down its length.
+    proof: "Woodworker's Journal cross-grain joinery specifications note a 40-inch hardwood panel changes 3/8\" to 1/2\" in width seasonally, requiring 1/4\"–1/3\" intentional breadboard end reveal or elongated outer pin slots to avoid joint rupture."
+    src: https://www.woodworkersjournal.com/accounting-cross-grain-wood-movement-breadboard-ends/
+  - id: REAL-531
+    subdomain: outrigger_ground_bearing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: crane_operator
+    if: Setting up a mobile crane on site over compacted-looking asphalt, fill dirt, or near recent utility trenches before a lift
+    forbid: DO NOT trust LMI load-moment green bars or set outriggers on asphalt, topsoil, or recent trench backfill without engineered timber/steel crane mats sized for soil bearing pressure.
+    unless: Setting up on verified solid bedrock or a stamped structural slab engineered for point-load outrigger reactions.
+    instead: Verify underground utility locates and backfill history, probe or test soil bearing capacity, and crib every outrigger float onto full-bearing timber or steel crane mats spanning firm ground.
+    why: An LMI monitors boom angle, length, and load weight, so it is blind to soil PSI; when an outrigger punches into a hidden trench or crushed pipe by just inches, frame tilt instantly spikes working radius and induces side-load tip-over before the LMI locks out.
+    proof: NIOSH Massachusetts FACE Report 03MA030 documented a 28-year-old operator fatally crushed when an outrigger sank into unstable, uninspected backfilled soil, overturning the crane; LMIs read boom moment, not ground PSI.
+    src: https://stacks.cdc.gov/view/cdc/166378
+  - id: REAL-539
+    subdomain: shackle_hardware
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rigger
+    if: Connecting choker hitches, vibrating loads, long-duration rigging, or multi-leg bridles through shackles
+    forbid: NEVER let a live running line or choker sling rotate against a screw-pin shackle pin, and DO NOT side-load shackles without applying manufacturer WLL angle reductions.
+    unless: Temporary single-line vertical pick-and-place lifts using a screw-pin shackle inspected and hand-tightened immediately before each pick.
+    instead: Use bolt-type shackles with nut and cotter pin (or mouse screw pins with annealed iron wire) wherever rotation or vibration exists, center loads in the bow with spacers, and never side-load round-pin shackles.
+    why: A rubbing choker eye turns a screw pin like a wrench until the threads disengage under load, while off-center or angled pulls overload a single shackle ear or bend the pin well below catalog WLL.
+    proof: Kito Crosby Section 1 Shackle Warnings forbid live-line rotation of screw pins (which unthreads them mid-lift), require bolt-type shackles for long-term/vibrating lifts, and require a 50% WLL reduction at 90-degree in-plane side-loading.
+    src: https://kitocrosby.com/wp-content/uploads/2025/07/17_Warnings-Applications_350_Shackles.pdf
+  - id: REAL-542
+    subdomain: tower_crane_wind_parking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: crane_operator
+    if: Parking a luffing-jib tower crane at shift end or standing it down for approaching high winds
+    forbid: NEVER leave a luffing-jib tower crane unattended or out-of-service with the slew brake locked or the jib parked at an unapproved weathervaning radius.
+    unless: Following an OEM-engineered tie-back or storm-anchoring procedure specifically designed to resist peak storm wind loads without slewing.
+    instead: "Park the jib strictly at the manufacturer's specified out-of-service radius and release the slew brake so the crane weathervanes freely 360 degrees without colliding with structures or adjacent cranes."
+    why: A locked luffing jib broadside to storm gusts generates huge overturning and torsional mast moments; only free weathervaning at the OEM parking angle aligns the jib into the wind to shed drag forces.
+    proof: "UK HSE Safety Bulletin FOD 2-2014 (\"Preventing catastrophic failure of luffing jib tower cranes in high winds\") warns that locked slew brakes or incorrect out-of-service jib radii block weathervaning and cause wind-induced structural collapse."
+    src: https://www.hse.gov.uk/safetybulletins/luffing-jib-tower-cranes.htm
+  - id: REAL-546
+    subdomain: tandem_crane_lifts
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: crane_operator_rigger
+    if: Two mobile cranes share a single heavy load simultaneously rather than performing a controlled tailing handoff
+    forbid: NEVER run a two-crane tandem lift without a critical-lift plan, derated load margins, and one single lift director pacing synchronized motion.
+    unless: Cranes equipped with OEM interconnected electronic synchronization controls governed under ISO 12480-1 Section 11.4.4.
+    instead: "Treat every tandem lift as a critical lift per ICSA N002: derate each crane substantially for unequal sharing, monitor plumb hoist lines continuously, and move at creep speed under one lift director's single voice."
+    why: A few inches of hoist-speed lag or slight slew mismatch shifts tons of weight onto the lower hook while tilting both wire ropes off vertical, overloading one crane and side-loading both booms at once.
+    proof: "ICSA N002-02 (\"Lifting a load with several Mobile Cranes\") stresses that even faultless human operators cannot perfectly synchronize hook speeds, causing dynamic weight transfer onto one crane and pulling both hoist lines out of plumb into boom side-load."
+    src: https://icsa-crane.org/wp-content/uploads/2024/11/ICSA-N002-Multiple-Lifting-final-Ed2-1-122024.pdf
+  - id: REAL-548
+    subdomain: swing_radius_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: crane_operator_rigger
+    if: Operating or working around a mobile or crawler crane near walls, columns, trailers, or trench boxes where counterweight rotation creates tight clearances
+    forbid: NEVER rotate a crane superstructure unless the full counterweight tail-swing arc is physically barricaded and every crew member is visually confirmed clear.
+    unless: Zero-tail-swing crane geometry verified with zero pinch points against carbody or adjacent structures and full exclusion zone enforced.
+    instead: Measure the exact tail-swing radius for the rigged counterweight stack from the center pin, erect physical barricades around the entire arc, and require stop-and-talk confirmation before any oiler or driver enters the zone.
+    why: "Rear counterweights swing silently low to the ground inside the operator's worst blind spot; relying on verbal warnings lets focused truck drivers and riggers step into zero-clearance pinch points with nowhere to duck."
+    proof: NIOSH FACE investigations (including CDC Stacks 168920) and OSHA 29 CFR 1926.1424 document recurring fatal crush injuries when oilers, truck drivers, or laborers are pinned between quietly swinging counterweights and fixed objects or the lower carbody.
+    src: https://stacks.cdc.gov/view/cdc/168920
+  - id: REAL-556
+    subdomain: fire_life_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Supervising plumbing repipes, copper soldering, or torch-down roofing repairs on occupied or under-renovation multifamily and commercial buildings.
+    forbid: DO NOT allow plumbers, roofers, or welders to strike a torch or braze copper inside walls, chases, or roof decks without a formal NFPA 51B Hot Work Permit and a dedicated 1-hour fire watch covering the opposite side of penetrations.
+    unless: Joints are executed strictly with flameless mechanical press fittings (e.g., ProPress) or cold-applied roof adhesives with zero open flame or spark-producing tools.
+    instead: Require a Permit Authorizing Individual to clear combustibles within 35 feet, seal chase openings, station a trained fire-watch observer during work and for a full 60 minutes afterward (including concealed cavities and opposite wall faces), or mandate press-fit/pro-press cold joints instead of torches.
+    why: Soldering flames and embers pass through unseen pipe-chase gaps to ignite dry framing or cellulose insulation silently; smoldering fires erupt hours after contractors leave at 5 p.m., turning routine plumbing work into a total-loss multi-alarm blaze.
+    proof: "NFPA's \"Structure Fires Started by Hot Work\" report records an average of 4,630 U.S. structure fires per year causing 15 civilian deaths, 5 firefighter deaths, 198 injuries, and $355 million in direct annual property damage; NFPA 51B (2019+) doubled the mandatory post-work fire watch from 30 minutes to 1 hour."
+    src: https://huxsafetysolutions.com/blog/hot-work-safety-the-new-nfpa-51b-standard-for-fire-watch.html
+  - id: REAL-560
+    subdomain: hvac_mechanical
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Operating evaporative cooling towers on commercial office towers, mixed-use complexes, or large multifamily buildings.
+    forbid: DO NOT manage rooftop cooling towers via a binder-only Water Management Program without continuous biocide/ORP verification and dead-leg flushing against Legionella.
+    unless: Building uses strictly dry-cooler / air-cooled chillers with zero evaporative water-aerosol towers on site.
+    instead: Maintain active ASHRAE 188 water-treatment logs with automated ORP/conductivity dosing, purge low-flow dead legs, clean drift eliminators and basins mechanically, and run scheduled Legionella culture testing before seasonal startup and peak heat.
+    why: Warm recirculating tower water between 20-50C breeds Legionella inside scale and biofilm; mechanical fans then broadcast contaminated mist for blocks around the building, triggering fatalities, criminal/civil liability, and emergency municipal shutdowns.
+    proof: "NYC public health investigations of major urban cooling-tower outbreaks—including the 2015 South Bronx outbreak (120+ cases, 12 deaths) and subsequent Central Harlem Legionnaires' clusters (CIDRAP/NYC DOHMH)—traced deadly aerosol drift directly to inadequately maintained and disinfected rooftop cooling towers."
+    src: https://www.cidrap.umn.edu/sites/default/files/page-files/PHA-Legionnaires%20Harlem062326.pdf
   - id: REAL-227
     subdomain: dam_cascade_hydrology
     tier: A
@@ -3424,6 +3769,111 @@ walls:
     why: Porous mineral-fiber ceiling tiles offer negligible sound transmission loss compared to gypsum walls; acoustic energy simply travels upward through one ceiling, crosses the plenum, and drops into the neighboring room as if no high-STC wall existed.
     proof: MCS Consulting and Acous Plan ASTM E336 field test benchmarks show partitions rated at STC 52 in the lab routinely drop into the mid-40s or STC 35-40 in the field when ceiling-terminated walls leave an open plenum flanking highway overhead.
     src: https://mcsconsultingusa.com/articles/stc-rating-explained/
+  - id: REAL-523
+    subdomain: wood_finishing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Color-staining cherry, maple, alder, birch, or softwood cabinetry and furniture parts prior to clear topcoating
+    forbid: DO NOT apply pigment or dye stains directly to raw blotch-prone hardwoods like cherry, hard maple, birch, or pine.
+    unless: Unless building with open-pored ring-porous woods like oak or ash, or intentionally spraying a transparent toner/lacquer shading coat instead of wiping stain.
+    instead: Seal the bare sanded wood first with a thin 0.5-lb to 1-lb cut dewaxed shellac washcoat (such as Zinsser SealCoat diluted with denatured alcohol), lightly de-nib, and then apply gel stain or glaze evenly.
+    why: Reversing grain fibers and uneven pore density in cherry, maple, and pine act like sponges in random patches, sucking in dark stain disproportionately and making figure look diseased.
+    proof: Master finisher Bob Flexner (Woodshop News) and Refinish Wizard washcoat tables show a 0.5–1 lb cut shellac washcoat partially plugs erratic earlywood/reversing-grain pores without blocking color, eliminating muddy blotching on cherry and maple.
+    src: https://www.woodshopnews.com/columns-blogs/make-your-mark-with-the-right-stain
+  - id: REAL-524
+    subdomain: adhesives_joinery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: woodworker_luthier
+    if: Gluing joinery, fingerboards, bridges, or trim made from oily exotic hardwoods such as teak, rosewood, or cocobolo
+    forbid: NEVER glue oily tropical hardwoods (teak, cocobolo, rosewood, lignum vitae) with PVA after days-old machining without solvent degreasing.
+    unless: Unless bonding dry domestic temperate hardwoods (e.g., oak, maple, walnut) free of natural resinous extractives.
+    instead: Plane or joint mating faces immediately prior to glue-up, scrub the bonding surfaces with clean acetone-dampened rags to strip surface oils, and bond within 15–30 minutes using structural epoxy (or freshly wiped PVA for low-stress joints).
+    why: Water-based PVA requires capillary wetting into open wood cells; migrating natural oils repel water and leave a weak boundary layer that snaps apart along the intact glue film.
+    proof: Wood Species Library adhesive protocols document that tropical extractives migrate back to cut surfaces within hours, forming a hydrophobic barrier that prevents water-based PVA wetting and causes clean adhesive delamination.
+    src: https://woodspecieslibrary.com/ArticleDetail?slug=gluing-oily-hardwoods
+  - id: REAL-525
+    subdomain: wood_finishing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Preparing, sanding, or spraying lacquer, polyurethane, or varnish on fine furniture or musical instruments
+    forbid: NEVER allow silicone-containing polishes, aerosol lubricants, or contaminated compressed-air hoses anywhere near a wood finishing bench or spray booth.
+    unless: Unless intentionally stripping and restoring an antique piece known to be Pledge-contaminated, in which case isolate it from the main booth and seal with dewaxed shellac.
+    instead: Ban all silicone sprays/waxes (including household furniture polishes and silicone-lube table-saw sprays) from the shop, use dedicated oil/water air-line separators, and seal suspect vintage wood with a dewaxed shellac barrier coat before topcoating.
+    why: Silicone oil has far lower surface tension than wood coatings and does not evaporate; a single misted aerosol particle transfers via hands, rags, or air lines and causes craters across every subsequent coat.
+    proof: "Bob Flexner's finishing diagnostics (Woodshop News) show microscopic traces of inert low-surface-tension silicone repel wet finishes into circular \"fisheye\" craters down to the substrate; only solvent scrubbing plus a dewaxed shellac barrier bridges contaminated surfaces."
+    src: https://www.woodshopnews.com/columns-blogs/four-methods-to-prevent-fish-eye
+  - id: REAL-545
+    subdomain: stored_energy_rigging
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: rigger
+    if: Breaking down rigging, separating double-looped slings, or dislodging a wedged shackle or web sling after a pick lands
+    forbid: DO NOT stand in front of or pull directly toward your face when separating tangled slings, sliding chokers off pipe, or freeing trapped shackles from beam edges.
+    unless: All rigging is completely unloaded, untwisted, and visually verified free of pinched loops or edge binding.
+    instead: Identify stored spring/elastic tension in twisted loops and wedged hardware first, keep your face and torso outside the snap-back cone, and slacken or pry hardware free from a protected side position.
+    why: De-rigging feels routine after the crane unhooks, so crews ignore residual elastic twist in synthetic slings and wedged shackles—which store enough whip energy to shatter teeth and jaws the moment they slip free.
+    proof: "BSEE Safety Alert No. 445 (June 29, 2022) reported three Gulf of Mexico facial/dental trauma injuries—including lost teeth—when double-looped drill-pipe slings and a beam-trapped shackle violently released stored energy into riggers' faces."
+    src: https://www.bsee.gov/sites/bsee.gov/files/safety-alerts/bsee-safety-alert-445-stored-energy-in-slings-causes-multiple-injuriess.pdf
+  - id: REAL-551
+    subdomain: plumbing_hydronics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Observing recurring pinhole leaks behind drywall chases or hot-water recirculation loops in 1970s-1980s Type M copper multifamily stacks.
+    forbid: NEVER keep spot-patching individual copper pinhole leaks in aging domestic risers to postpone a capital repipe on the operating budget.
+    unless: Single isolated leak is confirmed to come from mechanical puncture or an external solder joint defect with ultrasonic wall-thickness readings intact elsewhere.
+    instead: "Enforce the 3-pinhole rule: once two to three pinholes appear in the same vertical stack or zone within six months, halt whack-a-mole drywall patches and scope a full stack repipe or non-invasive in-place epoxy/polymer lining."
+    why: Internal pitting corrosion is electrochemical and systemic across the run; each emergency drywall cut-and-patch treats one millimeter of failing wall while unaddressed adjacent thin spots trigger cascading multi-floor water claims and insurer non-renewal.
+    proof: In a documented late-1980s 27-story (100+ unit) condo case study by Renew (swrenew.com), corrosive water chemistry caused 4 to 5 copper pinhole leaks per month across supply lines and units until management stopped reactive cut-and-patch calls and executed building-wide in-place pipe remediation.
+    src: https://swrenew.com/case-studies/
+  - id: REAL-561
+    subdomain: vertical_transportation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: AU
+    role: property_manager
+    if: Managing sub-grade parking garages or elevator shafts during heavy storm events, sump failures, or municipal sewer surcharges.
+    forbid: NEVER pump out a flooded basement or elevator pit directly into a nearby building floor drain without tracing where that drain discharges, and never operate lifts without pit high-water sensors and backwater-valve PM.
+    unless: Building has zero below-grade elevator pits or sub-slab drainage and sits well above regional floodplains with gravity-only external discharge.
+    instead: Maintain redundant sump pumps and perimeter backwater valves semi-annually, wire pit water-level sensors to park elevators at an upper refuge floor before water hits pit electronics, and pump floodwater only to an external non-recirculating discharge or vacuum truck if hydraulic oil is present.
+    why: Elevator pits form the lowest sump in a sub-grade core; once water submerges pit switches and traveling cables or mixes with hydraulic oil, short-cycling pump discharge or delayed electrical isolation multiplies equipment destruction and triggers environmental fines.
+    proof: "Performance Facility Management's Sydney commercial building postmortem recorded over $100,000 in elevator controller, door-circuit, and shaft damage plus nearly three months of lift downtime after stormwater flooded an unmonitored pit—complicated when emergency crews had to avoid short-cycling pumped water back into building drains feeding the same pit."
+    src: https://www.performancefacilitymanagement.com.au/blog/water-ingress-elevator-failures-the-100000-risk-many-sydney-buildings-overlook/
+  - id: REAL-565
+    subdomain: hvac_mechanical
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Executing quarterly or semi-annual preventive maintenance walks across multifamily air-handler closets, attic units, and electrical rooms.
+    forbid: NEVER wait for an annual visual walk-through or visible ceiling stain to catch electrical hotspots, roof moisture, or bypassed HVAC condensate float switches.
+    unless: Facility equipment lacks internal condensate pans (e.g., hydronic perimeter radiation) and electrical gear is newly commissioned with factory torque-witness logs.
+    instead: Test every secondary condensate pan float switch by physically lifting the float to confirm compressor shutoff, clear primary drain lines with wet-vac/nitrogen/biocide tablets, and schedule annual NFPA 70B infrared thermography under peak load.
+    why: Technicians under summer work-order pressure routinely jumper out tripped condensate float switches instead of clearing algae-clogged traps, guaranteeing silent overhead water dumps into drywall while un-scanned loose lugs climb toward arc-fault ignition.
+    proof: "OxMaint's NFPA 70B thermography analysis reports fewer than 35% of facilities perform mandated annual IR inspections—missing +40C loose bus connections months before ignition—while deferred condensate drain maintenance and unverified float switches allow clogged pans to overflow silently through multi-floor ceilings."
+    src: https://oxmaint.com/blog/post/blog-post-infrared-thermography-electrical-maintenance
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -3516,6 +3966,21 @@ walls:
     why: Over-tightening crushes the brass ferrule inward and indents the soft copper wall so it can no longer seal; wrapping PTFE tape on compression threads adds friction and prevents the nut from driving the ferrule squarely into its seat.
     proof: Tameson compression fitting torque spec & PlumberParts leak guide show brass ferrules seal cleanly at 1/4 to 1/2 turn past finger-tight; exceeding ~1 full turn crushes the olive and necks down the copper tube wall irreversibly.
     src: https://tameson.com/pages/how-to-tighten-compression-fitting
+  - id: REAL-553
+    subdomain: tenant_onboarding
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Turning over a freshly prepared apartment or commercial suite to an incoming tenant at lease commencement.
+    forbid: DO NOT release keys or allow furniture move-in before completing a dual-signed condition report paired with same-angle, scale-referenced timestamped photos and continuous video.
+    unless: "Jurisdiction prohibits security deposits or property is leased strictly in documented \"as-is\" commercial shell condition with zero restoration obligation."
+    instead: Walk the empty unit prior to furniture delivery using a standardized shot list (wide room, medium fixture, close-up blemish with a coin/ruler for scale) plus narrated clockwise video stored with immutable timestamps and signed by the incoming tenant.
+    why: Close-up photos taken only at move-out or without matching check-in wide angles and verifiable timestamps fail to prove damage occurred during the tenancy rather than pre-existing, forcing full deposit refunds regardless of actual repair bills.
+    proof: "UtilityProfit and Inspect360 deposit-adjudication reviews identify missing or context-free check-in photos as the #1 cause landlords lose security-deposit disputes; California AB 2801 further mandates before-and-after photographic proof for itemized deposit deductions, exposing non-compliant operators to up to double-deposit bad-faith penalties."
+    src: https://www.utilityprofit.com/blog/guidelines-for-documenting-rental-property-damage-and-repairs
   - id: REAL-442
     subdomain: change_order_execution
     tier: S
@@ -3709,6 +4174,171 @@ walls:
     why: Attackers sit silently inside compromised agent or client inboxes waiting for closing week; forwarding an altered PDF makes the broker the vector for six-figure unrecoverable wire losses.
     proof: Virginia State Bar (VSB) Real Property Section and FBI IC3 advisories detail Business Email Compromise (BEC) attacks spoofing closing threads days before funding, resulting in near-total loss if not recalled within the brief bank recall window.
     src: https://vsb.org/Site/Site/news/pubs/common-types-fraud-re-transactions.aspx
+  - id: REAL-527
+    subdomain: shop_safety_machining
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: woodworker_luthier
+    if: Ripping solid wood planks or sheet goods between a table-saw blade and rip fence
+    forbid: NEVER make through-rip cuts on a table saw—especially on narrow, short, or reaction-stressed stock—without a properly aligned riving knife installed.
+    unless: Unless making non-through dado or rabbet cuts where the riving knife sits below the blade top (modern drop-down riving knives remain mounted below tooth height).
+    instead: Install and align a riving knife matching the blade kerf thickness (within 3–8 mm behind the teeth) before every through-rip, and inspect lumber for internal pinch tension.
+    why: Reaction wood and kiln casehardening frequently pinch a saw kerf closed mid-cut faster than human reflexes (~200 ms) can react; a steel riving knife physically blocks the kerf from contacting the ascending rear teeth.
+    proof: "Woodworking Network solid-wood machining safety guidelines show the rising rear teeth of a 10\" blade travel upward at >100 mph; when internal wood stress or slight feed skew closes the kerf without a riving knife, the rear teeth lift and hurl the board into the operator in milliseconds."
+    src: https://www.woodworkingnetwork.com/best-practices-guide/solid-wood-machining/what-table-saw-kickback-and-how-prevent-it-happening
+  - id: REAL-528
+    subdomain: shop_safety_machining
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: woodworker_luthier
+    if: Making repeated fixed-length crosscuts of short parts on a table saw using a miter gauge or sled
+    forbid: NEVER use the table-saw rip fence directly as a length stop while crosscutting with a miter gauge or crosscut sled.
+    unless: "Unless using a dedicated crosscut sled stop block clamped directly to the sled's fence on the far side with the rip fence removed entirely."
+    instead: "Move the rip fence completely out of the cut zone and clamp a sacrificial spacing block to the rip fence well ahead of the blade's leading teeth so the stock clears the block before the blade begins cutting."
+    why: Once the blade severs the offcut, the board no longer controls it; trapped inside the narrow tunnel between blade and rip fence, slight friction twists the offcut into the upward-moving rear blade teeth.
+    proof: WoodGearLab table-saw kickback mechanics analysis confirms that wedging a severed offcut between the miter-guided board and a continuous rip fence forces the offcut into the rising rear teeth, violently catapulting it straight back at the operator.
+    src: https://woodgearlab.com/articles/table-saw-kickback-mechanics/
+  - id: REAL-529
+    subdomain: shop_safety_machining
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: woodworker_luthier
+    if: Wiping off excess boiled linseed oil, tung oil, Danish oil, or oil-based wiping varnish with cloth rags, paper towels, or steel wool
+    forbid: NEVER toss, wad, or pile boiled linseed oil, tung oil, or oil-varnish finishing rags into a shop trash can or bucket.
+    unless: Unless applying pure non-drying mineral oil or paraffin oil (which do not oxidize or polymerize exothermically), or shellac/lacquer dissolved purely in evaporative solvents without drying oils.
+    instead: Spread every single oily rag completely flat outdoors on non-combustible concrete/gravel or hang individually over a metal rail until cured stiff and hard, or submerge immediately inside a sealed metal safety can filled with water.
+    why: Drying oils cure by reacting exothermically with oxygen rather than evaporating; a crumpled pile traps generated heat while still admitting enough oxygen to reach auto-ignition without any external spark.
+    proof: East Sussex Fire & Rescue Service (ESFRS) and NFPA fire investigation bulletins document drying oils curing via exothermic oxidation; crumpled rags insulate heat until exceeding ~120°F+ ignition thresholds, causing spontaneous shop fires hours after closing.
+    src: https://www.esfrs.org/the-fire-hazards-of-linseed-oil
+  - id: REAL-530
+    subdomain: shop_safety_machining
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cabinetmaker
+    if: Routing edge profiles, mortises, or template flush-trims on solid hardwood using a handheld router or router table
+    forbid: NEVER take heavy or full-depth climb cuts on a handheld router or router table by feeding stock in the same direction as bit rotation.
+    unless: "Unless executing an ultra-shallow (<1/32\") finishing skim pass on brittle reversing curly/figured grain with dual push-blocks or secured jigs."
+    instead: "Feed against the rotation of the spinning bit (right-to-left on a router table, counter-clockwise around outside edges handheld) for all hogging passes, reserving climb cutting solely for whisper-light (<1/32\" deep) tear-out cleanup passes on reversing grain with firm fixture clamping."
+    why: In a climb cut, cutting forces pull the workpiece forward rather than pushing back against your hands; any slight catch in knotty or dense grain accelerates the wood or tool out of control into the spinning carbide cutter.
+    proof: The Wood Whisperer router mechanics testing shows that during a climb cut, the cutter teeth engage at maximum chip thickness and act like a gear wheel, violently grabbing and launching the router or workpiece along the feed path.
+    src: https://thewoodwhisperer.com/articles/router-climb-cutting/
+  - id: REAL-534
+    subdomain: boom_structural_loading
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: crane_operator_rigger
+    if: A load sits outside the hook plumb line, is snagged on adjacent steel, or needs lateral repositioning on the deck or ground
+    forbid: NEVER drag loads horizontally across the ground, pull stuck or bolted steel free, or boom/slew off-plumb to reach an off-center pick point.
+    unless: Using specialized horizontal skidding or winching gear expressly decoupled from the crane boom tip.
+    instead: Reposition the boom tip or swing directly over the load center of gravity until the hoist line hangs strictly plumb, verify all bolts and anchorages are cut free, and lift vertically.
+    why: Crane booms are slender compression columns engineered for vertical axial loads with minimal lateral bending strength; dragging or snatching a snagged load introduces severe out-of-plane torsion and lateral buckling that can fold a boom instantaneously.
+    proof: IMCA Safety Flash 27/21 documented a snagged load causing sudden rigging overload and parted sling snap-back injuries; crane load charts apply solely to freely suspended vertical loads, and booms fail by lateral chord buckling under side-load.
+    src: https://www.imca-int.com/resources/safety/safety-flashes/2721-snagged-load-a-sling-snaps-dropped-objects-persons-injured/
+  - id: REAL-538
+    subdomain: multi_leg_rigging
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rigger
+    if: Low headroom tempts the rigging crew to shorten vertical headroom with wide sling spreads or wrap slings around unpadded steel flanges or small pins
+    forbid: DO NOT rig multi-leg or basket slings at horizontal angles shallower than 30 degrees or skip corner softeners over tight pins and sharp structural edges.
+    unless: Engineering calculations explicitly size both the slings for the exact cosecant multiplier and the load frame for horizontal compressive buckling.
+    instead: Insert a spreader beam to restore 60-degree-plus sling angles, verify minimum D/d bending ratios from the manufacturer chart, and armor every sharp edge with engineered corner wear pads.
+    why: Below 30 degrees horizontal, sling tension grows exponentially while inward horizontal compression buckles unbraced frames, and tight D/d bends crush inner wire strands or shear synthetic yarns under micro-shifts.
+    proof: ITI Hitches & Capacities and ASME B30.9 tables show a 30-degree horizontal angle imposes a 2.0x Load Angle Factor (doubling leg tension and adding massive inward crushing compression), while tight D/d bends cut sling efficiency by 20–50%.
+    src: https://www.iti.com/hs-fs/file-26520255-pdf/docs/6_1_Hitches__Capacities.pdf
+  - id: REAL-541
+    subdomain: wind_sail_dynamics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: crane_operator_rigger
+    if: Hoisting loads with large sail area relative to weight (exceeding typical 1 m2/tonne chart allowances) as gusts build or weather fronts approach
+    forbid: DO NOT rely on ground-level wind readings or weight-only load charts when hoisting curtain-wall panels, formwork, or wide trusses in rising winds.
+    unless: Compact high-density loads well below standard sail-area allowances in verified calm conditions below manufacturer Vmax at tip height.
+    instead: Check wind speed at boom-tip elevation, derate crane capacity and maximum permissible wind speed for effective sail area per OEM/CPA TIN 110 guidance, and land the load before wind exceeds limit—knowing wind can jump from 13 to 20 m/s in 20 minutes.
+    why: Wind at 200-foot boom height blows substantially harder than at street level, and pressure rises with the square of speed—turning a light cladding panel or truss into a wing that slams the boom or spins handlers uncontrollably.
+    proof: CPA Technical Information Note CIG/TCIG 110 warns wind pressure scales with velocity squared, sail area above ~1 m2/t requires derating Vmax and capacity, and wind commonly escalates from 13 m/s (30 mph) to 20 m/s (45 mph) in just ~20 minutes.
+    src: https://cpa.uk.net/wp-content/uploads/2025/08/CPA-CIG_TCIG-TIN-110-Planning-Control-of-Lifting-Operations-in-Wind-V1-July-2025.pdf
+  - id: REAL-543
+    subdomain: blind_lift_signaling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: crane_operator_rigger
+    if: The crane operator loses direct line-of-sight to the load or landing zone and relies on a signaler via hand signals or dedicated radio channel
+    forbid: DO NOT keep moving a load during a blind pick if radio clarity drops, batteries cut out, or more than one person attempts to give hoisting or slewing signals.
+    unless: Operator has full, unobstructed direct visual line-of-sight to both the load and landing zone with no active blind spot.
+    instead: Designate one qualified signal person on an isolated channel, obey an immediate STOP from anyone on site, and freeze all crane motion the instant radio contact or sight goes ambiguous.
+    why: "In a blind pick, guessing for even two seconds when two ironworkers shout over a shared radio or walkie-talkie squelches can swing steel into scaffolding, live power, or riggers' hands before anyone can react."
+    proof: IHSA Rigging & Hoisting Manual (M035) and OSHA 1926.1419–1422 establish that conflicting signals or loss of continuous contact during blind lifts directly cause structural strikes and side-loading; only one signaler may direct movement, while any stop signal is absolute.
+    src: https://www.ihsa.ca/pdfs/products/id/m035.pdf
+  - id: REAL-549
+    subdomain: structural_concrete
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: property_manager
+    if: Managing aging reinforced-concrete parking garages, balconies, or podium pool decks showing hairline cracks, rust staining, or spalling.
+    forbid: NEVER defer waterproofing, spalling, or drainage remediation on podium decks and garages to keep annual HOA dues or OpEx artificially flat.
+    unless: Structure is newly commissioned under active developer structural warranty with verified membrane integrity and zero chloride ingress.
+    instead: Commission intrusive structural and reserve-study inspections on schedule, fund waterproofing membrane and rebar remediation immediately, and escalate load-path findings before corrosion spreads across slab-column joints.
+    why: Moisture and de-icing/coastal salts migrate through unsealed hairline deck cracks to corrode embedded rebar, whose volumetric rust expansion fractures concrete cover and destroys punching-shear capacity at column capitals long before visible deflection warns occupants.
+    proof: "NIST's technical investigation into the June 24, 2021 Champlain Towers South partial collapse (98 fatalities) concluded the collapse began in early June 2021 when two connections between garage columns and the pool deck failed, redistributing loads over three weeks until adjacent slab-column connections failed catastrophically after years of documented garage spalling and deferred remediation."
+    src: https://www.nist.gov/news-events/news/2026/06/nist-releases-technical-findings-what-caused-2021-partial-collapse
+  - id: REAL-550
+    subdomain: building_envelope
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Budgeting annual operating maintenance for commercial or multifamily low-slope roofs with ponding water, blistering seams, or clogged drains.
+    forbid: DO NOT value-engineer away scheduled flat-roof membrane, flashing, and scupper upkeep or substitute lighter shingle assemblies to pad short-term NOI.
+    unless: Building is scheduled for imminent demolition or full roof-deck replacement within the current fiscal quarter.
+    instead: Clear roof drains and scuppers seasonally, run infrared moisture scans to surgically replace only wet insulation pockets, and preserve the engineered membrane lifecycle before saturation forces a full tear-off.
+    why: Trapped moisture beneath a compromised membrane destroys R-value, rots decking, corrodes electrical conduits, and adds dead ponding weight that can deflect joists and drop sprinkler heads until full-deck collapse occurs during storm/snow loads.
+    proof: "FacilitiesNet's survey of over 550 maintenance and engineering managers documented a 20-year-old building designed for metal roofing that was switched to shingles to fund other projects, resulting in premature failure and recurring interior leaks; insurers now audit roof condition via aerial imagery and note single ponding/water-intrusion losses can reach millions including business interruption."
+    src: https://www.facilitiesnet.com/roofing/article/Top-Down-Risk-Control-Why-Roofs-Matter-More-Than-Ever--20897
+  - id: REAL-554
+    subdomain: plumbing_hydronics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Managing vacant units during winter turnover or between leases in climates exposed to sub-freezing temperatures.
+    forbid: NEVER let vacant winter units sit with power/gas disconnected or thermostats turned below 55F/13C without draining down and winterizing all domestic and hydronic lines.
+    unless: Building is physically winterized by shutting the main isolation valve, blowing out all supply lines and traps with compressed air, and adding RV-grade glycol to drain traps.
+    instead: Enforce automatic landlord-revert utility agreements so gas/electric never shut off on tenant move-out, lock vacant thermostats at 55-60F with Wi-Fi low-temp alerts, and open under-sink cabinet doors on exterior walls during cold snaps.
+    why: A single tenant utility shutoff order in an empty unit drops wall-cavity temperatures below freezing while shared wet risers remain pressurized at 60-80 psi, flooding every occupied unit below on thaw before anyone notices.
+    proof: Shuk Rentals and insurance freeze-loss protocols document that unheated vacant units freeze stagnant branch lines that split and thaw into unmonitored multi-floor cascades across shared vertical risers, turning a minor thermostat lapse into multi-unit water and mold restoration.
+    src: https://www.shukrentals.com/learn/winterize-rental-property-frozen-pipes
   - id: REAL-450
     subdomain: pre_pour_inspection
     tier: A
@@ -3796,6 +4426,81 @@ walls:
     why: General cover/splice-table mistakes corrupt hundreds of fabricated bars simultaneously, and plan-only reviews miss vertical anchorage conflicts with MEP blockouts and edge slabs until steel is already on site or concrete trucks are rolling.
     proof: "STRUCTURE Magazine (\"A Practical Guide to Reviewing Rebar Shop Drawings\") notes that early errors in general splice tables or exposure-class cover propagate across entire submittals, while section views expose missing bar development and slab-opening clashes hidden in plan."
     src: https://www.structuremag.org/article/a-practical-guide-to-reviewing-rebar-shop-drawings/
+  - id: REAL-526
+    subdomain: lumber_milling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: woodworker_luthier
+    if: Bringing newly purchased kiln-dried or air-dried hardwood stock into a heated or air-conditioned woodworking shop
+    forbid: NEVER joint, plane to final thickness, and cut tight joinery on rough-sawn lumber on the day it arrives from an unconditioned lumberyard.
+    unless: "Unless rough-dimensioning oversized billets by +1/4\" thickness/width first to speed core equalization before resting them stickered prior to final milling."
+    instead: Sticker the rough lumber with airflow spacers on all faces inside the shop and verify with a pin/pinless moisture meter that internal moisture content matches shop Equilibrium Moisture Content (typically 6%–8% indoors) before final milling.
+    why: Freshly surfaced wood equilibrates moisture from its outer faces first; machining to net dimensions before moisture equilibrium guarantees asymmetrical drying stress and warped joinery.
+    proof: Woodcraft and Delmhorst moisture testing standards show milling 11%–12% MC lumber immediately in a 7% EMC shop induces post-machining cup, bow, and ~1%–2% cross-grain shrinkage that pops glued miters and tenons open weeks later.
+    src: https://www.woodcraft.com/blogs/wood/woodsense-acclimating-wood
+  - id: REAL-540
+    subdomain: wire_rope_termination
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rigger
+    if: Fabricating a field eye termination on wire rope using U-bolt clips for rigging, pendants, or guy lines
+    forbid: "NEVER install wire rope U-bolt clips backwards (\"saddle a dead horse\") or put a newly clipped eye into full service without torquing under initial load."
+    unless: Using factory swaged sockets or wedge sockets inspected to OEM standards instead of field U-bolt clips.
+    instead: Place every clip saddle strictly on the live load-bearing end with the U-bolt over the dead tail, space clips per manufacturer specs, torque to spec, apply an initial test load, and re-torque all nuts as the rope settles.
+    why: The narrow U-bolt indents and fractures outer wires when clamped over the live line, and even properly oriented clips lose clamping preload once initial tensile pull seats the strands into the core.
+    proof: Crosby/Hercules Lifting wire rope clip specifications document that reversing clips crushes and kinks the live wire at the U-bolt, slashing termination efficiency, while omitting post-load re-torquing allows rope diameter compression to loosen clips.
+    src: https://www.herculeslifting.com/blogs/news/understanding-wire-rope-clips-never-saddle-a-dead-horse
+  - id: REAL-544
+    subdomain: wind_sail_dynamics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: rigger
+    if: Controlling load rotation during a lift with taglines on deck, steelwork, or windy laydown yards
+    forbid: NEVER wrap a tagline around hands, wrists, body parts, or fixed handrails, and NEVER have the designated signal person hold a tagline while signaling.
+    unless: Load is mechanically restrained by engineered tugger winches with operators positioned behind barriers outside line of fire.
+    instead: Keep the signaler dedicated exclusively to signaling, hold taglines lightly with open hands from outside the load fall/swing path, and release the line immediately if wind or crane motion snatches it taut.
+    why: A multi-ton load swinging in a gust generates thousands of pounds of line tension in fractions of a second, dragging anyone wrapped into a tagline off edges or amputating fingers, while a dual-tasked signaler stops watching clearances.
+    proof: IMCA Safety Flash 06/03 documented a tagline incident leading to explicit directives that banksmen must never handle taglines while signaling and crews must never wrap taglines around hands, body parts, or handrails.
+    src: https://www.imca-int.com/resources/safety/safety-flashes/0603-tagline-incident/
+  - id: REAL-547
+    subdomain: pick_and_carry_stability
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: AU
+    role: crane_operator
+    if: Moving a rough-terrain, Franna-style articulated, or industrial mobile crane with a suspended load without outriggers deployed
+    forbid: "NEVER travel fast, turn sharply, or cross uneven slopes while carrying a suspended load \"on rubber\" in pick-and-carry operations."
+    unless: Load is landed, chocked, and secured on a deck or trailer rather than suspended from the boom tip during travel.
+    instead: Use the OEM on-rubber/articulated chart, verify axle lockouts and tire pressures, keep the load low and tied back against swing, crawl at creep speed on firm level ground, and stop before slewing or articulating sharply.
+    why: Without outriggers, tire sidewall flex, chassis articulation, and load bounce amplify every bump and turn—turning a routine yard carry into a sudden lateral tip-over even on weights that looked safe stationary.
+    proof: "SafeWork NSW's pick-and-carry safety alert highlights that uneven ground bounce, braking, and turning articulation swing the suspended load outward like a pendulum, expanding working radius and shifting the tipping axis diagonally across tires into rollover."
+    src: https://www.safework.nsw.gov.au/safety-alerts/safety-alerts/using-mobile-cranes-in-pick-and-carry-operations
+  - id: REAL-564
+    subdomain: access_security
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: property_manager
+    if: Granting unit or building-mechanical access to maintenance vendors, cleaners, Realtors, or prospective renters during vacancies and turns.
+    forbid: NEVER share static vendor lockbox codes across turnovers or hand out unlogged physical master keys to contractors, leasing agents, or self-tour prospects.
+    unless: Property runs 100% cloud-managed audit-trail electronic access control with zero physical brass master keys or shared mechanical lockboxes on site.
+    instead: Use single-use time-expiring smart lock codes tied to verified government ID/selfie checks, log every mechanical master-key checkout with timestamped return audits, and rotate or rekey locks immediately whenever a vendor departs or a key goes unaccounted for.
+    why: Unchanged lockbox PINs and untracked master keys let former subcontractors or scam prospects duplicate keys undetected, turning routine turn management into tenant burglaries, illegal sublet occupations, and full-building cylinder replacement claims.
+    proof: "Tenant Screening & Background Check's lockbox scam analysis and Log+Key's master-key risk review document criminals exploiting unchanged static lockbox codes after self-tours to copy keys and hijack vacant units as fake landlords, while a single lost physical master key exposes management to full-building rekeying liability."
+    src: https://tenantscreeningbackgroundcheck.com/lockbox-self-tour-scams/
   - id: REAL-453
     subdomain: rework_cost_capture
     tier: B

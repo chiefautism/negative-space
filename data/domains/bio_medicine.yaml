@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Clinical Trials & Medicine
 focus: Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
 stats:
-  total: 180
+  total: 194
   code_provable: 16
-  informal_only: 164
-  diamond_s3: 46
+  informal_only: 178
+  diamond_s3: 51
 walls:
   - id: BIO-005
     subdomain: clinical_trial_covariate_adjustment
@@ -460,6 +460,51 @@ walls:
     why: Ceftriaxone binds calcium ions to form insoluble crystalline precipitates in tubing and the bloodstream, embolizing pulmonary and renal microvasculature and causing acute respiratory collapse or neonatal death.
     proof: PMC2826919 and FDA ceftriaxone labeling warn of fatal pulmonary and renal ceftriaxone-calcium crystalline precipitates when co-administered in the same line or sequentially in neonates <= 28 days.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2826919/
+  - id: BIO-255
+    subdomain: data_integrity
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: clinical_trial_scientist
+    if: Cleaning trailing eCRF discrepancies or running exploratory statistical cuts near database lock (DBL) on a blinded trial
+    forbid: NEVER initiate post-unblinding data queries on primary endpoint fields or unfreeze and re-lock the database after unblinded results have been reviewed.
+    unless: Unless a formal post-DBL unlock SOP is triggered with documented QA impact assessment, regulator notification, and pre-specified sensitivity analysis on the pre-unlock snapshot.
+    instead: Complete all primary-endpoint queries, audit-trail reviews, and Investigator sign-offs before breaking the blind, lock the database once under versioned freeze logs, and ban temporary hardcoding in statistical extract scripts.
+    why: Once a sponsor or CRO sees unblinded group results, selective site querying or repeated unlogged data extracts introduces severe post-hoc bias that invalidates the Type I error rate and triggers critical inspection findings.
+    proof: "MHRA GCP Inspection Metrics (2019-2020, CRO Critical Findings 1 & 3): a CRO unfroze/re-locked a database three times post-unblinding, hardcoded a primary-endpoint response without QC removal docs, and queried SDV-verified primary endpoint data post-unblinding, causing a missing value to flip to an absolute value and shifting the primary p-value across runs."
+    src: https://assets.publishing.service.gov.uk/media/64357bfe89f19f00133cfb40/GCP_inspection_metrics_2019-2020.pdf
+  - id: BIO-256
+    subdomain: safety_pharmacovigilance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: clinical_trial_scientist
+    if: Preparing interim PK exposure summaries from a First-in-Human (FIH) cohort ahead of a scheduled Dose Escalation Committee meeting
+    forbid: NEVER forward pharmacokinetic (PK) concentration data from failed bioanalytical runs to a Dose Escalation Committee (DEC) without explicit Principal Investigator notification and documented bioanalytical justification.
+    unless: Unless the run failed solely on an unrelated internal control outside the reportable calibration curve and the QA-approved repeat assay confirms validity before the DEC vote.
+    instead: Establish a mandatory Lab-to-Medical-Monitor/PI escalation SOP requiring failed analytical runs to be flagged in writing to the PI before DEC review, with formal documented rationale if any non-validated result is cited.
+    why: Under-reporting systemic drug exposure due to a failed bioanalytical run tricks the Dose Escalation Committee into escalating into a toxic exposure ceiling, putting healthy volunteers or Phase 1 patients at acute life-threatening risk.
+    proof: "MHRA GCP Inspection Metrics (2019-2020, Phase 1 Unit Critical Finding 1): across 3 FIH trials, PK data from failed bioanalytical runs went to the DEC to support dose escalation, but in 2 of 3 trials there was zero documentation that the PI was informed of the assay failure before authorizing higher dosing."
+    src: https://assets.publishing.service.gov.uk/media/64357bfe89f19f00133cfb40/GCP_inspection_metrics_2019-2020.pdf
+  - id: BIO-260
+    subdomain: safety_pharmacovigilance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Managing ongoing pharmacovigilance alerts, protocol-mandated dose modifications, and SUSAR expectedness assessments across multi-country trials
+    forbid: NEVER let automated IRT dose-reduction rules stall silently on missing baseline safety labs or allow unapproved Reference Safety Information (RSI) versions to govern SUSAR expectedness.
+    unless: Unless an emergency urgent safety measure (USM) is documented immediately to protect subject safety with concurrent regulatory notification.
+    instead: "Enforce hard SLAs in the Medical Monitoring Plan for missing-baseline and central-lab alerts with PI sign-off, track RSI/SmPC effective dates at the trial-level CTA approval milestone (never product-wide), and never group distinct SAE episodes or 'lack of efficacy' as expected."
+    why: Missing baseline labs break automated delta-based safety triggers in IRT, while premature product-level RSI rollouts or collapsed SAE narratives systematically under-report life-threatening SUSARs to regulators.
+    proof: "MHRA GCP Inspection Metrics (2019-2020, Sponsor Critical Findings 1-4 & CRO Finding 4): missing baseline bloods blocked an automated dose-reduction calculation so a subject received a dose INCREASE instead; product-level RSI auto-activation (+35 days) and grouping a second sepsis episode as a follow-up caused unreported fatal/life-threatening SUSARs."
+    src: https://assets.publishing.service.gov.uk/media/64357bfe89f19f00133cfb40/GCP_inspection_metrics_2019-2020.pdf
   - id: BIO-048
     subdomain: erratum_to_retraction_escalation
     tier: A
@@ -541,6 +586,36 @@ walls:
     why: Enteral formulas and PVC tube walls bind phenytoin and divalent-cation-sensitive drugs in the GI lumen, cutting absorbed bioavailability by half to three-quarters and silently causing breakthrough status epilepticus.
     proof: PMC1026700 documents that continuous enteral tube feedings slash phenytoin absorption by 50% to 75% via protein/tube binding, precipitating subtherapeutic serum levels and breakthrough seizures.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC1026700/
+  - id: BIO-254
+    subdomain: irt_supply_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Configuring IRT/RTSM kit packaging, pharmacy shipping manifests, and automated site dispensing emails for a randomized blinded trial
+    forbid: NEVER pack multiple identically-coded vials into one site kit or print batch/consignment numbers that link kits to treatment arms in IRT site emails.
+    unless: Unless the trial is explicitly open-label or uses an accredited unblinded site pharmacist completely firewalled from patient assessment and clinical teams.
+    instead: Use single-subject randomized kit IDs with scrambled, non-sequential numbering, scrub material-type and dose-level metadata from site shipment papers and IRT alerts, and enforce discrete blinded vs unblinded pharmacy workflows.
+    why: Even without knowing whether a kit is drug or placebo, knowing two subjects share the same arm lets clinicians pool adverse events and lab shifts across patients, rapidly achieving full functional unblinding at the site.
+    proof: "Applied Clinical Trials ('Utilizing IRT', Mar 2013): sending multi-vial kits of the same treatment arm to a site enables partial unblinding once vials go to Patient A and Patient B, letting investigators pool clinical and lab clues across same-arm patients until the entire site breaks the blind."
+    src: https://www.appliedclinicaltrialsonline.com/view/utilizing-irt
+  - id: BIO-261
+    subdomain: imaging_adjudication
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Operating an oncology trial where local treating clinicians assess RECIST 1.1 scans for patient care while BICR adjudicates the primary PFS endpoint
+    forbid: NEVER let a site PI declare radiographic progression and halt protocol imaging without immediate Blinded Independent Central Review (BICR) confirmation when BICR PFS is the primary endpoint.
+    unless: Unless the patient exhibits unequivocal clinical deterioration requiring immediate rescue therapy, in which case pre-specified sensitivity rules govern censoring.
+    instead: Mandate real-time rapid central imaging read turnarounds before local treatment discontinuation, train site radiologists specifically on trial RECIST target-lesion rules, and keep capturing follow-up scans if local progression is not centrally confirmed.
+    why: Discrepancies between local clinical reads and central RECIST reads strip follow-up scans after early dropout, creating asymmetric informative censoring that destroys statistical power and triggers FDA regulatory challenges.
+    proof: "Applied Clinical Trials (Kohkan Shamsi & Rick Patt, 'On and Offsite Image Reads'): non-radiologists or untrained site clinicians routinely select/measure target lesions inconsistently with RECIST; when a site declares early progression and stops protocol scans that BICR later calls stable disease, that subject becomes informatively censored at the primary PFS analysis."
+    src: https://www.appliedclinicaltrialsonline.com/view/and-offsite-image-reads
   - id: BIO-007
     subdomain: clinical_trial_inference
     tier: S
@@ -1556,6 +1631,51 @@ walls:
     why: Because syringes physically mate with spinal needles, any vinca alkaloid dispensed in a syringe can be accidentally injected intrathecally alongside methotrexate or cytarabine, causing agonizing ascending paralysis and near-universal death.
     proof: ISMP Targeted Medication Safety Best Practices for Hospitals (#1) mandates dispensing vinca alkaloids exclusively in minibags rather than syringes to engineer out fatal wrong-route intrathecal injections.
     src: https://www.ismp.org/system/files/resources/2024-02/ISMP_TargetedMedicationSafetyBestPractices_Hospitals_021524_MS5818%20%281%29.pdf
+  - id: BIO-250
+    subdomain: endpoint_design
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Designing a pivotal Phase 3 program after Phase 2 hits a promising lab, lipid, CSF, or radiographic surrogate biomarker endpoint
+    forbid: NEVER pivot directly from a Phase 2 surrogate-biomarker win into a $100M+ Phase 3 outcomes program without proving mechanistic and clinical surrogacy across hard endpoints.
+    unless: Unless the surrogate is formally validated for the exact drug class and mechanism (e.g., LDL-C for statins, HIV viral load) under an agreed regulatory accelerated-approval confirmatory plan.
+    instead: Run an intermediate Phase 2b dose-ranging or outcome-bridging cohort powered on hard clinical function or morbidity signals, and verify off-target hemodynamic or pathway toxicity before locking Phase 3.
+    why: Drugs routinely move an upstream biomarker through one pathway while simultaneously triggering off-target toxicity or failing to alter downstream organ damage, turning a clean Phase 2 biomarker chart into a fatal Phase 3 mortality or futility wipeout.
+    proof: "FDA 22 Case Studies (2017) & ILLUMINATE Phase 3 (NEJM 2007): torcetrapib raised HDL cholesterol in Phase 2 but caused 93 vs 59 all-cause deaths (HR 1.58, p=0.006) and 464 vs 373 CV events (HR 1.25) in 15,067 patients; semagacestat worsened cognition and increased skin cancer despite Phase 2 amyloid biomarker movement."
+    src: https://www.fda.gov/media/102332/download
+  - id: BIO-251
+    subdomain: trial_methodology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Evaluating an impressive Phase 2 efficacy delta from an open-label, single-arm, or single-region cohort before writing the Phase 3 protocol
+    forbid: NEVER extrapolate a small open-label or geographically homogeneous Phase 2 response against cherry-picked historical controls straight into a global Phase 3 confirmatory trial.
+    unless: Unless the indication is an ultra-rare, uniformly progressive genetic disease with a rigid natural history and dramatic, unambiguous objective rescue (e.g., enzyme replacement in infantile fatal disease).
+    instead: Require a concurrent randomized, double-blind control arm across representative global sites and discount Phase 2 effect sizes for regression to the mean, secular standard-of-care drift, and investigator selection bias.
+    why: Extreme baseline cohorts naturally regress toward the mean over time, while unblinded or regionally narrow sites recruit healthier, compliant patients and underperform background standard-of-care improvements that vanish in a multi-continent RCT.
+    proof: Iniparib mTNBC Phase 2 (N=123, NEJM 2011) posted median OS 12.3 vs 7.7 mo (HR 0.57, p=0.01) before Phase 3 (N=519) failed at HR 0.88 (p=0.28); Dimebon jumped from a positive Russian Phase 2 to complete failure on cognition and global function in the multinational Phase 3 CONNECTION trial.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2983434/
+  - id: BIO-253
+    subdomain: blinding_integrity
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: clinical_trial_scientist
+    if: Running a double-blind CNS, pain, or immune trial whose primary endpoint is a patient-reported or clinician-rated subjective scale (e.g., CAPS-5, HAM-D, PANSS)
+    forbid: NEVER assume central raters alone preserve blinding when the investigational drug triggers unmistakable acute physiological, psychoactive, or lab signatures.
+    unless: Unless the primary endpoint is an objective, hard clinical event (such as all-cause mortality or adjudicated stroke) impervious to participant expectancy.
+    instead: Design an active-placebo comparator mimicking acute sensory/autonomic cues, firewall AE and lab logs from endpoint raters, and run pre-specified blinding-guess questionnaires plus subgroup sensitivity analyses in non-AE responders.
+    why: Participants experiencing drug-specific effects leak allocation clues verbally and non-verbally during rater interviews while amplifying expectancy gains, whereas placebo subjects recognizing null effects drop out or underreport improvement.
+    proof: "FDA PDAC Briefing Document (NDA 215455, Lykos MDMA MAPP1/MAPP2, June 2024): despite centralized independent CAPS-5 raters, ~94% of participants correctly guessed their treatment assignment from unmistakable acute psychoactive effects, driving a 9-2 efficacy / 10-1 risk-benefit advisory vote against approval and a CRL."
+    src: https://www.fda.gov/media/178986/download
   - id: BIO-030
     subdomain: clinical_trial_design
     tier: A
@@ -1938,6 +2058,51 @@ walls:
     why: "Dual-cap pen needles induce negative transfer: patients remove only the outer cover and press the hidden plastic inner cap against their skin, believing they dosed while receiving zero insulin until DKA develops."
     proof: FDA NDA human-factors device reviews and ISMP safety alerts document hospitalizations for severe hyperglycemia and DKA caused by patients leaving the translucent inner needle cap attached and injecting zero insulin.
     src: https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761184Orig1s000OtherR.pdf
+  - id: BIO-252
+    subdomain: endpoint_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: clinical_trial_scientist
+    if: Interpreting a positive oncology PFS signal from an open-label or single-backbone trial ahead of confirmatory survival commitments
+    forbid: NEVER rely on a single unconfirmed Progression-Free Survival (PFS) spike to bet an oncology franchise on Overall Survival (OS) without auditing censoring patterns and post-progression crossover.
+    unless: Unless PFS itself is the pre-agreed regulatory primary endpoint with tightly controlled uniform scan cadences and minimal informative censoring.
+    instead: Demand blinded independent central review (BICR) sensitivity analyses for informative censoring and require concordant secondary durability/OS trends across multiple chemotherapy backbones before committing confirmatory spend.
+    why: Tumor-size delay on scans does not guarantee longer survival when toxicities or accelerated post-progression rebound offset early cytostasis, and open-label local scan reads inflate PFS through asymmetric assessment timing.
+    proof: Bevacizumab E2100 boosted median PFS from 5.8 to 11.3 mo (~HR 0.60) in metastatic breast cancer, but confirmatory AVADO (median OS 30.2-30.8 vs 31.9 mo) and RIBBON-1 failed to replicate the PFS magnitude or show OS benefit (meta-analysis OS HR 0.95, 95% CI 0.85-1.06), prompting FDA indication withdrawal in 2011.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3447373/
+  - id: BIO-259
+    subdomain: eligibility_oversight
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Receiving an urgent PI request to enroll a patient who barely misses a protocol inclusion/exclusion cutoff (e.g., creatinine 2.2 vs <2.0 mg/dL or hemoglobin 9.8 vs >10 g/dL)
+    forbid: "NEVER grant a sponsor 'eligibility waiver' to enroll a borderline-ineligible patient without securing prior written IRB/IEC approval or formally amending the protocol."
+    unless: Unless the protocol itself explicitly specifies a pre-approved, bounded medical-monitor waiver mechanism reviewed and signed off by the IRB/IEC at initial protocol approval.
+    instead: Refuse sponsor-only waivers outright, document screen failure, and either wait for lab stabilization/re-screening if permitted or obtain prospective IRB/IEC approval and protocol amendment before randomization.
+    why: "Clinical investigators and sponsors lack unilateral authority to override IRB-approved safety and homogeneity thresholds; stacking 'minor' waivers erodes assay sensitivity and exposes ineligible patients to unstudied toxicity."
+    proof: "Applied Clinical Trials (George Nauyok, 'Waive Inclusion and Exclusion Criteria?'): sponsors routinely issue informal eligibility waivers and tell PIs to merely 'notify' the IRB later—a direct GCP and 21 CFR 312.60 violation that yields FDA Warning Letters and forces exclusion of tainted efficacy/safety data."
+    src: https://www.appliedclinicaltrialsonline.com/view/waive-inclusion-and-exclusion-criteria
+  - id: BIO-262
+    subdomain: trial_methodology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_scientist
+    if: Monitoring blinded interim psychometric, depression, or pain rating scores across dozens of geographically dispersed clinical sites
+    forbid: NEVER ignore abnormal inter-item score correlations or flat-line variance across sites during blinded CNS/pain trials until unblinding reveals a site-driven placebo explosion.
+    unless: Unless the trial evaluates a single-site homogeneous cohort with fully objective laboratory or mortality endpoints.
+    instead: Run blinded scientific surveillance analytics weekly on site-level item correlations, score distributions, and rater variance, triggering immediate central video-rating audits and rater retraining at statistical outlier sites.
+    why: Over-eager site raters inflating baseline severity to qualify subjects and then scoring rapid improvement drive massive site-specific placebo responses that kill assay sensitivity without breaking the blind.
+    proof: "Applied Clinical Trials ('Harnessing the Power of Scientific Surveillance'): blinded site-level covariance checks detect rater drift, fabricated uniform scoring, and inflated placebo response mid-trial—preventing late-stage signal washout where high-enrolling outlier sites swamp true drug separation."
+    src: https://www.appliedclinicaltrialsonline.com/view/harnessing-the-power-of-scientific-surveillance
   - id: BIO-045
     subdomain: sleep_pharmacology_architecture
     tier: B
@@ -2076,3 +2241,48 @@ walls:
     why: MDIs and DPIs require opposite inspiratory flows (slow and steady vs. fast and forceful), and warfarin tablet-color mix-ups routinely precipitate life-threatening hemorrhage or thrombosis within days without verified teach-back.
     proof: PMC7151665 inhaler technique review documents up to 90% critical inhaler error rates when passive verbal instructions replace physical teach-back demonstration and device checks.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7151665/
+  - id: BIO-257
+    subdomain: sdv_monitoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_cra
+    if: Allocating CRA monitoring visit hours across high-enrolling clinical sites during an ongoing Phase 2 or Phase 3 study
+    forbid: NEVER defer Source Data Verification (SDV) and query resolution into a pre-Database-Lock backlog or rely on blind 100% SDV across low-risk fields at the expense of critical safety and endpoint review.
+    unless: Unless the protocol is a tiny, high-risk Phase 1 FIH dose-escalation study where 100% real-time SDV is feasible within 48 hours of every patient visit.
+    instead: Deploy Risk-Based Quality Management (RBQM) targeting 100% verification on informed consent, eligibility, primary endpoints, and SAEs continuously from first-patient-in while using centralized statistical monitoring for non-critical fields.
+    why: Blanket 100% SDV starves monitors of time to coach site coordinators and audit systemic protocol compliance, guaranteeing a massive pre-lock verification crunch where fatigued CRAs overlook primary endpoint transcription errors and unreported SAEs.
+    proof: "Applied Clinical Trials (Ken Getz, 'Low Hanging Fruit'): 84% of sponsors still mandate 100% SDV, consuming ~50% of CRA time while leaving only 5% for interacting with site staff; rushing deferred SDV backlogs in off-hours right before DBL turns verification into error-prone box-checking that misses critical safety/endpoint errors."
+    src: https://www.appliedclinicaltrialsonline.com/view/low-hanging-fruit-fight-against-inefficiency
+  - id: BIO-258
+    subdomain: sdv_monitoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: clinical_trial_cra
+    if: Monitoring an investigator site that has migrated from paper charts to a hospital EHR system without patient-restricted external monitor credentials
+    forbid: NEVER perform Source Data Verification (SDV) against uncertified, partial Electronic Health Record (EHR) printouts when a hospital denies direct read-only EHR monitor access.
+    unless: "Unless the site's certified-copy SOP prints the complete, timestamped, audit-trailed patient encounter signed and dated contemporaneously by the custodian as an exact verified duplicate."
+    instead: Require read-only EHR access scoped to consented trial subjects with full audit-trail visibility, or enforce a validated certified-copy workflow capturing complete medical histories, conmeds, visit notes, and AE logs—never fragmented summaries.
+    why: Selective EHR printouts strip out baseline comorbidities, concomitant medications, and uncoded adverse events recorded in nursing notes, causing monitors to verify clean eCRFs against incomplete source fragments.
+    proof: "MHRA Inspectorate EHR Blog (July 2019): multiple NHS trusts scanned and destroyed paper charts while denying external monitor EHR access; sites handed CRAs uncertified partial printouts missing prior medical history, adverse events, and critical source facts like vaccination arm, triggering Major GCP findings."
+    src: https://mhrainspectorate.blog.gov.uk/2019/07/23/electronic-health-records/
+  - id: BIO-263
+    subdomain: subject_verification
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: clinical_trial_cra
+    if: Screening compensated clinical trial participants in metropolitan areas with multiple active CROs or Phase 1 units
+    forbid: NEVER rely solely on self-reported medical history and photo ID to screen paid volunteers in CNS, vaccine, or Phase 1 trials with nearby competing research sites.
+    unless: Unless the study enrolls hospitalized acute-care inpatients or uses verifiable national electronic health ID linkage where concurrent trial participation is precluded.
+    instead: Screen every candidate at pre-screen through a cross-sponsor biometric duplicate-subject registry (e.g., fingerprint/palm-vein hash) before consenting or dosing to block simultaneous multi-trial enrollment.
+    why: Duplicate subjects hide active investigational exposures and fabricate symptoms to qualify, injecting unquantified pharmacological confounders and safety events into both active and placebo arms.
+    proof: "Verified Clinical Trials (Duplicate Subjects & Professional Patients): 'professional patients' routinely enroll simultaneously across nearby trials for stipends, creating dangerous investigational drug-drug interactions and forcing exclusion of invalid data that can collapse sample size and trial power."
+    src: https://verifiedclinicaltrials.com/verified-clinical-trials-preventing-duplicate-subjects-in-clinical-trials-and-professional-patients-lessons-from-duplicate-and-fraudulent-research-subjects-and-research-sites/

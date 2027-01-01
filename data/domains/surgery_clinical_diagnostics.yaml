@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Surgery, Anesthesia & Diagnostics
 focus: Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 stats:
-  total: 256
+  total: 273
   code_provable: 2
-  informal_only: 254
-  diamond_s3: 43
+  informal_only: 271
+  diamond_s3: 50
 walls:
   - id: SURG-257
     subdomain: radiotherapy_treatment_planning
@@ -474,6 +474,111 @@ walls:
     why: "A twisted, gas-filled stomach acts like a vascular tourniquet across the caudal vena cava: saphenous boluses pool in the pelvis instead of reaching the right atrium, and sending a hypotensive GDV dog straight to X-ray without decompression causes obstructive cardiac arrest."
     proof: "DVM360 and Today's Veterinary Practice GDV stabilization protocols explain that the distended stomach compresses the caudal vena cava and portal vein, trapping hindlimb saphenous fluids below the abdomen while un-decompressed patients arrest on the X-ray table; a right lateral radiograph reveals the diagnostic craniodorsal 'double-bubble' pylorus."
     src: https://todaysveterinarypractice.com/gastroenterology/gastric-dilatation-volvulus-stabilization-surgery/
+  - id: SURG-366
+    subdomain: fetal_monitoring
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: Monitoring a laboring patient with external ultrasound cardiotocography during pushing, maternal tachycardia, or suspected fetal distress
+    forbid: DO NOT accept a smooth 110-150 bpm external Doppler tracing as fetal heart rate without simultaneously verifying it against an independent maternal pulse source
+    unless: Confirmed intrauterine fetal demise where continuous fetal heart monitoring is intentionally discontinued
+    instead: Run continuous maternal pulse oximetry or ECG alongside the fetal monitor, palpate the maternal radial pulse against the audible Doppler beat, and switch immediately to a fetal scalp electrode or bedside POCUS if rates track together
+    why: Fetal monitor autocorrelation algorithms bridge signal dropouts by locking onto maternal iliac or uterine arterial pulsations; when maternal tachycardia coincides with fetal bradycardia or demise, the strip displays a false-reassuring baseline
+    proof: Joint Commission Sentinel Event Alert Issue 30 and perinatal MHR-FHR coincidence artifact studies document HIE, stillbirth, and delayed cesarean rescue when maternal tachycardia (110-140 bpm) masqueraded as normal fetal tracing
+    src: https://pubmed.ncbi.nlm.nih.gov/40939977/
+  - id: SURG-368
+    subdomain: postpartum_hemorrhage
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: A postpartum patient develops unexplained tachycardia, hypotension, inability to void, or severe pressure pain despite a firm midline uterus and minimal visible vaginal bleeding
+    forbid: NEVER dismiss escalating perineal/rectal pain, urinary retention, or unexplained postpartum tachycardia as normal recovery simply because the uterine fundus feels firm and lochia is scant
+    unless: Hemodynamically stable patient with a small (<3 cm), non-expanding superficial vulvar hematoma confirmed by direct exam and serial vital signs
+    instead: Perform an immediate speculum, bimanual, and rectovaginal exam plus bedside pelvic/abdominal ultrasound and lactate check to rule out a paravaginal, vulvar, or retroperitoneal hematoma or concealed post-cesarean hemoperitoneum
+    why: Paravaginal and retroperitoneal hematomas can sequester 500 to 1,500+ mL of arterial blood inside pelvic soft-tissue spaces without external bleeding; a firm fundus only excludes uterine atony while occult hemorrhage progresses silently into shock
+    proof: "AHRQ PSNet WebM&M (\"Hidden Danger: Insidious Postpartum Bleeding After Emergency Cesarean Delivery\") and NCBI StatPearls puerperal hematoma analyses link firm-uterus bias and missed tachycardia/rectal pressure to delayed surgical evacuation and shock"
+    src: https://psnet.ahrq.gov/web-mm/hidden-danger-insidious-postpartum-bleeding-after-emergency-cesarean-delivery
+  - id: SURG-369
+    subdomain: third_stage_labor
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: A smooth round mass protrudes through the cervix or introitus after birth with sudden maternal hypotension out of proportion to visible bleeding and an absent abdominal fundus
+    forbid: NEVER apply traction to the umbilical cord before signs of placental separation appear, and DO NOT peel off a still-attached placenta once uterine inversion has occurred
+    unless: Morbidly adherent placenta (placenta accreta spectrum) recognized intraoperatively, where forced manual placental removal must be avoided in favor of hysterectomy
+    instead: Stop oxytocin immediately, call anesthesia and blood bank, cup the inverted fundus in the palm and push upward toward the umbilicus (Johnson maneuver) to replace the uterus first (using nitroglycerin/terbutaline if the cervical ring constricts), and remove the placenta only after replacement and tone restoration
+    why: Pulling the cord on an unseparated fundal placenta inverts the uterus; stripping the placenta while the uterus remains inside-out shears open raw venous sinuses without myometrial contraction, unleashing fatal exsanguinating hemorrhage
+    proof: Merck Manual Professional intrapartum complications reference identifies premature cord traction as the primary iatrogenic trigger of uterine inversion and warns that detaching the placenta before replacement precipitates catastrophic hemorrhage
+    src: https://www.merckmanuals.com/professional/gynecology-and-obstetrics/intrapartum-complications/uterine-inversion
+  - id: SURG-378
+    subdomain: high_alert_medications
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: Treating acute symptomatic hypoglycemia in a neonate in the delivery room, NICU, or emergency department
+    forbid: NEVER push adult 50% dextrose (D50W) or undiluted concentrated dextrose ampules through a neonatal peripheral or umbilical vein to treat hypoglycemia
+    unless: Older children beyond infancy when peripheral D25W is protocolized and D10W volume limits cannot achieve target glucose delivery
+    instead: Administer a weight-calculated bolus of 10% dextrose in water (D10W) at 2 mL/kg IV (200 mg/kg) over 1-2 minutes, followed by a continuous D10W infusion (glucose infusion rate 4-8 mg/kg/min) and serial bedside glucose checks
+    why: D50W carries an extreme osmolality (~2,525 mOsm/L) that causes instant vascular endothelial injury, full-thickness soft-tissue necrosis if extravasated, and abrupt serum osmolality shifts that trigger neonatal intraventricular hemorrhage (IVH)
+    proof: PMC neonatal hypoglycemia safety guidance (PMC11319000) and NICU high-alert concentration standards warn that adult D50W causes severe extravasation necrosis and osmotic intraventricular hemorrhage in neonates, standardizing D10W (2 mL/kg)
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11319000/
+  - id: SURG-379
+    subdomain: neonatal_resuscitation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: obgyn_pediatrician
+    if: Managing umbilical cord transfer and initial positive-pressure ventilation (PPV) at birth for term or extremely preterm (<28 weeks) newborns
+    forbid: NEVER perform intact umbilical cord milking in extremely preterm newborns (<28 weeks gestation), and DO NOT begin term newborn positive-pressure ventilation with 100% oxygen
+    unless: Non-vigorous term/late-preterm infants (>=28 weeks) under local cord-milking protocols, or infants requiring chest compressions where FiO2 is raised to 100%
+    instead: Use delayed cord clamping (>=30-60 seconds) without milking in vigorous infants <28 weeks, and start PPV with 21% room air for term infants (or 21-30% blended oxygen for <35 weeks) titrated by preductal SpO2 targets
+    why: Rapidly stripping cord blood into an extremely preterm (<28w) infant spikes cerebral venous pressure against fragile germinal matrix capillaries causing severe IVH, while 100% O2 in term babies causes hyperoxic free-radical injury and delays spontaneous respiration
+    proof: AAP/AHA NRP 8th Edition evidence reviews (PMC10151786 & PMC8606598) document significantly higher severe intraventricular hemorrhage with cord milking at <28 weeks and lower mortality when term resuscitation starts at 21% O2 rather than 100%
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10151786/
+  - id: SURG-380
+    subdomain: pediatric_endocrinology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: Resuscitating a child or adolescent presenting in diabetic ketoacidosis (DKA) with severe acidemia (pH <7.0) and moderate-to-severe dehydration without hypotensive shock
+    forbid: NEVER administer routine IV sodium bicarbonate to correct acidemia in pediatric DKA, and DO NOT push repeated rapid >20 mL/kg fluid boluses in normotensive non-shocked children
+    unless: Life-threatening hyperkalemia with ECG instability or refractory hemodynamic collapse/cardiac arrest requiring targeted bicarbonate rescue
+    instead: Give a cautious 10 mL/kg isotonic 0.9% saline bolus over 30-60 minutes (repeating only for true hemodynamic shock), replace remaining deficit evenly over 24-48 hours, and start low-dose insulin infusion (0.05-0.1 units/kg/hr) after initial fluid expansion without an insulin bolus
+    why: Bicarbonate generates CO2 that diffuses across the blood-brain barrier faster than bicarbonate ions, triggering paradoxical CNS acidosis, severe hypokalemia, and fatal cerebral edema—the primary cause of mortality in pediatric DKA
+    proof: ISPAD/AAP pediatric DKA reviews (PMC10156932) show sodium bicarbonate therapy is independently associated with fatal cerebral edema and paradoxical CNS acidosis, restricting bicarbonate strictly to life-threatening hyperkalemia or arrest
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10156932/
+  - id: SURG-381
+    subdomain: pediatric_toxicology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: A child has suspected or witnessed ingestion of a button or lithium coin battery with possible esophageal lodgment
+    forbid: NEVER delay emergency transport or OR endoscopy for an esophageal button battery, and NEVER administer honey to an infant under 12 months old or >12 hours post-ingestion
+    unless: Infant <12 months old (infant botulism risk), >12 hours since ingestion (established perforation risk), or active drooling/obstruction/perforation signs requiring strict NPO
+    instead: If the child is >=12 months old, swallows safely, and ingestion occurred <=12 hours ago, give 10 mL (2 tsp) commercial honey every 10 minutes (up to 6 doses) immediately en route while activating emergent OR endoscopic removal (keep NPO otherwise; use sucralfate in-hospital)
+    why: Moist esophageal mucosa closes a 3V lithium battery circuit that generates hydroxide ions and liquefactive necrosis starting within 2 hours, rapidly eroding into the trachea or aorta even before classic chest symptoms appear
+    proof: National Capital Poison Center Button Battery Ingestion Triage & Treatment Guideline documents fatal aortoesophageal fistulas within hours and recommends honey (10 mL q10min up to 6 doses if >=12 mo & <=12h) to slow alkaline necrosis prior to urgent endoscopy
+    src: https://www.poison.org/battery/guideline
   - id: SURG-316
     subdomain: fibrin_sheath_air_embolism
     tier: A
@@ -2257,6 +2362,66 @@ walls:
     why: High-pressure cement gunning drives marrow fat and debris into venous sinusoids, spiking pulmonary vascular resistance abruptly; without 100% FiO2 and immediate RV pressor support, patients arrest within minutes.
     proof: WFSA Bone Cement Implantation Syndrome (BCIS) guidelines report acute marrow/fat/air embolization and monomer vasodilation causing Grade 1–3 hypoxia, >40% systolic BP drops, and sudden RV collapse right at cementation or joint reduction.
     src: https://resources.wfsahq.org/wp-content/uploads/351_english.pdf
+  - id: SURG-370
+    subdomain: hypertensive_emergencies
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: obgyn
+    if: A pregnant or postpartum patient records two severe blood pressure readings >=160 mm Hg systolic or >=110 mm Hg diastolic taken 15 minutes apart
+    forbid: DO NOT wait for lab panels, neurology consults, or headache/visual symptoms to administer rapid-acting antihypertensive medication once persistent severe-range BP is confirmed in pregnancy or postpartum
+    unless: Transient isolated blood pressure elevation during active pushing pain that falls below 160/110 mm Hg within 15 minutes on quiet recheck
+    instead: Administer first-line acute antihypertensive therapy (IV labetalol, IV hydralazine, or immediate-release oral nifedipine) within 30 to 60 minutes of the second confirming reading while evaluating for preeclampsia and initiating seizure prophylaxis if indicated
+    why: Cerebrovascular autoregulation fails abruptly above 160/110 mm Hg in pregnancy and the puerperium; delaying rapid BP lowering beyond 60 minutes sharply raises maternal hemorrhagic stroke mortality even before magnesium sulfate takes effect
+    proof: ACOG Committee Opinion No. 767 and CMQCC severe hypertension safety bundles mandate antihypertensive dosing within 30-60 minutes of persistent >=160/110 mm Hg readings to prevent fatal maternal hemorrhagic stroke
+    src: https://pubmed.ncbi.nlm.nih.gov/30575639/
+  - id: SURG-371
+    subdomain: obstetric_emergencies
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: Umbilical cord is palpated or visualized below or alongside the fetal presenting part after membrane rupture
+    forbid: NEVER attempt to stuff a prolapsed umbilical cord back up through the cervix, and DO NOT remove the elevating vaginal hand during transfer to the operating room
+    unless: Full cervical dilation with imminent spontaneous or operative vaginal delivery that can be safely completed faster than cesarean setup
+    instead: Keep a sterile gloved hand in the vagina continuously pushing the presenting part upward off the cord (or fill the bladder with 500 mL normal saline if transfer is delayed), place the patient in knee-chest or exaggerated Sims Trendelenburg, and maintain elevation until cesarean incision
+    why: Handling or forcing the cord upward provokes severe umbilical artery vasospasm and worsens compression, while dropping the elevating hand lets uterine contractions clamp the cord shut against the pelvic brim within minutes
+    proof: RCOG Green-top Guideline No. 50 explicitly advises against excessive cord manipulation/replacement and mandates continuous manual elevation of the presenting part (or 500 mL bladder instillation) until delivery to prevent acute cord occlusion
+    src: https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/
+  - id: SURG-372
+    subdomain: operative_delivery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: An initial trial of vacuum-assisted or forceps-assisted vaginal delivery fails to achieve progressive descent after preset pull or pop-off limits
+    forbid: NEVER apply forceps after a failed vacuum extraction attempt (or vacuum after failed forceps) to force completion of an arrested vaginal delivery
+    unless: Fetal head has already descended to the perineal outlet where immediate delivery is safer than disimpacting the head for cesarean
+    instead: Declare a failed operative vaginal birth, abandon sequential instrument switching, and proceed immediately to emergency cesarean delivery with neonatal resuscitation personnel present at delivery
+    why: Subjecting a stressed fetal cranium sequentially to negative-pressure cup traction and rigid forceps compression exponentially increases subdural, subgaleal, and intracranial bleeding compared with a single instrument or cesarean section
+    proof: Population cohort data cited in ACOG Practice Bulletin guidance (Towner et al., PubMed 11641674) demonstrates that sequential vacuum-and-forceps use multiplies neonatal intracranial hemorrhage, seizures, facial nerve palsy, and severe maternal sphincter lacerations
+    src: https://pubmed.ncbi.nlm.nih.gov/11641674/
+  - id: SURG-374
+    subdomain: high_alert_medications
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: Maintaining an intravenous magnesium sulfate infusion for preeclampsia seizure prophylaxis or fetal neuroprotection
+    forbid: NEVER continue a magnesium sulfate infusion when patellar reflexes disappear, urine output falls below 30 mL/hr, or respiratory rate drops below 12/min, and DO NOT wait for serum magnesium levels before intervening
+    unless: Active recurrent eclamptic seizure requiring immediate airway stabilization and specialist-directed redosing
+    instead: Assess deep tendon reflexes, respiratory rate, and strict hourly Foley urine output; stop the magnesium pump immediately at the first sign of hyporeflexia or respiratory depression and give 1 g IV calcium gluconate slowly over 3 minutes
+    why: Because magnesium is excreted exclusively by the kidneys, preeclamptic or postpartum oliguria drives rapid serum accumulation; loss of patellar reflexes is the final bedside warning sign immediately preceding medullary respiratory paralysis
+    proof: StatPearls Magnesium Toxicity (NBK554593) and ISMP high-alert magnesium protocols document progression from absent patellar reflexes (9-12 mg/dL) to respiratory arrest (12-18+ mg/dL) and mandate immediate cessation plus 1 g IV calcium gluconate reversal
+    src: https://www.ncbi.nlm.nih.gov/books/NBK554593/
   - id: SURG-023
     subdomain: surgical_safety_operations
     tier: A
@@ -2772,6 +2937,36 @@ walls:
     why: The diaphragm recovers earlier than the delicate pharyngeal and upper esophageal constrictor muscles; a patient can squeeze your hand and lift their head while still silently aspirating at a TOF ratio of 0.70.
     proof: 2023 ASA/APSF Practice Guidelines on Neuromuscular Blockade note that subjective visual/tactile fade cannot detect TOF ratios between 0.4 and 0.9, leaving 20–64% of clinically assessed patients with pharyngeal dysfunction and postoperative pulmonary complications.
     src: https://www.apsf.org/wp-content/uploads/newsletters/2023/3802/APSF3802-2023-6-a02-new-practice-guidelines.pdf
+  - id: SURG-373
+    subdomain: high_alert_medications
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: obgyn
+    if: Infusing intravenous oxytocin for labor induction or augmentation on a labor and delivery unit alongside maintenance IV fluids or magnesium sulfate
+    forbid: NEVER stage an unprescribed oxytocin bag at the bedside, program infusion rates in mL/hr instead of milliunits/min DERS limits, or continue increasing oxytocin during uterine tachysystole (>5 contractions in 10 minutes)
+    unless: Postpartum third-stage hemorrhage management where higher-rate oxytocin infusion is deliberately ordered after delivery of the infant
+    instead: Bring pre-mixed, double-sided labeled oxytocin bags to the bedside only when actively ordered, program smart pumps via Dose Error-Reduction Systems in milliunits/min, and immediately reduce or stop the infusion plus reposition the patient if tachysystole or Category II/III FHR changes occur
+    why: Uterine tachysystole eliminates the resting relaxation interval needed for intervillous placental perfusion, causing rapid fetal acidemia; additionally, unlabelled clear IV bags frequently trigger accidental bolus or magnesium/oxytocin swap errors under labor urgency
+    proof: ISMP Targeted Medication Safety Best Practices (2024) designates IV oxytocin a high-alert medication after fatal hyperstimulation, uterine rupture, and bag-swap overdoses tied to bedside pre-staging and non-standardized pump units
+    src: https://www.ismp.org/system/files/resources/2024-02/ISMP_TargetedMedicationSafetyBestPractices_Hospitals_021524_MS5818%20%281%29.pdf
+  - id: SURG-377
+    subdomain: neonatal_screening
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: Assessing any newborn infant for jaundice prior to nursery discharge or during first-week outpatient follow-up
+    forbid: NEVER rely on visual inspection of skin, sclera, or Kramer head-to-toe jaundice progression to estimate serum bilirubin levels or decide against phototherapy in newborns
+    unless: Infants currently receiving or within 24 hours of stopping phototherapy, where skin bleaching invalidates TcB readings and direct blood TSB is required
+    instead: Obtain an objective Transcutaneous Bilirubin (TcB) or Total Serum Bilirubin (TSB) measurement on every newborn before discharge, confirm any TcB within 3 mg/dL of phototherapy threshold (or >15 mg/dL) with blood TSB, and plot on hour-specific gestational-age nomograms
+    why: Visual bilirubin estimates deviate from laboratory serum levels by 10 to 15 mg/dL and fail disproportionately in babies with darker skin pigmentation and under artificial lighting, letting neurotoxic bilirubin cross the blood-brain barrier into kernicterus
+    proof: 2022 AAP Hyperbilirubinemia Guideline FAQs and the UK HSSIB Newborn Jaundice Investigation Report cite visual estimation errors of 10-15 mg/dL and systematic failure in darker skin tones leading to preventable kernicterus
+    src: https://www.aap.org/en/patient-care/hyperbilirubinemia/frequently-asked-questions-about-the-2022-aap-guideline-on-the-management-of-hyperbilirubinemia/
   - id: SURG-127
     subdomain: inpatient_safety_advocacy
     tier: B
@@ -2925,6 +3120,66 @@ walls:
     why: An elongated soft palate and redundant pharyngeal folds relax under residual anesthetics; pulling the tube on a weak first swallow lets the palate suction into the glottis, turning normal inspiratory effort into rapid negative-pressure pulmonary edema and asphyxiation.
     proof: "Today's Veterinary Practice (Anesthesia and Analgesia in Brachycephalic Dogs) and AAHA anesthesia guidelines emphasize keeping brachycephalics intubated until conscious sternal recovery and head-lifting, plus perioperative dexamethasone, because early extubation causes negative-pressure pharyngeal collapse and laryngeal edema."
     src: https://todaysveterinarypractice.com/anesthesiology/anesthesia-and-analgesia-in-brachycephalic-dogs/
+  - id: SURG-365
+    subdomain: postpartum_hemorrhage
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: Managing cumulative blood loss during or immediately after vaginal or cesarean delivery
+    forbid: DO NOT rely on visual estimation of blood loss (EBL) from soaked drapes, pads, or lap sponges to decide when to escalate postpartum hemorrhage care
+    unless: Prehospital or unequipped precipitous delivery lacking scales and calibrated drapes—escalate immediately on hemodynamic instability and shock index (>0.9)
+    instead: "Use quantitative blood loss (QBL) from delivery onward: weigh blood-soaked pads and sponges on a calibrated gram scale (subtracting dry weights, 1 g = 1 mL) and read graduated under-buttocks drapes immediately after amniotic fluid clears"
+    why: Clinicians systematically underestimate large postpartum hemorrhages by 30% to 50% by eye because clots absorb into drapes and linens, masking hypovolemia until maternal compensation collapses abruptly into hemorrhagic shock
+    proof: ACOG Committee Opinion No. 794 and CMQCC obstetric hemorrhage bundles document 30% to 50% visual underestimation of severe PPH (>1,000 mL), delaying uterotonics and massive transfusion activation
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10120519/
+  - id: SURG-367
+    subdomain: obstetric_emergencies
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: obgyn
+    if: "Fetal head delivers and retracts tightly against the perineum (\"turtle sign\") or fails to deliver with gentle routine axial traction"
+    forbid: NEVER pull downward forcefully on the fetal head/neck or allow an assistant to apply fundal pressure when an anterior shoulder is impacted behind the pubic symphysis
+    unless: After the anterior shoulder has been rotated and disimpacted into an oblique diameter and gentle axial guidance resumes
+    instead: Stop traction immediately, call shoulder dystocia, flatten the bed, flex maternal thighs tightly onto the abdomen (McRoberts maneuver), apply directed downward-and-lateral suprapubic pressure, and progress to posterior arm delivery or rotational maneuvers if unresolved
+    why: Downward traction stretches and avulses C5-C6 brachial plexus roots across the pubic symphysis, while fundal pressure wedges the impacted shoulder deeper against bone—multiplying permanent nerve injury and uterine rupture risk
+    proof: "ACOG shoulder dystocia guidance (StatPearls NBK470427) and Joint Commission Sentinel Event Alert Issue 30 identify excessive downward head traction and fundal pressure as primary preventable causes of permanent Erb's palsy and uterine rupture"
+    src: https://www.ncbi.nlm.nih.gov/books/NBK470427/
+  - id: SURG-375
+    subdomain: pediatric_resuscitation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: Resuscitating a pediatric patient or ordering/preparing weight-based high-alert medications in an emergency or inpatient unit
+    forbid: "NEVER guess a pediatric patient's weight mentally, convert pounds from memory, or push a hand-calculated emergency code drug without an independent second-person verification"
+    unless: Adolescents with severe obesity exceeding length-based tape limits, where measured kg weight and ideal-body-weight dosing adjustments must be used
+    instead: Weigh the child on a kilogram-only scale (never pounds) or measure supine head-to-heel with a validated length-based tape (Broselow/Handtevy), read the pre-calculated mg/kg dose and mL volume, and perform an independent two-clinician decimal check before pushing
+    why: Under resuscitation stress, mental mg/kg arithmetic and pound-versus-kilogram confusion routinely produce 2.2-fold or 10-fold overdoses that rapidly cause fatal cardiac arrhythmias or respiratory arrest in small children
+    proof: ISMP Canada Weight-Based Dose Errors bulletin and EMSC pediatric dosing safety reviews document recurrent 2.2x lb-to-kg mix-ups and 10-fold decimal overdoses (e.g., 0.5 mg vs 0.05 mg epinephrine) when clinicians estimate weight or calculate doses mentally
+    src: https://ismpcanada.ca/wp-content/uploads/ISMPCSB2016-09-WeightBasedDoseErrors.pdf
+  - id: SURG-376
+    subdomain: neonatal_infections
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pediatrician
+    if: A newborn (<28 days old) presents with low body temperature, poor feeding, hypotonia, or unusual lethargy even in the complete absence of fever
+    forbid: "NEVER dismiss neonatal hypothermia (<36.5 C), weak suck, >20% drop in feeding volume, or persistent sleepiness as a benign \"sleepy baby\" or room chill without evaluating for sepsis"
+    unless: Transient mild temperature drop in the first 30-60 minutes immediately post-birth that normalizes promptly with drying and skin-to-skin/warmer care in an otherwise vigorous term infant
+    instead: Perform an immediate full sepsis evaluation (blood culture, glucose, inflammatory markers, and lumbar puncture/urine culture as age-indicated) and start empiric IV ampicillin plus gentamicin (or age-matched broad-spectrum regimen) within 1 hour when sepsis is not excluded
+    why: Newborns have immature hypothalamic thermoregulation and frequently manifest severe bacteremia with hypothermia and quiet floppiness rather than fever; waiting for a fever or hypotension misses the narrow window before septic shock and meningitis
+    proof: NCBI StatPearls Neonatal Sepsis (NBK531478) and AAP neonatal sepsis frameworks highlight hypothermia, poor feeding, and lethargy—not fever—as the classic early signs of invasive Group B Strep or E. coli sepsis where antibiotic delay drives mortality
+    src: https://www.ncbi.nlm.nih.gov/books/NBK531478/
   - id: SURG-332
     subdomain: pulse_oximetry_monitoring
     tier: A

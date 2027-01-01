@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Embedded Systems, RTOS & IoT
 focus: Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
 stats:
-  total: 99
-  code_provable: 53
-  informal_only: 46
-  diamond_s3: 17
+  total: 120
+  code_provable: 54
+  informal_only: 66
+  diamond_s3: 24
 walls:
   - id: FW-012
     subdomain: heterogeneous_dram_rowhammer
@@ -186,6 +186,81 @@ walls:
     why: Resetting and halting the CPU right after each CRC block load exposes successive plaintext firmware slices in SRAM, defeating flash readout protection iteratively.
     proof: Cold-Boot Stepping (USENIX WOOT 2017, Fraunhofer AISEC) extracted protected STM32F0 flash block-by-block by halting startup SRAM CRC verification via reset timing.
     src: https://www.usenix.org/sites/default/files/conference/protected-files/woot17_slides_tatschner.pdf
+  - id: FW-133
+    subdomain: ota_bootloader
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Deploying over-the-air (OTA) firmware updates to unattended IoT or industrial fleets using dual-bank (A/B) flash bootloaders.
+    forbid: NEVER confirm a newly booted A/B OTA image in early main() startup or let new firmware destructively migrate persistent EEPROM/flash config schemas before the image is confirmed stable.
+    unless: Single-slot devices permanently tethered to an external host controller over wired UART/USB that can unconditionally force ROM bootloader reflashing.
+    instead: "Gate the bootloader \"image confirmed\" commit behind an end-to-end health soak (network check-in + peripheral sanity + watchdog survival), track consecutive boot-failure counters to stop ping-pong loops, and keep non-volatile schemas backward-compatible so Bank A never crashes on Bank B's state."
+    why: If a new driver deadlocks after bootloader handoff, the watchdog triggers rollback to Bank A; if Bank B already overwrote EEPROM/flash with an incompatible struct layout before failing, Bank A hard-faults parsing it and traps the entire fleet in an unrecoverable boot loop.
+    proof: "Memfault Interrupt (\"Device Firmware Update Cookbook\") documents how premature image confirmation or unversioned NV state mutations defeat dual-bank A/B rollback, turning recoverable OTA regressions into fleet-wide bricking events requiring physical JTAG recovery."
+    src: https://interrupt.memfault.com/blog/device-firmware-update-cookbook
+  - id: FW-134
+    subdomain: dma_memory_coherency
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Enabling the L1 Data Cache (write-back default) on ARM Cortex-M7 MCUs such as STM32H7 or STM32F7 alongside DMA-driven UART, SPI, ADC, or Ethernet buffers.
+    forbid: NEVER pass unaligned SRAM buffers to DMA or read/write DMA buffers with the CPU on a Cortex-M7 without explicit cache maintenance or an MPU non-cacheable region.
+    unless: Cortex-M0+/M3/M4 cores without an L1 D-Cache, or STM32H7 DTCM RAM (which is uncached on the core TCM bus, though inaccessible to some D2/D3 domain DMA controllers).
+    instead: Place all DMA descriptors and buffers in a dedicated SRAM section marked Non-Cacheable/Shareable via the Cortex-M7 MPU, or align every DMA buffer address and size to 32-byte cache-line boundaries and call SCB_CleanDCache_by_Addr before TX and SCB_InvalidateDCache_by_Addr after RX.
+    why: "DMA bus masters bypass the CPU L1 D-Cache: on TX, dirty CPU writes remain trapped in cache while DMA transmits stale RAM, and on RX, invalidating a buffer that is not 32-byte aligned silently discards dirty adjacent variables sharing the same 32-byte cache line."
+    proof: "STMicroelectronics Application Note AN4839 (\"Level 1 cache on STM32F7 Series and STM32H7 Series\") specifies that Cortex-M7 L1 cache lines are 32 bytes wide in write-back mode by default, requiring 32-byte buffer alignment for cache maintenance or MPU non-cacheable attributes to prevent stale DMA reads and adjacent variable corruption."
+    src: https://www.st.com/resource/en/application_note/an4839-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf
+  - id: FW-135
+    subdomain: power_integrity
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Selecting small-package (0402/0603) Class II ceramic capacitors (X5R/X7R) for LDO/buck output decoupling or 12V-24V power rail bulk filtering.
+    forbid: NEVER size Class II X5R/X7R MLCC decoupling or LDO/buck stability capacitors using only their nominal zero-volt datasheet capacitance and voltage rating.
+    unless: Class I C0G/NP0 ceramic capacitors, which exhibit virtually zero DC-bias capacitance loss (though practical only at smaller capacitance values <=470 nF).
+    instead: "Look up the exact part's capacitance-vs-DC-bias curve at your actual rail voltage, derate voltage ratings by >=2x, and step up to a larger package (0805/1206) or parallel polymer/C0G capacitors where effective capacitance sets loop stability."
+    why: Ferroelectric barium-titanate dielectrics in high-CV 0402/0603 MLCCs suffer massive capacitance collapse under DC bias; a nominal 10 uF 25V 0603 X5R cap at 12V can deliver only 2-3 uF, pushing LDO phase margin negative and causing rail oscillation on bring-up.
+    proof: "Altium Engineering (\"Ceramic Capacitors: Maximum Voltage and Derating\") documents that Class II X5R/X7R barium-titanate MLCCs lose 60-80%+ of nominal capacitance as DC bias approaches rated voltage, starving buck/LDO control loops of required output capacitance."
+    src: https://resources.altium.com/p/ceramic-capacitors-maximum-voltage-and-derating
+  - id: FW-136
+    subdomain: usb_c_power_delivery
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Designing a USB Type-C power sink (UFP) port on an embedded board that draws 5V or USB-PD power from modern laptop, phone, or multi-port chargers.
+    forbid: NEVER tie USB-C CC1 and CC2 pins together onto a single shared 5.1 kOhm Rd pull-down resistor to ground on a USB Type-C sink port.
+    unless: Legacy USB-A-to-USB-C passive cables lacking an E-marker IC on VCONN, which masked this flaw on bench setups using dumb cables.
+    instead: Terminate CC1 and CC2 independently to GND with two separate 5.1 kOhm Rd pull-down resistors so each Configuration Channel pin presents an isolated sink termination.
+    why: E-marked USB-C cables place an ~1 kOhm Ra pull-down on the unused VCONN line; shorting CC1 and CC2 together wires Ra in parallel with your single 5.1 kOhm Rd, dropping total resistance into the Ra/Ra audio-accessory signature so smart chargers refuse to turn on VBUS.
+    proof: "Raspberry Pi 4 Model B Rev 1.1 (2019) tied CC1 and CC2 to one shared 5.1 kOhm resistor; Tyler Ward's hardware teardown (scorpia.co.uk) proved that E-marked cables placed Ra in parallel, causing smart chargers to identify the Pi 4 as an audio adapter accessory and withhold 5V VBUS until Rev 1.2 split them into two 5.1 kOhm resistors."
+    src: https://www.scorpia.co.uk/2019/06/28/pi4-not-working-with-some-chargers-or-why-you-need-two-cc-resistors/
+  - id: FW-137
+    subdomain: power_electronics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Designing 12V-48V DC power inputs fed by live wall adapters, long bench-supply banana leads, or hot-pluggable backplanes into MLCC-decoupled switching regulators.
+    forbid: "NEVER place only low-ESR ceramic MLCCs at a hot-pluggable 12V-48V DC power input without bulk ESR damping or a TVS clamp below the regulator's absolute maximum rating."
+    unless: Fixed internal PCB power rails permanently soldered downstream of a soft-starting upstream regulator with <1 cm trace inductance.
+    instead: "Add a parallel aluminum electrolytic or tantalum bulk capacitor (or series damping / hot-swap soft-start FET) to damp the wire-inductance LC tank, plus a TVS diode across VIN clamped safely below the downstream IC's abs-max voltage."
+    why: Lead inductance (1-2 uH/m) and ultra-low-ESR ceramic input caps form an underdamped high-Q series LC tank; hot-plugging a live voltage step rings up to twice VIN as lead magnetic energy dumps into the capacitor, instantly blowing 36V-40V rated buck ICs.
+    proof: "Linear Technology Application Note AN88 (Goran Perica, \"Ceramic Input Capacitors Can Cause Overvoltage Transients\") shows via bench waveforms that hot-plugging long power leads into ceramic-only inputs rings to >=2x VIN (e.g., >48V on a 24V supply), destroying buck converters unless damped with electrolytic ESR."
+    src: https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf
   - id: FW-095
     subdomain: dma_cache_coherency
     tier: A
@@ -209,6 +284,36 @@ walls:
     why: Timing races during early debug attachment can slip unprotected memory reads into bus buffers before readout-protection gates assert across flash controllers.
     proof: Obermaier & Tatschner (USENIX WOOT 2017) identified custom SWD debug timing race conditions on STM32F0 devices that leaked protected flash bits into read buffers.
     src: https://www.aisec.fraunhofer.de/en/FirmwareProtection.html?source=techstories.org
+  - id: FW-145
+    subdomain: bench_measurement
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Probing a switching buck/boost converter output rail with an oscilloscope during PCB power bring-up to debug voltage ripple or ringing.
+    forbid: "NEVER measure switching buck/boost converter output ripple using a standard oscilloscope probe's 10-15 cm alligator-clip ground lead or full 200+ MHz bandwidth."
+    unless: Low-frequency (<100 kHz) linear bench rail checks far from switching magnetics where sub-millivolt high-frequency ringing accuracy is irrelevant.
+    instead: Remove the probe hook and alligator lead, attach a short coaxial ground spring to the probe barrel, and probe tip-and-spring directly across the output MLCC pads using AC coupling and a 20 MHz bandwidth limit.
+    why: "The long alligator ground wire forms a large inductive loop right beside the buck inductor's stray magnetic field, coupling hundreds of millivolts of fake di/dt ringing onto the scope screen and sending engineers chasing phantom layout defects."
+    proof: "Texas Instruments Application Note SSZTB25 (\"How to Measure Ripple for Better Design Outcomes\") shows that an alligator-clip ground lead acts as a loop antenna picking up radiated inductor switching noise, whereas a barrel ground spring across the output cap with 20 MHz BW limit reveals true ripple."
+    src: https://www.ti.com/lit/ta/ssztb25/ssztb25.pdf
+  - id: FW-148
+    subdomain: actuator_braking_safety
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Configuring fault responses and emergency-stop behavior for high-inertia articulated arms carrying heavy payloads or dynamically balancing legged/humanoid robots
+    forbid: DO NOT trigger an unsequenced Category 0 raw power cut that slams spring-applied holding brakes mid-motion on high-inertia manipulators or walking legged robots.
+    unless: Imminent human-impact hard-wired safety-relay trip (SIL 3 / PL e Category 0) where immediate energy cutoff is mandatory regardless of mechanical gearbox damage.
+    instead: Use a Category 1 controlled-deceleration stop that commands active torque braking to zero velocity before engaging static holding brakes on heavy arms, and design legged fault policies to crouch/damp rather than freezing joints mid-stride.
+    why: "Motor-side holding brakes are sized for static holding torque, not dynamic kinetic energy dissipation; slamming them shut at full joint speed destroys harmonic drives or locks a walking robot's knees mid-step so it falls uncontrolled."
+    proof: Humanoid.guide actuator brake engineering analysis contrasts static industrial arms (where power-off spring brakes hold position) with dynamic systems, showing sudden brake clamping at speed glazes friction pads, shocks gearboxes, or topples dynamically balanced robots.
+    src: https://humanoid.guide/humanoid-robot-joint-brakes/
   - id: FW-003
     subdomain: cross_architecture_leakage_testing
     tier: S
@@ -629,6 +734,22 @@ walls:
     why: Single-row guard pages cannot block distance-2 charge coupling when adjacent rows receive combined hammering, allowing unprivileged code to corrupt page-table or security structures.
     proof: Half-Double (USENIX Security 2022, Google & TU Graz) bypassed single-row expectations on LPDDR4x-equipped Chromebooks to achieve end-to-end sandbox escapes on patched kernels.
     src: https://www.usenix.org/conference/usenixsecurity22/presentation/kogler-half-double
+  - id: FW-147
+    subdomain: servo_commissioning
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: robotics_drone_engineer
+    if: Commissioning a robotic actuator (ODrive, VESC, SimpleFOC, or industrial servo) after re-terminating motor phase leads, replacing an encoder, or changing firmware polarity flags
+    forbid: DO NOT enable high-gain closed-loop position or velocity FOC/PID control on a newly wired servo joint before verifying open-loop direction and encoder sign polarity.
+    unless: Factory-sealed actuator assembly with keyed single-position differential encoder connectors and immutable verified calibration EEPROM.
+    instead: Drop P/I gains near zero, rotate the shaft manually while reading live position/velocity signs, run a low-current open-loop step to verify positive command yields positive encoder delta, and arm a tight following-error watchdog before closing the loop.
+    why: If an encoder counts backward relative to positive motor torque, the controller reads its own corrective motion as a rapidly growing error and slams full current in the same wrong direction until gears shear, MOSFETs blow, or hardware stops break.
+    proof: ODrive runaway velocity case (#7392, commanding 2 rev/s immediately accelerated to ~6.7 rev/s) and SimpleFOC direction mismatch post (#7032) document that inverted encoder/sensor polarity converts negative feedback into positive feedback, driving 100% current into mechanical stops.
+    src: https://community.simplefoc.com/t/motor-rotating-at-opposite-direction-giving-negative-velocity-and-breaking-velocity-control/7032
   - id: FW-017
     subdomain: redundant_safety_controller_wiring
     tier: S
@@ -794,6 +915,51 @@ walls:
     why: Targeted core-voltage dips or electromagnetic fault pulses timed to the boot option-byte check cause instruction skips or mis-evaluations, booting the chip in an open state.
     proof: Hardware wallet audits (Kraken Security Labs / Joe Grand Trezor/STM32 disclosures) showed voltage glitching bypassed STM32 RDP checks during boot to expose internal flash/SRAM seeds.
     src: https://sec-consult.com/blog/detail/secglitcher-part-1-reproducible-voltage-glitching-on-stm32-microcontrollers/
+  - id: FW-129
+    subdomain: pcb_layout_si
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Routing high-speed digital clocks, SPI/RMII/USB traces, or fast-edge GPIO signals across a PCB with partitioned analog/digital planes or dense via anti-pad slots.
+    forbid: NEVER route a high-speed signal trace over a split, slot, or void in its adjacent reference ground plane to separate noisy digital and quiet analog grounds.
+    unless: Mandatory galvanic isolation barriers (e.g., medical IEC 60601 or mains-referenced offline converters) where safety creepage/clearance requires a physical plane gap crossed solely by optocouplers, transformers, or digital isolators.
+    instead: Keep a single continuous solid ground reference plane beneath all signal traces, partition analog and digital placement into separate board zones so their return currents never overlap, and route signals strictly over uninterrupted copper.
+    why: High-frequency return current takes the path of least inductance directly underneath the trace; forcing it to detour around a plane split creates impedance-discontinuity reflections, ground-bounce voltage spikes (V = L di/dt), and a large slot-antenna loop that fails EMC radiated emissions.
+    proof: "Signal Integrity Journal (Eric Bogatin, \"The Case for Split Ground Planes\") documents that crossing a ground plane split increases loop inductance, induces ground bounce, and turns the slot into an efficient radiator, whereas separating placement zones over one solid plane avoids cross-coupling."
+    src: https://www.signalintegrityjournal.com/articles/2982-the-case-for-split-ground-planes
+  - id: FW-130
+    subdomain: nonvolatile_storage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Persisting frequently updated device state, counters, or configuration structs to internal MCU NOR flash or external SPI NOR flash in deployed IoT devices.
+    forbid: NEVER overwrite a fixed NOR flash sector in-place on every state change or store configuration structs without a CRC-protected atomic append or A/B journaling scheme.
+    unless: True FRAM or MRAM non-volatile memories with >10^12 write endurance and single-cycle atomic byte writes, though multi-field structs still require CRC/A-B framing against partial-transaction resets.
+    instead: Use an append-only key-value sequential storage layout or A/B ping-pong sectors with monotonic sequence numbers and CRC-32 validation, erasing sectors only when full and pairing with a hardware Brown-Out Detector (BOD) to abort writes before voltage collapses.
+    why: NOR flash can only clear bits (1->0) and must erase entire 4 KB+ sectors (rated for ~10k-100k cycles) to reset bits to 1; erasing on every periodic update wears out the sector in weeks, and a mid-erase or mid-write brownout produces a torn write that bricks boot config parsing.
+    proof: "Memfault Interrupt (\"Sequential-storage: Efficiently Store Data in Flash\") documents how raw in-place sector updates exhaust 10k-100k NOR erase endurance and suffer torn writes on power loss, whereas sequential append-only pages with CRC headers survive arbitrary power cuts."
+    src: https://interrupt.memfault.com/blog/sequential-storage
+  - id: FW-142
+    subdomain: watchdog_reliability
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Implementing a hardware watchdog timer (IWDG/WWDG) in bare-metal superloops or RTOS-based production firmware.
+    forbid: NEVER feed/pet the hardware watchdog unconditionally inside a periodic timer ISR or a single detached background/idle task.
+    unless: Trivial single-ISR architectures with zero foreground loop state, though even there watchdog feeding must verify ISR state-machine progress rather than running unconditionally.
+    instead: Use a cooperative check-in pattern (and windowed watchdog where available) where each critical task sets an atomic heartbeat flag during real forward progress, and a supervisor pets the watchdog only after all subsystems check in—capturing a persistent coredump before reset.
+    why: Timer ISRs keep firing even when the main superloop is deadlocked or memory-corrupted, and an idle task still runs when a high-priority mutex deadlock stalls networking or control loops; blindly petting the watchdog masks silent zombie hangs in deployed fleets.
+    proof: "Memfault Interrupt (\"A Practical Guide to Watchdogs for Embedded Systems\") and Jack Ganssle document how ISR-based or single-task watchdog kicking keeps deadlocked application threads alive indefinitely, prescribing multi-task heartbeat bitmasks and early-warning coredump capture."
+    src: https://interrupt.memfault.com/blog/firmware-watchdog-best-practices
   - id: FW-096
     subdomain: ota_cache_handoff
     tier: A
@@ -1117,6 +1283,81 @@ walls:
     why: External access to MCU VCAP/VDD decoupling nodes lets physical fault-injection rigs inject sub-microsecond voltage drops directly into core logic, corrupting boot-check execution.
     proof: Published hardware wallet extractions (SEC Consult / Kraken Security Labs / Joe Grand) bypassed general-purpose STM32 readout protection via precision power-rail voltage glitching.
     src: https://sec-consult.com/blog/detail/secglitcher-part-1-reproducible-voltage-glitching-on-stm32-microcontrollers/
+  - id: FW-132
+    subdomain: digital_hardware_design
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Terminating unused channels on discrete CMOS logic ICs (74HC/LVC) or leaving unbonded/unused MCU GPIO pins at reset default input state.
+    forbid: NEVER leave unused CMOS logic gate or MCU input pins floating unconnected in high-impedance input mode on a production schematic or firmware pinmux.
+    unless: IC pins explicitly specified in the manufacturer datasheet as having internal pull-resistors enabled by default or marked as true no-connect (NC) pads.
+    instead: Tie every unused discrete CMOS logic input directly to VCC or GND (or through a 10 kOhm resistor), and configure unused MCU GPIOs in firmware as outputs driven low or inputs with internal pull-down/pull-up enabled.
+    why: A floating CMOS gate has sub-nanoamp leakage and floats into the mid-rail threshold where both PMOS and NMOS FETs turn on simultaneously, multiplying sleep current from microamps to milliamps and injecting rail noise and spurious switching oscillation.
+    proof: "Texas Instruments Application Report SCBA004 (\"Implications of Slow or Floating CMOS Inputs\") documents how floating CMOS inputs drift into the linear switching threshold, causing continuous P-channel/N-channel shoot-through current, thermal stress, and high-frequency output oscillation."
+    src: https://www.ti.com/lit/an/scba004/scba004.pdf
+  - id: FW-138
+    subdomain: i2c_bus_recovery
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Writing I2C master initialization routines for embedded systems with sensors, EEPROMs, or RTCs sharing an open-drain I2C bus.
+    forbid: NEVER blindly enable the hardware I2C peripheral at boot without first checking if SDA is stuck low and executing a 9-clock bus-clear recovery sequence.
+    unless: Bus topologies where every I2C target device has a dedicated hardware RESET line wired to and asserted by the MCU at startup.
+    instead: Before enabling I2C alternate functions, set SCL as open-drain GPIO and SDA as input; if SDA reads low, toggle up to 9 SCL clock pulses until SDA releases high, then manually generate a STOP condition (SDA low->high while SCL high) before initializing the I2C peripheral.
+    why: "If an MCU resets via watchdog or debugger halt mid-read while a slave is driving a 0 bit, the slave holds SDA low indefinitely waiting for the rest of its 9-bit frame; the reset MCU's hardware I2C block sees a busy bus and refuses to generate START or SCL clocks until a full power cycle."
+    proof: "NXP I2C-bus specification UM10204 Section 3.1.16 (\"Bus clear\") specifies that when SDA is stuck LOW after an interrupted transfer, the controller must send 9 clock pulses so the target clocks out its remaining byte/ACK and releases SDA, followed by a STOP condition."
+    src: https://www.nxp.com/docs/en/user-guide/UM10204.pdf
+  - id: FW-140
+    subdomain: clock_oscillator_layout
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Choosing external load capacitors C1 and C2 and laying out an MCU/PHY quartz crystal (HSE/LSE) oscillator circuit.
+    forbid: "NEVER set external crystal load capacitors equal to the crystal's rated CL without subtracting PCB stray capacitance, or route switching signals beneath crystal pads."
+    unless: Self-contained MEMS or canned active XO/TCXO oscillator modules driving a single-ended CMOS clock input directly without external load capacitors.
+    instead: Compute C1 = C2 = 2 * (CL - Cstray) subtracting 2-5 pF of PCB pad plus MCU pin capacitance, place crystal and caps tightly adjacent to OSC_IN/OSC_OUT over a local ground island, and verify >=5x ESR negative-resistance startup margin on the bench.
+    why: Because C1 and C2 sit in series across the crystal in parallel with Cstray, forgetting Cstray over-loads the crystal (pulling frequency off-spec and starving loop gain), while noisy traces under crystal pins inject jitter that breaks USB/Ethernet/CAN PLL lock or prevents cold-temp startup.
+    proof: "STMicroelectronics Application Note AN2867 (\"Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs\") gives CL = (CL1 * CL2)/(CL1 + CL2) + Cs (2-5 pF stray), mandates gain margin >= 5 * ESR, and prohibits routing high-speed traces under the crystal."
+    src: https://www.st.com/content/ccc/resource/technical/document/application_note/c6/eb/5e/11/e3/69/43/eb/CD00221665.pdf/files/CD00221665.pdf/jcr:content/translations/en.CD00221665.pdf
+  - id: FW-141
+    subdomain: debug_access_bringup
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Developing firmware for ARM Cortex-M targets where SWDIO/SWCLK pins are multiplexed as GPIOs or the MCU enters Stop/Standby/Deep-Sleep immediately after reset.
+    forbid: NEVER omit the NRST line from your SWD/JTAG debug header or reconfigure SWD pins / enter deep sleep on line 1 of main() without a startup delay or recovery jumper.
+    unless: Final locked production builds with SWD intentionally disabled for tamper resistance after full boot-ROM/bootloader recovery paths are verified.
+    instead: "Always wire NRST to the SWD/JTAG header and enable \"Connect Under Reset\" in the programmer (halting the core before flash executes), and insert a 1-3 second bring-up delay or Safe-Mode GPIO check before entering deep sleep or remapping debug pins."
+    why: Once firmware disables the SWD peripheral or gates the DAP clock in deep sleep microseconds after reset, standard SWD probes cannot halt the CPU before lockout occurs, rendering Rev-A boards unflashable unless NRST is wired or BOOT0 is pulled high.
+    proof: "Memfault Interrupt (\"A Deep Dive into ARM Cortex-M Debug Interfaces\") explains how the Debug Access Port loses SWD reachability when firmware gates core/debug clocks in deep sleep or repurposes SWDIO/SWCLK, requiring hardware NRST synchronization (connect-under-reset) to regain control."
+    src: https://interrupt.memfault.com/blog/cortex-m-debug-interface-deep-dive
+  - id: FW-144
+    subdomain: interrupt_concurrency
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Sharing multi-word structs, 64-bit counters, ring-buffer state, or read-modify-write variables between an ISR (or DMA callback) and main-loop / RTOS thread C code.
+    forbid: NEVER rely on the C volatile keyword alone to make multi-byte reads/writes or read-modify-write counters between an ISR and main thread atomic.
+    unless: Naturally aligned single-word flags written monotonically by one writer and read (never read-modify-written) by one reader on an architecture with single-cycle aligned load/store atomicity, paired with barriers where needed.
+    instead: Protect shared multi-word state or read-modify-write operations with short critical sections (__disable_irq() / RTOS mutexes) or C11 stdatomic primitives and explicit memory barriers (__DMB()), reserving volatile for memory-mapped hardware registers.
+    why: volatile only stops the compiler from caching a variable in a CPU register or eliding loads/stores; it does NOT emit hardware memory barriers, nor does it make read-modify-write increments or multi-word transfers atomic against mid-access interrupts.
+    proof: "Barr Group (\"How to Use C's volatile Keyword\") demonstrates that while volatile prevents compiler register-caching on hardware registers and ISR flags, read-modify-write sequences and multi-byte variables still suffer torn reads and race conditions without critical sections or atomics."
+    src: https://barrgroup.com/embedded-systems/how-to/c-volatile-keyword
   - id: FW-064
     subdomain: embedded_career_hardware_access
     tier: B
@@ -1150,3 +1391,78 @@ walls:
     why: "The bootloader's QFU/QFM parser requires target partition identifiers and optional Vendor/Product ID metadata headers; raw linker outputs lack this DFU envelope and are rejected or flashed to invalid offsets unless wrapped via qm_make_dfu.py."
     proof: "firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst (qm_make_dfu): \"the compiled binary needs to be converted to a QM (Quark Microcontroller) compatible DFU file before downloading to the device... using dfu-util-qda\"."
     src: https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst
+  - id: FW-128
+    subdomain: pcb_bringup
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Powering up a freshly assembled Rev-A prototype PCB on the lab bench for the very first time.
+    forbid: NEVER connect an unrestricted 3A-5A bench power supply directly to a brand-new Rev-A PCB without first checking rail-to-ground continuity and setting a tight current limit.
+    unless: High-inrush motor-driver or large bulk-capacitor power stages that legitimately exceed 100 mA during pre-charge, which should be brought up through a current-limited pre-charge or with downstream load jumpers removed.
+    instead: First probe every power rail to GND with a DMM in resistance/continuity mode to rule out dead shorts, then set the bench supply CC limit to 50-100 mA (slightly above expected idle draw) while watching voltage sag and checking for hot spots with a thermal camera before raising the limit.
+    why: Tombstoned decoupling caps, reversed polarity diodes, or solder bridges under QFN/BGA pads turn an unrestricted 5A supply into an instant trace-vaporizing arc welder that destroys your only prototype before you can even measure a rail.
+    proof: Altium board bring-up guidelines warn that a tight 50-100 mA current clamp during initial power-on prevents thermal destruction of misoriented ICs and solder bridges, exposing shorts safely via CC-mode voltage collapse instead of destroying the prototype.
+    src: https://resources.altium.com/p/expert-tips-safely-powering-up-your-new-pcb-first-time
+  - id: FW-131
+    subdomain: digital_hardware_design
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Connecting SD cards, sensors, level shifters, or pull resistors to dual-use GPIO/strapping pins on SoCs and MCUs (such as ESP32 GPIO12/MTDI or STM32 BOOT0).
+    forbid: NEVER leave reset-sampled MCU/SoC boot-strapping pins floating or share them with external pull-ups/active peripherals without verifying their exact voltage level during hardware reset.
+    unless: Systems where internal OTP eFuses (such as ESP32 XPD_SDIO_FORCE/TIEH) have been permanently programmed in manufacturing to ignore the external strapping pin state.
+    instead: Check the hardware design guidelines for every strapping pin, isolate or bias strapping pins explicitly with 4.7 kOhm-10 kOhm pull resistors to their deterministic boot state during reset, and keep external SD/sensor pull-ups off voltage-selecting pins unless eFuses or buffers override them.
+    why: Reset-sampled strapping pins silently hijack flash supply voltage, boot source, or JTAG mode before firmware ever executes; external peripheral pull-ups or ambient EMI on floating strapping lines cause intermittent non-booting boards that pass static schematic DRC.
+    proof: "Espressif ESP32 Hardware Design Guidelines warn that GPIO12 (MTDI) is sampled at reset to set internal flash regulator VDD_SDIO: an external pull-up (e.g., SD card HS2_DAT2) pulls GPIO12 high, switching VDD_SDIO from 3.3V to 1.8V and causing 3.3V SPI flash to fail boot."
+    src: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematics-checklist.html#strapping-pins
+  - id: FW-139
+    subdomain: i2c_bus_recovery
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Selecting I2C pull-up resistor values (Rp) for 100 kHz Standard-mode or 400 kHz Fast-mode buses across multi-sensor PCBs or off-board cables.
+    forbid: NEVER drop 10 kOhm pull-ups (or rely on weak ~40 kOhm internal MCU pull-ups) onto a 400 kHz or multi-device I2C bus without calculating Rp(min) and Rp(max) from bus capacitance.
+    unless: Short, single-slave <10 pF buses running at <=100 kHz Standard-mode (tr max 1000 ns) where 10 kOhm easily satisfies rise-time timing.
+    instead: Calculate Rp(min) = (VCC - VOL(max)) / IOL (~1 kOhm at 3.3V for 3 mA sink) and Rp(max) = tr / (0.8473 * Cbus) for your measured bus capacitance (typically 1.8 kOhm-4.7 kOhm for 400 kHz, <=300 ns rise time), then verify square edges and VOL < 0.4V on a scope.
+    why: Too-high Rp on a capacitive bus creates slow RC rising edges exceeding the 300 ns Fast-mode spec (corrupting data or triggering false clock stretching), while too-low Rp exceeds the 3 mA open-drain sink rating so weak slaves cannot pull SDA below VIL and ACKs read as NACKs.
+    proof: "Texas Instruments Application Report SLVA689 (\"I2C Bus Pullup Resistor Calculation\") derives the exact Rp(min) and Rp(max) = tr / (0.8473 * Cb) equations, showing how 10 kOhm pull-ups violate 400 kHz 300 ns rise-time limits under moderate bus capacitance while sub-1 kOhm violates 3 mA IOL."
+    src: https://www.ti.com/lit/an/slva689/slva689.pdf
+  - id: FW-146
+    subdomain: power_electronics_bench
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: robotics_drone_engineer
+    if: Powering up a freshly built, repaired, or reworked multirotor ESC stack or robot power distribution board on the bench for the first time
+    forbid: NEVER plug a raw high-discharge LiPo flight pack directly into a newly soldered PDB, ESC, or custom robotics power bus for its first smoke test.
+    unless: Using a benchtop lab DC power supply with a pre-configured hardware current limit (e.g., 1.0 A CC foldback) before connecting any LiPo battery.
+    instead: Insert an active current-limiting smoke stopper (such as a fast electronic trip or automotive bulb current limiter) inline with the battery lead for initial power check, then remove it only after verifying zero shorts before spinning motors.
+    why: A 6S LiPo pack can dump 200+ amps into a microscopic solder whisker or reversed capacitor within milliseconds, destroying flight controllers, burning copper planes, and causing thermal venting before a human hand can yank the XT60 connector.
+    proof: Unmanned Tech FPV build diagnostics document active smoke stoppers (VIFLY ShortSaver V2) tripping within 3 ms on solder bridges or reversed polarity, preventing multi-hundred-amp LiPo dead-short arc flashes from vaporizing PCB traces and MOSFETs.
+    src: https://blog.unmanned.tech/smoke-stoppers-your-best-friend-for-fpv-drone-building/
+  - id: FW-143
+    subdomain: interrupt_concurrency
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: embedded_pcb_engineer
+    if: Connecting mechanical pushbuttons, limit switches, or relay contacts to microcontroller GPIO inputs in industrial or consumer firmware.
+    forbid: NEVER trigger state transitions or count pulses directly from a raw mechanical switch GPIO edge-interrupt without hardware or time-sampled debouncing.
+    unless: Solid-state Hall-effect or optical switches with built-in hysteresis comparators that output clean single-edge digital transitions.
+    instead: Poll the switch on a fixed periodic timer tick (e.g., 5-10 ms) requiring N consecutive identical samples (e.g., 20-50 ms total) before committing a transition, or condition the signal through an RC filter and Schmitt-trigger gate before an interrupt pin.
+    why: Real mechanical contacts chatter erratically for milliseconds to tens of milliseconds on both press and release; feeding raw bounce into an edge-triggered ISR fires dozens of false interrupts in milliseconds, starving CPU time and corrupting counters or toggle state.
+    proof: "Jack Ganssle's oscilloscope benchmark (\"A Guide to Debouncing\") measured 18 real switches bouncing up to 157 ms (commonly 10-50 ms), demonstrating why raw edge interrupts fire spurious burst counts and prescribing periodic multi-sample digital filtering."
+    src: http://www.ganssle.com/debouncing.htm

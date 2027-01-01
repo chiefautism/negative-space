@@ -3,9 +3,9 @@ pillar: 02-engineering-and-physical
 title: Live Events, Festivals & Venues
 focus: "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
 stats:
-  total: 119
+  total: 121
   code_provable: 7
-  informal_only: 112
+  informal_only: 114
   diamond_s3: 19
 walls:
   - id: EVENT-174
@@ -948,6 +948,21 @@ walls:
     why: "A dropped neutral or reversed phase rotation doesn't just trip a breaker—it sends destructive overvoltage through every rack on stage and makes motorized truss hoists travel up when commanded down."
     proof: "AllOnStage Cam-Lok standards and ProSoundWeb/Eaton Posi-Lok distro practices: a loose or disconnected 3-phase neutral causes phase-to-neutral voltage shifts swinging up to 240V into 120V racks, instantly frying consoles, amps, and LED processors, while reversed rotation runs chain hoists backward."
     src: https://www.allonstage.com/glossary/cam-lok/
+  - id: EVENT-189
+    subdomain: set_perimeter_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: film_director_stunt_coord
+    if: Filming on or adjacent to railroad trestles, active roadways, or industrial corridors under tight schedule pressure
+    forbid: DO NOT place cast, crew, or tripods on active railroad tracks or unpermitted live traffic corridors relying on human lookouts to yell a warning
+    unless: Decommissioned private studio backlot track or closed soundstage street with zero live rail or public vehicle connectivity
+    instead: Obtain written corridor shutdown permits, physical track or road lockouts confirmed with rail/traffic dispatch, and hard barricades before any performer or tripod enters the right-of-way
+    why: Quiet modern trains and highway traffic cover 200-plus meters in seconds—far faster than a crew carrying heavy tripods, dollies, and sound gear can evacuate an elevated trestle or narrow shoulder
+    proof: "On Midnight Rider (2014), director Randall Miller and 1st AD Hillary Schwartz put crew on a live Georgia rail trestle without CSX clearance; a freight train killed 2nd AC Sarah Jones and led to Miller's imprisonment for involuntary manslaughter"
+    src: https://www.filmindependent.org/blog/get-to-know-your-crew-the-1st-ad/
   - id: EVENT-127
     subdomain: entry_queue_geometry
     tier: A
@@ -1332,6 +1347,21 @@ walls:
     why: "Under live pressure, a casual 'we're good to go' over shared comms fires the next cue early and blows a keynote reveal; disciplined 3-step cueing and mute hygiene keep ten departments synchronized to the half-second."
     proof: "CueTime show-calling workflow & Virtual Studio comms standards: casual crew phrases like 'ready to go' trigger premature lighting/video fires, while clipped push-to-talk mics and open-mic chatter mask cue counts during critical transitions."
     src: https://www.cuetime.io/blogs?post=show-calling-live-production-workflow
+  - id: EVENT-188
+    subdomain: crew_fatigue
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: film_director_stunt_coord
+    if: Running back-to-back 14-hour shoot days or Friday night shoots bleeding past 3:00 AM Saturday morning
+    forbid: "DO NOT schedule consecutive short-turnaround 'Fraturdays' or calculate crew rest from camera wrap instead of each department's actual release time"
+    unless: Crew is housed in nearby on-location lodging with zero self-driving and full 10-to-12h uninterrupted rest verified per department release
+    instead: "Enforce a 10-to-12-hour turnaround measured from each worker's individual wrap-out, push subsequent call times progressively, or provide hotels and shuttle drivers after 14-plus-hour days"
+    why: Grip, electric, and camera crews wrap 60 to 90 minutes after camera wrap; calculating turnaround from camera wrap silently steals sleep until cumulative microsleeps cause fatal highway crashes
+    proof: "Lowerated and Storiara cite 1997 Pleasantville 2nd AC Brent Hershman's fatal post-wrap drowsy crash after a roughly 19-hour day (documented in Who Needs Sleep?) and 10-to-12h union turnaround minimums"
+    src: https://www.lowerated.com/post/what-is-turnaround-in-film
   - id: EVENT-184
     subdomain: corporate_av_signal_chain
     tier: A

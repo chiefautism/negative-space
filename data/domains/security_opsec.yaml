@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cybersecurity, AppSec & OpSec
 focus: OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain
 stats:
-  total: 387
+  total: 403
   code_provable: 241
-  informal_only: 146
-  diamond_s3: 89
+  informal_only: 162
+  diamond_s3: 94
 walls:
   - id: SEC-182
     subdomain: mixed_radix_ip_parsing
@@ -1155,6 +1155,57 @@ walls:
     why: Extended post-deployment dormancy outlasts standard CI/sandbox observation windows, and mimicking legitimate product telemetry over HTTPS/DNS lets compromised signed components blend into baseline enterprise traffic.
     proof: "Mandiant's December 2020 analysis of SolarWinds SUNBURST (CISA AA20-352A, impacting builds from March 2020 onward) documented up to a two-week initial dormancy window, anti-analysis process/timestamp blocklists, and C2 traffic disguised as the Orion Improvement Program protocol inside a signed DLL."
     src: https://cloud.google.com/blog/topics/threat-intelligence/sunburst-additional-technical-details
+  - id: SEC-580
+    subdomain: incident_response_containment
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: bad_timing
+    geo: global
+    role: soc_analyst
+    if: Triaging an active human-operated intrusion or ransomware precursor (such as Cobalt Strike, SectopRAT, or anomalous Kerberoasting) across an enterprise domain
+    forbid: "NEVER reset a single compromised admin password, block one C2 IP, or isolate one endpoint piecemeal before scoping the attacker's full lateral persistence."
+    unless: Automated ransomware encryption is already actively running across endpoints and immediate emergency isolation is required to halt physical spread.
+    instead: Quietly map identity layers (Active Directory/Entra ID), secondary C2 paths, RMM tools (AnyDesk/RustDesk), and active sessions out-of-band first, then execute synchronized containment across the entire trust boundary simultaneously.
+    why: Counter-intuitively, partial containment alerts a live keyboard-interactive intruder that they have been detected without severing their backup RMM, web shell, or Golden Ticket footholds—causing them to abandon stealth, wipe logs, delete shadow copies (vssadmin delete shadows /all /quiet), and detonate ransomware prematurely.
+    proof: "CISA Technical Tip ST04-015 warns against 'whack-a-mole' IOC blocking, and The DFIR Report BlackSuit case study (2025-03-31) documents multi-day dwell times where actors pivoted across proxy utilities (QDoor) and cloud SaaS exfiltration before mass PsExec encryptor execution."
+    src: https://www.cisa.gov/uscert/ncas/tips/ST04-015
+  - id: SEC-588
+    subdomain: cloud_iam_scripting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_cloud_iam_lateral_movement
+    stpa: omitted
+    geo: global
+    role: pentester
+    if: Running custom PowerShell, Bash, or REST API scripts against production Entra ID (Azure AD), AWS, or Active Directory objects during testing or cleanup
+    forbid: NEVER execute write, update, or cleanup PowerShell/Graph API scripts against live cloud identity tenants without dry-run payload verification first.
+    unless: Strictly read-only GET enumeration scripts verified not to invoke POST, PATCH, PUT, or DELETE methods.
+    instead: Quote and URL-encode dynamic variables carefully, validate mutations in a lab tenant first, and print the exact resolved target object ID via a read-only GET or -WhatIf check before running any state-changing or delete request.
+    why: "In PowerShell or shell-wrapped API calls, a single unescaped '$' variable or filter typo silently expands to empty/wildcard, causing a script intended to inspect or clean one test artifact to delete live production Service Principals or lock out tenant admins."
+    proof: "SpecterOps' 'Epic Pentest Fail' postmortem documents how a single mis-escaped PowerShell character in a Microsoft Graph API call accidentally deleted a live production Entra ID object during an assessment."
+    src: https://specterops.io/blog/epic-pentest-fail/
+  - id: SEC-594
+    subdomain: ntfs_filesystem_forensics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: soc_analyst
+    if: Establishing when an attacker dropped malware, staging tools, or webshells onto an NTFS filesystem during DFIR timeline analysis
+    forbid: NEVER trust NTFS $STANDARD_INFORMATION (0x10) MACB timestamps on their own without cross-checking the $FILE_NAME (0x30) attribute in the $MFT.
+    unless: Investigating non-NTFS filesystems (such as ext4 or APFS) where NTFS MFT attributes 0x10 and 0x30 do not exist.
+    instead: Parse both $STANDARD_INFORMATION and $FILE_NAME attributes from the $MFT (alongside $UsnJrnl and $LogFile) and flag chronological anomalies where SI creation dates predate FN creation times.
+    why: "Counter-intuitively, $STANDARD_INFORMATION timestamps are trivially backdated from user-land via Win32 SetFileTime APIs ('timestomping') to blend in with old OS binaries, whereas $FILE_NAME is kernel-protected and preserves the true NTFS creation or move timestamp."
+    proof: "SANS whitepaper 'Digital Forensics: Detecting time stamp manipulation' details the asymmetry between user-land-modifiable NTFS attribute 0x10 ($STANDARD_INFORMATION) and kernel-maintained attribute 0x30 ($FILE_NAME)."
+    src: https://www.sans.org/reading-room/whitepapers/forensics/digital-forensics-detecting-time-stamp-manipulation-33458
   - id: SEC-211
     subdomain: oauth_open_redirect_exfiltration
     tier: A
@@ -1311,6 +1362,40 @@ walls:
     why: Hard forks duplicate tainted UTXO sets onto new chains with distinct exchange liquidity and compliance logs; moving or swapping forked coins exposes active control over dormant keys and generates forfeitable derivative proceeds.
     proof: "United States v. Ross Ulbricht / James Zhong (SDNY 1:14-cr-00068-LGS Doc 394-5, 2017/2022): In the August 2017 Bitcoin Cash (BCH) hard fork, Zhong's 50,000 stolen Silk Road BTC automatically yielded 50,000 BCH at identical addresses; exchanging all 50,000 BCH at an overseas exchange for ~3,500 BTC created a separate traceable proceeds trail totaling ~53,500 Silk Road Crime Proceeds."
     src: https://www.justice.gov/usao-sdny/media/1257976/dl
+  - id: SEC-584
+    subdomain: dfir_triage_scoping
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: wrong_regime
+    geo: global
+    role: soc_analyst
+    if: Investigating an intrusion where the adversary deleted tooling, cleared logs, or legal/regulatory discovery requires proving historical file existence
+    forbid: NEVER treat a rapid KAPE triage collection (!SANS_Triage) as a complete substitute for full bit-level disk forensics when deletion or litigation is involved.
+    unless: Confirmed commodity alert on a disposable host where full root-cause is already established and legal preservation is not required.
+    instead: "Run KAPE first for rapid 5-minute scoping ('what ran and who logged in'), then follow up with a bit-level physical/logical disk image whenever anti-forensics, file carving, or litigation holds apply."
+    why: "Counter-intuitively, a clean KAPE triage bundle creates a false sense of completeness: because standard targets skip unallocated space and slack space, deleted staging archives, wiped scripts, and anti-forensic remnants remain completely invisible until a bit-level image is carved."
+    proof: SANS FOR508/FOR498 DFIR curriculum and KAPE target documentation emphasize that default triage packages collect active OS artifacts ($MFT, registry hives, prefetch) while omitting unallocated space, file slack, and raw disk sectors.
+    src: https://www.sans.org/posters/dfir-memory-forensics/
+  - id: SEC-589
+    subdomain: internal_network_poisoning
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_cloud_iam_lateral_movement
+    stpa: overdone
+    geo: global
+    role: pentester
+    if: Conducting internal network testing with mitm6 to capture or relay NTLM authentication on a Windows enterprise segment
+    forbid: NEVER run mitm6 on a live corporate VLAN without strict -d domain allowlists and -hw host exclusions or leave it running unattended.
+    unless: Running inside an isolated pentest lab VLAN containing zero production workstations or servers.
+    instead: Scope mitm6 strictly with -d target domain filters and -hw exclusions, verify ntlmrelayx or DNS forwarding remains healthy throughout, and terminate mitm6 immediately once test validation is complete.
+    why: "Counter-intuitively, even on 'IPv4-only' networks Windows keeps IPv6 enabled by default and prefers it over IPv4; an unfiltered mitm6 daemon hijacks DNS for every booting or renewing host on the broadcast domain, blackholing intranet apps and domain logons if forwarding stalls."
+    proof: "Black Hills Information Security ('mitm6 Strikes Again: The Dark Side of IPv6') documents how Windows' default IPv6 priority over IPv4 lets rogue DHCPv6 replies hijack enterprise DNS resolution across live corporate networks."
+    src: https://www.blackhillsinfosec.com/mitm6-strikes-again-the-dark-side-of-ipv6/
   - id: SEC-367
     subdomain: latch_guard_and_deadlatch_installation
     tier: S
@@ -4084,6 +4169,74 @@ walls:
     why: Post-authentication session token theft completely bypasses hardware or app-based MFA challenges, letting remote adversaries replay the authenticated session without triggering new factor prompts.
     proof: "In January 2023, CircleCI confirmed an undetected infostealer placed on an engineer's laptop on December 16, 2022 stole a valid 2FA-backed SSO session cookie, enabling attackers on January 4, 2023 to impersonate the engineer remotely and generate production tokens."
     src: https://www.infosecurity-magazine.com/news/circleci-breach-caused-by/
+  - id: SEC-585
+    subdomain: soc_opsec_triage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: wrong_regime
+    geo: global
+    role: soc_analyst
+    if: Triaging an unknown email attachment, internal script, or suspicious binary pulled from an employee workstation or client environment in the SOC
+    forbid: NEVER upload raw suspicious internal documents, custom scripts, or client binaries to public VirusTotal without first checking hash-only lookups and sanitizing data.
+    unless: Confirmed public commodity malware binary verified by hash or isolated disassembly to contain zero proprietary code, PII, or credentials.
+    instead: Query VirusTotal by SHA-256 hash first; inspect unknown internal files offline in an isolated local analysis VM, and restrict submissions strictly to private enterprise repositories that prohibit vendor/subscriber sample sharing.
+    why: Public VirusTotal submissions are automatically shared with antivirus vendors and paying threat-intelligence subscribers worldwide, irreversibly leaking proprietary source code, internal hostnames, API secrets, or confidential client records.
+    proof: "VirusTotal's July 2023 official incident apology and FAQ documentation detail accidental exposure of confidential customer data via public sample sharing, forcing emergency deletion requests and immediate rotation of leaked credentials."
+    src: https://blog.virustotal.com/2023/07/apology-and-update-on-recent-accidental.html
+  - id: SEC-586
+    subdomain: web_app_scanning
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_ssrf_web_business_logic
+    stpa: overdone
+    geo: global
+    role: pentester
+    if: Assessing a live production or shared QA web application with Burp Suite that exposes admin, checkout, ticketing, or deletion endpoints
+    forbid: NEVER launch an unscoped Burp Suite Active Scan across a live application without excluding destructive routes, state-changing forms, and logout/delete links.
+    unless: Testing inside an ephemeral single-tenant staging environment backed by a disposable database snapshot.
+    instead: Crawl and map the app passively first, configure strict URL scope exclusions for delete, unsubscribe, support, checkout, and password-reset endpoints, and restrict live checks to Light Active mode or an isolated staging snapshot.
+    why: Active Scanner blindly replays and fuzzes every discovered HTTP form and link—accidentally wiping records via GET delete endpoints, locking out users via login fuzzing, or flooding production CRM/helpdesk queues with thousands of spam support tickets.
+    proof: "PortSwigger's official Burp Suite Desktop documentation explicitly warns that Active Scanner contains functionality capable of damaging target systems, corrupting databases, and triggering unintended actions unless backed up and tightly scoped."
+    src: https://portswigger.net/burp/documentation/desktop
+  - id: SEC-587
+    subdomain: sql_injection_testing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_injection_parsers_memory
+    stpa: overdone
+    geo: global
+    role: pentester
+    if: Confirming a suspected SQL injection vulnerability on a live production web application backed by a shared relational database
+    forbid: NEVER run sqlmap with default/high --threads, --risk=3, --os-shell, or time-based SLEEP()/WAITFOR DELAY checks against a live production database.
+    unless: Testing against an isolated staging replica specifically provisioned and snapshotted for destructive SQLi verification.
+    instead: Verify read-only SQLi manually with a single benign boolean or SELECT @@version probe, or if automated confirmation is explicitly authorized, throttle to --threads=1, --risk=1, --level=1, and prohibit stacked/OS write flags.
+    why: sqlmap is an aggressive exploitation engine rather than a passive scanner; concurrent time-based queries lock database worker threads and exhaust connection pools within seconds, starving legitimate application traffic into a production outage.
+    proof: PortSwigger scanner safety advisories and OWASP SQLi testing guidance document database connection-pool exhaustion from concurrent time-based payloads (BENCHMARK(), WAITFOR DELAY) and irreversible data loss from stacked queries or --os-shell.
+    src: https://portswigger.net/burp/documentation/desktop/scanner
+  - id: SEC-590
+    subdomain: active_directory_spraying
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_authn_authz_sessions
+    stpa: omitted
+    geo: global
+    role: pentester
+    if: Executing a password-spraying campaign against corporate Active Directory or Entra ID user lists during an external or internal test
+    forbid: "NEVER run password-spraying cycles without first verifying the domain's lockoutThreshold, lockoutObservationWindow, and Fine-Grained Password Policies."
+    unless: Client explicitly requests lockout testing solely against a single designated dummy test account.
+    instead: Confirm the exact lockoutThreshold and lockoutObservationWindow (plus any tighter Fine-Grained Password Policies for privileged accounts), stay at least 2 attempts below threshold, wait a full observation window plus 15-minute buffer between sprays, and deconflict with teammates.
+    why: Spraying before badPwdCount resets across the lockoutObservationWindow—or overlooking stricter Fine-Grained Password Policies on executive/admin groups—accumulates failed logins across cycles and locks out thousands of employees simultaneously.
+    proof: "ADSecurity's password-spraying auditing analysis details how AD badPwdCount only resets after lockoutObservationWindow (typically 30 minutes) and how 5-attempt thresholds (Event ID 4771 code 0x18 and Event ID 4740) trigger domain-wide account lockouts when miscalculated."
+    src: https://adsecurity.org/2017/02/10/detecting-password-spraying-with-security-event-auditing/
   - id: SEC-128
     subdomain: hardware_security
     tier: A
@@ -5321,6 +5474,57 @@ walls:
     why: Active Directory Group Policy functions as an authenticated software and configuration distribution plane; once Tier-0 is lost, a single GPO modification simultaneously blinds endpoint defenses and deploys payloads enterprise-wide.
     proof: "In a March 2021 DFIR Report REvil/Sodinokibi incident, attackers escalated to domain control and pushed a single domain-wide GPO named \"new\" to disable Windows Defender across all organizational units immediately before mass encryption."
     src: https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/
+  - id: SEC-591
+    subdomain: ad_recon_opsec
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_cloud_iam_lateral_movement
+    stpa: overdone
+    geo: global
+    role: pentester
+    if: Mapping Active Directory attack paths in a mature enterprise environment monitored by EDR, MDI, or SIEM detection rules
+    forbid: NEVER execute SharpHound with default noisy -c All, Session, or LocalAdmin collection flags across every domain host during a stealth red-team operation.
+    unless: Overt white-box vulnerability assessment where stealth is out of scope and DC/network scan noise is pre-approved.
+    instead: Use SharpHound --Stealth (which parses SYSVOL GPCFilesysPath GPO files on Domain Controllers instead of probing every workstation on TCP 445) or targeted manual LDAP queries and BOFHound scoped to specific OUs.
+    why: Default SharpHound collection sprays rapid LDAP queries, TCP/445 connection sweeps, and NetAPI calls to every Windows machine in the directory, firing mass-enumeration alerts in EDR/MDI and burning your foothold within seconds.
+    proof: "SpecterOps' 'SharpHound: Target Selection and API Usage' documents how default collection hits every domain computer over SMB/NetLocalGroupGetMembers RPC, whereas --Stealth shifts local-admin discovery to DC SYSVOL GPO parsing to cut network noise."
+    src: https://specterops.io/blog/2018/03/05/sharphound-target-selection-and-api-usage/
+  - id: SEC-592
+    subdomain: red_team_c2_infra
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: wrong_regime
+    geo: global
+    role: pentester
+    if: Deploying red-team command-and-control (C2) infrastructure for an adversary-emulation or stealth penetration test engagement
+    forbid: NEVER stand up a Cobalt Strike teamserver with default Malleable C2 profiles, self-signed default certificates, default named pipes, or host_stage set to true.
+    unless: Isolated offline lab testing where C2 infrastructure fingerprinting and detection evasion are not under test.
+    instead: "Author a custom Malleable C2 HTTP/TLS profile, provision valid domain-matched TLS certificates, rename default \\\\msagent_* and \\\\postex_* named pipes, and set host_stage 'false' behind a reverse-proxy redirector."
+    why: Internet-wide scanners continuously fingerprint default JARM server hashes, static Cobalt Strike keystore certs, and staged URIs—allowing threat-intel feeds and SOC blocklists to burn and sinkhole your entire C2 fleet before initial phishing even starts.
+    proof: "Sekoia's Cobalt Strike detection guide documents automated hunting signatures on default JARM TLS fingerprints, static keystore cert serial numbers, default named pipes (\\\\msagent_*, \\\\postex_*), and remote beacon config extraction when host_stage is enabled."
+    src: https://blog.sekoia.io/hunting-and-detecting-cobalt-strike-the-full-guide/
+  - id: SEC-593
+    subdomain: siem_timeline_analysis
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: omitted
+    geo: global
+    role: soc_analyst
+    if: Reconstructing a multi-source attack timeline spanning Windows Event Logs, Linux syslog, cloud audit trails, and GUI/CSV exports
+    forbid: "NEVER correlate timestamps across SIEM logs, firewall exports, and endpoint artifacts without verifying and normalizing each source's UTC offset and DST handling."
+    unless: Single-host investigation where every parsed log artifact is verified to record natively in immutable UTC with zero local conversion.
+    instead: "Normalize all SIEM ingestion pipelines to UTC, enforce RFC 5424 explicit timezone offsets in syslog streams, and verify whether GUI/CSV exports silently converted UTC timestamps into the analyst's or server's local timezone."
+    why: Windows Event Logs record natively in UTC while third-party appliances, syslog daemons, and CSV exports frequently emit local timestamps without offset tags—shifting attacker actions by hours and causing analysts to blame innocent user sessions or miss lateral movement.
+    proof: "SANS's 'When Time Lies: The Hidden Risk of Time Zones, DST, and Log Analysis' documents timeline corruption from mixed UTC/local log exports and daylight-saving transitions, recommending RFC 5424 offsets and strict UTC normalization."
+    src: https://www.sans.org/blog/when-time-lies-the-hidden-risk-of-time-zones-dst-and-log-analysis/
   - id: SEC-501
     subdomain: cover_traffic_limits
     tier: B
@@ -5426,3 +5630,71 @@ walls:
     why: Embedding exploit snippets in .py test modules raises source-layout hazards and triggers endpoint antivirus quarantines, while stripping leading blank lines or whitespace silently shifts line/column spans asserted by location-sensitive analyzers; even .txt fixtures do not guarantee AV exemption.
     proof: tests/unit/data/patterns/README.md documents moving fixtures out of test_patterns.py into inert .txt files (#1088), preserving leading blank lines/whitespace for location assertions, and warning that AV software may still flag the corpus.
     src: https://github.com/NVIDIA/SkillSpector/blob/main/tests/unit/data/patterns/README.md
+  - id: SEC-579
+    subdomain: ot_ics_scanning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: overdone
+    geo: global
+    role: pentester
+    if: Reconnoitering or assessing a network segment that contains legacy ICS/OT controllers (PLCs, RTUs) or clinical medical devices
+    forbid: NEVER run unthrottled Nmap sweeps (-T4/-T5, -sV, -A, or default NSE scripts) or IT vulnerability scanners against live OT/ICS or medical device subnets.
+    unless: Authorized testing inside an isolated offline staging test bed or during a scheduled plant shutdown maintenance window using vendor-approved OT profiles.
+    instead: Use passive network taps and OT-native passive discovery (such as Dragos monitoring) first, and restrict any required active checks to scheduled maintenance windows or an offline test bed with targeted port lists and ultra-low packet rates (--max-rate 10 or -T1/-T2).
+    why: Legacy PLCs run network packet handling and real-time control logic on the exact same single CPU core with tiny TCP connection tables; HTTP service probes hit binary ports like Modbus 502 and get misparsed as massive length headers (e.g., 20,302 bytes), exhausting memory and tripping watchdog timers into a defensive stop.
+    proof: CISA Advisory ICSA-19-106-03 (CVE-2019-10953) documented uncontrolled resource consumption (CWE-400) crashing ABB PM554-TP-ETH, Phoenix Contact ILC, Schneider Modicon M221, and Siemens SIMATIC S7-1200/S7-314 PLCs under high packet loads or malformed service probes.
+    src: https://www.cisa.gov/news-events/ics-advisories/icsa-19-106-03
+  - id: SEC-581
+    subdomain: digital_forensics_acquisition
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: wrong_regime
+    geo: global
+    role: soc_analyst
+    if: Acquiring forensic evidence or running live collection utilities on a compromised Windows or Linux endpoint during an investigation
+    forbid: "NEVER write forensic disk images, RAM dumps, or unzipped triage binaries directly onto the compromised system's own local storage drive."
+    unless: Non-forensic emergency break-glass triage where legal and IR leadership have formally waived unallocated-space preservation.
+    instead: Stream live RAM and KAPE triage packages over the network to an isolated evidence share or write directly to a dedicated external evidence drive, and attach hardware or software write-blockers before full disk imaging.
+    why: Writing gigabytes of memory dumps, disk images, or tool binaries onto the live target volume allocates new clusters directly over unallocated space and file slack, permanently overwriting deleted attacker scripts, cleared event logs, and MFT remnants needed for file carving.
+    proof: IETF RFC 3227 (BCP 55, Guidelines for Evidence Collection and Archiving) mandates preserving target media integrity and prohibits altering or storing collected forensic artifacts on the victim filesystem.
+    src: https://www.rfc-editor.org/rfc/rfc3227
+  - id: SEC-582
+    subdomain: volatile_memory_forensics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: bad_timing
+    geo: global
+    role: soc_analyst
+    if: Responding to a live compromised server or workstation suspected of running fileless malware, reflective DLL injection, or encrypted volumes
+    forbid: NEVER reboot or power down a compromised host before capturing volatile physical memory (RAM) and active network/process state.
+    unless: Immediate life-safety hazard or active destructive disk wiping/encryption where network isolation fails and hard power-off is the only stopgap.
+    instead: "Follow RFC 3227 Order of Volatility: acquire physical RAM first (for Volatility 3 pstree, netscan, and malfind analysis) and record active sockets/logged-on sessions prior to isolating or shutting down the machine."
+    why: Rebooting permanently destroys memory-resident evidence—injected payloads, unencrypted BitLocker/FileVault keys, active C2 sockets, and ephemeral command-line buffers—while OS shutdown scripts flush caches and modify MFT/inode timestamps on disk.
+    proof: IETF RFC 3227 (Order of Volatility) and the SANS DFIR Memory Forensics Poster establish physical RAM acquisition prior to non-volatile disk imaging because ephemeral process, network, and encryption-key artifacts vanish on power loss.
+    src: https://www.sans.org/posters/dfir-memory-forensics/
+  - id: SEC-583
+    subdomain: pentest_reporting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_opsec_metadata_ir
+    stpa: wrong_regime
+    geo: global
+    role: pentester
+    if: Compiling and delivering findings at the conclusion of an authorized penetration test engagement
+    forbid: NEVER deliver raw, unvalidated automated vulnerability scanner PDF or CSV exports (Nessus, Qualys, Nuclei) as a penetration test report.
+    unless: Statement of work explicitly contracted only for an unvalidated automated vulnerability scan rather than a penetration test.
+    instead: Manually reproduce every candidate vulnerability to eliminate version-banner false positives, demonstrate chained exploit paths (such as SSRF to cloud metadata credentials to lateral takeover) with concrete PoC evidence, and prioritize findings by real business impact.
+    why: Remote scanners rely heavily on noisy software version banners that generate massive false-positive queues while completely missing business logic flaws and multi-step privilege-escalation chains that represent actual breach paths.
+    proof: "NetSPI's 'Penetration Testing vs. Vulnerability Scanning' and 'Deception Through Vocabulary' analyses document how passing off raw automated scanner outputs degrades trust, floods engineering teams with false positives, and misses multi-step exploit chains."
+    src: https://www.netspi.com/blog/executive/penetration-testing-vs-vulnerability-scanning-key-differences/

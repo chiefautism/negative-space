@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Automotive Mechanics & NHTSA Recalls
 focus: Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
 stats:
-  total: 145
+  total: 161
   code_provable: 14
-  informal_only: 131
-  diamond_s3: 20
+  informal_only: 147
+  diamond_s3: 26
 walls:
   - id: AUTO-203
     subdomain: can_bus_off_faults
@@ -215,6 +215,51 @@ walls:
     why: Copper fire rings work-harden on initial crush so reused washers never seal; worse, 2,000+ PSI combustion blow-by flame-cuts channels into the head seat so a new washer leaks immediately, baking the new injector solid in carbon tar and ruining nozzle protrusion.
     proof: "RemanufacturedInjector Injector Copper Washer Workshop Guide: details single-use copper work-hardening, 'black death' tar seizure, nozzle protrusion/heat-transfer role, and mandatory seat re-cutting before installing a fresh washer."
     src: https://remanufacturedinjector.com/knowledge/workshop-guides/injector-copper-washer-guide
+  - id: AUTO-236
+    subdomain: substrate_chemistry_primers
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Repairing dents on bare sheet metal where corrosion protection and polyester body filler are both required in the repair zone
+    forbid: NEVER spread 2K polyester body filler or finishing putty over 1K or 2K acid-cure self-etching primer on bare steel or aluminum repairs.
+    unless: Stripping any accidentally applied etch primer completely back down to coarse-abraded bare metal before mixing and spreading body filler
+    instead: Apply polyester body filler directly to clean, coarse-sanded (36-80 grit) bare metal or onto a fully cured, compatible 2K epoxy primer per TDS, and restrict self-etching primer strictly to bare metal outside the filler footprint.
+    why: Acid-etch chemistry and peroxide-cured polyester resins are chemically antagonistic; acid contact inhibits free-radical polymerization right at the metal bond line so the filler appears hard on top while staying soft underneath.
+    proof: Eastwood Canada and I-CAR/PPG substrate compatibility bulletins explain that phosphoric acid in self-etching primer neutralizes the benzoyl peroxide catalyst in polyester filler, leaving an uncured, gummy interface layer that traps moisture, swells under primer solvents, and delaminates in sheets.
+    src: https://www.eastwoodcanada.com/post/epoxy-primer-vs-self-etching-for-auto-bodywork
+  - id: AUTO-239
+    subdomain: plastic_refinishing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Priming raw, unscuffed, or newly replaced TPO, PP, or PP-EPDM olefin plastic bumpers and trim moldings
+    forbid: NEVER spray chlorinated polyolefin (CPO) plastic adhesion promoter in a heavy, glossy wet coat onto raw TPO or polypropylene bumper covers.
+    unless: OEM pre-primed replacement bumpers explicitly verified by solvent rub test not to be raw olefin plastic (since CPO promoter can lift pre-applied primer)
+    instead: Wash with plastic cleaner until water sheets cleanly (passing the water-break test), apply a single light mist/dust coat of adhesion promoter leaving a dull matte finish, and topcoat with sealer/primer within the exact TDS flash window.
+    why: Olefin plastics lack polar surface groups; CPO adhesion promoter works as an ultra-thin molecular tie-coat, so excessive film build forms a cohesive weak layer between plastic and primer while missed flash windows prevent chemical cross-linking.
+    proof: "I-CAR CRN-292 (\"Plastic Repair: Adhesion Promoter\") details that over-applying adhesion promoter as a wet glossy film creates a weak solvent-barrier layer rather than biting into low-surface-energy olefin plastic, causing entire paint sheets to peel off under light abrasion or pressure washing."
+    src: https://rts.i-car.com/crn-292.html
+  - id: AUTO-241
+    subdomain: paint_depth_diagnostics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_detailer
+    if: Evaluating deep scratches (RIDS) or performing multi-stage wet-sanding and compounding on OEM factory finishes
+    forbid: NEVER treat a standard paint depth gauge reading as clearcoat thickness or polish away more than 0.3 to 0.5 mils (8 to 12 µm) of factory clearcoat.
+    unless: Multi-layer custom show-car clearcoats verified via ultrasonic multi-layer gauges to carry 4+ mils of clearcoat alone prior to flow-coating/cutting
+    instead: Measure multiple baseline spots across every panel to detect thin deltas or prior repaints, calculate clearcoat as roughly one-third of the total 3.5-6.0 mil stack, and stop compounding well before removing 0.3-0.5 mils so UV inhibitors remain intact.
+    why: HALS and UV absorbers migrate toward the outermost clearcoat strata; chasing deep defects to zero depth leaves a shiny panel stripped of solar protection that yellows, micro-checks, and peels 12-24 months later.
+    proof: DeFelsko automotive paint-gauge engineering guides and I-CAR CRN-1184 show standard magnetic/eddy-current gauges read the entire 3.5-6.0 mil stack while factory clearcoat is only 1.2-2.0 mils thick with UV absorbers concentrated near the top; exceeding 0.3-0.5 mil removal causes premature UV delamination.
+    src: https://www.defelsko.com/resources/how-to-use-paint-thickness-gauges-for-better-automotive-detailing
   - id: AUTO-220
     subdomain: ignition_service
     tier: A
@@ -257,6 +302,51 @@ walls:
     why: Brake fluid inside the hot caliper bore collects rust particles, seal debris, and absorbed moisture; shoving it backward up the line jams microscopic check balls and solenoid valves inside a $1,500+ ABS hydraulic control unit, causing brake pull or a sinking pedal.
     proof: "Vehicle Service Pros 'The Complete Brake Job' & AA1Car ABS Bleeding Guide: warns against forcing contaminated fluid backward into sensitive ABS/ESC solenoid valves and notes trapped debris or air in the HCU requires scan-tool solenoid cycling."
     src: https://www.vehicleservicepros.com/service-repair/article/53089731/the-complete-brake-job-2021-04-05
+  - id: AUTO-237
+    subdomain: body_filler_catalysis
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Mixing 2K polyester body filler or glaze putty on a mixing board, especially beneath white, silver, or bright-colored topcoats
+    forbid: NEVER eyeball benzoyl peroxide (BPO) cream hardener ribbons above 2% by weight or spread streaky, under-mixed body filler under light-colored basecoats.
+    unless: Using verified white BPO hardener precisely weighed to 2% and sealed beneath a dedicated stain-blocking 2K epoxy primer/isolator
+    instead: Weigh filler and BPO hardener on a gram scale at the 2% by-weight ratio (2 g hardener per 100 g filler), fold and smear thoroughly until zero color streaks remain, and isolate repaired areas with a cured 2K epoxy sealer before basecoating.
+    why: Solvents from subsequent primer-surfacers and basecoats penetrate unsealed filler and mobilize unreacted organic peroxide and red dye upward during flash-off; spraying additional basecoat only re-dissolves the stain and pulls it through again.
+    proof: PPG Automotive Refinish bleeding technical bulletin and R-M/BASF defect guides confirm that excess >2% or unmixed red/pink BPO cream pockets dissolve when topcoat solvents hit the porous filler, wicking pink/red/brown peroxide-bleed stains permanently through primer and basecoat.
+    src: https://www.ppg.com/en-ZA/automotive-refinish/bleeding
+  - id: AUTO-240
+    subdomain: electrostatic_control
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Prepping plastic bumpers, fascia covers, or composite fenders in low-to-moderate humidity booths prior to basecoating metallic or Xirallic colors
+    forbid: NEVER dry-wipe or tack-rag a raw or primed plastic bumper with standard solvent wipes alone right before spraying metallic or pearl basecoat.
+    unless: Solid non-metallic colors sprayed onto grounded conductive steel panels inside high-humidity booths where electrostatic charge cannot accumulate
+    instead: Wipe the plastic surface with a dedicated alcoholic anti-static prep agent (such as PPG D846) and sweep the entire part with an ionizing air gun immediately before tacking and spraying.
+    why: Friction from cloths and compressed air charges insulating urethane/TPO to thousands of volts; aluminum and pearl platelets align vertically along electric field lines around contours instead of laying flat, ruining color uniformity.
+    proof: PPG D846 Anti-Static Agent technical specifications and I-CAR/SATA plastic prep protocols confirm that wiping insulating plastics builds high static voltage along recesses and grille edges, pulling metallic flakes upright into blotchy mottling, dark halos, and magnetic booth dust.
+    src: https://www.ppg.com/en-GB/automotive-refinish/product/d846-anti-static-agent-for-plastics/REFP0010000242
+  - id: AUTO-247
+    subdomain: panel_wipe_chemistry
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_detailer
+    if: Removing polishing oils prior to inspection or ceramic coating on soft Japanese clearcoats, sticky black paints, or fresh refinish jobs
+    forbid: NEVER wipe soft, sticky, or freshly polished clearcoat with high-concentration 70-99% isopropyl alcohol (IPA) or let raw alcohol dwell under friction.
+    unless: Hard, fully cured OEM German/ceramic-infused clearcoats cooled to ambient temperature using a verified mild 10-15% dilution test spot with zero towel grab
+    instead: Use a dedicated lubricated, surfactant-balanced panel-prep spray (or dilute IPA down to 10-15% maximum on cooled panels only) and wipe gently with a plush short-nap microfiber towel.
+    why: Alcohol acts as a mild plasticizer/solvent on soft urethane-acrylic clearcoats; simultaneously softening the resin while stripping all polishing oil lubrication turns a clean microfiber wipe into an abrasive drag pass.
+    proof: "Autogeek IPA clearcoat-interaction analysis notes that clearcoats act as semi-permeable membranes: high-concentration IPA swells and softens sensitive clearcoats while offering zero lubricity, causing instant towel micro-marring, hazing, and sticky smearing that worsens with repeated wiping."
+    src: https://autogeekonline.net/threads/ipa-confusion.113511/
   - id: AUTO-180
     subdomain: motorcycle_countersteering_dynamics
     tier: S
@@ -1229,6 +1319,51 @@ walls:
     why: A brand-new belt applies full operating tension onto worn 90,000-mile pump and idler bearings; when an old bearing seizes shortly after a belt-only job, it strips belt teeth and slams valves into pistons, costing the shop an entire engine rebuild.
     proof: "Vehicle Service Pros 'Timing Chain and Belt Systems' & Repxpert PSA HPFP timing guide: documents premature failure of aged water pumps/idlers under fresh belt tension and abnormal tensile stress from mistimed driven pumps."
     src: https://www.vehicleservicepros.com/industry-news/article/53089710/timing-chain-and-belt-systems
+  - id: AUTO-233
+    subdomain: rotary_paint_correction
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_detailer
+    if: Performing rotary paint correction near panel edges, crisp body creases, mirror caps, or urethane/TPO plastic bumper covers
+    forbid: NEVER run a rotary polisher with wool or heavy foam cutting pads into sharp character lines, raised body edges, or linger stationary on urethane plastic bumpers.
+    unless: Low-throw free-spinning dual-action polishers with soft finishing foam pads used strictly for light jeweling away from taped creases
+    instead: Tape off sharp edges and body lines first, drop rotary speed to 1000-1500 RPM with zero downward pressure, prime the outer curved pad edge, keep the pad moving continuously on plastic, and angle the machine so the pad rotates off the edge rather than biting into it.
+    why: Single-axis rotary friction concentrates shear heat at the pad perimeter; plastic substrates cannot conduct heat away like steel or aluminum, and edges carry minimal clearcoat film build due to gravity and surface-tension pull-away during factory spraying.
+    proof: Autogeek / Mike Phillips rotary edge-control technique and Autopia plastic correction guides show metal acts as a heat sink whereas plastic insulates frictional heat (causing rapid clearcoat burn-through, bubbling, or bumper warping), and factory clearcoat naturally flows thinnest on sharp edges.
+    src: https://autogeekonline.net/threads/rotary-polishing-and-edges.46038/
+  - id: AUTO-242
+    subdomain: clearcoat_curing_outgassing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter_detailer
+    if: Detailing, protecting, or delivering a vehicle with newly refinished body panels from a collision or custom paint shop
+    forbid: NEVER apply ceramic coatings, carnauba waxes, polymer sealants, or PPF over freshly sprayed 2K clearcoat before the 30-to-90-day solvent outgassing window closes.
+    unless: Explicit written clearance from the refinish paint manufacturer/painter after verified high-temp IR or forced bake cycles designed for immediate post-bake sealing
+    instead: Confirm bake vs. air-dry history with the painter, wait at least 30 days (booth/IR baked) to 60-90 days (air-dried or cool/humid cure), and use only breathable body-shop-safe pure glazes free of waxes, silicones, or sealants in the interim.
+    why: Fresh 2K clearcoat feels dry to the touch within hours, but solvent evaporation and polymer cross-linking continue for weeks; sealing the surface early traps volatile vapor pressure underneath the film.
+    proof: Autogeek technical curing documentation explains that dense cross-linked SiO2 coatings and waxes form a semi-impermeable solvent trap over curing 2K urethane, blocking residual outgassing and causing micro-blistering, hazy dieback, soft paint, and adhesive failure.
+    src: https://autogeekonline.net/threads/the-importance-of-letting-fresh-paint-outgass.122382/
+  - id: AUTO-243
+    subdomain: waterborne_flash_curing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Spraying 2K clearcoat over waterborne basecoats in paint booths, particularly under elevated booth humidity or cool shop temperatures
+    forbid: NEVER apply 2K clearcoat over a waterborne basecoat before the entire panel—especially recesses and edges—has completely flashed to a uniform matte finish.
+    unless: Confirmed uniform dry matte color-shift verified visually and by touch on masking paper across the slowest-drying recessed zones
+    instead: Use dedicated Venturi booth air-movers/blowers and TDS flash timers until the waterborne basecoat shifts completely matte and dry across every contour and jamb before triggering clearcoat.
+    why: Waterborne basecoats require airflow and evaporation to coalesce; unlike fast solvent reducers, trapped water cannot safely diffuse through cured 2K polyurethane clearcoat and instead destroys inter-coat adhesion.
+    proof: PPG Clearcoat Delamination technical bulletin documents that applying impermeable 2K urethane clearcoat over un-flashed waterborne basecoat seals residual water underneath; subsequent booth baking or sun exposure builds vapor pressure causing blistering and wholesale clearcoat peeling.
+    src: https://www.ppg.com/en-GB/automotive-refinish/delamination-of-clearcoat
   - id: AUTO-072
     subdomain: compressed_air_rail_induction_limit
     tier: A
@@ -1636,6 +1771,51 @@ walls:
     why: Bare steel saddles fold unibody pinch welds flat and crack factory seam sealer so rockers rust out—or slip off angled rails; ignoring lift locks or center-of-gravity shifts when pulling heavy transmissions can tip the entire vehicle off the lift arms.
     proof: "OSHA Automotive Lift Standard Interpretation (ANSI/ALI ALOIM) & Vehicle Service Pros lifting equipment guides: enforces ANSI/ALI lifting-point compliance, slotted pinch-weld protectors, and mechanical safety-lock engagement."
     src: https://www.osha.gov/laws-regs/standardinterpretations/2014-11-19
+  - id: AUTO-238
+    subdomain: clearcoat_blending
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Finishing a partial-panel basecoat blend on a quarter panel, roof rail, sail panel, or bumper cover
+    forbid: NEVER melt-in or blend 2K clearcoat mid-panel with fade-out thinner on collision repairs instead of clearing to natural panel breaks.
+    unless: Customer-authorized non-warrantied spot cosmetic touch-ups on leased/auction vehicles where long-term OEM corrosion/UV warranty is not required
+    instead: Keep basecoat blends contained inside the repair zone and clearcoat the entire continuous panel edge-to-edge to factory seams, body moldings, or aperture breaks.
+    why: Melting solvents temporarily flatten the clearcoat edge visually, but the tapered transition drops well below minimum UV-blocking film build, guaranteeing premature photochemical breakdown and delamination along the blend line.
+    proof: "I-CAR CRN-10732 (\"What does I-CAR say about blending clearcoat?\") and OEM/paint-maker position statements prohibit mid-panel clearcoat blending because the feathered overspray/fade-out zone lacks film thickness for UV stabilizers, causing a peeling, hazing halo ring under sun exposure."
+    src: https://rts.i-car.com/10732.html
+  - id: AUTO-244
+    subdomain: masking_and_edges
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Masking panel gaps, door jambs, cowl edges, or liftgate openings prior to spraying primer-sealer, basecoat, or clearcoat
+    forbid: NEVER run flat paper masking tape directly against door jambs, hood gaps, or trunk apertures where clearcoat will build a hard 90-degree step.
+    unless: Temporary coarse masking during dry-sanding stages that is stripped and replaced with foam or back-taped masking prior to spraying
+    instead: Install compressible foam aperture masking tape inside the jamb gap or back-mask rolled tape onto itself so spray mist feathers smoothly beneath a soft canopy edge.
+    why: A sharp paint ridge concentrates mechanical stress at an abrupt film-build discontinuity and cannot be safely sanded flat on an edge without burning through surrounding clearcoat.
+    proof: Q1 Tapes automotive masking guidelines show flat paper tape builds a raised, brittle 90-degree paint ridge where moisture, car-wash pressure, and flexing initiate clearcoat chipping and peeling, whereas compressible foam tape creates an invisible feathered transition.
+    src: https://www.q1tapes.com/en/blog/automotive/how-to-use-foam-masking-tape
+  - id: AUTO-246
+    subdomain: chemical_decontamination
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_detailer
+    if: Performing chemical iron decontamination on wheels, brake calipers, or lower rockers on a vehicle recently driven or parked in sunlight
+    forbid: NEVER spray chemical iron/fallout decontamination removers onto hot brake rotors, recently driven calipers, or sun-baked wheels.
+    unless: Cold-soaked wheels in shaded wash bays where surface temperatures are ambient and dwell times remain strictly under manufacturer limits
+    instead: Verify brake rotors and calipers are completely cool to the touch, move into shade, pre-rinse wheels with cold water to drop metal temperature, and agitate/rinse promptly before the solution can flash dry.
+    why: Heat accelerates chemical reactivity while evaporating carrier water rapidly, concentrating active iron-chelating salts against raw aluminum alloys and sensitive caliper finishes.
+    proof: Autogeek detailing wheel-care case reports demonstrate that thioglycolate-based iron removers accelerate chemically on hot rotors and uncoated cast-aluminum calipers, permanently etching/staining bare aluminum a chalky white-gray and dulling painted caliper clearcoats.
+    src: https://autogeekonline.net/threads/cleaning-wheels-how-to-keep-iron-remover-off-brake-calipers.65171/
   - id: AUTO-221
     subdomain: aluminum_thread_fasteners
     tier: S
@@ -1681,3 +1861,63 @@ walls:
     why: Hydraulic seals and check valves fail or bleed down silently without warning, and loosening rusted chassis bolts shifts vehicle center of gravity—turning an unpinned floor jack into a fatal crush trap within fractions of a second.
     proof: "NIOSH / New York State FACE Vehicle Repair Facts & CDC Stacks FACE Investigations (98IA071, 99CA006): documents recurring fatal mechanic crush injuries caused by hydraulic jack bleed-down/slippage, missing wheel chocks, and unrated shop-made stands."
     src: https://www.health.ny.gov/environmental/investigations/face/facts/docs/vehicle_repair.pdf
+  - id: AUTO-232
+    subdomain: surface_prep_contamination
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Preparing a previously driven, waxed, or dealer-dressed panel for bodywork, feather-edging, priming, or topcoating
+    forbid: NEVER dry-sand or DA-sand a body panel before performing a thorough wash and solvent wax-and-grease remover wipe-down, and never let the cleaner air-dry on the surface.
+    unless: Factory e-coated replacement panels freshly unwrapped from sealed OEM packaging that still receive a pre-scuff solvent/waterborne clean prior to abrasive scuffing
+    instead: Wash with soap and water first, strip contaminants before sanding using a wax-and-grease remover with the two-towel method (wet towel to lift, dry clean microfiber immediately behind it before evaporation), then sand and perform a second clean wipe before spraying.
+    why: Abrasive grit drives surface waxes, tire-dressing silicones, and skin oils deep into 80-to-320-grit valleys where a final pre-paint wipe cannot reach, creating persistent low-surface-tension craters when clearcoat wets out.
+    proof: PPG Refinish fisheye troubleshooting bulletin confirms that sanding over uncleaned panels grinds silicone, road oils, and waxes into microscopic substrate scratches, while letting cleaner evaporate re-deposits low-surface-tension silicone pockets that repel wet paint into crater fisheyes.
+    src: https://www.ppg.com/en-AU/refinish-anz/fisheyes
+  - id: AUTO-234
+    subdomain: ceramic_coating_application
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: car_detailer
+    if: Applying liquid SiO2 or SiC ceramic coatings to polished clearcoat in warm, humid, or sunlit bay conditions
+    forbid: NEVER apply SiO2 or SiC ceramic coatings outdoors in direct sunlight, above 85°F (30°C), or in shop humidity exceeding 70% RH without doing a single-panel flash test first.
+    unless: Specialized low-solvent or shop-formulated high-humidity coatings explicitly rated on their TDS for elevated ambient temperature and RH windows
+    instead: Control bay conditions near 50-75°F (10-24°C) and 40-60% RH, run a small test spot to time the rainbow/oily flash under inspection lighting, work small cross-hatched sections, and immediately level with a two-towel wipe-off before tacking.
+    why: Ceramic coatings depend on controlled carrier-solvent evaporation before moisture-driven cross-linking; excessive heat locks high-spot ridges before leveling is possible, whereas excessive humidity traps moisture and clouds the bond.
+    proof: Right Choice and Detail Dr environmental cure bulletins report that >85°F (>30°C) flashes carrier solvents in seconds while >70-80% RH causes erratic moisture-induced hazing; once cured >48 hours, 9H+ high spots resist polishing and require 2500-3000 grit wet-sanding on 1.2-2.0 mil clearcoat.
+    src: https://www.rightchoicemobiledetailing.com/how-temperature-and-humidity-affect-ceramic-coating-bonding
+  - id: AUTO-235
+    subdomain: metallic_color_matching
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Refinishing metallic silver, mica pearl, or tri-coat colors on doors, fenders, or quarter panels adjacent to existing OEM paintwork
+    forbid: NEVER panel-paint metallic silver, tri-coat pearl, or high-flop colors edge-to-edge without clearing a spray-out card and blending basecoat into prepped adjacent panels.
+    unless: Complete full-body resprays or single-panel fleet solids where no adjacent OEM panel interface exists and color tolerance is explicitly waived
+    instead: Spray the exact gun setup onto a black-and-white spray-out card (or stepped let-down panel for tri-coats), clearcoat it, verify face/flash/flop angles under 10 AM-2 PM daylight or a D65 sun gun against metamerism, and feather basecoat into adjacent panels with a misted drop/control coat before full-panel clearing.
+    why: Aluminum flakes and mica crystals act as directional mirrors; tiny shifts in gun distance, air pressure, or factory batch aging alter flop brightness so dramatically that an edge-to-edge butt match fails under natural sunlight.
+    proof: PPG SOP PD-0632 and Axalta 2-Stage Spray-Out standards show uncapped basecoat dries matte and shifts shade under clearcoat, shop fluorescents mask metamerism visible in sunlight, and aluminum flakes require a control coat and adjacent blend to avoid an obvious panel-line tonal step.
+    src: https://www.ppg.com/en-US/refinish/support/standard-operating-procedures/pd-0632-creating-sprayout-card
+  - id: AUTO-245
+    subdomain: compressed_air_filtration
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: autobody_painter
+    if: Setting up compressed air supply to primer, basecoat, or clearcoat spray guns inside the prep station or spray booth
+    forbid: NEVER connect an HVLP spray gun to an air hose shared with lubricated pneumatic tools or spray past color-shifted, saturated desiccant dryer beads.
+    unless: Dedicated nitrogen-fed spray systems or point-of-use verified breathing/instrument-grade dry air drops proven clean on an immediate blotter test
+    instead: Keep dedicated oil-free paint hoses isolated from air-tool lines, drain compressor tanks daily, inspect coalescing filters and desiccant bead color, and run a 60-second white-card air blotter check (ASTM D4285) before spraying.
+    why: Even microscopic oil droplets in compressed air instantly contaminate atomized paint droplets, ensuring fisheyes land directly inside the wet film regardless of how cleanly the panel was wiped.
+    proof: Strands Industrial Coatings compressed-air defect investigation reports that trace compressor oil, air-tool lubricant, or moisture bypassing saturated desiccant beads atomizes directly through the fluid nozzle, seeding widespread fisheyes and pinholes across the entire panel.
+    src: https://strandsindustrialcoatings.com/fisheyes-with-air-spray-guns/

@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
-  total: 93
+  total: 107
   code_provable: 11
-  informal_only: 82
-  diamond_s3: 24
+  informal_only: 96
+  diamond_s3: 29
 walls:
   - id: FRAUD-171
     subdomain: auction_antitrust_cartels
@@ -229,6 +229,36 @@ walls:
     why: "Contrary to textbook predictions, severe downturns drove Sotheby's and Christie's into collusion in 1993-1995, whereas the 1997 upturn created high-margin estate prizes too lucrative not to cheat on via covert charity donations and fee waivers, blowing open the cartel."
     proof: "Ashenfelter & Graddy (NBER Working Paper w10795, 2004): documented that the 1993-1995 downturn birthed the Sotheby's-Christie's cartel, which unraveled in early 1997 during the art boom when Sotheby's waived fees on the Loeb estate and Christie's retaliated with a foundation donation."
     src: https://www.nber.org/system/files/working_papers/w10795/w10795.pdf
+  - id: FRAUD-180
+    subdomain: bullion_authentication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Authenticating cast or minted gold bullion bars thicker than foil using a handheld XRF gun at the counter or estate intake.
+    forbid: NEVER clear a thick gold bullion bar as pure 999.9 Au solely from a handheld XRF analyzer reading without deep-body testing.
+    unless: Testing thin bullion foils, rolled sheet, or surface plating thickness under 50 micrometers where XRF penetration spans the full cross-section.
+    instead: Pair XRF surface screening with bulk electromagnetic resistivity testing (such as a Sigma Metalytics PMV PRO External Bridge up to 45 mm) or full-depth ultrasonic testing.
+    why: Because gold strongly attenuates X-rays, handheld XRF only samples microscopic surface atoms (10-50 microns) and is completely blind to a drilled or jacketed tungsten core beneath a thick gold shell.
+    proof: Trustimetrix and Evident Scientific technical notes report handheld XRF penetrates only ~10 to 50 micrometers in gold due to high X-ray absorption, reading thick gold jackets over tungsten cores as 100% pure gold.
+    src: https://trustimetrix.com/en-global/pages/sigma-metalytics-pro-and-bridge-vs-xrf
+  - id: FRAUD-181
+    subdomain: bullion_authentication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Verifying high-value 1 oz to 1 kg gold bars where visual dimensions and weight appear consistent with mint specifications.
+    forbid: NEVER rely on Archimedes water-displacement specific gravity alone to rule out a tungsten-cored gold bar.
+    unless: Checking cast jewelry or irregular hollow pieces lacking parallel flat faces needed for ultrasonic transducer coupling, where destructive drill/melt assay is required.
+    instead: Measure full-thickness acoustic transit velocity and internal boundary echoes using an ultrasonic flaw/thickness gauge coupled with acoustic gel.
+    why: Counterfeiters exploit the near-identical density of tungsten and gold by tuning alloy sleeves so overall buoyant weight passes basic scales, whereas sound speed differs by nearly 60% and creates sharp internal boundary echoes.
+    proof: Gold Silver Select and Evident Scientific data show gold (19.32 g/cm3) and tungsten (19.25 g/cm3) differ by only 0.07 g/cm3 in density, whereas ultrasonic velocity jumps from ~3,240 m/s in gold to ~5,180 m/s in tungsten.
+    src: https://ims.evidentscientific.com/en/applications/ut-testing-gold-bars
   - id: FRAUD-045
     subdomain: spear_phishing_feature_engineering
     tier: A
@@ -274,6 +304,51 @@ walls:
     why: "Senders testing address permutations observe SMTP 510 or 550 invalid-address bouncebacks; the single non-bouncing message silently confirms a valid corporate mailbox and reveals the employee's internal username/handle, which often maps directly to other enterprise systems for follow-on targeting."
     proof: "Targeted single-word corporate-name email sent from external Gmail across LinkedIn-derived recipient guesses to isolate non-bouncing mailbox handle in Security.SE #245438."
     src: https://security.stackexchange.com/questions/245438/what-is-the-purpose-of-a-targeted-email-without-any-meaningful-content
+  - id: FRAUD-184
+    subdomain: horological_valuation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Evaluating whether to pay a restoration house to laser-weld metal back onto worn lugs of a vintage watch acquired for resale.
+    forbid: NEVER send an over-polished vintage watch out for laser welding right before listing it without factoring the purist discount and mandatory disclosure.
+    unless: Heirloom or historically important damaged cases restored transparently for a private client who intends to wear and keep the watch rather than flip it.
+    instead: Sell the over-polished watch honestly in raw condition or, if laser-welded for structural salvage, disclose the added non-factory metal explicitly in writing.
+    why: Rookies assume sharp recut chamfers automatically restore unpolished pricing, but experienced collectors view added filler alloy as an irreversible structural alteration and often prefer buying raw honest wear at a clear price.
+    proof: Unpolished Watches and Box & Docs collector market analyses report that laser restoration costs are rarely recouped on the open market because purist buyers pass or demand steep discounts once non-original metal is added, and undisclosed welding is treated as fraud.
+    src: https://www.unpolishedwatches.com/p/beyond-unpolished-lets-talk-about
+  - id: FRAUD-188
+    subdomain: ceramics_diagnostics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Screening Chinese export porcelain, European ceramics, or fine pottery for invisible rim chips, hairline fills, and oversprayed repairs.
+    forbid: NEVER certify antique porcelain or pottery as 100% unrestored solely because nothing glows under a 365 nm UV blacklight.
+    unless: Gross amateur epoxy mends where bright UV fluorescence already confirms the presence of non-original resin filler.
+    instead: Combine 365 nm UV screening with raking bright-white illumination, tactile sheen checks, and safe non-destructive hardness/glaze continuity inspection along rims and handles.
+    why: Relying on UV blacklight as a pass/fail binary causes dealers to overpay for heavily restored ceramics repaired with modern non-fluorescing conservation polymers and cold-glaze overspray.
+    proof: Fluorescents.com antique UV diagnostics warn that while older epoxies and resins fluoresce chalky white, yellow, green, or blue under 365 nm UV, museum-grade conservation adhesives such as Paraloid B-72 often do not fluoresce at all.
+    src: https://www.fluorescents.com/articles-uv-light-antiques.html
+  - id: FRAUD-189
+    subdomain: furniture_authentication
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Evaluating 18th- or 19th-century case furniture, desks, or chests for original surface integrity, spot repairs, or married elements.
+    forbid: NEVER assume an antique wood furniture finish is original period French polish without checking fluorescence uniformity under 365 nm UV light.
+    unless: "Pieces finished solely in linseed oil or beeswax without shellac, which will not exhibit shellac's characteristic orange UV fluorescence."
+    instead: Sweep all panels, aprons, and drawer fronts under UV light to confirm continuous warm orange-to-peach natural shellac glow versus dull brown, milky, or blue-green synthetic patches.
+    why: Skilled cabinet restorers blend modern conversion varnishes and spot stains seamlessly in daylight, but UV fluorescence immediately separates historic natural shellac from later synthetic coatings and swapped replacement drawers.
+    proof: Artisans of the Valley technical notes establish that natural lac-bug shellac used in traditional French polish fluoresces a characteristic warm orange or peach-salmon under UV, exposing modern polyurethane, lacquer, or mismatched replacement parts.
+    src: https://www.artisansofthevalley.com/ed_shellac.shtml
   - id: FRAUD-070
     subdomain: bec_litigation_standing
     tier: S
@@ -641,6 +716,51 @@ walls:
     why: Even a single mailed check stolen from USPS collection boxes can be washed, payee-altered, and cashed for multiples of its face value, and banks routinely shift fraud liability back onto companies that declined available Positive Pay controls
     proof: 2025 AFP Payments Fraud and Control Survey (covering 2024 activity) reported 63% of organizations experienced attempted or actual check fraud (driven by mail theft and check washing), while 97% of organizations using Payee Positive Pay rated it exceptionally effective
     src: https://www.truist.com/content/dam/truist-bank/us/en/documents/info/cci/2025-afp-payments-fraud-control-survey-report-key-highlights.pdf
+  - id: FRAUD-183
+    subdomain: horological_authentication
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Inspecting mid-to-late 20th-century vintage sports watches for dial and hand originality prior to purchase or consignment.
+    forbid: NEVER accept vintage 1960s-1990s tritium watch dials or hands as original if the lume glows brightly and persistently after UV exposure.
+    unless: Service-replacement Luminova dials from later factory overhauls that are explicitly documented and priced as service parts rather than original tritium.
+    instead: Hit the dial and hands with UV light to confirm dead or rapidly fading faint green tritium response, and sweep pre-1960s pieces with a Geiger counter for radium.
+    why: Relumers tint modern photoluminescent Super-LumiNova to mimic aged pumpkin tritium patina; only UV decay kinetics expose whether the radioactive phosphor has genuinely expired over multiple 12.3-year half-lives.
+    proof: Vintage Watch Studio authentication standards note tritium has a 12.3-year half-life and is functionally dead today; bright persistent UV glow proves modern Super-LumiNova reluming, while pre-1960s radium remains detectable via Geiger counter.
+    src: https://www.vintagewatchstudio.com/blogs/vintage-watch-guides/how-to-spot-a-fake-or-frankenwatch-vintage-watch-authenticity-checks
+  - id: FRAUD-185
+    subdomain: horological_authentication
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Appraising or buying a high-value vintage mechanical timepiece with rare dial configurations or elevated collector premiums.
+    forbid: NEVER authenticate a vintage watch from dial branding and external case stamps alone without opening the caseback and inspecting typography at 10x.
+    unless: Sealed waterproof watches where opening the caseback prior to purchase is prohibited by the seller, in which case the transaction must be contingent on post-purchase watchmaker inspection.
+    instead: Verify caliber number, bridge signatures, and movement serial range against caseback references, and inspect dial printing and minute-track intersections under a 10x loupe.
+    why: Authentic-looking cases and genuine spare parts from different production decades are routinely married into high-dollar Frankenwatches or fitted with reprinted dials that look convincing to the naked eye.
+    proof: Vintage Watch Studio inspection protocols show Frankenwatches combine genuine mismatched-era parts (e.g., modern crowns or swapped bridges/calibers), while redials betray themselves at 10x via fuzzy ink bleed, baseline drift, and sloppy minute-track intersections.
+    src: https://www.vintagewatchstudio.com/blogs/vintage-watch-guides/how-to-spot-a-fake-or-frankenwatch-vintage-watch-authenticity-checks
+  - id: FRAUD-186
+    subdomain: fine_art_authentication
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Reviewing a high-value early-20th-century or older painting accompanied by polished provenance documents or private expert letters.
+    forbid: NEVER authenticate a fine art painting off a paper Certificate of Authenticity, gallery invoice, or estate narrative alone.
+    unless: Contemporary works created after 1950 where modern synthetic pigments are chronologically valid and forensic focus shifts to living-artist/studio verification and substrate dating.
+    instead: Corroborate provenance independently and run non-destructive material forensics (Raman spectroscopy or XRF) to screen for anachronistic pigments like post-1916 titanium white or post-1930s phthalo blue.
+    why: Paper COAs and fabricated exhibition histories are routinely forged by sophisticated syndicates, whereas physical chemistry cannot backdate synthetic pigments or modern binders into earlier decades.
+    proof: "The Art Newspaper reports Wolfgang Beltracchi's forged 1914 Campendonk (sold with fabricated provenance) was exposed by titanium white (commercialized ~1916-1921), and James Martin of Orion Analytical exposed Knoedler Gallery fakes via anachronistic synthetic pigments despite gallery pedigrees."
+    src: https://www.theartnewspaper.com/2012/12/01/how-the-detection-of-titanium-white-gave-away-beltracchi
   - id: FRAUD-048
     subdomain: microblog_phishing_classification
     tier: A
@@ -993,6 +1113,51 @@ walls:
     why: Verbal transparency pledges leave technical expropriation paths fully intact; under market stress or greed, insiders routinely bypass social commitments while investors mistakenly price the promise as a hard technical constraint.
     proof: "SEC v. SafeMoon LLC (1:23-cv-08138, para. 70): After SafeMoon plunged nearly 50% on April 21, 2021 over unlocked LP control, Karony and Smith promised AMA viewers they would disclose any LP usage \"ahead of time,\" then silently withdrew >$1.2M in BNB and SFM on May 6, 2021 with zero disclosure."
     src: https://www.sec.gov/files/litigation/complaints/2023/comp-pr2023-229.pdf
+  - id: FRAUD-179
+    subdomain: osint_opsec
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: investigator_executive_protection
+    if: Building and deploying research personas (sock puppets) for gated OSINT collection on high-scrutiny platforms like LinkedIn, Meta, or Telegram
+    forbid: DO NOT deploy brand-new zero-day sock puppets, flagged cheap VoIP numbers, or raw unedited AI-generated faces across multiple investigative accounts.
+    unless: Throwaway passive read-only scraping accounts explicitly expected to burn immediately in disposable single-use sandboxes with zero linkage to persistent investigative infrastructure.
+    instead: Age personas organically for weeks or months before target contact, register with dedicated non-blocklisted physical SIMs and independent privacy emails, lightly edit/crop AI-generated avatars and pre-check them on reverse-image engines, enforce consistent local time-zone posting cadence, and never reuse recovery identifiers or fingerprints across personas.
+    why: Anti-fraud engines score account age, phone-carrier reputation, and cross-account fingerprint overlap; linking multiple personas to one recovery email, IP cluster, or StyleGAN batch causes simultaneous domino bans that wipe out months of investigative access.
+    proof: "ESET ('A peek behind the curtain: How are sock puppet accounts used in OSINT?', Jan 2024) and SANS OSINT OPSEC training warn that velocity spikes on fresh accounts, blocklisted VoIP carrier ranges, and characteristic StyleGAN symmetry/background artifacts trigger automated trust-and-safety domino bans across linked persona clusters."
+    src: https://www.eset.com/blog/en/business-topics/prevention-and-awareness/peek-curtain-sock-puppet-accounts-osint/
+  - id: FRAUD-182
+    subdomain: precious_metals_testing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Testing unmarked or worn heavy silver pieces suspected of being Old Sheffield plate or thick electroplate over base metal.
+    forbid: NEVER declare antique hollowware or flatware solid sterling silver from a single shallow surface scratch and nitric acid drop.
+    unless: Fine museum-grade hollowware where even a discrete underside file notch is forbidden and XRF or specific-gravity/conductivity screening must be used instead.
+    instead: Inspect edges, wear points, and soldered seams under a 10x loupe for copper/brass bleed-through and test an inconspicuous deep foot or underside rather than trusting surface skin.
+    why: A shallow touchstone or surface scratch only samples the thick outer silver cladding on heavy plate, turning cream/red with nitric-dichromate acid while hiding a copper or nickel-silver core underneath.
+    proof: Antique silver authentication guides warn that heavy Sheffield plate (thick silver fused to a copper core) and heavy electroplate yield a false-positive red sterling reaction if the scratch fails to cut through the outer silver layer.
+    src: https://www.fluorescents.com/articles-uv-light-antiques.html
+  - id: FRAUD-187
+    subdomain: fine_art_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Conducting condition triage on oil or varnished paintings at preview, estate walk-throughs, or auction intake.
+    forbid: NEVER declare a painting untouched or free of restoration after a quick daylight glance without a longwave UV blacklight sweep.
+    unless: Unvarnished contemporary acrylics or heavily re-varnished canvases where a uniform thick fresh synthetic varnish layer masks earlier underlying retouches from UV penetration.
+    instead: Inspect the entire paint film in a darkened room under 365 nm UV light to map older greenish-yellow fluorescing varnish against dark, UV-opaque modern inpainting patches.
+    why: Skilled restorers color-match inpainting invisibly under gallery lighting, but the difference in binder aging and UV absorption immediately exposes repaired tears, altered signatures, and damaged skies under 365 nm illumination.
+    proof: LLB Auction forensic triage guidelines establish that aged natural varnishes fluoresce greenish-yellow or milky white under UV, whereas modern retouching and overpaint absorb UV and stand out as stark dark opaque blotches.
+    src: https://www.llb-auction.com/insights/the-saleroom/provenance-and-condition/spotting-a-forgery-before-you-bid-triage-from-lot-page-to-laboratory
   - id: FRAUD-057
     subdomain: persuasion_authority_exploitation
     tier: B
@@ -1055,3 +1220,48 @@ walls:
     why: Attackers hijack real supplier mailboxes or spoof domains inside live invoice threads and plant their own burner phone numbers in the email signature, turning naive callback checks into attacker-confirmed wire authorizations that cannot be recalled after international settlement
     proof: FBI IC3 2024 Internet Crime Report logged $2.77B in BEC losses across 21,442 complaints (second-costliest cybercrime); Ubiquiti Networks lost $46.7M across 14 wires in 17 days in 2015 via spoofed CEO/counsel emails, and Toyota Boshoku lost ~$37M (4B yen) in a 2019 European subsidiary BEC wire diversion
     src: https://krebsonsecurity.com/2015/08/tech-firm-ubiquiti-suffers-46m-cyberheist/
+  - id: FRAUD-178
+    subdomain: osint_opsec
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: investigator_executive_protection
+    if: Conducting OSINT reconnaissance on individuals, executives, or corporate insiders across social networks and professional platforms
+    forbid: "NEVER view a target's LinkedIn, Meta, or professional social profile from a personal account, corporate network, or daily-driver browser profile."
+    unless: Publicly cached or third-party archived snapshots viewed strictly without authenticating into platform-tracked sessions, where no target telemetry is triggered.
+    instead: "Operate exclusively from an isolated virtual machine or anti-detect browser profile routed through a clean residential/mobile IP matching the research persona's geography, using an aged sock puppet with zero shared password managers, personal cookies, or real contact lists."
+    why: Platforms actively notify targets of profile views and correlate browser fingerprints, WebGL/canvas signatures, and IP addresses across sessions; a single slip in a daily-driver browser compromises the entire investigation and tips off hostile actors.
+    proof: "SANS Institute ('Sock Puppets in OSINT') and ESET (Micucci & Foltýn, Jan 2024) document that LinkedIn's 'Who Viewed Your Profile' alerts, 'People You May Know' graph recommendations, and accidental likes or browser-fingerprint/cookie bleed immediately expose an investigator's identity and permanently contaminate the target."
+    src: https://www.sans.org/blog/what-are-sock-puppets-in-osint
+  - id: FRAUD-190
+    subdomain: valuation_methodology
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Building comparable market valuations for probate, estate liquidation, acquisition offers, or equitable asset division.
+    forbid: NEVER calculate fair market value or estate offers from active unsold asking prices on 1stDibs, Etsy, or live eBay listings.
+    unless: Preparing Retail Replacement Value (insurance) schedules for irreplaceable gallery items where policy terms explicitly mandate high-overhead retail gallery replacement pricing rather than Fair Market Value.
+    instead: "Pull verified realized auction hammer prices (or eBay Sold/Completed transactions), matching exact condition, provenance, and distinguishing hammer from buyer's premium."
+    why: Active online listings only capture inventory that buyers have rejected at that price, creating a distorted echo chamber that causes dealers to overpay and estates to reject realistic liquidation bids.
+    proof: "Sarasota Antique Buyers and Christie's auction guides note that active 1stDibs and eBay listings exhibit severe survivorship bias of unsold wishful asking prices—e.g., an item listed at $500 active may only clear $35 in actual Sold comps."
+    src: https://sarasotaantiquebuyers.com/how-to-use-ebay-to-appraise-your-antiques/
+  - id: FRAUD-191
+    subdomain: acquisition_field_ops
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: appraiser_art_dealer
+    if: Encountering distressed-traveler parking-lot gold pitches or informal estate-liquidation offers demanding immediate cash without independent testing time.
+    forbid: "NEVER purchase bullion, jewelry, or purported estate lots under rushed parking-lot urgency or 'act now before it sells' dealer pressure."
+    unless: Pre-scheduled on-site estate buyouts at a verified decedent residence where the buyer brings calibrated testing gear and faces zero artificial walk-away deadlines.
+    instead: Walk away immediately from time-pressured informal venues and transact only inside verifiable brick-and-mortar or audited exchanges with full non-destructive testing.
+    why: No rational seller liquidates verifiable bullion below global spot price to a stranger in a parking lot; manufactured time scarcity is specifically engineered to bypass Sigma, ultrasonic, and acid verification.
+    proof: "Precious Metals Refinery and Global Bullion Suppliers fraud alerts document that roadside urgency scams ('stranded without gas/flight money') and high-pressure 'estate liquidation' bait-and-switches substitute brass, copper-nickel, or overpriced private rounds below spot."
+    src: https://preciousmetalsrefinery.com/gold-scams-exposed-how-to-spot-and-avoid-fraud/

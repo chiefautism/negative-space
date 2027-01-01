@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Burnout, Addiction & Habits
 focus: Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 stats:
-  total: 130
+  total: 134
   code_provable: 0
-  informal_only: 130
-  diamond_s3: 21
+  informal_only: 134
+  diamond_s3: 23
 walls:
   - id: MIND-072
     subdomain: suicide_superseding_cause_defense
@@ -204,6 +204,21 @@ walls:
     why: Clients seek care during depressive lows and rarely volunteer past hypomania because elevated productivity felt good; missing subtle Bipolar II risks severe iatrogenic destabilization if treated as unipolar depression
     proof: Clinical diagnostic reviews report Bipolar II disorder is initially missed or misdiagnosed as unipolar depression in roughly 40% of cases, exposing patients to rapid cycling or manic switches on unopposed antidepressants
     src: https://drgabbyfarkas.com/bipolar-ii-disorder-most-misdiagnosed-mood-disorder/
+  - id: MIND-245
+    subdomain: wrist_tendon_load_management
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A player develops dorsal or palmar wrist and forearm pain after a high-APM practice spike and plans to immobilize the wrist in a splint or quit playing until pain hits zero.
+    forbid: NEVER prescribe complete indefinite rest, rigid daytime immobilization braces, or carpal-tunnel assumptions as the primary fix for gamer wrist pain.
+    unless: Player exhibits true median-nerve sensory symptoms (persistent thumb, index, or middle finger numbness or nocturnal tingling), which requires medical nerve evaluation before loading.
+    instead: Screen for true median-nerve numbness versus tendon overload, trim optional ranked volume if pain exceeds 5/10, restore neutral mouse-wrist alignment, and run high-rep progressive tendon loading over 6 to 12 weeks.
+    why: Over 99% of competitive gaming wrist complaints are flexor/extensor tendon capacity overload rather than median nerve entrapment; immobilizing a reactive tendon weakens tissue endurance further so pain rebounds worse upon return to full practice.
+    proof: 1HP esports physical therapists Dr. Matthew Hwu (LA Valiant PT) and Dr. Elliot Smithson report true carpal tunnel syndrome accounts for under 1% of gamer wrist cases they treat, while DiFrancisco-Donoghue et al. (2019, BMJ Open Sport & Exercise Medicine, PMC6350739) found 36% wrist pain and 32% hand pain in 3-10 h/day players with only 2% seeking medical care.
+    src: https://1-hp.org/wrist-tendonitis-treatment/
   - id: MIND-133
     subdomain: bipolar_ii_ssri_misdiagnosis
     tier: A
@@ -237,6 +252,21 @@ walls:
     why: "Binary restraint frames any minor lapse as total failure of the regime (abstinence violation), collapsing perceived efficacy and triggering counterregulatory disinhibition ('what the hell, it is already ruined') that turns a small slip into full behavioral collapse."
     proof: "Polivy & Herman identified the counterregulatory 'what-the-hell' disinhibition effect, showing that dieters governed by rigid restraint spiral into excessive consumption and rule abandonment immediately following a small perceived abstinence violation."
     src: https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2020.00030/full
+  - id: MIND-246
+    subdomain: vod_review_timing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A team exits a tilted scrim stomp or tournament loss and the coach immediately pulls the roster into a multi-hour frame-by-frame critique of every mechanical misplay.
+    forbid: DO NOT run confrontational, exhaustive 40-mistake VOD reviews immediately after an emotionally charged loss or watch replays continuously without pausing.
+    unless: Brief 5-minute between-map tournament triage strictly to adjust one draft priority or veto read before the next map starts.
+    instead: Enforce a post-match cooling-off window, run focused 20-to-45-minute reviews capped at two recurring macro themes, pause on pre-death decision frames, and periodically audit wins to catch lucky mistakes.
+    why: Immediate emotional arousal narrows attention and turns team feedback meetings into defensive blame sessions—accelerating roster burnout—while listing dozens of disconnected errors leaves players unable to retain or fix any single habit.
+    proof: Ahn & Kim (2024, Healthcare, PMC11172082) studied 88 LCK League of Legends pros and identified interpersonal friction during team feedback meetings alongside performance stress (30.7%) and overtraining as core burnout drivers; Insights.gg VOD methodology confirms 20-minute 2-theme decision reviews outperform 3-hour marathons.
+    src: https://insights.gg/blog/what-is-vod-review
   - id: MIND-044
     subdomain: dunning_kruger_mount_stupid_curve
     tier: B
@@ -1127,6 +1157,21 @@ walls:
     why: Unaddressed micro-ruptures fester into silent withdrawal and premature dropout; modeling non-defensive repair strengthens trust and transforms interpersonal friction into corrective clinical data
     proof: Eubanks, Muran, & Safran (2018) meta-analysis of 11 studies (1,314 patients) found successful alliance rupture resolution significantly improved psychotherapy outcomes (r = .29, d = .62, p = .003)
     src: https://pubmed.ncbi.nlm.nih.gov/30335462/
+  - id: MIND-247
+    subdomain: sleep_circadian_readiness
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: Players stay up past 2:00 AM grinding ranked solo queue before competition days, assuming coarse match scores look acceptable despite subjective sleepiness.
+    forbid: DO NOT schedule late-night scrims or permit pre-match midnight-to-dawn solo-queue binges under the belief that muscle memory offsets lost sleep.
+    unless: Planned multi-day circadian phase-shifting protocol supervised prior to an international LAN timezone transition.
+    instead: Anchor consistent sleep onset and wake windows aligned to tournament hours, enforce a pre-sleep ranked cutoff, and monitor objective sleepiness and deep-sleep recovery ahead of stage matches.
+    why: Late-night ranked grinding delays circadian onset and elevates physiological arousal, initiating a self-reinforcing stress loop that degrades non-REM deep sleep recovery and slows next-day tactical reaction speed.
+    proof: Moen et al. (2022, Frontiers in Sports and Active Living, doi:10.3389/fspor.2021.697535) tracked 27 Counter-Strike players across 56 days (1,243 radar-monitored nights) and found better game performance correlated with longer sleep (r = 0.55) and lower NREM respiration stress (r = -0.44), while poor performance triggered fragmented deep sleep the next night.
+    src: https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.697535/full
   - id: MIND-045
     subdomain: bayesian_rationality_order_effects
     tier: B
@@ -1508,3 +1553,18 @@ walls:
     why: "Clients frequently log in from parked cars, hotels, or relatives' homes; dialing 911 from the clinician's office during a dropped-call crisis routes dispatch to the wrong city without a verified street address"
     proof: American Psychiatric Association and APA Telepsychiatry Patient Safety toolkits mandate session-start physical location verification, local emergency numbers, and dropped-call crisis protocols
     src: https://www.psychiatry.org/psychiatrists/practice/telepsychiatry/toolkit/patient-safety-and-emergency-management/
+  - id: MIND-248
+    subdomain: ergonomics_and_break_cadence
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A player practices 5 to 10+ hours daily with their mouse wrist angled laterally or anchored onto a sharp desk edge without standing or stretching breaks.
+    forbid: NEVER ignore radial or ulnar wrist tilt at the mouse or run 5-to-10-hour daily mechanics blocks without neutral-posture checks and scheduled microbreaks.
+    unless: Temporary mid-map tournament play where standing is prohibited, provided full postural reset and forearm mobility are executed immediately during map intervals.
+    instead: Calibrate desk/chair height for neutral straight mouse and keyboard wrists, insert mandatory microbreaks every 30 to 60 minutes, and pair daily screen time with forearm endurance conditioning and aerobic exercise.
+    why: Sustained lateral wrist deviation and static cervical slump compress peripheral tendons and nerves across thousands of daily micro-clicks, turning fixable postural strain into multi-month career-threatening overuse injuries.
+    proof: "Dr. Matthew Hwu (LA Valiant PT, 1HP) documents resolving a pro CS:GO player's pain by correcting lateral mouse-wrist tilt to neutral over a 6-week conditioning window, while DiFrancisco-Donoghue et al. (2019, PMC6350739) reported 56% eye fatigue and 42% neck/back pain in 3-10 h/day players where 40% did zero exercise."
+    src: https://1-hp.org/blog/hpforgamers/wrist-health-in-gaming-la-valiants-physical-therapist-strength-conditioning-coach/

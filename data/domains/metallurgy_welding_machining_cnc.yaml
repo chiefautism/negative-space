@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Metallurgy, Welding & CNC Machining
 focus: Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter
 stats:
-  total: 134
+  total: 152
   code_provable: 16
-  informal_only: 118
-  diamond_s3: 29
+  informal_only: 136
+  diamond_s3: 35
 walls:
   - id: METAL-013
     subdomain: sulfidation_corrosion_metallurgy
@@ -152,6 +152,96 @@ walls:
     why: Loaded aluminum turns the abrasive face into a solid metal-on-metal friction disk; localized thermal expansion plus uneven mass distribution inside a brittle vitrified bond causes explosive wheel failure at 3,600+ RPM.
     proof: "Norton Abrasives & Whitby Abrasives compliance guides: gummy aluminum smears into vitrified wheel pores ('loading'), spiking friction heat and asymmetric imbalance until centrifugal force shatters the wheel."
     src: https://whitbyabrasives.ca/blogs/news/abrasive-safety-and-compliance-speed-ratings-inspection-storage-and-ppe-requirements
+  - id: METAL-191
+    subdomain: ring_sizing_soldering
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: "Resizing or retipping a diamond-set gold ring with a jeweler's torch after polishing or normal customer wear"
+    forbid: NEVER dip dirty diamond-set rings into boric acid fire-coat before torch sizing under the belief that boric acid thermally insulates the stones.
+    unless: Stones are unmounted from the setting prior to soldering or a pulsed laser welder is used strictly on the shank bottom.
+    instead: Ultrasonically clean and steam-degrease the stones until spotless before applying boric acid + denatured alcohol as an oxygen barrier, or isolate the crown in water/laser-weld the shank.
+    why: Boric acid melts into a glassy oxygen barrier rather than a heat shield; if any skin oil, wax, or tripoli remains behind prongs, the glaze seals it against the diamond at 750°C–900°C and carbonizes/etches the facet surface into irreversible white frosting.
+    proof: Master bladesmith/goldsmith James Binnion and Peter Rowe on Ganoksin Orchid confirm boric acid provides zero thermal insulation—it is strictly an oxygen barrier so pure carbon diamonds do not oxidize/burn, while trapped grease or polishing wax sealed under boric acid bakes onto facets and permanently frosts the diamond requiring repolishing.
+    src: https://orchid.ganoksin.com/t/boric-acid-thermal-protection-on-diamonds/36264
+  - id: METAL-192
+    subdomain: pickling_metallurgy
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Retrieving soldered sterling silver or karat gold work from a warm Sparex/sodium bisulfate acid pickle bath
+    forbid: NEVER insert steel tweezers, iron binding wire, or magnetic tools into a used sodium bisulfate pickle pot while silver or gold pieces are submerged.
+    unless: The pickle solution is brand new and has never pickled copper-bearing alloys, though copper tongs remain mandatory shop discipline.
+    instead: Use copper, brass, bamboo, or acid-resistant plastic tongs exclusively, and discard or refresh exhausted blue copper-saturated pickle before reuse.
+    why: Iron sits higher than copper on the electromotive series; touching steel tweezers to silver in copper-laden acid drives electrons into the jewelry piece and electrochemically deposits a stubborn pink-orange copper layer that forces heavy stripping or pickle-plus-peroxide rework.
+    proof: Ganoksin Orchid bench metallurgy postmortems show that once dissolved copper ions accumulate in warm sodium bisulfate pickle, any iron/steel contacting silver or gold creates a galvanic displacement cell that flash-plates metallic copper across the precious metal surface.
+    src: https://orchid.ganoksin.com/t/copper-plating-with-used-pickle/38600
+  - id: METAL-193
+    subdomain: rhodium_electroplating
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Electroplating sterling silver jewelry (92.5% Ag / 7.5% Cu) to give it a bright white tarnish-resistant finish
+    forbid: NEVER immerse bare sterling silver directly into a rhodium electroplating tank without an intermediate barrier strike layer.
+    unless: Using a dedicated disposable pen-plating tip strictly on small accent areas rather than tank-immersing in the main shop rhodium bath.
+    instead: Electroclean, rinse in distilled water, acid-activate, and deposit a nickel or palladium barrier strike layer before entering the rhodium bath, and keep polishing dust isolated from plating beakers.
+    why: Acidic rhodium baths dissolve trace silver and the 7.5% copper in sterling alloys; because rhodium solutions are expensive and cannot be purged of dissolved base-metal ions at the bench, one unbarriered silver batch ruins the entire tank.
+    proof: "Stuller R&D Senior Process Engineer Brett Northcutt warns in Stuller's bench rhodium guide that silver ions slowly leach into rhodium solutions without a nickel or palladium barrier, contaminating the bath and causing cloudy, dull, or peeling finishes on subsequent white-gold runs."
+    src: https://www.stuller.com/benchjeweler/resources/bencharticles/view/questions-about-rhodium-plating-a-bench-jeweler-s-complete-guide/
+  - id: METAL-200
+    subdomain: escapement_lubrication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Oiling balance shock-protection cap jewels (endstones) with Moebius 9010 during mechanical movement reassembly
+    forbid: NEVER flood Incabloc or KIF balance cap jewels beyond two-thirds of the jewel diameter or seat a hole jewel off-center over an over-oiled cap jewel.
+    unless: Large pocket-watch or clock cap jewels with factory oil sinks where manufacturer tech sheets specify exact oiler gauge and drop volume.
+    instead: Apply a centered micro-droplet of Moebius 9010 that expands under the hole jewel to a perfectly round, concentric circle covering 1/2 to 2/3 of the cap jewel diameter; if it forms a smeared crescent or touches the rim, strip, clean, epilame-treat if needed, and re-oil.
+    why: Rookie intuition says extra oil lasts longer, but once the oil meniscus touches the metal chaton shelf or jewel bevel, capillary attraction drains the entire reservoir out of the oil sink, starving the balance pivot and collapsing vertical amplitude.
+    proof: The AWCI CW21 Cap Jewel Preparation standard requires a concentric oil circle between 1/2 and 2/3 of the cap jewel diameter, warning that over-oiling makes the oil contact the jewel edge during shock and wick completely away—leaving a dry pivot that wears and ruins timekeeping.
+    src: https://www.awci.com/watchmaking-excellen/cap-jewel-preparation/
+  - id: METAL-201
+    subdomain: escapement_lubrication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Servicing the Swiss lever pallet stones and escape wheel teeth of a mechanical watch movement
+    forbid: NEVER lubricate pallet-fork impulse stones with thin pivot oil like Moebius 9010 or assemble high-beat Swiss lever escapements without epilame surface treatment.
+    unless: Ultra-low-beat vintage pocket watches or cylinder escapements where a specific maker service bulletin specifies Moebius 941 oil instead of 9415 grease.
+    instead: Clean and dip the escape wheel and pallet fork in epilame (such as Fixodrop) to create an oleophobic molecular fence, then apply Moebius 9415 thixotropic escapement grease sparingly to the pallet impulse faces.
+    why: Each escape-wheel tooth strikes the pallet stone ~432,000 times per day in a 28,800 vph watch; low-viscosity 9010 splatters off on impact and creeps down the pallet arm without epilame, leaving dry sliding friction that slashes amplitude and wears grooves into the impulse faces.
+    proof: "Horopedia's technical encyclopedia on Epilame and Moebius lubrication guides show that unprotected steel/ruby surfaces let thin oil creep away rapidly, whereas an oleophobic epilame film locks thixotropic Moebius 9415 strictly at the pallet impulse zone so it resists escape-wheel impact splatter without migrating."
+    src: https://horopedia.org/epilame/
+  - id: METAL-202
+    subdomain: movement_cleaning
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Cleaning shellac-mounted ruby pallet stones or balance impulse (roller) jewels during movement teardown
+    forbid: NEVER soak or ultrasonically clean a pallet fork or balance roller assembly in isopropyl alcohol, denatured alcohol, or acetone.
+    unless: Intentionally stripping old shellac on a pallet-stone warmer to re-set or replace a chipped pallet stone or roller jewel.
+    instead: Clean the pallet fork and balance roller briefly in pure technical naphtha/heptane or watch-specific ammoniated/non-ammoniated cleaner with cold air drying, avoiding prolonged heated baths.
+    why: Natural shellac is alcohol- and ketone-soluble; even a short rinse in isopropyl alcohol softens the cement so the impulse pin or pallet entry/exit stone shifts fractionally out of alignment—stopping the escapement dead or dropping the stone into the gear train.
+    proof: University of Arizona MMTO horological repair documentation explicitly warns that pallet fork stones and balance roller jewels are bonded with shellac, and alcohol or acetone dissolves shellac and releases the jewels from their seats.
+    src: http://kofa.mmto.arizona.edu/watches/repair/cleaning.html
   - id: METAL-044
     subdomain: co2_laser_back_reflection_resonator
     tier: A
@@ -899,6 +989,51 @@ walls:
     why: Hydrogen cold cracking is silent and delayed; welds pass hot visual inspection, then fracture hours or days later as martensite transformation stresses exceed the hydrogen-embrittled grain boundary strength.
     proof: "TWI Global Job Knowledge #46 & Monoscope cast iron welding guide: rapid cooling traps diffusible hydrogen in brittle martensite/white-iron HAZ under tensile stress, causing delayed cold cracks hours after welding."
     src: https://www.twi-global.com/technical-knowledge/job-knowledge/defects-hydrogen-cracks-in-steels-prevention-and-best-practice-046
+  - id: METAL-194
+    subdomain: ring_sizing_soldering
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Soldering or sizing karat gold rings with hard/plumb gold solder at torch temperatures
+    forbid: NEVER allow lead/tin soft solder or soft-solder-contaminated charcoal blocks, files, or burs anywhere near gold or silver torch soldering work.
+    unless: Repairing pot-metal or costume jewelry strictly at a segregated base-metal bench with dedicated tools.
+    instead: Mechanically grind out any suspected soft-solder repair well past the contaminated margin, dedicate separate files and soldering blocks for non-precious repairs, and use only plumb gold solder.
+    why: At gold-soldering temperatures (~700°C–850°C), molten lead and tin alloy aggressively along gold grain boundaries, forming brittle low-melting phases that pit, eat holes through the shank, and cause the ring to crumble under pliers.
+    proof: Bench jewelers on Ganoksin Orchid document that even trace lead or tin from soft-solder repairs causes severe pitting and intergranular cracking across 10k and 14k gold solder joints as soon as torch heat is applied.
+    src: https://orchid.ganoksin.com/t/pitting-in-solder-joints/18255
+  - id: METAL-203
+    subdomain: mainspring_barrel
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Lubricating the inner barrel wall of a self-winding mechanical movement equipped with a sliding-bridle mainspring
+    forbid: "NEVER apply general mainspring coil grease (Moebius 8200) or the wrong barrel-wall grease onto an automatic watch's slipping-bridle mainspring barrel drum."
+    unless: Manual-wind movements with fixed T-end/hooked mainsprings that do not slip against the barrel wall.
+    instead: Match the barrel wall grease to the movement design—using Moebius 8217 (Glissalube 20) as universal automatic braking grease, or Moebius 8212 for aluminum barrels and 8213 for brass barrels—and keep coil grease separate.
+    why: An automatic mainspring relies on controlled bridle-to-wall friction to slip at full torque without snapping; overly slick grease causes premature slip that halves power reserve and starves amplitude, while overly stiff grease locks the bridle and shears automatic winding wheels.
+    proof: "Boley's Moebius Glissalube technical specification distinguishes Moebius 8212 (red soft grease for aluminum barrels), 8213 (orange hard grease for brass barrels), and 8217 (Glissalube 20 soft anti-slip braking grease) engineered to deliver calibrated bridle adhesion without premature slipping or binding."
+    src: https://boley.de/en/shop/3640.moebius-glissalube-8212-8213-8217/581630.grease
+  - id: METAL-208
+    subdomain: vintage_lume_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Opening and servicing vintage mechanical watches manufactured between the 1910s and mid-1960s with aged brown/tan/flaking luminous plots
+    forbid: NEVER dry-brush, scrape dry, or blow compressed air across pre-mid-1960s luminous watch dials and hands suspected of containing Radium-226 paint.
+    unless: Confirmed post-1990s Super-LumiNova (strontium aluminate) dials or verified non-radioactive replacement dials tested negative with a sensitive alpha/beta/gamma survey meter.
+    instead: Screen with a Geiger/scintillation meter before opening, work under localized HEPA containment or wet-stabilize flaking lume with binder/water rather than dry brushing, and never share ultrasonic baths with unverified radium dust.
+    why: "Intact crystals block alpha particles on the wrist, creating false confidence; once un-cased, dry air blasts aerosolize insoluble Radium-226 oxide dust onto the bench, into the watchmaker's lungs, and into shared cleaning solutions."
+    proof: "WatchScanning's technical brief on Radium Watch Dials notes that Radium-226 has a ~1,600-year half-life—meaning dead glow reflects degraded zinc-sulfide phosphor, not decayed radium—so opening a case and disturbing or inhaling flaking dial paint dust poses an internal alpha-radiation hazard."
+    src: https://www.watchscanning.com/guides/radium-watch-dials/
   - id: METAL-045
     subdomain: laser_cutting_aluminum_oxygen_assist
     tier: A
@@ -1480,6 +1615,81 @@ walls:
     why: "Torch cup shielding only protects the weld face; the molten underside pulls chromium out of the alloy matrix to form brittle, porous cauliflower-like oxide ('sugaring') that ruins fatigue life and sanitary cleanability."
     proof: "ArcLabs technical guide & TWI Global metallurgy references: unpurged hot stainless root reacts with atmospheric O2 to grow porous chromium-oxide 'sugaring' that depletes chromium and triggers corrosion cracking."
     src: https://arclabs.edu/back-purging-stainless-steel-titanium/
+  - id: METAL-197
+    subdomain: ring_sizing_soldering
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Sizing or retipping a ring set with amethyst or irradiation-colored quartz gemstones
+    forbid: NEVER torch-size a ring containing mounted amethyst while relying solely on heat-shield paste around the head.
+    unless: Laser welding the opposite side of a heavy shank in short pulses where the setting remains cool to bare touch.
+    instead: Unset the amethyst completely before applying torch heat, or perform the shank weld with a precision pulsed laser welder while monitoring stone temperature.
+    why: "Gold and silver shanks conduct heat rapidly into the prongs/bezel under a torch, exceeding the ~300°C–500°C thermal bleaching threshold of amethyst's Fe3+/irradiation color centers and permanently turning purple stones colorless, milky, or pale citrine."
+    proof: Bench case reports on Ganoksin Orchid record amethyst turning completely clear/colorless during a routine repair even when heavily coated in commercial heat-shield paste, because quartz color centers bleach or shift to yellow/green under conducted torch heat.
+    src: https://orchid.ganoksin.com/t/amethyst/16307
+  - id: METAL-198
+    subdomain: ring_sizing_soldering
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Resizing, prong-repairing, or cleaning a piece set with tanzanite (zoisite)
+    forbid: NEVER expose mounted tanzanite to direct/indirect torch heat, hot pickle baths, ultrasonic cleaners, steam, or rapid quenching.
+    unless: Cold laser welding on the far shank when the head is thermally isolated and never heated or quenched.
+    instead: Pull the tanzanite from the mounting before any thermal or acid work, clean solely with warm soapy water, and allow metal work to air-cool slowly.
+    why: "Zoisite's anisotropic thermal expansion across its cleavage plane causes sharp internal shear stresses during uneven heating or quenching, splitting the stone cleanly in two even when the torch flame never touches the facets."
+    proof: The GIA Tanzanite Care and Cleaning Guide warns that tanzanite ranks 6–7 on the Mohs scale with fair-to-poor toughness and distinct cleavage, making it prone to cleaving or shattering under sudden temperature changes, ultrasonic vibration, or steam.
+    src: https://www.gia.edu/tanzanite-care-cleaning
+  - id: METAL-199
+    subdomain: platinum_soldering
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Soldering or finishing cast 95/5 Platinum-Cobalt heads, shanks, or assembled mountings
+    forbid: NEVER leave residual firecoat on 95/5 Platinum-Cobalt (Pt-Co) components before soldering or attempt to polish away cobalt scale with dirty steel-contaminated tools.
+    unless: Working with non-cobalt Platinum-Ruthenium (95/5 Pt-Ru) or Platinum-Iridium (90/10 Pt-Ir) alloys, though tool isolation against steel contamination still applies.
+    instead: Remove all prior firecoat before soldering, firecoat and mildly heat then pickle to strip dark spotty cobalt oxidation afterward, and isolate non-steel platinum tools from ferromagnetic Pt-Co work.
+    why: Unlike pure platinum, the 5% cobalt alloy oxidizes under torch air into dark spotty scale and is mildly ferromagnetic, picking up bench steel swarf that causes pitting during subsequent torch passes.
+    proof: "GIA's Quality Assurance Benchmark on Platinum Cobalt Oxidation Removal documents that Pt-Co develops dark, spotty oxidation during soldering that requires firecoat, mild heat, and pickling to remove—and explicitly warns that wear-time defects occur if firecoat is left unremoved prior to soldering."
+    src: https://www.gia.edu/quality-assurance-benchmark/platinum-cobalt-oxidation-removal
+  - id: METAL-205
+    subdomain: hairspring_handling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Truing, centering, unhooked-stud servicing, or handling a balance wheel and hairspring assembly on the bench
+    forbid: NEVER touch or adjust a mechanical watch hairspring with un-demagnetized carbon-steel tweezers.
+    unless: Using verified non-magnetic silicon or Nivaflex/brass tweezers, though keeping a demagnetized bench remains mandatory because steel tools still physically snatch nearby steel shock springs and screws.
+    instead: "Use dedicated non-magnetic brass, bronze, titanium, or antimagnetic austenitic tweezers (e.g., Dumont antimagnetic #5), and verify tools on a Greiner Magnotest or pass them through a demagnetizer before touching the balance."
+    why: "Even weak residual magnetism in a #5 steel tweezer tip pulls 0.03 mm hairspring coils off-center or bonds adjacent coils together, instantly halving effective spring length and causing the watch to gain minutes or hours per day."
+    proof: Swiss watch-tool vendor specifications for Dumont antimagnetic tweezers and Greiner Magnotest II / Antimag II demagnetizers exist specifically because magnetized steel tools magnetize ferrous hairsprings and pull fragile coils out of flat or together.
+    src: https://www.watch-tools.de/tools/tweezers.php
+  - id: METAL-207
+    subdomain: calendar_keyless_works
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Testing calendar indexing, setting the date after reassembly, or demonstrating a serviced date-complication watch to a customer
+    forbid: NEVER actuate the quick-set date corrector while a mechanical watch displays between 8:00 PM and 4:00 AM (or 9 PM–3 AM on standard calibers).
+    unless: Calibers explicitly engineered with a decoupled/cam-protected quick-set date mechanism (such as modern Rolex Cal. 3135/3235) where the manufacturer manual permits midnight quick-setting.
+    instead: Advance the hands forward in time-setting mode down to 6:00 AM/PM (clear of the midnight engagement arc) before engaging the quick-set date position, then set the exact time forward.
+    why: During the pre-midnight wind-up, the date-driving finger rests inside the date-ring teeth under jumper spring tension; snapping the quick-set corrector drives the ring sideways against that locked finger and shears teeth off brass or delrin calendar wheels.
+    proof: "WatchScanning's calendar danger-zone technical guide explains that date-driving gears mesh with the date wheel between roughly 8 PM and 4 AM (10 PM–2 AM on some calibers, 9 PM–3 AM standard), so forcing quick-set during engagement chips teeth off the date-driving wheel."
+    src: https://www.watchscanning.com/guides/watch-date-change-danger-zone/
   - id: METAL-185
     subdomain: rotating_spindle_entanglement
     tier: S
@@ -1540,6 +1750,51 @@ walls:
     why: Walking away or reaching for gears while a T-key rests in the chuck relies on memory under distraction; spring-loaded keys help, but muscle-memory discipline of never releasing the key until racked eliminates the projectile hazard.
     proof: "Hobby-Machinist safety documentation & OSHA 1910.212 machine-guarding standards: a forgotten 1–3 lb steel T-key turns into a ballistic projectile or rotating flail on spindle start, causing severe facial and chest trauma."
     src: https://www.hobby-machinist.com/threads/dont-leave-the-key-in-the-lathe-chuck.65163/page-7
+  - id: METAL-195
+    subdomain: gemstone_cleaning
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Cleaning emerald-set rings, earrings, or pendants before or after bench inspection and polishing
+    forbid: NEVER place natural emeralds into an ultrasonic cleaner or blast them with a high-pressure steam cleaner.
+    unless: None; even unenhanced lab-grown beryl should be screened thoroughly before any mechanical agitation because hidden inclusions still propagate under cavitation.
+    instead: Clean gently with lukewarm mild soapy water and a soft brush, dry immediately with a lint-free cloth, and inspect fissures under 10x loupe before touching settings.
+    why: Ultrasonic shockwaves propagate existing cleavage/fracture planes in Mohs 7.5–8 emerald (fair-to-good toughness), while steam heat expands or flushes out clarity fillers, turning a vivid green stone milky and fractured within seconds.
+    proof: The GIA Emerald Care and Cleaning Guide notes that 90 percent or more of fashioned natural emeralds contain oil-, resin-, or polymer-filled surface-reaching fractures; ultrasonic cavitation weakens fractured stones and hot steam sweats oil or unhardened resin out of the fissures.
+    src: https://www.gia.edu/emerald-care-cleaning
+  - id: METAL-196
+    subdomain: gemstone_cleaning
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bench_jeweler
+    if: Intake cleaning or post-polish cleanup of jewelry set with opals, pearls, or turquoise
+    forbid: NEVER immerse opals, pearls, or turquoise in ultrasonic baths, steam cleaners, chemical dips, or prolonged hot soaks.
+    unless: None for mounted organic/hydrous gems; unset metal mountings may be ultrasonically cleaned before setting.
+    instead: Clean solely with warm soapy water and a soft cloth or unused makeup brush, keep pearls dry on silk stringing, and verify wax/resin/plastic stabilization before any polishing.
+    why: Opals hold trapped water that flashes or expands into crazing networks under thermal shock, and porous pearls/turquoise absorb detergent and solvents that delaminate nacre or leach stabilizing wax and dye.
+    proof: GIA care standards document that opal (Mohs 5–6.5, very poor to fair toughness) suffers internal fracturing and crazing from heat or sudden temperature shifts and may contain oil/wax/plastic/sugar/smoke treatments, while pearl (Mohs 2.5) dehydrates and cracks nacre under heat and turquoise (Mohs 5–6) discolors or strips surface treatments.
+    src: https://www.gia.edu/opal-care-cleaning
+  - id: METAL-204
+    subdomain: movement_cleaning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: "Cleaning a customer's mechanical or vintage watch case and movement prior to inspection or repair"
+    forbid: NEVER submerge an assembled watch movement or an un-stripped watch case containing its crystal and rubber gaskets in an ultrasonic cleaner.
+    unless: Cleaning bare detached solid stainless-steel or titanium bracelets, or completely stripped solid metal case mid-parts with zero seals or crystals fitted.
+    instead: Detach the bracelet to clean it separately, fully remove the movement, dial, hands, crystal, and all case/crown gaskets before putting the bare metal case into the ultrasonic tank, and clean the movement only after complete disassembly in parts baskets.
+    why: Cavitation micro-jets drive aqueous detergent past aged crystal/caseback seals into the dial and plates while washing away pivot oils and leaving moisture trapped inside the mainspring barrel and keyless works.
+    proof: "Watch Repair Station's ultrasonic safety guide documents that ultrasonic cavitation strips lubricants from assembled movement pivots, forces suspended grime deeper into jewel clearances, degrades rubber gaskets, and shatters adhesive-set crystals."
+    src: https://watchrepairstation.co.uk/2026/08/05/ultrasonic-cleaning-watches/
   - id: METAL-187
     subdomain: metallurgical_cross_contamination
     tier: A
@@ -1570,3 +1825,18 @@ walls:
     why: Steel melts near 1,500°C while zinc vaporizes at 907°C, instantly aerosolizing ultrafine zinc-oxide smoke that penetrates deep alveoli and triggers severe systemic flu-like inflammation hours after leaving the shop.
     proof: "Canadian Metalworking & OSHA fume control guides: zinc boils at 907°C under the arc, generating dense zinc-oxide fumes that cause acute Metal Fume Fever ('galvie flu'—fever, chills, nausea 4–12 hours post-exposure)."
     src: https://www.canadianmetalworking.com/canadianfabricatingandwelding/article/welding/getting-the-fumes-out
+  - id: METAL-206
+    subdomain: dial_hand_handling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: watchmaker
+    if: Uncasing a movement, pulling or pressing hands, changing a quartz battery, or handling brushed/lacquered dials and rhodium-plated bridges
+    forbid: NEVER touch watch dials, hands, movement bridges, or brass plates with bare fingers—even immediately after washing and drying your hands.
+    unless: Handling only the exterior of a sealed steel bracelet or caseback prior to opening.
+    instead: Wear powder-free, anti-static latex or nitrile finger cots (or cleanroom gloves) for all internal handling, and lift dials/hands exclusively with dial protectors and broad brass/plastic-tipped tweezers.
+    why: Eccrine sweat salts and fatty acids slowly etch into clear dial lacquer and oxidize gilt prints or thermally blued steel hands, leaving permanent ghost fingerprints that only appear weeks after the watch leaves the bench.
+    proof: "Caliber Corner's watchmaking workshop guide highlights that human fingertips begin secreting skin oils immediately after a scrub and dry, transferring acidic fingerprints onto dials, hands, and movement surfaces even during a 5-minute battery swap."
+    src: https://calibercorner.com/finger-cots-for-watchmaking/

@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: GPU Kernels, HPC & ML Infra
 focus: Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption
 stats:
-  total: 117
-  code_provable: 78
+  total: 119
+  code_provable: 80
   informal_only: 39
-  diamond_s3: 22
+  diamond_s3: 23
 walls:
   - id: HPC-009
     subdomain: gpu_quantized_arithmetic
@@ -56,6 +56,22 @@ walls:
     why: Kernel constants EXP_1, EXP_5, and EXP_15 in include/linux/sched/loadavg.h compute exponentially-damped moving sums of 5-second samples, so historical load lingers well beyond 1, 5, and 15 minutes and a single-threaded CPU-bound loop starting from idle reaches only ~0.62 at the 1-minute mark.
     proof: "Brendan Gregg's \"Linux Load Averages: Solving the Mystery\", citing include/linux/sched/loadavg.h (EXP_1=1884, EXP_5=2014, EXP_15=2037) and an empirical idle-to-1-thread experiment reaching ~0.62 after 60 seconds."
     src: https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html
+  - id: HPC-147
+    subdomain: gradient_accumulation_scaling
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: ml_data_scientist
+    if: Training causal LLMs with gradient accumulation (>1 step) or multi-GPU DDP on variable-length sequences masked with pad_token / -100 ignore_index labels
+    forbid: NEVER average per-micro-batch mean cross-entropy losses across gradient accumulation steps or DDP ranks when sequences have variable padding or ignored (-100) tokens.
+    unless: Fixed-length batches with zero padding/ignored tokens (e.g., dense pretraining packing where every single micro-batch has identical active token count).
+    instead: Sum raw un-averaged token cross-entropy losses across all accumulation steps and DDP ranks, count total active non-ignored tokens globally, and divide by that global active token sum before optimizer step (or enable packed sequences).
+    why: Dividing each micro-batch mean loss by K equalizes gradients of sparse 2-token micro-batches and dense 128-token micro-batches, skewing optimization toward short fragments and breaking batch-size equivalence.
+    proof: "Unsloth and Hugging Face Trainer's 2024 gradient-accumulation audit proved naive mean-of-means scaling gave a 2-token micro-batch equal gradient weight to a 128-token micro-batch, inflating final loss vs true full-batch training."
+    src: https://unsloth.ai/blog/gradient
   - id: HPC-007
     subdomain: gpu_memory_subsystem_architecture
     tier: S
@@ -1109,6 +1125,22 @@ walls:
     why: "Unlike SGLang RadixAttention's token-granular radix tree, vLLM APC hashes fixed 16-token blocks via cumulative prefix hashes. A single inserted or modified token inside a block shifts all subsequent 16-token block boundaries, causing total hash-miss cascade across the entire shared suffix."
     proof: "LLM-Academy (Dec 2026, based on vLLM APC docs, SGLang RadixAttention, and KVFlow arXiv:2507.07400) contrasted vLLM's exact block_size=16 hash matching against SGLang's token-level radix splitting and showed workflow-aware caching yields up to 1.83x speedup."
     src: https://llm-academy.dev/optimization/prefix-caching/
+  - id: HPC-148
+    subdomain: mixed_precision_stability
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: ml_data_scientist
+    if: Training or fine-tuning deep transformers in bfloat16 where activations, attention logits, or optimizer accumulations span wide dynamic ranges
+    forbid: NEVER run BF16 mixed-precision training without keeping Softmax, LayerNorm/RMSNorm, and loss reductions in FP32 and wiring global grad-norm clipping plus NaN/Inf watchdogs.
+    unless: Shallow or non-iterative single-pass inference models whose numeric range is statically verified and bounded without backward weight updates.
+    instead: Keep master weights and normalization/softmax/loss reductions in FP32 inside autocast, enforce tight clip_grad_norm_ (e.g., max_norm=1.0), and log per-step global grad_norm with immediate halt-and-checkpoint-inspect triggers on spikes.
+    why: "BF16 matches FP32's 8-bit exponent so it rarely underflows loudly like FP16, but its coarse 7-bit mantissa accumulates rounding drift in reductions and small weight updates until gradient norms explode into NaN."
+    proof: "GigaGPU and PyTorch mixed-precision postmortems document BF16's 7-bit mantissa (vs 23-bit FP32) causing catastrophic cancellation in reductions and LayerNorm variances, spiking grad norms and permanently poisoning FP32 master weights with NaNs."
+    src: https://gigagpu.com/mixed-precision-bf16-vs-fp16-training/
   - id: HPC-039
     subdomain: cpu_fleet_sdc_observability
     tier: A

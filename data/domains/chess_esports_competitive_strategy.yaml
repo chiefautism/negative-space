@@ -3,10 +3,10 @@ pillar: 04-strategy-and-institutions
 title: Chess, Esports & Competitive Play
 focus: Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep
 stats:
-  total: 41
+  total: 54
   code_provable: 14
-  informal_only: 27
-  diamond_s3: 13
+  informal_only: 40
+  diamond_s3: 18
 walls:
   - id: CHESS-053
     subdomain: fide_game_length_bounds
@@ -145,6 +145,51 @@ walls:
     why: "The asymmetric ANY-nerf / ALL-buff ratchet creates a one-way 'pro-play jail' where pro-coordinated utility keeps triggering nerfs that gut solo-queue viability without ever qualifying for compensating buffs until the kit is mechanically reworked."
     proof: "Riot Games' Champion Balance Framework (2019) defines a champion as overpowered if it crosses the top threshold for ANY of four audiences (Average, Skilled, Elite, Pro 80-90% Presence) while requiring ALL audiences below bottom thresholds (49% WR / 5% Presence) to count as underpowered, leaving pro-skewed kits exposed to repeated nerfs at sub-50% solo-queue win rates."
     src: https://www.leagueoflegends.com/en-au/news/dev/dev-champion-balance-framework/
+  - id: CHESS-134
+    subdomain: ranked_grind_hygiene
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A competitive player finishes an intense multi-hour FPS or MOBA block feeling warmed up and faster, and wants to keep grinding ranked solo-queue without breaks.
+    forbid: DO NOT keep queuing consecutive ranked matches or scrims simply because your reaction speed feels heightened after a long session.
+    unless: Scheduled official tournament best-of-5 series with fixed stage rules, where brief physiological resets between maps replace full block breaks.
+    instead: Enforce mandatory off-screen breaks between blocks, cap continuous high-intensity play, and end ranked sessions immediately when unforced impulse errors or over-peeks appear.
+    why: Sympathetic arousal elevates systolic blood pressure and raw click speed, creating a false sensation of sharpness while simultaneously degrading executive accuracy and impulse inhibition—causing players to over-peek and throw winnable rounds.
+    proof: Sousa et al. (2020), NYIT Center for eSports Medicine (Frontiers in Psychology, doi:10.3389/fpsyg.2020.01030), tested FPS and MOBA players pre/post discrete gaming sessions and measured significant increases in systolic blood pressure and speed paired with decreases in accuracy and inhibitory control.
+    src: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.01030/full
+  - id: CHESS-135
+    subdomain: scrim_discipline
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A roster gets stomped early in a 90-to-120-minute scheduled scrim block and players ask to remake the map or start ego-challenging 1v1s to salvage scoreboard pride.
+    forbid: "NEVER allow players to reset a losing scrim lobby early or abandon the block's tactical focus to chase ego duels and scrim win-rate."
+    unless: Unplayable server crash, routing packet-loss failure, or a mutually agreed short micro-drill restart specifically practicing opening pistol/level-1 setups.
+    instead: Set one explicit tactical focus per scrim block (such as post-miss rotations or default setups), play out full losing blocks without resetting, and log a 1-page review doc of what broke.
+    why: Winning unfocused scrims hides structural weaknesses and breeds scrim-god complacency that collapses on stage, whereas repeatedly playing out deficits against the exact look beating you exposes the rotation or utility flaw opponents will exploit.
+    proof: Nameless Esports 2026 competitive scrim protocol mandates 2-3 weekly 90-120 minute single-focus blocks, explicit no-reset discipline through repeated losses, and a 1-page shared review doc—noting 10 minutes of structured notes doubles the value of two hours of scrims.
+    src: https://www.namelessesports.com/news/how-to-scrim-esports-practice-routine
+  - id: CHESS-140
+    subdomain: postmortem_engine_discipline
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A player finishes a rapid or classical game and immediately launches Stockfish or clicks automated Game Review to scan blunder icons and top computer arrows.
+    forbid: NEVER turn on Stockfish or automated game-review accuracy graphs before completing an unassisted manual postmortem of your critical turning points.
+    unless: Quickly verifying a single concrete forced checkmate or one-move mouse-slip at the end of a casual 1-minute bullet session with no strategic turning points.
+    instead: "Select the 2 to 3 turning points where you spent time or felt uncertain, write down your in-game thoughts, candidate moves, and verdict without any engine (e.g., Studer's 3-Why Method), then verify blind spots with Stockfish last."
+    why: Engines expose what lost evaluation in milliseconds—often via inhuman multi-move tactical refutations—without explaining why your thinking failed, creating cognitive outsourcing that erodes independent over-the-board judgment.
+    proof: "GM Noel Studer's 3-Why Method (documented in MattPlaysChess's 30-day audit), GM Jacob Aagaard, GM RB Ramesh, and Mark Dvoretsky all mandate engine-free manual postmortem of turning points first to diagnose human thought-process errors rather than accuracy scores."
+    src: https://mattplayschess.com/the-game-review-habit-that-finally-stuck/
   - id: CHESS-050
     subdomain: retrograde_legality_deduction
     tier: A
@@ -157,6 +202,36 @@ walls:
     why: In retrograde state space, squares or diagonals blocked in the terminal position may have been vacated earlier by captures, retreats, or un-promotions; assuming static present obstructions held permanently prunes valid legal pathways and yields false impossibility proofs.
     proof: "RetroChessBench: A Benchmark for Reconstructing and Proving Chess Histories (arXiv:2610.39341v1): failure-mode analysis shows frontier solvers repeatedly reject legal chess histories by misclassifying temporary piece obstructions as permanent."
     src: http://arxiv.org/abs/2610.39341v1
+  - id: CHESS-141
+    subdomain: calculation_tree_discipline
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A tournament player calculates a sharp middlegame complication by trying to read each candidate branch once to the end without ever revisiting the root position.
+    forbid: "DO NOT enforce Kotov's rigid single-pass, no-backtracking tree calculation when comparing complex tactical alternatives in practical games."
+    unless: Linear forcing check-capture sequences where the opponent has only one or two legal replies per ply and returning to the root wastes clock.
+    instead: List all plausible candidate moves upfront before calculating, eliminate clear tactical refutations by exclusion, compare surviving moves side-by-side, and return freely to the root to verify quiet prophylactic replies.
+    why: Human working memory decays during deep single passes; forbidding yourself from returning to the root causes severe time burn and leads players to overlook simple intermediate defensive moves or overlooked root candidate moves.
+    proof: "Chessable Science Team's April 2024 Candidate Moves research paper and trainers Mark Dvoretsky and GM Jacob Aagaard demonstrate that Kotov's strict single-pass tree exceeds human working memory and misses root-level defensive resources, favoring iterative comparison and exclusion."
+    src: https://www.chessable.com/blog/wp-content/uploads/2024/04/Candidate-Moves-Research-Paper-final-version-April-15-2024-Chessable-science-team.pdf
+  - id: CHESS-145
+    subdomain: endgame_conversion_practice
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A student reviews Lucena or Philidor rook endgames passively in a book or SRS deck and assumes they can convert winning endgames in hour 4 of a tournament game.
+    forbid: DO NOT end endgame preparation at passive recognition of textbook diagrams without playing messy practical endgames out against full resistance.
+    unless: Early beginners under 1000 Elo who still need basic checkmate geometries and elementary king-and-pawn opposition rules before practical sparring.
+    instead: "Pair endgame study manuals with active 'playing out' sessions from real tournament endgames against a sparring partner or max-defense engine until conversion technique holds under clock pressure."
+    why: Clean textbook positions omit the move-by-move defensive traps, zugzwang nuances, and calculation precision required when fatigued late in a game—causing even strong masters to spoil winning technical advantages.
+    proof: "Mark Dvoretsky's Chess Lessons ('Playing Out' method, testing Smyslov-Kuzminykh Leningrad 1951 on strong Grandmasters) showed that out of several GMs given the same practical endgame to play out against him, only GM Vadim Zviagintsev converted accurately while all others erred."
+    src: https://www.chessable.com/blog/mark-dvoretskys-chess-lessons/
   - id: CHESS-123
     subdomain: complexity_management
     tier: S
@@ -190,6 +265,51 @@ walls:
     why: Nerfing top characters while systemic multipliers remain overtuned simply rotates dominance to the next-best vessel in the same class; meta diversity only recovers when the systemic bottleneck itself is nerfed or retimed.
     proof: "Riot Games' Champion Balance Framework (2019) documents how overtuned systemic content dictates champion selection regardless of kit tuning, requiring direct nerfing of Ardent Censer (to break mandatory enchanter drafts) and shifting Rift Scuttler spawn timers (to reopen jungle champion diversity)."
     src: https://www.leagueoflegends.com/en-au/news/dev/dev-champion-balance-framework/
+  - id: CHESS-136
+    subdomain: voice_comms_hierarchy
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A match enters a mid-round execute or 1vX clutch and eliminated teammates start shouting directional advice, positioning guesses, or post-death frustration over voice comms.
+    forbid: DO NOT allow eliminated players to backseat-coach surviving teammates or let multiple non-IGL voices call competing macro pivots during live rounds.
+    unless: Pre-designated secondary support caller relaying a single urgent flank or enemy ultimate cooldown that the IGL cannot observe, followed immediately by silence.
+    instead: Enforce a strict dead-player protocol of one concise damage/location note followed by silence, compress callouts to 3-to-5 word brevity cues, and route macro pivots solely through the IGL.
+    why: "Simultaneous voice clutter and backseat micro-management saturate a surviving player's working memory and drown out critical audio cues like footsteps or reloads, causing fatal hesitation in clutch timings."
+    proof: "EsportsZone tactical communication guidelines (citing FaZe Clan CS2 IGL karrigan's voice-clarity principles) document that IGL comms hierarchy, brevity-first cues ('Rotate B, Sage no wall'), and dead-player silence preserve decision clarity in clutch moments."
+    src: https://esportszone.uk/st-communication-verbal-and-non-verbal/
+  - id: CHESS-139
+    subdomain: opening_preparation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A sub-master student spends the bulk of their weekly study drilling 15-to-20-move Stockfish opening trees in spaced-repetition decks without knowing the resulting middlegame plans.
+    forbid: DO NOT memorize computer-evaluated opening move orders beyond move 8 to 10 before mastering the resulting middlegame pawn structures and breaks.
+    unless: "2300+ FIDE / Grandmaster tournament preparation targeting a forced tactical novelty against a specific opponent's known mainline repertoire."
+    instead: "Study 10 to 15 annotated model grandmaster games in your opening's core pawn structures (such as IQP or Carlsbad), learn the thematic pawn breaks and piece reroutes first, and trim deep lines to sidelines you actually face."
+    why: Club and candidate-master opponents deviate from engine main lines early; pure move-order memorization leaves players stranded on move 7, whereas structural pawn-break plans generate strong moves organically in unfamiliar positions.
+    proof: "GM Noel Studer's 'Chess Opening Epidemic' framework (reviewed on Mindcreaser) and ChessDojo Senseis note sub-2000 players routinely collapse immediately once opponents deviate on move 4-6 because rote line memory gives zero guidance outside book."
+    src: https://mindcreaser.com/2023/03/25/course-review-next-level-training-by-noel-studer/
+  - id: CHESS-142
+    subdomain: blunder_check_protocol
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A player spots an attractive attacking or developing move, checks that it creates a threat, and plays it planning to deal with whatever the opponent replies next turn.
+    forbid: DO NOT touch or submit a move until you have verified your candidate move neutralizes every opponent check, capture, and direct threat in reply.
+    unless: Acute time scramble under 30 seconds without increment where survival relies on rapid pattern intuition rather than full candidate scans.
+    instead: "Execute Dan Heisman's Real Chess safety scan across every opponent check, capture, and threat before finalizing a candidate, then perform a 5-second Sanity Check after writing the move down before touching the piece."
+    why: Playing Hope Chess turns every tactical turn into a gamble; a single overlooked intermediate check or undefended piece instantly forfeits hours of positional advantage.
+    proof: "NM Dan Heisman's Thought Process Principles ('Finding Safe Moves' / 'Is Your Move Safe?') identify 'Hope Chess'—moving before checking opponent forcing replies—as the primary thought-process flaw capping amateur players below 1700 Elo."
+    src: https://www.danheisman.com/thought-process-principles.html
   - id: CHESS-043
     subdomain: chess_engine_lognormal_time_allocation
     tier: A
@@ -363,6 +483,51 @@ walls:
     why: "As players accumulate games over the first month, natural mastery gains stack on top of the inflated baseline, converting intended 'training wheels' into multi-patch dominance followed by whiplash nerfs and distorted kit expectations."
     proof: "Riot Games' Summoner's Rift Balance Blog Collection (2021) reported serious drawbacks from releasing new champions and VGUs slightly strong as training wheels, prompting a 2020 policy shift starting with the Fiddlesticks update to release champions at their estimated long-term balance state."
     src: https://www.leagueoflegends.com/en-au/news/dev/balance-blog-collection/
+  - id: CHESS-137
+    subdomain: solo_queue_deprogramming
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: High-MMR solo-queue recruits bring ranked-grind habits into team scrims by taking isolated 1v1 ego peeks, hoarding utility, or ignoring synchronized timing windows.
+    forbid: DO NOT judge team scrim performance by individual K/D scoreboard stats or permit uncalled solo-queue hero-plays during structured practice blocks.
+    unless: Explicit IGL-called isolation duel or split-push side-lane pressure designed to punish a scouted opponent rotation.
+    instead: Keep individual mechanics drills on separate personal schedules, grade scrims on space creation, trade-fragging, and win-condition execution, and correct uncalled isolation fights even when they succeed mechanically.
+    why: Solo queue rewards exploiting disorganized strangers with high-variance duels, whereas coordinated pro opponents punish uncalled hero peeks with instant crossfires and snowballed map control—turning ranked stars into bracket liabilities.
+    proof: Nameless Esports practice architecture and Dignitas coaching frameworks separate individual mechanics time from costly 5-player scrim time, documenting that teams evaluating structure and loss-review consistency climb on a slope while ranked-grind teams plateau.
+    src: https://www.namelessesports.com/news/how-to-scrim-esports-practice-routine
+  - id: CHESS-143
+    subdomain: tactical_calculation_training
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: An improving tournament player spends their tactics block grinding 3-minute Puzzle Rush runs or clicking engine hints after 60 seconds on hard positions.
+    forbid: DO NOT treat 30-second speed-puzzle streaks or hint-assisted online puzzle clicking as deep calculation training for classical chess.
+    unless: Short 5-minute tactical alertness warm-up immediately before an over-the-board blitz or rapid tournament round.
+    instead: Limit speed puzzles to a 5-to-10-minute System-1 pattern warm-up, then spend 15 to 30 minutes per complex GM position on a physical board without hints (the Aagaard Puzzle Method) until visualizing the full variation.
+    why: Speed puzzles only tune fast pattern recognition (System 1) on positions guaranteed to hold a trick, whereas classical games demand System-2 mental stamina to calculate five moves deep in messy positions with no obvious motif.
+    proof: "ChessDojo's 2026 Aagaard Puzzle Method guide (adapted from GM Jacob Aagaard's Grandmaster Preparation series) prescribes 15-30 minutes of distraction-free analog board calculation per human-GM position, warning rapid online puzzle dopamine loops fail to build tournament stamina."
+    src: https://www.chessdojo.club/blog/dojo-blog/aagaard-puzzle-method
+  - id: CHESS-144
+    subdomain: speed_chess_autopilot
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A player loses two blitz or bullet games on tilt and queues 20 more speed games trying to win back lost rating while calling the hours chess practice.
+    forbid: DO NOT count tilted bullet or 3+0 blitz binges as serious training or queue another speed game immediately after two emotional losses.
+    unless: 2400+ titled players running disciplined themed training-blitz blocks specifically to test fresh opening reactions followed by immediate structured review.
+    instead: Enforce a hard stop after two consecutive tilted losses, shift weekly game volume into slow rapid or classical time controls (15+10 to 90+30), and log recurring error patterns in a weekly blunder audit.
+    why: "Bullet and blitz reward flag-saving, cheap traps, and first-impulse guessing, actively rewiring the player's brain away from disciplined candidate-move calculation when classical pressure arrives."
+    proof: "ChessDojo Senseis and GM Noel Studer's Next Level Training curriculum (Mindcreaser review) document that high-volume blitz and bullet reinforce impulsive autopilot habits and erode classical calculation, whereas slow games paired with categorized error logs drive durable rating gains."
+    src: https://mindcreaser.com/2023/03/25/course-review-next-level-training-by-noel-studer/
   - id: CHESS-032
     subdomain: opening_otb_defensive_complexity
     tier: B
@@ -473,3 +638,33 @@ walls:
     why: Clicking through puzzles on raw intuition without verbalizing the underlying motif leaves the pattern unindexed in memory, so your brain fails to trigger recognition when the same tactical geometry appears organically in a live game.
     proof: "GothamChess (\"7 MOST COMMON Chess Mistakes\", part 3) advising players solving tactics puzzles to conceptualize what they see into words and mark it in their brain so they can spot it in real games later."
     src: https://www.youtube.com/watch?v=SXrKRA_KZ5k
+  - id: CHESS-138
+    subdomain: scrim_draft_confidentiality
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: esports_coach
+    if: A team prepares niche draft priorities, surprise compositions, or map-specific utility lineups in private scrims ahead of playoffs or international qualifiers.
+    forbid: NEVER stream, share unlisted scrim VODs outside the roster, or rehearse playoff pocket picks against untrusted scrim partners right before major brackets.
+    unless: Off-season public showmatches or academy content blocks where no active tournament playbook or priority pocket draft is revealed.
+    instead: Vet trusted cross-bracket scrim partners, disable public match-history logging during prep, and test tournament pocket picks strictly in closed trusted blocks or internal custom simulations.
+    why: Leaked scrim VODs or draft plans hand rivals exact counter-picks and ban priorities ahead of elimination matches, erasing months of preparation in a single pick-ban phase with no effective tournament-rule restitution.
+    proof: "Riot Games' Worlds 2021 competitive ruling suspending Beyond Gaming mid-laner Chien 'Maoan' Mao-An for leaking draft strategies (NME report) and recurring VCT scrim-leak disputes show private scrim/draft info lacks automatic IP recovery once leaked before match day."
+    src: https://www.nme.com/news/league-of-legends-pro-suspended-after-leaking-draft-strategies-3066454
+  - id: CHESS-146
+    subdomain: time_management_discipline
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chess_coach
+    if: A classical player plays critical sharp middlegame positions in 15 seconds with 45 minutes left on the clock, or spends 20 minutes on a routine opening move and hits move-30 time trouble.
+    forbid: DO NOT blitz out critical tactical turning points with abundant clock remaining, nor burn deep-think minutes on obvious recaptures and routine moves.
+    unless: Sudden-death no-increment blitz or bullet formats where clock-flagging requires uniform 1-to-3-second pacing per move.
+    instead: Budget macro clock targets across opening, middlegame, and move-40 control, play routine low-tension moves briskly by principle, and invest your deepest calculation blocks strictly on sharp tactical turning points.
+    why: Spending deep time on forced recaptures leaves zero reserve for the decisive move-30 complication, while rushing sharp turning points leaves precious minutes unused after resigning a blundered game.
+    proof: "NM Dan Heisman's Macro Time Management principles ('Never play a bad move fast' and 'Pace yourself to use almost all your time every game') show misallocating clock between critical tactical nodes and routine moves is a primary cause of tournament collapses."
+    src: https://www.danheisman.com/thought-process-principles.html

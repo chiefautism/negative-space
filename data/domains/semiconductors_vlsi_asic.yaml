@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Semiconductors, VLSI & ASIC Tape-Out
 focus: CDC metastability, hold-time violations, antenna effect, electromigration & yield
 stats:
-  total: 110
+  total: 126
   code_provable: 74
-  informal_only: 36
-  diamond_s3: 25
+  informal_only: 52
+  diamond_s3: 30
 walls:
   - id: VLSI-017
     subdomain: on_chip_sca_fault_countermeasures
@@ -279,6 +279,51 @@ walls:
     why: If optical energy such as UV-C light can selectively flip or erase option-byte cells back toward a less restrictive state, permanent hardware lockdown can be downgraded.
     proof: Shedding too much Light (USENIX WOOT 2017, Obermaier & Tatschner, Fraunhofer AISEC) demonstrated UV-C optical exposure on decapped STM32F0 chips downgraded RDP Level 2 to Level 1.
     src: https://www.usenix.org/system/files/conference/woot17/woot17-paper-obermaier.pdf
+  - id: VLSI-164
+    subdomain: sta_cdc_constraints
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Constraining an asynchronous FIFO or Gray-coded multi-bit CDC pointer in SDC or XDC alongside global clock-group declarations.
+    forbid: NEVER apply a blanket `set_clock_groups -asynchronous` or `set_false_path` across clocks that carry Gray-coded CDC pointers constrained by `set_max_delay -datapath_only` or `set_bus_skew`.
+    unless: The two clock groups share zero physical CDC paths anywhere on the die, or scoped vendor CDC macros apply internal constraints without conflicting top-level `set_clock_groups`.
+    instead: Exclude Gray-pointer paths from blanket clock-group exclusions (or constrain CDCs with scoped `set_max_delay -datapath_only` <= min(T_src, T_dst) and `set_bus_skew`), and run `report_exceptions -ignored` to confirm no exception overrides them.
+    why: In Synopsys and Vivado STA precedence rules, `set_clock_groups` and `set_false_path` silently override `set_max_delay -datapath_only`; removing the routing skew bound allows individual Gray-pointer bits to drift by more than one clock cycle, breaking the single-bit-change invariant in silicon.
+    proof: AMD/Xilinx Adaptive Support and RTL Academy CDC postmortems document that `set_clock_groups -asynchronous` holds higher STA precedence than `set_max_delay -datapath_only`, silently dropping the delay bound so >1 clock period of bit-to-bit routing skew corrupts consecutive Gray transitions (e.g. 0011->0100->0110).
+    src: https://rtl.academy/cdc/when-the-rtl-is-right-and-the-build-is-wrong
+  - id: VLSI-166
+    subdomain: static_timing_analysis
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Closing hold timing on an advanced FinFET ASIC node (16nm, 7nm, 5nm, or below) or low-voltage DVFS / near-threshold power domain.
+    forbid: NEVER assume cold temperature (-40 C or 0 C) is the sole worst-case fast corner for hold-time signoff on FinFET nodes (16nm and below) at low operating voltages.
+    unless: Designing strictly on mature planar CMOS nodes (>=40nm) or strictly above the foundry-characterized ZTC voltage across all DVFS modes and IR-drop margins.
+    instead: Include fast-process, high-temperature (+105 C to +125 C) low-Vdd corners below the Zero Temperature Coefficient (ZTC) point in the MCMM matrix, and optimize hold buffers concurrently across both cold and hot bounds.
+    why: In FinFET technologies below the ZTC voltage, inverted temperature dependence makes hot silicon switch faster than cold silicon; closing hold only at -40 C leaves +125 C low-Vdd hold violations unpatched, while naive buffer insertion can ping-pong between corners.
+    proof: iVLSI FinFET STA signoff documentation shows that below the ZTC inflection voltage (especially in HVT standard cells), reduced Vth overdrive dominates mobility degradation so cell delay shrinks as temperature rises—causing hot-corner hold failures and cold/hot fix ping-ponging.
+    src: https://www.ivlsi.com/temperature-inversion-in-vlsi/
+  - id: VLSI-168
+    subdomain: cdc_rdc_verification
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Routing signals between flip-flops on the exact same clock where the launch register is controlled by a subsystem soft reset and the capture register uses a different reset or no reset.
+    forbid: DO NOT skip Reset Domain Crossing (RDC) checks or assume same-clock data paths are safe when launch and capture flip-flops use different asynchronous or soft resets.
+    unless: Both launch and capture registers use strictly synchronous resets on the identical clock, or formal reachability proves their resets never assert while downstream capture or clock-gating is active.
+    instead: Qualify or isolate cross-reset paths with reset-ordering sequencing, enable-gated holding during reset assertion, or explicit synchronizers, and audit RDC paths feeding Integrated Clock Gating (ICG) enables.
+    why: Asserting an asynchronous soft reset on the launch flop changes its Q output immediately without waiting for a clock edge; if that transition arrives at a same-clock capture flop near the active clock edge, it violates setup/hold and induces metastability or clock-gate glitches.
+    proof: Semiconductor Engineering RDC signoff analyses document same-clock RDC silicon failures causing metastability on capture flops, warm-reset memory controller corruption while retaining RAM contents, and runt clock glitches when asynchronous soft-reset transitions propagate into ICG cells.
+    src: https://semiengineering.com/reset-domain-crossing-verification/
   - id: VLSI-138
     subdomain: clock_domain_crossing
     tier: A
@@ -302,6 +347,36 @@ walls:
     why: By default, set_clock_groups -asynchronous disables both timing path checks and cross-talk analysis between the groups; omitting -allow_paths suppresses cross-talk aggressor-victim checks even when parallel routing causes real signal integrity coupling.
     proof: "Maharshi Sanand Yadav T (\"set clock groups | set_clock_group | SDC Constraints | Synthesis and STA\") explaining that `-allow_paths` is added with `-asynchronous` to keep timing paths active while still performing cross-talk analysis."
     src: https://www.youtube.com/watch?v=JsLuB7K_Ud4
+  - id: VLSI-177
+    subdomain: formal_verification
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Writing formal SVA `assert()` and `assume()` properties to prove bus protocol compliance, arbitration, or FIFO/CDC invariants.
+    forbid: NEVER sign off a formal verification proof based solely on green `assert()` properties without companion `cover()` reachability witnesses on key scenarios.
+    unless: Purely combinational equivalence proofs (`assert(a == b)`) containing zero `assume()` constraints and zero temporal implication operators.
+    instead: Constrain `assume()` strictly to legal primary-input environment contracts (never internal signals or outputs), and require non-trivial `cover()` witnesses (full transactions, FIFO full->empty, reset release) to produce valid traces.
+    why: A contradictory or overly tight `assume()` makes the antecedent of `assert(A |-> B)` unreachable; the formal solver reports a 100% pass vacuously without ever exercising the logic where silicon bugs live.
+    proof: Dan Gisselquist (ZipCPU formal verification postmortems) details how over-constrained or contradictory `assume()` statements silently lock out legal transitions so `assert()` implications pass vacuously while real deadlocks and overflows remain unproven.
+    src: https://zipcpu.com/formal/2024/07/06/verifjourney.html
+  - id: VLSI-174
+    subdomain: fpga_synthesis_fmax
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Writing high-speed multipliers, MAC pipelines, SRL delay lines, or BRAM read paths targeting FPGA fabrics such as AMD/Xilinx UltraScale+.
+    forbid: DO NOT code asynchronous resets (`negedge rst_n`) onto FPGA datapath pipelines, DSP48 internal registers, or Block RAM output registers.
+    unless: Developing ASIC-targeted RTL that is temporarily prototyped on an FPGA, where ASIC reset architecture is preserved via synthesis `ifdef` or reset-conversion wrappers.
+    instead: Use synchronous resets only on control state machines, omit resets on valid-qualified datapath pipelines (relying on FPGA Global Set/Reset at configuration), and match vendor DSP48/BRAM synchronous reset templates.
+    why: FPGA hard arithmetic and memory blocks lack asynchronous reset pins; coding async resets forces the synthesis tool to leave internal pipeline registers unused and route through external slice FFs, creating routing congestion and severe timing degradation.
+    proof: AMD/Xilinx UltraFast Design Methodology Guide (UG949) warns that asynchronous resets on DSP48 (`AREG`/`BREG`/`MREG`/`PREG`), BRAM, and SRL registers block hard-macro packing, forcing fabric FF + LUT emulation that bloats control sets and slashes `Fmax`.
+    src: https://docs.amd.com/r/en-US/ug949-vivado-design-methodology/Synchronous-Reset-vs.-Asynchronous-Reset
   - id: VLSI-008
     subdomain: gpu_fault_modeling
     tier: S
@@ -962,6 +1037,36 @@ walls:
     why: Concurrent sibling-thread execution triggers a pipeline hazard in <64-instruction loops that combine legacy 8-bit high-byte registers with parent 32/64-bit registers, producing silent corruption, segfaults, or system lockups.
     proof: Intel Specification Updates SKZ7/SKW144/SKL150/KBL095 and INRIA/OCaml investigations confirm unpredictable crashes and data corruption in <64-instruction loops mixing AH/BH/CH/DH and wider registers only when both SMT logical processors are active.
     src: https://gallium.inria.fr/blog/intel-skylake-bug/
+  - id: VLSI-171
+    subdomain: rtl_simulation_synthesis
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Verifying RTL state machines, reset sequences, and un-reset datapath qualifiers in Verilog or SystemVerilog 4-state simulation.
+    forbid: DO NOT sign off control RTL on default 4-state simulation alone or use `casex` without simulator X-propagation (`-xprop`) and SVA X-traps on control signals.
+    unless: Every power-on and reset sequence is exhaustively verified by SDF-annotated Gate-Level Simulation (GLS) or formal X-reachability proofs.
+    instead: Enable simulator X-propagation merging (`-xprop`) during RTL regressions, ban `casex`, and place SystemVerilog Assertions (`!$isunknown(...)`) on clocks, resets, enables, and FSM selectors to catch `X`s at the source.
+    why: "Physical silicon has no X state—uninitialized flip-flops resolve unpredictably to 0 or 1; 4-state simulation's X-optimism hides uninitialized control paths behind deterministic `else` defaults, letting fatal boot lockups pass 100% of RTL tests."
+    proof: DVCon formal X-optimism papers and VerilogPro analyses show that standard Verilog `if (sel)` treats `X` as false (taking the `else` branch) and `casex` matches `X` bits as wildcards, masking uninitialized control bugs that lock up 2-state synthesized silicon on boot.
+    src: https://dvcon-proceedings.org/wp-content/uploads/practical-approach-using-a-formal-app-to-detect-x-optimism-related-rtl-bugs.pdf
+  - id: VLSI-175
+    subdomain: clock_gating_dft
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Implementing dynamic clock gating or clock switching in RTL to cut dynamic power on an ASIC or FPGA subsystem.
+    forbid: NEVER gate an ASIC or FPGA clock using raw combinational logic such as `assign gclk = clk & en;` or fabric LUT clock multiplexers.
+    unless: Inside a pre-characterized foundry ICG standard cell or vendor hard clock-gating primitive (`BUFGCE`) where latch-based glitch suppression is built into the cell layout.
+    instead: Use foundry standard-cell Integrated Clock Gating (ICG) cells with a negative-level latch and `scan_enable` test override in ASICs, or dedicated `BUFGCE`/`BUFGMUX` primitives and flip-flop `CE` pins in FPGAs.
+    why: Because `en` originates from rising-edge flip-flops, it changes while `clk` is HIGH; combinational AND gating leaks that transition straight onto the clock tree as a narrow runt pulse that falsely clocks downstream registers and breaks STA/ATPG.
+    proof: iVLSI and ZipCPU clock-gating engineering notes show that `clk & en` chops the HIGH clock phase into runt glitches whenever `en` toggles after a rising edge, whereas a low-transparent latch holds `en` stable across the entire HIGH phase and integrates DFT `TE` bypass.
+    src: https://www.ivlsi.com/clock-gating-and-integrated-clock-gating-icg/
   - id: VLSI-086
     subdomain: pcb_ground_plane_hatching
     tier: A
@@ -1292,3 +1397,138 @@ walls:
     why: Microcode voltage limits only halt further cumulative transistor degradation; permanent physical shifts in clock-tree Vmin cannot be reversed in firmware and require physical RMA.
     proof: "Intel's 2024 Vmin Shift advisories (0x129 / 0x12B) explicitly stated that microcode updates are preventative rather than restorative, requiring replacement of already-degraded 13th/14th Gen processors."
     src: https://www.techpowerup.com/325443/intel-ships-0x129-microcode-update-for-13th-and-14th-generation-processors-with-stability-issues?cp=4
+  - id: VLSI-169
+    subdomain: reset_architecture
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Implementing active-low or active-high asynchronous resets (`always_ff @(posedge clk or negedge rst_n)`) driven by an off-chip reset pin, power-on reset, or software register.
+    forbid: NEVER route an un-synchronized external pin, POR, or cross-domain asynchronous reset directly to the async reset inputs of functional flip-flops and state machines.
+    unless: Only the asynchronous reset pin of the first flip-flop inside the dedicated reset-synchronizer bridge itself (tagged `ASYNC_REG` and timing-checked for recovery/removal).
+    instead: Allow asynchronous reset assertion for immediate safe entry, but pass the reset through a 2-FF reset-synchronizer bridge in each target clock domain so reset deassertion (release) occurs strictly synchronously to that clock edge.
+    why: "Releasing an asynchronous reset near a rising clock edge violates flip-flop recovery/removal windows differently across routing skews; half an FSM's registers exit reset on cycle N and the rest on cycle N+1, corrupting initial state on boot."
+    proof: "ZipCPU's formal and hardware analysis of asynchronous resets demonstrates that un-synchronized reset deassertion causes recovery/removal timing metastability and skewed single-cycle wakeups across routing delays, locking one-hot FSMs into illegal dead states."
+    src: https://zipcpu.com/formal/2018/04/12/areset.html
+  - id: VLSI-173
+    subdomain: fpga_cdc_implementation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Implementing custom 2-FF or 3-FF CDC synchronizers or reset bridges in FPGA RTL (AMD/Xilinx Vivado or Intel Quartus) instead of vendor XPM macros.
+    forbid: "NEVER write a custom FPGA CDC synchronizer chain without attaching `(* ASYNC_REG = \"TRUE\" *)` to every flip-flop stage in the chain."
+    unless: Using vendor-provided `xpm_cdc_*` macros that already embed `ASYNC_REG = TRUE` and scoped XDC placement constraints internally.
+    instead: "Instantiate vendor CDC macros (`xpm_cdc_single` / `xpm_cdc_gray`) or tag every register in the chain with `(* ASYNC_REG = \"TRUE\" *)`, then audit implementation with `report_cdc` and `report_synchronizer_mtbf`."
+    why: Without `ASYNC_REG = TRUE`, synthesis can merge flip-flops into an SRL LUT—which lacks independent metastability-resolving latches—or place stages far apart, eating the inter-flop resolution slack needed for exponential MTBF.
+    proof: AMD/Xilinx UG903 and UG949 document that omitting `ASYNC_REG = TRUE` permits Vivado synthesis to pack 2-FF chains into a single LUT Shift Register (`SRL16E`/`SRL32E`) or scatter FFs across distant slices, collapsing `report_synchronizer_mtbf` by orders of magnitude.
+    src: https://docs.amd.com/r/en-US/ug903-vivado-using-constraints/CDC-Synchronizers-and-ASYNC_REG-Property
+  - id: VLSI-176
+    subdomain: dft_atpg
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Designing ASIC blocks with internally generated or software-controlled asynchronous resets, clock dividers, or functional clock multiplexers.
+    forbid: DO NOT allow internal asynchronous resets or clock dividers/muxes to drive ASIC flip-flops without a synthesis-preserved `test_mode` / `scan_mode` bypass multiplexer.
+    unless: Purely FPGA targets without manufacturing ATPG scan chains, or blocks with zero asynchronous resets and a single un-gated external scan clock.
+    instead: Route internal async resets through a preserved `test_mode` mux that disables reset during scan shift while permitting controlled capture pulses, and bypass internal dividers/muxes onto the ATE scan clock under `test_mode`.
+    why: If an internal async reset fires while ATPG shifts vectors through thousands of scan flops, test patterns corrupt immediately; conversely, tying off the reset permanently blinds ATPG to reset-pin faults, dropping manufacturing test coverage.
+    proof: "EDN's DFT reset architecture guide and Semiconductor Engineering scan-test references document that unmanaged internal async resets wipe out scan shift patterns while permanent reset tie-offs forfeit stuck-at fault coverage on the reset tree."
+    src: https://www.edn.com/robust-asynchronous-reset-architecture-for-scan-coverage/
+  - id: VLSI-178
+    subdomain: low_power_upf
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Implementing or patching multi-voltage or power-gated ASIC blocks defined with IEEE 1801 UPF (`set_isolation`, `set_retention`).
+    forbid: DO NOT merge RTL or late-stage ECO netlist edits across power-gated ASIC domains without static low-power UPF linting and SDF-annotated power-aware GLS on clamp polarity and power-up sequencing.
+    unless: Single always-on power-rail chips containing no power-gated islands, DVFS voltage crossings, or state-retention flip-flops.
+    instead: Audit exact alignment between UPF `-clamp_value` (`0`, `1`, `latch`) and liberty isolation cells, verify PST ordering (isolate before power-off; stabilize rail and POR/retention restore before releasing isolation), and maintain one unified UPF from RTL to PnR.
+    why: Standard RTL simulation ignores power rails and isolation clamps; a wrong clamp value or premature isolation release lets floating `X`s and crowbar currents propagate into always-on logic, corrupting SoC state or locking up wake-up in silicon.
+    proof: DVCon low-power UPF papers and Semiconductor Engineering UPF analyses document silicon bring-up failures caused by `ISO_CLAMP_VALUE_CONFLICT` polarity mismatches, un-isolated late ECO nets, and isolation release occurring before retention restore completes.
+    src: https://semiengineering.com/writing-reusable-upf-for-rtl-and-gate-level-low-power-verification/
+  - id: VLSI-172
+    subdomain: rtl_synthesis_mismatch
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Coding combinational or next-state `case` statements where you want to hint unused states or mutually exclusive case items to synthesis.
+    forbid: NEVER insert legacy `// synopsys full_case` or `// synopsys parallel_case` comment pragmas inside Verilog or SystemVerilog `case` statements.
+    unless: Maintaining frozen legacy Verilog-95 IP where SystemVerilog is unsupported, provided formal Logic Equivalence Checking (LEC) verifies the synthesized netlist against an explicit default model.
+    instead: Assign default outputs before the `case` statement with an explicit `default:` branch, or use SystemVerilog `unique case` / `priority case` keywords enforced identically by both simulator and synthesis.
+    why: "Simulators ignore synthesis comments, so RTL simulation evaluates latch retention or priority-encoded ordering while synthesis strips logic via don't-care minimization—producing silent simulation-versus-silicon divergences that fail only in gates or hardware."
+    proof: "Clifford Cummings' SNUG \"Evil Twins of Verilog Synthesis\" and Stuart Sutherland's SNUG Boston 2006 Standard Gotchas paper document invisible pre-synthesis vs. gate-level mismatches caused by `full_case`/`parallel_case` pragmas, solved natively by SystemVerilog `unique`/`priority`."
+    src: https://sutherland-hdl.com/papers/2006-SNUG-Boston_standard_gotchas_paper.pdf
+  - id: VLSI-163
+    subdomain: clock_domain_crossing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Passing a multi-bit counter, state vector, or data bus across an asynchronous clock boundary.
+    forbid: DO NOT pass multi-bit binary buses or counters across asynchronous clock domains using parallel 2-FF synchronizers.
+    unless: The multi-bit bus is strictly static configuration tied off before reset release or gated behind an independently synchronized qualifier before sampling.
+    instead: Use a Gray-coded asynchronous FIFO for streaming data, or a 2-FF-synchronized valid/ack handshake that holds the multi-bit payload stable on the source domain until captured.
+    why: Individual bits of a parallel 2-FF array experience slight PVT, routing, and metastability-resolution differences; when multiple bits toggle simultaneously, the destination clock samples some old bits and some new bits, fabricating corrupted intermediate states.
+    proof: Clifford E. Cummings (Sunburst Design, SNUG San Jose 2002) documents how parallel binary synchronizers on multi-bit transitions such as 4-bit 0111->1000 suffer bit-skew corruption into bogus values like 1111 or 0000, whereas Gray-coded FIFO pointers change at most 1 bit per cycle.
+    src: https://www.paradigm-works.com/hubfs/49408364/technical-library/Sunburst/CummingsSNUG2002SJ_FIFO1_rev1_3.pdf
+  - id: VLSI-165
+    subdomain: static_timing_analysis
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Signing off ASIC physical implementation or GDSII tapeout after functional RTL verification and typical-corner checks pass.
+    forbid: DO NOT sign off ASIC tapeout on functional RTL simulation without full Multi-Corner Multi-Mode (MCMM) hold-time closure across all fast-process and voltage-extreme corners.
+    unless: Running an early FPGA prototype where bitstreams can be re-placed and re-routed in hours, though FPGA hardware bring-up still fails on hold violations.
+    instead: Run signoff STA with extracted RC parasitics (SPEF) across all MCMM corners—including fast-process/max-Vdd corners with OCV/POCV derating—and eliminate every negative hold slack path with delay buffer insertion before mask freeze.
+    why: Unlike setup violations—which can often be rescued in lab bring-up by slowing clock frequency or raising core voltage—hold time compares launch-to-capture clock skew against minimum data delay on the same clock edge; running the chip at 1 Hz adds zero picoseconds of hold margin.
+    proof: Semiconductor Engineering physical-design closure reports emphasize that hold-time violations are clock-period-independent in silicon (0 ps tolerance across PVT), causing permanent functional failure that cannot be rescued by lowering clock frequency and forcing multi-million-dollar respins.
+    src: https://semiengineering.com/challenges-physical-design-closure/
+  - id: VLSI-167
+    subdomain: cdc_rdc_verification
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Verifying a multi-clock SoC with asynchronous PLL modes, external interfaces, and subsystem soft resets prior to ASIC tapeout or FPGA production release.
+    forbid: DO NOT rely on directed or randomized RTL simulation regressions as proof of Clock Domain Crossing (CDC) or Reset Domain Crossing (RDC) safety before tapeout.
+    unless: A strictly single-clock, single-synchronous-reset block with zero external asynchronous inputs beyond a pre-verified IO synchronizer boundary.
+    instead: Run dedicated structural static and formal CDC/RDC verification tools across the full integrated RTL, review every crossing path structurally, and eliminate blanket wildcard waivers.
+    why: RTL simulators run clocks at fixed deterministic phase steps without modeling sub-cycle metastability windows or arbitrary power-on/soft-reset skew; a 1-in-10^9 phase race passes thousands of hours of simulation yet fails intermittently in silicon within minutes.
+    proof: The Wilson Research Group / Siemens EDA Functional Verification Study tracks clocking, reset, and CDC flaws as persistent drivers of ASIC respins because deterministic RTL simulation fails to hit rare asynchronous edge alignments that formal/static CDC tools exhaustively detect.
+    src: https://static.sw.cdn.siemens.com/siemens-disw-assets/public/1NyfMZJ3nuPhMGQCGFDITG/en-US/ic-asic-functional-verification-trend-report-wp-86424-d3.pdf
+  - id: VLSI-170
+    subdomain: physical_design_eco
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: asic_fpga_rtl_engineer
+    if: Closing an ASIC floorplan at high utilization (90%+) or preparing final GDSII mask release for volume silicon tapeout.
+    forbid: DO NOT freeze GDSII and tape out an ASIC without uniformly distributed spare cells (inverters, buffers, NAND/NOR, muxes, and DFFs) tied safely off across every logic region.
+    unless: Low-cost academic MPW shuttles with no volume schedule, or FPGA deployments where logic and routing are field-reprogrammable.
+    instead: Reserve 1-3% core area for a balanced spare-cell kit (across Vt flavors for both hold fixes and logic patches) uniformly scattered across all regions and tied to `TIEHI`/`TIELO` before signoff.
+    why: Without nearby uncommitted spare cells, even a one-gate bug or localized hold failure discovered in A0 bring-up forces changing FEOL transistor base layers—triggering a full mask-set respin costing tens of millions of dollars and months of lost market window.
+    proof: Design-Reuse and industry metal-ECO analyses report that patching silicon bugs via metal-only ECOs using pre-placed spare cells modifies only 3-6 upper metal masks ($1M-$3M, 8-12 weeks) versus $15M-$25M+ and 4-6+ months for a full 75-100+ mask base-layer respin.
+    src: https://www.design-reuse.com/article/61618-implementation-of-metal-eco-using-mask-programmable-cell-for-hold-timing-violations/

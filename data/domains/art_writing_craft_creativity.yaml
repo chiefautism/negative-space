@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Writing, Storytelling & Craft
 focus: "Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees"
 stats:
-  total: 83
+  total: 99
   code_provable: 6
-  informal_only: 77
-  diamond_s3: 13
+  informal_only: 93
+  diamond_s3: 18
 walls:
   - id: CRAFT-073
     subdomain: copyright_first_sale_bundling
@@ -118,6 +118,36 @@ walls:
     why: p-XRF identifies only atomic elements, missing crystal polymorphs, organic synthetic binders/resins, and particle-size distributions that distinguish coarse hand-ground historical pigments from uniform modern industrial milling.
     proof: "Rosa & Lazzari (Heritage 2026, 9(10):394): structured cultural-heritage forensic workflow shows in situ p-XRF must be paired with Raman/XRD for polymorph identification and SEM-EDX to separate manual grinding from modern industrial particle shape/size distributions, plus GC-MS/FT-IR for binders."
     src: https://www.mdpi.com/2571-9408/9/10/394
+  - id: CRAFT-138
+    subdomain: plot_causality
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter
+    if: Resolving an Act 3 climax or pulling a protagonist out of a seemingly inescapable Act 2 corner
+    forbid: NEVER drop an un-foreshadowed Act 3 rescue, hidden gadget, or lucky coincidence to save the protagonist when no Act 1 setup established its origin and cost.
+    unless: An explicit absurdist or cosmic-irony satire whose deliberate thematic point is unearned external intervention rather than protagonist agency.
+    instead: "Restrict lucky coincidences strictly to getting characters INTO trouble (never out of it), and embed the origin of any decisive Act 3 payoff directly inside the initial Act 1 setup via Rossio's Anthropic Principle."
+    why: "An unearned eleventh-hour rescue robs the protagonist of agency at the exact moment their hard-won transformation must pay the price to win; conversely, bad luck compounding the hero's problem feels fair and raises dramatic tension."
+    proof: "Screenwriter Terry Rossio (Wordplayer Column 14, \"Anthropic Principle\") notes coincidence must favor the antagonist (hero's gun jams = drama; villain's gun jams = cheat) and embeds payoff origins in initial setups; Pixar Rule #19 likewise forbids coincidences that get characters out of trouble."
+    src: http://www.wordplayer.com/columns/wp14.Anthropic.Principle.html
+  - id: CRAFT-139
+    subdomain: plot_causality
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter
+    if: Receiving studio, showrunner, or developmental editorial notes that the third act fails to land emotionally or feels unearned
+    forbid: NEVER try to fix a flat, contrived, or emotionally hollow Act 3 climax solely by rewriting the final 25 pages with bigger spectacle or last-minute twists.
+    unless: Act 1 and Act 2 setups are already structurally verified and only the runtime trimming or shot-order pacing of the final sequence needs tightening.
+    instead: "Audit Act 1 to verify whether the protagonist's flawed core belief (\"anti-theme\"), personal stakes, and payoff setups were planted properly, and repair the Act 1 root cause first."
+    why: "Act 3 is merely the harvest of Act 1's dramatic argument and emotional promises; adding louder explosions or twists to the ending cannot manufacture stakes that were never built in the opening act."
+    proof: "Billy Wilder's Rule #5 (Conversations with Wilder) states verbatim: \"If you have a problem with the third act, the real problem is in the first act\"; Craig Mazin (Scriptnotes Ep. 403) frames the climax as proving the protagonist abandoned their Act 1 anti-theme."
+    src: https://www.writingclasses.com/toolbox/tips-masters/billy-wilder-10-screenwriting-tips
   - id: CRAFT-004
     subdomain: editorial_feedback_and_voice
     tier: A
@@ -140,6 +170,36 @@ walls:
     why: "Written prose has no peripheral background layer—every detail typed onto the page sits directly in the reader's foreground spotlight, so an isolated object reads as an obvious signpost unless surrounded by 2-4 comparably weighted symbolic details or used to subvert expectations."
     proof: "Writing.SE discussion 'How do I hide Chekhov's Gun?' contrasting visual film background props against prose where every named detail occupies reader attention unless camouflaged among 2-4 symbolic decoys."
     src: https://writing.stackexchange.com/questions/43486/how-do-i-hide-chekhovs-gun
+  - id: CRAFT-142
+    subdomain: drafting_revision
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: Beginning a structural rewrite on a 100-to-120 page script or full novel draft after receiving developmental notes
+    forbid: NEVER start a major second-draft rewrite by opening the script or manuscript at Page 1 and tweaking lines sequentially from start to finish.
+    unless: Conducting a final copyedit or production Dialogue Polish after story structure and scene order are already picture-locked.
+    instead: Print or export an outline pass, list global structural objectives (e.g., deepening an Act 2 rivalry), jump directly to the scenes serving each goal, or retype broken sequences from a blank page.
+    why: Linear scrolling through a formatted draft seduces you into polishing pretty sentences inside structurally dead scenes that actually belong in the trash.
+    proof: John August (How to Rewrite, 2005) warns that scrolling sequentially from Page 1 lulls writers into passive line-tweaking, advising hard-copy pen markups and goal-based scene passes; Sol Stein (Stein on Writing) prescribes structural triage before touching sentence-level prose.
+    src: https://johnaugust.com/2005/how-to-rewrite
+  - id: CRAFT-143
+    subdomain: pov_immediacy
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: book_editor
+    if: "Drafting or line-editing novel scenes to convey character reactions, routine transitions, or emotional beats under the \"show, don't tell\" maxim"
+    forbid: "NEVER interpret \"show, don't tell\" so literally that you translate every minor emotion and transition into repetitive physical micro-twitches like jaw clenches, narrowed eyes, and hitched breaths."
+    unless: Writing a silent high-tension beat where physical micro-behaviors deliberately contradict spoken dialogue to create visible subtext.
+    instead: Reserve real-time scenic showing for high-stakes dramatic clashes and use crisp, evocative telling to compress routine transitions and sharpen emotional rhythm.
+    why: Micro-choreographing every feeling bloats prose with stock physical clichés and grinds pacing to a halt over routine moments that needed one sharp sentence of narrative summary.
+    proof: "Brandon Sanderson's university writing lectures explicitly warn against literal \"show, don't tell\" body-part twitch choreography as a classic rookie trap, and Donald Maass (The Emotional Craft of Fiction) notes obsessive clinical showing of misery ruins pacing when selective telling works better."
+    src: https://www.reddit.com/r/writing/comments/1dgswy1/writing_mythbusting_brandon_sanderson_and/
   - id: CRAFT-006
     subdomain: character_archetypes
     tier: B
@@ -151,6 +211,21 @@ walls:
     why: Iconic Characters function chemically as catalysts that transform the world and surrounding characters while reverting to their own mean; forcing lasting internal change erodes the fixed identity audiences value, whereas channeling development into secondary characters and the world sustains dramatic change.
     proof: "Jack Sparrow in Pirates of the Caribbean (whose apparent arc with Elizabeth Swann resolves into Swann's development while Jack reverts to the mean) and Mad Max as catalytic iconic protagonists."
     src: https://writing.stackexchange.com/a/38988
+  - id: CRAFT-146
+    subdomain: pov_immediacy
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: book_editor
+    if: Line-editing action sequences or deep-POV passages in a first-person or close third-person novel manuscript
+    forbid: "NEVER place a character's reaction before the external stimulus that triggered it, nor clutter close-POV sentences with filter verbs like \"she saw,\" \"he heard,\" or \"they realized.\""
+    unless: Deliberately conveying emotional shock, clinical dissociation, or an observational narrator pausing to judge their own perception.
+    instead: Order every beat as Stimulus -> involuntary physical Reflex -> deliberate Action/Speech (MRU sequence), and strip perception filters so sensory events hit the page directly.
+    why: "Reversing stimulus and reaction breaks cause-and-effect timing in the reader's mental cinema, while filter verbs place an unnecessary narrator-middleman between the reader and the character's lived moment."
+    proof: "Dwight Swain's Motivation-Reaction Unit (MRU) mechanics (documented by September C. Fawkes) strictly order external motivation before involuntary/voluntary reaction; Writer's Digest editors systematically delete filter verbs (saw/heard/noticed/realized) to eliminate narrative distance in deep POV."
+    src: https://www.septembercfawkes.com/2022/01/writing-motivation-reaction-units-mrus.html
   - id: CRAFT-072
     subdomain: comic_character_rights
     tier: S
@@ -316,6 +391,36 @@ walls:
     why: Forgers mechanically roll canvases over cylinders to fracture paint and fill cracks with black ink, calcined bone powder, soot, and soil, or swab bronzes with ammonium chloride, acetic acid, copper nitrate, manure, and urine to force malachite, azurite, and nantokite growth.
     proof: "Rosa & Lazzari (Heritage 2026, 9(10):394): forensic review documents mechanical cylinder rolling plus soot/calcined-bone-powder crack infilling and ammonium-chloride/urine bronze patination defeated only by DOM (50x-500x) stratigraphy and SEM-EDX/Raman/XRD polymorph checks."
     src: https://www.mdpi.com/2571-9408/9/10/394
+  - id: CRAFT-140
+    subdomain: plot_causality
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter
+    if: Breaking a feature film beat sheet or television episode outline across scene cards before going to script
+    forbid: "NEVER connect outline beats on a writers' room board with \"and then\" transitions where events simply happen one after another without causal consequence or reversal."
+    unless: Intentional anthology vignettes or associative slice-of-life mosaics structured around thematic juxtaposition rather than causal plot escalation.
+    instead: "Test every beat-to-beat connector aloud and restructure until every transition reads \"THEREFORE\" (logical consequence) or \"BUT\" (complication/reversal)."
+    why: "Sequential \"and then\" beats destroy forward propulsion because nothing forces the hero to adapt or escalate, turning a dramatic chain reaction into an aimless list of errands."
+    proof: "South Park creators Trey Parker and Matt Stone taught in their NYU Tisch masterclass that if \"and then\" fits between story beats, the story is broken and boring—every single beat transition in an outline must be \"therefore\" or \"but.\""
+    src: https://speakola.com/arts/matt-stone-trey-parker-nyu-writing-class-2014
+  - id: CRAFT-141
+    subdomain: exposition_craft
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter
+    if: Drafting a scene meant to convey essential backstory, procedural rules, or plot mechanics needed for an upcoming turn
+    forbid: NEVER write a scene where two characters sit and explain facts they both already know—or calmly discuss a third person—just to deliver clarity or backstory to the audience.
+    unless: A genuine high-stakes briefing, interrogation, or cross-examination where one party truly lacks the facts and faces immediate jeopardy if deceived.
+    instead: "Weaponize exposition by giving facts unequal owners in an acute conflict (\"Who wants what? What happens if they don't get it? Why now?\") so characters reveal information only as leverage to persuade, lie, or wound."
+    why: Information is not drama; when actors have no urgent objective to play against an opponent in the room, the scene dies on the page and viewers instantly hear the writer feeding them homework.
+    proof: "David Mamet's leaked October 2005 memo to The Unit writers' room bans scenes written for network \"clarity\" or two people talking about a third, enforcing three mandatory litmus questions per scene (\"Who wants what? What happens if they don't get it? Why now?\"); John August similarly enforces \"give facts an owner.\""
+    src: https://www.slashfilm.com/508254/a-letter-from-david-mamet-to-the-writers-of-the-unit/
   - id: CRAFT-060
     subdomain: latent_outline_supervision
     tier: A
@@ -696,6 +801,66 @@ walls:
     why: Modern restoration adhesives, animal glues, synthetic varnishes, and petroleum-derived consolidants introduce foreign 14C-depleted or post-bomb carbon into the matrix, skewing raw bulk radiocarbon measurements by decades or centuries.
     proof: "CIRAM Lab AMS radiocarbon protocol (post-bomb 14C effect): unremoved glues, varnishes, and consolidants distort measured 14C/13C/12C ratios, mandating chemical pretreatment (alpha-cellulose extraction for plant fibers, collagen purification for bone/ivory) before AMS measurement."
     src: https://www.ciram-lab.com/en/actualites/carbone-14-effet-post-bombe/
+  - id: CRAFT-144
+    subdomain: tv_pilot_structure
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: screenwriter
+    if: Writing a 30-minute or 60-minute television pilot spec script intended as a showrunner staffing sample or pitch deliverable
+    forbid: NEVER spend an entire TV pilot setting up the premise so the actual series engine only starts in the final two pages—or leave rigid network commercial act headers inside a modern streaming spec without checking target format.
+    unless: Submitting to a network fellowship or broadcast showrunner specifically requesting explicit 4- or 5-act commercial break markers.
+    instead: Deliver a 2-to-5 page tonal-contract cold open, get the recurring weekly series engine running by the end of Act 1, and structure tight internal act escalations formatted for the target buyer (streaming continuous vs. network breaks).
+    why: Showrunners hire writers to break Episode 104, not just Episode 101; a pilot that postpones its core premise until the final page fails to prove the series can run, and mismatched commercial headers signal marketplace ignorance.
+    proof: "TV development guides (No Film School / Shore Scripts) warn against \"all setup, no engine\" pilots where the real show only begins on the last page, noting cold opens get 2 to 5 pages to lock tone while streaming specs omit explicit commercial act breaks yet retain internal 5-act escalation."
+    src: https://nofilmschool.com/missing-from-your-tv-pilot
+  - id: CRAFT-148
+    subdomain: plot_causality
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: "Diagnosing a \"saggy middle\" across Act 2 of a feature screenplay or novel manuscript"
+    forbid: "NEVER let the middle 50% of a feature or novel tread water through repetitive minor obstacles without a transformative Midpoint reversal that pivots the protagonist's strategy."
+    unless: Writing an experimental or episodic picaresque narrative intentionally organized around cyclical vignettes rather than three-act escalation.
+    instead: Build an unmistakable 50%-mark Midpoint revelation, false victory, or crisis that flips the protagonist from reactive survival to proactive counter-action and raises the stakes.
+    why: Act 2 occupies half of the entire runtime or word count; without a central Midpoint hinge recontextualizing the conflict, Act 2 degenerates into repetitive delaying tactics before the climax.
+    proof: K.M. Weiland (Helping Writers Become Authors) demonstrates that because Act 2 is roughly twice as long as Acts 1 and 3, stories stall without a structural Midpoint swivel shifting the protagonist from reaction to action at the 50% mark.
+    src: https://www.helpingwritersbecomeauthors.com/the-midpoint-as-the-swivel-point-of-your-storys-linked-structure/
+  - id: CRAFT-149
+    subdomain: script_formatting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter
+    if: Writing character reactions and scene descriptions in screenplay action lines
+    forbid: "NEVER pack screenplay action lines with purely internal \"unfilmable\" backstory essays or abstract thoughts that actors cannot play and cameras cannot photograph."
+    unless: Inserting a brief, stylized voice-driven aside that supplies an actor with a playable present-tense psychological subtext rather than hidden backstory.
+    instead: "Externalize inner conflict into observable physical choices, props, and playable actor intentions (\"tries to hide the tremor\") rather than novelistic biography."
+    why: A screenplay is a blueprint for camera and performance; unactable internal summaries force directors and actors to invent missing visual behavior while boring readers with prose that never reaches the screen.
+    proof: "Black List (Go Into The Story) and Scriptnotes analyses separate lazy unfilmable backstory prose (\"remembers the summer they fell in love\") from concise playable emotional cues that give actors concrete subtext to perform on camera."
+    src: https://gointothestory.blcklst.com/the-curse-of-so-called-unfilmables-c15eb4e98059/
+  - id: CRAFT-150
+    subdomain: scene_mechanics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: book_editor
+    if: Writing dialogue-heavy chapters or dramatic confrontations inside a novel manuscript
+    forbid: "NEVER let characters exchange dialogue across pages as disembodied \"talking heads\" floating in an ungrounded spatial void (\"White Room Syndrome\")."
+    unless: "A brief, deliberately disorienting blackout, blindfold, or sensory-deprivation sequence where spatial absence itself is the scene's physical reality."
+    instead: Weave concrete sensory anchors—lighting, acoustics, posture, and physical interaction with props—throughout the exchange so physical behavior carries subtext alongside spoken lines.
+    why: When dialogue floats untethered from physical space and bodies, readers lose spatial orientation and emotional subtext, making vibrant prose read like a flat radio transcript.
+    proof: "Noah Lukeman (The First Five Pages) flags \"White Room Syndrome\" where characters talk without physical grounding; Campfire Writing and developmental editing guides pair dialogue directly with prop interaction and spatial beats to replace disembodied \"talking heads.\""
+    src: https://campfirewriting.com/learn/white-room-syndrome
   - id: CRAFT-007
     subdomain: character_construction
     tier: B
@@ -927,3 +1092,78 @@ walls:
     why: Persistent tort and defamation lawsuits from owners of rejected works make formal authentication boards financially uninsurable, forcing estates to dissolve their committees and creating an institutional vacuum where unverified works trade unchecked.
     proof: "Arts Management Magazine (\"Authenticating Basquiat's Artistic Legacy\"): documents the dissolution of the Jean-Michel Basquiat Foundation authentication board after lawsuits over rejected works, leaving collectors without a catalogue raisonné or central estate authenticating body."
     src: https://www.artsmanagementmagazine.com/article/the-art-of-verification-authenticating-basquiats-artistic-legacy/
+  - id: CRAFT-135
+    subdomain: plot_causality
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: Designing a thriller, mystery, or multi-act dramatic conflict where characters stay estranged, misled, or walking into danger across multiple scenes
+    forbid: NEVER keep a multi-scene conflict alive by having competent characters withhold basic facts, ignore glaring red flags, or refuse to ask one obvious clarifying question without an airtight psychological barrier.
+    unless: Deliberate farce or screwball comedy whose explicit genre engine is escalating comic misunderstanding (as Roger Ebert noted for screwball comedies).
+    instead: Build conflict out of irreconcilable goals, competing moral values, or active disinformation where even asking the obvious question fails or escalates the trap.
+    why: Once the audience spots a five-minute conversational fix that any rational human would try immediately, suspension of disbelief snaps and the characters read as outline puppets rather than believable agents.
+    proof: "Critic Damon Knight (In Search of Wonder, 1956) codified the \"idiot plot\" and \"second-order idiot plot\" (where everyone or an entire society must act like idiots); Roger Ebert (Narrow Margin review, 1990) defined it as any plot resolved in 5 minutes if everyone involved were not an idiot."
+    src: https://www.tckpublishing.com/the-idiot-plot/
+  - id: CRAFT-136
+    subdomain: opening_hooks
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: Drafting the opening 3 to 5 pages of a feature screenplay, TV pilot, or debut novel manuscript
+    forbid: NEVER open Scene 1 or Chapter 1 with three pages of dry worldbuilding lore, a character waking to an alarm clock, staring in a mirror, or reciting backstory before creating emotional stakes.
+    unless: The mundane morning ritual or prologue itself contains an immediate ironic subversion or visible threat on Page 1 that locks in the central dramatic question.
+    instead: Start as close to the inciting disruption as possible inside an active choice or immediate dramatic pressure, weaving world rules in later only when characters need them under stress.
+    why: Script readers and acquiring editors decide whether to pass within the first 3 to 5 pages; front-loaded lore carries zero emotional weight because the reader has not yet bonded with anyone who stands to lose from those facts.
+    proof: "John August and Craig Mazin (Scriptnotes / Three Page Challenge) consistently flag amateur openings for \"waking up\" throat-clearing and reader disorientation; Kurt Vonnegut (Bagombo Snuff Box Rule #5) mandates starting as close to the end as possible, and Elmore Leonard Rules #1-#2 ban opening with weather or prologues."
+    src: https://janefriedman.com/common-entry-level-mistake/
+  - id: CRAFT-137
+    subdomain: dialogue_voice
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: Writing multi-character dialogue exchanges where 2 or more speakers argue, negotiate, or trade banter across a scene
+    forbid: NEVER give every character in a script or novel the same witty, articulate authorial cadence, syntax, and vocabulary so lines read interchangeably without speaker names.
+    unless: Heightened rhythmic farce or stylized ensemble theater where unified rapid-fire patter is the deliberate formal conceit of the piece.
+    instead: Give each speaker distinct sentence rhythms, blind spots, vocabulary, and unspoken agendas, then audit voice separation by reading the scene with all character names and dialogue tags hidden.
+    why: "When every character voices the author's own cleverness, distinct moral viewpoints collapse into generic mouthpieces and readers lose track of who holds power or agency in the scene."
+    proof: "Developmental editors published on Jane Friedman's site prescribe the \"cover-the-dialogue-tags\" test to catch \"same person in different fonts\"; John August (How to Write Dialogue) advises eavesdropping in public spaces to capture varied real speech rhythms rather than mimicking movie banter."
+    src: https://janefriedman.com/how-to-effectively-manage-multiple-narrators-in-your-novel/
+  - id: CRAFT-145
+    subdomain: scene_mechanics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: screenwriter_editor
+    if: Evaluating a drafted 2-to-5 page scene in a screenplay or novel during structural revision
+    forbid: NEVER keep a drafted scene where characters enter and leave in the exact same emotional or power state, merely chatting while traveling from Point A to Point B.
+    unless: "A brief transitional \"sequel\" beat strictly dedicated to a protagonist digesting an immediate disaster and making an irreversible decision that launches the next scene."
+    instead: "Force a concrete value reversal or power shift—who enters with the upper hand leaves compromised—and apply \"enter late, leave early\" to cut throat-clearing."
+    why: Static scenes without a polarity turn drain pacing and signal padding; if deleting a scene leaves the surrounding plot causality intact, the scene is dead weight.
+    proof: "Terry Rossio (Wordplayer Column 32 & 40) bans \"chatting in cars\" scenes lacking an active situation and cites Jan de Bont's \"off-screen movie\" rule to enter late and leave early; John August (How to Write a Scene) asks \"What happens if this scene is omitted?\"—if nothing breaks, delete it."
+    src: http://www.wordplayer.com/columns/wp32.Plot.Devices.html
+  - id: CRAFT-147
+    subdomain: script_formatting
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: screenwriter
+    if: Formatting action paragraphs, scene transitions, and overall page budget on a spec screenplay for studio coverage readers
+    forbid: NEVER pack screenplay action into dense 8-line blocks of text, litter a spec with technical camera commands (`PAN LEFT`, `CLOSE UP ON`), or submit a bloated 135-page feature spec.
+    unless: Delivering a greenlit shooting script or writer-director production draft after directorial shot-listing has begun.
+    instead: "Break action into crisp 3-to-4 line paragraphs with generous white space, guide the viewer's eye through character behavior rather than camera jargon, and hold feature specs within 90 to 120 pages."
+    why: Coverage readers processing stacks of scripts treat thick walls of prose, camera micromanagement, and 135+ page lengths as instant amateur signals that kill pacing momentum before Page 10.
+    proof: "Terry Rossio (Wordplayer Column 23, \"Points for Style\") warns against directing on the page with technical camera instructions; US studio coverage conventions enforce 90 to 120 page ceilings and 3-to-4 line action blocks for readers evaluating 5 to 10 scripts per week."
+    src: http://www.wordplayer.com/columns/wp23.Points.for.Style.html
